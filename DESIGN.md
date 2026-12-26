@@ -88,3 +88,9 @@ original SVG. Audio: Piper (MIT engine, CC0 voice data). Content: original.
 - **tt-ali/archify**: repository returned 404 at evaluation time — skipped, nothing adopted.
 - **Lum1104/Understand-Anything** (MIT, now KnowifyLab): codebase knowledge graph. Skipped for Stage 4: developer tooling, no user-facing design value here; heavy token cost noted in its README.
 - **cathrynlavery/diagram-design** (MIT): editorial SVG diagrams, no shadows/Mermaid. Principle noted for future grammar/architecture diagrams (flat SVG, brand colors, accessible); no diagrams needed in Stage 4 scope, not installed.
+
+## Stage 10 (build 11)
+- No horizontal scroll: `overflow-x:clip` on html/body, grid minmax capped at 100%, tables scroll inside themselves on mobile, confetti canvas sized 100% (was innerWidth incl. scrollbar), long French words wrap.
+- No drawings/illustrations: removed dead SVG skyline home code; hero/feature imagery is real photography only (simple MF logo icon kept).
+- Welcome hero moderate height: min(56vh,520px) desktop, min(54vh,470px) mobile.
+- Footer credit: «طُوِّر بواسطة محمود عصام صلاح» · "Developed by Mahmoud Essam Salah".

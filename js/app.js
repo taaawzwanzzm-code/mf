@@ -1,5 +1,5 @@
 'use strict';
-const MF_BUILD=10;
+const MF_BUILD=11;
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const LEVELS=['A1','A2','B1','B2','C1','C2'];
@@ -83,30 +83,6 @@ function lessonExercises(lv,u){const v=u.vocab,ex=[];
 /* views */
 const main=$('#main');
 function levelProgress(lv){const us=D[lv].units;const d=us.filter(u=>state.done[lv+'-'+u.id]).length;return Math.round(d/us.length*100)}
-function viewHome(){const done=Object.keys(state.done).length;
- main.innerHTML=`
- <section class="hero"><div class="big-fr">Bonjour !</div>
- <h1>اتعلّم الفرنسية من الصفر لحد C2</h1>
- <p>دروس ومفردات بصوت فرنسي وقواعد مشروحة بالعربي، مجانًا ومن غير حساب.</p>
- <p><a class="btn gold" href="#/placement">اعرف مستواك في 3 دقائق</a> <a class="btn ghost" style="color:#fff;border-color:#ffffff66" href="#/levels">تصفح المستويات</a></p></section>
- <section class="block grid c4">
-  <div class="card"><div class="stat">${state.xp}</div>نقطة XP</div>
-  <div class="card"><div class="stat">${state.streak} 🔥</div>أيام متواصلة</div>
-  <div class="card"><div class="stat">${done}/72</div>وحدة خلصتها</div>
-  <div class="card"><div class="stat">${dueCards().length}</div>بطاقة مراجعة مستحقة</div>
- </section>
- <section class="block"><h2 class="title">المستويات الستة</h2><div class="grid c3">
- ${LEVELS.map(lv=>`<a class="card level-card reveal" style="--c:${D[lv].color}" href="#/level/${lv}"><div class="level-badge">${lv}</div><h3>${D[lv].nameAr}</h3><p class="fr muted" lang="fr">${esc(D[lv].nameFr)}</p><div class="progress" role="progressbar" aria-label="تقدم مستوى ${lv}" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${levelProgress(lv)}"><i style="width:${levelProgress(lv)}%"></i></div><p class="muted">${levelProgress(lv)}% · 12 وحدة</p></a>`).join('')}
- </div></section>
- <section class="block grid c3">
-  <div class="card reveal"><h3>🗣️ نطق حقيقي</h3><p>اسمع كل كلمة بصوت فرنسي، واتدرب بصوتك مع تسجيل وتشغيل وتعرف على الكلام.</p><a class="btn small" href="#/pronunciation">اتدرب على النطق</a></div>
-  <div class="card reveal"><h3>🧠 مراجعة ذكية</h3><p>بطاقات بتتكرر في الوقت الصح عشان الكلمة تثبت في ذاكرتك الطويلة.</p><a class="btn small" href="#/review">راجع دلوقتي</a></div>
-  <div class="card reveal"><h3>🎮 العب واتعلم</h3><p>لعبة ذاكرة وتحدي سرعة بالمفردات اللي درستها.</p><a class="btn small" href="#/games">العب</a></div>
- </section>`;
- animateIn()}
-function animateIn(){if(window.gsap&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
- gsap.to('.reveal',{opacity:1,y:0,duration:.7,stagger:.08,ease:'power3.out'})}
- else $$('.reveal').forEach(e=>{e.style.opacity=1;e.style.transform='none'})}
 function viewLevels(){main.innerHTML=`<h2 class="title">المستويات من A1 إلى C2</h2><div class="grid c2">
  ${LEVELS.map(lv=>`<a class="card level-card" style="--c:${D[lv].color}" href="#/level/${lv}"><div class="level-badge">${lv} · ${D[lv].nameAr}</div>
  <p>${D[lv].units.map(u=>esc(u.titleAr)).join(' · ')}</p><div class="progress" role="progressbar" aria-label="تقدم مستوى ${lv}" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${levelProgress(lv)}"><i style="width:${levelProgress(lv)}%"></i></div>
@@ -498,39 +474,6 @@ function celebrate(){if(matchMedia('(prefers-reduced-motion: reduce)').matches)r
   ps.forEach(p=>{p.y+=p.vy;p.x+=p.vx;p.r+=p.vr;x.save();x.translate(p.x,p.y);x.rotate(p.r);
    x.fillStyle=p.col;x.fillRect(-p.w/2,-p.h/2,p.w,p.h);x.restore()});
   if(t-t0<2600)requestAnimationFrame(frame);else c.remove()})(t0)}
-function viewHome(){const done=Object.keys(state.done).length;
- const sky=`<svg class="hero-sky" viewBox="0 0 1200 300" preserveAspectRatio="none" aria-hidden="true">
-  <path d="M0 300 L0 230 L120 230 L120 190 L240 190 L240 240 L360 240 L360 170 L470 170 L470 300 Z" fill="#ffffff14"/>
-  <path d="M560 300 L600 90 L615 40 L630 90 L670 300 L640 300 L628 210 L602 210 L590 300 Z" fill="#fbbf2433"/>
-  <path d="M615 40 L615 18" stroke="#fbbf24" stroke-width="4"/><circle cx="615" cy="14" r="6" fill="#fbbf24"/>
-  <path d="M720 300 L720 200 L840 200 L840 160 L960 160 L960 235 L1080 235 L1080 205 L1200 205 L1200 300 Z" fill="#ffffff14"/>
-</svg>`;
- main.innerHTML=`
- <section class="hero">${sky}
- <div class="hero-inner"><div class="big-fr hero-anim">Bonjour !</div>
- <h1 class="hero-anim">اتعلّم الفرنسية من الصفر لحد C2</h1>
- <p class="hero-anim">دروس ومفردات بصوت فرنسي وقواعد مشروحة بالعربي، مجانًا ومن غير حساب.</p>
- <div class="hero-cta hero-anim"><a class="btn gold" href="#/placement">اعرف مستواك في 3 دقائق</a>
- <a class="btn ghost" style="color:#fff;border-color:#ffffff66" href="#/lesson/A1/1">جرّب الدرس النموذجي</a>
- <a class="btn ghost" style="color:#fff;border-color:#ffffff66" href="#/levels">تصفح المستويات</a></div></div></section>
- <section class="block grid c4">
-  <div class="card reveal"><div class="stat">${state.xp}</div>نقطة XP</div>
-  <div class="card reveal"><div class="stat">${state.streak} 🔥</div>أيام متواصلة</div>
-  <div class="card reveal"><div class="stat">${done}/72</div>وحدة خلصتها</div>
-  <div class="card reveal"><div class="stat">${dueCards().length}</div>بطاقة مراجعة مستحقة</div>
- </section>
- <section class="block reveal"><h2 class="title">رحلتك من A1 إلى C2</h2><div class="journey">
- ${LEVELS.map((lv,i)=>`${i?'<span class="arrow">→</span>':''}<a class="step" style="--c:${D[lv].color}" href="#/level/${lv}">${lv}<br><small>${levelProgress(lv)}%</small></a>`).join('')}
- </div></section>
- <section class="block"><h2 class="title">إزاي MF بيعلّمك؟</h2><div class="story">
-  <div class="story-step reveal"><div class="story-num">1</div><div class="card"><h3>افهم بالعربي، مارس بالفرنساوي</h3><p>كل قاعدة مشروحة ببساطة بالعربي، وبعدها حوار وتمارين فرنسية حقيقية بتصحيح فوري وشرح لكل غلطة.</p></div></div>
-  <div class="story-step reveal"><div class="story-num">2</div><div class="card"><h3>اسمع واتكلم من أول يوم</h3><p>كل كلمة بصوت فرنسي مسجل ونطق بطيء، ومدرب نطق بتسجيل وتشغيل وتعرف على الكلام.</p><a class="btn small" href="#/pronunciation">اتدرب على النطق</a></div></div>
-  <div class="story-step reveal"><div class="story-num">3</div><div class="card"><h3>راجع في الوقت الصح</h3><p>مراجعة ذكية بتكرر الكلمة قبل ما تنساها، مع XP وسلسلة أيام وشارات وامتحانات مستوى.</p><a class="btn small" href="#/review">راجع دلوقتي</a></div></div>
- </div></section>
- <section class="block"><h2 class="title">المستويات الستة</h2><div class="grid c3">
- ${LEVELS.map(lv=>`<a class="card level-card reveal" style="--c:${D[lv].color}" href="#/level/${lv}"><div class="level-badge">${lv}</div><h3>${D[lv].nameAr}</h3><p class="fr muted" lang="fr">${esc(D[lv].nameFr)}</p><div class="progress" role="progressbar" aria-label="تقدم مستوى ${lv}" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${levelProgress(lv)}"><i style="width:${levelProgress(lv)}%"></i></div><p class="muted">${levelProgress(lv)}% · 12 وحدة</p></a>`).join('')}
- </div></section>`;
- animateIn()}
 function animateIn(){const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
  if(reduced){$$('.reveal').forEach(e=>{e.style.opacity=1;e.style.transform='none'});return}
  if(window.gsap){gsap.from('.hero-anim',{opacity:0,y:26,duration:.8,stagger:.1,ease:'power3.out'});
