@@ -130,8 +130,7 @@ h3 .card-icon .icon,h3 .tool-icon .icon{width:18px;height:18px}
   position:sticky;top:0;z-index:50;min-height:var(--header-h);
   display:flex;align-items:center;gap:1.2rem;width:100%;
   padding:.55rem clamp(1rem,3.5vw,2.2rem);
-  background:color-mix(in srgb,var(--surface) 94%,transparent);
-  -webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);
+  background:color-mix(in srgb,var(--surface) 97%,transparent);
   border-bottom:1px solid var(--line);
 }
 .brand{display:flex;align-items:center;gap:.65rem;color:var(--ink);flex:none;line-height:1.15}
@@ -1424,22 +1423,31 @@ summary:active{filter:brightness(.96)}
    reveal. Concepts only — no third-party code/assets copied. All motion is
    transform/opacity/clip-path, reduced-motion safe, zero new downloads. */
 
-/* Theme flip (Stage 44): instant swap + one compositor-only circular wash
-   from the toggle (transform/opacity, no page snapshot, no clip-path repaint).
-   Hero drift pauses during the 380ms wash so the GPU does one job. */
-.theme-wash{position:fixed;z-index:49;border-radius:50%;pointer-events:none;
-  will-change:transform,opacity;transform:scale(.02);opacity:0}
-.theme-wash.to-dark{background:radial-gradient(circle,rgba(245,158,11,.5),rgba(10,17,34,.55) 55%,rgba(10,17,34,0) 72%)}
-.theme-wash.to-light{background:radial-gradient(circle,rgba(245,158,11,.45),rgba(247,246,242,.55) 55%,rgba(247,246,242,0) 72%)}
+/* Theme flip (Stage 45): heavy circular-reveal motion graphic.
+   Pre-rendered disc in the new theme colour with a gold rim + trailing
+   gold ring, both transform/opacity only (compositor layers), theme
+   swaps under full cover, disc fades to reveal. Hero drift pauses. */
+.theme-disc,.theme-ring{position:fixed;border-radius:50%;pointer-events:none;
+  will-change:transform,opacity;transform:scale(.02)}
+.theme-disc{z-index:49}
+.theme-disc.to-dark{background:radial-gradient(circle,#0a1122 0 82%,#13234a 90%,#f59e0b 96%,rgba(245,158,11,0) 100%)}
+.theme-disc.to-light{background:radial-gradient(circle,#f7f6f2 0 82%,#f3e9d2 90%,#f59e0b 96%,rgba(245,158,11,0) 100%)}
+.theme-ring{z-index:48;opacity:0;
+  background:radial-gradient(circle,transparent 0 86%,rgba(245,158,11,.85) 94%,rgba(245,158,11,0) 100%)}
 html.theme-switching .phero-img{animation-play-state:paused}
-/* Sun/moon morph inside the toggle (both icons stay in DOM) */
+/* Sun/moon morph inside the toggle (both icons stay in DOM); the fx
+   classes start the morph at click, data-theme keeps the end state. */
 #themeBtn{position:relative;overflow:hidden}
 #themeBtn .icon{position:absolute;inset:0;margin:auto;
-  transition:transform .32s var(--ease),opacity .2s var(--ease)}
+  transition:transform .5s var(--ease),opacity .3s var(--ease)}
 #themeBtn .icon-moon{transform:rotate(0) scale(1);opacity:1}
-#themeBtn .icon-sun{display:block;transform:rotate(90deg) scale(.4);opacity:0}
-[data-theme=dark] #themeBtn .icon-moon{display:block;transform:rotate(-90deg) scale(.4);opacity:0}
-[data-theme=dark] #themeBtn .icon-sun{transform:rotate(0) scale(1);opacity:1;color:var(--gold)}
+#themeBtn .icon-sun{display:block;transform:rotate(120deg) scale(.3);opacity:0}
+[data-theme=dark] #themeBtn .icon-moon,
+html.theme-fx-dark #themeBtn .icon-moon{display:block;transform:rotate(-120deg) scale(.3);opacity:0}
+[data-theme=dark] #themeBtn .icon-sun,
+html.theme-fx-dark #themeBtn .icon-sun{transform:rotate(0) scale(1);opacity:1;color:var(--gold)}
+html.theme-fx-light #themeBtn .icon-moon{transform:rotate(0) scale(1);opacity:1}
+html.theme-fx-light #themeBtn .icon-sun{transform:rotate(120deg) scale(.3);opacity:0}
 
 /* Scroll progress (reading indicator) — thin gold bar, transform-only */
 .scroll-progress{position:fixed;top:0;inset-inline-start:0;z-index:60;
@@ -1490,7 +1498,7 @@ body.exam-locked .scroll-progress{display:none}
   ::-webkit-scrollbar-track{background:transparent}
 }
 @media(prefers-reduced-motion:reduce){
-  .theme-wash{display:none}
+  .theme-disc,.theme-ring{display:none}
   #themeBtn .icon{transition:none}
   .phero-img{animation:none}
   .nav a::after{transition:none}

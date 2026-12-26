@@ -1,5 +1,5 @@
 'use strict';
-const MF_BUILD=47;
+const MF_BUILD=48;
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const LEVELS=['A1','A2','B1','B2','C1','C2'];
@@ -242,8 +242,8 @@ let muted=store.get('muted',false);
 /* Stage 22: heavy data (deep vocab, culture, reading-comp, extra phrases,
    audio map ≈1.9MB) loads after first paint / on demand, not upfront.
    The service worker still precaches it in the background for offline. */
-const MF_LAZY={audio:'data/audio-map.js?v=47',extra:'data/extra.js?v=47',culture:'data/culture.js?v=47',rc:'data/reading-comp.js?v=47',
- libA:'data/library-a.js?v=47',libX:'data/library-extra.js?v=47',slang:'data/slang.js?v=47',libB:'data/library-b.js?v=47',libC:'data/library-c.js?v=47',lib31a:'data/library31-a.js?v=47',lib31b:'data/library31-b.js?v=47',practice:'data/practice31.js?v=47',foundA:'data/found35-a.js?v=47',foundB:'data/found35-b.js?v=47',foundC:'data/found35-c.js?v=47',deepA1:'data/deep-a1.js?v=47',deepA2:'data/deep-a2.js?v=47',deepB1:'data/deep-b1.js?v=47',deepB2:'data/deep-b2.js?v=47',deepC1:'data/deep-c1.js?v=47',deepC2:'data/deep-c2.js?v=47'};
+const MF_LAZY={audio:'data/audio-map.js?v=48',extra:'data/extra.js?v=48',culture:'data/culture.js?v=48',rc:'data/reading-comp.js?v=48',
+ libA:'data/library-a.js?v=48',libX:'data/library-extra.js?v=48',slang:'data/slang.js?v=48',libB:'data/library-b.js?v=48',libC:'data/library-c.js?v=48',lib31a:'data/library31-a.js?v=48',lib31b:'data/library31-b.js?v=48',practice:'data/practice31.js?v=48',foundA:'data/found35-a.js?v=48',foundB:'data/found35-b.js?v=48',foundC:'data/found35-c.js?v=48',deepA1:'data/deep-a1.js?v=48',deepA2:'data/deep-a2.js?v=48',deepB1:'data/deep-b1.js?v=48',deepB2:'data/deep-b2.js?v=48',deepC1:'data/deep-c1.js?v=48',deepC2:'data/deep-c2.js?v=48'};
 const _lazyDone={};
 function loadLazy(name){if(_lazyDone[name])return _lazyDone[name];
  _lazyDone[name]=new Promise(res=>{const s=document.createElement('script');s.src=MF_LAZY[name];
@@ -333,34 +333,58 @@ function syncTop(){const dark=document.documentElement.dataset.theme==='dark';
  tb.setAttribute('aria-pressed',String(dark));
  tb.setAttribute('aria-label',dark?'تفعيل الوضع النهاري':'تفعيل الوضع الليلي');
  decorateNav()}
-/* Stage 44 theme flip: instant swap + compositor-only circular wash from
-   the toggle. The Stage 43 View Transition captured a full-page snapshot
-   (measured ~83ms frame stall at 4x CPU throttle), so it is gone: one
-   fixed circle animated with transform/opacity only, hero drift paused
-   meanwhile, no layout/paint of page content. Instant under reduced-motion. */
-let _themeRipple=null,_themeTimer=0;
+/* Stage 45 theme flip: HEAVY visible motion graphic, GPU-smooth.
+   A pre-rendered disc in the NEW theme colour (gold rim) grows from the
+   toggle and covers the screen (transform only, one compositor layer),
+   the theme swaps underneath at full cover, then the disc fades to reveal
+   the new theme. A trailing gold ring adds the motion-graphic feel.
+   No View Transition snapshot (Stage 43 measured ~83ms stall), no
+   clip-path repaint, no layout. ~660ms total. Instant under
+   reduced-motion; rapid clicks finalise cleanly. */
+let _themeFx=null;
 $('#themeBtn').onclick=e=>{const root=document.documentElement;
- const t=root.dataset.theme==='dark'?'light':'dark';
- root.dataset.theme=t;store.set('theme',t);
- const tb=e.currentTarget,dark=t==='dark';
+ const cur=_themeFx?_themeFx.target:root.dataset.theme;
+ const t=cur==='dark'?'light':'dark',dark=t==='dark';
+ store.set('theme',t);
+ const tb=e.currentTarget;
  tb.setAttribute('aria-pressed',String(dark));
  tb.setAttribute('aria-label',dark?'تفعيل الوضع النهاري':'تفعيل الوضع الليلي');
- if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
- if(_themeRipple)_themeRipple.remove();clearTimeout(_themeTimer);
+ if(_themeFx)_themeFx.finish();
+ if(matchMedia('(prefers-reduced-motion: reduce)').matches||!document.body.animate){
+  root.dataset.theme=t;return}
  const r=tb.getBoundingClientRect(),x=r.left+r.width/2,y=r.top+r.height/2;
- const d=Math.ceil(Math.hypot(Math.max(x,innerWidth-x),Math.max(y,innerHeight-y))*2);
- const wash=document.createElement('div');wash.className='theme-wash'+(dark?' to-dark':' to-light');
- wash.style.width=wash.style.height=d+'px';
- wash.style.left=(x-d/2)+'px';wash.style.top=(y-d/2)+'px';
- document.body.appendChild(wash);_themeRipple=wash;
- root.classList.add('theme-switching');
- const done=()=>{wash.remove();if(_themeRipple===wash){_themeRipple=null;
-  root.classList.remove('theme-switching')}};
- if(wash.animate){const a=wash.animate([
-   {transform:'scale(.02)',opacity:.55},{transform:'scale(1)',opacity:0}],
-  {duration:380,easing:'cubic-bezier(.22,1,.36,1)',fill:'forwards'});
-  a.onfinish=done;a.oncancel=done}
- _themeTimer=setTimeout(done,450)};
+ const d=Math.ceil(Math.hypot(Math.max(x,innerWidth-x),Math.max(y,innerHeight-y))*2)+8;
+ /* 512px pre-rendered disc scaled up by transform: rasterising a
+    full-screen gradient on a phone is the expensive part, scaling a
+    small cached layer is free — and the rim reads as a soft glow. */
+ const S=512,sc=d/S;
+ const mk=cls=>{const el=document.createElement('div');el.className=cls;
+  el.style.width=el.style.height=S+'px';
+  el.style.left=(x-S/2)+'px';el.style.top=(y-S/2)+'px';
+  document.body.appendChild(el);return el};
+ const ring=mk('theme-ring'),disc=mk('theme-disc '+(dark?'to-dark':'to-light'));
+ root.classList.add('theme-switching',dark?'theme-fx-dark':'theme-fx-light');
+ const fx={target:t,done:false};
+ const cleanup=()=>{ring.remove();disc.remove();
+  root.classList.remove('theme-switching','theme-fx-dark','theme-fx-light');
+  if(_themeFx===fx)_themeFx=null};
+ fx.finish=()=>{if(fx.done)return;fx.done=true;root.dataset.theme=t;cleanup()};
+ _themeFx=fx;
+ ring.animate([{transform:'scale(.04)',opacity:.95},
+   {transform:`scale(${sc*1.05})`,opacity:0}],
+  {duration:640,delay:70,easing:'cubic-bezier(.22,1,.36,1)',fill:'forwards'});
+ const grow=disc.animate([{transform:'scale(.04)'},
+   {transform:`scale(${sc*.58})`,offset:.55},{transform:`scale(${sc*1.02})`} ],
+  {duration:460,easing:'cubic-bezier(.65,0,.25,1)',fill:'forwards'});
+ /* Swap mid-grow: the disc animation runs on the compositor, so the
+    full-page theme repaint happens underneath the expanding disc and
+    never stalls the visible motion or the reveal fade. */
+ setTimeout(()=>{if(!fx.done)root.dataset.theme=t},240);
+ grow.onfinish=()=>{if(fx.done)return;root.dataset.theme=t;
+  const fade=disc.animate([{opacity:1},{opacity:0}],
+   {duration:200,easing:'ease-out',fill:'forwards'});
+  fade.onfinish=()=>{if(!fx.done){fx.done=true;cleanup()}}};
+ setTimeout(()=>fx.finish(),900)};
 /* Side drawer: slide-in panel + overlay (namethatui nav drawer pattern) */
 let _drawerReturnFocus=null;
 const drawerEl=()=>$('#mobileNav');
