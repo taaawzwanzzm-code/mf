@@ -1,5 +1,5 @@
 'use strict';
-const MF_BUILD=19;
+const MF_BUILD=20;
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const LEVELS=['A1','A2','B1','B2','C1','C2'];
@@ -14,7 +14,7 @@ const deepUnit=(lv,id)=>((window.MF_DEEP||{})[lv]||{})[id]||null;
 const deepWords=(lv,id)=>{const d=deepUnit(lv,id);return d?(d.vocab||[]).map(w=>({fr:w[0],base:w[1],ar:w[2],gender:w[3],ipa:w[4],ex:w[5],exAr:w[6],audio:''})):[]};
 const allWords=()=>allUnits().flatMap(({lv,u})=>[...u.vocab.map(w=>({...w,lv,unit:u.id,topic:u.titleAr})),...deepWords(lv,u.id).map(w=>({...w,lv,unit:u.id,topic:u.titleAr}))]);
 const store={get(k,d){try{const v=localStorage.getItem('mf.'+k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem('mf.'+k,JSON.stringify(v))}catch(e){}}};
-const DEFSTATE={xp:0,done:{},tests:{},srs:{},streak:0,lastDay:'',badges:[],plan:null,placement:''};
+const DEFSTATE={xp:0,done:{},tests:{},srs:{},streak:0,lastDay:'',badges:[],plan:null,placement:'',writing:{}};
 function cleanState(v){const o=(v&&typeof v==='object'&&!Array.isArray(v))?v:{};
  const obj=x=>(x&&typeof x==='object'&&!Array.isArray(x))?x:{};
  const num=(x,lo,hi)=>Number.isFinite(+x)?Math.min(hi,Math.max(lo,+x)):lo;
@@ -29,8 +29,16 @@ function cleanState(v){const o=(v&&typeof v==='object'&&!Array.isArray(v))?v:{};
  return{xp:Math.round(num(o.xp,0,1000000)),done:scores,tests,srs,
  streak:Math.round(num(o.streak,0,3650)),lastDay:dateOk(o.lastDay)?o.lastDay:'',
  badges:Array.isArray(o.badges)?o.badges.filter(x=>badges.includes(x)):[],
- plan:obj(o.plan).days?{days:Math.round(num(o.plan.days,1,3650)),perWeek:Math.round(num(o.plan.perWeek,0,72)),start:dateOk(o.plan.start)?o.plan.start:''}:null,
- placement:typeof o.placement==='string'&&LEVELS.includes(o.placement)?o.placement:''}}
+ plan:obj(o.plan).days?{days:Math.round(num(o.plan.days,1,3650)),perWeek:Math.round(num(o.plan.perWeek,0,72)),start:dateOk(o.plan.start)?o.plan.start:'',
+   level:LEVELS.includes(o.plan.level)?o.plan.level:'',target:LEVELS.includes(o.plan.target)?o.plan.target:'',
+   minutes:Math.round(num(o.plan.minutes,0,600)),daysPerWeek:Math.round(num(o.plan.daysPerWeek,0,7)),
+   finish:dateOk(o.plan.finish)?o.plan.finish:''}:null,
+ placement:typeof o.placement==='string'&&LEVELS.includes(o.placement)?o.placement:'',
+ writing:Object.fromEntries(Object.entries(obj(o.writing)).slice(0,300)
+  .filter(([k,v])=>/^[\w-]{1,40}$/.test(k)&&v&&typeof v==='object')
+  .map(([k,v])=>[k,{text:typeof v.text==='string'?v.text.slice(0,8000):'',
+   checks:Array.isArray(v.checks)?v.checks.slice(0,12).map(Boolean):[],
+   updated:typeof v.updated==='string'?v.updated.slice(0,30):''}]))}}
 let state=cleanState(store.get('state',DEFSTATE));
 const save=()=>store.set('state',state);
 function fmtDay(d){return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
@@ -92,6 +100,10 @@ function decorateNav(){document.querySelectorAll('.nav a,.mobile-nav a,.footer n
 
 /* audio */
 let muted=store.get('muted',false);
+/* Last-resort only: every spoken French text on the site has a pre-recorded
+   licensed Piper file; browser speech is used solely if a file fails to load. */
+function speakTTS(text,slow){try{const u=new SpeechSynthesisUtterance(text);
+ u.lang='fr-FR';u.rate=slow?.65:.92;speechSynthesis.cancel();speechSynthesis.speak(u)}catch(e){}}
 function beep(ok=true){if(muted)return;try{const ctx=beep.ctx||(beep.ctx=new(window.AudioContext||window.webkitAudioContext)());const o=ctx.createOscillator(),g=ctx.createGain();o.frequency.value=ok?880:220;g.gain.setValueAtTime(.08,ctx.currentTime);g.gain.exponentialRampToValueAtTime(.001,ctx.currentTime+.18);o.connect(g).connect(ctx.destination);o.start();o.stop(ctx.currentTime+.2)}catch(e){}}
 let curAudio=null,curCtl=null,curSlow=false;
 const normAudioKey=t=>String(t??'').toLowerCase().replace(/[\u2019\u2018`]/g,"'")
@@ -161,21 +173,37 @@ function runRouteCleanups(){const fns=routeCleanups;routeCleanups=[];fns.forEach
 const shuffle=a=>a.map(x=>[Math.random(),x]).sort((x,y)=>x[0]-y[0]).map(x=>x[1]);
 const sample=(a,n,ex)=>shuffle(a.filter(x=>x!==ex)).slice(0,n);
 /* exercise engine */
-function exerciseHTML(ex,i){return `<div class="exercise" data-ex="${i}"><p><strong>${i+1}.</strong> ${ex.q}</p>${(ex.audio||ex.audioText)?`<p>${speakBtn(ex.audioText||'',ex.audio||'')}</p>`:''}
+const SKILLS={vocab:['مفردات','book'],grammar:['قواعد','blocks'],listening:['استماع','headphones'],reading:['قراءة وفهم','read' in ICON_PATHS?'read':'book'],writing:['كتابة','pen'],speaking:['تحدث','mic']};
+function exerciseHTML(ex,i){return `<div class="exercise" data-ex="${i}">${ex.skill&&SKILLS[ex.skill]?`<p class="skill-tag">${icon(SKILLS[ex.skill][1])} ${SKILLS[ex.skill][0]}${ex.lv?' · '+ex.lv:''}</p>`:''}
+ ${ex.passage?`<div class="passage fr" lang="fr">${esc(ex.passage)}</div>`:''}
+ <p><strong>${i+1}.</strong> ${ex.q}</p>${(ex.audio||ex.audioText)?`<p>${speakBtn(ex.audioText||'',ex.audio||'')}</p>`:''}
  ${ex.type==='input'?`<input class="ex-input" aria-label="إجابتك" placeholder="اكتب إجابتك بالفرنساوي"><p><button class="btn small ex-check">تحقق</button></p>`
  :shuffle(ex.options.map((o,j)=>[o,j])).map(([o,j])=>`<button class="opt" data-j="${j}">${esc(o)}</button>`).join('')}
  <div class="feedback" aria-live="polite"></div></div>`}
-function wireExercises(root,exercises,onDone){let answered=0,correct=0;
+function wireExercises(root,exercises,onDone,opts={}){let answered=0,correct=0,done=false;
+ const results=new Array(exercises.length).fill(null);
+ const maybeDone=()=>{if(!done&&answered===exercises.length){done=true;onDone&&onDone(correct,exercises.length,results)}};
+ const finishAll=()=>{root.querySelectorAll('.exercise').forEach(el=>{const ex=exercises[+el.dataset.ex];
+   if(results[+el.dataset.ex]!==null)return;
+   results[+el.dataset.ex]=false;answered++;
+   el.querySelectorAll('.opt,.ex-check,.ex-input').forEach(x=>x.disabled=true);
+   el.querySelectorAll('.opt').forEach(x=>{if(+x.dataset.j===ex.answer)x.classList.add('right')});
+   const fb=el.querySelector('.feedback');fb.className='feedback no';
+   fb.textContent='ما اتجاوبش عليها. '+(ex.why||'')});
+  opts.onProgress&&opts.onProgress(answered,exercises.length);maybeDone()};
  root.querySelectorAll('.exercise').forEach(el=>{const ex=exercises[+el.dataset.ex];let locked=false;
-  const finish=ok=>{if(locked)return;locked=true;answered++;if(ok)correct++;beep(ok);el.querySelectorAll('.opt,.ex-check,.ex-input').forEach(x=>x.disabled=true);
+  const finish=ok=>{if(locked)return;locked=true;answered++;if(ok)correct++;
+   results[+el.dataset.ex]=!!ok;beep(ok);el.querySelectorAll('.opt,.ex-check,.ex-input').forEach(x=>x.disabled=true);
    el.querySelector('.feedback').className='feedback '+(ok?'ok':'no');
    el.querySelector('.feedback').textContent=(ok?'صح! ':'مش صح. ')+ex.why;
-   if(answered===exercises.length&&onDone)onDone(correct,exercises.length)};
+   opts.onProgress&&opts.onProgress(answered,exercises.length);
+   maybeDone()};
   el.querySelectorAll('.opt').forEach(btn=>btn.onclick=()=>{const j=+btn.dataset.j;btn.classList.add(j===ex.answer?'right':'wrong');
    el.querySelectorAll('.opt').forEach(x=>{if(+x.dataset.j===ex.answer)x.classList.add('right')});finish(j===ex.answer)});
   const fold=v=>v.trim().toLowerCase().replace(/[’]/g,"'").normalize('NFD').replace(/[\u0300-\u036f]/g,'');
   const chk=el.querySelector('.ex-check');if(chk){chk.onclick=()=>finish(ex.accept.map(fold).includes(fold(el.querySelector('.ex-input').value)));
-   el.querySelector('.ex-input').addEventListener('keydown',e=>{if(e.key==='Enter')chk.click()})}});}
+   el.querySelector('.ex-input').addEventListener('keydown',e=>{if(e.key==='Enter')chk.click()})}});
+ return{finishAll,results,answered:()=>answered}}
 function generatedLessonExercises(lv,u){const v=u.vocab,ex=[];
  const mk=(q,options,answer,why,extra={})=>ex.push({q,options,answer,why,...extra});
  [0,3,6].forEach(i=>{const w=v[i],opts=shuffle([w.ar,...sample(v,3,w).map(x=>x.ar)]);
@@ -262,6 +290,37 @@ function extraSectionHTML(lv,u){
  return `${rows?`<p class="muted">عبارات جاهزة من موضوع الوحدة — اسمعها وكررها بصوت عالي لحد ما تبقى طبيعية على لسانك.</p>
  <ul class="extra-list">${rows}</ul>`:''}
  ${tip?`<div class="tip-box"><strong>نصيحة:</strong> ${esc(typeof tip==='string'?tip:(tip.ar||tip.text||''))}</div>`:''}`}
+
+/* ===== Stage 19: writing practice saved locally + self-check checklist ===== */
+const WRITING_CHECKS=['استخدمت 5 كلمات على الأقل من الوحدة','راجعت الاتفاق (مذكر/مؤنث وجمع)','راجعت تصريف الأفعال مع كل فاعل','استخدمت روابط بين الجمل (et, mais, parce que…)','كل جملة بتبدأ بحرف كبير وبتنتهي بنقطة','قرأت اللي كتبته بصوت عالي وصلحت اللي وقفت عنده'];
+function wireWritingBox(key,taSel,countSel,savedSel,checksSel,items){
+ const ta=$(taSel);if(!ta)return;
+ const saved=state.writing[key]||{text:'',checks:[]};
+ if(ta.value!==saved.text&&saved.text)ta.value=saved.text;
+ const count=()=>{const n=ta.value.trim()?ta.value.trim().split(/\s+/).filter(Boolean).length:0;
+  const el=$(countSel);if(el)el.textContent=n+' كلمة'};
+ const persist=()=>{state.writing[key]={text:ta.value.slice(0,8000),
+   checks:(state.writing[key]?.checks||saved.checks||[]),updated:new Date().toISOString()};save();
+  const el=$(savedSel);if(el)el.textContent='محفوظ على جهازك ✓'};
+ let debounce;ta.addEventListener('input',()=>{count();
+  const el=$(savedSel);if(el)el.textContent='بيتحفظ…';
+  clearTimeout(debounce);debounce=setTimeout(persist,500)});
+ ta.addEventListener('blur',persist);
+ count();
+ const box=$(checksSel);
+ if(box){const checks=(state.writing[key]?.checks||saved.checks||[]);
+  box.innerHTML=`<p><strong>قائمة التقييم الذاتي</strong> <span class="muted" id="${checksSel.slice(1)}Score"></span></p>`+
+   items.map((label,i)=>`<label class="check-item"><input type="checkbox" data-check="${i}" ${checks[i]?'checked':''}> ${esc(label)}</label>`).join('');
+  const score=()=>{const done=box.querySelectorAll('input:checked').length;
+   const el=document.getElementById(checksSel.slice(1)+'Score');
+   if(el)el.textContent=`— عملت ${done} من ${items.length}`};
+  box.querySelectorAll('input[type="checkbox"]').forEach(cb=>cb.onchange=()=>{
+   const cur=state.writing[key]||{text:ta.value,checks:[]};
+   cur.checks=items.map((_,i)=>!!box.querySelector(`input[data-check="${i}"]`).checked);
+   cur.text=ta.value.slice(0,8000);cur.updated=new Date().toISOString();
+   state.writing[key]=cur;save();score();
+   if(cur.checks.every(Boolean))addXP(10,'لإكمال تقييم الكتابة الذاتي')});
+  score()}}
 function viewLesson(lv,id){const L=D[lv],u=L?.units.find(x=>x.id===+id);if(!u)return view404();
  const ex=lessonExercises(lv,u);
  const extraHTML=extraSectionHTML(lv,u);
@@ -305,12 +364,10 @@ function viewLesson(lv,id){const L=D[lv],u=L?.units.find(x=>x.id===+id);if(!u)re
    <details><summary>الترجمة بالعربي</summary><p>${esc(u.reading.ar)}</p></details>`]);
  steps.push(['الكتابة','pen','step-writing',
   `<p>${esc(u.writing.prompt)}</p>
-   <textarea id="writeBox" rows="4" aria-label="اكتب إجابتك" placeholder="Écris ici…"></textarea>
-   <p class="muted" id="wordCount">0 كلمة</p>
-   <details><summary>نموذج إجابة وتقييم ذاتي</summary><p class="fr" lang="fr">${esc(u.writing.model)}</p>
-   <label><input type="checkbox" style="width:auto"> استخدمت 5 كلمات من الوحدة</label><br>
-   <label><input type="checkbox" style="width:auto"> راجعت الاتفاق (مذكر/مؤنث وجمع)</label><br>
-   <label><input type="checkbox" style="width:auto"> كل جملة بتبدأ بحرف كبير وبتنتهي بنقطة</label></details>`]);
+   <textarea id="writeBox" rows="5" aria-label="اكتب إجابتك" placeholder="Écris ici…"></textarea>
+   <p class="muted"><span id="wordCount">0 كلمة</span> · <span id="writeSaved">بيتحفظ لوحده على جهازك وانت بتكتب، ويرجعلك لما تفتح الدرس تاني</span></p>
+   <div class="check-list" id="writeChecks"></div>
+   <details><summary>نموذج إجابة للمقارنة</summary><p class="fr" lang="fr">${esc(u.writing.model)}</p></details>`]);
  steps.push([`التمارين (${ex.length})`,'file','step-exercises',
   `<p class="muted">جاوب على كل التمارين، ولو جبت 70% أو أكتر الوحدة هتتسجل مكتملة وكلماتها هتدخل المراجعة الذكية لوحدها.</p>
    <div id="exBox">${ex.map(exerciseHTML).join('')}</div><div id="lessonResult"></div>`]);
@@ -371,7 +428,7 @@ function viewLesson(lv,id){const L=D[lv],u=L?.units.find(x=>x.id===+id);if(!u)re
   next()};
  $('#listenAll').onclick=()=>playAll(false);$('#listenSlow').onclick=()=>playAll(true);
  const ls=$('#listenStop');if(ls)ls.onclick=stopDialogue;
- $('#writeBox').oninput=e=>{$('#wordCount').textContent=(e.target.value.trim().split(/\s+/).filter(Boolean).length)+' كلمة'};
+ wireWritingBox(lv+'-'+u.id,'#writeBox','#wordCount','#writeSaved','#writeChecks',WRITING_CHECKS);
  wireExercises($('#exBox'),ex,(c,t)=>{const pct=Math.round(c/t*100);
   let added=0;
   if(pct>=70)added=addUnitToSrs(lv,u);
@@ -403,19 +460,79 @@ function runQuiz(title,exercises,onDone){main.innerHTML=`<h2 class="title">${tit
  wireExercises($('#qBox'),exercises,(c,t)=>{const pct=Math.round(c/t*100);
   $('#qResult').innerHTML=`<div class="card" style="text-align:center"><div class="celebrate">${icon(pct>=60?'trophy':'heart')}</div><h3>${c}/${t} (${pct}%)</h3><div id="qExtra"></div></div>`;
   onDone&&onDone(c,t,pct,$('#qExtra'))})}
-function viewPlacement(){const words=allWords();let ex=[];
- LEVELS.forEach(lv=>{ex.push(...quizFromWords(words.filter(w=>w.lv===lv),3))});
+
+/* ===== Stage 19: multi-skill question builders (recorded audio only) ===== */
+function vocabExercise(lv){const words=allWords().filter(w=>w.lv===lv);
+ const w=sample(words,1)[0];const opts=shuffle([w.ar,...sample(words.filter(x=>x.ar!==w.ar),3).map(x=>x.ar)]);
+ return{q:`ما معنى <span class="fr" lang="fr">${esc(w.fr)}</span>؟`,options:opts,answer:opts.indexOf(w.ar),
+  why:`«${w.fr}» معناها «${w.ar}».`,lv,skill:'vocab'}}
+function grammarExercise(lv){const u=sample(D[lv].units,1)[0];
+ const q=sample(u.grammar.quiz||[],1)[0];
+ if(!q)return vocabExercise(lv);
+ return{q:`<span class="fr" lang="fr">${esc(q.q)}</span>`,options:q.o,answer:q.a,why:q.why,lv,skill:'grammar'}}
+function listeningExercise(lv){const units=D[lv].units.filter(u=>{const d=deepUnit(lv,u.id);return d&&d.dialogue&&d.dialogue.length>=6});
+ const u=sample(units,1)[0],lines=deepUnit(lv,u.id).dialogue;
+ const i=Math.floor(Math.random()*lines.length),line=lines[i];
+ const opts=shuffle([line[2],...sample(lines.filter((_,j)=>j!==i),3).map(d=>d[2])]);
+ return{q:'اسمع الجملة من غير ما تقراها، واختار معناها الصح:',options:opts,answer:opts.indexOf(line[2]),
+  why:`الجملة كانت: «${line[1]}» ومعناها: ${line[2]}`,lv,skill:'listening',audioText:line[1]}}
+function readingExercise(lv){const u=sample(D[lv].units,1)[0];
+ const deep=deepUnit(lv,u.id);
+ const passage=(deep&&deep.reading&&deep.reading.t)||u.reading.fr;
+ const others=sample(D[lv].units.filter(x=>x.id!==u.id),3);
+ const opts=shuffle([u.titleAr,...others.map(x=>x.titleAr)]);
+ return{q:'اقرأ النص واختار: النص ده بيتكلم أساسًا عن إيه؟',passage,options:opts,answer:opts.indexOf(u.titleAr),
+  why:`النص من وحدة «${u.titleAr}» وموضوعه الأساسي هو ده.`,lv,skill:'reading'}}
+function skillScores(exercises,results){const out={};
+ exercises.forEach((ex,i)=>{const k=ex.skill||'vocab';out[k]=out[k]||{c:0,t:0};out[k].t++;if(results&&results[i])out[k].c++});
+ return out}
+function skillBarsHTML(scores){return `<div class="skill-bars">${Object.entries(scores).map(([k,v])=>{
+ const pct=v.t?Math.round(v.c/v.t*100):0;
+ return `<div class="skill-row"><span class="skill-name">${icon(SKILLS[k]?SKILLS[k][1]:'book')} ${SKILLS[k]?SKILLS[k][0]:k}</span>
+ <span class="progress" role="progressbar" aria-label="${SKILLS[k]?SKILLS[k][0]:k}" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${pct}"><i style="width:${pct}%"></i></span>
+ <strong>${v.c}/${v.t} · ${pct}%</strong><span class="muted">(${Math.round(pct/4)}/25)</span></div>`}).join('')}</div>`}
+
+function viewPlacement(){
+ /* Multi-skill: 4 questions per level (vocab, grammar, listening, reading) = 24 */
+ let ex=[];
+ LEVELS.forEach(lv=>{ex.push(vocabExercise(lv),grammarExercise(lv),listeningExercise(lv),readingExercise(lv))});
  main.innerHTML=`<div class="card"><h2 class="title">${icon('target','section-icon')} اختبار تحديد المستوى</h2>
- <p>18 سؤال من A1 إلى C2. جاوب بصدق من غير ما تخمن كتير، وهنقولك تبدأ منين.</p>
- <button class="btn gold" id="startP">ابدأ الاختبار</button></div>`;
- $('#startP').onclick=()=>runQuiz('اختبار تحديد المستوى',ex,(c,t,pct,extra)=>{
-  const per={};LEVELS.forEach(l=>per[l]=0);
-  document.querySelectorAll('#qBox .exercise').forEach((el,i)=>{if(el.querySelector('.opt.right')&&el.querySelector('.feedback').classList.contains('ok'))per[ex[i].lv]++});
-  const rec=LEVELS.find(l=>per[l]<2)||'C2';
-  state.placement=rec;state.tests.placement=pct;save();
-  extra.innerHTML=`<p>المستوى المقترح ليك: <strong style="font-size:1.6rem">${rec}</strong></p>
-  <p class="muted">ابدأ من وحدة 1 في ${rec} وامشِ بالترتيب لحد 12، وبعدها امتحان المستوى ثم المستوى اللي بعده. نتيجتك اتسجلت في لوحتك.</p>
-  <a class="btn gold" href="#/level/${rec}">افتح خطة ${rec} بالترتيب</a>`;addXP(20,'لاختبار المستوى')})}
+ <p>اختبار مهارات متعددة: <strong>24 سؤال</strong> — من كل مستوى (A1 لحد C2) سؤال مفردات وقواعد واستماع وقراءة وفهم.
+ أسئلة الاستماع بصوت فرنسي مسجل، شغّله وبطّئه لو احتجت. جاوب بصدق من غير تخمين كتير، وهنقولك تبدأ منين وليه.</p>
+ <div class="skill-chips">${['vocab','grammar','listening','reading'].map(k=>`<span class="pill">${icon(SKILLS[k][1])} ${SKILLS[k][0]}</span>`).join('')}</div>
+ <p><button class="btn gold" id="startP">ابدأ الاختبار</button></p></div>`;
+ $('#startP').onclick=()=>{
+  main.innerHTML=`<h2 class="title">${icon('target','section-icon')} اختبار تحديد المستوى</h2>
+  <div class="exam-bar"><span id="pProgress">جاوبت 0 من ${ex.length}</span>
+  <span class="progress" role="progressbar" aria-label="تقدم الاختبار" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i id="pBar" style="width:0%"></i></span></div>
+  <div id="qBox">${ex.map(exerciseHTML).join('')}</div><div id="qResult"></div>`;
+  wireExercises($('#qBox'),ex,(c,t,results)=>{
+   const pct=Math.round(c/t*100);
+   const perLevel={},perSkill=skillScores(ex,results);
+   LEVELS.forEach(l=>perLevel[l]={c:0,t:0});
+   ex.forEach((e,i)=>{perLevel[e.lv].t++;if(results[i])perLevel[e.lv].c++});
+   /* recommended = first level not yet mastered (>=3 of its 4 skill questions) */
+   const rec=LEVELS.find(l=>perLevel[l].c<3)||'C2';
+   const mastered=LEVELS.filter(l=>perLevel[l].c>=3);
+   state.placement=rec;state.tests.placement=pct;save();
+   $('#qResult').innerHTML=`<div class="card"><div class="celebrate" style="text-align:center">${icon(pct>=60?'trophy':'heart')}</div>
+   <h3 style="text-align:center">نتيجتك ${c}/${t} (${pct}%)</h3>
+   <h4>نتيجتك في كل مهارة</h4>${skillBarsHTML(perSkill)}
+   <h4>نتيجتك في كل مستوى</h4>
+   <div class="skill-bars">${LEVELS.map(l=>{const v=perLevel[l],pc=Math.round(v.c/v.t*100);
+     return `<div class="skill-row"><span class="skill-name"><strong>${l}</strong></span>
+     <span class="progress" role="progressbar" aria-label="مستوى ${l}" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${pc}"><i style="width:${pc}%"></i></span>
+     <strong>${v.c}/${v.t}</strong><span class="muted">${v.c>=3?'متقنه':'لسه محتاج شغل'}</span></div>`}).join('')}</div>
+   <p>المستوى المقترح ليك: <strong style="font-size:1.6rem">${rec}</strong>
+   ${mastered.length?`— لأنك أتقنت ${mastered.join(' و')} في المهارات الأربع، و${rec} هو أول مستوى لسه ما أتقنتوش.`:`— ابدأ من الأساس وامشِ بالترتيب.`}</p>
+   <p class="muted">ابدأ من وحدة 1 في ${rec} وامشِ بالترتيب لحد 12، وبعدها امتحان المستوى ثم المستوى اللي بعده. نتيجتك اتسجلت في لوحتك.</p>
+   <p><a class="btn gold" href="#/level/${rec}">افتح خطة ${rec} بالترتيب</a>
+   <a class="btn ghost" href="#/plan">اعمل خطة دراسة على قد وقتك</a></p></div>`;
+   $('#qResult').scrollIntoView({behavior:'smooth',block:'start'});
+   addXP(20,'لاختبار المستوى')},
+  {onProgress:(a,t)=>{const el=$('#pProgress');if(el)el.textContent=`جاوبت ${a} من ${t}`;
+    const bar=$('#pBar');if(bar){bar.style.width=Math.round(a/t*100)+'%';
+     bar.parentElement.setAttribute('aria-valuenow',String(Math.round(a/t*100)))}}})}}
 function viewTest(lv,id){const u=D[lv]?.units.find(x=>x.id===+id);if(!u)return view404();
  const ex=quizFromWords(u.vocab.map(w=>({...w,lv})),10);
  runQuiz(`اختبار وحدة ${id} — ${esc(u.titleAr)} (${lv})`,ex,(c,t,pct,extra)=>{
@@ -425,21 +542,72 @@ function viewTest(lv,id){const u=D[lv]?.units.find(x=>x.id===+id);if(!u)return v
   extra.innerHTML=`<p>${pct>=70?'ناجح! الوحدة اتسجلت مكتملة'+(added?` واتضافت ${added} بطاقة للمراجعة.`:'')+' كمّل للوحدة اللي بعدها بالترتيب.':'أقل من 70% — راجع الدرس وحاول تاني.'}</p>
   <a class="btn" href="#/lesson/${lv}/${id}">ارجع للدرس</a>
   ${pct>=70&&+id<12?`<a class="btn gold" href="#/lesson/${lv}/${+id+1}">الوحدة اللي بعدها</a>`:''}`})}
-function viewExam(lv){if(!D[lv])return view404();const words=allWords().filter(w=>w.lv===lv);
- const ex=quizFromWords(words,10);
- /* grammar from every unit of the level */
- shuffle(D[lv].units).slice(0,8).forEach(u=>{(u.grammar.quiz||[]).slice(0,1).forEach(q=>ex.push({q:`<span class="fr" lang="fr">${esc(q.q)}</span>`,options:q.o,answer:q.a,why:q.why}))});
- /* bespoke lesson exercises incl. listening, sampled across units */
+
+function viewExam(lv){if(!D[lv])return view404();
+ /* DELF/DALF-style sections with per-skill scoring + countdown timer */
+ const ex=[];
+ for(let i=0;i<6;i++)ex.push(vocabExercise(lv));
+ for(let i=0;i<6;i++)ex.push(grammarExercise(lv));
+ for(let i=0;i<5;i++)ex.push(listeningExercise(lv));
+ for(let i=0;i<5;i++)ex.push(readingExercise(lv));
  const bespoke=[];D[lv].units.forEach(u=>{(u.bespokeExercises||[]).forEach(e=>{if(e.options)bespoke.push(e)})});
- ex.push(...sample(bespoke.filter(e=>e.audio),2),...sample(bespoke.filter(e=>!e.audio),6));
- const prod=D[lv].units[Math.floor(Math.random()*12)];
- runQuiz(`امتحان نهاية مستوى ${lv} — على نمط ${lv[0]==='C'?'DALF':'DELF'} (${ex.length} سؤال: مفردات + قواعد + فهم + استماع)`,shuffle(ex),(c,t,pct,extra)=>{
-  state.tests['exam-'+lv]=pct;save();if(pct>=50)addXP(100,'لامتحان المستوى');
-  extra.innerHTML=`<p>${pct>=50?'ناجح في محاكاة MF! (في DELF/DALF الحقيقي النجاح من 50% وبشرط ما تنزلش عن 5/25 في أي مهارة — الإنتاج الكتابي والشفهي تحت تقييم ذاتي)':'لسه محتاج مراجعة — النجاح من 50%.'}</p>
-  <div style="text-align:start"><h3>${icon('pen','section-icon')} إنتاج كتابي (زي ${lv[0]==='C'?'DALF':'DELF'})</h3><p>${esc(prod.writing?.prompt||'')}</p>
-  <details><summary>نموذج إجابة للمراجعة الذاتية</summary><p class="fr" lang="fr">${esc(prod.writing?.model||'')}</p></details>
-  <h3>${icon('mic','section-icon')} إنتاج شفهي</h3><p>اتكلم دقيقتين عن موضوع الوحدة «${esc(prod.titleAr)}» من غير ما تقرا، وسجّل نفسك من صفحة النطق وقارن.</p></div>
-  <a class="btn" href="#/level/${lv}">مستوى ${lv}</a>`})}
+ sample(bespoke.filter(e=>!e.audio&&!e.audioText),4).forEach(e=>ex.push({...e,lv,skill:'grammar'}));
+ const prod=sample(D[lv].units,1)[0];
+ const minutes={A1:20,A2:25,B1:30,B2:35,C1:40,C2:40}[lv];
+ const examName=lv[0]==='C'?'DALF':'DELF';
+ main.innerHTML=`<div class="card"><h2 class="title">${icon('grad','section-icon')} امتحان نهاية مستوى ${lv}</h2>
+ <p>محاكاة على نمط ${examName}: <strong>${ex.length} سؤال</strong> في أربع مهارات — مفردات وقواعد واستماع (بصوت مسجل) وقراءة وفهم —
+ وبعدها إنتاج كتابي وشفهي بتقييم ذاتي. الوقت: <strong>${minutes} دقيقة</strong>، ولما يخلص الامتحان هيتسلم لوحده.
+ النجاح من 50% في المجموع، وبشرط ما تنزلش عن 5/25 (20%) في أي مهارة، زي الامتحان الحقيقي.</p>
+ <div class="skill-chips">${['vocab','grammar','listening','reading','writing','speaking'].map(k=>`<span class="pill">${icon(SKILLS[k][1])} ${SKILLS[k][0]}</span>`).join('')}</div>
+ <p><button class="btn gold" id="startExam">ابدأ الامتحان (${minutes} دقيقة)</button>
+ <a class="btn ghost" href="#/level/${lv}">ارجع لخطة ${lv}</a></p></div>`;
+ $('#startExam').onclick=()=>{
+  main.innerHTML=`<h2 class="title">${icon('grad','section-icon')} امتحان ${lv} — محاكاة ${examName}</h2>
+  <div class="exam-bar" role="timer" aria-label="الوقت المتبقي">
+   <span class="exam-clock">${icon('compass')} <strong id="examClock">${minutes}:00</strong></span>
+   <span id="examProgress">جاوبت 0 من ${ex.length}</span>
+   <span class="progress" role="progressbar" aria-label="تقدم الامتحان" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i id="examBar" style="width:0%"></i></span>
+   <button type="button" class="btn small ghost" id="examSubmit">سلّم دلوقتي</button></div>
+  <div id="qBox">${ex.map(exerciseHTML).join('')}</div><div id="qResult"></div>`;
+  let remain=minutes*60,submitted=false;
+  const fmt=sec=>`${Math.floor(sec/60)}:${String(sec%60).padStart(2,'0')}`;
+  const ctl=wireExercises($('#qBox'),ex,(c,t,results)=>{
+    submitted=true;clearInterval(timer);
+    const pct=Math.round(c/t*100),scores=skillScores(ex,results);
+    const weak=Object.entries(scores).filter(([,v])=>v.t&&v.c/v.t<.2);
+    const pass=pct>=50&&!weak.length;
+    state.tests['exam-'+lv]=pct;save();if(pass)addXP(100,'لامتحان المستوى');
+    const writeKey='exam-'+lv,wr=state.writing[writeKey]||{text:'',checks:[]};
+    $('#qResult').innerHTML=`<div class="card"><div class="celebrate" style="text-align:center">${icon(pass?'trophy':'heart')}</div>
+    <h3 style="text-align:center">${pass?'ناجح في محاكاة MF!':'لسه ما نجحتش في المحاكاة'} — ${c}/${t} (${pct}%)</h3>
+    <h4>نتيجتك في كل مهارة (من 25 زي ${examName})</h4>${skillBarsHTML(scores)}
+    ${weak.length?`<p class="feedback no">مهارة نزلت عن 5/25: ${weak.map(([k])=>SKILLS[k][0]).join('، ')} — في الامتحان الحقيقي ده معناه رسوب حتى لو المجموع عالي. ركّز عليها وارجع.</p>`:''}
+    ${pct<50?`<p class="muted">المجموع أقل من 50% — راجع وحدات ${lv} بالترتيب وحاول تاني.</p>`:''}
+    <div style="text-align:start"><h3>${icon('pen','section-icon')} إنتاج كتابي (زي ${examName})</h3>
+    <p>${esc(prod.writing?.prompt||'')}</p>
+    <textarea id="examWrite" rows="6" aria-label="إنتاجك الكتابي" placeholder="Écris ici…">${esc(wr.text)}</textarea>
+    <p class="muted"><span id="examWordCount">0 كلمة</span> · <span id="examSaved">${wr.text?'محفوظ على جهازك':'بيتحفظ لوحده على جهازك وانت بتكتب'}</span></p>
+    <div class="check-list" id="examChecks"></div>
+    <details><summary>نموذج إجابة للمراجعة الذاتية</summary><p class="fr" lang="fr">${esc(prod.writing?.model||'')}</p></details>
+    <h3>${icon('mic','section-icon')} إنتاج شفهي</h3>
+    <p>اتكلم دقيقتين عن موضوع الوحدة «${esc(prod.titleAr)}» من غير ما تقرا، وسجّل نفسك من صفحة النطق وقارن.</p>
+    <p><a class="btn small" href="#/pronunciation">افتح مدرب النطق</a></p></div>
+    <p><a class="btn" href="#/level/${lv}">خطة مستوى ${lv}</a>
+    ${pass&&lv!=='C2'?`<a class="btn gold" href="#/level/${LEVELS[LEVELS.indexOf(lv)+1]}">اطلع للمستوى اللي بعده</a>`:''}</p></div>`;
+    wireWritingBox(writeKey,'#examWrite','#examWordCount','#examSaved','#examChecks',
+     ['جاوبت على المطلوب في السؤال كله','عدد الكلمات مناسب للمستوى','راجعت الاتفاق والتصريف','استخدمت روابط بين الجمل','كل جملة بتبدأ بحرف كبير وبتنتهي بنقطة']);
+    $('#qResult').scrollIntoView({behavior:'smooth',block:'start'})},
+   {onProgress:(a,t)=>{const el=$('#examProgress');if(el)el.textContent=`جاوبت ${a} من ${t}`;
+     const bar=$('#examBar');if(bar){bar.style.width=Math.round(a/t*100)+'%';
+      bar.parentElement.setAttribute('aria-valuenow',String(Math.round(a/t*100)))}}});
+  const timer=setInterval(()=>{remain--;
+    const clock=$('#examClock');if(!clock){clearInterval(timer);return}
+    clock.textContent=fmt(Math.max(0,remain));
+    if(remain===60)toast('فاضل دقيقة واحدة على نهاية الامتحان');
+    if(remain<=0){clearInterval(timer);if(!submitted){toast('خلص الوقت — اتسلم الامتحان');ctl.finishAll()}}},1000);
+  onRouteCleanup(()=>clearInterval(timer));
+  $('#examSubmit').onclick=()=>{if(confirm('تسلم الامتحان دلوقتي؟ الأسئلة اللي ما اتجاوبتش هتتحسب غلط.'))ctl.finishAll()}}}
 function viewVocab(){main.innerHTML=`<h2 class="title">${icon('book','section-icon')} المفردات والقاموس</h2>
  <div class="grid c2"><input id="dictQ" type="search" placeholder="ابحث بالفرنساوي أو العربي…" aria-label="بحث في القاموس">
  <select id="dictLv" aria-label="المستوى"><option value="">كل المستويات</option>${LEVELS.map(l=>`<option>${l}</option>`).join('')}</select></div>
@@ -538,14 +706,32 @@ function viewConjugation(){const verbs=Object.keys(VERBS);let tense='present';
   $$('[data-tense]').forEach(x=>x.setAttribute('aria-pressed',String(x===btn)));render()});
  $('#verbSel').onchange=render;render()}
 const PRON_SENTENCES=['Bonjour, je m’appelle Marie.','Je voudrais un café, s’il vous plaît.','Où sont les toilettes ?','Le chat dort sur le canapé.','Nous allons à la plage demain.','Je ne comprends pas, pouvez-vous répéter ?','La liaison est importante en français.','Il fait beau aujourd’hui.'];
-function viewPronunciation(){let idx=0,rec=null,chunks=[],stream=null,sr=null;
+
+/* Pronunciation: 12 recorded sentences per level (one situation line per unit,
+   explicit dialogue audio files) + the original foundation set. */
+function pronSentences(lv){
+ if(lv==='base')return PRON_SENTENCES.map(t=>({fr:t,ar:'',audio:'',unit:''}));
+ return D[lv].units.map(u=>{const d=u.dialogue[1]||u.dialogue[0];
+  return{fr:d.fr,ar:d.ar,unit:`وحدة ${u.id} — ${u.titleAr}`,
+   audio:'audio/dialogue/'+lv.toLowerCase()+'-'+u.id+'-'+((u.dialogue[1]?2:1))+'.mp3'}})}
+function viewPronunciation(){let rec=null,chunks=[],stream=null,sr=null;
+ let level=state.placement||'A1',idx=0;
  onRouteCleanup(()=>{try{if(sr)sr.abort()}catch(e){}
   try{if(rec&&rec.state!=='inactive')rec.stop()}catch(e){}
   try{if(stream)stream.getTracks().forEach(t=>t.stop())}catch(e){}});
  main.innerHTML=`<h2 class="title">${icon('mic','section-icon')} تدريب النطق</h2><div class="card" style="text-align:center">
- <p class="muted">اسمع، كرر بصوت عالي، سجّل نفسك وقارن.</p>
- <p class="fr serif" lang="fr" id="pronText" style="font-size:1.7rem"></p>
- <p><span id="pronCtl"></span> <button class="btn gold" id="pronNext">جملة تانية ←</button></p>
+ <p class="muted">اختار مستواك: 12 جملة موقف حقيقية في كل مستوى بصوت فرنسي مسجل. اسمع، كرر بصوت عالي، سجّل نفسك وقارن.</p>
+ <div class="filter-pills" role="group" aria-label="اختر المستوى" style="justify-content:center">
+  ${LEVELS.map(l=>`<button type="button" data-pron-lv="${l}" aria-pressed="${l===level}">${l}</button>`).join('')}
+  <button type="button" data-pron-lv="base" aria-pressed="false">أساسيات</button>
+ </div>
+ <p class="muted" id="pronMeta"></p>
+ <p class="fr serif" lang="fr" id="pronText" style="font-size:1.55rem;line-height:1.6"></p>
+ <p class="muted" id="pronAr"></p>
+ <p><span id="pronCtl"></span></p>
+ <p class="pron-nav"><button class="btn ghost" id="pronPrev">→ اللي قبلها</button>
+ <span id="pronCount" aria-live="polite"></span>
+ <button class="btn gold" id="pronNext">اللي بعدها ←</button></p>
  <p><button class="btn" id="recBtn">${icon('mic')} سجّل صوتك</button> <button class="btn ghost" id="recStop" disabled>${icon('stop')} وقف</button></p>
  <audio id="recPlay" controls hidden></audio>
  <p><button class="btn ghost" id="srBtn">${icon('mic')} التعرف على كلامي</button></p>
@@ -555,9 +741,19 @@ function viewPronunciation(){let idx=0,rec=null,chunks=[],stream=null,sr=null;
  <li><strong>الأصوات الأنفية:</strong> <span class="fr" lang="fr">bon / vent / vin</span> كل واحدة مختلفة.</li>
  <li><strong>الحرف الأخير</strong> غالبًا صامت: <span class="fr" lang="fr">petit, vous, trop</span>.</li>
  <li><strong>u و ou:</strong> <span class="fr" lang="fr">tu</span> غير <span class="fr" lang="fr">tout</span>.</li></ul></div>`;
- const show=()=>{$('#pronText').textContent=PRON_SENTENCES[idx];$('#pronCtl').innerHTML=speakBtn(PRON_SENTENCES[idx])};
+ const current=()=>pronSentences(level)[idx];
+ const show=()=>{const list=pronSentences(level),cur=current();
+  $('#pronText').textContent=cur.fr;
+  $('#pronAr').textContent=cur.ar||'';
+  $('#pronMeta').textContent=level==='base'?'جمل الأساسيات':`${level} · ${cur.unit}`;
+  $('#pronCount').textContent=`${idx+1} من ${list.length}`;
+  $('#pronCtl').innerHTML=speakBtn(cur.fr,cur.audio);
+  const out=$('#srOut');if(out)out.textContent=''};
  show();
- $('#pronNext').onclick=()=>{idx=(idx+1)%PRON_SENTENCES.length;show()};
+ $$('[data-pron-lv]').forEach(btn=>btn.onclick=()=>{level=btn.dataset.pronLv;idx=0;
+  $$('[data-pron-lv]').forEach(x=>x.setAttribute('aria-pressed',String(x===btn)));stopAudio();show()});
+ $('#pronNext').onclick=()=>{idx=(idx+1)%pronSentences(level).length;stopAudio();show()};
+ $('#pronPrev').onclick=()=>{const n=pronSentences(level).length;idx=(idx-1+n)%n;stopAudio();show()};
  $('#recBtn').onclick=async()=>{try{stream=await navigator.mediaDevices.getUserMedia({audio:true});
   rec=new MediaRecorder(stream);chunks=[];rec.ondataavailable=e=>chunks.push(e.data);
   rec.onstop=()=>{try{stream.getTracks().forEach(t=>t.stop())}catch(e){}
@@ -569,8 +765,8 @@ function viewPronunciation(){let idx=0,rec=null,chunks=[],stream=null,sr=null;
   if(!SR){$('#srOut').textContent='التعرف على الكلام مش متاح في متصفحك — استخدم التسجيل والمقارنة بنفسك.';return}
   const r=new SR();sr=r;r.lang='fr-FR';r.interimResults=false;
   r.onresult=e=>{const said=e.results[0][0].transcript;
-   const norm=s=>s.toLowerCase().replace(/[’]/g,"'").normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[.,!?']/g,'').replace(/\s+/g,' ').trim();
-   const ok=norm(said)===norm(PRON_SENTENCES[idx]);
+   const norm=x=>x.toLowerCase().replace(/[’]/g,"'").normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[.,!?']/g,'').replace(/\s+/g,' ').trim();
+   const ok=norm(said)===norm(current().fr);
    $('#srOut').innerHTML=`سمعتك بتقول: <span class="fr" lang="fr">${esc(said)}</span><br>${ok?'نطق ممتاز!':'قارنها بالجملة الأصلية وحاول تاني.'}`;
    if(ok)addXP(10,'للنطق الصح')};
   r.onerror=()=>{$('#srOut').textContent='محصلش تعرف على الكلام، حاول تاني في مكان هادي.'};
@@ -656,6 +852,10 @@ function viewDashboard(){const done=Object.keys(state.done).length;checkBadges()
  ${scoreRows.length?`<ul class="score-list">${scoreRows.map(r=>`<li><a href="${r[2]}">${esc(r[0])}</a><strong>${r[1]}%</strong></li>`).join('')}</ul>`
   :'<p class="muted">لسه مفيش نتائج — اعمل <a href="#/placement">اختبار المستوى</a> أو اختبار أي وحدة وهتظهر نتيجتك هنا.</p>'}
  ${doneRows?`<h3>الوحدات المكتملة</h3><ul class="score-list">${doneRows}</ul>`:''}</section>
+ <section class="block"><h3>${icon('pen','section-icon')} كتاباتي المحفوظة وخطة الدراسة</h3>
+ <p>${Object.values(state.writing).filter(w=>w.text&&w.text.trim()).length} نص كتابة محفوظ على جهازك (في دروس الوحدات وامتحانات المستويات)، بيرجعلك لما تفتح نفس الدرس.
+ ${state.plan&&state.plan.level?`خطتك الحالية: من ${state.plan.level} لحد ${state.plan.target} بـ${state.plan.minutes} دقيقة يوميًا، والوصول المتوقع ${state.plan.finish}.`:'لسه ما عملتش خطة دراسة على قد وقتك.'}</p>
+ <p><a class="btn small" href="#/plan">${state.plan&&state.plan.level?'عدّل خطتي':'اعمل خطة دراسة'}</a></p></section>
  <section class="block"><h3>${icon('trophy','section-icon')} الشارات</h3><p>${Object.entries(badgeNames).map(([k,v])=>`<span class="pill" style="${state.badges.includes(k)?'':'opacity:.35'}">${v}</span>`).join(' ')}</p></section>
  <section class="block card"><h3>${icon('download','section-icon')} نسخة احتياطية من تقدمك</h3>
  <p class="muted">تقدمك محفوظ على جهازك بس (localStorage). صدّره عشان تنقله لجهاز تاني.</p>
@@ -678,18 +878,70 @@ function viewDashboard(){const done=Object.keys(state.done).length;checkBadges()
    if(!confirm('استيراد التقدم ده هيستبدل تقدمك الحالي على الجهاز ده.\n'+summary+'\nمتأكد؟'))return;
    state=clean;save();toast('تم استيراد التقدم');viewDashboard()}).catch(()=>toast('مقدرناش نقرأ الملف'))};
  $('#resetBtn').onclick=()=>{if(confirm('متأكد؟ هيتمسح كل تقدمك.')){state=cleanState(null);save();viewDashboard()}}}
-function viewPlan(){main.innerHTML=`<h2 class="title">${icon('calendar','section-icon')} خطة الدراسة</h2><div class="card">
- <p>اختر هدفك وهنقسم لك الوحدات على أيام:</p>
- <div class="grid c3">
- <button class="btn plan-btn" data-days="90">3 شهور (مكثف)</button>
- <button class="btn plan-btn" data-days="180">6 شهور (متوازن)</button>
- <button class="btn plan-btn" data-days="365">سنة (على مهلك)</button></div>
+
+/* Study plan generated from current level + target + minutes/day (CEFR hours). */
+const LEVEL_HOURS_NUM={A1:80,A2:125,B1:175,B2:200,C1:220,C2:220};
+function buildPlan(level,target,minutes,daysPerWeek){
+ const li=LEVELS.indexOf(level),ti=Math.max(li,LEVELS.indexOf(target));
+ const levels=LEVELS.slice(li,ti+1);
+ const hours=levels.reduce((sum,l)=>sum+LEVEL_HOURS_NUM[l],0);
+ const perWeekHours=minutes*daysPerWeek/60;
+ const weeks=Math.max(1,Math.ceil(hours/perWeekHours));
+ const units=levels.length*12;
+ const finish=new Date();finish.setDate(finish.getDate()+weeks*7);
+ const split=[['درس جديد (مفردات + قاعدة + حوار)',.45],['مراجعة ذكية',.2],
+  ['استماع ونطق',.2],['كتابة وتمارين',.15]]
+  .map(([label,f])=>[label,Math.max(5,Math.round(minutes*f/5)*5)]);
+ return{levels,hours,weeks,units,finish:fmtDay(finish),
+  unitsPerWeek:Math.round(units/weeks*10)/10,split}}
+function viewPlan(){
+ const cur=state.plan||{};
+ const startLevel=cur.level||state.placement||'A1';
+ const targetLevel=cur.target||'B2';
+ main.innerHTML=`<h2 class="title">${icon('calendar','section-icon')} خطة الدراسة</h2><div class="card">
+ <p>قولنا مستواك الحالي وعايز توصل لإيه ووقتك اليومي، وهنعملك خطة واقعية على ساعات CEFR الحقيقية لكل مستوى — مش وعود فاضية.</p>
+ <form id="planForm" class="plan-form">
+  <label>مستواك الحالي
+   <select id="planLevel">${LEVELS.map(l=>`<option ${l===startLevel?'selected':''}>${l}</option>`).join('')}</select></label>
+  <label>عايز توصل لحد
+   <select id="planTarget">${LEVELS.map(l=>`<option ${l===targetLevel?'selected':''}>${l}</option>`).join('')}</select></label>
+  <label>دقايق مذاكرة في اليوم
+   <select id="planMinutes">${[15,30,45,60,90,120].map(m=>`<option value="${m}" ${m===(cur.minutes||60)?'selected':''}>${m} دقيقة</option>`).join('')}</select></label>
+  <label>أيام في الأسبوع
+   <select id="planDays">${[3,4,5,6,7].map(d=>`<option value="${d}" ${d===(cur.daysPerWeek||6)?'selected':''}>${d} أيام</option>`).join('')}</select></label>
+  <button class="btn gold" type="submit">اعمل خطتي</button>
+ </form>
+ <p class="muted">مش عارف مستواك؟ اعمل <a href="#/placement">اختبار تحديد المستوى</a> الأول وارجع.</p>
  <div id="planOut" style="margin-top:1rem"></div></div>`;
- $$('.plan-btn').forEach(b=>b.onclick=()=>{const days=+b.dataset.days;const perWeek=Math.ceil(72/(days/7));
-  state.plan={days,perWeek,start:today()};save();addXP(5,'لعمل خطة دراسة');
-  $('#planOut').innerHTML=`<p>خطتك: <strong>${perWeek} وحدة في الأسبوع</strong> لمدة ${days} يوم، مع مراجعة ذكية كل يوم واختبار وحدة بعد كل درس وامتحان مستوى في نهاية كل مستوى.</p>
-  <p>ابدأ من <a href="#/placement">اختبار المستوى</a> لو مش عارف مستواك، أو من <a href="#/level/A1">A1</a> لو بتبدأ من الصفر.</p>`});
- if(state.plan)$('#planOut').innerHTML=`<p class="muted">خطتك الحالية: ${state.plan.perWeek} وحدة/أسبوع لمدة ${state.plan.days} يوم (بدأت ${state.plan.start}).</p>`}
+ const render=(level,target,minutes,daysPerWeek,saveIt)=>{
+  const plan=buildPlan(level,target,minutes,daysPerWeek);
+  if(saveIt){state.plan={days:plan.weeks*7,perWeek:Math.ceil(plan.unitsPerWeek),start:today(),
+    level,target,minutes,daysPerWeek,finish:plan.finish};save();addXP(5,'لعمل خطة دراسة')}
+  const nxt=nextUnit();
+  $('#planOut').innerHTML=`<div class="plan-result">
+   <h3>خطتك من ${level} لحد ${target}</h3>
+   <div class="grid c3">
+    <div class="card"><div class="stat">${plan.hours}</div>ساعة دراسة تقريبًا (CEFR)</div>
+    <div class="card"><div class="stat">${plan.weeks} أسبوع</div>بـ${minutes} دقيقة × ${daysPerWeek} أيام/أسبوع</div>
+    <div class="card"><div class="stat">${plan.finish}</div>تاريخ الوصول المتوقع</div>
+   </div>
+   <p><strong>${plan.units} وحدة</strong> في ${plan.levels.join(' ← ')}، يعني حوالي
+   <strong>${plan.unitsPerWeek>=1?plan.unitsPerWeek+' وحدة في الأسبوع':'وحدة كل '+Math.round(1/Math.max(plan.unitsPerWeek,.1))+' أسابيع تقريبًا (الوحدة موسّعة وبتتذاكر على أيام)'}</strong>،
+   وامتحان مستوى في نهاية كل مستوى قبل ما تطلع للي بعده.</p>
+   <h4>يومك الدراسي (${minutes} دقيقة) يتقسم كده</h4>
+   <ul class="score-list">${plan.split.map(([label,m])=>`<li><span>${label}</span><strong>${m} دقيقة</strong></li>`).join('')}</ul>
+   <h4>أسبوعك</h4>
+   <ol class="roadmap">
+    <li><b>١</b><div>أيام الدرس: وحدة جديدة بالترتيب من خطة مستواك، بخطواتها المرقمة من فوق لتحت.</div></li>
+    <li><b>٢</b><div>كل يوم: المراجعة الذكية الأول قبل أي درس جديد، عشان الكلمات ما تتنسيش.</div></li>
+    <li><b>٣</b><div>يوم في الأسبوع: استماع ونطق بس — فيديوهات الحوارات ومدرب النطق بمستواك.</div></li>
+    <li><b>٤</b><div>آخر الأسبوع: اختبار الوحدة، ولو أقل من 70% أعد الدرس قبل ما تكمل.</div></li>
+   </ol>
+   ${nxt?`<p><a class="btn gold" href="#/lesson/${nxt.lv}/${nxt.u.id}">ابدأ من خطوتك الجاية: ${nxt.lv} وحدة ${nxt.u.id}</a></p>`:''}
+  </div>`};
+ $('#planForm').onsubmit=e=>{e.preventDefault();
+  render($('#planLevel').value,$('#planTarget').value,+$('#planMinutes').value,+$('#planDays').value,true)};
+ if(cur.level&&cur.minutes)render(cur.level,cur.target||'B2',cur.minutes,cur.daysPerWeek||6,false)}
 function viewSearch(){main.innerHTML=`<h2 class="title">${icon('search','section-icon')} البحث</h2>
  <input id="siteQ" type="search" placeholder="ابحث في الكلمات والوحدات والقواعد…" aria-label="بحث في الموقع">
  <div id="searchOut" style="margin-top:1rem"></div>`;

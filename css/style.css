@@ -726,3 +726,35 @@ label.btn{min-height:44px}
 .va-label{font-weight:800;font-size:.85rem;color:var(--muted)}
 .ac-play-label{font-weight:800}
 @media(max-width:640px){.ac-slow-label{display:inline}}
+
+/* Stage 19: named patterns — exam timer bar, skill progress rows, checklist,
+   segmented level picker, plan form (namethatui-style components) */
+.exam-bar{position:sticky;top:calc(var(--header-h) + 8px);z-index:20;display:flex;flex-wrap:wrap;
+ align-items:center;gap:.6rem 1rem;padding:.7rem 1rem;margin:0 0 1.2rem;border:1px solid var(--line);
+ border-radius:14px;background:var(--surface);box-shadow:var(--shadow)}
+.exam-bar .progress{flex:1 1 140px}
+.exam-clock{font-size:1.15rem;white-space:nowrap}
+.exam-clock .icon{vertical-align:-3px;color:var(--gold)}
+.skill-chips{display:flex;flex-wrap:wrap;gap:.45rem;margin:.8rem 0}
+.skill-chips .pill{display:inline-flex;align-items:center;gap:.35rem}
+.skill-tag{display:flex;align-items:center;gap:.4rem;margin:0 0 .5rem;font-weight:800;
+ font-size:.88rem;color:var(--link)}
+.passage{padding:1rem 1.1rem;margin:0 0 .9rem;border:1px solid var(--line);border-radius:13px;
+ background:var(--bg);line-height:1.95;text-align:left}
+.skill-bars{display:grid;gap:.55rem;margin:.6rem 0 1.1rem}
+.skill-row{display:flex;align-items:center;gap:.7rem;flex-wrap:wrap}
+.skill-row .skill-name{display:inline-flex;align-items:center;gap:.4rem;min-width:118px;font-weight:800}
+.skill-row .progress{flex:1 1 120px}
+.check-list{display:grid;gap:.45rem;margin:1rem 0}
+.check-item{display:flex;align-items:flex-start;gap:.55rem;min-height:44px;padding:.55rem .8rem;
+ border:1px solid var(--line);border-radius:12px;background:var(--bg);line-height:1.7;cursor:pointer}
+.check-item input{width:20px;height:20px;flex:none;margin-top:.2rem;accent-color:var(--navy)}
+.pron-nav{display:flex;align-items:center;justify-content:center;gap:1rem;flex-wrap:wrap}
+.plan-form{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(200px,100%),1fr));
+ gap:.9rem;align-items:end;margin:1rem 0}
+.plan-form label{display:grid;gap:.4rem;font-weight:800}
+.plan-form select{min-height:48px}
+.plan-result{margin-top:1rem}
+.plan-result .stat{font-size:1.45rem}
+@media(max-width:640px){.exam-bar{top:calc(var(--header-h) + 4px);padding:.6rem .75rem}
+ .skill-row .skill-name{min-width:96px}}
