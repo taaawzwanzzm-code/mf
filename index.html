@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MF — تعلّم الفرنسية من الصفر إلى C2</title>
+<meta name="description" content="موقع مجاني لتعليم الفرنسية للناطقين بالعربية من A1 إلى C2: دروس، مفردات بصوت فرنسي، قواعد، نطق، مراجعة ذكية وامتحانات DELF/DALF.">
+<meta name="theme-color" content="#0b1e4b">
+<meta property="og:title" content="MF — الفرنسية من الصفر إلى C2"><meta property="og:description" content="تعلّم الفرنسية بالعربية: 72 وحدة، صوت حقيقي، مراجعة ذكية، مجانًا.">
+<link rel="icon" href="assets/logo.svg" type="image/svg+xml">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Fraunces:opsz,wght@9..144,600;9..144,800&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<script>try{document.documentElement.dataset.theme=localStorage.getItem('mf.theme')||'light'}catch(e){}</script>
+</head>
+<body>
+<a class="skip" href="#main">تخطَّ إلى المحتوى</a>
+<header class="topbar">
+ <a class="brand" href="#/home" aria-label="MF الرئيسية"><img src="assets/logo.svg" alt="" width="42" height="42"><span>MF<small>Français pour arabophones</small></span></a>
+ <nav class="nav" aria-label="التنقل الرئيسي">
+  <a href="#/levels">المستويات</a><a href="#/placement">اختبار المستوى</a><a href="#/review">المراجعة</a>
+  <a href="#/grammar">القواعد</a><a href="#/conjugation">التصريف</a><a href="#/pronunciation">النطق</a>
+  <a href="#/games">ألعاب</a><a href="#/dashboard">لوحتي</a>
+ </nav>
+ <div class="top-actions">
+  <button class="icon-btn" id="soundBtn" aria-label="تشغيل أو كتم أصوات الواجهة">🔊</button>
+  <button class="icon-btn" id="themeBtn" aria-label="الوضع الليلي أو النهاري">🌙</button>
+  <button class="icon-btn menu-btn" id="menuBtn" aria-label="القائمة" aria-expanded="false">☰</button>
+ </div>
+</header>
+<div class="mobile-nav" id="mobileNav" hidden>
+ <a href="#/levels">المستويات</a><a href="#/placement">اختبار المستوى</a><a href="#/vocab">المفردات والقاموس</a><a href="#/review">المراجعة الذكية</a><a href="#/grammar">القواعد</a><a href="#/conjugation">مدرب التصريف</a><a href="#/pronunciation">النطق</a><a href="#/games">الألعاب</a><a href="#/plan">خطة الدراسة</a><a href="#/dashboard">لوحة التقدم</a><a href="#/search">البحث</a>
+</div>
+<main id="main" tabindex="-1"></main>
+<footer class="footer">
+ <div><strong>MF</strong> — الفرنسية للناطقين بالعربية، من الصفر إلى C2، مجانًا بالكامل.</div>
+ <nav><a href="#/about">عن الموقع</a><a href="#/privacy">الخصوصية</a><a href="#/credits">المصادر والتراخيص</a><a href="#/search">البحث</a></nav>
+</footer>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.14/dist/lenis.min.js" defer></script>
+<script src="data/a1.js"></script><script src="data/a2.js"></script><script src="data/b1.js"></script>
+<script src="data/b2.js"></script><script src="data/c1.js"></script><script src="data/c2.js"></script>
+<script src="js/app.js"></script>
+</body></html>
