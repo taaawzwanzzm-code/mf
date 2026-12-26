@@ -1108,3 +1108,50 @@ section.block,.block{margin:2rem 0}
   .roadmap li{font-size:.94rem}
   .footer nav{grid-template-columns:1fr 1fr}
 }
+
+/* ===== Stage 31: small shine back on level colours (user request),
+   icon tiles everywhere (nothing plain), Eiffel hero, social footer.
+   Ready patterns: course card, icon tile, stat bar, social buttons. ===== */
+/* Level shine/gloss — subtle, adult */
+.level-card::before{background:linear-gradient(90deg,var(--c,var(--blue)),color-mix(in srgb,var(--c,var(--blue)) 55%,#fff) 55%,var(--c,var(--blue)))}
+.lc-icon{position:relative;overflow:hidden;background:linear-gradient(145deg,color-mix(in srgb,var(--c,var(--blue)) 78%,#fff),var(--c,var(--blue)) 55%,color-mix(in srgb,var(--c,var(--blue)) 72%,var(--navy)));box-shadow:0 10px 22px color-mix(in srgb,var(--c,var(--blue)) 34%,transparent),inset 0 1px 0 rgba(255,255,255,.45)}
+.lc-icon::after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 30%,rgba(255,255,255,.38) 48%,transparent 62%);transform:translateX(-120%);transition:transform .7s var(--ease);pointer-events:none}
+@media(hover:hover){.level-card:hover .lc-icon::after,.lib-level:hover .lib-level-icon::after{transform:translateX(120%)}}
+.seg-progress i.on{background:linear-gradient(90deg,var(--c,var(--blue)),color-mix(in srgb,var(--c,var(--blue)) 60%,#fff))}
+.level-hero{background:linear-gradient(135deg,var(--navy),color-mix(in srgb,var(--c,var(--blue)) 62%,var(--navy)))}
+.level-hero .lh-icon{background:linear-gradient(145deg,rgba(255,255,255,.32),rgba(255,255,255,.1));box-shadow:inset 0 1px 0 rgba(255,255,255,.55)}
+.unit-num{background:linear-gradient(145deg,color-mix(in srgb,var(--c,var(--blue)) 65%,#fff),var(--c,var(--blue)) 60%,var(--navy));box-shadow:0 6px 16px color-mix(in srgb,var(--c,var(--blue)) 30%,transparent),inset 0 1px 0 rgba(255,255,255,.4)}
+.lib-level-icon{position:relative;overflow:hidden;background:linear-gradient(145deg,#1d4ed8,var(--navy));box-shadow:0 8px 18px rgba(11,30,75,.28),inset 0 1px 0 rgba(255,255,255,.4)}
+.lib-level-icon::after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 30%,rgba(255,255,255,.35) 48%,transparent 62%);transform:translateX(-120%);transition:transform .7s var(--ease)}
+.cov-stories{background:linear-gradient(160deg,#0b1e4b,#1d4ed8)}
+.cov-conversations{background:linear-gradient(160deg,#7c2d12,#d97706)}
+.cov-readings{background:linear-gradient(160deg,#134e4a,#0f766e)}
+.lib-cover::before{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 35%,rgba(255,255,255,.22) 50%,transparent 65%);pointer-events:none}
+/* Icon tiles: tools, sections, drawer, dictionary/library items */
+.tool-icon,svg.section-icon,.lib-shelf-icon{background:linear-gradient(145deg,#1d4ed8,var(--navy));color:#f3c96b;box-shadow:0 7px 16px rgba(11,30,75,.24),inset 0 1px 0 rgba(255,255,255,.38)}
+.tools .tool:nth-child(3n+2) .tool-icon{background:linear-gradient(145deg,#d97706,#92400e)}
+.tools .tool:nth-child(3n) .tool-icon{background:linear-gradient(145deg,#0f766e,#134e4a)}
+.drawer-links a .nav-icon,.nav a .nav-icon{color:var(--gold)}
+.vocab-card{border-inline-start:4px solid var(--blue)}
+.extra-phrase{border-inline-start:4px solid var(--gold-bright,#d97706)}
+.exercise{border-top:3px solid color-mix(in srgb,var(--blue) 55%,var(--line))}
+.btn.gold{background:linear-gradient(145deg,#d97706,#b45309);box-shadow:0 8px 18px rgba(180,83,9,.26),inset 0 1px 0 rgba(255,255,255,.35)}
+.btn.gold:hover{background:linear-gradient(145deg,#b45309,#92400e)}
+/* Eiffel hero: tower visible on phone too */
+.phero-img{object-position:68% 50%}
+@media(max-width:700px){.phero-img{object-position:50% 42%}.phero-shade{background:linear-gradient(0deg,rgba(5,12,32,.94) 0%,rgba(5,12,32,.72) 46%,rgba(5,12,32,.12) 78%)}}
+/* Social footer above developer credit */
+.footer-social{display:flex;flex-wrap:wrap;gap:.6rem;justify-content:center;width:100%;margin:.4rem 0 .2rem}
+.social-btn{display:inline-flex;align-items:center;gap:.5rem;min-height:46px;padding:.55rem 1.05rem;border-radius:999px;color:#fff;text-decoration:none;font-weight:800;font-size:.95rem;box-shadow:0 8px 18px rgba(11,30,75,.22),inset 0 1px 0 rgba(255,255,255,.35);transition:transform .2s var(--ease)}
+.social-btn svg{width:22px;height:22px;flex:none}
+.social-btn:hover{transform:translateY(-2px)}
+.social-btn.ig{background:linear-gradient(45deg,#f59e0b,#ec4899 55%,#7c3aed)}
+.social-btn.wa{background:linear-gradient(145deg,#22c55e,#128c4a)}
+.social-btn.tt{background:linear-gradient(145deg,#2b2b2b,#000)}
+.footer-credit{width:100%;text-align:center}
+@media(prefers-reduced-motion:reduce){.lc-icon::after,.lib-level-icon::after{transition:none}.social-btn{transition:none}}
+.practice-task{margin:0 0 1rem}.practice-task h4{margin:.1rem 0 .6rem;display:flex;align-items:center;gap:.5rem;flex-wrap:wrap}
+.practice-task h4 .icon{color:var(--gold)}
+@media(max-width:700px){.phero{min-height:560px;display:flex;align-items:flex-end}
+ .phero-img{object-position:50% 18%}
+ .phero-in{width:100%;padding-top:9rem}}

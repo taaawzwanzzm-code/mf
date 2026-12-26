@@ -1,5 +1,5 @@
 'use strict';
-const MF_BUILD=31;
+const MF_BUILD=32;
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const LEVELS=['A1','A2','B1','B2','C1','C2'];
@@ -9,7 +9,7 @@ if(window.applyStage2)applyStage2();
 if(window.applyStage3)applyStage3();
 if(window.applyStage4)applyStage4();
 const allUnits=()=>LEVELS.flatMap(lv=>(D[lv]?.units||[]).map(u=>({lv,u})));
-const LEVEL_HOURS={A1:'<bdi dir="ltr">60–100</bdi> ساعة للمستوى كله (CEFR) · محتوى الموقع والمكتبة حوالي <bdi dir="ltr">70–90</bdi> ساعة مذاكرة ومراجعة · حوالي 3 شهور بساعة يوميًا',A2:'<bdi dir="ltr">100–150</bdi> ساعة · حوالي <bdi dir="ltr">4–6</bdi> شهور بساعة يوميًا',B1:'<bdi dir="ltr">150–200</bdi> ساعة · حوالي <bdi dir="ltr">6–12</bdi> شهر بساعة يوميًا',B2:'حوالي 200 ساعة للمستوى كله (CEFR) · محتوى الموقع والمكتبة حوالي <bdi dir="ltr">110–140</bdi> ساعة، والباقي ممارسة ومراجعة · حوالي سنة بساعة يوميًا',C1:'<bdi dir="ltr">200+</bdi> ساعة للمستوى كله (CEFR) · محتوى الموقع والمكتبة حوالي <bdi dir="ltr">120–150</bdi> ساعة، والباقي قراءة وممارسة · حوالي سنة أو أكتر بساعة يوميًا',C2:'<bdi dir="ltr">200+</bdi> ساعة للمستوى كله (CEFR) · محتوى الموقع والمكتبة حوالي <bdi dir="ltr">130–160</bdi> ساعة، والباقي قراءة وممارسة · حوالي سنة أو أكتر بساعة يوميًا'};
+const LEVEL_HOURS={A1:'<bdi dir="ltr">60–100</bdi> ساعة للمستوى كله (CEFR) · محتوى الموقع والمكتبة والتدريب حوالي <bdi dir="ltr">85–105</bdi> ساعة مذاكرة ومراجعة · حوالي 3 شهور بساعة يوميًا',A2:'<bdi dir="ltr">100–150</bdi> ساعة للمستوى كله (CEFR) · محتوى الموقع والمكتبة والتدريب حوالي <bdi dir="ltr">105–135</bdi> ساعة · حوالي <bdi dir="ltr">4–6</bdi> شهور بساعة يوميًا',B1:'<bdi dir="ltr">150–200</bdi> ساعة للمستوى كله (CEFR) · محتوى الموقع والمكتبة والتدريب حوالي <bdi dir="ltr">135–175</bdi> ساعة · حوالي <bdi dir="ltr">6–12</bdi> شهر بساعة يوميًا',B2:'حوالي 200 ساعة للمستوى كله (CEFR) · محتوى الموقع والمكتبة والتدريب حوالي <bdi dir="ltr">145–180</bdi> ساعة، والباقي ممارسة ومراجعة · حوالي سنة بساعة يوميًا',C1:'<bdi dir="ltr">200+</bdi> ساعة للمستوى كله (CEFR) · محتوى الموقع والمكتبة والتدريب حوالي <bdi dir="ltr">160–195</bdi> ساعة، والباقي قراءة وممارسة · حوالي سنة أو أكتر بساعة يوميًا',C2:'<bdi dir="ltr">200+</bdi> ساعة للمستوى كله (CEFR) · محتوى الموقع والمكتبة والتدريب حوالي <bdi dir="ltr">170–210</bdi> ساعة، والباقي قراءة وممارسة · حوالي سنة أو أكتر بساعة يوميًا'};
 const deepUnit=(lv,id)=>((window.MF_DEEP||{})[lv]||{})[id]||null;
 const deepWords=(lv,id)=>{const d=deepUnit(lv,id);return d?(d.vocab||[]).map(w=>({fr:w[0],base:w[1],ar:w[2],gender:w[3],ipa:w[4],ex:w[5],exAr:w[6],audio:''})):[]};
 const allWords=()=>allUnits().flatMap(({lv,u})=>[...u.vocab.map(w=>({...w,lv,unit:u.id,topic:u.titleAr})),...deepWords(lv,u.id).map(w=>({...w,lv,unit:u.id,topic:u.titleAr}))]);
@@ -110,8 +110,8 @@ let muted=store.get('muted',false);
 /* Stage 22: heavy data (deep vocab, culture, reading-comp, extra phrases,
    audio map ≈1.9MB) loads after first paint / on demand, not upfront.
    The service worker still precaches it in the background for offline. */
-const MF_LAZY={audio:'data/audio-map.js?v=31',extra:'data/extra.js?v=31',culture:'data/culture.js?v=31',rc:'data/reading-comp.js?v=31',
- libA:'data/library-a.js?v=31',libX:'data/library-extra.js?v=31',slang:'data/slang.js?v=31',libB:'data/library-b.js?v=31',libC:'data/library-c.js?v=31',deepA1:'data/deep-a1.js?v=31',deepA2:'data/deep-a2.js?v=31',deepB1:'data/deep-b1.js?v=31',deepB2:'data/deep-b2.js?v=31',deepC1:'data/deep-c1.js?v=31',deepC2:'data/deep-c2.js?v=31'};
+const MF_LAZY={audio:'data/audio-map.js?v=32',extra:'data/extra.js?v=32',culture:'data/culture.js?v=32',rc:'data/reading-comp.js?v=32',
+ libA:'data/library-a.js?v=32',libX:'data/library-extra.js?v=32',slang:'data/slang.js?v=32',libB:'data/library-b.js?v=32',libC:'data/library-c.js?v=32',lib31a:'data/library31-a.js?v=32',lib31b:'data/library31-b.js?v=32',practice:'data/practice31.js?v=32',deepA1:'data/deep-a1.js?v=32',deepA2:'data/deep-a2.js?v=32',deepB1:'data/deep-b1.js?v=32',deepB2:'data/deep-b2.js?v=32',deepC1:'data/deep-c1.js?v=32',deepC2:'data/deep-c2.js?v=32'};
 const _lazyDone={};
 function loadLazy(name){if(_lazyDone[name])return _lazyDone[name];
  _lazyDone[name]=new Promise(res=>{const s=document.createElement('script');s.src=MF_LAZY[name];
@@ -362,6 +362,11 @@ function viewLevel(lv){const L=D[lv];if(!L)return view404();
   ${state.tests['exam-'+lv]!=null?`<p class="unit-status">آخر نتيجة: ${state.tests['exam-'+lv]}%</p>`:''}</div>
   <a class="btn small gold" href="#/exam/${lv}">ابدأ الامتحان</a></li>
  </ol>
+ <section class="block"><h3 class="title">${icon('target','section-icon')} تدريب ومكتبة مستوى ${lv}</h3>
+ <div class="tools">
+  <a class="tool" href="#/practice/${lv}"><span class="tool-icon">${icon('target')}</span><h3>تدريب مكثف ${lv}</h3><p>48 تدريب قواعد ومفردات و6 مهام كتابة و6 مهام تحدث بنماذج وعبارات بصوتها.</p><span class="text-link">ابدأ التدريب ←</span></a>
+  <a class="tool" href="#/library/${lv}"><span class="tool-icon">${icon('book')}</span><h3>رف مكتبة ${lv}</h3><p>قصص ومحادثات ونصوص قراءة على مستواك، مترجمة وبصوت مسجل وأسئلة فهم.</p><span class="text-link">ادخل الرف ←</span></a>
+ </div></section>
  <section class="block"><h3 class="title">${icon('play','section-icon')} فيديوهات حوارات ومواقف — مستوى ${lv}</h3>
  <p class="muted">اسمع الموقف واقرأ الترجمة تحت كل جملة، وبعدين عيده وكرر بصوت عالي. فيديوهات كرتون متحركة: الشخصيات بتتحرك وتمثّل الموقف وهي بتتكلم بصوتين، وترجمة فرنساوي وعربي تحت كل جملة، ومن غير موسيقى خالص.</p>
  <div class="video-grid">${[1,2,3,4,5,6,7,8,9,10,11,12].map(n=>{const uu=L.units[n-1];return `<figure class="video-card"><video controls preload="none" playsinline aria-label="فيديو حوار فرنسي بالترجمة" poster="assets/photos/${['croissant','cafe','study','library','library','croissant','eiffel','hero-paris','hero-paris','study','study','eiffel'][n-1]}-sm.webp" src="videos/${lv.toLowerCase()}-${n}.mp4"></video><figcaption>وحدة ${n}: ${esc(uu.titleAr)}</figcaption></figure>`}).join('')}</div></section>
@@ -1421,11 +1426,11 @@ function libShelfHTML(lv,kind,limit){
  </section>`}
 function libCrumbs(parts){return `<nav class="crumbs" aria-label="مسار التنقل">${parts.map((p,i)=>
  i===parts.length-1?`<span aria-current="page">${p[0]}</span>`:`<a href="${p[1]}">${p[0]}</a><span aria-hidden="true">‹</span>`).join('')}</nav>`}
-function mergeLibraryExtra(){const X=window.MF_LIBRARY_EXTRA;if(!X||X._merged)return;
- window.MF_LIBRARY=window.MF_LIBRARY||{};
- for(const lv of Object.keys(X)){window.MF_LIBRARY[lv]=window.MF_LIBRARY[lv]||{};
-  for(const k of Object.keys(X[lv])){window.MF_LIBRARY[lv][k]=[...(window.MF_LIBRARY[lv][k]||[]),...X[lv][k]]}}
- X._merged=true}
+function mergeLibraryExtra(){window.MF_LIBRARY=window.MF_LIBRARY||{};
+ for(const X of [window.MF_LIBRARY_EXTRA,window.MF_LIBRARY31]){if(!X||X._merged)continue;
+  for(const lv of Object.keys(X)){window.MF_LIBRARY[lv]=window.MF_LIBRARY[lv]||{};
+   for(const k of Object.keys(X[lv])){window.MF_LIBRARY[lv][k]=[...(window.MF_LIBRARY[lv][k]||[]),...X[lv][k]]}}
+  X._merged=true}}
 const libWordsTotal=lv=>Object.values((window.MF_LIBRARY||{})[lv]||{}).flat().reduce((n,it)=>n+libWordsOf(it),0);
 function viewLibrary(lv,kind,idx){mergeLibraryExtra();
  const LIB=window.MF_LIBRARY||{};
@@ -1515,6 +1520,31 @@ function viewLibrary(lv,kind,idx){mergeLibraryExtra();
  ${pills}
  ${Object.keys(LIB_KINDS).map(k=>libShelfHTML(cur,k,3)).join('')}`}
 
+/* Stage 31: per-level CEFR practice bank (grammar/vocab drills, writing, speaking) */
+function viewPractice(lv){lv=LEVELS.includes(lv)?lv:(state.placement||'A1');
+ const P=(window.MF_PRACTICE31||{})[lv];
+ const pills=`<nav class="filter-pills lib-pills" aria-label="اختر المستوى">${LEVELS.map(l=>`<a class="btn small ${l===lv?'gold':'ghost'}" href="#/practice/${l}" ${l===lv?'aria-current="page"':''}>${icon(LEVEL_META[l].icon)} ${l}</a>`).join('')}</nav>`;
+ if(!P){main.innerHTML=`<h2 class="title">${icon('target','section-icon')} تدريب المستوى ${lv}</h2>${pills}<p class="muted">التدريبات بتتحمل…</p>`;return}
+ const drills=[...(P.grammarDrills||[]).map(d=>({q:`<span class="fr" lang="fr">${esc(d.q)}</span>`,options:d.o,answer:d.a,why:d.why,skill:'grammar',lv})),
+  ...(P.vocabDrills||[]).map(d=>({q:esc(d.q),options:d.o,answer:d.a,why:d.why,skill:'vocab',lv}))];
+ main.innerHTML=`<h2 class="title">${icon('target','section-icon')} تدريب مكثف — مستوى ${lv}</h2>
+ <p class="muted">تدريبات إضافية على قواعد ومفردات ${lv} وكتابة وتحدث، عشان ساعات المستوى تبقى مذاكرة حقيقية مش قراءة سريعة. حلّها بعد وحدات المستوى، وارجع لها في المراجعة.</p>${pills}
+ <section class="block"><h3 class="title">${icon('blocks','section-icon')} تدريبات قواعد ومفردات (${drills.length})</h3>
+ <div id="practiceBox">${drills.map(exerciseHTML).join('')}</div><div id="practiceResult"></div></section>
+ <section class="block"><h3 class="title">${icon('pen','section-icon')} مهام كتابة (${(P.writingTasks||[]).length})</h3>
+ ${(P.writingTasks||[]).map((t,i)=>`<article class="card practice-task"><h4>${icon('pen')} ${esc(t.titleAr)} <span class="pill">${esc(t.words||'')} كلمة</span></h4>
+  <p class="fr" lang="fr">${esc(t.promptFr)}</p><p class="muted">${esc(t.promptAr)}</p>
+  <ul>${(t.checklist||[]).map(c=>`<li>${icon('check')} ${esc(c)}</li>`).join('')}</ul>
+  <details class="lc-units"><summary>${icon('book')} نموذج إجابة — بص عليه بعد ما تكتب</summary>
+  <p class="fr reading-text" lang="fr">${esc(t.model)}</p>${speakBtn(t.model)}</details></article>`).join('')}</section>
+ <section class="block"><h3 class="title">${icon('mic','section-icon')} مهام تحدث (${(P.speakingTasks||[]).length})</h3>
+ ${(P.speakingTasks||[]).map(t=>`<article class="card practice-task"><h4>${icon('mic')} ${esc(t.titleAr)}</h4>
+  <p class="fr" lang="fr">${esc(t.promptFr)}</p><p class="muted">${esc(t.promptAr)}</p>
+  <ul class="extra-list">${(t.phrases||[]).map(ph=>`<li class="extra-phrase"><span class="fr" lang="fr"><strong>${esc(ph)}</strong></span>${speakBtn(ph)}</li>`).join('')}</ul></article>`).join('')}</section>`;
+ wireExercises($('#practiceBox'),drills,(c,t)=>{const r=$('#practiceResult');
+  if(r)r.innerHTML=`<div class="card" style="text-align:center"><div class="celebrate">${icon(c/t>=.7?'trophy':'heart')}</div><h3>نتيجتك في تدريب ${lv}: ${c}/${t} (${Math.round(c/t*100)}%)</h3><p class="muted">${c/t>=.7?'ممتاز، كمل على المكتبة والامتحان.':'راجع الشرح تحت كل سؤال وارجع للوحدات، وبعدين عيد التدريب.'}</p></div>`;
+  addXP(20,'لتدريب المستوى')})}
+
 function view404(){main.innerHTML=`<div class="card" style="text-align:center"><div class="celebrate">${icon('compass')}</div>
  <h2>الصفحة دي مش موجودة</h2><p><a class="btn" href="#/home">ارجع للرئيسية</a></p></div>`}
 const navStack=[];
@@ -1537,7 +1567,7 @@ const ROUTE_TITLES={home:'MF — تعلّم الفرنسية من الصفر إ�
  test:'اختبار الوحدة — MF',exam:'امتحان المستوى — MF',vocab:'المفردات والقاموس — MF',
  grammar:'مرجع القواعد — MF',conjugation:'مدرب التصريف — MF',pronunciation:'تدريب النطق — MF',sounds:'الأصوات والربط والإملاء — MF',
  review:'المراجعة الذكية — MF',games:'الألعاب — MF',dashboard:'لوحة تقدمي — MF',
- plan:'خطة الدراسة — MF',search:'البحث — MF',culture:'تعبيرات وثقافة — MF',library:'مكتبة MF — قصص ومحادثات وقراءة',about:'عن MF',privacy:'الخصوصية — MF',credits:'المصادر والتراخيص — MF'};
+ plan:'خطة الدراسة — MF',search:'البحث — MF',culture:'تعبيرات وثقافة — MF',library:'مكتبة MF — قصص ومحادثات وقراءة',practice:'تدريب المستوى — MF',about:'عن MF',privacy:'الخصوصية — MF',credits:'المصادر والتراخيص — MF'};
 function router(){if(location.hash==='#main'){main.focus();return}
  runRouteCleanups();stopAudio();closeMenu();
  const curHash=location.hash&&location.hash.startsWith('#/')?location.hash:'#/home';
@@ -1559,7 +1589,7 @@ function router(){if(location.hash==='#main'){main.focus();return}
     placement:viewPlacement,test:()=>viewTest(a,b),exam:()=>viewExam(a),vocab:viewVocab,
     grammar:viewGrammar,conjugation:viewConjugation,pronunciation:viewPronunciation,sounds:viewSounds,
     review:viewReview,games:viewGames,dashboard:viewDashboard,plan:viewPlan,search:viewSearch,
-    culture:()=>viewCulture(a),library:()=>viewLibrary(a,b,parts[3]),about:viewAbout,privacy:viewPrivacy,credits:viewCredits}[page]||view404)();
+    culture:()=>viewCulture(a),practice:()=>viewPractice(a),library:()=>viewLibrary(a,b,parts[3]),about:viewAbout,privacy:viewPrivacy,credits:viewCredits}[page]||view404)();
   if(!main.innerHTML.trim())throw new Error('empty view: '+page);
  }catch(err){
   console.error('MF router error',err);
@@ -1570,7 +1600,7 @@ function router(){if(location.hash==='#main'){main.focus();return}
    [...h.attributes].forEach(at=>h1.setAttribute(at.name,at.value));h1.innerHTML=h.innerHTML;h.replaceWith(h1)}}
  if(page!=='home'&&!main.querySelector('h2'))main.querySelectorAll('h3').forEach(h=>{const n=document.createElement('h2');
    [...h.attributes].forEach(at=>n.setAttribute(at.name,at.value));n.classList.add('h3like');n.innerHTML=h.innerHTML;h.replaceWith(n)});
- const need=page==='lesson'?['extra','rc','deep'+a]:page==='culture'?['culture','slang']:page==='library'?['libA','libB','libC','libX']:page==='placement'?LEVELS.map(l=>'deep'+l):page==='exam'?['deep'+a]:[];
+ const need=page==='lesson'?['extra','rc','deep'+a]:page==='culture'?['culture','slang']:page==='library'?['libA','libB','libC','libX','lib31a','lib31b']:page==='practice'?['practice']:page==='placement'?LEVELS.map(l=>'deep'+l):page==='exam'?['deep'+a]:[];
  if(need.length&&need.some(n=>!lazyReady(n))){const hash=location.hash;
   Promise.all(need.map(loadLazy)).then(()=>{if(location.hash===hash)router()})}
  main.focus({preventScroll:true})}
@@ -1704,7 +1734,7 @@ function viewHome(){const done=Object.keys(state.done).length;const due=dueCards
   ['croissant','ثقافة فرنسية حية','أكل وعادات ومدن وتعبيرات يومية، عشان اللغة تبقى حياة مش كلمات محفوظة.','#/levels','اكتشف المستويات']];
  main.innerHTML=`
  <section class="phero">
-  <img class="phero-img" src="assets/photos/hero-paris.webp" srcset="assets/photos/hero-paris-sm.webp 800w, assets/photos/hero-paris.webp 1600w" sizes="100vw" alt="برج إيفل ونهر السين في باريس وقت الغروب" width="1600" height="1064" fetchpriority="high" decoding="async">
+  <picture><source media="(max-width:700px)" srcset="assets/photos/hero-eiffel-mobile.webp"><img class="phero-img" src="assets/photos/hero-eiffel.webp" srcset="assets/photos/hero-eiffel-sm.webp 800w, assets/photos/hero-eiffel.webp 1600w" sizes="100vw" alt="برج إيفل، رمز باريس وفرنسا" width="1600" height="1064" fetchpriority="high" decoding="async"></picture>
   <div class="phero-shade"></div>
   <div class="phero-in">
    <h1>الفرنسية، من أول كلمة<br>لحد الإتقان الكامل</h1>
@@ -1735,7 +1765,7 @@ function viewHome(){const done=Object.keys(state.done).length;const due=dueCards
   <div class="lib-home-in">
    <p class="lib-hero-eyebrow">${icon('book')} مكتبة MF</p>
    <h2>عندنا مكتبة فرنسية كاملة</h2>
-   <p>96 قصة ورواية قصيرة ومحادثة ونص قراءة، مرتبين على رفوف من A1 لحد C2 — كل نص بصوت فرنسي مسجل وترجمة عربية وأسئلة فهم. اقرأ واسمع على قد مستواك، واطلع رف رف.</p>
+   <p>180 قصة ورواية قصيرة ومحادثة ونص قراءة، مرتبين على رفوف من A1 لحد C2 — كل نص بصوت فرنسي مسجل وترجمة عربية وأسئلة فهم. اقرأ واسمع على قد مستواك، واطلع رف رف.</p>
    <div class="lib-home-chips">${LEVELS.map(l=>`<a href="#/library/${l}">${icon(LEVEL_META[l].icon)} رف ${l}</a>`).join('')}</div>
    <div class="hero-cta"><a class="btn gold big" href="#/library">ادخل المكتبة</a>
    <a class="btn ghost big" href="#/library/${state.placement||'A1'}/stories">ابدأ بقصة على مستواك</a></div>

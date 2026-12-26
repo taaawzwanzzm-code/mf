@@ -1,4 +1,4 @@
-# MF completeness audit vs original prompt (Stage 29/30)
+# MF completeness audit vs original prompt (Stage 31)
 
 Live: https://taaawzwanzzm-code.github.io/mf/
 
@@ -10,7 +10,8 @@ Live: https://taaawzwanzzm-code.github.io/mf/
 - Listening training, dictation, reading + comprehension questions, writing saved locally with self-check, exercises with explained feedback.
 - Placement (multi-skill), unit tests, level exams DELF/DALF-style with timer + per-skill /25 scoring.
 - SRS review, dictionary/search (words + phrases/idioms), pronunciation record/compare + recognition, games (4), XP/streaks/badges, study plan, dashboard, export/import.
-- Library: graded stories/conversations/readings with recorded audio, translation, comprehension (counts shown live on site; grows stage by stage).
+- Library: 180 graded stories/conversations/readings (~68k French words) with recorded audio, translation, comprehension (counts shown live on site).
+- Stage 31: per-level practice bank (48 grammar/vocab drills + 6 writing + 6 speaking tasks per level), Eiffel Tower hero (mobile portrait crop), level-colour shine restored, icon tiles, social links in homepage footer.
 - Culture/idioms per level; slang/registers per level (Stage 30); phonetics/liaison/spelling page (Stage 30).
 - Arabic RTL / French LTR, light/dark, offline PWA + network-first updates, accessibility audit, SEO, credits/licenses page, English-only developer credit.
 - Audio: pre-recorded licensed Piper voices (siwis CC BY 4.0, gilles CC0); browser TTS is error-fallback only.
