@@ -1539,3 +1539,28 @@ body.exam-locked .scroll-progress{display:none}
 body.modal-open{overflow:hidden}
 @media (max-width:640px){.login-btn{padding:.4rem .7rem;font-size:.92rem}.user-name{display:none}.user-chip{padding:.25rem}}
 @media (prefers-reduced-motion:reduce){.modal-card{animation:none}}
+
+/* Stage 53 — ready-template polish (named patterns, original CSS):
+   FAQ accordion chevron, sticky table header, elevated card edge,
+   stable scrollbar gutter (no layout shift when drawer/modal locks
+   scroll), pretty paragraph wrap. No new downloads. */
+html{scrollbar-gutter:stable}
+p,li{text-wrap:pretty}
+details summary{display:flex;align-items:center;justify-content:space-between;gap:.8rem;list-style:none}
+details summary::-webkit-details-marker{display:none}
+details summary::after{content:"";flex:none;width:.55rem;height:.55rem;
+  border-inline-end:2px solid var(--gold-bright);border-bottom:2px solid var(--gold-bright);
+  transform:rotate(45deg);transition:transform .25s var(--ease);margin-inline-end:.2rem}
+details[open] summary::after{transform:rotate(225deg)}
+.table-wrap{max-height:min(70vh,640px);overflow:auto;border:1px solid var(--line);box-shadow:var(--shadow)}
+.table-wrap table{border:0;box-shadow:none;border-radius:0}
+.table-wrap thead th{position:sticky;top:0;z-index:2;background:var(--surface-2)}
+.card,.tool,.feat{border-color:color-mix(in srgb,var(--line) 82%,var(--navy) 6%)}
+@media(hover:hover) and (pointer:fine){
+  .card{transition:box-shadow .25s var(--ease),border-color .25s var(--ease)}
+  a.card:hover,.tool:hover{border-color:color-mix(in srgb,var(--gold-bright) 45%,var(--line))}}
+input[type="text"],input[type="search"],textarea,select{transition:border-color .2s,box-shadow .2s}
+input[type="text"]:focus,input[type="search"]:focus,textarea:focus,select:focus{
+  outline:none;border-color:var(--gold-bright);
+  box-shadow:0 0 0 3px color-mix(in srgb,var(--gold-bright) 25%,transparent)}
+@media(prefers-reduced-motion:reduce){details summary::after{transition:none}}

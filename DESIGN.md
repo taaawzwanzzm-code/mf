@@ -192,3 +192,19 @@ backdrop-blur removed (bg was 94% opaque). Lighthouse mobile local gzip:
 performance 93-96 across runs on this contended VM (stage 43 measured 98;
 run-to-run TBT variance is large here), accessibility 100, SEO 100,
 FCP 0.9s, LCP 1.6-1.7s, CLS 0.026. 100 not claimed: not measured.
+
+## Stage 53 (build 56) — template polish + load safeguards
+Ready patterns (concepts only, original CSS, no third-party code/assets):
+FAQ accordion chevron (details/summary, rotates open, reduced-motion
+safe), sticky table header inside a capped scrollable .table-wrap,
+elevated card edge/hover, stable scrollbar gutter (drawer/modal scroll
+lock no longer shifts layout), pretty paragraph wrap, gold focus ring
+on text inputs. Load safeguards: dynamic scripts get 20s timeout + one
+retry and honest failure (core data no longer marked loaded when a file
+fails; lazy failure keeps the usable view + toast instead of re-routing
+in a loop; failed audio-map load falls back to TTS instead of recursing);
+idle preload capped to ~155KB of small files, skipped on Save-Data/2G
+(the 1.6MB audio map/library/deep load on demand only); SW media cache
+capped at 400 entries / 10MB per file with oldest-first pruning;
+scripts/check-budgets.py enforces first-load file caps + 480KB precache
+cap before publishing.

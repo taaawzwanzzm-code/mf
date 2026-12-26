@@ -134,3 +134,26 @@ by render-time option shuffling.
   768/1024/1280/1440/1920 (home, lesson, dashboard, vocab): zero
   horizontal overflow everywhere; off-canvas drawer is
   `visibility:hidden` when closed (not focusable).
+
+## Stage 53 (build 56) — design polish, load safeguards, retests
+- **Budgets** (scripts/check-budgets.py): index 35.2/45KB, style.min
+  82.4/95KB, app.min 202.5/230KB, meta 17.2/25KB, SW precache CORE
+  415.2/480KB, every data file ≤1750KB — all pass.
+- **Load-failure test** (headless, deep-a2 aborted, SW blocked): exactly
+  2 requests (initial + 1 retry), toast shown, lesson content retained,
+  no retry loop. Previously a lazy failure re-routed forever and a core
+  failure was marked loaded.
+- **Exam lock retest** (headless 390px): lock engages on start; copy and
+  context-menu prevented; route change restores exam hash + leave-confirm
+  overlay, Stay keeps attempt; first blur = warning, second blur =
+  invalidated (lock released, restart offered); submit releases lock and
+  shows result. All pass, zero console/page errors, zero horizontal
+  overflow on home + lesson.
+- **Audio spot audit**: audio map 15,419 unique files, 0 missing,
+  0 under 1KB; deterministic 60-file sample all ffprobe-decode with
+  positive duration; in-browser first lesson audio button plays
+  (playing state observed, ends naturally).
+- **Lighthouse** (mobile, local gzip, 2 runs): performance 91–98
+  (VM TBT variance, as in Stage 45), accessibility 100, SEO 100,
+  best practices 96 (sandbox font blocking), FCP 0.9s, LCP 1.7s,
+  CLS 0–0.03, page weight 142KiB.

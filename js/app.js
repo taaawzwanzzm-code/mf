@@ -1,5 +1,5 @@
 'use strict';
-const MF_BUILD=55;
+const MF_BUILD=56;
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const LEVELS=['A1','A2','B1','B2','C1','C2'];
@@ -242,12 +242,22 @@ let muted=store.get('muted',false);
 /* Stage 22: heavy data (deep vocab, culture, reading-comp, extra phrases,
    audio map ≈1.9MB) loads after first paint / on demand, not upfront.
    The service worker still precaches it in the background for offline. */
-const MF_LAZY={audio:'data/audio-map.js?v=55',extra:'data/extra.js?v=55',culture:'data/culture.js?v=55',rc:'data/reading-comp.js?v=55',
- libA:'data/library-a.js?v=55',libX:'data/library-extra.js?v=55',slang:'data/slang.js?v=55',libB:'data/library-b.js?v=55',libC:'data/library-c.js?v=55',lib31a:'data/library31-a.js?v=55',lib31b:'data/library31-b.js?v=55',lib51:'data/library51.js?v=55',practice:'data/practice31.js?v=55',foundA:'data/found35-a.js?v=55',foundB:'data/found35-b.js?v=55',foundC:'data/found35-c.js?v=55',deepA1:'data/deep-a1.js?v=55',deepA2:'data/deep-a2.js?v=55',deepB1:'data/deep-b1.js?v=55',deepB2:'data/deep-b2.js?v=55',deepC1:'data/deep-c1.js?v=55',deepC2:'data/deep-c2.js?v=55'};
+const MF_LAZY={audio:'data/audio-map.js?v=56',extra:'data/extra.js?v=56',culture:'data/culture.js?v=56',rc:'data/reading-comp.js?v=56',
+ libA:'data/library-a.js?v=56',libX:'data/library-extra.js?v=56',slang:'data/slang.js?v=56',libB:'data/library-b.js?v=56',libC:'data/library-c.js?v=56',lib31a:'data/library31-a.js?v=56',lib31b:'data/library31-b.js?v=56',lib51:'data/library51.js?v=56',practice:'data/practice31.js?v=56',foundA:'data/found35-a.js?v=56',foundB:'data/found35-b.js?v=56',foundC:'data/found35-c.js?v=56',deepA1:'data/deep-a1.js?v=56',deepA2:'data/deep-a2.js?v=56',deepB1:'data/deep-b1.js?v=56',deepB2:'data/deep-b2.js?v=56',deepC1:'data/deep-c1.js?v=56',deepC2:'data/deep-c2.js?v=56'};
 const _lazyDone={};
+/* Stage 53 load safeguards: every dynamic script gets a 20s timeout and
+   one retry; failure resolves false (never hangs, never loops) and the
+   caller decides. A failed file is NOT marked done, so a later visit
+   to the route can try again. */
+function loadScriptOnce(src){return new Promise(res=>{const sc=document.createElement('script');
+ sc.src=src;let done=false;const fin=ok=>{if(done)return;done=true;clearTimeout(t);
+  if(!ok)sc.remove();res(ok)};
+ const t=setTimeout(()=>fin(false),20000);
+ sc.onload=()=>fin(true);sc.onerror=()=>fin(false);document.head.appendChild(sc)})}
+async function loadScriptRetry(src){if(await loadScriptOnce(src))return true;
+ await new Promise(r=>setTimeout(r,800));return loadScriptOnce(src)}
 function loadLazy(name){if(_lazyDone[name])return _lazyDone[name];
- _lazyDone[name]=new Promise(res=>{const s=document.createElement('script');s.src=MF_LAZY[name];
-  s.onload=()=>res(true);s.onerror=()=>{delete _lazyDone[name];res(false)};document.head.appendChild(s)});
+ _lazyDone[name]=loadScriptRetry(MF_LAZY[name]).then(ok=>{if(!ok)delete _lazyDone[name];return ok});
  return _lazyDone[name]}
 const lazyReady=name=>!!_lazyDone[name];
 /* Stage 36: full level data (base + hand-written parts) loads on demand;
@@ -260,19 +270,24 @@ const MF_CORE_FILES={A1:['data/a1.js','data/parts/s2-a1a.js','data/parts/s2-a1b.
  C2:['data/c2.js','data/parts/s4-c2a.js','data/parts/s4-c2b.js','data/stage4-loader.js']};
 const _coreDone={},_coreLoading={};
 const coreReady=lv=>!!_coreDone[lv];
-function loadScriptFile(src){return new Promise(res=>{const sc=document.createElement('script');
- sc.src=src+'?v='+MF_BUILD;sc.onload=()=>res(true);sc.onerror=()=>res(false);document.head.appendChild(sc)})}
+function loadScriptFile(src){return loadScriptRetry(src+'?v='+MF_BUILD)}
 function loadCore(lv){if(_coreDone[lv])return Promise.resolve(true);
  if(_coreLoading[lv])return _coreLoading[lv];
- _coreLoading[lv]=(async()=>{for(const f of MF_CORE_FILES[lv]||[])await loadScriptFile(f);
+ _coreLoading[lv]=(async()=>{for(const f of MF_CORE_FILES[lv]||[]){
+   if(!await loadScriptFile(f)){delete _coreLoading[lv];return false}}
   applySampleLesson();
   if(window.applyStage2)applyStage2();if(window.applyStage3)applyStage3();if(window.applyStage4)applyStage4();
   _coreDone[lv]=true;return true})();
  return _coreLoading[lv]}
 const loadAllCore=()=>Promise.all(LEVELS.map(loadCore));
-function idlePreload(){const all=Object.keys(MF_LAZY);let i=0;
- const step=()=>{if(i>=all.length)return;loadLazy(all[i++]).then(()=>setTimeout(step,300))};
- if('requestIdleCallback' in window)setTimeout(()=>{if('requestIdleCallback' in window)requestIdleCallback(step,{timeout:8000});else step()},20000)}
+/* Stage 53: idle preload is capped to ~155KB of small, widely-used files
+   and skipped entirely on Save-Data or slow connections. The 1.6MB audio
+   map, library and deep files load only when a route actually needs them. */
+function idlePreload(){const c=navigator.connection;
+ if(c&&(c.saveData||/slow-2g|2g/.test(c.effectiveType||'')))return;
+ const small=['extra','culture','slang','foundA','foundB','foundC'];let i=0;
+ const step=()=>{if(i>=small.length)return;loadLazy(small[i++]).then(()=>setTimeout(step,400))};
+ if('requestIdleCallback' in window)setTimeout(()=>requestIdleCallback(step,{timeout:8000}),20000)}
 /* Last-resort only: every spoken French text on the site has a pre-recorded
    licensed Piper file; browser speech is used solely if a file fails to load. */
 function speakTTS(text,slow){try{const u=new SpeechSynthesisUtterance(text);
@@ -296,7 +311,7 @@ function stopAudio(){if(curAudio){try{curAudio.pause();curAudio.currentTime=0}ca
  clearCtl();try{speechSynthesis.cancel()}catch(e){}}
 function speak(text,slow=false,audioFile='',ctl=null){
  const file=resolveAudio(text,audioFile);
- if(!file&&!audioFile&&!window.MF_AUDIO_MAP){loadLazy('audio').then(()=>speak(text,slow,audioFile,ctl));return}
+ if(!file&&!audioFile&&!window.MF_AUDIO_MAP){loadLazy('audio').then(ok=>{if(ok)speak(text,slow,audioFile,ctl);else speakTTS(text,slow)});return}
  if(!file){stopAudio();speakTTS(text,slow);return}
  if(ctl&&curCtl===ctl&&curAudio&&!curAudio.ended){
   if(slow===curSlow){ /* same speed: toggle pause/resume */
@@ -1954,7 +1969,13 @@ function router(){
   :['grammar','vocab','search','games','placement','review'].includes(page)?LEVELS:[];
  if(coreNeed.some(lv=>!coreReady(lv))){const hash=location.hash;
   main.innerHTML='<section class="skeleton-page" role="status" aria-label="بنجهّز المحتوى"><div class="skeleton skeleton-title"></div><div class="skeleton-grid"><div class="skeleton skeleton-card"></div><div class="skeleton skeleton-card"></div><div class="skeleton skeleton-card"></div></div><p class="muted">بنجهّز المحتوى… ثواني وهيظهر كامل.</p></section>';
-  Promise.all(coreNeed.map(loadCore)).then(()=>{if(location.hash===hash)router()});
+  Promise.all(coreNeed.map(loadCore)).then(oks=>{if(location.hash!==hash)return;
+   if(oks.every(Boolean))router();
+   else{main.innerHTML=`<section class="empty-state"><span class="empty-icon">${icon('compass')}</span><h2>المحتوى ما اتحمّلش</h2>
+    <p class="muted">شكل الاتصال قطع لحظة. تقدمك محفوظ، جرّب تاني.</p>
+    <div class="hero-cta"><button type="button" class="btn gold" id="loadRetry">حاول تاني</button>
+    <a class="btn ghost" href="#/home">ارجع للرئيسية</a></div></section>`;
+    const rb=$('#loadRetry');if(rb)rb.onclick=()=>router()}});
   applyExplainMode(main);return}
  document.title=(page==='lesson'&&D[a])?`وحدة ${b} ${a} — MF`
   :(page==='level'||page==='exam')&&a?`${a} — MF`
@@ -1978,7 +1999,9 @@ function router(){
    [...h.attributes].forEach(at=>n.setAttribute(at.name,at.value));n.classList.add('h3like');n.innerHTML=h.innerHTML;h.replaceWith(n)});
  const need=page==='lesson'?['extra','rc','deep'+a]:page==='culture'?['culture','slang']:page==='library'?['libA','libB','libC','libX','lib31a','lib31b','lib51']:page==='practice'?['practice']:page==='foundation'?[{A1:'foundA',A2:'foundA',B1:'foundB',B2:'foundB',C1:'foundC',C2:'foundC'}[a]||'foundA']:page==='placement'?LEVELS.map(l=>'deep'+l):page==='exam'?['deep'+a]:[];
  if(need.length&&need.some(n=>!lazyReady(n))){const hash=location.hash;
-  Promise.all(need.map(loadLazy)).then(()=>{if(location.hash===hash)router()})}
+  Promise.all(need.map(loadLazy)).then(oks=>{if(location.hash!==hash)return;
+   if(oks.every(Boolean))router();
+   else toast('جزء من المحتوى ما اتحمّلش — حدّث الصفحة لو لقيت حاجة ناقصة')})}
  applyExplainMode(main);watchFusha();syncExplainToggle();document.body.classList.add('app-ready');
  main.focus({preventScroll:true})}
 const backBtnEl=$('#backBtn');if(backBtnEl)backBtnEl.onclick=goBack;
@@ -1993,10 +2016,10 @@ if(backTopEl){backTopEl.onclick=()=>window.scrollTo({top:0,behavior:matchMedia('
  addEventListener('scroll',onScroll,{passive:true});onScroll()}
 window.addEventListener('hashchange',router);
 router();
-/* Stage 41: no idle preload of ~2MB lazy data (parse jank while scrolling);
+/* Stage 53: idle preload capped to ~155KB small files (see idlePreload);
    data loads on demand per route. SW registers after load, off the
    critical path, so first paint/interaction are never competing with it. */
-addEventListener('load',()=>{const reg=()=>{if('serviceWorker' in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('sw.js').catch(()=>{})};
+addEventListener('load',()=>{idlePreload();const reg=()=>{if('serviceWorker' in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('sw.js').catch(()=>{})};
  if('requestIdleCallback' in window)requestIdleCallback(reg,{timeout:4000});else setTimeout(reg,1500)},{once:true});
 
 /* ===== Stage 1: premium home, motion, sample lesson A1-1 ===== */

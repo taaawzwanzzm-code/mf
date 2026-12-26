@@ -1,10 +1,10 @@
-const CACHE='mf-v55-stage52';
+const CACHE='mf-v56-stage53';
 const MEDIA='mf-media-v1'; /* audio/video/images survive version bumps */
 /* Stage 41: precache ONLY the app shell. The old list precached ~5.7MB of
    lesson/library data on first visit, competing with first paint on phones.
    Data/audio are runtime-cached (below) when actually opened, so offline
    still works for everything the learner has visited. */
-const CORE=['./','index.html','css/style.min.css?v=55','js/app.min.js?v=55','js/auth.min.js?v=55','js/auth-config.js?v=55','data/meta.js?v=55','assets/logo-sm.png','assets/photos/hero-eiffel-mobile.webp','assets/photos/hero-eiffel-sm.webp','manifest.webmanifest','version.json','404.html','assets/icon-192.png'];
+const CORE=['./','index.html','css/style.min.css?v=56','js/app.min.js?v=56','js/auth.min.js?v=56','js/auth-config.js?v=56','data/meta.js?v=56','assets/logo-sm.png','assets/photos/hero-eiffel-mobile.webp','assets/photos/hero-eiffel-sm.webp','manifest.webmanifest','version.json','404.html','assets/icon-192.png'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(CACHE)
  .then(c=>Promise.allSettled(CORE.map(u=>c.add(u))))
  .then(()=>self.skipWaiting()))});
@@ -16,7 +16,14 @@ self.addEventListener('fetch',e=>{
  const isAsset=/\.(mp3|mp4|png|jpg|jpeg|webp|svg|woff2?|ttf)$/i.test(url.pathname);
  if(isAsset){ /* cache-first: audio/images/fonts rarely change */
   e.respondWith(caches.match(e.request,{ignoreSearch:true}).then(hit=>hit||fetch(e.request).then(res=>{
-   if(res.status===200&&!e.request.headers.get('range')){const copy=res.clone();caches.open(MEDIA).then(c=>c.put(e.request,copy))}return res}
+   /* Stage 53 file cap: media cache holds at most 400 entries (oldest
+      pruned) and never stores a single file over 10MB, so offline audio
+      can never silently fill the phone. */
+   const len=+res.headers.get('content-length')||0;
+   if(res.status===200&&!e.request.headers.get('range')&&len<=10485760){
+    const copy=res.clone();caches.open(MEDIA).then(async c=>{await c.put(e.request,copy);
+     const ks=await c.keys();for(let i=0;i<ks.length-400;i++)await c.delete(ks[i])}).catch(()=>{})}
+   return res}
   ).catch(()=>new Response('',{status:504,statusText:'Offline'}))));
   return;
  }
