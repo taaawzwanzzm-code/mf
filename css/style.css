@@ -1216,3 +1216,52 @@ main p a:not(.btn),main li a:not(.btn){text-decoration:underline;text-underline-
 .pill.gold{color:#92400e}
 [data-theme="dark"] .pill.gold{color:var(--gold)}
 .opt.selected{border-color:var(--blue);background:color-mix(in srgb,var(--blue) 12%,var(--surface));font-weight:800}
+
+/* Stage 37: all screen sizes — phone / tablet / laptop / desktop / ultrawide */
+/* Fluid type + container: readable line length on huge screens, no stretch */
+@media(min-width:1600px){:root{--wrap:1320px}body{font-size:17.5px}.phero h1{font-size:2.6rem}}
+@media(min-width:2200px){:root{--wrap:1440px}body{font-size:18px}}
+/* Tablet portrait/landscape: use the width, keep burger until nav truly fits */
+@media(min-width:641px) and (max-width:900px){
+  main{padding-inline:1.6rem}
+  .grid.c3,.levels-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .vocab-list{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+/* Small phones (320-360): shorter hero, 2-col stats, no giant blocks */
+@media(max-width:400px){
+  .phero{min-height:480px}
+  .phero h1{font-size:1.5rem}
+  .lib-stats{display:grid;grid-template-columns:1fr 1fr}
+  .lib-stats li{min-width:0}
+  .btn.big{width:100%}
+  .hero-cta{gap:.55rem}
+  h1.title{font-size:1.22rem}
+  .card{padding:.95rem}
+}
+/* Landscape phones / short screens: hero must not eat the whole viewport */
+@media(max-height:500px) and (orientation:landscape){
+  .phero{min-height:0}
+  .phero-in{padding:1.1rem 1.3rem}
+  .phero h1{font-size:1.5rem}
+  .topbar{position:static}
+}
+/* Touch targets on coarse pointers (tablet/phone) */
+@media(pointer:coarse){
+  .nav a,.drawer-links a{min-height:44px}
+  .unit-link,.lib-book a{min-height:40px}
+  input,select,textarea{font-size:16px} /* no iOS focus zoom */
+}
+/* Notched screens + dynamic viewport units */
+.topbar{padding-inline:max(1rem,env(safe-area-inset-left)) max(1rem,env(safe-area-inset-right))}
+.mobile-nav{height:100dvh;padding-bottom:env(safe-area-inset-bottom)}
+.footer{padding-bottom:calc(1.4rem + env(safe-area-inset-bottom))}
+/* Media never overflows its column at any size */
+img,video,iframe{max-width:100%}
+video{height:auto;aspect-ratio:16/9;background:#000}
+/* Print: clean lesson/library sheets */
+@media print{
+  .topbar,.backbar,.footer,.drawer-overlay,.mobile-nav,.audio-controls,.btn{display:none!important}
+  body{background:#fff;color:#000}
+  main{max-width:none;padding:0}
+  .card{box-shadow:none;border:1px solid #ccc;break-inside:avoid}
+}
