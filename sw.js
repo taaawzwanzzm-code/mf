@@ -1,4 +1,4 @@
-const CACHE='mf-v1';
+const CACHE='mf-v2-stage1';
 const CORE=['./','index.html','css/style.css','js/app.js','assets/logo.svg','manifest.webmanifest',
 'data/a1.js','data/a2.js','data/b1.js','data/b2.js','data/c1.js','data/c2.js'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(CACHE).then(c=>c.addAll(CORE)).then(()=>self.skipWaiting()))});

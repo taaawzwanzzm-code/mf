@@ -3,6 +3,7 @@ const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const LEVELS=['A1','A2','B1','B2','C1','C2'];
 const D=window.MF_DATA||{};
+applySampleLesson();
 const allUnits=()=>LEVELS.flatMap(lv=>(D[lv]?.units||[]).map(u=>({lv,u})));
 const allWords=()=>allUnits().flatMap(({lv,u})=>u.vocab.map(w=>({...w,lv,unit:u.id,topic:u.titleAr})));
 const store={get(k,d){try{const v=localStorage.getItem('mf.'+k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem('mf.'+k,JSON.stringify(v))}catch(e){}}};
@@ -112,7 +113,7 @@ function viewLesson(lv,id){const L=D[lv],u=L?.units.find(x=>x.id===+id);if(!u)re
  <div class="card"><h3>🎯 هدف الوحدة</h3><p>${esc(u.objective)}</p></div>
  <section class="block"><h2 class="title">📚 المفردات (15 كلمة)</h2><div style="overflow:auto"><table>
  <thead><tr><th>الفرنساوي</th><th>النطق IPA</th><th>النوع</th><th>المعنى</th><th>مثال</th><th>اسمع</th></tr></thead><tbody>
- ${u.vocab.map(w=>`<tr><td class="fr" lang="fr"><strong>${esc(w.fr)}</strong></td><td class="fr">${esc(w.ipa)}</td><td>${esc(w.gender)}</td><td>${esc(w.ar)}</td>
+ ${u.vocab.map(w=>`<tr><td class="fr" lang="fr"><strong>${esc(w.fr)}</strong></td><td class="fr">${esc(w.ipa)}</td><td><span class="gender ${w.gender==='مؤنث'?'f':'m'}">${esc(w.gender)}</span></td><td>${esc(w.ar)}</td>
  <td><span class="fr" lang="fr">${esc(w.ex)}</span><br><span class="muted">${esc(w.exAr)}</span></td><td>${speakBtn(w.base,w.audio)}</td></tr>`).join('')}
  </tbody></table></div><p><button class="btn small" id="addSrs">➕ ضيف كلمات الوحدة للمراجعة الذكية</button></p></section>
  <section class="block card"><h2 class="title">🧩 القاعدة: <span class="fr" lang="fr">${esc(u.grammar.title)}</span></h2>
@@ -149,7 +150,7 @@ function viewLesson(lv,id){const L=D[lv],u=L?.units.find(x=>x.id===+id);if(!u)re
  wireExercises($('#exBox'),ex,(c,t)=>{const pct=Math.round(c/t*100);
   $('#lessonResult').innerHTML=`<div class="card" style="text-align:center"><div class="celebrate">${pct>=70?'🎉':'💪'}</div>
   <h3>نتيجتك ${c}/${t} (${pct}%)</h3><p>${pct>=70?'أحسنت! الوحدة اتسجلت كمكتملة.':'راجع الكلمات وحاول تاني، انت قربت.'}</p></div>`;
-  if(pct>=70&&!state.done[lv+'-'+u.id]){state.done[lv+'-'+u.id]=pct;addXP(50,'لإكمال الوحدة')}else if(pct>=70)addXP(10,'للمراجعة');save()})}
+  if(pct>=70){celebrate();if(!state.done[lv+'-'+u.id]){state.done[lv+'-'+u.id]=pct;addXP(50,'لإكمال الوحدة')}else addXP(10,'للمراجعة')}save()})}
 function quizFromWords(words,n){return sample(words,n).map(w=>{const pool=words.filter(x=>x.ar!==w.ar);
  const opts=shuffle([w.ar,...sample(pool,3).map(x=>x.ar)]);
  return{q:`ما معنى <span class="fr" lang="fr">${esc(w.fr)}</span>؟`,options:opts,answer:opts.indexOf(w.ar),why:`«${w.fr}» معناها «${w.ar}».`,lv:w.lv}})}
@@ -361,6 +362,8 @@ function view404(){main.innerHTML=`<div class="card" style="text-align:center"><
  <h2>الصفحة دي مش موجودة</h2><p><a class="btn" href="#/home">ارجع للرئيسية</a></p></div>`}
 function router(){const parts=(location.hash.replace(/^#\//,'')||'home').split('/');
  const[page,a,b]=parts;window.scrollTo({top:0});
+ if(!matchMedia('(prefers-reduced-motion: reduce)').matches){main.classList.remove('page-enter');void main.offsetWidth;main.classList.add('page-enter');
+  requestAnimationFrame(()=>requestAnimationFrame(()=>main.classList.remove('page-enter')))}
  ({home:viewHome,levels:viewLevels,level:()=>viewLevel(a),lesson:()=>viewLesson(a,b),
    placement:viewPlacement,test:()=>viewTest(a,b),exam:()=>viewExam(a),vocab:viewVocab,
    grammar:viewGrammar,conjugation:viewConjugation,pronunciation:viewPronunciation,
@@ -371,3 +374,145 @@ window.addEventListener('hashchange',router);
 router();
 if('serviceWorker' in navigator&&location.protocol.startsWith('http')){
  navigator.serviceWorker.register('sw.js').catch(()=>{})}
+
+/* ===== Stage 1: premium home, motion, sample lesson A1-1 ===== */
+function applySampleLesson(){try{const u=D.A1.units[0];
+ u.titleAr='في المقهى: الأكل والشرب';u.titleFr='Au café';
+ u.objective='هدف CEFR A1: في نهاية الدرس هتقدر تطلب أكل وشرب في مقهى فرنسي وتتفاعل ببساطة مع الجرسون، تستخدم 15 كلمة بنوعها (مذكر/مؤنث) ونطقها الصح، وتصرّف أفعال -er في المضارع (je mange, nous mangeons…) عشان تتكلم عن عاداتك اليومية.';
+ u.explain='أول موقف حقيقي هتقابله في فرنسا: قاعد في مقهى وعايز تطلب. الدرس ده بيبني الموقف كلمة كلمة، وبعدين قاعدة المضارع اللي هتخليك تتكلم عن نفسك وعن غيرك.';
+ const V={'riz':['/ʁi/','Je mange du riz avec du poulet.','باكل رز مع فراخ.'],
+ 'viande':['/vjɑ̃d/','La viande est délicieuse.','اللحمة لذيذة.'],
+ 'poulet':['/pu.lɛ/','Le poulet est chaud.','الفراخ سخنة.'],
+ 'poisson':['/pwa.sɔ̃/','Je ne mange pas de poisson.','أنا مش باكل سمك.'],
+ 'œuf':['/œf/','Un œuf, s\u2019il vous plaît.','بيضة واحدة، من فضلك.'],
+ 'fromage':['/fʁɔ.maʒ/','Le fromage français est célèbre.','الجبنة الفرنسية مشهورة.'],
+ 'beurre':['/bœʁ/','Je mets du beurre sur le pain.','بحط زبدة على العيش.'],
+ 'sucre':['/sykʁ/','Tu veux du sucre dans le café ?','عايز سكر في القهوة؟'],
+ 'sel':['/sɛl/','Il n\u2019y a pas de sel.','مفيش ملح.'],
+ 'soupe':['/sup/','La soupe du jour est à la tomate.','شوربة اليوم بالطماطم.'],
+ 'salade':['/sa.lad/','Une salade verte, merci.','سلطة خضرا، شكرًا.'],
+ 'pomme':['/pɔm/','Je mange une pomme chaque matin.','باكل تفاحة كل صبح.'],
+ 'banane':['/ba.nan/','La banane est jaune.','الموزة صفرا.'],
+ 'orange':['/ɔ.ʁɑ̃ʒ/','Je bois un jus d\u2019orange.','بشرب عصير برتقال.'],
+ 'tomate':['/tɔ.mat/','La tomate est rouge.','الطماطم حمرا.']};
+ u.vocab.forEach(w=>{const v=V[w.base];if(v){w.ipa=v[0];w.ex=v[1];w.exAr=v[2]}});
+ u.grammar={title:'Le présent des verbes en -er',titleAr:'المضارع: أفعال -er',
+  when:'بتستخدمه لما تتكلم عن دلوقتي، أو عادة يومية، أو حقيقة ثابتة. أغلب أفعال الفرنساوي من النوع ده، فدي أهم قاعدة تبدأ بيها.',
+  form:'شيل -er من آخر الفعل وحط النهاية حسب الفاعل: je -e · tu -es · il/elle -e · nous -ons · vous -ez · ils/elles -ent. النهايات دي أغلبها مش بيتنطق، فالنطق بيبقى واحد تقريبًا وده بيخدع العربي في الأول!',
+  examples:[{t:'Je mange une salade.',ar:'أنا باكل سلطة.'},{t:'Nous mangeons du fromage.',ar:'احنا بناكل جبنة. (خد بالك: mangeons فيها e زيادة عشان الـ g تفضل ناعمة)'},{t:'Vous parlez français ?',ar:'انتوا بتتكلموا فرنساوي؟'}],
+  mistakes:[{w:'Je mangeons du riz.',r:'Je mange du riz.',why:'مع je النهاية -e بس؛ -ons دي بتاعة nous.'},
+   {w:'Ils mange du poisson.',r:'Ils mangent du poisson.',why:'مع ils/elles النهاية -ent مكتوبة حتى لو مش بتتنطق.'},
+   {w:'Nous mangons.',r:'Nous mangeons.',why:'فعل manger بيحتفظ بـ e قبل -ons: mangeons، عشان صوت الـ g.'}],
+  quiz:u.grammar.quiz};
+ u.dialogue=[
+  {fr:'Bonjour ! Bienvenue au café.',ar:'صباح الخير! أهلًا بيك في المقهى.'},
+  {fr:'Bonjour. Je voudrais une soupe, s\u2019il vous plaît.',ar:'صباح الخير. عايز شوربة، من فضلك.'},
+  {fr:'La soupe du jour est à la tomate. Et comme plat ?',ar:'شوربة اليوم بالطماطم. وطبق رئيسي إيه؟'},
+  {fr:'Du poulet avec du riz, merci.',ar:'فراخ مع رز، شكرًا.'},
+  {fr:'Vous voulez une salade aussi ?',ar:'عايز سلطة كمان؟'},
+  {fr:'Oui, une petite salade. Et un jus d\u2019orange.',ar:'أيوه، سلطة صغيرة. وعصير برتقال.'},
+  {fr:'Très bien. Bon appétit !',ar:'تمام جدًا. بالهنا والشفا!'},
+  {fr:'Merci beaucoup !',ar:'شكرًا جدًا!'}];
+ u.reading={fr:'Le matin, Karim prend son petit déjeuner au café près de la gare. Il mange un œuf, du fromage et une banane. Il boit un jus d\u2019orange sans sucre. Le serveur est gentil et le café est calme. Karim aime ce moment avant le travail.',
+  ar:'الصبح، كريم بيفطر في المقهى اللي جنب المحطة. بياكل بيضة وجبنة وموزة. بيشرب عصير برتقال من غير سكر. الجرسون لطيف والمقهى هادي. كريم بيحب اللحظة دي قبل الشغل.'};
+ u.writing={prompt:'اكتب 5 جمل بالفرنساوي عن فطارك: إيه بتاكل وتشرب، وفين، ومع مين. استخدم je مع فعل -er واحد على الأقل و5 كلمات من الدرس.',
+  model:'Le matin, je mange un œuf et du fromage. Je bois un jus d\u2019orange. Je mange aussi une pomme. Je prends mon petit déjeuner à la maison avec ma famille. J\u2019aime le matin calme.'};
+}catch(e){}}
+function sampleExercises(u){const v=u.vocab,w=n=>v.find(x=>x.base===n);
+ const ex=[];const mk=(q,options,answer,why,extra={})=>ex.push({q,options,answer,why,...extra});
+ mk('ما معنى <span class="fr" lang="fr">la soupe</span>؟',['السلطة','الشوربة','الجبنة','الطماطم'],1,'la soupe = الشوربة، وهي مؤنث.');
+ mk('إزاي تقول «الفراخ» بالفرنساوي؟',['le poisson','le poulet','le fromage','le beurre'],1,'le poulet = الفراخ، مذكر.');
+ const lw=w('pomme');mk('اسمع واختر الكلمة اللي سمعتها:',['la banane','la pomme','l\u2019orange','la tomate'],1,'الكلمة هي la pomme = التفاحة.',{audio:lw.audio,audioText:'pomme'});
+ mk('<span class="fr" lang="fr">Je ___ une salade. (manger)</span>',['manges','mangeons','mange'],2,'مع je النهاية -e: je mange.');
+ mk('<span class="fr" lang="fr">Nous ___ du fromage. (manger)</span>',['mangons','mangeons','mangez'],1,'nous mangeons — الـ e بتفضل عشان صوت الـ g يبقى ناعم.');
+ mk('<span class="fr" lang="fr">Ils ___ français. (parler)</span>',['parle','parlez','parlent'],2,'مع ils النهاية -ent: ils parlent (مش بتتنطق).');
+ mk('كلمة <span class="fr" lang="fr">orange</span> مذكر ولا مؤنث؟',['مذكر','مؤنث'],1,'l\u2019orange مؤنث، والأداة بتتختصر لـ l\u2019 قبل حرف متحرك.');
+ mk('في الحوار، الزبون طلب إيه في الأول؟',['سلطة وعصير','شوربة','فراخ مع رز','قهوة بسكر'],1,'أول حاجة قالها: Je voudrais une soupe.');
+ mk('صح ولا غلط: <span class="fr" lang="fr">« Vous voulez une salade ? »</span> معناها «عايز سلطة؟» بصيغة الاحترام.',['صح','غلط'],0,'صح، vous هنا للاحترام مع شخص واحد.');
+ mk('اختر الجملة الصح:',['Je mange du riz.','Je mangeons du riz.','Je manges du riz.'],0,'مع je: je mange.');
+ ex.push({type:'input',q:'اكتب بالفرنساوي كلمة معناها «السكر» (من غير أداة):',accept:['sucre','le sucre'],why:'الإجابة: le sucre /sykʁ/.'});
+ ex.push({type:'input',q:'كمّل: <span class="fr" lang="fr">Tu ___ français ? (parler)</span> — اكتب صيغة الفعل بس:',accept:['parles'],why:'مع tu النهاية -es: tu parles.'});
+ return ex}
+const _lessonExercises=lessonExercises;
+function lessonExercises(lv,u){return (lv==='A1'&&u.id===1)?sampleExercises(u):_lessonExercises(lv,u)}
+function grammarExplainerHTML(){const verbs={parler:'parl',manger:'mang',regarder:'regard',écouter:'écout'};
+ const ends=[['je','e'],['tu','es'],['il / elle','e'],['nous','ons'],['vous','ez'],['ils / elles','ent']];
+ return `<section class="block card" id="grammarAnim"><h2 class="title">🎬 القاعدة متحركة: جرّب بنفسك</h2>
+ <p class="muted">اختار فعل وشوف النهاية الدهبي بتتغير مع كل فاعل. الجذر ثابت، النهاية هي اللي بتتحرك.</p>
+ <div class="verb-switch" role="group" aria-label="اختر فعل">${Object.keys(verbs).map((v,i)=>`<button data-verb="${v}" aria-pressed="${i===0}">${v}</button>`).join('')}</div>
+ <div class="grammar-anim" lang="fr">${ends.map(([p,e])=>`<div class="row"><span class="pron">${p}</span><span><span class="stem">parl</span><span class="end">${e}</span></span></div>`).join('')}</div>
+ <p class="muted">ملحوظة نطق: نهايات je/tu/il/ils بتتنطق زي بعض تقريبًا، و-ent ساكتة. وmanger مع nous بتبقى <span class="fr" lang="fr"><strong>mangeons</strong></span>.</p></section>`}
+function injectGrammar(){if(location.hash!=='#/lesson/A1/1'||$('#grammarAnim'))return;
+ const cards=$$('main section.card');const g=cards.find(c=>c.textContent.includes('القاعدة:'));
+ if(g){g.insertAdjacentHTML('afterend',grammarExplainerHTML());
+  const stems={parler:'parl',manger:'mang',regarder:'regard',écouter:'écout'};
+  $$('#grammarAnim [data-verb]').forEach(b=>b.onclick=()=>{
+   $$('#grammarAnim [data-verb]').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));
+   $$('#grammarAnim .stem').forEach((s,i)=>{s.textContent=stems[b.dataset.verb]+(b.dataset.verb==='manger'&&i===3?'e':'')});
+   if(window.gsap&&!matchMedia('(prefers-reduced-motion: reduce)').matches)
+    gsap.from('#grammarAnim .end',{scale:1.35,duration:.35,stagger:.05,ease:'back.out(2)'})})}}
+new MutationObserver(()=>injectGrammar()).observe(main,{childList:true});
+function celebrate(){if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+ const c=document.createElement('canvas');c.id='confetti';document.body.appendChild(c);
+ const x=c.getContext('2d');c.width=innerWidth;c.height=innerHeight;
+ const cols=['#1d4ed8','#d97706','#be123c','#fbbf24','#ffffff'];
+ const ps=Array.from({length:130},()=>({x:Math.random()*c.width,y:-20-Math.random()*c.height*.4,
+  w:6+Math.random()*7,h:8+Math.random()*8,vy:2.2+Math.random()*3,vx:-1.6+Math.random()*3.2,
+  r:Math.random()*Math.PI,vr:-.12+Math.random()*.24,col:cols[Math.floor(Math.random()*cols.length)]}));
+ const t0=performance.now();
+ (function frame(t){x.clearRect(0,0,c.width,c.height);
+  ps.forEach(p=>{p.y+=p.vy;p.x+=p.vx;p.r+=p.vr;x.save();x.translate(p.x,p.y);x.rotate(p.r);
+   x.fillStyle=p.col;x.fillRect(-p.w/2,-p.h/2,p.w,p.h);x.restore()});
+  if(t-t0<2600)requestAnimationFrame(frame);else c.remove()})(t0)}
+function viewHome(){const done=Object.keys(state.done).length;
+ const sky=`<svg class="hero-sky" viewBox="0 0 1200 300" preserveAspectRatio="none" aria-hidden="true">
+  <path d="M0 300 L0 230 L120 230 L120 190 L240 190 L240 240 L360 240 L360 170 L470 170 L470 300 Z" fill="#ffffff14"/>
+  <path d="M560 300 L600 90 L615 40 L630 90 L670 300 L640 300 L628 210 L602 210 L590 300 Z" fill="#fbbf2433"/>
+  <path d="M615 40 L615 18" stroke="#fbbf24" stroke-width="4"/><circle cx="615" cy="14" r="6" fill="#fbbf24"/>
+  <path d="M720 300 L720 200 L840 200 L840 160 L960 160 L960 235 L1080 235 L1080 205 L1200 205 L1200 300 Z" fill="#ffffff14"/>
+  <circle cx="180" cy="70" r="34" fill="#f59e0b33"/><circle cx="1040" cy="60" r="22" fill="#f43f5e33"/></svg>`;
+ main.innerHTML=`
+ <section class="hero">${sky}
+ <span class="word-chip" style="top:12%;inset-inline-end:6%">merci</span>
+ <span class="word-chip" style="top:34%;inset-inline-end:16%;animation-delay:1.4s">bonjour</span>
+ <span class="word-chip" style="bottom:26%;inset-inline-end:5%;animation-delay:2.6s">liberté</span>
+ <div class="hero-inner"><div class="big-fr hero-anim">Bonjour !</div>
+ <h1 class="hero-anim">اتعلّم الفرنسية من الصفر… لحد الإتقان C2</h1>
+ <p class="hero-anim">72 وحدة في 6 مستويات، أكتر من 1000 كلمة بصوت فرنسي حقيقي، قواعد مشروحة بالعربي، تدريب نطق وكتابة، مراجعة ذكية، وامتحانات على نمط DELF وDALF — كل ده مجانًا ومن غير حساب.</p>
+ <div class="hero-cta hero-anim"><a class="btn gold" href="#/placement">اعرف مستواك في 3 دقائق</a>
+ <a class="btn ghost" style="color:#fff;border-color:#ffffff66" href="#/lesson/A1/1">جرّب الدرس النموذجي</a>
+ <a class="btn ghost" style="color:#fff;border-color:#ffffff66" href="#/levels">تصفح المستويات</a></div>
+ <p class="fr hero-anim" lang="fr">A1 → A2 → B1 → B2 → C1 → C2 · 72 unités · 1080 mots</p></div></section>
+ <div class="marquee" aria-hidden="true"><span class="marquee-track">${'bonjour · merci · café · amour · liberté · voyage · musique · rêve · soleil · Paris · '.repeat(4)}</span></div>
+ <section class="block grid c4">
+  <div class="card reveal"><div class="stat">${state.xp}</div>نقطة XP</div>
+  <div class="card reveal"><div class="stat">${state.streak} 🔥</div>أيام متواصلة</div>
+  <div class="card reveal"><div class="stat">${done}/72</div>وحدة خلصتها</div>
+  <div class="card reveal"><div class="stat">${dueCards().length}</div>بطاقة مراجعة مستحقة</div>
+ </section>
+ <section class="block reveal"><h2 class="title">رحلتك من A1 إلى C2</h2><div class="journey">
+ ${LEVELS.map((lv,i)=>`${i?'<span class="arrow">→</span>':''}<a class="step" style="--c:${D[lv].color}" href="#/level/${lv}">${lv}<br><small>${levelProgress(lv)}%</small></a>`).join('')}
+ </div></section>
+ <section class="block"><h2 class="title">إزاي MF بيعلّمك؟</h2><div class="story">
+  <div class="story-step reveal"><div class="story-num">1</div><div class="card"><h3>افهم بالعربي، مارس بالفرنساوي</h3><p>كل قاعدة مشروحة ببساطة بالعربي، وبعدها حوار وتمارين فرنسية حقيقية بتصحيح فوري وشرح لكل غلطة.</p></div></div>
+  <div class="story-step reveal"><div class="story-num">2</div><div class="card"><h3>اسمع واتكلم من أول يوم</h3><p>كل كلمة بصوت فرنسي مسجل ونطق بطيء، ومدرب نطق بتسجيل وتشغيل وتعرف على الكلام.</p><a class="btn small" href="#/pronunciation">اتدرب على النطق</a></div></div>
+  <div class="story-step reveal"><div class="story-num">3</div><div class="card"><h3>راجع في الوقت الصح</h3><p>مراجعة ذكية بتكرر الكلمة قبل ما تنساها، مع XP وسلسلة أيام وشارات وامتحانات مستوى.</p><a class="btn small" href="#/review">راجع دلوقتي</a></div></div>
+ </div></section>
+ <section class="block"><h2 class="title">المستويات الستة</h2><div class="grid c3">
+ ${LEVELS.map(lv=>`<a class="card level-card reveal" style="--c:${D[lv].color}" href="#/level/${lv}"><div class="level-badge">${lv}</div><h3>${D[lv].nameAr}</h3><p class="fr muted" lang="fr">${esc(D[lv].nameFr)}</p><div class="progress"><i style="width:${levelProgress(lv)}%"></i></div><p class="muted">${levelProgress(lv)}% · 12 وحدة</p></a>`).join('')}
+ </div></section>`;
+ animateIn()}
+function animateIn(){const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+ if(reduced){$$('.reveal').forEach(e=>{e.style.opacity=1;e.style.transform='none'});return}
+ if(window.gsap){gsap.from('.hero-anim',{opacity:0,y:26,duration:.8,stagger:.1,ease:'power3.out'});
+  gsap.from('.word-chip',{opacity:0,scale:.7,duration:.7,stagger:.15,delay:.4,ease:'back.out(1.8)'})}
+ const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){
+  if(window.gsap)gsap.to(e.target,{opacity:1,y:0,duration:.65,ease:'power3.out'});
+  else{e.target.style.opacity=1;e.target.style.transform='none'}
+  io.unobserve(e.target)}}),{threshold:.12});
+ $$('.reveal').forEach(e=>io.observe(e))}
+/* Lenis smooth scroll (optional, graceful offline fallback) */
+try{if(window.Lenis&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
+ const lenis=new Lenis({duration:1.05,smoothWheel:true});
+ const raf=t=>{lenis.raf(t);requestAnimationFrame(raf)};requestAnimationFrame(raf)}}catch(e){}
+injectGrammar();
