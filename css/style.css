@@ -1155,3 +1155,26 @@ section.block,.block{margin:2rem 0}
 @media(max-width:700px){.phero{min-height:560px;display:flex;align-items:flex-end}
  .phero-img{object-position:50% 18%}
  .phero-in{width:100%;padding-top:9rem}}
+
+/* ===== Stage 32: compact professional footer (user screenshot) ===== */
+.footer{display:grid;grid-template-columns:minmax(220px,1.4fr) 1fr 1fr;gap:1rem 2rem;align-items:start;padding:1.15rem clamp(1rem,3vw,2rem) .9rem;font-size:.82rem}
+.footer-about{max-width:340px;line-height:1.6}
+.footer-logo{width:46px;height:44px;margin-bottom:.3rem}
+.footer-col{display:grid;gap:0;align-content:start}
+.footer-h{margin:0 0 .35rem;color:var(--ink);font-weight:800;font-size:.85rem}
+.footer nav a{min-height:32px;display:flex;align-items:center;font-size:.83rem;padding:.1rem 0}
+.footer-social{display:flex;gap:.65rem;justify-content:center;width:100%;grid-column:1/-1;margin:.15rem 0 0}
+.social-btn{width:40px;height:40px;min-height:40px;padding:0;border-radius:50%;justify-content:center;box-shadow:0 4px 10px rgba(11,30,75,.18),inset 0 1px 0 rgba(255,255,255,.35)}
+.social-btn svg{width:19px;height:19px}
+.footer-credit{grid-column:1/-1;margin-top:.1rem;padding-top:.55rem}
+@media(max-width:640px){
+ .footer{grid-template-columns:1fr 1fr;gap:.9rem 1.4rem}
+ .footer-about{grid-column:1/-1;max-width:none}
+ .footer nav{grid-template-columns:1fr}
+}
+/* Stage 32b: minimal footer — site links only, social icons, credit */
+.footer{display:flex;flex-direction:column;align-items:center;gap:.55rem;text-align:center;padding:1rem 1rem .9rem}
+.footer-col{display:flex;flex-wrap:wrap;justify-content:center;gap:.2rem 1.3rem}
+.footer nav a{min-height:32px;font-size:.84rem}
+.footer-social{margin:.1rem 0 0}
+.footer .footer-col{display:flex;flex-direction:row;flex-wrap:wrap;justify-content:center;gap:.2rem 1.3rem}

@@ -1,5 +1,5 @@
 'use strict';
-const MF_BUILD=32;
+const MF_BUILD=33;
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const LEVELS=['A1','A2','B1','B2','C1','C2'];
@@ -110,8 +110,8 @@ let muted=store.get('muted',false);
 /* Stage 22: heavy data (deep vocab, culture, reading-comp, extra phrases,
    audio map ≈1.9MB) loads after first paint / on demand, not upfront.
    The service worker still precaches it in the background for offline. */
-const MF_LAZY={audio:'data/audio-map.js?v=32',extra:'data/extra.js?v=32',culture:'data/culture.js?v=32',rc:'data/reading-comp.js?v=32',
- libA:'data/library-a.js?v=32',libX:'data/library-extra.js?v=32',slang:'data/slang.js?v=32',libB:'data/library-b.js?v=32',libC:'data/library-c.js?v=32',lib31a:'data/library31-a.js?v=32',lib31b:'data/library31-b.js?v=32',practice:'data/practice31.js?v=32',deepA1:'data/deep-a1.js?v=32',deepA2:'data/deep-a2.js?v=32',deepB1:'data/deep-b1.js?v=32',deepB2:'data/deep-b2.js?v=32',deepC1:'data/deep-c1.js?v=32',deepC2:'data/deep-c2.js?v=32'};
+const MF_LAZY={audio:'data/audio-map.js?v=33',extra:'data/extra.js?v=33',culture:'data/culture.js?v=33',rc:'data/reading-comp.js?v=33',
+ libA:'data/library-a.js?v=33',libX:'data/library-extra.js?v=33',slang:'data/slang.js?v=33',libB:'data/library-b.js?v=33',libC:'data/library-c.js?v=33',lib31a:'data/library31-a.js?v=33',lib31b:'data/library31-b.js?v=33',practice:'data/practice31.js?v=33',deepA1:'data/deep-a1.js?v=33',deepA2:'data/deep-a2.js?v=33',deepB1:'data/deep-b1.js?v=33',deepB2:'data/deep-b2.js?v=33',deepC1:'data/deep-c1.js?v=33',deepC2:'data/deep-c2.js?v=33'};
 const _lazyDone={};
 function loadLazy(name){if(_lazyDone[name])return _lazyDone[name];
  _lazyDone[name]=new Promise(res=>{const s=document.createElement('script');s.src=MF_LAZY[name];
