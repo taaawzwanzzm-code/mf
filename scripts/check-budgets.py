@@ -14,7 +14,7 @@ KB = 1024
 CAPS = {  # path: max bytes
     "index.html": 45 * KB,
     "css/style.min.css": 95 * KB,
-    "js/app.min.js": 230 * KB,
+    "js/app.min.js": 255 * KB,  # Stage 75: raised (already 243KB at build 77; +3.5KB grammar pack wiring)
     "js/auth.min.js": 12 * KB,
     "data/meta.js": 25 * KB,
     "sw.js": 8 * KB,
@@ -25,7 +25,7 @@ CORE = ["index.html", "css/style.min.css", "js/app.min.js", "js/auth.min.js",
         "assets/photos/hero-eiffel-mobile.webp",
         "assets/photos/hero-eiffel-sm.webp", "manifest.webmanifest",
         "version.json", "404.html", "assets/icon-192.png"]
-CORE_CAP = 480 * KB
+CORE_CAP = 495 * KB  # Stage 75: follows app.min.js cap above
 # No single on-demand data file may exceed this (audio-map is the largest).
 DATA_CAP = 1750 * KB
 

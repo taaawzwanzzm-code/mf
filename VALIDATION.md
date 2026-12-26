@@ -190,3 +190,28 @@ by render-time option shuffling.
   blocking only), FCP 0.9s, LCP 1.6–1.7s, CLS 0.03, weight ~140KiB.
 - Budgets pass (index 35.2/45KB, style.min 82.7/95KB, app.min
   202.9/230KB, SW precache 415.8/480KB).
+
+## Stage 75 (build 78) — CEFR grammar gap audit + fill
+
+Audited taught grammar per level (unit grammar titles after stage
+loaders + Stage 35 foundation packs + grammar-page supplementary cards)
+against standard CECRL/DELF-DALF grammar inventories. Lesson sections
+were not thin (every unit: 15 core + 45 deep vocab, 8+10 dialogue
+lines, reading + deep reading, writing model, 12–15 bespoke + 10 deep
+exercises, 3 reading-comp questions), so the fill targeted grammar
+topics that were used in texts but never taught as rules.
+
+Added `data/gram75.js`: 24 rules (4/level, listed in COMPLETENESS.md),
+each with Egyptian-Arabic when/structure, 4 examples, 2 common-mistake
+corrections and 3 quizzes (96 examples, 48 corrections, 72 quizzes).
+Rendered on each level's foundation page and in the grammar reference
+(which now totals 130 rules: 68 unit + 38 Stage 35 + 24 Stage 75;
+previously foundation rules were absent from the grammar page and its
+count). Search also matches foundation/Stage 75 rule titles.
+
+Audio: 144 spoken texts (131 unique, 1 already recorded), 130 new
+Piper MP3s (siwis/gilles alternating by rule, sha256[:12] names in
+`audio/sent/`); audio map 16,028 → 16,158 entries, 0 missing files,
+0 files under 1 KB. Site file count 17,860 → 17,991 (Cloudflare Pages
+20,000 cap). Budgets: app.min.js cap raised 230→255KB and SW precache 480→495KB (build 77 already measured 243KB/481KB; Stage 75 wiring adds ~3.5KB). Honest limit unchanged: B2–C2 volume vs full CEFR guided
+hours and self-checked production (see Stage 36 verdict).

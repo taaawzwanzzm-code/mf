@@ -1,5 +1,5 @@
 'use strict';
-const MF_BUILD=77;
+const MF_BUILD=78;
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const LEVELS=['A1','A2','B1','B2','C1','C2'];
@@ -9,12 +9,12 @@ if(window.applyStage2)applyStage2();
 if(window.applyStage3)applyStage3();
 if(window.applyStage4)applyStage4();
 const allUnits=()=>LEVELS.flatMap(lv=>(D[lv]?.units||[]).map(u=>({lv,u})));
-const LEVEL_SPEC={A1:{cumHours:'100',cumWords:1000,topics:'التحية والتعارف والأسرة والأرقام والوقت والأكل والسكن والشراء والاتجاهات',grammar:'المذكر والمؤنث والجمع · أدوات التعريف والتنكير والتجزئة · être وavoir وأفعال ‎-er‎ والأفعال الشائعة · صفات الملكية والإشارة · النفي ne…pas · الأسئلة · حروف المكان · المستقبل القريب · الأمر البسيط · بداية الماضي المركب · النطق: الأبجدية والحركات الأنفية والحروف الصامتة والربط liaison'},
-A2:{cumHours:'250',cumWords:2000,topics:'الروتين والسفر والصحة والشغل والدراسة والهوايات والطقس والذكريات',grammar:'passé composé مع avoir وêtre · imparfait · passé récent · الأفعال الضميرية · ضمائر COD وCOI وy وen · المقارنة والتفضيل · futur simple · الشرطي للتهذيب · si + présent · الضمائر الموصولة qui وque وoù'},
-B1:{cumHours:'400',cumWords:3000,topics:'التجارب والمشاريع والإعلام والبيئة والمجتمع وإبداء الرأي وحل مشكلة في السفر',grammar:'الفرق بين passé composé وimparfait · plus-que-parfait · conditionnel présent · subjonctif présent الأساسي · si + imparfait · dont · الضمائر المزدوجة · gérondif · المبني للمجهول · الكلام المنقول في المضارع · روابط السبب والنتيجة والهدف'},
-B2:{cumHours:'600',cumWords:5000,topics:'المناظرة والمقالات والاقتصاد والتكنولوجيا والثقافة والرسائل الرسمية وعرض رأي بحجج',grammar:'subjonctif présent وpassé · conditionnel passé · si + plus-que-parfait · الضمائر الموصولة المركبة lequel وauquel وduquel · الكلام المنقول في الماضي وتوافق الأزمنة · futur antérieur · infinitif passé · التحويل للمصادر nominalisation · روابط المعارضة والتنازل · التوكيد ce qui / ce que'},
-C1:{cumHours:'800',cumWords:8000,topics:'نصوص أكاديمية ومهنية طويلة ومحاضرات وتلخيص وتركيب synthèse ومقال حجاجي ومستويات الأسلوب',grammar:'كل ما سبق بدقة · التعرف على passé simple · ne explétif · حالات subjonctif المتقدمة · اتفاق اسم المفعول في الحالات الصعبة · تنويع تركيب الجملة · الروابط المتقدمة quoique وnéanmoins وor وdès lors'},
-C2:{cumHours:'1000–1200',cumWords:10000,topics:'الأدب والصحافة المتخصصة والتعبيرات الاصطلاحية والسخرية والتلميح واللهجات الفرنكوفونية وإعادة الصياغة والإقناع بدقة عالية',grammar:'التمكن الكامل · passé antérieur والأزمنة الأدبية · subjonctif imparfait للفهم · الفروق الأسلوبية الدقيقة'}};
+const LEVEL_SPEC={A1:{cumHours:'100',cumWords:1000,topics:'التحية والتعارف والأسرة والأرقام والوقت والأكل والسكن والشراء والاتجاهات',grammar:'المذكر والمؤنث والجمع · أدوات التعريف والتنكير والتجزئة · être وavoir وأفعال ‎-er‎ والأفعال الشائعة · صفات الملكية والإشارة · النفي ne…pas · الأسئلة · حروف المكان · المستقبل القريب · الأمر البسيط · بداية الماضي المركب · النطق: الأبجدية والحركات الأنفية والحروف الصامتة والربط liaison · c\u2019est / il est / il y a · الضمائر المؤكدة moi/toi · البلاد والمواصلات à/en/au/aux · أفعال ‎-ir‎ و‎-re‎'},
+A2:{cumHours:'250',cumWords:2000,topics:'الروتين والسفر والصحة والشغل والدراسة والهوايات والطقس والذكريات',grammar:'passé composé مع avoir وêtre · imparfait · passé récent · الأفعال الضميرية · ضمائر COD وCOI وy وen · المقارنة والتفضيل · futur simple · الشرطي للتهذيب · si + présent · الضمائر الموصولة qui وque وoù · النفي jamais/plus/rien/personne/que · مدة الزمن depuis/pendant/il y a · tout/chaque/plusieurs · en train de وvenir de وil faut'},
+B1:{cumHours:'400',cumWords:3000,topics:'التجارب والمشاريع والإعلام والبيئة والمجتمع وإبداء الرأي وحل مشكلة في السفر',grammar:'الفرق بين passé composé وimparfait · plus-que-parfait · conditionnel présent · subjonctif présent الأساسي · si + imparfait · dont · الضمائر المزدوجة · gérondif · المبني للمجهول · الكلام المنقول في المضارع · روابط السبب والنتيجة والهدف · ضمائر الملكية والإشارة le mien/celui-ci · indicatif ولا subjonctif بعد que · avant de/après avoir · التوكيد c\u2019est… qui/que'},
+B2:{cumHours:'600',cumWords:5000,topics:'المناظرة والمقالات والاقتصاد والتكنولوجيا والثقافة والرسائل الرسمية وعرض رأي بحجج',grammar:'subjonctif présent وpassé · conditionnel passé · si + plus-que-parfait · الضمائر الموصولة المركبة lequel وauquel وduquel · الكلام المنقول في الماضي وتوافق الأزمنة · futur antérieur · infinitif passé · التحويل للمصادر nominalisation · روابط المعارضة والتنازل · التوكيد ce qui / ce que · السببية faire + infinitif · الأفعال وحروف جرها · au cas où وsi seulement · التراكيب غير الشخصية il s\u2019agit de'},
+C1:{cumHours:'800',cumWords:8000,topics:'نصوص أكاديمية ومهنية طويلة ومحاضرات وتلخيص وتركيب synthèse ومقال حجاجي ومستويات الأسلوب',grammar:'كل ما سبق بدقة · التعرف على passé simple · ne explétif · حالات subjonctif المتقدمة · اتفاق اسم المفعول في الحالات الصعبة · تنويع تركيب الجملة · الروابط المتقدمة quoique وnéanmoins وor وdès lors · الجملة الحالية participiale · avoir beau وà force de وfaute de · التحفظ il se peut que/soi-disant · القلب بعد peut-être/à peine/ainsi'},
+C2:{cumHours:'1000–1200',cumWords:10000,topics:'الأدب والصحافة المتخصصة والتعبيرات الاصطلاحية والسخرية والتلميح واللهجات الفرنكوفونية وإعادة الصياغة والإقناع بدقة عالية',grammar:'التمكن الكامل · passé antérieur والأزمنة الأدبية · subjonctif imparfait للفهم · الفروق الأسلوبية الدقيقة · الأزمنة النادرة passé surcomposé · لغة القانون attendu que/nonobstant · الصور البلاغية litote/hyperbole/chiasme · الأفعال الناقصة ci-gît/ouï dire'}};
 const LEVEL_HOURS=Object.fromEntries(LEVELS.map(lv=>[lv,`حوالي <bdi dir="ltr">${LEVEL_SPEC[lv].cumHours}</bdi> ساعة تراكمية من الصفر (CECRL) · هدف الكلمات التراكمي <bdi dir="ltr">${LEVEL_SPEC[lv].cumWords.toLocaleString('en-US')}</bdi> كلمة · كلمات الموقع لحد المستوى ده <bdi dir="ltr">${(LEVELS.indexOf(lv)+1)*720}</bdi> كلمة بصوتها، والباقي بيتبني من المكتبة والقراءة والممارسة`]));
 const deepUnit=(lv,id)=>((window.MF_DEEP||{})[lv]||{})[id]||null;
 const deepWords=(lv,id)=>{const d=deepUnit(lv,id);return d?(d.vocab||[]).map(w=>({fr:w[0],base:w[1],ar:w[2],gender:w[3],ipa:w[4],ex:w[5],exAr:w[6],audio:''})):[]};
@@ -242,8 +242,8 @@ let muted=store.get('muted',false);
 /* Stage 22: heavy data (deep vocab, culture, reading-comp, extra phrases,
    audio map ≈1.9MB) loads after first paint / on demand, not upfront.
    The service worker still precaches it in the background for offline. */
-const MF_LAZY={audio:'data/audio-map.js?v=77',extra:'data/extra.js?v=77',culture:'data/culture.js?v=77',rc:'data/reading-comp.js?v=77',
- libA:'data/library-a.js?v=77',libX:'data/library-extra.js?v=77',slang:'data/slang.js?v=77',libB:'data/library-b.js?v=77',libC:'data/library-c.js?v=77',lib31a:'data/library31-a.js?v=77',lib31b:'data/library31-b.js?v=77',lib51:'data/library51.js?v=77',lib73:'data/library73.js?v=77',practice:'data/practice31.js?v=77',foundA:'data/found35-a.js?v=77',foundB:'data/found35-b.js?v=77',foundC:'data/found35-c.js?v=77',deepA1:'data/deep-a1.js?v=77',deepA2:'data/deep-a2.js?v=77',deepB1:'data/deep-b1.js?v=77',deepB2:'data/deep-b2.js?v=77',deepC1:'data/deep-c1.js?v=77',deepC2:'data/deep-c2.js?v=77',freedict:'data/free-dict.js?v=77'};
+const MF_LAZY={audio:'data/audio-map.js?v=78',extra:'data/extra.js?v=78',culture:'data/culture.js?v=78',rc:'data/reading-comp.js?v=78',
+ libA:'data/library-a.js?v=78',libX:'data/library-extra.js?v=78',slang:'data/slang.js?v=78',libB:'data/library-b.js?v=78',libC:'data/library-c.js?v=78',lib31a:'data/library31-a.js?v=78',lib31b:'data/library31-b.js?v=78',lib51:'data/library51.js?v=78',lib73:'data/library73.js?v=78',practice:'data/practice31.js?v=78',foundA:'data/found35-a.js?v=78',foundB:'data/found35-b.js?v=78',foundC:'data/found35-c.js?v=78',deepA1:'data/deep-a1.js?v=78',deepA2:'data/deep-a2.js?v=78',deepB1:'data/deep-b1.js?v=78',deepB2:'data/deep-b2.js?v=78',deepC1:'data/deep-c1.js?v=78',deepC2:'data/deep-c2.js?v=78',freedict:'data/free-dict.js?v=78',gram75:'data/gram75.js?v=78'};
 const _lazyDone={};
 /* Stage 53 load safeguards: every dynamic script gets a 20s timeout and
    one retry; failure resolves false (never hangs, never loops) and the
@@ -602,14 +602,14 @@ function viewLevel(lv){const L=D[lv];if(!L)return view404();
  </ol>
  <section class="block"><h3 class="title">${icon('target','section-icon')} تدريب ومكتبة مستوى ${lv}</h3>
  <div class="tools bento-grid">
-  <a class="tool" href="#/foundation/${lv}"><span class="tool-icon">${icon('blocks')}</span><h3>${lv==='A1'?'البداية الصح + إكمال قواعد':'إكمال قواعد ومحادثة'} ${lv}</h3><p>${lv==='A1'?'الحروف والأرقام والتحية والتعارف والأسرة، وقواعد A1 الناقصة ومحادثة أول لقاء — ابدأ من هنا قبل الوحدة 1.':'القواعد اللي كانت ناقصة في المستوى ده بشرح وأمثلة بصوتها واختبار، ومحادثة موقف كاملة بصوتين.'}</p><span class="text-link">افتح الإكمال ←</span></a>
+  <a class="tool" href="#/foundation/${lv}"><span class="tool-icon">${icon('blocks')}</span><h3>${lv==='A1'?'البداية الصح + إكمال قواعد':'إكمال قواعد ومحادثة'} ${lv}</h3><p>${lv==='A1'?'الحروف والأرقام والتحية والتعارف والأسرة، وقواعد A1 الناقصة و4 قواعد إكمال إضافية ومحادثة أول لقاء — ابدأ من هنا قبل الوحدة 1.':'القواعد اللي كانت ناقصة في المستوى ده و4 قواعد إكمال إضافية بشرح وأمثلة بصوتها واختبارات، ومحادثة موقف كاملة بصوتين.'}</p><span class="text-link">افتح الإكمال ←</span></a>
   <a class="tool" href="#/practice/${lv}"><span class="tool-icon">${icon('target')}</span><h3>تدريب مكثف ${lv}</h3><p>60 تدريب قواعد ومفردات و9 مهام كتابة بنماذج و9 مهام تحدث بعبارات بصوتها المسجل.</p><span class="text-link">ابدأ التدريب ←</span></a>
   <a class="tool" href="#/exams/${lv}"><span class="tool-icon">${icon('grad')}</span><h3>امتحانات أقسام ${lv}</h3><p>امتحان مستقل للمفردات والقواعد والاستماع والقراءة والتصريف والنطق، وشامل مصغر — أسئلة جديدة كل مرة ونتيجة محفوظة لكل قسم.</p><span class="text-link">افتح الامتحانات ←</span></a>
   <a class="tool" href="#/library/${lv}"><span class="tool-icon">${icon('book')}</span><h3>رف مكتبة ${lv}</h3><p>قصص ومحادثات ونصوص قراءة على مستواك، مترجمة وبصوت مسجل وأسئلة فهم.</p><span class="text-link">ادخل الرف ←</span></a>
  </div></section>
  <section class="block"><h3 class="title">${icon('play','section-icon')} فيديوهات حوارات ومواقف — مستوى ${lv}</h3>
  <p class="muted">اسمع الموقف واقرأ الترجمة تحت كل جملة، وبعدين عيده وكرر بصوت عالي. فيديوهات كرتون متحركة بمونتاج سينمائي: لقطات قريبة على اللي بيتكلم ورد فعل اللي بيسمع، الشخصيات بتمثّل بإيديها وتعبيرات وشها وهي بتتكلم بصوتين، وكل كلمة فرنساوي بتتلوّن وهي بتتقال مع ترجمتها بالعربي، ومن غير موسيقى خالص.</p>
- <div class="video-grid">${[1,2,3,4,5,6,7,8,9,10,11,12].map(n=>{const uu=L.units[n-1];return `<figure class="video-card"><video controls preload="none" playsinline aria-label="فيديو حوار فرنسي بالترجمة" poster="assets/photos/${['croissant','cafe','study','library','library','croissant','eiffel','hero-paris','hero-paris','study','study','eiffel'][n-1]}-sm.webp" src="videos/${lv.toLowerCase()}-${n}.mp4?v=77"></video><figcaption>وحدة ${n}: ${esc(uu.titleAr)}</figcaption></figure>`}).join('')}</div></section>
+ <div class="video-grid">${[1,2,3,4,5,6,7,8,9,10,11,12].map(n=>{const uu=L.units[n-1];return `<figure class="video-card"><video controls preload="none" playsinline aria-label="فيديو حوار فرنسي بالترجمة" poster="assets/photos/${['croissant','cafe','study','library','library','croissant','eiffel','hero-paris','hero-paris','study','study','eiffel'][n-1]}-sm.webp" src="videos/${lv.toLowerCase()}-${n}.mp4?v=78"></video><figcaption>وحدة ${n}: ${esc(uu.titleAr)}</figcaption></figure>`}).join('')}</div></section>
  <section class="block"><h3 class="title">${icon('globe','section-icon')} تعبيرات وثقافة — مستوى ${lv}</h3>
  <p class="muted">تعبيرات اصطلاحية بصوتها وملاحظات ثقافية عن فرنسا والعالم الناطق بالفرنساوي على قد مستواك.</p>
  <p><a class="btn" href="#/culture/${lv}">افتح تعبيرات وثقافة ${lv}</a></p></section>`}
@@ -721,7 +721,7 @@ function viewLesson(lv,id){const L=D[lv],u=L?.units.find(x=>x.id===+id);if(!u)re
   if(deep.dialogue&&deep.dialogue.length)steps.push(['حوار موقف كامل','message','step-deep-dialogue',
    `<p class="muted">موقف حقيقي كامل — اسمع كل سطر وكرره، وبعدين مثّل الحوار بصوت عالي لوحدك.</p><div class="dialogue">
    ${deep.dialogue.map((d,i)=>`<div class="bubble ${i%2?'alt':''}"><span class="fr" lang="fr">${esc(d[1])}</span> ${speakBtn(d[1])}<br><span class="muted">${esc(d[2])}</span></div>`).join('')}</div>
-   ${`<p class="muted">نفس الموقف فيديو كرتون متحرك بالترجمة:</p><figure class="video-card lesson-video"><video controls preload="none" playsinline aria-label="فيديو حوار فرنسي بالترجمة" src="videos/${lv.toLowerCase()}-${u.id}.mp4?v=77"></video></figure>`}`]);
+   ${`<p class="muted">نفس الموقف فيديو كرتون متحرك بالترجمة:</p><figure class="video-card lesson-video"><video controls preload="none" playsinline aria-label="فيديو حوار فرنسي بالترجمة" src="videos/${lv.toLowerCase()}-${u.id}.mp4?v=78"></video></figure>`}`]);
   if(deep.dialogue&&deep.dialogue.length>=6)steps.push(['تدريب استماع','volume','step-listening',
    `<p class="muted">اسمع الجملة من غير ما تقرأها، واختار معناها الصح. ده تدريب ودنك على الفرنساوي الحقيقي — عيد الصوت وبطّئه لو احتجت.</p><div id="listenBox"></div><div id="listenResult"></div>`]);
   if(deep.reading)steps.push(['قراءة موسّعة','book','step-deep-reading',
@@ -1236,28 +1236,30 @@ function viewVocab(){main.innerHTML=`<h2 class="title">${icon('book','section-ic
  $('#dictLv').onchange=render;
  if(dictDataReady())render();
  else ensureDictData().then(()=>{if($('#dictQ'))render()})}
-function viewGrammar(){const totalRules=LEVELS.reduce((n,lv)=>n+new Set(D[lv].units.map(u=>u.grammar.title)).size,0);
+function viewGrammar(){
+ /* Stage 75: grammar reference now includes unit rules + Stage 35
+    foundation packs + Stage 75 gap pack, all searchable per level. */
+ const extraRules=lv=>[
+  ...(((window.MF_FOUND35||{})[lv]||{}).grammar||[]).map(g=>({g:{title:g.t,titleAr:g.ta,when:g.ex,form:'',
+    examples:(g.examples||[]).map(x=>({t:x[0],ar:x[1]})),mistakes:[],quiz:g.quiz?[g.quiz]:[]},lv,unit:0})),
+  ...(((window.MF_GRAM75||{})[lv])||[]).map(g=>({g:{title:g.t,titleAr:g.ta,when:g.when,form:g.form,
+    examples:(g.ex||[]).map(x=>({t:x[0],ar:x[1]})),
+    mistakes:(g.mis||[]).map(m=>({w:m[0],r:m[1],why:m[2]})),quiz:g.quiz||[]},lv,unit:0}))];
+ const unitRules=lv=>[...new Map(D[lv].units.map(u=>[u.grammar.title,{g:u.grammar,lv,unit:u.id}])).values()];
+ const totalRules=LEVELS.reduce((n,lv)=>n+unitRules(lv).length+extraRules(lv).length,0);
  const rules={};let ri=0;
- const SUPP=[['Le passé récent — الماضي القريب (A2)','لما حاجة حصلت من لحظات: venir de + infinitif. مثال: Je viens de manger = لسه واكل دلوقتي.',
-  [['Je viens de finir mes devoirs.','لسه مخلّص واجبي دلوقتي.'],['Elle vient de partir.','هي لسه ماشية من لحظات.'],['Nous venons d\u2019arriver à Paris.','احنا لسه واصلين باريس.']]],
-  ['L\u2019infinitif passé — المصدر الماضي (B2)','بعد après: après avoir / être + participe passé، لما الفاعل واحد. مثال: Après avoir mangé, je suis sorti.',
-  [['Après avoir étudié, elle a réussi.','بعد ما ذاكرت، نجحت.'],['Après être arrivé, il a téléphoné.','بعد ما وصل، اتصل.'],['Merci d\u2019avoir attendu.','شكرًا إنك استنيت.']]]];
  main.innerHTML=`<h2 class="title">${icon('blocks','section-icon')} مرجع القواعد</h2>
- <p class="muted">${totalRules} قاعدة مرتبة بالمستوى وبترتيب ظهورها في الوحدات، كل واحدة بشرح وتركيب وأمثلة بصوتها وأخطاء شائعة واختبار سريع. اختر مستواك أو ابحث، وافتح القاعدة اللي عايز تراجعها — ولو لسه بتتعلمها أول مرة، ادرسها جوه درسها بالترتيب.</p>
+ <p class="muted">${totalRules} قاعدة مرتبة بالمستوى: قواعد الوحدات بترتيب ظهورها، وبعدها قواعد الإكمال اللي بتسد فجوات منهج CECRL في كل مستوى. كل قاعدة بشرح وتركيب وأمثلة بصوتها المسجل وأخطاء شائعة عند العرب واختبار سريع. اختر مستواك أو ابحث، وافتح القاعدة اللي عايز تراجعها — ولو لسه بتتعلمها أول مرة، ادرسها جوه درسها أو صفحة إكمال مستواك بالترتيب.</p>
  <input id="gramQ" type="search" placeholder="ابحث في القواعد بالفرنساوي أو العربي… (مثال: subjonctif أو الماضي)" aria-label="بحث في القواعد">
  <p class="muted" id="gramCount" aria-live="polite"></p>
- <section class="block"><h3>قواعد تكميلية من منهج CECRL</h3>
- ${SUPP.map(([t,d,exs])=>`<article class="card"><h4><span class="fr" lang="fr">${esc(t.split(' — ')[0])}</span> — ${esc(t.split(' — ')[1]||'')}</h4><p>${esc(d)}</p>
- ${exs.map(([fr,ar])=>`<p class="grammar-ex"><span class="fr" lang="fr">${esc(fr)}</span> ${speakBtn(fr)}<br><span class="muted">${esc(ar)}</span></p>`).join('')}</article>`).join('')}
- </section>
  <div class="filter-pills" role="group" aria-label="تصفية حسب المستوى">
   <button type="button" data-glv="" aria-pressed="true">كل المستويات</button>
   ${LEVELS.map(lv=>`<button type="button" data-glv="${lv}" aria-pressed="false">${lv}</button>`).join('')}
  </div>
- ${LEVELS.map(lv=>`<section class="block grammar-level" data-level="${lv}"><h3>${lv} — ${D[lv].nameAr}</h3>
- ${[...new Map(D[lv].units.map(u=>[u.grammar.title,{g:u.grammar,unit:u.id}])).values()].map(({g,unit})=>{const id=ri++;rules[id]={g,lv,unit};return `
+ ${LEVELS.map(lv=>`<section class="block grammar-level" data-level="${lv}"><h3>${lv} — ${D[lv].nameAr} (${unitRules(lv).length+extraRules(lv).length} قاعدة)</h3>
+ ${[...unitRules(lv),...extraRules(lv)].map(({g,unit})=>{const id=ri++;rules[id]={g,lv,unit};return `
  <details class="grammar-acc" data-rule="${id}" data-search="${esc((g.title+' '+g.titleAr+' '+g.when).toLowerCase())}"><summary><span class="fr" lang="fr">${esc(g.title)}</span> — ${esc(g.titleAr)}
-  <span class="pill">${lv} · وحدة ${unit}</span></summary><div class="grammar-body"></div>
+  <span class="pill">${lv} · ${unit?'وحدة '+unit:'إكمال'}</span></summary><div class="grammar-body"></div>
  </details>`}).join('')}
  </section>`).join('')}`;
  /* Stage 22: rule bodies render on first open only (was ~900KB DOM upfront) */
@@ -1266,15 +1268,15 @@ function viewGrammar(){const totalRules=LEVELS.reduce((n,lv)=>n+new Set(D[lv].un
   const{g,lv,unit}=rules[acc.dataset.rule];
   acc.querySelector('.grammar-body').innerHTML=`
   <div class="grammar-part"><h3>إمتى تستخدمها؟</h3><p>${esc(g.when)}</p></div>
-  <div class="grammar-part"><h3>التركيب</h3><p class="grammar-form">${esc(g.form)}</p></div>
+  ${g.form?`<div class="grammar-part"><h3>التركيب</h3><p class="grammar-form">${esc(g.form)}</p></div>`:''}
   <div class="grammar-part"><h3>أمثلة</h3>
   ${g.examples.map(e=>`<p class="grammar-ex"><span class="fr" lang="fr">${esc(e.t)}</span> ${speakBtn(e.t)}<br><span class="muted">${esc(e.ar)}</span></p>`).join('')}</div>
   ${(g.mistakes||[]).length?`<div class="grammar-part"><h3>أخطاء شائعة عند العرب</h3>
   ${g.mistakes.map(m=>`<p class="mistake">${icon('alert')} <span class="fr" lang="fr"><s>${esc(m.w)}</s> ← <strong>${esc(m.r)}</strong></span> ${speakBtn(m.r)}<br><span class="muted">${esc(m.why)}</span></p>`).join('')}</div>`:''}
   ${(g.quiz||[]).length?`<div class="grammar-part"><h3>اختبر القاعدة</h3><div class="gram-quiz"></div></div>`:''}
-  <p><a class="text-link" href="#/lesson/${lv}/${unit}">ادرسها في وحدة ${unit} ←</a></p>`;
+  <p><a class="text-link" href="${unit?`#/lesson/${lv}/${unit}`:`#/foundation/${lv}`}">${unit?`ادرسها في وحدة ${unit}`:`ادرسها في إكمال مستوى ${lv}`} ←</a></p>`;
   const box=acc.querySelector('.gram-quiz');
-  if(box){const ex=(g.quiz||[]).slice(0,2).map(q=>({q:`<span class="fr" lang="fr">${esc(q.q)}</span>`,options:q.o,answer:q.a,why:q.why}));
+  if(box){const ex=(g.quiz||[]).map(q=>({q:`<span class="fr" lang="fr">${esc(q.q)}</span>`,options:q.o,answer:q.a,why:q.why}));
    if(ex.length){box.innerHTML=ex.map(exerciseHTML).join('');wireExercises(box,ex,c=>{if(c)addXP(3,'لمراجعة قاعدة')})}}
  }));
  let gLv='';
@@ -2300,11 +2302,15 @@ function viewSearch(){main.innerHTML=`<h2 class="title">${icon('search','section
    for(const kind of['stories','conversations','readings'])(L[kind]||[]).forEach((it,i)=>{
     if(foldFr(it.t).includes(fq)||foldAr(it.ta).includes(fq))libHits.push({lv,t:it.t,ta:it.ta,href:`#/library/${lv}/${kind}/${i}`})})}
   const us=allUnits().filter(({u})=>foldAr(u.titleAr).includes(fq)||foldFr(u.grammar.title).includes(fq)||foldFr(u.titleFr||'').includes(fq)).slice(0,20);
+  const gs=[];for(const lv of LEVELS){
+   (((window.MF_FOUND35||{})[lv]||{}).grammar||[]).forEach(g=>{if(foldFr(g.t).includes(fq)||foldAr(g.ta).includes(fq))gs.push({lv,t:g.t,ta:g.ta})});
+   (((window.MF_GRAM75||{})[lv])||[]).forEach(g=>{if(foldFr(g.t).includes(fq)||foldAr(g.ta).includes(fq))gs.push({lv,t:g.t,ta:g.ta})})}
   $('#searchOut').innerHTML=`<h3>كلمات (${words.length})</h3>${words.slice(0,30).map(w=>`<p><span class="fr" lang="fr"><strong>${esc(w.fr)}</strong></span> <span class="fr" lang="fr">${esc(w.ipa||'')}</span> — ${esc(w.ar)} <span class="pill">${w.lv}</span> <a href="#/lesson/${w.lv}/${w.unit}">وحدة ${w.unit}</a> ${speakBtn(w.base,w.audio)}</p>`).join('')||'<p class="muted">لا نتائج</p>'}
   ${phrases.length?`<h3>عبارات وتعبيرات (${phrases.length})</h3>${phrases.slice(0,20).map(p=>`<p><span class="pill">${esc(p.kind)}</span> <span class="fr" lang="fr"><strong>${esc(p.fr)}</strong></span> — ${esc(p.ar)} <span class="pill">${p.lv}</span> ${speakBtn(p.fr)}</p>`).join('')}`:''}
   ${libHits.length?`<h3>من المكتبة (${libHits.length})</h3>${libHits.map(h=>`<p><span class="pill">${h.lv}</span> <a href="${h.href}"><span class="fr" lang="fr"><strong>${esc(h.t)}</strong></span> — ${esc(h.ta)}</a></p>`).join('')}`:''}
-  <h3>وحدات وقواعد (${us.length})</h3>${us.map(({lv,u})=>`<p><a href="#/lesson/${lv}/${u.id}">${lv} · وحدة ${u.id}: ${esc(u.titleAr)}</a> — قاعدة <span class="fr" lang="fr">${esc(u.grammar.title)}</span></p>`).join('')||'<p class="muted">لا نتائج</p>'}`};
+  <h3>وحدات وقواعد (${us.length+gs.length})</h3>${us.map(({lv,u})=>`<p><a href="#/lesson/${lv}/${u.id}">${lv} · وحدة ${u.id}: ${esc(u.titleAr)}</a> — قاعدة <span class="fr" lang="fr">${esc(u.grammar.title)}</span></p>`).join('')}${gs.map(g=>`<p><a href="#/foundation/${g.lv}">${g.lv} · إكمال: ${esc(g.ta)}</a> — قاعدة <span class="fr" lang="fr">${esc(g.t)}</span></p>`).join('')}${us.length+gs.length?'':'<p class="muted">لا نتائج</p>'}`};
  let deb;$('#siteQ').oninput=()=>{clearTimeout(deb);deb=setTimeout(run,120)};
+ Promise.all(['foundA','foundB','foundC','gram75'].map(loadLazy)).then(()=>{if($('#siteQ')&&$('#siteQ').value.trim().length>=2)run()});
  if(!dictDataReady())ensureDictData().then(()=>{if($('#siteQ')&&$('#siteQ').value.trim().length>=2)run()})}
 function viewAbout(){main.innerHTML=`<div class="card"><h2 class="title">عن MF</h2>
  <p>MF موقع مجاني بالكامل لتعليم الفرنسية للناطقين بالعربية، من الصفر (A1) إلى الإتقان (C2)، وفق الإطار الأوروبي المرجعي CEFR.</p>
@@ -2508,6 +2514,10 @@ function viewFoundation(lv){lv=LEVELS.includes(lv)?lv:'A1';
  const pills=`<nav class="filter-pills lib-pills" aria-label="اختر المستوى">${LEVELS.map(l=>`<a class="btn small ${l===lv?'gold':'ghost'}" href="#/foundation/${l}" ${l===lv?'aria-current="page"':''}>${icon(LEVEL_META[l].icon)} ${l}</a>`).join('')}</nav>`;
  if(!F){main.innerHTML=`<h2 class="title">${icon('blocks','section-icon')} إكمال مستوى ${lv}</h2>${pills}<p class="muted">المحتوى بيتحمل…</p>`;return}
  const quizzes=F.grammar.map(g=>({q:`<span class="fr" lang="fr">${esc(g.quiz.q)}</span>`,options:g.quiz.o,answer:g.quiz.a,why:g.quiz.why,skill:'grammar',lv}));
+ /* Stage 75 gap pack: 4 more CEFR rules per level, full when/form/
+    examples/mistakes + 3 quizzes each (data/gram75.js). */
+ const G75=((window.MF_GRAM75||{})[lv])||[];
+ const g75Quizzes=G75.map(g=>g.quiz.map(q=>({q:`<span class="fr" lang="fr">${esc(q.q)}</span>`,options:q.o,answer:q.a,why:q.why,skill:'grammar',lv})));
  main.innerHTML=`<h2 class="title">${icon('blocks','section-icon')} ${lv==='A1'?'البداية الصح وإكمال':'إكمال قواعد ومحادثة'} مستوى ${lv}</h2>
  <p class="muted">${lv==='A1'?'ابدأ من هنا قبل الوحدة 1: الحروف والأرقام والتحية والتعارف، وبعدين قواعد A1 اللي كانت ناقصة، ومحادثة أول لقاء بصوتين.':'القواعد اللي كانت ناقصة في '+lv+' على منهج CECRL، بشرح بسيط وأمثلة بصوتها المسجل واختبار لكل قاعدة، ومحادثة موقف كاملة بصوتين.'}</p>${pills}
  <section class="block"><h3 class="title">${icon('languages','section-icon')} ${esc(F.introTitle||'أساسيات المستوى')}</h3>
@@ -2518,6 +2528,19 @@ function viewFoundation(lv){lv=LEVELS.includes(lv)?lv:'A1';
   <ul class="extra-list">${g.examples.map(x=>`<li class="extra-phrase"><div><span class="fr" lang="fr"><strong>${esc(x[0])}</strong></span><br><span class="muted">${esc(x[1])}</span></div>${speakBtn(x[0])}</li>`).join('')}</ul>
   <div class="found-quiz" data-i="${i}">${exerciseHTML(quizzes[i],0)}</div></article>`).join('')}
  <div id="foundResult"></div></section>
+ ${G75.length?`<section class="block"><h3 class="title">${icon('blocks','section-icon')} قواعد إكمال إضافية (${G75.length})</h3>
+ <p class="muted">أربع قواعد تانية كانت ناقصة في منهج ${lv}، كل واحدة بإمتى تستخدمها وتركيبها وأمثلة بصوتها المسجل وأخطاء شائعة عند العرب و3 أسئلة اختبار.</p>
+ ${G75.map((g,i)=>`<article class="card practice-task"><h4>${icon('blocks')} ${esc(g.ta)} — <span class="fr" lang="fr">${esc(g.t)}</span></h4>
+  <div class="grammar-part"><h3>إمتى تستخدمها؟</h3><p>${esc(g.when)}</p></div>
+  <div class="grammar-part"><h3>التركيب</h3><p class="grammar-form">${esc(g.form)}</p></div>
+  <div class="grammar-part"><h3>أمثلة</h3>
+  ${g.ex.map(x=>`<p class="grammar-ex"><span class="fr" lang="fr">${esc(x[0])}</span> ${speakBtn(x[0])}<br><span class="muted">${esc(x[1])}</span></p>`).join('')}</div>
+  <div class="grammar-part"><h3>أخطاء شائعة عند العرب</h3>
+  ${g.mis.map(m=>`<p class="mistake">${icon('alert')} <span class="fr" lang="fr"><s>${esc(m[0])}</s> ← <strong>${esc(m[1])}</strong></span> ${speakBtn(m[1])}<br><span class="muted">${esc(m[2])}</span></p>`).join('')}</div>
+  <div class="grammar-part"><h3>اختبر القاعدة (${g.quiz.length} أسئلة)</h3>
+  <div class="gram75-quiz" data-i="${i}">${g75Quizzes[i].map(exerciseHTML).join('')}</div>
+  <div class="gram75-result" data-i="${i}"></div></div></article>`).join('')}
+ </section>`:''}
  <section class="block"><h3 class="title">${icon('users','section-icon')} محادثة: ${esc(F.conversation.title)}</h3>
  <p class="muted">اسمع كل سطر وكرره بصوت عالي، وبعدين اقرأ المحادثة كلها من غير ما تبص على الترجمة.</p>
  <ul class="extra-list">${F.conversation.lines.map(x=>`<li class="extra-phrase"><div><span class="pill">${x[0]==='Lui'?'هو':'هي'}</span> <span class="fr" lang="fr"><strong>${esc(x[1])}</strong></span><br><span class="muted">${esc(x[2])}</span></div>${speakBtn(x[1])}</li>`).join('')}</ul></section>
@@ -2529,7 +2552,12 @@ function viewFoundation(lv){lv=LEVELS.includes(lv)?lv:'A1';
    if(answered===quizzes.length){const r=$('#foundResult');
     if(r)r.innerHTML=`<div class="card" style="text-align:center"><div class="celebrate">${icon(correct/quizzes.length>=.7?'trophy':'heart')}</div><h3>نتيجتك في قواعد إكمال ${lv}: ${correct}/${quizzes.length} (${Math.round(correct/quizzes.length*100)}%)</h3><p class="muted">${correct/quizzes.length>=.7?'ممتاز — القواعد دي بقت عندك، كمل وحدات المستوى.':'راجع الشرح والأمثلة تحت كل قاعدة وعيد الاختبار.'}</p></div>`;
     addXP(15,'لقواعد إكمال '+lv)}});
-})}
+ });
+ /* Stage 75 quizzes: each rule scored on its own 3 questions. */
+ $$('.gram75-quiz').forEach(box=>{const i=+box.dataset.i;
+  wireExercises(box,g75Quizzes[i],(c,t)=>{const r=document.querySelector(`.gram75-result[data-i="${i}"]`);
+   if(r)r.innerHTML=`<div class="card" style="text-align:center"><h3>نتيجتك في القاعدة دي: ${c}/${t} (${Math.round(c/t*100)}%)</h3><p class="muted">${c/t>=.7?'ممتاز — القاعدة دي بقت عندك.':'راجع الشرح والأمثلة والأخطاء الشائعة فوق وعيد الأسئلة.'}</p></div>`;
+   addXP(10,'لقاعدة إكمال إضافية '+lv)})})}
 
 function view404(){main.innerHTML=`<section class="empty-state"><span class="empty-icon">${icon('compass')}</span>
  <h2>الصفحة دي مش موجودة</h2><p>يمكن الرابط اتغيّر أو الصفحة اتنقلت. ارجع للرئيسية أو كمّل من المستويات، وتقدمك محفوظ زي ما هو.</p>
@@ -2617,7 +2645,7 @@ function router(){
    [...h.attributes].forEach(at=>h1.setAttribute(at.name,at.value));h1.innerHTML=h.innerHTML;h.replaceWith(h1)}}
  if(page!=='home'&&!main.querySelector('h2'))main.querySelectorAll('h3').forEach(h=>{const n=document.createElement('h2');
    [...h.attributes].forEach(at=>n.setAttribute(at.name,at.value));n.classList.add('h3like');n.innerHTML=h.innerHTML;h.replaceWith(n)});
- const need=page==='lesson'&&LEVELS.includes(a)?['extra','rc','deep'+a]:page==='culture'?['culture','slang']:page==='library'?['libA','libB','libC','libX','lib31a','lib31b','lib51','lib73']:page==='practice'?['practice']:page==='foundation'?[{A1:'foundA',A2:'foundA',B1:'foundB',B2:'foundB',C1:'foundC',C2:'foundC'}[a]||'foundA']:page==='placement'?LEVELS.map(l=>'deep'+l):(page==='exam'||page==='exams')&&LEVELS.includes(a)?['deep'+a]:[];
+ const need=page==='lesson'&&LEVELS.includes(a)?['extra','rc','deep'+a]:page==='culture'?['culture','slang']:page==='library'?['libA','libB','libC','libX','lib31a','lib31b','lib51','lib73']:page==='practice'?['practice']:page==='foundation'?[{A1:'foundA',A2:'foundA',B1:'foundB',B2:'foundB',C1:'foundC',C2:'foundC'}[a]||'foundA','gram75']:page==='grammar'?['foundA','foundB','foundC','gram75']:page==='placement'?LEVELS.map(l=>'deep'+l):(page==='exam'||page==='exams')&&LEVELS.includes(a)?['deep'+a]:[];
  if(need.length&&need.some(n=>!lazyReady(n))){const hash=location.hash;
   Promise.all(need.map(loadLazy)).then(oks=>{if(location.hash!==hash)return;
    if(oks.every(Boolean))router();
