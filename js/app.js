@@ -1,5 +1,5 @@
 'use strict';
-const MF_BUILD=58;
+const MF_BUILD=59;
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const LEVELS=['A1','A2','B1','B2','C1','C2'];
@@ -242,8 +242,8 @@ let muted=store.get('muted',false);
 /* Stage 22: heavy data (deep vocab, culture, reading-comp, extra phrases,
    audio map ≈1.9MB) loads after first paint / on demand, not upfront.
    The service worker still precaches it in the background for offline. */
-const MF_LAZY={audio:'data/audio-map.js?v=58',extra:'data/extra.js?v=58',culture:'data/culture.js?v=58',rc:'data/reading-comp.js?v=58',
- libA:'data/library-a.js?v=58',libX:'data/library-extra.js?v=58',slang:'data/slang.js?v=58',libB:'data/library-b.js?v=58',libC:'data/library-c.js?v=58',lib31a:'data/library31-a.js?v=58',lib31b:'data/library31-b.js?v=58',lib51:'data/library51.js?v=58',practice:'data/practice31.js?v=58',foundA:'data/found35-a.js?v=58',foundB:'data/found35-b.js?v=58',foundC:'data/found35-c.js?v=58',deepA1:'data/deep-a1.js?v=58',deepA2:'data/deep-a2.js?v=58',deepB1:'data/deep-b1.js?v=58',deepB2:'data/deep-b2.js?v=58',deepC1:'data/deep-c1.js?v=58',deepC2:'data/deep-c2.js?v=58'};
+const MF_LAZY={audio:'data/audio-map.js?v=59',extra:'data/extra.js?v=59',culture:'data/culture.js?v=59',rc:'data/reading-comp.js?v=59',
+ libA:'data/library-a.js?v=59',libX:'data/library-extra.js?v=59',slang:'data/slang.js?v=59',libB:'data/library-b.js?v=59',libC:'data/library-c.js?v=59',lib31a:'data/library31-a.js?v=59',lib31b:'data/library31-b.js?v=59',lib51:'data/library51.js?v=59',practice:'data/practice31.js?v=59',foundA:'data/found35-a.js?v=59',foundB:'data/found35-b.js?v=59',foundC:'data/found35-c.js?v=59',deepA1:'data/deep-a1.js?v=59',deepA2:'data/deep-a2.js?v=59',deepB1:'data/deep-b1.js?v=59',deepB2:'data/deep-b2.js?v=59',deepC1:'data/deep-c1.js?v=59',deepC2:'data/deep-c2.js?v=59'};
 const _lazyDone={};
 /* Stage 53 load safeguards: every dynamic script gets a 20s timeout and
    one retry; failure resolves false (never hangs, never loops) and the
@@ -1328,16 +1328,51 @@ const PRON_SENTENCES=['Bonjour, je m’appelle Marie.','Je voudrais un café, s�
    explicit dialogue audio files) + the original foundation set. */
 function pronSentences(lv){
  if(lv==='base')return PRON_SENTENCES.map(t=>({fr:t,ar:'',audio:'',unit:''}));
- return D[lv].units.map(u=>{const d=u.dialogue[1]||u.dialogue[0];
-  return{fr:d.fr,ar:d.ar,unit:`وحدة ${u.id} — ${u.titleAr}`,
-   audio:'audio/dialogue/'+lv.toLowerCase()+'-'+u.id+'-'+((u.dialogue[1]?2:1))+'.mp3'}})}
+ return D[lv].units.flatMap(u=>(u.dialogue||[]).map((d,i)=>({fr:d.fr,ar:d.ar,
+  unit:`وحدة ${u.id} — ${u.titleAr}`,
+  audio:'audio/dialogue/'+lv.toLowerCase()+'-'+u.id+'-'+(i+1)+'.mp3'})))}
+/* Stage 56: honest pronunciation scoring. The % is how much of the target
+   sentence the browser's French speech recognizer understood, aligned
+   word-by-word (exact=1, near-miss partial credit by edit distance,
+   missing=0, extra words penalized). It is NOT a phonetic-lab grade and
+   the UI says so; unsupported browsers get record-and-compare instead. */
+const pronNorm=x=>String(x||'').toLowerCase().replace(/[’‘]/g,"'")
+ .normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/œ/g,'oe').replace(/æ/g,'ae')
+ .replace(/[^a-z0-9' ]+/g,' ').replace(/\s+/g,' ').trim();
+const pronWords=x=>pronNorm(x).split(' ').filter(Boolean)
+ .flatMap(w=>w.split("'").filter(Boolean));
+function pronLev(a,b){const m=a.length,n=b.length;if(!m)return n;if(!n)return m;
+ let prev=Array.from({length:n+1},(_,j)=>j);
+ for(let i=1;i<=m;i++){const cur=[i];
+  for(let j=1;j<=n;j++)cur[j]=Math.min(prev[j]+1,cur[j-1]+1,prev[j-1]+(a[i-1]===b[j-1]?0:1));
+  prev=cur}return prev[n]}
+function pronScore(target,said){
+ const T=pronWords(target),S=pronWords(said);
+ if(!T.length)return{pct:0,words:[],missed:[],extra:S};
+ /* align each target word to the best unused spoken word near its position */
+ const used=new Set(),words=T.map((w,i)=>{
+  let best=-1,bestSim=0;
+  S.forEach((sw,j)=>{if(used.has(j))return;
+   const sim=sw===w?1:Math.max(0,1-pronLev(w,sw)/Math.max(w.length,sw.length));
+   const posPenalty=Math.abs(j-i)*0.04;
+   if(sim-posPenalty>bestSim){bestSim=sim-posPenalty;best=j}});
+  if(best>=0&&bestSim>=0.55){used.add(best);
+   return{w,said:S[best],credit:bestSim>=0.98?1:Math.round(bestSim*100)/100}}
+  return{w,said:'',credit:0}});
+ const extra=S.filter((_,j)=>!used.has(j));
+ const raw=words.reduce((a,x)=>a+x.credit,0)-extra.length*0.25;
+ const pct=Math.max(0,Math.min(100,Math.round(raw/T.length*100)));
+ return{pct,words,missed:words.filter(x=>x.credit<0.98),extra}}
+function pronStats(){return store.get('pron',{attempts:0,best:0,sum:0,last:0})}
+function pronSaveScore(pct){const st=pronStats();st.attempts++;st.sum+=pct;
+ st.last=pct;st.best=Math.max(st.best,pct);store.set('pron',st);return st}
 function viewPronunciation(){let rec=null,chunks=[],stream=null,sr=null;
  let level=state.placement||'A1',idx=0;
  onRouteCleanup(()=>{try{if(sr)sr.abort()}catch(e){}
   try{if(rec&&rec.state!=='inactive')rec.stop()}catch(e){}
   try{if(stream)stream.getTracks().forEach(t=>t.stop())}catch(e){}});
  main.innerHTML=`<h2 class="title">${icon('mic','section-icon')} تدريب النطق</h2><div class="card" style="text-align:center">
- <p class="muted">اختار مستواك: 12 جملة موقف حقيقية في كل مستوى بصوت فرنسي مسجل. اسمع، كرر بصوت عالي، سجّل نفسك وقارن.</p>
+ <p class="muted">اختار مستواك: 96 جملة موقف حقيقية في كل مستوى (حوارات الوحدات كلها) بصوت فرنسي مسجل. اسمع، كرر بصوت عالي، وبعدين دوس «صحّح نطقي» وهيطلع لك نتيجتك بالنسبة المئوية وكلمة كلمة.</p>
  <div class="filter-pills" role="group" aria-label="اختر المستوى" style="justify-content:center">
   ${LEVELS.map(l=>`<button type="button" data-pron-lv="${l}" aria-pressed="${l===level}">${l}</button>`).join('')}
   <button type="button" data-pron-lv="base" aria-pressed="false">أساسيات</button>
@@ -1351,8 +1386,10 @@ function viewPronunciation(){let rec=null,chunks=[],stream=null,sr=null;
  <button class="btn gold" id="pronNext">اللي بعدها ←</button></p>
  <p><button class="btn" id="recBtn">${icon('mic')} سجّل صوتك</button> <button class="btn ghost" id="recStop" disabled>${icon('stop')} وقف</button></p>
  <audio id="recPlay" controls hidden></audio>
- <p><button class="btn ghost" id="srBtn">${icon('mic')} التعرف على كلامي</button></p>
- <p id="srOut" aria-live="polite"></p></div>
+ <p><button class="btn gold" id="srBtn">${icon('mic')} صحّح نطقي واديني النسبة</button></p>
+ <p class="muted" id="pronStats"></p>
+ <div id="srOut" aria-live="polite"></div>
+ <p class="muted">النسبة دي معناها: قد إيه المتصفح فهم كلامك الفرنساوي مقارنة بالجملة الأصلية، كلمة كلمة. دي أداة تدريب دقيقة للفهم، مش درجة معمل صوتيات رسمية — وكل ما النسبة تعلى، نطقك بقى أوضح للي بيسمعك.</p></div>
  <div class="card"><h3>ملحوظات نطق مهمة</h3>
  <ul><li><strong>الربط (liaison):</strong> <span class="fr" lang="fr">les‿amis</span> بتتنطق «ليزامي».</li>
  <li><strong>الأصوات الأنفية:</strong> <span class="fr" lang="fr">bon / vent / vin</span> كل واحدة مختلفة.</li>
@@ -1365,7 +1402,9 @@ function viewPronunciation(){let rec=null,chunks=[],stream=null,sr=null;
   $('#pronMeta').textContent=level==='base'?'جمل الأساسيات':`${level} · ${cur.unit}`;
   $('#pronCount').textContent=`${idx+1} من ${list.length}`;
   $('#pronCtl').innerHTML=speakBtn(cur.fr,cur.audio);
-  const out=$('#srOut');if(out)out.textContent=''};
+  const out=$('#srOut');if(out)out.innerHTML='';
+  const st=pronStats(),ps=$('#pronStats');
+  if(ps)ps.textContent=st.attempts?`محاولاتك: ${st.attempts} · أحسن نتيجة: ${st.best}% · متوسطك: ${Math.round(st.sum/st.attempts)}% · آخر نتيجة: ${st.last}%`:'لسه ما جرّبتش تصحيح النطق — أول نتيجة هتظهر هنا وتتحفظ على جهازك.'};
  show();
  $$('[data-pron-lv]').forEach(btn=>btn.onclick=()=>{level=btn.dataset.pronLv;idx=0;
   $$('[data-pron-lv]').forEach(x=>x.setAttribute('aria-pressed',String(x===btn)));stopAudio();show()});
@@ -1379,15 +1418,48 @@ function viewPronunciation(){let rec=null,chunks=[],stream=null,sr=null;
   rec.start();$('#recStop').disabled=false;toast('بيسجل… اتكلم دلوقتي')}catch(e){toast('المتصفح منع الميكروفون أو مش متاح')}};
  $('#recStop').onclick=()=>{if(rec&&rec.state!=='inactive')rec.stop();$('#recStop').disabled=true;addXP(5,'لتدريب النطق')};
  $('#srBtn').onclick=()=>{const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
-  if(!SR){$('#srOut').textContent='التعرف على الكلام مش متاح في متصفحك — استخدم التسجيل والمقارنة بنفسك.';return}
-  const r=new SR();sr=r;r.lang='fr-FR';r.interimResults=false;
-  r.onresult=e=>{const said=e.results[0][0].transcript;
-   const norm=x=>x.toLowerCase().replace(/[’]/g,"'").normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[.,!?']/g,'').replace(/\s+/g,' ').trim();
-   const ok=norm(said)===norm(current().fr);
-   $('#srOut').innerHTML=`سمعتك بتقول: <span class="fr" lang="fr">${esc(said)}</span><br>${ok?'نطق ممتاز!':'قارنها بالجملة الأصلية وحاول تاني.'}`;
-   if(ok)addXP(10,'للنطق الصح')};
-  r.onerror=()=>{$('#srOut').textContent='محصلش تعرف على الكلام، حاول تاني في مكان هادي.'};
-  r.start();toast('اتكلم بالفرنساوي دلوقتي…')}}
+  const out=$('#srOut');
+  if(!SR){out.innerHTML='<p class="feedback no">تصحيح النطق التلقائي مش متاح في متصفحك (بيشتغل أحسن في Chrome). البديل الصادق: سجّل صوتك فوق وقارنه بنفسك بالصوت المسجل كلمة كلمة.</p>';return}
+  const r=new SR();sr=r;r.lang='fr-FR';r.interimResults=true;r.maxAlternatives=5;
+  const btn=$('#srBtn');btn.disabled=true;btn.textContent='بيسمعك… اتكلم بالفرنساوي دلوقتي';
+  let done=false;
+  const finish=()=>{if(done)return;done=true;btn.disabled=false;
+   btn.innerHTML=icon('mic')+' صحّح نطقي واديني النسبة'};
+  r.onresult=e=>{let interim='',finals=[];
+   for(const res of e.results){if(res.isFinal)finals.push(res);else interim+=res[0].transcript}
+   if(interim&&!finals.length){out.innerHTML=`<p class="muted">بيسمعك: <span class="fr" lang="fr">${esc(interim)}</span>…</p>`;return}
+   if(!finals.length)return;
+   const target=current().fr;
+   let best=null;
+   finals.forEach(res=>{for(let i=0;i<res.length;i++){
+    const said=res[i].transcript,sc=pronScore(target,said);
+    if(!best||sc.pct>best.sc.pct)best={said,sc,conf:res[i].confidence||0}}});
+   finish();
+   const{pct,words,missed,extra}=best.sc;
+   const st=pronSaveScore(pct);
+   const grade=pct>=90?'نطق ممتاز، واضح جدًا!':pct>=75?'نطق كويس قوي، قربت من الإتقان':pct>=55?'مفهوم، بس في كلمات محتاجة تدريب':pct>=35?'لسه صعب يتفهم — اسمع ببطء وكرر كلمة كلمة':'اسمع الجملة ببطء الأول وكررها حتة حتة';
+   const ring=2*Math.PI*34;
+   out.innerHTML=`<div class="pron-result">
+    <div class="pron-ring" role="img" aria-label="نتيجة نطقك ${pct} في المية">
+     <svg viewBox="0 0 84 84" aria-hidden="true"><circle class="pron-ring-bg" cx="42" cy="42" r="34"/>
+     <circle class="pron-ring-fg ${pct>=75?'is-good':pct>=50?'is-mid':'is-low'}" cx="42" cy="42" r="34"
+      stroke-dasharray="${ring.toFixed(1)}" stroke-dashoffset="${(ring*(1-pct/100)).toFixed(1)}"/></svg>
+     <strong>${pct}%</strong></div>
+    <div class="pron-detail"><h3>${grade}</h3>
+     <p class="muted">سمعتك بتقول: <span class="fr" lang="fr">${esc(best.said)}</span></p>
+     <p class="pron-words" lang="fr">${words.map(x=>`<span class="pron-word ${x.credit>=0.98?'is-ok':x.credit>0?'is-near':'is-miss'}" title="${x.credit>=0.98?'اتقالت صح':x.said?'اتسمعت: '+esc(x.said):'ما اتسمعتش'}">${esc(x.w)}</span>`).join(' ')}</p>
+     <p class="muted"><span class="pron-dot is-ok"></span> صح · <span class="pron-dot is-near"></span> قريبة · <span class="pron-dot is-miss"></span> ما اتفهمتش${extra.length?` · كلمات زيادة: <span class="fr" lang="fr">${esc(extra.join(' '))}</span>`:''}</p>
+     ${missed.length?`<p>ركّز على: ${missed.map(x=>`<span class="fr" lang="fr"><strong>${esc(x.w)}</strong></span> ${speakBtn(x.w)}`).join(' ')}</p>`
+      :'<p>كل الكلمات اتفهمت — جرّب الجملة اللي بعدها.</p>'}
+     <p class="muted">محاولاتك ${st.attempts} · أحسن نتيجة ${st.best}% · متوسطك ${Math.round(st.sum/st.attempts)}%</p>
+    </div></div>`;
+   const ps=$('#pronStats');
+   if(ps)ps.textContent=`محاولاتك: ${st.attempts} · أحسن نتيجة: ${st.best}% · متوسطك: ${Math.round(st.sum/st.attempts)}% · آخر نتيجة: ${st.last}%`;
+   if(pct>=75)addXP(10,'لنطق واضح '+pct+'%');else if(pct>=50)addXP(5,'لتدريب النطق')};
+  r.onerror=e=>{finish();
+   out.innerHTML='<p class="feedback no">'+(e.error==='not-allowed'?'المتصفح منع الميكروفون — اسمح بيه من إعدادات الموقع وحاول تاني.':'محصلش تعرف على الكلام، حاول تاني في مكان هادي وقرّب من الميكروفون.')+'</p>'};
+  r.onend=finish;
+  try{r.start()}catch(e){finish();toast('التعرف على الكلام مش جاهز دلوقتي، حاول تاني')}}}
 
 /* Stage 30: phonetics / liaison / spelling mini-course (prompt gap) */
 const SOUNDS=[
