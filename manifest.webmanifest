@@ -5,8 +5,8 @@
  "dir": "rtl",
  "start_url": ".",
  "display": "standalone",
- "background_color": "#0b1e4b",
- "theme_color": "#0b1e4b",
+ "background_color": "#f7f6f2",
+ "theme_color": "#f7f6f2",
  "icons": [
   {
    "src": "assets/icon-192.png",
@@ -28,7 +28,7 @@
  ],
  "id": "./",
  "scope": "./",
- "description": "تعلّم الفرنسية بالعربية من A1 إلى C2: دروس مرتبة، صوت فرنسي مسجل، مراجعة ذكية وامتحانات DELF/DALF — مجانًا.",
+ "description": "تعلّم اللغة الفرنسية من الصفر مجانًا بالعربية من A1 إلى C2: دروس وقواعد ومفردات ونطق ومحادثات وامتحانات DELF/DALF.",
  "categories": [
   "education",
   "language"

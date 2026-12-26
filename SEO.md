@@ -1,0 +1,22 @@
+# MF Google SEO — Stage 46
+
+Primary URL: https://mf-french.pages.dev/
+
+## Implemented
+- First visit defaults to light mode; only an explicitly saved dark choice starts dark. System dark preference is ignored on first entry.
+- Arabic search-focused title, description, keywords, canonical, hreflang, Open Graph and Twitter metadata.
+- JSON-LD graph: WebSite, WebPage, Course, FAQPage and author Person.
+- Static Arabic landing content on the homepage for crawlers and no-JS visitors.
+- Twelve indexable static landing pages for learning French, A1–C2, grammar, vocabulary, pronunciation, library and DELF/DALF.
+- `robots.txt` allows crawling and points to the expanded `sitemap.xml`.
+
+## Owner step still required for Google Search Console
+Indexing and ranking cannot be guaranteed by code alone. To request indexing and monitor Google:
+1. Open Google Search Console with the site owner's Google account.
+2. Add a URL-prefix property for `https://mf-french.pages.dev/`.
+3. Choose HTML tag verification and send Muse only the verification meta tag content value, or complete verification directly.
+4. After verification, submit `https://mf-french.pages.dev/sitemap.xml` in Sitemaps.
+5. Use URL Inspection on the homepage and request indexing.
+6. Share the public link from the owner's social profiles so Google and people can discover it.
+
+Do not paste passwords or API tokens in chat. A Search Console HTML verification token is public site metadata, not a password.
