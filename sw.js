@@ -1,9 +1,20 @@
-const CACHE='mf-v2-stage1';
-const CORE=['./','index.html','css/style.css','js/app.js','assets/logo.svg','manifest.webmanifest',
-'data/a1.js','data/a2.js','data/b1.js','data/b2.js','data/c1.js','data/c2.js'];
+const CACHE='mf-v3-stage2';
+const CORE=['./','index.html','css/style.css','js/app.js','assets/logo.svg','manifest.webmanifest','version.json',
+'data/a1.js','data/a2.js','data/b1.js','data/b2.js','data/c1.js','data/c2.js',
+'data/parts/s2-a1a.js','data/parts/s2-a1b.js','data/parts/s2-a2a.js','data/parts/s2-a2b.js','data/stage2-loader.js'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(CACHE).then(c=>c.addAll(CORE)).then(()=>self.skipWaiting()))});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});
-self.addEventListener('fetch',e=>{if(e.request.method!=='GET')return;
- e.respondWith(caches.match(e.request).then(hit=>hit||fetch(e.request).then(res=>{
-  const copy=res.clone();caches.open(CACHE).then(c=>c.put(e.request,copy));return res;
- }).catch(()=>caches.match('index.html'))))});
+self.addEventListener('fetch',e=>{
+ if(e.request.method!=='GET')return;
+ const url=new URL(e.request.url);
+ const isAsset=/\.(mp3|png|jpg|jpeg|webp|svg|woff2?|ttf)$/i.test(url.pathname);
+ if(isAsset){ /* cache-first: audio/images/fonts rarely change */
+  e.respondWith(caches.match(e.request).then(hit=>hit||fetch(e.request).then(res=>{
+   const copy=res.clone();caches.open(CACHE).then(c=>c.put(e.request,copy));return res})));
+  return;
+ }
+ /* network-first: HTML/CSS/JS/data/version always fresh when online, cache fallback offline */
+ e.respondWith(fetch(e.request).then(res=>{
+   const copy=res.clone();caches.open(CACHE).then(c=>c.put(e.request,copy));return res;
+  }).catch(()=>caches.match(e.request).then(hit=>hit||caches.match('index.html'))));
+});

@@ -1,9 +1,11 @@
 'use strict';
+const MF_BUILD=3;
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const LEVELS=['A1','A2','B1','B2','C1','C2'];
 const D=window.MF_DATA||{};
 applySampleLesson();
+if(window.applyStage2)applyStage2();
 const allUnits=()=>LEVELS.flatMap(lv=>(D[lv]?.units||[]).map(u=>({lv,u})));
 const allWords=()=>allUnits().flatMap(({lv,u})=>u.vocab.map(w=>({...w,lv,unit:u.id,topic:u.titleAr})));
 const store={get(k,d){try{const v=localStorage.getItem('mf.'+k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem('mf.'+k,JSON.stringify(v))}catch(e){}}};
@@ -434,7 +436,7 @@ function sampleExercises(u){const v=u.vocab,w=n=>v.find(x=>x.base===n);
  ex.push({type:'input',q:'كمّل: <span class="fr" lang="fr">Tu ___ français ? (parler)</span> — اكتب صيغة الفعل بس:',accept:['parles'],why:'مع tu النهاية -es: tu parles.'});
  return ex}
 const _lessonExercises=lessonExercises;
-function lessonExercises(lv,u){return (lv==='A1'&&u.id===1)?sampleExercises(u):_lessonExercises(lv,u)}
+function lessonExercises(lv,u){if(u.bespokeExercises)return u.bespokeExercises;return (lv==='A1'&&u.id===1)?sampleExercises(u):_lessonExercises(lv,u)}
 function grammarExplainerHTML(){const verbs={parler:'parl',manger:'mang',regarder:'regard',écouter:'écout'};
  const ends=[['je','e'],['tu','es'],['il / elle','e'],['nous','ons'],['vous','ez'],['ils / elles','ent']];
  return `<section class="block card" id="grammarAnim"><h2 class="title">🎬 القاعدة متحركة: جرّب بنفسك</h2>
@@ -516,3 +518,14 @@ try{if(window.Lenis&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
  const lenis=new Lenis({duration:1.05,smoothWheel:true});
  const raf=t=>{lenis.raf(t);requestAnimationFrame(raf)};requestAnimationFrame(raf)}}catch(e){}
 injectGrammar();
+
+/* update check: if server build is newer, reload once (guarded) */
+(function(){try{
+ if(sessionStorage.getItem('mf.reloadedFor')===String(MF_BUILD))return;
+ fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.json()).then(v=>{
+  if(v&&v.build>MF_BUILD){sessionStorage.setItem('mf.reloadedFor',String(v.build));
+   if(navigator.serviceWorker&&navigator.serviceWorker.getRegistration)
+    navigator.serviceWorker.getRegistration().then(reg=>{if(reg)reg.update()}).catch(()=>{});
+   location.reload();}
+ }).catch(()=>{});
+}catch(e){}})();
