@@ -1,5 +1,5 @@
 'use strict';
-const MF_BUILD=18;
+const MF_BUILD=19;
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const LEVELS=['A1','A2','B1','B2','C1','C2'];
@@ -106,7 +106,7 @@ function resolveAudio(text,audioFile){
  return _audioNorm[normAudioKey(text)]||''}
 function clearCtl(){if(curCtl){curCtl.classList.remove('playing','paused','slow-on');
  const pb=curCtl.querySelector('[data-act="play"]');
- if(pb){pb.innerHTML=icon('play');pb.setAttribute('aria-label','تشغيل الصوت')}curCtl=null}curSlow=false}
+ if(pb){pb.innerHTML=icon('play')+'<span class="ac-play-label">اسمع</span>';pb.setAttribute('aria-label','تشغيل الصوت')}curCtl=null}curSlow=false}
 function stopAudio(){if(curAudio){try{curAudio.pause();curAudio.currentTime=0}catch(e){}curAudio=null}
  clearCtl();try{speechSynthesis.cancel()}catch(e){}}
 function speak(text,slow=false,audioFile='',ctl=null){
@@ -115,25 +115,25 @@ function speak(text,slow=false,audioFile='',ctl=null){
  if(ctl&&curCtl===ctl&&curAudio&&!curAudio.ended){
   if(slow===curSlow){ /* same speed: toggle pause/resume */
    if(curAudio.paused){curAudio.play().catch(()=>{});ctl.classList.add('playing');ctl.classList.remove('paused');
-    ctl.querySelector('[data-act="play"]').innerHTML=icon('pause')}
+    ctl.querySelector('[data-act="play"]').innerHTML=icon('pause')+'<span class="ac-play-label">وقف</span>'}
    else{curAudio.pause();ctl.classList.remove('playing');ctl.classList.add('paused');
-    ctl.querySelector('[data-act="play"]').innerHTML=icon('play')}}
+    ctl.querySelector('[data-act="play"]').innerHTML=icon('play')+'<span class="ac-play-label">اسمع</span>'}}
   else{ /* switch speed in place, keep position */
    curSlow=slow;curAudio.playbackRate=slow?.65:1;ctl.classList.toggle('slow-on',!!slow);
    if(curAudio.paused){curAudio.play().catch(()=>{});ctl.classList.add('playing');ctl.classList.remove('paused');
-    ctl.querySelector('[data-act="play"]').innerHTML=icon('pause')}}
+    ctl.querySelector('[data-act="play"]').innerHTML=icon('pause')+'<span class="ac-play-label">وقف</span>'}}
   return}
  stopAudio();
  const a=new Audio(file);curAudio=a;curCtl=ctl;curSlow=!!slow;
  a.playbackRate=slow?.65:1;try{a.preservesPitch=true}catch(e){}
  if(ctl){ctl.classList.add('playing');ctl.classList.toggle('slow-on',!!slow);
-  const pb=ctl.querySelector('[data-act="play"]');if(pb){pb.innerHTML=icon('pause');pb.setAttribute('aria-label','إيقاف مؤقت')}}
+  const pb=ctl.querySelector('[data-act="play"]');if(pb){pb.innerHTML=icon('pause')+'<span class="ac-play-label">وقف</span>';pb.setAttribute('aria-label','إيقاف مؤقت')}}
  let fellBack=false;
  const fallback=()=>{if(fellBack||curAudio!==a)return;fellBack=true;curAudio=null;clearCtl();speakTTS(text,slow)};
  a.onended=()=>{if(curAudio===a){curAudio=null;clearCtl()}};
  a.onerror=fallback;
  a.play().catch(fallback)}
-const speakBtn=(text,audio='')=>`<span class="audio-ctl" role="group" aria-label="أدوات الصوت"><button type="button" class="ac-btn ac-play" data-act="play" data-speak="${esc(text)}" data-audio="${esc(audio)}" aria-label="تشغيل الصوت" title="اسمع النطق">${icon('play')}</button><button type="button" class="ac-btn ac-stop" data-act="stop" aria-label="إيقاف الصوت" title="إيقاف">${icon('stop')}</button><button type="button" class="ac-btn ac-slow" data-act="slow" data-speak="${esc(text)}" data-audio="${esc(audio)}" aria-label="نطق بطيء" title="ببطء">${icon('gauge')}<span class="ac-slow-label">بطيء</span></button></span>`;
+const speakBtn=(text,audio='')=>`<span class="audio-ctl" role="group" aria-label="أدوات الصوت"><button type="button" class="ac-btn ac-play" data-act="play" data-speak="${esc(text)}" data-audio="${esc(audio)}" aria-label="تشغيل الصوت" title="اسمع النطق">${icon('play')}<span class="ac-play-label">اسمع</span></button><button type="button" class="ac-btn ac-stop" data-act="stop" aria-label="إيقاف الصوت" title="إيقاف">${icon('stop')}</button><button type="button" class="ac-btn ac-slow" data-act="slow" data-speak="${esc(text)}" data-audio="${esc(audio)}" aria-label="نطق بطيء" title="ببطء">${icon('gauge')}<span class="ac-slow-label">بطيء</span></button></span>`;
 document.addEventListener('click',e=>{
  const stop=e.target.closest('[data-act="stop"]');
  if(stop){stopAudio();return}
@@ -161,7 +161,7 @@ function runRouteCleanups(){const fns=routeCleanups;routeCleanups=[];fns.forEach
 const shuffle=a=>a.map(x=>[Math.random(),x]).sort((x,y)=>x[0]-y[0]).map(x=>x[1]);
 const sample=(a,n,ex)=>shuffle(a.filter(x=>x!==ex)).slice(0,n);
 /* exercise engine */
-function exerciseHTML(ex,i){return `<div class="exercise" data-ex="${i}"><p><strong>${i+1}.</strong> ${ex.q}</p>${ex.audio?`<p>${speakBtn(ex.audioText||'',ex.audio)}</p>`:''}
+function exerciseHTML(ex,i){return `<div class="exercise" data-ex="${i}"><p><strong>${i+1}.</strong> ${ex.q}</p>${(ex.audio||ex.audioText)?`<p>${speakBtn(ex.audioText||'',ex.audio||'')}</p>`:''}
  ${ex.type==='input'?`<input class="ex-input" aria-label="إجابتك" placeholder="اكتب إجابتك بالفرنساوي"><p><button class="btn small ex-check">تحقق</button></p>`
  :shuffle(ex.options.map((o,j)=>[o,j])).map(([o,j])=>`<button class="opt" data-j="${j}">${esc(o)}</button>`).join('')}
  <div class="feedback" aria-live="polite"></div></div>`}
@@ -234,7 +234,7 @@ function viewLevel(lv){const L=D[lv];if(!L)return view404();
   return `<li class="unit-step${done?' is-done':''}${isNext?' is-next':''}" style="--c:${L.color}">
    <span class="unit-num" aria-hidden="true">${done?icon('check'):u.id}</span>
    <div class="unit-body"><h3><a href="#/lesson/${lv}/${u.id}">وحدة ${u.id}: ${esc(u.titleAr)}</a></h3>
-   <p class="muted">القاعدة: ${esc(u.grammar.titleAr)} · 15 كلمة بصوتها · حوار وقراءة وكتابة وتمارين</p>
+   <p class="muted">القاعدة: ${esc(u.grammar.titleAr)} · ${15+((deepUnit(lv,u.id)||{}).vocab||[]).length} كلمة بصوتها وبجملها · حوار وقراءة وكتابة وتمارين</p>
    <p class="unit-status">${done?`مكتملة — نتيجتك ${done}%`:isNext?'<strong>ابدأ من هنا</strong>':'بعد ما تخلّص اللي قبلها'}</p></div>
    <a class="btn small ${isNext?'gold':'ghost'}" href="#/lesson/${lv}/${u.id}">${done?'راجع الدرس':isNext?'ابدأ الدرس':'افتح الدرس'}</a>
   </li>`}).join('')}
@@ -276,7 +276,7 @@ function viewLesson(lv,id){const L=D[lv],u=L?.units.find(x=>x.id===+id);if(!u)re
    <div class="vocab-list">
    ${u.vocab.map(w=>`<article class="vocab-card"><div class="vocab-head"><span class="vocab-word fr" lang="fr">${esc(w.fr)}</span><span class="gender ${w.gender==='مؤنث'?'f':'m'}">${esc(w.gender)}</span><span class="vocab-ipa fr" lang="fr">${esc(w.ipa)}</span></div>
    <p class="vocab-ar">${esc(w.ar)}</p><p class="vocab-ex fr" lang="fr">${esc(w.ex)}</p><p class="vocab-exar muted">${esc(w.exAr)}</p>
-   <div class="vocab-audio">${speakBtn(w.base,w.audio)}</div></article>`).join('')}
+   <div class="vocab-audio"><span class="va-label">الكلمة</span>${speakBtn(w.base,w.audio)}<span class="va-label">الجملة</span>${speakBtn(w.ex)}</div></article>`).join('')}
    </div><p><button class="btn small" id="addSrs">${icon('plus')} ضيف كلمات الوحدة للمراجعة الذكية</button></p>`]);
  steps.push([`القاعدة: ${esc(g.titleAr)}`,'blocks','step-grammar',
   `<p class="grammar-fr fr" lang="fr">${esc(g.title)}</p>
@@ -321,11 +321,13 @@ function viewLesson(lv,id){const L=D[lv],u=L?.units.find(x=>x.id===+id);if(!u)re
    `<p class="muted">دي كلمات الوحدة الكاملة — ادرسها على كذا يوم، مش في قعدة واحدة، وارجع لها في المراجعة الذكية.</p><div class="vocab-list">
    ${dw.map(w=>`<article class="vocab-card"><div class="vocab-head"><span class="vocab-word fr" lang="fr">${esc(w.fr)}</span><span class="gender ${w.gender==='مؤنث'?'f':'m'}">${esc(w.gender)}</span><span class="vocab-ipa fr" lang="fr">${esc(w.ipa)}</span></div>
    <p class="vocab-ar">${esc(w.ar)}</p><p class="vocab-ex fr" lang="fr">${esc(w.ex)}</p><p class="vocab-exar muted">${esc(w.exAr)}</p>
-   <div class="vocab-audio">${speakBtn(w.base)}</div></article>`).join('')}</div>`]);
+   <div class="vocab-audio"><span class="va-label">الكلمة</span>${speakBtn(w.base)}<span class="va-label">الجملة</span>${speakBtn(w.ex)}</div></article>`).join('')}</div>`]);
   if(deep.dialogue&&deep.dialogue.length)steps.push(['حوار موقف كامل','message','step-deep-dialogue',
    `<p class="muted">موقف حقيقي كامل — اسمع كل سطر وكرره، وبعدين مثّل الحوار بصوت عالي لوحدك.</p><div class="dialogue">
    ${deep.dialogue.map((d,i)=>`<div class="bubble ${i%2?'alt':''}"><span class="fr" lang="fr">${esc(d[1])}</span> ${speakBtn(d[1])}<br><span class="muted">${esc(d[2])}</span></div>`).join('')}</div>
    ${[1,3,5,7,9,11].includes(u.id)?`<p class="muted">نفس الموقف فيديو بالترجمة:</p><figure class="video-card lesson-video"><video controls preload="none" playsinline src="videos/${lv.toLowerCase()}-${u.id}.mp4"></video></figure>`:''}`]);
+  if(deep.dialogue&&deep.dialogue.length>=6)steps.push(['تدريب استماع','volume','step-listening',
+   `<p class="muted">اسمع الجملة من غير ما تقرأها، واختار معناها الصح. ده تدريب ودنك على الفرنساوي الحقيقي — عيد الصوت وبطّئه لو احتجت.</p><div id="listenBox"></div><div id="listenResult"></div>`]);
   if(deep.reading)steps.push(['قراءة موسّعة','book','step-deep-reading',
    `<p class="fr reading-text" lang="fr">${esc(deep.reading.t)}</p>${speakBtn(deep.reading.t)}
     <details><summary>الترجمة بالعربي</summary><p>${esc(deep.reading.ar)}</p></details>`]);
@@ -379,6 +381,16 @@ function viewLesson(lv,id){const L=D[lv],u=L?.units.find(x=>x.id===+id);if(!u)re
   if(pct>=70){celebrate();const wasDone=!!state.done[lv+'-'+u.id];
    if(!wasDone||pct>state.done[lv+'-'+u.id])state.done[lv+'-'+u.id]=pct;
    addXP(wasDone?10:50,wasDone?'للمراجعة':'لإكمال الوحدة')}save()});
+ const deepL=deepUnit(lv,u.id);
+ if(deepL&&deepL.dialogue&&deepL.dialogue.length>=6&&$('#listenBox')){
+  const lines=deepL.dialogue;
+  const picks=[0,2,4,6,8].filter(i=>i<lines.length);
+  const lex=picks.map(i=>{const line=lines[i];
+   const opts=shuffle([line[2],...sample(lines.filter((_,j)=>j!==i),3).map(d=>d[2])]);
+   return{q:'اسمع الجملة واختار معناها الصح:',options:opts,answer:opts.indexOf(line[2]),
+    why:`الجملة كانت: «${line[1]}» ومعناها: ${line[2]}`,audioText:line[1]}});
+  $('#listenBox').innerHTML=lex.map(exerciseHTML).join('');
+  wireExercises($('#listenBox'),lex,(c,t)=>{const r=$('#listenResult');if(r)r.innerHTML=`<div class="card" style="text-align:center"><h3>نتيجة الاستماع: ${c}/${t}</h3></div>`;addXP(10,'لتدريب الاستماع')})}
  const deep2=deepUnit(lv,u.id);
  if(deep2&&deep2.exercises&&deep2.exercises.length&&$('#deepExBox')){
   const dex=deep2.exercises.map(e=>({q:`<span class="fr" lang="fr">${esc(e[0])}</span>`,options:e[1],answer:e[2],why:e[3]}));
@@ -437,7 +449,7 @@ function viewVocab(){main.innerHTML=`<h2 class="title">${icon('book','section-ic
  const fold=v=>v.toLowerCase().replace(/[’]/g,"'").normalize('NFD').replace(/[\u0300-\u036f]/g,'');
  const paint=()=>{const rows=current.slice(0,shown);
   $('#dictCount').textContent=`${current.length} نتيجة — بيعرض ${rows.length} منها`;
-  $('#dictBody').innerHTML=rows.map(w=>`<article class="vocab-card"><div class="vocab-head"><span class="vocab-word fr" lang="fr">${esc(w.fr)}</span><span class="gender ${w.gender==='مؤنث'?'f':'m'}">${esc(w.gender)}</span><span class="vocab-ipa fr" lang="fr">${esc(w.ipa)}</span><span class="pill">${w.lv}</span></div><p class="vocab-ar">${esc(w.ar)}</p><div class="vocab-audio">${speakBtn(w.base,w.audio)}</div></article>`).join('')
+  $('#dictBody').innerHTML=rows.map(w=>`<article class="vocab-card"><div class="vocab-head"><span class="vocab-word fr" lang="fr">${esc(w.fr)}</span><span class="gender ${w.gender==='مؤنث'?'f':'m'}">${esc(w.gender)}</span><span class="vocab-ipa fr" lang="fr">${esc(w.ipa)}</span><span class="pill">${w.lv}</span></div><p class="vocab-ar">${esc(w.ar)}</p>${w.ex?`<p class="vocab-ex fr" lang="fr">${esc(w.ex)}</p><p class="vocab-exar muted">${esc(w.exAr||'')}</p>`:``}<div class="vocab-audio"><span class="va-label">الكلمة</span>${speakBtn(w.base,w.audio)}${w.ex?`<span class="va-label">الجملة</span>${speakBtn(w.ex)}`:``}</div></article>`).join('')
    ||'<p class="muted">لا نتائج — جرّب كلمة تانية.</p>';
   const more=$('#dictMore');more.hidden=current.length<=shown;
   if(!more.hidden)more.textContent=`عرض المزيد (${current.length-shown} باقية)`};
