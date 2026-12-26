@@ -1,5 +1,5 @@
 'use strict';
-const MF_BUILD=9;
+const MF_BUILD=10;
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const LEVELS=['A1','A2','B1','B2','C1','C2'];
@@ -388,6 +388,7 @@ function viewCredits(){main.innerHTML=`<div class="card"><h2 class="title">ال�
  <tr><td>خطا Fraunces وInter</td><td>Google Fonts</td><td>SIL Open Font License</td></tr>
  <tr><td>GSAP (حركة)</td><td>jsDelivr CDN</td><td>ترخيص GSAP المجاني</td></tr>
  <tr><td>Lenis (تمرير ناعم)</td><td>jsDelivr CDN</td><td>MIT</td></tr>
+ <tr><td>صور باريس والمقهى والمكتبة والكرواسون</td><td>Unsplash (images.unsplash.com) — صور حقيقية لمصورين مستقلين</td><td>Unsplash License (استخدام مجاني)</td></tr>
  <tr><td>الشعار والأيقونات</td><td>SVG أصلي مرسوم للموقع</td><td>أصلي</td></tr>
  </tbody></table><p class="muted">كل العناصر مجانية ومرخصة للاستخدام العام. لا توجد واجهات برمجة مدفوعة ولا مفاتيح API.</p></div>`}
 function view404(){main.innerHTML=`<div class="card" style="text-align:center"><div class="celebrate">🧭</div>
@@ -556,3 +557,78 @@ injectGrammar();
    else go();}
  }).catch(()=>{});
 }catch(e){}})();
+
+/* ===== Stage 9: premium website homepage (real photography, proven landing patterns) ===== */
+function viewHome(){const done=Object.keys(state.done).length;const due=dueCards().length;
+ const feats=[
+  ['cafe','في المقهى والشارع','مواقف حقيقية من أول درس: تطلب، تسأل، وتتعامل بثقة في الحياة اليومية الفرنسية.','#/lesson/A1/1','ابدأ الدرس النموذجي'],
+  ['study','قواعد مشروحة بالعربي','كل قاعدة بأمثلة وأخطاء شائعة عند العرب، وتمارين بتصحيح فوري وشرح لكل إجابة.','#/grammar','تصفح القواعد'],
+  ['library','مكتبة مفردات بصوت حقيقي','1080 كلمة بنوعها ونطقها ومثالها، وحوارات كاملة بصوتين مختلفين وسرعة بطيئة.','#/vocab','افتح القاموس'],
+  ['croissant','ثقافة فرنسية حية','أكل وعادات ومدن وتعبيرات يومية، عشان اللغة تبقى حياة مش كلمات محفوظة.','#/levels','اكتشف المستويات']];
+ main.innerHTML=`
+ <section class="phero">
+  <img class="phero-img" src="assets/photos/hero-paris.webp" srcset="assets/photos/hero-paris-sm.webp 800w, assets/photos/hero-paris.webp 1600w" sizes="100vw" alt="برج إيفل ونهر السين في باريس وقت الغروب" fetchpriority="high">
+  <div class="phero-shade"></div>
+  <div class="phero-in">
+   <p class="eyebrow">Français pour arabophones · A1 — C2</p>
+   <h1>الفرنسية، من أول كلمة<br>لحد الإتقان الكامل</h1>
+   <p class="phero-sub">منهج كامل على إطار CEFR الأوروبي، مشروح بالعربي، بصوت فرنسي حقيقي وتمارين وامتحانات — مجانًا بالكامل ومن غير حساب.</p>
+   <div class="hero-cta"><a class="btn gold big" href="#/placement">اعرف مستواك في 3 دقائق</a>
+   <a class="btn glass big" href="#/lesson/A1/1">جرّب أول درس</a></div>
+   <p class="phero-note">${done?`أهلًا بيك من جديد — خلصت ${done} من 72 وحدة${due?`، وعندك ${due} بطاقة مراجعة مستحقة`:""}.`:'72 وحدة · 1080 كلمة بصوتها · 1014 تمرين · امتحانات DELF / DALF'}</p>
+  </div>
+ </section>
+ <section class="proof" aria-label="أرقام الموقع">
+  <div><strong>72</strong><span>وحدة دراسية</span></div>
+  <div><strong>1080</strong><span>كلمة بصوت فرنسي</span></div>
+  <div><strong>576</strong><span>سطر حوار مسجل</span></div>
+  <div><strong>6</strong><span>مستويات A1 — C2</span></div>
+  <div><strong>100%</strong><span>مجاني، من غير حساب</span></div>
+ </section>
+ <section class="block"><p class="eyebrow dark">ليه MF؟</p>
+  <h2 class="title big-title">موقع معمول عشان تتعلم بجد،<br>مش عشان تتفرج</h2>
+  <div class="feat-grid">${feats.map(f=>`
+   <article class="feat reveal"><img src="assets/photos/${f[0]}-sm.webp" alt="" loading="lazy">
+    <div class="feat-in"><h3>${f[1]}</h3><p>${f[2]}</p><a class="text-link" href="${f[3]}">${f[4]} ←</a></div></article>`).join('')}
+  </div></section>
+ <section class="split reveal">
+  <img src="assets/photos/bridge.webp" srcset="assets/photos/bridge-sm.webp 800w, assets/photos/bridge.webp 1600w" sizes="(max-width:820px) 100vw, 50vw" alt="جسر ألكسندر الثالث في باريس ليلًا" loading="lazy">
+  <div class="split-in"><p class="eyebrow dark">المنهج</p>
+   <h2 class="title">رحلة واضحة من A1 إلى C2</h2>
+   <p>كل مستوى 12 وحدة مرتبة على أهداف CEFR: تفهم بالعربي، وتمارس بالفرنساوي، وتتراجع في الوقت الصح قبل ما تنسى.</p>
+   <ol class="path">${LEVELS.map(lv=>`<li><a href="#/level/${lv}"><b lang="fr">${lv}</b><span>${D[lv].nameAr}</span><em>${levelProgress(lv)}%</em></a></li>`).join('')}</ol>
+   <a class="btn" href="#/levels">تصفح كل المستويات</a></div>
+ </section>
+ <section class="block"><p class="eyebrow dark">أدواتك اليومية</p>
+  <h2 class="title big-title">كل اللي تحتاجه في مكان واحد</h2>
+  <div class="tools">
+   ${[['#/pronunciation','مدرب النطق','سجّل صوتك وقارنه بالنطق الصحيح، مع تعرف على الكلام.'],
+      ['#/review','المراجعة الذكية','بطاقات بتتكرر قبل ما تنسى، على نظام التكرار المتباعد.'],
+      ['#/conjugation','مدرب التصريف','كل الأزمنة والصيغ بتدريب سريع واختبارات.'],
+      ['#/search','بحث وقاموس','دور على أي كلمة بالعربي أو الفرنساوي واسمعها فورًا.'],
+      ['#/games','ألعاب مفردات','ذاكرة وتحدي سرعة بالكلمات اللي درستها.'],
+      ['#/plan','خطة دراسة','خطة على قد وقتك، وتقدمك محفوظ على جهازك.']]
+     .map(t=>`<a class="tool reveal" href="${t[0]}"><h3>${t[1]}</h3><p>${t[2]}</p><span class="text-link">افتح ←</span></a>`).join('')}
+  </div></section>
+ <section class="split rev reveal">
+  <img src="assets/photos/eiffel.webp" srcset="assets/photos/eiffel-sm.webp 800w, assets/photos/eiffel.webp 1600w" sizes="(max-width:820px) 100vw, 50vw" alt="برج إيفل في يوم مشمس" loading="lazy">
+  <div class="split-in"><p class="eyebrow dark">امتحانات رسمية النمط</p>
+   <h2 class="title">جاهز لـ DELF وDALF؟</h2>
+   <p>اختبار تحديد مستوى، واختبار بعد كل وحدة، وامتحان نهاية مستوى على نمط الامتحانات الفرنسية الرسمية: فهم سمعي وقراءة وقواعد وإنتاج كتابي وشفهي بنماذج إجابة.</p>
+   <div class="hero-cta"><a class="btn gold" href="#/placement">ابدأ اختبار المستوى</a>
+   <a class="btn ghost" href="#/dashboard">شوف تقدمك</a></div></div>
+ </section>
+ <section class="block faq"><p class="eyebrow dark">أسئلة شائعة</p>
+  <h2 class="title big-title">قبل ما تبدأ</h2>
+  ${[['الموقع مجاني فعلًا؟','أيوه، بالكامل. مفيش اشتراك ولا حساب ولا إعلانات، وتقدمك بيتحفظ على جهازك انت.'],
+     ['أبدأ منين لو أنا صفر؟','من اختبار المستوى أو من أول درس في A1 «في المقهى»، وهتلاقي كل حاجة مشروحة بالعربي خطوة خطوة.'],
+     ['المحتوى معتمد على إيه؟','على إطار CEFR الأوروبي لتعليم اللغات، بأهداف واضحة لكل مستوى من A1 لحد C2، وامتحانات على نمط DELF/DALF.'],
+     ['بيشتغل من غير نت؟','بعد أول زيارة، الدروس والصوت اللي فتحتها بتفضل شغالة من غير إنترنت.']]
+    .map(q=>`<details><summary>${q[0]}</summary><p>${q[1]}</p></details>`).join('')}
+ </section>
+ <section class="cta-band reveal">
+  <h2>أول جملة فرنسية ليك<br>تبدأ من هنا</h2>
+  <p>ثلاث دقائق بس تعرف مستواك، وبعدها الطريق واضح لحد C2.</p>
+  <a class="btn gold big" href="#/placement">اعرف مستواك دلوقتي</a>
+ </section>`;
+ animateIn()}
