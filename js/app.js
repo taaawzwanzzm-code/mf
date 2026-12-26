@@ -1,5 +1,5 @@
 'use strict';
-const MF_BUILD=46;
+const MF_BUILD=47;
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const LEVELS=['A1','A2','B1','B2','C1','C2'];
@@ -242,8 +242,8 @@ let muted=store.get('muted',false);
 /* Stage 22: heavy data (deep vocab, culture, reading-comp, extra phrases,
    audio map ≈1.9MB) loads after first paint / on demand, not upfront.
    The service worker still precaches it in the background for offline. */
-const MF_LAZY={audio:'data/audio-map.js?v=46',extra:'data/extra.js?v=46',culture:'data/culture.js?v=46',rc:'data/reading-comp.js?v=46',
- libA:'data/library-a.js?v=46',libX:'data/library-extra.js?v=46',slang:'data/slang.js?v=46',libB:'data/library-b.js?v=46',libC:'data/library-c.js?v=46',lib31a:'data/library31-a.js?v=46',lib31b:'data/library31-b.js?v=46',practice:'data/practice31.js?v=46',foundA:'data/found35-a.js?v=46',foundB:'data/found35-b.js?v=46',foundC:'data/found35-c.js?v=46',deepA1:'data/deep-a1.js?v=46',deepA2:'data/deep-a2.js?v=46',deepB1:'data/deep-b1.js?v=46',deepB2:'data/deep-b2.js?v=46',deepC1:'data/deep-c1.js?v=46',deepC2:'data/deep-c2.js?v=46'};
+const MF_LAZY={audio:'data/audio-map.js?v=47',extra:'data/extra.js?v=47',culture:'data/culture.js?v=47',rc:'data/reading-comp.js?v=47',
+ libA:'data/library-a.js?v=47',libX:'data/library-extra.js?v=47',slang:'data/slang.js?v=47',libB:'data/library-b.js?v=47',libC:'data/library-c.js?v=47',lib31a:'data/library31-a.js?v=47',lib31b:'data/library31-b.js?v=47',practice:'data/practice31.js?v=47',foundA:'data/found35-a.js?v=47',foundB:'data/found35-b.js?v=47',foundC:'data/found35-c.js?v=47',deepA1:'data/deep-a1.js?v=47',deepA2:'data/deep-a2.js?v=47',deepB1:'data/deep-b1.js?v=47',deepB2:'data/deep-b2.js?v=47',deepC1:'data/deep-c1.js?v=47',deepC2:'data/deep-c2.js?v=47'};
 const _lazyDone={};
 function loadLazy(name){if(_lazyDone[name])return _lazyDone[name];
  _lazyDone[name]=new Promise(res=>{const s=document.createElement('script');s.src=MF_LAZY[name];
@@ -333,22 +333,34 @@ function syncTop(){const dark=document.documentElement.dataset.theme==='dark';
  tb.setAttribute('aria-pressed',String(dark));
  tb.setAttribute('aria-label',dark?'تفعيل الوضع النهاري':'تفعيل الوضع الليلي');
  decorateNav()}
-/* Stage 43 theme flip: circular reveal from the toggle button via the
-   View Transition API (ready pattern, web.dev); colour cross-fade fallback;
-   instant under prefers-reduced-motion. */
-$('#themeBtn').onclick=e=>{const t=document.documentElement.dataset.theme==='dark'?'light':'dark';
- const apply=()=>{document.documentElement.dataset.theme=t;store.set('theme',t);syncTop()};
- const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
- if(reduced){apply();return}
- if(document.startViewTransition){
-  const r=e.currentTarget.getBoundingClientRect(),x=r.left+r.width/2,y=r.top+r.height/2;
-  const rad=Math.hypot(Math.max(x,innerWidth-x),Math.max(y,innerHeight-y));
-  document.documentElement.style.setProperty('--vt-x',x+'px');
-  document.documentElement.style.setProperty('--vt-y',y+'px');
-  document.documentElement.style.setProperty('--vt-r',rad+'px');
-  document.startViewTransition(apply);return}
- document.documentElement.classList.add('theme-anim');apply();
- setTimeout(()=>document.documentElement.classList.remove('theme-anim'),520)};
+/* Stage 44 theme flip: instant swap + compositor-only circular wash from
+   the toggle. The Stage 43 View Transition captured a full-page snapshot
+   (measured ~83ms frame stall at 4x CPU throttle), so it is gone: one
+   fixed circle animated with transform/opacity only, hero drift paused
+   meanwhile, no layout/paint of page content. Instant under reduced-motion. */
+let _themeRipple=null,_themeTimer=0;
+$('#themeBtn').onclick=e=>{const root=document.documentElement;
+ const t=root.dataset.theme==='dark'?'light':'dark';
+ root.dataset.theme=t;store.set('theme',t);
+ const tb=e.currentTarget,dark=t==='dark';
+ tb.setAttribute('aria-pressed',String(dark));
+ tb.setAttribute('aria-label',dark?'تفعيل الوضع النهاري':'تفعيل الوضع الليلي');
+ if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+ if(_themeRipple)_themeRipple.remove();clearTimeout(_themeTimer);
+ const r=tb.getBoundingClientRect(),x=r.left+r.width/2,y=r.top+r.height/2;
+ const d=Math.ceil(Math.hypot(Math.max(x,innerWidth-x),Math.max(y,innerHeight-y))*2);
+ const wash=document.createElement('div');wash.className='theme-wash'+(dark?' to-dark':' to-light');
+ wash.style.width=wash.style.height=d+'px';
+ wash.style.left=(x-d/2)+'px';wash.style.top=(y-d/2)+'px';
+ document.body.appendChild(wash);_themeRipple=wash;
+ root.classList.add('theme-switching');
+ const done=()=>{wash.remove();if(_themeRipple===wash){_themeRipple=null;
+  root.classList.remove('theme-switching')}};
+ if(wash.animate){const a=wash.animate([
+   {transform:'scale(.02)',opacity:.55},{transform:'scale(1)',opacity:0}],
+  {duration:380,easing:'cubic-bezier(.22,1,.36,1)',fill:'forwards'});
+  a.onfinish=done;a.oncancel=done}
+ _themeTimer=setTimeout(done,450)};
 /* Side drawer: slide-in panel + overlay (namethatui nav drawer pattern) */
 let _drawerReturnFocus=null;
 const drawerEl=()=>$('#mobileNav');

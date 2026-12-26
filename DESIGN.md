@@ -165,3 +165,12 @@ button shine sweep, card hover lift + gold edge, slow Ken Burns drift on
 the real Eiffel hero photo, staggered scroll reveal, slim themed scrollbar.
 All transform/opacity/clip-path; zero new downloads; Lighthouse mobile
 performance 98 (no drop), accessibility 100, SEO 100.
+
+## Stage 44 (build 47) — smooth theme flip
+User reported lag in the Stage 43 day/night motion. Measured headless
+(390x844, 4x CPU throttle): View Transition full-page snapshot caused an
+~83ms frame stall on every flip. Replaced with instant theme swap + one
+compositor-only circular wash (transform/opacity, 380ms) from the toggle,
+sun/moon morph shortened to 320ms, hero Ken Burns paused during the wash,
+no nav re-decoration on flip. After: avg frame 16.7-17.3ms, max 16.8-33.4ms,
+zero frames over 50ms, zero long tasks. Reduced-motion stays instant.

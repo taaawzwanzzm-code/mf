@@ -1424,24 +1424,18 @@ summary:active{filter:brightness(.96)}
    reveal. Concepts only — no third-party code/assets copied. All motion is
    transform/opacity/clip-path, reduced-motion safe, zero new downloads. */
 
-/* Theme flip: new theme reveals as a circle growing from the toggle */
-::view-transition-old(root){animation:none}
-::view-transition-new(root){animation:mf-theme-reveal .55s var(--ease)}
-@keyframes mf-theme-reveal{
-  from{clip-path:circle(0 at var(--vt-x,50%) var(--vt-y,40px))}
-  to{clip-path:circle(var(--vt-r,150vmax) at var(--vt-x,50%) var(--vt-y,40px))}}
-/* Fallback (no View Transitions): brief colour cross-fade, class removed in JS */
-html.theme-anim body,html.theme-anim .topbar,html.theme-anim .card,
-html.theme-anim .tool,html.theme-anim .level-card,html.theme-anim .mobile-nav,
-html.theme-anim .footer,html.theme-anim .btn,html.theme-anim .icon-btn,
-html.theme-anim .opt,html.theme-anim .chip,html.theme-anim input,
-html.theme-anim select,html.theme-anim textarea,html.theme-anim details{
-  transition:background-color .45s var(--ease),color .45s var(--ease),
-    border-color .45s var(--ease)!important}
+/* Theme flip (Stage 44): instant swap + one compositor-only circular wash
+   from the toggle (transform/opacity, no page snapshot, no clip-path repaint).
+   Hero drift pauses during the 380ms wash so the GPU does one job. */
+.theme-wash{position:fixed;z-index:49;border-radius:50%;pointer-events:none;
+  will-change:transform,opacity;transform:scale(.02);opacity:0}
+.theme-wash.to-dark{background:radial-gradient(circle,rgba(245,158,11,.5),rgba(10,17,34,.55) 55%,rgba(10,17,34,0) 72%)}
+.theme-wash.to-light{background:radial-gradient(circle,rgba(245,158,11,.45),rgba(247,246,242,.55) 55%,rgba(247,246,242,0) 72%)}
+html.theme-switching .phero-img{animation-play-state:paused}
 /* Sun/moon morph inside the toggle (both icons stay in DOM) */
 #themeBtn{position:relative;overflow:hidden}
 #themeBtn .icon{position:absolute;inset:0;margin:auto;
-  transition:transform .45s var(--ease),opacity .3s var(--ease)}
+  transition:transform .32s var(--ease),opacity .2s var(--ease)}
 #themeBtn .icon-moon{transform:rotate(0) scale(1);opacity:1}
 #themeBtn .icon-sun{display:block;transform:rotate(90deg) scale(.4);opacity:0}
 [data-theme=dark] #themeBtn .icon-moon{display:block;transform:rotate(-90deg) scale(.4);opacity:0}
@@ -1496,7 +1490,7 @@ body.exam-locked .scroll-progress{display:none}
   ::-webkit-scrollbar-track{background:transparent}
 }
 @media(prefers-reduced-motion:reduce){
-  ::view-transition-new(root){animation:none}
+  .theme-wash{display:none}
   #themeBtn .icon{transition:none}
   .phero-img{animation:none}
   .nav a::after{transition:none}
