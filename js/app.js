@@ -1,5 +1,5 @@
 'use strict';
-const MF_BUILD=62;
+const MF_BUILD=63;
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const LEVELS=['A1','A2','B1','B2','C1','C2'];
@@ -242,8 +242,8 @@ let muted=store.get('muted',false);
 /* Stage 22: heavy data (deep vocab, culture, reading-comp, extra phrases,
    audio map ≈1.9MB) loads after first paint / on demand, not upfront.
    The service worker still precaches it in the background for offline. */
-const MF_LAZY={audio:'data/audio-map.js?v=62',extra:'data/extra.js?v=62',culture:'data/culture.js?v=62',rc:'data/reading-comp.js?v=62',
- libA:'data/library-a.js?v=62',libX:'data/library-extra.js?v=62',slang:'data/slang.js?v=62',libB:'data/library-b.js?v=62',libC:'data/library-c.js?v=62',lib31a:'data/library31-a.js?v=62',lib31b:'data/library31-b.js?v=62',lib51:'data/library51.js?v=62',practice:'data/practice31.js?v=62',foundA:'data/found35-a.js?v=62',foundB:'data/found35-b.js?v=62',foundC:'data/found35-c.js?v=62',deepA1:'data/deep-a1.js?v=62',deepA2:'data/deep-a2.js?v=62',deepB1:'data/deep-b1.js?v=62',deepB2:'data/deep-b2.js?v=62',deepC1:'data/deep-c1.js?v=62',deepC2:'data/deep-c2.js?v=62'};
+const MF_LAZY={audio:'data/audio-map.js?v=63',extra:'data/extra.js?v=63',culture:'data/culture.js?v=63',rc:'data/reading-comp.js?v=63',
+ libA:'data/library-a.js?v=63',libX:'data/library-extra.js?v=63',slang:'data/slang.js?v=63',libB:'data/library-b.js?v=63',libC:'data/library-c.js?v=63',lib31a:'data/library31-a.js?v=63',lib31b:'data/library31-b.js?v=63',lib51:'data/library51.js?v=63',practice:'data/practice31.js?v=63',foundA:'data/found35-a.js?v=63',foundB:'data/found35-b.js?v=63',foundC:'data/found35-c.js?v=63',deepA1:'data/deep-a1.js?v=63',deepA2:'data/deep-a2.js?v=63',deepB1:'data/deep-b1.js?v=63',deepB2:'data/deep-b2.js?v=63',deepC1:'data/deep-c1.js?v=63',deepC2:'data/deep-c2.js?v=63'};
 const _lazyDone={};
 /* Stage 53 load safeguards: every dynamic script gets a 20s timeout and
    one retry; failure resolves false (never hangs, never loops) and the
@@ -1488,6 +1488,7 @@ function pronScore(target,said){
 function pronStats(){return store.get('pron',{attempts:0,best:0,sum:0,last:0})}
 function pronSaveScore(pct){const st=pronStats();st.attempts++;st.sum+=pct;
  st.last=pct;st.best=Math.max(st.best,pct);store.set('pron',st);return st}
+function pronStatsHTML(st){return st.attempts?`محاولاتك ${st.attempts} · أحسن نتيجة ${st.best}% · متوسطك ${Math.round(st.sum/st.attempts)}% · آخر نتيجة ${st.last}%`:'أول نتيجة هتظهر هنا وتتحفظ على جهازك.'}
 function viewPronunciation(){let rec=null,chunks=[],stream=null,sr=null;
  let level=state.placement||'A1',idx=0;
  if(!coreReady(level)){main.innerHTML='<section class="skeleton-page" role="status" aria-label="بنجهّز جمل النطق"><div class="skeleton skeleton-title"></div><div class="skeleton skeleton-card"></div><p class="muted">بنجهّز جمل النطق…</p></section>';
@@ -1495,31 +1496,22 @@ function viewPronunciation(){let rec=null,chunks=[],stream=null,sr=null;
  onRouteCleanup(()=>{try{if(sr)sr.abort()}catch(e){}
   try{if(rec&&rec.state!=='inactive')rec.stop()}catch(e){}
   try{if(stream)stream.getTracks().forEach(t=>t.stop())}catch(e){}});
- main.innerHTML=`<h2 class="title">${icon('mic','section-icon')} تدريب النطق</h2><div class="card" style="text-align:center">
- <p class="muted">اختار مستواك: 96 جملة موقف حقيقية في كل مستوى (حوارات الوحدات كلها) بصوت فرنسي مسجل. اسمع، كرر بصوت عالي، وبعدين دوس «صحّح نطقي» وهيطلع لك نتيجتك بالنسبة المئوية وكلمة كلمة.</p>
- <div class="filter-pills" role="group" aria-label="اختر المستوى" style="justify-content:center">
+ main.innerHTML=`<h2 class="title">${icon('mic','section-icon')} تدريب النطق</h2><div class="card pron-card">
+ <div class="filter-pills pron-levels" role="group" aria-label="اختر المستوى">
   ${LEVELS.map(l=>`<button type="button" data-pron-lv="${l}" aria-pressed="${l===level}">${l}</button>`).join('')}
   <button type="button" data-pron-lv="base" aria-pressed="false">أساسيات</button>
  </div>
- <p class="muted" id="pronMeta"></p>
- <p class="fr serif" lang="fr" id="pronText" style="font-size:1.55rem;line-height:1.6"></p>
+ <div class="pron-sentence"><p class="muted" id="pronMeta"></p>
+ <p class="fr serif" lang="fr" id="pronText"></p>
  <p class="muted" id="pronAr"></p>
- <p><span id="pronCtl"></span></p>
+ <p class="pron-audio"><span id="pronCtl"></span></p></div>
  <p class="pron-nav"><button class="btn ghost" id="pronPrev">→ اللي قبلها</button>
  <span id="pronCount" aria-live="polite"></span>
- <button class="btn gold" id="pronNext">اللي بعدها ←</button></p>
- <p><button class="btn" id="recBtn">${icon('mic')} سجّل صوتك</button> <button class="btn ghost" id="recStop" disabled>${icon('stop')} وقف</button></p>
- <audio id="recPlay" controls hidden></audio>
- <ol class="pron-steps"><li><b>1</b> اسمع</li><li><b>2</b> كرر بصوت عالي</li><li><b>3</b> صحّح وخد نسبتك</li></ol>
- <p><button class="btn gold pron-mic" id="srBtn">${icon('mic')} صحّح نطقي واديني النسبة</button></p>
- <p class="muted" id="pronStats"></p>
+ <button class="btn ghost" id="pronNext">اللي بعدها ←</button></p>
+ <p class="pron-main-action"><button class="btn gold pron-mic" id="srBtn">${icon('mic')} صحّح نطقي</button></p>
  <div id="srOut" aria-live="polite"></div>
- <p class="muted">النسبة دي معناها: قد إيه المتصفح فهم كلامك الفرنساوي مقارنة بالجملة الأصلية، كلمة كلمة. دي أداة تدريب دقيقة للفهم، مش درجة معمل صوتيات رسمية — وكل ما النسبة تعلى، نطقك بقى أوضح للي بيسمعك.</p></div>
- <div class="card"><h3>ملحوظات نطق مهمة</h3>
- <ul><li><strong>الربط (liaison):</strong> <span class="fr" lang="fr">les‿amis</span> بتتنطق «ليزامي».</li>
- <li><strong>الأصوات الأنفية:</strong> <span class="fr" lang="fr">bon / vent / vin</span> كل واحدة مختلفة.</li>
- <li><strong>الحرف الأخير</strong> غالبًا صامت: <span class="fr" lang="fr">petit, vous, trop</span>.</li>
- <li><strong>u و ou:</strong> <span class="fr" lang="fr">tu</span> غير <span class="fr" lang="fr">tout</span>.</li></ul></div>`;
+ <p class="muted pron-stats" id="pronStats"></p>
+ <p class="muted pron-note">النسبة = قد إيه المتصفح فهم كلامك مقارنة بالجملة، كلمة كلمة.</p></div>`;
  const current=()=>pronSentences(level)[idx];
  const show=()=>{const list=pronSentences(level),cur=current();
   $('#pronText').textContent=cur.fr;
@@ -1529,7 +1521,7 @@ function viewPronunciation(){let rec=null,chunks=[],stream=null,sr=null;
   $('#pronCtl').innerHTML=speakBtn(cur.fr,cur.audio);
   const out=$('#srOut');if(out)out.innerHTML='';
   const st=pronStats(),ps=$('#pronStats');
-  if(ps)ps.textContent=st.attempts?`محاولاتك: ${st.attempts} · أحسن نتيجة: ${st.best}% · متوسطك: ${Math.round(st.sum/st.attempts)}% · آخر نتيجة: ${st.last}%`:'لسه ما جرّبتش تصحيح النطق — أول نتيجة هتظهر هنا وتتحفظ على جهازك.'};
+  if(ps)ps.innerHTML=pronStatsHTML(st)};
  show();
  $$('[data-pron-lv]').forEach(btn=>btn.onclick=async()=>{level=btn.dataset.pronLv;idx=0;
   $$('[data-pron-lv]').forEach(x=>x.setAttribute('aria-pressed',String(x===btn)));stopAudio();
@@ -1537,21 +1529,14 @@ function viewPronunciation(){let rec=null,chunks=[],stream=null,sr=null;
   if(location.hash==='#/pronunciation')show()});
  $('#pronNext').onclick=()=>{idx=(idx+1)%pronSentences(level).length;stopAudio();show()};
  $('#pronPrev').onclick=()=>{const n=pronSentences(level).length;idx=(idx-1+n)%n;stopAudio();show()};
- $('#recBtn').onclick=async()=>{try{stream=await navigator.mediaDevices.getUserMedia({audio:true});
-  rec=new MediaRecorder(stream);chunks=[];rec.ondataavailable=e=>chunks.push(e.data);
-  rec.onstop=()=>{try{stream.getTracks().forEach(t=>t.stop())}catch(e){}
-   const a=$('#recPlay');if(!a)return;
-   a.src=URL.createObjectURL(new Blob(chunks,{type:rec.mimeType}));a.hidden=false};
-  rec.start();$('#recStop').disabled=false;toast('بيسجل… اتكلم دلوقتي')}catch(e){toast('المتصفح منع الميكروفون أو مش متاح')}};
- $('#recStop').onclick=()=>{if(rec&&rec.state!=='inactive')rec.stop();$('#recStop').disabled=true;addXP(5,'لتدريب النطق')};
  $('#srBtn').onclick=()=>{const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
   const out=$('#srOut');
-  if(!SR){out.innerHTML='<p class="feedback no">تصحيح النطق التلقائي مش متاح في متصفحك (بيشتغل أحسن في Chrome). البديل الصادق: سجّل صوتك فوق وقارنه بنفسك بالصوت المسجل كلمة كلمة.</p>';return}
+  if(!SR){out.innerHTML='<p class="feedback no">تصحيح النطق التلقائي مش متاح في متصفحك (بيشتغل أحسن في Chrome). جرّب Chrome عشان التصحيح يشتغل.</p>';return}
   const r=new SR();sr=r;r.lang='fr-FR';r.interimResults=true;r.maxAlternatives=5;
   const btn=$('#srBtn');btn.disabled=true;btn.innerHTML=icon('mic')+' بيسمعك… اتكلم دلوقتي';out.innerHTML='<div class="pron-listen" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></div><p class="muted">بيسمعك… اتكلم بالفرنساوي</p>';
   let done=false;
   const finish=()=>{if(done)return;done=true;btn.disabled=false;
-   btn.innerHTML=icon('mic')+' صحّح نطقي واديني النسبة'};
+   btn.innerHTML=icon('mic')+' صحّح نطقي'};
   r.onresult=e=>{let interim='',finals=[];
    for(const res of e.results){if(res.isFinal)finals.push(res);else interim+=res[0].transcript}
    if(interim&&!finals.length){out.innerHTML=`<p class="muted">بيسمعك: <span class="fr" lang="fr">${esc(interim)}</span>…</p>`;return}
@@ -1582,7 +1567,7 @@ function viewPronunciation(){let rec=null,chunks=[],stream=null,sr=null;
      <p class="muted">محاولاتك ${st.attempts} · أحسن نتيجة ${st.best}% · متوسطك ${Math.round(st.sum/st.attempts)}%</p>
     </div></div>`;
    const ps=$('#pronStats');
-   if(ps)ps.textContent=`محاولاتك: ${st.attempts} · أحسن نتيجة: ${st.best}% · متوسطك: ${Math.round(st.sum/st.attempts)}% · آخر نتيجة: ${st.last}%`;
+   if(ps)ps.innerHTML=pronStatsHTML(st);
    if(pct>=75)addXP(10,'لنطق واضح '+pct+'%');else if(pct>=50)addXP(5,'لتدريب النطق')};
   r.onerror=e=>{finish();
    out.innerHTML='<p class="feedback no">'+(e.error==='not-allowed'?'المتصفح منع الميكروفون — اسمح بيه من إعدادات الموقع وحاول تاني.':'محصلش تعرف على الكلام، حاول تاني في مكان هادي وقرّب من الميكروفون.')+'</p>'};
