@@ -1,5 +1,5 @@
 'use strict';
-const MF_BUILD=23;
+const MF_BUILD=24;
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const LEVELS=['A1','A2','B1','B2','C1','C2'];
@@ -103,8 +103,8 @@ let muted=store.get('muted',false);
 /* Stage 22: heavy data (deep vocab, culture, reading-comp, extra phrases,
    audio map ≈1.9MB) loads after first paint / on demand, not upfront.
    The service worker still precaches it in the background for offline. */
-const MF_LAZY={audio:'data/audio-map.js?v=23',extra:'data/extra.js?v=23',culture:'data/culture.js?v=23',rc:'data/reading-comp.js?v=23',
- deepA1:'data/deep-a1.js?v=23',deepA2:'data/deep-a2.js?v=23',deepB1:'data/deep-b1.js?v=23',deepB2:'data/deep-b2.js?v=23',deepC1:'data/deep-c1.js?v=23',deepC2:'data/deep-c2.js?v=23'};
+const MF_LAZY={audio:'data/audio-map.js?v=24',extra:'data/extra.js?v=24',culture:'data/culture.js?v=24',rc:'data/reading-comp.js?v=24',
+ deepA1:'data/deep-a1.js?v=24',deepA2:'data/deep-a2.js?v=24',deepB1:'data/deep-b1.js?v=24',deepB2:'data/deep-b2.js?v=24',deepC1:'data/deep-c1.js?v=24',deepC2:'data/deep-c2.js?v=24'};
 const _lazyDone={};
 function loadLazy(name){if(_lazyDone[name])return _lazyDone[name];
  _lazyDone[name]=new Promise(res=>{const s=document.createElement('script');s.src=MF_LAZY[name];
@@ -288,8 +288,8 @@ function viewLevel(lv){const L=D[lv];if(!L)return view404();
   <a class="btn small gold" href="#/exam/${lv}">ابدأ الامتحان</a></li>
  </ol>
  <section class="block"><h3 class="title">${icon('play','section-icon')} فيديوهات حوارات ومواقف — مستوى ${lv}</h3>
- <p class="muted">اسمع الموقف واقرأ الترجمة تحت كل جملة، وبعدين عيده وكرر بصوت عالي. الفيديوهات من غير موسيقى ومن غير أشخاص: صورة حقيقية وحوار مسجل وترجمة.</p>
- <div class="video-grid">${[1,3,5,7,9,11].map(n=>{const uu=L.units[n-1];return `<figure class="video-card"><video controls preload="none" playsinline aria-label="فيديو حوار فرنسي بالترجمة" poster="assets/photos/${['croissant','study','library','eiffel','hero-paris','study'][(n-1)/2]}-sm.webp" src="videos/${lv.toLowerCase()}-${n}.mp4"></video><figcaption>وحدة ${n}: ${esc(uu.titleAr)}</figcaption></figure>`}).join('')}</div></section>
+ <p class="muted">اسمع الموقف واقرأ الترجمة تحت كل جملة، وبعدين عيده وكرر بصوت عالي. فيديوهات كرتون متحركة: الشخصيات بتتحرك وتمثّل الموقف وهي بتتكلم بصوتين، وترجمة فرنساوي وعربي تحت كل جملة، ومن غير موسيقى خالص.</p>
+ <div class="video-grid">${[1,2,3,4,5,6,7,8,9,10,11,12].map(n=>{const uu=L.units[n-1];return `<figure class="video-card"><video controls preload="none" playsinline aria-label="فيديو حوار فرنسي بالترجمة" poster="assets/photos/${['croissant','cafe','study','library','library','croissant','eiffel','hero-paris','hero-paris','study','study','eiffel'][n-1]}-sm.webp" src="videos/${lv.toLowerCase()}-${n}.mp4"></video><figcaption>وحدة ${n}: ${esc(uu.titleAr)}</figcaption></figure>`}).join('')}</div></section>
  <section class="block"><h3 class="title">${icon('globe','section-icon')} تعبيرات وثقافة — مستوى ${lv}</h3>
  <p class="muted">تعبيرات اصطلاحية بصوتها وملاحظات ثقافية عن فرنسا والعالم الناطق بالفرنساوي على قد مستواك.</p>
  <p><a class="btn" href="#/culture/${lv}">افتح تعبيرات وثقافة ${lv}</a></p></section>`}
@@ -400,7 +400,7 @@ function viewLesson(lv,id){const L=D[lv],u=L?.units.find(x=>x.id===+id);if(!u)re
   if(deep.dialogue&&deep.dialogue.length)steps.push(['حوار موقف كامل','message','step-deep-dialogue',
    `<p class="muted">موقف حقيقي كامل — اسمع كل سطر وكرره، وبعدين مثّل الحوار بصوت عالي لوحدك.</p><div class="dialogue">
    ${deep.dialogue.map((d,i)=>`<div class="bubble ${i%2?'alt':''}"><span class="fr" lang="fr">${esc(d[1])}</span> ${speakBtn(d[1])}<br><span class="muted">${esc(d[2])}</span></div>`).join('')}</div>
-   ${[1,3,5,7,9,11].includes(u.id)?`<p class="muted">نفس الموقف فيديو بالترجمة:</p><figure class="video-card lesson-video"><video controls preload="none" playsinline aria-label="فيديو حوار فرنسي بالترجمة" src="videos/${lv.toLowerCase()}-${u.id}.mp4"></video></figure>`:''}`]);
+   ${`<p class="muted">نفس الموقف فيديو كرتون متحرك بالترجمة:</p><figure class="video-card lesson-video"><video controls preload="none" playsinline aria-label="فيديو حوار فرنسي بالترجمة" src="videos/${lv.toLowerCase()}-${u.id}.mp4"></video></figure>`}`]);
   if(deep.dialogue&&deep.dialogue.length>=6)steps.push(['تدريب استماع','volume','step-listening',
    `<p class="muted">اسمع الجملة من غير ما تقرأها، واختار معناها الصح. ده تدريب ودنك على الفرنساوي الحقيقي — عيد الصوت وبطّئه لو احتجت.</p><div id="listenBox"></div><div id="listenResult"></div>`]);
   if(deep.reading)steps.push(['قراءة موسّعة','book','step-deep-reading',
@@ -1402,7 +1402,7 @@ injectGrammar();
  }).catch(()=>{});
 }catch(e){}})();
 
-/* ===== Stage 11: homepage order — welcome, levels, foundations, tools, exams, features, FAQ (Stage 9 design) (real photography, proven landing patterns) ===== */
+/* ===== Stage 11: homepage order — welcome, levels, tools, exams, features, FAQ (Stage 9 design) (real photography, proven landing patterns) ===== */
 function viewHome(){const done=Object.keys(state.done).length;const due=dueCards().length;
  const feats=[
   ['cafe','في المقهى والشارع','مواقف حقيقية من أول درس: تطلب، تسأل، وتتعامل بثقة في الحياة اليومية الفرنسية.','#/lesson/A1/1','ابدأ الدرس النموذجي'],
@@ -1435,35 +1435,6 @@ function viewHome(){const done=Object.keys(state.done).length;const due=dueCards
    <a class="btn" href="#/levels">تصفح كل المستويات</a></div>
  </section>
 
- <section class="block">
-  <h2 class="title big-title">${icon('book','section-icon')} أساس اللغة</h2>
-  <div class="tools">
-   <article class="tool reveal"><span class="tool-icon">${icon('type')}</span><h3>الحروف الفرنسية</h3>
-    <p lang="fr" dir="ltr" style="text-align:left;font-weight:700">A B C D E F G H I J K L M N O P Q R S T U V W X Y Z</p>
-    <p>26 حرف، وعليهم علامات بتغيّر النطق: <span lang="fr">é è ê à ç ù ï</span> — الـ<span lang="fr">ç</span> بتتنطق «س»، والـ<span lang="fr">é</span> «إيه» قصيرة.</p>
-    ${speakBtn("A, B, C, D, E, F, G, H, I, J, K, L, M, N, O, P, Q, R, S, T, U, V, W, X, Y, Z")}
-    <p><a class="text-link" href="#/pronunciation">اتدرب على النطق ←</a></p></article>
-   <article class="tool reveal"><span class="tool-icon">${icon('volume')}</span><h3>أصوات لازم تتظبط من الأول</h3>
-    <p><span lang="fr"><b>u</b> /y/</span> في <span lang="fr">tu</span> غير <span lang="fr"><b>ou</b> /u/</span> في <span lang="fr">tout</span>، والأصوات الأنفية <span lang="fr">an / en / on / in</span> بتطلع من المناخير، وأغلب الحروف الأخيرة ساكتة: <span lang="fr">beaucoup</span> بتتنطق «بوكو».</p>
-    ${speakBtn("tu, tout, bon, bain, beaucoup")}
-    <p><a class="text-link" href="#/pronunciation">مدرب النطق ←</a></p></article>
-   <article class="tool reveal"><span class="tool-icon">${icon('message')}</span><h3>الربط بين الكلمات (Liaison)</h3>
-    <p>لما كلمة تخلص بحرف ساكت واللي بعدها تبدأ بمتحرك، الحرف بيتنطق ويتربط: <span lang="fr">les‿amis</span> «ليزامي»، <span lang="fr">nous‿avons</span> «نوزافون».</p>
-    ${speakBtn("les amis, nous avons, vous avez")}
-    <p><a class="text-link" href="#/lesson/A1/1">شوفها في أول درس ←</a></p></article>
-   <article class="tool reveal"><span class="tool-icon">${icon('heart')}</span><h3>التحيات والتعارف</h3>
-    <p><span lang="fr">Bonjour</span> صباح الخير / أهلًا، <span lang="fr">Merci</span> شكرًا، <span lang="fr">S'il vous plaît</span> من فضلك، <span lang="fr">Je m'appelle…</span> اسمي…، <span lang="fr">Enchanté</span> اتشرفت بيك.</p>
-    ${speakBtn("Bonjour, merci, s'il vous plaît, je m'appelle Mahmoud, enchanté")}
-    <p><a class="text-link" href="#/lesson/A1/1">ابدأ أول درس ←</a></p></article>
-   <article class="tool reveal"><span class="tool-icon">${icon('target')}</span><h3>الأرقام</h3>
-    <p><span lang="fr">un, deux, trois, quatre, cinq, six, sept, huit, neuf, dix</span> — من 1 لحد 10، وبعدها العشرات لحد <span lang="fr">cent</span> (100) في وحدة الأرقام.</p>
-    ${speakBtn("un, deux, trois, quatre, cinq, six, sept, huit, neuf, dix")}
-    <p><a class="text-link" href="#/lesson/A1/6">وحدة الأرقام في A1 ←</a></p></article>
-   <article class="tool reveal"><span class="tool-icon">${icon('layers')}</span><h3>المذكر والمؤنث</h3>
-    <p>كل اسم في الفرنساوي مذكر أو مؤنث: <span lang="fr">le livre</span> الكتاب، <span lang="fr">la table</span> الترابيزة. احفظ الكلمة بأداتها من أول مرة، وكل كلمة في الموقع مكتوب نوعها.</p>
-    ${speakBtn("le livre, la table, le café, la maison")}
-    <p><a class="text-link" href="#/vocab">المفردات والقاموس ←</a></p></article>
-  </div></section>
  <section class="block">
   <h2 class="title big-title">${icon('blocks','section-icon')} كل اللي تحتاجه في مكان واحد</h2>
   <div class="tools">
