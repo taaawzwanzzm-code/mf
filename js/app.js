@@ -1,5 +1,5 @@
 'use strict';
-const MF_BUILD=52;
+const MF_BUILD=53;
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const LEVELS=['A1','A2','B1','B2','C1','C2'];
@@ -242,8 +242,8 @@ let muted=store.get('muted',false);
 /* Stage 22: heavy data (deep vocab, culture, reading-comp, extra phrases,
    audio map ≈1.9MB) loads after first paint / on demand, not upfront.
    The service worker still precaches it in the background for offline. */
-const MF_LAZY={audio:'data/audio-map.js?v=52',extra:'data/extra.js?v=52',culture:'data/culture.js?v=52',rc:'data/reading-comp.js?v=52',
- libA:'data/library-a.js?v=52',libX:'data/library-extra.js?v=52',slang:'data/slang.js?v=52',libB:'data/library-b.js?v=52',libC:'data/library-c.js?v=52',lib31a:'data/library31-a.js?v=52',lib31b:'data/library31-b.js?v=52',practice:'data/practice31.js?v=52',foundA:'data/found35-a.js?v=52',foundB:'data/found35-b.js?v=52',foundC:'data/found35-c.js?v=52',deepA1:'data/deep-a1.js?v=52',deepA2:'data/deep-a2.js?v=52',deepB1:'data/deep-b1.js?v=52',deepB2:'data/deep-b2.js?v=52',deepC1:'data/deep-c1.js?v=52',deepC2:'data/deep-c2.js?v=52'};
+const MF_LAZY={audio:'data/audio-map.js?v=53',extra:'data/extra.js?v=53',culture:'data/culture.js?v=53',rc:'data/reading-comp.js?v=53',
+ libA:'data/library-a.js?v=53',libX:'data/library-extra.js?v=53',slang:'data/slang.js?v=53',libB:'data/library-b.js?v=53',libC:'data/library-c.js?v=53',lib31a:'data/library31-a.js?v=53',lib31b:'data/library31-b.js?v=53',practice:'data/practice31.js?v=53',foundA:'data/found35-a.js?v=53',foundB:'data/found35-b.js?v=53',foundC:'data/found35-c.js?v=53',deepA1:'data/deep-a1.js?v=53',deepA2:'data/deep-a2.js?v=53',deepB1:'data/deep-b1.js?v=53',deepB2:'data/deep-b2.js?v=53',deepC1:'data/deep-c1.js?v=53',deepC2:'data/deep-c2.js?v=53'};
 const _lazyDone={};
 function loadLazy(name){if(_lazyDone[name])return _lazyDone[name];
  _lazyDone[name]=new Promise(res=>{const s=document.createElement('script');s.src=MF_LAZY[name];
@@ -1763,7 +1763,7 @@ function viewLibrary(lv,kind,idx){mergeLibraryExtra();
   const mine=state.placement||'A1';
   main.innerHTML=`
   <section class="lib-hero">
-   <img src="assets/photos/library.webp" srcset="assets/photos/library-sm.webp 800w, assets/photos/library.webp 1600w" sizes="100vw" alt="مكتبة كبيرة مليانة كتب" width="1600" height="1067" fetchpriority="high" decoding="async">
+   <img src="assets/photos/library.webp" srcset="assets/photos/library-sm.webp 800w, assets/photos/library.webp 1600w" sizes="100vw" alt="مكتبة كبيرة مليانة كتب" width="1600" height="938" fetchpriority="high" decoding="async">
    <div class="lib-hero-shade"></div>
    <div class="lib-hero-in"><p class="lib-hero-eyebrow">${icon('book')} مكتبة MF</p>
     <h1>مكتبة فرنسية كاملة،<br>مرتبة على مستواك</h1>
@@ -2150,7 +2150,7 @@ function viewHome(){const done=Object.keys(state.done).length;const due=dueCards
 
 
  <section class="lib-home reveal">
-  <img src="assets/photos/library.webp" srcset="assets/photos/library-sm.webp 800w, assets/photos/library.webp 1600w" sizes="(max-width:820px) 100vw, 55vw" alt="مكتبة كبيرة مليانة كتب" width="1600" height="1067" loading="lazy" decoding="async">
+  <img src="assets/photos/library.webp" srcset="assets/photos/library-sm.webp 800w, assets/photos/library.webp 1600w" sizes="(max-width:820px) 100vw, 55vw" alt="مكتبة كبيرة مليانة كتب" width="1600" height="938" loading="lazy" decoding="async">
   <div class="lib-home-in">
    <p class="lib-hero-eyebrow">${icon('book')} مكتبة MF</p>
    <h2>عندنا مكتبة فرنسية كاملة</h2>
@@ -2183,7 +2183,7 @@ function viewHome(){const done=Object.keys(state.done).length;const due=dueCards
  <section class="block">
   <h2 class="title big-title">موقع معمول عشان تتعلم بجد،<br>مش عشان تتفرج</h2>
   <div class="feat-grid bento-grid feat-bento">${feats.map(f=>`
-   <article class="feat reveal"><img src="assets/photos/${f[0]}-sm.webp" alt="${f[1]}" width="800" height="560" loading="lazy" decoding="async">
+   <article class="feat reveal"><img src="assets/photos/${f[0]}-sm.webp" alt="${f[1]}" width="800" height="${{cafe:549,study:601,library:469,croissant:640}[f[0]]||560}" loading="lazy" decoding="async">
     <div class="feat-in"><h3>${f[1]}</h3><p>${f[2]}</p><a class="text-link" href="${f[3]}">${f[4]} ←</a></div></article>`).join('')}
   </div></section>
  <section class="block faq">

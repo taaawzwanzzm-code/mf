@@ -19,7 +19,7 @@ function boot(){
   ]).then(function(m){
     var app=m[0].initializeApp(window.MF_FIREBASE);
     authMod={a:m[1],auth:m[1].getAuth(app),fs:m[2],db:m[2].getFirestore(app)};
-    m[1].onAuthStateChanged(authMod.auth,function(u){user=u;render();if(u)syncProgress()});
+    m[1].onAuthStateChanged(authMod.auth,function(u){user=u;try{if(u)localStorage.setItem('mf.signedIn','1');else localStorage.removeItem('mf.signedIn')}catch(e){}render();if(u)syncProgress()});
     return authMod;
   }).catch(function(e){bootP=null;throw e});
   return bootP;
@@ -27,7 +27,7 @@ function boot(){
 function localProgress(){
   var out={};
   try{for(var i=0;i<localStorage.length;i++){var k=localStorage.key(i);
-    if(k&&k.indexOf('mf.')===0&&k!=='mf.reloadedFor')out[k]=localStorage.getItem(k)}}catch(e){}
+    if(k&&k.indexOf('mf.')===0&&k!=='mf.reloadedFor'&&k!=='mf.signedIn')out[k]=localStorage.getItem(k)}}catch(e){}
   return out;
 }
 function syncProgress(){
@@ -110,7 +110,11 @@ document.addEventListener('DOMContentLoaded',function(){
     document.querySelectorAll('.user-menu').forEach(function(menu){
       if(!menu.hidden&&!menu.parentElement.contains(e.target))menu.hidden=true});
   });
-  if(configured())boot().catch(function(){});
+  /* Stage 50: Firebase loads ONLY on login tap, or on return visits of a
+     signed-in user (mf.signedIn flag) — anonymous first paint pays zero. */
+  var returning=false;try{returning=localStorage.getItem('mf.signedIn')==='1'}catch(e){}
+  if(configured()&&returning){var go=function(){boot().catch(function(){})};
+    if('requestIdleCallback' in window)requestIdleCallback(go,{timeout:3000});else setTimeout(go,1200)}
   if(/[?&#]login\b/.test(location.href))openModal();
 });
 window.MF_AUTH={open:openModal,close:closeModal,user:function(){return user}};
