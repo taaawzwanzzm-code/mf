@@ -163,19 +163,35 @@ h3 .card-icon .icon,h3 .tool-icon .icon{width:18px;height:18px}
 #soundBtn.is-muted .icon-muted,#soundBtn[aria-pressed="true"] .icon-muted{display:block}
 .menu-btn{display:none}
 
-/* Nav drawer (hamburger menu pattern, mobile) */
-.mobile-nav[hidden]{display:none!important}
+/* Side drawer (namethatui "nav drawer" pattern): slide-in panel from the
+   inline-start side (right in RTL) over a dimmed overlay — not a dropdown. */
+.drawer-overlay{position:fixed;inset:0;z-index:58;background:rgba(8,15,35,.52);
+  opacity:0;transition:opacity .3s var(--ease)}
+.drawer-overlay[hidden]{display:none!important}
+.drawer-overlay.show{opacity:1}
 .mobile-nav{
-  position:fixed;top:var(--header-h);inset-inline:0;z-index:49;
-  display:grid;gap:.15rem;padding:.8rem clamp(1rem,4vw,2rem) 1.1rem;
-  background:var(--surface);border-bottom:1px solid var(--line);box-shadow:var(--shadow-lift);
-  max-height:calc(100dvh - var(--header-h));overflow:auto;overscroll-behavior:contain}
+  position:fixed;top:0;bottom:0;inset-inline-start:0;z-index:59;
+  width:min(330px,87vw);display:flex;flex-direction:column;
+  background:var(--surface);border-inline-end:1px solid var(--line);
+  box-shadow:var(--shadow-lift);overscroll-behavior:contain;
+  transform:translateX(105%);visibility:hidden;
+  transition:transform .34s var(--ease),visibility 0s linear .34s}
+[dir="ltr"] .mobile-nav{transform:translateX(-105%)}
+.mobile-nav.open{transform:translateX(0);visibility:visible;
+  transition:transform .34s var(--ease),visibility 0s}
+.drawer-head{display:flex;align-items:center;justify-content:space-between;gap:1rem;
+  padding:.8rem 1rem;border-bottom:1px solid var(--line);flex:none}
+.drawer-close{flex:none}
+.drawer-links{display:grid;gap:.15rem;align-content:start;overflow-y:auto;
+  padding:.8rem .8rem 1.2rem;-webkit-overflow-scrolling:touch}
 .mobile-nav a{display:flex;align-items:center;gap:.65rem;color:var(--ink);font-weight:700;
   padding:.62rem .7rem;border-radius:11px;min-height:46px}
 .mobile-nav a:hover{background:var(--surface-2);text-decoration:none}
 .mobile-nav a[aria-current="page"]{color:var(--link);background:color-mix(in srgb,var(--blue) 9%,var(--surface))}
 .menu-small{display:flex;flex-wrap:wrap;gap:.2rem 1rem;margin-top:.6rem;padding-top:.65rem;border-top:1px solid var(--line)}
 .menu-small a{font-size:.85rem;font-weight:600;color:var(--muted);padding:.35rem .3rem;min-height:38px}
+html.drawer-open,html.drawer-open body{overflow:hidden}
+@media(prefers-reduced-motion:reduce){.mobile-nav,.drawer-overlay{transition:none}}
 
 /* Back button (inner pages) */
 .backbar{width:100%;max-width:var(--wrap);margin:0 auto;padding:.95rem clamp(1rem,3vw,2rem) 0}

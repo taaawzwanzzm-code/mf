@@ -1,5 +1,5 @@
 'use strict';
-const MF_BUILD=26;
+const MF_BUILD=27;
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const LEVELS=['A1','A2','B1','B2','C1','C2'];
@@ -100,7 +100,7 @@ feather:'<path d="M20 4c-6 0-12 4-13.5 11L5 20l1.5-1.5C13 17 20 11 20 4z"/><path
 crown:'<path d="M2.5 18h19"/><path d="M3.5 18L2 8l5.5 4L12 5l4.5 7L22 8l-1.5 10z"/>'};
 const icon=(n,cls='')=>`<svg class="icon ${cls}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">${ICON_PATHS[n]||''}</svg>`;
 const NAV_ICONS={'#/home':'home','#/levels':'layers','#/placement':'target','#/vocab':'book','#/review':'refresh','#/grammar':'blocks','#/conjugation':'repeat','#/pronunciation':'mic','#/games':'game','#/plan':'calendar','#/dashboard':'chart','#/search':'search','#/culture':'globe','#/about':'info','#/privacy':'shield','#/credits':'file'};
-function decorateNav(){document.querySelectorAll('.nav a,.mobile-nav a,.footer nav a').forEach(a=>{const n=NAV_ICONS[a.getAttribute('href')];if(n&&!a.querySelector('.icon'))a.insertAdjacentHTML('afterbegin',icon(n,'nav-icon'))});
+function decorateNav(){document.querySelectorAll('.nav a,.drawer-links a,.footer nav a').forEach(a=>{const n=NAV_ICONS[a.getAttribute('href')];if(n&&!a.querySelector('.icon'))a.insertAdjacentHTML('afterbegin',icon(n,'nav-icon'))});
  const mb=$('#menuBtn');if(mb&&!mb.querySelector('.icon'))mb.innerHTML=icon('menu')}
 
 /* audio */
@@ -108,8 +108,8 @@ let muted=store.get('muted',false);
 /* Stage 22: heavy data (deep vocab, culture, reading-comp, extra phrases,
    audio map ≈1.9MB) loads after first paint / on demand, not upfront.
    The service worker still precaches it in the background for offline. */
-const MF_LAZY={audio:'data/audio-map.js?v=26',extra:'data/extra.js?v=26',culture:'data/culture.js?v=26',rc:'data/reading-comp.js?v=26',
- deepA1:'data/deep-a1.js?v=26',deepA2:'data/deep-a2.js?v=26',deepB1:'data/deep-b1.js?v=26',deepB2:'data/deep-b2.js?v=26',deepC1:'data/deep-c1.js?v=26',deepC2:'data/deep-c2.js?v=26'};
+const MF_LAZY={audio:'data/audio-map.js?v=27',extra:'data/extra.js?v=27',culture:'data/culture.js?v=27',rc:'data/reading-comp.js?v=27',
+ deepA1:'data/deep-a1.js?v=27',deepA2:'data/deep-a2.js?v=27',deepB1:'data/deep-b1.js?v=27',deepB2:'data/deep-b2.js?v=27',deepC1:'data/deep-c1.js?v=27',deepC2:'data/deep-c2.js?v=27'};
 const _lazyDone={};
 function loadLazy(name){if(_lazyDone[name])return _lazyDone[name];
  _lazyDone[name]=new Promise(res=>{const s=document.createElement('script');s.src=MF_LAZY[name];
@@ -181,11 +181,37 @@ function syncTop(){const dark=document.documentElement.dataset.theme==='dark';
  sb.setAttribute('aria-label',muted?'تشغيل أصوات الواجهة':'كتم أصوات الواجهة');decorateNav()}
 $('#themeBtn').onclick=()=>{const t=document.documentElement.dataset.theme==='dark'?'light':'dark';document.documentElement.dataset.theme=t;store.set('theme',t);syncTop()};
 $('#soundBtn').onclick=()=>{muted=!muted;store.set('muted',muted);syncTop();beep(true)};
-const closeMenu=()=>{const n=$('#mobileNav');if(n&&!n.hidden){n.hidden=true;$('#menuBtn').setAttribute('aria-expanded','false')}};
-$('#menuBtn').onclick=e=>{e.stopPropagation();const n=$('#mobileNav');n.hidden=!n.hidden;$('#menuBtn').setAttribute('aria-expanded',String(!n.hidden))};
+/* Side drawer: slide-in panel + overlay (namethatui nav drawer pattern) */
+let _drawerReturnFocus=null;
+const drawerEl=()=>$('#mobileNav');
+const menuOpen=()=>drawerEl().classList.contains('open');
+function openMenu(){const n=drawerEl(),ov=$('#drawerOverlay');
+ _drawerReturnFocus=document.activeElement;
+ ov.hidden=false;requestAnimationFrame(()=>ov.classList.add('show'));
+ n.removeAttribute('inert');n.setAttribute('aria-hidden','false');
+ requestAnimationFrame(()=>n.classList.add('open'));
+ $('#menuBtn').setAttribute('aria-expanded','true');
+ document.documentElement.classList.add('drawer-open');
+ setTimeout(()=>{const c=$('#drawerClose');if(c)c.focus({preventScroll:true})},60)}
+function closeMenu(restoreFocus){const n=drawerEl();if(!n||!menuOpen())return;
+ const ov=$('#drawerOverlay');ov.classList.remove('show');
+ setTimeout(()=>{ov.hidden=true},300);
+ n.classList.remove('open');n.setAttribute('aria-hidden','true');n.setAttribute('inert','');
+ $('#menuBtn').setAttribute('aria-expanded','false');
+ document.documentElement.classList.remove('drawer-open');
+ if(restoreFocus&&_drawerReturnFocus)_drawerReturnFocus.focus({preventScroll:true})}
+$('#menuBtn').onclick=e=>{e.stopPropagation();menuOpen()?closeMenu(true):openMenu()};
+$('#drawerClose').onclick=()=>closeMenu(true);
+$('#drawerOverlay').onclick=()=>closeMenu(true);
 $('#mobileNav').addEventListener('click',e=>{if(e.target.closest('a'))closeMenu()});
-document.addEventListener('click',e=>{if(!e.target.closest('#mobileNav,#menuBtn'))closeMenu()});
-document.addEventListener('keydown',e=>{if(e.key==='Escape')closeMenu()});
+document.addEventListener('keydown',e=>{
+ if(!menuOpen())return;
+ if(e.key==='Escape'){closeMenu(true);return}
+ if(e.key==='Tab'){ /* focus trap inside drawer */
+  const f=[...drawerEl().querySelectorAll('a[href],button:not([disabled])')].filter(el=>el.offsetParent!==null);
+  if(!f.length)return;const first=f[0],last=f[f.length-1];
+  if(e.shiftKey&&document.activeElement===first){e.preventDefault();last.focus()}
+  else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus()}}});
 syncTop();
 let routeCleanups=[];
 const onRouteCleanup=fn=>routeCleanups.push(fn);
@@ -718,24 +744,71 @@ function viewExam(lv){if(!D[lv])return view404();
     if(remain<=0){clearInterval(timer);if(!submitted){toast('خلص الوقت — اتسلم الامتحان');ctl.finishAll()}}},1000);
   onRouteCleanup(()=>clearInterval(timer));
   $('#examSubmit').onclick=()=>{if(confirm('تسلم الامتحان دلوقتي؟ الأسئلة اللي ما اتجاوبتش هتتحسب غلط.'))ctl.finishAll()}}}
+
+/* ===== Dictionary/search: ALL vocab + phrases + idioms =====
+   Covers every word (core + deep = 4320), unit phrases (deep + extra)
+   and culture idioms. Accent-insensitive French, normalized Arabic. */
+const foldFr=v=>String(v??'').toLowerCase().replace(/[’‘`]/g,"'")
+ .normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/œ/g,'oe').replace(/æ/g,'ae');
+const foldAr=v=>String(v??'').replace(/[\u064B-\u0652\u0640]/g,'')
+ .replace(/[إأآ]/g,'ا').replace(/ى/g,'ي').replace(/ة/g,'ه');
+const foldQ=q=>foldAr(foldFr(q)).trim();
+let _dictIndex=null,_dictKey='';
+function dictDataReady(){return LEVELS.every(lv=>(window.MF_DEEP||{})[lv])&&!!window.MF_EXTRA&&!!window.MF_CULTURE}
+function ensureDictData(){return Promise.all([...LEVELS.map(lv=>loadLazy('deep'+lv)),loadLazy('extra'),loadLazy('culture')])}
+function allPhrases(){const out=[];
+ allUnits().forEach(({lv,u})=>{const d=deepUnit(lv,u.id);
+  (d?.phrases||[]).forEach(p=>out.push({fr:p[0],ar:p[1],lv,unit:u.id,kind:'عبارة'}));
+  ((window.MF_EXTRA||{})[lv+'-'+u.id]?.phrases||[]).forEach(p=>out.push({fr:p[0],ar:p[1],lv,unit:u.id,kind:'عبارة'}))});
+ LEVELS.forEach(lv=>((window.MF_CULTURE||{})[lv]?.idioms||[])
+  .forEach(p=>out.push({fr:p[0],ar:p[1],ex:p[2],exAr:p[3],lv,unit:0,kind:'تعبير اصطلاحي'})));
+ return out}
+function dictIndex(){const words=allWords(),phrases=allPhrases();
+ const key=words.length+'/'+phrases.length;
+ if(_dictIndex&&_dictKey===key)return _dictIndex;
+ const prep=(o,kind)=>({...o,kind:kind||o.kind,
+  _fr:foldFr(o.fr),_base:foldFr(o.base||o.fr),_ar:foldAr(o.ar),_ex:foldFr(o.ex||'')});
+ _dictIndex={words:words.map(w=>prep(w,'كلمة')),phrases:phrases.map(p=>prep(p))};
+ _dictKey=key;return _dictIndex}
+function dictSearch(q,lv){const fq=foldQ(q);const{words,phrases}=dictIndex();
+ const score=o=>{if(!fq)return 1;
+  if(o._base===fq||o._fr===fq)return 100;
+  if(o._base.startsWith(fq)||o._fr.startsWith(fq))return 80;
+  if(o._ar===fq)return 75;
+  if(o._fr.includes(fq)||o._base.includes(fq))return 60;
+  if(o._ar.includes(fq))return 55;
+  if(o._ex.includes(fq))return 30;
+  return 0};
+ const run=list=>list.filter(o=>(!lv||o.lv===lv)).map(o=>[score(o),o])
+  .filter(x=>x[0]>0).sort((a,b)=>b[0]-a[0]||a[1].fr.length-b[1].fr.length).map(x=>x[1]);
+ return{words:run(words),phrases:fq?run(phrases):[]}}
+
 function viewVocab(){main.innerHTML=`<h2 class="title">${icon('book','section-icon')} المفردات والقاموس</h2>
- <div class="grid c2"><input id="dictQ" type="search" placeholder="ابحث بالفرنساوي أو العربي…" aria-label="بحث في القاموس">
+ <p class="muted">دوّر على أي كلمة فرنساوي أو عربي — القاموس فيه كل كلمات الموقع وعباراته وتعبيراته، بصوتها. البحث بيشتغل من غير همزات فرنساوي كمان (اكتب cafe تلاقي café).</p>
+ <div class="grid c2"><input id="dictQ" type="search" placeholder="ابحث بالفرنساوي أو العربي… مثال: café أو قهوة" aria-label="بحث في القاموس">
  <select id="dictLv" aria-label="المستوى"><option value="">كل المستويات</option>${LEVELS.map(l=>`<option>${l}</option>`).join('')}</select></div>
- <p class="muted" id="dictCount"></p><div class="vocab-list" id="dictBody"></div>
+ <p class="muted" id="dictCount" aria-live="polite">بيحمّل القاموس الكامل…</p><div class="vocab-list" id="dictBody"></div>
+ <div id="dictPhrases"></div>
  <p style="text-align:center;margin-top:1rem"><button class="btn ghost" id="dictMore" hidden>عرض المزيد</button></p>`;
- let shown=60,current=[];
- const fold=v=>v.toLowerCase().replace(/[’]/g,"'").normalize('NFD').replace(/[\u0300-\u036f]/g,'');
- const paint=()=>{const rows=current.slice(0,shown);
-  $('#dictCount').textContent=`${current.length} نتيجة — بيعرض ${rows.length} منها`;
-  $('#dictBody').innerHTML=rows.map(w=>`<article class="vocab-card"><div class="vocab-head"><span class="vocab-word fr" lang="fr">${esc(w.fr)}</span><span class="gender ${w.gender==='مؤنث'?'f':'m'}">${esc(w.gender)}</span><span class="vocab-ipa fr" lang="fr">${esc(w.ipa)}</span><span class="pill">${w.lv}</span></div><p class="vocab-ar">${esc(w.ar)}</p>${w.ex?`<p class="vocab-ex fr" lang="fr">${esc(w.ex)}</p><p class="vocab-exar muted">${esc(w.exAr||'')}</p>`:``}<div class="vocab-audio"><span class="va-label">الكلمة</span>${speakBtn(w.base,w.audio)}${w.ex?`<span class="va-label">الجملة</span>${speakBtn(w.ex)}`:``}</div></article>`).join('')
-   ||'<p class="muted">لا نتائج — جرّب كلمة تانية.</p>';
-  const more=$('#dictMore');more.hidden=current.length<=shown;
-  if(!more.hidden)more.textContent=`عرض المزيد (${current.length-shown} باقية)`};
- const render=()=>{const q=$('#dictQ').value.trim().toLowerCase(),lv=$('#dictLv').value;shown=60;
-  current=allWords().filter(w=>(!lv||w.lv===lv)&&(!q||fold(w.fr).includes(fold(q))||fold(w.base).includes(fold(q))||w.ar.includes(q)));
-  paint()};
+ let shown=60,current={words:[],phrases:[]};
+ const wordCard=w=>`<article class="vocab-card"><div class="vocab-head"><span class="vocab-word fr" lang="fr">${esc(w.fr)}</span><span class="gender ${w.gender==='مؤنث'?'f':'m'}">${esc(w.gender)}</span><span class="vocab-ipa fr" lang="fr">${esc(w.ipa)}</span><span class="pill">${w.lv}</span></div><p class="vocab-ar">${esc(w.ar)}</p>${w.ex?`<p class="vocab-ex fr" lang="fr">${esc(w.ex)}</p><p class="vocab-exar muted">${esc(w.exAr||'')}</p>`:``}<p class="muted"><a href="#/lesson/${w.lv}/${w.unit}">${w.lv} · وحدة ${w.unit}: ${esc(w.topic||'')}</a></p><div class="vocab-audio"><span class="va-label">الكلمة</span>${speakBtn(w.base,w.audio)}${w.ex?`<span class="va-label">الجملة</span>${speakBtn(w.ex)}`:``}</div></article>`;
+ const phraseCard=p=>`<article class="vocab-card"><div class="vocab-head"><span class="pill">${esc(p.kind)}</span><span class="pill">${p.lv}</span></div><p class="vocab-ex fr" lang="fr">${esc(p.fr)}</p><p class="vocab-ar">${esc(p.ar)}</p>${p.ex?`<p class="vocab-ex fr" lang="fr">${esc(p.ex)}</p><p class="vocab-exar muted">${esc(p.exAr||'')}</p>`:``}${p.unit?`<p class="muted"><a href="#/lesson/${p.lv}/${p.unit}">${p.lv} · وحدة ${p.unit}</a></p>`:''}<div class="vocab-audio"><span class="va-label">اسمعها</span>${speakBtn(p.fr)}${p.ex?`<span class="va-label">المثال</span>${speakBtn(p.ex)}`:``}</div></article>`;
+ const paint=()=>{const rows=current.words.slice(0,shown);
+  const idx=dictIndex();
+  $('#dictCount').textContent=`القاموس الكامل: ${idx.words.length} كلمة + ${idx.phrases.length} عبارة وتعبير — النتائج: ${current.words.length} كلمة${current.phrases.length?` و${current.phrases.length} عبارة/تعبير`:''}، بيعرض ${rows.length} كلمة منها`;
+  $('#dictBody').innerHTML=rows.map(wordCard).join('')
+   ||'<p class="muted">لا نتائج في الكلمات — جرّب كلمة تانية أو من غير همزات.</p>';
+  $('#dictPhrases').innerHTML=current.phrases.length
+   ?`<h3 class="title">عبارات وتعبيرات (${current.phrases.length})</h3><div class="vocab-list">${current.phrases.slice(0,30).map(phraseCard).join('')}</div>`:'';
+  const more=$('#dictMore');more.hidden=current.words.length<=shown;
+  if(!more.hidden)more.textContent=`عرض المزيد (${current.words.length-shown} باقية)`};
+ const render=()=>{shown=60;
+  current=dictSearch($('#dictQ').value,$('#dictLv').value);paint()};
  $('#dictMore').onclick=()=>{shown+=60;paint()};
- $('#dictQ').oninput=render;$('#dictLv').onchange=render;render()}
+ let deb;$('#dictQ').oninput=()=>{clearTimeout(deb);deb=setTimeout(render,120)};
+ $('#dictLv').onchange=render;
+ if(dictDataReady())render();
+ else ensureDictData().then(()=>{if($('#dictQ'))render()})}
 function viewGrammar(){const totalRules=LEVELS.reduce((n,lv)=>n+new Set(D[lv].units.map(u=>u.grammar.title)).size,0);
  const rules={};let ri=0;
  main.innerHTML=`<h2 class="title">${icon('blocks','section-icon')} مرجع القواعد</h2>
@@ -1230,16 +1303,22 @@ function viewPlan(){
   render($('#planLevel').value,$('#planTarget').value,+$('#planMinutes').value,+$('#planDays').value,true)};
  if(cur.level&&cur.minutes)render(cur.level,cur.target||'B2',cur.minutes,cur.daysPerWeek||6,false)}
 function viewSearch(){main.innerHTML=`<h2 class="title">${icon('search','section-icon')} البحث</h2>
- <input id="siteQ" type="search" placeholder="ابحث في الكلمات والوحدات والقواعد…" aria-label="بحث في الموقع">
+ <p class="muted">دوّر على أي كلمة أو عبارة بالفرنساوي أو العربي — البحث بيشمل كل كلمات الموقع وعباراته وتعبيراته، وبيشتغل من غير همزات.</p>
+ <input id="siteQ" type="search" placeholder="ابحث في الكلمات والعبارات والوحدات والقواعد…" aria-label="بحث في الموقع">
  <div id="searchOut" style="margin-top:1rem"></div>`;
- $('#siteQ').oninput=e=>{const q=e.target.value.trim().toLowerCase();if(q.length<2){$('#searchOut').innerHTML='';return}
-  const fold=v=>v.toLowerCase().replace(/[’]/g,"'").normalize('NFD').replace(/[\u0300-\u036f]/g,'');const ws=allWords().filter(w=>fold(w.fr).includes(fold(q))||fold(w.base).includes(fold(q))||w.ar.includes(q)).slice(0,20);
-  const us=allUnits().filter(({u})=>u.titleAr.includes(q)||u.grammar.title.toLowerCase().includes(q)).slice(0,20);
-  $('#searchOut').innerHTML=`<h3>كلمات (${ws.length})</h3>${ws.map(w=>`<p><span class="fr" lang="fr"><strong>${esc(w.fr)}</strong></span> — ${esc(w.ar)} <span class="pill">${w.lv}</span> ${speakBtn(w.base,w.audio)}</p>`).join('')||'<p class="muted">لا نتائج</p>'}
-  <h3>وحدات وقواعد (${us.length})</h3>${us.map(({lv,u})=>`<p><a href="#/lesson/${lv}/${u.id}">${lv} · وحدة ${u.id}: ${esc(u.titleAr)}</a> — قاعدة <span class="fr" lang="fr">${esc(u.grammar.title)}</span></p>`).join('')||'<p class="muted">لا نتائج</p>'}`}}
+ const run=()=>{const q=$('#siteQ').value.trim();
+  if(q.length<2){$('#searchOut').innerHTML='';return}
+  const{words,phrases}=dictSearch(q,'');
+  const fq=foldQ(q);
+  const us=allUnits().filter(({u})=>foldAr(u.titleAr).includes(fq)||foldFr(u.grammar.title).includes(fq)||foldFr(u.titleFr||'').includes(fq)).slice(0,20);
+  $('#searchOut').innerHTML=`<h3>كلمات (${words.length})</h3>${words.slice(0,30).map(w=>`<p><span class="fr" lang="fr"><strong>${esc(w.fr)}</strong></span> <span class="fr" lang="fr">${esc(w.ipa||'')}</span> — ${esc(w.ar)} <span class="pill">${w.lv}</span> <a href="#/lesson/${w.lv}/${w.unit}">وحدة ${w.unit}</a> ${speakBtn(w.base,w.audio)}</p>`).join('')||'<p class="muted">لا نتائج</p>'}
+  ${phrases.length?`<h3>عبارات وتعبيرات (${phrases.length})</h3>${phrases.slice(0,20).map(p=>`<p><span class="pill">${esc(p.kind)}</span> <span class="fr" lang="fr"><strong>${esc(p.fr)}</strong></span> — ${esc(p.ar)} <span class="pill">${p.lv}</span> ${speakBtn(p.fr)}</p>`).join('')}`:''}
+  <h3>وحدات وقواعد (${us.length})</h3>${us.map(({lv,u})=>`<p><a href="#/lesson/${lv}/${u.id}">${lv} · وحدة ${u.id}: ${esc(u.titleAr)}</a> — قاعدة <span class="fr" lang="fr">${esc(u.grammar.title)}</span></p>`).join('')||'<p class="muted">لا نتائج</p>'}`};
+ let deb;$('#siteQ').oninput=()=>{clearTimeout(deb);deb=setTimeout(run,120)};
+ if(!dictDataReady())ensureDictData().then(()=>{if($('#siteQ')&&$('#siteQ').value.trim().length>=2)run()})}
 function viewAbout(){main.innerHTML=`<div class="card"><h2 class="title">عن MF</h2>
  <p>MF موقع مجاني بالكامل لتعليم الفرنسية للناطقين بالعربية، من الصفر (A1) إلى الإتقان (C2)، وفق الإطار الأوروبي المرجعي CEFR.</p>
- <p>72 وحدة، 1080 كلمة بصوت فرنسي، قواعد مشروحة بالعربي، حوارات وقراءة وكتابة وتحدث، تمارين بتصحيح فوري، مراجعة ذكية، وامتحانات على نمط DELF وDALF.</p>
+ <p>72 وحدة، 4320 كلمة بصوت فرنسي، قواعد مشروحة بالعربي، حوارات وقراءة وكتابة وتحدث، تمارين بتصحيح فوري، مراجعة ذكية، وامتحانات على نمط DELF وDALF.</p>
  <p>مفيش حسابات ولا اشتراكات ولا إعلانات — تقدمك بيتحفظ على جهازك انت بس.</p>
  <p><a class="btn gold" href="#/placement">ابدأ باختبار المستوى</a></p></div>`}
 function viewPrivacy(){main.innerHTML=`<div class="card"><h2 class="title">الخصوصية</h2>
