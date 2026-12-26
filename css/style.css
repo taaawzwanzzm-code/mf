@@ -632,7 +632,7 @@ section.block.lesson-step{margin:1.4rem 0}
 .grammar-fr{font-size:1.05rem;font-weight:700;color:var(--gold);text-align:left;margin-bottom:.9rem}
 .grammar-part{margin:1rem 0;padding:.95rem 1.05rem;border:1px solid var(--line);
   border-radius:14px;background:var(--bg)}
-.grammar-part h4{margin:0 0 .55rem;color:var(--link)}
+.grammar-part h3,.grammar-part h4{margin:0 0 .55rem;color:var(--link)}
 .grammar-part p:last-child{margin-bottom:0}
 .grammar-form{margin:0;padding:.7rem .9rem;border-radius:11px;line-height:1.9;
   background:color-mix(in srgb,var(--gold-bright) 9%,var(--surface));
@@ -775,3 +775,27 @@ label.btn{min-height:44px}
 .culture-note p{line-height:1.85}
 .dict-item .dict-input{width:100%;min-height:48px;text-align:left}
 .filter-pills a.btn{text-decoration:none}
+
+/* ---------- Stage 22: perf / a11y / polish ---------- */
+h1.title{font-size:1.5rem;letter-spacing:-.01em;margin-bottom:1rem}
+@media(max-width:640px){h1.title{font-size:1.32rem}}
+/* Long pages (lesson/vocab): skip off-screen rendering work */
+.vocab-card,.exercise,.grammar-acc,.tool,.feat,.unit-step{content-visibility:auto;contain-intrinsic-size:auto 180px}
+.exercise{contain-intrinsic-size:auto 220px}
+/* Contrast: gold fills carry dark text; gold button gradient darkened for white text */
+.audio-ctl.playing .ac-play,.audio-ctl.playing .audio-play,.audio-ctl.is-playing .audio-play{color:#1a1200}
+.btn.gold{background:linear-gradient(135deg,#b45309,#92400e)}
+/* Touch targets: audio + small menu links ≥40px */
+.ac-btn{min-height:40px}
+.menu-small a{min-height:40px;display:inline-flex;align-items:center}
+/* Images keep aspect (no layout shift) */
+.feat img{aspect-ratio:10/7;object-fit:cover;width:100%}
+.split img{aspect-ratio:3/2}
+.phero-img{aspect-ratio:3/2}
+/* Visible focus on summary/accordion + range-like controls */
+summary:focus-visible{outline:3px solid var(--gold-bright);outline-offset:2px;border-radius:8px}
+@media(forced-colors:active){.btn,.ac-btn,.icon-btn{border:1px solid ButtonText}}
+
+h2.h3like{font-size:1.12rem}
+@media(max-width:640px){h2.h3like{font-size:1.05rem}}
+.grammar-part h3{font-size:1rem;margin:.7rem 0 .3rem}
