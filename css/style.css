@@ -1726,3 +1726,20 @@ a,button{-webkit-tap-highlight-color:transparent}
 .tt-request-ava{width:44px;height:44px;border-radius:50%;object-fit:cover;border:2px solid var(--surface,#fff);box-shadow:0 0 0 2px var(--gold-bright,#d4a017);box-sizing:border-box;display:inline-grid;place-items:center;background:var(--surface-2,var(--surface));font-weight:900}
 .tt-request strong{flex:1}
 @media(max-width:480px){.tt-ava{width:92px;height:92px}}
+
+/* Stage 69: pronunciation modes (guided / free) + lesson training.
+   Segmented control pattern, one card visible at a time — no crowding. */
+.pron-tabs{display:flex;gap:.35rem;max-width:26rem;margin:0 auto 1rem;padding:.35rem;
+  border:1px solid var(--line);border-radius:999px;background:var(--surface-2,var(--surface))}
+.pron-tabs button{flex:1;min-height:48px;border:0;border-radius:999px;background:transparent;
+  color:inherit;font:inherit;font-weight:800;cursor:pointer}
+.pron-tabs button[aria-selected="true"]{background:var(--navy,#0b3478);color:#fff}
+.pron-lesson{margin-top:1rem;box-shadow:none}
+.pron-sounds{display:flex;flex-wrap:wrap;gap:.45rem;margin:.6rem 0 0}
+.pron-sound-chip{display:inline-flex;gap:.3rem;align-items:center;padding:.32rem .75rem;
+  border:1px solid var(--line);border-radius:999px;background:var(--surface-2,var(--surface));
+  font-size:.9rem;font-weight:700}
+.pron-sound-chip .fr{direction:ltr}
+.pron-focus-chip small{color:var(--muted);font-weight:700}
+#pronFree .pron-main-action{margin-top:1rem}
+@media(max-width:480px){.pron-tabs{max-width:100%}}

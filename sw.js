@@ -1,4 +1,4 @@
-const CACHE='mf-v71-stage68';
+const CACHE='mf-v72-stage69';
 const MEDIA='mf-media-v1'; /* audio/video/images survive version bumps */
 /* Stage 41: precache ONLY the app shell. The old list precached ~5.7MB of
    lesson/library data on first visit, competing with first paint on phones.
