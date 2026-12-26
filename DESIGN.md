@@ -94,3 +94,8 @@ original SVG. Audio: Piper (MIT engine, CC0 voice data). Content: original.
 - No drawings/illustrations: removed dead SVG skyline home code; hero/feature imagery is real photography only (simple MF logo icon kept).
 - Welcome hero moderate height: min(56vh,520px) desktop, min(54vh,470px) mobile.
 - Footer credit: «طُوِّر بواسطة محمود عصام صلاح» · "Developed by Mahmoud Essam Salah".
+
+## Stage 12 (build 13)
+- Back button: clear «→ رجوع» pill at top of every inner page (hidden on home); in-app nav stack returns to previous page, direct-landing fallback (lesson→its level, test→lesson, level/exam→levels, else home).
+- Footer: compact small type, homepage only; hidden on inner pages. About/privacy/credits small links live in the main (mobile) menu and at the bottom of the dashboard.
+- Developer credit English only, professional footer style: "Developed by Mahmoud Essam Salah".

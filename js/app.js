@@ -1,5 +1,5 @@
 'use strict';
-const MF_BUILD=12;
+const MF_BUILD=13;
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const LEVELS=['A1','A2','B1','B2','C1','C2'];
@@ -317,7 +317,8 @@ function viewDashboard(){const done=Object.keys(state.done).length;checkBadges()
  <p class="muted">تقدمك محفوظ على جهازك بس (localStorage). صدّره عشان تنقله لجهاز تاني.</p>
  <p><button class="btn small" id="exportBtn">⬇️ تصدير التقدم</button>
  <label class="btn small ghost" style="cursor:pointer">⬆️ استيراد<input type="file" id="importFile" accept=".json" hidden></label>
- <button class="btn small" id="resetBtn" style="background:var(--bad)">تصفير التقدم</button></p></section>`;
+ <button class="btn small" id="resetBtn" style="background:var(--bad)">تصفير التقدم</button></p></section>
+ <nav class="dash-small" aria-label="روابط الموقع"><a href="#/about">عن الموقع</a><a href="#/privacy">الخصوصية</a><a href="#/credits">المصادر والتراخيص</a></nav>`;
  $('#exportBtn').onclick=()=>{const blob=new Blob([JSON.stringify(state,null,2)],{type:'application/json'});
   const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='mf-progress.json';a.click()};
  $('#importFile').onchange=e=>{const f=e.target.files[0];if(!f)return;f.text().then(t=>{try{
@@ -369,7 +370,23 @@ function viewCredits(){main.innerHTML=`<div class="card"><h2 class="title">ال�
  </tbody></table><p class="muted">كل العناصر مجانية ومرخصة للاستخدام العام. لا توجد واجهات برمجة مدفوعة ولا مفاتيح API.</p></div>`}
 function view404(){main.innerHTML=`<div class="card" style="text-align:center"><div class="celebrate">🧭</div>
  <h2>الصفحة دي مش موجودة</h2><p><a class="btn" href="#/home">ارجع للرئيسية</a></p></div>`}
-function router(){if(location.hash==='#main'){main.focus();return}const parts=(location.hash.replace(/^#\//,'')||'home').split('/');
+const navStack=[];
+function backFallback(parts){const[page,a,b]=parts;
+ if(page==='lesson'&&a)return'#/level/'+a;
+ if(page==='test'&&a&&b)return'#/lesson/'+a+'/'+b;
+ if(page==='level'||page==='exam')return'#/levels';
+ return'#/home'}
+function goBack(){const cur=navStack[navStack.length-1];
+ if(navStack.length>1){navStack.pop();location.hash=navStack[navStack.length-1];return}
+ const parts=(cur||'#/home').replace(/^#\//,'').split('/');location.hash=backFallback(parts)}
+function router(){if(location.hash==='#main'){main.focus();return}
+ const curHash=location.hash&&location.hash.startsWith('#/')?location.hash:'#/home';
+ if(navStack[navStack.length-1]!==curHash){
+  if(navStack.length>1&&navStack[navStack.length-2]===curHash)navStack.pop();
+  else navStack.push(curHash)}
+ const parts=(location.hash.replace(/^#\//,'')||'home').split('/');
+ const backBar=$('#backBar');if(backBar)backBar.hidden=(parts[0]==='home'||!parts[0]);
+ const foot=$('#siteFooter');if(foot)foot.hidden=!(parts[0]==='home'||!parts[0]);
  document.querySelectorAll('.nav a,.mobile-nav a').forEach(a=>{const on=a.getAttribute('href')==='#/'+parts[0];if(on)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
  const[page,a,b]=parts;window.scrollTo({top:0});
  if(!matchMedia('(prefers-reduced-motion: reduce)').matches){main.classList.remove('page-enter');void main.offsetWidth;main.classList.add('page-enter');
@@ -380,6 +397,7 @@ function router(){if(location.hash==='#main'){main.focus();return}const parts=(l
    review:viewReview,games:viewGames,dashboard:viewDashboard,plan:viewPlan,search:viewSearch,
    about:viewAbout,privacy:viewPrivacy,credits:viewCredits}[page]||view404)();
  main.focus({preventScroll:true})}
+const backBtnEl=$('#backBtn');if(backBtnEl)backBtnEl.onclick=goBack;
 window.addEventListener('hashchange',router);
 router();
 if('serviceWorker' in navigator&&location.protocol.startsWith('http')){

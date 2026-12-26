@@ -265,3 +265,26 @@ h1,h2,h3{text-wrap:balance}
 details summary{transition:color .2s}details summary:hover{color:var(--blue)}
 .topbar{box-shadow:0 1px 0 var(--line),0 10px 30px rgba(11,30,75,.05)}
 section.block{margin:2.6rem 0}
+
+/* ===== Stage 12: back button, compact homepage-only footer, English credit ===== */
+.backbar{max-width:1240px;margin:0 auto;padding:.9rem clamp(1rem,3vw,2.5rem) 0;width:100%}
+.backbar[hidden]{display:none!important}
+.back-btn{display:inline-flex;align-items:center;gap:.45rem;min-height:44px;padding:.45rem 1.05rem;border:1.5px solid var(--line);border-radius:999px;background:var(--surface);color:var(--ink);font-family:inherit;font-weight:800;font-size:.98rem;cursor:pointer;box-shadow:0 4px 14px rgba(11,30,75,.06);transition:border-color .2s,transform .18s var(--ease)}
+.back-btn span{font-size:1.15rem;line-height:1;color:var(--gold2)}
+.back-btn:hover{border-color:var(--gold2)}
+@media(hover:hover){.back-btn:hover{transform:translateX(3px)}}
+.backbar+main{padding-top:1.1rem}
+/* Footer: small + compact, homepage only (router hides it on inner pages) */
+.footer[hidden]{display:none!important}
+.footer{margin:1.2rem auto 0;padding:.95rem clamp(1rem,3vw,2.5rem) 1.1rem;gap:.45rem 1.4rem;font-size:.82rem;line-height:1.65;align-items:center}
+.footer strong{font-size:.86rem}
+.footer nav{gap:.9rem;flex-wrap:wrap}
+.footer nav a{font-size:.82rem;color:var(--muted);font-weight:600}
+.footer nav a:hover{color:var(--blue)}
+.footer-credit{margin-top:.55rem;padding-top:.55rem;font-family:Inter,system-ui,sans-serif;font-size:.78rem;letter-spacing:.04em;color:var(--muted)}
+.footer-credit strong{color:var(--ink);font-weight:700;font-size:.78rem}
+/* Small site links inside main menu + dashboard (instead of big footer on inner pages) */
+.menu-small{display:flex;flex-wrap:wrap;gap:.2rem .9rem;margin-top:.55rem;padding-top:.55rem;border-top:1px solid var(--line)}
+.menu-small a{font-size:.82rem;font-weight:600;color:var(--muted);padding:.3rem .2rem}
+.dash-small{display:flex;flex-wrap:wrap;gap:.4rem 1.1rem;margin-top:1.6rem;padding-top:.8rem;border-top:1px solid var(--line)}
+.dash-small a{font-size:.82rem;font-weight:600;color:var(--muted)}
