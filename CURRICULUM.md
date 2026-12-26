@@ -134,7 +134,7 @@ content level by level to this standard; the A1 Unit 1 sample lesson
 9. **Retention:** every word feeds spaced-repetition flashcards; XP/streaks/badges
    reward completion, never replace learning.
 
-## Honest current state (end of Stage 2)
+## Honest current state (end of Stage 4)
 - Structure, mapping, and assessment frame cover A1–C2 × 12 units (72 units,
   1,080 words with audio, 39 grammar rules).
 - **A1 Units 1–12 and A2 Units 1–12 are hand-written to the depth standard**
@@ -142,8 +142,13 @@ content level by level to this standard; the A1 Unit 1 sample lesson
   CEFR objective, Arabic explanation with traps, 15 words with corrected IPA +
   natural examples, grammar with mistakes/quiz, 8-line dialogue, reading,
   writing model, 12+ bespoke exercises. A1-1 also has the animated grammar.
-- B1–C2 units still use template-generated examples/dialogues around real curated
-  vocabulary, pending Stages 3–4.
+- **B1–C2 units are hand-written to the depth standard** (Stages 3–4, in
+  `data/parts/s3-*.js` / `s4-*.js`): all 72 units now have CEFR objective,
+  Arabic explanation with traps, corrected IPA + natural examples, grammar
+  with mistakes/quiz, 8-line dialogue, reading, writing model, 12–15 bespoke
+  exercises. Level exams sample vocab + grammar from every unit + bespoke
+  exercises incl. listening, plus DELF/DALF-style writing/speaking production
+  prompts with model answer.
   Later stages replace these level by level with hand-written content, expand
   vocabulary depth per level, add distinct dialogue voices / openly licensed human
   recordings, and proofread all French and Arabic. Nothing here claims otherwise.

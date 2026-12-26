@@ -69,3 +69,22 @@ touch targets ≥42px, reduced-motion support, semantic headings.
 ## Licenses
 Cairo/Fraunces/Inter: SIL OFL. GSAP: free GSAP license. Lenis: MIT. Logo/icons/illustrations:
 original SVG. Audio: Piper (MIT engine, CC0 voice data). Content: original.
+
+## Named UI patterns adopted (reference: namethatui.com, Stage 4)
+- **Hamburger menu / nav drawer**: `menuBtn` with `aria-expanded`, `aria-controls="mobileNav"`, `aria-haspopup`; drawer is a labelled `<nav>`, hidden by default on mobile, closes on link tap / outside click / Escape.
+- **Bottom navigation tab bar** (mobile ≤900px): 5 tabs (home, levels, review, games, dashboard), `aria-current="page"` synced by router, safe-area padding, body bottom padding so it never covers content; toast raised above it.
+- **Cards**: hover lift disabled on touch (`hover:none`) to prevent jitter.
+- **Progress bar**: `role="progressbar"` with `aria-valuemin/max/now` and Arabic label everywhere.
+- **Toast**: `role="status"` + `aria-live="polite"`.
+- **Accordion**: native `<details>/<summary>` (translation, model answer) styled as bordered panels.
+- **Segmented control**: grammar verb switcher, `role="group"`, `aria-pressed` per segment.
+- **Clean hero (Stage 4 fix)**: floating word chips/orbs removed; skyline SVG is a low bottom strip (26% height, 28% opacity, z-index 0) behind text (z-index 2, max-width 680px); nothing absolutely-positioned covers headline/body at 360–420px; CTA buttons stack full-width ≤480px.
+- **Focus visible**: gold outline for keyboard users.
+
+## External design skills evaluated (Stage 4, README/license reviewed, nothing installed or run)
+- **nextlevelbuilder/ui-ux-pro-max-skill** (MIT): design-system generation + pre-delivery checklist. Adopted principles: no emoji-as-icons (tab bar now inline SVG), cursor-pointer on clickables, contrast/focus/reduced-motion checks, responsive checks at 375px+. Not installed (CLI/skill runtime not needed; principles applied directly).
+- **Leonxlnx/taste-skill** (MIT): anti-generic art direction, heading+explanation kept together, browser-check the result. Adopted: hero headline/subcopy/CTA grouped with clean spacing, no decorative elements competing with text. Not installed (its scripts run a browser check; we verify CSS logic + live fetch instead).
+- **pbakaus/impeccable** (Apache-2.0): critique/audit, anti-slop detector. Adopted: critique pass on hero/nav/cards (removed floating chips/orbs = slop overlapping content, tightened hierarchy/spacing, cards not nested). Not installed/run (detector CLI unreviewed code).
+- **tt-ali/archify**: repository returned 404 at evaluation time — skipped, nothing adopted.
+- **Lum1104/Understand-Anything** (MIT, now KnowifyLab): codebase knowledge graph. Skipped for Stage 4: developer tooling, no user-facing design value here; heavy token cost noted in its README.
+- **cathrynlavery/diagram-design** (MIT): editorial SVG diagrams, no shadows/Mermaid. Principle noted for future grammar/architecture diagrams (flat SVG, brand colors, accessible); no diagrams needed in Stage 4 scope, not installed.

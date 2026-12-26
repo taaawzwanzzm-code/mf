@@ -1,5 +1,5 @@
 'use strict';
-const MF_BUILD=4;
+const MF_BUILD=5;
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const LEVELS=['A1','A2','B1','B2','C1','C2'];
@@ -7,6 +7,7 @@ const D=window.MF_DATA||{};
 applySampleLesson();
 if(window.applyStage2)applyStage2();
 if(window.applyStage3)applyStage3();
+if(window.applyStage4)applyStage4();
 const allUnits=()=>LEVELS.flatMap(lv=>(D[lv]?.units||[]).map(u=>({lv,u})));
 const allWords=()=>allUnits().flatMap(({lv,u})=>u.vocab.map(w=>({...w,lv,unit:u.id,topic:u.titleAr})));
 const store={get(k,d){try{const v=localStorage.getItem('mf.'+k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem('mf.'+k,JSON.stringify(v))}catch(e){}}};
@@ -75,9 +76,7 @@ const main=$('#main');
 function levelProgress(lv){const us=D[lv].units;const d=us.filter(u=>state.done[lv+'-'+u.id]).length;return Math.round(d/us.length*100)}
 function viewHome(){const done=Object.keys(state.done).length;
  main.innerHTML=`
- <section class="hero"><span class="orb" style="width:120px;height:120px;background:#f59e0b;top:10%;inset-inline-end:8%"></span>
- <span class="orb" style="width:70px;height:70px;background:#f43f5e;bottom:14%;inset-inline-end:22%;animation-delay:1.2s"></span>
- <div class="big-fr">Bonjour !</div>
+ <section class="hero"><div class="big-fr">Bonjour !</div>
  <h1>اتعلّم الفرنسية من الصفر… لحد الإتقان C2</h1>
  <p>72 وحدة في 6 مستويات، أكتر من 1000 كلمة بصوت فرنسي حقيقي، قواعد مشروحة بالعربي، تدريب نطق وكتابة، مراجعة ذكية، وامتحانات على نمط DELF وDALF — كل ده مجانًا ومن غير حساب.</p>
  <p><a class="btn gold" href="#/placement">اعرف مستواك في 3 دقائق</a> <a class="btn ghost" style="color:#fff;border-color:#ffffff66" href="#/levels">تصفح المستويات</a></p>
@@ -89,7 +88,7 @@ function viewHome(){const done=Object.keys(state.done).length;
   <div class="card"><div class="stat">${dueCards().length}</div>بطاقة مراجعة مستحقة</div>
  </section>
  <section class="block"><h2 class="title">المستويات الستة</h2><div class="grid c3">
- ${LEVELS.map(lv=>`<a class="card level-card reveal" style="--c:${D[lv].color}" href="#/level/${lv}"><div class="level-badge">${lv}</div><h3>${D[lv].nameAr}</h3><p class="fr muted" lang="fr">${esc(D[lv].nameFr)}</p><div class="progress"><i style="width:${levelProgress(lv)}%"></i></div><p class="muted">${levelProgress(lv)}% · 12 وحدة</p></a>`).join('')}
+ ${LEVELS.map(lv=>`<a class="card level-card reveal" style="--c:${D[lv].color}" href="#/level/${lv}"><div class="level-badge">${lv}</div><h3>${D[lv].nameAr}</h3><p class="fr muted" lang="fr">${esc(D[lv].nameFr)}</p><div class="progress" role="progressbar" aria-label="تقدم مستوى ${lv}" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${levelProgress(lv)}"><i style="width:${levelProgress(lv)}%"></i></div><p class="muted">${levelProgress(lv)}% · 12 وحدة</p></a>`).join('')}
  </div></section>
  <section class="block grid c3">
   <div class="card reveal"><h3>🗣️ نطق حقيقي</h3><p>اسمع كل كلمة بصوت فرنسي، واتدرب بصوتك مع تسجيل وتشغيل وتعرف على الكلام.</p><a class="btn small" href="#/pronunciation">اتدرب على النطق</a></div>
@@ -102,12 +101,12 @@ function animateIn(){if(window.gsap&&!matchMedia('(prefers-reduced-motion: reduc
  else $$('.reveal').forEach(e=>{e.style.opacity=1;e.style.transform='none'})}
 function viewLevels(){main.innerHTML=`<h2 class="title">المستويات من A1 إلى C2</h2><div class="grid c2">
  ${LEVELS.map(lv=>`<a class="card level-card" style="--c:${D[lv].color}" href="#/level/${lv}"><div class="level-badge">${lv} · ${D[lv].nameAr}</div>
- <p>${D[lv].units.map(u=>esc(u.titleAr)).join(' · ')}</p><div class="progress"><i style="width:${levelProgress(lv)}%"></i></div>
+ <p>${D[lv].units.map(u=>esc(u.titleAr)).join(' · ')}</p><div class="progress" role="progressbar" aria-label="تقدم مستوى ${lv}" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${levelProgress(lv)}"><i style="width:${levelProgress(lv)}%"></i></div>
  <p class="muted">تقدمك ${levelProgress(lv)}%</p></a>`).join('')}</div>
  <p style="margin-top:1rem"><a class="btn gold" href="#/placement">مش عارف تبدأ منين؟ اعمل اختبار المستوى</a></p>`}
 function viewLevel(lv){const L=D[lv];if(!L)return view404();
  main.innerHTML=`<span class="pill">${lv}</span><h2 class="title">${lv} — ${L.nameAr} <span class="fr muted" lang="fr">${esc(L.nameFr)}</span></h2>
- <div class="progress" style="margin-bottom:1rem"><i style="width:${levelProgress(lv)}%"></i></div>
+ <div class="progress" style="margin-bottom:1rem" role="progressbar" aria-label="تقدم المستوى" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${levelProgress(lv)}"><i style="width:${levelProgress(lv)}%"></i></div>
  <div class="grid c3">${L.units.map(u=>`<a class="card level-card" style="--c:${L.color}" href="#/lesson/${lv}/${u.id}">
  <span class="pill">وحدة ${u.id}</span> ${state.done[lv+'-'+u.id]?'✅':''}<h3>${esc(u.titleAr)}</h3>
  <p class="muted">قاعدة: ${esc(u.grammar.titleAr)} · 15 كلمة</p></a>`).join('')}</div>
@@ -180,11 +179,19 @@ function viewTest(lv,id){const u=D[lv]?.units.find(x=>x.id===+id);if(!u)return v
   state.tests[lv+'-'+id]=pct;save();if(pct>=70)addXP(30,'لاختبار الوحدة');
   extra.innerHTML=`<p>${pct>=70?'ناجح ✅ كمّل للوحدة اللي بعدها.':'أقل من 70% — راجع الدرس وحاول تاني.'}</p><a class="btn" href="#/lesson/${lv}/${id}">ارجع للدرس</a>`})}
 function viewExam(lv){const words=allWords().filter(w=>w.lv===lv);
- const ex=quizFromWords(words,16);
- D[lv].units.slice(0,4).forEach(u=>{(u.grammar.quiz||[]).slice(0,1).forEach(q=>ex.push({q:`<span class="fr" lang="fr">${esc(q.q)}</span>`,options:q.o,answer:q.a,why:q.why}))});
- runQuiz(`امتحان نهاية مستوى ${lv} — على نمط ${lv[0]==='C'?'DALF':'DELF'}`,shuffle(ex),(c,t,pct,extra)=>{
+ const ex=quizFromWords(words,10);
+ /* grammar from every unit of the level */
+ shuffle(D[lv].units).slice(0,8).forEach(u=>{(u.grammar.quiz||[]).slice(0,1).forEach(q=>ex.push({q:`<span class="fr" lang="fr">${esc(q.q)}</span>`,options:q.o,answer:q.a,why:q.why}))});
+ /* bespoke lesson exercises incl. listening, sampled across units */
+ const bespoke=[];D[lv].units.forEach(u=>{(u.bespokeExercises||[]).forEach(e=>{if(e.options)bespoke.push(e)})});
+ ex.push(...sample(bespoke.filter(e=>e.audio),2),...sample(bespoke.filter(e=>!e.audio),6));
+ const prod=D[lv].units[Math.floor(Math.random()*12)];
+ runQuiz(`امتحان نهاية مستوى ${lv} — على نمط ${lv[0]==='C'?'DALF':'DELF'} (${ex.length} سؤال: مفردات + قواعد + فهم + استماع)`,shuffle(ex),(c,t,pct,extra)=>{
   state.tests['exam-'+lv]=pct;save();if(pct>=50)addXP(100,'لامتحان المستوى');
-  extra.innerHTML=`<p>${pct>=50?'🎓 ناجح! (النجاح في DELF/DALF من 50%)':'لسه محتاج مراجعة — النجاح من 50%.'}</p>
+  extra.innerHTML=`<p>${pct>=50?'🎓 ناجح! (النجاح في DELF/DALF من 50%، وبشرط ما تنزلش عن 5/25 في أي مهارة)':'لسه محتاج مراجعة — النجاح من 50%.'}</p>
+  <div style="text-align:start"><h3>✍️ إنتاج كتابي (زي ${lv[0]==='C'?'DALF':'DELF'})</h3><p>${esc(prod.writing?.prompt||'')}</p>
+  <details><summary>نموذج إجابة للمراجعة الذاتية</summary><p class="fr" lang="fr">${esc(prod.writing?.model||'')}</p></details>
+  <h3>🎤 إنتاج شفهي</h3><p>اتكلم دقيقتين عن موضوع الوحدة «${esc(prod.titleAr)}» من غير ما تقرا، وسجّل نفسك من صفحة النطق وقارن.</p></div>
   <a class="btn" href="#/level/${lv}">مستوى ${lv}</a>`})}
 function viewVocab(){main.innerHTML=`<h2 class="title">📖 المفردات والقاموس</h2>
  <div class="grid c2"><input id="dictQ" type="search" placeholder="ابحث بالفرنساوي أو العربي…" aria-label="بحث في القاموس">
@@ -311,7 +318,7 @@ function viewDashboard(){const done=Object.keys(state.done).length;checkBadges()
  <div class="card"><div class="stat">${state.streak} 🔥</div>أيام متواصلة</div>
  <div class="card"><div class="stat">${done}/72</div>وحدة مكتملة</div>
  <div class="card"><div class="stat">${Object.keys(state.srs).length}</div>بطاقة مراجعة</div></div>
- <section class="block"><h3>تقدم المستويات</h3>${LEVELS.map(lv=>`<p><a href="#/level/${lv}">${lv}</a> <span class="progress" style="display:inline-block;width:60%;vertical-align:middle"><i style="width:${levelProgress(lv)}%"></i></span> ${levelProgress(lv)}%</p>`).join('')}</section>
+ <section class="block"><h3>تقدم المستويات</h3>${LEVELS.map(lv=>`<p><a href="#/level/${lv}">${lv}</a> <span class="progress" role="progressbar" aria-label="تقدم مستوى ${lv}" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${levelProgress(lv)}" style="display:inline-block;width:60%;vertical-align:middle"><i style="width:${levelProgress(lv)}%"></i></span> ${levelProgress(lv)}%</p>`).join('')}</section>
  <section class="block"><h3>🏆 الشارات</h3><p>${Object.entries(badgeNames).map(([k,v])=>`<span class="pill" style="${state.badges.includes(k)?'':'opacity:.35'}">${v}</span>`).join(' ')}</p></section>
  <section class="block card"><h3>💾 نسخة احتياطية من تقدمك</h3>
  <p class="muted">تقدمك محفوظ على جهازك بس (localStorage). صدّره عشان تنقله لجهاز تاني.</p>
@@ -367,6 +374,7 @@ function viewCredits(){main.innerHTML=`<div class="card"><h2 class="title">ال�
 function view404(){main.innerHTML=`<div class="card" style="text-align:center"><div class="celebrate">🧭</div>
  <h2>الصفحة دي مش موجودة</h2><p><a class="btn" href="#/home">ارجع للرئيسية</a></p></div>`}
 function router(){const parts=(location.hash.replace(/^#\//,'')||'home').split('/');
+ document.querySelectorAll('.nav a,.mobile-nav a,.tab-bar a').forEach(a=>{const on=a.getAttribute('href')==='#/'+parts[0];if(on)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
  const[page,a,b]=parts;window.scrollTo({top:0});
  if(!matchMedia('(prefers-reduced-motion: reduce)').matches){main.classList.remove('page-enter');void main.offsetWidth;main.classList.add('page-enter');
   requestAnimationFrame(()=>requestAnimationFrame(()=>main.classList.remove('page-enter')))}
@@ -476,12 +484,9 @@ function viewHome(){const done=Object.keys(state.done).length;
   <path d="M560 300 L600 90 L615 40 L630 90 L670 300 L640 300 L628 210 L602 210 L590 300 Z" fill="#fbbf2433"/>
   <path d="M615 40 L615 18" stroke="#fbbf24" stroke-width="4"/><circle cx="615" cy="14" r="6" fill="#fbbf24"/>
   <path d="M720 300 L720 200 L840 200 L840 160 L960 160 L960 235 L1080 235 L1080 205 L1200 205 L1200 300 Z" fill="#ffffff14"/>
-  <circle cx="180" cy="70" r="34" fill="#f59e0b33"/><circle cx="1040" cy="60" r="22" fill="#f43f5e33"/></svg>`;
+</svg>`;
  main.innerHTML=`
  <section class="hero">${sky}
- <span class="word-chip" style="top:12%;inset-inline-end:6%">merci</span>
- <span class="word-chip" style="top:34%;inset-inline-end:16%;animation-delay:1.4s">bonjour</span>
- <span class="word-chip" style="bottom:26%;inset-inline-end:5%;animation-delay:2.6s">liberté</span>
  <div class="hero-inner"><div class="big-fr hero-anim">Bonjour !</div>
  <h1 class="hero-anim">اتعلّم الفرنسية من الصفر… لحد الإتقان C2</h1>
  <p class="hero-anim">72 وحدة في 6 مستويات، أكتر من 1000 كلمة بصوت فرنسي حقيقي، قواعد مشروحة بالعربي، تدريب نطق وكتابة، مراجعة ذكية، وامتحانات على نمط DELF وDALF — كل ده مجانًا ومن غير حساب.</p>
@@ -505,13 +510,13 @@ function viewHome(){const done=Object.keys(state.done).length;
   <div class="story-step reveal"><div class="story-num">3</div><div class="card"><h3>راجع في الوقت الصح</h3><p>مراجعة ذكية بتكرر الكلمة قبل ما تنساها، مع XP وسلسلة أيام وشارات وامتحانات مستوى.</p><a class="btn small" href="#/review">راجع دلوقتي</a></div></div>
  </div></section>
  <section class="block"><h2 class="title">المستويات الستة</h2><div class="grid c3">
- ${LEVELS.map(lv=>`<a class="card level-card reveal" style="--c:${D[lv].color}" href="#/level/${lv}"><div class="level-badge">${lv}</div><h3>${D[lv].nameAr}</h3><p class="fr muted" lang="fr">${esc(D[lv].nameFr)}</p><div class="progress"><i style="width:${levelProgress(lv)}%"></i></div><p class="muted">${levelProgress(lv)}% · 12 وحدة</p></a>`).join('')}
+ ${LEVELS.map(lv=>`<a class="card level-card reveal" style="--c:${D[lv].color}" href="#/level/${lv}"><div class="level-badge">${lv}</div><h3>${D[lv].nameAr}</h3><p class="fr muted" lang="fr">${esc(D[lv].nameFr)}</p><div class="progress" role="progressbar" aria-label="تقدم مستوى ${lv}" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${levelProgress(lv)}"><i style="width:${levelProgress(lv)}%"></i></div><p class="muted">${levelProgress(lv)}% · 12 وحدة</p></a>`).join('')}
  </div></section>`;
  animateIn()}
 function animateIn(){const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
  if(reduced){$$('.reveal').forEach(e=>{e.style.opacity=1;e.style.transform='none'});return}
  if(window.gsap){gsap.from('.hero-anim',{opacity:0,y:26,duration:.8,stagger:.1,ease:'power3.out'});
-  gsap.from('.word-chip',{opacity:0,scale:.7,duration:.7,stagger:.15,delay:.4,ease:'back.out(1.8)'})}
+}
  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){
   if(window.gsap)gsap.to(e.target,{opacity:1,y:0,duration:.65,ease:'power3.out'});
   else{e.target.style.opacity=1;e.target.style.transform='none'}
