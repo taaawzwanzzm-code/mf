@@ -242,8 +242,8 @@ let muted=store.get('muted',false);
 /* Stage 22: heavy data (deep vocab, culture, reading-comp, extra phrases,
    audio map ≈1.9MB) loads after first paint / on demand, not upfront.
    The service worker still precaches it in the background for offline. */
-const MF_LAZY={audio:'data/audio-map.js?v=75',extra:'data/extra.js?v=75',culture:'data/culture.js?v=75',rc:'data/reading-comp.js?v=75',
- libA:'data/library-a.js?v=75',libX:'data/library-extra.js?v=75',slang:'data/slang.js?v=75',libB:'data/library-b.js?v=75',libC:'data/library-c.js?v=75',lib31a:'data/library31-a.js?v=75',lib31b:'data/library31-b.js?v=75',lib51:'data/library51.js?v=75',practice:'data/practice31.js?v=75',foundA:'data/found35-a.js?v=75',foundB:'data/found35-b.js?v=75',foundC:'data/found35-c.js?v=75',deepA1:'data/deep-a1.js?v=75',deepA2:'data/deep-a2.js?v=75',deepB1:'data/deep-b1.js?v=75',deepB2:'data/deep-b2.js?v=75',deepC1:'data/deep-c1.js?v=75',deepC2:'data/deep-c2.js?v=75',freedict:'data/free-dict.js?v=75'};
+const MF_LAZY={audio:'data/audio-map.js?v=76',extra:'data/extra.js?v=76',culture:'data/culture.js?v=76',rc:'data/reading-comp.js?v=76',
+ libA:'data/library-a.js?v=76',libX:'data/library-extra.js?v=76',slang:'data/slang.js?v=76',libB:'data/library-b.js?v=76',libC:'data/library-c.js?v=76',lib31a:'data/library31-a.js?v=76',lib31b:'data/library31-b.js?v=76',lib51:'data/library51.js?v=76',lib73:'data/library73.js?v=76',practice:'data/practice31.js?v=76',foundA:'data/found35-a.js?v=76',foundB:'data/found35-b.js?v=76',foundC:'data/found35-c.js?v=76',deepA1:'data/deep-a1.js?v=76',deepA2:'data/deep-a2.js?v=76',deepB1:'data/deep-b1.js?v=76',deepB2:'data/deep-b2.js?v=76',deepC1:'data/deep-c1.js?v=76',deepC2:'data/deep-c2.js?v=76',freedict:'data/free-dict.js?v=76'};
 const _lazyDone={};
 /* Stage 53 load safeguards: every dynamic script gets a 20s timeout and
    one retry; failure resolves false (never hangs, never loops) and the
@@ -2355,7 +2355,7 @@ function viewCulture(lv){const cur=LEVELS.includes(lv)?lv:(state.placement||'A1'
 const LIB_KINDS={stories:['قصص وروايات قصيرة','book','قصص أصلية متدرجة على مستواك، من حكايات قصيرة لرواية قصيرة كاملة.'],
  conversations:['محادثات','message','حوارات مواقف حقيقية بصوتين، سطر بسطر مع الترجمة.'],
  readings:['نصوص قراءة','file','نصوص عن الثقافة والحياة اليومية والعالم الفرنكوفوني.']};
-const LIB_WORDS={A1:2236,A2:3149,B1:4751,B2:6761,C1:8409,C2:10850};
+const LIB_WORDS={A1:6213,A2:8390,B1:11552,B2:14970,C1:18906,C2:23212}; /* Stage 73 measured totals, 252 texts / 83,243 words */
 const libWordsOf=it=>it.paras?it.paras.reduce((n,p)=>n+p[0].split(/\s+/).length,0)
  :(it.lines||[]).reduce((n,l)=>n+l[1].split(/\s+/).length,0);
 const libCount=(lv,k)=>((window.MF_LIBRARY||{})[lv]||{})[k]?.length||0;
@@ -2383,7 +2383,7 @@ function libShelfHTML(lv,kind,limit){
 function libCrumbs(parts){return `<nav class="crumbs" aria-label="مسار التنقل">${parts.map((p,i)=>
  i===parts.length-1?`<span aria-current="page">${p[0]}</span>`:`<a href="${p[1]}">${p[0]}</a><span aria-hidden="true">‹</span>`).join('')}</nav>`}
 function mergeLibraryExtra(){window.MF_LIBRARY=window.MF_LIBRARY||{};
- for(const X of [window.MF_LIBRARY_EXTRA,window.MF_LIBRARY31,window.MF_LIBRARY51]){if(!X||X._merged)continue;
+ for(const X of [window.MF_LIBRARY_EXTRA,window.MF_LIBRARY31,window.MF_LIBRARY51,window.MF_LIBRARY73]){if(!X||X._merged)continue;
   for(const lv of Object.keys(X)){window.MF_LIBRARY[lv]=window.MF_LIBRARY[lv]||{};
    for(const k of Object.keys(X[lv])){window.MF_LIBRARY[lv][k]=[...(window.MF_LIBRARY[lv][k]||[]),...X[lv][k]]}}
   X._merged=true}}
@@ -2617,7 +2617,7 @@ function router(){
    [...h.attributes].forEach(at=>h1.setAttribute(at.name,at.value));h1.innerHTML=h.innerHTML;h.replaceWith(h1)}}
  if(page!=='home'&&!main.querySelector('h2'))main.querySelectorAll('h3').forEach(h=>{const n=document.createElement('h2');
    [...h.attributes].forEach(at=>n.setAttribute(at.name,at.value));n.classList.add('h3like');n.innerHTML=h.innerHTML;h.replaceWith(n)});
- const need=page==='lesson'&&LEVELS.includes(a)?['extra','rc','deep'+a]:page==='culture'?['culture','slang']:page==='library'?['libA','libB','libC','libX','lib31a','lib31b','lib51']:page==='practice'?['practice']:page==='foundation'?[{A1:'foundA',A2:'foundA',B1:'foundB',B2:'foundB',C1:'foundC',C2:'foundC'}[a]||'foundA']:page==='placement'?LEVELS.map(l=>'deep'+l):(page==='exam'||page==='exams')&&LEVELS.includes(a)?['deep'+a]:[];
+ const need=page==='lesson'&&LEVELS.includes(a)?['extra','rc','deep'+a]:page==='culture'?['culture','slang']:page==='library'?['libA','libB','libC','libX','lib31a','lib31b','lib51','lib73']:page==='practice'?['practice']:page==='foundation'?[{A1:'foundA',A2:'foundA',B1:'foundB',B2:'foundB',C1:'foundC',C2:'foundC'}[a]||'foundA']:page==='placement'?LEVELS.map(l=>'deep'+l):(page==='exam'||page==='exams')&&LEVELS.includes(a)?['deep'+a]:[];
  if(need.length&&need.some(n=>!lazyReady(n))){const hash=location.hash;
   Promise.all(need.map(loadLazy)).then(oks=>{if(location.hash!==hash)return;
    if(oks.every(Boolean))router();
@@ -2798,7 +2798,7 @@ function viewHome(){const done=Object.keys(state.done).length;const due=dueCards
   <div class="lib-home-in">
    <p class="lib-hero-eyebrow">${icon('book')} مكتبة MF</p>
    <h2>عندنا مكتبة فرنسية كاملة</h2>
-   <p>216 قصة ورواية قصيرة ومحادثة ونص قراءة، مرتبين على رفوف من A1 لحد C2 — كل نص بصوت فرنسي مسجل وترجمة عربية وأسئلة فهم. اقرأ واسمع على قد مستواك، واطلع رف رف.</p>
+   <p>252 قصة ورواية قصيرة ومحادثة ونص قراءة، مرتبين على رفوف من A1 لحد C2 — كل نص بصوت فرنسي مسجل وترجمة عربية وأسئلة فهم. اقرأ واسمع على قد مستواك، واطلع رف رف.</p>
    <div class="lib-home-chips">${LEVELS.map(l=>`<a href="#/library/${l}">${icon(LEVEL_META[l].icon)} رف ${l}</a>`).join('')}</div>
    <div class="hero-cta"><a class="btn gold big" href="#/library">ادخل المكتبة</a>
    <a class="btn ghost big" href="#/library/${state.placement||'A1'}/stories">ابدأ بقصة على مستواك</a></div>
