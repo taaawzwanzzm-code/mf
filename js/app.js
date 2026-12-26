@@ -252,7 +252,7 @@ function loadLazy(name){if(_lazyDone[name])return _lazyDone[name];
 const lazyReady=name=>!!_lazyDone[name];
 function idlePreload(){const all=Object.keys(MF_LAZY);let i=0;
  const step=()=>{if(i>=all.length)return;loadLazy(all[i++]).then(()=>setTimeout(step,60))};
- if('requestIdleCallback' in window)requestIdleCallback(step,{timeout:4000});else setTimeout(step,1800)}
+ if('requestIdleCallback' in window)setTimeout(()=>{if('requestIdleCallback' in window)requestIdleCallback(step,{timeout:8000});else step()},6000)}
 /* Last-resort only: every spoken French text on the site has a pre-recorded
    licensed Piper file; browser speech is used solely if a file fails to load. */
 function speakTTS(text,slow){try{const u=new SpeechSynthesisUtterance(text);
