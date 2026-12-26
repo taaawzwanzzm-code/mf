@@ -1671,3 +1671,42 @@ a,button{-webkit-tap-highlight-color:transparent}
 .pron-mic{width:100%;min-height:60px;font-size:1.15rem;justify-content:center}
 .pron-stats{display:block;text-align:center;margin:1rem auto 0;font-size:.95rem}
 .pron-note{text-align:center;margin:.6rem auto 0;font-size:.88rem}
+
+/* Stage 61: pronunciation screenshot fixes + profile page.
+   Sentence card no longer sticky (it overlapped the result), focus
+   words are compact chips with ONE play button each, stats removed.
+   Profile: ready pattern profile header card + settings form. */
+.pron-sentence{position:static}
+.pron-focus{display:flex;flex-wrap:wrap;gap:.45rem;align-items:center;justify-content:center}
+.pron-focus-chip{display:inline-flex;align-items:center;gap:.35rem;padding:.28rem .35rem .28rem .8rem;
+  border:1px solid var(--line);border-radius:999px;background:var(--surface-2,var(--surface));font-weight:700}
+.pron-focus-chip .fr{direction:ltr}
+.pron-focus-play{display:grid;place-items:center;width:34px;height:34px;min-height:34px;padding:0;
+  border-radius:50%;border:0;background:var(--blue,#1d4ed8);color:#fff;cursor:pointer}
+.pron-focus-play .icon{width:16px;height:16px}
+.verified-badge{display:inline-grid;place-items:center;width:1.15em;height:1.15em;border-radius:50%;
+  background:#1d9bf0;color:#fff;font-size:.72em;font-weight:900;vertical-align:middle;line-height:1}
+.profile-card{max-width:42rem;margin-inline:auto;text-align:center}
+.profile-head{display:flex;flex-direction:column;align-items:center;gap:.8rem}
+.profile-ava{width:88px;height:88px;border-radius:50%;object-fit:cover;border:3px solid var(--gold-bright,#d4a017)}
+.profile-ava-empty{display:grid;place-items:center;background:var(--surface-2,var(--surface));
+  font-size:2rem;font-weight:900;color:var(--muted)}
+.profile-ava-empty .icon{width:40px;height:40px}
+.profile-name{margin:0;font-size:1.5rem}
+.profile-role{margin:.15rem 0 0;font-weight:800;color:var(--gold-bright,#b8860b)}
+.profile-email{margin:.2rem 0 0;overflow-wrap:anywhere}
+.profile-level{margin:.45rem 0 0}
+.profile-form{max-width:30rem;margin:1.4rem auto 0;text-align:start}
+.profile-form label{display:block;font-weight:800;margin-bottom:.45rem}
+.profile-edit-row{display:flex;gap:.55rem;flex-wrap:wrap}
+.profile-edit-row input{flex:1 1 12rem;min-height:50px;padding:.6rem .9rem;border:1px solid var(--line);
+  border-radius:14px;background:var(--surface);color:inherit;font:inherit}
+.profile-edit-row .btn{min-height:50px;justify-content:center}
+.profile-progress{display:grid;grid-template-columns:repeat(3,1fr);gap:.6rem;max-width:30rem;margin:1.4rem auto 0}
+.profile-progress>div{display:grid;gap:.1rem;padding:.8rem .4rem;border:1px solid var(--line);
+  border-radius:16px;background:var(--surface-2,var(--surface))}
+.profile-progress strong{font-size:1.35rem}
+.profile-progress small{color:var(--muted);font-weight:700}
+.profile-actions{display:flex;gap:.6rem;justify-content:center;flex-wrap:wrap;margin:1.4rem 0 0}
+.profile-signout{color:var(--bad)}
+@media(max-width:480px){.profile-edit-row .btn{flex:1 1 100%}}

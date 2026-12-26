@@ -12,6 +12,9 @@
 (function(){
 'use strict';
 var FBV='10.12.2', bootP=null, user=null, authMod=null, lastFocus=null, syncing=false;
+var DEV_EMAIL='taaawzwanzzm@gmail.com'; /* Stage 61: developer verified badge, this account only */
+function isDev(u){return !!(u&&u.email&&u.email.toLowerCase()===DEV_EMAIL)}
+function badgeHTML(u){return isDev(u)?' <span class="verified-badge" title="حساب موثّق — مطوّر MF" aria-label="حساب موثّق">✓</span>':''}
 function $(s){return document.querySelector(s)}
 function toast(m){var t=$('#toast');if(!t)return;t.textContent=m;t.classList.add('show');clearTimeout(t._h);t._h=setTimeout(function(){t.classList.remove('show')},3200)}
 function configured(){return !!(window.MF_FIREBASE&&window.MF_FIREBASE.apiKey)}
@@ -149,15 +152,16 @@ function render(){
       el.innerHTML='<button type="button" class="user-chip" aria-haspopup="menu" aria-expanded="false" aria-label="حسابي: '+esc(user.displayName||'حسابي')+'">'
         +(user.photoURL?'<img src="'+esc(user.photoURL)+'" alt="" width="30" height="30" referrerpolicy="no-referrer">'
                         :'<span class="user-ava" aria-hidden="true">'+esc(initials(user.displayName))+'</span>')
-        +'<span class="user-name">'+esc(user.displayName||'حسابي')+'</span></button>'
+        +'<span class="user-name">'+esc(user.displayName||'حسابي')+badgeHTML(user)+'</span></button>'
         +'<div class="user-menu" role="menu" hidden>'
+        +'<a role="menuitem" href="#/profile">الملف الشخصي</a>'
         +'<a role="menuitem" href="#/dashboard">لوحة تقدمي</a>'
         +'<button type="button" role="menuitem" class="signout">تسجيل الخروج</button></div>';
       var chip=el.querySelector('.user-chip'),menu=el.querySelector('.user-menu');
       chip.addEventListener('click',function(){
         var open=menu.hidden;closeMenus();menu.hidden=!open;
         chip.setAttribute('aria-expanded',String(open))});
-      menu.querySelector('a').addEventListener('click',closeMenus);
+      menu.querySelectorAll('a').forEach(function(a){a.addEventListener('click',closeMenus)});
       el.querySelector('.signout').addEventListener('click',signOut);
     }else{
       el.innerHTML='<button type="button" class="login-btn">تسجيل الدخول</button>';
@@ -224,5 +228,15 @@ document.addEventListener('DOMContentLoaded',function(){
     else if('requestIdleCallback' in window)requestIdleCallback(go,{timeout:3000});else setTimeout(go,1200)}
   if(/[?&#]login\b/.test(location.href))openModal();
 });
-window.MF_AUTH={open:openModal,close:closeModal,user:function(){return user}};
+function updateName(name){
+  name=String(name||'').trim().slice(0,60);
+  if(!name)return Promise.reject(new Error('empty'));
+  return boot().then(function(m){
+    if(!user)throw new Error('signed-out');
+    return m.a.updateProfile(user,{displayName:name}).then(function(){
+      render();syncProgress();toast('اسمك اتحدّث');return name});
+  });
+}
+window.MF_AUTH={open:openModal,close:closeModal,user:function(){return user},
+  signOut:signOut,updateName:updateName,isDev:isDev,ready:function(){return boot()}};
 })();

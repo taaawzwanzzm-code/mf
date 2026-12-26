@@ -1,5 +1,5 @@
 'use strict';
-const MF_BUILD=63;
+const MF_BUILD=64;
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const LEVELS=['A1','A2','B1','B2','C1','C2'];
@@ -242,8 +242,8 @@ let muted=store.get('muted',false);
 /* Stage 22: heavy data (deep vocab, culture, reading-comp, extra phrases,
    audio map ≈1.9MB) loads after first paint / on demand, not upfront.
    The service worker still precaches it in the background for offline. */
-const MF_LAZY={audio:'data/audio-map.js?v=63',extra:'data/extra.js?v=63',culture:'data/culture.js?v=63',rc:'data/reading-comp.js?v=63',
- libA:'data/library-a.js?v=63',libX:'data/library-extra.js?v=63',slang:'data/slang.js?v=63',libB:'data/library-b.js?v=63',libC:'data/library-c.js?v=63',lib31a:'data/library31-a.js?v=63',lib31b:'data/library31-b.js?v=63',lib51:'data/library51.js?v=63',practice:'data/practice31.js?v=63',foundA:'data/found35-a.js?v=63',foundB:'data/found35-b.js?v=63',foundC:'data/found35-c.js?v=63',deepA1:'data/deep-a1.js?v=63',deepA2:'data/deep-a2.js?v=63',deepB1:'data/deep-b1.js?v=63',deepB2:'data/deep-b2.js?v=63',deepC1:'data/deep-c1.js?v=63',deepC2:'data/deep-c2.js?v=63'};
+const MF_LAZY={audio:'data/audio-map.js?v=64',extra:'data/extra.js?v=64',culture:'data/culture.js?v=64',rc:'data/reading-comp.js?v=64',
+ libA:'data/library-a.js?v=64',libX:'data/library-extra.js?v=64',slang:'data/slang.js?v=64',libB:'data/library-b.js?v=64',libC:'data/library-c.js?v=64',lib31a:'data/library31-a.js?v=64',lib31b:'data/library31-b.js?v=64',lib51:'data/library51.js?v=64',practice:'data/practice31.js?v=64',foundA:'data/found35-a.js?v=64',foundB:'data/found35-b.js?v=64',foundC:'data/found35-c.js?v=64',deepA1:'data/deep-a1.js?v=64',deepA2:'data/deep-a2.js?v=64',deepB1:'data/deep-b1.js?v=64',deepB2:'data/deep-b2.js?v=64',deepC1:'data/deep-c1.js?v=64',deepC2:'data/deep-c2.js?v=64'};
 const _lazyDone={};
 /* Stage 53 load safeguards: every dynamic script gets a 20s timeout and
    one retry; failure resolves false (never hangs, never loops) and the
@@ -1488,7 +1488,6 @@ function pronScore(target,said){
 function pronStats(){return store.get('pron',{attempts:0,best:0,sum:0,last:0})}
 function pronSaveScore(pct){const st=pronStats();st.attempts++;st.sum+=pct;
  st.last=pct;st.best=Math.max(st.best,pct);store.set('pron',st);return st}
-function pronStatsHTML(st){return st.attempts?`محاولاتك ${st.attempts} · أحسن نتيجة ${st.best}% · متوسطك ${Math.round(st.sum/st.attempts)}% · آخر نتيجة ${st.last}%`:'أول نتيجة هتظهر هنا وتتحفظ على جهازك.'}
 function viewPronunciation(){let rec=null,chunks=[],stream=null,sr=null;
  let level=state.placement||'A1',idx=0;
  if(!coreReady(level)){main.innerHTML='<section class="skeleton-page" role="status" aria-label="بنجهّز جمل النطق"><div class="skeleton skeleton-title"></div><div class="skeleton skeleton-card"></div><p class="muted">بنجهّز جمل النطق…</p></section>';
@@ -1509,9 +1508,7 @@ function viewPronunciation(){let rec=null,chunks=[],stream=null,sr=null;
  <span id="pronCount" aria-live="polite"></span>
  <button class="btn ghost" id="pronNext">اللي بعدها ←</button></p>
  <p class="pron-main-action"><button class="btn gold pron-mic" id="srBtn">${icon('mic')} صحّح نطقي</button></p>
- <div id="srOut" aria-live="polite"></div>
- <p class="muted pron-stats" id="pronStats"></p>
- <p class="muted pron-note">النسبة = قد إيه المتصفح فهم كلامك مقارنة بالجملة، كلمة كلمة.</p></div>`;
+ <div id="srOut" aria-live="polite"></div></div>`;
  const current=()=>pronSentences(level)[idx];
  const show=()=>{const list=pronSentences(level),cur=current();
   $('#pronText').textContent=cur.fr;
@@ -1519,9 +1516,7 @@ function viewPronunciation(){let rec=null,chunks=[],stream=null,sr=null;
   $('#pronMeta').textContent=level==='base'?'جمل الأساسيات':`${level} · ${cur.unit}`;
   $('#pronCount').textContent=`${idx+1} من ${list.length}`;
   $('#pronCtl').innerHTML=speakBtn(cur.fr,cur.audio);
-  const out=$('#srOut');if(out)out.innerHTML='';
-  const st=pronStats(),ps=$('#pronStats');
-  if(ps)ps.innerHTML=pronStatsHTML(st)};
+  const out=$('#srOut');if(out)out.innerHTML=''};
  show();
  $$('[data-pron-lv]').forEach(btn=>btn.onclick=async()=>{level=btn.dataset.pronLv;idx=0;
   $$('[data-pron-lv]').forEach(x=>x.setAttribute('aria-pressed',String(x===btn)));stopAudio();
@@ -1548,7 +1543,7 @@ function viewPronunciation(){let rec=null,chunks=[],stream=null,sr=null;
     if(!best||sc.pct>best.sc.pct)best={said,sc,conf:res[i].confidence||0}}});
    finish();
    const{pct,words,missed,extra}=best.sc;
-   const st=pronSaveScore(pct);
+   pronSaveScore(pct);
    const confNote=best.conf&&best.conf<0.5?' (سمعتك بصعوبة، قرّب من الميكروفون عشان النتيجة تبقى أدق)':'';
    const grade=pct>=90?'نطق ممتاز، واضح جدًا!':pct>=75?'نطق كويس قوي، قربت من الإتقان':pct>=55?'مفهوم، بس في كلمات محتاجة تدريب':pct>=35?'لسه صعب يتفهم — اسمع ببطء وكرر كلمة كلمة':'اسمع الجملة ببطء الأول وكررها حتة حتة';
    const ring=2*Math.PI*34;
@@ -1562,12 +1557,9 @@ function viewPronunciation(){let rec=null,chunks=[],stream=null,sr=null;
      <p class="muted">سمعتك بتقول:${confNote}  <span class="fr" lang="fr">${esc(best.said)}</span></p>
      <p class="pron-words" lang="fr">${words.map(x=>`<span class="pron-word ${x.credit>=0.98?'is-ok':x.credit>0?'is-near':'is-miss'}" title="${x.credit>=0.98?'اتقالت صح':x.said?'اتسمعت: '+esc(x.said):'ما اتسمعتش'}">${esc(x.w)}</span>`).join(' ')}</p>
      <p class="muted"><span class="pron-dot is-ok"></span> صح · <span class="pron-dot is-near"></span> قريبة · <span class="pron-dot is-miss"></span> ما اتفهمتش${extra.length?` · كلمات زيادة: <span class="fr" lang="fr">${esc(extra.join(' '))}</span>`:''}</p>
-     ${missed.length?`<p>ركّز على: ${missed.map(x=>`<span class="fr" lang="fr"><strong>${esc(x.w)}</strong></span> ${speakBtn(x.w)}`).join(' ')}</p>`
+     ${missed.length?`<p class="pron-focus"><span>ركّز على:</span> ${[...new Map(missed.map(x=>[x.w.toLowerCase(),x])).values()].map(x=>`<span class="pron-focus-chip"><span class="fr" lang="fr">${esc(x.w)}</span><button type="button" class="ac-btn pron-focus-play" data-act="play" data-speak="${esc(x.w)}" aria-label="اسمع ${esc(x.w)}" title="اسمع الكلمة">${icon('play')}</button></span>`).join('')}</p>`
       :'<p>كل الكلمات اتفهمت — جرّب الجملة اللي بعدها.</p>'}
-     <p class="muted">محاولاتك ${st.attempts} · أحسن نتيجة ${st.best}% · متوسطك ${Math.round(st.sum/st.attempts)}%</p>
     </div></div>`;
-   const ps=$('#pronStats');
-   if(ps)ps.innerHTML=pronStatsHTML(st);
    if(pct>=75)addXP(10,'لنطق واضح '+pct+'%');else if(pct>=50)addXP(5,'لتدريب النطق')};
   r.onerror=e=>{finish();
    out.innerHTML='<p class="feedback no">'+(e.error==='not-allowed'?'المتصفح منع الميكروفون — اسمح بيه من إعدادات الموقع وحاول تاني.':'محصلش تعرف على الكلام، حاول تاني في مكان هادي وقرّب من الميكروفون.')+'</p>'};
@@ -1599,6 +1591,63 @@ function viewSounds(){main.innerHTML=`<h2 class="title">${icon('headphones','sec
  <span class="fr" lang="fr"><strong>${esc(x[0])}</strong></span><br><span class="muted">${esc(x[1])}</span></div>
  ${speakBtn(x[0])}</li>`).join('')}</ul></section>`).join('')}
  <p><a class="btn gold" href="#/pronunciation">درّب نطقك دلوقتي</a> <a class="btn ghost" href="#/lesson/A1/1">ارجع لأول درس</a></p>`}
+/* Stage 61: profile edit page — ready pattern (profile header card +
+   settings form, namethatui profile/settings patterns, original CSS).
+   Verified badge only for the developer account (auth.js isDev). */
+function viewProfile(){
+ const A=window.MF_AUTH,u=A&&A.user();
+ if(!u){
+  main.innerHTML=`<h2 class="title">${icon('users','section-icon')} الملف الشخصي</h2>
+  <div class="card profile-card profile-empty">
+   <span class="profile-ava profile-ava-empty" aria-hidden="true">${icon('users')}</span>
+   <p>سجّل دخولك بحساب Google عشان تعدّل ملفك الشخصي وتقدمك يتحفظ ويكمل معاك على أي جهاز.</p>
+   <p><button type="button" class="btn gold" id="profileLogin">تسجيل الدخول</button></p>
+  </div>`;
+  const b=$('#profileLogin');if(b)b.onclick=()=>A&&A.open();
+  /* Returning signed-in users: Firebase boots at idle; re-render once ready. */
+  if(A&&localStorage.getItem('mf.signedIn')==='1')
+   A.ready().then(()=>{if(location.hash==='#/profile')router()}).catch(()=>{});
+  return}
+ const dev=A.isDev(u),done=Object.keys(state.done).length;
+ const level=state.placement||'لسه ما حددتش مستواك';
+ main.innerHTML=`<h2 class="title">${icon('users','section-icon')} الملف الشخصي</h2>
+ <div class="card profile-card">
+  <div class="profile-head">
+   ${u.photoURL?`<img class="profile-ava" src="${esc(u.photoURL)}" alt="" width="88" height="88" referrerpolicy="no-referrer">`
+     :`<span class="profile-ava profile-ava-empty" aria-hidden="true">${esc((u.displayName||'؟').trim().charAt(0))}</span>`}
+   <div class="profile-id">
+    <h3 class="profile-name">${esc(u.displayName||'طالب MF')}${dev?' <span class="verified-badge" title="حساب موثّق — مطوّر MF" aria-label="حساب موثّق">✓</span>':''}</h3>
+    ${dev?'<p class="profile-role">مطوّر MF · حساب موثّق</p>':''}
+    <p class="muted profile-email" dir="ltr">${esc(u.email||'')}</p>
+    <p class="profile-level">مستواك: <strong>${esc(level)}</strong>${state.placement?'':' · <a href="#/placement">اعمل اختبار تحديد المستوى</a>'}</p>
+   </div>
+  </div>
+  <form class="profile-form" id="profileForm">
+   <label for="profileName">الاسم اللي يظهر في الموقع</label>
+   <div class="profile-edit-row">
+    <input id="profileName" type="text" maxlength="60" autocomplete="name" value="${esc(u.displayName||'')}">
+    <button type="submit" class="btn gold" id="profileSave">حفظ الاسم</button>
+   </div>
+  </form>
+  <div class="profile-progress" aria-label="ملخص تقدمك">
+   <div><strong>${done}</strong><small>وحدة خلصتها</small></div>
+   <div><strong>${state.xp}</strong><small>نقطة خبرة</small></div>
+   <div><strong>${state.streak}</strong><small>يوم متتالي</small></div>
+  </div>
+  <p class="profile-actions"><a class="btn ghost" href="#/dashboard">لوحة تقدمي</a>
+   <button type="button" class="btn ghost profile-signout" id="profileSignOut">تسجيل الخروج</button></p>
+ </div>`;
+ const form=$('#profileForm');
+ if(form)form.onsubmit=e=>{e.preventDefault();
+  const input=$('#profileName'),btn=$('#profileSave'),name=input.value.trim();
+  if(!name){toast('اكتب اسمك الأول');input.focus();return}
+  btn.disabled=true;btn.textContent='بيحفظ…';
+  A.updateName(name).then(()=>{if(location.hash==='#/profile')router()})
+   .catch(()=>{btn.disabled=false;btn.textContent='حفظ الاسم';toast('الاسم ما اتحفظش، جرب تاني')})};
+ const so=$('#profileSignOut');
+ if(so)so.onclick=()=>{A.signOut();setTimeout(()=>{if(location.hash==='#/profile')router()},600)};
+}
+
 function dueCards(){const t=today();return Object.entries(state.srs).filter(([,c])=>c&&c.due<=t).map(([k,c])=>({...c,_k:k}))}
 function srsForecast(days=7){const out=[];
  for(let i=0;i<days;i++){const d=addDaysLocal(i);
@@ -2131,9 +2180,9 @@ const ROUTE_TITLES={home:'MF — تعلّم الفرنسية من الصفر إ�
  test:'اختبار الوحدة — MF',exam:'امتحان المستوى — MF',vocab:'المفردات والقاموس — MF',
  grammar:'مرجع القواعد — MF',conjugation:'مدرب التصريف — MF',pronunciation:'تدريب النطق — MF',sounds:'الأصوات والربط والإملاء — MF',
  review:'المراجعة الذكية — MF',games:'الألعاب — MF',dashboard:'لوحة تقدمي — MF',
- plan:'خطة الدراسة — MF',search:'البحث — MF',culture:'تعبيرات وثقافة — MF',library:'مكتبة MF — قصص ومحادثات وقراءة',practice:'تدريب المستوى — MF',foundation:'إكمال المستوى — MF',exams:'امتحانات الأقسام — MF',about:'عن MF',privacy:'الخصوصية — MF',credits:'المصادر والتراخيص — MF'};
+ plan:'خطة الدراسة — MF',search:'البحث — MF',culture:'تعبيرات وثقافة — MF',library:'مكتبة MF — قصص ومحادثات وقراءة',practice:'تدريب المستوى — MF',foundation:'إكمال المستوى — MF',exams:'امتحانات الأقسام — MF',about:'عن MF',privacy:'الخصوصية — MF',credits:'المصادر والتراخيص — MF',profile:'الملف الشخصي — MF'};
 function renderBreadcrumbs(parts){const el=$('#breadcrumbs');if(!el)return;const[page,a,b]=parts;
- const names={levels:'المستويات',level:'خطة المستوى',lesson:'الدرس',placement:'اختبار المستوى',test:'اختبار الوحدة',exam:'امتحان المستوى',vocab:'المفردات والقاموس',grammar:'القواعد',conjugation:'التصريف',pronunciation:'النطق',sounds:'الأصوات',review:'المراجعة',games:'الألعاب',dashboard:'لوحة تقدمي',plan:'خطة الدراسة',search:'البحث',culture:'تعبيرات وثقافة',library:'المكتبة',practice:'تدريب مكثف',foundation:'إكمال المستوى',exams:'امتحانات الأقسام',about:'عن الموقع',privacy:'الخصوصية',credits:'المصادر والتراخيص'};
+ const names={levels:'المستويات',level:'خطة المستوى',lesson:'الدرس',placement:'اختبار المستوى',test:'اختبار الوحدة',exam:'امتحان المستوى',vocab:'المفردات والقاموس',grammar:'القواعد',conjugation:'التصريف',pronunciation:'النطق',sounds:'الأصوات',review:'المراجعة',games:'الألعاب',dashboard:'لوحة تقدمي',plan:'خطة الدراسة',search:'البحث',culture:'تعبيرات وثقافة',library:'المكتبة',practice:'تدريب مكثف',foundation:'إكمال المستوى',exams:'امتحانات الأقسام',about:'عن الموقع',privacy:'الخصوصية',credits:'المصادر والتراخيص',profile:'الملف الشخصي'};
  const crumbs=[['الرئيسية','#/home']];
  if(page==='level'&&a)crumbs.push(['المستويات','#/levels'],['مستوى '+a,'']);
  else if((page==='lesson'||page==='test')&&a)crumbs.push(['المستويات','#/levels'],['مستوى '+a,'#/level/'+a],[(page==='lesson'?'وحدة ':'اختبار وحدة ')+(b||''),'']);
@@ -2179,7 +2228,7 @@ function router(){
     placement:viewPlacement,test:()=>viewTest(a,b),exam:()=>viewExam(a),vocab:viewVocab,
     grammar:viewGrammar,conjugation:viewConjugation,pronunciation:viewPronunciation,sounds:viewSounds,
     review:viewReview,games:viewGames,dashboard:viewDashboard,plan:viewPlan,search:viewSearch,
-    culture:()=>viewCulture(a),practice:()=>viewPractice(a),foundation:()=>viewFoundation(a),exams:()=>viewExams(a,b),library:()=>viewLibrary(a,b,parts[3]),about:viewAbout,privacy:viewPrivacy,credits:viewCredits}[page]||view404)();
+    culture:()=>viewCulture(a),practice:()=>viewPractice(a),foundation:()=>viewFoundation(a),exams:()=>viewExams(a,b),library:()=>viewLibrary(a,b,parts[3]),profile:viewProfile,about:viewAbout,privacy:viewPrivacy,credits:viewCredits}[page]||view404)();
   if(!main.innerHTML.trim())throw new Error('empty view: '+page);
  }catch(err){
   console.error('MF router error',err);
