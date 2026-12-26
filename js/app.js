@@ -1,5 +1,5 @@
 'use strict';
-const MF_BUILD=25;
+const MF_BUILD=26;
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const LEVELS=['A1','A2','B1','B2','C1','C2'];
@@ -9,7 +9,7 @@ if(window.applyStage2)applyStage2();
 if(window.applyStage3)applyStage3();
 if(window.applyStage4)applyStage4();
 const allUnits=()=>LEVELS.flatMap(lv=>(D[lv]?.units||[]).map(u=>({lv,u})));
-const LEVEL_HOURS={A1:'60–100 ساعة دراسة · حوالي 3 شهور بساعة يوميًا',A2:'100–150 ساعة · حوالي 4–6 شهور بساعة يوميًا',B1:'150–200 ساعة · حوالي 6–12 شهر بساعة يوميًا',B2:'حوالي 200 ساعة · حوالي سنة بساعة يوميًا',C1:'200+ ساعة · حوالي سنة أو أكتر بساعة يوميًا',C2:'200+ ساعة · حوالي سنة أو أكتر بساعة يوميًا'};
+const LEVEL_HOURS={A1:'<bdi dir="ltr">60–100</bdi> ساعة دراسة · حوالي 3 شهور بساعة يوميًا',A2:'<bdi dir="ltr">100–150</bdi> ساعة · حوالي <bdi dir="ltr">4–6</bdi> شهور بساعة يوميًا',B1:'<bdi dir="ltr">150–200</bdi> ساعة · حوالي <bdi dir="ltr">6–12</bdi> شهر بساعة يوميًا',B2:'حوالي 200 ساعة · حوالي سنة بساعة يوميًا',C1:'<bdi dir="ltr">200+</bdi> ساعة · حوالي سنة أو أكتر بساعة يوميًا',C2:'<bdi dir="ltr">200+</bdi> ساعة · حوالي سنة أو أكتر بساعة يوميًا'};
 const deepUnit=(lv,id)=>((window.MF_DEEP||{})[lv]||{})[id]||null;
 const deepWords=(lv,id)=>{const d=deepUnit(lv,id);return d?(d.vocab||[]).map(w=>({fr:w[0],base:w[1],ar:w[2],gender:w[3],ipa:w[4],ex:w[5],exAr:w[6],audio:''})):[]};
 const allWords=()=>allUnits().flatMap(({lv,u})=>[...u.vocab.map(w=>({...w,lv,unit:u.id,topic:u.titleAr})),...deepWords(lv,u.id).map(w=>({...w,lv,unit:u.id,topic:u.titleAr}))]);
@@ -92,7 +92,12 @@ download:'<path d="M12 3v12M7 10l5 5 5-5"/><path d="M4 21h16"/>',
 zap:'<path d="M13 2L4 14h6l-1 8 9-12h-6z"/>',
 heart:'<path d="M12 21C7 16.5 3 13.3 3 9.3A4.8 4.8 0 0 1 12 6a4.8 4.8 0 0 1 9 3.3c0 4-4 7.2-9 11.7z"/>',
 type:'<path d="M5 6V4h14v2M12 4v16M9 20h6"/>',
-globe:'<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a15 15 0 0 1 0 18M12 3a15 15 0 0 0 0 18"/>'};
+globe:'<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a15 15 0 0 1 0 18M12 3a15 15 0 0 0 0 18"/>',
+clock:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/>',
+sprout:'<path d="M12 22v-8"/><path d="M12 14C12 10 9 7 4.5 7c0 4.5 3 7 7.5 7z"/><path d="M12 11c0-4 3-7 7.5-7 0 4.5-3 7-7.5 7z"/>',
+users:'<circle cx="9" cy="8" r="3.5"/><path d="M3 20c0-3.3 2.7-5.5 6-5.5s6 2.2 6 5.5"/><path d="M16 5.2a3.5 3.5 0 0 1 0 6.3M18.5 14.8c1.7.8 2.5 2.5 2.5 5.2"/>',
+feather:'<path d="M20 4c-6 0-12 4-13.5 11L5 20l1.5-1.5C13 17 20 11 20 4z"/><path d="M5 20C8 14 12 10 17 7"/>',
+crown:'<path d="M2.5 18h19"/><path d="M3.5 18L2 8l5.5 4L12 5l4.5 7L22 8l-1.5 10z"/>'};
 const icon=(n,cls='')=>`<svg class="icon ${cls}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">${ICON_PATHS[n]||''}</svg>`;
 const NAV_ICONS={'#/home':'home','#/levels':'layers','#/placement':'target','#/vocab':'book','#/review':'refresh','#/grammar':'blocks','#/conjugation':'repeat','#/pronunciation':'mic','#/games':'game','#/plan':'calendar','#/dashboard':'chart','#/search':'search','#/culture':'globe','#/about':'info','#/privacy':'shield','#/credits':'file'};
 function decorateNav(){document.querySelectorAll('.nav a,.mobile-nav a,.footer nav a').forEach(a=>{const n=NAV_ICONS[a.getAttribute('href')];if(n&&!a.querySelector('.icon'))a.insertAdjacentHTML('afterbegin',icon(n,'nav-icon'))});
@@ -103,8 +108,8 @@ let muted=store.get('muted',false);
 /* Stage 22: heavy data (deep vocab, culture, reading-comp, extra phrases,
    audio map ≈1.9MB) loads after first paint / on demand, not upfront.
    The service worker still precaches it in the background for offline. */
-const MF_LAZY={audio:'data/audio-map.js?v=25',extra:'data/extra.js?v=25',culture:'data/culture.js?v=25',rc:'data/reading-comp.js?v=25',
- deepA1:'data/deep-a1.js?v=25',deepA2:'data/deep-a2.js?v=25',deepB1:'data/deep-b1.js?v=25',deepB2:'data/deep-b2.js?v=25',deepC1:'data/deep-c1.js?v=25',deepC2:'data/deep-c2.js?v=25'};
+const MF_LAZY={audio:'data/audio-map.js?v=26',extra:'data/extra.js?v=26',culture:'data/culture.js?v=26',rc:'data/reading-comp.js?v=26',
+ deepA1:'data/deep-a1.js?v=26',deepA2:'data/deep-a2.js?v=26',deepB1:'data/deep-b1.js?v=26',deepB2:'data/deep-b2.js?v=26',deepC1:'data/deep-c1.js?v=26',deepC2:'data/deep-c2.js?v=26'};
 const _lazyDone={};
 function loadLazy(name){if(_lazyDone[name])return _lazyDone[name];
  _lazyDone[name]=new Promise(res=>{const s=document.createElement('script');s.src=MF_LAZY[name];
@@ -241,6 +246,42 @@ function nextUnit(){for(const lv of LEVELS){const u=(D[lv]?.units||[]).find(u=>!
 function addUnitToSrs(lv,u){let added=0;u.vocab.forEach(w=>{const k=lv+'-'+u.id+'-'+w.fr;
  if(!state.srs[k]){state.srs[k]={fr:w.fr,ar:w.ar,ipa:w.ipa,audio:w.audio,due:today(),step:0};added++}});return added}
 function levelProgress(lv){const us=D[lv].units;const d=us.filter(u=>state.done[lv+'-'+u.id]).length;return Math.round(d/us.length*100)}
+/* Level design: premium course-card pattern (Coursera-style card grid +
+   namethatui badge / segmented progress bar / accordion), adult not childish.
+   One meaningful icon per level; vocab = 12 units × (15 core + 45 deep) = 720,
+   verified against data/*.js + data/deep-*.js (deep files load lazily, so the
+   count is fixed here instead of flickering 180 → 720 after preload). */
+const LEVEL_META={
+ A1:{icon:'sprout',dur:'<bdi dir="ltr">60–100</bdi> ساعة · حوالي 3 شهور',desc:'عرّف بنفسك، اطلب في المقهى، واتعامل في مواقف يومية بسيطة بثقة.'},
+ A2:{icon:'compass',dur:'<bdi dir="ltr">100–150</bdi> ساعة · حوالي <bdi dir="ltr">4–6</bdi> شهور',desc:'سافر واحجز واحكِ عن يومك وخططك بجمل واضحة ومترابطة.'},
+ B1:{icon:'users',dur:'<bdi dir="ltr">150–200</bdi> ساعة · حوالي <bdi dir="ltr">6–12</bdi> شهر',desc:'اشتغل وعبّر عن رأيك واحكِ تجاربك من غير ما تقف كتير.'},
+ B2:{icon:'feather',dur:'حوالي 200 ساعة · حوالي سنة',desc:'ناقش وحلّل واكتب مقالات منظمة بطلاقة قريبة من أهل اللغة.'},
+ C1:{icon:'grad',dur:'<bdi dir="ltr">200+</bdi> ساعة · حوالي سنة أو أكتر',desc:'عبّر بدقة أكاديمية ومهنية، وافهم النصوص الصعبة بعمق.'},
+ C2:{icon:'crown',dur:'<bdi dir="ltr">200+</bdi> ساعة · حوالي سنة أو أكتر',desc:'إتقان أسلوبي كامل: دقة وبلاغة وفهم لكل ظلال المعنى.'}};
+const LEVEL_VOCAB=720;
+function segProgressHTML(lv){const done=D[lv].units.filter(u=>state.done[lv+'-'+u.id]).length;
+ return `<div class="lc-progress"><div class="seg-progress" role="progressbar" aria-label="تقدم مستوى ${lv}: ${done} من 12 وحدة" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${levelProgress(lv)}">${D[lv].units.map(u=>`<i class="${state.done[lv+'-'+u.id]?'on':''}"></i>`).join('')}</div><span class="lc-pct">${levelProgress(lv)}%</span></div>`}
+function levelCardHTML(lv,opts={}){const L=D[lv],m=LEVEL_META[lv],pc=levelProgress(lv);
+ const first=L.units.find(u=>!state.done[lv+'-'+u.id]);
+ return `<article class="level-card" style="--c:${L.color}">
+  <div class="lc-head"><span class="lc-icon" aria-hidden="true">${icon(m.icon)}</span>
+   <div class="lc-titles"><h3><span class="lc-code" lang="fr">${lv}</span> ${L.nameAr}</h3>
+   <p class="lc-fr fr" lang="fr">${esc(L.nameFr)}</p></div></div>
+  <p class="lc-desc">${m.desc}</p>
+  <ul class="lc-meta">
+   <li>${icon('clock')}<span>${m.dur}</span></li>
+   <li>${icon('layers')}<span>12 وحدة بالترتيب</span></li>
+   <li>${icon('book')}<span>${LEVEL_VOCAB} كلمة بصوتها</span></li>
+  </ul>
+  ${segProgressHTML(lv)}
+  ${opts.units?`<details class="lc-units"><summary>${icon('layers')} وحدات المستوى بالترتيب</summary>
+   <ol class="level-units">${L.units.map(u=>`<li class="${state.done[lv+'-'+u.id]?'is-done':''}"><a href="#/lesson/${lv}/${u.id}">${esc(u.titleAr)}</a>${state.done[lv+'-'+u.id]?icon('check','done-check'):''}</li>`).join('')}</ol></details>`:''}
+  <div class="lc-actions">
+   ${first?`<a class="btn gold" href="#/lesson/${lv}/${first.id}">${pc?'كمّل':'ابدأ'} وحدة ${first.id}</a>`
+          :`<a class="btn gold" href="#/exam/${lv}">${icon('grad')} امتحان المستوى</a>`}
+   <a class="btn ghost" href="#/level/${lv}">خطة ${lv} بالترتيب</a>
+  </div>
+ </article>`}
 function viewLevels(){const nxt=nextUnit();
  main.innerHTML=`<h2 class="title">${icon('layers','section-icon')} المستويات من A1 إلى C2</h2>
  <div class="card roadmap-card"><h3>خريطة الطريق — ابدأ من هنا وامشِ بالترتيب</h3>
@@ -253,32 +294,41 @@ function viewLevels(){const nxt=nextUnit();
  ${nxt?`<p><a class="btn gold" href="#/lesson/${nxt.lv}/${nxt.u.id}">${Object.keys(state.done).length?'كمّل من حيث وقفت':'ابدأ أول درس'}: ${nxt.lv} · وحدة ${nxt.u.id} — ${esc(nxt.u.titleAr)}</a></p>`
       :`<p><strong>خلّصت كل الوحدات!</strong> راجع من <a href="#/review">المراجعة الذكية</a> أو أعد امتحانات المستويات.</p>`}
  </div>
- <div class="grid c2">
- ${LEVELS.map(lv=>{const first=D[lv].units.find(u=>!state.done[lv+'-'+u.id]);
-  return `<article class="card level-card" style="--c:${D[lv].color}">
-  <div class="level-badge">${lv} · ${D[lv].nameAr}</div>
-  <p class="muted">12 وحدة موسّعة · ${LEVEL_HOURS[lv]}</p>
-  <ol class="level-units">${D[lv].units.map(u=>`<li class="${state.done[lv+'-'+u.id]?'is-done':''}"><a href="#/lesson/${lv}/${u.id}">${esc(u.titleAr)}</a>${state.done[lv+'-'+u.id]?icon('check','done-check'):''}</li>`).join('')}</ol>
-  <div class="progress" role="progressbar" aria-label="تقدم مستوى ${lv}" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${levelProgress(lv)}"><i style="width:${levelProgress(lv)}%"></i></div>
-  <p class="muted">تقدمك ${levelProgress(lv)}%</p>
-  <p class="level-actions"><a class="btn small" href="#/level/${lv}">افتح خطة ${lv} بالترتيب</a>
-  ${first?`<a class="btn small gold" href="#/lesson/${lv}/${first.id}">${levelProgress(lv)?'كمّل':'ابدأ'}: وحدة ${first.id}</a>`:''}</p>
- </article>`}).join('')}</div>`}
+ <div class="level-grid">
+ ${LEVELS.map(lv=>levelCardHTML(lv,{units:true})).join('')}</div>`}
 function viewLevel(lv){const L=D[lv];if(!L)return view404();
  const first=L.units.find(u=>!state.done[lv+'-'+u.id]);
- main.innerHTML=`<span class="pill">${lv}</span><h2 class="title">${lv} — ${L.nameAr} <span class="fr muted" lang="fr">${esc(L.nameFr)}</span></h2>
+ const m=LEVEL_META[lv],pc=levelProgress(lv),doneN=L.units.filter(u=>state.done[lv+'-'+u.id]).length;
+ main.innerHTML=`<section class="level-hero" style="--c:${L.color}">
+  <div class="lh-head"><span class="lc-icon lh-icon" aria-hidden="true">${icon(m.icon)}</span>
+   <div class="lc-titles"><h2 class="lh-title"><span class="lc-code" lang="fr">${lv}</span> ${L.nameAr}</h2>
+   <p class="lc-fr fr" lang="fr">${esc(L.nameFr)}</p></div></div>
+  <p class="lh-desc">${m.desc}</p>
+  <ul class="lc-meta lh-meta">
+   <li>${icon('clock')}<span>${LEVEL_HOURS[lv]}</span></li>
+   <li>${icon('layers')}<span>12 وحدة بالترتيب</span></li>
+   <li>${icon('book')}<span>${LEVEL_VOCAB} كلمة بصوتها</span></li>
+   <li>${icon('grad')}<span>امتحان نهاية المستوى على نمط ${lv[0]==='C'?'DALF':'DELF'}</span></li>
+  </ul>
+  ${segProgressHTML(lv)}
+  <p class="lh-progress-note">تقدمك ${pc}% — خلّصت ${doneN} من 12 وحدة</p>
+  <div class="lc-actions">
+   ${first?`<a class="btn gold" href="#/lesson/${lv}/${first.id}">${pc?'كمّل':'ابدأ'} وحدة ${first.id}</a>`
+          :`<a class="btn gold" href="#/exam/${lv}">${icon('grad')} اعمل امتحان المستوى</a>`}
+   <a class="btn glass" href="#/levels">كل المستويات</a>
+  </div>
+ </section>
  <div class="card roadmap-card"><h3>طريقك في المستوى ده</h3>
  <p>امشِ على الوحدات <strong>بالترتيب من 1 لحد 12</strong>، ومتدخلش وحدة جديدة قبل ما تخلّص تمارين واختبار اللي قبلها — كل وحدة بتستخدم كلمات وقواعد اللي قبلها.
  ${first?`نقطة بدايتك دلوقتي: <strong>وحدة ${first.id} — ${esc(first.titleAr)}</strong>.`:'خلّصت وحدات المستوى كله، اعمل امتحان المستوى تحت.'}</p>
- <div class="progress" role="progressbar" aria-label="تقدم المستوى" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${levelProgress(lv)}"><i style="width:${levelProgress(lv)}%"></i></div>
- <p class="muted">تقدمك ${levelProgress(lv)}% (${L.units.filter(u=>state.done[lv+'-'+u.id]).length} من 12 وحدة)</p><p class="muted">مدة المستوى الواقعية (إطار CEFR الأوروبي): <strong>${LEVEL_HOURS[lv]}</strong> — امشِ وحدة وحدة ومتستعجلش، المستوى الحقيقي بيتبني بالتكرار والمراجعة.</p></div>
+ <p class="muted">مدة المستوى الواقعية (إطار CEFR الأوروبي): <strong>${LEVEL_HOURS[lv]}</strong> — امشِ وحدة وحدة ومتستعجلش، المستوى الحقيقي بيتبني بالتكرار والمراجعة.</p></div>
  <ol class="unit-path">
  ${L.units.map(u=>{const done=state.done[lv+'-'+u.id];const isNext=first&&u.id===first.id;
   return `<li class="unit-step${done?' is-done':''}${isNext?' is-next':''}" style="--c:${L.color}">
    <span class="unit-num" aria-hidden="true">${done?icon('check'):u.id}</span>
    <div class="unit-body"><h3><a href="#/lesson/${lv}/${u.id}">وحدة ${u.id}: ${esc(u.titleAr)}</a></h3>
-   <p class="muted">القاعدة: ${esc(u.grammar.titleAr)} · ${15+((deepUnit(lv,u.id)||{}).vocab||[]).length} كلمة بصوتها وبجملها · حوار وقراءة وكتابة وتمارين</p>
-   <p class="unit-status">${done?`مكتملة — نتيجتك ${done}%`:isNext?'<strong>ابدأ من هنا</strong>':'بعد ما تخلّص اللي قبلها'}</p></div>
+   <p class="muted">القاعدة: ${esc(u.grammar.titleAr)} · 60 كلمة بصوتها وبجملها · حوار وقراءة وكتابة وتمارين</p>
+   <p class="unit-status"><span class="status-pill ${done?'is-done':isNext?'is-next':''}">${done?icon('check')+` مكتملة — نتيجتك ${done}%`:isNext?icon('play')+' ابدأ من هنا':'بعد ما تخلّص اللي قبلها'}</span></p></div>
    <a class="btn small ${isNext?'gold':'ghost'}" href="#/lesson/${lv}/${u.id}">${done?'راجع الدرس':isNext?'ابدأ الدرس':'افتح الدرس'}</a>
   </li>`}).join('')}
  <li class="unit-step is-exam" style="--c:${L.color}"><span class="unit-num" aria-hidden="true">${icon('grad')}</span>
@@ -1431,8 +1481,9 @@ function viewHome(){const done=Object.keys(state.done).length;const due=dueCards
     <li><b>٣</b><div><strong>ثبّت قبل ما تكمل:</strong> تمارين واختبار بعد كل وحدة، ومراجعة ذكية كل يوم للكلمات اللي درستها.</div></li>
     <li><b>٤</b><div><strong>اختم المستوى بامتحانه</strong> على نمط DELF/DALF، وبعدين اطلع للمستوى اللي بعده لحد C2.</div></li>
    </ol>
-   <ol class="path">${LEVELS.map(lv=>`<li><a href="#/level/${lv}"><b lang="fr">${lv}</b><span>${D[lv].nameAr}</span><em>${levelProgress(lv)}%</em></a></li>`).join('')}</ol>
-   <a class="btn" href="#/levels">تصفح كل المستويات</a></div>
+   </div>
+   <div class="level-grid home-levels">${LEVELS.map(lv=>levelCardHTML(lv)).join('')}</div>
+   <p class="home-levels-more"><a class="btn" href="#/levels">تصفح كل المستويات ووحداتها</a></p>
  </section>
 
  <section class="block">

@@ -21,9 +21,9 @@
    "purpose": "any maskable"
   },
   {
-   "src": "assets/logo.svg",
-   "sizes": "any",
-   "type": "image/svg+xml"
+   "src": "assets/logo.png",
+   "sizes": "1032x987",
+   "type": "image/png"
   }
  ],
  "id": "./",
