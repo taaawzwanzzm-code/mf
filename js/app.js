@@ -1,5 +1,5 @@
 'use strict';
-const MF_BUILD=67;
+const MF_BUILD=68;
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const LEVELS=['A1','A2','B1','B2','C1','C2'];
@@ -242,8 +242,8 @@ let muted=store.get('muted',false);
 /* Stage 22: heavy data (deep vocab, culture, reading-comp, extra phrases,
    audio map ≈1.9MB) loads after first paint / on demand, not upfront.
    The service worker still precaches it in the background for offline. */
-const MF_LAZY={audio:'data/audio-map.js?v=67',extra:'data/extra.js?v=67',culture:'data/culture.js?v=67',rc:'data/reading-comp.js?v=67',
- libA:'data/library-a.js?v=67',libX:'data/library-extra.js?v=67',slang:'data/slang.js?v=67',libB:'data/library-b.js?v=67',libC:'data/library-c.js?v=67',lib31a:'data/library31-a.js?v=67',lib31b:'data/library31-b.js?v=67',lib51:'data/library51.js?v=67',practice:'data/practice31.js?v=67',foundA:'data/found35-a.js?v=67',foundB:'data/found35-b.js?v=67',foundC:'data/found35-c.js?v=67',deepA1:'data/deep-a1.js?v=67',deepA2:'data/deep-a2.js?v=67',deepB1:'data/deep-b1.js?v=67',deepB2:'data/deep-b2.js?v=67',deepC1:'data/deep-c1.js?v=67',deepC2:'data/deep-c2.js?v=67'};
+const MF_LAZY={audio:'data/audio-map.js?v=68',extra:'data/extra.js?v=68',culture:'data/culture.js?v=68',rc:'data/reading-comp.js?v=68',
+ libA:'data/library-a.js?v=68',libX:'data/library-extra.js?v=68',slang:'data/slang.js?v=68',libB:'data/library-b.js?v=68',libC:'data/library-c.js?v=68',lib31a:'data/library31-a.js?v=68',lib31b:'data/library31-b.js?v=68',lib51:'data/library51.js?v=68',practice:'data/practice31.js?v=68',foundA:'data/found35-a.js?v=68',foundB:'data/found35-b.js?v=68',foundC:'data/found35-c.js?v=68',deepA1:'data/deep-a1.js?v=68',deepA2:'data/deep-a2.js?v=68',deepB1:'data/deep-b1.js?v=68',deepB2:'data/deep-b2.js?v=68',deepC1:'data/deep-c1.js?v=68',deepC2:'data/deep-c2.js?v=68'};
 const _lazyDone={};
 /* Stage 53 load safeguards: every dynamic script gets a 20s timeout and
    one retry; failure resolves false (never hangs, never loops) and the
@@ -2447,8 +2447,8 @@ function viewHome(){const done=Object.keys(state.done).length;const due=dueCards
   <picture><source media="(max-width:700px)" srcset="assets/photos/hero-eiffel-mobile.webp"><img class="phero-img" src="assets/photos/hero-eiffel.webp" srcset="assets/photos/hero-eiffel-sm.webp 800w, assets/photos/hero-eiffel.webp 1600w" sizes="100vw" alt="برج إيفل، رمز باريس وفرنسا" width="1600" height="1064" fetchpriority="high" decoding="async"></picture>
   <div class="phero-shade"></div>
   <div class="phero-in">
-   <h1>الفرنسية، من أول كلمة<br>لحد الإتقان الكامل</h1>
-   <p class="phero-sub">منهج كامل على إطار CEFR الأوروبي، مشروح بالعربي، بصوت فرنسي حقيقي وتمارين وامتحانات — مجانًا بالكامل ومن غير حساب.</p>
+   <h1>مرحبًا بك في <span class="phero-brand" dir="ltr">MF</span><br>لتعلم اللغة الفرنسية</h1>
+   <p class="phero-sub">بيتك العربي لرحلة الفرنسية من أول كلمة لحد الإتقان: منهج كامل مرتب على إطار CEFR الأوروبي، شرح واضح بالعربي، صوت فرنسي مسجل، وتمارين وامتحانات ترافقك خطوة بخطوة — مجانًا بالكامل.</p>
    <div class="hero-cta"><a class="btn gold big" href="#/placement">اعرف مستواك في 3 دقائق</a>
    <a class="btn glass big" href="#/lesson/A1/1">جرّب أول درس</a></div>
    ${done||due?`<p class="phero-next">أهلًا بيك من جديد${due?` — عندك ${due} بطاقة مراجعة مستحقة النهاردة`:''}.
