@@ -1,5 +1,5 @@
 'use strict';
-const MF_BUILD=43;
+const MF_BUILD=44;
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const LEVELS=['A1','A2','B1','B2','C1','C2'];
@@ -242,8 +242,8 @@ let muted=store.get('muted',false);
 /* Stage 22: heavy data (deep vocab, culture, reading-comp, extra phrases,
    audio map ≈1.9MB) loads after first paint / on demand, not upfront.
    The service worker still precaches it in the background for offline. */
-const MF_LAZY={audio:'data/audio-map.js?v=43',extra:'data/extra.js?v=43',culture:'data/culture.js?v=43',rc:'data/reading-comp.js?v=43',
- libA:'data/library-a.js?v=43',libX:'data/library-extra.js?v=43',slang:'data/slang.js?v=43',libB:'data/library-b.js?v=43',libC:'data/library-c.js?v=43',lib31a:'data/library31-a.js?v=43',lib31b:'data/library31-b.js?v=43',practice:'data/practice31.js?v=43',foundA:'data/found35-a.js?v=43',foundB:'data/found35-b.js?v=43',foundC:'data/found35-c.js?v=43',deepA1:'data/deep-a1.js?v=43',deepA2:'data/deep-a2.js?v=43',deepB1:'data/deep-b1.js?v=43',deepB2:'data/deep-b2.js?v=43',deepC1:'data/deep-c1.js?v=43',deepC2:'data/deep-c2.js?v=43'};
+const MF_LAZY={audio:'data/audio-map.js?v=44',extra:'data/extra.js?v=44',culture:'data/culture.js?v=44',rc:'data/reading-comp.js?v=44',
+ libA:'data/library-a.js?v=44',libX:'data/library-extra.js?v=44',slang:'data/slang.js?v=44',libB:'data/library-b.js?v=44',libC:'data/library-c.js?v=44',lib31a:'data/library31-a.js?v=44',lib31b:'data/library31-b.js?v=44',practice:'data/practice31.js?v=44',foundA:'data/found35-a.js?v=44',foundB:'data/found35-b.js?v=44',foundC:'data/found35-c.js?v=44',deepA1:'data/deep-a1.js?v=44',deepA2:'data/deep-a2.js?v=44',deepB1:'data/deep-b1.js?v=44',deepB2:'data/deep-b2.js?v=44',deepC1:'data/deep-c1.js?v=44',deepC2:'data/deep-c2.js?v=44'};
 const _lazyDone={};
 function loadLazy(name){if(_lazyDone[name])return _lazyDone[name];
  _lazyDone[name]=new Promise(res=>{const s=document.createElement('script');s.src=MF_LAZY[name];
@@ -1906,8 +1906,7 @@ function router(){
  document.title=(page==='lesson'&&D[a])?`وحدة ${b} ${a} — MF`
   :(page==='level'||page==='exam')&&a?`${a} — MF`
   :(ROUTE_TITLES[page]||'MF — تعلّم الفرنسية من الصفر إلى C2');
- if(!matchMedia('(prefers-reduced-motion: reduce)').matches){main.classList.remove('page-enter');void main.offsetWidth;main.classList.add('page-enter');
-  requestAnimationFrame(()=>requestAnimationFrame(()=>main.classList.remove('page-enter')))}
+ /* Stage 41: no page-enter forced reflow — instant route paint. */
  try{
   ({home:viewHome,levels:viewLevels,level:()=>viewLevel(a),lesson:()=>viewLesson(a,b),
     placement:viewPlacement,test:()=>viewTest(a,b),exam:()=>viewExam(a),vocab:viewVocab,
@@ -1927,7 +1926,7 @@ function router(){
  const need=page==='lesson'?['extra','rc','deep'+a]:page==='culture'?['culture','slang']:page==='library'?['libA','libB','libC','libX','lib31a','lib31b']:page==='practice'?['practice']:page==='foundation'?[{A1:'foundA',A2:'foundA',B1:'foundB',B2:'foundB',C1:'foundC',C2:'foundC'}[a]||'foundA']:page==='placement'?LEVELS.map(l=>'deep'+l):page==='exam'?['deep'+a]:[];
  if(need.length&&need.some(n=>!lazyReady(n))){const hash=location.hash;
   Promise.all(need.map(loadLazy)).then(()=>{if(location.hash===hash)router()})}
- applyExplainMode(main);watchFusha();syncExplainToggle();
+ applyExplainMode(main);watchFusha();syncExplainToggle();document.body.classList.add('app-ready');
  main.focus({preventScroll:true})}
 const backBtnEl=$('#backBtn');if(backBtnEl)backBtnEl.onclick=goBack;
 const backTopEl=$('#backToTop');
@@ -1936,9 +1935,12 @@ if(backTopEl){backTopEl.onclick=()=>window.scrollTo({top:0,behavior:matchMedia('
   document.body.classList.toggle('scrolled',window.scrollY>8)};
  addEventListener('scroll',onScroll,{passive:true});onScroll()}
 window.addEventListener('hashchange',router);
-router();idlePreload();
-if('serviceWorker' in navigator&&location.protocol.startsWith('http')){
- navigator.serviceWorker.register('sw.js').catch(()=>{})}
+router();
+/* Stage 41: no idle preload of ~2MB lazy data (parse jank while scrolling);
+   data loads on demand per route. SW registers after load, off the
+   critical path, so first paint/interaction are never competing with it. */
+addEventListener('load',()=>{const reg=()=>{if('serviceWorker' in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('sw.js').catch(()=>{})};
+ if('requestIdleCallback' in window)requestIdleCallback(reg,{timeout:4000});else setTimeout(reg,1500)},{once:true});
 
 /* ===== Stage 1: premium home, motion, sample lesson A1-1 ===== */
 function applySampleLesson(){try{const u=D.A1.units[0];
@@ -2044,7 +2046,7 @@ function animateIn(){const reduced=matchMedia('(prefers-reduced-motion: reduce)'
 injectGrammar();
 
 /* update check: if server build is newer, reload once (guarded) */
-(function(){try{
+addEventListener('load',()=>setTimeout(()=>{try{
  fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.json()).then(v=>{
   if(v&&v.build>MF_BUILD&&sessionStorage.getItem('mf.reloadedFor')!==String(v.build)){
    sessionStorage.setItem('mf.reloadedFor',String(v.build));
@@ -2053,7 +2055,7 @@ injectGrammar();
     navigator.serviceWorker.getRegistration().then(reg=>reg?reg.update():null).then(go).catch(go);
    else go();}
  }).catch(()=>{});
-}catch(e){}})();
+}catch(e){}},2500),{once:true});
 
 /* ===== Stage 11: homepage order — welcome, levels, tools, exams, features, FAQ (Stage 9 design) (real photography, proven landing patterns) ===== */
 function viewHome(){const done=Object.keys(state.done).length;const due=dueCards().length;
