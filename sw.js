@@ -1,4 +1,4 @@
-const CACHE='mf-v8-stage7';
+const CACHE='mf-v9-stage8';
 const CORE=['./','index.html','css/style.css','js/app.js','assets/logo.svg','manifest.webmanifest','version.json',
 'data/a1.js','data/a2.js','data/b1.js','data/b2.js','data/c1.js','data/c2.js',
 'data/parts/s2-a1a.js','data/parts/s2-a1b.js','data/parts/s2-a2a.js','data/parts/s2-a2b.js','data/stage2-loader.js',

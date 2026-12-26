@@ -7,10 +7,9 @@
 <meta name="theme-color" content="#0b1e4b">
 <meta property="og:title" content="MF — الفرنسية من الصفر إلى C2"><meta property="og:description" content="تعلّم الفرنسية بالعربية: 72 وحدة، صوت حقيقي، مراجعة ذكية، مجانًا.">
 <link rel="icon" href="assets/logo.svg" type="image/svg+xml">
-<link rel="manifest" href="manifest.webmanifest">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Fraunces:opsz,wght@9..144,600;9..144,800&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/style.css?v=8">
+<link rel="stylesheet" href="css/style.css?v=9">
 <script>try{document.documentElement.dataset.theme=JSON.parse(localStorage.getItem('mf.theme')||'"light"')}catch(e){}</script>
 </head>
 <body>
@@ -23,20 +22,13 @@
   <a href="#/games">ألعاب</a><a href="#/dashboard">لوحتي</a>
  </nav>
  <div class="top-actions">
-  <button class="icon-btn" id="soundBtn" aria-label="تشغيل أو كتم أصوات الواجهة"></button>
-  <button class="icon-btn" id="themeBtn" aria-label="الوضع الليلي أو النهاري"></button>
-  <button class="icon-btn menu-btn" id="menuBtn" aria-label="القائمة" aria-expanded="false" aria-controls="mobileNav" aria-haspopup="true"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+  <button class="icon-btn" id="soundBtn" aria-label="تشغيل أو كتم أصوات الواجهة">🔊</button>
+  <button class="icon-btn" id="themeBtn" aria-label="الوضع الليلي أو النهاري">🌙</button>
+  <button class="icon-btn menu-btn" id="menuBtn" aria-label="القائمة" aria-expanded="false" aria-controls="mobileNav" aria-haspopup="true">☰</button>
  </div>
 </header>
 <nav class="mobile-nav" id="mobileNav" aria-label="قائمة التنقل" hidden>
  <a href="#/levels">المستويات</a><a href="#/placement">اختبار المستوى</a><a href="#/vocab">المفردات والقاموس</a><a href="#/review">المراجعة الذكية</a><a href="#/grammar">القواعد</a><a href="#/conjugation">مدرب التصريف</a><a href="#/pronunciation">النطق</a><a href="#/games">الألعاب</a><a href="#/plan">خطة الدراسة</a><a href="#/dashboard">لوحة التقدم</a><a href="#/search">البحث</a>
-</nav>
-<nav class="tab-bar" aria-label="التنقل السفلي">
- <a href="#/home" data-tab="home"><span aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/></svg></span>الرئيسية</a>
- <a href="#/levels" data-tab="levels"><span aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/></svg></span>المستويات</a>
- <a href="#/review" data-tab="review"><span aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 12a9 9 0 1 1-2.6-6.3"/><path d="M21 3v6h-6"/></svg></span>المراجعة</a>
- <a href="#/games" data-tab="games"><span aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="2" y="7" width="20" height="11" rx="5"/><path d="M7 11v4M5 13h4"/><circle cx="16" cy="11" r="1" fill="currentColor"/><circle cx="18.5" cy="14" r="1" fill="currentColor"/></svg></span>ألعاب</a>
- <a href="#/dashboard" data-tab="dashboard"><span aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 20V10M10 20V4M16 20v-8M22 20H2"/></svg></span>لوحتي</a>
 </nav>
 <main id="main" tabindex="-1"></main>
 <footer class="footer">
@@ -44,14 +36,14 @@
  <nav><a href="#/about">عن الموقع</a><a href="#/privacy">الخصوصية</a><a href="#/credits">المصادر والتراخيص</a><a href="#/search">البحث</a></nav>
 </footer>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
-<script src="data/a1.js?v=8"></script><script src="data/a2.js?v=8"></script><script src="data/b1.js?v=8"></script>
-<script src="data/b2.js?v=8"></script><script src="data/c1.js?v=8"></script><script src="data/c2.js?v=8"></script>
-<script src="data/parts/s2-a1a.js?v=8"></script><script src="data/parts/s2-a1b.js?v=8"></script><script src="data/parts/s2-a2a.js?v=8"></script><script src="data/parts/s2-a2b.js?v=8"></script><script src="data/stage2-loader.js?v=8"></script>
-<script src="data/parts/s3-b1a.js?v=8"></script><script src="data/parts/s3-b1b.js?v=8"></script><script src="data/parts/s3-b2a.js?v=8"></script><script src="data/parts/s3-b2b.js?v=8"></script>
-<script src="data/stage3-loader.js?v=8"></script>
-<script src="data/parts/s4-c1a.js?v=8"></script><script src="data/parts/s4-c1b.js?v=8"></script><script src="data/parts/s4-c2a.js?v=8"></script><script src="data/parts/s4-c2b.js?v=8"></script>
-<script src="data/stage4-loader.js?v=8"></script>
+<script src="data/a1.js?v=9"></script><script src="data/a2.js?v=9"></script><script src="data/b1.js?v=9"></script>
+<script src="data/b2.js?v=9"></script><script src="data/c1.js?v=9"></script><script src="data/c2.js?v=9"></script>
+<script src="data/parts/s2-a1a.js?v=9"></script><script src="data/parts/s2-a1b.js?v=9"></script><script src="data/parts/s2-a2a.js?v=9"></script><script src="data/parts/s2-a2b.js?v=9"></script><script src="data/stage2-loader.js?v=9"></script>
+<script src="data/parts/s3-b1a.js?v=9"></script><script src="data/parts/s3-b1b.js?v=9"></script><script src="data/parts/s3-b2a.js?v=9"></script><script src="data/parts/s3-b2b.js?v=9"></script>
+<script src="data/stage3-loader.js?v=9"></script>
+<script src="data/parts/s4-c1a.js?v=9"></script><script src="data/parts/s4-c1b.js?v=9"></script><script src="data/parts/s4-c2a.js?v=9"></script><script src="data/parts/s4-c2b.js?v=9"></script>
+<script src="data/stage4-loader.js?v=9"></script>
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.14/dist/lenis.min.js"></script>
-<script src="js/app.js?v=8"></script>
+<script src="js/app.js?v=9"></script>
 </body></html>
