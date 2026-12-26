@@ -1743,3 +1743,19 @@ a,button{-webkit-tap-highlight-color:transparent}
 .pron-focus-chip small{color:var(--muted);font-weight:700}
 #pronFree .pron-main-action{margin-top:1rem}
 @media(max-width:480px){.pron-tabs{max-width:100%}}
+/* Stage 70: sound-level feedback chips */
+.pron-sound-box{margin:.7rem 0;padding:.7rem .8rem;border:1px solid var(--line);border-radius:14px;text-align:start}
+.pron-sound-box>p{margin:0 0 .5rem;font-weight:700}
+.pron-sound-row{display:flex;flex-wrap:wrap;align-items:center;gap:.45rem .7rem;padding:.35rem 0}
+.pron-sound-row>.fr{font-weight:800;direction:ltr}
+.pron-sounds-line{display:inline-flex;flex-wrap:wrap;gap:.3rem}
+.pron-sound{display:inline-grid;justify-items:center;padding:.22rem .5rem;border-radius:10px;border:1.5px solid;font-weight:800;line-height:1.15}
+.pron-sound small{font-size:.72rem;font-weight:700;opacity:.85}
+.pron-sound.is-ok{color:#15803d;border-color:#16a34a66;background:#16a34a14}
+.pron-sound.is-miss{color:var(--bad);border-color:color-mix(in srgb,var(--bad) 50%,transparent);background:color-mix(in srgb,var(--bad) 8%,transparent)}
+.pron-sound-tip{flex-basis:100%;color:var(--muted);font-weight:700}
+.pron-honest{font-size:.88rem}
+.pron-sound-tip.is-wrong{color:var(--bad);font-size:.95rem}
+.pron-sound-tip.is-right{color:#15803d}
+.pron-sound-count{color:var(--muted);font-weight:800}
+.pron-sound.is-miss{box-shadow:0 0 0 2px color-mix(in srgb,var(--bad) 35%,transparent)}

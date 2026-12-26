@@ -1,5 +1,5 @@
 'use strict';
-const MF_BUILD=72;
+const MF_BUILD=73;
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const LEVELS=['A1','A2','B1','B2','C1','C2'];
@@ -242,8 +242,8 @@ let muted=store.get('muted',false);
 /* Stage 22: heavy data (deep vocab, culture, reading-comp, extra phrases,
    audio map ≈1.9MB) loads after first paint / on demand, not upfront.
    The service worker still precaches it in the background for offline. */
-const MF_LAZY={audio:'data/audio-map.js?v=72',extra:'data/extra.js?v=72',culture:'data/culture.js?v=72',rc:'data/reading-comp.js?v=72',
- libA:'data/library-a.js?v=72',libX:'data/library-extra.js?v=72',slang:'data/slang.js?v=72',libB:'data/library-b.js?v=72',libC:'data/library-c.js?v=72',lib31a:'data/library31-a.js?v=72',lib31b:'data/library31-b.js?v=72',lib51:'data/library51.js?v=72',practice:'data/practice31.js?v=72',foundA:'data/found35-a.js?v=72',foundB:'data/found35-b.js?v=72',foundC:'data/found35-c.js?v=72',deepA1:'data/deep-a1.js?v=72',deepA2:'data/deep-a2.js?v=72',deepB1:'data/deep-b1.js?v=72',deepB2:'data/deep-b2.js?v=72',deepC1:'data/deep-c1.js?v=72',deepC2:'data/deep-c2.js?v=72'};
+const MF_LAZY={audio:'data/audio-map.js?v=73',extra:'data/extra.js?v=73',culture:'data/culture.js?v=73',rc:'data/reading-comp.js?v=73',
+ libA:'data/library-a.js?v=73',libX:'data/library-extra.js?v=73',slang:'data/slang.js?v=73',libB:'data/library-b.js?v=73',libC:'data/library-c.js?v=73',lib31a:'data/library31-a.js?v=73',lib31b:'data/library31-b.js?v=73',lib51:'data/library51.js?v=73',practice:'data/practice31.js?v=73',foundA:'data/found35-a.js?v=73',foundB:'data/found35-b.js?v=73',foundC:'data/found35-c.js?v=73',deepA1:'data/deep-a1.js?v=73',deepA2:'data/deep-a2.js?v=73',deepB1:'data/deep-b1.js?v=73',deepB2:'data/deep-b2.js?v=73',deepC1:'data/deep-c1.js?v=73',deepC2:'data/deep-c2.js?v=73'};
 const _lazyDone={};
 /* Stage 53 load safeguards: every dynamic script gets a 20s timeout and
    one retry; failure resolves false (never hangs, never loops) and the
@@ -1452,6 +1452,110 @@ function pronSim(w,sw){if(w===sw||pronCanon(w)===pronCanon(sw))return 1;
  const strip=x=>x.replace(/(e|es|s|t|d|x|ent)$/,'');
  if(strip(w)===strip(sw)&&strip(w).length>2)return .92;
  return Math.max(0,1-pronLev(w,sw)/Math.max(w.length,sw.length))}
+
+/* Stage 70: sound-level feedback. French grapheme->sound units so a
+   near-miss word shows WHICH sound was off (nasal, u vs ou, silent
+   final...), not just red/green. Honest limit stated in UI: units are
+   inferred from what the recognizer heard, not a spectrogram. */
+const PRON_SOUND_TIPS={'/ɑ̃/':'صوت أنفي an/en — من المناخير، والـn مش بتتنطق لوحدها',
+ '/ɔ̃/':'صوت أنفي on — شفايف مدوّرة والصوت من المناخير',
+ '/ɛ̃/':'صوت أنفي in/ain — خفيف ومن المناخير',
+ '/œ̃/':'صوت أنفي un — من المناخير بشفايف مدوّرة',
+ '/y/':'حرف u الضيق — ضيّق شفايفك وقول «ي»',
+ '/u/':'صوت ou — «و» واضحة بشفايف مدوّرة',
+ '/wa/':'صوت oi بيتنطق «وا»','/wɛ̃/':'صوت oin — «وا» أنفية',
+ '/ɲ/':'صوت gn بيتنطق «ني»','/ʃ/':'صوت ch بيتنطق «ش»',
+ '/ʒ/':'صوت j/g الناعم — زي «ج» الشامية','/ʁ/':'حرف r الفرنساوي من آخر الحلق',
+ '/e/':'صوت é — «إيه» قصيرة ومقفولة','/ɛ/':'صوت è — «إيه» مفتوحة',
+ '/ø/':'صوت eu — بين «أو» و«إيه» بشفايف مدوّرة',
+ '/∅/':'حرف أخير صامت — ما بيتنطقش','/ij/':'صوت ill بيتنطق «ي»',
+ '/aj/':'صوت ail بيتنطق «اي»','/ɛj/':'صوت eil بيتنطق «إي»',
+ '/a/':'صوت a — بُق مفتوح ولسان تحت، «آ» قصيرة',
+ '/i/':'صوت i — «إي» قصيرة، شفايف مبتسمة ولسان قدام',
+ '/o/':'صوت o — شفايف مدوّرة صغيرة، «أو» قصيرة',
+ '/ə/':'صوت e الخفيف — همسة قصيرة بين الحروف',
+ '/b/':'حرف b — شفايف بتقفل وتفتح بصوت، زي «ب»',
+ '/p/':'حرف p — شفايف بتقفل وتفتح بهوا، من غير صوت (غير b)',
+ '/d/':'حرف d — طرف اللسان ورا السنان اللي فوق، زي «د» خفيفة',
+ '/t/':'حرف t — طرف اللسان ورا السنان بهوا، من غير صوت',
+ '/k/':'حرف c/qu — آخر اللسان بيلمس سقف الحلق، زي «ك»',
+ '/g/':'حرف g — زي «ك» بس بصوت من الحلق',
+ '/f/':'حرف f — سنانك اللي فوق على شفتك اللي تحت، زي «ف»',
+ '/v/':'حرف v — زي «ف» بس بصوت واهتزاز في الشفة',
+ '/s/':'حرف s — هوا بيعدي بين السنان، زي «س»',
+ '/z/':'حرف z — زي «س» بس بصوت، زي «ز»',
+ '/ʃ/':'صوت ch — شفايف لقدام شوية، زي «ش»',
+ '/ʒ/':'صوت j — زي «ش» بس بصوت، «ج» الشامية',
+ '/m/':'حرف m — شفايف مقفولة والصوت من المناخير، زي «م»',
+ '/n/':'حرف n — طرف اللسان ورا السنان والصوت من المناخير، زي «ن»',
+ '/l/':'حرف l — طرف اللسان ورا السنان اللي فوق، زي «ل» واضحة',
+ '/ɲ/':'صوت gn — وسط اللسان بيلمس سقف الحلق، «ني»',
+ '/ʁ/':'حرف r الفرنساوي — من آخر الحلق، غرغرة خفيفة، مش «ر» عربي',
+ '/w/':'صوت w — شفايف مدوّرة وبتفتح بسرعة، زي «و»',
+ '/j/':'صوت y/ill — «ي» سريعة، لسان قدام',
+ '/wa/':'صوت oi — بيبدأ «و» وينتهي «ا»: «وا»'};
+function pronSoundUnits(word){
+ const w=String(word||'').toLowerCase().replace(/[’‘]/g,"'").replace(/œ/g,'oeu')
+  .replace(/[^a-zàâäéèêëîïôöùûüç']/g,'');
+ const units=[];let i=0;
+ const rest=()=>w.slice(i);
+ const take=(n,sound)=>{units.push({g:w.slice(i,i+n),s:sound});i+=n};
+ while(i<w.length){
+  const r=rest(),last=i===w.length-1;
+  if(r.startsWith('eau')){take(3,'/o/');continue}
+  if(r.startsWith('oeu')){take(3,'/ø/');continue}
+  if(/^(ain|ein|aim|eim)(?![aeiouyàâéèêîôùû])/.test(r)){take(3,'/ɛ̃/');continue}
+  if(r.startsWith('oin')){take(3,'/wɛ̃/');continue}
+  if(r.startsWith('ill')){take(3,'/ij/');continue}
+  if(r.startsWith('ail')){take(3,'/aj/');continue}
+  if(r.startsWith('eil')){take(3,'/ɛj/');continue}
+  const two=r.slice(0,2),after=r[2]||'';
+  const nasal=/^(an|en|am|em)$/.test(two)&&!/[aeiouyàâéèêîôùû]/.test(after)?'/ɑ̃/'
+   :/^(on|om)$/.test(two)&&!/[aeiouyàâéèêîôùû]/.test(after)?'/ɔ̃/'
+   :/^(in|im|yn|ym)$/.test(two)&&!/[aeiouyàâéèêîôùû]/.test(after)?'/ɛ̃/'
+   :/^(un|um)$/.test(two)&&!/[aeiouyàâéèêîôùû]/.test(after)?'/œ̃/':null;
+  if(nasal){take(2,nasal);continue}
+  const digraph={ou:'/u/',oi:'/wa/',au:'/o/',eu:'/ø/',gn:'/ɲ/',ch:'/ʃ/',
+   ph:'/f/',qu:'/k/',ai:'/ɛ/',ei:'/ɛ/',oe:'/ø/'}[two];
+  if(digraph){take(2,digraph);continue}
+  if(two==='gu'&&/[eiéèy]/.test(after)){take(2,'/g/');continue}
+  const c=w[i];
+  if(last&&'estdxpz'.includes(c)&&units.length){take(1,'/∅/');continue}
+  const single={a:'/a/',à:'/a/',â:'/a/',e:'/ə/',é:'/e/',è:'/ɛ/',ê:'/ɛ/',ë:'/ɛ/',
+   i:'/i/',î:'/i/',ï:'/i/',o:'/o/',ô:'/o/',u:'/y/',ù:'/y/',û:'/y/',y:'/i/',
+   j:'/ʒ/',r:'/ʁ/',ç:'/s/',c:'/k/',g:'/g/',h:'/∅/',"'":'/∅/'}[c];
+  if(single){take(1,single);continue}
+  if(c==='c'&&/[eiéèy]/.test(r[1]||'')){take(1,'/s/');continue}
+  if(c==='g'&&/[eiéèy]/.test(r[1]||'')){take(1,'/ʒ/');continue}
+  take(1,'/'+c+'/')}
+ return units.filter(u=>u.g!=="'")}
+const pronSoundEq=(a,b)=>a===b||([' /e/','/ɛ/','/ə/'].includes(' '+a)&&['/e/','/ɛ/','/ə/','/∅/'].includes(b));
+function pronSoundHTML(target,said){
+ const T=pronSoundUnits(target),S=pronSoundUnits(said||'');
+ if(!T.length)return'';
+ /* Alignment on sounds: exact which target sounds were heard, and
+    what each wrong sound was heard as instead. */
+ const m=T.length,n=S.length;
+ const dp=Array.from({length:m+1},()=>Array(n+1).fill(0));
+ for(let i=m-1;i>=0;i--)for(let j=n-1;j>=0;j--)
+  dp[i][j]=pronSoundEq(T[i].s,S[j].s)?dp[i+1][j+1]+2
+   :Math.max(dp[i+1][j],dp[i][j+1],dp[i+1][j+1]-1);
+ const ok=Array(m).fill(false),heard=Array(m).fill('');
+ let i=0,j=0;
+ while(i<m&&j<n){
+  if(pronSoundEq(T[i].s,S[j].s)){ok[i]=true;i++;j++}
+  else if(dp[i+1][j+1]>=dp[i+1][j]&&dp[i+1][j+1]>=dp[i][j+1]){
+   heard[i]=S[j].g+' '+S[j].s;i++;j++}
+  else if(dp[i+1][j]>=dp[i][j+1])i++;else j++}
+ const bad=T.map((u,k)=>({u,k})).filter(({u,k})=>!ok[k]&&u.s!=='/∅/');
+ const lines=bad.map(({u,k})=>
+  `<small class="pron-sound-tip is-wrong">❌ غلطت في نطق <b class="fr" lang="fr">${esc(u.g)}</b> ${esc(u.s)}${heard[k]?` — اتسمعت <b class="fr" lang="fr">${esc(heard[k])}</b>`:' — ما اتسمعتش خالص'}. المخرج الصح: ${esc(PRON_SOUND_TIPS[u.s]||'اسمع الكلمة ببطء وكرر الصوت ده لوحده')}</small>`).join('');
+ const good=T.filter((u,k)=>ok[k]&&u.s!=='/∅/').length;
+ return `<span class="pron-sound-row"><span class="fr" lang="fr">${esc(target)}</span>
+  <span class="pron-sounds-line" dir="ltr">${T.map((u,k)=>
+   `<span class="pron-sound ${ok[k]?'is-ok':'is-miss'}" title="${ok[k]?'اتنطق صح':'غلط هنا — الصح '+esc(u.s)}">${esc(u.g)}<small>${esc(u.s)}</small></span>`).join('')}</span>
+  <small class="pron-sound-count">${good} من ${T.filter(u=>u.s!=='/∅/').length} أصوات صح</small>
+  ${lines||'<small class="pron-sound-tip is-right">✅ كل أصوات الكلمة اتنطقت صح</small>'}</span>`}
 function pronScore(target,said){
  const T=pronWords(target),S=pronWords(said);
  if(!T.length)return{pct:0,words:[],missed:[],extra:S};
@@ -1513,29 +1617,32 @@ function pronResultHTML(sc,said,conf){
    <p class="muted">سمعتك بتقول:${confNote}  <span class="fr" lang="fr">${esc(said)}</span></p>
    <p class="pron-words" lang="fr">${words.map(x=>`<span class="pron-word ${x.credit>=0.98?'is-ok':x.credit>0?'is-near':'is-miss'}" title="${x.credit>=0.98?'اتقالت صح':x.said?'اتسمعت: '+esc(x.said):'ما اتسمعتش'}">${esc(x.w)}</span>`).join(' ')}</p>
    <p class="muted"><span class="pron-dot is-ok"></span> صح · <span class="pron-dot is-near"></span> قريبة · <span class="pron-dot is-miss"></span> ما اتفهمتش${extra&&extra.length?` · كلمات زيادة: <span class="fr" lang="fr">${esc(extra.join(' '))}</span>`:''}</p>
+   ${missed&&missed.length?`<div class="pron-sound-box"><p class="muted">الأصوات اللي محتاجة ضبط (أخضر اتسمع صح، أحمر ما اتسمعش):</p>${[...new Map(missed.map(x=>[x.w.toLowerCase(),x])).values()].slice(0,4).map(x=>pronSoundHTML(x.w,x.said)).join('')}</div>`:''}
    ${missed&&missed.length?`<p class="pron-focus"><span>ركّز على:</span> ${[...new Map(missed.map(x=>[x.w.toLowerCase(),x])).values()].map(x=>`<span class="pron-focus-chip"><span class="fr" lang="fr">${esc(x.w)}</span><button type="button" class="ac-btn pron-focus-play" data-act="play" data-speak="${esc(x.w)}" aria-label="اسمع ${esc(x.w)}" title="اسمع الكلمة">${icon('play')}</button></span>`).join('')}</p>`
     :'<p>كل الكلمات اتفهمت — جرّب اللي بعدها.</p>'}
   </div></div>`}
 /* Recognize once; pick the alternative scoring best for the target
    (or, with no target, the highest-confidence alternative). */
-function pronRecognize(btn,out,target,onDone){
+function pronRecognize(btn,out,target,onDone,scorer){
  const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
  if(!SR){out.innerHTML='<p class="feedback no">تصحيح النطق التلقائي مش متاح في متصفحك (بيشتغل أحسن في Chrome). جرّب Chrome عشان التصحيح يشتغل.</p>';return null}
  const r=new SR();r.lang='fr-FR';r.interimResults=true;r.maxAlternatives=5;
  const label=btn.innerHTML;btn.disabled=true;
  btn.innerHTML=icon('mic')+' بيسمعك… اتكلم دلوقتي';
  out.innerHTML='<div class="pron-listen" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></div><p class="muted">بيسمعك… اتكلم بالفرنساوي</p>';
- let done=false;
+ let done=false,lastInterim='',lastInterimAt=0;
  const finish=()=>{if(done)return;done=true;btn.disabled=false;btn.innerHTML=label};
  r.onresult=e=>{let interim='';const finals=[];
   for(const res of e.results){if(res.isFinal)finals.push(res);else interim+=res[0].transcript}
-  if(interim&&!finals.length){out.innerHTML=`<p class="muted">بيسمعك: <span class="fr" lang="fr">${esc(interim)}</span>…</p>`;return}
+  if(interim&&!finals.length){const now=Date.now();
+   if(interim!==lastInterim&&now-lastInterimAt>150){lastInterim=interim;lastInterimAt=now;
+    out.innerHTML=`<p class="muted">بيسمعك: <span class="fr" lang="fr">${esc(interim)}</span>…</p>`}return}
   if(!finals.length)return;
   let best=null;
   finals.forEach(res=>{for(let i=0;i<res.length;i++){
    const said=res[i].transcript,conf=res[i].confidence||0;
    const sc=target?pronScore(target,said):null;
-   const rank=target?sc.pct:conf*100+said.length/100;
+   const rank=target?sc.pct:scorer?scorer(said)+(conf||0)*10:conf*100+said.length/100;
    if(!best||rank>best.rank)best={said,sc,conf,rank}}});
   finish();onDone(best)};
  r.onerror=e=>{finish();
@@ -1607,38 +1714,72 @@ function wireLessonPron(lv,u){
   else if(best.sc.pct>=50)addXP(5,'لتدريب نطق الدرس')})}}
 /* ===== Free pronunciation: any French, checked vs site dictionary ===== */
 const PRON_COMMON='je tu il elle on nous vous ils elles me te se lui leur le la les un une des du de au aux et ou mais donc car que qui quoi dont où quand comment pourquoi est sont suis es sommes êtes ai as a avons avez ont être avoir fait faire dit dire va vais aller veux vouloir peux pouvoir sais savoir viens venir merci bonjour salut oui non pas plus très bien mal beaucoup peu toujours jamais aujourd hui demain hier maintenant ici là avec sans pour dans sur sous chez entre avant après pendant depuis bon bonne grand grande petit petite nouveau nouvelle même autre tout toute tous toutes ce cet cette ces mon ma mes ton ta tes son sa ses notre nos votre vos jour matin soir nuit merci beaucoup s il vous plaît excusez moi pardon d accord bien sûr peut être parce que alors ensuite enfin déjà encore aussi comme quand même vraiment seulement presque trop assez chaque quelque chose quelqu un personne rien';
-let _freeDict=null;
-function freeDict(){
- if(_freeDict)return _freeDict;
- const map=new Map();
- const add=(tok,fr,ar)=>{const k=pronNorm(tok).replace(/'/g,'');
-  if(k.length<2||map.has(k))return;map.set(k,{fr:fr||tok,ar:ar||''})};
- PRON_COMMON.split(' ').forEach(w=>add(w,w,''));
- try{const{words,phrases}=dictIndex();
-  words.forEach(w=>{pronWords(w.base||w.fr).forEach(t=>add(t,t,w.ar));
-   pronWords(w.fr).forEach(t=>add(t,t,w.ar));
-   pronWords(w.ex||'').forEach(t=>add(t,t,''))});
-  phrases.forEach(p=>pronWords(p.fr).forEach(t=>add(t,t,'')));
-  allUnits().forEach(({u})=>{(u.dialogue||[]).forEach(d=>
-   pronWords(d.fr).forEach(t=>add(t,t,'')))});
- }catch(e){}
- const byFirst={};
- map.forEach((v,k)=>{(byFirst[k[0]]=byFirst[k[0]]||[]).push(k)});
- _freeDict={map,byFirst,size:map.size};
- return _freeDict}
+let _freeDict=null,_freeDictPromise=null;
+const _freeCache=new Map();
+function freeDictAdd(map,tok,fr,ar){const k=pronNorm(tok).replace(/'/g,'');
+ if(k.length<2||map.has(k))return;map.set(k,{fr:fr||tok,ar:ar||''})}
+/* Stage 70 lag fix: free mode used to load the whole library and build
+   the dictionary in one blocking pass. Now: only core+deep+extra+
+   culture data, built in idle slices so the page never freezes, and
+   near-miss lookup uses first-letter+length buckets with a token cache. */
+function freeDictAsync(onProgress){
+ if(_freeDict)return Promise.resolve(_freeDict);
+ if(_freeDictPromise)return _freeDictPromise;
+ _freeDictPromise=(async()=>{
+  await Promise.all([loadAllCore(),...LEVELS.map(lv=>loadLazy('deep'+lv)),
+   loadLazy('extra'),loadLazy('culture')]);
+  const jobs=[];
+  PRON_COMMON.split(' ').forEach(w=>jobs.push([w,w,'']));
+  try{const{words,phrases}=dictIndex();
+   words.forEach(w=>{pronWords(w.base||w.fr).forEach(t=>jobs.push([t,t,w.ar]));
+    pronWords(w.fr).forEach(t=>jobs.push([t,t,w.ar]));
+    pronWords(w.ex||'').forEach(t=>jobs.push([t,t,'']))});
+   phrases.forEach(p=>pronWords(p.fr).forEach(t=>jobs.push([t,t,''])));
+   allUnits().forEach(({u})=>{(u.dialogue||[]).forEach(d=>
+    pronWords(d.fr).forEach(t=>jobs.push([t,t,''])))});
+  }catch(e){}
+  const map=new Map();const CHUNK=900;
+  for(let i=0;i<jobs.length;i+=CHUNK){
+   for(let k=i;k<Math.min(i+CHUNK,jobs.length);k++)
+    freeDictAdd(map,jobs[k][0],jobs[k][1],jobs[k][2]);
+   if(onProgress)onProgress(Math.min(100,Math.round((i+CHUNK)/jobs.length*100)));
+   await new Promise(r=>setTimeout(r,0))}
+  const byKey={};
+  map.forEach((v,k)=>{const key=k[0]+':'+k.length;
+   (byKey[key]=byKey[key]||[]).push(k)});
+  _freeDict={map,byKey,size:map.size};
+  return _freeDict})();
+ return _freeDictPromise}
+function freeDict(){return _freeDict||{map:new Map(),byKey:{},size:0}}
+function pronLevCap(a,b,cap){
+ if(Math.abs(a.length-b.length)>cap)return cap+1;
+ let prev=Array.from({length:b.length+1},(_,j)=>j);
+ for(let i=1;i<=a.length;i++){const cur=[i];let rowMin=i;
+  for(let j=1;j<=b.length;j++){cur[j]=Math.min(prev[j]+1,cur[j-1]+1,
+   prev[j-1]+(a[i-1]===b[j-1]?0:1));if(cur[j]<rowMin)rowMin=cur[j]}
+  if(rowMin>cap)return cap+1;prev=cur}
+ return prev[b.length]}
 function freeScore(said){
- const{map,byFirst}=freeDict();
+ const{map,byKey}=freeDict();
  const toks=pronWords(said);
  const words=toks.map(t=>{
+  if(_freeCache.has(t))return _freeCache.get(t);
+  let res;
   const hit=map.get(t)||map.get(pronCanon(t));
-  if(hit)return{w:t,credit:1,fr:hit.fr,ar:hit.ar};
-  let bestKey='',bestSim=0;
-  if(t.length>=3)(byFirst[t[0]]||[]).forEach(k=>{
-   if(Math.abs(k.length-t.length)>2)return;
-   const sim=pronSim(t,k);if(sim>bestSim){bestSim=sim;bestKey=k}});
-  if(bestKey&&bestSim>=.72)return{w:t,credit:Math.round(bestSim*70)/100,
-   near:map.get(bestKey).fr,ar:map.get(bestKey).ar};
-  return{w:t,credit:0}});
+  if(hit)res={w:t,credit:1,fr:hit.fr,ar:hit.ar};
+  else{let bestKey='',bestSim=0;
+   if(t.length>=3)for(let len=t.length-2;len<=t.length+2;len++){
+    const bucket=byKey[t[0]+':'+len]||[];
+    for(const k of bucket){
+     const cap=Math.floor(Math.max(t.length,k.length)*.28);
+     const d=pronLevCap(t,k,cap);if(d>cap)continue;
+     const sim=Math.max(0,1-d/Math.max(t.length,k.length));
+     if(sim>bestSim){bestSim=sim;bestKey=k;if(sim>=.95)break}}
+    if(bestSim>=.95)break}
+   res=bestKey&&bestSim>=.72?{w:t,credit:Math.round(bestSim*70)/100,
+     near:map.get(bestKey).fr,ar:map.get(bestKey).ar}:{w:t,credit:0}}
+  if(_freeCache.size>4000)_freeCache.clear();
+  _freeCache.set(t,res);return res});
  const pct=toks.length?Math.max(0,Math.min(100,
   Math.round(words.reduce((a,x)=>a+x.credit,0)/toks.length*100))):0;
  return{pct,words}}
@@ -1660,8 +1801,10 @@ function freeResultHTML(sc,said,conf){
    <p class="pron-words" lang="fr">${words.map(x=>`<span class="pron-word ${x.credit>=.98?'is-ok':x.credit>0?'is-near':'is-miss'}" title="${x.credit>=.98?'كلمة فرنساوي مفهومة':x.near?'قريبة من: '+esc(x.near):'مش موجودة في قاموس الموقع'}">${esc(x.w)}</span>`).join(' ')}</p>
    <p class="muted"><span class="pron-dot is-ok"></span> مفهومة · <span class="pron-dot is-near"></span> قريبة من كلمة صح · <span class="pron-dot is-miss"></span> مش في قاموس الموقع</p>
    ${ok.length?`<p class="pron-focus"><span>قلت صح:</span> ${[...new Map(ok.map(x=>[x.w,x])).values()].slice(0,10).map(chip).join('')}</p>`:''}
+   ${near.length?`<div class="pron-sound-box"><p class="muted">الصوت اللي محتاج ضبط في كل كلمة قريبة (أخضر اتسمع، أحمر لأ):</p>${[...new Map(near.map(x=>[x.w,x])).values()].slice(0,4).map(x=>pronSoundHTML(x.near,x.w)).join('')}</div>`:''}
    ${near.length?`<p class="pron-focus"><span>قصدك غالبًا:</span> ${[...new Map(near.map(x=>[x.w,x])).values()].map(chip).join('')}</p>`:''}
    ${unknown.length?`<p class="muted">مش موجودة في قاموس الموقع: <span class="fr" lang="fr">${esc([...new Set(unknown.map(x=>x.w))].join('، '))}</span> — ممكن تكون كلمة صح بره قاموسنا، أو نطقها ما اتفهمش.</p>`:''}
+   <p class="muted pron-honest">الدقة دي على قد ما المتصفح سمع وفهم كلامك وقارنه بقاموس الموقع، صوت صوت — مش تحليل معمل صوتيات. كل ما تتكلم أوضح وأقرب للميكروفون، النتيجة تبقى أدق.</p>
   </div></div>`}
 
 function viewPronunciation(){let rec=null,chunks=[],stream=null,sr=null;
@@ -1722,17 +1865,18 @@ function viewPronunciation(){let rec=null,chunks=[],stream=null,sr=null;
   $$('[data-pron-mode]').forEach(x=>x.setAttribute('aria-selected',String(x===tab)));
   $('#pronFree').hidden=!free;$('#pronGuided').hidden=free;stopAudio();
   if(free&&!freeReady){$('#freeBtn').disabled=true;
-   $('#freeIntro').textContent='بنجهّز قاموس الموقع الكامل…';
-   await ensureDictData();
+   $('#freeIntro').textContent='بنجهّز قاموس الموقع… 0%';
+   await freeDictAsync(pct=>{const el=$('#freeIntro');
+    if(el)el.textContent='بنجهّز قاموس الموقع… '+pct+'%'});
    if(location.hash!=='#/pronunciation')return;
    freeReady=true;$('#freeBtn').disabled=false;
-   $('#freeIntro').textContent=`اتكلم أي كلام فرنساوي من عندك — كلمة أو جملة — وهنقارن كلامك بقاموس الموقع (${freeDict().size.toLocaleString('en-US')} كلمة) ونقولك نسبة الكلمات المفهومة وإيه اللي قلته صح.`}});
+   $('#freeIntro').textContent=`اتكلم أي كلام فرنساوي من عندك — كلمة أو جملة — وهنقارن كلامك بقاموس الموقع (${freeDict().size.toLocaleString('en-US')} كلمة) ونقولك نسبة الكلمات المفهومة، وإيه اللي قلته صح، والصوت اللي محتاج ضبط في كل كلمة.`}});
  $('#freeBtn').onclick=()=>{sr=pronRecognize($('#freeBtn'),$('#freeOut'),null,best=>{
   const sc=freeScore(best.said);
   pronSaveScore(sc.pct);
   $('#freeOut').innerHTML=freeResultHTML(sc,best.said,best.conf);
   if(sc.pct>=75)addXP(10,'لنطق حر واضح '+sc.pct+'%');
-  else if(sc.pct>=50)addXP(5,'لتدريب النطق الحر')})}}
+  else if(sc.pct>=50)addXP(5,'لتدريب النطق الحر')},said=>freeScore(said).pct)}}
 
 /* Stage 30: phonetics / liaison / spelling mini-course (prompt gap) */
 const SOUNDS=[
