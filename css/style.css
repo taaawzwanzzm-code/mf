@@ -1381,3 +1381,38 @@ main{min-height:72vh}
 .phero{content-visibility:visible}
 /* footer stays out of first paint until the app has rendered (no jump) */
 body:not(.app-ready) .footer{visibility:hidden}
+
+/* ===== Stage 42: professional pressed state (ready pattern) =====
+   Pattern: Material/Apple-style button states — no browser tap flash,
+   subtle shade + scale while pressed, focus ring only for keyboard. */
+html{-webkit-tap-highlight-color:transparent}
+a,button,summary,[role="button"],input,select,textarea,label{
+  -webkit-tap-highlight-color:transparent;touch-action:manipulation}
+button,a.btn,.opt,.chip,.nav a,.mobile-nav a,.level-card,.tool,.lib-book,.social-btn{
+  -webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
+:focus:not(:focus-visible){outline:none}
+.btn,.icon-btn,.back-btn,.audio-btn,.speak,.ac-btn,.opt,.chip,.social-btn,
+.nav a,.mobile-nav a,.footer nav a,.breadcrumbs a,.text-link,summary,
+.level-card,.tool,.feat a,.lib-book,.unit-step,.explain-toggle button{
+  transition:transform .14s var(--ease),background-color .14s var(--ease),
+    border-color .14s var(--ease),box-shadow .14s var(--ease),filter .14s var(--ease)}
+.btn:active:not(:disabled),.icon-btn:active,.back-btn:active,.social-btn:active,
+.explain-toggle button:active{transform:scale(.97);filter:brightness(.94)}
+.audio-btn:active,.speak:active,.ac-btn:active,.chip:active{transform:scale(.96);filter:brightness(.95)}
+.opt:active{transform:scale(.99);background:color-mix(in srgb,var(--blue) 10%,var(--surface))}
+.nav a:active,.mobile-nav a:active,.footer nav a:active,.breadcrumbs a:active{
+  background:var(--surface-2);text-decoration:none}
+.level-card:active,.tool:active,.feat a:active,.lib-book:active,.unit-step:active{
+  transform:scale(.99);filter:brightness(.98)}
+summary:active{filter:brightness(.96)}
+@media(hover:none){
+  .btn:hover,.social-btn:hover,.back-to-top:hover{transform:none}
+  .nav a:hover,.mobile-nav a:hover{background:transparent}
+  .nav a[aria-current="page"]:hover,.mobile-nav a[aria-current="page"]:hover{
+    background:color-mix(in srgb,var(--blue) 9%,var(--surface))}
+}
+@media(prefers-reduced-motion:reduce){
+  .btn:active,.icon-btn:active,.back-btn:active,.social-btn:active,.audio-btn:active,
+  .speak:active,.ac-btn:active,.chip:active,.opt:active,.level-card:active,
+  .tool:active,.feat a:active,.lib-book:active,.unit-step:active{transform:none}
+}

@@ -148,3 +148,10 @@ Licence check: pattern names/concepts are generic; MIT-licensed references
 copy, icons, or assets copied — implementation is original MF CSS/JS.
 Kept: website not app, Eiffel hero, real photos only, no drawings,
 no sideways page scroll, meaningful icons, level shine, compact footer.
+
+
+## Stage 42 (build 45) — professional pressed state
+Ready pattern (Material/Apple-style button states): browser tap-highlight
+flash removed site-wide (`-webkit-tap-highlight-color:transparent`), pressed
+buttons/cards get subtle shade + scale, focus ring is keyboard-only
+(`:focus-visible`), hover styles do not stick on touch. No ripple/overlay.
