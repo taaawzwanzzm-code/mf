@@ -1,5 +1,5 @@
 'use strict';
-const MF_BUILD=57;
+const MF_BUILD=58;
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const LEVELS=['A1','A2','B1','B2','C1','C2'];
@@ -242,8 +242,8 @@ let muted=store.get('muted',false);
 /* Stage 22: heavy data (deep vocab, culture, reading-comp, extra phrases,
    audio map ≈1.9MB) loads after first paint / on demand, not upfront.
    The service worker still precaches it in the background for offline. */
-const MF_LAZY={audio:'data/audio-map.js?v=57',extra:'data/extra.js?v=57',culture:'data/culture.js?v=57',rc:'data/reading-comp.js?v=57',
- libA:'data/library-a.js?v=57',libX:'data/library-extra.js?v=57',slang:'data/slang.js?v=57',libB:'data/library-b.js?v=57',libC:'data/library-c.js?v=57',lib31a:'data/library31-a.js?v=57',lib31b:'data/library31-b.js?v=57',lib51:'data/library51.js?v=57',practice:'data/practice31.js?v=57',foundA:'data/found35-a.js?v=57',foundB:'data/found35-b.js?v=57',foundC:'data/found35-c.js?v=57',deepA1:'data/deep-a1.js?v=57',deepA2:'data/deep-a2.js?v=57',deepB1:'data/deep-b1.js?v=57',deepB2:'data/deep-b2.js?v=57',deepC1:'data/deep-c1.js?v=57',deepC2:'data/deep-c2.js?v=57'};
+const MF_LAZY={audio:'data/audio-map.js?v=58',extra:'data/extra.js?v=58',culture:'data/culture.js?v=58',rc:'data/reading-comp.js?v=58',
+ libA:'data/library-a.js?v=58',libX:'data/library-extra.js?v=58',slang:'data/slang.js?v=58',libB:'data/library-b.js?v=58',libC:'data/library-c.js?v=58',lib31a:'data/library31-a.js?v=58',lib31b:'data/library31-b.js?v=58',lib51:'data/library51.js?v=58',practice:'data/practice31.js?v=58',foundA:'data/found35-a.js?v=58',foundB:'data/found35-b.js?v=58',foundC:'data/found35-c.js?v=58',deepA1:'data/deep-a1.js?v=58',deepA2:'data/deep-a2.js?v=58',deepB1:'data/deep-b1.js?v=58',deepB2:'data/deep-b2.js?v=58',deepC1:'data/deep-c1.js?v=58',deepC2:'data/deep-c2.js?v=58'};
 const _lazyDone={};
 /* Stage 53 load safeguards: every dynamic script gets a 20s timeout and
    one retry; failure resolves false (never hangs, never loops) and the
@@ -256,7 +256,7 @@ function loadScriptOnce(src){return new Promise(res=>{const sc=document.createEl
  sc.onload=()=>fin(true);sc.onerror=()=>fin(false);document.head.appendChild(sc)})}
 async function loadScriptRetry(src){if(await loadScriptOnce(src))return true;
  await new Promise(r=>setTimeout(r,800));return loadScriptOnce(src)}
-function loadLazy(name){if(_lazyDone[name])return _lazyDone[name];
+function loadLazy(name){if(!MF_LAZY[name])return Promise.resolve(false);if(_lazyDone[name])return _lazyDone[name];
  _lazyDone[name]=loadScriptRetry(MF_LAZY[name]).then(ok=>{if(!ok)delete _lazyDone[name];return ok});
  return _lazyDone[name]}
 const lazyReady=name=>!!_lazyDone[name];
@@ -932,7 +932,7 @@ function viewTest(lv,id){const u=D[lv]?.units.find(x=>x.id===+id);if(!u)return v
 let examLock=null,examRestoring=false;
 function examOverlay(html){closeExamOverlay();
  const ov=document.createElement('div');ov.id='examGuard';ov.className='exam-guard';
- ov.setAttribute('role','alertdialog');ov.setAttribute('aria-modal','true');
+ ov.setAttribute('role','alertdialog');ov.setAttribute('aria-modal','true');ov.setAttribute('aria-label','تنبيه الامتحان');
  ov.innerHTML=`<div class="exam-guard-card">${html}</div>`;document.body.appendChild(ov);
  const b=ov.querySelector('button');if(b)b.focus({preventScroll:true});return ov}
 function closeExamOverlay(){const ov=$('#examGuard');if(ov)ov.remove()}
@@ -1977,7 +1977,8 @@ function router(){
     <a class="btn ghost" href="#/home">ارجع للرئيسية</a></div></section>`;
     const rb=$('#loadRetry');if(rb)rb.onclick=()=>router()}});
   applyExplainMode(main);return}
- document.title=(page==='lesson'&&D[a])?`وحدة ${b} ${a} — MF`
+ document.title=((page==='lesson'||page==='test'||page==='level'||page==='exam')&&a&&!LEVELS.includes(a))?'الصفحة مش موجودة — MF'
+  :(page==='lesson'&&D[a])?`وحدة ${b} ${a} — MF`
   :(page==='level'||page==='exam')&&a?`${a} — MF`
   :(ROUTE_TITLES[page]||'MF — تعلّم الفرنسية من الصفر إلى C2');
  /* Stage 41: no page-enter forced reflow — instant route paint. */
@@ -1997,7 +1998,7 @@ function router(){
    [...h.attributes].forEach(at=>h1.setAttribute(at.name,at.value));h1.innerHTML=h.innerHTML;h.replaceWith(h1)}}
  if(page!=='home'&&!main.querySelector('h2'))main.querySelectorAll('h3').forEach(h=>{const n=document.createElement('h2');
    [...h.attributes].forEach(at=>n.setAttribute(at.name,at.value));n.classList.add('h3like');n.innerHTML=h.innerHTML;h.replaceWith(n)});
- const need=page==='lesson'?['extra','rc','deep'+a]:page==='culture'?['culture','slang']:page==='library'?['libA','libB','libC','libX','lib31a','lib31b','lib51']:page==='practice'?['practice']:page==='foundation'?[{A1:'foundA',A2:'foundA',B1:'foundB',B2:'foundB',C1:'foundC',C2:'foundC'}[a]||'foundA']:page==='placement'?LEVELS.map(l=>'deep'+l):page==='exam'?['deep'+a]:[];
+ const need=page==='lesson'&&LEVELS.includes(a)?['extra','rc','deep'+a]:page==='culture'?['culture','slang']:page==='library'?['libA','libB','libC','libX','lib31a','lib31b','lib51']:page==='practice'?['practice']:page==='foundation'?[{A1:'foundA',A2:'foundA',B1:'foundB',B2:'foundB',C1:'foundC',C2:'foundC'}[a]||'foundA']:page==='placement'?LEVELS.map(l=>'deep'+l):page==='exam'&&LEVELS.includes(a)?['deep'+a]:[];
  if(need.length&&need.some(n=>!lazyReady(n))){const hash=location.hash;
   Promise.all(need.map(loadLazy)).then(oks=>{if(location.hash!==hash)return;
    if(oks.every(Boolean))router();

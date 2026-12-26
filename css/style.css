@@ -1564,3 +1564,18 @@ input[type="text"]:focus,input[type="search"]:focus,textarea:focus,select:focus{
   outline:none;border-color:var(--gold-bright);
   box-shadow:0 0 0 3px color-mix(in srgb,var(--gold-bright) 25%,transparent)}
 @media(prefers-reduced-motion:reduce){details summary::after{transition:none}}
+
+/* Stage 55 — final polish (ready patterns, original CSS): mobile
+   breadcrumbs keep the meaningful crumbs (back button covers home),
+   no sticky hover lift on touch, long French words never overflow,
+   comfortable tap targets on choice options. */
+@media(max-width:640px){
+  .breadcrumbs>*:nth-child(-n+2){display:none}
+  .breadcrumbs [aria-current="page"]{min-width:0}
+}
+@media(hover:none){
+  .tool:hover,.level-card:hover,.lib-book:hover,.lib-level:hover{transform:none}
+}
+.fr{overflow-wrap:break-word}
+.opt{min-height:48px}
+a,button{-webkit-tap-highlight-color:transparent}

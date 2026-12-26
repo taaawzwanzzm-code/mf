@@ -157,3 +157,36 @@ by render-time option shuffling.
   (VM TBT variance, as in Stage 45), accessibility 100, SEO 100,
   best practices 96 (sandbox font blocking), FCP 0.9s, LCP 1.7s,
   CLS 0–0.03, page weight 142KiB.
+
+## Stage 55 (build 58) — final polish audit
+- **Full route audit** (headless Chrome, 390px): 102 routes — home,
+  levels, every level/lesson(1+12)/test/exam/culture/practice/
+  foundation/library shelf+category+reader per level, placement,
+  vocab, grammar, conjugation, pronunciation, sounds, review, games,
+  dashboard, plan, search, about, privacy, credits, unknown route.
+  Zero console/page errors, zero broken images, zero horizontal
+  overflow, every route renders with one H1. Only defect found:
+  invalid level in `#/lesson/ZZ/1` / `#/exam/ZZ` tried to load
+  `deepZZ` → `/undefined` 404s. Fixed with level guards in the router
+  lazy-need computation + a `loadLazy` unknown-name guard, and a proper
+  404 document title for invalid level routes; retested clean.
+- **Login modal spot**: opens, focus lands inside (Google button),
+  3 focusables, Esc closes. Firebase modules are tunnel-blocked in
+  this sandbox (known), so a real-account tap on the live domain is
+  still the only unconfirmed login step.
+- **Exam lock spot**: lock engages on start, leaving the route
+  restores the exam hash and shows the leave-confirm overlay
+  (screenshot-verified); overlay now carries an aria-label.
+- **SEO/a11y spot**: 13/13 pages unique title/canonical (Stage 52
+  state intact), robots+sitemap correct; axe-core WCAG 2A/AA+2.1:
+  0 violations on home, B2 lesson, dark dashboard, C1 library, exam.
+  TikTok links upgraded http→https (footer + JSON-LD sameAs).
+- **Design polish** (ready patterns, original CSS): mobile
+  breadcrumbs drop the home crumb (back button covers it) instead of
+  truncating to «و…»; no sticky hover lift on touch; long French
+  words wrap; choice options ≥48px tap target; tap highlight off.
+- **Lighthouse** (mobile, local gzip, 2 runs): performance 93–98,
+  accessibility 100, SEO 100, best practices 96 (sandbox font
+  blocking only), FCP 0.9s, LCP 1.6–1.7s, CLS 0.03, weight ~140KiB.
+- Budgets pass (index 35.2/45KB, style.min 82.7/95KB, app.min
+  202.9/230KB, SW precache 415.8/480KB).
