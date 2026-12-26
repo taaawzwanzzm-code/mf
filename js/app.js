@@ -1,5 +1,5 @@
 'use strict';
-const MF_BUILD=11;
+const MF_BUILD=12;
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const LEVELS=['A1','A2','B1','B2','C1','C2'];
@@ -501,7 +501,7 @@ injectGrammar();
  }).catch(()=>{});
 }catch(e){}})();
 
-/* ===== Stage 9: premium website homepage (real photography, proven landing patterns) ===== */
+/* ===== Stage 11: homepage order — welcome, levels, foundations, tools, exams, features, FAQ (Stage 9 design) (real photography, proven landing patterns) ===== */
 function viewHome(){const done=Object.keys(state.done).length;const due=dueCards().length;
  const feats=[
   ['cafe','في المقهى والشارع','مواقف حقيقية من أول درس: تطلب، تسأل، وتتعامل بثقة في الحياة اليومية الفرنسية.','#/lesson/A1/1','ابدأ الدرس النموذجي'],
@@ -528,20 +528,44 @@ function viewHome(){const done=Object.keys(state.done).length;const due=dueCards
   <div><strong>6</strong><span>مستويات A1 — C2</span></div>
   <div><strong>100%</strong><span>مجاني، من غير حساب</span></div>
  </section>
- <section class="block"><p class="eyebrow dark">ليه MF؟</p>
-  <h2 class="title big-title">موقع معمول عشان تتعلم بجد،<br>مش عشان تتفرج</h2>
-  <div class="feat-grid">${feats.map(f=>`
-   <article class="feat reveal"><img src="assets/photos/${f[0]}-sm.webp" alt="" loading="lazy">
-    <div class="feat-in"><h3>${f[1]}</h3><p>${f[2]}</p><a class="text-link" href="${f[3]}">${f[4]} ←</a></div></article>`).join('')}
-  </div></section>
  <section class="split reveal">
   <img src="assets/photos/bridge.webp" srcset="assets/photos/bridge-sm.webp 800w, assets/photos/bridge.webp 1600w" sizes="(max-width:820px) 100vw, 50vw" alt="جسر ألكسندر الثالث في باريس ليلًا" loading="lazy">
-  <div class="split-in"><p class="eyebrow dark">المنهج</p>
-   <h2 class="title">رحلة واضحة من A1 إلى C2</h2>
+  <div class="split-in"><p class="eyebrow dark">الأهم أولًا · المنهج</p>
+   <h2 class="title">المستويات من A1 إلى C2</h2>
    <p>كل مستوى 12 وحدة مرتبة على أهداف CEFR: تفهم بالعربي، وتمارس بالفرنساوي، وتتراجع في الوقت الصح قبل ما تنسى.</p>
    <ol class="path">${LEVELS.map(lv=>`<li><a href="#/level/${lv}"><b lang="fr">${lv}</b><span>${D[lv].nameAr}</span><em>${levelProgress(lv)}%</em></a></li>`).join('')}</ol>
    <a class="btn" href="#/levels">تصفح كل المستويات</a></div>
  </section>
+
+ <section class="block"><p class="eyebrow dark">قبل ما تبدأ</p>
+  <h2 class="title big-title">أساس اللغة</h2>
+  <div class="tools">
+   <article class="tool reveal"><h3>الحروف الفرنسية</h3>
+    <p lang="fr" dir="ltr" style="text-align:left;font-weight:700">A B C D E F G H I J K L M N O P Q R S T U V W X Y Z</p>
+    <p>26 حرف، وعليهم علامات بتغيّر النطق: <span lang="fr">é è ê à ç ù ï</span> — الـ<span lang="fr">ç</span> بتتنطق «س»، والـ<span lang="fr">é</span> «إيه» قصيرة.</p>
+    ${speakBtn("A, B, C, D, E, F, G, H, I, J, K, L, M, N, O, P, Q, R, S, T, U, V, W, X, Y, Z")}
+    <p><a class="text-link" href="#/pronunciation">اتدرب على النطق ←</a></p></article>
+   <article class="tool reveal"><h3>أصوات لازم تتظبط من الأول</h3>
+    <p><span lang="fr"><b>u</b> /y/</span> في <span lang="fr">tu</span> غير <span lang="fr"><b>ou</b> /u/</span> في <span lang="fr">tout</span>، والأصوات الأنفية <span lang="fr">an / en / on / in</span> بتطلع من المناخير، وأغلب الحروف الأخيرة ساكتة: <span lang="fr">beaucoup</span> بتتنطق «بوكو».</p>
+    ${speakBtn("tu, tout, bon, bain, beaucoup")}
+    <p><a class="text-link" href="#/pronunciation">مدرب النطق ←</a></p></article>
+   <article class="tool reveal"><h3>الربط بين الكلمات (Liaison)</h3>
+    <p>لما كلمة تخلص بحرف ساكت واللي بعدها تبدأ بمتحرك، الحرف بيتنطق ويتربط: <span lang="fr">les‿amis</span> «ليزامي»، <span lang="fr">nous‿avons</span> «نوزافون».</p>
+    ${speakBtn("les amis, nous avons, vous avez")}
+    <p><a class="text-link" href="#/lesson/A1/1">شوفها في أول درس ←</a></p></article>
+   <article class="tool reveal"><h3>التحيات والتعارف</h3>
+    <p><span lang="fr">Bonjour</span> صباح الخير / أهلًا، <span lang="fr">Merci</span> شكرًا، <span lang="fr">S'il vous plaît</span> من فضلك، <span lang="fr">Je m'appelle…</span> اسمي…، <span lang="fr">Enchanté</span> اتشرفت بيك.</p>
+    ${speakBtn("Bonjour, merci, s'il vous plaît, je m'appelle Mahmoud, enchanté")}
+    <p><a class="text-link" href="#/lesson/A1/1">ابدأ أول درس ←</a></p></article>
+   <article class="tool reveal"><h3>الأرقام</h3>
+    <p><span lang="fr">un, deux, trois, quatre, cinq, six, sept, huit, neuf, dix</span> — من 1 لحد 10، وبعدها العشرات لحد <span lang="fr">cent</span> (100) في وحدة الأرقام.</p>
+    ${speakBtn("un, deux, trois, quatre, cinq, six, sept, huit, neuf, dix")}
+    <p><a class="text-link" href="#/lesson/A1/6">وحدة الأرقام في A1 ←</a></p></article>
+   <article class="tool reveal"><h3>المذكر والمؤنث</h3>
+    <p>كل اسم في الفرنساوي مذكر أو مؤنث: <span lang="fr">le livre</span> الكتاب، <span lang="fr">la table</span> الترابيزة. احفظ الكلمة بأداتها من أول مرة، وكل كلمة في الموقع مكتوب نوعها.</p>
+    ${speakBtn("le livre, la table, le café, la maison")}
+    <p><a class="text-link" href="#/vocab">المفردات والقاموس ←</a></p></article>
+  </div></section>
  <section class="block"><p class="eyebrow dark">أدواتك اليومية</p>
   <h2 class="title big-title">كل اللي تحتاجه في مكان واحد</h2>
   <div class="tools">
@@ -561,6 +585,12 @@ function viewHome(){const done=Object.keys(state.done).length;const due=dueCards
    <div class="hero-cta"><a class="btn gold" href="#/placement">ابدأ اختبار المستوى</a>
    <a class="btn ghost" href="#/dashboard">شوف تقدمك</a></div></div>
  </section>
+ <section class="block"><p class="eyebrow dark">ليه MF؟</p>
+  <h2 class="title big-title">موقع معمول عشان تتعلم بجد،<br>مش عشان تتفرج</h2>
+  <div class="feat-grid">${feats.map(f=>`
+   <article class="feat reveal"><img src="assets/photos/${f[0]}-sm.webp" alt="" loading="lazy">
+    <div class="feat-in"><h3>${f[1]}</h3><p>${f[2]}</p><a class="text-link" href="${f[3]}">${f[4]} ←</a></div></article>`).join('')}
+  </div></section>
  <section class="block faq"><p class="eyebrow dark">أسئلة شائعة</p>
   <h2 class="title big-title">قبل ما تبدأ</h2>
   ${[['الموقع مجاني فعلًا؟','أيوه، بالكامل. مفيش اشتراك ولا حساب ولا إعلانات، وتقدمك بيتحفظ على جهازك انت.'],
