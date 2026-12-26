@@ -48,7 +48,7 @@ for the official validator.
 
 Per level: 12 units, 720 vocab entries (3,978 unique lemmas site-wide),
 216+ dialogue lines, 12 animated dialogue videos, 30 library texts
-(58,656 French words measured site-wide), 16 idioms, 8 slang items,
+(68,081 French words measured site-wide), 16 idioms, 8 slang items,
 practice bank, foundation/completion pack, recorded audio everywhere.
 
 - **A1–A2**: strongest alignment; can-do objectives, foundation start
@@ -86,7 +86,7 @@ not the exam.
 72 units · 4,320 vocab entries (1,080 core + 3,240 deep; 3,978 unique
 lemmas, 342 recycled duplicates) · 1,292 dialogue lines · 1,014 bespoke
 exercises (0 invalid answer indices) · 72 animated videos · audio map
-14,846 entries, 0 missing files, 0 files under 1 KB · 16,498 MP3s on disk.
+14,870 entries, 0 missing files, 0 files under 1 KB · 16,498 MP3s on disk.
 
 ## Verdict
 
@@ -96,3 +96,9 @@ material labelled to C2. It can teach French from zero toward
 professional use **as a learning platform**; it cannot certify CEFR
 attainment or replace DELF/DALF, human interaction, or outside practice
 at B2–C2.
+
+Stage 36 audio fixes: sounds page 24/24 examples now pre-recorded (was TTS
+fallback); truncated B1 unit-5 deep-reading audio regenerated
+(100,798 → 263,967 bytes). Authored exercises total 2,828 MCQ + 144 input,
+0 validation errors; answer-position skew in source data is neutralized
+by render-time option shuffling.

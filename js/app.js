@@ -1,5 +1,5 @@
 'use strict';
-const MF_BUILD=37;
+const MF_BUILD=38;
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const LEVELS=['A1','A2','B1','B2','C1','C2'];
@@ -242,8 +242,8 @@ let muted=store.get('muted',false);
 /* Stage 22: heavy data (deep vocab, culture, reading-comp, extra phrases,
    audio map ≈1.9MB) loads after first paint / on demand, not upfront.
    The service worker still precaches it in the background for offline. */
-const MF_LAZY={audio:'data/audio-map.js?v=37',extra:'data/extra.js?v=37',culture:'data/culture.js?v=37',rc:'data/reading-comp.js?v=37',
- libA:'data/library-a.js?v=37',libX:'data/library-extra.js?v=37',slang:'data/slang.js?v=37',libB:'data/library-b.js?v=37',libC:'data/library-c.js?v=37',lib31a:'data/library31-a.js?v=37',lib31b:'data/library31-b.js?v=37',practice:'data/practice31.js?v=37',foundA:'data/found35-a.js?v=37',foundB:'data/found35-b.js?v=37',foundC:'data/found35-c.js?v=37',deepA1:'data/deep-a1.js?v=37',deepA2:'data/deep-a2.js?v=37',deepB1:'data/deep-b1.js?v=37',deepB2:'data/deep-b2.js?v=37',deepC1:'data/deep-c1.js?v=37',deepC2:'data/deep-c2.js?v=37'};
+const MF_LAZY={audio:'data/audio-map.js?v=38',extra:'data/extra.js?v=38',culture:'data/culture.js?v=38',rc:'data/reading-comp.js?v=38',
+ libA:'data/library-a.js?v=38',libX:'data/library-extra.js?v=38',slang:'data/slang.js?v=38',libB:'data/library-b.js?v=38',libC:'data/library-c.js?v=38',lib31a:'data/library31-a.js?v=38',lib31b:'data/library31-b.js?v=38',practice:'data/practice31.js?v=38',foundA:'data/found35-a.js?v=38',foundB:'data/found35-b.js?v=38',foundC:'data/found35-c.js?v=38',deepA1:'data/deep-a1.js?v=38',deepA2:'data/deep-a2.js?v=38',deepB1:'data/deep-b1.js?v=38',deepB2:'data/deep-b2.js?v=38',deepC1:'data/deep-c1.js?v=38',deepC2:'data/deep-c2.js?v=38'};
 const _lazyDone={};
 function loadLazy(name){if(_lazyDone[name])return _lazyDone[name];
  _lazyDone[name]=new Promise(res=>{const s=document.createElement('script');s.src=MF_LAZY[name];

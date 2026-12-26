@@ -1,4 +1,4 @@
-const CACHE='mf-v37-stage36';
+const CACHE='mf-v38-stage36';
 const MEDIA='mf-media-v1'; /* audio/video/images survive version bumps */
 const CORE=['./','index.html','css/style.css','js/app.js','assets/logo.svg','assets/photos/hero-eiffel.webp','assets/photos/hero-eiffel-sm.webp','assets/photos/hero-eiffel-mobile.webp','assets/photos/cafe-sm.webp','assets/photos/study-sm.webp','assets/photos/library-sm.webp','assets/photos/croissant-sm.webp','assets/photos/eiffel-sm.webp','manifest.webmanifest','version.json','404.html','sitemap.xml','robots.txt','assets/icon-192.png','assets/icon-512.png',
 'data/meta.js','data/a1.js','data/a2.js','data/b1.js','data/b2.js','data/c1.js','data/c2.js',
