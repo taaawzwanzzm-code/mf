@@ -1,5 +1,5 @@
 'use strict';
-const MF_BUILD=21;
+const MF_BUILD=22;
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const LEVELS=['A1','A2','B1','B2','C1','C2'];
@@ -94,7 +94,7 @@ heart:'<path d="M12 21C7 16.5 3 13.3 3 9.3A4.8 4.8 0 0 1 12 6a4.8 4.8 0 0 1 9 3.
 type:'<path d="M5 6V4h14v2M12 4v16M9 20h6"/>',
 globe:'<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a15 15 0 0 1 0 18M12 3a15 15 0 0 0 0 18"/>'};
 const icon=(n,cls='')=>`<svg class="icon ${cls}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">${ICON_PATHS[n]||''}</svg>`;
-const NAV_ICONS={'#/home':'home','#/levels':'layers','#/placement':'target','#/vocab':'book','#/review':'refresh','#/grammar':'blocks','#/conjugation':'repeat','#/pronunciation':'mic','#/games':'game','#/plan':'calendar','#/dashboard':'chart','#/search':'search','#/about':'info','#/privacy':'shield','#/credits':'file'};
+const NAV_ICONS={'#/home':'home','#/levels':'layers','#/placement':'target','#/vocab':'book','#/review':'refresh','#/grammar':'blocks','#/conjugation':'repeat','#/pronunciation':'mic','#/games':'game','#/plan':'calendar','#/dashboard':'chart','#/search':'search','#/culture':'globe','#/about':'info','#/privacy':'shield','#/credits':'file'};
 function decorateNav(){document.querySelectorAll('.nav a,.mobile-nav a,.footer nav a').forEach(a=>{const n=NAV_ICONS[a.getAttribute('href')];if(n&&!a.querySelector('.icon'))a.insertAdjacentHTML('afterbegin',icon(n,'nav-icon'))});
  const mb=$('#menuBtn');if(mb&&!mb.querySelector('.icon'))mb.innerHTML=icon('menu')}
 
@@ -274,7 +274,10 @@ function viewLevel(lv){const L=D[lv];if(!L)return view404();
  </ol>
  <section class="block"><h3 class="title">${icon('play','section-icon')} فيديوهات حوارات ومواقف — مستوى ${lv}</h3>
  <p class="muted">اسمع الموقف واقرأ الترجمة تحت كل جملة، وبعدين عيده وكرر بصوت عالي. الفيديوهات من غير موسيقى ومن غير أشخاص: صورة حقيقية وحوار مسجل وترجمة.</p>
- <div class="video-grid">${[1,3,5,7,9,11].map(n=>{const uu=L.units[n-1];return `<figure class="video-card"><video controls preload="none" playsinline poster="assets/photos/${['croissant','study','library','eiffel','hero-paris','study'][(n-1)/2]}-sm.webp" src="videos/${lv.toLowerCase()}-${n}.mp4"></video><figcaption>وحدة ${n}: ${esc(uu.titleAr)}</figcaption></figure>`}).join('')}</div></section>`}
+ <div class="video-grid">${[1,3,5,7,9,11].map(n=>{const uu=L.units[n-1];return `<figure class="video-card"><video controls preload="none" playsinline poster="assets/photos/${['croissant','study','library','eiffel','hero-paris','study'][(n-1)/2]}-sm.webp" src="videos/${lv.toLowerCase()}-${n}.mp4"></video><figcaption>وحدة ${n}: ${esc(uu.titleAr)}</figcaption></figure>`}).join('')}</div></section>
+ <section class="block"><h3 class="title">${icon('globe','section-icon')} تعبيرات وثقافة — مستوى ${lv}</h3>
+ <p class="muted">تعبيرات اصطلاحية بصوتها وملاحظات ثقافية عن فرنسا والعالم الناطق بالفرنساوي على قد مستواك.</p>
+ <p><a class="btn" href="#/culture/${lv}">افتح تعبيرات وثقافة ${lv}</a></p></section>`}
 function extraSectionHTML(lv,u){
  const raw=(window.MF_EXTRA||{})[lv+'-'+u.id];
  if(!raw)return'';
@@ -388,6 +391,11 @@ function viewLesson(lv,id){const L=D[lv],u=L?.units.find(x=>x.id===+id);if(!u)re
   if(deep.reading)steps.push(['قراءة موسّعة','book','step-deep-reading',
    `<p class="fr reading-text" lang="fr">${esc(deep.reading.t)}</p>${speakBtn(deep.reading.t)}
     <details><summary>الترجمة بالعربي</summary><p>${esc(deep.reading.ar)}</p></details>`]);
+  const rc=((window.MF_RC||{})[lv]||{})[u.id];
+  if(rc&&rc.length)steps.push(['أسئلة فهم القراءة','target','step-reading-comp',
+   `<p class="muted">جاوب من النص اللي قريته فوق من غير ما تبص على الترجمة الأول. كل إجابة معاها شرح من النص.</p><div id="rcBox"></div><div id="rcResult"></div>`]);
+  if(deep.dialogue&&deep.dialogue.length>=6)steps.push(['إملاء: اسمع واكتب','pen','step-dictation',
+   `<p class="muted">اسمع الجملة بصوتها المسجل واكتبها بالفرنساوي زي ما سمعتها بالظبط. عيد الصوت وبطّئه براحتك، وبعدين دوس تحقق.</p><div id="dictBox"></div><div id="dictResult"></div>`]);
   if(deep.phrases&&deep.phrases.length)steps.push(['عبارات الموقف','star','step-deep-phrases',
    `<ul class="extra-list">${deep.phrases.map(ph=>`<li class="extra-phrase"><div><span class="fr" lang="fr"><strong>${esc(ph[0])}</strong></span><br><span class="muted">${esc(ph[1])}</span></div>${speakBtn(ph[0])}</li>`).join('')}</ul>`]);
   if(deep.exercises&&deep.exercises.length)steps.push([`تمارين إضافية (${deep.exercises.length})`,'file','step-deep-ex',
@@ -452,7 +460,44 @@ function viewLesson(lv,id){const L=D[lv],u=L?.units.find(x=>x.id===+id);if(!u)re
  if(deep2&&deep2.exercises&&deep2.exercises.length&&$('#deepExBox')){
   const dex=deep2.exercises.map(e=>({q:`<span class="fr" lang="fr">${esc(e[0])}</span>`,options:e[1],answer:e[2],why:e[3]}));
   $('#deepExBox').innerHTML=dex.map(exerciseHTML).join('');
-  wireExercises($('#deepExBox'),dex,(c,t)=>{const r=$('#deepExResult');if(r)r.innerHTML=`<div class="card" style="text-align:center"><h3>نتيجة التمارين الإضافية: ${c}/${t}</h3></div>`;addXP(10,'للتمارين الإضافية')})}}
+  wireExercises($('#deepExBox'),dex,(c,t)=>{const r=$('#deepExResult');if(r)r.innerHTML=`<div class="card" style="text-align:center"><h3>نتيجة التمارين الإضافية: ${c}/${t}</h3></div>`;addXP(10,'للتمارين الإضافية')})}
+ const rcQ=((window.MF_RC||{})[lv]||{})[u.id];
+ if(rcQ&&rcQ.length&&$('#rcBox')){
+  const rex=rcQ.map(q=>({q:esc(q[0]),options:q[1],answer:q[2],why:q[3],skill:'reading',lv}));
+  $('#rcBox').innerHTML=rex.map(exerciseHTML).join('');
+  wireExercises($('#rcBox'),rex,(c,t)=>{const r=$('#rcResult');if(r)r.innerHTML=`<div class="card" style="text-align:center"><h3>نتيجة فهم القراءة: ${c}/${t}</h3></div>`;addXP(10,'لأسئلة فهم القراءة')})}
+ if(deepL&&deepL.dialogue&&deepL.dialogue.length>=6&&$('#dictBox')){
+  const lines=deepL.dialogue;
+  const picks=[1,3,5,7].filter(i=>i<lines.length);
+  const foldD=v=>String(v).trim().toLowerCase().replace(/[\u2019\u2018]/g,"'")
+   .replace(/[«»".,!?;:…]/g,'').replace(/\s+/g,' ')
+   .normalize('NFD').replace(/[\u0300-\u036f]/g,'');
+  let dictDone=0,dictScore=0;
+  $('#dictBox').innerHTML=picks.map((li,k)=>{const line=lines[li];
+   return `<div class="exercise dict-item" data-dict="${k}">
+    <p><strong>${k+1}.</strong> اسمع واكتب الجملة:</p>
+    <p>${speakBtn(line[1])}</p>
+    <input class="ex-input dict-input" dir="ltr" lang="fr" aria-label="اكتب الجملة اللي سمعتها" placeholder="Écris la phrase…" autocomplete="off">
+    <p><button type="button" class="btn small dict-check">تحقق</button></p>
+    <div class="feedback" aria-live="polite"></div></div>`}).join('');
+  $$('#dictBox .dict-item').forEach((el,k)=>{
+   const target=lines[picks[k]][1];let locked=false;
+   const check=()=>{if(locked)return;locked=true;
+    const got=el.querySelector('.dict-input').value;
+    const a=foldD(got).split(' ').filter(Boolean),b=foldD(target).split(' ').filter(Boolean);
+    const hit=b.filter((w,i)=>a[i]===w).length;
+    const pct=b.length?Math.round(hit/b.length*100):0;
+    dictDone++;dictScore+=pct;
+    el.querySelectorAll('.dict-input,.dict-check').forEach(x=>x.disabled=true);
+    const fb=el.querySelector('.feedback');fb.className='feedback '+(pct>=80?'ok':'no');
+    fb.innerHTML=(pct===100?'ممتاز، كتبتها صح بالكامل! ':pct>=80?'قريب جدًا! ':'لسه محتاجة تدريب. ')
+     +`كتبت ${hit} من ${b.length} كلمة صح. الجملة: <span class="fr" lang="fr"><strong>${esc(target)}</strong></span> — ${esc(lines[picks[k]][2])}`;
+    beep(pct>=80);
+    if(dictDone===picks.length){const avg=Math.round(dictScore/picks.length);
+     const r=$('#dictResult');if(r)r.innerHTML=`<div class="card" style="text-align:center"><h3>نتيجة الإملاء: ${avg}%</h3><p class="muted">${avg>=80?'ودنك بقت قوية، كمّل كده.':'عيد سماع الحوار وكرر الإملاء بكرة، هتتحسن بسرعة.'}</p></div>`;
+     addXP(10,'لتدريب الإملاء')}};
+   el.querySelector('.dict-check').onclick=check;
+   el.querySelector('.dict-input').addEventListener('keydown',e=>{if(e.key==='Enter')check()})})}}
 function quizFromWords(words,n){return sample(words,n).map(w=>{const pool=words.filter(x=>x.ar!==w.ar);
  const opts=shuffle([w.ar,...sample(pool,3).map(x=>x.ar)]);
  return{q:`ما معنى <span class="fr" lang="fr">${esc(w.fr)}</span>؟`,options:opts,answer:opts.indexOf(w.ar),why:`«${w.fr}» معناها «${w.ar}».`,lv:w.lv}})}
@@ -1145,6 +1190,21 @@ function viewCredits(){main.innerHTML=`<div class="card"><h2 class="title">ال�
  <tr><td>صور باريس والمقهى والمكتبة والكرواسون</td><td>Unsplash (images.unsplash.com) — صور حقيقية لمصورين مستقلين</td><td>Unsplash License (استخدام مجاني)</td></tr>
  <tr><td>الشعار والأيقونات</td><td>SVG أصلي مرسوم للموقع</td><td>أصلي</td></tr>
  </tbody></table><p class="muted">كل العناصر مجانية ومرخصة للاستخدام العام. لا توجد واجهات برمجة مدفوعة ولا مفاتيح API.</p></div>`}
+function viewCulture(lv){const cur=LEVELS.includes(lv)?lv:(state.placement||'A1');
+ const C=(window.MF_CULTURE||{})[cur]||{idioms:[],notes:[]};
+ main.innerHTML=`<h2 class="title">${icon('globe','section-icon')} تعبيرات وثقافة فرانكفونية</h2>
+ <p class="muted">تعبيرات اصطلاحية بتتقال فعلًا في الكلام اليومي، وملاحظات ثقافية عن فرنسا والعالم الناطق بالفرنساوي — مرتبة على مستواك، وكل فرنساوي فيها بصوته المسجل.</p>
+ <nav class="filter-pills" aria-label="اختر المستوى">${LEVELS.map(l=>`<a class="btn small ${l===cur?'gold':'ghost'}" href="#/culture/${l}" ${l===cur?'aria-current="page"':''}>${l}</a>`).join('')}</nav>
+ <section class="block"><h3 class="title">${icon('message','section-icon')} تعبيرات مستوى ${cur}</h3>
+ <ul class="extra-list">${C.idioms.map(id=>`<li class="extra-phrase"><div>
+  <span class="fr" lang="fr"><strong>${esc(id[0])}</strong></span> — ${esc(id[1])}<br>
+  <span class="fr muted" lang="fr">${esc(id[2])}</span><br><span class="muted">${esc(id[3])}</span></div>
+  <span class="idiom-audio"><span class="va-label">التعبير</span>${speakBtn(id[0])}<span class="va-label">المثال</span>${speakBtn(id[2])}</span></li>`).join('')}</ul></section>
+ <section class="block"><h3 class="title">${icon('globe','section-icon')} ثقافة وعالم فرانكفوني — ${cur}</h3>
+ <div class="grid c2">${C.notes.map(n=>`<article class="card culture-note"><h3>${esc(n[0])}</h3>
+  <p class="fr" lang="fr"><strong>${esc(n[1])}</strong></p>${speakBtn(n[1])}
+  <p>${esc(n[2])}</p></article>`).join('')}</div></section>
+ <p><a class="btn ghost" href="#/level/${cur}">ارجع لخطة مستوى ${cur}</a></p>`}
 function view404(){main.innerHTML=`<div class="card" style="text-align:center"><div class="celebrate">${icon('compass')}</div>
  <h2>الصفحة دي مش موجودة</h2><p><a class="btn" href="#/home">ارجع للرئيسية</a></p></div>`}
 const navStack=[];
@@ -1165,7 +1225,7 @@ const ROUTE_TITLES={home:'MF — تعلّم الفرنسية من الصفر إ�
  test:'اختبار الوحدة — MF',exam:'امتحان المستوى — MF',vocab:'المفردات والقاموس — MF',
  grammar:'مرجع القواعد — MF',conjugation:'مدرب التصريف — MF',pronunciation:'تدريب النطق — MF',
  review:'المراجعة الذكية — MF',games:'الألعاب — MF',dashboard:'لوحة تقدمي — MF',
- plan:'خطة الدراسة — MF',search:'البحث — MF',about:'عن MF',privacy:'الخصوصية — MF',credits:'المصادر والتراخيص — MF'};
+ plan:'خطة الدراسة — MF',search:'البحث — MF',culture:'تعبيرات وثقافة — MF',about:'عن MF',privacy:'الخصوصية — MF',credits:'المصادر والتراخيص — MF'};
 function router(){if(location.hash==='#main'){main.focus();return}
  runRouteCleanups();stopAudio();closeMenu();
  const curHash=location.hash&&location.hash.startsWith('#/')?location.hash:'#/home';
@@ -1187,7 +1247,7 @@ function router(){if(location.hash==='#main'){main.focus();return}
     placement:viewPlacement,test:()=>viewTest(a,b),exam:()=>viewExam(a),vocab:viewVocab,
     grammar:viewGrammar,conjugation:viewConjugation,pronunciation:viewPronunciation,
     review:viewReview,games:viewGames,dashboard:viewDashboard,plan:viewPlan,search:viewSearch,
-    about:viewAbout,privacy:viewPrivacy,credits:viewCredits}[page]||view404)();
+    culture:()=>viewCulture(a),about:viewAbout,privacy:viewPrivacy,credits:viewCredits}[page]||view404)();
   if(!main.innerHTML.trim())throw new Error('empty view: '+page);
  }catch(err){
   console.error('MF router error',err);
@@ -1391,7 +1451,8 @@ function viewHome(){const done=Object.keys(state.done).length;const due=dueCards
       ['#/conjugation','مدرب التصريف','24 فعلًا أساسيًا في ستة أزمنة بصوت مسجل، بتدريب سريع.','repeat'],
       ['#/search','بحث وقاموس','دور على أي كلمة بالعربي أو الفرنساوي واسمعها فورًا.','search'],
       ['#/games','ألعاب مفردات','ذاكرة وسمع ومذكر ومؤنث وتحدي سرعة، بمستواك.','game'],
-      ['#/plan','خطة دراسة','خطة على قد وقتك، وتقدمك محفوظ على جهازك.','calendar']]
+      ['#/plan','خطة دراسة','خطة على قد وقتك، وتقدمك محفوظ على جهازك.','calendar'],
+      ['#/culture','تعبيرات وثقافة','تعبيرات اصطلاحية وملاحظات عن فرنسا والعالم الفرانكفوني، بمستواك وبصوت مسجل.','globe']]
      .map(t=>`<a class="tool reveal" href="${t[0]}"><span class="tool-icon">${icon(t[3])}</span><h3>${t[1]}</h3><p>${t[2]}</p><span class="text-link">افتح ←</span></a>`).join('')}
   </div></section>
  <section class="split rev reveal">
