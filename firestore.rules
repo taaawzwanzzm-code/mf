@@ -1,10 +1,37 @@
 rules_version = '2';
-// MF progress sync: each signed-in user can only read/write their own
-// document mf_users/{uid}. Publish in Firebase console > Firestore > Rules.
+// MF Stage 62. Publish in Firebase console > Firestore > Rules.
+// mf_users/{uid}: private progress + email, owner only.
+// mf_public/{uid}: name + photo + verified ONLY (never email), public read.
+//   Owner may edit name/photo but cannot self-verify; admin can verify.
+// mf_verify_requests/{uid}: owner creates pending request; admin reviews.
 service cloud.firestore {
   match /databases/{database}/documents {
+    function isAdmin() {
+      return request.auth != null
+        && request.auth.token.email == 'mohamedmosha142@gmail.com';
+    }
     match /mf_users/{uid} {
       allow read, write: if request.auth != null && request.auth.uid == uid;
+    }
+    match /mf_public/{uid} {
+      allow read: if true;
+      allow create: if request.auth != null && request.auth.uid == uid
+        && (!('verified' in request.resource.data)
+            || request.resource.data.verified == false
+            || isAdmin());
+      allow update: if isAdmin()
+        || (request.auth != null && request.auth.uid == uid
+            && (!('verified' in request.resource.data)
+                || request.resource.data.verified == resource.data.verified));
+      allow delete: if isAdmin();
+    }
+    match /mf_verify_requests/{uid} {
+      allow read: if isAdmin()
+        || (request.auth != null && request.auth.uid == uid);
+      allow create, update: if isAdmin()
+        || (request.auth != null && request.auth.uid == uid
+            && request.resource.data.status == 'pending');
+      allow delete: if isAdmin();
     }
     match /{document=**} {
       allow read, write: if false;

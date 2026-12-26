@@ -1710,3 +1710,23 @@ a,button{-webkit-tap-highlight-color:transparent}
 .profile-actions{display:flex;gap:.6rem;justify-content:center;flex-wrap:wrap;margin:1.4rem 0 0}
 .profile-signout{color:var(--bad)}
 @media(max-width:480px){.profile-edit-row .btn{flex:1 1 100%}}
+
+/* Stage 62: TikTok-style profile */
+.tt-profile{max-width:42rem;margin-inline:auto}
+.tt-cover{height:120px;border-radius:24px;background:linear-gradient(120deg,var(--blue,#1d4ed8),#7c3aed 55%,var(--gold-bright,#d4a017))}
+.tt-head{text-align:center;padding:0 1rem 1.2rem;margin-top:-52px}
+.tt-ava{width:104px;height:104px;border-radius:50%;object-fit:cover;border:4px solid var(--surface,#fff);background:var(--surface-2,var(--surface));display:inline-grid;place-items:center;font-size:2.4rem;font-weight:900;color:var(--muted)}
+.tt-ava-wrap{position:relative;display:inline-block;cursor:pointer}
+.tt-ava-edit{position:absolute;inset-inline-end:2px;bottom:6px;width:32px;height:32px;display:grid;place-items:center;border-radius:50%;background:var(--gold-bright,#d4a017);color:#fff;font-weight:900;border:3px solid var(--surface,#fff)}
+.tt-name{margin:.5rem 0 0;font-size:1.55rem}
+.tt-level{margin:.35rem 0 0}
+.tt-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:.6rem;max-width:26rem;margin:1rem auto 0}
+.tt-stats>div{display:grid;gap:.1rem;padding:.7rem .3rem}
+.tt-stats strong{font-size:1.3rem}.tt-stats small{color:var(--muted);font-weight:700}
+.tt-actions{display:flex;gap:.6rem;justify-content:center;flex-wrap:wrap;margin:1rem 0 0}
+.tt-edit{margin-top:1rem;text-align:start}
+.tt-verify{margin-top:1rem;text-align:center}
+.tt-request{display:flex;align-items:center;gap:.7rem;padding:.6rem 0;border-bottom:1px solid var(--line)}
+.tt-request-ava{width:44px;height:44px;border-radius:50%;object-fit:cover;display:inline-grid;place-items:center;background:var(--surface-2,var(--surface));font-weight:900}
+.tt-request strong{flex:1}
+@media(max-width:480px){.tt-cover{height:96px}.tt-ava{width:92px;height:92px}}

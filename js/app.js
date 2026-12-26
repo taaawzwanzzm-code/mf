@@ -1,5 +1,5 @@
 'use strict';
-const MF_BUILD=64;
+const MF_BUILD=65;
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const LEVELS=['A1','A2','B1','B2','C1','C2'];
@@ -242,8 +242,8 @@ let muted=store.get('muted',false);
 /* Stage 22: heavy data (deep vocab, culture, reading-comp, extra phrases,
    audio map ≈1.9MB) loads after first paint / on demand, not upfront.
    The service worker still precaches it in the background for offline. */
-const MF_LAZY={audio:'data/audio-map.js?v=64',extra:'data/extra.js?v=64',culture:'data/culture.js?v=64',rc:'data/reading-comp.js?v=64',
- libA:'data/library-a.js?v=64',libX:'data/library-extra.js?v=64',slang:'data/slang.js?v=64',libB:'data/library-b.js?v=64',libC:'data/library-c.js?v=64',lib31a:'data/library31-a.js?v=64',lib31b:'data/library31-b.js?v=64',lib51:'data/library51.js?v=64',practice:'data/practice31.js?v=64',foundA:'data/found35-a.js?v=64',foundB:'data/found35-b.js?v=64',foundC:'data/found35-c.js?v=64',deepA1:'data/deep-a1.js?v=64',deepA2:'data/deep-a2.js?v=64',deepB1:'data/deep-b1.js?v=64',deepB2:'data/deep-b2.js?v=64',deepC1:'data/deep-c1.js?v=64',deepC2:'data/deep-c2.js?v=64'};
+const MF_LAZY={audio:'data/audio-map.js?v=65',extra:'data/extra.js?v=65',culture:'data/culture.js?v=65',rc:'data/reading-comp.js?v=65',
+ libA:'data/library-a.js?v=65',libX:'data/library-extra.js?v=65',slang:'data/slang.js?v=65',libB:'data/library-b.js?v=65',libC:'data/library-c.js?v=65',lib31a:'data/library31-a.js?v=65',lib31b:'data/library31-b.js?v=65',lib51:'data/library51.js?v=65',practice:'data/practice31.js?v=65',foundA:'data/found35-a.js?v=65',foundB:'data/found35-b.js?v=65',foundC:'data/found35-c.js?v=65',deepA1:'data/deep-a1.js?v=65',deepA2:'data/deep-a2.js?v=65',deepB1:'data/deep-b1.js?v=65',deepB2:'data/deep-b2.js?v=65',deepC1:'data/deep-c1.js?v=65',deepC2:'data/deep-c2.js?v=65'};
 const _lazyDone={};
 /* Stage 53 load safeguards: every dynamic script gets a 20s timeout and
    one retry; failure resolves false (never hangs, never loops) and the
@@ -1591,9 +1591,13 @@ function viewSounds(){main.innerHTML=`<h2 class="title">${icon('headphones','sec
  <span class="fr" lang="fr"><strong>${esc(x[0])}</strong></span><br><span class="muted">${esc(x[1])}</span></div>
  ${speakBtn(x[0])}</li>`).join('')}</ul></section>`).join('')}
  <p><a class="btn gold" href="#/pronunciation">درّب نطقك دلوقتي</a> <a class="btn ghost" href="#/lesson/A1/1">ارجع لأول درس</a></p>`}
-/* Stage 61: profile edit page — ready pattern (profile header card +
-   settings form, namethatui profile/settings patterns, original CSS).
-   Verified badge only for the developer account (auth.js isDev). */
+/* Stage 62: TikTok-style profile (ready pattern: cover, avatar ring,
+   stats row, edit sheet) + photo edit + verification requests.
+   Public view (#/u/uid) shows name + photo + badge ONLY; email is
+   owner-private and never written to the public document. */
+function profileAvatarHTML(photo,name,cls){
+ return photo?`<img class="${cls}" src="${esc(photo)}" alt="" referrerpolicy="no-referrer">`
+  :`<span class="${cls} profile-ava-empty" aria-hidden="true">${esc((name||'؟').trim().charAt(0))}</span>`}
 function viewProfile(){
  const A=window.MF_AUTH,u=A&&A.user();
  if(!u){
@@ -1604,38 +1608,49 @@ function viewProfile(){
    <p><button type="button" class="btn gold" id="profileLogin">تسجيل الدخول</button></p>
   </div>`;
   const b=$('#profileLogin');if(b)b.onclick=()=>A&&A.open();
-  /* Returning signed-in users: Firebase boots at idle; re-render once ready. */
   if(A&&localStorage.getItem('mf.signedIn')==='1')
    A.ready().then(()=>{if(location.hash==='#/profile')router()}).catch(()=>{});
   return}
- const dev=A.isDev(u),done=Object.keys(state.done).length;
- const level=state.placement||'لسه ما حددتش مستواك';
- main.innerHTML=`<h2 class="title">${icon('users','section-icon')} الملف الشخصي</h2>
- <div class="card profile-card">
-  <div class="profile-head">
-   ${u.photoURL?`<img class="profile-ava" src="${esc(u.photoURL)}" alt="" width="88" height="88" referrerpolicy="no-referrer">`
-     :`<span class="profile-ava profile-ava-empty" aria-hidden="true">${esc((u.displayName||'؟').trim().charAt(0))}</span>`}
-   <div class="profile-id">
-    <h3 class="profile-name">${esc(u.displayName||'طالب MF')}${dev?' <span class="verified-badge" title="حساب موثّق — مطوّر MF" aria-label="حساب موثّق">✓</span>':''}</h3>
-    ${dev?'<p class="profile-role">مطوّر MF · حساب موثّق</p>':''}
-    <p class="muted profile-email" dir="ltr">${esc(u.email||'')}</p>
-    <p class="profile-level">مستواك: <strong>${esc(level)}</strong>${state.placement?'':' · <a href="#/placement">اعمل اختبار تحديد المستوى</a>'}</p>
+ const dev=A.isDev(u),verified=A.isVerified(u),done=Object.keys(state.done).length;
+ const photo=A.photo(),level=state.placement||'لسه ما حددتش مستواك';
+ const vstat=A.verifyStatus();
+ main.innerHTML=`<div class="tt-profile">
+  <div class="tt-cover" aria-hidden="true"></div>
+  <div class="tt-head">
+   <label class="tt-ava-wrap" title="غيّر صورتك">
+    ${profileAvatarHTML(photo,u.displayName,'tt-ava')}
+    <span class="tt-ava-edit" aria-hidden="true">✎</span>
+    <input type="file" id="profilePhoto" accept="image/*" hidden>
+   </label>
+   <h2 class="tt-name">${esc(u.displayName||'طالب MF')}${verified?' <span class="verified-badge" title="حساب موثّق" aria-label="حساب موثّق">✓</span>':''}</h2>
+   ${dev?'<p class="profile-role">مطوّر MF · حساب موثّق</p>':verified?'<p class="profile-role">حساب موثّق</p>':''}
+   <p class="tt-level">مستواك: <strong>${esc(level)}</strong>${state.placement?'':' · <a href="#/placement">اعمل اختبار تحديد المستوى</a>'}</p>
+   <div class="tt-stats" aria-label="ملخص تقدمك">
+    <div><strong>${done}</strong><small>وحدة</small></div>
+    <div><strong>${state.xp}</strong><small>نقطة</small></div>
+    <div><strong>${state.streak}</strong><small>يوم متتالي</small></div>
    </div>
+   <p class="tt-actions"><a class="btn gold" href="#/u/${esc(u.uid)}">شوف ملفك العام</a>
+    <a class="btn ghost" href="#/dashboard">لوحة تقدمي</a></p>
   </div>
-  <form class="profile-form" id="profileForm">
-   <label for="profileName">الاسم اللي يظهر في الموقع</label>
-   <div class="profile-edit-row">
-    <input id="profileName" type="text" maxlength="60" autocomplete="name" value="${esc(u.displayName||'')}">
-    <button type="submit" class="btn gold" id="profileSave">حفظ الاسم</button>
-   </div>
-  </form>
-  <div class="profile-progress" aria-label="ملخص تقدمك">
-   <div><strong>${done}</strong><small>وحدة خلصتها</small></div>
-   <div><strong>${state.xp}</strong><small>نقطة خبرة</small></div>
-   <div><strong>${state.streak}</strong><small>يوم متتالي</small></div>
-  </div>
-  <p class="profile-actions"><a class="btn ghost" href="#/dashboard">لوحة تقدمي</a>
-   <button type="button" class="btn ghost profile-signout" id="profileSignOut">تسجيل الخروج</button></p>
+  <section class="card tt-edit">
+   <h3 class="title">تعديل الملف الشخصي</h3>
+   <p class="muted profile-email">إيميلك (خاص بيك بس، ما بيظهرش للناس): <span dir="ltr">${esc(u.email||'')}</span></p>
+   <form class="profile-form" id="profileForm">
+    <label for="profileName">الاسم اللي يظهر للناس</label>
+    <div class="profile-edit-row">
+     <input id="profileName" type="text" maxlength="60" autocomplete="name" value="${esc(u.displayName||'')}">
+     <button type="submit" class="btn gold" id="profileSave">حفظ الاسم</button>
+    </div>
+   </form>
+   <p class="muted">غيّر صورتك بالضغط عليها فوق. الصورة بتتصغّر وتتحفظ في حسابك.</p>
+   ${verified?'':`<div class="tt-verify">
+     ${vstat==='pending'?'<p class="tt-verify-status">طلب التوثيق بتاعك قيد المراجعة.</p>'
+      :'<button type="button" class="btn gold" id="requestVerify">طلب توثيق</button>'}
+    </div>`}
+   ${dev?'<div id="adminVerify"><h3 class="title">طلبات التوثيق</h3><p class="muted">بنحمّل الطلبات…</p></div>':''}
+   <p class="profile-actions"><button type="button" class="btn ghost profile-signout" id="profileSignOut">تسجيل الخروج</button></p>
+  </section>
  </div>`;
  const form=$('#profileForm');
  if(form)form.onsubmit=e=>{e.preventDefault();
@@ -1644,8 +1659,58 @@ function viewProfile(){
   btn.disabled=true;btn.textContent='بيحفظ…';
   A.updateName(name).then(()=>{if(location.hash==='#/profile')router()})
    .catch(()=>{btn.disabled=false;btn.textContent='حفظ الاسم';toast('الاسم ما اتحفظش، جرب تاني')})};
+ const photoInput=$('#profilePhoto');
+ if(photoInput)photoInput.onchange=()=>{
+  const file=photoInput.files&&photoInput.files[0];if(!file)return;
+  const img=new Image(),url=URL.createObjectURL(file);
+  img.onload=()=>{URL.revokeObjectURL(url);
+   const size=256,canvas=document.createElement('canvas');canvas.width=size;canvas.height=size;
+   const ctx=canvas.getContext('2d'),side=Math.min(img.width,img.height);
+   ctx.drawImage(img,(img.width-side)/2,(img.height-side)/2,side,side,0,0,size,size);
+   A.updatePhoto(canvas.toDataURL('image/jpeg',.82))
+    .then(()=>{if(location.hash==='#/profile')router()})
+    .catch(()=>toast('الصورة ما اتحفظتش، جرب صورة تانية'))};
+  img.onerror=()=>{URL.revokeObjectURL(url);toast('الصورة دي ما اتفتحتش، جرب غيرها')};
+  img.src=url};
+ const rv=$('#requestVerify');
+ if(rv)rv.onclick=()=>{rv.disabled=true;rv.textContent='بيتبعت…';
+  A.requestVerification().then(()=>{if(location.hash==='#/profile')router()})
+   .catch(()=>{rv.disabled=false;rv.textContent='طلب توثيق';toast('الطلب ما اتبعتش، جرب تاني')})};
+ if(!verified&&!vstat&&A.refreshVerify)
+  A.refreshVerify().then(st=>{if(st&&location.hash==='#/profile')router()}).catch(()=>{});
+ if(dev&&A.listVerifyRequests){
+  A.listVerifyRequests().then(list=>{
+   const box=$('#adminVerify');if(!box)return;
+   box.innerHTML='<h3 class="title">طلبات التوثيق</h3>'+(list.length?list.map(r=>
+    `<div class="tt-request">${profileAvatarHTML(r.photo,r.name,'tt-request-ava')}
+     <strong>${esc(r.name||'طالب MF')}</strong>
+     <button type="button" class="btn gold tt-approve" data-uid="${esc(r.uid)}">وافق ووثّق</button></div>`).join('')
+    :'<p class="muted">مافيش طلبات توثيق مستنية.</p>');
+   box.querySelectorAll('.tt-approve').forEach(btn=>btn.onclick=()=>{
+    btn.disabled=true;btn.textContent='بيوثّق…';
+    A.approveVerification(btn.dataset.uid).then(()=>router())
+     .catch(()=>{btn.disabled=false;btn.textContent='وافق ووثّق';toast('التوثيق ما تمش، جرب تاني')})});
+  }).catch(()=>{const box=$('#adminVerify');
+   if(box)box.innerHTML='<h3 class="title">طلبات التوثيق</h3><p class="muted">الطلبات ما اتحمّلتش. اتأكد إن قواعد Firestore الجديدة منشورة.</p>'})}
  const so=$('#profileSignOut');
  if(so)so.onclick=()=>{A.signOut();setTimeout(()=>{if(location.hash==='#/profile')router()},600)};
+}
+function viewPublicProfile(uid){
+ main.innerHTML=`<div class="tt-profile"><div class="tt-cover" aria-hidden="true"></div>
+  <div class="tt-head"><p class="muted">بنحمّل الملف…</p></div></div>`;
+ const A=window.MF_AUTH;
+ if(!A||!A.publicProfile){main.innerHTML='<div class="card"><p>الملف ده مش متاح دلوقتي.</p></div>';return}
+ A.publicProfile(uid).then(p=>{
+  if(location.hash!=='#/u/'+uid)return;
+  if(!p){main.innerHTML='<div class="card"><p>الملف ده مش موجود.</p><p><a class="btn gold" href="#/home">ارجع للرئيسية</a></p></div>';return}
+  /* Public: name + photo + badge ONLY — no email, no progress. */
+  main.innerHTML=`<div class="tt-profile"><div class="tt-cover" aria-hidden="true"></div>
+   <div class="tt-head">${profileAvatarHTML(p.photo,p.name,'tt-ava')}
+   <h2 class="tt-name">${esc(p.name)}${p.verified?' <span class="verified-badge" title="حساب موثّق" aria-label="حساب موثّق">✓</span>':''}</h2>
+   <p class="muted">طالب في MF — تعلّم الفرنسية من الصفر إلى C2</p>
+   <p class="tt-actions"><a class="btn gold" href="#/home">اتعلم فرنساوي مجانًا</a></p>
+   </div></div>`;
+ }).catch(()=>{main.innerHTML='<div class="card"><p>الملف ما اتحمّلش، جرب تاني.</p></div>'});
 }
 
 function dueCards(){const t=today();return Object.entries(state.srs).filter(([,c])=>c&&c.due<=t).map(([k,c])=>({...c,_k:k}))}
@@ -2180,9 +2245,9 @@ const ROUTE_TITLES={home:'MF — تعلّم الفرنسية من الصفر إ�
  test:'اختبار الوحدة — MF',exam:'امتحان المستوى — MF',vocab:'المفردات والقاموس — MF',
  grammar:'مرجع القواعد — MF',conjugation:'مدرب التصريف — MF',pronunciation:'تدريب النطق — MF',sounds:'الأصوات والربط والإملاء — MF',
  review:'المراجعة الذكية — MF',games:'الألعاب — MF',dashboard:'لوحة تقدمي — MF',
- plan:'خطة الدراسة — MF',search:'البحث — MF',culture:'تعبيرات وثقافة — MF',library:'مكتبة MF — قصص ومحادثات وقراءة',practice:'تدريب المستوى — MF',foundation:'إكمال المستوى — MF',exams:'امتحانات الأقسام — MF',about:'عن MF',privacy:'الخصوصية — MF',credits:'المصادر والتراخيص — MF',profile:'الملف الشخصي — MF'};
+ plan:'خطة الدراسة — MF',search:'البحث — MF',culture:'تعبيرات وثقافة — MF',library:'مكتبة MF — قصص ومحادثات وقراءة',practice:'تدريب المستوى — MF',foundation:'إكمال المستوى — MF',exams:'امتحانات الأقسام — MF',about:'عن MF',privacy:'الخصوصية — MF',credits:'المصادر والتراخيص — MF',profile:'الملف الشخصي — MF',u:'ملف طالب — MF'};
 function renderBreadcrumbs(parts){const el=$('#breadcrumbs');if(!el)return;const[page,a,b]=parts;
- const names={levels:'المستويات',level:'خطة المستوى',lesson:'الدرس',placement:'اختبار المستوى',test:'اختبار الوحدة',exam:'امتحان المستوى',vocab:'المفردات والقاموس',grammar:'القواعد',conjugation:'التصريف',pronunciation:'النطق',sounds:'الأصوات',review:'المراجعة',games:'الألعاب',dashboard:'لوحة تقدمي',plan:'خطة الدراسة',search:'البحث',culture:'تعبيرات وثقافة',library:'المكتبة',practice:'تدريب مكثف',foundation:'إكمال المستوى',exams:'امتحانات الأقسام',about:'عن الموقع',privacy:'الخصوصية',credits:'المصادر والتراخيص',profile:'الملف الشخصي'};
+ const names={levels:'المستويات',level:'خطة المستوى',lesson:'الدرس',placement:'اختبار المستوى',test:'اختبار الوحدة',exam:'امتحان المستوى',vocab:'المفردات والقاموس',grammar:'القواعد',conjugation:'التصريف',pronunciation:'النطق',sounds:'الأصوات',review:'المراجعة',games:'الألعاب',dashboard:'لوحة تقدمي',plan:'خطة الدراسة',search:'البحث',culture:'تعبيرات وثقافة',library:'المكتبة',practice:'تدريب مكثف',foundation:'إكمال المستوى',exams:'امتحانات الأقسام',about:'عن الموقع',privacy:'الخصوصية',credits:'المصادر والتراخيص',profile:'الملف الشخصي',u:'ملف طالب'};
  const crumbs=[['الرئيسية','#/home']];
  if(page==='level'&&a)crumbs.push(['المستويات','#/levels'],['مستوى '+a,'']);
  else if((page==='lesson'||page==='test')&&a)crumbs.push(['المستويات','#/levels'],['مستوى '+a,'#/level/'+a],[(page==='lesson'?'وحدة ':'اختبار وحدة ')+(b||''),'']);
@@ -2228,7 +2293,7 @@ function router(){
     placement:viewPlacement,test:()=>viewTest(a,b),exam:()=>viewExam(a),vocab:viewVocab,
     grammar:viewGrammar,conjugation:viewConjugation,pronunciation:viewPronunciation,sounds:viewSounds,
     review:viewReview,games:viewGames,dashboard:viewDashboard,plan:viewPlan,search:viewSearch,
-    culture:()=>viewCulture(a),practice:()=>viewPractice(a),foundation:()=>viewFoundation(a),exams:()=>viewExams(a,b),library:()=>viewLibrary(a,b,parts[3]),profile:viewProfile,about:viewAbout,privacy:viewPrivacy,credits:viewCredits}[page]||view404)();
+    culture:()=>viewCulture(a),practice:()=>viewPractice(a),foundation:()=>viewFoundation(a),exams:()=>viewExams(a,b),library:()=>viewLibrary(a,b,parts[3]),profile:viewProfile,u:()=>viewPublicProfile(a),about:viewAbout,privacy:viewPrivacy,credits:viewCredits}[page]||view404)();
   if(!main.innerHTML.trim())throw new Error('empty view: '+page);
  }catch(err){
   console.error('MF router error',err);

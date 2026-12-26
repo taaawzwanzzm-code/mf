@@ -12,9 +12,35 @@
 (function(){
 'use strict';
 var FBV='10.12.2', bootP=null, user=null, authMod=null, lastFocus=null, syncing=false;
-var DEV_EMAIL='taaawzwanzzm@gmail.com'; /* Stage 61: developer verified badge, this account only */
+var DEV_EMAIL='mohamedmosha142@gmail.com'; /* Stage 62: ONLY the developer's login email is verified */
+var publicProfile=null, verifyStatus=null;
 function isDev(u){return !!(u&&u.email&&u.email.toLowerCase()===DEV_EMAIL)}
-function badgeHTML(u){return isDev(u)?' <span class="verified-badge" title="حساب موثّق — مطوّر MF" aria-label="حساب موثّق">✓</span>':''}
+function isVerified(u){return isDev(u)||!!(publicProfile&&publicProfile.verified)}
+function badgeHTML(u){return isVerified(u)?' <span class="verified-badge" title="حساب موثّق" aria-label="حساب موثّق">✓</span>':''}
+function currentPhoto(){return (publicProfile&&publicProfile.photo)||(user&&user.photoURL)||''}
+function publicRef(uid){return authMod.fs.doc(authMod.db,'mf_public',uid)}
+function loadPublicProfile(){
+  if(!user||!authMod)return Promise.resolve(null);
+  return authMod.fs.getDoc(publicRef(user.uid)).then(function(snap){
+    if(snap.exists()){publicProfile=snap.data()||{}}
+    else{
+      publicProfile={name:user.displayName||'',photo:user.photoURL||'',verified:isDev(user)};
+      return authMod.fs.setDoc(publicRef(user.uid),publicProfile,{merge:true}).then(function(){return publicProfile});
+    }
+    /* Keep public name/photo fresh, never email. Dev stays verified. */
+    var patch={name:user.displayName||publicProfile.name||''};
+    if(!publicProfile.photo&&user.photoURL)patch.photo=user.photoURL;
+    if(isDev(user))patch.verified=true;
+    publicProfile=Object.assign({},publicProfile,patch);
+    return authMod.fs.setDoc(publicRef(user.uid),patch,{merge:true}).then(function(){return publicProfile});
+  }).then(function(){render();return publicProfile}).catch(function(){return publicProfile});
+}
+function loadVerifyStatus(){
+  if(!user||!authMod||isVerified(user))return Promise.resolve(verifyStatus);
+  return authMod.fs.getDoc(authMod.fs.doc(authMod.db,'mf_verify_requests',user.uid))
+    .then(function(snap){verifyStatus=snap.exists()?(snap.data().status||'pending'):null;return verifyStatus})
+    .catch(function(){return verifyStatus});
+}
 function $(s){return document.querySelector(s)}
 function toast(m){var t=$('#toast');if(!t)return;t.textContent=m;t.classList.add('show');clearTimeout(t._h);t._h=setTimeout(function(){t.classList.remove('show')},3200)}
 function configured(){return !!(window.MF_FIREBASE&&window.MF_FIREBASE.apiKey)}
@@ -37,7 +63,7 @@ function boot(){
     var app=m[0].initializeApp(window.MF_FIREBASE);
     authMod={a:m[1],auth:m[1].getAuth(app),fs:m[2],db:m[2].getFirestore(app)};
     authMod.auth.languageCode='ar';
-    m[1].onAuthStateChanged(authMod.auth,function(u){user=u;flag('mf.signedIn',u?'1':null);render();if(u)syncProgress()});
+    m[1].onAuthStateChanged(authMod.auth,function(u){user=u;publicProfile=null;verifyStatus=null;flag('mf.signedIn',u?'1':null);render();if(u){loadPublicProfile().then(loadVerifyStatus);syncProgress()}});
     /* Complete a redirect sign-in (iOS / popup-blocked fallback).
        getRedirectResult surfaces errors (e.g. unauthorized domain)
        that onAuthStateChanged alone would swallow. */
@@ -93,7 +119,7 @@ function syncProgress(){
     Object.keys(merged).forEach(function(k){try{localStorage.setItem(k,merged[k])}catch(e){}});
     flag('mf.lastSyncAt',String(Date.now()));
     return authMod.fs.setDoc(ref,{name:user.displayName||'',email:user.email||'',
-      photo:user.photoURL||'',progress:merged,updatedAt:Date.now()},{merge:true});
+      photo:currentPhoto(),progress:merged,updatedAt:Date.now()},{merge:true});
   }).then(function(){toast('تقدمك اتحفظ في حسابك')})
     .catch(function(){})
     .finally(function(){syncing=false});
@@ -150,7 +176,7 @@ function render(){
     if(!el)return;
     if(user){
       el.innerHTML='<button type="button" class="user-chip" aria-haspopup="menu" aria-expanded="false" aria-label="حسابي: '+esc(user.displayName||'حسابي')+'">'
-        +(user.photoURL?'<img src="'+esc(user.photoURL)+'" alt="" width="30" height="30" referrerpolicy="no-referrer">'
+        +(currentPhoto()?'<img src="'+esc(currentPhoto())+'" alt="" width="30" height="30" referrerpolicy="no-referrer">'
                         :'<span class="user-ava" aria-hidden="true">'+esc(initials(user.displayName))+'</span>')
         +'<span class="user-name">'+esc(user.displayName||'حسابي')+badgeHTML(user)+'</span></button>'
         +'<div class="user-menu" role="menu" hidden>'
@@ -234,9 +260,63 @@ function updateName(name){
   return boot().then(function(m){
     if(!user)throw new Error('signed-out');
     return m.a.updateProfile(user,{displayName:name}).then(function(){
-      render();syncProgress();toast('اسمك اتحدّث');return name});
+      if(publicProfile)publicProfile.name=name;
+      return authMod.fs.setDoc(publicRef(user.uid),{name:name},{merge:true}).catch(function(){});
+    }).then(function(){render();syncProgress();toast('اسمك اتحدّث');return name});
+  });
+}
+function updatePhoto(dataUrl){
+  if(!dataUrl||dataUrl.length>180000)return Promise.reject(new Error('photo-size'));
+  return boot().then(function(){
+    if(!user)throw new Error('signed-out');
+    if(!publicProfile)publicProfile={name:user.displayName||'',verified:isDev(user)};
+    publicProfile.photo=dataUrl;
+    return authMod.fs.setDoc(publicRef(user.uid),{photo:dataUrl,name:user.displayName||''},{merge:true})
+      .then(function(){render();toast('صورتك اتحدّثت');return dataUrl});
+  });
+}
+function requestVerification(){
+  return boot().then(function(){
+    if(!user)throw new Error('signed-out');
+    if(isVerified(user))return 'verified';
+    return authMod.fs.setDoc(authMod.fs.doc(authMod.db,'mf_verify_requests',user.uid),
+      {uid:user.uid,name:user.displayName||'',photo:currentPhoto(),status:'pending',createdAt:Date.now()},{merge:true})
+      .then(function(){verifyStatus='pending';toast('طلب التوثيق اتبعت');return 'pending'});
+  });
+}
+function listVerifyRequests(){
+  return boot().then(function(){
+    if(!isDev(user))throw new Error('not-admin');
+    var q=authMod.fs.query(authMod.fs.collection(authMod.db,'mf_verify_requests'),
+      authMod.fs.where('status','==','pending'));
+    return authMod.fs.getDocs(q).then(function(snap){
+      var out=[];snap.forEach(function(d){out.push(Object.assign({uid:d.id},d.data()))});return out});
+  });
+}
+function approveVerification(uid){
+  return boot().then(function(){
+    if(!isDev(user))throw new Error('not-admin');
+    return authMod.fs.setDoc(publicRef(uid),{verified:true},{merge:true}).then(function(){
+      return authMod.fs.setDoc(authMod.fs.doc(authMod.db,'mf_verify_requests',uid),
+        {status:'approved',approvedAt:Date.now()},{merge:true});
+    }).then(function(){toast('الحساب بقى موثّق');return true});
+  });
+}
+function fetchPublicProfile(uid){
+  return boot().then(function(){
+    return authMod.fs.getDoc(publicRef(uid)).then(function(snap){
+      if(!snap.exists())return null;
+      var d=snap.data()||{};
+      /* Public view: name + photo + badge ONLY. Email never leaves owner doc. */
+      return {name:d.name||'طالب MF',photo:d.photo||'',verified:!!d.verified};
+    });
   });
 }
 window.MF_AUTH={open:openModal,close:closeModal,user:function(){return user},
-  signOut:signOut,updateName:updateName,isDev:isDev,ready:function(){return boot()}};
+  signOut:signOut,updateName:updateName,updatePhoto:updatePhoto,isDev:isDev,isVerified:isVerified,
+  profileData:function(){return publicProfile},photo:currentPhoto,
+  requestVerification:requestVerification,verifyStatus:function(){return verifyStatus},
+  refreshVerify:loadVerifyStatus,listVerifyRequests:listVerifyRequests,
+  approveVerification:approveVerification,publicProfile:fetchPublicProfile,
+  ready:function(){return boot()}};
 })();
