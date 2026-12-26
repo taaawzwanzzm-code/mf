@@ -155,3 +155,13 @@ Ready pattern (Material/Apple-style button states): browser tap-highlight
 flash removed site-wide (`-webkit-tap-highlight-color:transparent`), pressed
 buttons/cards get subtle shade + scale, focus ring is keyboard-only
 (`:focus-visible`), hover styles do not stick on touch. No ripple/overlay.
+
+## Stage 43 (build 46) — expensive-feel polish tricks
+Ready patterns (concepts only, licence-checked, no code/assets copied):
+animated dark-mode toggle with sun/moon morph + View Transition circular
+reveal from the toggle (web.dev pattern; colour cross-fade fallback,
+instant under reduced-motion), scroll progress bar, nav underline sweep,
+button shine sweep, card hover lift + gold edge, slow Ken Burns drift on
+the real Eiffel hero photo, staggered scroll reveal, slim themed scrollbar.
+All transform/opacity/clip-path; zero new downloads; Lighthouse mobile
+performance 98 (no drop), accessibility 100, SEO 100.

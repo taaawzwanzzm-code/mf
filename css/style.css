@@ -1416,3 +1416,89 @@ summary:active{filter:brightness(.96)}
   .speak:active,.ac-btn:active,.chip:active,.opt:active,.level-card:active,
   .tool:active,.feat a:active,.lib-book:active,.unit-step:active{transform:none}
 }
+
+/* ===== Stage 43: expensive-feel polish (ready patterns, licence-checked) =====
+   Patterns: animated dark-mode toggle + View Transition circular reveal
+   (web.dev), scroll progress bar / reading indicator, nav underline sweep,
+   button shine sweep, card hover lift, Ken Burns hero, staggered scroll
+   reveal. Concepts only — no third-party code/assets copied. All motion is
+   transform/opacity/clip-path, reduced-motion safe, zero new downloads. */
+
+/* Theme flip: new theme reveals as a circle growing from the toggle */
+::view-transition-old(root){animation:none}
+::view-transition-new(root){animation:mf-theme-reveal .55s var(--ease)}
+@keyframes mf-theme-reveal{
+  from{clip-path:circle(0 at var(--vt-x,50%) var(--vt-y,40px))}
+  to{clip-path:circle(var(--vt-r,150vmax) at var(--vt-x,50%) var(--vt-y,40px))}}
+/* Fallback (no View Transitions): brief colour cross-fade, class removed in JS */
+html.theme-anim body,html.theme-anim .topbar,html.theme-anim .card,
+html.theme-anim .tool,html.theme-anim .level-card,html.theme-anim .mobile-nav,
+html.theme-anim .footer,html.theme-anim .btn,html.theme-anim .icon-btn,
+html.theme-anim .opt,html.theme-anim .chip,html.theme-anim input,
+html.theme-anim select,html.theme-anim textarea,html.theme-anim details{
+  transition:background-color .45s var(--ease),color .45s var(--ease),
+    border-color .45s var(--ease)!important}
+/* Sun/moon morph inside the toggle (both icons stay in DOM) */
+#themeBtn{position:relative;overflow:hidden}
+#themeBtn .icon{position:absolute;inset:0;margin:auto;
+  transition:transform .45s var(--ease),opacity .3s var(--ease)}
+#themeBtn .icon-moon{transform:rotate(0) scale(1);opacity:1}
+#themeBtn .icon-sun{display:block;transform:rotate(90deg) scale(.4);opacity:0}
+[data-theme=dark] #themeBtn .icon-moon{display:block;transform:rotate(-90deg) scale(.4);opacity:0}
+[data-theme=dark] #themeBtn .icon-sun{transform:rotate(0) scale(1);opacity:1;color:var(--gold)}
+
+/* Scroll progress (reading indicator) — thin gold bar, transform-only */
+.scroll-progress{position:fixed;top:0;inset-inline-start:0;z-index:60;
+  width:100%;height:3px;pointer-events:none;transform:scaleX(0);
+  transform-origin:right center; /* RTL: grows from the right */
+  background:linear-gradient(90deg,var(--gold-bright),#e8930c,var(--blue))}
+body.exam-locked .scroll-progress{display:none}
+
+/* Nav underline sweep */
+.nav a{position:relative}
+.nav a::after{content:"";position:absolute;inset-inline:14px;bottom:5px;height:2px;
+  border-radius:2px;background:var(--gold-bright);transform:scaleX(0);
+  transform-origin:center;transition:transform .28s var(--ease)}
+@media(hover:hover){.nav a:hover::after{transform:scaleX(1)}}
+.nav a[aria-current="page"]::after{transform:scaleX(1)}
+
+/* Button shine sweep on hover (fine pointers only) */
+.btn{position:relative;overflow:hidden}
+@media(hover:hover) and (pointer:fine){
+  .btn::after{content:"";position:absolute;top:0;bottom:0;width:45%;
+    inset-inline-start:-60%;transform:skewX(-18deg);pointer-events:none;
+    background:linear-gradient(90deg,transparent,rgba(255,255,255,.28),transparent);
+    transition:inset-inline-start .55s var(--ease)}
+  .btn:hover::after{inset-inline-start:115%}
+  /* Card lift + gold edge glow */
+  .tool,.level-card,.lib-book{transition:transform .25s var(--ease),
+    box-shadow .25s var(--ease),border-color .25s var(--ease)}
+  .tool:hover,.level-card:hover,.lib-book:hover{transform:translateY(-4px);
+    box-shadow:var(--shadow-lift);border-color:color-mix(in srgb,var(--gold-bright) 45%,var(--line))}
+  .tool:hover .tool-icon,.level-card:hover .lc-icon{transform:scale(1.08) rotate(-3deg)}
+  .tool-icon,.lc-icon{transition:transform .25s var(--ease)}
+}
+
+/* Hero: very slow Ken Burns drift on the real Eiffel photo (no jumble) */
+.phero{overflow:hidden}
+.phero-img{animation:mf-kenburns 22s var(--ease) infinite alternate;will-change:transform}
+@keyframes mf-kenburns{from{transform:scale(1)}to{transform:scale(1.07)}}
+
+/* Staggered scroll reveal (delay set per element in JS, capped) */
+.reveal.in,.reveal.shown{transition-delay:var(--d,0ms)}
+
+/* Slim themed scrollbar (desktop) */
+@media(pointer:fine){
+  html{scrollbar-width:thin;scrollbar-color:color-mix(in srgb,var(--gold-bright) 55%,var(--line)) transparent}
+  ::-webkit-scrollbar{width:10px;height:10px}
+  ::-webkit-scrollbar-thumb{background:color-mix(in srgb,var(--gold-bright) 45%,var(--line));
+    border-radius:8px;border:2px solid var(--bg)}
+  ::-webkit-scrollbar-track{background:transparent}
+}
+@media(prefers-reduced-motion:reduce){
+  ::view-transition-new(root){animation:none}
+  #themeBtn .icon{transition:none}
+  .phero-img{animation:none}
+  .nav a::after{transition:none}
+  .reveal.in,.reveal.shown{transition-delay:0ms}
+}

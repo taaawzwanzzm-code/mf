@@ -1,5 +1,5 @@
 'use strict';
-const MF_BUILD=45;
+const MF_BUILD=46;
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const LEVELS=['A1','A2','B1','B2','C1','C2'];
@@ -242,8 +242,8 @@ let muted=store.get('muted',false);
 /* Stage 22: heavy data (deep vocab, culture, reading-comp, extra phrases,
    audio map ≈1.9MB) loads after first paint / on demand, not upfront.
    The service worker still precaches it in the background for offline. */
-const MF_LAZY={audio:'data/audio-map.js?v=45',extra:'data/extra.js?v=45',culture:'data/culture.js?v=45',rc:'data/reading-comp.js?v=45',
- libA:'data/library-a.js?v=45',libX:'data/library-extra.js?v=45',slang:'data/slang.js?v=45',libB:'data/library-b.js?v=45',libC:'data/library-c.js?v=45',lib31a:'data/library31-a.js?v=45',lib31b:'data/library31-b.js?v=45',practice:'data/practice31.js?v=45',foundA:'data/found35-a.js?v=45',foundB:'data/found35-b.js?v=45',foundC:'data/found35-c.js?v=45',deepA1:'data/deep-a1.js?v=45',deepA2:'data/deep-a2.js?v=45',deepB1:'data/deep-b1.js?v=45',deepB2:'data/deep-b2.js?v=45',deepC1:'data/deep-c1.js?v=45',deepC2:'data/deep-c2.js?v=45'};
+const MF_LAZY={audio:'data/audio-map.js?v=46',extra:'data/extra.js?v=46',culture:'data/culture.js?v=46',rc:'data/reading-comp.js?v=46',
+ libA:'data/library-a.js?v=46',libX:'data/library-extra.js?v=46',slang:'data/slang.js?v=46',libB:'data/library-b.js?v=46',libC:'data/library-c.js?v=46',lib31a:'data/library31-a.js?v=46',lib31b:'data/library31-b.js?v=46',practice:'data/practice31.js?v=46',foundA:'data/found35-a.js?v=46',foundB:'data/found35-b.js?v=46',foundC:'data/found35-c.js?v=46',deepA1:'data/deep-a1.js?v=46',deepA2:'data/deep-a2.js?v=46',deepB1:'data/deep-b1.js?v=46',deepB2:'data/deep-b2.js?v=46',deepC1:'data/deep-c1.js?v=46',deepC2:'data/deep-c2.js?v=46'};
 const _lazyDone={};
 function loadLazy(name){if(_lazyDone[name])return _lazyDone[name];
  _lazyDone[name]=new Promise(res=>{const s=document.createElement('script');s.src=MF_LAZY[name];
@@ -328,10 +328,27 @@ document.addEventListener('click',e=>{
 /* theme/sound/menu */
 function syncTop(){const dark=document.documentElement.dataset.theme==='dark';
  const tb=$('#themeBtn');
- tb.innerHTML=icon(dark?'sun':'moon');tb.setAttribute('aria-pressed',String(dark));
+ /* Stage 43: keep both sun+moon icons in DOM so CSS can morph between them */
+ if(!tb.querySelector('.icon-sun'))tb.innerHTML='<svg class="icon icon-moon" aria-hidden="true"><use href="#i-moon"/></svg><svg class="icon icon-sun" aria-hidden="true"><use href="#i-sun"/></svg>';
+ tb.setAttribute('aria-pressed',String(dark));
  tb.setAttribute('aria-label',dark?'تفعيل الوضع النهاري':'تفعيل الوضع الليلي');
  decorateNav()}
-$('#themeBtn').onclick=()=>{const t=document.documentElement.dataset.theme==='dark'?'light':'dark';document.documentElement.dataset.theme=t;store.set('theme',t);syncTop()};
+/* Stage 43 theme flip: circular reveal from the toggle button via the
+   View Transition API (ready pattern, web.dev); colour cross-fade fallback;
+   instant under prefers-reduced-motion. */
+$('#themeBtn').onclick=e=>{const t=document.documentElement.dataset.theme==='dark'?'light':'dark';
+ const apply=()=>{document.documentElement.dataset.theme=t;store.set('theme',t);syncTop()};
+ const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+ if(reduced){apply();return}
+ if(document.startViewTransition){
+  const r=e.currentTarget.getBoundingClientRect(),x=r.left+r.width/2,y=r.top+r.height/2;
+  const rad=Math.hypot(Math.max(x,innerWidth-x),Math.max(y,innerHeight-y));
+  document.documentElement.style.setProperty('--vt-x',x+'px');
+  document.documentElement.style.setProperty('--vt-y',y+'px');
+  document.documentElement.style.setProperty('--vt-r',rad+'px');
+  document.startViewTransition(apply);return}
+ document.documentElement.classList.add('theme-anim');apply();
+ setTimeout(()=>document.documentElement.classList.remove('theme-anim'),520)};
 /* Side drawer: slide-in panel + overlay (namethatui nav drawer pattern) */
 let _drawerReturnFocus=null;
 const drawerEl=()=>$('#mobileNav');
@@ -1931,8 +1948,12 @@ function router(){
 const backBtnEl=$('#backBtn');if(backBtnEl)backBtnEl.onclick=goBack;
 const backTopEl=$('#backToTop');
 if(backTopEl){backTopEl.onclick=()=>window.scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});
+ const progEl=$('#scrollProgress');let progTick=false;
  const onScroll=()=>{backTopEl.hidden=window.scrollY<700||document.body.classList.contains('exam-locked');
-  document.body.classList.toggle('scrolled',window.scrollY>8)};
+  document.body.classList.toggle('scrolled',window.scrollY>8);
+  if(progEl&&!progTick){progTick=true;requestAnimationFrame(()=>{progTick=false;
+   const max=document.documentElement.scrollHeight-innerHeight;
+   progEl.style.transform='scaleX('+(max>0?Math.min(1,scrollY/max):0)+')'})}};
  addEventListener('scroll',onScroll,{passive:true});onScroll()}
 window.addEventListener('hashchange',router);
 router();
@@ -2037,7 +2058,7 @@ function animateIn(){const reduced=matchMedia('(prefers-reduced-motion: reduce)'
  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){
   e.target.classList.add('shown');
   io.unobserve(e.target)}}),{threshold:0,rootMargin:'0px 0px -4% 0px'});
- $$('.reveal').forEach(e=>io.observe(e));
+ $$('.reveal').forEach((e,i)=>{e.style.setProperty('--d',((i%6)*60)+'ms');io.observe(e)});
  /* safety net: content must never stay invisible */
  setTimeout(()=>{$$('.reveal').forEach(e=>{
    const r=e.getBoundingClientRect();
