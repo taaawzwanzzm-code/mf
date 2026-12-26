@@ -1,5 +1,5 @@
 'use strict';
-const MF_BUILD=27;
+const MF_BUILD=28;
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const LEVELS=['A1','A2','B1','B2','C1','C2'];
@@ -9,7 +9,7 @@ if(window.applyStage2)applyStage2();
 if(window.applyStage3)applyStage3();
 if(window.applyStage4)applyStage4();
 const allUnits=()=>LEVELS.flatMap(lv=>(D[lv]?.units||[]).map(u=>({lv,u})));
-const LEVEL_HOURS={A1:'<bdi dir="ltr">60–100</bdi> ساعة دراسة · حوالي 3 شهور بساعة يوميًا',A2:'<bdi dir="ltr">100–150</bdi> ساعة · حوالي <bdi dir="ltr">4–6</bdi> شهور بساعة يوميًا',B1:'<bdi dir="ltr">150–200</bdi> ساعة · حوالي <bdi dir="ltr">6–12</bdi> شهر بساعة يوميًا',B2:'حوالي 200 ساعة · حوالي سنة بساعة يوميًا',C1:'<bdi dir="ltr">200+</bdi> ساعة · حوالي سنة أو أكتر بساعة يوميًا',C2:'<bdi dir="ltr">200+</bdi> ساعة · حوالي سنة أو أكتر بساعة يوميًا'};
+const LEVEL_HOURS={A1:'<bdi dir="ltr">60–100</bdi> ساعة للمستوى كله (CEFR) · محتوى الموقع والمكتبة حوالي <bdi dir="ltr">70–90</bdi> ساعة مذاكرة ومراجعة · حوالي 3 شهور بساعة يوميًا',A2:'<bdi dir="ltr">100–150</bdi> ساعة · حوالي <bdi dir="ltr">4–6</bdi> شهور بساعة يوميًا',B1:'<bdi dir="ltr">150–200</bdi> ساعة · حوالي <bdi dir="ltr">6–12</bdi> شهر بساعة يوميًا',B2:'حوالي 200 ساعة للمستوى كله (CEFR) · محتوى الموقع والمكتبة حوالي <bdi dir="ltr">110–140</bdi> ساعة، والباقي ممارسة ومراجعة · حوالي سنة بساعة يوميًا',C1:'<bdi dir="ltr">200+</bdi> ساعة للمستوى كله (CEFR) · محتوى الموقع والمكتبة حوالي <bdi dir="ltr">120–150</bdi> ساعة، والباقي قراءة وممارسة · حوالي سنة أو أكتر بساعة يوميًا',C2:'<bdi dir="ltr">200+</bdi> ساعة للمستوى كله (CEFR) · محتوى الموقع والمكتبة حوالي <bdi dir="ltr">130–160</bdi> ساعة، والباقي قراءة وممارسة · حوالي سنة أو أكتر بساعة يوميًا'};
 const deepUnit=(lv,id)=>((window.MF_DEEP||{})[lv]||{})[id]||null;
 const deepWords=(lv,id)=>{const d=deepUnit(lv,id);return d?(d.vocab||[]).map(w=>({fr:w[0],base:w[1],ar:w[2],gender:w[3],ipa:w[4],ex:w[5],exAr:w[6],audio:''})):[]};
 const allWords=()=>allUnits().flatMap(({lv,u})=>[...u.vocab.map(w=>({...w,lv,unit:u.id,topic:u.titleAr})),...deepWords(lv,u.id).map(w=>({...w,lv,unit:u.id,topic:u.titleAr}))]);
@@ -99,7 +99,7 @@ users:'<circle cx="9" cy="8" r="3.5"/><path d="M3 20c0-3.3 2.7-5.5 6-5.5s6 2.2 6
 feather:'<path d="M20 4c-6 0-12 4-13.5 11L5 20l1.5-1.5C13 17 20 11 20 4z"/><path d="M5 20C8 14 12 10 17 7"/>',
 crown:'<path d="M2.5 18h19"/><path d="M3.5 18L2 8l5.5 4L12 5l4.5 7L22 8l-1.5 10z"/>'};
 const icon=(n,cls='')=>`<svg class="icon ${cls}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">${ICON_PATHS[n]||''}</svg>`;
-const NAV_ICONS={'#/home':'home','#/levels':'layers','#/placement':'target','#/vocab':'book','#/review':'refresh','#/grammar':'blocks','#/conjugation':'repeat','#/pronunciation':'mic','#/games':'game','#/plan':'calendar','#/dashboard':'chart','#/search':'search','#/culture':'globe','#/about':'info','#/privacy':'shield','#/credits':'file'};
+const NAV_ICONS={'#/home':'home','#/levels':'layers','#/placement':'target','#/vocab':'book','#/review':'refresh','#/grammar':'blocks','#/conjugation':'repeat','#/pronunciation':'mic','#/games':'game','#/plan':'calendar','#/dashboard':'chart','#/search':'search','#/culture':'globe','#/library':'book','#/about':'info','#/privacy':'shield','#/credits':'file'};
 function decorateNav(){document.querySelectorAll('.nav a,.drawer-links a,.footer nav a').forEach(a=>{const n=NAV_ICONS[a.getAttribute('href')];if(n&&!a.querySelector('.icon'))a.insertAdjacentHTML('afterbegin',icon(n,'nav-icon'))});
  const mb=$('#menuBtn');if(mb&&!mb.querySelector('.icon'))mb.innerHTML=icon('menu')}
 
@@ -108,8 +108,8 @@ let muted=store.get('muted',false);
 /* Stage 22: heavy data (deep vocab, culture, reading-comp, extra phrases,
    audio map ≈1.9MB) loads after first paint / on demand, not upfront.
    The service worker still precaches it in the background for offline. */
-const MF_LAZY={audio:'data/audio-map.js?v=27',extra:'data/extra.js?v=27',culture:'data/culture.js?v=27',rc:'data/reading-comp.js?v=27',
- deepA1:'data/deep-a1.js?v=27',deepA2:'data/deep-a2.js?v=27',deepB1:'data/deep-b1.js?v=27',deepB2:'data/deep-b2.js?v=27',deepC1:'data/deep-c1.js?v=27',deepC2:'data/deep-c2.js?v=27'};
+const MF_LAZY={audio:'data/audio-map.js?v=28',extra:'data/extra.js?v=28',culture:'data/culture.js?v=28',rc:'data/reading-comp.js?v=28',
+ libA:'data/library-a.js?v=28',libB:'data/library-b.js?v=28',libC:'data/library-c.js?v=28',deepA1:'data/deep-a1.js?v=28',deepA2:'data/deep-a2.js?v=28',deepB1:'data/deep-b1.js?v=28',deepB2:'data/deep-b2.js?v=28',deepC1:'data/deep-c1.js?v=28',deepC2:'data/deep-c2.js?v=28'};
 const _lazyDone={};
 function loadLazy(name){if(_lazyDone[name])return _lazyDone[name];
  _lazyDone[name]=new Promise(res=>{const s=document.createElement('script');s.src=MF_LAZY[name];
@@ -755,7 +755,7 @@ const foldAr=v=>String(v??'').replace(/[\u064B-\u0652\u0640]/g,'')
 const foldQ=q=>foldAr(foldFr(q)).trim();
 let _dictIndex=null,_dictKey='';
 function dictDataReady(){return LEVELS.every(lv=>(window.MF_DEEP||{})[lv])&&!!window.MF_EXTRA&&!!window.MF_CULTURE}
-function ensureDictData(){return Promise.all([...LEVELS.map(lv=>loadLazy('deep'+lv)),loadLazy('extra'),loadLazy('culture')])}
+function ensureDictData(){return Promise.all([...LEVELS.map(lv=>loadLazy('deep'+lv)),loadLazy('extra'),loadLazy('culture'),loadLazy('libA'),loadLazy('libB'),loadLazy('libC')])}
 function allPhrases(){const out=[];
  allUnits().forEach(({lv,u})=>{const d=deepUnit(lv,u.id);
   (d?.phrases||[]).forEach(p=>out.push({fr:p[0],ar:p[1],lv,unit:u.id,kind:'عبارة'}));
@@ -1310,9 +1310,14 @@ function viewSearch(){main.innerHTML=`<h2 class="title">${icon('search','section
   if(q.length<2){$('#searchOut').innerHTML='';return}
   const{words,phrases}=dictSearch(q,'');
   const fq=foldQ(q);
+  const libHits=[];const LIB=window.MF_LIBRARY||{};
+  for(const lv of LEVELS){const L=LIB[lv];if(!L)continue;
+   for(const kind of['stories','conversations','readings'])(L[kind]||[]).forEach((it,i)=>{
+    if(foldFr(it.t).includes(fq)||foldAr(it.ta).includes(fq))libHits.push({lv,t:it.t,ta:it.ta,href:`#/library/${lv}/${kind}/${i}`})})}
   const us=allUnits().filter(({u})=>foldAr(u.titleAr).includes(fq)||foldFr(u.grammar.title).includes(fq)||foldFr(u.titleFr||'').includes(fq)).slice(0,20);
   $('#searchOut').innerHTML=`<h3>كلمات (${words.length})</h3>${words.slice(0,30).map(w=>`<p><span class="fr" lang="fr"><strong>${esc(w.fr)}</strong></span> <span class="fr" lang="fr">${esc(w.ipa||'')}</span> — ${esc(w.ar)} <span class="pill">${w.lv}</span> <a href="#/lesson/${w.lv}/${w.unit}">وحدة ${w.unit}</a> ${speakBtn(w.base,w.audio)}</p>`).join('')||'<p class="muted">لا نتائج</p>'}
   ${phrases.length?`<h3>عبارات وتعبيرات (${phrases.length})</h3>${phrases.slice(0,20).map(p=>`<p><span class="pill">${esc(p.kind)}</span> <span class="fr" lang="fr"><strong>${esc(p.fr)}</strong></span> — ${esc(p.ar)} <span class="pill">${p.lv}</span> ${speakBtn(p.fr)}</p>`).join('')}`:''}
+  ${libHits.length?`<h3>من المكتبة (${libHits.length})</h3>${libHits.map(h=>`<p><span class="pill">${h.lv}</span> <a href="${h.href}"><span class="fr" lang="fr"><strong>${esc(h.t)}</strong></span> — ${esc(h.ta)}</a></p>`).join('')}`:''}
   <h3>وحدات وقواعد (${us.length})</h3>${us.map(({lv,u})=>`<p><a href="#/lesson/${lv}/${u.id}">${lv} · وحدة ${u.id}: ${esc(u.titleAr)}</a> — قاعدة <span class="fr" lang="fr">${esc(u.grammar.title)}</span></p>`).join('')||'<p class="muted">لا نتائج</p>'}`};
  let deb;$('#siteQ').oninput=()=>{clearTimeout(deb);deb=setTimeout(run,120)};
  if(!dictDataReady())ensureDictData().then(()=>{if($('#siteQ')&&$('#siteQ').value.trim().length>=2)run()})}
@@ -1353,12 +1358,54 @@ function viewCulture(lv){const cur=LEVELS.includes(lv)?lv:(state.placement||'A1'
   <p class="fr" lang="fr"><strong>${esc(n[1])}</strong></p>${speakBtn(n[1])}
   <p>${esc(n[2])}</p></article>`).join('')}</div></section>
  <p><a class="btn ghost" href="#/level/${cur}">ارجع لخطة مستوى ${cur}</a></p>`}
+
+/* ===== Stage 27: library — graded stories, conversations, readings ===== */
+const LIB_KINDS={stories:['قصص وروايات قصيرة','book'],conversations:['محادثات','message'],readings:['نصوص قراءة','file']};
+function libItemHTML(lv,kind,it,idx){
+ const words=it.paras?it.paras.reduce((n,p)=>n+p[0].split(/\s+/).length,0)
+  :(it.lines||[]).reduce((n,l)=>n+l[1].split(/\s+/).length,0);
+ return `<article class="card lib-card"><span class="pill">${lv}</span> <span class="pill">${LIB_KINDS[kind][0]}</span>
+ <h3 class="fr" lang="fr">${esc(it.t)}</h3><p>${esc(it.ta)}</p>
+ <p class="muted">${words} كلمة فرنسية · ترجمة عربية · صوت مسجل · أسئلة فهم</p>
+ <p><a class="btn small" href="#/library/${lv}/${kind}/${idx}">اقرأ واسمع</a></p></article>`}
+function viewLibrary(lv,kind,idx){
+ const cur=LEVELS.includes(lv)?lv:(state.placement||'A1');
+ const L=(window.MF_LIBRARY||{})[cur];
+ const pills=`<nav class="filter-pills" aria-label="اختر المستوى">${LEVELS.map(l=>`<a class="btn small ${l===cur?'gold':'ghost'}" href="#/library/${l}" ${l===cur?'aria-current="page"':''}>${l}</a>`).join('')}</nav>`;
+ if(!L){main.innerHTML=`<h2 class="title">${icon('book','section-icon')} مكتبة MF</h2>${pills}<p class="muted">المكتبة بتتحمل…</p>`;return}
+ if(kind&&LIB_KINDS[kind]&&idx!==undefined&&(L[kind]||[])[+idx]){
+  const it=L[kind][+idx];
+  const body=it.lines?it.lines.map((l,i)=>`<div class="bubble ${i%2?'alt':''}"><strong class="fr" lang="fr">${esc(l[0])} :</strong> <span class="fr" lang="fr">${esc(l[1])}</span> ${speakBtn(l[1])}<br><span class="muted">${esc(l[2])}</span></div>`).join('')
+   :it.paras.map(p=>`<div class="lib-para"><p class="fr reading-text" lang="fr">${esc(p[0])}</p>${speakBtn(p[0])}<p class="muted">${esc(p[1])}</p></div>`).join('');
+  main.innerHTML=`<h2 class="title fr" lang="fr">${esc(it.t)}</h2><p class="muted">${esc(it.ta)} · ${cur} · ${LIB_KINDS[kind][0]} — اقرأ الفرنساوي الأول، اسمعه، وبعدين بص على الترجمة.</p>
+  <section class="block">${body}</section>
+  <section class="block"><h3 class="title">${icon('star','section-icon')} كلمات مهمة من النص</h3>
+  <ul class="extra-list">${(it.vocab||[]).map(v=>`<li class="extra-phrase"><div><span class="fr" lang="fr"><strong>${esc(v[0])}</strong></span> — ${esc(v[1])}</div>${speakBtn(v[0])}</li>`).join('')}</ul></section>
+  <section class="block"><h3 class="title">${icon('target','section-icon')} أسئلة فهم</h3>
+  ${(it.qs||[]).map((q,qi)=>`<div class="exercise lib-q" data-q="${qi}"><p><strong>${qi+1}.</strong> <span class="fr" lang="fr">${esc(q[0])}</span></p>
+   <div class="opts">${q[1].map((o,oi)=>`<button type="button" class="opt" data-oi="${oi}"><span class="fr" lang="fr">${esc(o)}</span></button>`).join('')}</div>
+   <p class="fb" hidden></p></div>`).join('')}</section>
+  <p><a class="btn ghost" href="#/library/${cur}">ارجع لمكتبة ${cur}</a></p>`;
+  main.querySelectorAll('.lib-q').forEach((el,qi)=>{const q=it.qs[qi];
+   el.querySelectorAll('.opt').forEach(btn=>btn.onclick=()=>{const oi=+btn.dataset.oi,ok=oi===q[2];
+    el.querySelectorAll('.opt').forEach((b,bi)=>{b.disabled=true;if(bi===q[2])b.classList.add('correct');else if(bi===oi)b.classList.add('wrong')});
+    const fb=el.querySelector('.fb');fb.hidden=false;
+    fb.innerHTML=(ok?'أحسنت! ':'مش دي. ')+esc(q[3]||'');if(ok)addXP(5,'سؤال مكتبة')})});
+  return}
+ const total=Object.keys(LIB_KINDS).reduce((n,k)=>n+(L[k]||[]).length,0);
+ main.innerHTML=`<h2 class="title">${icon('book','section-icon')} مكتبة MF — قصص ومحادثات وقراءة</h2>
+ <p class="muted">مكتبة متدرجة على مستواك: قصص وروايات قصيرة ومحادثات ونصوص قراءة أصلية، كلها مترجمة وبصوت فرنسي مسجل وأسئلة فهم. في مستوى ${cur} عندك ${total} نص، والمكتبة كلها 96 نص على الست مستويات وبتكبر.</p>
+ ${pills}
+ ${Object.keys(LIB_KINDS).map(k=>`<section class="block"><h3 class="title">${icon(LIB_KINDS[k][1],'section-icon')} ${LIB_KINDS[k][0]} — ${cur}</h3>
+ <div class="grid c2">${(L[k]||[]).map((it,i)=>libItemHTML(cur,k,it,i)).join('')}</div></section>`).join('')}`}
+
 function view404(){main.innerHTML=`<div class="card" style="text-align:center"><div class="celebrate">${icon('compass')}</div>
  <h2>الصفحة دي مش موجودة</h2><p><a class="btn" href="#/home">ارجع للرئيسية</a></p></div>`}
 const navStack=[];
 function backFallback(parts){const[page,a,b]=parts;
  if(page==='lesson'&&a)return'#/level/'+a;
  if(page==='test'&&a&&b)return'#/lesson/'+a+'/'+b;
+ if(page==='library'&&a)return'#/library/'+a;
  if(page==='level'||page==='exam')return'#/levels';
  return'#/home'}
 function goBack(){const cur=navStack[navStack.length-1];
@@ -1373,7 +1420,7 @@ const ROUTE_TITLES={home:'MF — تعلّم الفرنسية من الصفر إ�
  test:'اختبار الوحدة — MF',exam:'امتحان المستوى — MF',vocab:'المفردات والقاموس — MF',
  grammar:'مرجع القواعد — MF',conjugation:'مدرب التصريف — MF',pronunciation:'تدريب النطق — MF',
  review:'المراجعة الذكية — MF',games:'الألعاب — MF',dashboard:'لوحة تقدمي — MF',
- plan:'خطة الدراسة — MF',search:'البحث — MF',culture:'تعبيرات وثقافة — MF',about:'عن MF',privacy:'الخصوصية — MF',credits:'المصادر والتراخيص — MF'};
+ plan:'خطة الدراسة — MF',search:'البحث — MF',culture:'تعبيرات وثقافة — MF',library:'مكتبة MF — قصص ومحادثات وقراءة',about:'عن MF',privacy:'الخصوصية — MF',credits:'المصادر والتراخيص — MF'};
 function router(){if(location.hash==='#main'){main.focus();return}
  runRouteCleanups();stopAudio();closeMenu();
  const curHash=location.hash&&location.hash.startsWith('#/')?location.hash:'#/home';
@@ -1395,7 +1442,7 @@ function router(){if(location.hash==='#main'){main.focus();return}
     placement:viewPlacement,test:()=>viewTest(a,b),exam:()=>viewExam(a),vocab:viewVocab,
     grammar:viewGrammar,conjugation:viewConjugation,pronunciation:viewPronunciation,
     review:viewReview,games:viewGames,dashboard:viewDashboard,plan:viewPlan,search:viewSearch,
-    culture:()=>viewCulture(a),about:viewAbout,privacy:viewPrivacy,credits:viewCredits}[page]||view404)();
+    culture:()=>viewCulture(a),library:()=>viewLibrary(a,b,parts[3]),about:viewAbout,privacy:viewPrivacy,credits:viewCredits}[page]||view404)();
   if(!main.innerHTML.trim())throw new Error('empty view: '+page);
  }catch(err){
   console.error('MF router error',err);
@@ -1406,7 +1453,7 @@ function router(){if(location.hash==='#main'){main.focus();return}
    [...h.attributes].forEach(at=>h1.setAttribute(at.name,at.value));h1.innerHTML=h.innerHTML;h.replaceWith(h1)}}
  if(page!=='home'&&!main.querySelector('h2'))main.querySelectorAll('h3').forEach(h=>{const n=document.createElement('h2');
    [...h.attributes].forEach(at=>n.setAttribute(at.name,at.value));n.classList.add('h3like');n.innerHTML=h.innerHTML;h.replaceWith(n)});
- const need=page==='lesson'?['extra','rc','deep'+a]:page==='culture'?['culture']:[];
+ const need=page==='lesson'?['extra','rc','deep'+a]:page==='culture'?['culture']:page==='library'?['libA','libB','libC']:[];
  if(need.length&&need.some(n=>!lazyReady(n))){const hash=location.hash;
   Promise.all(need.map(loadLazy)).then(()=>{if(location.hash===hash)router()})}
  main.focus({preventScroll:true})}
@@ -1574,7 +1621,7 @@ function viewHome(){const done=Object.keys(state.done).length;const due=dueCards
       ['#/search','بحث وقاموس','دور على أي كلمة بالعربي أو الفرنساوي واسمعها فورًا.','search'],
       ['#/games','ألعاب مفردات','ذاكرة وسمع ومذكر ومؤنث وتحدي سرعة، بمستواك.','game'],
       ['#/plan','خطة دراسة','خطة على قد وقتك، وتقدمك محفوظ على جهازك.','calendar'],
-      ['#/culture','تعبيرات وثقافة','تعبيرات اصطلاحية وملاحظات عن فرنسا والعالم الفرانكفوني، بمستواك وبصوت مسجل.','globe']]
+      ['#/library','المكتبة','قصص وروايات قصيرة ومحادثات ونصوص قراءة على مستواك، مترجمة وبصوت مسجل وأسئلة فهم.','book'],['#/culture','تعبيرات وثقافة','تعبيرات اصطلاحية وملاحظات عن فرنسا والعالم الفرانكفوني، بمستواك وبصوت مسجل.','globe']]
      .map(t=>`<a class="tool reveal" href="${t[0]}"><span class="tool-icon">${icon(t[3])}</span><h3>${t[1]}</h3><p>${t[2]}</p><span class="text-link">افتح ←</span></a>`).join('')}
   </div></section>
  <section class="split rev reveal">

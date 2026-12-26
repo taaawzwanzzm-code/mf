@@ -1,10 +1,10 @@
-const CACHE='mf-v27-stage26';
+const CACHE='mf-v28-stage27';
 const MEDIA='mf-media-v1'; /* audio/video/images survive version bumps */
 const CORE=['./','index.html','css/style.css','js/app.js','assets/logo.svg','assets/photos/hero-paris.webp','assets/photos/hero-paris-sm.webp','assets/photos/cafe-sm.webp','assets/photos/study-sm.webp','assets/photos/library-sm.webp','assets/photos/croissant-sm.webp','assets/photos/eiffel-sm.webp','manifest.webmanifest','version.json','404.html','sitemap.xml','robots.txt','assets/icon-192.png','assets/icon-512.png',
 'data/a1.js','data/a2.js','data/b1.js','data/b2.js','data/c1.js','data/c2.js',
 'data/parts/s2-a1a.js','data/parts/s2-a1b.js','data/parts/s2-a2a.js','data/parts/s2-a2b.js','data/stage2-loader.js',
 'data/parts/s3-b1a.js','data/parts/s3-b1b.js','data/parts/s3-b2a.js','data/parts/s3-b2b.js','data/stage3-loader.js',
-'data/audio-map.js','data/extra.js','data/culture.js','data/reading-comp.js','data/deep-a1.js','data/deep-a2.js','data/deep-b1.js','data/deep-b2.js','data/deep-c1.js','data/deep-c2.js','data/parts/s4-c1a.js','data/parts/s4-c1b.js','data/parts/s4-c2a.js','data/parts/s4-c2b.js','data/stage4-loader.js'];
+'data/audio-map.js','data/extra.js','data/culture.js','data/library-a.js','data/library-b.js','data/library-c.js','data/reading-comp.js','data/deep-a1.js','data/deep-a2.js','data/deep-b1.js','data/deep-b2.js','data/deep-c1.js','data/deep-c2.js','data/parts/s4-c1a.js','data/parts/s4-c1b.js','data/parts/s4-c2a.js','data/parts/s4-c2b.js','data/stage4-loader.js'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(CACHE)
  .then(c=>Promise.allSettled(CORE.map(u=>c.add(u))))
  .then(()=>self.skipWaiting()))});

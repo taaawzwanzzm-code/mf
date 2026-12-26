@@ -921,3 +921,8 @@ h2.h3like{font-size:1.12rem}
 @media(prefers-reduced-motion:reduce){.level-card{transition:none}}
 
 .brand-mark{object-fit:contain}.footer-logo{object-fit:contain;display:block;margin-bottom:.35rem}
+
+/* Stage 27 library */
+.lib-para{margin:0 0 1.1rem}.lib-para .reading-text{margin-bottom:.35rem}
+.lib-card h3{margin:.5rem 0 .25rem}.lib-q .opts{display:flex;flex-wrap:wrap;gap:.5rem;margin:.6rem 0}
+.lib-q .opt{cursor:pointer}.lib-q .opt.correct{outline:2px solid #1a9e54}.lib-q .opt.wrong{outline:2px solid #d33}
