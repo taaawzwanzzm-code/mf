@@ -1,5 +1,5 @@
 'use strict';
-const MF_BUILD=53;
+const MF_BUILD=54;
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const LEVELS=['A1','A2','B1','B2','C1','C2'];
@@ -242,8 +242,8 @@ let muted=store.get('muted',false);
 /* Stage 22: heavy data (deep vocab, culture, reading-comp, extra phrases,
    audio map ≈1.9MB) loads after first paint / on demand, not upfront.
    The service worker still precaches it in the background for offline. */
-const MF_LAZY={audio:'data/audio-map.js?v=53',extra:'data/extra.js?v=53',culture:'data/culture.js?v=53',rc:'data/reading-comp.js?v=53',
- libA:'data/library-a.js?v=53',libX:'data/library-extra.js?v=53',slang:'data/slang.js?v=53',libB:'data/library-b.js?v=53',libC:'data/library-c.js?v=53',lib31a:'data/library31-a.js?v=53',lib31b:'data/library31-b.js?v=53',practice:'data/practice31.js?v=53',foundA:'data/found35-a.js?v=53',foundB:'data/found35-b.js?v=53',foundC:'data/found35-c.js?v=53',deepA1:'data/deep-a1.js?v=53',deepA2:'data/deep-a2.js?v=53',deepB1:'data/deep-b1.js?v=53',deepB2:'data/deep-b2.js?v=53',deepC1:'data/deep-c1.js?v=53',deepC2:'data/deep-c2.js?v=53'};
+const MF_LAZY={audio:'data/audio-map.js?v=54',extra:'data/extra.js?v=54',culture:'data/culture.js?v=54',rc:'data/reading-comp.js?v=54',
+ libA:'data/library-a.js?v=54',libX:'data/library-extra.js?v=54',slang:'data/slang.js?v=54',libB:'data/library-b.js?v=54',libC:'data/library-c.js?v=54',lib31a:'data/library31-a.js?v=54',lib31b:'data/library31-b.js?v=54',lib51:'data/library51.js?v=54',practice:'data/practice31.js?v=54',foundA:'data/found35-a.js?v=54',foundB:'data/found35-b.js?v=54',foundC:'data/found35-c.js?v=54',deepA1:'data/deep-a1.js?v=54',deepA2:'data/deep-a2.js?v=54',deepB1:'data/deep-b1.js?v=54',deepB2:'data/deep-b2.js?v=54',deepC1:'data/deep-c1.js?v=54',deepC2:'data/deep-c2.js?v=54'};
 const _lazyDone={};
 function loadLazy(name){if(_lazyDone[name])return _lazyDone[name];
  _lazyDone[name]=new Promise(res=>{const s=document.createElement('script');s.src=MF_LAZY[name];
@@ -1751,7 +1751,7 @@ function libShelfHTML(lv,kind,limit){
 function libCrumbs(parts){return `<nav class="crumbs" aria-label="مسار التنقل">${parts.map((p,i)=>
  i===parts.length-1?`<span aria-current="page">${p[0]}</span>`:`<a href="${p[1]}">${p[0]}</a><span aria-hidden="true">‹</span>`).join('')}</nav>`}
 function mergeLibraryExtra(){window.MF_LIBRARY=window.MF_LIBRARY||{};
- for(const X of [window.MF_LIBRARY_EXTRA,window.MF_LIBRARY31]){if(!X||X._merged)continue;
+ for(const X of [window.MF_LIBRARY_EXTRA,window.MF_LIBRARY31,window.MF_LIBRARY51]){if(!X||X._merged)continue;
   for(const lv of Object.keys(X)){window.MF_LIBRARY[lv]=window.MF_LIBRARY[lv]||{};
    for(const k of Object.keys(X[lv])){window.MF_LIBRARY[lv][k]=[...(window.MF_LIBRARY[lv][k]||[]),...X[lv][k]]}}
   X._merged=true}}
@@ -1976,7 +1976,7 @@ function router(){
    [...h.attributes].forEach(at=>h1.setAttribute(at.name,at.value));h1.innerHTML=h.innerHTML;h.replaceWith(h1)}}
  if(page!=='home'&&!main.querySelector('h2'))main.querySelectorAll('h3').forEach(h=>{const n=document.createElement('h2');
    [...h.attributes].forEach(at=>n.setAttribute(at.name,at.value));n.classList.add('h3like');n.innerHTML=h.innerHTML;h.replaceWith(n)});
- const need=page==='lesson'?['extra','rc','deep'+a]:page==='culture'?['culture','slang']:page==='library'?['libA','libB','libC','libX','lib31a','lib31b']:page==='practice'?['practice']:page==='foundation'?[{A1:'foundA',A2:'foundA',B1:'foundB',B2:'foundB',C1:'foundC',C2:'foundC'}[a]||'foundA']:page==='placement'?LEVELS.map(l=>'deep'+l):page==='exam'?['deep'+a]:[];
+ const need=page==='lesson'?['extra','rc','deep'+a]:page==='culture'?['culture','slang']:page==='library'?['libA','libB','libC','libX','lib31a','lib31b','lib51']:page==='practice'?['practice']:page==='foundation'?[{A1:'foundA',A2:'foundA',B1:'foundB',B2:'foundB',C1:'foundC',C2:'foundC'}[a]||'foundA']:page==='placement'?LEVELS.map(l=>'deep'+l):page==='exam'?['deep'+a]:[];
  if(need.length&&need.some(n=>!lazyReady(n))){const hash=location.hash;
   Promise.all(need.map(loadLazy)).then(()=>{if(location.hash===hash)router()})}
  applyExplainMode(main);watchFusha();syncExplainToggle();document.body.classList.add('app-ready');
@@ -2154,7 +2154,7 @@ function viewHome(){const done=Object.keys(state.done).length;const due=dueCards
   <div class="lib-home-in">
    <p class="lib-hero-eyebrow">${icon('book')} مكتبة MF</p>
    <h2>عندنا مكتبة فرنسية كاملة</h2>
-   <p>180 قصة ورواية قصيرة ومحادثة ونص قراءة، مرتبين على رفوف من A1 لحد C2 — كل نص بصوت فرنسي مسجل وترجمة عربية وأسئلة فهم. اقرأ واسمع على قد مستواك، واطلع رف رف.</p>
+   <p>216 قصة ورواية قصيرة ومحادثة ونص قراءة، مرتبين على رفوف من A1 لحد C2 — كل نص بصوت فرنسي مسجل وترجمة عربية وأسئلة فهم. اقرأ واسمع على قد مستواك، واطلع رف رف.</p>
    <div class="lib-home-chips">${LEVELS.map(l=>`<a href="#/library/${l}">${icon(LEVEL_META[l].icon)} رف ${l}</a>`).join('')}</div>
    <div class="hero-cta"><a class="btn gold big" href="#/library">ادخل المكتبة</a>
    <a class="btn ghost big" href="#/library/${state.placement||'A1'}/stories">ابدأ بقصة على مستواك</a></div>

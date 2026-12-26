@@ -47,8 +47,8 @@ for the official validator.
 ## CEFR/CECRL coverage matrix (summary)
 
 Per level: 12 units, 720 vocab entries (3,978 unique lemmas site-wide),
-216+ dialogue lines, 12 animated dialogue videos, 30 library texts
-(68,081 French words measured site-wide), 16 idioms, 8 slang items,
+216+ dialogue lines, 12 animated dialogue videos, 36 library texts
+(76,560 French words measured site-wide), 16 idioms, 8 slang items,
 practice bank, foundation/completion pack, recorded audio everywhere.
 
 - **A1–A2**: strongest alignment; can-do objectives, foundation start
