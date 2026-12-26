@@ -1,5 +1,5 @@
 'use strict';
-const MF_BUILD=14;
+const MF_BUILD=15;
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const LEVELS=['A1','A2','B1','B2','C1','C2'];
@@ -176,11 +176,11 @@ function viewLesson(lv,id){const L=D[lv],u=L?.units.find(x=>x.id===+id);if(!u)re
  main.innerHTML=`<a href="#/level/${lv}">← مستوى ${lv}</a>
  <h2 class="title">وحدة ${u.id}: ${esc(u.titleAr)}</h2>
  <div class="card"><h3>${icon('target','section-icon')} هدف الوحدة</h3><p>${esc(u.objective)}</p></div>
- <section class="block"><h2 class="title">${icon('book','section-icon')} المفردات (15 كلمة)</h2><div style="overflow:auto"><table>
- <thead><tr><th>الفرنساوي</th><th>النطق IPA</th><th>النوع</th><th>المعنى</th><th>مثال</th><th>اسمع</th></tr></thead><tbody>
- ${u.vocab.map(w=>`<tr><td class="fr" lang="fr"><strong>${esc(w.fr)}</strong></td><td class="fr">${esc(w.ipa)}</td><td><span class="gender ${w.gender==='مؤنث'?'f':'m'}">${esc(w.gender)}</span></td><td>${esc(w.ar)}</td>
- <td><span class="fr" lang="fr">${esc(w.ex)}</span><br><span class="muted">${esc(w.exAr)}</span></td><td>${speakBtn(w.base,w.audio)}</td></tr>`).join('')}
- </tbody></table></div><p><button class="btn small" id="addSrs">${icon('plus')} ضيف كلمات الوحدة للمراجعة الذكية</button></p></section>
+ <section class="block"><h2 class="title">${icon('book','section-icon')} المفردات (15 كلمة)</h2><div class="vocab-list">
+ ${u.vocab.map(w=>`<article class="vocab-card"><div class="vocab-head"><span class="vocab-word fr" lang="fr">${esc(w.fr)}</span><span class="gender ${w.gender==='مؤنث'?'f':'m'}">${esc(w.gender)}</span><span class="vocab-ipa fr" lang="fr">${esc(w.ipa)}</span></div>
+ <p class="vocab-ar">${esc(w.ar)}</p><p class="vocab-ex fr" lang="fr">${esc(w.ex)}</p><p class="vocab-exar muted">${esc(w.exAr)}</p>
+ <div class="vocab-audio">${speakBtn(w.base,w.audio)}</div></article>`).join('')}
+ </div><p><button class="btn small" id="addSrs">${icon('plus')} ضيف كلمات الوحدة للمراجعة الذكية</button></p></section>
  <section class="block card"><h2 class="title">${icon('blocks','section-icon')} القاعدة: <span class="fr" lang="fr">${esc(u.grammar.title)}</span></h2>
  <p><strong>${esc(u.grammar.titleAr)}</strong> — ${esc(u.grammar.when)}</p><p class="fr" lang="fr">${esc(u.grammar.form)}</p>
  ${u.grammar.examples.map(e=>`<p><span class="fr" lang="fr">${esc(e.t)}</span> ${speakBtn(e.t)}<br><span class="muted">${esc(e.ar)}</span></p>`).join('')}
@@ -265,12 +265,11 @@ function viewExam(lv){if(!D[lv])return view404();const words=allWords().filter(w
 function viewVocab(){main.innerHTML=`<h2 class="title">${icon('book','section-icon')} المفردات والقاموس</h2>
  <div class="grid c2"><input id="dictQ" type="search" placeholder="ابحث بالفرنساوي أو العربي…" aria-label="بحث في القاموس">
  <select id="dictLv" aria-label="المستوى"><option value="">كل المستويات</option>${LEVELS.map(l=>`<option>${l}</option>`).join('')}</select></div>
- <p class="muted" id="dictCount"></p><div style="overflow:auto"><table><thead><tr><th>الكلمة</th><th>IPA</th><th>النوع</th><th>المعنى</th><th>المستوى</th><th>اسمع</th></tr></thead>
- <tbody id="dictBody"></tbody></table></div>`;
+ <p class="muted" id="dictCount"></p><div class="vocab-list" id="dictBody"></div>`;
  const render=()=>{const q=$('#dictQ').value.trim().toLowerCase(),lv=$('#dictLv').value;
   const fold=v=>v.toLowerCase().replace(/[’]/g,"'").normalize('NFD').replace(/[\u0300-\u036f]/g,'');const all=allWords().filter(w=>(!lv||w.lv===lv)&&(!q||fold(w.fr).includes(fold(q))||fold(w.base).includes(fold(q))||w.ar.includes(q)));const rows=all.slice(0,200);
   $('#dictCount').textContent=`${all.length} نتيجة${all.length>200?' (بيعرض أول 200)':''}`;
-  $('#dictBody').innerHTML=rows.map(w=>`<tr><td class="fr" lang="fr"><strong>${esc(w.fr)}</strong></td><td class="fr">${esc(w.ipa)}</td><td>${esc(w.gender)}</td><td>${esc(w.ar)}</td><td><span class="pill">${w.lv}</span></td><td>${speakBtn(w.base,w.audio)}</td></tr>`).join('')};
+  $('#dictBody').innerHTML=rows.map(w=>`<article class="vocab-card"><div class="vocab-head"><span class="vocab-word fr" lang="fr">${esc(w.fr)}</span><span class="gender ${w.gender==='مؤنث'?'f':'m'}">${esc(w.gender)}</span><span class="vocab-ipa fr" lang="fr">${esc(w.ipa)}</span><span class="pill">${w.lv}</span></div><p class="vocab-ar">${esc(w.ar)}</p><div class="vocab-audio">${speakBtn(w.base,w.audio)}</div></article>`).join('')};
  $('#dictQ').oninput=render;$('#dictLv').onchange=render;render()}
 function viewGrammar(){main.innerHTML=`<h2 class="title">${icon('blocks','section-icon')} مرجع القواعد</h2>
  ${LEVELS.map(lv=>`<section class="block"><h3>${lv} — ${D[lv].nameAr}</h3><div class="grid c2">
@@ -290,7 +289,7 @@ function viewConjugation(){const verbs=Object.keys(VERBS);
  <div id="conjTable" style="margin-top:1rem"></div></div>
  <div class="card" style="margin-top:1rem"><h3>اختبر نفسك</h3><div id="conjQuiz"></div></div>`;
  const render=()=>{const v=$('#verbSel').value;
-  $('#conjTable').innerHTML=`<table><thead><tr><th>الضمير</th><th>المضارع</th><th>اسمع</th></tr></thead><tbody>
+  $('#conjTable').innerHTML=`<table class="conj-table"><thead><tr><th>الضمير</th><th>المضارع</th><th>اسمع</th></tr></thead><tbody>
   ${VERBS[v].map((f,i)=>`<tr><td class="fr" lang="fr">${PERSONS[i]}</td><td class="fr" lang="fr"><strong>${esc(f)}</strong></td><td>${speakBtn(f)}</td></tr>`).join('')}</tbody></table>
   <p class="muted">أزمنة تانية هتلاقيها مشروحة في دروس القواعد: الماضي المركب، الناقص، المستقبل، الشرطي، والمنصوب (subjonctif) في المستويات المتقدمة.</p>`;
   const i=Math.floor(Math.random()*6),opts=shuffle([VERBS[v][i],...sample(VERBS[v],3,VERBS[v][i])]);
@@ -429,7 +428,7 @@ function viewPrivacy(){main.innerHTML=`<div class="card"><h2 class="title">ال�
  <li>تقدر تصدّر تقدمك أو تمسحه في أي وقت من <a href="#/dashboard">لوحة التقدم</a>.</li>
  <li>الخطوط والمكتبات الحركية بتتحمل من شبكات توصيل عامة (Google Fonts وjsDelivr) عند توفر الإنترنت، والموقع يشتغل من غيرها.</li></ul></div>`}
 function viewCredits(){main.innerHTML=`<div class="card"><h2 class="title">المصادر والتراخيص</h2>
- <table><thead><tr><th>العنصر</th><th>المصدر</th><th>الترخيص</th></tr></thead><tbody>
+ <table class="credits-table"><thead><tr><th>العنصر</th><th>المصدر</th><th>الترخيص</th></tr></thead><tbody>
  <tr><td>المحتوى التعليمي (مفردات، قواعد، حوارات)</td><td>محتوى أصلي مكتوب لمشروع MF وame</td><td>أصلي</td></tr>
  <tr><td>الصوت الفرنسي — الكلمات والجمل والقراءة والمتحدثة الأولى في الحوارات</td><td>Piper TTS — صوت fr_FR-siwis (مدوّنة SIWIS، جامعة إدنبرة)</td><td>CC BY 4.0 (بيانات الصوت)</td></tr>
  <tr><td>الصوت الفرنسي — المتحدث الثاني في الحوارات</td><td>Piper TTS — صوت fr_FR-gilles (CSS10 / LibriVox، قراءة Gilles G. Le Blanc)</td><td>CC0 (بيانات الصوت)</td></tr>
