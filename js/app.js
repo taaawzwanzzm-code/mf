@@ -1,5 +1,5 @@
 'use strict';
-const MF_BUILD=30;
+const MF_BUILD=31;
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const LEVELS=['A1','A2','B1','B2','C1','C2'];
@@ -101,7 +101,7 @@ crown:'<path d="M2.5 18h19"/><path d="M3.5 18L2 8l5.5 4L12 5l4.5 7L22 8l-1.5 10z
 languages:'<path d="M4 5.5h8.5M8.2 3.8v1.7c0 3.8-2 7-4.2 8.8"/><path d="M5.8 8.6c1 2.8 3 5 5.7 6.2"/><path d="m13.2 20.5 4-9.5 4 9.5M14.7 17h4.9"/>',
 sparkle:'<path d="M12 3.5 13.8 9l5.7 2-5.7 2L12 18.5 10.2 13 4.5 11l5.7-2z"/>'};
 const icon=(n,cls='')=>`<svg class="icon ${cls}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">${ICON_PATHS[n]||''}</svg>`;
-const NAV_ICONS={'#/home':'home','#/levels':'layers','#/placement':'target','#/vocab':'book','#/review':'refresh','#/grammar':'blocks','#/conjugation':'repeat','#/pronunciation':'mic','#/games':'game','#/plan':'calendar','#/dashboard':'chart','#/search':'search','#/culture':'globe','#/library':'book','#/about':'info','#/privacy':'shield','#/credits':'file'};
+const NAV_ICONS={'#/home':'home','#/levels':'layers','#/placement':'target','#/vocab':'book','#/review':'refresh','#/grammar':'blocks','#/conjugation':'repeat','#/pronunciation':'mic','#/sounds':'headphones','#/games':'game','#/plan':'calendar','#/dashboard':'chart','#/search':'search','#/culture':'globe','#/library':'book','#/about':'info','#/privacy':'shield','#/credits':'file'};
 function decorateNav(){document.querySelectorAll('.nav a,.drawer-links a').forEach(a=>{const n=NAV_ICONS[a.getAttribute('href')];if(n&&!a.querySelector('.icon'))a.insertAdjacentHTML('afterbegin',icon(n,'nav-icon'))});
  const mb=$('#menuBtn');if(mb&&!mb.querySelector('.icon'))mb.innerHTML=icon('menu')}
 
@@ -110,8 +110,8 @@ let muted=store.get('muted',false);
 /* Stage 22: heavy data (deep vocab, culture, reading-comp, extra phrases,
    audio map ≈1.9MB) loads after first paint / on demand, not upfront.
    The service worker still precaches it in the background for offline. */
-const MF_LAZY={audio:'data/audio-map.js?v=30',extra:'data/extra.js?v=30',culture:'data/culture.js?v=30',rc:'data/reading-comp.js?v=30',
- libA:'data/library-a.js?v=30',libB:'data/library-b.js?v=30',libC:'data/library-c.js?v=30',deepA1:'data/deep-a1.js?v=30',deepA2:'data/deep-a2.js?v=30',deepB1:'data/deep-b1.js?v=30',deepB2:'data/deep-b2.js?v=30',deepC1:'data/deep-c1.js?v=30',deepC2:'data/deep-c2.js?v=30'};
+const MF_LAZY={audio:'data/audio-map.js?v=31',extra:'data/extra.js?v=31',culture:'data/culture.js?v=31',rc:'data/reading-comp.js?v=31',
+ libA:'data/library-a.js?v=31',libX:'data/library-extra.js?v=31',slang:'data/slang.js?v=31',libB:'data/library-b.js?v=31',libC:'data/library-c.js?v=31',deepA1:'data/deep-a1.js?v=31',deepA2:'data/deep-a2.js?v=31',deepB1:'data/deep-b1.js?v=31',deepB2:'data/deep-b2.js?v=31',deepC1:'data/deep-c1.js?v=31',deepC2:'data/deep-c2.js?v=31'};
 const _lazyDone={};
 function loadLazy(name){if(_lazyDone[name])return _lazyDone[name];
  _lazyDone[name]=new Promise(res=>{const s=document.createElement('script');s.src=MF_LAZY[name];
@@ -1044,6 +1044,32 @@ function viewPronunciation(){let rec=null,chunks=[],stream=null,sr=null;
    if(ok)addXP(10,'للنطق الصح')};
   r.onerror=()=>{$('#srOut').textContent='محصلش تعرف على الكلام، حاول تاني في مكان هادي.'};
   r.start();toast('اتكلم بالفرنساوي دلوقتي…')}}
+
+/* Stage 30: phonetics / liaison / spelling mini-course (prompt gap) */
+const SOUNDS=[
+ ['الأصوات الصعبة على العرب','u /y/ غير ou /u/، وé غير è، والأصوات الأنفية an/en/on/in.',[
+  ['Tu as vu la rue ?','شفت الشارع؟ (u ضيقة)'],['Tout est sous la table.','كل حاجة تحت الترابيزة. (ou)'],
+  ['Le café est fermé.','القهوة مقفولة. (é)'],['Mon père est très fier.','أبويا فخور جدًا. (è)'],
+  ['Enfant, vent, temps','طفل، هوا، وقت — صوت أنفي an/en'],['Bon, nom, pont','كويس، اسم، كوبري — صوت أنفي on'],
+  ['Vin, pain, matin','نبيذ، عيش، صباح — صوت أنفي in'],['Je veux du pain et du vin.','عايز عيش ونبيذ.']]],
+ ['الربط Liaison','آخر حرف صامت بيتنطق لما الكلمة اللي بعدها تبدأ بصوت متحرك، في حالات معروفة: les/nous/vous + كلمة، والصفة قبل الاسم.',[
+  ['Les amis arrivent.','الأصحاب جايين. (les‿amis)'],['Nous avons un examen.','عندنا امتحان. (nous‿avons)'],
+  ['Vous êtes en retard.','إنتو متأخرين. (vous‿êtes)'],['Un petit enfant joue.','طفل صغير بيلعب. (petit‿enfant)'],
+  ['Ils ont deux enfants.','عندهم طفلين. (deux‿enfants)'],['Mon ami habite ici.','صاحبي ساكن هنا. (mon‿ami)']]],
+ ['الحروف الصامتة والإملاء','آخر حرف غالبًا صامت، وتركيبات ثابتة: eau=«و»، ou=«و»، oi=«وا»، gn=«ني»، ill=«ي»، ch=«ش»، qu=«ك».',[
+  ['Le petit chat est trop gros.','القط الصغير تخين قوي.'],['Beaucoup de gens parlent français.','ناس كتير بتتكلم فرنساوي.'],
+  ['La fille travaille à la montagne.','البنت بتشتغل في الجبل.'],['Pourquoi tu pars ce soir ?','ليه مسافر الليلة؟'],
+  ['Qui cherche trouve.','اللي يدور يلاقي.'],['Chaque chose a son temps.','كل حاجة ليها وقتها.']]],
+ ['النبر والإيقاع','النبر في الفرنساوي على آخر مقطع منطوق من المجموعة، والجملة بتتقال كمجموعات معنى مش كلمة كلمة.',[
+  ['Je vais à la maison demain matin.','هروح البيت بكره الصبح.'],['Elle parle français très bien.','هي بتتكلم فرنساوي كويس جدًا.'],
+  ['Nous étudions ensemble tous les jours.','بندرس مع بعض كل يوم.'],['C\'est une très bonne idée.','دي فكرة كويسة جدًا.']]]];
+function viewSounds(){main.innerHTML=`<h2 class="title">${icon('headphones','section-icon')} الأصوات والربط والإملاء</h2>
+ <p class="muted">الأساس الصوتي اللي بيخلي نطقك مفهوم وسمعك يلقط الكلام بسرعته الطبيعية. اسمع كل مثال بصوته المسجل، وببطء، وكرر بصوت عالي.</p>
+ ${SOUNDS.map(sec=>`<section class="block"><h3 class="title">${icon('volume','section-icon')} ${sec[0]}</h3>
+ <p class="muted">${sec[1]}</p><ul class="extra-list">${sec[2].map(x=>`<li class="extra-phrase"><div>
+ <span class="fr" lang="fr"><strong>${esc(x[0])}</strong></span><br><span class="muted">${esc(x[1])}</span></div>
+ ${speakBtn(x[0])}</li>`).join('')}</ul></section>`).join('')}
+ <p><a class="btn gold" href="#/pronunciation">درّب نطقك دلوقتي</a> <a class="btn ghost" href="#/lesson/A1/1">ارجع لأول درس</a></p>`}
 function dueCards(){const t=today();return Object.entries(state.srs).filter(([,c])=>c&&c.due<=t).map(([k,c])=>({...c,_k:k}))}
 function srsForecast(days=7){const out=[];
  for(let i=0;i<days;i++){const d=addDaysLocal(i);
@@ -1356,6 +1382,12 @@ function viewCulture(lv){const cur=LEVELS.includes(lv)?lv:(state.placement||'A1'
  <div class="grid c2">${C.notes.map(n=>`<article class="card culture-note"><h3>${esc(n[0])}</h3>
   <p class="fr" lang="fr"><strong>${esc(n[1])}</strong></p>${speakBtn(n[1])}
   <p>${esc(n[2])}</p></article>`).join('')}</div></section>
+ <section class="block"><h3 class="title">${icon('message','section-icon')} عامية وسجلات الكلام — ${cur}</h3>
+ <p class="muted">ازاي الكلام بيتقال فعلًا بين الناس، وفرق الرسمي عن العامي، عشان تفهم وماتستخدمش العامي في مكان رسمي.</p>
+ <ul class="extra-list">${((window.MF_SLANG||{})[cur]||[]).map(x=>`<li class="extra-phrase"><div>
+  <span class="fr" lang="fr"><strong>${esc(x.fr)}</strong></span> <span class="pill gold">${esc(x.reg)}</span> — ${esc(x.ar)}<br>
+  <span class="fr muted" lang="fr">${esc(x.ex)}</span><br><span class="muted">${esc(x.exAr)}</span></div>
+  <span class="idiom-audio"><span class="va-label">التعبير</span>${speakBtn(x.fr)}<span class="va-label">المثال</span>${speakBtn(x.ex)}</span></li>`).join('')}</ul></section>
  <p><a class="btn ghost" href="#/level/${cur}">ارجع لخطة مستوى ${cur}</a></p>`}
 
 /* ===== Stage 27/28: library — organized shelves: levels → categories → texts ===== */
@@ -1389,7 +1421,13 @@ function libShelfHTML(lv,kind,limit){
  </section>`}
 function libCrumbs(parts){return `<nav class="crumbs" aria-label="مسار التنقل">${parts.map((p,i)=>
  i===parts.length-1?`<span aria-current="page">${p[0]}</span>`:`<a href="${p[1]}">${p[0]}</a><span aria-hidden="true">‹</span>`).join('')}</nav>`}
-function viewLibrary(lv,kind,idx){
+function mergeLibraryExtra(){const X=window.MF_LIBRARY_EXTRA;if(!X||X._merged)return;
+ window.MF_LIBRARY=window.MF_LIBRARY||{};
+ for(const lv of Object.keys(X)){window.MF_LIBRARY[lv]=window.MF_LIBRARY[lv]||{};
+  for(const k of Object.keys(X[lv])){window.MF_LIBRARY[lv][k]=[...(window.MF_LIBRARY[lv][k]||[]),...X[lv][k]]}}
+ X._merged=true}
+const libWordsTotal=lv=>Object.values((window.MF_LIBRARY||{})[lv]||{}).flat().reduce((n,it)=>n+libWordsOf(it),0);
+function viewLibrary(lv,kind,idx){mergeLibraryExtra();
  const LIB=window.MF_LIBRARY||{};
  /* Landing: looks like a library, organized by level shelves */
  if(!lv||!LEVELS.includes(lv)){
@@ -1402,10 +1440,10 @@ function viewLibrary(lv,kind,idx){
     <h1>مكتبة فرنسية كاملة،<br>مرتبة على مستواك</h1>
     <p>قصص وروايات قصيرة ومحادثات ونصوص قراءة أصلية من A1 لحد C2 — كل نص بصوت فرنسي مسجل وترجمة عربية وأسئلة فهم.</p>
     <ul class="lib-stats">
-     <li><strong>96</strong><span>نصًا متدرجًا</span></li>
-     <li><strong>36,156</strong><span>كلمة فرنسية</span></li>
+     <li><strong>${LEVELS.reduce((n,l)=>n+Object.keys(LIB_KINDS).reduce((m,k)=>m+libCount(l,k),0),0)}</strong><span>نصًا متدرجًا</span></li>
+     <li><strong>${LEVELS.reduce((n,l)=>n+libWordsTotal(l),0).toLocaleString('en-US')}</strong><span>كلمة فرنسية</span></li>
      <li><strong>6</strong><span>مستويات A1–C2</span></li>
-     <li><strong>288</strong><span>سؤال فهم</span></li></ul>
+     <li><strong>${LEVELS.reduce((n,l)=>n+Object.keys(LIB_KINDS).reduce((m,k)=>m+libCount(l,k),0),0)*3}</strong><span>سؤال فهم</span></li></ul>
     <div class="hero-cta"><a class="btn gold big" href="#/library/${mine}">ادخل رف مستواك ${mine}</a>
     <a class="btn glass big" href="#/placement">مش عارف مستواك؟ اعرفه الأول</a></div>
    </div></section>
@@ -1422,7 +1460,7 @@ function viewLibrary(lv,kind,idx){
      <span class="lib-level-code" lang="fr">${l}</span>
      <strong>${D[l].nameAr}</strong>
      <span class="lib-level-counts">${icon('book')} ${libCount(l,'stories')} قصص · ${icon('message')} ${libCount(l,'conversations')} محادثات · ${icon('file')} ${libCount(l,'readings')} قراءة</span>
-     <span class="muted">${LIB_WORDS[l].toLocaleString('ar-EG')} كلمة فرنسية بصوتها وترجمتها</span>
+     <span class="muted">${libWordsTotal(l).toLocaleString('ar-EG')} كلمة فرنسية بصوتها وترجمتها</span>
      <span class="text-link">ادخل رف ${l} ←</span></a>`}).join('')}
    </div></section>
   <section class="block"><h2 class="title big-title">${icon('sparkle','section-icon')} أقسام المكتبة</h2>
@@ -1473,7 +1511,7 @@ function viewLibrary(lv,kind,idx){
  main.innerHTML=`${libCrumbs([['المكتبة','#/library'],['رف '+cur]])}
  <section class="lib-level-hero"><span class="lib-level-icon big">${icon(LEVEL_META[cur].icon)}</span>
   <div><h2 class="title">رف ${cur} — ${D[cur].nameAr}</h2>
-  <p class="muted">${total} نص مرتبين في 3 أقسام: قصص، محادثات، ونصوص قراءة — ${LIB_WORDS[cur].toLocaleString('ar-EG')} كلمة فرنسية، كلها مترجمة وبصوت مسجل وأسئلة فهم. ابدأ بالقصص، وبعدين المحادثات، وبعدين القراءة.</p></div></section>
+  <p class="muted">${total} نص مرتبين في 3 أقسام: قصص، محادثات، ونصوص قراءة — ${libWordsTotal(cur).toLocaleString('ar-EG')} كلمة فرنسية، كلها مترجمة وبصوت مسجل وأسئلة فهم. ابدأ بالقصص، وبعدين المحادثات، وبعدين القراءة.</p></div></section>
  ${pills}
  ${Object.keys(LIB_KINDS).map(k=>libShelfHTML(cur,k,3)).join('')}`}
 
@@ -1497,7 +1535,7 @@ function goBack(){const cur=navStack[navStack.length-1];
 const ROUTE_TITLES={home:'MF — تعلّم الفرنسية من الصفر إلى C2',levels:'المستويات A1–C2 — MF',
  level:'خطة المستوى — MF',lesson:'درس — MF',placement:'اختبار تحديد المستوى — MF',
  test:'اختبار الوحدة — MF',exam:'امتحان المستوى — MF',vocab:'المفردات والقاموس — MF',
- grammar:'مرجع القواعد — MF',conjugation:'مدرب التصريف — MF',pronunciation:'تدريب النطق — MF',
+ grammar:'مرجع القواعد — MF',conjugation:'مدرب التصريف — MF',pronunciation:'تدريب النطق — MF',sounds:'الأصوات والربط والإملاء — MF',
  review:'المراجعة الذكية — MF',games:'الألعاب — MF',dashboard:'لوحة تقدمي — MF',
  plan:'خطة الدراسة — MF',search:'البحث — MF',culture:'تعبيرات وثقافة — MF',library:'مكتبة MF — قصص ومحادثات وقراءة',about:'عن MF',privacy:'الخصوصية — MF',credits:'المصادر والتراخيص — MF'};
 function router(){if(location.hash==='#main'){main.focus();return}
@@ -1519,7 +1557,7 @@ function router(){if(location.hash==='#main'){main.focus();return}
  try{
   ({home:viewHome,levels:viewLevels,level:()=>viewLevel(a),lesson:()=>viewLesson(a,b),
     placement:viewPlacement,test:()=>viewTest(a,b),exam:()=>viewExam(a),vocab:viewVocab,
-    grammar:viewGrammar,conjugation:viewConjugation,pronunciation:viewPronunciation,
+    grammar:viewGrammar,conjugation:viewConjugation,pronunciation:viewPronunciation,sounds:viewSounds,
     review:viewReview,games:viewGames,dashboard:viewDashboard,plan:viewPlan,search:viewSearch,
     culture:()=>viewCulture(a),library:()=>viewLibrary(a,b,parts[3]),about:viewAbout,privacy:viewPrivacy,credits:viewCredits}[page]||view404)();
   if(!main.innerHTML.trim())throw new Error('empty view: '+page);
@@ -1532,7 +1570,7 @@ function router(){if(location.hash==='#main'){main.focus();return}
    [...h.attributes].forEach(at=>h1.setAttribute(at.name,at.value));h1.innerHTML=h.innerHTML;h.replaceWith(h1)}}
  if(page!=='home'&&!main.querySelector('h2'))main.querySelectorAll('h3').forEach(h=>{const n=document.createElement('h2');
    [...h.attributes].forEach(at=>n.setAttribute(at.name,at.value));n.classList.add('h3like');n.innerHTML=h.innerHTML;h.replaceWith(n)});
- const need=page==='lesson'?['extra','rc','deep'+a]:page==='culture'?['culture']:page==='library'?['libA','libB','libC']:page==='placement'?LEVELS.map(l=>'deep'+l):page==='exam'?['deep'+a]:[];
+ const need=page==='lesson'?['extra','rc','deep'+a]:page==='culture'?['culture','slang']:page==='library'?['libA','libB','libC','libX']:page==='placement'?LEVELS.map(l=>'deep'+l):page==='exam'?['deep'+a]:[];
  if(need.length&&need.some(n=>!lazyReady(n))){const hash=location.hash;
   Promise.all(need.map(loadLazy)).then(()=>{if(location.hash===hash)router()})}
  main.focus({preventScroll:true})}
