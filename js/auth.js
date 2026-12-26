@@ -63,7 +63,7 @@ function boot(){
     var app=m[0].initializeApp(window.MF_FIREBASE);
     authMod={a:m[1],auth:m[1].getAuth(app),fs:m[2],db:m[2].getFirestore(app)};
     authMod.auth.languageCode='ar';
-    m[1].onAuthStateChanged(authMod.auth,function(u){user=u;publicProfile=null;verifyStatus=null;flag('mf.signedIn',u?'1':null);render();if(u){loadPublicProfile().then(loadVerifyStatus);syncProgress()}});
+    m[1].onAuthStateChanged(authMod.auth,function(u){user=u;publicProfile=null;verifyStatus=null;flag('mf.signedIn',u?'1':null);flag('mf.displayName',u&&u.displayName?u.displayName:null);render();if(u){loadPublicProfile().then(loadVerifyStatus);syncProgress()}});
     /* Complete a redirect sign-in (iOS / popup-blocked fallback).
        getRedirectResult surfaces errors (e.g. unauthorized domain)
        that onAuthStateChanged alone would swallow. */
@@ -78,7 +78,7 @@ function boot(){
   return bootP;
 }
 function localProgress(){
-  var out={},skip={'mf.reloadedFor':1,'mf.signedIn':1,'mf.authRedirect':1,'mf.lastSyncAt':1};
+  var out={},skip={'mf.reloadedFor':1,'mf.signedIn':1,'mf.displayName':1,'mf.authRedirect':1,'mf.lastSyncAt':1};
   try{for(var i=0;i<localStorage.length;i++){var k=localStorage.key(i);
     if(k&&k.indexOf('mf.')===0&&!skip[k])out[k]=localStorage.getItem(k)}}catch(e){}
   return out;
@@ -158,7 +158,7 @@ function signOut(){
   closeMenus();
   if(!authMod)return;
   authMod.a.signOut(authMod.auth).then(function(){
-    flag('mf.signedIn',null);
+    flag('mf.signedIn',null);flag('mf.displayName',null);
     toast('خرجت من حسابك، تقدمك محفوظ على الجهاز');
   }).catch(function(){toast('حصلت مشكلة في الخروج، جرب تاني')});
 }
@@ -193,6 +193,12 @@ function render(){
   if(note)note.hidden=configured();
   var gb=$('#googleBtn');
   if(gb&&!gb.classList.contains('loading'))gb.disabled=!configured();
+  /* Stage 66: welcome title carries the signed-in name as written in
+     the site; guests keep the plain welcome. */
+  var wh=document.querySelector('.phero h1');
+  if(wh){var wn=user&&user.displayName?user.displayName:(getFlag('mf.signedIn')==='1'?(getFlag('mf.displayName')||''):'');
+    wh.innerHTML=wn?('مرحبًا بك '+esc(wn)+'<br>في <span class="phero-brand" dir="ltr">MF</span> لتعلم اللغة الفرنسية')
+                   :'مرحبًا بك في <span class="phero-brand" dir="ltr">MF</span><br>لتعلم اللغة الفرنسية';}
 }
 function focusables(m){
   return Array.prototype.filter.call(
@@ -256,7 +262,7 @@ function updateName(name){
   return boot().then(function(m){
     if(!user)throw new Error('signed-out');
     return m.a.updateProfile(user,{displayName:name}).then(function(){
-      if(publicProfile)publicProfile.name=name;
+      if(publicProfile)publicProfile.name=name;flag('mf.displayName',name);
       return authMod.fs.setDoc(publicRef(user.uid),{name:name},{merge:true}).catch(function(){});
     }).then(function(){render();syncProgress();toast('اسمك اتحدّث');return name});
   });
