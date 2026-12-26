@@ -1,5 +1,5 @@
 'use strict';
-const MF_BUILD=28;
+const MF_BUILD=29;
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const LEVELS=['A1','A2','B1','B2','C1','C2'];
@@ -97,7 +97,9 @@ clock:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/>',
 sprout:'<path d="M12 22v-8"/><path d="M12 14C12 10 9 7 4.5 7c0 4.5 3 7 7.5 7z"/><path d="M12 11c0-4 3-7 7.5-7 0 4.5-3 7-7.5 7z"/>',
 users:'<circle cx="9" cy="8" r="3.5"/><path d="M3 20c0-3.3 2.7-5.5 6-5.5s6 2.2 6 5.5"/><path d="M16 5.2a3.5 3.5 0 0 1 0 6.3M18.5 14.8c1.7.8 2.5 2.5 2.5 5.2"/>',
 feather:'<path d="M20 4c-6 0-12 4-13.5 11L5 20l1.5-1.5C13 17 20 11 20 4z"/><path d="M5 20C8 14 12 10 17 7"/>',
-crown:'<path d="M2.5 18h19"/><path d="M3.5 18L2 8l5.5 4L12 5l4.5 7L22 8l-1.5 10z"/>'};
+crown:'<path d="M2.5 18h19"/><path d="M3.5 18L2 8l5.5 4L12 5l4.5 7L22 8l-1.5 10z"/>',
+languages:'<path d="M4 5.5h8.5M8.2 3.8v1.7c0 3.8-2 7-4.2 8.8"/><path d="M5.8 8.6c1 2.8 3 5 5.7 6.2"/><path d="m13.2 20.5 4-9.5 4 9.5M14.7 17h4.9"/>',
+sparkle:'<path d="M12 3.5 13.8 9l5.7 2-5.7 2L12 18.5 10.2 13 4.5 11l5.7-2z"/>'};
 const icon=(n,cls='')=>`<svg class="icon ${cls}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">${ICON_PATHS[n]||''}</svg>`;
 const NAV_ICONS={'#/home':'home','#/levels':'layers','#/placement':'target','#/vocab':'book','#/review':'refresh','#/grammar':'blocks','#/conjugation':'repeat','#/pronunciation':'mic','#/games':'game','#/plan':'calendar','#/dashboard':'chart','#/search':'search','#/culture':'globe','#/library':'book','#/about':'info','#/privacy':'shield','#/credits':'file'};
 function decorateNav(){document.querySelectorAll('.nav a,.drawer-links a,.footer nav a').forEach(a=>{const n=NAV_ICONS[a.getAttribute('href')];if(n&&!a.querySelector('.icon'))a.insertAdjacentHTML('afterbegin',icon(n,'nav-icon'))});
@@ -108,8 +110,8 @@ let muted=store.get('muted',false);
 /* Stage 22: heavy data (deep vocab, culture, reading-comp, extra phrases,
    audio map ≈1.9MB) loads after first paint / on demand, not upfront.
    The service worker still precaches it in the background for offline. */
-const MF_LAZY={audio:'data/audio-map.js?v=28',extra:'data/extra.js?v=28',culture:'data/culture.js?v=28',rc:'data/reading-comp.js?v=28',
- libA:'data/library-a.js?v=28',libB:'data/library-b.js?v=28',libC:'data/library-c.js?v=28',deepA1:'data/deep-a1.js?v=28',deepA2:'data/deep-a2.js?v=28',deepB1:'data/deep-b1.js?v=28',deepB2:'data/deep-b2.js?v=28',deepC1:'data/deep-c1.js?v=28',deepC2:'data/deep-c2.js?v=28'};
+const MF_LAZY={audio:'data/audio-map.js?v=29',extra:'data/extra.js?v=29',culture:'data/culture.js?v=29',rc:'data/reading-comp.js?v=29',
+ libA:'data/library-a.js?v=29',libB:'data/library-b.js?v=29',libC:'data/library-c.js?v=29',deepA1:'data/deep-a1.js?v=29',deepA2:'data/deep-a2.js?v=29',deepB1:'data/deep-b1.js?v=29',deepB2:'data/deep-b2.js?v=29',deepC1:'data/deep-c1.js?v=29',deepC2:'data/deep-c2.js?v=29'};
 const _lazyDone={};
 function loadLazy(name){if(_lazyDone[name])return _lazyDone[name];
  _lazyDone[name]=new Promise(res=>{const s=document.createElement('script');s.src=MF_LAZY[name];
@@ -173,14 +175,11 @@ document.addEventListener('click',e=>{
  if(b)speak(b.dataset.speak,b.dataset.act==='slow',b.dataset.audio,b.closest('.audio-ctl'))});
 /* theme/sound/menu */
 function syncTop(){const dark=document.documentElement.dataset.theme==='dark';
- const tb=$('#themeBtn'),sb=$('#soundBtn');
+ const tb=$('#themeBtn');
  tb.innerHTML=icon(dark?'sun':'moon');tb.setAttribute('aria-pressed',String(dark));
  tb.setAttribute('aria-label',dark?'تفعيل الوضع النهاري':'تفعيل الوضع الليلي');
- sb.innerHTML=icon(muted?'volx':'volume');sb.setAttribute('aria-pressed',String(!!muted));
- sb.classList.toggle('is-muted',!!muted);
- sb.setAttribute('aria-label',muted?'تشغيل أصوات الواجهة':'كتم أصوات الواجهة');decorateNav()}
+ decorateNav()}
 $('#themeBtn').onclick=()=>{const t=document.documentElement.dataset.theme==='dark'?'light':'dark';document.documentElement.dataset.theme=t;store.set('theme',t);syncTop()};
-$('#soundBtn').onclick=()=>{muted=!muted;store.set('muted',muted);syncTop();beep(true)};
 /* Side drawer: slide-in panel + overlay (namethatui nav drawer pattern) */
 let _drawerReturnFocus=null;
 const drawerEl=()=>$('#mobileNav');
@@ -1359,25 +1358,92 @@ function viewCulture(lv){const cur=LEVELS.includes(lv)?lv:(state.placement||'A1'
   <p>${esc(n[2])}</p></article>`).join('')}</div></section>
  <p><a class="btn ghost" href="#/level/${cur}">ارجع لخطة مستوى ${cur}</a></p>`}
 
-/* ===== Stage 27: library — graded stories, conversations, readings ===== */
-const LIB_KINDS={stories:['قصص وروايات قصيرة','book'],conversations:['محادثات','message'],readings:['نصوص قراءة','file']};
-function libItemHTML(lv,kind,it,idx){
- const words=it.paras?it.paras.reduce((n,p)=>n+p[0].split(/\s+/).length,0)
-  :(it.lines||[]).reduce((n,l)=>n+l[1].split(/\s+/).length,0);
- return `<article class="card lib-card"><span class="pill">${lv}</span> <span class="pill">${LIB_KINDS[kind][0]}</span>
- <h3 class="fr" lang="fr">${esc(it.t)}</h3><p>${esc(it.ta)}</p>
- <p class="muted">${words} كلمة فرنسية · ترجمة عربية · صوت مسجل · أسئلة فهم</p>
- <p><a class="btn small" href="#/library/${lv}/${kind}/${idx}">اقرأ واسمع</a></p></article>`}
+/* ===== Stage 27/28: library — organized shelves: levels → categories → texts ===== */
+const LIB_KINDS={stories:['قصص وروايات قصيرة','book','قصص أصلية متدرجة على مستواك، من حكايات قصيرة لرواية قصيرة كاملة.'],
+ conversations:['محادثات','message','حوارات مواقف حقيقية بصوتين، سطر بسطر مع الترجمة.'],
+ readings:['نصوص قراءة','file','نصوص عن الثقافة والحياة اليومية والعالم الفرنكوفوني.']};
+const LIB_WORDS={A1:2236,A2:3149,B1:4751,B2:6761,C1:8409,C2:10850};
+const libWordsOf=it=>it.paras?it.paras.reduce((n,p)=>n+p[0].split(/\s+/).length,0)
+ :(it.lines||[]).reduce((n,l)=>n+l[1].split(/\s+/).length,0);
+const libCount=(lv,k)=>((window.MF_LIBRARY||{})[lv]||{})[k]?.length||0;
+function libBookHTML(lv,kind,it,idx){
+ const words=libWordsOf(it),mins=Math.max(1,Math.round(words/90));
+ return `<a class="lib-book" href="#/library/${lv}/${kind}/${idx}">
+  <span class="lib-cover cov-${kind}"><span class="lib-cover-icon">${icon(LIB_KINDS[kind][1])}</span>
+   <span class="lib-cover-lv" lang="fr">${lv}</span>
+   <span class="lib-cover-title fr" lang="fr">${esc(it.t)}</span></span>
+  <span class="lib-book-in"><strong>${esc(it.ta)}</strong>
+   <span class="lib-book-meta">${icon('clock')} حوالي ${mins} دقائق قراءة واستماع · ${words} كلمة</span>
+   <span class="lib-book-meta">${icon('headphones')} صوت مسجل · ${icon('languages')} ترجمة عربية · ${icon('target')} أسئلة فهم</span>
+   <span class="text-link">اقرأ واسمع ←</span></span></a>`}
+function libShelfHTML(lv,kind,limit){
+ const items=((window.MF_LIBRARY||{})[lv]||{})[kind]||[];
+ const shown=limit?items.slice(0,limit):items;
+ return `<section class="lib-shelf" aria-label="${LIB_KINDS[kind][0]} ${lv}">
+  <div class="lib-shelf-head"><span class="lib-shelf-icon">${icon(LIB_KINDS[kind][1])}</span>
+   <div><h3>${LIB_KINDS[kind][0]} <span class="pill" lang="fr">${lv}</span></h3>
+   <p class="muted">${LIB_KINDS[kind][2]}</p></div>
+   <span class="lib-shelf-count">${items.length} نص</span></div>
+  <div class="lib-grid">${shown.map((it,i)=>libBookHTML(lv,kind,it,i)).join('')}</div>
+  ${limit&&items.length>limit?`<p class="lib-more"><a class="btn ghost" href="#/library/${lv}/${kind}">عرض كل ${LIB_KINDS[kind][0]} ${lv} (${items.length})</a></p>`:''}
+ </section>`}
+function libCrumbs(parts){return `<nav class="crumbs" aria-label="مسار التنقل">${parts.map((p,i)=>
+ i===parts.length-1?`<span aria-current="page">${p[0]}</span>`:`<a href="${p[1]}">${p[0]}</a><span aria-hidden="true">‹</span>`).join('')}</nav>`}
 function viewLibrary(lv,kind,idx){
- const cur=LEVELS.includes(lv)?lv:(state.placement||'A1');
- const L=(window.MF_LIBRARY||{})[cur];
- const pills=`<nav class="filter-pills" aria-label="اختر المستوى">${LEVELS.map(l=>`<a class="btn small ${l===cur?'gold':'ghost'}" href="#/library/${l}" ${l===cur?'aria-current="page"':''}>${l}</a>`).join('')}</nav>`;
+ const LIB=window.MF_LIBRARY||{};
+ /* Landing: looks like a library, organized by level shelves */
+ if(!lv||!LEVELS.includes(lv)){
+  const mine=state.placement||'A1';
+  main.innerHTML=`
+  <section class="lib-hero">
+   <img src="assets/photos/library.webp" srcset="assets/photos/library-sm.webp 800w, assets/photos/library.webp 1600w" sizes="100vw" alt="مكتبة كبيرة مليانة كتب" width="1600" height="1067" fetchpriority="high" decoding="async">
+   <div class="lib-hero-shade"></div>
+   <div class="lib-hero-in"><p class="lib-hero-eyebrow">${icon('book')} مكتبة MF</p>
+    <h1>مكتبة فرنسية كاملة،<br>مرتبة على مستواك</h1>
+    <p>قصص وروايات قصيرة ومحادثات ونصوص قراءة أصلية من A1 لحد C2 — كل نص بصوت فرنسي مسجل وترجمة عربية وأسئلة فهم.</p>
+    <ul class="lib-stats">
+     <li><strong>96</strong><span>نصًا متدرجًا</span></li>
+     <li><strong>36,156</strong><span>كلمة فرنسية</span></li>
+     <li><strong>6</strong><span>مستويات A1–C2</span></li>
+     <li><strong>288</strong><span>سؤال فهم</span></li></ul>
+    <div class="hero-cta"><a class="btn gold big" href="#/library/${mine}">ادخل رف مستواك ${mine}</a>
+    <a class="btn glass big" href="#/placement">مش عارف مستواك؟ اعرفه الأول</a></div>
+   </div></section>
+  <section class="block"><h2 class="title big-title">${icon('layers','section-icon')} امشِ في المكتبة بالترتيب</h2>
+   <ol class="roadmap lib-steps">
+    <li><b>١</b><div><strong>اختر مستواك</strong> من الرفوف اللي تحت (A1 للمبتدئ خالص، واطلع بالترتيب).</div></li>
+    <li><b>٢</b><div><strong>اختر القسم:</strong> قصص، أو محادثات، أو نصوص قراءة.</div></li>
+    <li><b>٣</b><div><strong>اقرأ واسمع</strong> النص فقرة فقرة، وبص على الترجمة، وحل أسئلة الفهم في الآخر.</div></li>
+   </ol></section>
+  <section class="block"><h2 class="title big-title">${icon('book','section-icon')} رفوف المستويات</h2>
+   <div class="lib-levels">${LEVELS.map(l=>{const m=LEVEL_META[l];
+    return `<a class="lib-level" href="#/library/${l}">
+     <span class="lib-level-icon">${icon(m.icon)}</span>
+     <span class="lib-level-code" lang="fr">${l}</span>
+     <strong>${D[l].nameAr}</strong>
+     <span class="lib-level-counts">${icon('book')} ${libCount(l,'stories')} قصص · ${icon('message')} ${libCount(l,'conversations')} محادثات · ${icon('file')} ${libCount(l,'readings')} قراءة</span>
+     <span class="muted">${LIB_WORDS[l].toLocaleString('ar-EG')} كلمة فرنسية بصوتها وترجمتها</span>
+     <span class="text-link">ادخل رف ${l} ←</span></a>`}).join('')}
+   </div></section>
+  <section class="block"><h2 class="title big-title">${icon('sparkle','section-icon')} أقسام المكتبة</h2>
+   <div class="tools">${Object.keys(LIB_KINDS).map(k=>`
+    <a class="tool reveal" href="#/library/${mine}/${k}"><span class="tool-icon">${icon(LIB_KINDS[k][1])}</span>
+     <h3>${LIB_KINDS[k][0]}</h3><p>${LIB_KINDS[k][2]}</p>
+     <span class="text-link">${LEVELS.reduce((n,l)=>n+libCount(l,k),0)} نص على الست مستويات — ابدأ من ${mine} ←</span></a>`).join('')}
+   </div></section>`;
+  animateIn();return}
+ const cur=lv,L=LIB[cur];
+ const pills=`<nav class="filter-pills lib-pills" aria-label="اختر المستوى">${LEVELS.map(l=>`<a class="btn small ${l===cur?'gold':'ghost'}" href="#/library/${l}" ${l===cur?'aria-current="page"':''}>${icon(LEVEL_META[l].icon)} ${l}</a>`).join('')}</nav>`;
  if(!L){main.innerHTML=`<h2 class="title">${icon('book','section-icon')} مكتبة MF</h2>${pills}<p class="muted">المكتبة بتتحمل…</p>`;return}
+ /* Single text reader */
  if(kind&&LIB_KINDS[kind]&&idx!==undefined&&(L[kind]||[])[+idx]){
-  const it=L[kind][+idx];
+  const it=L[kind][+idx],n=+idx,total=L[kind].length;
   const body=it.lines?it.lines.map((l,i)=>`<div class="bubble ${i%2?'alt':''}"><strong class="fr" lang="fr">${esc(l[0])} :</strong> <span class="fr" lang="fr">${esc(l[1])}</span> ${speakBtn(l[1])}<br><span class="muted">${esc(l[2])}</span></div>`).join('')
    :it.paras.map(p=>`<div class="lib-para"><p class="fr reading-text" lang="fr">${esc(p[0])}</p>${speakBtn(p[0])}<p class="muted">${esc(p[1])}</p></div>`).join('');
-  main.innerHTML=`<h2 class="title fr" lang="fr">${esc(it.t)}</h2><p class="muted">${esc(it.ta)} · ${cur} · ${LIB_KINDS[kind][0]} — اقرأ الفرنساوي الأول، اسمعه، وبعدين بص على الترجمة.</p>
+  main.innerHTML=`${libCrumbs([['المكتبة','#/library'],['رف '+cur,'#/library/'+cur],[LIB_KINDS[kind][0],'#/library/'+cur+'/'+kind],[esc(it.ta)]])}
+  <div class="lib-reader-head"><span class="lib-shelf-icon">${icon(LIB_KINDS[kind][1])}</span>
+   <div><h2 class="title fr" lang="fr">${esc(it.t)}</h2>
+   <p class="muted">${esc(it.ta)} · ${cur} · ${LIB_KINDS[kind][0]} · نص ${n+1} من ${total} — اقرأ الفرنساوي الأول، اسمعه، وبعدين بص على الترجمة.</p></div></div>
   <section class="block">${body}</section>
   <section class="block"><h3 class="title">${icon('star','section-icon')} كلمات مهمة من النص</h3>
   <ul class="extra-list">${(it.vocab||[]).map(v=>`<li class="extra-phrase"><div><span class="fr" lang="fr"><strong>${esc(v[0])}</strong></span> — ${esc(v[1])}</div>${speakBtn(v[0])}</li>`).join('')}</ul></section>
@@ -1385,19 +1451,31 @@ function viewLibrary(lv,kind,idx){
   ${(it.qs||[]).map((q,qi)=>`<div class="exercise lib-q" data-q="${qi}"><p><strong>${qi+1}.</strong> <span class="fr" lang="fr">${esc(q[0])}</span></p>
    <div class="opts">${q[1].map((o,oi)=>`<button type="button" class="opt" data-oi="${oi}"><span class="fr" lang="fr">${esc(o)}</span></button>`).join('')}</div>
    <p class="fb" hidden></p></div>`).join('')}</section>
-  <p><a class="btn ghost" href="#/library/${cur}">ارجع لمكتبة ${cur}</a></p>`;
+  <nav class="lib-prevnext" aria-label="النص السابق والتالي">
+   ${n>0?`<a class="btn ghost" href="#/library/${cur}/${kind}/${n-1}">→ النص اللي قبله</a>`:`<a class="btn ghost" href="#/library/${cur}/${kind}">كل ${LIB_KINDS[kind][0]} ${cur}</a>`}
+   ${n<total-1?`<a class="btn gold" href="#/library/${cur}/${kind}/${n+1}">النص اللي بعده ←</a>`:`<a class="btn gold" href="#/library/${cur}">ارجع لرف ${cur}</a>`}
+  </nav>`;
   main.querySelectorAll('.lib-q').forEach((el,qi)=>{const q=it.qs[qi];
    el.querySelectorAll('.opt').forEach(btn=>btn.onclick=()=>{const oi=+btn.dataset.oi,ok=oi===q[2];
     el.querySelectorAll('.opt').forEach((b,bi)=>{b.disabled=true;if(bi===q[2])b.classList.add('correct');else if(bi===oi)b.classList.add('wrong')});
     const fb=el.querySelector('.fb');fb.hidden=false;
     fb.innerHTML=(ok?'أحسنت! ':'مش دي. ')+esc(q[3]||'');if(ok)addXP(5,'سؤال مكتبة')})});
   return}
+ /* Category page: one shelf, all texts */
+ if(kind&&LIB_KINDS[kind]){
+  main.innerHTML=`${libCrumbs([['المكتبة','#/library'],['رف '+cur,'#/library/'+cur],[LIB_KINDS[kind][0]]])}
+  <h2 class="title">${icon(LIB_KINDS[kind][1],'section-icon')} ${LIB_KINDS[kind][0]} — ${cur}</h2>
+  <p class="muted">${LIB_KINDS[kind][2]} امشِ عليهم بالترتيب من فوق لتحت.</p>${pills}
+  ${libShelfHTML(cur,kind,0)}`;
+  return}
+ /* Level shelf page: three organized category shelves */
  const total=Object.keys(LIB_KINDS).reduce((n,k)=>n+(L[k]||[]).length,0);
- main.innerHTML=`<h2 class="title">${icon('book','section-icon')} مكتبة MF — قصص ومحادثات وقراءة</h2>
- <p class="muted">مكتبة متدرجة على مستواك: قصص وروايات قصيرة ومحادثات ونصوص قراءة أصلية، كلها مترجمة وبصوت فرنسي مسجل وأسئلة فهم. في مستوى ${cur} عندك ${total} نص، والمكتبة كلها 96 نص على الست مستويات وبتكبر.</p>
+ main.innerHTML=`${libCrumbs([['المكتبة','#/library'],['رف '+cur]])}
+ <section class="lib-level-hero"><span class="lib-level-icon big">${icon(LEVEL_META[cur].icon)}</span>
+  <div><h2 class="title">رف ${cur} — ${D[cur].nameAr}</h2>
+  <p class="muted">${total} نص مرتبين في 3 أقسام: قصص، محادثات، ونصوص قراءة — ${LIB_WORDS[cur].toLocaleString('ar-EG')} كلمة فرنسية، كلها مترجمة وبصوت مسجل وأسئلة فهم. ابدأ بالقصص، وبعدين المحادثات، وبعدين القراءة.</p></div></section>
  ${pills}
- ${Object.keys(LIB_KINDS).map(k=>`<section class="block"><h3 class="title">${icon(LIB_KINDS[k][1],'section-icon')} ${LIB_KINDS[k][0]} — ${cur}</h3>
- <div class="grid c2">${(L[k]||[]).map((it,i)=>libItemHTML(cur,k,it,i)).join('')}</div></section>`).join('')}`}
+ ${Object.keys(LIB_KINDS).map(k=>libShelfHTML(cur,k,3)).join('')}`}
 
 function view404(){main.innerHTML=`<div class="card" style="text-align:center"><div class="celebrate">${icon('compass')}</div>
  <h2>الصفحة دي مش موجودة</h2><p><a class="btn" href="#/home">ارجع للرئيسية</a></p></div>`}
@@ -1405,7 +1483,8 @@ const navStack=[];
 function backFallback(parts){const[page,a,b]=parts;
  if(page==='lesson'&&a)return'#/level/'+a;
  if(page==='test'&&a&&b)return'#/lesson/'+a+'/'+b;
- if(page==='library'&&a)return'#/library/'+a;
+ if(page==='library'&&a&&b)return'#/library/'+a;
+ if(page==='library'&&a)return'#/library';
  if(page==='level'||page==='exam')return'#/levels';
  return'#/home'}
 function goBack(){const cur=navStack[navStack.length-1];
@@ -1612,6 +1691,18 @@ function viewHome(){const done=Object.keys(state.done).length;const due=dueCards
    <p class="home-levels-more"><a class="btn" href="#/levels">تصفح كل المستويات ووحداتها</a></p>
  </section>
 
+
+ <section class="lib-home reveal">
+  <img src="assets/photos/library.webp" srcset="assets/photos/library-sm.webp 800w, assets/photos/library.webp 1600w" sizes="(max-width:820px) 100vw, 55vw" alt="مكتبة كبيرة مليانة كتب" width="1600" height="1067" loading="lazy" decoding="async">
+  <div class="lib-home-in">
+   <p class="lib-hero-eyebrow">${icon('book')} مكتبة MF</p>
+   <h2>عندنا مكتبة فرنسية كاملة</h2>
+   <p>96 قصة ورواية قصيرة ومحادثة ونص قراءة، مرتبين على رفوف من A1 لحد C2 — كل نص بصوت فرنسي مسجل وترجمة عربية وأسئلة فهم. اقرأ واسمع على قد مستواك، واطلع رف رف.</p>
+   <div class="lib-home-chips">${LEVELS.map(l=>`<a href="#/library/${l}">${icon(LEVEL_META[l].icon)} رف ${l}</a>`).join('')}</div>
+   <div class="hero-cta"><a class="btn gold big" href="#/library">ادخل المكتبة</a>
+   <a class="btn ghost big" href="#/library/${state.placement||'A1'}/stories">ابدأ بقصة على مستواك</a></div>
+  </div>
+ </section>
  <section class="block">
   <h2 class="title big-title">${icon('blocks','section-icon')} كل اللي تحتاجه في مكان واحد</h2>
   <div class="tools">
