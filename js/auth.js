@@ -172,6 +172,9 @@ function closeMenus(){
 }
 function render(){
   var slot=$('#authSlot'), dslot=$('#drawerAuth');
+  /* Stage 64 (ready profile pattern): on the profile page itself the
+     header avatar is redundant — hide it there, show it elsewhere. */
+  if(slot)slot.hidden=(location.hash==='#/profile');
   [slot,dslot].forEach(function(el){
     if(!el)return;
     if(user){
@@ -212,6 +215,7 @@ function closeModal(){
 }
 document.addEventListener('DOMContentLoaded',function(){
   render();
+  window.addEventListener('hashchange',render);
   var gb=$('#googleBtn');if(gb)gb.addEventListener('click',signIn);
   var m=$('#loginModal');
   if(m){

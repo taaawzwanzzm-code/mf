@@ -1,5 +1,5 @@
 'use strict';
-const MF_BUILD=66;
+const MF_BUILD=67;
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const LEVELS=['A1','A2','B1','B2','C1','C2'];
@@ -242,8 +242,8 @@ let muted=store.get('muted',false);
 /* Stage 22: heavy data (deep vocab, culture, reading-comp, extra phrases,
    audio map ≈1.9MB) loads after first paint / on demand, not upfront.
    The service worker still precaches it in the background for offline. */
-const MF_LAZY={audio:'data/audio-map.js?v=66',extra:'data/extra.js?v=66',culture:'data/culture.js?v=66',rc:'data/reading-comp.js?v=66',
- libA:'data/library-a.js?v=66',libX:'data/library-extra.js?v=66',slang:'data/slang.js?v=66',libB:'data/library-b.js?v=66',libC:'data/library-c.js?v=66',lib31a:'data/library31-a.js?v=66',lib31b:'data/library31-b.js?v=66',lib51:'data/library51.js?v=66',practice:'data/practice31.js?v=66',foundA:'data/found35-a.js?v=66',foundB:'data/found35-b.js?v=66',foundC:'data/found35-c.js?v=66',deepA1:'data/deep-a1.js?v=66',deepA2:'data/deep-a2.js?v=66',deepB1:'data/deep-b1.js?v=66',deepB2:'data/deep-b2.js?v=66',deepC1:'data/deep-c1.js?v=66',deepC2:'data/deep-c2.js?v=66'};
+const MF_LAZY={audio:'data/audio-map.js?v=67',extra:'data/extra.js?v=67',culture:'data/culture.js?v=67',rc:'data/reading-comp.js?v=67',
+ libA:'data/library-a.js?v=67',libX:'data/library-extra.js?v=67',slang:'data/slang.js?v=67',libB:'data/library-b.js?v=67',libC:'data/library-c.js?v=67',lib31a:'data/library31-a.js?v=67',lib31b:'data/library31-b.js?v=67',lib51:'data/library51.js?v=67',practice:'data/practice31.js?v=67',foundA:'data/found35-a.js?v=67',foundB:'data/found35-b.js?v=67',foundC:'data/found35-c.js?v=67',deepA1:'data/deep-a1.js?v=67',deepA2:'data/deep-a2.js?v=67',deepB1:'data/deep-b1.js?v=67',deepB2:'data/deep-b2.js?v=67',deepC1:'data/deep-c1.js?v=67',deepC2:'data/deep-c2.js?v=67'};
 const _lazyDone={};
 /* Stage 53 load safeguards: every dynamic script gets a 20s timeout and
    one retry; failure resolves false (never hangs, never loops) and the

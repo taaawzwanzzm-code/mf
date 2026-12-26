@@ -1506,12 +1506,12 @@ body.exam-locked .scroll-progress{display:none}
 }
 
 /* Stage 48: login (modal dialog, social sign-in, avatar chip, dropdown) */
-.auth-slot{position:relative;display:flex;align-items:center}
+.auth-slot{position:relative;display:flex;align-items:center}.auth-slot[hidden]{display:none}
 .login-btn{min-height:40px;padding:.45rem 1rem;border-radius:999px;border:1px solid var(--gold-bright);background:var(--surface);color:var(--gold);font:inherit;font-weight:700;cursor:pointer;white-space:nowrap}
 .login-btn:hover{background:color-mix(in srgb,var(--gold-bright) 12%,var(--surface))}
 .drawer-auth{padding:.6rem 1rem 0;display:flex}
 .drawer-auth .login-btn{width:100%}
-.user-chip{display:grid;place-items:center;width:42px;height:42px;padding:0;border-radius:50%;border:1px solid var(--line);background:var(--surface);cursor:pointer;text-decoration:none;overflow:hidden}
+.user-chip{display:grid;place-items:center;width:42px;height:42px;padding:2px;border-radius:50%;border:2px solid var(--gold-bright,#d4a017);background:var(--surface);cursor:pointer;text-decoration:none;overflow:hidden;box-sizing:border-box}
 .user-chip img{width:100%;height:100%;border-radius:50%;object-fit:cover;display:block}
 .user-ava{display:grid;place-items:center;width:100%;height:100%;border-radius:50%;background:var(--navy);color:#fff;font-weight:800}
 .user-menu{position:absolute;top:calc(100% + 8px);inset-inline-end:0;min-width:180px;background:var(--surface);border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow-lift);padding:.4rem;z-index:80}
@@ -1687,7 +1687,7 @@ a,button{-webkit-tap-highlight-color:transparent}
 .verified-badge svg{width:100%;height:100%;display:block}
 .profile-card{max-width:42rem;margin-inline:auto;text-align:center}
 .profile-head{display:flex;flex-direction:column;align-items:center;gap:.8rem}
-.profile-ava{width:88px;height:88px;border-radius:50%;object-fit:cover;border:3px solid var(--gold-bright,#d4a017)}
+.profile-ava{width:88px;height:88px;border-radius:50%;object-fit:cover;border:3px solid var(--surface,#fff);box-shadow:0 0 0 3px var(--gold-bright,#d4a017);box-sizing:border-box}
 .profile-ava-empty{display:grid;place-items:center;background:var(--surface-2,var(--surface));
   font-size:2rem;font-weight:900;color:var(--muted)}
 .profile-ava-empty .icon{width:40px;height:40px}
@@ -1711,7 +1711,7 @@ a,button{-webkit-tap-highlight-color:transparent}
 /* Stage 63: clean profile, no colored cover */
 .tt-profile{max-width:42rem;margin-inline:auto}
 .tt-head{text-align:center;padding:1.4rem 1rem 1.2rem}
-.tt-ava{width:104px;height:104px;border-radius:50%;object-fit:cover;border:3px solid var(--line);background:var(--surface-2,var(--surface));display:inline-grid;place-items:center;font-size:2.4rem;font-weight:900;color:var(--muted)}
+.tt-ava{width:104px;height:104px;border-radius:50%;object-fit:cover;border:3px solid var(--surface,#fff);box-shadow:0 0 0 3px var(--gold-bright,#d4a017);box-sizing:border-box;background:var(--surface-2,var(--surface));display:inline-grid;place-items:center;font-size:2.4rem;font-weight:900;color:var(--muted)}
 .tt-ava-wrap{position:relative;display:inline-block;cursor:pointer}
 .tt-ava-edit{position:absolute;inset-inline-end:2px;bottom:6px;width:32px;height:32px;display:grid;place-items:center;border-radius:50%;background:var(--gold-bright,#d4a017);color:#fff;font-weight:900;border:3px solid var(--surface,#fff)}
 .tt-name{margin:.6rem 0 0;font-size:1.55rem;display:flex;align-items:center;justify-content:center;gap:.35rem}
@@ -1722,6 +1722,6 @@ a,button{-webkit-tap-highlight-color:transparent}
 .tt-edit{margin-top:1rem;text-align:start}
 .tt-verify{margin-top:1rem;text-align:center}
 .tt-request{display:flex;align-items:center;gap:.7rem;padding:.6rem 0;border-bottom:1px solid var(--line)}
-.tt-request-ava{width:44px;height:44px;border-radius:50%;object-fit:cover;display:inline-grid;place-items:center;background:var(--surface-2,var(--surface));font-weight:900}
+.tt-request-ava{width:44px;height:44px;border-radius:50%;object-fit:cover;border:2px solid var(--surface,#fff);box-shadow:0 0 0 2px var(--gold-bright,#d4a017);box-sizing:border-box;display:inline-grid;place-items:center;background:var(--surface-2,var(--surface));font-weight:900}
 .tt-request strong{flex:1}
 @media(max-width:480px){.tt-ava{width:92px;height:92px}}
