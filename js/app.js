@@ -1,5 +1,5 @@
 'use strict';
-const MF_BUILD=61;
+const MF_BUILD=62;
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const LEVELS=['A1','A2','B1','B2','C1','C2'];
@@ -242,8 +242,8 @@ let muted=store.get('muted',false);
 /* Stage 22: heavy data (deep vocab, culture, reading-comp, extra phrases,
    audio map ≈1.9MB) loads after first paint / on demand, not upfront.
    The service worker still precaches it in the background for offline. */
-const MF_LAZY={audio:'data/audio-map.js?v=61',extra:'data/extra.js?v=61',culture:'data/culture.js?v=61',rc:'data/reading-comp.js?v=61',
- libA:'data/library-a.js?v=61',libX:'data/library-extra.js?v=61',slang:'data/slang.js?v=61',libB:'data/library-b.js?v=61',libC:'data/library-c.js?v=61',lib31a:'data/library31-a.js?v=61',lib31b:'data/library31-b.js?v=61',lib51:'data/library51.js?v=61',practice:'data/practice31.js?v=61',foundA:'data/found35-a.js?v=61',foundB:'data/found35-b.js?v=61',foundC:'data/found35-c.js?v=61',deepA1:'data/deep-a1.js?v=61',deepA2:'data/deep-a2.js?v=61',deepB1:'data/deep-b1.js?v=61',deepB2:'data/deep-b2.js?v=61',deepC1:'data/deep-c1.js?v=61',deepC2:'data/deep-c2.js?v=61'};
+const MF_LAZY={audio:'data/audio-map.js?v=62',extra:'data/extra.js?v=62',culture:'data/culture.js?v=62',rc:'data/reading-comp.js?v=62',
+ libA:'data/library-a.js?v=62',libX:'data/library-extra.js?v=62',slang:'data/slang.js?v=62',libB:'data/library-b.js?v=62',libC:'data/library-c.js?v=62',lib31a:'data/library31-a.js?v=62',lib31b:'data/library31-b.js?v=62',lib51:'data/library51.js?v=62',practice:'data/practice31.js?v=62',foundA:'data/found35-a.js?v=62',foundB:'data/found35-b.js?v=62',foundC:'data/found35-c.js?v=62',deepA1:'data/deep-a1.js?v=62',deepA2:'data/deep-a2.js?v=62',deepB1:'data/deep-b1.js?v=62',deepB2:'data/deep-b2.js?v=62',deepC1:'data/deep-c1.js?v=62',deepC2:'data/deep-c2.js?v=62'};
 const _lazyDone={};
 /* Stage 53 load safeguards: every dynamic script gets a 20s timeout and
    one retry; failure resolves false (never hangs, never loops) and the
@@ -1431,28 +1431,60 @@ const pronNorm=x=>String(x||'').toLowerCase().replace(/[’‘]/g,"'")
  .replace(/[^a-z0-9' ]+/g,' ').replace(/\s+/g,' ').trim();
 const pronWords=x=>pronNorm(x).split(' ').filter(Boolean)
  .flatMap(w=>w.split("'").filter(Boolean));
+/* Stage 59 accuracy: homophones the recognizer legitimately swaps, elision
+   contractions (je suis heard as "jsuis"), and liaison merges (les amis
+   heard as one token "lezami") must not be punished as wrong words. */
+const PRON_HOMO={a:'a',as:'a',est:'e',et:'e',es:'e',son:'son',sont:'son',
+ ce:'se',se:'se',ces:'se',ses:'se',cest:'se',mais:'me',mes:'me',met:'me',
+ ou:'ou',on:'on',ont:'on',peu:'pe',peut:'pe',deux:'de',de:'de',des:'de',
+ la:'la',las:'la',leur:'leur',leurs:'leur',quand:'kan',quant:'kan',
+ sans:'san',cent:'san',sang:'san',ver:'ver',vers:'ver',vert:'ver',verre:'ver'};
+const pronCanon=w=>PRON_HOMO[w]||w;
 function pronLev(a,b){const m=a.length,n=b.length;if(!m)return n;if(!n)return m;
  let prev=Array.from({length:n+1},(_,j)=>j);
  for(let i=1;i<=m;i++){const cur=[i];
   for(let j=1;j<=n;j++)cur[j]=Math.min(prev[j]+1,cur[j-1]+1,prev[j-1]+(a[i-1]===b[j-1]?0:1));
   prev=cur}return prev[n]}
+function pronSim(w,sw){if(w===sw||pronCanon(w)===pronCanon(sw))return 1;
+ /* silent final letters: petit/petite-style endings heard without them */
+ const strip=x=>x.replace(/(e|es|s|t|d|x|ent)$/,'');
+ if(strip(w)===strip(sw)&&strip(w).length>2)return .92;
+ return Math.max(0,1-pronLev(w,sw)/Math.max(w.length,sw.length))}
 function pronScore(target,said){
  const T=pronWords(target),S=pronWords(said);
  if(!T.length)return{pct:0,words:[],missed:[],extra:S};
- /* align each target word to the best unused spoken word near its position */
- const used=new Set(),words=T.map((w,i)=>{
-  let best=-1,bestSim=0;
-  S.forEach((sw,j)=>{if(used.has(j))return;
-   const sim=sw===w?1:Math.max(0,1-pronLev(w,sw)/Math.max(w.length,sw.length));
-   const posPenalty=Math.abs(j-i)*0.04;
-   if(sim-posPenalty>bestSim){bestSim=sim-posPenalty;best=j}});
-  if(best>=0&&bestSim>=0.55){used.add(best);
-   return{w,said:S[best],credit:bestSim>=0.98?1:Math.round(bestSim*100)/100}}
-  return{w,said:'',credit:0}});
- const extra=S.filter((_,j)=>!used.has(j));
- const raw=words.reduce((a,x)=>a+x.credit,0)-extra.length*0.25;
+ /* sequence alignment (DP): match / skip-target / extra-spoken, plus
+    merge (two target words heard as one liaison token) and split
+    (one target word heard as two) operations. */
+ const m=T.length,n=S.length,NEG=-1e9;
+ const dp=Array.from({length:m+1},()=>Array(n+1).fill(NEG));
+ const bk=Array.from({length:m+1},()=>Array(n+1).fill(null));
+ dp[0][0]=0;
+ for(let i=0;i<=m;i++)for(let j=0;j<=n;j++){const cur=dp[i][j];if(cur===NEG)continue;
+  const go=(ni,nj,val,op)=>{if(val>dp[ni][nj]){dp[ni][nj]=val;bk[ni][nj]={i,j,op}}};
+  if(i<m&&j<n){const sim=pronSim(T[i],S[j]);
+   go(i+1,j+1,cur+(sim>=.55?sim:sim-.6),{t:'match',sim})}
+  if(i<m)go(i+1,j,cur,{t:'miss'});
+  if(j<n)go(i,j+1,cur-.25,{t:'extra'});
+  if(i+1<m&&j<n){const merged=T[i]+T[i+1],base=T[i].replace(/[stx]$/,''),lia=base+'z'+T[i+1],liaT=base+'t'+T[i+1];
+   const sim=Math.max(pronSim(merged,S[j]),pronSim(lia,S[j]),pronSim(liaT,S[j]));
+   if(sim>=.8)go(i+2,j+1,cur+2*sim,{t:'merge',sim})}
+  if(i<m&&j+1<n){const sim=pronSim(T[i],S[j]+S[j+1]);
+   if(sim>=.8)go(i+1,j+2,cur+sim,{t:'split',sim})}}
+ const words=T.map(w=>({w,said:'',credit:0})),extra=[];
+ let i=m,j=n;
+ while(i>0||j>0){const b=bk[i][j];if(!b)break;const op=b.op;
+  if(op.t==='match'){if(op.sim>=.55){words[b.i].said=S[b.j];
+    words[b.i].credit=op.sim>=.98?1:Math.round(op.sim*100)/100}}
+  else if(op.t==='extra')extra.unshift(S[b.j]);
+  else if(op.t==='merge'){words[b.i].said=S[b.j];words[b.i+1].said=S[b.j];
+   words[b.i].credit=words[b.i+1].credit=op.sim>=.98?1:Math.round(op.sim*100)/100}
+  else if(op.t==='split'){words[b.i].said=S[b.j]+' '+S[b.j+1];
+   words[b.i].credit=op.sim>=.98?1:Math.round(op.sim*100)/100}
+  i=b.i;j=b.j}
+ const raw=words.reduce((a,x)=>a+x.credit,0)-extra.length*.25;
  const pct=Math.max(0,Math.min(100,Math.round(raw/T.length*100)));
- return{pct,words,missed:words.filter(x=>x.credit<0.98),extra}}
+ return{pct,words,missed:words.filter(x=>x.credit<.98),extra}}
 function pronStats(){return store.get('pron',{attempts:0,best:0,sum:0,last:0})}
 function pronSaveScore(pct){const st=pronStats();st.attempts++;st.sum+=pct;
  st.last=pct;st.best=Math.max(st.best,pct);store.set('pron',st);return st}
@@ -1478,7 +1510,8 @@ function viewPronunciation(){let rec=null,chunks=[],stream=null,sr=null;
  <button class="btn gold" id="pronNext">اللي بعدها ←</button></p>
  <p><button class="btn" id="recBtn">${icon('mic')} سجّل صوتك</button> <button class="btn ghost" id="recStop" disabled>${icon('stop')} وقف</button></p>
  <audio id="recPlay" controls hidden></audio>
- <p><button class="btn gold" id="srBtn">${icon('mic')} صحّح نطقي واديني النسبة</button></p>
+ <ol class="pron-steps"><li><b>1</b> اسمع</li><li><b>2</b> كرر بصوت عالي</li><li><b>3</b> صحّح وخد نسبتك</li></ol>
+ <p><button class="btn gold pron-mic" id="srBtn">${icon('mic')} صحّح نطقي واديني النسبة</button></p>
  <p class="muted" id="pronStats"></p>
  <div id="srOut" aria-live="polite"></div>
  <p class="muted">النسبة دي معناها: قد إيه المتصفح فهم كلامك الفرنساوي مقارنة بالجملة الأصلية، كلمة كلمة. دي أداة تدريب دقيقة للفهم، مش درجة معمل صوتيات رسمية — وكل ما النسبة تعلى، نطقك بقى أوضح للي بيسمعك.</p></div>
@@ -1515,7 +1548,7 @@ function viewPronunciation(){let rec=null,chunks=[],stream=null,sr=null;
   const out=$('#srOut');
   if(!SR){out.innerHTML='<p class="feedback no">تصحيح النطق التلقائي مش متاح في متصفحك (بيشتغل أحسن في Chrome). البديل الصادق: سجّل صوتك فوق وقارنه بنفسك بالصوت المسجل كلمة كلمة.</p>';return}
   const r=new SR();sr=r;r.lang='fr-FR';r.interimResults=true;r.maxAlternatives=5;
-  const btn=$('#srBtn');btn.disabled=true;btn.textContent='بيسمعك… اتكلم بالفرنساوي دلوقتي';
+  const btn=$('#srBtn');btn.disabled=true;btn.innerHTML=icon('mic')+' بيسمعك… اتكلم دلوقتي';out.innerHTML='<div class="pron-listen" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></div><p class="muted">بيسمعك… اتكلم بالفرنساوي</p>';
   let done=false;
   const finish=()=>{if(done)return;done=true;btn.disabled=false;
    btn.innerHTML=icon('mic')+' صحّح نطقي واديني النسبة'};
@@ -1531,6 +1564,7 @@ function viewPronunciation(){let rec=null,chunks=[],stream=null,sr=null;
    finish();
    const{pct,words,missed,extra}=best.sc;
    const st=pronSaveScore(pct);
+   const confNote=best.conf&&best.conf<0.5?' (سمعتك بصعوبة، قرّب من الميكروفون عشان النتيجة تبقى أدق)':'';
    const grade=pct>=90?'نطق ممتاز، واضح جدًا!':pct>=75?'نطق كويس قوي، قربت من الإتقان':pct>=55?'مفهوم، بس في كلمات محتاجة تدريب':pct>=35?'لسه صعب يتفهم — اسمع ببطء وكرر كلمة كلمة':'اسمع الجملة ببطء الأول وكررها حتة حتة';
    const ring=2*Math.PI*34;
    out.innerHTML=`<div class="pron-result">
@@ -1540,7 +1574,7 @@ function viewPronunciation(){let rec=null,chunks=[],stream=null,sr=null;
       stroke-dasharray="${ring.toFixed(1)}" stroke-dashoffset="${(ring*(1-pct/100)).toFixed(1)}"/></svg>
      <strong>${pct}%</strong></div>
     <div class="pron-detail"><h3>${grade}</h3>
-     <p class="muted">سمعتك بتقول: <span class="fr" lang="fr">${esc(best.said)}</span></p>
+     <p class="muted">سمعتك بتقول:${confNote}  <span class="fr" lang="fr">${esc(best.said)}</span></p>
      <p class="pron-words" lang="fr">${words.map(x=>`<span class="pron-word ${x.credit>=0.98?'is-ok':x.credit>0?'is-near':'is-miss'}" title="${x.credit>=0.98?'اتقالت صح':x.said?'اتسمعت: '+esc(x.said):'ما اتسمعتش'}">${esc(x.w)}</span>`).join(' ')}</p>
      <p class="muted"><span class="pron-dot is-ok"></span> صح · <span class="pron-dot is-near"></span> قريبة · <span class="pron-dot is-miss"></span> ما اتفهمتش${extra.length?` · كلمات زيادة: <span class="fr" lang="fr">${esc(extra.join(' '))}</span>`:''}</p>
      ${missed.length?`<p>ركّز على: ${missed.map(x=>`<span class="fr" lang="fr"><strong>${esc(x.w)}</strong></span> ${speakBtn(x.w)}`).join(' ')}</p>`

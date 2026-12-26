@@ -1605,3 +1605,17 @@ a,button{-webkit-tap-highlight-color:transparent}
 .pron-dot.is-ok{background:#16a34a}.pron-dot.is-near{background:#f59e0b}
 .pron-dot.is-miss{background:var(--bad)}
 @media(prefers-reduced-motion:reduce){.pron-ring-fg{transition:none}}
+/* Stage 59: pronunciation ready-pattern UI (stepper + listening bars) */
+.pron-steps{display:flex;justify-content:center;gap:.5rem;flex-wrap:wrap;list-style:none;margin:1rem 0 .4rem;padding:0}
+.pron-steps li{display:flex;align-items:center;gap:.45rem;padding:.4rem .8rem;border:1px solid var(--line);border-radius:999px;font-weight:700;font-size:.92rem;background:var(--surface)}
+.pron-steps b{display:grid;place-items:center;width:1.45rem;height:1.45rem;border-radius:50%;background:var(--gold-bright,#d4a017);color:#1a1405;font-size:.85rem}
+.pron-mic{min-height:52px;padding-inline:1.4rem;font-size:1.05rem;border-radius:999px}
+.pron-listen{display:flex;justify-content:center;align-items:flex-end;gap:5px;height:44px;margin:.6rem 0}
+.pron-listen span{width:7px;border-radius:99px;background:linear-gradient(180deg,var(--gold-bright,#d4a017),#2563eb);animation:pronBar .7s ease-in-out infinite alternate}
+.pron-listen span:nth-child(1){height:40%;animation-delay:0s}.pron-listen span:nth-child(2){height:85%;animation-delay:.12s}
+.pron-listen span:nth-child(3){height:60%;animation-delay:.24s}.pron-listen span:nth-child(4){height:95%;animation-delay:.36s}
+.pron-listen span:nth-child(5){height:45%;animation-delay:.48s}
+@keyframes pronBar{from{transform:scaleY(.35)}to{transform:scaleY(1)}}
+@media(max-width:480px){.pron-result{flex-direction:column;text-align:center}.pron-words{justify-content:center}.pron-steps li{font-size:.85rem;padding:.35rem .6rem}}
+@media(min-width:1024px){.pron-ring,.pron-ring svg{width:128px;height:128px}}
+@media(prefers-reduced-motion:reduce){.pron-listen span{animation:none}}
