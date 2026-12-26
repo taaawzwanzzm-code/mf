@@ -1,5 +1,5 @@
 'use strict';
-const MF_BUILD=60;
+const MF_BUILD=61;
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const LEVELS=['A1','A2','B1','B2','C1','C2'];
@@ -233,7 +233,7 @@ crown:'<path d="M2.5 18h19"/><path d="M3.5 18L2 8l5.5 4L12 5l4.5 7L22 8l-1.5 10z
 languages:'<path d="M4 5.5h8.5M8.2 3.8v1.7c0 3.8-2 7-4.2 8.8"/><path d="M5.8 8.6c1 2.8 3 5 5.7 6.2"/><path d="m13.2 20.5 4-9.5 4 9.5M14.7 17h4.9"/>',
 sparkle:'<path d="M12 3.5 13.8 9l5.7 2-5.7 2L12 18.5 10.2 13 4.5 11l5.7-2z"/>'};
 const icon=(n,cls='')=>`<svg class="icon ${cls}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">${ICON_PATHS[n]||''}</svg>`;
-const NAV_ICONS={'#/home':'home','#/levels':'layers','#/placement':'target','#/vocab':'book','#/review':'refresh','#/grammar':'blocks','#/conjugation':'repeat','#/pronunciation':'mic','#/sounds':'headphones','#/games':'game','#/plan':'calendar','#/dashboard':'chart','#/search':'search','#/culture':'globe','#/library':'book','#/about':'info','#/privacy':'shield','#/credits':'file'};
+const NAV_ICONS={'#/home':'home','#/levels':'layers','#/placement':'target','#/vocab':'book','#/review':'refresh','#/grammar':'blocks','#/conjugation':'repeat','#/pronunciation':'mic','#/exams':'grad','#/sounds':'headphones','#/games':'game','#/plan':'calendar','#/dashboard':'chart','#/search':'search','#/culture':'globe','#/library':'book','#/about':'info','#/privacy':'shield','#/credits':'file'};
 function decorateNav(){document.querySelectorAll('.nav a,.drawer-links a').forEach(a=>{const n=NAV_ICONS[a.getAttribute('href')];if(n&&!a.querySelector('.icon'))a.insertAdjacentHTML('afterbegin',icon(n,'nav-icon'))});
  const mb=$('#menuBtn');if(mb&&!mb.querySelector('.icon'))mb.innerHTML=icon('menu')}
 
@@ -242,8 +242,8 @@ let muted=store.get('muted',false);
 /* Stage 22: heavy data (deep vocab, culture, reading-comp, extra phrases,
    audio map ≈1.9MB) loads after first paint / on demand, not upfront.
    The service worker still precaches it in the background for offline. */
-const MF_LAZY={audio:'data/audio-map.js?v=60',extra:'data/extra.js?v=60',culture:'data/culture.js?v=60',rc:'data/reading-comp.js?v=60',
- libA:'data/library-a.js?v=60',libX:'data/library-extra.js?v=60',slang:'data/slang.js?v=60',libB:'data/library-b.js?v=60',libC:'data/library-c.js?v=60',lib31a:'data/library31-a.js?v=60',lib31b:'data/library31-b.js?v=60',lib51:'data/library51.js?v=60',practice:'data/practice31.js?v=60',foundA:'data/found35-a.js?v=60',foundB:'data/found35-b.js?v=60',foundC:'data/found35-c.js?v=60',deepA1:'data/deep-a1.js?v=60',deepA2:'data/deep-a2.js?v=60',deepB1:'data/deep-b1.js?v=60',deepB2:'data/deep-b2.js?v=60',deepC1:'data/deep-c1.js?v=60',deepC2:'data/deep-c2.js?v=60'};
+const MF_LAZY={audio:'data/audio-map.js?v=61',extra:'data/extra.js?v=61',culture:'data/culture.js?v=61',rc:'data/reading-comp.js?v=61',
+ libA:'data/library-a.js?v=61',libX:'data/library-extra.js?v=61',slang:'data/slang.js?v=61',libB:'data/library-b.js?v=61',libC:'data/library-c.js?v=61',lib31a:'data/library31-a.js?v=61',lib31b:'data/library31-b.js?v=61',lib51:'data/library51.js?v=61',practice:'data/practice31.js?v=61',foundA:'data/found35-a.js?v=61',foundB:'data/found35-b.js?v=61',foundC:'data/found35-c.js?v=61',deepA1:'data/deep-a1.js?v=61',deepA2:'data/deep-a2.js?v=61',deepB1:'data/deep-b1.js?v=61',deepB2:'data/deep-b2.js?v=61',deepC1:'data/deep-c1.js?v=61',deepC2:'data/deep-c2.js?v=61'};
 const _lazyDone={};
 /* Stage 53 load safeguards: every dynamic script gets a 20s timeout and
    one retry; failure resolves false (never hangs, never loops) and the
@@ -914,7 +914,13 @@ function viewPlacement(){
     const bar=$('#pBar');if(bar){bar.style.width=Math.round(a/t*100)+'%';
      bar.parentElement.setAttribute('aria-valuenow',String(Math.round(a/t*100)))}}})}}
 function viewTest(lv,id){const u=D[lv]?.units.find(x=>x.id===+id);if(!u)return view404();
- const ex=quizFromWords(u.vocab.map(w=>({...w,lv})),10);
+ const ex=[...quizFromWords(u.vocab.map(w=>({...w,lv})),10),
+  ...(u.grammar.quiz||[]).map(q=>({q:`<span class="fr" lang="fr">${esc(q.q)}</span>`,options:q.o,answer:q.a,why:q.why,lv,skill:'grammar'})),
+  ...sample(u.vocab.filter(w=>w.gender==='مذكر'||w.gender==='مؤنث'),3).map(w=>{
+   const bare=w.fr.replace(/^(le |la |les |l['’])/,'');
+   return{q:`<span class="fr" lang="fr"><strong>${esc(bare)}</strong></span> (${esc(w.ar)}) — مذكر ولا مؤنث؟`,
+    options:['مذكر (le)','مؤنث (la)'],answer:w.gender==='مذكر'?0:1,
+    why:`الصواب: «${w.fr}» — ${w.gender}.`,lv,skill:'vocab'}})];
  runQuiz(`اختبار وحدة ${id} — ${esc(u.titleAr)} (${lv})`,ex,(c,t,pct,extra)=>{
   state.tests[lv+'-'+id]=pct;let added=0;
   if(pct>=70){if(!state.done[lv+'-'+id]||pct>state.done[lv+'-'+id])state.done[lv+'-'+id]=pct;added=addUnitToSrs(lv,u)}
@@ -1695,6 +1701,11 @@ function viewDashboard(){const done=Object.keys(state.done).length;checkBadges()
  const scoreRows=[];
  if(state.tests.placement!=null)scoreRows.push(['اختبار تحديد المستوى'+(state.placement?` — المقترح ${state.placement}`:''),state.tests.placement,'#/placement']);
  LEVELS.forEach(lv=>{if(state.tests['exam-'+lv]!=null)scoreRows.push([`امتحان نهاية مستوى ${lv}`,state.tests['exam-'+lv],'#/exam/'+lv])});
+ Object.entries(state.tests).filter(([k])=>k.startsWith('sec-')).sort()
+  .forEach(([k,v])=>{const[,lv,kind]=k.split('-');
+   scoreRows.push([`${(SECTION_EXAMS[kind]||{}).name||'امتحان قسم'} — ${lv}`,v,`#/exams/${lv}/${kind}`])});
+ const _pron=pronStats();
+ if(_pron.attempts)scoreRows.push([`تصحيح النطق — أحسن نتيجة من ${_pron.attempts} محاولة`,_pron.best,'#/pronunciation']);
  Object.entries(state.tests).filter(([k])=>/^(A1|A2|B1|B2|C1|C2)-\d+$/.test(k)).sort()
   .forEach(([k,v])=>{const[lv,id]=k.split('-');scoreRows.push([`اختبار وحدة ${id} — ${lv}`,v,`#/lesson/${lv}/${id}`])});
  const doneRows=Object.entries(state.done).sort().map(([k,v])=>{const[lv,id]=k.split('-');
@@ -2349,7 +2360,8 @@ function viewHome(){const done=Object.keys(state.done).length;const due=dueCards
  <section class="block">
   <h2 class="title big-title">${icon('blocks','section-icon')} كل اللي تحتاجه في مكان واحد</h2>
   <div class="tools bento-grid">
-   ${[['#/pronunciation','مدرب النطق','سجّل صوتك وقارنه بالنطق الصحيح، مع تعرف على الكلام.','mic'],
+   ${[['#/pronunciation','مدرب النطق وتصحيحه','اتكلم بالفرنساوي وخد نتيجتك بالنسبة المئوية وكلمة كلمة، من 96 جملة في كل مستوى.','mic'],
+      ['#/exams','امتحانات الأقسام','امتحان مستقل للمفردات والقواعد والاستماع والقراءة والتصريف والنطق في كل مستوى، أسئلة جديدة كل مرة.','grad'],
       ['#/review','المراجعة الذكية','بطاقات بتتكرر قبل ما تنسى، على نظام التكرار المتباعد.','refresh'],
       ['#/conjugation','مدرب التصريف','24 فعلًا أساسيًا في ستة أزمنة بصوت مسجل، بتدريب سريع.','repeat'],
       ['#/search','بحث وقاموس','دور على أي كلمة بالعربي أو الفرنساوي واسمعها فورًا.','search'],
