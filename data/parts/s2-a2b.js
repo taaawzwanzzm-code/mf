@@ -41,12 +41,12 @@ dialogue:[
 {fr:'Et vous êtes partis comment, en train ou en voiture ?',ar:'وسافرتوا إزاي، بالقطر ولا بالعربية؟'},
 {fr:'En train. Nous sommes arrivés à la gare à neuf heures, et le train est parti à neuf heures et demie.',ar:'بالقطر. وصلنا المحطة الساعة تسعة، والقطر مشي تسعة ونص.'},
 {fr:'Vous êtes restés combien de jours là-bas ?',ar:'قعدتوا هناك كام يوم؟'},
-{fr:'Cinq jours. Chaque matin, je me suis levé tôt et je me suis baigné dans la mer.',ar:'خمس أيام. كل صبح كنت بصحى بدري وأنزل البحر.'},
+{fr:'Cinq jours. Chaque matin, je me levais tôt et je me baignais dans la mer.',ar:'خمس أيام. كل صبح كنت بصحى بدري وأنزل البحر.'},
 {fr:'Ta sœur est venue avec vous ?',ar:'أختك جت معاكم؟'},
 {fr:'Oui, elle est montée dans le même wagon que nous, et elle a rapporté plein de souvenirs.',ar:'أيوه، ركبت في نفس عربية القطر معانا، وجابت تذكارات كتير.'}],
 reading:{fr:'L’été dernier, Sara et son mari sont partis en vacances dans le sud de la France. Ils ont pris l’avion et ils sont arrivés à Marseille le soir. Le lendemain, ils se sont levés très tôt et ils sont allés à la plage. Sara s’est baignée dans la mer pendant que son mari dormait sur le sable. Le soir, ils sont rentrés à l’hôtel fatigués mais contents. À la fin du voyage, ils ont acheté des souvenirs pour leurs amis et ils sont revenus chez eux le dimanche.',ar:'الصيف اللي فات، سارة وجوزها سافروا أجازة لجنوب فرنسا. خدوا الطيارة ووصلوا مارسيليا بالليل. تاني يوم صحيوا بدري جدًا وراحوا الشاطئ. سارة نزلت البحر وجوزها كان نايم على الرمل. بالليل رجعوا الفندق تعبانين بس مبسوطين. في آخر الرحلة اشتروا تذكارات لصحابهم ورجعوا بيتهم يوم الحد.'},
 writing:{prompt:'اكتب فقرة قصيرة عن أجازة أو رحلة عملتها: رحت فين، سافرت إزاي، عملت إيه هناك، ورجعت إمتى. استخدم passé composé مع être وفعل انعكاسي واحد على الأقل.',
-model:'L’été dernier, je suis allé à Hurghada avec mes cousins. Nous sommes partis en bus le jeudi soir et nous sommes arrivés le vendredi matin. Chaque jour, je me suis levé tôt et je me suis baigné dans la mer. Nous avons visité la vieille ville et nous avons mangé du poisson frais. Le lundi, nous sommes rentrés à la maison, fatigués mais très contents.'},
+model:'L’été dernier, je suis allé à Hurghada avec mes cousins. Nous sommes partis en bus le jeudi soir et nous sommes arrivés le vendredi matin. Chaque jour, je me levais tôt et je me baignais dans la mer. Nous avons visité la vieille ville et nous avons mangé du poisson frais. Le lundi, nous sommes rentrés à la maison, fatigués mais très contents.'},
 exercises:[
 {q:'Choisis la bonne phrase :',options:['Je suis allé au marché hier.','J’ai allé au marché hier.','Je suis aller au marché hier.'],answer:0,why:'aller بياخد être والـ participe passé هو allé.'},
 {q:'Elle ___ arrivée à l’aéroport à midi.',options:['a','est','s’est'],answer:1,why:'arriver من أفعال être: elle est arrivée.'},
@@ -140,7 +140,7 @@ vocab:{
 'déchets':['/de.ʃɛ/','Ne laisse pas tes déchets sur la plage !','ما تسيبش زبالتك على الشاطئ!'],
 'planète':['/pla.nɛt/','La Terre est la seule planète où nous pouvons vivre.','الأرض هي الكوكب الوحيد اللي نقدر نعيش عليه.'],
 'climat':['/kli.ma/','Le climat du sud est plus chaud que celui du nord.','مناخ الجنوب أسخن من مناخ الشمال.'],
-'réchauffement climatique':['/ʁe.ʃof.mɑ̃ kli.ma.tik/','Le réchauffement climatique change la météo dans le monde entier.','الاحتباس الحراري بيغير الجو في العالم كله.'],
+'réchauffement climatique':['/ʁe.ʃof.mɑ̃ kli.ma.tik/','Le réchauffement climatique change la météo dans le monde entier.','الاحترار المناخي بيغير الجو في العالم كله.'],
 'météo':['/me.te.o/','Tu as écouté la météo ? Il va pleuvoir demain.','سمعت نشرة الجو؟ هتمطر بكره.'],
 'prévision':['/pʁe.vi.zjɔ̃/','Selon les prévisions, il fera beau ce week-end.','حسب التوقعات، الجو هيبقى حلو في الويك إند.'],
 'froid':['/fʁwa/','Ferme la fenêtre, le froid entre dans la chambre.','اقفل الشباك، البرد بيدخل الأوضة.'],
@@ -218,7 +218,7 @@ when:'للوعد، والتنبؤ، والقرار، والخطط في المس�
 form:'المصدر + النهايات: -ai, -as, -a, -ons, -ez, -ont. أفعال -re بنشيل الـ e الأخيرة: attendre → j’attendrai. أفعال شاذة: être→serai, avoir→aurai, aller→irai, faire→ferai, venir→viendrai, envoyer→enverrai, recevoir→recevrai, pouvoir→pourrai, vouloir→voudrai, voir→verrai. بعد quand + futur، وبعد si + présent.',
 examples:[
 {t:'Demain, j’irai à la poste et j’enverrai le colis à mon frère.',ar:'بكره هروح البريد وهبعت الطرد لأخويا.'},
-{t:'Quand tu recevras la lettre, tu me téléphoneras, d’accord ?',ar:'لما توصلك الجواب، هتكلمني، اتفقنا؟'},
+{t:'Quand tu recevras la lettre, tu me téléphoneras, d’accord ?',ar:'لما يوصلك الجواب، هتكلمني، اتفقنا؟'},
 {t:'Si vous remplissez le formulaire aujourd’hui, le service vous répondra la semaine prochaine.',ar:'لو مليتوا الاستمارة النهارده، المصلحة هترد عليكم الأسبوع الجاي.'}],
 mistakes:[
 {w:'Demain, je vais envoyerai le colis.',r:'Demain, j’enverrai le colis.',why:'يا futur proche (je vais envoyer) يا futur simple (j’enverrai)، ما تخلطش الاتنين.'},

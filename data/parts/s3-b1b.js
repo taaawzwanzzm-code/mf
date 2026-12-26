@@ -15,7 +15,7 @@ window.MF_STAGE3=Object.assign(window.MF_STAGE3||{},{
 "protéger son compte":["/pʁɔ.te.ʒe sɔ̃ kɔ̃t/","Pour protéger son compte, il utilise un mot de passe compliqué.","عشان يحمي حسابه، بيستخدم كلمة سر معقدة."],
 "mettre à jour":["/mɛtʁ a ʒuʁ/","Pense à mettre à jour ton téléphone régulièrement.","افتكر تحدّث تليفونك بانتظام."],
 "dossier":["/dɔ.sje/","J’ai créé un dossier pour ranger mes documents importants.","عملت مجلد عشان أرتب مستنداتي المهمة."],
-"enregistrer":["/ɑ̃.ʁə.ʒis.tʁe/","N’oublie pas d’enregistrer ton travail avant de fermer l’ordinateur.","متفنساش تحفظ شغلك قبل ما تقفل الكمبيوتر."],
+"enregistrer":["/ɑ̃.ʁə.ʒis.tʁe/","N’oublie pas d’enregistrer ton travail avant de fermer l’ordinateur.","متنساش تحفظ شغلك قبل ما تقفل الكمبيوتر."],
 "supprimer":["/sy.pʁi.me/","Elle a supprimé les anciens messages de son téléphone.","هي مسحت الرسايل القديمة من تليفونها."],
 "suivre un compte":["/sɥivʁ œ̃ kɔ̃t/","Je suis un compte qui publie des leçons de français chaque jour.","أنا بتابع حساب بينشر دروس فرنساوي كل يوم."],
 "commentaire":["/kɔ.mɑ̃.tɛʁ/","Son commentaire sous la vidéo a reçu beaucoup de réponses.","تعليقه تحت الفيديو جاله ردود كتير."]
@@ -56,7 +56,7 @@ window.MF_STAGE3=Object.assign(window.MF_STAGE3||{},{
 },
 "writing":{
 "prompt":"اكتب ٦ جمل بالفرنساوي عن حياتك الرقمية: بتستخدم الإنترنت في إيه، إزاي بتحمي حساباتك وخصوصيتك، وإيه رأيك في المؤثرين. استخدم y و en مرة على الأقل.",
-"model":"J’utilise Internet tous les jours pour apprendre le français et parler avec ma famille. Je me connecte à plusieurs sites web, et j’y passe parfois trop de temps. Pour protéger mon compte, je choisis des mots de passe compliqués et je les change souvent. Je ne partage jamais mes données personnelles avec des inconnus. Je suis quelques influenceurs, mais je n’en crois pas tout ce qu’ils disent. À mon avis, il faut profiter d’Internet sans oublier sa vie privée."
+"model":"J’utilise Internet tous les jours pour apprendre le français et parler avec ma famille. Je me connecte à plusieurs sites web, et j’y passe parfois trop de temps. Pour protéger mon compte, je choisis des mots de passe compliqués et je les change souvent. Je ne partage jamais mes données personnelles avec des inconnus. Je suis quelques influenceurs, mais je ne crois pas tout ce qu’ils disent. À mon avis, il faut profiter d’Internet sans oublier sa vie privée."
 },
 "exercises":[
 {"q":"ما معنى <span class=\"fr\" lang=\"fr\">le piratage</span>؟","options":["التحديث","الاختراق","الحذف","التعليق"],"answer":1,"why":"le piratage معناها الاختراق، زي اختراق حساب أو موقع."},
@@ -267,7 +267,7 @@ window.MF_STAGE3=Object.assign(window.MF_STAGE3||{},{
 {"w":"Après qu’il soit parti, nous avons dîné.","r":"Après qu’il est parti, nous avons dîné.","why":"après que بياخد indicatif عكس avant que اللي بياخد subjonctif."}
 ],
 "quiz":[
-{"q":"Travaille chaque jour pour que tu ___ vite. (progresser)","o":["progresses","progresseras","progresserais"],"a":0,"why":"pour que + subjonctif: pour que tu progresses (شكله زي المضارع هنا)."},
+{"q":"Je t’aide pour que tu ___ vite. (progresser)","o":["progresses","progresseras","progresserais"],"a":0,"why":"pour que + subjonctif: pour que tu progresses (شكله زي المضارع هنا)."},
 {"q":"Bien qu’elle ___ peur, elle a relevé le défi. (avoir)","o":["a","ait","aura"],"a":1,"why":"bien que + subjonctif: bien qu’elle ait peur."}
 ]
 },
@@ -295,7 +295,7 @@ window.MF_STAGE3=Object.assign(window.MF_STAGE3||{},{
 {"q":"<span class=\"fr\" lang=\"fr\">Je t’explique pour que tu ___ . (comprendre)</span>","options":["comprends","comprennes","comprendras"],"answer":1,"why":"pour que + subjonctif: pour que tu comprennes."},
 {"q":"<span class=\"fr\" lang=\"fr\">J’espère que vous ___ demain. (venir)</span>","options":["veniez","viendrez","soyez venus"],"answer":1,"why":"espérer que + futur: j’espère que vous viendrez."},
 {"q":"كلمة <span class=\"fr\" lang=\"fr\">réussite</span> مذكر ولا مؤنث؟","options":["مذكر","مؤنث"],"answer":1,"why":"بنقول la réussite، فهي مؤنث."},
-{"q":"في الحوار، إيه هدف المتكلم؟","options":["يفتح كافيه","يتقدم في الفرنساوي ويشتغل بره","يغيّر شقته","يسافر إجازة"],"answer":1,"why":"قال: Je veux progresser en français pour que je puisse travailler à l’étranger."},
+{"q":"في الحوار، إيه هدف المتكلم؟","options":["يفتح كافيه","يتقدم في الفرنساوي ويشتغل بره","يغيّر شقته","يسافر إجازة"],"answer":1,"why":"قال: Je veux progresser en français pour pouvoir travailler à l’étranger."},
 {"q":"حسب القراءة، الهدف الواضح لازم يكون ليه إيه؟","options":["فلوس كتير","تاريخ وخطوات محددة","صحاب يساعدوك","حظ كويس"],"answer":1,"why":"النص بيقول: Un objectif clair a une date et des étapes précises."},
 {"q":"أي جملة صح؟","options":["Bien qu’il est fatigué, il travaille.","Bien qu’il soit fatigué, il travaille.","Bien qu’il sera fatigué, il travaille."],"answer":1,"why":"bien que + subjonctif: bien qu’il soit fatigué."},
 {"q":"<span class=\"fr\" lang=\"fr\">Finis ton travail avant que le patron ___ . (arriver)</span>","options":["arrive","arrivera","arriverait"],"answer":0,"why":"avant que + subjonctif: avant qu’il arrive (الشكل زي المضارع هنا)."},

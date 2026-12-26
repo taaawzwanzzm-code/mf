@@ -1,1 +1,31 @@
-{"name":"MF — تعلم الفرنسية","short_name":"MF","lang":"ar","dir":"rtl","start_url":".","display":"standalone","background_color":"#0b1e4b","theme_color":"#0b1e4b","icons":[{"src":"assets/logo.svg","sizes":"any","type":"image/svg+xml","purpose":"any"}]}
+{
+ "name": "MF — تعلم الفرنسية",
+ "short_name": "MF",
+ "lang": "ar",
+ "dir": "rtl",
+ "start_url": ".",
+ "display": "standalone",
+ "background_color": "#0b1e4b",
+ "theme_color": "#0b1e4b",
+ "icons": [
+  {
+   "src": "assets/icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png",
+   "purpose": "any maskable"
+  },
+  {
+   "src": "assets/icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any maskable"
+  },
+  {
+   "src": "assets/logo.svg",
+   "sizes": "any",
+   "type": "image/svg+xml"
+  }
+ ],
+ "id": "./",
+ "scope": "./"
+}

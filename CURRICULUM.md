@@ -152,3 +152,9 @@ content level by level to this standard; the A1 Unit 1 sample lesson
   Later stages replace these level by level with hand-written content, expand
   vocabulary depth per level, add distinct dialogue voices / openly licensed human
   recordings, and proofread all French and Arabic. Nothing here claims otherwise.
+
+## Stage 6 — final proofread + QA (build 7)
+- Full read proofread of all 71 hand-written units (A1-2→C2) + A1-1 sample: French accents/agreement/conjugation, IPA (no hard errors found in 1,065 checked items), Arabic, exercise answer keys. Fixed broken/ambiguous items (e.g. B2-11 selon, A1-3 enfant, A2-4 faire tomber, B1-10 pour que, B2-4 crime/liberté, C2-1 concordance), two wrong base genders (la chute d'eau, la jument).
+- Options are now shuffled at render (answer-position bias removed).
+- QA fixes: dark-mode persistence, PWA offline (ignoreSearch + stage-4 files in CORE), update-reload loop guard, skip-link routing, import/state validation, exam invalid-level guard + honest DELF/DALF simulation label, memory-game/stats mobile grid, dark contrast, GSAP/Lenis load order, pronunciation normalization, SRS key collisions + local dates, accent-folded search/dictionary, exercise lock/Enter, PNG install icons.
+- Honest limits: dialogue/word audio is synthetic Piper (two voices), sentence audio falls back to browser TTS, exam is a simulation (writing/oral self-checked, not examiner-graded), no real-device visual test.

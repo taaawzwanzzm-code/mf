@@ -243,7 +243,7 @@ vocab:{
 "peine":["/pɛn/","Il risque une peine de cinq ans de prison.","هو معرّض لعقوبة خمس سنين سجن."],
 "liberté conditionnelle":["/li.bɛʁ.te kɔ̃.di.sjɔ.nɛl/","Il a obtenu une liberté conditionnelle après trois ans.","حصل على إفراج مشروط بعد تلات سنين."],
 "relaxe":["/ʁə.laks/","Faute de preuves, le tribunal a prononcé la relaxe.","لعدم وجود أدلة، المحكمة حكمت بالبراءة."],
-"crime":["/kʁim/","La police enquête sur un crime commis hier nuit.","الشرطة بتحقق في جريمة حصلت امبارح بالليل."],
+"crime":["/kʁim/","La police enquête sur un crime commis la nuit dernière.","الشرطة بتحقق في جريمة حصلت امبارح بالليل."],
 "voleur":["/vɔ.lœʁ/","Le voleur a été arrêté près de la gare.","الحرامي اتقبض عليه جنب المحطة."],
 "défense":["/de.fɑ̃s/","La défense demande l’annulation du procès.","الدفاع بيطلب إلغاء المحاكمة."],
 "témoigner":["/te.mwa.ɲe/","Elle a accepté de témoigner devant le juge.","قبلت تشهد قدام القاضي."],
@@ -282,7 +282,7 @@ dialogue:[
 {fr:"Si les preuves manquent, le tribunal prononcera peut-être la relaxe.",ar:"لو الأدلة ناقصة، المحكمة ممكن تحكم بالبراءة."}
 ],
 reading:{
-fr:"Le procès s’est ouvert lundi devant le tribunal, en présence de nombreux journalistes. L’accusé, un jeune homme de vingt-cinq ans, était soupçonné d’avoir commis un crime dans un magasin du centre-ville. Dès le premier jour, il a affirmé qu’il était innocent et qu’il n’avait jamais rencontré la victime. Un témoin a cependant déclaré qu’il l’avait aperçu près des lieux le soir des faits. La défense a alors demandé si les caméras de surveillance fonctionnaient correctement ce jour-là. Le juge a annoncé qu’il examinerait les enregistrements le lendemain et que la décision serait rendue la semaine suivante. En attendant, l’accusé reste en liberté conditionnelle, car le tribunal estime que les preuves sont encore insuffisantes pour prononcer une peine.",
+fr:"Le procès s’est ouvert lundi devant le tribunal, en présence de nombreux journalistes. L’accusé, un jeune homme de vingt-cinq ans, était soupçonné d’avoir commis un crime dans un magasin du centre-ville. Dès le premier jour, il a affirmé qu’il était innocent et qu’il n’avait jamais rencontré la victime. Un témoin a cependant déclaré qu’il l’avait aperçu près des lieux le soir des faits. La défense a alors demandé si les caméras de surveillance fonctionnaient correctement ce jour-là. Le juge a annoncé qu’il examinerait les enregistrements le lendemain et que la décision serait rendue la semaine suivante. En attendant, l’accusé reste en liberté sous contrôle judiciaire, car le tribunal estime que les preuves sont encore insuffisantes pour prononcer une peine.",
 ar:"المحاكمة بدأت يوم الاتنين قدام المحكمة، بحضور صحفيين كتير. المتهم، شاب عنده خمسة وعشرين سنة، كان مشتبه فيه إنه ارتكب جريمة في محل في وسط المدينة. من أول يوم، أكد إنه بريء وإنه عمره ما قابل الضحية. شاهد مع ذلك صرّح إنه لمحه جنب المكان ليلة الوقائع. الدفاع سأل ساعتها إذا كانت كاميرات المراقبة شغالة صح اليوم ده. القاضي أعلن إنه هيفحص التسجيلات تاني يوم وإن القرار هيصدر الأسبوع اللي بعده. في الانتظار، المتهم لسه في إفراج مشروط، لأن المحكمة شايفة إن الأدلة لسه مش كافية للنطق بعقوبة."
 },
 writing:{
@@ -370,7 +370,7 @@ exercises:[
 {q:"ما معنى <span class=\"fr\" lang=\"fr\">les gros titres</span>؟",options:["الألقاب الملكية","العناوين الرئيسية في الصحف","نسبة المشاهدة","المقالات الافتتاحية"],answer:1,why:"les gros titres هي العناوين الكبيرة/الرئيسية في الجرايد."},
 {q:"إزاي تقول «التضليل الإعلامي» بالفرنساوي؟",options:["la diffusion","la désinformation","la propagande","l’audience"],answer:1,why:"la désinformation هي التضليل، أما la propagande فهي الدعاية الموجهة."},
 {q:"<span class=\"fr\" lang=\"fr\">L’article ___ par un journaliste célèbre. (écrire, passé composé passif)</span>",options:["a été écrit","a été écris","est écrire"],answer:0,why:"être في passé composé + participe: l’article a été écrit."},
-{q:"<span class=\"fr\" lang=\"fr\">Elle est aimée ___ ses lecteurs.</span>",options:["par","de","avec"],answer:1,why:"مع المشاعر بنستخدم de: aimée de ses lecteurs."},
+{q:"<span class=\"fr\" lang=\"fr\">Elle est aimée ___ ses lecteurs.</span>",options:["avec","de","sur"],answer:1,why:"مع المشاعر بنستخدم de: aimée de ses lecteurs."},
 {q:"كلمة <span class=\"fr\" lang=\"fr\">émission</span> مذكر ولا مؤنث؟",options:["مذكر","مؤنث"],answer:1,why:"بنقول une émission، فهي مؤنث."},
 {q:"في الحوار، إيه المشكلة الأساسية عند المتكلمين؟",options:["البرنامج قصير","الأخبار الكاذبة بتتشارك من غير تحقق","الوزير رفض المقابلة","الجرايد غالية"],answer:1,why:"الحوار: les fausses nouvelles sont partagées sans vérification."},
 {q:"حسب القراءة، إيه موقف المراقبين من منع الإذاعة؟",options:["بيأيدوه فورًا","شايفينه رد غلط لأن حرية الصحافة لازم تتحمي","مش مهتمين","بيطالبوا بقفل القناة"],answer:1,why:"النص: l’interdiction de la diffusion serait une mauvaise réponse, car la liberté de la presse doit être protégée."},

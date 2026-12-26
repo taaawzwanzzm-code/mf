@@ -1,5 +1,5 @@
 'use strict';
-const MF_BUILD=6;
+const MF_BUILD=7;
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const LEVELS=['A1','A2','B1','B2','C1','C2'];
@@ -11,9 +11,14 @@ if(window.applyStage4)applyStage4();
 const allUnits=()=>LEVELS.flatMap(lv=>(D[lv]?.units||[]).map(u=>({lv,u})));
 const allWords=()=>allUnits().flatMap(({lv,u})=>u.vocab.map(w=>({...w,lv,unit:u.id,topic:u.titleAr})));
 const store={get(k,d){try{const v=localStorage.getItem('mf.'+k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem('mf.'+k,JSON.stringify(v))}catch(e){}}};
-let state=store.get('state',{xp:0,done:{},tests:{},srs:{},streak:0,lastDay:'',badges:[],plan:null});
+const DEFSTATE={xp:0,done:{},tests:{},srs:{},streak:0,lastDay:'',badges:[],plan:null};
+function cleanState(v){const o=(v&&typeof v==='object'&&!Array.isArray(v))?v:{};const obj=x=>(x&&typeof x==='object'&&!Array.isArray(x))?x:{};
+ return{xp:Number.isFinite(+o.xp)?+o.xp:0,done:obj(o.done),tests:obj(o.tests),srs:obj(o.srs),
+ streak:Number.isFinite(+o.streak)?+o.streak:0,lastDay:typeof o.lastDay==='string'?o.lastDay:'',
+ badges:Array.isArray(o.badges)?o.badges.filter(x=>typeof x==='string'):[],plan:obj(o.plan).days?{days:+o.plan.days||0,perWeek:+o.plan.perWeek||0,start:String(o.plan.start||'')}:null}}
+let state=cleanState(store.get('state',DEFSTATE));
 const save=()=>store.set('state',state);
-function today(){return new Date().toISOString().slice(0,10)}
+function today(){const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
 function touchStreak(){const t=today();if(state.lastDay!==t){const y=new Date(Date.now()-864e5).toISOString().slice(0,10);state.streak=state.lastDay===y?state.streak+1:1;state.lastDay=t;save()}}
 function addXP(n,why){state.xp+=n;touchStreak();checkBadges();save();toast(`+${n} XP ${why||''}`)}
 function checkBadges(){const done=Object.keys(state.done).length;const b=[['first','🌱 أول وحدة',done>=1],['ten','🔥 10 وحدات',done>=10],['half','🏅 نص الطريق',done>=36],['all','👑 C2 كامل',done>=72],['xp500','⭐ 500 XP',state.xp>=500],['xp2000','💎 2000 XP',state.xp>=2000],['streak7','📅 أسبوع متواصل',state.streak>=7]];
@@ -22,9 +27,11 @@ let toastT;function toast(m){const t=$('#toast');t.textContent=m;t.classList.add
 /* audio */
 let muted=store.get('muted',false);
 function beep(ok=true){if(muted)return;try{const ctx=beep.ctx||(beep.ctx=new(window.AudioContext||window.webkitAudioContext)());const o=ctx.createOscillator(),g=ctx.createGain();o.frequency.value=ok?880:220;g.gain.setValueAtTime(.08,ctx.currentTime);g.gain.exponentialRampToValueAtTime(.001,ctx.currentTime+.18);o.connect(g).connect(ctx.destination);o.start();o.stop(ctx.currentTime+.2)}catch(e){}}
+let curAudio=null;
 function speak(text,slow=false,audioFile=''){
- if(audioFile){const a=new Audio(audioFile);a.playbackRate=slow?.65:1;try{a.preservesPitch=true}catch(e){}
-  a.play().catch(()=>speakTTS(text,slow));return}
+ if(curAudio){try{curAudio.pause()}catch(e){}curAudio=null}
+ if(audioFile){const a=new Audio(audioFile);curAudio=a;a.playbackRate=slow?.65:1;try{a.preservesPitch=true}catch(e){}
+  a.onerror=()=>speakTTS(text,slow);a.play().catch(()=>speakTTS(text,slow));return}
  speakTTS(text,slow)}
 function speakTTS(text,slow){try{const u=new SpeechSynthesisUtterance(text);u.lang='fr-FR';u.rate=slow?.55:.92;const v=speechSynthesis.getVoices().find(v=>v.lang&&v.lang.startsWith('fr'));if(v)u.voice=v;speechSynthesis.cancel();speechSynthesis.speak(u)}catch(e){toast('الصوت غير متاح في هذا المتصفح')}}
 const speakBtn=(text,audio='')=>`<button class="speak" data-speak="${esc(text)}" data-audio="${esc(audio)}" aria-label="اسمع النطق">🔊</button> <button class="speak" data-speak="${esc(text)}" data-slow="1" data-audio="${esc(audio)}" aria-label="نطق بطيء">🐢</button>`;
@@ -44,18 +51,19 @@ const sample=(a,n,ex)=>shuffle(a.filter(x=>x!==ex)).slice(0,n);
 /* exercise engine */
 function exerciseHTML(ex,i){return `<div class="exercise" data-ex="${i}"><p><strong>${i+1}.</strong> ${ex.q}</p>${ex.audio?`<p>${speakBtn(ex.audioText||'',ex.audio)}</p>`:''}
  ${ex.type==='input'?`<input class="ex-input" aria-label="إجابتك" placeholder="اكتب إجابتك بالفرنساوي"><p><button class="btn small ex-check">تحقق</button></p>`
- :ex.options.map((o,j)=>`<button class="opt" data-j="${j}">${esc(o)}</button>`).join('')}
+ :shuffle(ex.options.map((o,j)=>[o,j])).map(([o,j])=>`<button class="opt" data-j="${j}">${esc(o)}</button>`).join('')}
  <div class="feedback" aria-live="polite"></div></div>`}
 function wireExercises(root,exercises,onDone){let answered=0,correct=0;
  root.querySelectorAll('.exercise').forEach(el=>{const ex=exercises[+el.dataset.ex];let locked=false;
-  const finish=ok=>{if(locked)return;locked=true;answered++;if(ok)correct++;beep(ok);
+  const finish=ok=>{if(locked)return;locked=true;answered++;if(ok)correct++;beep(ok);el.querySelectorAll('.opt,.ex-check,.ex-input').forEach(x=>x.disabled=true);
    el.querySelector('.feedback').className='feedback '+(ok?'ok':'no');
    el.querySelector('.feedback').textContent=(ok?'✅ صح! ':'❌ مش صح. ')+ex.why;
    if(answered===exercises.length&&onDone)onDone(correct,exercises.length)};
   el.querySelectorAll('.opt').forEach(btn=>btn.onclick=()=>{const j=+btn.dataset.j;btn.classList.add(j===ex.answer?'right':'wrong');
-   el.querySelectorAll('.opt')[ex.answer].classList.add('right');finish(j===ex.answer)});
-  const chk=el.querySelector('.ex-check');if(chk)chk.onclick=()=>{const v=el.querySelector('.ex-input').value.trim().toLowerCase();
-   finish(ex.accept.map(a=>a.toLowerCase()).includes(v))};});}
+   el.querySelectorAll('.opt').forEach(x=>{if(+x.dataset.j===ex.answer)x.classList.add('right')});finish(j===ex.answer)});
+  const fold=v=>v.trim().toLowerCase().replace(/[’]/g,"'").normalize('NFD').replace(/[\u0300-\u036f]/g,'');
+  const chk=el.querySelector('.ex-check');if(chk){chk.onclick=()=>finish(ex.accept.map(fold).includes(fold(el.querySelector('.ex-input').value)));
+   el.querySelector('.ex-input').addEventListener('keydown',e=>{if(e.key==='Enter')chk.click()})}});}
 function lessonExercises(lv,u){const v=u.vocab,ex=[];
  const mk=(q,options,answer,why,extra={})=>ex.push({q,options,answer,why,...extra});
  [0,3,6].forEach(i=>{const w=v[i],opts=shuffle([w.ar,...sample(v,3,w).map(x=>x.ar)]);
@@ -149,7 +157,7 @@ function viewLesson(lv,id){const L=D[lv],u=L?.units.find(x=>x.id===+id);if(!u)re
  <div id="lessonResult"></div></section>
  <p><a class="btn ghost" href="#/test/${lv}/${u.id}">اختبار الوحدة</a>
  ${u.id<12?`<a class="btn" href="#/lesson/${lv}/${u.id+1}">الوحدة اللي بعدها ←</a>`:`<a class="btn gold" href="#/exam/${lv}">امتحان المستوى</a>`}</p>`;
- $('#addSrs').onclick=()=>{u.vocab.forEach(w=>{const k=w.fr;if(!state.srs[k])state.srs[k]={fr:w.fr,ar:w.ar,ipa:w.ipa,audio:w.audio,due:today(),step:0}});save();toast('اتضافت 15 بطاقة للمراجعة 🧠')};
+ $('#addSrs').onclick=()=>{let added=0;u.vocab.forEach(w=>{const k=lv+'-'+u.id+'-'+w.fr;if(!state.srs[k]){state.srs[k]={fr:w.fr,ar:w.ar,ipa:w.ipa,audio:w.audio,due:today(),step:0};added++}});save();toast(added?('اتضافت '+added+' بطاقة للمراجعة 🧠'):'كلمات الوحدة دي موجودة أصلًا في المراجعة')};
  let playToken=0;
  const playAll=slow=>{const token=++playToken;let i=0;
   const next=()=>{if(token!==playToken||i>=u.dialogue.length)return;
@@ -178,8 +186,9 @@ function viewPlacement(){const words=allWords();let ex=[];
  <p>18 سؤال من A1 إلى C2. جاوب بصدق من غير ما تخمن كتير، وهنقولك تبدأ منين.</p>
  <button class="btn gold" id="startP">ابدأ الاختبار</button></div>`;
  $('#startP').onclick=()=>runQuiz('اختبار تحديد المستوى',ex,(c,t,pct,extra)=>{
-  const byLv={};ex.forEach((e,i)=>{});const score=c;
-  const rec=score<=3?'A1':score<=6?'A2':score<=9?'B1':score<=12?'B2':score<=15?'C1':'C2';
+  const per={};LEVELS.forEach(l=>per[l]=0);
+  document.querySelectorAll('#qBox .exercise').forEach((el,i)=>{if(el.querySelector('.opt.right')&&el.querySelector('.feedback').classList.contains('ok'))per[ex[i].lv]++});
+  const rec=LEVELS.find(l=>per[l]<2)||'C2';
   extra.innerHTML=`<p>المستوى المقترح ليك: <strong style="font-size:1.6rem">${rec}</strong></p>
   <a class="btn gold" href="#/level/${rec}">ابدأ من ${rec}</a>`;addXP(20,'لاختبار المستوى')})}
 function viewTest(lv,id){const u=D[lv]?.units.find(x=>x.id===+id);if(!u)return view404();
@@ -187,7 +196,7 @@ function viewTest(lv,id){const u=D[lv]?.units.find(x=>x.id===+id);if(!u)return v
  runQuiz(`اختبار وحدة ${id} — ${esc(u.titleAr)} (${lv})`,ex,(c,t,pct,extra)=>{
   state.tests[lv+'-'+id]=pct;save();if(pct>=70)addXP(30,'لاختبار الوحدة');
   extra.innerHTML=`<p>${pct>=70?'ناجح ✅ كمّل للوحدة اللي بعدها.':'أقل من 70% — راجع الدرس وحاول تاني.'}</p><a class="btn" href="#/lesson/${lv}/${id}">ارجع للدرس</a>`})}
-function viewExam(lv){const words=allWords().filter(w=>w.lv===lv);
+function viewExam(lv){if(!D[lv])return view404();const words=allWords().filter(w=>w.lv===lv);
  const ex=quizFromWords(words,10);
  /* grammar from every unit of the level */
  shuffle(D[lv].units).slice(0,8).forEach(u=>{(u.grammar.quiz||[]).slice(0,1).forEach(q=>ex.push({q:`<span class="fr" lang="fr">${esc(q.q)}</span>`,options:q.o,answer:q.a,why:q.why}))});
@@ -197,7 +206,7 @@ function viewExam(lv){const words=allWords().filter(w=>w.lv===lv);
  const prod=D[lv].units[Math.floor(Math.random()*12)];
  runQuiz(`امتحان نهاية مستوى ${lv} — على نمط ${lv[0]==='C'?'DALF':'DELF'} (${ex.length} سؤال: مفردات + قواعد + فهم + استماع)`,shuffle(ex),(c,t,pct,extra)=>{
   state.tests['exam-'+lv]=pct;save();if(pct>=50)addXP(100,'لامتحان المستوى');
-  extra.innerHTML=`<p>${pct>=50?'🎓 ناجح! (النجاح في DELF/DALF من 50%، وبشرط ما تنزلش عن 5/25 في أي مهارة)':'لسه محتاج مراجعة — النجاح من 50%.'}</p>
+  extra.innerHTML=`<p>${pct>=50?'🎓 ناجح في محاكاة MF! (في DELF/DALF الحقيقي النجاح من 50% وبشرط ما تنزلش عن 5/25 في أي مهارة — الإنتاج الكتابي والشفهي تحت تقييم ذاتي)':'لسه محتاج مراجعة — النجاح من 50%.'}</p>
   <div style="text-align:start"><h3>✍️ إنتاج كتابي (زي ${lv[0]==='C'?'DALF':'DELF'})</h3><p>${esc(prod.writing?.prompt||'')}</p>
   <details><summary>نموذج إجابة للمراجعة الذاتية</summary><p class="fr" lang="fr">${esc(prod.writing?.model||'')}</p></details>
   <h3>🎤 إنتاج شفهي</h3><p>اتكلم دقيقتين عن موضوع الوحدة «${esc(prod.titleAr)}» من غير ما تقرا، وسجّل نفسك من صفحة النطق وقارن.</p></div>
@@ -208,8 +217,8 @@ function viewVocab(){main.innerHTML=`<h2 class="title">📖 المفردات و�
  <p class="muted" id="dictCount"></p><div style="overflow:auto"><table><thead><tr><th>الكلمة</th><th>IPA</th><th>النوع</th><th>المعنى</th><th>المستوى</th><th>اسمع</th></tr></thead>
  <tbody id="dictBody"></tbody></table></div>`;
  const render=()=>{const q=$('#dictQ').value.trim().toLowerCase(),lv=$('#dictLv').value;
-  const rows=allWords().filter(w=>(!lv||w.lv===lv)&&(!q||w.fr.toLowerCase().includes(q)||w.ar.includes(q))).slice(0,200);
-  $('#dictCount').textContent=`${rows.length} نتيجة (بيعرض أول 200)`;
+  const fold=v=>v.toLowerCase().replace(/[’]/g,"'").normalize('NFD').replace(/[\u0300-\u036f]/g,'');const all=allWords().filter(w=>(!lv||w.lv===lv)&&(!q||fold(w.fr).includes(fold(q))||fold(w.base).includes(fold(q))||w.ar.includes(q)));const rows=all.slice(0,200);
+  $('#dictCount').textContent=`${all.length} نتيجة${all.length>200?' (بيعرض أول 200)':''}`;
   $('#dictBody').innerHTML=rows.map(w=>`<tr><td class="fr" lang="fr"><strong>${esc(w.fr)}</strong></td><td class="fr">${esc(w.ipa)}</td><td>${esc(w.gender)}</td><td>${esc(w.ar)}</td><td><span class="pill">${w.lv}</span></td><td>${speakBtn(w.base,w.audio)}</td></tr>`).join('')};
  $('#dictQ').oninput=render;$('#dictLv').onchange=render;render()}
 function viewGrammar(){main.innerHTML=`<h2 class="title">🧩 مرجع القواعد</h2>
@@ -236,7 +245,7 @@ function viewConjugation(){const verbs=Object.keys(VERBS);
   const i=Math.floor(Math.random()*6),opts=shuffle([VERBS[v][i],...sample(VERBS[v],3,VERBS[v][i])]);
   const ex=[{q:`صرف <span class="fr" lang="fr">${v}</span> مع <span class="fr" lang="fr">${PERSONS[i]}</span>:`,options:opts,answer:opts.indexOf(VERBS[v][i]),why:`الصواب: ${VERBS[v][i]}.`}];
   $('#conjQuiz').innerHTML=ex.map(exerciseHTML).join('');
-  wireExercises($('#conjQuiz'),ex,(c)=>{if(c)addXP(5,'للتصريف');setTimeout(render,1600)})};
+  wireExercises($('#conjQuiz'),ex,(c)=>{if(c)addXP(5,'للتصريف');setTimeout(()=>{if($('#verbSel'))render()},1600)})};
  $('#verbSel').onchange=render;render()}
 const PRON_SENTENCES=['Bonjour, je m’appelle Marie.','Je voudrais un café, s’il vous plaît.','Où sont les toilettes ?','Le chat dort sur le canapé.','Nous allons à la plage demain.','Je ne comprends pas, pouvez-vous répéter ?','La liaison est importante en français.','Il fait beau aujourd’hui.'];
 function viewPronunciation(){let idx=0,rec=null,chunks=[],stream=null;
@@ -269,18 +278,18 @@ function viewPronunciation(){let idx=0,rec=null,chunks=[],stream=null;
   if(!SR){$('#srOut').textContent='التعرف على الكلام مش متاح في متصفحك — استخدم التسجيل والمقارنة بنفسك.';return}
   const r=new SR();r.lang='fr-FR';r.interimResults=false;
   r.onresult=e=>{const said=e.results[0][0].transcript;
-   const norm=s=>s.toLowerCase().replace(/[.,!?']/g,'').trim();
+   const norm=s=>s.toLowerCase().replace(/[’]/g,"'").normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[.,!?']/g,'').replace(/\s+/g,' ').trim();
    const ok=norm(said)===norm(PRON_SENTENCES[idx]);
    $('#srOut').innerHTML=`سمعتك بتقول: <span class="fr" lang="fr">${esc(said)}</span><br>${ok?'✅ نطق ممتاز!':'قارنها بالجملة الأصلية وحاول تاني.'}`;
    if(ok)addXP(10,'للنطق الصح')};
   r.onerror=()=>{$('#srOut').textContent='محصلش تعرف على الكلام، حاول تاني في مكان هادي.'};
   r.start();toast('اتكلم بالفرنساوي دلوقتي…')}}
-function dueCards(){const t=today();return Object.values(state.srs).filter(c=>c.due<=t)}
+function dueCards(){const t=today();return Object.entries(state.srs).filter(([,c])=>c&&c.due<=t).map(([k,c])=>({...c,_k:k}))}
 function viewReview(){const due=dueCards();
  if(!Object.keys(state.srs).length){main.innerHTML=`<div class="card"><h2 class="title">🧠 المراجعة الذكية</h2>
  <p>لسه مفيش بطاقات. افتح أي درس ودوس «ضيف كلمات الوحدة للمراجعة»، أو ضيف أول وحدة A1 دلوقتي:</p>
  <button class="btn gold" id="seedSrs">ضيف كلمات أول وحدة</button></div>`;
-  $('#seedSrs').onclick=()=>{D.A1.units[0].vocab.forEach(w=>state.srs[w.fr]={fr:w.fr,ar:w.ar,ipa:w.ipa,audio:w.audio,due:today(),step:0});save();viewReview()};return}
+  $('#seedSrs').onclick=()=>{D.A1.units[0].vocab.forEach(w=>state.srs['A1-1-'+w.fr]={fr:w.fr,ar:w.ar,ipa:w.ipa,audio:w.audio,due:today(),step:0});save();viewReview()};return}
  if(!due.length){main.innerHTML=`<div class="card" style="text-align:center"><div class="celebrate">🎉</div>
  <h2>خلصت مراجعة النهاردة!</h2><p>عندك ${Object.keys(state.srs).length} بطاقة في المجموع. ارجع بكرة.</p>
  <a class="btn" href="#/levels">كمّل دروس جديدة</a></div>`;return}
@@ -296,7 +305,7 @@ function viewReview(){const due=dueCards();
  <button class="btn" data-grade="2" style="background:var(--ok)">فاكرها كويس ✅</button></p>`;
  $('#flash').onclick=()=>$('#flash').classList.toggle('flipped');
  $$('[data-grade]').forEach(b=>b.onclick=e=>{e.stopPropagation();const g=+b.dataset.grade;
-  const c=state.srs[card.fr];const days=[0,1,3,7,14,30,60];
+  const c=state.srs[card._k]||card;const days=[0,1,3,7,14,30,60];
   c.step=g===0?0:Math.min(c.step+g,days.length-1);
   c.due=new Date(Date.now()+days[c.step]*864e5).toISOString().slice(0,10);save();
   if(g===2)addXP(2,'للمراجعة');viewReview()})}
@@ -337,8 +346,8 @@ function viewDashboard(){const done=Object.keys(state.done).length;checkBadges()
  $('#exportBtn').onclick=()=>{const blob=new Blob([JSON.stringify(state,null,2)],{type:'application/json'});
   const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='mf-progress.json';a.click()};
  $('#importFile').onchange=e=>{const f=e.target.files[0];if(!f)return;f.text().then(t=>{try{
-  state={...state,...JSON.parse(t)};save();toast('تم استيراد التقدم ✅');viewDashboard()}catch(err){toast('الملف مش صالح')}})};
- $('#resetBtn').onclick=()=>{if(confirm('متأكد؟ هيتمسح كل تقدمك.')){state={xp:0,done:{},tests:{},srs:{},streak:0,lastDay:'',badges:[],plan:null};save();viewDashboard()}}}
+  state=cleanState(JSON.parse(t));save();toast('تم استيراد التقدم ✅');viewDashboard()}catch(err){toast('الملف مش صالح')}})};
+ $('#resetBtn').onclick=()=>{if(confirm('متأكد؟ هيتمسح كل تقدمك.')){state=cleanState(null);save();viewDashboard()}}}
 function viewPlan(){main.innerHTML=`<h2 class="title">🗓️ خطة الدراسة</h2><div class="card">
  <p>اختر هدفك وهنقسم لك الوحدات على أيام:</p>
  <div class="grid c3">
@@ -355,7 +364,7 @@ function viewSearch(){main.innerHTML=`<h2 class="title">🔍 البحث</h2>
  <input id="siteQ" type="search" placeholder="ابحث في الكلمات والوحدات والقواعد…" aria-label="بحث في الموقع">
  <div id="searchOut" style="margin-top:1rem"></div>`;
  $('#siteQ').oninput=e=>{const q=e.target.value.trim().toLowerCase();if(q.length<2){$('#searchOut').innerHTML='';return}
-  const ws=allWords().filter(w=>w.fr.toLowerCase().includes(q)||w.ar.includes(q)).slice(0,20);
+  const fold=v=>v.toLowerCase().replace(/[’]/g,"'").normalize('NFD').replace(/[\u0300-\u036f]/g,'');const ws=allWords().filter(w=>fold(w.fr).includes(fold(q))||fold(w.base).includes(fold(q))||w.ar.includes(q)).slice(0,20);
   const us=allUnits().filter(({u})=>u.titleAr.includes(q)||u.grammar.title.toLowerCase().includes(q)).slice(0,20);
   $('#searchOut').innerHTML=`<h3>كلمات (${ws.length})</h3>${ws.map(w=>`<p><span class="fr" lang="fr"><strong>${esc(w.fr)}</strong></span> — ${esc(w.ar)} <span class="pill">${w.lv}</span> ${speakBtn(w.base,w.audio)}</p>`).join('')||'<p class="muted">لا نتائج</p>'}
   <h3>وحدات وقواعد (${us.length})</h3>${us.map(({lv,u})=>`<p><a href="#/lesson/${lv}/${u.id}">${lv} · وحدة ${u.id}: ${esc(u.titleAr)}</a> — قاعدة <span class="fr" lang="fr">${esc(u.grammar.title)}</span></p>`).join('')||'<p class="muted">لا نتائج</p>'}`}}
@@ -384,7 +393,7 @@ function viewCredits(){main.innerHTML=`<div class="card"><h2 class="title">ال�
  </tbody></table><p class="muted">كل العناصر مجانية ومرخصة للاستخدام العام. لا توجد واجهات برمجة مدفوعة ولا مفاتيح API.</p></div>`}
 function view404(){main.innerHTML=`<div class="card" style="text-align:center"><div class="celebrate">🧭</div>
  <h2>الصفحة دي مش موجودة</h2><p><a class="btn" href="#/home">ارجع للرئيسية</a></p></div>`}
-function router(){const parts=(location.hash.replace(/^#\//,'')||'home').split('/');
+function router(){if(location.hash==='#main'){main.focus();return}const parts=(location.hash.replace(/^#\//,'')||'home').split('/');
  document.querySelectorAll('.nav a,.mobile-nav a,.tab-bar a').forEach(a=>{const on=a.getAttribute('href')==='#/'+parts[0];if(on)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
  const[page,a,b]=parts;window.scrollTo({top:0});
  if(!matchMedia('(prefers-reduced-motion: reduce)').matches){main.classList.remove('page-enter');void main.offsetWidth;main.classList.add('page-enter');
@@ -541,11 +550,12 @@ injectGrammar();
 
 /* update check: if server build is newer, reload once (guarded) */
 (function(){try{
- if(sessionStorage.getItem('mf.reloadedFor')===String(MF_BUILD))return;
  fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.json()).then(v=>{
-  if(v&&v.build>MF_BUILD){sessionStorage.setItem('mf.reloadedFor',String(v.build));
+  if(v&&v.build>MF_BUILD&&sessionStorage.getItem('mf.reloadedFor')!==String(v.build)){
+   sessionStorage.setItem('mf.reloadedFor',String(v.build));
+   const go=()=>location.reload();
    if(navigator.serviceWorker&&navigator.serviceWorker.getRegistration)
-    navigator.serviceWorker.getRegistration().then(reg=>{if(reg)reg.update()}).catch(()=>{});
-   location.reload();}
+    navigator.serviceWorker.getRegistration().then(reg=>reg?reg.update():null).then(go).catch(go);
+   else go();}
  }).catch(()=>{});
 }catch(e){}})();

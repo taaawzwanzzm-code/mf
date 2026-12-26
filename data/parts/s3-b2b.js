@@ -179,7 +179,7 @@ window.MF_STAGE3=Object.assign(window.MF_STAGE3||{},{
   },
   "writing": {
    "prompt": "اكتب فقرة حجاجية (حوالي ٧ جمل) تجاوب فيها: هل الاندماج مسؤولية المهاجر وحده أم مسؤولية مشتركة مع البلد المستضيف؟ استخدم على الأقل رابط سبب، ورابط نتيجة، ورابط تنازل (bien que / malgré).",
-   "model": "L’intégration ne peut pas être la responsabilité du seul immigré. Étant donné que la langue conditionne l’accès au travail, l’État doit offrir des cours accessibles à tous. De son côté, le nouvel arrivant doit faire l’effort de s’adapter aux lois et aux usages du pays. Bien que cet effort soit parfois difficile, il est indispensable pour vivre ensemble. Malgré les préjugés qui subsistent, les rencontres quotidiennes font reculer la méfiance. De sorte que la diversité devient une richesse plutôt qu’une menace. En définitive, l’intégration réussit quand chacun accepte de faire un pas vers l’autre."
+   "model": "L’intégration ne peut pas être la responsabilité du seul immigré. Étant donné que la langue conditionne l’accès au travail, l’État doit offrir des cours accessibles à tous. De son côté, le nouvel arrivant doit faire l’effort de s’adapter aux lois et aux usages du pays. Bien que cet effort soit parfois difficile, il est indispensable pour vivre ensemble. Malgré les préjugés qui subsistent, les rencontres quotidiennes font reculer la méfiance. Ainsi, la diversité devient une richesse plutôt qu’une menace. En définitive, l’intégration réussit quand chacun accepte de faire un pas vers l’autre."
   },
   "exercises": [
    {
@@ -1560,11 +1560,11 @@ window.MF_STAGE3=Object.assign(window.MF_STAGE3||{},{
     "why": "صندوق الاقتراع هو l’urne، والبطاقة هي le bulletin de vote."
    },
    {
-    "q": "<span class=\"fr\" lang=\"fr\">Selon le maire, les travaux ___ bientôt.</span> — تركيبة النسب الصح:",
+    "q": "<span class=\"fr\" lang=\"fr\">___ le maire, les travaux commenceront bientôt.</span> — تركيبة النسب الصح:",
     "options": [
-     "selon que",
-     "selon",
-     "d’après que"
+     "Selon que",
+     "Selon",
+     "D’après que"
     ],
     "answer": 1,
     "why": "selon + مصدر اسمي مباشرة من غير que."

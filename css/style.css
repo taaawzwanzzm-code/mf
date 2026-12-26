@@ -142,3 +142,9 @@ button,a.btn,.opt,summary{cursor:pointer}
 .hero p{font-size:1.05rem}
 .tab-bar a span{display:grid;place-items:center}
 @media(max-width:480px){.card{padding:1rem}.block{margin-block:1.4rem}}
+
+/* ===== Stage 6 QA fixes ===== */
+[data-theme=dark]{--blue:#7aa5ff;--red:#fb7185;--ok:#34d399}
+@media(max-width:600px){#memGrid{grid-template-columns:repeat(3,1fr)}.grid.c4{grid-template-columns:repeat(2,1fr)}}
+.speak{min-width:44px;min-height:44px}
+.icon-btn{min-width:44px;min-height:44px}
