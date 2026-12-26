@@ -1,5 +1,5 @@
 'use strict';
-const MF_BUILD=59;
+const MF_BUILD=60;
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const LEVELS=['A1','A2','B1','B2','C1','C2'];
@@ -26,7 +26,7 @@ function cleanState(v){const o=(v&&typeof v==='object'&&!Array.isArray(v))?v:{};
  const num=(x,lo,hi)=>Number.isFinite(+x)?Math.min(hi,Math.max(lo,+x)):lo;
  const dateOk=x=>typeof x==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(x);
  const scores={};Object.entries(obj(o.done)).forEach(([k,val])=>{if(/^(A1|A2|B1|B2|C1|C2)-\d{1,2}$/.test(k))scores[k]=num(val===true?100:val,0,100)});
- const tests={};Object.entries(obj(o.tests)).forEach(([k,val])=>{if(/^(exam-(A1|A2|B1|B2|C1|C2)|(A1|A2|B1|B2|C1|C2)-\d{1,2}|placement)$/.test(k))tests[k]=num(val,0,100)});
+ const tests={};Object.entries(obj(o.tests)).forEach(([k,val])=>{if(/^(exam-(A1|A2|B1|B2|C1|C2)|sec-(A1|A2|B1|B2|C1|C2)-(vocab|grammar|listening|reading|mixed|conjugation)|(A1|A2|B1|B2|C1|C2)-\d{1,2}|placement)$/.test(k))tests[k]=num(val,0,100)});
  const srs={};Object.entries(obj(o.srs)).slice(0,5000).forEach(([k,c])=>{c=obj(c);
   if(typeof c.fr==='string'&&c.fr&&typeof c.ar==='string')srs[String(k).slice(0,120)]={fr:c.fr.slice(0,200),ar:c.ar.slice(0,200),
    ipa:typeof c.ipa==='string'?c.ipa.slice(0,60):'',audio:typeof c.audio==='string'&&/^[\w./-]+$/.test(c.audio)?c.audio:'',
@@ -242,8 +242,8 @@ let muted=store.get('muted',false);
 /* Stage 22: heavy data (deep vocab, culture, reading-comp, extra phrases,
    audio map ≈1.9MB) loads after first paint / on demand, not upfront.
    The service worker still precaches it in the background for offline. */
-const MF_LAZY={audio:'data/audio-map.js?v=59',extra:'data/extra.js?v=59',culture:'data/culture.js?v=59',rc:'data/reading-comp.js?v=59',
- libA:'data/library-a.js?v=59',libX:'data/library-extra.js?v=59',slang:'data/slang.js?v=59',libB:'data/library-b.js?v=59',libC:'data/library-c.js?v=59',lib31a:'data/library31-a.js?v=59',lib31b:'data/library31-b.js?v=59',lib51:'data/library51.js?v=59',practice:'data/practice31.js?v=59',foundA:'data/found35-a.js?v=59',foundB:'data/found35-b.js?v=59',foundC:'data/found35-c.js?v=59',deepA1:'data/deep-a1.js?v=59',deepA2:'data/deep-a2.js?v=59',deepB1:'data/deep-b1.js?v=59',deepB2:'data/deep-b2.js?v=59',deepC1:'data/deep-c1.js?v=59',deepC2:'data/deep-c2.js?v=59'};
+const MF_LAZY={audio:'data/audio-map.js?v=60',extra:'data/extra.js?v=60',culture:'data/culture.js?v=60',rc:'data/reading-comp.js?v=60',
+ libA:'data/library-a.js?v=60',libX:'data/library-extra.js?v=60',slang:'data/slang.js?v=60',libB:'data/library-b.js?v=60',libC:'data/library-c.js?v=60',lib31a:'data/library31-a.js?v=60',lib31b:'data/library31-b.js?v=60',lib51:'data/library51.js?v=60',practice:'data/practice31.js?v=60',foundA:'data/found35-a.js?v=60',foundB:'data/found35-b.js?v=60',foundC:'data/found35-c.js?v=60',deepA1:'data/deep-a1.js?v=60',deepA2:'data/deep-a2.js?v=60',deepB1:'data/deep-b1.js?v=60',deepB2:'data/deep-b2.js?v=60',deepC1:'data/deep-c1.js?v=60',deepC2:'data/deep-c2.js?v=60'};
 const _lazyDone={};
 /* Stage 53 load safeguards: every dynamic script gets a 20s timeout and
    one retry; failure resolves false (never hangs, never loops) and the
@@ -604,6 +604,7 @@ function viewLevel(lv){const L=D[lv];if(!L)return view404();
  <div class="tools bento-grid">
   <a class="tool" href="#/foundation/${lv}"><span class="tool-icon">${icon('blocks')}</span><h3>${lv==='A1'?'البداية الصح + إكمال قواعد':'إكمال قواعد ومحادثة'} ${lv}</h3><p>${lv==='A1'?'الحروف والأرقام والتحية والتعارف والأسرة، وقواعد A1 الناقصة ومحادثة أول لقاء — ابدأ من هنا قبل الوحدة 1.':'القواعد اللي كانت ناقصة في المستوى ده بشرح وأمثلة بصوتها واختبار، ومحادثة موقف كاملة بصوتين.'}</p><span class="text-link">افتح الإكمال ←</span></a>
   <a class="tool" href="#/practice/${lv}"><span class="tool-icon">${icon('target')}</span><h3>تدريب مكثف ${lv}</h3><p>60 تدريب قواعد ومفردات و9 مهام كتابة بنماذج و9 مهام تحدث بعبارات بصوتها المسجل.</p><span class="text-link">ابدأ التدريب ←</span></a>
+  <a class="tool" href="#/exams/${lv}"><span class="tool-icon">${icon('grad')}</span><h3>امتحانات أقسام ${lv}</h3><p>امتحان مستقل للمفردات والقواعد والاستماع والقراءة والتصريف والنطق، وشامل مصغر — أسئلة جديدة كل مرة ونتيجة محفوظة لكل قسم.</p><span class="text-link">افتح الامتحانات ←</span></a>
   <a class="tool" href="#/library/${lv}"><span class="tool-icon">${icon('book')}</span><h3>رف مكتبة ${lv}</h3><p>قصص ومحادثات ونصوص قراءة على مستواك، مترجمة وبصوت مسجل وأسئلة فهم.</p><span class="text-link">ادخل الرف ←</span></a>
  </div></section>
  <section class="block"><h3 class="title">${icon('play','section-icon')} فيديوهات حوارات ومواقف — مستوى ${lv}</h3>
@@ -1080,6 +1081,89 @@ function viewExam(lv){if(!D[lv])return view404();
    if(confirm('تسلم الامتحان دلوقتي؟ الأسئلة اللي ما اتجاوبتش هتتحسب غلط.'))ctl.finishAll();
    else if(examLock)examLock.graceUntil=Date.now()+1200}}}
 
+
+/* ===== Stage 57: section exams in every section, every level =====
+   امتحان مستقل لكل قسم: مفردات/قواعد/استماع/قراءة/تصريف/شامل مصغر،
+   بأسئلة جديدة كل مرة من بنك المستوى، ونتيجة محفوظة لكل قسم. */
+const SECTION_EXAMS={
+ vocab:{name:'امتحان المفردات',icon:'book',n:20,desc:'20 سؤال من كلمات المستوى كلها (720 كلمة)، أسئلة جديدة كل مرة.'},
+ grammar:{name:'امتحان القواعد',icon:'blocks',n:20,desc:'20 سؤال من قواعد وحدات المستوى الاثنتاشر.'},
+ listening:{name:'امتحان الاستماع',icon:'headphones',n:15,desc:'15 جملة بصوت فرنسي مسجل، اختار معناها من غير ما تقراها.'},
+ reading:{name:'امتحان القراءة والفهم',icon:'book',n:15,desc:'15 نصًا قصيرًا من وحدات المستوى وأسئلة فهم عليها.'},
+ conjugation:{name:'امتحان التصريف',icon:'repeat',n:20,desc:'20 سؤال تصريف أفعال في الأزمنة المناسبة لمستواك.'},
+ mixed:{name:'امتحان شامل مصغر',icon:'grad',n:30,desc:'30 سؤال من المهارات الأربع، تدريب سريع قبل امتحان نهاية المستوى.'}};
+function dedupeEx(list,n){const seen=new Set(),out=[];
+ for(const ex of list){const k=(ex.q+'|'+(ex.audioText||'')+'|'+(ex.passage||'').slice(0,80)+'|'+(ex.options||[]).join('/')).replace(/<[^>]+>/g,'');
+  if(seen.has(k))continue;seen.add(k);out.push(ex);if(out.length>=n)break}
+ return out}
+function conjugationExercise(lv){const verbs=Object.keys(VERBS);
+ const maxTense={A1:['present'],A2:['present','passe','imparfait','futur'],
+  B1:['present','passe','imparfait','futur','conditionnel','subjonctif'],
+  B2:['present','passe','imparfait','futur','conditionnel','subjonctif'],
+  C1:['present','passe','imparfait','futur','conditionnel','subjonctif'],
+  C2:['present','passe','imparfait','futur','conditionnel','subjonctif']}[lv];
+ const v=sample(verbs,1)[0],tense=sample(maxTense,1)[0],i=Math.floor(Math.random()*6);
+ const forms=VERBS[v][tense];
+ const others=sample(verbs.filter(x=>x!==v),2).map(x=>VERBS[x][tense][i]);
+ const opts=shuffle([forms[i],...others,forms[(i+2)%6]]);
+ return{q:`صرف <span class="fr" lang="fr">${v}</span> (${VERB_BASE[v].ar}) في ${TENSES[tense][0]} مع <span class="fr" lang="fr">${PERSONS[i]}</span>:`,
+  options:opts,answer:opts.indexOf(forms[i]),why:`الصواب: ${forms[i]}.`,lv,skill:'grammar'}}
+function sectionExamQuestions(lv,kind){
+ const gen=(fn,count)=>dedupeEx(Array.from({length:count*3},fn),count);
+ if(kind==='vocab')return gen(()=>vocabExercise(lv),20);
+ if(kind==='grammar')return gen(()=>grammarExercise(lv),20);
+ if(kind==='listening')return gen(()=>listeningExercise(lv),15);
+ if(kind==='reading')return gen(()=>readingExercise(lv),15);
+ if(kind==='conjugation')return gen(()=>conjugationExercise(lv),20);
+ return shuffle([...gen(()=>vocabExercise(lv),8),...gen(()=>grammarExercise(lv),8),
+  ...gen(()=>listeningExercise(lv),7),...gen(()=>readingExercise(lv),7)])}
+function viewExams(lv,kind){
+ lv=LEVELS.includes(lv)?lv:(state.placement||'A1');
+ const pills=`<nav class="filter-pills lib-pills" aria-label="اختر المستوى">${LEVELS.map(l=>`<a class="btn small ${l===lv?'gold':'ghost'}" href="#/exams/${l}" ${l===lv?'aria-current="page"':''}>${icon(LEVEL_META[l].icon)} ${l}</a>`).join('')}</nav>`;
+ if(!kind||!SECTION_EXAMS[kind]){
+  main.innerHTML=`<h2 class="title">${icon('grad','section-icon')} امتحانات الأقسام — مستوى ${lv}</h2>
+  <p class="muted">امتحان مستقل لكل قسم في كل مستوى، بأسئلة جديدة كل مرة من بنك ${lv}، ونتيجتك بتتحفظ هنا وفي لوحة تقدمك. اعمل امتحان القسم اللي عايز تقوّيه، وبعدين الامتحان الشامل المصغر، وفي الآخر امتحان نهاية المستوى.</p>${pills}
+  <div class="tools bento-grid">${Object.entries(SECTION_EXAMS).map(([k,m])=>{
+   const sc=state.tests[`sec-${lv}-${k}`];
+   return `<a class="tool" href="#/exams/${lv}/${k}"><span class="tool-icon">${icon(m.icon)}</span>
+   <h3>${m.name} ${lv}</h3><p>${m.desc}</p>
+   ${sc!=null?`<span class="pill">${icon('check')} آخر نتيجة: ${sc}%</span>`:''}
+   <span class="text-link">ابدأ الامتحان ←</span></a>`}).join('')}
+   <a class="tool" href="#/pronunciation"><span class="tool-icon">${icon('mic')}</span>
+   <h3>امتحان النطق ${lv}</h3><p>اتكلم بالفرنساوي وخد نتيجتك بالنسبة المئوية وكلمة كلمة، من 96 جملة موقف في المستوى.</p>
+   <span class="text-link">صحّح نطقي ←</span></a>
+   <a class="tool" href="#/practice/${lv}"><span class="tool-icon">${icon('pen')}</span>
+   <h3>امتحان الكتابة والتحدث ${lv}</h3><p>مهام كتابة وتحدث بنماذج وقوائم مراجعة ذاتية على نمط DELF/DALF.</p>
+   <span class="text-link">افتح المهام ←</span></a>
+   <a class="tool" href="#/exam/${lv}"><span class="tool-icon">${icon('shield')}</span>
+   <h3>امتحان نهاية مستوى ${lv}</h3><p>المحاكاة الكاملة بنظام أمان الامتحان وبوابة انتقال 70%.</p>
+   ${state.tests['exam-'+lv]!=null?`<span class="pill">${icon('check')} آخر نتيجة: ${state.tests['exam-'+lv]}%</span>`:''}
+   <span class="text-link">ابدأ المحاكاة ←</span></a>
+  </div>`;
+  return}
+ const meta=SECTION_EXAMS[kind],ex=sectionExamQuestions(lv,kind);
+ main.innerHTML=`<h2 class="title">${icon(meta.icon,'section-icon')} ${meta.name} — ${lv}</h2>
+ <p class="muted">${meta.desc} النجاح من 70%، والنتيجة بتتحفظ في لوحتك.</p>${pills}
+ <div class="exam-bar"><span id="secProgress">جاوبت 0 من ${ex.length}</span>
+ <span class="progress" role="progressbar" aria-label="تقدم الامتحان" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i id="secBar" style="width:0%"></i></span></div>
+ <div id="secBox">${ex.map(exerciseHTML).join('')}</div><div id="secResult"></div>`;
+ wireExercises($('#secBox'),ex,(c,t,results)=>{
+  const pct=Math.round(c/t*100);
+  state.tests[`sec-${lv}-${kind}`]=pct;save();
+  if(pct>=70)addXP(30,'لامتحان '+meta.name);
+  $('#secResult').innerHTML=`<div class="card" style="text-align:center">
+   <div class="celebrate">${icon(pct>=70?'trophy':'heart')}</div>
+   <h3>${meta.name} ${lv}: ${c}/${t} (${pct}%)</h3>
+   <h4>نتيجتك في كل مهارة</h4>${skillBarsHTML(skillScores(ex,results))}
+   <p class="muted">${pct>=90?'ممتاز، القسم ده بقى قوي عندك.':pct>=70?'ناجح! راجع الشرح تحت الأسئلة اللي غلطت فيها وكمل.':'أقل من 70% — راجع دروس القسم ده واعمل الامتحان تاني، الأسئلة هتتغير.'}</p>
+   <p><a class="btn gold" href="#/exams/${lv}/${kind}">امتحان جديد بأسئلة مختلفة</a>
+   <a class="btn ghost" href="#/exams/${lv}">كل امتحانات ${lv}</a>
+   <a class="btn ghost" href="#/level/${lv}">خطة المستوى</a></p></div>`;
+  $('#secResult').scrollIntoView({behavior:'smooth',block:'start'})},
+  {onProgress:(a,t)=>{const el=$('#secProgress');if(el)el.textContent=`جاوبت ${a} من ${t}`;
+   const bar=$('#secBar');if(bar){bar.style.width=Math.round(a/t*100)+'%';
+    bar.parentElement.setAttribute('aria-valuenow',String(Math.round(a/t*100)))}}})}
+
 /* ===== Dictionary/search: ALL vocab + phrases + idioms =====
    Covers every word (core + deep = 4320), unit phrases (deep + extra)
    and culture idioms. Accent-insensitive French, normalized Arabic. */
@@ -1368,6 +1452,8 @@ function pronSaveScore(pct){const st=pronStats();st.attempts++;st.sum+=pct;
  st.last=pct;st.best=Math.max(st.best,pct);store.set('pron',st);return st}
 function viewPronunciation(){let rec=null,chunks=[],stream=null,sr=null;
  let level=state.placement||'A1',idx=0;
+ if(!coreReady(level)){main.innerHTML='<section class="skeleton-page" role="status" aria-label="بنجهّز جمل النطق"><div class="skeleton skeleton-title"></div><div class="skeleton skeleton-card"></div><p class="muted">بنجهّز جمل النطق…</p></section>';
+  const hash=location.hash;loadCore(level).then(ok=>{if(location.hash===hash&&ok)router()});return}
  onRouteCleanup(()=>{try{if(sr)sr.abort()}catch(e){}
   try{if(rec&&rec.state!=='inactive')rec.stop()}catch(e){}
   try{if(stream)stream.getTracks().forEach(t=>t.stop())}catch(e){}});
@@ -1406,8 +1492,10 @@ function viewPronunciation(){let rec=null,chunks=[],stream=null,sr=null;
   const st=pronStats(),ps=$('#pronStats');
   if(ps)ps.textContent=st.attempts?`محاولاتك: ${st.attempts} · أحسن نتيجة: ${st.best}% · متوسطك: ${Math.round(st.sum/st.attempts)}% · آخر نتيجة: ${st.last}%`:'لسه ما جرّبتش تصحيح النطق — أول نتيجة هتظهر هنا وتتحفظ على جهازك.'};
  show();
- $$('[data-pron-lv]').forEach(btn=>btn.onclick=()=>{level=btn.dataset.pronLv;idx=0;
-  $$('[data-pron-lv]').forEach(x=>x.setAttribute('aria-pressed',String(x===btn)));stopAudio();show()});
+ $$('[data-pron-lv]').forEach(btn=>btn.onclick=async()=>{level=btn.dataset.pronLv;idx=0;
+  $$('[data-pron-lv]').forEach(x=>x.setAttribute('aria-pressed',String(x===btn)));stopAudio();
+  if(level!=='base'&&!coreReady(level)){toast('بنجهّز جمل '+level+'…');await loadCore(level)}
+  if(location.hash==='#/pronunciation')show()});
  $('#pronNext').onclick=()=>{idx=(idx+1)%pronSentences(level).length;stopAudio();show()};
  $('#pronPrev').onclick=()=>{const n=pronSentences(level).length;idx=(idx-1+n)%n;stopAudio();show()};
  $('#recBtn').onclick=async()=>{try{stream=await navigator.mediaDevices.getUserMedia({audio:true});
@@ -1998,6 +2086,8 @@ function backFallback(parts){const[page,a,b]=parts;
  if(page==='level'||page==='exam')return'#/levels';
  if(page==='foundation'&&a)return'#/level/'+a;
  if(page==='practice'&&a)return'#/level/'+a;
+ if(page==='exams'&&a&&b)return'#/exams/'+a;
+ if(page==='exams'&&a)return'#/level/'+a;
  return'#/home'}
 function goBack(){const cur=navStack[navStack.length-1];
  if(navStack.length>1){navStack.pop();location.hash=navStack[navStack.length-1];return}
@@ -2011,15 +2101,15 @@ const ROUTE_TITLES={home:'MF — تعلّم الفرنسية من الصفر إ�
  test:'اختبار الوحدة — MF',exam:'امتحان المستوى — MF',vocab:'المفردات والقاموس — MF',
  grammar:'مرجع القواعد — MF',conjugation:'مدرب التصريف — MF',pronunciation:'تدريب النطق — MF',sounds:'الأصوات والربط والإملاء — MF',
  review:'المراجعة الذكية — MF',games:'الألعاب — MF',dashboard:'لوحة تقدمي — MF',
- plan:'خطة الدراسة — MF',search:'البحث — MF',culture:'تعبيرات وثقافة — MF',library:'مكتبة MF — قصص ومحادثات وقراءة',practice:'تدريب المستوى — MF',foundation:'إكمال المستوى — MF',about:'عن MF',privacy:'الخصوصية — MF',credits:'المصادر والتراخيص — MF'};
+ plan:'خطة الدراسة — MF',search:'البحث — MF',culture:'تعبيرات وثقافة — MF',library:'مكتبة MF — قصص ومحادثات وقراءة',practice:'تدريب المستوى — MF',foundation:'إكمال المستوى — MF',exams:'امتحانات الأقسام — MF',about:'عن MF',privacy:'الخصوصية — MF',credits:'المصادر والتراخيص — MF'};
 function renderBreadcrumbs(parts){const el=$('#breadcrumbs');if(!el)return;const[page,a,b]=parts;
- const names={levels:'المستويات',level:'خطة المستوى',lesson:'الدرس',placement:'اختبار المستوى',test:'اختبار الوحدة',exam:'امتحان المستوى',vocab:'المفردات والقاموس',grammar:'القواعد',conjugation:'التصريف',pronunciation:'النطق',sounds:'الأصوات',review:'المراجعة',games:'الألعاب',dashboard:'لوحة تقدمي',plan:'خطة الدراسة',search:'البحث',culture:'تعبيرات وثقافة',library:'المكتبة',practice:'تدريب مكثف',foundation:'إكمال المستوى',about:'عن الموقع',privacy:'الخصوصية',credits:'المصادر والتراخيص'};
+ const names={levels:'المستويات',level:'خطة المستوى',lesson:'الدرس',placement:'اختبار المستوى',test:'اختبار الوحدة',exam:'امتحان المستوى',vocab:'المفردات والقاموس',grammar:'القواعد',conjugation:'التصريف',pronunciation:'النطق',sounds:'الأصوات',review:'المراجعة',games:'الألعاب',dashboard:'لوحة تقدمي',plan:'خطة الدراسة',search:'البحث',culture:'تعبيرات وثقافة',library:'المكتبة',practice:'تدريب مكثف',foundation:'إكمال المستوى',exams:'امتحانات الأقسام',about:'عن الموقع',privacy:'الخصوصية',credits:'المصادر والتراخيص'};
  const crumbs=[['الرئيسية','#/home']];
  if(page==='level'&&a)crumbs.push(['المستويات','#/levels'],['مستوى '+a,'']);
  else if((page==='lesson'||page==='test')&&a)crumbs.push(['المستويات','#/levels'],['مستوى '+a,'#/level/'+a],[(page==='lesson'?'وحدة ':'اختبار وحدة ')+(b||''),'']);
  else if(page==='exam'&&a)crumbs.push(['المستويات','#/levels'],['مستوى '+a,'#/level/'+a],['امتحان المستوى','']);
  else if(page==='library'&&a)crumbs.push(['المكتبة','#/library'],['رف '+a,'']);
- else if((page==='foundation'||page==='practice')&&a)crumbs.push(['المستويات','#/levels'],['مستوى '+a,'#/level/'+a],[names[page],'']);
+ else if((page==='foundation'||page==='practice'||page==='exams')&&a)crumbs.push(['المستويات','#/levels'],['مستوى '+a,'#/level/'+a],[names[page],'']);
  else if(names[page])crumbs.push([names[page],'']);
  el.innerHTML=crumbs.map((c,i)=>i<crumbs.length-1&&c[1]?`<a href="${c[1]}">${c[0]}</a><span aria-hidden="true">‹</span>`:`<span aria-current="page">${c[0]}</span>`).join('')}
 function router(){
@@ -2037,7 +2127,7 @@ function router(){
  const foot=$('#siteFooter');if(foot)foot.hidden=!(parts[0]==='home'||!parts[0]);
  document.querySelectorAll('.nav a,.mobile-nav a').forEach(a=>{const on=a.getAttribute('href')==='#/'+parts[0];if(on)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
  const[page,a,b]=parts;window.scrollTo({top:0});
- const coreNeed=(page==='lesson'||page==='test'||page==='exam')&&LEVELS.includes(a)?[a]
+ const coreNeed=(page==='lesson'||page==='test'||page==='exam'||page==='exams')&&LEVELS.includes(a)?[a]
   :['grammar','vocab','search','games','placement','review'].includes(page)?LEVELS:[];
  if(coreNeed.some(lv=>!coreReady(lv))){const hash=location.hash;
   main.innerHTML='<section class="skeleton-page" role="status" aria-label="بنجهّز المحتوى"><div class="skeleton skeleton-title"></div><div class="skeleton-grid"><div class="skeleton skeleton-card"></div><div class="skeleton skeleton-card"></div><div class="skeleton skeleton-card"></div></div><p class="muted">بنجهّز المحتوى… ثواني وهيظهر كامل.</p></section>';
@@ -2059,7 +2149,7 @@ function router(){
     placement:viewPlacement,test:()=>viewTest(a,b),exam:()=>viewExam(a),vocab:viewVocab,
     grammar:viewGrammar,conjugation:viewConjugation,pronunciation:viewPronunciation,sounds:viewSounds,
     review:viewReview,games:viewGames,dashboard:viewDashboard,plan:viewPlan,search:viewSearch,
-    culture:()=>viewCulture(a),practice:()=>viewPractice(a),foundation:()=>viewFoundation(a),library:()=>viewLibrary(a,b,parts[3]),about:viewAbout,privacy:viewPrivacy,credits:viewCredits}[page]||view404)();
+    culture:()=>viewCulture(a),practice:()=>viewPractice(a),foundation:()=>viewFoundation(a),exams:()=>viewExams(a,b),library:()=>viewLibrary(a,b,parts[3]),about:viewAbout,privacy:viewPrivacy,credits:viewCredits}[page]||view404)();
   if(!main.innerHTML.trim())throw new Error('empty view: '+page);
  }catch(err){
   console.error('MF router error',err);
@@ -2070,7 +2160,7 @@ function router(){
    [...h.attributes].forEach(at=>h1.setAttribute(at.name,at.value));h1.innerHTML=h.innerHTML;h.replaceWith(h1)}}
  if(page!=='home'&&!main.querySelector('h2'))main.querySelectorAll('h3').forEach(h=>{const n=document.createElement('h2');
    [...h.attributes].forEach(at=>n.setAttribute(at.name,at.value));n.classList.add('h3like');n.innerHTML=h.innerHTML;h.replaceWith(n)});
- const need=page==='lesson'&&LEVELS.includes(a)?['extra','rc','deep'+a]:page==='culture'?['culture','slang']:page==='library'?['libA','libB','libC','libX','lib31a','lib31b','lib51']:page==='practice'?['practice']:page==='foundation'?[{A1:'foundA',A2:'foundA',B1:'foundB',B2:'foundB',C1:'foundC',C2:'foundC'}[a]||'foundA']:page==='placement'?LEVELS.map(l=>'deep'+l):page==='exam'&&LEVELS.includes(a)?['deep'+a]:[];
+ const need=page==='lesson'&&LEVELS.includes(a)?['extra','rc','deep'+a]:page==='culture'?['culture','slang']:page==='library'?['libA','libB','libC','libX','lib31a','lib31b','lib51']:page==='practice'?['practice']:page==='foundation'?[{A1:'foundA',A2:'foundA',B1:'foundB',B2:'foundB',C1:'foundC',C2:'foundC'}[a]||'foundA']:page==='placement'?LEVELS.map(l=>'deep'+l):(page==='exam'||page==='exams')&&LEVELS.includes(a)?['deep'+a]:[];
  if(need.length&&need.some(n=>!lazyReady(n))){const hash=location.hash;
   Promise.all(need.map(loadLazy)).then(oks=>{if(location.hash!==hash)return;
    if(oks.every(Boolean))router();
