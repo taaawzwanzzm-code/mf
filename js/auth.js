@@ -16,7 +16,7 @@ var DEV_EMAIL='mohamedmosha142@gmail.com'; /* Stage 62: ONLY the developer's log
 var publicProfile=null, verifyStatus=null;
 function isDev(u){return !!(u&&u.email&&u.email.toLowerCase()===DEV_EMAIL)}
 function isVerified(u){return isDev(u)||!!(publicProfile&&publicProfile.verified)}
-function badgeHTML(u){return isVerified(u)?' <span class="verified-badge" title="حساب موثّق" aria-label="حساب موثّق">✓</span>':''}
+function badgeHTML(u){return isVerified(u)?' <span class="verified-badge" title="حساب موثّق" aria-label="حساب موثّق"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#1d9bf0" d="M12 1.7l2.5 2 3.1-.5 1 3 3 1-.5 3.1 2 2.5-2 2.5.5 3.1-3 1-1 3-3.1-.5-2.5 2-2.5-2-3.1.5-1-3-3-1 .5-3.1-2-2.5 2-2.5-.5-3.1 3-1 1-3 3.1.5z"/><path fill="#fff" d="m10.6 15.6-3-3 1.4-1.4 1.6 1.6 4.4-4.4 1.4 1.4z"/></svg></span>':''}
 function currentPhoto(){return (publicProfile&&publicProfile.photo)||(user&&user.photoURL)||''}
 function publicRef(uid){return authMod.fs.doc(authMod.db,'mf_public',uid)}
 function loadPublicProfile(){
@@ -175,20 +175,12 @@ function render(){
   [slot,dslot].forEach(function(el){
     if(!el)return;
     if(user){
-      el.innerHTML='<button type="button" class="user-chip" aria-haspopup="menu" aria-expanded="false" aria-label="حسابي: '+esc(user.displayName||'حسابي')+'">'
-        +(currentPhoto()?'<img src="'+esc(currentPhoto())+'" alt="" width="30" height="30" referrerpolicy="no-referrer">'
+      /* Stage 63: avatar ONLY in header/drawer — no name beside it;
+         tapping it opens the profile page. */
+      el.innerHTML='<a class="user-chip" href="#/profile" aria-label="الملف الشخصي">'
+        +(currentPhoto()?'<img src="'+esc(currentPhoto())+'" alt="" width="34" height="34" referrerpolicy="no-referrer">'
                         :'<span class="user-ava" aria-hidden="true">'+esc(initials(user.displayName))+'</span>')
-        +'<span class="user-name">'+esc(user.displayName||'حسابي')+badgeHTML(user)+'</span></button>'
-        +'<div class="user-menu" role="menu" hidden>'
-        +'<a role="menuitem" href="#/profile">الملف الشخصي</a>'
-        +'<a role="menuitem" href="#/dashboard">لوحة تقدمي</a>'
-        +'<button type="button" role="menuitem" class="signout">تسجيل الخروج</button></div>';
-      var chip=el.querySelector('.user-chip'),menu=el.querySelector('.user-menu');
-      chip.addEventListener('click',function(){
-        var open=menu.hidden;closeMenus();menu.hidden=!open;
-        chip.setAttribute('aria-expanded',String(open))});
-      menu.querySelectorAll('a').forEach(function(a){a.addEventListener('click',closeMenus)});
-      el.querySelector('.signout').addEventListener('click',signOut);
+        +'</a>';
     }else{
       el.innerHTML='<button type="button" class="login-btn">تسجيل الدخول</button>';
       el.querySelector('.login-btn').addEventListener('click',openModal);

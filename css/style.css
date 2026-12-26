@@ -1509,12 +1509,11 @@ body.exam-locked .scroll-progress{display:none}
 .auth-slot{position:relative;display:flex;align-items:center}
 .login-btn{min-height:40px;padding:.45rem 1rem;border-radius:999px;border:1px solid var(--gold-bright);background:var(--surface);color:var(--gold);font:inherit;font-weight:700;cursor:pointer;white-space:nowrap}
 .login-btn:hover{background:color-mix(in srgb,var(--gold-bright) 12%,var(--surface))}
-.drawer-auth{padding:.6rem 1rem 0}
+.drawer-auth{padding:.6rem 1rem 0;display:flex}
 .drawer-auth .login-btn{width:100%}
-.user-chip{display:flex;align-items:center;gap:.5rem;min-height:40px;padding:.25rem .7rem .25rem .3rem;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--ink);font:inherit;font-weight:700;cursor:pointer;max-width:180px}
-.user-chip img{border-radius:50%;object-fit:cover}
-.user-ava{display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--navy);color:#fff;font-weight:800}
-.user-name{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.user-chip{display:grid;place-items:center;width:42px;height:42px;padding:0;border-radius:50%;border:1px solid var(--line);background:var(--surface);cursor:pointer;text-decoration:none;overflow:hidden}
+.user-chip img{width:100%;height:100%;border-radius:50%;object-fit:cover;display:block}
+.user-ava{display:grid;place-items:center;width:100%;height:100%;border-radius:50%;background:var(--navy);color:#fff;font-weight:800}
 .user-menu{position:absolute;top:calc(100% + 8px);inset-inline-end:0;min-width:180px;background:var(--surface);border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow-lift);padding:.4rem;z-index:80}
 .user-menu a,.user-menu button{display:block;width:100%;text-align:start;padding:.6rem .8rem;border:0;background:none;color:var(--ink);font:inherit;border-radius:10px;cursor:pointer;text-decoration:none}
 .user-menu a:hover,.user-menu button:hover{background:var(--surface-2)}
@@ -1537,7 +1536,7 @@ body.exam-locked .scroll-progress{display:none}
 .modal-privacy{color:var(--muted);font-size:.88rem;margin:1.1rem 0 0}
 .modal-privacy a{text-decoration:underline;text-underline-offset:3px}
 body.modal-open{overflow:hidden}
-@media (max-width:640px){.login-btn{padding:.4rem .7rem;font-size:.92rem}.user-name{display:none}.user-chip{padding:.25rem}}
+@media (max-width:640px){.login-btn{padding:.4rem .7rem;font-size:.92rem}}
 @media (prefers-reduced-motion:reduce){.modal-card{animation:none}}
 
 /* Stage 53 — ready-template polish (named patterns, original CSS):
@@ -1684,8 +1683,8 @@ a,button{-webkit-tap-highlight-color:transparent}
 .pron-focus-play{display:grid;place-items:center;width:34px;height:34px;min-height:34px;padding:0;
   border-radius:50%;border:0;background:var(--blue,#1d4ed8);color:#fff;cursor:pointer}
 .pron-focus-play .icon{width:16px;height:16px}
-.verified-badge{display:inline-grid;place-items:center;width:1.15em;height:1.15em;border-radius:50%;
-  background:#1d9bf0;color:#fff;font-size:.72em;font-weight:900;vertical-align:middle;line-height:1}
+.verified-badge{display:inline-flex;width:1.05em;height:1.05em;vertical-align:-.12em;line-height:0}
+.verified-badge svg{width:100%;height:100%;display:block}
 .profile-card{max-width:42rem;margin-inline:auto;text-align:center}
 .profile-head{display:flex;flex-direction:column;align-items:center;gap:.8rem}
 .profile-ava{width:88px;height:88px;border-radius:50%;object-fit:cover;border:3px solid var(--gold-bright,#d4a017)}
@@ -1693,8 +1692,6 @@ a,button{-webkit-tap-highlight-color:transparent}
   font-size:2rem;font-weight:900;color:var(--muted)}
 .profile-ava-empty .icon{width:40px;height:40px}
 .profile-name{margin:0;font-size:1.5rem}
-.profile-role{margin:.15rem 0 0;font-weight:800;color:var(--gold-bright,#b8860b)}
-.profile-email{margin:.2rem 0 0;overflow-wrap:anywhere}
 .profile-level{margin:.45rem 0 0}
 .profile-form{max-width:30rem;margin:1.4rem auto 0;text-align:start}
 .profile-form label{display:block;font-weight:800;margin-bottom:.45rem}
@@ -1711,15 +1708,13 @@ a,button{-webkit-tap-highlight-color:transparent}
 .profile-signout{color:var(--bad)}
 @media(max-width:480px){.profile-edit-row .btn{flex:1 1 100%}}
 
-/* Stage 62: TikTok-style profile */
+/* Stage 63: clean profile, no colored cover */
 .tt-profile{max-width:42rem;margin-inline:auto}
-.tt-cover{height:120px;border-radius:24px;background:linear-gradient(120deg,var(--blue,#1d4ed8),#7c3aed 55%,var(--gold-bright,#d4a017))}
-.tt-head{text-align:center;padding:0 1rem 1.2rem;margin-top:-52px}
-.tt-ava{width:104px;height:104px;border-radius:50%;object-fit:cover;border:4px solid var(--surface,#fff);background:var(--surface-2,var(--surface));display:inline-grid;place-items:center;font-size:2.4rem;font-weight:900;color:var(--muted)}
+.tt-head{text-align:center;padding:1.4rem 1rem 1.2rem}
+.tt-ava{width:104px;height:104px;border-radius:50%;object-fit:cover;border:3px solid var(--line);background:var(--surface-2,var(--surface));display:inline-grid;place-items:center;font-size:2.4rem;font-weight:900;color:var(--muted)}
 .tt-ava-wrap{position:relative;display:inline-block;cursor:pointer}
 .tt-ava-edit{position:absolute;inset-inline-end:2px;bottom:6px;width:32px;height:32px;display:grid;place-items:center;border-radius:50%;background:var(--gold-bright,#d4a017);color:#fff;font-weight:900;border:3px solid var(--surface,#fff)}
-.tt-name{margin:.5rem 0 0;font-size:1.55rem}
-.tt-level{margin:.35rem 0 0}
+.tt-name{margin:.6rem 0 0;font-size:1.55rem;display:flex;align-items:center;justify-content:center;gap:.35rem}
 .tt-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:.6rem;max-width:26rem;margin:1rem auto 0}
 .tt-stats>div{display:grid;gap:.1rem;padding:.7rem .3rem}
 .tt-stats strong{font-size:1.3rem}.tt-stats small{color:var(--muted);font-weight:700}
@@ -1729,4 +1724,4 @@ a,button{-webkit-tap-highlight-color:transparent}
 .tt-request{display:flex;align-items:center;gap:.7rem;padding:.6rem 0;border-bottom:1px solid var(--line)}
 .tt-request-ava{width:44px;height:44px;border-radius:50%;object-fit:cover;display:inline-grid;place-items:center;background:var(--surface-2,var(--surface));font-weight:900}
 .tt-request strong{flex:1}
-@media(max-width:480px){.tt-cover{height:96px}.tt-ava{width:92px;height:92px}}
+@media(max-width:480px){.tt-ava{width:92px;height:92px}}

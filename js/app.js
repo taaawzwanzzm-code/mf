@@ -1,5 +1,5 @@
 'use strict';
-const MF_BUILD=65;
+const MF_BUILD=66;
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const LEVELS=['A1','A2','B1','B2','C1','C2'];
@@ -242,8 +242,8 @@ let muted=store.get('muted',false);
 /* Stage 22: heavy data (deep vocab, culture, reading-comp, extra phrases,
    audio map ≈1.9MB) loads after first paint / on demand, not upfront.
    The service worker still precaches it in the background for offline. */
-const MF_LAZY={audio:'data/audio-map.js?v=65',extra:'data/extra.js?v=65',culture:'data/culture.js?v=65',rc:'data/reading-comp.js?v=65',
- libA:'data/library-a.js?v=65',libX:'data/library-extra.js?v=65',slang:'data/slang.js?v=65',libB:'data/library-b.js?v=65',libC:'data/library-c.js?v=65',lib31a:'data/library31-a.js?v=65',lib31b:'data/library31-b.js?v=65',lib51:'data/library51.js?v=65',practice:'data/practice31.js?v=65',foundA:'data/found35-a.js?v=65',foundB:'data/found35-b.js?v=65',foundC:'data/found35-c.js?v=65',deepA1:'data/deep-a1.js?v=65',deepA2:'data/deep-a2.js?v=65',deepB1:'data/deep-b1.js?v=65',deepB2:'data/deep-b2.js?v=65',deepC1:'data/deep-c1.js?v=65',deepC2:'data/deep-c2.js?v=65'};
+const MF_LAZY={audio:'data/audio-map.js?v=66',extra:'data/extra.js?v=66',culture:'data/culture.js?v=66',rc:'data/reading-comp.js?v=66',
+ libA:'data/library-a.js?v=66',libX:'data/library-extra.js?v=66',slang:'data/slang.js?v=66',libB:'data/library-b.js?v=66',libC:'data/library-c.js?v=66',lib31a:'data/library31-a.js?v=66',lib31b:'data/library31-b.js?v=66',lib51:'data/library51.js?v=66',practice:'data/practice31.js?v=66',foundA:'data/found35-a.js?v=66',foundB:'data/found35-b.js?v=66',foundC:'data/found35-c.js?v=66',deepA1:'data/deep-a1.js?v=66',deepA2:'data/deep-a2.js?v=66',deepB1:'data/deep-b1.js?v=66',deepB2:'data/deep-b2.js?v=66',deepC1:'data/deep-c1.js?v=66',deepC2:'data/deep-c2.js?v=66'};
 const _lazyDone={};
 /* Stage 53 load safeguards: every dynamic script gets a 20s timeout and
    one retry; failure resolves false (never hangs, never loops) and the
@@ -1591,7 +1591,7 @@ function viewSounds(){main.innerHTML=`<h2 class="title">${icon('headphones','sec
  <span class="fr" lang="fr"><strong>${esc(x[0])}</strong></span><br><span class="muted">${esc(x[1])}</span></div>
  ${speakBtn(x[0])}</li>`).join('')}</ul></section>`).join('')}
  <p><a class="btn gold" href="#/pronunciation">درّب نطقك دلوقتي</a> <a class="btn ghost" href="#/lesson/A1/1">ارجع لأول درس</a></p>`}
-/* Stage 62: TikTok-style profile (ready pattern: cover, avatar ring,
+/* Stage 63: clean profile (ready pattern: avatar, name+badge,
    stats row, edit sheet) + photo edit + verification requests.
    Public view (#/u/uid) shows name + photo + badge ONLY; email is
    owner-private and never written to the public document. */
@@ -1612,30 +1612,24 @@ function viewProfile(){
    A.ready().then(()=>{if(location.hash==='#/profile')router()}).catch(()=>{});
   return}
  const dev=A.isDev(u),verified=A.isVerified(u),done=Object.keys(state.done).length;
- const photo=A.photo(),level=state.placement||'لسه ما حددتش مستواك';
+ const photo=A.photo();
  const vstat=A.verifyStatus();
  main.innerHTML=`<div class="tt-profile">
-  <div class="tt-cover" aria-hidden="true"></div>
   <div class="tt-head">
    <label class="tt-ava-wrap" title="غيّر صورتك">
     ${profileAvatarHTML(photo,u.displayName,'tt-ava')}
     <span class="tt-ava-edit" aria-hidden="true">✎</span>
     <input type="file" id="profilePhoto" accept="image/*" hidden>
    </label>
-   <h2 class="tt-name">${esc(u.displayName||'طالب MF')}${verified?' <span class="verified-badge" title="حساب موثّق" aria-label="حساب موثّق">✓</span>':''}</h2>
-   ${dev?'<p class="profile-role">مطوّر MF · حساب موثّق</p>':verified?'<p class="profile-role">حساب موثّق</p>':''}
-   <p class="tt-level">مستواك: <strong>${esc(level)}</strong>${state.placement?'':' · <a href="#/placement">اعمل اختبار تحديد المستوى</a>'}</p>
+   <h2 class="tt-name">${esc(u.displayName||'طالب MF')}${verified?' <span class="verified-badge" title="حساب موثّق" aria-label="حساب موثّق"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#1d9bf0" d="M12 1.7l2.5 2 3.1-.5 1 3 3 1-.5 3.1 2 2.5-2 2.5.5 3.1-3 1-1 3-3.1-.5-2.5 2-2.5-2-3.1.5-1-3-3-1 .5-3.1-2-2.5 2-2.5-.5-3.1 3-1 1-3 3.1.5z"/><path fill="#fff" d="m10.6 15.6-3-3 1.4-1.4 1.6 1.6 4.4-4.4 1.4 1.4z"/></svg></span>':''}</h2>
    <div class="tt-stats" aria-label="ملخص تقدمك">
     <div><strong>${done}</strong><small>وحدة</small></div>
     <div><strong>${state.xp}</strong><small>نقطة</small></div>
     <div><strong>${state.streak}</strong><small>يوم متتالي</small></div>
    </div>
-   <p class="tt-actions"><a class="btn gold" href="#/u/${esc(u.uid)}">شوف ملفك العام</a>
-    <a class="btn ghost" href="#/dashboard">لوحة تقدمي</a></p>
   </div>
   <section class="card tt-edit">
    <h3 class="title">تعديل الملف الشخصي</h3>
-   <p class="muted profile-email">إيميلك (خاص بيك بس، ما بيظهرش للناس): <span dir="ltr">${esc(u.email||'')}</span></p>
    <form class="profile-form" id="profileForm">
     <label for="profileName">الاسم اللي يظهر للناس</label>
     <div class="profile-edit-row">
@@ -1643,7 +1637,6 @@ function viewProfile(){
      <button type="submit" class="btn gold" id="profileSave">حفظ الاسم</button>
     </div>
    </form>
-   <p class="muted">غيّر صورتك بالضغط عليها فوق. الصورة بتتصغّر وتتحفظ في حسابك.</p>
    ${verified?'':`<div class="tt-verify">
      ${vstat==='pending'?'<p class="tt-verify-status">طلب التوثيق بتاعك قيد المراجعة.</p>'
       :'<button type="button" class="btn gold" id="requestVerify">طلب توثيق</button>'}
@@ -1696,7 +1689,7 @@ function viewProfile(){
  if(so)so.onclick=()=>{A.signOut();setTimeout(()=>{if(location.hash==='#/profile')router()},600)};
 }
 function viewPublicProfile(uid){
- main.innerHTML=`<div class="tt-profile"><div class="tt-cover" aria-hidden="true"></div>
+ main.innerHTML=`<div class="tt-profile">
   <div class="tt-head"><p class="muted">بنحمّل الملف…</p></div></div>`;
  const A=window.MF_AUTH;
  if(!A||!A.publicProfile){main.innerHTML='<div class="card"><p>الملف ده مش متاح دلوقتي.</p></div>';return}
@@ -1704,11 +1697,9 @@ function viewPublicProfile(uid){
   if(location.hash!=='#/u/'+uid)return;
   if(!p){main.innerHTML='<div class="card"><p>الملف ده مش موجود.</p><p><a class="btn gold" href="#/home">ارجع للرئيسية</a></p></div>';return}
   /* Public: name + photo + badge ONLY — no email, no progress. */
-  main.innerHTML=`<div class="tt-profile"><div class="tt-cover" aria-hidden="true"></div>
+  main.innerHTML=`<div class="tt-profile">
    <div class="tt-head">${profileAvatarHTML(p.photo,p.name,'tt-ava')}
-   <h2 class="tt-name">${esc(p.name)}${p.verified?' <span class="verified-badge" title="حساب موثّق" aria-label="حساب موثّق">✓</span>':''}</h2>
-   <p class="muted">طالب في MF — تعلّم الفرنسية من الصفر إلى C2</p>
-   <p class="tt-actions"><a class="btn gold" href="#/home">اتعلم فرنساوي مجانًا</a></p>
+   <h2 class="tt-name">${esc(p.name)}${p.verified?' <span class="verified-badge" title="حساب موثّق" aria-label="حساب موثّق"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#1d9bf0" d="M12 1.7l2.5 2 3.1-.5 1 3 3 1-.5 3.1 2 2.5-2 2.5.5 3.1-3 1-1 3-3.1-.5-2.5 2-2.5-2-3.1.5-1-3-3-1 .5-3.1-2-2.5 2-2.5-.5-3.1 3-1 1-3 3.1.5z"/><path fill="#fff" d="m10.6 15.6-3-3 1.4-1.4 1.6 1.6 4.4-4.4 1.4 1.4z"/></svg></span>':''}</h2>
    </div></div>`;
  }).catch(()=>{main.innerHTML='<div class="card"><p>الملف ما اتحمّلش، جرب تاني.</p></div>'});
 }
