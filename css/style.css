@@ -309,8 +309,9 @@ a.card{color:var(--ink);display:block;transition:transform .2s var(--ease),box-s
 .phero h1{font-size:2.2rem;line-height:1.42;margin:0 0 .8rem}
 .phero-sub{font-size:1.05rem;line-height:1.85;color:#e8edf8;margin:0 0 1.35rem;max-width:580px}
 .hero-cta{display:flex;flex-wrap:wrap;gap:.65rem}
-[data-theme=dark] .split{display:grid;grid-template-columns:1fr 1fr;margin:2.4rem 0;background:var(--surface);
+.split{display:grid;grid-template-columns:1fr 1fr;margin:2.4rem 0;background:var(--surface);
   border:1px solid var(--line);border-radius:20px;overflow:hidden;box-shadow:var(--shadow)}
+.split.solo{grid-template-columns:1fr}
 .split img{width:100%;height:100%;min-height:360px;object-fit:cover;display:block}
 .split-in{padding:clamp(1.5rem,3.5vw,2.6rem);align-self:center;min-width:0}
 .split-in p{color:var(--muted);line-height:1.85}

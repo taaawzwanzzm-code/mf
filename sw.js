@@ -1,5 +1,5 @@
-const CACHE='mf-v16-stage15';
-const CORE=['./','index.html','css/style.css','js/app.js','assets/logo.svg','assets/photos/hero-paris.webp','assets/photos/hero-paris-sm.webp','assets/photos/bridge-sm.webp','assets/photos/cafe-sm.webp','assets/photos/study-sm.webp','assets/photos/library-sm.webp','assets/photos/croissant-sm.webp','assets/photos/eiffel-sm.webp','manifest.webmanifest','version.json',
+const CACHE='mf-v17-stage16';
+const CORE=['./','index.html','css/style.css','js/app.js','assets/logo.svg','assets/photos/hero-paris.webp','assets/photos/hero-paris-sm.webp','assets/photos/cafe-sm.webp','assets/photos/study-sm.webp','assets/photos/library-sm.webp','assets/photos/croissant-sm.webp','assets/photos/eiffel-sm.webp','manifest.webmanifest','version.json',
 'data/a1.js','data/a2.js','data/b1.js','data/b2.js','data/c1.js','data/c2.js',
 'data/parts/s2-a1a.js','data/parts/s2-a1b.js','data/parts/s2-a2a.js','data/parts/s2-a2b.js','data/stage2-loader.js',
 'data/parts/s3-b1a.js','data/parts/s3-b1b.js','data/parts/s3-b2a.js','data/parts/s3-b2b.js','data/stage3-loader.js',

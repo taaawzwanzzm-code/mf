@@ -1,5 +1,5 @@
 'use strict';
-const MF_BUILD=16;
+const MF_BUILD=17;
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const LEVELS=['A1','A2','B1','B2','C1','C2'];
@@ -875,8 +875,7 @@ function viewHome(){const done=Object.keys(state.done).length;const due=dueCards
    <a href="${due?'#/review':'#/dashboard'}">${due?'ابدأ المراجعة':'كمّل من حيث وقفت'} ←</a></p>`:''}
   </div>
  </section>
- <section class="split reveal">
-  <img src="assets/photos/bridge.webp" srcset="assets/photos/bridge-sm.webp 800w, assets/photos/bridge.webp 1600w" sizes="(max-width:820px) 100vw, 50vw" alt="جسر ألكسندر الثالث في باريس ليلًا" loading="lazy">
+ <section class="split solo reveal">
   <div class="split-in">
    <h2 class="title">${icon('layers','section-icon')} خريطة الطريق: ابدأ من هنا</h2>
    <ol class="roadmap">
