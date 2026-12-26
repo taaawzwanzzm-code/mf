@@ -1,5 +1,5 @@
 'use strict';
-const MF_BUILD=73;
+const MF_BUILD=74;
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const LEVELS=['A1','A2','B1','B2','C1','C2'];
@@ -242,8 +242,8 @@ let muted=store.get('muted',false);
 /* Stage 22: heavy data (deep vocab, culture, reading-comp, extra phrases,
    audio map ≈1.9MB) loads after first paint / on demand, not upfront.
    The service worker still precaches it in the background for offline. */
-const MF_LAZY={audio:'data/audio-map.js?v=73',extra:'data/extra.js?v=73',culture:'data/culture.js?v=73',rc:'data/reading-comp.js?v=73',
- libA:'data/library-a.js?v=73',libX:'data/library-extra.js?v=73',slang:'data/slang.js?v=73',libB:'data/library-b.js?v=73',libC:'data/library-c.js?v=73',lib31a:'data/library31-a.js?v=73',lib31b:'data/library31-b.js?v=73',lib51:'data/library51.js?v=73',practice:'data/practice31.js?v=73',foundA:'data/found35-a.js?v=73',foundB:'data/found35-b.js?v=73',foundC:'data/found35-c.js?v=73',deepA1:'data/deep-a1.js?v=73',deepA2:'data/deep-a2.js?v=73',deepB1:'data/deep-b1.js?v=73',deepB2:'data/deep-b2.js?v=73',deepC1:'data/deep-c1.js?v=73',deepC2:'data/deep-c2.js?v=73'};
+const MF_LAZY={audio:'data/audio-map.js?v=74',extra:'data/extra.js?v=74',culture:'data/culture.js?v=74',rc:'data/reading-comp.js?v=74',
+ libA:'data/library-a.js?v=74',libX:'data/library-extra.js?v=74',slang:'data/slang.js?v=74',libB:'data/library-b.js?v=74',libC:'data/library-c.js?v=74',lib31a:'data/library31-a.js?v=74',lib31b:'data/library31-b.js?v=74',lib51:'data/library51.js?v=74',practice:'data/practice31.js?v=74',foundA:'data/found35-a.js?v=74',foundB:'data/found35-b.js?v=74',foundC:'data/found35-c.js?v=74',deepA1:'data/deep-a1.js?v=74',deepA2:'data/deep-a2.js?v=74',deepB1:'data/deep-b1.js?v=74',deepB2:'data/deep-b2.js?v=74',deepC1:'data/deep-c1.js?v=74',deepC2:'data/deep-c2.js?v=74',freedict:'data/free-dict.js?v=74'};
 const _lazyDone={};
 /* Stage 53 load safeguards: every dynamic script gets a 20s timeout and
    one retry; failure resolves false (never hangs, never loops) and the
@@ -1727,7 +1727,7 @@ function freeDictAsync(onProgress){
  if(_freeDictPromise)return _freeDictPromise;
  _freeDictPromise=(async()=>{
   await Promise.all([loadAllCore(),...LEVELS.map(lv=>loadLazy('deep'+lv)),
-   loadLazy('extra'),loadLazy('culture')]);
+   loadLazy('extra'),loadLazy('culture'),loadLazy('freedict')]);
   const jobs=[];
   PRON_COMMON.split(' ').forEach(w=>jobs.push([w,w,'']));
   try{const{words,phrases}=dictIndex();
@@ -1738,7 +1738,12 @@ function freeDictAsync(onProgress){
    allUnits().forEach(({u})=>{(u.dialogue||[]).forEach(d=>
     pronWords(d.fr).forEach(t=>jobs.push([t,t,''])))});
   }catch(e){}
-  const map=new Map();const CHUNK=900;
+  /* Stage 71: 70,000 most frequent French forms from Lexique 3.83
+     (CC BY-SA 4.0, credited) so free speech rarely hits
+     'not in dictionary'. Lazy-loaded only on the free tab. */
+  if(window.MF_FREE_DICT)window.MF_FREE_DICT.split(' ')
+   .forEach(w=>jobs.push([w,w,'']));
+  const map=new Map();const CHUNK=4000;
   for(let i=0;i<jobs.length;i+=CHUNK){
    for(let k=i;k<Math.min(i+CHUNK,jobs.length);k++)
     freeDictAdd(map,jobs[k][0],jobs[k][1],jobs[k][2]);
@@ -1770,7 +1775,7 @@ function freeScore(said){
   else{let bestKey='',bestSim=0;
    if(t.length>=3)for(let len=t.length-2;len<=t.length+2;len++){
     const bucket=byKey[t[0]+':'+len]||[];
-    for(const k of bucket){
+    for(const k of bucket.slice(0,900)){
      const cap=Math.floor(Math.max(t.length,k.length)*.28);
      const d=pronLevCap(t,k,cap);if(d>cap)continue;
      const sim=Math.max(0,1-d/Math.max(t.length,k.length));
@@ -2314,6 +2319,7 @@ function viewCredits(){main.innerHTML=`<div class="card"><h2 class="title">ال�
  <tr><td>الصوت الفرنسي — الكلمات والجمل والقراءة والمتحدثة الأولى في الحوارات</td><td>Piper TTS — صوت fr_FR-siwis (مدوّنة SIWIS، جامعة إدنبرة)</td><td>CC BY 4.0 (بيانات الصوت)</td></tr>
  <tr><td>الصوت الفرنسي — المتحدث الثاني في الحوارات</td><td>Piper TTS — صوت fr_FR-gilles (CSS10 / LibriVox، قراءة Gilles G. Le Blanc)</td><td>CC0 (بيانات الصوت)</td></tr>
  <tr><td>محرك توليد الصوت</td><td>Piper (استُخدم محليًا لتوليد الملفات، ولا يُشحن مع الموقع)</td><td>GPL-3.0</td></tr>
+ <tr><td>قاموس النطق الحر (70,000 كلمة فرنسية)</td><td>Lexique 3.83 — New, Pallier, Brysbaert &amp; Ferrand (lexique.org)، قائمة مشتقة من أكثر الصيغ تكرارًا</td><td>CC BY-SA 4.0</td></tr>
  <tr><td>خط Cairo</td><td>Google Fonts</td><td>SIL Open Font License</td></tr>
  <tr><td>خطا Fraunces وInter</td><td>Google Fonts</td><td>SIL Open Font License</td></tr>
  <tr><td>صور باريس والمقهى والمكتبة والكرواسون</td><td>Unsplash (images.unsplash.com) — صور حقيقية لمصورين مستقلين</td><td>Unsplash License (استخدام مجاني)</td></tr>
