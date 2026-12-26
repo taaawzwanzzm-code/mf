@@ -1,11 +1,12 @@
 'use strict';
-const MF_BUILD=3;
+const MF_BUILD=4;
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const LEVELS=['A1','A2','B1','B2','C1','C2'];
 const D=window.MF_DATA||{};
 applySampleLesson();
 if(window.applyStage2)applyStage2();
+if(window.applyStage3)applyStage3();
 const allUnits=()=>LEVELS.flatMap(lv=>(D[lv]?.units||[]).map(u=>({lv,u})));
 const allWords=()=>allUnits().flatMap(({lv,u})=>u.vocab.map(w=>({...w,lv,unit:u.id,topic:u.titleAr})));
 const store={get(k,d){try{const v=localStorage.getItem('mf.'+k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem('mf.'+k,JSON.stringify(v))}catch(e){}}};
@@ -30,8 +31,11 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-speak]');i
 function syncTop(){$('#themeBtn').textContent=document.documentElement.dataset.theme==='dark'?'☀️':'🌙';$('#soundBtn').textContent=muted?'🔇':'🔊'}
 $('#themeBtn').onclick=()=>{const t=document.documentElement.dataset.theme==='dark'?'light':'dark';document.documentElement.dataset.theme=t;store.set('theme',t);syncTop()};
 $('#soundBtn').onclick=()=>{muted=!muted;store.set('muted',muted);syncTop();beep(true)};
-$('#menuBtn').onclick=()=>{const n=$('#mobileNav');n.hidden=!n.hidden;$('#menuBtn').setAttribute('aria-expanded',String(!n.hidden))};
-$('#mobileNav').addEventListener('click',()=>{$('#mobileNav').hidden=true});
+const closeMenu=()=>{const n=$('#mobileNav');if(n&&!n.hidden){n.hidden=true;$('#menuBtn').setAttribute('aria-expanded','false')}};
+$('#menuBtn').onclick=e=>{e.stopPropagation();const n=$('#mobileNav');n.hidden=!n.hidden;$('#menuBtn').setAttribute('aria-expanded',String(!n.hidden))};
+$('#mobileNav').addEventListener('click',e=>{if(e.target.closest('a'))closeMenu()});
+document.addEventListener('click',e=>{if(!e.target.closest('#mobileNav,#menuBtn'))closeMenu()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeMenu()});
 syncTop();
 const shuffle=a=>a.map(x=>[Math.random(),x]).sort((x,y)=>x[0]-y[0]).map(x=>x[1]);
 const sample=(a,n,ex)=>shuffle(a.filter(x=>x!==ex)).slice(0,n);
