@@ -17,7 +17,17 @@ var publicProfile=null, verifyStatus=null;
 function isDev(u){return !!(u&&u.email&&u.email.toLowerCase()===DEV_EMAIL)}
 function isVerified(u){return isDev(u)||!!(publicProfile&&publicProfile.verified)}
 function badgeHTML(u){return isVerified(u)?' <span class="verified-badge" title="حساب موثّق" aria-label="حساب موثّق"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#1d9bf0" d="M12 1.7l2.5 2 3.1-.5 1 3 3 1-.5 3.1 2 2.5-2 2.5.5 3.1-3 1-1 3-3.1-.5-2.5 2-2.5-2-3.1.5-1-3-3-1 .5-3.1-2-2.5 2-2.5-.5-3.1 3-1 1-3 3.1.5z"/><path fill="#fff" d="m10.6 15.6-3-3 1.4-1.4 1.6 1.6 4.4-4.4 1.4 1.4z"/></svg></span>':''}
-function currentPhoto(){return (publicProfile&&publicProfile.photo)||(user&&user.photoURL)||''}
+/* Stage 68: custom photo must win everywhere, instantly. It is cached
+   on-device (keyed by uid) the moment it is set/loaded, so entry never
+   flashes or falls back to the Google photo while Firestore loads. */
+function cachedPhoto(uid){try{return localStorage.getItem('mf.customPhoto.'+(uid||getFlag('mf.lastUid')||''))||''}catch(e){return ''}}
+function cachePhoto(uid,photo){try{if(uid&&photo&&photo.indexOf('data:')===0){localStorage.setItem('mf.customPhoto.'+uid,photo);flag('mf.lastUid',uid)}}catch(e){}}
+function currentPhoto(){
+  var c=cachedPhoto(user&&user.uid);
+  if(c)return c;
+  if(publicProfile&&publicProfile.photo)return publicProfile.photo;
+  return (user&&user.photoURL)||'';
+}
 function publicRef(uid){return authMod.fs.doc(authMod.db,'mf_public',uid)}
 function loadPublicProfile(){
   if(!user||!authMod)return Promise.resolve(null);
@@ -27,9 +37,14 @@ function loadPublicProfile(){
       publicProfile={name:user.displayName||'',photo:user.photoURL||'',verified:isDev(user)};
       return authMod.fs.setDoc(publicRef(user.uid),publicProfile,{merge:true}).then(function(){return publicProfile});
     }
-    /* Keep public name/photo fresh, never email. Dev stays verified. */
+    /* Keep public name/photo fresh, never email. Dev stays verified.
+       A custom photo (data:) is never overwritten by the Google one;
+       if this device has it cached but the doc lost it, restore it. */
     var patch={name:user.displayName||publicProfile.name||''};
-    if(!publicProfile.photo&&user.photoURL)patch.photo=user.photoURL;
+    var cached=cachedPhoto(user.uid);
+    if(publicProfile.photo&&publicProfile.photo.indexOf('data:')===0)cachePhoto(user.uid,publicProfile.photo);
+    else if(cached)patch.photo=cached;
+    else if(!publicProfile.photo&&user.photoURL)patch.photo=user.photoURL;
     if(isDev(user))patch.verified=true;
     publicProfile=Object.assign({},publicProfile,patch);
     return authMod.fs.setDoc(publicRef(user.uid),patch,{merge:true}).then(function(){return publicProfile});
@@ -63,7 +78,7 @@ function boot(){
     var app=m[0].initializeApp(window.MF_FIREBASE);
     authMod={a:m[1],auth:m[1].getAuth(app),fs:m[2],db:m[2].getFirestore(app)};
     authMod.auth.languageCode='ar';
-    m[1].onAuthStateChanged(authMod.auth,function(u){user=u;publicProfile=null;verifyStatus=null;flag('mf.signedIn',u?'1':null);flag('mf.displayName',u&&u.displayName?u.displayName:null);render();if(u){loadPublicProfile().then(loadVerifyStatus);syncProgress()}});
+    m[1].onAuthStateChanged(authMod.auth,function(u){user=u;publicProfile=null;verifyStatus=null;flag('mf.signedIn',u?'1':null);if(u)flag('mf.lastUid',u.uid);flag('mf.displayName',u&&u.displayName?u.displayName:null);render();if(u){loadPublicProfile().then(loadVerifyStatus);syncProgress()}});
     /* Complete a redirect sign-in (iOS / popup-blocked fallback).
        getRedirectResult surfaces errors (e.g. unauthorized domain)
        that onAuthStateChanged alone would swallow. */
@@ -78,9 +93,9 @@ function boot(){
   return bootP;
 }
 function localProgress(){
-  var out={},skip={'mf.reloadedFor':1,'mf.signedIn':1,'mf.displayName':1,'mf.authRedirect':1,'mf.lastSyncAt':1};
+  var out={},skip={'mf.reloadedFor':1,'mf.signedIn':1,'mf.displayName':1,'mf.authRedirect':1,'mf.lastSyncAt':1,'mf.lastUid':1,'mf.syncToastShown':1};
   try{for(var i=0;i<localStorage.length;i++){var k=localStorage.key(i);
-    if(k&&k.indexOf('mf.')===0&&!skip[k])out[k]=localStorage.getItem(k)}}catch(e){}
+    if(k&&k.indexOf('mf.')===0&&!skip[k]&&k.indexOf('mf.customPhoto.')!==0)out[k]=localStorage.getItem(k)}}catch(e){}
   return out;
 }
 function mergeState(remoteStr,localStr){
@@ -120,7 +135,7 @@ function syncProgress(){
     flag('mf.lastSyncAt',String(Date.now()));
     return authMod.fs.setDoc(ref,{name:user.displayName||'',email:user.email||'',
       photo:currentPhoto(),progress:merged,updatedAt:Date.now()},{merge:true});
-  }).then(function(){toast('تقدمك اتحفظ في حسابك')})
+  }).then(function(){if(!getFlag('mf.syncToastShown')){flag('mf.syncToastShown','1');toast('تقدمك اتحفظ في حسابك')}})
     .catch(function(){})
     .finally(function(){syncing=false});
 }
@@ -184,6 +199,8 @@ function render(){
         +(currentPhoto()?'<img src="'+esc(currentPhoto())+'" alt="" width="34" height="34" referrerpolicy="no-referrer">'
                         :'<span class="user-ava" aria-hidden="true">'+esc(initials(user.displayName))+'</span>')
         +'</a>';
+    }else if(getFlag('mf.signedIn')==='1'&&cachedPhoto()){
+      el.innerHTML='<a class="user-chip" href="#/profile" aria-label="الملف الشخصي"><img src="'+esc(cachedPhoto())+'" alt="" width="34" height="34"></a>';
     }else{
       el.innerHTML='<button type="button" class="login-btn">تسجيل الدخول</button>';
       el.querySelector('.login-btn').addEventListener('click',openModal);
@@ -272,7 +289,7 @@ function updatePhoto(dataUrl){
   return boot().then(function(){
     if(!user)throw new Error('signed-out');
     if(!publicProfile)publicProfile={name:user.displayName||'',verified:isDev(user)};
-    publicProfile.photo=dataUrl;
+    publicProfile.photo=dataUrl;cachePhoto(user.uid,dataUrl);
     return authMod.fs.setDoc(publicRef(user.uid),{photo:dataUrl,name:user.displayName||''},{merge:true})
       .then(function(){render();toast('صورتك اتحدّثت');return dataUrl});
   });
