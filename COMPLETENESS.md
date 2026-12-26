@@ -10,7 +10,7 @@ Live: https://taaawzwanzzm-code.github.io/mf/
 - Listening training, dictation, reading + comprehension questions, writing saved locally with self-check, exercises with explained feedback.
 - Placement (multi-skill), unit tests, level exams DELF/DALF-style with timer + per-skill /25 scoring.
 - SRS review, dictionary/search (words + phrases/idioms), pronunciation record/compare + recognition, games (4), XP/streaks/badges, study plan, dashboard, export/import.
-- Library: 180 graded stories/conversations/readings (~68k French words) with recorded audio, translation, comprehension (counts shown live on site).
+- Library: 180 graded stories/conversations/readings (58,656 French words measured Stage 36) with recorded audio, translation, comprehension (counts shown live on site).
 - Stage 31: per-level practice bank (48 grammar/vocab drills + 6 writing + 6 speaking tasks per level), Eiffel Tower hero (mobile portrait crop), level-colour shine restored, icon tiles, social links in homepage footer.
 - Culture/idioms per level; slang/registers per level (Stage 30); phonetics/liaison/spelling page (Stage 30).
 - Stage 35 per-level completion packs (#/foundation/<level>): A1 true-beginner start (alphabet, numbers, greetings/introductions/family) + 8 missing A1 grammar topics; A2–C2 each 6 missing CECRL grammar topics with Egyptian explanation, 3 recorded examples and a quiz per topic; plus one 10-line two-voice situation conversation per level. 283 new recorded MP3s; audio map 14,846 entries, 0 missing for the new pack.
@@ -26,3 +26,4 @@ Live: https://taaawzwanzzm-code.github.io/mf/
 - Animation is refined flat 2D cartoon, not studio/Pixar quality.
 - Repo is large (~850 MB with audio/video); GitHub Pages serving verified, worth watching.
 - Real-phone visual verdict remains the user's screenshot.
+- Stage 36 validation: VALIDATION.md (Lighthouse/axe/CEFR matrix/DELF-DALF alignment, honest verdict). Exam instant feedback removed (no right/wrong until submit); deep vocab now enters SRS; level data lazy-loads per route (first paint 586→160 KiB).

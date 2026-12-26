@@ -1,5 +1,5 @@
 'use strict';
-const MF_BUILD=36;
+const MF_BUILD=37;
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const LEVELS=['A1','A2','B1','B2','C1','C2'];
@@ -18,7 +18,7 @@ C2:{cumHours:'1000–1200',cumWords:10000,topics:'الأدب والصحافة ا
 const LEVEL_HOURS=Object.fromEntries(LEVELS.map(lv=>[lv,`حوالي <bdi dir="ltr">${LEVEL_SPEC[lv].cumHours}</bdi> ساعة تراكمية من الصفر (CECRL) · هدف الكلمات التراكمي <bdi dir="ltr">${LEVEL_SPEC[lv].cumWords.toLocaleString('en-US')}</bdi> كلمة · كلمات الموقع لحد المستوى ده <bdi dir="ltr">${(LEVELS.indexOf(lv)+1)*720}</bdi> كلمة بصوتها، والباقي بيتبني من المكتبة والقراءة والممارسة`]));
 const deepUnit=(lv,id)=>((window.MF_DEEP||{})[lv]||{})[id]||null;
 const deepWords=(lv,id)=>{const d=deepUnit(lv,id);return d?(d.vocab||[]).map(w=>({fr:w[0],base:w[1],ar:w[2],gender:w[3],ipa:w[4],ex:w[5],exAr:w[6],audio:''})):[]};
-const allWords=()=>allUnits().flatMap(({lv,u})=>[...u.vocab.map(w=>({...w,lv,unit:u.id,topic:u.titleAr})),...deepWords(lv,u.id).map(w=>({...w,lv,unit:u.id,topic:u.titleAr}))]);
+const allWords=()=>allUnits().flatMap(({lv,u})=>[...(u.vocab||[]).map(w=>({...w,lv,unit:u.id,topic:u.titleAr})),...deepWords(lv,u.id).map(w=>({...w,lv,unit:u.id,topic:u.titleAr}))]);
 const store={get(k,d){try{const v=localStorage.getItem('mf.'+k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem('mf.'+k,JSON.stringify(v))}catch(e){}}};
 const DEFSTATE={xp:0,done:{},tests:{},srs:{},streak:0,lastDay:'',badges:[],plan:null,placement:'',writing:{}};
 function cleanState(v){const o=(v&&typeof v==='object'&&!Array.isArray(v))?v:{};
@@ -242,17 +242,37 @@ let muted=store.get('muted',false);
 /* Stage 22: heavy data (deep vocab, culture, reading-comp, extra phrases,
    audio map ≈1.9MB) loads after first paint / on demand, not upfront.
    The service worker still precaches it in the background for offline. */
-const MF_LAZY={audio:'data/audio-map.js?v=36',extra:'data/extra.js?v=36',culture:'data/culture.js?v=36',rc:'data/reading-comp.js?v=36',
- libA:'data/library-a.js?v=36',libX:'data/library-extra.js?v=36',slang:'data/slang.js?v=36',libB:'data/library-b.js?v=36',libC:'data/library-c.js?v=36',lib31a:'data/library31-a.js?v=36',lib31b:'data/library31-b.js?v=36',practice:'data/practice31.js?v=36',foundA:'data/found35-a.js?v=36',foundB:'data/found35-b.js?v=36',foundC:'data/found35-c.js?v=36',deepA1:'data/deep-a1.js?v=36',deepA2:'data/deep-a2.js?v=36',deepB1:'data/deep-b1.js?v=36',deepB2:'data/deep-b2.js?v=36',deepC1:'data/deep-c1.js?v=36',deepC2:'data/deep-c2.js?v=36'};
+const MF_LAZY={audio:'data/audio-map.js?v=37',extra:'data/extra.js?v=37',culture:'data/culture.js?v=37',rc:'data/reading-comp.js?v=37',
+ libA:'data/library-a.js?v=37',libX:'data/library-extra.js?v=37',slang:'data/slang.js?v=37',libB:'data/library-b.js?v=37',libC:'data/library-c.js?v=37',lib31a:'data/library31-a.js?v=37',lib31b:'data/library31-b.js?v=37',practice:'data/practice31.js?v=37',foundA:'data/found35-a.js?v=37',foundB:'data/found35-b.js?v=37',foundC:'data/found35-c.js?v=37',deepA1:'data/deep-a1.js?v=37',deepA2:'data/deep-a2.js?v=37',deepB1:'data/deep-b1.js?v=37',deepB2:'data/deep-b2.js?v=37',deepC1:'data/deep-c1.js?v=37',deepC2:'data/deep-c2.js?v=37'};
 const _lazyDone={};
 function loadLazy(name){if(_lazyDone[name])return _lazyDone[name];
  _lazyDone[name]=new Promise(res=>{const s=document.createElement('script');s.src=MF_LAZY[name];
   s.onload=()=>res(true);s.onerror=()=>{delete _lazyDone[name];res(false)};document.head.appendChild(s)});
  return _lazyDone[name]}
 const lazyReady=name=>!!_lazyDone[name];
+/* Stage 36: full level data (base + hand-written parts) loads on demand;
+   data/meta.js stubs keep home/levels/dashboard instant. */
+const MF_CORE_FILES={A1:['data/a1.js','data/parts/s2-a1a.js','data/parts/s2-a1b.js','data/stage2-loader.js'],
+ A2:['data/a2.js','data/parts/s2-a2a.js','data/parts/s2-a2b.js','data/stage2-loader.js'],
+ B1:['data/b1.js','data/parts/s3-b1a.js','data/parts/s3-b1b.js','data/stage3-loader.js'],
+ B2:['data/b2.js','data/parts/s3-b2a.js','data/parts/s3-b2b.js','data/stage3-loader.js'],
+ C1:['data/c1.js','data/parts/s4-c1a.js','data/parts/s4-c1b.js','data/stage4-loader.js'],
+ C2:['data/c2.js','data/parts/s4-c2a.js','data/parts/s4-c2b.js','data/stage4-loader.js']};
+const _coreDone={},_coreLoading={};
+const coreReady=lv=>!!_coreDone[lv];
+function loadScriptFile(src){return new Promise(res=>{const sc=document.createElement('script');
+ sc.src=src+'?v='+MF_BUILD;sc.onload=()=>res(true);sc.onerror=()=>res(false);document.head.appendChild(sc)})}
+function loadCore(lv){if(_coreDone[lv])return Promise.resolve(true);
+ if(_coreLoading[lv])return _coreLoading[lv];
+ _coreLoading[lv]=(async()=>{for(const f of MF_CORE_FILES[lv]||[])await loadScriptFile(f);
+  applySampleLesson();
+  if(window.applyStage2)applyStage2();if(window.applyStage3)applyStage3();if(window.applyStage4)applyStage4();
+  _coreDone[lv]=true;return true})();
+ return _coreLoading[lv]}
+const loadAllCore=()=>Promise.all(LEVELS.map(loadCore));
 function idlePreload(){const all=Object.keys(MF_LAZY);let i=0;
- const step=()=>{if(i>=all.length)return;loadLazy(all[i++]).then(()=>setTimeout(step,60))};
- if('requestIdleCallback' in window)setTimeout(()=>{if('requestIdleCallback' in window)requestIdleCallback(step,{timeout:8000});else step()},6000)}
+ const step=()=>{if(i>=all.length)return;loadLazy(all[i++]).then(()=>setTimeout(step,300))};
+ if('requestIdleCallback' in window)setTimeout(()=>{if('requestIdleCallback' in window)requestIdleCallback(step,{timeout:8000});else step()},20000)}
 /* Last-resort only: every spoken French text on the site has a pre-recorded
    licensed Piper file; browser speech is used solely if a file fails to load. */
 function speakTTS(text,slow){try{const u=new SpeechSynthesisUtterance(text);
@@ -360,13 +380,17 @@ function exerciseHTML(ex,i){return `<div class="exercise" data-ex="${i}">${ex.sk
 function wireExercises(root,exercises,onDone,opts={}){let answered=0,correct=0,done=false;
  const results=new Array(exercises.length).fill(null);
  const maybeDone=()=>{if(!done&&answered===exercises.length){done=true;onDone&&onDone(correct,exercises.length,results)}};
- const finishAll=()=>{root.querySelectorAll('.exercise').forEach(el=>{const ex=exercises[+el.dataset.ex];
-   if(results[+el.dataset.ex]!==null)return;
-   results[+el.dataset.ex]=false;answered++;
+ const finishAll=()=>{correct=0;root.querySelectorAll('.exercise').forEach(el=>{const ex=exercises[+el.dataset.ex];
+   const was=results[+el.dataset.ex];
+   if(was===null){results[+el.dataset.ex]=false;answered++}
+   if(results[+el.dataset.ex])correct++;
    el.querySelectorAll('.opt,.ex-check,.ex-input').forEach(x=>x.disabled=true);
-   el.querySelectorAll('.opt').forEach(x=>{if(+x.dataset.j===ex.answer)x.classList.add('right')});
-   const fb=el.querySelector('.feedback');fb.className='feedback no';
-   fb.textContent='ما اتجاوبش عليها. '+(ex.why||'')});
+   el.querySelectorAll('.opt').forEach(x=>{const sel=x.classList.contains('selected');x.classList.remove('selected');
+    if(+x.dataset.j===ex.answer)x.classList.add('right');
+    else if(was===false&&sel)x.classList.add('wrong')});
+   const fb=el.querySelector('.feedback');
+   fb.className='feedback '+(results[+el.dataset.ex]?'ok':'no');
+   fb.textContent=(was===null?'ما اتجاوبش عليها. ':results[+el.dataset.ex]?'صح! ':'مش صح. ')+(ex.why||'')});
   opts.onProgress&&opts.onProgress(answered,exercises.length);maybeDone()};
  root.querySelectorAll('.exercise').forEach(el=>{const ex=exercises[+el.dataset.ex];let locked=false;
   const finish=ok=>{if(locked)return;locked=true;answered++;if(ok)correct++;
@@ -375,7 +399,13 @@ function wireExercises(root,exercises,onDone,opts={}){let answered=0,correct=0,d
    el.querySelector('.feedback').textContent=(ok?'صح! ':'مش صح. ')+ex.why;
    opts.onProgress&&opts.onProgress(answered,exercises.length);
    maybeDone()};
-  el.querySelectorAll('.opt').forEach(btn=>btn.onclick=()=>{const j=+btn.dataset.j;btn.classList.add(j===ex.answer?'right':'wrong');
+  el.querySelectorAll('.opt').forEach(btn=>btn.onclick=()=>{const j=+btn.dataset.j;
+   if(opts.exam){/* exam validity: no right/wrong feedback until submit; answer changeable */
+    const first=results[+el.dataset.ex]===null;
+    el.querySelectorAll('.opt').forEach(x=>x.classList.remove('selected'));
+    btn.classList.add('selected');results[+el.dataset.ex]=(j===ex.answer);
+    if(first)answered++;opts.onProgress&&opts.onProgress(answered,exercises.length);return}
+   btn.classList.add(j===ex.answer?'right':'wrong');
    el.querySelectorAll('.opt').forEach(x=>{if(+x.dataset.j===ex.answer)x.classList.add('right')});finish(j===ex.answer)});
   const fold=v=>v.trim().toLowerCase().replace(/[’]/g,"'").normalize('NFD').replace(/[\u0300-\u036f]/g,'');
   const chk=el.querySelector('.ex-check');if(chk){chk.onclick=()=>finish(ex.accept.map(fold).includes(fold(el.querySelector('.ex-input').value)));
@@ -400,7 +430,7 @@ function generatedLessonExercises(lv,u){const v=u.vocab,ex=[];
 /* views */
 const main=$('#main');
 function nextUnit(){for(const lv of LEVELS){const u=(D[lv]?.units||[]).find(u=>!state.done[lv+'-'+u.id]);if(u)return{lv,u}}return null}
-function addUnitToSrs(lv,u){let added=0;u.vocab.forEach(w=>{const k=lv+'-'+u.id+'-'+w.fr;
+function addUnitToSrs(lv,u){let added=0;[...u.vocab,...deepWords(lv,u.id)].forEach(w=>{const k=lv+'-'+u.id+'-'+w.fr;
  if(!state.srs[k]){state.srs[k]={fr:w.fr,ar:w.ar,ipa:w.ipa,audio:w.audio,due:today(),step:0};added++}});return added}
 function levelProgress(lv){const us=D[lv].units;const d=us.filter(u=>state.done[lv+'-'+u.id]).length;return Math.round(d/us.length*100)}
 /* Level design: premium course-card pattern (Coursera-style card grid +
@@ -919,7 +949,7 @@ function viewExam(lv){if(!D[lv])return view404();
  main.innerHTML=`<div class="card"><h2 class="title">${icon('grad','section-icon')} امتحان نهاية مستوى ${lv}</h2>
  <p>محاكاة على نمط ${examName}: <strong>${ex.length} سؤال</strong> في أربع مهارات — مفردات وقواعد واستماع (بصوت مسجل) وقراءة وفهم —
  وبعدها إنتاج كتابي وشفهي بتقييم ذاتي. الوقت: <strong>${minutes} دقيقة</strong>، ولما يخلص الامتحان هيتسلم لوحده.
- النجاح في المحاكاة من 50% في المجموع، وبشرط ما تنزلش عن 5/25 (20%) في أي مهارة، زي الامتحان الحقيقي. <strong>وبوابة الانتقال في MF أعلى: 70% على الأقل</strong> عشان نرشّح لك المستوى اللي بعده.</p>
+ مافيش تصحيح فوري أثناء الامتحان — هتعرف الصح والغلط بعد التسليم بس، وتقدر تغيّر إجابتك قبل ما تسلّم. النجاح في المحاكاة من 50% في المجموع، وبشرط ما تنزلش عن 5/25 (20%) في أي مهارة، زي الامتحان الحقيقي. <strong>وبوابة الانتقال في MF أعلى: 70% على الأقل</strong> عشان نرشّح لك المستوى اللي بعده.</p>
  <div class="skill-chips">${['vocab','grammar','listening','reading','writing','speaking'].map(k=>`<span class="pill">${icon(SKILLS[k][1])} ${SKILLS[k][0]}</span>`).join('')}</div>
  <div class="exam-security">${icon('shield','section-icon')}<div><strong>نظام أمان الامتحان — اقرا قبل ما تبدأ:</strong>
  <ul><li>أول ما الامتحان يبدأ، ما تخرجش منه وما تبدّلش التبويب أو التطبيق وما تقفلش الصفحة.</li>
@@ -956,7 +986,7 @@ function viewExam(lv){if(!D[lv])return view404();
     ${gate?`<p class="feedback ok">عدّيت بوابة الانتقال (70% على الأقل)${nextLv?` — جاهز تطلع لمستوى ${nextLv}`:' — ده أعلى مستوى، كمّل قراءة وممارسة'}.</p>`
       :pass?`<p class="feedback">نجحت في المحاكاة، بس لسه ما عدّيتش بوابة الانتقال 70% — راجع أضعف مهاراتك وأعد الامتحان قبل ما تطلع للمستوى اللي بعده.</p>`:''}
     <div style="text-align:start"><h3>${icon('pen','section-icon')} إنتاج كتابي (زي ${examName})</h3>
-    <p>${esc(prod.writing?.prompt||'')}</p>
+    <p>${esc(prod.writing?.prompt||'')}</p><p class="muted">الهدف في ${examName} ${lv}: حوالي <strong>${{A1:40,A2:120,B1:160,B2:250,C1:470,C2:700}[lv]} كلمة</strong>${lv==='C1'?' (تلخيص 220–240 + مقال 250)':lv==='C2'?' (إعادة صياغة من ملف نصوص)':''} — التقييم هنا ذاتي بقائمة المراجعة، مش تصحيح مصحّح رسمي.</p>
     <textarea id="examWrite" rows="6" aria-label="إنتاجك الكتابي" placeholder="Écris ici…">${esc(wr.text)}</textarea>
     <p class="muted"><span id="examWordCount">0 كلمة</span> · <span id="examSaved">${wr.text?'محفوظ على جهازك':'بيتحفظ لوحده على جهازك وانت بتكتب'}</span></p>
     <div class="check-list" id="examChecks"></div>
@@ -969,7 +999,7 @@ function viewExam(lv){if(!D[lv])return view404();
     wireWritingBox(writeKey,'#examWrite','#examWordCount','#examSaved','#examChecks',
      ['جاوبت على المطلوب في السؤال كله','عدد الكلمات مناسب للمستوى','راجعت الاتفاق والتصريف','استخدمت روابط بين الجمل','كل جملة بتبدأ بحرف كبير وبتنتهي بنقطة']);
     $('#qResult').scrollIntoView({behavior:'smooth',block:'start'})},
-   {onProgress:(a,t)=>{const el=$('#examProgress');if(el)el.textContent=`جاوبت ${a} من ${t}`;
+   {exam:true,onProgress:(a,t)=>{const el=$('#examProgress');if(el)el.textContent=`جاوبت ${a} من ${t}`;
      const bar=$('#examBar');if(bar){bar.style.width=Math.round(a/t*100)+'%';
       bar.parentElement.setAttribute('aria-valuenow',String(Math.round(a/t*100)))}}});
   const timer=setInterval(()=>{remain--;
@@ -992,7 +1022,7 @@ const foldAr=v=>String(v??'').replace(/[\u064B-\u0652\u0640]/g,'')
 const foldQ=q=>foldAr(foldFr(q)).trim();
 let _dictIndex=null,_dictKey='';
 function dictDataReady(){return LEVELS.every(lv=>(window.MF_DEEP||{})[lv])&&!!window.MF_EXTRA&&!!window.MF_CULTURE}
-function ensureDictData(){return Promise.all([...LEVELS.map(lv=>loadLazy('deep'+lv)),loadLazy('extra'),loadLazy('culture'),loadLazy('libA'),loadLazy('libB'),loadLazy('libC')])}
+function ensureDictData(){return Promise.all([loadAllCore(),...LEVELS.map(lv=>loadLazy('deep'+lv)),loadLazy('extra'),loadLazy('culture'),loadLazy('libA'),loadLazy('libB'),loadLazy('libC')])}
 function allPhrases(){const out=[];
  allUnits().forEach(({lv,u})=>{const d=deepUnit(lv,u.id);
   (d?.phrases||[]).forEach(p=>out.push({fr:p[0],ar:p[1],lv,unit:u.id,kind:'عبارة'}));
@@ -1487,7 +1517,7 @@ function viewDashboard(){const done=Object.keys(state.done).length;checkBadges()
   ${weak.length?`<p>وحدات محتاجة إعادة: ${weak.map(([k,v])=>{const[lv,id]=k.split('-');
    return `<a href="#/lesson/${lv}/${id}">${lv} وحدة ${id}</a> (${v}%)`}).join(' · ')}</p>`:''}
   </section>`})()}
- <section class="block"><h3>${icon('trophy','section-icon')} الشارات</h3><p>${Object.entries(badgeNames).map(([k,v])=>`<span class="pill" style="${state.badges.includes(k)?'':'opacity:.35'}">${v}</span>`).join(' ')}</p></section>
+ <section class="block"><h3>${icon('trophy','section-icon')} الشارات</h3><p>${Object.entries(badgeNames).map(([k,v])=>`<span class="pill${state.badges.includes(k)?'':' locked'}">${v}</span>`).join(' ')}</p></section>
  <section class="block card"><h3>${icon('download','section-icon')} نسخة احتياطية من تقدمك</h3>
  <p class="muted">تقدمك محفوظ على جهازك بس (localStorage). صدّره عشان تنقله لجهاز تاني.</p>
  <p><button class="btn small" id="exportBtn">${icon('download')} تصدير التقدم</button>
@@ -1856,6 +1886,12 @@ function router(){
  const foot=$('#siteFooter');if(foot)foot.hidden=!(parts[0]==='home'||!parts[0]);
  document.querySelectorAll('.nav a,.mobile-nav a').forEach(a=>{const on=a.getAttribute('href')==='#/'+parts[0];if(on)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
  const[page,a,b]=parts;window.scrollTo({top:0});
+ const coreNeed=(page==='lesson'||page==='test'||page==='exam')&&LEVELS.includes(a)?[a]
+  :['grammar','vocab','search','games','placement','review'].includes(page)?LEVELS:[];
+ if(coreNeed.some(lv=>!coreReady(lv))){const hash=location.hash;
+  main.innerHTML='<div class="card" style="text-align:center"><h2>بنجهّز المحتوى…</h2><p class="muted">ثواني والمحتوى الكامل هيظهر.</p></div>';
+  Promise.all(coreNeed.map(loadCore)).then(()=>{if(location.hash===hash)router()});
+  applyExplainMode(main);return}
  document.title=(page==='lesson'&&D[a])?`وحدة ${b} ${a} — MF`
   :(page==='level'||page==='exam')&&a?`${a} — MF`
   :(ROUTE_TITLES[page]||'MF — تعلّم الفرنسية من الصفر إلى C2');

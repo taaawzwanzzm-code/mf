@@ -1208,3 +1208,11 @@ body.exam-locked #menuBtn,body.exam-locked .nav,body.exam-locked #backBar{displa
 
 /* stage35: level hero meta stays white on navy */
 .lh-meta li,.lh-meta li:first-child{color:#fff}
+
+/* Stage 36 axe fixes: links inside text are underlined (not color-only);
+   locked badges keep readable contrast; gold pill text darkened. */
+main p a:not(.btn),main li a:not(.btn){text-decoration:underline;text-underline-offset:3px}
+.pill.locked{background:var(--surface-2);color:var(--muted);border:1px dashed var(--line)}
+.pill.gold{color:#92400e}
+[data-theme="dark"] .pill.gold{color:var(--gold)}
+.opt.selected{border-color:var(--blue);background:color-mix(in srgb,var(--blue) 12%,var(--surface));font-weight:800}
