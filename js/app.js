@@ -606,7 +606,7 @@ function grammarExercise(lv){const u=sample(D[lv].units,1)[0];
  if(!q)return vocabExercise(lv);
  return{q:`<span class="fr" lang="fr">${esc(q.q)}</span>`,options:q.o,answer:q.a,why:q.why,lv,skill:'grammar'}}
 function listeningExercise(lv){const units=D[lv].units.filter(u=>{const d=deepUnit(lv,u.id);return d&&d.dialogue&&d.dialogue.length>=6});
- const u=sample(units,1)[0],lines=deepUnit(lv,u.id).dialogue;
+ const u=sample(units,1)[0];if(!u)return vocabExercise(lv);const lines=deepUnit(lv,u.id).dialogue;
  const i=Math.floor(Math.random()*lines.length),line=lines[i];
  const opts=shuffle([line[2],...sample(lines.filter((_,j)=>j!==i),3).map(d=>d[2])]);
  return{q:'اسمع الجملة من غير ما تقراها، واختار معناها الصح:',options:opts,answer:opts.indexOf(line[2]),
@@ -1532,7 +1532,7 @@ function router(){if(location.hash==='#main'){main.focus();return}
    [...h.attributes].forEach(at=>h1.setAttribute(at.name,at.value));h1.innerHTML=h.innerHTML;h.replaceWith(h1)}}
  if(page!=='home'&&!main.querySelector('h2'))main.querySelectorAll('h3').forEach(h=>{const n=document.createElement('h2');
    [...h.attributes].forEach(at=>n.setAttribute(at.name,at.value));n.classList.add('h3like');n.innerHTML=h.innerHTML;h.replaceWith(n)});
- const need=page==='lesson'?['extra','rc','deep'+a]:page==='culture'?['culture']:page==='library'?['libA','libB','libC']:[];
+ const need=page==='lesson'?['extra','rc','deep'+a]:page==='culture'?['culture']:page==='library'?['libA','libB','libC']:page==='placement'?LEVELS.map(l=>'deep'+l):page==='exam'?['deep'+a]:[];
  if(need.length&&need.some(n=>!lazyReady(n))){const hash=location.hash;
   Promise.all(need.map(loadLazy)).then(()=>{if(location.hash===hash)router()})}
  main.focus({preventScroll:true})}
