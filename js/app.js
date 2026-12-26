@@ -1,5 +1,5 @@
 'use strict';
-const MF_BUILD=5;
+const MF_BUILD=6;
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const LEVELS=['A1','A2','B1','B2','C1','C2'];
@@ -23,10 +23,11 @@ let toastT;function toast(m){const t=$('#toast');t.textContent=m;t.classList.add
 let muted=store.get('muted',false);
 function beep(ok=true){if(muted)return;try{const ctx=beep.ctx||(beep.ctx=new(window.AudioContext||window.webkitAudioContext)());const o=ctx.createOscillator(),g=ctx.createGain();o.frequency.value=ok?880:220;g.gain.setValueAtTime(.08,ctx.currentTime);g.gain.exponentialRampToValueAtTime(.001,ctx.currentTime+.18);o.connect(g).connect(ctx.destination);o.start();o.stop(ctx.currentTime+.2)}catch(e){}}
 function speak(text,slow=false,audioFile=''){
- if(audioFile&&!slow){const a=new Audio(audioFile);a.play().catch(()=>speakTTS(text,slow));return}
+ if(audioFile){const a=new Audio(audioFile);a.playbackRate=slow?.65:1;try{a.preservesPitch=true}catch(e){}
+  a.play().catch(()=>speakTTS(text,slow));return}
  speakTTS(text,slow)}
 function speakTTS(text,slow){try{const u=new SpeechSynthesisUtterance(text);u.lang='fr-FR';u.rate=slow?.55:.92;const v=speechSynthesis.getVoices().find(v=>v.lang&&v.lang.startsWith('fr'));if(v)u.voice=v;speechSynthesis.cancel();speechSynthesis.speak(u)}catch(e){toast('الصوت غير متاح في هذا المتصفح')}}
-const speakBtn=(text,audio='')=>`<button class="speak" data-speak="${esc(text)}" data-audio="${esc(audio)}" aria-label="اسمع النطق">🔊</button> <button class="speak" data-speak="${esc(text)}" data-slow="1" aria-label="نطق بطيء">🐢</button>`;
+const speakBtn=(text,audio='')=>`<button class="speak" data-speak="${esc(text)}" data-audio="${esc(audio)}" aria-label="اسمع النطق">🔊</button> <button class="speak" data-speak="${esc(text)}" data-slow="1" data-audio="${esc(audio)}" aria-label="نطق بطيء">🐢</button>`;
 document.addEventListener('click',e=>{const b=e.target.closest('[data-speak]');if(b)speak(b.dataset.speak,b.dataset.slow==='1',b.dataset.audio)});
 /* theme/sound/menu */
 function syncTop(){$('#themeBtn').textContent=document.documentElement.dataset.theme==='dark'?'☀️':'🌙';$('#soundBtn').textContent=muted?'🔇':'🔊'}
@@ -127,7 +128,7 @@ function viewLesson(lv,id){const L=D[lv],u=L?.units.find(x=>x.id===+id);if(!u)re
  ${(u.grammar.mistakes||[]).map(m=>`<p>⚠️ غلطة شائعة: <span class="fr" lang="fr"><s>${esc(m.w)}</s> ← ${esc(m.r)}</span><br><span class="muted">${esc(m.why)}</span></p>`).join('')}
  </section>
  <section class="block"><h2 class="title">💬 حوار</h2><div class="dialogue">
- ${u.dialogue.map((d,i)=>`<div class="bubble ${i%2?'alt':''}"><span class="fr" lang="fr">${esc(d.fr)}</span> ${speakBtn(d.fr)}<br><span class="muted">${esc(d.ar)}</span></div>`).join('')}
+ ${u.dialogue.map((d,i)=>`<div class="bubble ${i%2?'alt':''}"><span class="fr" lang="fr">${esc(d.fr)}</span> ${speakBtn(d.fr,'audio/dialogue/'+lv.toLowerCase()+'-'+u.id+'-'+(i+1)+'.mp3')}<br><span class="muted">${esc(d.ar)}</span></div>`).join('')}
  </div></section>
  <section class="block grid c2">
   <div class="card"><h3>🎧 استماع</h3><p>اسمع الحوار كله وحاول تفهم قبل ما تقرأ الترجمة.</p>
@@ -149,7 +150,15 @@ function viewLesson(lv,id){const L=D[lv],u=L?.units.find(x=>x.id===+id);if(!u)re
  <p><a class="btn ghost" href="#/test/${lv}/${u.id}">اختبار الوحدة</a>
  ${u.id<12?`<a class="btn" href="#/lesson/${lv}/${u.id+1}">الوحدة اللي بعدها ←</a>`:`<a class="btn gold" href="#/exam/${lv}">امتحان المستوى</a>`}</p>`;
  $('#addSrs').onclick=()=>{u.vocab.forEach(w=>{const k=w.fr;if(!state.srs[k])state.srs[k]={fr:w.fr,ar:w.ar,ipa:w.ipa,audio:w.audio,due:today(),step:0}});save();toast('اتضافت 15 بطاقة للمراجعة 🧠')};
- const playAll=slow=>{let i=0;const next=()=>{if(i>=u.dialogue.length)return;speak(u.dialogue[i].fr,slow);i++;setTimeout(next,slow?4200:3000)};next()};
+ let playToken=0;
+ const playAll=slow=>{const token=++playToken;let i=0;
+  const next=()=>{if(token!==playToken||i>=u.dialogue.length)return;
+   const line=u.dialogue[i],file='audio/dialogue/'+lv.toLowerCase()+'-'+u.id+'-'+(i+1)+'.mp3';i++;
+   const a=new Audio(file);a.playbackRate=slow?.65:1;try{a.preservesPitch=true}catch(e){}
+   a.onended=()=>setTimeout(next,350);
+   a.onerror=()=>{speakTTS(line.fr,slow);setTimeout(next,slow?4200:3000)};
+   a.play().catch(()=>{speakTTS(line.fr,slow);setTimeout(next,slow?4200:3000)})};
+  next()};
  $('#listenAll').onclick=()=>playAll(false);$('#listenSlow').onclick=()=>playAll(true);
  $('#writeBox').oninput=e=>{$('#wordCount').textContent=(e.target.value.trim().split(/\s+/).filter(Boolean).length)+' كلمة'};
  wireExercises($('#exBox'),ex,(c,t)=>{const pct=Math.round(c/t*100);
@@ -364,7 +373,9 @@ function viewPrivacy(){main.innerHTML=`<div class="card"><h2 class="title">ال�
 function viewCredits(){main.innerHTML=`<div class="card"><h2 class="title">المصادر والتراخيص</h2>
  <table><thead><tr><th>العنصر</th><th>المصدر</th><th>الترخيص</th></tr></thead><tbody>
  <tr><td>المحتوى التعليمي (مفردات، قواعد، حوارات)</td><td>محتوى أصلي مكتوب لمشروع MF وame</td><td>أصلي</td></tr>
- <tr><td>الصوت الفرنسي</td><td>Piper TTS — صوت fr_FR-siwis</td><td>MIT (المحرك) / CC0 (بيانات الصوت)</td></tr>
+ <tr><td>الصوت الفرنسي — الكلمات والمتحدثة الأولى في الحوارات</td><td>Piper TTS — صوت fr_FR-siwis (مدوّنة SIWIS، جامعة إدنبرة)</td><td>CC BY 4.0 (بيانات الصوت)</td></tr>
+ <tr><td>الصوت الفرنسي — المتحدث الثاني في الحوارات</td><td>Piper TTS — صوت fr_FR-gilles (CSS10 / LibriVox، قراءة Gilles G. Le Blanc)</td><td>CC0 (بيانات الصوت)</td></tr>
+ <tr><td>محرك توليد الصوت</td><td>Piper (استُخدم محليًا لتوليد الملفات، ولا يُشحن مع الموقع)</td><td>GPL-3.0</td></tr>
  <tr><td>خط Cairo</td><td>Google Fonts</td><td>SIL Open Font License</td></tr>
  <tr><td>خطا Fraunces وInter</td><td>Google Fonts</td><td>SIL Open Font License</td></tr>
  <tr><td>GSAP (حركة)</td><td>jsDelivr CDN</td><td>ترخيص GSAP المجاني</td></tr>
