@@ -1186,3 +1186,22 @@ section.block,.block{margin:2rem 0}
  border-radius:999px;padding:.42rem .95rem;font:inherit;font-weight:700;cursor:pointer;min-height:40px}
 .explain-toggle button[aria-pressed="true"]{background:#0b3478;border-color:#0b3478;color:#fff}
 .feedback.ok{background:#e7f6ec;border:1px solid #9fd3ae}
+
+/* Stage 34: DELF/DALF exam security lock */
+.exam-security{display:flex;gap:.7rem;align-items:flex-start;margin:1rem 0;padding:1rem 1.1rem;
+ border:1.5px solid var(--gold);border-radius:14px;background:var(--surface);line-height:1.8}
+.exam-security .section-icon{flex:none;color:var(--gold);margin-top:.2rem}
+.exam-security ul{margin:.4rem 0 .6rem;padding-inline-start:1.2rem}
+.exam-fs{display:flex;gap:.55rem;align-items:flex-start;cursor:pointer;font-weight:700}
+.exam-fs input{width:20px;height:20px;flex:none;margin-top:.25rem;accent-color:var(--navy)}
+.exam-lock-badge{display:inline-flex;align-items:center;gap:.4rem;font-weight:800;font-size:.88rem;
+ color:var(--gold);border:1px solid var(--gold);border-radius:999px;padding:.3rem .7rem}
+body.exam-locked #menuBtn,body.exam-locked .nav,body.exam-locked #backBar{display:none!important}
+.exam-guard{position:fixed;inset:0;z-index:200;display:flex;align-items:center;justify-content:center;
+ padding:1rem;background:rgba(10,15,30,.62)}
+.exam-guard-card{max-width:480px;width:100%;background:var(--surface);color:var(--ink);
+ border-radius:18px;padding:1.4rem 1.5rem;box-shadow:var(--shadow);line-height:1.85}
+.exam-guard-card h2{margin:.1rem 0 .6rem;font-size:1.35rem}
+.exam-guard-card .btn{margin:.3rem .2rem}
+.exam-invalidated{max-width:640px;margin:2rem auto;line-height:1.9}
+@media(max-width:640px){.exam-security{padding:.85rem}.exam-lock-badge{font-size:.8rem}}

@@ -1,5 +1,5 @@
 'use strict';
-const MF_BUILD=34;
+const MF_BUILD=35;
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const LEVELS=['A1','A2','B1','B2','C1','C2'];
@@ -242,8 +242,8 @@ let muted=store.get('muted',false);
 /* Stage 22: heavy data (deep vocab, culture, reading-comp, extra phrases,
    audio map ≈1.9MB) loads after first paint / on demand, not upfront.
    The service worker still precaches it in the background for offline. */
-const MF_LAZY={audio:'data/audio-map.js?v=34',extra:'data/extra.js?v=34',culture:'data/culture.js?v=34',rc:'data/reading-comp.js?v=34',
- libA:'data/library-a.js?v=34',libX:'data/library-extra.js?v=34',slang:'data/slang.js?v=34',libB:'data/library-b.js?v=34',libC:'data/library-c.js?v=34',lib31a:'data/library31-a.js?v=34',lib31b:'data/library31-b.js?v=34',practice:'data/practice31.js?v=34',deepA1:'data/deep-a1.js?v=34',deepA2:'data/deep-a2.js?v=34',deepB1:'data/deep-b1.js?v=34',deepB2:'data/deep-b2.js?v=34',deepC1:'data/deep-c1.js?v=34',deepC2:'data/deep-c2.js?v=34'};
+const MF_LAZY={audio:'data/audio-map.js?v=35',extra:'data/extra.js?v=35',culture:'data/culture.js?v=35',rc:'data/reading-comp.js?v=35',
+ libA:'data/library-a.js?v=35',libX:'data/library-extra.js?v=35',slang:'data/slang.js?v=35',libB:'data/library-b.js?v=35',libC:'data/library-c.js?v=35',lib31a:'data/library31-a.js?v=35',lib31b:'data/library31-b.js?v=35',practice:'data/practice31.js?v=35',deepA1:'data/deep-a1.js?v=35',deepA2:'data/deep-a2.js?v=35',deepB1:'data/deep-b1.js?v=35',deepB2:'data/deep-b2.js?v=35',deepC1:'data/deep-c1.js?v=35',deepC2:'data/deep-c2.js?v=35'};
 const _lazyDone={};
 function loadLazy(name){if(_lazyDone[name])return _lazyDone[name];
  _lazyDone[name]=new Promise(res=>{const s=document.createElement('script');s.src=MF_LAZY[name];
@@ -823,6 +823,86 @@ function viewTest(lv,id){const u=D[lv]?.units.find(x=>x.id===+id);if(!u)return v
   <a class="btn" href="#/lesson/${lv}/${id}">ارجع للدرس</a>
   ${pct>=70&&+id<12?`<a class="btn gold" href="#/lesson/${lv}/${+id+1}">الوحدة اللي بعدها</a>`:''}`})}
 
+
+/* ===== Stage 34: DELF/DALF exam security lock (educational-platform style) =====
+   While an exam attempt is running: leaving the route, hiding the tab/app,
+   exiting chosen fullscreen, or a second window-blur invalidates the attempt
+   (not recorded) and it must restart from the beginning. Route-leave/back
+   first asks: stay, or exit-and-invalidate. Copy/context-menu/external
+   links are blocked. Submitting (or timer expiry) releases the lock. */
+let examLock=null,examRestoring=false;
+function examOverlay(html){closeExamOverlay();
+ const ov=document.createElement('div');ov.id='examGuard';ov.className='exam-guard';
+ ov.setAttribute('role','alertdialog');ov.setAttribute('aria-modal','true');
+ ov.innerHTML=`<div class="exam-guard-card">${html}</div>`;document.body.appendChild(ov);
+ const b=ov.querySelector('button');if(b)b.focus({preventScroll:true});return ov}
+function closeExamOverlay(){const ov=$('#examGuard');if(ov)ov.remove()}
+function releaseExamLock(){if(!examLock)return;const L=examLock;examLock=null;
+ Object.entries(L.handlers).forEach(([ev,fn])=>{
+  const t=['visibilitychange','contextmenu','copy','click'].includes(ev)?document:window;
+  t.removeEventListener(ev,fn,true);t.removeEventListener(ev,fn)});
+ document.body.classList.remove('exam-locked');closeExamOverlay();
+ if(document.fullscreenElement)document.exitFullscreen().catch(()=>{})}
+function invalidateExam(reason,navigateTo){if(!examLock)return;const lv=examLock.lv;
+ const onInv=examLock.onInvalidate;releaseExamLock();stopAudio();
+ if(onInv)try{onInv()}catch(e){}
+ const why={'tab':'خرجت من صفحة الامتحان أو بدّلت التبويب/التطبيق',
+  'blur':'نافذة الامتحان فقدت التركيز مرتين',
+  'route':'خرجت من الامتحان قبل ما تسلّمه',
+  'fullscreen':'خرجت من وضع ملء الشاشة أثناء الامتحان',
+  'pagehide':'قفلت أو حدّثت صفحة الامتحان'}[reason]||'خرجت من الامتحان';
+ toast('اتلغت محاولة الامتحان — مش هتتحسب، وتبدأ من الأول');
+ if(navigateTo){location.hash=navigateTo;return}
+ main.innerHTML=`<div class="card exam-invalidated" style="text-align:center">
+  <div class="celebrate">${icon('shield')}</div>
+  <h2>اتلغت محاولة الامتحان</h2>
+  <p>${why}، فالمحاولة دي <strong>مش هتتحسب</strong> ومفيش نتيجة اتسجلت منها.
+  زي منصات الامتحانات التعليمية: الخروج أثناء الامتحان يلغي المحاولة،
+  ولو عايز تكمل تبدأ الامتحان <strong>من الأول</strong>.</p>
+  <p><button type="button" class="btn gold" id="examRestart">ابدأ امتحان ${lv} من الأول</button>
+  <a class="btn ghost" href="#/level/${lv}">ارجع لخطة ${lv}</a></p></div>`;
+ const r=$('#examRestart');if(r)r.onclick=()=>viewExam(lv);
+ window.scrollTo({top:0})}
+function showExamLeaveConfirm(intended){if(!examLock||$('#examGuard'))return;
+ const ov=examOverlay(`<h2>${icon('shield','section-icon')} انت جوه امتحان شغال</h2>
+  <p>الخروج دلوقتي <strong>هيلغي المحاولة ومش هتتحسب</strong>، ولو رجعت هتبدأ من الأول.
+  متأكد إنك عايز تخرج؟</p>
+  <p><button type="button" class="btn gold" id="examStay">لا، كمّل الامتحان</button>
+  <button type="button" class="btn ghost" id="examLeave">أيوه، اخرج والغي المحاولة</button></p>`);
+ ov.querySelector('#examStay').onclick=()=>closeExamOverlay();
+ ov.querySelector('#examLeave').onclick=()=>{closeExamOverlay();invalidateExam('route',intended)}}
+function examStrike(){if(!examLock)return;examLock.strikes++;
+ if(examLock.strikes>=2){invalidateExam('blur');return}
+ const ov=examOverlay(`<h2>${icon('alert','section-icon')} تحذير أمان الامتحان</h2>
+  <p>نافذة الامتحان فقدت التركيز. ده <strong>تحذير أول وأخير</strong>:
+  لو حصل تاني، أو بدّلت التبويب/التطبيق، المحاولة هتتلغي ومش هتتحسب وهتبدأ من الأول.</p>
+  <p><button type="button" class="btn gold" id="examContinue">فهمت، كمّل الامتحان</button></p>`);
+ ov.querySelector('#examContinue').onclick=()=>{closeExamOverlay();
+  if(examLock)examLock.graceUntil=Date.now()+1200}}
+function startExamLock(lv,onInvalidate,fsWanted){releaseExamLock();closeMenu();
+ const L={lv,hash:'#/exam/'+lv,strikes:0,graceUntil:Date.now()+2000,
+  fsWanted:!!fsWanted,onInvalidate,handlers:{}};
+ examLock=L;document.body.classList.add('exam-locked');
+ L.handlers.visibilitychange=()=>{if(examLock===L&&document.hidden)invalidateExam('tab')};
+ L.handlers.pagehide=()=>{if(examLock===L)invalidateExam('pagehide')};
+ L.handlers.blur=()=>{if(examLock===L&&Date.now()>L.graceUntil&&!document.hidden)examStrike()};
+ L.handlers.beforeunload=e=>{if(examLock===L){e.preventDefault();e.returnValue=''}};
+ L.handlers.fullscreenchange=()=>{if(examLock===L&&L.fsWanted&&!document.fullscreenElement
+   &&Date.now()>L.graceUntil)invalidateExam('fullscreen')};
+ L.handlers.contextmenu=e=>{if(examLock===L){e.preventDefault();toast('القائمة دي مقفولة أثناء الامتحان')}};
+ L.handlers.copy=e=>{if(examLock===L){e.preventDefault();toast('النسخ مقفول أثناء الامتحان')}};
+ L.handlers.click=e=>{if(examLock!==L)return;const a=e.target.closest&&e.target.closest('a[href]');
+  if(a&&/^https?:\/\//.test(a.href)&&new URL(a.href).origin!==location.origin){
+   e.preventDefault();e.stopPropagation();toast('روابط بره الموقع مقفولة أثناء الامتحان')}};
+ document.addEventListener('visibilitychange',L.handlers.visibilitychange);
+ ['pagehide','blur','beforeunload','fullscreenchange'].forEach(ev=>window.addEventListener(ev,L.handlers[ev]));
+ ['contextmenu','copy'].forEach(ev=>document.addEventListener(ev,L.handlers[ev],true));
+ document.addEventListener('click',L.handlers.click,true);
+ if(fsWanted&&document.documentElement.requestFullscreen){
+  document.documentElement.requestFullscreen().then(()=>{L.graceUntil=Date.now()+2000})
+   .catch(()=>{L.fsWanted=false})}
+ return L}
+
 function viewExam(lv){if(!D[lv])return view404();
  /* DELF/DALF-style sections with per-skill scoring + countdown timer */
  const ex=[];
@@ -840,20 +920,28 @@ function viewExam(lv){if(!D[lv])return view404();
  وبعدها إنتاج كتابي وشفهي بتقييم ذاتي. الوقت: <strong>${minutes} دقيقة</strong>، ولما يخلص الامتحان هيتسلم لوحده.
  النجاح في المحاكاة من 50% في المجموع، وبشرط ما تنزلش عن 5/25 (20%) في أي مهارة، زي الامتحان الحقيقي. <strong>وبوابة الانتقال في MF أعلى: 70% على الأقل</strong> عشان نرشّح لك المستوى اللي بعده.</p>
  <div class="skill-chips">${['vocab','grammar','listening','reading','writing','speaking'].map(k=>`<span class="pill">${icon(SKILLS[k][1])} ${SKILLS[k][0]}</span>`).join('')}</div>
+ <div class="exam-security">${icon('shield','section-icon')}<div><strong>نظام أمان الامتحان — اقرا قبل ما تبدأ:</strong>
+ <ul><li>أول ما الامتحان يبدأ، ما تخرجش منه وما تبدّلش التبويب أو التطبيق وما تقفلش الصفحة.</li>
+ <li>الخروج أو تبديل التبويب <strong>يلغي المحاولة ومش هتتحسب</strong>، ولو رجعت هتبدأ من الأول — زي منصات الامتحانات التعليمية.</li>
+ <li>زرار الرجوع وأي رابط لصفحة تانية هيطلب تأكيد، والتأكيد معناه إلغاء المحاولة.</li>
+ <li>فقدان تركيز النافذة مرة = تحذير، والتانية = إلغاء. النسخ والقائمة الجانبية وروابط بره الموقع مقفولة أثناء الامتحان.</li></ul>
+ <label class="exam-fs"><input type="checkbox" id="examFs"> ادخل وضع ملء الشاشة أثناء الامتحان (اختياري — والخروج منه يلغي المحاولة)</label></div></div>
  <p><button class="btn gold" id="startExam">ابدأ الامتحان (${minutes} دقيقة)</button>
  <a class="btn ghost" href="#/level/${lv}">ارجع لخطة ${lv}</a></p></div>`;
- $('#startExam').onclick=()=>{
+ $('#startExam').onclick=()=>{const fsWanted=!!($('#examFs')&&$('#examFs').checked);
   main.innerHTML=`<h2 class="title">${icon('grad','section-icon')} امتحان ${lv} — محاكاة ${examName}</h2>
   <div class="exam-bar" role="timer" aria-label="الوقت المتبقي">
    <span class="exam-clock">${icon('compass')} <strong id="examClock">${minutes}:00</strong></span>
+   <span class="exam-lock-badge">${icon('shield')} وضع الامتحان الآمن شغال — الخروج يلغي المحاولة</span>
    <span id="examProgress">جاوبت 0 من ${ex.length}</span>
    <span class="progress" role="progressbar" aria-label="تقدم الامتحان" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i id="examBar" style="width:0%"></i></span>
    <button type="button" class="btn small ghost" id="examSubmit">سلّم دلوقتي</button></div>
   <div id="qBox">${ex.map(exerciseHTML).join('')}</div><div id="qResult"></div>`;
   let remain=minutes*60,submitted=false;
+  startExamLock(lv,()=>{submitted=true;clearInterval(timer)},fsWanted);
   const fmt=sec=>`${Math.floor(sec/60)}:${String(sec%60).padStart(2,'0')}`;
   const ctl=wireExercises($('#qBox'),ex,(c,t,results)=>{
-    submitted=true;clearInterval(timer);
+    submitted=true;clearInterval(timer);releaseExamLock();
     const pct=Math.round(c/t*100),scores=skillScores(ex,results);
     const weak=Object.entries(scores).filter(([,v])=>v.t&&v.c/v.t<.2);
     const pass=pct>=50&&!weak.length;const gate=pct>=70&&!weak.length;const nextLv=LEVELS[LEVELS.indexOf(lv)+1];
@@ -889,7 +977,9 @@ function viewExam(lv){if(!D[lv])return view404();
     if(remain===60)toast('فاضل دقيقة واحدة على نهاية الامتحان');
     if(remain<=0){clearInterval(timer);if(!submitted){toast('خلص الوقت — اتسلم الامتحان');ctl.finishAll()}}},1000);
   onRouteCleanup(()=>clearInterval(timer));
-  $('#examSubmit').onclick=()=>{if(confirm('تسلم الامتحان دلوقتي؟ الأسئلة اللي ما اتجاوبتش هتتحسب غلط.'))ctl.finishAll()}}}
+  $('#examSubmit').onclick=()=>{if(examLock)examLock.graceUntil=Date.now()+3000;
+   if(confirm('تسلم الامتحان دلوقتي؟ الأسئلة اللي ما اتجاوبتش هتتحسب غلط.'))ctl.finishAll();
+   else if(examLock)examLock.graceUntil=Date.now()+1200}}}
 
 /* ===== Dictionary/search: ALL vocab + phrases + idioms =====
    Covers every word (core + deep = 4320), unit phrases (deep + extra)
@@ -1718,7 +1808,11 @@ const ROUTE_TITLES={home:'MF — تعلّم الفرنسية من الصفر إ�
  grammar:'مرجع القواعد — MF',conjugation:'مدرب التصريف — MF',pronunciation:'تدريب النطق — MF',sounds:'الأصوات والربط والإملاء — MF',
  review:'المراجعة الذكية — MF',games:'الألعاب — MF',dashboard:'لوحة تقدمي — MF',
  plan:'خطة الدراسة — MF',search:'البحث — MF',culture:'تعبيرات وثقافة — MF',library:'مكتبة MF — قصص ومحادثات وقراءة',practice:'تدريب المستوى — MF',about:'عن MF',privacy:'الخصوصية — MF',credits:'المصادر والتراخيص — MF'};
-function router(){if(location.hash==='#main'){main.focus();return}
+function router(){
+ if(examRestoring){examRestoring=false;if(examLock&&location.hash===examLock.hash)return}
+ if(examLock&&location.hash!==examLock.hash){const intended=location.hash;
+  examRestoring=true;location.hash=examLock.hash;showExamLeaveConfirm(intended);return}
+ if(location.hash==='#main'){main.focus();return}
  runRouteCleanups();stopAudio();closeMenu();
  const curHash=location.hash&&location.hash.startsWith('#/')?location.hash:'#/home';
  if(navStack[navStack.length-1]!==curHash){
