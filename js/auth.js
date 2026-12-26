@@ -1,15 +1,29 @@
-/* MF Google sign-in — Stage 48.
+/* MF Google sign-in — Stage 48, hardened Stage 52.
    Ready patterns (namethatui): modal dialog, social sign-in button,
    avatar chip, dropdown menu. Firebase Auth (free tier) is lazy-loaded
    only when the user opens login, so first paint/speed are untouched.
-   Progress sync design: on sign-in, local mf.* progress is merged into
-   Firestore mf_users/{uid} and pulled back on other devices. */
+   Progress sync design: on sign-in, local mf.* progress is merged with
+   Firestore mf_users/{uid} and pulled back on other devices.
+   Stage 52 fixes: redirect sign-in (iOS) now completes on return —
+   a mf.authRedirect flag forces Firebase boot + getRedirectResult()
+   after the round-trip (before, nothing booted and login silently
+   never finished); popup-blocked falls back to redirect; display
+   name/photo are HTML-escaped; modal traps focus and returns it. */
 (function(){
 'use strict';
-var FBV='10.12.2', bootP=null, user=null, authMod=null;
+var FBV='10.12.2', bootP=null, user=null, authMod=null, lastFocus=null, syncing=false;
 function $(s){return document.querySelector(s)}
 function toast(m){var t=$('#toast');if(!t)return;t.textContent=m;t.classList.add('show');clearTimeout(t._h);t._h=setTimeout(function(){t.classList.remove('show')},3200)}
 function configured(){return !!(window.MF_FIREBASE&&window.MF_FIREBASE.apiKey)}
+function esc(s){return String(s||'').replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+function flag(k,v){try{if(v)localStorage.setItem(k,v);else localStorage.removeItem(k)}catch(e){}}
+function getFlag(k){try{return localStorage.getItem(k)}catch(e){return null}}
+function authError(e){
+  if(!e||e.code==='auth/popup-closed-by-user'||e.code==='auth/cancelled-popup-request')return;
+  if(e.code==='auth/unauthorized-domain')toast('الدخول لسه بيتم تجهيزه على النطاق ده');
+  else if(e.code==='auth/network-request-failed')toast('النت قطع أثناء الدخول، جرب تاني');
+  else toast('حصلت مشكلة في الدخول، جرب تاني');
+}
 function boot(){
   if(bootP)return bootP;
   bootP=Promise.all([
@@ -19,63 +33,131 @@ function boot(){
   ]).then(function(m){
     var app=m[0].initializeApp(window.MF_FIREBASE);
     authMod={a:m[1],auth:m[1].getAuth(app),fs:m[2],db:m[2].getFirestore(app)};
-    m[1].onAuthStateChanged(authMod.auth,function(u){user=u;try{if(u)localStorage.setItem('mf.signedIn','1');else localStorage.removeItem('mf.signedIn')}catch(e){}render();if(u)syncProgress()});
+    authMod.auth.languageCode='ar';
+    m[1].onAuthStateChanged(authMod.auth,function(u){user=u;flag('mf.signedIn',u?'1':null);render();if(u)syncProgress()});
+    /* Complete a redirect sign-in (iOS / popup-blocked fallback).
+       getRedirectResult surfaces errors (e.g. unauthorized domain)
+       that onAuthStateChanged alone would swallow. */
+    if(getFlag('mf.authRedirect')){
+      flag('mf.authRedirect',null);
+      m[1].getRedirectResult(authMod.auth).then(function(r){
+        if(r&&r.user){closeModal();toast('أهلًا بيك في MF')}
+      }).catch(authError);
+    }
     return authMod;
   }).catch(function(e){bootP=null;throw e});
   return bootP;
 }
 function localProgress(){
-  var out={};
+  var out={},skip={'mf.reloadedFor':1,'mf.signedIn':1,'mf.authRedirect':1,'mf.lastSyncAt':1};
   try{for(var i=0;i<localStorage.length;i++){var k=localStorage.key(i);
-    if(k&&k.indexOf('mf.')===0&&k!=='mf.reloadedFor'&&k!=='mf.signedIn')out[k]=localStorage.getItem(k)}}catch(e){}
+    if(k&&k.indexOf('mf.')===0&&!skip[k])out[k]=localStorage.getItem(k)}}catch(e){}
   return out;
 }
+function mergeState(remoteStr,localStr){
+  /* Progress must never be lost either way: union completed units /
+     tests / SRS cards and keep the higher XP/streak, whichever device
+     synced last. Other mf.* keys: local (this device) wins. */
+  try{
+    var r=JSON.parse(remoteStr||'{}'), l=JSON.parse(localStr||'{}');
+    if(!r||typeof r!=='object')return localStr;
+    if(!l||typeof l!=='object')return remoteStr;
+    var maxMap=function(a,b){var o=Object.assign({},a||{});Object.keys(b||{}).forEach(function(k){o[k]=Math.max(+o[k]||0,+b[k]||0)});return o};
+    var m=Object.assign({},r,l);
+    m.xp=Math.max(+r.xp||0,+l.xp||0);
+    m.streak=Math.max(+r.streak||0,+l.streak||0);
+    m.done=maxMap(r.done,l.done);
+    m.tests=maxMap(r.tests,l.tests);
+    m.srs=Object.assign({},r.srs||{},l.srs||{});
+    m.writing=Object.assign({},r.writing||{},l.writing||{});
+    m.badges=Array.from(new Set([].concat(r.badges||[],l.badges||[])));
+    if(!m.placement)m.placement=r.placement||'';
+    if(!m.plan)m.plan=r.plan||null;
+    m.lastDay=(l.lastDay||'')>(r.lastDay||'')?l.lastDay:(r.lastDay||'');
+    return JSON.stringify(m);
+  }catch(e){return localStr||remoteStr}
+}
 function syncProgress(){
-  if(!user||!authMod)return;
+  if(!user||!authMod||syncing)return;
+  syncing=true;
   var ref=authMod.fs.doc(authMod.db,'mf_users',user.uid);
   authMod.fs.getDoc(ref).then(function(snap){
-    var remote=(snap.exists()&&snap.data().progress)||{};
-    var local=localProgress(), merged=Object.assign({},remote,local);
+    var data=(snap.exists()&&snap.data())||{};
+    var remote=data.progress||{}, local=localProgress();
+    var merged=Object.assign({},remote,local);
+    if(remote['mf.state']||local['mf.state'])
+      merged['mf.state']=mergeState(remote['mf.state'],local['mf.state']);
     Object.keys(merged).forEach(function(k){try{localStorage.setItem(k,merged[k])}catch(e){}});
+    flag('mf.lastSyncAt',String(Date.now()));
     return authMod.fs.setDoc(ref,{name:user.displayName||'',email:user.email||'',
       photo:user.photoURL||'',progress:merged,updatedAt:Date.now()},{merge:true});
-  }).then(function(){toast('تقدمك اتحفظ في حسابك')}).catch(function(){});
+  }).then(function(){toast('تقدمك اتحفظ في حسابك')})
+    .catch(function(){})
+    .finally(function(){syncing=false});
+}
+function redirectSignIn(m,provider){
+  /* Flag survives the round-trip so boot() completes the flow. */
+  flag('mf.authRedirect','1');
+  return m.a.signInWithRedirect(m.auth,provider);
 }
 function signIn(){
   if(!configured()){toast('تسجيل الدخول بيتم تفعيله دلوقتي، جرب كمان شوية');return}
   var btn=$('#googleBtn');if(btn){btn.disabled=true;btn.classList.add('loading')}
+  var navigating=false;
   boot().then(function(m){
     var provider=new m.a.GoogleAuthProvider();
+    provider.setCustomParameters({prompt:'select_account'});
     /* iOS Safari popup is unreliable: redirect there, popup elsewhere. */
     var ios=/iP(hone|ad|od)/.test(navigator.userAgent);
-    return ios?m.a.signInWithRedirect(m.auth,provider)
-              :m.a.signInWithPopup(m.auth,provider);
-  }).then(function(){closeModal();toast('أهلًا بيك في MF')})
-  .catch(function(e){
-    if(e&&e.code==='auth/unauthorized-domain')toast('الدخول لسه بيتم تجهيزه على النطاق ده');
-    else if(e&&e.code!=='auth/popup-closed-by-user')toast('حصلت مشكلة في الدخول، جرب تاني');
-  }).finally(function(){if(btn){btn.disabled=false;btn.classList.remove('loading')}});
+    if(ios){navigating=true;return redirectSignIn(m,provider)}
+    return m.a.signInWithPopup(m.auth,provider).catch(function(e){
+      /* Popup blocked/unsupported: fall back to redirect instead of
+         dead-ending the user. */
+      if(e&&(e.code==='auth/popup-blocked'||e.code==='auth/operation-not-supported-in-this-environment')){
+        navigating=true;return redirectSignIn(m,provider);
+      }
+      throw e;
+    });
+  }).then(function(){
+    if(navigating)return; /* page is leaving; welcome toast on return */
+    closeModal();toast('أهلًا بيك في MF');
+    setTimeout(function(){var chip=$('#authSlot .user-chip');if(chip)chip.focus()},350);
+  }).catch(function(e){flag('mf.authRedirect',null);authError(e)})
+  .finally(function(){if(btn&&!navigating){btn.disabled=false;btn.classList.remove('loading')}});
 }
 function signOut(){
+  closeMenus();
   if(!authMod)return;
-  authMod.a.signOut(authMod.auth).then(function(){toast('خرجت من حسابك، تقدمك محفوظ على الجهاز')});
+  authMod.a.signOut(authMod.auth).then(function(){
+    flag('mf.signedIn',null);
+    toast('خرجت من حسابك، تقدمك محفوظ على الجهاز');
+  }).catch(function(){toast('حصلت مشكلة في الخروج، جرب تاني')});
 }
 function initials(n){return (n||'؟').trim().charAt(0)}
+function closeMenus(){
+  document.querySelectorAll('.user-menu').forEach(function(menu){
+    menu.hidden=true;
+    var chip=menu.parentElement&&menu.parentElement.querySelector('.user-chip');
+    if(chip)chip.setAttribute('aria-expanded','false');
+  });
+}
 function render(){
   var slot=$('#authSlot'), dslot=$('#drawerAuth');
   [slot,dslot].forEach(function(el){
     if(!el)return;
     if(user){
-      el.innerHTML='<button type="button" class="user-chip" aria-haspopup="menu" aria-expanded="false">'
-        +(user.photoURL?'<img src="'+user.photoURL+'" alt="" width="30" height="30" referrerpolicy="no-referrer">'
-                        :'<span class="user-ava">'+initials(user.displayName)+'</span>')
-        +'<span class="user-name">'+(user.displayName||'حسابي')+'</span></button>'
+      el.innerHTML='<button type="button" class="user-chip" aria-haspopup="menu" aria-expanded="false" aria-label="حسابي: '+esc(user.displayName||'حسابي')+'">'
+        +(user.photoURL?'<img src="'+esc(user.photoURL)+'" alt="" width="30" height="30" referrerpolicy="no-referrer">'
+                        :'<span class="user-ava" aria-hidden="true">'+esc(initials(user.displayName))+'</span>')
+        +'<span class="user-name">'+esc(user.displayName||'حسابي')+'</span></button>'
         +'<div class="user-menu" role="menu" hidden>'
         +'<a role="menuitem" href="#/dashboard">لوحة تقدمي</a>'
         +'<button type="button" role="menuitem" class="signout">تسجيل الخروج</button></div>';
       var chip=el.querySelector('.user-chip'),menu=el.querySelector('.user-menu');
       chip.addEventListener('click',function(){
-        var open=menu.hidden;menu.hidden=!open;chip.setAttribute('aria-expanded',String(open))});
+        var open=menu.hidden;closeMenus();menu.hidden=!open;
+        chip.setAttribute('aria-expanded',String(open))});
+      menu.querySelector('a').addEventListener('click',closeMenus);
       el.querySelector('.signout').addEventListener('click',signOut);
     }else{
       el.innerHTML='<button type="button" class="login-btn">تسجيل الدخول</button>';
@@ -85,17 +167,26 @@ function render(){
   var note=$('#authNote');
   if(note)note.hidden=configured();
   var gb=$('#googleBtn');
-  if(gb)gb.disabled=!configured();
+  if(gb&&!gb.classList.contains('loading'))gb.disabled=!configured();
+}
+function focusables(m){
+  return Array.prototype.filter.call(
+    m.querySelectorAll('button,a[href],[tabindex]:not([tabindex="-1"])'),
+    function(el){return !el.disabled&&el.offsetParent!==null});
 }
 function openModal(){
-  var m=$('#loginModal');if(!m)return;
+  var m=$('#loginModal');if(!m||!m.hidden)return;
+  lastFocus=document.activeElement;
   m.hidden=false;document.body.classList.add('modal-open');
   var b=$('#googleBtn');if(b)b.focus();
   if(configured())boot().catch(function(){});
 }
 function closeModal(){
-  var m=$('#loginModal');if(!m)return;
+  var m=$('#loginModal');if(!m||m.hidden)return;
   m.hidden=true;document.body.classList.remove('modal-open');
+  if(lastFocus&&document.contains(lastFocus))lastFocus.focus();
+  else{var chip=$('#authSlot .user-chip, #authSlot .login-btn');if(chip)chip.focus()}
+  lastFocus=null;
 }
 document.addEventListener('DOMContentLoaded',function(){
   render();
@@ -104,17 +195,33 @@ document.addEventListener('DOMContentLoaded',function(){
   if(m){
     m.addEventListener('click',function(e){if(e.target===m)closeModal()});
     var x=m.querySelector('.modal-close');if(x)x.addEventListener('click',closeModal);
+    var priv=m.querySelector('.modal-privacy a');
+    if(priv)priv.addEventListener('click',closeModal);
   }
-  document.addEventListener('keydown',function(e){if(e.key==='Escape')closeModal()});
+  document.addEventListener('keydown',function(e){
+    if(e.key==='Escape'){closeModal();closeMenus();return}
+    /* Focus trap: Tab cycles inside the open modal only. */
+    if(e.key==='Tab'&&m&&!m.hidden){
+      var f=focusables(m);if(!f.length)return;
+      var first=f[0],last=f[f.length-1];
+      if(e.shiftKey&&document.activeElement===first){e.preventDefault();last.focus()}
+      else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus()}
+      else if(!m.contains(document.activeElement)){e.preventDefault();first.focus()}
+    }
+  });
   document.addEventListener('click',function(e){
     document.querySelectorAll('.user-menu').forEach(function(menu){
-      if(!menu.hidden&&!menu.parentElement.contains(e.target))menu.hidden=true});
+      if(!menu.hidden&&!menu.parentElement.contains(e.target))closeMenus()});
   });
   /* Stage 50: Firebase loads ONLY on login tap, or on return visits of a
-     signed-in user (mf.signedIn flag) — anonymous first paint pays zero. */
-  var returning=false;try{returning=localStorage.getItem('mf.signedIn')==='1'}catch(e){}
+     signed-in user (mf.signedIn flag) — anonymous first paint pays zero.
+     Stage 52: also boot when returning from a redirect sign-in, or the
+     iOS flow never completes. */
+  var redirecting=!!getFlag('mf.authRedirect');
+  var returning=getFlag('mf.signedIn')==='1'||redirecting;
   if(configured()&&returning){var go=function(){boot().catch(function(){})};
-    if('requestIdleCallback' in window)requestIdleCallback(go,{timeout:3000});else setTimeout(go,1200)}
+    if(redirecting)go(); /* finish login now, not at idle */
+    else if('requestIdleCallback' in window)requestIdleCallback(go,{timeout:3000});else setTimeout(go,1200)}
   if(/[?&#]login\b/.test(location.href))openModal();
 });
 window.MF_AUTH={open:openModal,close:closeModal,user:function(){return user}};

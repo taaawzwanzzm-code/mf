@@ -102,3 +102,35 @@ fallback); truncated B1 unit-5 deep-reading audio regenerated
 (100,798 → 263,967 bytes). Authored exercises total 2,828 MCQ + 144 input,
 0 validation errors; answer-position skew in source data is neutralized
 by render-time option shuffling.
+
+## Stage 52 (build 55) — login + SEO + accessibility + responsive audit
+
+- **Google login**: config present (project `mf-french`, authDomain
+  `mf-french.firebaseapp.com`); Firebase 10.12.2 modules reachable.
+  Flow tested headlessly with mocked Firebase (no real account):
+  desktop popup success, popup-blocked → redirect fallback, iOS UA →
+  redirect, unauthorized-domain error toast, redirect return success
+  and error, sign-out, user menu, progress merge. Fixed: redirect
+  sign-in never completed on return (nothing booted Firebase /
+  `getRedirectResult` was never called) — now an `mf.authRedirect`
+  flag forces boot on return; display name/photo HTML-escaped;
+  progress merge unions done/tests/SRS and keeps max XP/streak so
+  neither device loses progress; modal focus trap + focus return.
+  Still needs a real-account tap on the live domain to confirm
+  `mf-french.pages.dev` is in Firebase Authorized domains.
+- **SEO**: 13/13 pages (home + 12 landings) have unique title/
+  description/canonical, one H1, OG/Twitter complete, JSON-LD parses
+  (WebSite/WebPage/Course+VirtualLocation/FAQPage/Person on home;
+  WebPage+BreadcrumbList on landings), sitemap = exactly the 13
+  pages, robots allows all + sitemap, internal links resolve, OG
+  image really 1600×1064. Fixed: landing CTA contrast, missing
+  og:image dimensions/type + twitter:image:alt on landings, 404 now
+  `noindex` with absolute home link.
+- **Accessibility (axe-core WCAG 2A/AA + 2.1)**: 0 violations on 24
+  app routes, 12 landings, 404, login modal (light+dark), drawer,
+  and 9 dark-mode routes. Fixed: library double H1, modal
+  link-in-text-block, modal focus trap/return, menu aria-expanded.
+- **Responsive**: screenshots + overflow checks at 320/360/390/480/
+  768/1024/1280/1440/1920 (home, lesson, dashboard, vocab): zero
+  horizontal overflow everywhere; off-canvas drawer is
+  `visibility:hidden` when closed (not focusable).

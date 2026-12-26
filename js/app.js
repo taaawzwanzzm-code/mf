@@ -1,5 +1,5 @@
 'use strict';
-const MF_BUILD=54;
+const MF_BUILD=55;
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const LEVELS=['A1','A2','B1','B2','C1','C2'];
@@ -242,8 +242,8 @@ let muted=store.get('muted',false);
 /* Stage 22: heavy data (deep vocab, culture, reading-comp, extra phrases,
    audio map ≈1.9MB) loads after first paint / on demand, not upfront.
    The service worker still precaches it in the background for offline. */
-const MF_LAZY={audio:'data/audio-map.js?v=54',extra:'data/extra.js?v=54',culture:'data/culture.js?v=54',rc:'data/reading-comp.js?v=54',
- libA:'data/library-a.js?v=54',libX:'data/library-extra.js?v=54',slang:'data/slang.js?v=54',libB:'data/library-b.js?v=54',libC:'data/library-c.js?v=54',lib31a:'data/library31-a.js?v=54',lib31b:'data/library31-b.js?v=54',lib51:'data/library51.js?v=54',practice:'data/practice31.js?v=54',foundA:'data/found35-a.js?v=54',foundB:'data/found35-b.js?v=54',foundC:'data/found35-c.js?v=54',deepA1:'data/deep-a1.js?v=54',deepA2:'data/deep-a2.js?v=54',deepB1:'data/deep-b1.js?v=54',deepB2:'data/deep-b2.js?v=54',deepC1:'data/deep-c1.js?v=54',deepC2:'data/deep-c2.js?v=54'};
+const MF_LAZY={audio:'data/audio-map.js?v=55',extra:'data/extra.js?v=55',culture:'data/culture.js?v=55',rc:'data/reading-comp.js?v=55',
+ libA:'data/library-a.js?v=55',libX:'data/library-extra.js?v=55',slang:'data/slang.js?v=55',libB:'data/library-b.js?v=55',libC:'data/library-c.js?v=55',lib31a:'data/library31-a.js?v=55',lib31b:'data/library31-b.js?v=55',lib51:'data/library51.js?v=55',practice:'data/practice31.js?v=55',foundA:'data/found35-a.js?v=55',foundB:'data/found35-b.js?v=55',foundC:'data/found35-c.js?v=55',deepA1:'data/deep-a1.js?v=55',deepA2:'data/deep-a2.js?v=55',deepB1:'data/deep-b1.js?v=55',deepB2:'data/deep-b2.js?v=55',deepC1:'data/deep-c1.js?v=55',deepC2:'data/deep-c2.js?v=55'};
 const _lazyDone={};
 function loadLazy(name){if(_lazyDone[name])return _lazyDone[name];
  _lazyDone[name]=new Promise(res=>{const s=document.createElement('script');s.src=MF_LAZY[name];
@@ -1972,7 +1972,7 @@ function router(){
   main.innerHTML=`<section class="empty-state"><span class="empty-icon">${icon('compass')}</span><h2>حصلت مشكلة في فتح الصفحة دي</h2>
   <p class="muted">جرّب ترجع للرئيسية أو تحدّث الصفحة. تقدمك محفوظ ومش هيضيع.</p>
   <div class="hero-cta"><a class="btn gold" href="#/home">ارجع للرئيسية</a> <a class="btn ghost" href="#/levels">المستويات</a></div></section>`}
- if(page!=='home'){const h=main.querySelector('h2');if(h){const h1=document.createElement('h1');
+ if(page!=='home'&&!main.querySelector('h1')){const h=main.querySelector('h2');if(h){const h1=document.createElement('h1');
    [...h.attributes].forEach(at=>h1.setAttribute(at.name,at.value));h1.innerHTML=h.innerHTML;h.replaceWith(h1)}}
  if(page!=='home'&&!main.querySelector('h2'))main.querySelectorAll('h3').forEach(h=>{const n=document.createElement('h2');
    [...h.attributes].forEach(at=>n.setAttribute(at.name,at.value));n.classList.add('h3like');n.innerHTML=h.innerHTML;h.replaceWith(n)});

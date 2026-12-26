@@ -20,3 +20,8 @@ Indexing and ranking cannot be guaranteed by code alone. To request indexing and
 6. Share the public link from the owner's social profiles so Google and people can discover it.
 
 Do not paste passwords or API tokens in chat. A Search Console HTML verification token is public site metadata, not a password.
+
+## Stage 52 (build 55) re-validation
+All 13 sitemap URLs match real pages; titles/descriptions/canonicals
+unique; JSON-LD valid; landing OG image dimensions/type and Twitter
+alt added; 404 is noindex. Search Console steps above still apply.

@@ -1520,7 +1520,7 @@ body.exam-locked .scroll-progress{display:none}
 .user-menu a:hover,.user-menu button:hover{background:var(--surface-2)}
 .modal-overlay{position:fixed;inset:0;z-index:120;background:rgba(6,12,30,.55);display:grid;place-items:center;padding:1rem}
 .modal-overlay[hidden]{display:none}
-.modal-card{position:relative;width:min(420px,100%);background:var(--surface);color:var(--ink);border-radius:22px;box-shadow:var(--shadow-lift);padding:2rem 1.6rem 1.6rem;text-align:center;animation:modalIn .28s var(--ease)}
+.modal-card{position:relative;width:min(420px,100%);max-height:calc(100dvh - 2rem);overflow-y:auto;background:var(--surface);color:var(--ink);border-radius:22px;box-shadow:var(--shadow-lift);padding:2rem 1.6rem 1.6rem;text-align:center;animation:modalIn .28s var(--ease)}
 @keyframes modalIn{from{opacity:0;transform:translateY(14px) scale(.98)}to{opacity:1;transform:none}}
 .modal-close{position:absolute;top:.7rem;inset-inline-end:.7rem}
 .modal-logo{margin:0 auto .4rem}
@@ -1535,6 +1535,7 @@ body.exam-locked .scroll-progress{display:none}
 .modal-benefits li{padding:.3rem 0;padding-inline-start:1.6rem;position:relative}
 .modal-benefits li::before{content:"";position:absolute;inset-inline-start:.2rem;top:.85em;width:.55rem;height:.55rem;border-radius:50%;background:var(--gold-bright)}
 .modal-privacy{color:var(--muted);font-size:.88rem;margin:1.1rem 0 0}
+.modal-privacy a{text-decoration:underline;text-underline-offset:3px}
 body.modal-open{overflow:hidden}
 @media (max-width:640px){.login-btn{padding:.4rem .7rem;font-size:.92rem}.user-name{display:none}.user-chip{padding:.25rem}}
 @media (prefers-reduced-motion:reduce){.modal-card{animation:none}}
