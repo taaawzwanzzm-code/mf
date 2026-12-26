@@ -758,3 +758,13 @@ label.btn{min-height:44px}
 .plan-result .stat{font-size:1.45rem}
 @media(max-width:640px){.exam-bar{top:calc(var(--header-h) + 4px);padding:.6rem .75rem}
  .skill-row .skill-name{min-width:96px}}
+
+/* Stage 20: SRS forecast (bar list), grammar search, games */
+.forecast{display:grid;gap:.45rem;margin:.6rem 0}
+.forecast-day{display:flex;align-items:center;gap:.7rem}
+.forecast-day>span:first-child{min-width:74px;font-weight:700}
+.forecast-day .progress{flex:1}
+.forecast-day strong{min-width:2ch;text-align:center}
+#gramQ{width:100%;min-height:48px;margin:.4rem 0 .2rem}
+.gram-quiz .exercise{margin:.6rem 0}
+@media(max-width:480px){.forecast-day>span:first-child{min-width:58px}}

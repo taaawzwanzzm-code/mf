@@ -1,5 +1,5 @@
 'use strict';
-const MF_BUILD=20;
+const MF_BUILD=21;
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const LEVELS=['A1','A2','B1','B2','C1','C2'];
@@ -626,79 +626,164 @@ function viewVocab(){main.innerHTML=`<h2 class="title">${icon('book','section-ic
   paint()};
  $('#dictMore').onclick=()=>{shown+=60;paint()};
  $('#dictQ').oninput=render;$('#dictLv').onchange=render;render()}
-function viewGrammar(){main.innerHTML=`<h2 class="title">${icon('blocks','section-icon')} مرجع القواعد</h2>
- <p class="muted">القواعد مرتبة بالمستوى وبترتيب ظهورها في الوحدات. اختر مستواك وافتح القاعدة اللي عايز تراجعها — ولو لسه بتتعلمها أول مرة، ادرسها جوه درسها بالترتيب.</p>
+function viewGrammar(){const totalRules=LEVELS.reduce((n,lv)=>n+new Set(D[lv].units.map(u=>u.grammar.title)).size,0);
+ main.innerHTML=`<h2 class="title">${icon('blocks','section-icon')} مرجع القواعد</h2>
+ <p class="muted">${totalRules} قاعدة مرتبة بالمستوى وبترتيب ظهورها في الوحدات، كل واحدة بشرح وتركيب وأمثلة بصوتها وأخطاء شائعة واختبار سريع. اختر مستواك أو ابحث، وافتح القاعدة اللي عايز تراجعها — ولو لسه بتتعلمها أول مرة، ادرسها جوه درسها بالترتيب.</p>
+ <input id="gramQ" type="search" placeholder="ابحث في القواعد بالفرنساوي أو العربي… (مثال: subjonctif أو الماضي)" aria-label="بحث في القواعد">
+ <p class="muted" id="gramCount" aria-live="polite"></p>
  <div class="filter-pills" role="group" aria-label="تصفية حسب المستوى">
   <button type="button" data-glv="" aria-pressed="true">كل المستويات</button>
   ${LEVELS.map(lv=>`<button type="button" data-glv="${lv}" aria-pressed="false">${lv}</button>`).join('')}
  </div>
  ${LEVELS.map(lv=>`<section class="block grammar-level" data-level="${lv}"><h3>${lv} — ${D[lv].nameAr}</h3>
  ${[...new Map(D[lv].units.map(u=>[u.grammar.title,{g:u.grammar,unit:u.id}])).values()].map(({g,unit})=>`
- <details class="grammar-acc"><summary><span class="fr" lang="fr">${esc(g.title)}</span> — ${esc(g.titleAr)}
+ <details class="grammar-acc" data-search="${esc((g.title+' '+g.titleAr+' '+g.when).toLowerCase())}"><summary><span class="fr" lang="fr">${esc(g.title)}</span> — ${esc(g.titleAr)}
   <span class="pill">${lv} · وحدة ${unit}</span></summary>
   <div class="grammar-part"><h4>إمتى تستخدمها؟</h4><p>${esc(g.when)}</p></div>
   <div class="grammar-part"><h4>التركيب</h4><p class="grammar-form">${esc(g.form)}</p></div>
   <div class="grammar-part"><h4>أمثلة</h4>
   ${g.examples.map(e=>`<p class="grammar-ex"><span class="fr" lang="fr">${esc(e.t)}</span> ${speakBtn(e.t)}<br><span class="muted">${esc(e.ar)}</span></p>`).join('')}</div>
-  ${(g.mistakes||[]).length?`<div class="grammar-part"><h4>أخطاء شائعة</h4>
-  ${g.mistakes.map(m=>`<p class="mistake">${icon('alert')} <span class="fr" lang="fr"><s>${esc(m.w)}</s> ← <strong>${esc(m.r)}</strong></span><br><span class="muted">${esc(m.why)}</span></p>`).join('')}</div>`:''}
+  ${(g.mistakes||[]).length?`<div class="grammar-part"><h4>أخطاء شائعة عند العرب</h4>
+  ${g.mistakes.map(m=>`<p class="mistake">${icon('alert')} <span class="fr" lang="fr"><s>${esc(m.w)}</s> ← <strong>${esc(m.r)}</strong></span> ${speakBtn(m.r)}<br><span class="muted">${esc(m.why)}</span></p>`).join('')}</div>`:''}
+  ${(g.quiz||[]).length?`<div class="grammar-part"><h4>اختبر القاعدة</h4><div class="gram-quiz" data-lv="${lv}" data-unit="${unit}"></div></div>`:''}
   <p><a class="text-link" href="#/lesson/${lv}/${unit}">ادرسها في وحدة ${unit} ←</a></p>
  </details>`).join('')}
  </section>`).join('')}`;
- $$('[data-glv]').forEach(btn=>btn.onclick=()=>{
-  $$('[data-glv]').forEach(x=>x.setAttribute('aria-pressed',String(x===btn)));
-  $$('.grammar-level').forEach(sec=>sec.hidden=!!btn.dataset.glv&&sec.dataset.level!==btn.dataset.glv)})}
-const VERBS={
-être:{present:['je suis','tu es','il est','nous sommes','vous êtes','ils sont'],
+ let gLv='';
+ const applyGramFilter=()=>{const q=$('#gramQ').value.trim().toLowerCase();let shown=0;
+  $$('.grammar-level').forEach(sec=>{let secShown=0;
+   sec.querySelectorAll('.grammar-acc').forEach(acc=>{
+    const ok=(!gLv||sec.dataset.level===gLv)&&(!q||acc.dataset.search.includes(q));
+    acc.hidden=!ok;if(ok){shown++;secShown++}});
+   sec.hidden=secShown===0});
+  $('#gramCount').textContent=q||gLv?`${shown} قاعدة مطابقة`:`${totalRules} قاعدة في المستويات الستة`};
+ $$('[data-glv]').forEach(btn=>btn.onclick=()=>{gLv=btn.dataset.glv;
+  $$('[data-glv]').forEach(x=>x.setAttribute('aria-pressed',String(x===btn)));applyGramFilter()});
+ $('#gramQ').oninput=applyGramFilter;applyGramFilter();
+ $$('.gram-quiz').forEach(box=>{const u=D[box.dataset.lv].units.find(x=>x.id===+box.dataset.unit);
+  const ex=(u.grammar.quiz||[]).slice(0,2).map(q=>({q:`<span class="fr" lang="fr">${esc(q.q)}</span>`,options:q.o,answer:q.a,why:q.why}));
+  if(!ex.length)return;box.innerHTML=ex.map(exerciseHTML).join('');
+  wireExercises(box,ex,c=>{if(c)addXP(3,'لمراجعة قاعدة')})})}
+/* Conjugation data: present/passé composé/futur stored; imparfait,
+   conditionnel and subjonctif derived by the standard French rules
+   (imparfait stem from nous-form, conditionnel = futur stem + imparfait
+   endings, subjonctif stem from ils-form) with irregular stems listed. */
+const VERB_BASE={
+être:{ar:'يكون',present:['je suis','tu es','il est','nous sommes','vous êtes','ils sont'],
  passe:['j’ai été','tu as été','il a été','nous avons été','vous avez été','ils ont été'],
- futur:['je serai','tu seras','il sera','nous serons','vous serez','ils seront']},
-avoir:{present:['j’ai','tu as','il a','nous avons','vous avez','ils ont'],
+ futur:['je serai','tu seras','il sera','nous serons','vous serez','ils seront'],imp:'ét',subj:['soi','soy'],subjForms:['que je sois','que tu sois','qu’il soit','que nous soyons','que vous soyez','qu’ils soient']},
+avoir:{ar:'يملك / عنده',present:['j’ai','tu as','il a','nous avons','vous avez','ils ont'],
  passe:['j’ai eu','tu as eu','il a eu','nous avons eu','vous avez eu','ils ont eu'],
- futur:['j’aurai','tu auras','il aura','nous aurons','vous aurez','ils auront']},
-aller:{present:['je vais','tu vas','il va','nous allons','vous allez','ils vont'],
- passe:['je suis allé(e)','tu es allé(e)','il est allé','nous sommes allés','vous êtes allé(s)','ils sont allés'],
- futur:['j’irai','tu iras','il ira','nous irons','vous irez','ils iront']},
-faire:{present:['je fais','tu fais','il fait','nous faisons','vous faites','ils font'],
+ futur:['j’aurai','tu auras','il aura','nous aurons','vous aurez','ils auront'],imp:'av',subj:['ai','ay'],subjForms:['que j’aie','que tu aies','qu’il ait','que nous ayons','que vous ayez','qu’ils aient']},
+aller:{ar:'يذهب',present:['je vais','tu vas','il va','nous allons','vous allez','ils vont'],
+ passe:['je suis allé','tu es allé','il est allé','nous sommes allés','vous êtes allés','ils sont allés'],
+ futur:['j’irai','tu iras','il ira','nous irons','vous irez','ils iront'],imp:'all',subj:['aill','all']},
+faire:{ar:'يفعل / يعمل',present:['je fais','tu fais','il fait','nous faisons','vous faites','ils font'],
  passe:['j’ai fait','tu as fait','il a fait','nous avons fait','vous avez fait','ils ont fait'],
- futur:['je ferai','tu feras','il fera','nous ferons','vous ferez','ils feront']},
-parler:{present:['je parle','tu parles','il parle','nous parlons','vous parlez','ils parlent'],
+ futur:['je ferai','tu feras','il fera','nous ferons','vous ferez','ils feront'],imp:'fais',subj:['fass','fass']},
+parler:{ar:'يتكلم',present:['je parle','tu parles','il parle','nous parlons','vous parlez','ils parlent'],
  passe:['j’ai parlé','tu as parlé','il a parlé','nous avons parlé','vous avez parlé','ils ont parlé'],
- futur:['je parlerai','tu parleras','il parlera','nous parlerons','vous parlerez','ils parleront']},
-finir:{present:['je finis','tu finis','il finit','nous finissons','vous finissez','ils finissent'],
+ futur:['je parlerai','tu parleras','il parlera','nous parlerons','vous parlerez','ils parleront'],imp:'parl',subj:['parl','parl']},
+finir:{ar:'ينهي',present:['je finis','tu finis','il finit','nous finissons','vous finissez','ils finissent'],
  passe:['j’ai fini','tu as fini','il a fini','nous avons fini','vous avez fini','ils ont fini'],
- futur:['je finirai','tu finiras','il finira','nous finirons','vous finirez','ils finiront']},
-vendre:{present:['je vends','tu vends','il vend','nous vendons','vous vendez','ils vendent'],
+ futur:['je finirai','tu finiras','il finira','nous finirons','vous finirez','ils finiront'],imp:'finiss',subj:['finiss','finiss']},
+vendre:{ar:'يبيع',present:['je vends','tu vends','il vend','nous vendons','vous vendez','ils vendent'],
  passe:['j’ai vendu','tu as vendu','il a vendu','nous avons vendu','vous avez vendu','ils ont vendu'],
- futur:['je vendrai','tu vendras','il vendra','nous vendrons','vous vendrez','ils vendront']},
-pouvoir:{present:['je peux','tu peux','il peut','nous pouvons','vous pouvez','ils peuvent'],
+ futur:['je vendrai','tu vendras','il vendra','nous vendrons','vous vendrez','ils vendront'],imp:'vend',subj:['vend','vend']},
+pouvoir:{ar:'يستطيع',present:['je peux','tu peux','il peut','nous pouvons','vous pouvez','ils peuvent'],
  passe:['j’ai pu','tu as pu','il a pu','nous avons pu','vous avez pu','ils ont pu'],
- futur:['je pourrai','tu pourras','il pourra','nous pourrons','vous pourrez','ils pourront']},
-vouloir:{present:['je veux','tu veux','il veut','nous voulons','vous voulez','ils veulent'],
+ futur:['je pourrai','tu pourras','il pourra','nous pourrons','vous pourrez','ils pourront'],imp:'pouv',subj:['puiss','puiss']},
+vouloir:{ar:'يريد',present:['je veux','tu veux','il veut','nous voulons','vous voulez','ils veulent'],
  passe:['j’ai voulu','tu as voulu','il a voulu','nous avons voulu','vous avez voulu','ils ont voulu'],
- futur:['je voudrai','tu voudras','il voudra','nous voudrons','vous voudrez','ils voudront']},
-venir:{present:['je viens','tu viens','il vient','nous venons','vous venez','ils viennent'],
- passe:['je suis venu(e)','tu es venu(e)','il est venu','nous sommes venus','vous êtes venu(s)','ils sont venus'],
- futur:['je viendrai','tu viendras','il viendra','nous viendrons','vous viendrez','ils viendront']}};
-const TENSES={present:['المضارع','Présent','للحاضر والعادة اليومية.'],
- passe:['الماضي المركب','Passé composé','لحدث خلص في الماضي: avoir أو être في المضارع + اسم المفعول (participe passé). مع aller وvenir بنستخدم être واسم المفعول بيتفق مع الفاعل.'],
- futur:['المستقبل البسيط','Futur simple','للي هيحصل بعدين: جذر المستقبل + نهايات -ai, -as, -a, -ons, -ez, -ont.']};
+ futur:['je voudrai','tu voudras','il voudra','nous voudrons','vous voudrez','ils voudront'],imp:'voul',subj:['veuill','voul']},
+venir:{ar:'يأتي',present:['je viens','tu viens','il vient','nous venons','vous venez','ils viennent'],
+ passe:['je suis venu','tu es venu','il est venu','nous sommes venus','vous êtes venus','ils sont venus'],
+ futur:['je viendrai','tu viendras','il viendra','nous viendrons','vous viendrez','ils viendront'],imp:'ven',subj:['vienn','ven']},
+devoir:{ar:'يجب عليه',present:['je dois','tu dois','il doit','nous devons','vous devez','ils doivent'],
+ passe:['j’ai dû','tu as dû','il a dû','nous avons dû','vous avez dû','ils ont dû'],
+ futur:['je devrai','tu devras','il devra','nous devrons','vous devrez','ils devront'],imp:'dev',subj:['doiv','dev']},
+savoir:{ar:'يعرف (معلومة)',present:['je sais','tu sais','il sait','nous savons','vous savez','ils savent'],
+ passe:['j’ai su','tu as su','il a su','nous avons su','vous avez su','ils ont su'],
+ futur:['je saurai','tu sauras','il saura','nous saurons','vous saurez','ils sauront'],imp:'sav',subj:['sach','sach']},
+prendre:{ar:'يأخذ',present:['je prends','tu prends','il prend','nous prenons','vous prenez','ils prennent'],
+ passe:['j’ai pris','tu as pris','il a pris','nous avons pris','vous avez pris','ils ont pris'],
+ futur:['je prendrai','tu prendras','il prendra','nous prendrons','vous prendrez','ils prendront'],imp:'pren',subj:['prenn','pren']},
+mettre:{ar:'يضع / يلبس',present:['je mets','tu mets','il met','nous mettons','vous mettez','ils mettent'],
+ passe:['j’ai mis','tu as mis','il a mis','nous avons mis','vous avez mis','ils ont mis'],
+ futur:['je mettrai','tu mettras','il mettra','nous mettrons','vous mettrez','ils mettront'],imp:'mett',subj:['mett','mett']},
+dire:{ar:'يقول',present:['je dis','tu dis','il dit','nous disons','vous dites','ils disent'],
+ passe:['j’ai dit','tu as dit','il a dit','nous avons dit','vous avez dit','ils ont dit'],
+ futur:['je dirai','tu diras','il dira','nous dirons','vous direz','ils diront'],imp:'dis',subj:['dis','dis']},
+voir:{ar:'يرى',present:['je vois','tu vois','il voit','nous voyons','vous voyez','ils voient'],
+ passe:['j’ai vu','tu as vu','il a vu','nous avons vu','vous avez vu','ils ont vu'],
+ futur:['je verrai','tu verras','il verra','nous verrons','vous verrez','ils verront'],imp:'voy',subj:['voi','voy']},
+connaître:{ar:'يعرف (شخص/مكان)',present:['je connais','tu connais','il connaît','nous connaissons','vous connaissez','ils connaissent'],
+ passe:['j’ai connu','tu as connu','il a connu','nous avons connu','vous avez connu','ils ont connu'],
+ futur:['je connaîtrai','tu connaîtras','il connaîtra','nous connaîtrons','vous connaîtrez','ils connaîtront'],imp:'connaiss',subj:['connaiss','connaiss']},
+écrire:{ar:'يكتب',present:['j’écris','tu écris','il écrit','nous écrivons','vous écrivez','ils écrivent'],
+ passe:['j’ai écrit','tu as écrit','il a écrit','nous avons écrit','vous avez écrit','ils ont écrit'],
+ futur:['j’écrirai','tu écriras','il écrira','nous écrirons','vous écrirez','ils écriront'],imp:'écriv',subj:['écriv','écriv']},
+lire:{ar:'يقرأ',present:['je lis','tu lis','il lit','nous lisons','vous lisez','ils lisent'],
+ passe:['j’ai lu','tu as lu','il a lu','nous avons lu','vous avez lu','ils ont lu'],
+ futur:['je lirai','tu liras','il lira','nous lirons','vous lirez','ils liront'],imp:'lis',subj:['lis','lis']},
+ouvrir:{ar:'يفتح',present:['j’ouvre','tu ouvres','il ouvre','nous ouvrons','vous ouvrez','ils ouvrent'],
+ passe:['j’ai ouvert','tu as ouvert','il a ouvert','nous avons ouvert','vous avez ouvert','ils ont ouvert'],
+ futur:['j’ouvrirai','tu ouvriras','il ouvrira','nous ouvrirons','vous ouvrirez','ils ouvriront'],imp:'ouvr',subj:['ouvr','ouvr']},
+partir:{ar:'يغادر',present:['je pars','tu pars','il part','nous partons','vous partez','ils partent'],
+ passe:['je suis parti','tu es parti','il est parti','nous sommes partis','vous êtes partis','ils sont partis'],
+ futur:['je partirai','tu partiras','il partira','nous partirons','vous partirez','ils partiront'],imp:'part',subj:['part','part']},
+dormir:{ar:'ينام',present:['je dors','tu dors','il dort','nous dormons','vous dormez','ils dorment'],
+ passe:['j’ai dormi','tu as dormi','il a dormi','nous avons dormi','vous avez dormi','ils ont dormi'],
+ futur:['je dormirai','tu dormiras','il dormira','nous dormirons','vous dormirez','ils dormiront'],imp:'dorm',subj:['dorm','dorm']},
+attendre:{ar:'ينتظر',present:['j’attends','tu attends','il attend','nous attendons','vous attendez','ils attendent'],
+ passe:['j’ai attendu','tu as attendu','il a attendu','nous avons attendu','vous avez attendu','ils ont attendu'],
+ futur:['j’attendrai','tu attendras','il attendra','nous attendrons','vous attendrez','ils attendront'],imp:'attend',subj:['attend','attend']},
+choisir:{ar:'يختار',present:['je choisis','tu choisis','il choisit','nous choisissons','vous choisissez','ils choisissent'],
+ passe:['j’ai choisi','tu as choisi','il a choisi','nous avons choisi','vous avez choisi','ils ont choisi'],
+ futur:['je choisirai','tu choisiras','il choisira','nous choisirons','vous choisirez','ils choisiront'],imp:'choisiss',subj:['choisiss','choisiss']}};
+const PRON6=['je','tu','il','nous','vous','ils'];
+const withPron=(stem,end,i)=>{const w=stem+end;
+ return i===0&&/^[aeiouyàâéèêëîïôöùûü]/i.test(w)?'j’'+w:PRON6[i]+' '+w};
+const IMP_END=['ais','ais','ait','ions','iez','aient'];
+const SUBJ_END=['e','es','e','ions','iez','ent'];
+const VERBS={};
+Object.entries(VERB_BASE).forEach(([v,d])=>{
+ const futStem=d.futur[0].replace(/^(je |j’)/,'').replace(/ai$/,'');
+ VERBS[v]={ar:d.ar,present:d.present,passe:d.passe,futur:d.futur,
+  imparfait:IMP_END.map((e,i)=>withPron(d.imp,e,i)),
+  conditionnel:IMP_END.map((e,i)=>withPron(futStem,e,i)),
+  subjonctif:d.subjForms||SUBJ_END.map((e,i)=>{
+   const stem=i===3||i===4?d.subj[1]:d.subj[0];const w=stem+e;
+   return i===0&&/^[aeiouyàâéèêëîïôöùûü]/i.test(w)?'que j’'+w:
+    (i===2?'qu’il ':i===5?'qu’ils ':'que '+PRON6[i]+' ')+w})}});
+const TENSES={present:['المضارع','Présent','A1','للحاضر والعادة اليومية والحقائق العامة.'],
+ passe:['الماضي المركب','Passé composé','A2','لحدث خلص في الماضي: avoir أو être في المضارع + اسم المفعول (participe passé). أفعال الحركة زي aller وvenir وpartir بتاخد être واسم المفعول بيتفق مع الفاعل (allé / allée / allés).'],
+ imparfait:['الماضي الناقص','Imparfait','A2','للوصف والعادات في الماضي: جذر nous في المضارع + نهايات -ais, -ais, -ait, -ions, -iez, -aient. الاستثناء الوحيد être: j’étais.'],
+ futur:['المستقبل البسيط','Futur simple','A2','للي هيحصل بعدين: جذر المستقبل + نهايات -ai, -as, -a, -ons, -ez, -ont.'],
+ conditionnel:['الشرطي','Conditionnel présent','B1','للطلب المؤدب والافتراض: جذر المستقبل + نهايات الماضي الناقص. Je voudrais = عايز من فضلك.'],
+ subjonctif:['المنصوب','Subjonctif présent','B1','بعد il faut que و je veux que والتعبير عن ضرورة أو رغبة أو شك: جذر ils في المضارع + نهايات -e, -es, -e, -ions, -iez, -ent.']};
 const PERSONS=['je','tu','il/elle','nous','vous','ils/elles'];
 function viewConjugation(){const verbs=Object.keys(VERBS);let tense='present';
  main.innerHTML=`<h2 class="title">${icon('type','section-icon')} مدرب التصريف</h2><div class="card">
- <p class="muted">عشرة أفعال أساسية في ثلاثة أزمنة: المضارع والماضي المركب والمستقبل البسيط. باقي الأزمنة (الناقص، الشرطي، المنصوب) مشروحة في دروس القواعد في مستوياتها.</p>
- <label>الفعل <select id="verbSel">${verbs.map(v=>`<option>${v}</option>`).join('')}</select></label>
+ <p class="muted">${verbs.length} فعلًا أساسيًا في ستة أزمنة: المضارع والماضي المركب والماضي الناقص والمستقبل والشرطي والمنصوب، وكل صيغة بصوت فرنسي مسجل. اختر الفعل والزمن، اسمع وكرر، وبعدين اختبر نفسك تحت.</p>
+ <label>الفعل <select id="verbSel">${verbs.map(v=>`<option value="${v}">${v} — ${VERB_BASE[v].ar}</option>`).join('')}</select></label>
  <div class="verb-switch" role="group" aria-label="اختر الزمن">
- ${Object.entries(TENSES).map(([k,t])=>`<button type="button" data-tense="${k}" aria-pressed="${k==='present'}">${t[0]} · ${t[1]}</button>`).join('')}
+ ${Object.entries(TENSES).map(([k,t])=>`<button type="button" data-tense="${k}" aria-pressed="${k==='present'}">${t[0]} · ${t[1]} <span class="pill">${t[2]}</span></button>`).join('')}
  </div>
  <p class="muted" id="tenseNote"></p>
- <div class="table-wrap" id="conjTable"></div></div>
+ <div class="table-wrap" id="conjTable"></div>
+ <p><button class="btn small ghost" id="conjAll">${icon('volume')} اسمع الست صيغ ورا بعض</button></p></div>
  <div class="card" style="margin-top:1rem"><h3>اختبر نفسك</h3><div id="conjQuiz"></div></div>`;
  const render=()=>{const v=$('#verbSel').value,forms=VERBS[v][tense];
-  $('#tenseNote').textContent=TENSES[tense][2];
+  $('#tenseNote').textContent=TENSES[tense][3];
   $('#conjTable').innerHTML=`<table class="conj-table"><thead><tr><th>الضمير</th><th>${TENSES[tense][0]}</th><th>اسمع</th></tr></thead><tbody>
-  ${forms.map((f,i)=>`<tr><td class="fr" lang="fr">${PERSONS[i]}</td><td class="fr" lang="fr"><strong>${esc(f)}</strong></td><td>${speakBtn(f.replace(/\((e|s)\)/g,''))}</td></tr>`).join('')}</tbody></table>`;
-  const i=Math.floor(Math.random()*6),opts=shuffle([forms[i],...sample(forms,3,forms[i])]);
-  const ex=[{q:`صرف <span class="fr" lang="fr">${v}</span> في ${TENSES[tense][0]} مع <span class="fr" lang="fr">${PERSONS[i]}</span>:`,options:opts,answer:opts.indexOf(forms[i]),why:`الصواب: ${forms[i]}.`}];
+  ${forms.map((f,i)=>`<tr><td class="fr" lang="fr">${PERSONS[i]}</td><td class="fr" lang="fr"><strong>${esc(f)}</strong></td><td>${speakBtn(f)}</td></tr>`).join('')}</tbody></table>`;
+  $('#conjAll').onclick=()=>{let i=0;const step=()=>{if(i>=forms.length||location.hash!=='#/conjugation')return;
+    speak(forms[i]);i++;setTimeout(step,1500)};step()};
+  const i=Math.floor(Math.random()*6);
+  const others=sample(Object.keys(VERBS).filter(x=>x!==v),2).map(x=>VERBS[x][tense][i]);
+  const opts=shuffle([forms[i],...others,VERBS[v][tense][(i+2)%6]]);
+  const ex=[{q:`صرف <span class="fr" lang="fr">${v}</span> (${VERB_BASE[v].ar}) في ${TENSES[tense][0]} مع <span class="fr" lang="fr">${PERSONS[i]}</span>:`,options:opts,answer:opts.indexOf(forms[i]),why:`الصواب: ${forms[i]}.`}];
   $('#conjQuiz').innerHTML=ex.map(exerciseHTML).join('');
   wireExercises($('#conjQuiz'),ex,(c)=>{if(c)addXP(5,'للتصريف');
    setTimeout(()=>{if($('#verbSel')&&location.hash==='#/conjugation')render()},1600)})};
@@ -772,51 +857,116 @@ function viewPronunciation(){let rec=null,chunks=[],stream=null,sr=null;
   r.onerror=()=>{$('#srOut').textContent='محصلش تعرف على الكلام، حاول تاني في مكان هادي.'};
   r.start();toast('اتكلم بالفرنساوي دلوقتي…')}}
 function dueCards(){const t=today();return Object.entries(state.srs).filter(([,c])=>c&&c.due<=t).map(([k,c])=>({...c,_k:k}))}
-function viewReview(){const due=dueCards();
- if(!Object.keys(state.srs).length){main.innerHTML=`<div class="card"><h2 class="title">${icon('refresh','section-icon')} المراجعة الذكية</h2>
+function srsForecast(days=7){const out=[];
+ for(let i=0;i<days;i++){const d=addDaysLocal(i);
+  out.push({day:d,n:Object.values(state.srs).filter(c=>i===0?c.due<=d:c.due===d).length})}
+ return out}
+function viewReview(){const due=dueCards();const total=Object.keys(state.srs).length;
+ const forecast=srsForecast(7);
+ const forecastHTML=total?`<section class="block"><h3>${icon('calendar','section-icon')} مراجعاتك الجاية</h3>
+ <div class="forecast">${forecast.map((f,i)=>`<div class="forecast-day"><span>${i===0?'النهاردة':i===1?'بكرة':f.day.slice(5)}</span><span class="progress" role="progressbar" aria-label="${f.n} بطاقة" aria-valuemin="0" aria-valuemax="${Math.max(1,...forecast.map(x=>x.n))}" aria-valuenow="${f.n}"><i style="width:${Math.round(f.n/Math.max(1,...forecast.map(x=>x.n))*100)}%"></i></span><strong>${f.n}</strong></div>`).join('')}</div>
+ <p class="muted">بطاقات متقنة (وصلت لآخر مراحل التكرار): ${Object.values(state.srs).filter(c=>c.step>=4).length} من ${total}.</p></section>`:'';
+ if(!total){main.innerHTML=`<div class="card"><h2 class="title">${icon('refresh','section-icon')} المراجعة الذكية</h2>
  <p>لسه مفيش بطاقات. افتح أي درس ودوس «ضيف كلمات الوحدة للمراجعة»، أو ضيف أول وحدة A1 دلوقتي:</p>
  <button class="btn gold" id="seedSrs">ضيف كلمات أول وحدة</button></div>`;
   $('#seedSrs').onclick=()=>{D.A1.units[0].vocab.forEach(w=>state.srs['A1-1-'+w.fr]={fr:w.fr,ar:w.ar,ipa:w.ipa,audio:w.audio,due:today(),step:0});save();viewReview()};return}
  if(!due.length){main.innerHTML=`<div class="card" style="text-align:center"><div class="celebrate">${icon('trophy')}</div>
- <h2>خلصت مراجعة النهاردة!</h2><p>عندك ${Object.keys(state.srs).length} بطاقة في المجموع. ارجع بكرة.</p>
- <a class="btn" href="#/levels">كمّل دروس جديدة</a></div>`;return}
- let i=0;const card=due[0];
- main.innerHTML=`<h2 class="title">${icon('refresh','section-icon')} المراجعة الذكية (${due.length} بطاقة مستحقة)</h2>
- <div class="flash" id="flash" role="button" tabindex="0" aria-label="بطاقة مراجعة — دوس أو اضغط مسافة عشان تقلبها وتشوف المعنى"><div class="flash-inner">
- <div class="face"><div><div class="fr serif flash-fr" lang="fr">${esc(card.fr)}</div><p class="fr">${esc(card.ipa||'')}</p><p>افتكر المعنى الأول، وبعدين دوس عشان تقلب البطاقة</p></div></div>
- <div class="face back"><div><div class="flash-ar">${esc(card.ar)}</div><p class="fr" lang="fr">${esc(card.fr)}</p></div></div>
+ <h2>خلصت مراجعة النهاردة!</h2><p>عندك ${total} بطاقة في المجموع. ارجع بكرة.</p>
+ <a class="btn" href="#/levels">كمّل دروس جديدة</a></div>${forecastHTML}`;return}
+ const dir=store.get('srsDir','fr');
+ const card=due[0];const doneToday=store.get('srsDoneDay','')===today()?store.get('srsDone',0):0;
+ const sessionTotal=doneToday+due.length;
+ const front=dir==='fr'?`<div class="fr serif flash-fr" lang="fr">${esc(card.fr)}</div><p class="fr">${esc(card.ipa||'')}</p><p>افتكر المعنى الأول، وبعدين دوس عشان تقلب البطاقة</p>`
+  :`<div class="flash-ar">${esc(card.ar)}</div><p>قول الكلمة بالفرنساوي بصوت عالي، وبعدين دوس عشان تقلب البطاقة</p>`;
+ const back=dir==='fr'?`<div class="flash-ar">${esc(card.ar)}</div><p class="fr" lang="fr">${esc(card.fr)}</p>`
+  :`<div class="fr serif flash-fr" lang="fr">${esc(card.fr)}</div><p class="fr">${esc(card.ipa||'')}</p>`;
+ main.innerHTML=`<h2 class="title">${icon('refresh','section-icon')} المراجعة الذكية</h2>
+ <div class="filter-pills" role="group" aria-label="اتجاه المراجعة">
+  <button type="button" data-dir="fr" aria-pressed="${dir==='fr'}">فرنساوي ← عربي</button>
+  <button type="button" data-dir="ar" aria-pressed="${dir==='ar'}">عربي ← فرنساوي</button>
+ </div>
+ <p class="muted">بطاقة ${doneToday+1} من ${sessionTotal} النهاردة · ${due.length} مستحقة دلوقتي</p>
+ <p><span class="progress" role="progressbar" aria-label="تقدم جلسة المراجعة" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${Math.round(doneToday/Math.max(1,sessionTotal)*100)}" style="display:block"><i style="width:${Math.round(doneToday/Math.max(1,sessionTotal)*100)}%"></i></span></p>
+ <div class="flash" id="flash" role="button" tabindex="0" aria-label="بطاقة مراجعة — دوس أو اضغط مسافة عشان تقلبها"><div class="flash-inner">
+ <div class="face"><div>${front}</div></div>
+ <div class="face back"><div>${back}</div></div>
  </div></div>
  <p style="text-align:center">${speakBtn(card.fr.replace(/^(le |la |les |l['’])/,''),card.audio)}</p>
- <p class="muted" id="gradeHint" style="text-align:center">اقلب البطاقة الأول عشان تقيّم نفسك بصدق.</p>
+ <p class="muted" id="gradeHint" style="text-align:center">اقلب البطاقة الأول عشان تقيّم نفسك بصدق. (لوحة مفاتيح: مسافة للقلب، 1 نسيتها، 2 بصعوبة، 3 كويس)</p>
  <p style="text-align:center"><button class="btn" data-grade="0" disabled>نسيتها</button>
  <button class="btn gold" data-grade="1" disabled>فاكرها بصعوبة</button>
- <button class="btn" data-grade="2" style="background:var(--ok)" disabled>فاكرها كويس</button></p>`;
- const flip=()=>{const f=$('#flash');f.classList.add('flipped');
+ <button class="btn" data-grade="2" style="background:var(--ok)" disabled>فاكرها كويس</button></p>
+ ${forecastHTML}`;
+ $$('[data-dir]').forEach(b=>b.onclick=()=>{store.set('srsDir',b.dataset.dir);viewReview()});
+ let flipped=false;
+ const flip=()=>{if(flipped)return;flipped=true;$('#flash').classList.add('flipped');
   $$('[data-grade]').forEach(x=>x.disabled=false);
   const h=$('#gradeHint');if(h)h.textContent='قيّم نفسك: هترجعلك البطاقة حسب إجابتك.'};
  $('#flash').onclick=flip;
- $('#flash').onkeydown=e=>{if(e.key===' '||e.key==='Enter'){e.preventDefault();flip()}};
- $$('[data-grade]').forEach(b=>b.onclick=e=>{e.stopPropagation();const g=+b.dataset.grade;
+ const grade=g=>{if(!flipped)return;
   const c=state.srs[card._k]||card;const days=[0,1,3,7,14,30,60];
   c.step=g===0?0:Math.min(c.step+g,days.length-1);
   c.due=addDaysLocal(days[c.step]);save();
-  if(g===2)addXP(2,'للمراجعة');viewReview()})}
-function viewGames(){const words=sample(allWords().filter(w=>w.lv==='A1'||w.lv==='A2'),6);
- const cards=shuffle(words.flatMap(w=>[{t:w.fr,k:w.fr},{t:w.ar,k:w.fr}]));
- main.innerHTML=`<h2 class="title">${icon('game','section-icon')} الألعاب</h2><div class="card"><h3>لعبة الذاكرة: طابق الكلمة بمعناها</h3>
+  store.set('srsDoneDay',today());store.set('srsDone',doneToday+1);
+  if(g===2)addXP(2,'للمراجعة');viewReview()};
+ $$('[data-grade]').forEach(b=>b.onclick=e=>{e.stopPropagation();grade(+b.dataset.grade)});
+ const keyHandler=e=>{if(location.hash!=='#/review'){document.removeEventListener('keydown',keyHandler);return}
+  if(e.key===' '){e.preventDefault();flip()}
+  else if(flipped&&['1','2','3'].includes(e.key))grade(+e.key-1)};
+ document.addEventListener('keydown',keyHandler);
+ onRouteCleanup(()=>document.removeEventListener('keydown',keyHandler))}
+function viewGames(){let level=state.placement||'A1';
+ main.innerHTML=`<h2 class="title">${icon('game','section-icon')} الألعاب</h2>
+ <p class="muted">أربع ألعاب مفردات بصوت فرنسي مسجل. اختر مستواك وابدأ أي لعبة.</p>
+ <div class="filter-pills" role="group" aria-label="مستوى الألعاب">
+ ${LEVELS.map(l=>`<button type="button" data-game-lv="${l}" aria-pressed="${l===level}">${l}</button>`).join('')}
+ </div>
+ <div class="card"><h3>${icon('game','section-icon')} لعبة الذاكرة: طابق الكلمة بمعناها</h3>
  <p class="muted">النقاط: <strong id="memScore">0</strong>/6</p>
- <div id="memGrid">${cards.map((c,i)=>`<button class="opt mem-cell" data-k="${esc(c.k)}" data-i="${i}">؟</button>`).join('')}</div></div>
+ <div id="memGrid"></div>
+ <p><button class="btn small ghost" id="memRestart">لعبة جديدة</button></p></div>
+ <div class="card" style="margin-top:1rem"><h3>${icon('headphones','section-icon')} لعبة السمع: سمعت إيه؟</h3>
+ <p>اسمع الكلمة واختار معناها الصح من غير ما تشوفها مكتوبة.</p>
+ <button class="btn gold" id="listenBtn">ابدأ لعبة السمع (10 جولات)</button><div id="listenBox"></div></div>
+ <div class="card" style="margin-top:1rem"><h3>${icon('type','section-icon')} لعبة المذكر والمؤنث</h3>
+ <p>الكلمة دي مذكر ولا مؤنث؟ 10 كلمات من مستواك، وكل إجابة بصوت الكلمة وشرحها.</p>
+ <button class="btn gold" id="genderBtn">ابدأ لعبة المذكر والمؤنث</button><div id="genderBox"></div></div>
  <div class="card" style="margin-top:1rem"><h3>${icon('zap','section-icon')} تحدي السرعة</h3><p>10 أسئلة مفردات، جاوب بسرعة ودقة.</p>
  <button class="btn gold" id="speedBtn">ابدأ التحدي</button><div id="speedBox"></div></div>`;
- let open=[],score=0,lock=false;
- $$('#memGrid .opt').forEach((btn,i)=>btn.onclick=()=>{if(lock||btn.disabled||open.includes(btn))return;
-  btn.textContent=cards[i].t;open.push(btn);
-  if(open.length===2){const[a,b]=open;open=[];
-   if(a.dataset.k===b.dataset.k){a.disabled=b.disabled=true;a.classList.add('right');b.classList.add('right');
-    score++;$('#memScore').textContent=score;beep(true);
-    if(score===6){addXP(30,'للفوز في لعبة الذاكرة');toast('كسبت لعبة الذاكرة!')}}
-   else{lock=true;beep(false);setTimeout(()=>{a.textContent=b.textContent='؟';lock=false},800)}}});
- $('#speedBtn').onclick=()=>{const ex=quizFromWords(allWords(),10);const t0=Date.now();
+ const pool=()=>allWords().filter(w=>w.lv===level);
+ const startMemory=()=>{const words=sample(pool(),6);
+  const cards=shuffle(words.flatMap(w=>[{t:w.fr,k:w.fr},{t:w.ar,k:w.fr}]));
+  $('#memScore').textContent='0';
+  $('#memGrid').innerHTML=cards.map((c,i)=>`<button class="opt mem-cell" data-k="${esc(c.k)}" data-i="${i}">؟</button>`).join('');
+  let open=[],score=0,lock=false;
+  $$('#memGrid .opt').forEach((btn,i)=>btn.onclick=()=>{if(lock||btn.disabled||open.includes(btn))return;
+   btn.textContent=cards[i].t;open.push(btn);
+   if(open.length===2){const[a,b]=open;open=[];
+    if(a.dataset.k===b.dataset.k){a.disabled=b.disabled=true;a.classList.add('right');b.classList.add('right');
+     score++;$('#memScore').textContent=score;beep(true);
+     const w=words.find(x=>x.fr===a.dataset.k);if(w)speak(w.base,false,w.audio);
+     if(score===6){addXP(30,'للفوز في لعبة الذاكرة');toast('كسبت لعبة الذاكرة!')}}
+    else{lock=true;beep(false);setTimeout(()=>{a.textContent=b.textContent='؟';lock=false},800)}}})};
+ startMemory();
+ $('#memRestart').onclick=startMemory;
+ $$('[data-game-lv]').forEach(b=>b.onclick=()=>{level=b.dataset.gameLv;
+  $$('[data-game-lv]').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));
+  startMemory();$('#listenBox').innerHTML='';$('#genderBox').innerHTML='';$('#speedBox').innerHTML=''});
+ $('#listenBtn').onclick=()=>{const words=sample(pool(),10);
+  const ex=words.map(w=>{const opts=shuffle([w.ar,...sample(pool(),3,w).map(x=>x.ar)]);
+   return{q:`اسمع الكلمة واختار معناها: ${speakBtn(w.base,w.audio)}`,
+    options:opts,answer:opts.indexOf(w.ar),
+    why:`الكلمة هي «${w.fr}» ومعناها: ${w.ar}.`}});
+  $('#listenBox').innerHTML=ex.map(exerciseHTML).join('');
+  wireExercises($('#listenBox'),ex,c=>addXP(c*3,'للعبة السمع'))};
+ $('#genderBtn').onclick=()=>{const words=sample(pool().filter(w=>w.gender==='مذكر'||w.gender==='مؤنث'),10);
+  const ex=words.map(w=>{const bare=w.fr.replace(/^(le |la |les |l['’])/,'' );
+   return{q:`<span class="fr" lang="fr"><strong>${esc(bare)}</strong></span> (${esc(w.ar)}) — مذكر ولا مؤنث؟ ${speakBtn(w.base,w.audio)}`,
+    options:['مذكر (le)','مؤنث (la)'],answer:w.gender==='مذكر'?0:1,
+    why:`الصواب: «${w.fr}» — ${w.gender}. احفظ الكلمة دايمًا مع أداتها.`}});
+  $('#genderBox').innerHTML=ex.map(exerciseHTML).join('');
+  wireExercises($('#genderBox'),ex,c=>addXP(c*3,'للعبة المذكر والمؤنث'))};
+ $('#speedBtn').onclick=()=>{const ex=quizFromWords(pool(),10);const t0=Date.now();
   $('#speedBox').innerHTML=ex.map(exerciseHTML).join('');
   wireExercises($('#speedBox'),ex,(c,t)=>{const sec=Math.round((Date.now()-t0)/1000);
    $('#speedBox').insertAdjacentHTML('beforeend',`<div class="card" style="text-align:center"><h3>${c}/${t} في ${sec} ثانية</h3></div>`);
@@ -856,6 +1006,27 @@ function viewDashboard(){const done=Object.keys(state.done).length;checkBadges()
  <p>${Object.values(state.writing).filter(w=>w.text&&w.text.trim()).length} نص كتابة محفوظ على جهازك (في دروس الوحدات وامتحانات المستويات)، بيرجعلك لما تفتح نفس الدرس.
  ${state.plan&&state.plan.level?`خطتك الحالية: من ${state.plan.level} لحد ${state.plan.target} بـ${state.plan.minutes} دقيقة يوميًا، والوصول المتوقع ${state.plan.finish}.`:'لسه ما عملتش خطة دراسة على قد وقتك.'}</p>
  <p><a class="btn small" href="#/plan">${state.plan&&state.plan.level?'عدّل خطتي':'اعمل خطة دراسة'}</a></p></section>
+ ${(()=>{const testVals=Object.values(state.tests);
+  const avg=testVals.length?Math.round(testVals.reduce((a,b)=>a+b,0)/testVals.length):null;
+  const weak=Object.entries(state.tests).filter(([k,v])=>/^(A1|A2|B1|B2|C1|C2)-\d+$/.test(k)&&v<70)
+   .sort((a,b)=>a[1]-b[1]).slice(0,3);
+  const fc=srsForecast(7);const mastered=Object.values(state.srs).filter(c=>c.step>=4).length;
+  const wordsSeen=LEVELS.reduce((n,lv)=>n+D[lv].units.filter(u=>state.done[lv+'-'+u.id]!=null)
+   .reduce((m,u)=>m+15+((deepUnit(lv,u.id)||{}).vocab||[]).length,0),0);
+  const rec=due?`عندك ${due} بطاقة مراجعة مستحقة — دي أهم خطوة النهاردة قبل أي درس جديد.`
+   :weak.length?`أضعف نتيجة عندك في ${weak[0][0].replace('-',' وحدة ')} (${weak[0][1]}%) — أعد درسها واختبارها قبل ما تتقدم.`
+   :nxt?`مفيش مراجعة مستحقة ولا نتائج ضعيفة — كمّل في ${nxt.lv} وحدة ${nxt.u.id}.`
+   :'خلّصت المنهج كله — حافظ على مستواك بالمراجعة وامتحانات المستويات.';
+  return `<section class="block"><h3>${icon('target','section-icon')} رؤى تقدمك</h3>
+  <div class="grid c4">
+  <div class="card"><div class="stat">${avg==null?'—':avg+'%'}</div>متوسط نتائج اختباراتك (${testVals.length} اختبار)</div>
+  <div class="card"><div class="stat">${wordsSeen}</div>كلمة درستها في وحدات مكتملة</div>
+  <div class="card"><div class="stat">${mastered}</div>بطاقة مراجعة متقنة</div>
+  <div class="card"><div class="stat">${fc.reduce((a,f)=>a+f.n,0)}</div>بطاقة مراجعة في الأسبوع الجاي</div></div>
+  <p><strong>توصية النهاردة:</strong> ${rec}</p>
+  ${weak.length?`<p>وحدات محتاجة إعادة: ${weak.map(([k,v])=>{const[lv,id]=k.split('-');
+   return `<a href="#/lesson/${lv}/${id}">${lv} وحدة ${id}</a> (${v}%)`}).join(' · ')}</p>`:''}
+  </section>`})()}
  <section class="block"><h3>${icon('trophy','section-icon')} الشارات</h3><p>${Object.entries(badgeNames).map(([k,v])=>`<span class="pill" style="${state.badges.includes(k)?'':'opacity:.35'}">${v}</span>`).join(' ')}</p></section>
  <section class="block card"><h3>${icon('download','section-icon')} نسخة احتياطية من تقدمك</h3>
  <p class="muted">تقدمك محفوظ على جهازك بس (localStorage). صدّره عشان تنقله لجهاز تاني.</p>
@@ -1217,9 +1388,9 @@ function viewHome(){const done=Object.keys(state.done).length;const due=dueCards
   <div class="tools">
    ${[['#/pronunciation','مدرب النطق','سجّل صوتك وقارنه بالنطق الصحيح، مع تعرف على الكلام.','mic'],
       ['#/review','المراجعة الذكية','بطاقات بتتكرر قبل ما تنسى، على نظام التكرار المتباعد.','refresh'],
-      ['#/conjugation','مدرب التصريف','عشرة أفعال أساسية في المضارع والماضي المركب والمستقبل، بتدريب سريع.','repeat'],
+      ['#/conjugation','مدرب التصريف','24 فعلًا أساسيًا في ستة أزمنة بصوت مسجل، بتدريب سريع.','repeat'],
       ['#/search','بحث وقاموس','دور على أي كلمة بالعربي أو الفرنساوي واسمعها فورًا.','search'],
-      ['#/games','ألعاب مفردات','ذاكرة وتحدي سرعة بالكلمات اللي درستها.','game'],
+      ['#/games','ألعاب مفردات','ذاكرة وسمع ومذكر ومؤنث وتحدي سرعة، بمستواك.','game'],
       ['#/plan','خطة دراسة','خطة على قد وقتك، وتقدمك محفوظ على جهازك.','calendar']]
      .map(t=>`<a class="tool reveal" href="${t[0]}"><span class="tool-icon">${icon(t[3])}</span><h3>${t[1]}</h3><p>${t[2]}</p><span class="text-link">افتح ←</span></a>`).join('')}
   </div></section>
