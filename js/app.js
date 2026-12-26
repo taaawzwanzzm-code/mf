@@ -1,5 +1,5 @@
 'use strict';
-const MF_BUILD=33;
+const MF_BUILD=34;
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const LEVELS=['A1','A2','B1','B2','C1','C2'];
@@ -9,7 +9,13 @@ if(window.applyStage2)applyStage2();
 if(window.applyStage3)applyStage3();
 if(window.applyStage4)applyStage4();
 const allUnits=()=>LEVELS.flatMap(lv=>(D[lv]?.units||[]).map(u=>({lv,u})));
-const LEVEL_HOURS={A1:'<bdi dir="ltr">60–100</bdi> ساعة للمستوى كله (CEFR) · محتوى الموقع والمكتبة والتدريب حوالي <bdi dir="ltr">85–105</bdi> ساعة مذاكرة ومراجعة · حوالي 3 شهور بساعة يوميًا',A2:'<bdi dir="ltr">100–150</bdi> ساعة للمستوى كله (CEFR) · محتوى الموقع والمكتبة والتدريب حوالي <bdi dir="ltr">105–135</bdi> ساعة · حوالي <bdi dir="ltr">4–6</bdi> شهور بساعة يوميًا',B1:'<bdi dir="ltr">150–200</bdi> ساعة للمستوى كله (CEFR) · محتوى الموقع والمكتبة والتدريب حوالي <bdi dir="ltr">135–175</bdi> ساعة · حوالي <bdi dir="ltr">6–12</bdi> شهر بساعة يوميًا',B2:'حوالي 200 ساعة للمستوى كله (CEFR) · محتوى الموقع والمكتبة والتدريب حوالي <bdi dir="ltr">145–180</bdi> ساعة، والباقي ممارسة ومراجعة · حوالي سنة بساعة يوميًا',C1:'<bdi dir="ltr">200+</bdi> ساعة للمستوى كله (CEFR) · محتوى الموقع والمكتبة والتدريب حوالي <bdi dir="ltr">160–195</bdi> ساعة، والباقي قراءة وممارسة · حوالي سنة أو أكتر بساعة يوميًا',C2:'<bdi dir="ltr">200+</bdi> ساعة للمستوى كله (CEFR) · محتوى الموقع والمكتبة والتدريب حوالي <bdi dir="ltr">170–210</bdi> ساعة، والباقي قراءة وممارسة · حوالي سنة أو أكتر بساعة يوميًا'};
+const LEVEL_SPEC={A1:{cumHours:'100',cumWords:1000,topics:'التحية والتعارف والأسرة والأرقام والوقت والأكل والسكن والشراء والاتجاهات',grammar:'المذكر والمؤنث والجمع · أدوات التعريف والتنكير والتجزئة · être وavoir وأفعال ‎-er‎ والأفعال الشائعة · صفات الملكية والإشارة · النفي ne…pas · الأسئلة · حروف المكان · المستقبل القريب · الأمر البسيط · بداية الماضي المركب · النطق: الأبجدية والحركات الأنفية والحروف الصامتة والربط liaison'},
+A2:{cumHours:'250',cumWords:2000,topics:'الروتين والسفر والصحة والشغل والدراسة والهوايات والطقس والذكريات',grammar:'passé composé مع avoir وêtre · imparfait · passé récent · الأفعال الضميرية · ضمائر COD وCOI وy وen · المقارنة والتفضيل · futur simple · الشرطي للتهذيب · si + présent · الضمائر الموصولة qui وque وoù'},
+B1:{cumHours:'400',cumWords:3000,topics:'التجارب والمشاريع والإعلام والبيئة والمجتمع وإبداء الرأي وحل مشكلة في السفر',grammar:'الفرق بين passé composé وimparfait · plus-que-parfait · conditionnel présent · subjonctif présent الأساسي · si + imparfait · dont · الضمائر المزدوجة · gérondif · المبني للمجهول · الكلام المنقول في المضارع · روابط السبب والنتيجة والهدف'},
+B2:{cumHours:'600',cumWords:5000,topics:'المناظرة والمقالات والاقتصاد والتكنولوجيا والثقافة والرسائل الرسمية وعرض رأي بحجج',grammar:'subjonctif présent وpassé · conditionnel passé · si + plus-que-parfait · الضمائر الموصولة المركبة lequel وauquel وduquel · الكلام المنقول في الماضي وتوافق الأزمنة · futur antérieur · infinitif passé · التحويل للمصادر nominalisation · روابط المعارضة والتنازل · التوكيد ce qui / ce que'},
+C1:{cumHours:'800',cumWords:8000,topics:'نصوص أكاديمية ومهنية طويلة ومحاضرات وتلخيص وتركيب synthèse ومقال حجاجي ومستويات الأسلوب',grammar:'كل ما سبق بدقة · التعرف على passé simple · ne explétif · حالات subjonctif المتقدمة · اتفاق اسم المفعول في الحالات الصعبة · تنويع تركيب الجملة · الروابط المتقدمة quoique وnéanmoins وor وdès lors'},
+C2:{cumHours:'1000–1200',cumWords:10000,topics:'الأدب والصحافة المتخصصة والتعبيرات الاصطلاحية والسخرية والتلميح واللهجات الفرنكوفونية وإعادة الصياغة والإقناع بدقة عالية',grammar:'التمكن الكامل · passé antérieur والأزمنة الأدبية · subjonctif imparfait للفهم · الفروق الأسلوبية الدقيقة'}};
+const LEVEL_HOURS=Object.fromEntries(LEVELS.map(lv=>[lv,`حوالي <bdi dir="ltr">${LEVEL_SPEC[lv].cumHours}</bdi> ساعة تراكمية من الصفر (CECRL) · هدف الكلمات التراكمي <bdi dir="ltr">${LEVEL_SPEC[lv].cumWords.toLocaleString('en-US')}</bdi> كلمة · كلمات الموقع لحد المستوى ده <bdi dir="ltr">${(LEVELS.indexOf(lv)+1)*720}</bdi> كلمة بصوتها، والباقي بيتبني من المكتبة والقراءة والممارسة`]));
 const deepUnit=(lv,id)=>((window.MF_DEEP||{})[lv]||{})[id]||null;
 const deepWords=(lv,id)=>{const d=deepUnit(lv,id);return d?(d.vocab||[]).map(w=>({fr:w[0],base:w[1],ar:w[2],gender:w[3],ipa:w[4],ex:w[5],exAr:w[6],audio:''})):[]};
 const allWords=()=>allUnits().flatMap(({lv,u})=>[...u.vocab.map(w=>({...w,lv,unit:u.id,topic:u.titleAr})),...deepWords(lv,u.id).map(w=>({...w,lv,unit:u.id,topic:u.titleAr}))]);
@@ -49,6 +55,132 @@ function addXP(n,why){state.xp+=n;touchStreak();checkBadges();save();toast(`+${n
 function checkBadges(){const done=Object.keys(state.done).length;const b=[['first','أول وحدة',done>=1],['ten','10 وحدات',done>=10],['half','نص الطريق',done>=36],['all','C2 كامل',done>=72],['xp500','500 XP',state.xp>=500],['xp2000','2000 XP',state.xp>=2000],['streak7','أسبوع متواصل',state.streak>=7]];
  state.badges=b.filter(x=>x[2]).map(x=>x[0]);}
 let toastT;function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('show');clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove('show'),2600)}
+/* ===== Stage 33: explanation dialect option — Egyptian (default) / Fusha =====
+   The site's explanations are written in Egyptian Arabic. Choosing Fusha
+   converts Arabic explanation/UI text at render time with a curated
+   Egyptian→Fusha lexicon (phrases first, then distinctive words, then
+   common verb prefixes). French text, user writing and inputs are never
+   touched. Coverage is systematic but not a full re-authoring: a few
+   dialectal turns of phrase may remain. */
+let explainMode=store.get('explain','eg')==='fusha'?'fusha':'eg';
+const FUSHA_PHRASES=[
+['من حيث وقفت','من حيث توقفت'],['على قد مستواك','بما يناسب مستواك'],['على قد','بقدر'],
+['خد بالك','انتبه'],['خلي بالك','انتبه'],['خليك','كن'],['ما تنساش','لا تنسَ'],['متنساش','لا تنسَ'],
+['ما تقفش','لا تتوقف'],['متقفش','لا تتوقف'],['ما تخافش','لا تخف'],['متخافش','لا تخف'],
+['مش هيضيع','لن يضيع'],['مش هيتنطق','لن يُنطق'],['مش بتتنطق','لا تُنطق'],['مش بيتنطق','لا يُنطق'],
+['هتلاقي','ستجد'],['هتلاقيه','ستجده'],['هتلاقيها','ستجدها'],['هتقدر','ستستطيع'],['هتقدرى','ستستطيعين'],
+['هتتعلم','ستتعلم'],['هتخلص','ستنهي'],['هتبدأ','ستبدأ'],['هتكمل','ستكمل'],['هتعمل','ستفعل'],
+['هتروح','ستذهب'],['هتيجي','ستأتي'],['هتسمع','ستسمع'],['هتقرأ','ستقرأ'],['هتكتب','ستكتب'],
+['هيبقى','سيكون'],['هيكون','سيكون'],['هتبقى','ستكون'],['هنعملك','سنعدّ لك'],['هنعمل','سنفعل'],
+['بيتحفظ لوحده','يُحفظ تلقائيًا'],['بيتحفظ','يُحفظ'],['بيتقال','يُقال'],['بيتكتب','يُكتب'],
+['في الأول','في البداية'],['من الأول','من البداية'],['على طول','مباشرة'],['وحدة وحدة','وحدةً وحدةً'],
+['حتة حتة','جزءًا جزءًا'],['كلمة كلمة','كلمةً كلمةً'],['سطر سطر','سطرًا سطرًا'],
+['بالهنا والشفا','بالهناء والشفاء'],['صباح الخير','صباح الخير'],['أهلًا بيك','أهلًا بك'],
+['أهلا بيك','أهلًا بك'],['أهلًا بيكم','أهلًا بكم'],['شكرًا جدًا','شكرًا جزيلًا'],
+['تمام جدًا','حسنًا جدًا'],['قريب جدًا','قريب جدًا'],['لسه محتاجة','ما تزال تحتاج'],
+['لسه ما','لم'],['لسه','ما يزال'],['عشان كده','لذلك'],['عشان','لأن'],['علشان','لأن'],
+['إزاي','كيف'],['ازاي','كيف'],['إيه','ما'],['ايه','ما'],['ليه','لماذا'],['فين','أين'],
+['امتى','متى'],['إمتى','متى'],['دلوقتي','الآن'],['دلوقت','الآن'],['كده','هكذا'],
+['أوي','جدًا'],['اوي','جدًا'],['خالص','تمامًا'],['كمان','أيضًا'],['برضه','أيضًا'],['برده','أيضًا'],
+['عايز','تريد'],['عاوز','تريد'],['عايزة','تريد'],['عايزين','تريدون'],['عايزك','أريدك'],
+['تقدر','تستطيع'],['تقدري','تستطيعين'],['نقدر','نستطيع'],['يقدر','يستطيع'],
+['مافيش','لا يوجد'],['مفيش','لا يوجد'],['مافيهاش','ليس فيها'],['مافيهوش','ليس فيه'],
+['فيه','فيه'],['عنده','لديه'],['عندك','لديك'],['معاك','معك'],['معاه','معه'],['معاها','معها'],
+['ليك','لك'],['ليه هو','له'],['عليك','عليك'],['منك','منك'],['بيك','بك'],
+['ده','هذا'],['دي','هذه'],['دول','هؤلاء'],['اللي','الذي'],['اللى','الذي'],
+['كده كده','على أي حال'],['يعني','أي'],['طيب','حسنًا'],['ماشي','حسنًا'],['تمام','حسنًا'],
+['بس','فقط'],['مش','ليس'],['مو','ليس'],['لأ','لا'],['أيوه','نعم'],['ايوه','نعم'],
+['أهلا','أهلًا'],['مرحبا','مرحبًا'],['يلا','هيا'],['يالا','هيا'],['بسرعة','بسرعة'],
+['شوية','قليلًا'],['حبة','قليلًا'],['كتير','كثيرًا'],['قليل','قليلًا'],['كبير','كبير'],
+['صغير','صغير'],['حلو','جميل'],['وحش','سيئ'],['كويس','جيد'],['كويّس','جيد'],
+['الصبح','في الصباح'],['بالليل','في الليل'],['النهارده','اليوم'],['النهاردة','اليوم'],
+['بكرة','غدًا'],['امبارح','أمس'],['إمبارح','أمس'],['دايمًا','دائمًا'],['دايما','دائمًا'],
+['أبدًا','أبدًا'],['ساعات','أحيانًا'],['أحيانا','أحيانًا'],['عادةً','عادةً'],
+['بياكل','يأكل'],['باكل','آكل'],['بتاكل','تأكل'],['بيشرب','يشرب'],['بشرب','أشرب'],
+['بيتكلم','يتكلم'],['بتتكلم','تتكلم'],['بيتعلم','يتعلم'],['بتتعلم','تتعلم'],
+['بيعمل','يفعل'],['بتعمل','تفعل'],['بيروح','يذهب'],['بروح','أذهب'],['بييجي','يأتي'],
+['بيسمع','يسمع'],['بتسمع','تسمع'],['بيقرأ','يقرأ'],['بيكتب','يكتب'],['بيحب','يحب'],
+['بحب','أحب'],['بيقدر','يستطيع'],['بيبقى','يكون'],['بتبقى','تكون'],['بنبقى','نكون'],
+['بيستخدم','يستخدم'],['بتستخدم','تستخدم'],['بيبدأ','يبدأ'],['بتبدأ','تبدأ'],
+['بيخلص','ينتهي'],['بتخلص','تنتهي'],['بيكمل','يكمل'],['بتكمل','تكمل'],
+['بيساعد','يساعد'],['بيخليك','يجعلك'],['بيخلي','يجعل'],['بتخلي','تجعل'],
+['فراخ','دجاج'],['الفراخ','الدجاج'],['لحمة','لحم'],['اللحمة','اللحم'],['جبنة','جبن'],
+['الجبنة','الجبن'],['عيش','خبز'],['العيش','الخبز'],['رز','أرز'],['الرز','الأرز'],
+['مية','ماء'],['الميه','الماء'],['قهوة','قهوة'],['شاي','شاي'],['سكر','سكر'],
+['بيضة','بيضة'],['موزة','موزة'],['تفاحة','تفاحة'],['سلطة','سلطة'],['شوربة','حساء'],
+['الشوربة','الحساء'],['خضرا','خضراء'],['حمرا','حمراء'],['صفرا','صفراء'],['بيضا','بيضاء'],
+['سخنة','ساخنة'],['باردة','باردة'],['لذيذة','لذيذة'],['طيبة','طيبة'],
+['جرسون','نادل'],['الجرسون','النادل'],['مقهى','مقهى'],['كافيه','مقهى'],
+['شغل','عمل'],['الشغل','العمل'],['فلوس','مال'],['الفلوس','المال'],['هدوم','ملابس'],
+['عربية','سيارة'],['العربية','السيارة'],['فون','هاتف'],['تليفون','هاتف'],
+['أوضة','غرفة'],['الأوضة','الغرفة'],['شقة','شقة'],['بيت','بيت'],['شارع','شارع'],
+['محطة','محطة'],['مطار','مطار'],['سوق','سوق'],['محل','متجر'],['المحل','المتجر'],
+['حاجة','شيء'],['حاجات','أشياء'],['الحاجة','الشيء'],['حد','أحد'],['واحد','واحد'],
+['ناس','ناس'],['راجل','رجل'],['ست','امرأة'],['ولد','ولد'],['بنت','فتاة'],
+['أب','أب'],['أم','أم'],['أخ','أخ'],['أخت','أخت'],['صاحب','صديق'],['أصحاب','أصدقاء'],
+['كمّل','أكمل'],['كمل','أكمل'],['ابدأ','ابدأ'],['ارجع','ارجع'],['جرّب','جرّب'],
+['اسمع','اسمع'],['اقرأ','اقرأ'],['اكتب','اكتب'],['قول','قل'],['شوف','انظر'],
+['خد','خذ'],['حط','ضع'],['سيب','اترك'],['استنى','انتظر'],['امشِ','سر'],
+['متستعجلش','لا تستعجل'],['متقفزش','لا تقفز'],['متدخلش','لا تدخل'],['متنساش','لا تنسَ'],
+['متعملش','لا تفعل'],['متقولش','لا تقل'],['متكتبش','لا تكتب'],['متلخبطش','لا تخلط'],
+['هيتسلم','سيُسلَّم'],['هيتفتح','سيُفتح'],['هيظهر','سيظهر'],['هيبقى','سيكون'],
+['اتسجلت','سُجّلت'],['اتضافت','أُضيفت'],['اتعملت','عُملت'],['اتكتبت','كُتبت'],
+['لوحده','وحده'],['لوحدها','وحدها'],['لوحدك','وحدك'],['مع بعض','معًا'],
+['ورا بعض','متتالية'],['قدام','أمام'],['ورا','خلف'],['جنب','بجانب'],['تحت','تحت'],
+['فوق','فوق'],['جوه','داخل'],['بره','خارج'],['برا','خارج'],['عند','لدى'],
+['أول ما','بمجرد أن'],['بعد ما','بعد أن'],['قبل ما','قبل أن'],['لحد ما','حتى'],
+['لحد','حتى'],['من غير','دون'],['بدل ما','بدلًا من أن'],['زي ما','كما'],['زي','مثل'],
+['أكتر','أكثر'],['أقل','أقل'],['أحسن','أفضل'],['أسهل','أسهل'],['أصعب','أصعب'],
+['أسرع','أسرع'],['أبطأ','أبطأ'],['أقوى','أقوى'],['أضعف','أضعف'],
+['هيقولك','سيخبرك'],['هيقول','سيقول'],['هتقول','ستقول'],['هتدخل','ستدخل'],['هيدخل','سيدخل'],
+['متنساهاش','لا تنسها'],['متنسهاش','لا تنسها'],['متنساش','لا تنسَ'],['هتخلّص','ستنهي'],
+['تخلّص','تنهي'],['تخلص','تنهي'],['خلّصت','أنهيت'],['خلصت','أنهيت'],['هتفتح','ستفتح'],
+['هتظهر','ستظهر'],['هيظهر','سيظهر'],['هتلاقي','ستجد'],['هتشتغل','ستعمل'],['هتكتب','ستكتب'],
+['هتقرا','ستقرأ'],['هتسمع','ستسمع'],['هتشوف','سترى'],['هيشوف','سيرى'],['هتعرف','ستعرف'],
+['هيعرف','سيعرف'],['هتفهم','ستفهم'],['هتحفظ','ستحفظ'],['هتراجع','ستراجع'],['هتذاكر','ستذاكر'],
+['هتتمرن','ستتدرب'],['هتلعب','ستلعب'],['هتنجح','ستنجح'],['هتعدي','ستتجاوز'],['هتعدّي','ستتجاوز'],
+['عدّيت','تجاوزت'],['عديت','تجاوزت'],['جبت','حصلت على'],['تجيب','تحصل على'],['يجيب','يحصل على'],
+['بيجيب','يحضر'],['بتجيب','تحضر'],['هات','أحضر'],['خلي','اجعل'],['خلّي','اجعل'],
+['عشان ما','حتى لا'],['عشان مت','حتى لا ت'],['مش عشان','ليس لأن'],['ليه كده','لماذا هكذا'],
+['كده بس','هكذا فقط'],['أي حاجة','أي شيء'],['أي حد','أي أحد'],['كل حاجة','كل شيء'],
+['مافيش حاجة','لا يوجد شيء'],['في حاجة','يوجد شيء'],['حاجة تانية','شيء آخر'],
+['تانية','أخرى'],['تاني','آخر'],['أول حاجة','أول شيء'],['آخر حاجة','آخر شيء'],
+['بيتقال','يُقال'],['بتتقال','تُقال'],['بيتنطق','يُنطق'],['بتتنطق','تُنطق'],
+['مش مفهوم','غير مفهوم'],['مفهومة','مفهومة'],['صعبة أوي','صعبة جدًا'],
+['سهلة أوي','سهلة جدًا'],['مهم أوي','مهم جدًا'],['حلو أوي','جميل جدًا'],
+['كويس أوي','جيد جدًا'],['كبير أوي','كبير جدًا'],['صغير أوي','صغير جدًا'],
+['بعيد أوي','بعيد جدًا'],['قريب أوي','قريب جدًا'],['بسرعة أوي','بسرعة كبيرة'],
+['واحدة واحدة','واحدةً واحدةً'],['خطوة خطوة','خطوةً خطوةً'],['يوم يوم','يومًا بعد يوم'],
+['كل يوم','كل يوم'],['كل أسبوع','كل أسبوع'],['كل شهر','كل شهر'],
+['من دلوقتي','من الآن'],['لحد دلوقتي','حتى الآن'],['قبل كده','قبل ذلك'],['بعد كده','بعد ذلك'],
+['مع كده','مع ذلك'],['غير كده','غير ذلك'],['زي كده','مثل ذلك'],['كده تمام','هكذا حسنًا']];
+const FUSHA_SORTED=[...FUSHA_PHRASES].sort((a,b)=>b[0].length-a[0].length);
+function fushaConvert(s){
+ if(!/[\u0600-\u06FF]/.test(s))return s;
+ let out=s;
+ for(const [eg,fu] of FUSHA_SORTED){
+  if(!out.includes(eg))continue;
+  const escRe=eg.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');
+  out=out.replace(new RegExp('(?<![\u0600-\u06FF])'+escRe+'(?![\u0600-\u06FF])','g'),fu);
+ }
+ return out}
+function applyExplainMode(root){
+ if(explainMode!=='fusha'||!root)return;
+ const walker=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,{acceptNode(n){
+  const p=n.parentElement;if(!p)return NodeFilter.FILTER_REJECT;
+  if(p.closest('script,style,textarea,input,code,[lang="fr"],.fr,[data-no-fusha]'))return NodeFilter.FILTER_REJECT;
+  return /[\u0600-\u06FF]/.test(n.nodeValue)?NodeFilter.FILTER_ACCEPT:NodeFilter.FILTER_REJECT}});
+ const nodes=[];while(walker.nextNode())nodes.push(walker.currentNode);
+ nodes.forEach(n=>{const c=fushaConvert(n.nodeValue);if(c!==n.nodeValue)n.nodeValue=c})}
+function syncExplainToggle(){$$('[data-explain]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.explain===explainMode)))}
+function setExplainMode(mode){explainMode=mode==='fusha'?'fusha':'eg';store.set('explain',explainMode);
+ syncExplainToggle();toast(explainMode==='fusha'?'الشرح بالفصحى':'الشرح بالعامية المصرية');router()}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-explain]');if(b)setExplainMode(b.dataset.explain)});
+let _fushaObs=null;
+function watchFusha(){if(_fushaObs||explainMode!=='fusha')return;
+ _fushaObs=new MutationObserver(()=>{applyExplainMode(main)});
+ _fushaObs.observe(main,{childList:true,subtree:true,characterData:true})}
+
 
 /* ===== Stage 13: professional SVG icon system (named UI patterns, no emoji) ===== */
 const ICON_PATHS={
@@ -110,8 +242,8 @@ let muted=store.get('muted',false);
 /* Stage 22: heavy data (deep vocab, culture, reading-comp, extra phrases,
    audio map ≈1.9MB) loads after first paint / on demand, not upfront.
    The service worker still precaches it in the background for offline. */
-const MF_LAZY={audio:'data/audio-map.js?v=33',extra:'data/extra.js?v=33',culture:'data/culture.js?v=33',rc:'data/reading-comp.js?v=33',
- libA:'data/library-a.js?v=33',libX:'data/library-extra.js?v=33',slang:'data/slang.js?v=33',libB:'data/library-b.js?v=33',libC:'data/library-c.js?v=33',lib31a:'data/library31-a.js?v=33',lib31b:'data/library31-b.js?v=33',practice:'data/practice31.js?v=33',deepA1:'data/deep-a1.js?v=33',deepA2:'data/deep-a2.js?v=33',deepB1:'data/deep-b1.js?v=33',deepB2:'data/deep-b2.js?v=33',deepC1:'data/deep-c1.js?v=33',deepC2:'data/deep-c2.js?v=33'};
+const MF_LAZY={audio:'data/audio-map.js?v=34',extra:'data/extra.js?v=34',culture:'data/culture.js?v=34',rc:'data/reading-comp.js?v=34',
+ libA:'data/library-a.js?v=34',libX:'data/library-extra.js?v=34',slang:'data/slang.js?v=34',libB:'data/library-b.js?v=34',libC:'data/library-c.js?v=34',lib31a:'data/library31-a.js?v=34',lib31b:'data/library31-b.js?v=34',practice:'data/practice31.js?v=34',deepA1:'data/deep-a1.js?v=34',deepA2:'data/deep-a2.js?v=34',deepB1:'data/deep-b1.js?v=34',deepB2:'data/deep-b2.js?v=34',deepC1:'data/deep-c1.js?v=34',deepC2:'data/deep-c2.js?v=34'};
 const _lazyDone={};
 function loadLazy(name){if(_lazyDone[name])return _lazyDone[name];
  _lazyDone[name]=new Promise(res=>{const s=document.createElement('script');s.src=MF_LAZY[name];
@@ -277,12 +409,12 @@ function levelProgress(lv){const us=D[lv].units;const d=us.filter(u=>state.done[
    verified against data/*.js + data/deep-*.js (deep files load lazily, so the
    count is fixed here instead of flickering 180 → 720 after preload). */
 const LEVEL_META={
- A1:{icon:'sprout',dur:'<bdi dir="ltr">60–100</bdi> ساعة · حوالي 3 شهور',desc:'عرّف بنفسك، اطلب في المقهى، واتعامل في مواقف يومية بسيطة بثقة.'},
- A2:{icon:'compass',dur:'<bdi dir="ltr">100–150</bdi> ساعة · حوالي <bdi dir="ltr">4–6</bdi> شهور',desc:'سافر واحجز واحكِ عن يومك وخططك بجمل واضحة ومترابطة.'},
- B1:{icon:'users',dur:'<bdi dir="ltr">150–200</bdi> ساعة · حوالي <bdi dir="ltr">6–12</bdi> شهر',desc:'اشتغل وعبّر عن رأيك واحكِ تجاربك من غير ما تقف كتير.'},
- B2:{icon:'feather',dur:'حوالي 200 ساعة · حوالي سنة',desc:'ناقش وحلّل واكتب مقالات منظمة بطلاقة قريبة من أهل اللغة.'},
- C1:{icon:'grad',dur:'<bdi dir="ltr">200+</bdi> ساعة · حوالي سنة أو أكتر',desc:'عبّر بدقة أكاديمية ومهنية، وافهم النصوص الصعبة بعمق.'},
- C2:{icon:'crown',dur:'<bdi dir="ltr">200+</bdi> ساعة · حوالي سنة أو أكتر',desc:'إتقان أسلوبي كامل: دقة وبلاغة وفهم لكل ظلال المعنى.'}};
+ A1:{icon:'sprout',dur:'حوالي <bdi dir="ltr">100</bdi> ساعة تراكمية · هدف <bdi dir="ltr">1,000</bdi> كلمة',desc:'عرّف بنفسك، اطلب في المقهى، واتعامل في مواقف يومية بسيطة بثقة.'},
+ A2:{icon:'compass',dur:'<bdi dir="ltr">250</bdi> ساعة تراكمية · هدف <bdi dir="ltr">2,000</bdi> كلمة',desc:'سافر واحجز واحكِ عن يومك وخططك بجمل واضحة ومترابطة.'},
+ B1:{icon:'users',dur:'<bdi dir="ltr">400</bdi> ساعة تراكمية · هدف <bdi dir="ltr">3,000</bdi> كلمة',desc:'اشتغل وعبّر عن رأيك واحكِ تجاربك من غير ما تقف كتير.'},
+ B2:{icon:'feather',dur:'<bdi dir="ltr">600</bdi> ساعة تراكمية · هدف <bdi dir="ltr">5,000</bdi> كلمة',desc:'ناقش وحلّل واكتب مقالات منظمة بطلاقة قريبة من أهل اللغة.'},
+ C1:{icon:'grad',dur:'<bdi dir="ltr">800</bdi> ساعة تراكمية · هدف <bdi dir="ltr">8,000</bdi> كلمة',desc:'عبّر بدقة أكاديمية ومهنية، وافهم النصوص الصعبة بعمق.'},
+ C2:{icon:'crown',dur:'<bdi dir="ltr">1000–1200</bdi> ساعة تراكمية · هدف <bdi dir="ltr">10,000+</bdi> كلمة',desc:'إتقان أسلوبي كامل: دقة وبلاغة وفهم لكل ظلال المعنى.'}};
 const LEVEL_VOCAB=720;
 function segProgressHTML(lv){const done=D[lv].units.filter(u=>state.done[lv+'-'+u.id]).length;
  return `<div class="lc-progress"><div class="seg-progress" role="progressbar" aria-label="تقدم مستوى ${lv}: ${done} من 12 وحدة" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${levelProgress(lv)}">${D[lv].units.map(u=>`<i class="${state.done[lv+'-'+u.id]?'on':''}"></i>`).join('')}</div><span class="lc-pct">${levelProgress(lv)}%</span></div>`}
@@ -296,7 +428,7 @@ function levelCardHTML(lv,opts={}){const L=D[lv],m=LEVEL_META[lv],pc=levelProgre
   <ul class="lc-meta">
    <li>${icon('clock')}<span>${m.dur}</span></li>
    <li>${icon('layers')}<span>12 وحدة بالترتيب</span></li>
-   <li>${icon('book')}<span>${LEVEL_VOCAB} كلمة بصوتها</span></li>
+   <li>${icon('book')}<span>${LEVEL_VOCAB} كلمة بصوتها في المستوى · الهدف التراكمي ${LEVEL_SPEC[lv].cumWords.toLocaleString('en-US')} كلمة</span></li>
   </ul>
   ${segProgressHTML(lv)}
   ${opts.units?`<details class="lc-units"><summary>${icon('layers')} وحدات المستوى بالترتيب</summary>
@@ -314,7 +446,7 @@ function viewLevels(){const nxt=nextUnit();
   <li><b>١</b><div><strong>حدّد نقطة بدايتك:</strong> لو صفر خالص ابدأ من A1 وحدة 1 على طول. لو درست فرنساوي قبل كده، اعمل <a href="#/placement">اختبار المستوى</a> الأول وهو هيقولك تبدأ منين.</div></li>
   <li><b>٢</b><div><strong>امشِ وحدة وحدة بالترتيب</strong> جوه كل مستوى (1 ← 12)، ومتقفزش لوحدة بعدها قبل ما تخلّص اللي قبلها — كل وحدة مبنية على اللي قبلها.</div></li>
   <li><b>٣</b><div><strong>بعد كل درس:</strong> حلّ التمارين واختبار الوحدة، وكلمات الوحدة هتدخل <a href="#/review">المراجعة الذكية</a> لوحدها عشان متنساهاش.</div></li>
-  <li><b>٤</b><div><strong>في نهاية كل مستوى</strong> اعمل امتحان المستوى (على نمط DELF/DALF)، وبعدين اطلع للمستوى اللي بعده: A1 ← A2 ← B1 ← B2 ← C1 ← C2.</div></li>
+  <li><b>٤</b><div><strong>في نهاية كل مستوى</strong> اعمل امتحان المستوى (على نمط DELF/DALF)، ولو جبت 70% على الأقل اطلع للمستوى اللي بعده: A1 ← A2 ← B1 ← B2 ← C1 ← C2.</div></li>
  </ol>
  ${nxt?`<p><a class="btn gold" href="#/lesson/${nxt.lv}/${nxt.u.id}">${Object.keys(state.done).length?'كمّل من حيث وقفت':'ابدأ أول درس'}: ${nxt.lv} · وحدة ${nxt.u.id} — ${esc(nxt.u.titleAr)}</a></p>`
       :`<p><strong>خلّصت كل الوحدات!</strong> راجع من <a href="#/review">المراجعة الذكية</a> أو أعد امتحانات المستويات.</p>`}
@@ -346,7 +478,15 @@ function viewLevel(lv){const L=D[lv];if(!L)return view404();
  <div class="card roadmap-card"><h3>طريقك في المستوى ده</h3>
  <p>امشِ على الوحدات <strong>بالترتيب من 1 لحد 12</strong>، ومتدخلش وحدة جديدة قبل ما تخلّص تمارين واختبار اللي قبلها — كل وحدة بتستخدم كلمات وقواعد اللي قبلها.
  ${first?`نقطة بدايتك دلوقتي: <strong>وحدة ${first.id} — ${esc(first.titleAr)}</strong>.`:'خلّصت وحدات المستوى كله، اعمل امتحان المستوى تحت.'}</p>
- <p class="muted">مدة المستوى الواقعية (إطار CEFR الأوروبي): <strong>${LEVEL_HOURS[lv]}</strong> — امشِ وحدة وحدة ومتستعجلش، المستوى الحقيقي بيتبني بالتكرار والمراجعة.</p></div>
+ <p class="muted">مدة المستوى الواقعية (إطار CECRL الأوروبي والمجلد المصاحب 2020): <strong>${LEVEL_HOURS[lv]}</strong> — امشِ وحدة وحدة ومتستعجلش، المستوى الحقيقي بيتبني بالتكرار والمراجعة.</p>
+ <p><strong>موضوعات المستوى:</strong> ${LEVEL_SPEC[lv].topics}.</p>
+ <p><strong>قواعد المستوى:</strong> ${LEVEL_SPEC[lv].grammar}.</p>
+ <p class="muted">كل وحدة فيها: هدف «أقدر أعمل كذا»، مفردات، قاعدة، نطق، استماع، قراءة، محادثة، كتابة، تمارين بتصحيح، ومراجعة بالتكرار المتباعد. وفي نهاية المستوى امتحان على نمط ${lv[0]==='C'?'DALF':'DELF'} للمهارات الأربع — <strong>بوابة الانتقال في MF: 70% على الأقل</strong> قبل ما نرشّح لك المستوى اللي بعده.</p>
+ ${(()=>{const i=LEVELS.indexOf(lv);if(!i)return'';const prev=LEVELS[i-1],sc=state.tests['exam-'+prev];
+   return sc==null?`<p class="feedback">تنبيه ترتيب: لسه ما عملتش امتحان ${prev}. الأفضل تخلّصه وتجيب 70% على الأقل قبل ما تبدأ ${lv} بجد — بس تقدر تتصفح الوحدات عادي.</p>`
+   :sc<70?`<p class="feedback no">آخر امتحان ${prev} كان ${sc}% — أقل من بوابة 70%. راجع ${prev} وأعد الامتحان قبل ما تكمل في ${lv}، عشان ما تبنيش على أساس ناقص.</p>`
+   :`<p class="feedback ok">عدّيت بوابة ${prev} بنتيجة ${sc}% (70% على الأقل) — كمّل في ${lv} بثقة.</p>`})()}
+ </div>
  <ol class="unit-path">
  ${L.units.map(u=>{const done=state.done[lv+'-'+u.id];const isNext=first&&u.id===first.id;
   return `<li class="unit-step${done?' is-done':''}${isNext?' is-next':''}" style="--c:${L.color}">
@@ -698,7 +838,7 @@ function viewExam(lv){if(!D[lv])return view404();
  main.innerHTML=`<div class="card"><h2 class="title">${icon('grad','section-icon')} امتحان نهاية مستوى ${lv}</h2>
  <p>محاكاة على نمط ${examName}: <strong>${ex.length} سؤال</strong> في أربع مهارات — مفردات وقواعد واستماع (بصوت مسجل) وقراءة وفهم —
  وبعدها إنتاج كتابي وشفهي بتقييم ذاتي. الوقت: <strong>${minutes} دقيقة</strong>، ولما يخلص الامتحان هيتسلم لوحده.
- النجاح من 50% في المجموع، وبشرط ما تنزلش عن 5/25 (20%) في أي مهارة، زي الامتحان الحقيقي.</p>
+ النجاح في المحاكاة من 50% في المجموع، وبشرط ما تنزلش عن 5/25 (20%) في أي مهارة، زي الامتحان الحقيقي. <strong>وبوابة الانتقال في MF أعلى: 70% على الأقل</strong> عشان نرشّح لك المستوى اللي بعده.</p>
  <div class="skill-chips">${['vocab','grammar','listening','reading','writing','speaking'].map(k=>`<span class="pill">${icon(SKILLS[k][1])} ${SKILLS[k][0]}</span>`).join('')}</div>
  <p><button class="btn gold" id="startExam">ابدأ الامتحان (${minutes} دقيقة)</button>
  <a class="btn ghost" href="#/level/${lv}">ارجع لخطة ${lv}</a></p></div>`;
@@ -716,7 +856,7 @@ function viewExam(lv){if(!D[lv])return view404();
     submitted=true;clearInterval(timer);
     const pct=Math.round(c/t*100),scores=skillScores(ex,results);
     const weak=Object.entries(scores).filter(([,v])=>v.t&&v.c/v.t<.2);
-    const pass=pct>=50&&!weak.length;
+    const pass=pct>=50&&!weak.length;const gate=pct>=70&&!weak.length;const nextLv=LEVELS[LEVELS.indexOf(lv)+1];
     state.tests['exam-'+lv]=pct;save();if(pass)addXP(100,'لامتحان المستوى');
     const writeKey='exam-'+lv,wr=state.writing[writeKey]||{text:'',checks:[]};
     $('#qResult').innerHTML=`<div class="card"><div class="celebrate" style="text-align:center">${icon(pass?'trophy':'heart')}</div>
@@ -724,6 +864,8 @@ function viewExam(lv){if(!D[lv])return view404();
     <h4>نتيجتك في كل مهارة (من 25 زي ${examName})</h4>${skillBarsHTML(scores)}
     ${weak.length?`<p class="feedback no">مهارة نزلت عن 5/25: ${weak.map(([k])=>SKILLS[k][0]).join('، ')} — في الامتحان الحقيقي ده معناه رسوب حتى لو المجموع عالي. ركّز عليها وارجع.</p>`:''}
     ${pct<50?`<p class="muted">المجموع أقل من 50% — راجع وحدات ${lv} بالترتيب وحاول تاني.</p>`:''}
+    ${gate?`<p class="feedback ok">عدّيت بوابة الانتقال (70% على الأقل)${nextLv?` — جاهز تطلع لمستوى ${nextLv}`:' — ده أعلى مستوى، كمّل قراءة وممارسة'}.</p>`
+      :pass?`<p class="feedback">نجحت في المحاكاة، بس لسه ما عدّيتش بوابة الانتقال 70% — راجع أضعف مهاراتك وأعد الامتحان قبل ما تطلع للمستوى اللي بعده.</p>`:''}
     <div style="text-align:start"><h3>${icon('pen','section-icon')} إنتاج كتابي (زي ${examName})</h3>
     <p>${esc(prod.writing?.prompt||'')}</p>
     <textarea id="examWrite" rows="6" aria-label="إنتاجك الكتابي" placeholder="Écris ici…">${esc(wr.text)}</textarea>
@@ -734,7 +876,7 @@ function viewExam(lv){if(!D[lv])return view404();
     <p>اتكلم دقيقتين عن موضوع الوحدة «${esc(prod.titleAr)}» من غير ما تقرا، وسجّل نفسك من صفحة النطق وقارن.</p>
     <p><a class="btn small" href="#/pronunciation">افتح مدرب النطق</a></p></div>
     <p><a class="btn" href="#/level/${lv}">خطة مستوى ${lv}</a>
-    ${pass&&lv!=='C2'?`<a class="btn gold" href="#/level/${LEVELS[LEVELS.indexOf(lv)+1]}">اطلع للمستوى اللي بعده</a>`:''}</p></div>`;
+    ${gate&&nextLv?`<a class="btn gold" href="#/level/${nextLv}">اطلع للمستوى اللي بعده (${nextLv})</a>`:''}</p></div>`;
     wireWritingBox(writeKey,'#examWrite','#examWordCount','#examSaved','#examChecks',
      ['جاوبت على المطلوب في السؤال كله','عدد الكلمات مناسب للمستوى','راجعت الاتفاق والتصريف','استخدمت روابط بين الجمل','كل جملة بتبدأ بحرف كبير وبتنتهي بنقطة']);
     $('#qResult').scrollIntoView({behavior:'smooth',block:'start'})},
@@ -815,10 +957,18 @@ function viewVocab(){main.innerHTML=`<h2 class="title">${icon('book','section-ic
  else ensureDictData().then(()=>{if($('#dictQ'))render()})}
 function viewGrammar(){const totalRules=LEVELS.reduce((n,lv)=>n+new Set(D[lv].units.map(u=>u.grammar.title)).size,0);
  const rules={};let ri=0;
+ const SUPP=[['Le passé récent — الماضي القريب (A2)','لما حاجة حصلت من لحظات: venir de + infinitif. مثال: Je viens de manger = لسه واكل دلوقتي.',
+  [['Je viens de finir mes devoirs.','لسه مخلّص واجبي دلوقتي.'],['Elle vient de partir.','هي لسه ماشية من لحظات.'],['Nous venons d\u2019arriver à Paris.','احنا لسه واصلين باريس.']]],
+  ['L\u2019infinitif passé — المصدر الماضي (B2)','بعد après: après avoir / être + participe passé، لما الفاعل واحد. مثال: Après avoir mangé, je suis sorti.',
+  [['Après avoir étudié, elle a réussi.','بعد ما ذاكرت، نجحت.'],['Après être arrivé, il a téléphoné.','بعد ما وصل، اتصل.'],['Merci d\u2019avoir attendu.','شكرًا إنك استنيت.']]]];
  main.innerHTML=`<h2 class="title">${icon('blocks','section-icon')} مرجع القواعد</h2>
  <p class="muted">${totalRules} قاعدة مرتبة بالمستوى وبترتيب ظهورها في الوحدات، كل واحدة بشرح وتركيب وأمثلة بصوتها وأخطاء شائعة واختبار سريع. اختر مستواك أو ابحث، وافتح القاعدة اللي عايز تراجعها — ولو لسه بتتعلمها أول مرة، ادرسها جوه درسها بالترتيب.</p>
  <input id="gramQ" type="search" placeholder="ابحث في القواعد بالفرنساوي أو العربي… (مثال: subjonctif أو الماضي)" aria-label="بحث في القواعد">
  <p class="muted" id="gramCount" aria-live="polite"></p>
+ <section class="block"><h3>قواعد تكميلية من منهج CECRL</h3>
+ ${SUPP.map(([t,d,exs])=>`<article class="card"><h4><span class="fr" lang="fr">${esc(t.split(' — ')[0])}</span> — ${esc(t.split(' — ')[1]||'')}</h4><p>${esc(d)}</p>
+ ${exs.map(([fr,ar])=>`<p class="grammar-ex"><span class="fr" lang="fr">${esc(fr)}</span> ${speakBtn(fr)}<br><span class="muted">${esc(ar)}</span></p>`).join('')}</article>`).join('')}
+ </section>
  <div class="filter-pills" role="group" aria-label="تصفية حسب المستوى">
   <button type="button" data-glv="" aria-pressed="true">كل المستويات</button>
   ${LEVELS.map(lv=>`<button type="button" data-glv="${lv}" aria-pressed="false">${lv}</button>`).join('')}
@@ -1270,7 +1420,7 @@ function viewDashboard(){const done=Object.keys(state.done).length;checkBadges()
  $('#resetBtn').onclick=()=>{if(confirm('متأكد؟ هيتمسح كل تقدمك.')){state=cleanState(null);save();viewDashboard()}}}
 
 /* Study plan generated from current level + target + minutes/day (CEFR hours). */
-const LEVEL_HOURS_NUM={A1:80,A2:125,B1:175,B2:200,C1:220,C2:220};
+const LEVEL_HOURS_NUM={A1:100,A2:150,B1:150,B2:200,C1:200,C2:300}; /* per-level hours; cumulative 100/250/400/600/800/1100 (CECRL spec) */
 function buildPlan(level,target,minutes,daysPerWeek){
  const li=LEVELS.indexOf(level),ti=Math.max(li,LEVELS.indexOf(target));
  const levels=LEVELS.slice(li,ti+1);
@@ -1603,6 +1753,7 @@ function router(){if(location.hash==='#main'){main.focus();return}
  const need=page==='lesson'?['extra','rc','deep'+a]:page==='culture'?['culture','slang']:page==='library'?['libA','libB','libC','libX','lib31a','lib31b']:page==='practice'?['practice']:page==='placement'?LEVELS.map(l=>'deep'+l):page==='exam'?['deep'+a]:[];
  if(need.length&&need.some(n=>!lazyReady(n))){const hash=location.hash;
   Promise.all(need.map(loadLazy)).then(()=>{if(location.hash===hash)router()})}
+ applyExplainMode(main);watchFusha();syncExplainToggle();
  main.focus({preventScroll:true})}
 const backBtnEl=$('#backBtn');if(backBtnEl)backBtnEl.onclick=goBack;
 window.addEventListener('hashchange',router);

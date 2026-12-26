@@ -1178,3 +1178,11 @@ section.block,.block{margin:2rem 0}
 .footer nav a{min-height:32px;font-size:.84rem}
 .footer-social{margin:.1rem 0 0}
 .footer .footer-col{display:flex;flex-direction:row;flex-wrap:wrap;justify-content:center;gap:.2rem 1.3rem}
+
+/* Stage 33: explanation dialect toggle (drawer) */
+.explain-toggle{display:flex;align-items:center;gap:.45rem;padding:.7rem 1rem .2rem;flex-wrap:wrap}
+.explain-label{font-weight:700;font-size:.92rem;margin-inline-end:.2rem}
+.explain-toggle button{border:1.5px solid var(--border,#d8d5cc);background:var(--surface,#fff);color:inherit;
+ border-radius:999px;padding:.42rem .95rem;font:inherit;font-weight:700;cursor:pointer;min-height:40px}
+.explain-toggle button[aria-pressed="true"]{background:#0b3478;border-color:#0b3478;color:#fff}
+.feedback.ok{background:#e7f6ec;border:1px solid #9fd3ae}
