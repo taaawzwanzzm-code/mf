@@ -1,22 +1,29 @@
-const CACHE='mf-v15-stage14';
+const CACHE='mf-v16-stage15';
 const CORE=['./','index.html','css/style.css','js/app.js','assets/logo.svg','assets/photos/hero-paris.webp','assets/photos/hero-paris-sm.webp','assets/photos/bridge-sm.webp','assets/photos/cafe-sm.webp','assets/photos/study-sm.webp','assets/photos/library-sm.webp','assets/photos/croissant-sm.webp','assets/photos/eiffel-sm.webp','manifest.webmanifest','version.json',
 'data/a1.js','data/a2.js','data/b1.js','data/b2.js','data/c1.js','data/c2.js',
 'data/parts/s2-a1a.js','data/parts/s2-a1b.js','data/parts/s2-a2a.js','data/parts/s2-a2b.js','data/stage2-loader.js',
 'data/parts/s3-b1a.js','data/parts/s3-b1b.js','data/parts/s3-b2a.js','data/parts/s3-b2b.js','data/stage3-loader.js',
-'data/audio-map.js','data/parts/s4-c1a.js','data/parts/s4-c1b.js','data/parts/s4-c2a.js','data/parts/s4-c2b.js','data/stage4-loader.js'];
-self.addEventListener('install',e=>{e.waitUntil(caches.open(CACHE).then(c=>c.addAll(CORE)).then(()=>self.skipWaiting()))});
+'data/audio-map.js','data/extra.js','data/parts/s4-c1a.js','data/parts/s4-c1b.js','data/parts/s4-c2a.js','data/parts/s4-c2b.js','data/stage4-loader.js'];
+self.addEventListener('install',e=>{e.waitUntil(caches.open(CACHE)
+ .then(c=>Promise.allSettled(CORE.map(u=>c.add(u))))
+ .then(()=>self.skipWaiting()))});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k.startsWith('mf-')&&k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});
 self.addEventListener('fetch',e=>{
  if(e.request.method!=='GET')return;
  const url=new URL(e.request.url);
+ if(url.origin!==self.location.origin)return; /* fonts/CDN: network as-is */
  const isAsset=/\.(mp3|png|jpg|jpeg|webp|svg|woff2?|ttf)$/i.test(url.pathname);
  if(isAsset){ /* cache-first: audio/images/fonts rarely change */
   e.respondWith(caches.match(e.request,{ignoreSearch:true}).then(hit=>hit||fetch(e.request).then(res=>{
-   if(res.ok){const copy=res.clone();caches.open(CACHE).then(c=>c.put(e.request,copy))}return res})));
+   if(res.ok){const copy=res.clone();caches.open(CACHE).then(c=>c.put(e.request,copy))}return res}
+  ).catch(()=>new Response('',{status:504,statusText:'Offline'}))));
   return;
  }
  /* network-first: HTML/CSS/JS/data/version always fresh when online, cache fallback offline */
  e.respondWith(fetch(e.request).then(res=>{
    if(res.ok&&!url.pathname.endsWith('version.json')){const copy=res.clone();caches.open(CACHE).then(c=>c.put(e.request,copy))}return res;
-  }).catch(()=>caches.match(e.request,{ignoreSearch:true}).then(hit=>hit||caches.match('index.html'))));
+  }).catch(()=>caches.match(e.request,{ignoreSearch:true}).then(hit=>{
+    if(hit)return hit;
+    if(e.request.mode==='navigate')return caches.match('index.html');
+    return new Response('',{status:504,statusText:'Offline'});})));
 });

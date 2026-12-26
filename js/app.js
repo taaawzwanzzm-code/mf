@@ -1,5 +1,5 @@
 'use strict';
-const MF_BUILD=15;
+const MF_BUILD=16;
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const LEVELS=['A1','A2','B1','B2','C1','C2'];
@@ -11,15 +11,29 @@ if(window.applyStage4)applyStage4();
 const allUnits=()=>LEVELS.flatMap(lv=>(D[lv]?.units||[]).map(u=>({lv,u})));
 const allWords=()=>allUnits().flatMap(({lv,u})=>u.vocab.map(w=>({...w,lv,unit:u.id,topic:u.titleAr})));
 const store={get(k,d){try{const v=localStorage.getItem('mf.'+k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem('mf.'+k,JSON.stringify(v))}catch(e){}}};
-const DEFSTATE={xp:0,done:{},tests:{},srs:{},streak:0,lastDay:'',badges:[],plan:null};
-function cleanState(v){const o=(v&&typeof v==='object'&&!Array.isArray(v))?v:{};const obj=x=>(x&&typeof x==='object'&&!Array.isArray(x))?x:{};
- return{xp:Number.isFinite(+o.xp)?+o.xp:0,done:obj(o.done),tests:obj(o.tests),srs:obj(o.srs),
- streak:Number.isFinite(+o.streak)?+o.streak:0,lastDay:typeof o.lastDay==='string'?o.lastDay:'',
- badges:Array.isArray(o.badges)?o.badges.filter(x=>typeof x==='string'):[],plan:obj(o.plan).days?{days:+o.plan.days||0,perWeek:+o.plan.perWeek||0,start:String(o.plan.start||'')}:null}}
+const DEFSTATE={xp:0,done:{},tests:{},srs:{},streak:0,lastDay:'',badges:[],plan:null,placement:''};
+function cleanState(v){const o=(v&&typeof v==='object'&&!Array.isArray(v))?v:{};
+ const obj=x=>(x&&typeof x==='object'&&!Array.isArray(x))?x:{};
+ const num=(x,lo,hi)=>Number.isFinite(+x)?Math.min(hi,Math.max(lo,+x)):lo;
+ const dateOk=x=>typeof x==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(x);
+ const scores={};Object.entries(obj(o.done)).forEach(([k,val])=>{if(/^(A1|A2|B1|B2|C1|C2)-\d{1,2}$/.test(k))scores[k]=num(val===true?100:val,0,100)});
+ const tests={};Object.entries(obj(o.tests)).forEach(([k,val])=>{if(/^(exam-(A1|A2|B1|B2|C1|C2)|(A1|A2|B1|B2|C1|C2)-\d{1,2}|placement)$/.test(k))tests[k]=num(val,0,100)});
+ const srs={};Object.entries(obj(o.srs)).slice(0,5000).forEach(([k,c])=>{c=obj(c);
+  if(typeof c.fr==='string'&&c.fr&&typeof c.ar==='string')srs[String(k).slice(0,120)]={fr:c.fr.slice(0,200),ar:c.ar.slice(0,200),
+   ipa:typeof c.ipa==='string'?c.ipa.slice(0,60):'',audio:typeof c.audio==='string'&&/^[\w./-]+$/.test(c.audio)?c.audio:'',
+   due:dateOk(c.due)?c.due:today(),step:Math.round(num(c.step,0,6))}});
+ const badges=['first','ten','half','all','xp500','xp2000','streak7'];
+ return{xp:Math.round(num(o.xp,0,1000000)),done:scores,tests,srs,
+ streak:Math.round(num(o.streak,0,3650)),lastDay:dateOk(o.lastDay)?o.lastDay:'',
+ badges:Array.isArray(o.badges)?o.badges.filter(x=>badges.includes(x)):[],
+ plan:obj(o.plan).days?{days:Math.round(num(o.plan.days,1,3650)),perWeek:Math.round(num(o.plan.perWeek,0,72)),start:dateOk(o.plan.start)?o.plan.start:''}:null,
+ placement:typeof o.placement==='string'&&LEVELS.includes(o.placement)?o.placement:''}}
 let state=cleanState(store.get('state',DEFSTATE));
 const save=()=>store.set('state',state);
-function today(){const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
-function touchStreak(){const t=today();if(state.lastDay!==t){const y=new Date(Date.now()-864e5).toISOString().slice(0,10);state.streak=state.lastDay===y?state.streak+1:1;state.lastDay=t;save()}}
+function fmtDay(d){return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
+function today(){return fmtDay(new Date())}
+function addDaysLocal(n){const d=new Date();d.setDate(d.getDate()+n);return fmtDay(d)}
+function touchStreak(){const t=today();if(state.lastDay!==t){state.streak=state.lastDay===addDaysLocal(-1)?state.streak+1:1;state.lastDay=t;save()}}
 function addXP(n,why){state.xp+=n;touchStreak();checkBadges();save();toast(`+${n} XP ${why||''}`)}
 function checkBadges(){const done=Object.keys(state.done).length;const b=[['first','أول وحدة',done>=1],['ten','10 وحدات',done>=10],['half','نص الطريق',done>=36],['all','C2 كامل',done>=72],['xp500','500 XP',state.xp>=500],['xp2000','2000 XP',state.xp>=2000],['streak7','أسبوع متواصل',state.streak>=7]];
  state.badges=b.filter(x=>x[2]).map(x=>x[0]);}
@@ -76,36 +90,46 @@ function decorateNav(){document.querySelectorAll('.nav a,.mobile-nav a,.footer n
 /* audio */
 let muted=store.get('muted',false);
 function beep(ok=true){if(muted)return;try{const ctx=beep.ctx||(beep.ctx=new(window.AudioContext||window.webkitAudioContext)());const o=ctx.createOscillator(),g=ctx.createGain();o.frequency.value=ok?880:220;g.gain.setValueAtTime(.08,ctx.currentTime);g.gain.exponentialRampToValueAtTime(.001,ctx.currentTime+.18);o.connect(g).connect(ctx.destination);o.start();o.stop(ctx.currentTime+.2)}catch(e){}}
-let curAudio=null,curCtl=null;
+let curAudio=null,curCtl=null,curSlow=false;
+const normAudioKey=t=>String(t??'').toLowerCase().replace(/[\u2019\u2018`]/g,"'")
+ .replace(/[«»"\u201c\u201d]/g,'').replace(/\s+/g,' ').replace(/\s+([.,!?;:])/g,'$1')
+ .trim().replace(/[.!?…]+$/,'').trim();
+let _audioNorm=null;
 function resolveAudio(text,audioFile){
  if(audioFile)return audioFile;
  const map=window.MF_AUDIO_MAP||{};
  if(map[text])return map[text];
- const alt=String(text).replace(/’/g,"'").replace(/\s+/g,' ').trim();
- if(map[alt])return map[alt];
- const alt2=String(text).replace(/'/g,'’');
- if(map[alt2])return map[alt2];
- return ''}
+ if(!_audioNorm){_audioNorm={};Object.keys(map).forEach(k=>{const n=normAudioKey(k);if(n&&!_audioNorm[n])_audioNorm[n]=map[k]})}
+ return _audioNorm[normAudioKey(text)]||''}
+function clearCtl(){if(curCtl){curCtl.classList.remove('playing','paused','slow-on');
+ const pb=curCtl.querySelector('[data-act="play"]');
+ if(pb){pb.innerHTML=icon('play');pb.setAttribute('aria-label','تشغيل الصوت')}curCtl=null}curSlow=false}
 function stopAudio(){if(curAudio){try{curAudio.pause();curAudio.currentTime=0}catch(e){}curAudio=null}
- if(curCtl){curCtl.classList.remove('playing','paused');const pb=curCtl.querySelector('[data-act="play"]');if(pb){pb.innerHTML=icon('play');pb.setAttribute('aria-label','تشغيل الصوت')}curCtl=null}
- try{speechSynthesis.cancel()}catch(e){}}
+ clearCtl();try{speechSynthesis.cancel()}catch(e){}}
 function speak(text,slow=false,audioFile='',ctl=null){
  const file=resolveAudio(text,audioFile);
- if(!file){speakTTS(text,slow);return}
- if(curCtl===ctl&&curAudio&&!slow){ /* toggle pause/resume */
-  if(curAudio.paused){curAudio.play();ctl.classList.add('playing');ctl.classList.remove('paused');ctl.querySelector('[data-act="play"]').innerHTML=icon('pause')}
-  else{curAudio.pause();ctl.classList.remove('playing');ctl.classList.add('paused');ctl.querySelector('[data-act="play"]').innerHTML=icon('play')}
+ if(!file){stopAudio();speakTTS(text,slow);return}
+ if(ctl&&curCtl===ctl&&curAudio&&!curAudio.ended){
+  if(slow===curSlow){ /* same speed: toggle pause/resume */
+   if(curAudio.paused){curAudio.play().catch(()=>{});ctl.classList.add('playing');ctl.classList.remove('paused');
+    ctl.querySelector('[data-act="play"]').innerHTML=icon('pause')}
+   else{curAudio.pause();ctl.classList.remove('playing');ctl.classList.add('paused');
+    ctl.querySelector('[data-act="play"]').innerHTML=icon('play')}}
+  else{ /* switch speed in place, keep position */
+   curSlow=slow;curAudio.playbackRate=slow?.65:1;ctl.classList.toggle('slow-on',!!slow);
+   if(curAudio.paused){curAudio.play().catch(()=>{});ctl.classList.add('playing');ctl.classList.remove('paused');
+    ctl.querySelector('[data-act="play"]').innerHTML=icon('pause')}}
   return}
  stopAudio();
- const a=new Audio(file);curAudio=a;curCtl=ctl;
+ const a=new Audio(file);curAudio=a;curCtl=ctl;curSlow=!!slow;
  a.playbackRate=slow?.65:1;try{a.preservesPitch=true}catch(e){}
  if(ctl){ctl.classList.add('playing');ctl.classList.toggle('slow-on',!!slow);
   const pb=ctl.querySelector('[data-act="play"]');if(pb){pb.innerHTML=icon('pause');pb.setAttribute('aria-label','إيقاف مؤقت')}}
- const done=()=>{if(curAudio===a)stopAudio()};
- a.onended=done;
- a.onerror=()=>{done();speakTTS(text,slow)};
- a.play().catch(()=>{done();speakTTS(text,slow)})}
-function speakTTS(text,slow){try{const u=new SpeechSynthesisUtterance(text);u.lang='fr-FR';u.rate=slow?.55:.92;const v=speechSynthesis.getVoices().find(v=>v.lang&&v.lang.startsWith('fr'));if(v)u.voice=v;speechSynthesis.cancel();speechSynthesis.speak(u)}catch(e){toast('الصوت غير متاح في هذا المتصفح')}}
+ let fellBack=false;
+ const fallback=()=>{if(fellBack||curAudio!==a)return;fellBack=true;curAudio=null;clearCtl();speakTTS(text,slow)};
+ a.onended=()=>{if(curAudio===a){curAudio=null;clearCtl()}};
+ a.onerror=fallback;
+ a.play().catch(fallback)}
 const speakBtn=(text,audio='')=>`<span class="audio-ctl" role="group" aria-label="أدوات الصوت"><button type="button" class="ac-btn ac-play" data-act="play" data-speak="${esc(text)}" data-audio="${esc(audio)}" aria-label="تشغيل الصوت" title="اسمع النطق">${icon('play')}</button><button type="button" class="ac-btn ac-stop" data-act="stop" aria-label="إيقاف الصوت" title="إيقاف">${icon('stop')}</button><button type="button" class="ac-btn ac-slow" data-act="slow" data-speak="${esc(text)}" data-audio="${esc(audio)}" aria-label="نطق بطيء" title="ببطء">${icon('gauge')}<span class="ac-slow-label">بطيء</span></button></span>`;
 document.addEventListener('click',e=>{
  const stop=e.target.closest('[data-act="stop"]');
@@ -113,7 +137,13 @@ document.addEventListener('click',e=>{
  const b=e.target.closest('[data-speak]');
  if(b)speak(b.dataset.speak,b.dataset.act==='slow',b.dataset.audio,b.closest('.audio-ctl'))});
 /* theme/sound/menu */
-function syncTop(){$('#themeBtn').innerHTML=icon(document.documentElement.dataset.theme==='dark'?'sun':'moon');$('#soundBtn').innerHTML=icon(muted?'volx':'volume');decorateNav()}
+function syncTop(){const dark=document.documentElement.dataset.theme==='dark';
+ const tb=$('#themeBtn'),sb=$('#soundBtn');
+ tb.innerHTML=icon(dark?'sun':'moon');tb.setAttribute('aria-pressed',String(dark));
+ tb.setAttribute('aria-label',dark?'تفعيل الوضع النهاري':'تفعيل الوضع الليلي');
+ sb.innerHTML=icon(muted?'volx':'volume');sb.setAttribute('aria-pressed',String(!!muted));
+ sb.classList.toggle('is-muted',!!muted);
+ sb.setAttribute('aria-label',muted?'تشغيل أصوات الواجهة':'كتم أصوات الواجهة');decorateNav()}
 $('#themeBtn').onclick=()=>{const t=document.documentElement.dataset.theme==='dark'?'light':'dark';document.documentElement.dataset.theme=t;store.set('theme',t);syncTop()};
 $('#soundBtn').onclick=()=>{muted=!muted;store.set('muted',muted);syncTop();beep(true)};
 const closeMenu=()=>{const n=$('#mobileNav');if(n&&!n.hidden){n.hidden=true;$('#menuBtn').setAttribute('aria-expanded','false')}};
@@ -122,6 +152,9 @@ $('#mobileNav').addEventListener('click',e=>{if(e.target.closest('a'))closeMenu(
 document.addEventListener('click',e=>{if(!e.target.closest('#mobileNav,#menuBtn'))closeMenu()});
 document.addEventListener('keydown',e=>{if(e.key==='Escape')closeMenu()});
 syncTop();
+let routeCleanups=[];
+const onRouteCleanup=fn=>routeCleanups.push(fn);
+function runRouteCleanups(){const fns=routeCleanups;routeCleanups=[];fns.forEach(f=>{try{f()}catch(e){}})}
 const shuffle=a=>a.map(x=>[Math.random(),x]).sort((x,y)=>x[0]-y[0]).map(x=>x[1]);
 const sample=(a,n,ex)=>shuffle(a.filter(x=>x!==ex)).slice(0,n);
 /* exercise engine */
@@ -140,7 +173,7 @@ function wireExercises(root,exercises,onDone){let answered=0,correct=0;
   const fold=v=>v.trim().toLowerCase().replace(/[’]/g,"'").normalize('NFD').replace(/[\u0300-\u036f]/g,'');
   const chk=el.querySelector('.ex-check');if(chk){chk.onclick=()=>finish(ex.accept.map(fold).includes(fold(el.querySelector('.ex-input').value)));
    el.querySelector('.ex-input').addEventListener('keydown',e=>{if(e.key==='Enter')chk.click()})}});}
-function lessonExercises(lv,u){const v=u.vocab,ex=[];
+function generatedLessonExercises(lv,u){const v=u.vocab,ex=[];
  const mk=(q,options,answer,why,extra={})=>ex.push({q,options,answer,why,...extra});
  [0,3,6].forEach(i=>{const w=v[i],opts=shuffle([w.ar,...sample(v,3,w).map(x=>x.ar)]);
   mk(`ما معنى <span class="fr" lang="fr">${esc(w.fr)}</span>؟`,opts,opts.indexOf(w.ar),`«${w.fr}» معناها «${w.ar}».`)});
@@ -158,72 +191,168 @@ function lessonExercises(lv,u){const v=u.vocab,ex=[];
  return ex.slice(0,12)}
 /* views */
 const main=$('#main');
+function nextUnit(){for(const lv of LEVELS){const u=(D[lv]?.units||[]).find(u=>!state.done[lv+'-'+u.id]);if(u)return{lv,u}}return null}
+function addUnitToSrs(lv,u){let added=0;u.vocab.forEach(w=>{const k=lv+'-'+u.id+'-'+w.fr;
+ if(!state.srs[k]){state.srs[k]={fr:w.fr,ar:w.ar,ipa:w.ipa,audio:w.audio,due:today(),step:0};added++}});return added}
 function levelProgress(lv){const us=D[lv].units;const d=us.filter(u=>state.done[lv+'-'+u.id]).length;return Math.round(d/us.length*100)}
-function viewLevels(){main.innerHTML=`<h2 class="title">المستويات من A1 إلى C2</h2><div class="grid c2">
- ${LEVELS.map(lv=>`<a class="card level-card" style="--c:${D[lv].color}" href="#/level/${lv}"><div class="level-badge">${lv} · ${D[lv].nameAr}</div>
- <p>${D[lv].units.map(u=>esc(u.titleAr)).join(' · ')}</p><div class="progress" role="progressbar" aria-label="تقدم مستوى ${lv}" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${levelProgress(lv)}"><i style="width:${levelProgress(lv)}%"></i></div>
- <p class="muted">تقدمك ${levelProgress(lv)}%</p></a>`).join('')}</div>
- <p style="margin-top:1rem"><a class="btn gold" href="#/placement">مش عارف تبدأ منين؟ اعمل اختبار المستوى</a></p>`}
+function viewLevels(){const nxt=nextUnit();
+ main.innerHTML=`<h2 class="title">${icon('layers','section-icon')} المستويات من A1 إلى C2</h2>
+ <div class="card roadmap-card"><h3>خريطة الطريق — ابدأ من هنا وامشِ بالترتيب</h3>
+ <ol class="roadmap">
+  <li><b>١</b><div><strong>حدّد نقطة بدايتك:</strong> لو صفر خالص ابدأ من A1 وحدة 1 على طول. لو درست فرنساوي قبل كده، اعمل <a href="#/placement">اختبار المستوى</a> الأول وهو هيقولك تبدأ منين.</div></li>
+  <li><b>٢</b><div><strong>امشِ وحدة وحدة بالترتيب</strong> جوه كل مستوى (1 ← 12)، ومتقفزش لوحدة بعدها قبل ما تخلّص اللي قبلها — كل وحدة مبنية على اللي قبلها.</div></li>
+  <li><b>٣</b><div><strong>بعد كل درس:</strong> حلّ التمارين واختبار الوحدة، وكلمات الوحدة هتدخل <a href="#/review">المراجعة الذكية</a> لوحدها عشان متنساهاش.</div></li>
+  <li><b>٤</b><div><strong>في نهاية كل مستوى</strong> اعمل امتحان المستوى (على نمط DELF/DALF)، وبعدين اطلع للمستوى اللي بعده: A1 ← A2 ← B1 ← B2 ← C1 ← C2.</div></li>
+ </ol>
+ ${nxt?`<p><a class="btn gold" href="#/lesson/${nxt.lv}/${nxt.u.id}">${Object.keys(state.done).length?'كمّل من حيث وقفت':'ابدأ أول درس'}: ${nxt.lv} · وحدة ${nxt.u.id} — ${esc(nxt.u.titleAr)}</a></p>`
+      :`<p><strong>خلّصت كل الوحدات!</strong> راجع من <a href="#/review">المراجعة الذكية</a> أو أعد امتحانات المستويات.</p>`}
+ </div>
+ <div class="grid c2">
+ ${LEVELS.map(lv=>{const first=D[lv].units.find(u=>!state.done[lv+'-'+u.id]);
+  return `<article class="card level-card" style="--c:${D[lv].color}">
+  <div class="level-badge">${lv} · ${D[lv].nameAr}</div>
+  <p class="muted">12 وحدة بالترتيب ده:</p>
+  <ol class="level-units">${D[lv].units.map(u=>`<li class="${state.done[lv+'-'+u.id]?'is-done':''}"><a href="#/lesson/${lv}/${u.id}">${esc(u.titleAr)}</a>${state.done[lv+'-'+u.id]?icon('check','done-check'):''}</li>`).join('')}</ol>
+  <div class="progress" role="progressbar" aria-label="تقدم مستوى ${lv}" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${levelProgress(lv)}"><i style="width:${levelProgress(lv)}%"></i></div>
+  <p class="muted">تقدمك ${levelProgress(lv)}%</p>
+  <p class="level-actions"><a class="btn small" href="#/level/${lv}">افتح خطة ${lv} بالترتيب</a>
+  ${first?`<a class="btn small gold" href="#/lesson/${lv}/${first.id}">${levelProgress(lv)?'كمّل':'ابدأ'}: وحدة ${first.id}</a>`:''}</p>
+ </article>`}).join('')}</div>`}
 function viewLevel(lv){const L=D[lv];if(!L)return view404();
+ const first=L.units.find(u=>!state.done[lv+'-'+u.id]);
  main.innerHTML=`<span class="pill">${lv}</span><h2 class="title">${lv} — ${L.nameAr} <span class="fr muted" lang="fr">${esc(L.nameFr)}</span></h2>
- <div class="progress" style="margin-bottom:1rem" role="progressbar" aria-label="تقدم المستوى" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${levelProgress(lv)}"><i style="width:${levelProgress(lv)}%"></i></div>
- <div class="grid c3">${L.units.map(u=>`<a class="card level-card" style="--c:${L.color}" href="#/lesson/${lv}/${u.id}">
- <span class="pill">وحدة ${u.id}</span> ${state.done[lv+'-'+u.id]?icon('check','done-check'):''}<h3>${esc(u.titleAr)}</h3>
- <p class="muted">قاعدة: ${esc(u.grammar.titleAr)} · 15 كلمة</p></a>`).join('')}</div>
- <p style="margin-top:1.2rem"><a class="btn gold" href="#/exam/${lv}">امتحان نهاية مستوى ${lv} (على نمط ${lv[0]==='C'?'DALF':'DELF'})</a></p>`}
+ <div class="card roadmap-card"><h3>طريقك في المستوى ده</h3>
+ <p>امشِ على الوحدات <strong>بالترتيب من 1 لحد 12</strong>، ومتدخلش وحدة جديدة قبل ما تخلّص تمارين واختبار اللي قبلها — كل وحدة بتستخدم كلمات وقواعد اللي قبلها.
+ ${first?`نقطة بدايتك دلوقتي: <strong>وحدة ${first.id} — ${esc(first.titleAr)}</strong>.`:'خلّصت وحدات المستوى كله، اعمل امتحان المستوى تحت.'}</p>
+ <div class="progress" role="progressbar" aria-label="تقدم المستوى" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${levelProgress(lv)}"><i style="width:${levelProgress(lv)}%"></i></div>
+ <p class="muted">تقدمك ${levelProgress(lv)}% (${L.units.filter(u=>state.done[lv+'-'+u.id]).length} من 12 وحدة)</p></div>
+ <ol class="unit-path">
+ ${L.units.map(u=>{const done=state.done[lv+'-'+u.id];const isNext=first&&u.id===first.id;
+  return `<li class="unit-step${done?' is-done':''}${isNext?' is-next':''}" style="--c:${L.color}">
+   <span class="unit-num" aria-hidden="true">${done?icon('check'):u.id}</span>
+   <div class="unit-body"><h3><a href="#/lesson/${lv}/${u.id}">وحدة ${u.id}: ${esc(u.titleAr)}</a></h3>
+   <p class="muted">القاعدة: ${esc(u.grammar.titleAr)} · 15 كلمة بصوتها · حوار وقراءة وكتابة وتمارين</p>
+   <p class="unit-status">${done?`مكتملة — نتيجتك ${done}%`:isNext?'<strong>ابدأ من هنا</strong>':'بعد ما تخلّص اللي قبلها'}</p></div>
+   <a class="btn small ${isNext?'gold':'ghost'}" href="#/lesson/${lv}/${u.id}">${done?'راجع الدرس':isNext?'ابدأ الدرس':'افتح الدرس'}</a>
+  </li>`}).join('')}
+ <li class="unit-step is-exam" style="--c:${L.color}"><span class="unit-num" aria-hidden="true">${icon('grad')}</span>
+  <div class="unit-body"><h3>امتحان نهاية مستوى ${lv}</h3>
+  <p class="muted">على نمط ${lv[0]==='C'?'DALF':'DELF'} — اعمله بعد ما تخلّص الوحدة 12.</p>
+  ${state.tests['exam-'+lv]!=null?`<p class="unit-status">آخر نتيجة: ${state.tests['exam-'+lv]}%</p>`:''}</div>
+  <a class="btn small gold" href="#/exam/${lv}">ابدأ الامتحان</a></li>
+ </ol>`}
+function extraSectionHTML(lv,u){
+ const raw=(window.MF_EXTRA||{})[lv+'-'+u.id];
+ if(!raw)return'';
+ const phrases=Array.isArray(raw)?raw:(raw.phrases||raw.items||[]);
+ const tip=Array.isArray(raw)?'':(raw.tip||raw.tipAr||raw.note||'');
+ const rows=(Array.isArray(phrases)?phrases:[]).map(ph=>{
+  const fr=typeof ph==='string'?ph:(ph.fr||ph.text||ph.phrase||'');
+  const ar=typeof ph==='string'?'':(ph.ar||ph.meaning||ph.translation||'');
+  if(!fr)return'';
+  return `<li class="extra-phrase"><div><span class="fr" lang="fr"><strong>${esc(fr)}</strong></span>
+   ${ar?`<br><span class="muted">${esc(ar)}</span>`:''}</div>${speakBtn(fr,typeof ph==='object'?(ph.audio||''):'')}</li>`}).join('');
+ if(!rows&&!tip)return'';
+ return `${rows?`<p class="muted">عبارات جاهزة من موضوع الوحدة — اسمعها وكررها بصوت عالي لحد ما تبقى طبيعية على لسانك.</p>
+ <ul class="extra-list">${rows}</ul>`:''}
+ ${tip?`<div class="tip-box"><strong>نصيحة:</strong> ${esc(typeof tip==='string'?tip:(tip.ar||tip.text||''))}</div>`:''}`}
 function viewLesson(lv,id){const L=D[lv],u=L?.units.find(x=>x.id===+id);if(!u)return view404();
  const ex=lessonExercises(lv,u);
- main.innerHTML=`<a href="#/level/${lv}">← مستوى ${lv}</a>
- <h2 class="title">وحدة ${u.id}: ${esc(u.titleAr)}</h2>
- <div class="card"><h3>${icon('target','section-icon')} هدف الوحدة</h3><p>${esc(u.objective)}</p></div>
- <section class="block"><h2 class="title">${icon('book','section-icon')} المفردات (15 كلمة)</h2><div class="vocab-list">
- ${u.vocab.map(w=>`<article class="vocab-card"><div class="vocab-head"><span class="vocab-word fr" lang="fr">${esc(w.fr)}</span><span class="gender ${w.gender==='مؤنث'?'f':'m'}">${esc(w.gender)}</span><span class="vocab-ipa fr" lang="fr">${esc(w.ipa)}</span></div>
- <p class="vocab-ar">${esc(w.ar)}</p><p class="vocab-ex fr" lang="fr">${esc(w.ex)}</p><p class="vocab-exar muted">${esc(w.exAr)}</p>
- <div class="vocab-audio">${speakBtn(w.base,w.audio)}</div></article>`).join('')}
- </div><p><button class="btn small" id="addSrs">${icon('plus')} ضيف كلمات الوحدة للمراجعة الذكية</button></p></section>
- <section class="block card"><h2 class="title">${icon('blocks','section-icon')} القاعدة: <span class="fr" lang="fr">${esc(u.grammar.title)}</span></h2>
- <p><strong>${esc(u.grammar.titleAr)}</strong> — ${esc(u.grammar.when)}</p><p class="fr" lang="fr">${esc(u.grammar.form)}</p>
- ${u.grammar.examples.map(e=>`<p><span class="fr" lang="fr">${esc(e.t)}</span> ${speakBtn(e.t)}<br><span class="muted">${esc(e.ar)}</span></p>`).join('')}
- ${(u.grammar.mistakes||[]).map(m=>`<p>${icon('alert')} غلطة شائعة: <span class="fr" lang="fr"><s>${esc(m.w)}</s> ← ${esc(m.r)}</span><br><span class="muted">${esc(m.why)}</span></p>`).join('')}
- </section>
- <section class="block"><h2 class="title">${icon('message','section-icon')} حوار</h2><div class="dialogue">
- ${u.dialogue.map((d,i)=>`<div class="bubble ${i%2?'alt':''}"><span class="fr" lang="fr">${esc(d.fr)}</span> ${speakBtn(d.fr,'audio/dialogue/'+lv.toLowerCase()+'-'+u.id+'-'+(i+1)+'.mp3')}<br><span class="muted">${esc(d.ar)}</span></div>`).join('')}
- </div></section>
- <section class="block grid c2">
-  <div class="card"><h3>${icon('headphones','section-icon')} استماع</h3><p>اسمع الحوار كله وحاول تفهم قبل ما تقرأ الترجمة.</p>
-  <button class="btn small" id="listenAll">${icon('play')} شغّل الحوار</button> <button class="btn small ghost" id="listenSlow">${icon('gauge')} ببطء</button> <button class="btn small ghost" id="listenStop">${icon('stop')} إيقاف</button></div>
-  <div class="card"><h3>${icon('mic','section-icon')} تحدث</h3><p>قول الجملة دي بصوت عالي وسجّل نفسك:</p>
-  <p class="fr" lang="fr"><strong>${esc(u.dialogue[1].fr)}</strong></p><a class="btn small" href="#/pronunciation">افتح مدرب النطق</a></div>
-  <div class="card"><h3>${icon('book','section-icon')} قراءة</h3><p class="fr" lang="fr">${esc(u.reading.fr)}</p>${speakBtn(u.reading.fr)}
-  <details><summary>الترجمة</summary><p>${esc(u.reading.ar)}</p></details></div>
-  <div class="card"><h3>${icon('pen','section-icon')} كتابة</h3><p>${esc(u.writing.prompt)}</p>
-  <textarea id="writeBox" rows="4" aria-label="اكتب إجابتك" placeholder="Écris ici…"></textarea>
-  <p class="muted" id="wordCount">0 كلمة</p>
-  <details><summary>نموذج إجابة وتقييم ذاتي</summary><p class="fr" lang="fr">${esc(u.writing.model)}</p>
-  <label><input type="checkbox" style="width:auto"> استخدمت 5 كلمات من الوحدة</label><br>
-  <label><input type="checkbox" style="width:auto"> راجعت الاتفاق (مذكر/مؤنث وجمع)</label><br>
-  <label><input type="checkbox" style="width:auto"> كل جملة بتبدأ بحرف كبير وبتنتهي بنقطة</label></details></div>
- </section>
- <section class="block"><h2 class="title">${icon('file','section-icon')} تمارين (${ex.length})</h2><div id="exBox">${ex.map(exerciseHTML).join('')}</div>
- <div id="lessonResult"></div></section>
- <p><a class="btn ghost" href="#/test/${lv}/${u.id}">اختبار الوحدة</a>
- ${u.id<12?`<a class="btn" href="#/lesson/${lv}/${u.id+1}">الوحدة اللي بعدها ←</a>`:`<a class="btn gold" href="#/exam/${lv}">امتحان المستوى</a>`}</p>`;
- $('#addSrs').onclick=()=>{let added=0;u.vocab.forEach(w=>{const k=lv+'-'+u.id+'-'+w.fr;if(!state.srs[k]){state.srs[k]={fr:w.fr,ar:w.ar,ipa:w.ipa,audio:w.audio,due:today(),step:0};added++}});save();toast(added?('اتضافت '+added+' بطاقة للمراجعة'):'كلمات الوحدة دي موجودة أصلًا في المراجعة')};
+ const extraHTML=extraSectionHTML(lv,u);
+ const g=u.grammar;
+ const formParts=String(g.form||'').split(/\s+·\s+/).filter(Boolean);
+ const steps=[];
+ steps.push(['هدف الدرس','target','step-goal',
+  `<p>${esc(u.objective)}</p>${u.explain?`<p class="muted">${esc(u.explain)}</p>`:''}
+   <p class="muted">امشِ على خطوات الدرس بالترتيب من فوق لتحت، ومتتخطاش خطوة قبل ما تخلّص اللي قبلها.</p>`]);
+ steps.push(['المفردات (15 كلمة)','book','step-vocab',
+  `<p class="muted">اسمع كل كلمة وكررها، وخد بالك من نوعها (مذكر/مؤنث) والمثال اللي جت فيه.</p>
+   <div class="vocab-list">
+   ${u.vocab.map(w=>`<article class="vocab-card"><div class="vocab-head"><span class="vocab-word fr" lang="fr">${esc(w.fr)}</span><span class="gender ${w.gender==='مؤنث'?'f':'m'}">${esc(w.gender)}</span><span class="vocab-ipa fr" lang="fr">${esc(w.ipa)}</span></div>
+   <p class="vocab-ar">${esc(w.ar)}</p><p class="vocab-ex fr" lang="fr">${esc(w.ex)}</p><p class="vocab-exar muted">${esc(w.exAr)}</p>
+   <div class="vocab-audio">${speakBtn(w.base,w.audio)}</div></article>`).join('')}
+   </div><p><button class="btn small" id="addSrs">${icon('plus')} ضيف كلمات الوحدة للمراجعة الذكية</button></p>`]);
+ steps.push([`القاعدة: ${esc(g.titleAr)}`,'blocks','step-grammar',
+  `<p class="grammar-fr fr" lang="fr">${esc(g.title)}</p>
+   <div class="grammar-part"><h4>١ · إمتى تستخدمها؟</h4><p>${esc(g.when)}</p></div>
+   <div class="grammar-part"><h4>٢ · التركيب</h4>
+   ${formParts.length>1?`<ul class="grammar-form">${formParts.map(f=>`<li>${esc(f)}</li>`).join('')}</ul>`
+                        :`<p class="grammar-form">${esc(g.form)}</p>`}</div>
+   <div class="grammar-part"><h4>٣ · أمثلة</h4>
+   ${g.examples.map(e=>`<p class="grammar-ex"><span class="fr" lang="fr">${esc(e.t)}</span> ${speakBtn(e.t)}<br><span class="muted">${esc(e.ar)}</span></p>`).join('')}</div>
+   ${(g.mistakes||[]).length?`<div class="grammar-part"><h4>٤ · أخطاء شائعة عند العرب</h4>
+   ${g.mistakes.map(m=>`<p class="mistake">${icon('alert')} <span class="fr" lang="fr"><s>${esc(m.w)}</s> ← <strong>${esc(m.r)}</strong></span><br><span class="muted">${esc(m.why)}</span></p>`).join('')}</div>`:''}`]);
+ steps.push(['الحوار والاستماع والتحدث','message','step-dialogue',
+  `<p class="muted">اسمع الحوار كله الأول من غير ما تقرأ، وبعدين اسمع كل سطر لوحده وكرره.</p>
+   <p class="dialogue-controls"><button class="btn small" id="listenAll">${icon('play')} شغّل الحوار كله</button>
+   <button class="btn small ghost" id="listenSlow">${icon('gauge')} ببطء</button>
+   <button class="btn small ghost" id="listenStop">${icon('stop')} إيقاف</button></p>
+   <div class="dialogue">
+   ${u.dialogue.map((d,i)=>`<div class="bubble ${i%2?'alt':''}"><span class="fr" lang="fr">${esc(d.fr)}</span> ${speakBtn(d.fr,'audio/dialogue/'+lv.toLowerCase()+'-'+u.id+'-'+(i+1)+'.mp3')}<br><span class="muted">${esc(d.ar)}</span></div>`).join('')}
+   </div>
+   <div class="speak-box"><h4>${icon('mic','section-icon')} تحدث</h4>
+   <p>قول الجملة دي بصوت عالي وسجّل نفسك وقارنها بالأصل:</p>
+   <p class="fr" lang="fr"><strong>${esc(u.dialogue[1].fr)}</strong></p>
+   <a class="btn small" href="#/pronunciation">افتح مدرب النطق</a></div>`]);
+ steps.push(['القراءة','read' in ICON_PATHS?'read':'book','step-reading',
+  `<p class="fr reading-text" lang="fr">${esc(u.reading.fr)}</p>${speakBtn(u.reading.fr)}
+   <details><summary>الترجمة بالعربي</summary><p>${esc(u.reading.ar)}</p></details>`]);
+ steps.push(['الكتابة','pen','step-writing',
+  `<p>${esc(u.writing.prompt)}</p>
+   <textarea id="writeBox" rows="4" aria-label="اكتب إجابتك" placeholder="Écris ici…"></textarea>
+   <p class="muted" id="wordCount">0 كلمة</p>
+   <details><summary>نموذج إجابة وتقييم ذاتي</summary><p class="fr" lang="fr">${esc(u.writing.model)}</p>
+   <label><input type="checkbox" style="width:auto"> استخدمت 5 كلمات من الوحدة</label><br>
+   <label><input type="checkbox" style="width:auto"> راجعت الاتفاق (مذكر/مؤنث وجمع)</label><br>
+   <label><input type="checkbox" style="width:auto"> كل جملة بتبدأ بحرف كبير وبتنتهي بنقطة</label></details>`]);
+ steps.push([`التمارين (${ex.length})`,'file','step-exercises',
+  `<p class="muted">جاوب على كل التمارين، ولو جبت 70% أو أكتر الوحدة هتتسجل مكتملة وكلماتها هتدخل المراجعة الذكية لوحدها.</p>
+   <div id="exBox">${ex.map(exerciseHTML).join('')}</div><div id="lessonResult"></div>`]);
+ if(extraHTML)steps.push(['عبارات إضافية ونصيحة','sparkle' in ICON_PATHS?'sparkle':'star','step-extra',extraHTML]);
+ main.innerHTML=`<a href="#/level/${lv}">← خطة مستوى ${lv} بالترتيب</a>
+ <h2 class="title">وحدة ${u.id}: ${esc(u.titleAr)} <span class="pill">${lv}</span></h2>
+ <nav class="lesson-map" aria-label="خطوات الدرس بالترتيب">
+  ${steps.map((st,i)=>`<button type="button" class="lesson-map-btn" data-goto="${st[2]}"><b>${i+1}</b>${st[0].replace(/<[^>]+>/g,'')}</button>`).join('')}
+ </nav>
+ ${steps.map((st,i)=>`<section class="block lesson-step" id="${st[2]}">
+   <div class="step-head"><span class="step-num" aria-hidden="true">${i+1}</span>
+   <h2 class="title">${icon(st[1],'section-icon')} ${st[0]}</h2></div>
+   ${st[3]}</section>`).join('')}
+ <p class="lesson-nav"><a class="btn ghost" href="#/test/${lv}/${u.id}">اختبار الوحدة</a>
+ ${u.id<12?`<a class="btn" href="#/lesson/${lv}/${u.id+1}">الوحدة اللي بعدها (${u.id+1}) ←</a>`:`<a class="btn gold" href="#/exam/${lv}">امتحان المستوى</a>`}</p>`;
+ $$('.lesson-map-btn').forEach(btn=>btn.onclick=()=>{
+  const el=document.getElementById(btn.dataset.goto);if(!el)return;
+  el.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'})});
+ $('#addSrs').onclick=()=>{const added=addUnitToSrs(lv,u);save();
+  toast(added?('اتضافت '+added+' بطاقة للمراجعة'):'كلمات الوحدة دي موجودة أصلًا في المراجعة')};
  let playToken=0;
+ const stopDialogue=()=>{playToken++;stopAudio()};
+ onRouteCleanup(stopDialogue);
  const playAll=slow=>{stopAudio();const token=++playToken;let i=0;
   const next=()=>{if(token!==playToken||i>=u.dialogue.length)return;
    const line=u.dialogue[i],file='audio/dialogue/'+lv.toLowerCase()+'-'+u.id+'-'+(i+1)+'.mp3';i++;
-   const a=new Audio(file);a.playbackRate=slow?.65:1;try{a.preservesPitch=true}catch(e){}
-   a.onended=()=>setTimeout(next,350);
-   a.onerror=()=>{speakTTS(line.fr,slow);setTimeout(next,slow?4200:3000)};
-   a.play().catch(()=>{speakTTS(line.fr,slow);setTimeout(next,slow?4200:3000)})};
+   const a=new Audio(file);curAudio=a;curCtl=null;curSlow=!!slow;
+   a.playbackRate=slow?.65:1;try{a.preservesPitch=true}catch(e){}
+   let advanced=false;
+   const advance=()=>{if(advanced||token!==playToken)return;advanced=true;
+    if(curAudio===a)curAudio=null;setTimeout(next,350)};
+   const ttsFallback=()=>{if(advanced||token!==playToken)return;advanced=true;
+    if(curAudio===a)curAudio=null;speakTTS(line.fr,slow);setTimeout(next,slow?4200:3000)};
+   a.onended=advance;a.onerror=ttsFallback;
+   a.play().catch(ttsFallback)};
   next()};
- $('#listenAll').onclick=()=>playAll(false);$('#listenSlow').onclick=()=>playAll(true);const ls=$('#listenStop');if(ls)ls.onclick=()=>{playToken++;stopAudio()};
+ $('#listenAll').onclick=()=>playAll(false);$('#listenSlow').onclick=()=>playAll(true);
+ const ls=$('#listenStop');if(ls)ls.onclick=stopDialogue;
  $('#writeBox').oninput=e=>{$('#wordCount').textContent=(e.target.value.trim().split(/\s+/).filter(Boolean).length)+' كلمة'};
  wireExercises($('#exBox'),ex,(c,t)=>{const pct=Math.round(c/t*100);
+  let added=0;
+  if(pct>=70)added=addUnitToSrs(lv,u);
   $('#lessonResult').innerHTML=`<div class="card" style="text-align:center"><div class="celebrate">${icon(pct>=70?'trophy':'heart')}</div>
-  <h3>نتيجتك ${c}/${t} (${pct}%)</h3><p>${pct>=70?'أحسنت! الوحدة اتسجلت كمكتملة.':'راجع الكلمات وحاول تاني، انت قربت.'}</p></div>`;
-  if(pct>=70){celebrate();if(!state.done[lv+'-'+u.id]){state.done[lv+'-'+u.id]=pct;addXP(50,'لإكمال الوحدة')}else addXP(10,'للمراجعة')}save()})}
+  <h3>نتيجتك ${c}/${t} (${pct}%)</h3><p>${pct>=70?'أحسنت! الوحدة اتسجلت كمكتملة.'+(added?` واتضافت ${added} بطاقة للمراجعة الذكية.`:' وكلماتها موجودة في المراجعة الذكية.'):'راجع الكلمات وحاول تاني، انت قربت.'}</p>
+  ${pct>=70?`<p><a class="btn gold" href="${u.id<12?`#/lesson/${lv}/${u.id+1}`:`#/exam/${lv}`}">${u.id<12?'كمّل للوحدة اللي بعدها':'اعمل امتحان المستوى'}</a></p>`:''}</div>`;
+  if(pct>=70){celebrate();const wasDone=!!state.done[lv+'-'+u.id];
+   if(!wasDone||pct>state.done[lv+'-'+u.id])state.done[lv+'-'+u.id]=pct;
+   addXP(wasDone?10:50,wasDone?'للمراجعة':'لإكمال الوحدة')}save()})}
 function quizFromWords(words,n){return sample(words,n).map(w=>{const pool=words.filter(x=>x.ar!==w.ar);
  const opts=shuffle([w.ar,...sample(pool,3).map(x=>x.ar)]);
  return{q:`ما معنى <span class="fr" lang="fr">${esc(w.fr)}</span>؟`,options:opts,answer:opts.indexOf(w.ar),why:`«${w.fr}» معناها «${w.ar}».`,lv:w.lv}})}
@@ -240,13 +369,19 @@ function viewPlacement(){const words=allWords();let ex=[];
   const per={};LEVELS.forEach(l=>per[l]=0);
   document.querySelectorAll('#qBox .exercise').forEach((el,i)=>{if(el.querySelector('.opt.right')&&el.querySelector('.feedback').classList.contains('ok'))per[ex[i].lv]++});
   const rec=LEVELS.find(l=>per[l]<2)||'C2';
+  state.placement=rec;state.tests.placement=pct;save();
   extra.innerHTML=`<p>المستوى المقترح ليك: <strong style="font-size:1.6rem">${rec}</strong></p>
-  <a class="btn gold" href="#/level/${rec}">ابدأ من ${rec}</a>`;addXP(20,'لاختبار المستوى')})}
+  <p class="muted">ابدأ من وحدة 1 في ${rec} وامشِ بالترتيب لحد 12، وبعدها امتحان المستوى ثم المستوى اللي بعده. نتيجتك اتسجلت في لوحتك.</p>
+  <a class="btn gold" href="#/level/${rec}">افتح خطة ${rec} بالترتيب</a>`;addXP(20,'لاختبار المستوى')})}
 function viewTest(lv,id){const u=D[lv]?.units.find(x=>x.id===+id);if(!u)return view404();
  const ex=quizFromWords(u.vocab.map(w=>({...w,lv})),10);
  runQuiz(`اختبار وحدة ${id} — ${esc(u.titleAr)} (${lv})`,ex,(c,t,pct,extra)=>{
-  state.tests[lv+'-'+id]=pct;save();if(pct>=70)addXP(30,'لاختبار الوحدة');
-  extra.innerHTML=`<p>${pct>=70?'ناجح كمّل للوحدة اللي بعدها.':'أقل من 70% — راجع الدرس وحاول تاني.'}</p><a class="btn" href="#/lesson/${lv}/${id}">ارجع للدرس</a>`})}
+  state.tests[lv+'-'+id]=pct;let added=0;
+  if(pct>=70){if(!state.done[lv+'-'+id]||pct>state.done[lv+'-'+id])state.done[lv+'-'+id]=pct;added=addUnitToSrs(lv,u)}
+  save();if(pct>=70)addXP(30,'لاختبار الوحدة');
+  extra.innerHTML=`<p>${pct>=70?'ناجح! الوحدة اتسجلت مكتملة'+(added?` واتضافت ${added} بطاقة للمراجعة.`:'')+' كمّل للوحدة اللي بعدها بالترتيب.':'أقل من 70% — راجع الدرس وحاول تاني.'}</p>
+  <a class="btn" href="#/lesson/${lv}/${id}">ارجع للدرس</a>
+  ${pct>=70&&+id<12?`<a class="btn gold" href="#/lesson/${lv}/${+id+1}">الوحدة اللي بعدها</a>`:''}`})}
 function viewExam(lv){if(!D[lv])return view404();const words=allWords().filter(w=>w.lv===lv);
  const ex=quizFromWords(words,10);
  /* grammar from every unit of the level */
@@ -265,40 +400,105 @@ function viewExam(lv){if(!D[lv])return view404();const words=allWords().filter(w
 function viewVocab(){main.innerHTML=`<h2 class="title">${icon('book','section-icon')} المفردات والقاموس</h2>
  <div class="grid c2"><input id="dictQ" type="search" placeholder="ابحث بالفرنساوي أو العربي…" aria-label="بحث في القاموس">
  <select id="dictLv" aria-label="المستوى"><option value="">كل المستويات</option>${LEVELS.map(l=>`<option>${l}</option>`).join('')}</select></div>
- <p class="muted" id="dictCount"></p><div class="vocab-list" id="dictBody"></div>`;
- const render=()=>{const q=$('#dictQ').value.trim().toLowerCase(),lv=$('#dictLv').value;
-  const fold=v=>v.toLowerCase().replace(/[’]/g,"'").normalize('NFD').replace(/[\u0300-\u036f]/g,'');const all=allWords().filter(w=>(!lv||w.lv===lv)&&(!q||fold(w.fr).includes(fold(q))||fold(w.base).includes(fold(q))||w.ar.includes(q)));const rows=all.slice(0,200);
-  $('#dictCount').textContent=`${all.length} نتيجة${all.length>200?' (بيعرض أول 200)':''}`;
-  $('#dictBody').innerHTML=rows.map(w=>`<article class="vocab-card"><div class="vocab-head"><span class="vocab-word fr" lang="fr">${esc(w.fr)}</span><span class="gender ${w.gender==='مؤنث'?'f':'m'}">${esc(w.gender)}</span><span class="vocab-ipa fr" lang="fr">${esc(w.ipa)}</span><span class="pill">${w.lv}</span></div><p class="vocab-ar">${esc(w.ar)}</p><div class="vocab-audio">${speakBtn(w.base,w.audio)}</div></article>`).join('')};
+ <p class="muted" id="dictCount"></p><div class="vocab-list" id="dictBody"></div>
+ <p style="text-align:center;margin-top:1rem"><button class="btn ghost" id="dictMore" hidden>عرض المزيد</button></p>`;
+ let shown=60,current=[];
+ const fold=v=>v.toLowerCase().replace(/[’]/g,"'").normalize('NFD').replace(/[\u0300-\u036f]/g,'');
+ const paint=()=>{const rows=current.slice(0,shown);
+  $('#dictCount').textContent=`${current.length} نتيجة — بيعرض ${rows.length} منها`;
+  $('#dictBody').innerHTML=rows.map(w=>`<article class="vocab-card"><div class="vocab-head"><span class="vocab-word fr" lang="fr">${esc(w.fr)}</span><span class="gender ${w.gender==='مؤنث'?'f':'m'}">${esc(w.gender)}</span><span class="vocab-ipa fr" lang="fr">${esc(w.ipa)}</span><span class="pill">${w.lv}</span></div><p class="vocab-ar">${esc(w.ar)}</p><div class="vocab-audio">${speakBtn(w.base,w.audio)}</div></article>`).join('')
+   ||'<p class="muted">لا نتائج — جرّب كلمة تانية.</p>';
+  const more=$('#dictMore');more.hidden=current.length<=shown;
+  if(!more.hidden)more.textContent=`عرض المزيد (${current.length-shown} باقية)`};
+ const render=()=>{const q=$('#dictQ').value.trim().toLowerCase(),lv=$('#dictLv').value;shown=60;
+  current=allWords().filter(w=>(!lv||w.lv===lv)&&(!q||fold(w.fr).includes(fold(q))||fold(w.base).includes(fold(q))||w.ar.includes(q)));
+  paint()};
+ $('#dictMore').onclick=()=>{shown+=60;paint()};
  $('#dictQ').oninput=render;$('#dictLv').onchange=render;render()}
 function viewGrammar(){main.innerHTML=`<h2 class="title">${icon('blocks','section-icon')} مرجع القواعد</h2>
- ${LEVELS.map(lv=>`<section class="block"><h3>${lv} — ${D[lv].nameAr}</h3><div class="grid c2">
- ${[...new Map(D[lv].units.map(u=>[u.grammar.title,u.grammar])).values()].map(g=>`<div class="card">
- <h4 class="fr" lang="fr" style="text-align:start">${esc(g.title)}</h4><p><strong>${esc(g.titleAr)}</strong> — ${esc(g.when)}</p>
- <p class="fr" lang="fr">${esc(g.form)}</p>${g.examples.map(e=>`<p><span class="fr" lang="fr">${esc(e.t)}</span> ${speakBtn(e.t)}<br><span class="muted">${esc(e.ar)}</span></p>`).join('')}</div>`).join('')}
- </div></section>`).join('')}`}
-const VERBS={être:['je suis','tu es','il est','nous sommes','vous êtes','ils sont'],avoir:['j’ai','tu as','il a','nous avons','vous avez','ils ont'],
-aller:['je vais','tu vas','il va','nous allons','vous allez','ils vont'],faire:['je fais','tu fais','il fait','nous faisons','vous faites','ils font'],
-parler:['je parle','tu parles','il parle','nous parlons','vous parlez','ils parlent'],finir:['je finis','tu finis','il finit','nous finissons','vous finissez','ils finissent'],
-vendre:['je vends','tu vends','il vend','nous vendons','vous vendez','ils vendent'],pouvoir:['je peux','tu peux','il peut','nous pouvons','vous pouvez','ils peuvent'],
-vouloir:['je veux','tu veux','il veut','nous voulons','vous voulez','ils veulent'],venir:['je viens','tu viens','il vient','nous venons','vous venez','ils viennent']};
+ <p class="muted">القواعد مرتبة بالمستوى وبترتيب ظهورها في الوحدات. اختر مستواك وافتح القاعدة اللي عايز تراجعها — ولو لسه بتتعلمها أول مرة، ادرسها جوه درسها بالترتيب.</p>
+ <div class="filter-pills" role="group" aria-label="تصفية حسب المستوى">
+  <button type="button" data-glv="" aria-pressed="true">كل المستويات</button>
+  ${LEVELS.map(lv=>`<button type="button" data-glv="${lv}" aria-pressed="false">${lv}</button>`).join('')}
+ </div>
+ ${LEVELS.map(lv=>`<section class="block grammar-level" data-level="${lv}"><h3>${lv} — ${D[lv].nameAr}</h3>
+ ${[...new Map(D[lv].units.map(u=>[u.grammar.title,{g:u.grammar,unit:u.id}])).values()].map(({g,unit})=>`
+ <details class="grammar-acc"><summary><span class="fr" lang="fr">${esc(g.title)}</span> — ${esc(g.titleAr)}
+  <span class="pill">${lv} · وحدة ${unit}</span></summary>
+  <div class="grammar-part"><h4>إمتى تستخدمها؟</h4><p>${esc(g.when)}</p></div>
+  <div class="grammar-part"><h4>التركيب</h4><p class="grammar-form">${esc(g.form)}</p></div>
+  <div class="grammar-part"><h4>أمثلة</h4>
+  ${g.examples.map(e=>`<p class="grammar-ex"><span class="fr" lang="fr">${esc(e.t)}</span> ${speakBtn(e.t)}<br><span class="muted">${esc(e.ar)}</span></p>`).join('')}</div>
+  ${(g.mistakes||[]).length?`<div class="grammar-part"><h4>أخطاء شائعة</h4>
+  ${g.mistakes.map(m=>`<p class="mistake">${icon('alert')} <span class="fr" lang="fr"><s>${esc(m.w)}</s> ← <strong>${esc(m.r)}</strong></span><br><span class="muted">${esc(m.why)}</span></p>`).join('')}</div>`:''}
+  <p><a class="text-link" href="#/lesson/${lv}/${unit}">ادرسها في وحدة ${unit} ←</a></p>
+ </details>`).join('')}
+ </section>`).join('')}`;
+ $$('[data-glv]').forEach(btn=>btn.onclick=()=>{
+  $$('[data-glv]').forEach(x=>x.setAttribute('aria-pressed',String(x===btn)));
+  $$('.grammar-level').forEach(sec=>sec.hidden=!!btn.dataset.glv&&sec.dataset.level!==btn.dataset.glv)})}
+const VERBS={
+être:{present:['je suis','tu es','il est','nous sommes','vous êtes','ils sont'],
+ passe:['j’ai été','tu as été','il a été','nous avons été','vous avez été','ils ont été'],
+ futur:['je serai','tu seras','il sera','nous serons','vous serez','ils seront']},
+avoir:{present:['j’ai','tu as','il a','nous avons','vous avez','ils ont'],
+ passe:['j’ai eu','tu as eu','il a eu','nous avons eu','vous avez eu','ils ont eu'],
+ futur:['j’aurai','tu auras','il aura','nous aurons','vous aurez','ils auront']},
+aller:{present:['je vais','tu vas','il va','nous allons','vous allez','ils vont'],
+ passe:['je suis allé(e)','tu es allé(e)','il est allé','nous sommes allés','vous êtes allé(s)','ils sont allés'],
+ futur:['j’irai','tu iras','il ira','nous irons','vous irez','ils iront']},
+faire:{present:['je fais','tu fais','il fait','nous faisons','vous faites','ils font'],
+ passe:['j’ai fait','tu as fait','il a fait','nous avons fait','vous avez fait','ils ont fait'],
+ futur:['je ferai','tu feras','il fera','nous ferons','vous ferez','ils feront']},
+parler:{present:['je parle','tu parles','il parle','nous parlons','vous parlez','ils parlent'],
+ passe:['j’ai parlé','tu as parlé','il a parlé','nous avons parlé','vous avez parlé','ils ont parlé'],
+ futur:['je parlerai','tu parleras','il parlera','nous parlerons','vous parlerez','ils parleront']},
+finir:{present:['je finis','tu finis','il finit','nous finissons','vous finissez','ils finissent'],
+ passe:['j’ai fini','tu as fini','il a fini','nous avons fini','vous avez fini','ils ont fini'],
+ futur:['je finirai','tu finiras','il finira','nous finirons','vous finirez','ils finiront']},
+vendre:{present:['je vends','tu vends','il vend','nous vendons','vous vendez','ils vendent'],
+ passe:['j’ai vendu','tu as vendu','il a vendu','nous avons vendu','vous avez vendu','ils ont vendu'],
+ futur:['je vendrai','tu vendras','il vendra','nous vendrons','vous vendrez','ils vendront']},
+pouvoir:{present:['je peux','tu peux','il peut','nous pouvons','vous pouvez','ils peuvent'],
+ passe:['j’ai pu','tu as pu','il a pu','nous avons pu','vous avez pu','ils ont pu'],
+ futur:['je pourrai','tu pourras','il pourra','nous pourrons','vous pourrez','ils pourront']},
+vouloir:{present:['je veux','tu veux','il veut','nous voulons','vous voulez','ils veulent'],
+ passe:['j’ai voulu','tu as voulu','il a voulu','nous avons voulu','vous avez voulu','ils ont voulu'],
+ futur:['je voudrai','tu voudras','il voudra','nous voudrons','vous voudrez','ils voudront']},
+venir:{present:['je viens','tu viens','il vient','nous venons','vous venez','ils viennent'],
+ passe:['je suis venu(e)','tu es venu(e)','il est venu','nous sommes venus','vous êtes venu(s)','ils sont venus'],
+ futur:['je viendrai','tu viendras','il viendra','nous viendrons','vous viendrez','ils viendront']}};
+const TENSES={present:['المضارع','Présent','للحاضر والعادة اليومية.'],
+ passe:['الماضي المركب','Passé composé','لحدث خلص في الماضي: avoir أو être في المضارع + اسم المفعول (participe passé). مع aller وvenir بنستخدم être واسم المفعول بيتفق مع الفاعل.'],
+ futur:['المستقبل البسيط','Futur simple','للي هيحصل بعدين: جذر المستقبل + نهايات -ai, -as, -a, -ons, -ez, -ont.']};
 const PERSONS=['je','tu','il/elle','nous','vous','ils/elles'];
-function viewConjugation(){const verbs=Object.keys(VERBS);
+function viewConjugation(){const verbs=Object.keys(VERBS);let tense='present';
  main.innerHTML=`<h2 class="title">${icon('type','section-icon')} مدرب التصريف</h2><div class="card">
+ <p class="muted">عشرة أفعال أساسية في ثلاثة أزمنة: المضارع والماضي المركب والمستقبل البسيط. باقي الأزمنة (الناقص، الشرطي، المنصوب) مشروحة في دروس القواعد في مستوياتها.</p>
  <label>الفعل <select id="verbSel">${verbs.map(v=>`<option>${v}</option>`).join('')}</select></label>
- <div id="conjTable" style="margin-top:1rem"></div></div>
+ <div class="verb-switch" role="group" aria-label="اختر الزمن">
+ ${Object.entries(TENSES).map(([k,t])=>`<button type="button" data-tense="${k}" aria-pressed="${k==='present'}">${t[0]} · ${t[1]}</button>`).join('')}
+ </div>
+ <p class="muted" id="tenseNote"></p>
+ <div class="table-wrap" id="conjTable"></div></div>
  <div class="card" style="margin-top:1rem"><h3>اختبر نفسك</h3><div id="conjQuiz"></div></div>`;
- const render=()=>{const v=$('#verbSel').value;
-  $('#conjTable').innerHTML=`<table class="conj-table"><thead><tr><th>الضمير</th><th>المضارع</th><th>اسمع</th></tr></thead><tbody>
-  ${VERBS[v].map((f,i)=>`<tr><td class="fr" lang="fr">${PERSONS[i]}</td><td class="fr" lang="fr"><strong>${esc(f)}</strong></td><td>${speakBtn(f)}</td></tr>`).join('')}</tbody></table>
-  <p class="muted">أزمنة تانية هتلاقيها مشروحة في دروس القواعد: الماضي المركب، الناقص، المستقبل، الشرطي، والمنصوب (subjonctif) في المستويات المتقدمة.</p>`;
-  const i=Math.floor(Math.random()*6),opts=shuffle([VERBS[v][i],...sample(VERBS[v],3,VERBS[v][i])]);
-  const ex=[{q:`صرف <span class="fr" lang="fr">${v}</span> مع <span class="fr" lang="fr">${PERSONS[i]}</span>:`,options:opts,answer:opts.indexOf(VERBS[v][i]),why:`الصواب: ${VERBS[v][i]}.`}];
+ const render=()=>{const v=$('#verbSel').value,forms=VERBS[v][tense];
+  $('#tenseNote').textContent=TENSES[tense][2];
+  $('#conjTable').innerHTML=`<table class="conj-table"><thead><tr><th>الضمير</th><th>${TENSES[tense][0]}</th><th>اسمع</th></tr></thead><tbody>
+  ${forms.map((f,i)=>`<tr><td class="fr" lang="fr">${PERSONS[i]}</td><td class="fr" lang="fr"><strong>${esc(f)}</strong></td><td>${speakBtn(f.replace(/\((e|s)\)/g,''))}</td></tr>`).join('')}</tbody></table>`;
+  const i=Math.floor(Math.random()*6),opts=shuffle([forms[i],...sample(forms,3,forms[i])]);
+  const ex=[{q:`صرف <span class="fr" lang="fr">${v}</span> في ${TENSES[tense][0]} مع <span class="fr" lang="fr">${PERSONS[i]}</span>:`,options:opts,answer:opts.indexOf(forms[i]),why:`الصواب: ${forms[i]}.`}];
   $('#conjQuiz').innerHTML=ex.map(exerciseHTML).join('');
-  wireExercises($('#conjQuiz'),ex,(c)=>{if(c)addXP(5,'للتصريف');setTimeout(()=>{if($('#verbSel'))render()},1600)})};
+  wireExercises($('#conjQuiz'),ex,(c)=>{if(c)addXP(5,'للتصريف');
+   setTimeout(()=>{if($('#verbSel')&&location.hash==='#/conjugation')render()},1600)})};
+ $$('[data-tense]').forEach(btn=>btn.onclick=()=>{tense=btn.dataset.tense;
+  $$('[data-tense]').forEach(x=>x.setAttribute('aria-pressed',String(x===btn)));render()});
  $('#verbSel').onchange=render;render()}
 const PRON_SENTENCES=['Bonjour, je m’appelle Marie.','Je voudrais un café, s’il vous plaît.','Où sont les toilettes ?','Le chat dort sur le canapé.','Nous allons à la plage demain.','Je ne comprends pas, pouvez-vous répéter ?','La liaison est importante en français.','Il fait beau aujourd’hui.'];
-function viewPronunciation(){let idx=0,rec=null,chunks=[],stream=null;
+function viewPronunciation(){let idx=0,rec=null,chunks=[],stream=null,sr=null;
+ onRouteCleanup(()=>{try{if(sr)sr.abort()}catch(e){}
+  try{if(rec&&rec.state!=='inactive')rec.stop()}catch(e){}
+  try{if(stream)stream.getTracks().forEach(t=>t.stop())}catch(e){}});
  main.innerHTML=`<h2 class="title">${icon('mic','section-icon')} تدريب النطق</h2><div class="card" style="text-align:center">
  <p class="muted">اسمع، كرر بصوت عالي، سجّل نفسك وقارن.</p>
  <p class="fr serif" lang="fr" id="pronText" style="font-size:1.7rem"></p>
@@ -317,13 +517,14 @@ function viewPronunciation(){let idx=0,rec=null,chunks=[],stream=null;
  $('#pronNext').onclick=()=>{idx=(idx+1)%PRON_SENTENCES.length;show()};
  $('#recBtn').onclick=async()=>{try{stream=await navigator.mediaDevices.getUserMedia({audio:true});
   rec=new MediaRecorder(stream);chunks=[];rec.ondataavailable=e=>chunks.push(e.data);
-  rec.onstop=()=>{const url=URL.createObjectURL(new Blob(chunks,{type:rec.mimeType}));
-   const a=$('#recPlay');a.src=url;a.hidden=false;stream.getTracks().forEach(t=>t.stop())};
+  rec.onstop=()=>{try{stream.getTracks().forEach(t=>t.stop())}catch(e){}
+   const a=$('#recPlay');if(!a)return;
+   a.src=URL.createObjectURL(new Blob(chunks,{type:rec.mimeType}));a.hidden=false};
   rec.start();$('#recStop').disabled=false;toast('بيسجل… اتكلم دلوقتي')}catch(e){toast('المتصفح منع الميكروفون أو مش متاح')}};
  $('#recStop').onclick=()=>{if(rec&&rec.state!=='inactive')rec.stop();$('#recStop').disabled=true;addXP(5,'لتدريب النطق')};
  $('#srBtn').onclick=()=>{const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
   if(!SR){$('#srOut').textContent='التعرف على الكلام مش متاح في متصفحك — استخدم التسجيل والمقارنة بنفسك.';return}
-  const r=new SR();r.lang='fr-FR';r.interimResults=false;
+  const r=new SR();sr=r;r.lang='fr-FR';r.interimResults=false;
   r.onresult=e=>{const said=e.results[0][0].transcript;
    const norm=s=>s.toLowerCase().replace(/[’]/g,"'").normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[.,!?']/g,'').replace(/\s+/g,' ').trim();
    const ok=norm(said)===norm(PRON_SENTENCES[idx]);
@@ -342,25 +543,30 @@ function viewReview(){const due=dueCards();
  <a class="btn" href="#/levels">كمّل دروس جديدة</a></div>`;return}
  let i=0;const card=due[0];
  main.innerHTML=`<h2 class="title">${icon('refresh','section-icon')} المراجعة الذكية (${due.length} بطاقة مستحقة)</h2>
- <div class="flash" id="flash"><div class="flash-inner">
- <div class="face"><div><div class="fr serif" lang="fr" style="font-size:2.2rem">${esc(card.fr)}</div><p class="fr">${esc(card.ipa||'')}</p><p>دوس عشان تقلب البطاقة</p></div></div>
- <div class="face back"><div><div style="font-size:1.8rem;font-weight:800">${esc(card.ar)}</div><p class="fr" lang="fr">${esc(card.fr)}</p></div></div>
+ <div class="flash" id="flash" role="button" tabindex="0" aria-label="بطاقة مراجعة — دوس أو اضغط مسافة عشان تقلبها وتشوف المعنى"><div class="flash-inner">
+ <div class="face"><div><div class="fr serif flash-fr" lang="fr">${esc(card.fr)}</div><p class="fr">${esc(card.ipa||'')}</p><p>افتكر المعنى الأول، وبعدين دوس عشان تقلب البطاقة</p></div></div>
+ <div class="face back"><div><div class="flash-ar">${esc(card.ar)}</div><p class="fr" lang="fr">${esc(card.fr)}</p></div></div>
  </div></div>
  <p style="text-align:center">${speakBtn(card.fr.replace(/^(le |la |les |l['’])/,''),card.audio)}</p>
- <p style="text-align:center"><button class="btn" data-grade="0">نسيتها</button>
- <button class="btn gold" data-grade="1">فاكرها بصعوبة</button>
- <button class="btn" data-grade="2" style="background:var(--ok)">فاكرها كويس</button></p>`;
- $('#flash').onclick=()=>$('#flash').classList.toggle('flipped');
+ <p class="muted" id="gradeHint" style="text-align:center">اقلب البطاقة الأول عشان تقيّم نفسك بصدق.</p>
+ <p style="text-align:center"><button class="btn" data-grade="0" disabled>نسيتها</button>
+ <button class="btn gold" data-grade="1" disabled>فاكرها بصعوبة</button>
+ <button class="btn" data-grade="2" style="background:var(--ok)" disabled>فاكرها كويس</button></p>`;
+ const flip=()=>{const f=$('#flash');f.classList.add('flipped');
+  $$('[data-grade]').forEach(x=>x.disabled=false);
+  const h=$('#gradeHint');if(h)h.textContent='قيّم نفسك: هترجعلك البطاقة حسب إجابتك.'};
+ $('#flash').onclick=flip;
+ $('#flash').onkeydown=e=>{if(e.key===' '||e.key==='Enter'){e.preventDefault();flip()}};
  $$('[data-grade]').forEach(b=>b.onclick=e=>{e.stopPropagation();const g=+b.dataset.grade;
   const c=state.srs[card._k]||card;const days=[0,1,3,7,14,30,60];
   c.step=g===0?0:Math.min(c.step+g,days.length-1);
-  c.due=new Date(Date.now()+days[c.step]*864e5).toISOString().slice(0,10);save();
+  c.due=addDaysLocal(days[c.step]);save();
   if(g===2)addXP(2,'للمراجعة');viewReview()})}
 function viewGames(){const words=sample(allWords().filter(w=>w.lv==='A1'||w.lv==='A2'),6);
  const cards=shuffle(words.flatMap(w=>[{t:w.fr,k:w.fr},{t:w.ar,k:w.fr}]));
  main.innerHTML=`<h2 class="title">${icon('game','section-icon')} الألعاب</h2><div class="card"><h3>لعبة الذاكرة: طابق الكلمة بمعناها</h3>
  <p class="muted">النقاط: <strong id="memScore">0</strong>/6</p>
- <div class="grid c4" id="memGrid">${cards.map((c,i)=>`<button class="opt" data-k="${esc(c.k)}" data-i="${i}" style="min-height:74px;text-align:center">؟</button>`).join('')}</div></div>
+ <div id="memGrid">${cards.map((c,i)=>`<button class="opt mem-cell" data-k="${esc(c.k)}" data-i="${i}">؟</button>`).join('')}</div></div>
  <div class="card" style="margin-top:1rem"><h3>${icon('zap','section-icon')} تحدي السرعة</h3><p>10 أسئلة مفردات، جاوب بسرعة ودقة.</p>
  <button class="btn gold" id="speedBtn">ابدأ التحدي</button><div id="speedBox"></div></div>`;
  let open=[],score=0,lock=false;
@@ -378,23 +584,56 @@ function viewGames(){const words=sample(allWords().filter(w=>w.lv==='A1'||w.lv==
    addXP(c*3,'لتحدي السرعة')})}}
 function viewDashboard(){const done=Object.keys(state.done).length;checkBadges();
  const badgeNames={first:'أول وحدة',ten:'10 وحدات',half:'نص الطريق',all:'C2 كامل',xp500:'500 XP',xp2000:'2000 XP',streak7:'أسبوع متواصل'};
- main.innerHTML=`<h2 class="title">${icon('chart','section-icon')} لوحة تقدمي</h2><div class="grid c4">
+ const nxt=nextUnit(),due=dueCards().length;
+ const scoreRows=[];
+ if(state.tests.placement!=null)scoreRows.push(['اختبار تحديد المستوى'+(state.placement?` — المقترح ${state.placement}`:''),state.tests.placement,'#/placement']);
+ LEVELS.forEach(lv=>{if(state.tests['exam-'+lv]!=null)scoreRows.push([`امتحان نهاية مستوى ${lv}`,state.tests['exam-'+lv],'#/exam/'+lv])});
+ Object.entries(state.tests).filter(([k])=>/^(A1|A2|B1|B2|C1|C2)-\d+$/.test(k)).sort()
+  .forEach(([k,v])=>{const[lv,id]=k.split('-');scoreRows.push([`اختبار وحدة ${id} — ${lv}`,v,`#/lesson/${lv}/${id}`])});
+ const doneRows=Object.entries(state.done).sort().map(([k,v])=>{const[lv,id]=k.split('-');
+  const u=D[lv]?.units.find(x=>x.id===+id);
+  return `<li><a href="#/lesson/${lv}/${id}">${lv} · وحدة ${id}${u?' — '+esc(u.titleAr):''}</a><strong>${v}%</strong></li>`}).join('');
+ main.innerHTML=`<h2 class="title">${icon('chart','section-icon')} لوحة تقدمي</h2>
+ <div class="card continue-card"><h3>كمّل تعلّمك</h3>
+ ${nxt?`<p>الخطوة الجاية في طريقك: <strong>${nxt.lv} · وحدة ${nxt.u.id} — ${esc(nxt.u.titleAr)}</strong>
+  ${due?`وعندك <strong>${due} بطاقة مراجعة</strong> مستحقة النهاردة — اعملها الأول.`:'ومفيش مراجعة مستحقة النهاردة.'}</p>
+  <p>${due?`<a class="btn gold" href="#/review">ابدأ المراجعة (${due})</a> `:''}
+  <a class="btn ${due?'ghost':'gold'}" href="#/lesson/${nxt.lv}/${nxt.u.id}">${done?'كمّل الدرس':'ابدأ أول درس'}</a>
+  <a class="btn ghost" href="#/levels">خريطة الطريق</a></p>`
+ :`<p>خلّصت كل الوحدات من A1 لحد C2! ${due?`عندك ${due} بطاقة مراجعة مستحقة.`:'حافظ على مستواك بالمراجعة وامتحانات المستويات.'}</p>
+  <p><a class="btn gold" href="#/review">المراجعة الذكية</a> <a class="btn ghost" href="#/levels">المستويات</a></p>`}
+ </div>
+ <div class="grid c4">
  <div class="card"><div class="stat">${state.xp}</div>XP</div>
  <div class="card"><div class="stat">${state.streak} ${icon('flame')}</div>أيام متواصلة</div>
  <div class="card"><div class="stat">${done}/72</div>وحدة مكتملة</div>
  <div class="card"><div class="stat">${Object.keys(state.srs).length}</div>بطاقة مراجعة</div></div>
  <section class="block"><h3>تقدم المستويات</h3>${LEVELS.map(lv=>`<p><a href="#/level/${lv}">${lv}</a> <span class="progress" role="progressbar" aria-label="تقدم مستوى ${lv}" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${levelProgress(lv)}" style="display:inline-block;width:60%;vertical-align:middle"><i style="width:${levelProgress(lv)}%"></i></span> ${levelProgress(lv)}%</p>`).join('')}</section>
+ <section class="block"><h3>${icon('file','section-icon')} نتائج اختباراتي</h3>
+ ${scoreRows.length?`<ul class="score-list">${scoreRows.map(r=>`<li><a href="${r[2]}">${esc(r[0])}</a><strong>${r[1]}%</strong></li>`).join('')}</ul>`
+  :'<p class="muted">لسه مفيش نتائج — اعمل <a href="#/placement">اختبار المستوى</a> أو اختبار أي وحدة وهتظهر نتيجتك هنا.</p>'}
+ ${doneRows?`<h3>الوحدات المكتملة</h3><ul class="score-list">${doneRows}</ul>`:''}</section>
  <section class="block"><h3>${icon('trophy','section-icon')} الشارات</h3><p>${Object.entries(badgeNames).map(([k,v])=>`<span class="pill" style="${state.badges.includes(k)?'':'opacity:.35'}">${v}</span>`).join(' ')}</p></section>
  <section class="block card"><h3>${icon('download','section-icon')} نسخة احتياطية من تقدمك</h3>
  <p class="muted">تقدمك محفوظ على جهازك بس (localStorage). صدّره عشان تنقله لجهاز تاني.</p>
  <p><button class="btn small" id="exportBtn">${icon('download')} تصدير التقدم</button>
- <label class="btn small ghost" style="cursor:pointer">استيراد<input type="file" id="importFile" accept=".json" hidden></label>
+ <label class="btn small ghost" style="cursor:pointer">استيراد<input type="file" id="importFile" accept=".json,application/json" hidden></label>
  <button class="btn small" id="resetBtn" style="background:var(--bad)">تصفير التقدم</button></p></section>
  <nav class="dash-small" aria-label="روابط الموقع"><a href="#/about">عن الموقع</a><a href="#/privacy">الخصوصية</a><a href="#/credits">المصادر والتراخيص</a></nav>`;
  $('#exportBtn').onclick=()=>{const blob=new Blob([JSON.stringify(state,null,2)],{type:'application/json'});
-  const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='mf-progress.json';a.click()};
- $('#importFile').onchange=e=>{const f=e.target.files[0];if(!f)return;f.text().then(t=>{try{
-  state=cleanState(JSON.parse(t));save();toast('تم استيراد التقدم');viewDashboard()}catch(err){toast('الملف مش صالح')}})};
+  const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='mf-progress.json';
+  document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000)};
+ $('#importFile').onchange=e=>{const f=e.target.files[0];e.target.value='';if(!f)return;
+  if(f.size>2*1024*1024){toast('الملف كبير أوي — ملف تقدم MF أصغر من كده بكتير');return}
+  f.text().then(t=>{let parsed;
+   try{parsed=JSON.parse(t)}catch(err){toast('الملف مش صالح (مش JSON)');return}
+   if(!parsed||typeof parsed!=='object'||Array.isArray(parsed)||
+      !['xp','done','tests','srs','streak'].some(k=>k in parsed)){
+    toast('ده مش ملف تقدم MF');return}
+   const clean=cleanState(parsed);
+   const summary=`وحدات مكتملة: ${Object.keys(clean.done).length} · بطاقات مراجعة: ${Object.keys(clean.srs).length} · XP: ${clean.xp}`;
+   if(!confirm('استيراد التقدم ده هيستبدل تقدمك الحالي على الجهاز ده.\n'+summary+'\nمتأكد؟'))return;
+   state=clean;save();toast('تم استيراد التقدم');viewDashboard()}).catch(()=>toast('مقدرناش نقرأ الملف'))};
  $('#resetBtn').onclick=()=>{if(confirm('متأكد؟ هيتمسح كل تقدمك.')){state=cleanState(null);save();viewDashboard()}}}
 function viewPlan(){main.innerHTML=`<h2 class="title">${icon('calendar','section-icon')} خطة الدراسة</h2><div class="card">
  <p>اختر هدفك وهنقسم لك الوحدات على أيام:</p>
@@ -450,8 +689,19 @@ function backFallback(parts){const[page,a,b]=parts;
  return'#/home'}
 function goBack(){const cur=navStack[navStack.length-1];
  if(navStack.length>1){navStack.pop();location.hash=navStack[navStack.length-1];return}
- const parts=(cur||'#/home').replace(/^#\//,'').split('/');location.hash=backFallback(parts)}
+ const parts=(cur||'#/home').replace(/^#\//,'').split('/');
+ const fb=backFallback(parts);
+ if(fb===cur||fb==='#/home'&&(parts[0]==='home'||!parts[0]))return;
+ navStack.length=0; /* deep-link entry: replace, don't stack — no back loop */
+ location.hash=fb}
+const ROUTE_TITLES={home:'MF — تعلّم الفرنسية من الصفر إلى C2',levels:'المستويات A1–C2 — MF',
+ level:'خطة المستوى — MF',lesson:'درس — MF',placement:'اختبار تحديد المستوى — MF',
+ test:'اختبار الوحدة — MF',exam:'امتحان المستوى — MF',vocab:'المفردات والقاموس — MF',
+ grammar:'مرجع القواعد — MF',conjugation:'مدرب التصريف — MF',pronunciation:'تدريب النطق — MF',
+ review:'المراجعة الذكية — MF',games:'الألعاب — MF',dashboard:'لوحة تقدمي — MF',
+ plan:'خطة الدراسة — MF',search:'البحث — MF',about:'عن MF',privacy:'الخصوصية — MF',credits:'المصادر والتراخيص — MF'};
 function router(){if(location.hash==='#main'){main.focus();return}
+ runRouteCleanups();stopAudio();closeMenu();
  const curHash=location.hash&&location.hash.startsWith('#/')?location.hash:'#/home';
  if(navStack[navStack.length-1]!==curHash){
   if(navStack.length>1&&navStack[navStack.length-2]===curHash)navStack.pop();
@@ -461,13 +711,23 @@ function router(){if(location.hash==='#main'){main.focus();return}
  const foot=$('#siteFooter');if(foot)foot.hidden=!(parts[0]==='home'||!parts[0]);
  document.querySelectorAll('.nav a,.mobile-nav a').forEach(a=>{const on=a.getAttribute('href')==='#/'+parts[0];if(on)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
  const[page,a,b]=parts;window.scrollTo({top:0});
+ document.title=(page==='lesson'&&D[a])?`وحدة ${b} ${a} — MF`
+  :(page==='level'||page==='exam')&&a?`${a} — MF`
+  :(ROUTE_TITLES[page]||'MF — تعلّم الفرنسية من الصفر إلى C2');
  if(!matchMedia('(prefers-reduced-motion: reduce)').matches){main.classList.remove('page-enter');void main.offsetWidth;main.classList.add('page-enter');
   requestAnimationFrame(()=>requestAnimationFrame(()=>main.classList.remove('page-enter')))}
- ({home:viewHome,levels:viewLevels,level:()=>viewLevel(a),lesson:()=>viewLesson(a,b),
-   placement:viewPlacement,test:()=>viewTest(a,b),exam:()=>viewExam(a),vocab:viewVocab,
-   grammar:viewGrammar,conjugation:viewConjugation,pronunciation:viewPronunciation,
-   review:viewReview,games:viewGames,dashboard:viewDashboard,plan:viewPlan,search:viewSearch,
-   about:viewAbout,privacy:viewPrivacy,credits:viewCredits}[page]||view404)();
+ try{
+  ({home:viewHome,levels:viewLevels,level:()=>viewLevel(a),lesson:()=>viewLesson(a,b),
+    placement:viewPlacement,test:()=>viewTest(a,b),exam:()=>viewExam(a),vocab:viewVocab,
+    grammar:viewGrammar,conjugation:viewConjugation,pronunciation:viewPronunciation,
+    review:viewReview,games:viewGames,dashboard:viewDashboard,plan:viewPlan,search:viewSearch,
+    about:viewAbout,privacy:viewPrivacy,credits:viewCredits}[page]||view404)();
+  if(!main.innerHTML.trim())throw new Error('empty view: '+page);
+ }catch(err){
+  console.error('MF router error',err);
+  main.innerHTML=`<div class="card" style="text-align:center"><h2>حصلت مشكلة في فتح الصفحة دي</h2>
+  <p class="muted">جرّب ترجع للرئيسية أو تحدّث الصفحة. تقدمك محفوظ ومش هيضيع.</p>
+  <p><a class="btn gold" href="#/home">ارجع للرئيسية</a> <a class="btn ghost" href="#/levels">المستويات</a></p></div>`}
  main.focus({preventScroll:true})}
 const backBtnEl=$('#backBtn');if(backBtnEl)backBtnEl.onclick=goBack;
 window.addEventListener('hashchange',router);
@@ -533,8 +793,8 @@ function sampleExercises(u){const v=u.vocab,w=n=>v.find(x=>x.base===n);
  ex.push({type:'input',q:'اكتب بالفرنساوي كلمة معناها «السكر» (من غير أداة):',accept:['sucre','le sucre'],why:'الإجابة: le sucre /sykʁ/.'});
  ex.push({type:'input',q:'كمّل: <span class="fr" lang="fr">Tu ___ français ? (parler)</span> — اكتب صيغة الفعل بس:',accept:['parles'],why:'مع tu النهاية -es: tu parles.'});
  return ex}
-const _lessonExercises=lessonExercises;
-function lessonExercises(lv,u){if(u.bespokeExercises)return u.bespokeExercises;return (lv==='A1'&&u.id===1)?sampleExercises(u):_lessonExercises(lv,u)}
+function lessonExercises(lv,u){if(u.bespokeExercises)return u.bespokeExercises;
+ return (lv==='A1'&&u.id===1)?sampleExercises(u):generatedLessonExercises(lv,u)}
 function grammarExplainerHTML(){const verbs={parler:'parl',manger:'mang',regarder:'regard',écouter:'écout'};
  const ends=[['je','e'],['tu','es'],['il / elle','e'],['nous','ons'],['vous','ez'],['ils / elles','ent']];
  return `<section class="block card" id="grammarAnim"><h2 class="title">${icon('zap','section-icon')} القاعدة متحركة: جرّب بنفسك</h2>
@@ -543,8 +803,8 @@ function grammarExplainerHTML(){const verbs={parler:'parl',manger:'mang',regarde
  <div class="grammar-anim" lang="fr">${ends.map(([p,e])=>`<div class="row"><span class="pron">${p}</span><span><span class="stem">parl</span><span class="end">${e}</span></span></div>`).join('')}</div>
  <p class="muted">ملحوظة نطق: نهايات je/tu/il/ils بتتنطق زي بعض تقريبًا، و-ent ساكتة. وmanger مع nous بتبقى <span class="fr" lang="fr"><strong>mangeons</strong></span>.</p></section>`}
 function injectGrammar(){if(location.hash!=='#/lesson/A1/1'||$('#grammarAnim'))return;
- const cards=$$('main section.card');const g=cards.find(c=>c.textContent.includes('القاعدة:'));
- if(g){g.insertAdjacentHTML('afterend',grammarExplainerHTML());
+ const g=$('#step-grammar');
+ if(g){g.insertAdjacentHTML('beforeend',grammarExplainerHTML());
   const stems={parler:'parl',manger:'mang',regarder:'regard',écouter:'écout'};
   $$('#grammarAnim [data-verb]').forEach(b=>b.onclick=()=>{
    $$('#grammarAnim [data-verb]').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));
@@ -565,14 +825,18 @@ function celebrate(){if(matchMedia('(prefers-reduced-motion: reduce)').matches)r
    x.fillStyle=p.col;x.fillRect(-p.w/2,-p.h/2,p.w,p.h);x.restore()});
   if(t-t0<2600)requestAnimationFrame(frame);else c.remove()})(t0)}
 function animateIn(){const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
- if(reduced){$$('.reveal').forEach(e=>{e.style.opacity=1;e.style.transform='none'});return}
- if(window.gsap){gsap.from('.hero-anim',{opacity:0,y:26,duration:.8,stagger:.1,ease:'power3.out'});
-}
+ const showAll=()=>$$('.reveal').forEach(e=>e.classList.add('shown'));
+ if(reduced||!('IntersectionObserver' in window)){showAll();return}
+ if(window.gsap){try{gsap.from('.hero-anim',{opacity:0,y:26,duration:.8,stagger:.1,ease:'power3.out'})}catch(e){}}
  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){
-  if(window.gsap)gsap.to(e.target,{opacity:1,y:0,duration:.65,ease:'power3.out'});
-  else{e.target.style.opacity=1;e.target.style.transform='none'}
-  io.unobserve(e.target)}}),{threshold:.12});
- $$('.reveal').forEach(e=>io.observe(e))}
+  if(window.gsap){try{gsap.to(e.target,{opacity:1,y:0,duration:.65,ease:'power3.out'})}catch(err){e.target.classList.add('shown')}}
+  else e.target.classList.add('shown');
+  io.unobserve(e.target)}}),{threshold:0,rootMargin:'0px 0px -4% 0px'});
+ $$('.reveal').forEach(e=>io.observe(e));
+ /* safety net: content must never stay invisible */
+ setTimeout(()=>{$$('.reveal').forEach(e=>{
+   const r=e.getBoundingClientRect();
+   if(r.top<innerHeight&&r.bottom>0)e.classList.add('shown')})},1600)}
 /* Lenis smooth scroll (optional, graceful offline fallback) */
 try{if(window.Lenis&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
  const lenis=new Lenis({duration:1.05,smoothWheel:true});
@@ -596,38 +860,36 @@ function viewHome(){const done=Object.keys(state.done).length;const due=dueCards
  const feats=[
   ['cafe','في المقهى والشارع','مواقف حقيقية من أول درس: تطلب، تسأل، وتتعامل بثقة في الحياة اليومية الفرنسية.','#/lesson/A1/1','ابدأ الدرس النموذجي'],
   ['study','قواعد مشروحة بالعربي','كل قاعدة بأمثلة وأخطاء شائعة عند العرب، وتمارين بتصحيح فوري وشرح لكل إجابة.','#/grammar','تصفح القواعد'],
-  ['library','مكتبة مفردات بصوت حقيقي','1080 كلمة بنوعها ونطقها ومثالها، وحوارات كاملة بصوتين مختلفين وسرعة بطيئة.','#/vocab','افتح القاموس'],
+  ['library','مكتبة مفردات بصوت حقيقي','كل كلمة بنوعها ونطقها ومثالها وصوتها، وحوارات كاملة بصوتين مختلفين وسرعة بطيئة.','#/vocab','افتح القاموس'],
   ['croissant','ثقافة فرنسية حية','أكل وعادات ومدن وتعبيرات يومية، عشان اللغة تبقى حياة مش كلمات محفوظة.','#/levels','اكتشف المستويات']];
  main.innerHTML=`
  <section class="phero">
   <img class="phero-img" src="assets/photos/hero-paris.webp" srcset="assets/photos/hero-paris-sm.webp 800w, assets/photos/hero-paris.webp 1600w" sizes="100vw" alt="برج إيفل ونهر السين في باريس وقت الغروب" fetchpriority="high">
   <div class="phero-shade"></div>
   <div class="phero-in">
-   <p class="eyebrow">Français pour arabophones · A1 — C2</p>
    <h1>الفرنسية، من أول كلمة<br>لحد الإتقان الكامل</h1>
    <p class="phero-sub">منهج كامل على إطار CEFR الأوروبي، مشروح بالعربي، بصوت فرنسي حقيقي وتمارين وامتحانات — مجانًا بالكامل ومن غير حساب.</p>
    <div class="hero-cta"><a class="btn gold big" href="#/placement">اعرف مستواك في 3 دقائق</a>
    <a class="btn glass big" href="#/lesson/A1/1">جرّب أول درس</a></div>
-   <p class="phero-note">${done?`أهلًا بيك من جديد — خلصت ${done} من 72 وحدة${due?`، وعندك ${due} بطاقة مراجعة مستحقة`:""}.`:'72 وحدة · 1080 كلمة بصوتها · 1014 تمرين · امتحانات DELF / DALF'}</p>
+   ${done||due?`<p class="phero-next">أهلًا بيك من جديد${due?` — عندك ${due} بطاقة مراجعة مستحقة النهاردة`:''}.
+   <a href="${due?'#/review':'#/dashboard'}">${due?'ابدأ المراجعة':'كمّل من حيث وقفت'} ←</a></p>`:''}
   </div>
- </section>
- <section class="proof" aria-label="أرقام الموقع">
-  <div><strong>72</strong><span>وحدة دراسية</span></div>
-  <div><strong>1080</strong><span>كلمة بصوت فرنسي</span></div>
-  <div><strong>576</strong><span>سطر حوار مسجل</span></div>
-  <div><strong>6</strong><span>مستويات A1 — C2</span></div>
-  <div><strong>100%</strong><span>مجاني، من غير حساب</span></div>
  </section>
  <section class="split reveal">
   <img src="assets/photos/bridge.webp" srcset="assets/photos/bridge-sm.webp 800w, assets/photos/bridge.webp 1600w" sizes="(max-width:820px) 100vw, 50vw" alt="جسر ألكسندر الثالث في باريس ليلًا" loading="lazy">
-  <div class="split-in"><p class="eyebrow dark">الأهم أولًا · المنهج</p>
-   <h2 class="title">${icon('layers','section-icon')} المستويات من A1 إلى C2</h2>
-   <p>كل مستوى 12 وحدة مرتبة على أهداف CEFR: تفهم بالعربي، وتمارس بالفرنساوي، وتتراجع في الوقت الصح قبل ما تنسى.</p>
+  <div class="split-in">
+   <h2 class="title">${icon('layers','section-icon')} خريطة الطريق: ابدأ من هنا</h2>
+   <ol class="roadmap">
+    <li><b>١</b><div><strong>اعرف نقطة بدايتك:</strong> صفر؟ ابدأ A1 وحدة 1. درست قبل كده؟ اعمل اختبار المستوى الأول.</div></li>
+    <li><b>٢</b><div><strong>امشِ بالترتيب:</strong> وحدة ورا وحدة جوه المستوى (1 لحد 12)، ومتقفزش لقدام — كل وحدة مبنية على اللي قبلها.</div></li>
+    <li><b>٣</b><div><strong>ثبّت قبل ما تكمل:</strong> تمارين واختبار بعد كل وحدة، ومراجعة ذكية كل يوم للكلمات اللي درستها.</div></li>
+    <li><b>٤</b><div><strong>اختم المستوى بامتحانه</strong> على نمط DELF/DALF، وبعدين اطلع للمستوى اللي بعده لحد C2.</div></li>
+   </ol>
    <ol class="path">${LEVELS.map(lv=>`<li><a href="#/level/${lv}"><b lang="fr">${lv}</b><span>${D[lv].nameAr}</span><em>${levelProgress(lv)}%</em></a></li>`).join('')}</ol>
    <a class="btn" href="#/levels">تصفح كل المستويات</a></div>
  </section>
 
- <section class="block"><p class="eyebrow dark">قبل ما تبدأ</p>
+ <section class="block">
   <h2 class="title big-title">${icon('book','section-icon')} أساس اللغة</h2>
   <div class="tools">
    <article class="tool reveal"><span class="tool-icon">${icon('type')}</span><h3>الحروف الفرنسية</h3>
@@ -656,12 +918,12 @@ function viewHome(){const done=Object.keys(state.done).length;const due=dueCards
     ${speakBtn("le livre, la table, le café, la maison")}
     <p><a class="text-link" href="#/vocab">المفردات والقاموس ←</a></p></article>
   </div></section>
- <section class="block"><p class="eyebrow dark">أدواتك اليومية</p>
+ <section class="block">
   <h2 class="title big-title">${icon('blocks','section-icon')} كل اللي تحتاجه في مكان واحد</h2>
   <div class="tools">
    ${[['#/pronunciation','مدرب النطق','سجّل صوتك وقارنه بالنطق الصحيح، مع تعرف على الكلام.','mic'],
       ['#/review','المراجعة الذكية','بطاقات بتتكرر قبل ما تنسى، على نظام التكرار المتباعد.','refresh'],
-      ['#/conjugation','مدرب التصريف','كل الأزمنة والصيغ بتدريب سريع واختبارات.','repeat'],
+      ['#/conjugation','مدرب التصريف','عشرة أفعال أساسية في المضارع والماضي المركب والمستقبل، بتدريب سريع.','repeat'],
       ['#/search','بحث وقاموس','دور على أي كلمة بالعربي أو الفرنساوي واسمعها فورًا.','search'],
       ['#/games','ألعاب مفردات','ذاكرة وتحدي سرعة بالكلمات اللي درستها.','game'],
       ['#/plan','خطة دراسة','خطة على قد وقتك، وتقدمك محفوظ على جهازك.','calendar']]
@@ -669,19 +931,19 @@ function viewHome(){const done=Object.keys(state.done).length;const due=dueCards
   </div></section>
  <section class="split rev reveal">
   <img src="assets/photos/eiffel.webp" srcset="assets/photos/eiffel-sm.webp 800w, assets/photos/eiffel.webp 1600w" sizes="(max-width:820px) 100vw, 50vw" alt="برج إيفل في يوم مشمس" loading="lazy">
-  <div class="split-in"><p class="eyebrow dark">امتحانات رسمية النمط</p>
+  <div class="split-in">
    <h2 class="title">${icon('grad','section-icon')} جاهز لـ DELF وDALF؟</h2>
    <p>اختبار تحديد مستوى، واختبار بعد كل وحدة، وامتحان نهاية مستوى على نمط الامتحانات الفرنسية الرسمية: فهم سمعي وقراءة وقواعد وإنتاج كتابي وشفهي بنماذج إجابة.</p>
    <div class="hero-cta"><a class="btn gold" href="#/placement">ابدأ اختبار المستوى</a>
    <a class="btn ghost" href="#/dashboard">شوف تقدمك</a></div></div>
  </section>
- <section class="block"><p class="eyebrow dark">ليه MF؟</p>
+ <section class="block">
   <h2 class="title big-title">موقع معمول عشان تتعلم بجد،<br>مش عشان تتفرج</h2>
   <div class="feat-grid">${feats.map(f=>`
    <article class="feat reveal"><img src="assets/photos/${f[0]}-sm.webp" alt="" loading="lazy">
     <div class="feat-in"><h3>${f[1]}</h3><p>${f[2]}</p><a class="text-link" href="${f[3]}">${f[4]} ←</a></div></article>`).join('')}
   </div></section>
- <section class="block faq"><p class="eyebrow dark">أسئلة شائعة</p>
+ <section class="block faq">
   <h2 class="title big-title">قبل ما تبدأ</h2>
   ${[['الموقع مجاني فعلًا؟','أيوه، بالكامل. مفيش اشتراك ولا حساب ولا إعلانات، وتقدمك بيتحفظ على جهازك انت.'],
      ['أبدأ منين لو أنا صفر؟','من اختبار المستوى أو من أول درس في A1 «في المقهى»، وهتلاقي كل حاجة مشروحة بالعربي خطوة خطوة.'],
