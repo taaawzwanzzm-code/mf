@@ -1205,3 +1205,6 @@ body.exam-locked #menuBtn,body.exam-locked .nav,body.exam-locked #backBar{displa
 .exam-guard-card .btn{margin:.3rem .2rem}
 .exam-invalidated{max-width:640px;margin:2rem auto;line-height:1.9}
 @media(max-width:640px){.exam-security{padding:.85rem}.exam-lock-badge{font-size:.8rem}}
+
+/* stage35: level hero meta stays white on navy */
+.lh-meta li,.lh-meta li:first-child{color:#fff}

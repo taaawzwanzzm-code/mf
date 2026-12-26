@@ -1,4 +1,4 @@
-# MF completeness audit vs original prompt (Stage 31)
+# MF completeness audit vs original prompt (Stage 35)
 
 Live: https://taaawzwanzzm-code.github.io/mf/
 
@@ -13,6 +13,8 @@ Live: https://taaawzwanzzm-code.github.io/mf/
 - Library: 180 graded stories/conversations/readings (~68k French words) with recorded audio, translation, comprehension (counts shown live on site).
 - Stage 31: per-level practice bank (48 grammar/vocab drills + 6 writing + 6 speaking tasks per level), Eiffel Tower hero (mobile portrait crop), level-colour shine restored, icon tiles, social links in homepage footer.
 - Culture/idioms per level; slang/registers per level (Stage 30); phonetics/liaison/spelling page (Stage 30).
+- Stage 35 per-level completion packs (#/foundation/<level>): A1 true-beginner start (alphabet, numbers, greetings/introductions/family) + 8 missing A1 grammar topics; A2–C2 each 6 missing CECRL grammar topics with Egyptian explanation, 3 recorded examples and a quiz per topic; plus one 10-line two-voice situation conversation per level. 283 new recorded MP3s; audio map 14,846 entries, 0 missing for the new pack.
+- Per level totals after Stage 35: 12 units, 720 vocab (180 core + 540 deep), 216+ dialogue lines, 252–300 exercises, 30 library texts, 16 idioms, 8 slang, practice bank, 12 videos, completion pack.
 - Arabic RTL / French LTR, light/dark, offline PWA + network-first updates, accessibility audit, SEO, credits/licenses page, English-only developer credit.
 - Audio: pre-recorded licensed Piper voices (siwis CC BY 4.0, gilles CC0); browser TTS is error-fallback only.
 
