@@ -6,7 +6,7 @@ Live: https://mf-french.pages.dev/
 - 6 CEFR levels A1–C2 × 12 units = 72 units, organized roadmap/level path/lesson steps.
 - 4,320 vocabulary words (60/unit) with gender, IPA, example + Arabic translation, recorded word + sentence audio.
 - Grammar in every unit + grammar reference (search/filter/quiz), conjugation trainer 24 verbs × 6 tenses with recorded forms.
-- Dialogues + situation dialogues, 72 animated cartoon dialogue videos (adult man/woman, subtitles FR+AR, no music).
+- Dialogues + situation dialogues, 72 animated cartoon dialogue videos (adult man/woman, no music). Stage 74 (build 77) regenerated all 72 with coverage montage: establishing wide/two-shot/speaker close-ups/over-shoulder/listener reaction, eased camera push-ins, audio-envelope mouth sync, expressive gestures/brows, karaoke word-highlight French subtitles + Arabic, logo title/outro cards, 960×540 24fps, 6 scene themes, outfit variety. Pipeline preserved in scripts/gen-dialogue-videos.py.
 - Listening training, dictation, reading + comprehension questions, writing saved locally with self-check, exercises with explained feedback.
 - Placement (multi-skill), unit tests, level exams DELF/DALF-style with timer + per-skill /25 scoring.
 - SRS review, dictionary/search (words + phrases/idioms), pronunciation record/compare + recognition, games (4), XP/streaks/badges, study plan, dashboard, export/import.
