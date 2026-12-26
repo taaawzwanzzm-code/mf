@@ -1,10 +1,10 @@
-const CACHE='mf-v56-stage53';
+const CACHE='mf-v57-stage54';
 const MEDIA='mf-media-v1'; /* audio/video/images survive version bumps */
 /* Stage 41: precache ONLY the app shell. The old list precached ~5.7MB of
    lesson/library data on first visit, competing with first paint on phones.
    Data/audio are runtime-cached (below) when actually opened, so offline
    still works for everything the learner has visited. */
-const CORE=['./','index.html','css/style.min.css?v=56','js/app.min.js?v=56','js/auth.min.js?v=56','js/auth-config.js?v=56','data/meta.js?v=56','assets/logo-sm.png','assets/photos/hero-eiffel-mobile.webp','assets/photos/hero-eiffel-sm.webp','manifest.webmanifest','version.json','404.html','assets/icon-192.png'];
+const CORE=['./','index.html','css/style.min.css?v=57','js/app.min.js?v=57','js/auth.min.js?v=57','js/auth-config.js?v=57','data/meta.js?v=57','assets/logo-sm.png','assets/photos/hero-eiffel-mobile.webp','assets/photos/hero-eiffel-sm.webp','manifest.webmanifest','version.json','404.html','assets/icon-192.png'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(CACHE)
  .then(c=>Promise.allSettled(CORE.map(u=>c.add(u))))
  .then(()=>self.skipWaiting()))});

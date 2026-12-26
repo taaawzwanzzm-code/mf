@@ -1,5 +1,5 @@
 'use strict';
-const MF_BUILD=56;
+const MF_BUILD=57;
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const LEVELS=['A1','A2','B1','B2','C1','C2'];
@@ -242,8 +242,8 @@ let muted=store.get('muted',false);
 /* Stage 22: heavy data (deep vocab, culture, reading-comp, extra phrases,
    audio map ≈1.9MB) loads after first paint / on demand, not upfront.
    The service worker still precaches it in the background for offline. */
-const MF_LAZY={audio:'data/audio-map.js?v=56',extra:'data/extra.js?v=56',culture:'data/culture.js?v=56',rc:'data/reading-comp.js?v=56',
- libA:'data/library-a.js?v=56',libX:'data/library-extra.js?v=56',slang:'data/slang.js?v=56',libB:'data/library-b.js?v=56',libC:'data/library-c.js?v=56',lib31a:'data/library31-a.js?v=56',lib31b:'data/library31-b.js?v=56',lib51:'data/library51.js?v=56',practice:'data/practice31.js?v=56',foundA:'data/found35-a.js?v=56',foundB:'data/found35-b.js?v=56',foundC:'data/found35-c.js?v=56',deepA1:'data/deep-a1.js?v=56',deepA2:'data/deep-a2.js?v=56',deepB1:'data/deep-b1.js?v=56',deepB2:'data/deep-b2.js?v=56',deepC1:'data/deep-c1.js?v=56',deepC2:'data/deep-c2.js?v=56'};
+const MF_LAZY={audio:'data/audio-map.js?v=57',extra:'data/extra.js?v=57',culture:'data/culture.js?v=57',rc:'data/reading-comp.js?v=57',
+ libA:'data/library-a.js?v=57',libX:'data/library-extra.js?v=57',slang:'data/slang.js?v=57',libB:'data/library-b.js?v=57',libC:'data/library-c.js?v=57',lib31a:'data/library31-a.js?v=57',lib31b:'data/library31-b.js?v=57',lib51:'data/library51.js?v=57',practice:'data/practice31.js?v=57',foundA:'data/found35-a.js?v=57',foundB:'data/found35-b.js?v=57',foundC:'data/found35-c.js?v=57',deepA1:'data/deep-a1.js?v=57',deepA2:'data/deep-a2.js?v=57',deepB1:'data/deep-b1.js?v=57',deepB2:'data/deep-b2.js?v=57',deepC1:'data/deep-c1.js?v=57',deepC2:'data/deep-c2.js?v=57'};
 const _lazyDone={};
 /* Stage 53 load safeguards: every dynamic script gets a 20s timeout and
    one retry; failure resolves false (never hangs, never loops) and the
@@ -603,7 +603,7 @@ function viewLevel(lv){const L=D[lv];if(!L)return view404();
  <section class="block"><h3 class="title">${icon('target','section-icon')} تدريب ومكتبة مستوى ${lv}</h3>
  <div class="tools bento-grid">
   <a class="tool" href="#/foundation/${lv}"><span class="tool-icon">${icon('blocks')}</span><h3>${lv==='A1'?'البداية الصح + إكمال قواعد':'إكمال قواعد ومحادثة'} ${lv}</h3><p>${lv==='A1'?'الحروف والأرقام والتحية والتعارف والأسرة، وقواعد A1 الناقصة ومحادثة أول لقاء — ابدأ من هنا قبل الوحدة 1.':'القواعد اللي كانت ناقصة في المستوى ده بشرح وأمثلة بصوتها واختبار، ومحادثة موقف كاملة بصوتين.'}</p><span class="text-link">افتح الإكمال ←</span></a>
-  <a class="tool" href="#/practice/${lv}"><span class="tool-icon">${icon('target')}</span><h3>تدريب مكثف ${lv}</h3><p>48 تدريب قواعد ومفردات و6 مهام كتابة و6 مهام تحدث بنماذج وعبارات بصوتها.</p><span class="text-link">ابدأ التدريب ←</span></a>
+  <a class="tool" href="#/practice/${lv}"><span class="tool-icon">${icon('target')}</span><h3>تدريب مكثف ${lv}</h3><p>60 تدريب قواعد ومفردات و9 مهام كتابة بنماذج و9 مهام تحدث بعبارات بصوتها المسجل.</p><span class="text-link">ابدأ التدريب ←</span></a>
   <a class="tool" href="#/library/${lv}"><span class="tool-icon">${icon('book')}</span><h3>رف مكتبة ${lv}</h3><p>قصص ومحادثات ونصوص قراءة على مستواك، مترجمة وبصوت مسجل وأسئلة فهم.</p><span class="text-link">ادخل الرف ←</span></a>
  </div></section>
  <section class="block"><h3 class="title">${icon('play','section-icon')} فيديوهات حوارات ومواقف — مستوى ${lv}</h3>
@@ -1875,7 +1875,7 @@ function viewPractice(lv){lv=LEVELS.includes(lv)?lv:(state.placement||'A1');
   <p class="fr" lang="fr">${esc(t.promptFr)}</p><p class="muted">${esc(t.promptAr)}</p>
   <ul>${(t.checklist||[]).map(c=>`<li>${icon('check')} ${esc(c)}</li>`).join('')}</ul>
   <details class="lc-units"><summary>${icon('book')} نموذج إجابة — بص عليه بعد ما تكتب</summary>
-  <p class="fr reading-text" lang="fr">${esc(t.model)}</p>${speakBtn(t.model)}</details></article>`).join('')}</section>
+  <p class="fr reading-text" lang="fr">${esc(t.model)}</p>${t.noAudio?'<p class="muted">نموذج للقراءة والمقارنة بعد كتابتك.</p>':speakBtn(t.model)}</details></article>`).join('')}</section>
  <section class="block"><h3 class="title">${icon('mic','section-icon')} مهام تحدث (${(P.speakingTasks||[]).length})</h3>
  ${(P.speakingTasks||[]).map(t=>`<article class="card practice-task"><h4>${icon('mic')} ${esc(t.titleAr)}</h4>
   <p class="fr" lang="fr">${esc(t.promptFr)}</p><p class="muted">${esc(t.promptAr)}</p>
