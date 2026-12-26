@@ -1,5 +1,5 @@
 'use strict';
-const MF_BUILD=17;
+const MF_BUILD=18;
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const LEVELS=['A1','A2','B1','B2','C1','C2'];
@@ -9,7 +9,10 @@ if(window.applyStage2)applyStage2();
 if(window.applyStage3)applyStage3();
 if(window.applyStage4)applyStage4();
 const allUnits=()=>LEVELS.flatMap(lv=>(D[lv]?.units||[]).map(u=>({lv,u})));
-const allWords=()=>allUnits().flatMap(({lv,u})=>u.vocab.map(w=>({...w,lv,unit:u.id,topic:u.titleAr})));
+const LEVEL_HOURS={A1:'60–100 ساعة دراسة · حوالي 3 شهور بساعة يوميًا',A2:'100–150 ساعة · حوالي 4–6 شهور بساعة يوميًا',B1:'150–200 ساعة · حوالي 6–12 شهر بساعة يوميًا',B2:'حوالي 200 ساعة · حوالي سنة بساعة يوميًا',C1:'200+ ساعة · حوالي سنة أو أكتر بساعة يوميًا',C2:'200+ ساعة · حوالي سنة أو أكتر بساعة يوميًا'};
+const deepUnit=(lv,id)=>((window.MF_DEEP||{})[lv]||{})[id]||null;
+const deepWords=(lv,id)=>{const d=deepUnit(lv,id);return d?(d.vocab||[]).map(w=>({fr:w[0],base:w[1],ar:w[2],gender:w[3],ipa:w[4],ex:w[5],exAr:w[6],audio:''})):[]};
+const allWords=()=>allUnits().flatMap(({lv,u})=>[...u.vocab.map(w=>({...w,lv,unit:u.id,topic:u.titleAr})),...deepWords(lv,u.id).map(w=>({...w,lv,unit:u.id,topic:u.titleAr}))]);
 const store={get(k,d){try{const v=localStorage.getItem('mf.'+k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem('mf.'+k,JSON.stringify(v))}catch(e){}}};
 const DEFSTATE={xp:0,done:{},tests:{},srs:{},streak:0,lastDay:'',badges:[],plan:null,placement:''};
 function cleanState(v){const o=(v&&typeof v==='object'&&!Array.isArray(v))?v:{};
@@ -211,7 +214,7 @@ function viewLevels(){const nxt=nextUnit();
  ${LEVELS.map(lv=>{const first=D[lv].units.find(u=>!state.done[lv+'-'+u.id]);
   return `<article class="card level-card" style="--c:${D[lv].color}">
   <div class="level-badge">${lv} · ${D[lv].nameAr}</div>
-  <p class="muted">12 وحدة بالترتيب ده:</p>
+  <p class="muted">12 وحدة موسّعة · ${LEVEL_HOURS[lv]}</p>
   <ol class="level-units">${D[lv].units.map(u=>`<li class="${state.done[lv+'-'+u.id]?'is-done':''}"><a href="#/lesson/${lv}/${u.id}">${esc(u.titleAr)}</a>${state.done[lv+'-'+u.id]?icon('check','done-check'):''}</li>`).join('')}</ol>
   <div class="progress" role="progressbar" aria-label="تقدم مستوى ${lv}" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${levelProgress(lv)}"><i style="width:${levelProgress(lv)}%"></i></div>
   <p class="muted">تقدمك ${levelProgress(lv)}%</p>
@@ -225,7 +228,7 @@ function viewLevel(lv){const L=D[lv];if(!L)return view404();
  <p>امشِ على الوحدات <strong>بالترتيب من 1 لحد 12</strong>، ومتدخلش وحدة جديدة قبل ما تخلّص تمارين واختبار اللي قبلها — كل وحدة بتستخدم كلمات وقواعد اللي قبلها.
  ${first?`نقطة بدايتك دلوقتي: <strong>وحدة ${first.id} — ${esc(first.titleAr)}</strong>.`:'خلّصت وحدات المستوى كله، اعمل امتحان المستوى تحت.'}</p>
  <div class="progress" role="progressbar" aria-label="تقدم المستوى" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${levelProgress(lv)}"><i style="width:${levelProgress(lv)}%"></i></div>
- <p class="muted">تقدمك ${levelProgress(lv)}% (${L.units.filter(u=>state.done[lv+'-'+u.id]).length} من 12 وحدة)</p></div>
+ <p class="muted">تقدمك ${levelProgress(lv)}% (${L.units.filter(u=>state.done[lv+'-'+u.id]).length} من 12 وحدة)</p><p class="muted">مدة المستوى الواقعية (إطار CEFR الأوروبي): <strong>${LEVEL_HOURS[lv]}</strong> — امشِ وحدة وحدة ومتستعجلش، المستوى الحقيقي بيتبني بالتكرار والمراجعة.</p></div>
  <ol class="unit-path">
  ${L.units.map(u=>{const done=state.done[lv+'-'+u.id];const isNext=first&&u.id===first.id;
   return `<li class="unit-step${done?' is-done':''}${isNext?' is-next':''}" style="--c:${L.color}">
@@ -240,7 +243,10 @@ function viewLevel(lv){const L=D[lv];if(!L)return view404();
   <p class="muted">على نمط ${lv[0]==='C'?'DALF':'DELF'} — اعمله بعد ما تخلّص الوحدة 12.</p>
   ${state.tests['exam-'+lv]!=null?`<p class="unit-status">آخر نتيجة: ${state.tests['exam-'+lv]}%</p>`:''}</div>
   <a class="btn small gold" href="#/exam/${lv}">ابدأ الامتحان</a></li>
- </ol>`}
+ </ol>
+ <section class="block"><h3 class="title">${icon('play','section-icon')} فيديوهات حوارات ومواقف — مستوى ${lv}</h3>
+ <p class="muted">اسمع الموقف واقرأ الترجمة تحت كل جملة، وبعدين عيده وكرر بصوت عالي. الفيديوهات من غير موسيقى ومن غير أشخاص: صورة حقيقية وحوار مسجل وترجمة.</p>
+ <div class="video-grid">${[1,3,5,7,9,11].map(n=>{const uu=L.units[n-1];return `<figure class="video-card"><video controls preload="none" playsinline poster="assets/photos/${['croissant','study','library','eiffel','hero-paris','study'][(n-1)/2]}-sm.webp" src="videos/${lv.toLowerCase()}-${n}.mp4"></video><figcaption>وحدة ${n}: ${esc(uu.titleAr)}</figcaption></figure>`}).join('')}</div></section>`}
 function extraSectionHTML(lv,u){
  const raw=(window.MF_EXTRA||{})[lv+'-'+u.id];
  if(!raw)return'';
@@ -265,7 +271,7 @@ function viewLesson(lv,id){const L=D[lv],u=L?.units.find(x=>x.id===+id);if(!u)re
  steps.push(['هدف الدرس','target','step-goal',
   `<p>${esc(u.objective)}</p>${u.explain?`<p class="muted">${esc(u.explain)}</p>`:''}
    <p class="muted">امشِ على خطوات الدرس بالترتيب من فوق لتحت، ومتتخطاش خطوة قبل ما تخلّص اللي قبلها.</p>`]);
- steps.push(['المفردات (15 كلمة)','book','step-vocab',
+ steps.push(['المفردات الأساسية (15 كلمة)','book','step-vocab',
   `<p class="muted">اسمع كل كلمة وكررها، وخد بالك من نوعها (مذكر/مؤنث) والمثال اللي جت فيه.</p>
    <div class="vocab-list">
    ${u.vocab.map(w=>`<article class="vocab-card"><div class="vocab-head"><span class="vocab-word fr" lang="fr">${esc(w.fr)}</span><span class="gender ${w.gender==='مؤنث'?'f':'m'}">${esc(w.gender)}</span><span class="vocab-ipa fr" lang="fr">${esc(w.ipa)}</span></div>
@@ -308,6 +314,26 @@ function viewLesson(lv,id){const L=D[lv],u=L?.units.find(x=>x.id===+id);if(!u)re
  steps.push([`التمارين (${ex.length})`,'file','step-exercises',
   `<p class="muted">جاوب على كل التمارين، ولو جبت 70% أو أكتر الوحدة هتتسجل مكتملة وكلماتها هتدخل المراجعة الذكية لوحدها.</p>
    <div id="exBox">${ex.map(exerciseHTML).join('')}</div><div id="lessonResult"></div>`]);
+ const deep=deepUnit(lv,u.id);
+ if(deep){
+  const dw=deepWords(lv,u.id);
+  steps.push([`مفردات موسّعة (${dw.length} كلمة)`,'book','step-deep-vocab',
+   `<p class="muted">دي كلمات الوحدة الكاملة — ادرسها على كذا يوم، مش في قعدة واحدة، وارجع لها في المراجعة الذكية.</p><div class="vocab-list">
+   ${dw.map(w=>`<article class="vocab-card"><div class="vocab-head"><span class="vocab-word fr" lang="fr">${esc(w.fr)}</span><span class="gender ${w.gender==='مؤنث'?'f':'m'}">${esc(w.gender)}</span><span class="vocab-ipa fr" lang="fr">${esc(w.ipa)}</span></div>
+   <p class="vocab-ar">${esc(w.ar)}</p><p class="vocab-ex fr" lang="fr">${esc(w.ex)}</p><p class="vocab-exar muted">${esc(w.exAr)}</p>
+   <div class="vocab-audio">${speakBtn(w.base)}</div></article>`).join('')}</div>`]);
+  if(deep.dialogue&&deep.dialogue.length)steps.push(['حوار موقف كامل','message','step-deep-dialogue',
+   `<p class="muted">موقف حقيقي كامل — اسمع كل سطر وكرره، وبعدين مثّل الحوار بصوت عالي لوحدك.</p><div class="dialogue">
+   ${deep.dialogue.map((d,i)=>`<div class="bubble ${i%2?'alt':''}"><span class="fr" lang="fr">${esc(d[1])}</span> ${speakBtn(d[1])}<br><span class="muted">${esc(d[2])}</span></div>`).join('')}</div>
+   ${[1,3,5,7,9,11].includes(u.id)?`<p class="muted">نفس الموقف فيديو بالترجمة:</p><figure class="video-card lesson-video"><video controls preload="none" playsinline src="videos/${lv.toLowerCase()}-${u.id}.mp4"></video></figure>`:''}`]);
+  if(deep.reading)steps.push(['قراءة موسّعة','book','step-deep-reading',
+   `<p class="fr reading-text" lang="fr">${esc(deep.reading.t)}</p>${speakBtn(deep.reading.t)}
+    <details><summary>الترجمة بالعربي</summary><p>${esc(deep.reading.ar)}</p></details>`]);
+  if(deep.phrases&&deep.phrases.length)steps.push(['عبارات الموقف','star','step-deep-phrases',
+   `<ul class="extra-list">${deep.phrases.map(ph=>`<li class="extra-phrase"><div><span class="fr" lang="fr"><strong>${esc(ph[0])}</strong></span><br><span class="muted">${esc(ph[1])}</span></div>${speakBtn(ph[0])}</li>`).join('')}</ul>`]);
+  if(deep.exercises&&deep.exercises.length)steps.push([`تمارين إضافية (${deep.exercises.length})`,'file','step-deep-ex',
+   `<p class="muted">تمارين تانية على محتوى الوحدة الموسّع — حلها بعد ما تذاكر الكلمات والحوار.</p><div id="deepExBox"></div><div id="deepExResult"></div>`]);
+ }
  if(extraHTML)steps.push(['عبارات إضافية ونصيحة','sparkle' in ICON_PATHS?'sparkle':'star','step-extra',extraHTML]);
  main.innerHTML=`<a href="#/level/${lv}">← خطة مستوى ${lv} بالترتيب</a>
  <h2 class="title">وحدة ${u.id}: ${esc(u.titleAr)} <span class="pill">${lv}</span></h2>
@@ -352,7 +378,12 @@ function viewLesson(lv,id){const L=D[lv],u=L?.units.find(x=>x.id===+id);if(!u)re
   ${pct>=70?`<p><a class="btn gold" href="${u.id<12?`#/lesson/${lv}/${u.id+1}`:`#/exam/${lv}`}">${u.id<12?'كمّل للوحدة اللي بعدها':'اعمل امتحان المستوى'}</a></p>`:''}</div>`;
   if(pct>=70){celebrate();const wasDone=!!state.done[lv+'-'+u.id];
    if(!wasDone||pct>state.done[lv+'-'+u.id])state.done[lv+'-'+u.id]=pct;
-   addXP(wasDone?10:50,wasDone?'للمراجعة':'لإكمال الوحدة')}save()})}
+   addXP(wasDone?10:50,wasDone?'للمراجعة':'لإكمال الوحدة')}save()});
+ const deep2=deepUnit(lv,u.id);
+ if(deep2&&deep2.exercises&&deep2.exercises.length&&$('#deepExBox')){
+  const dex=deep2.exercises.map(e=>({q:`<span class="fr" lang="fr">${esc(e[0])}</span>`,options:e[1],answer:e[2],why:e[3]}));
+  $('#deepExBox').innerHTML=dex.map(exerciseHTML).join('');
+  wireExercises($('#deepExBox'),dex,(c,t)=>{const r=$('#deepExResult');if(r)r.innerHTML=`<div class="card" style="text-align:center"><h3>نتيجة التمارين الإضافية: ${c}/${t}</h3></div>`;addXP(10,'للتمارين الإضافية')})}}
 function quizFromWords(words,n){return sample(words,n).map(w=>{const pool=words.filter(x=>x.ar!==w.ar);
  const opts=shuffle([w.ar,...sample(pool,3).map(x=>x.ar)]);
  return{q:`ما معنى <span class="fr" lang="fr">${esc(w.fr)}</span>؟`,options:opts,answer:opts.indexOf(w.ar),why:`«${w.fr}» معناها «${w.ar}».`,lv:w.lv}})}

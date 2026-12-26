@@ -50,3 +50,6 @@
   يعرض 60 نتيجة مع «عرض المزيد»، قواعد بفلتر مستوى وأكورديون،
   أهداف لمس 44px، وservice worker لا يفشل كله لو ملف واحد ناقص
   ولا يرجع HTML إلا لطلبات التنقل.
+
+## Stage 17
+Deep expansion: +30 vocab, +10 phrases, 10-line situation dialogue, long reading, +10 exercises per unit (72 units). Totals now 3,240 vocab, 36 dialogue videos (real photo, FR+AR subtitles, recorded audio, no people/music). Level durations shown per CEFR guided hours.

@@ -1,9 +1,9 @@
-const CACHE='mf-v17-stage16';
+const CACHE='mf-v18-stage17';
 const CORE=['./','index.html','css/style.css','js/app.js','assets/logo.svg','assets/photos/hero-paris.webp','assets/photos/hero-paris-sm.webp','assets/photos/cafe-sm.webp','assets/photos/study-sm.webp','assets/photos/library-sm.webp','assets/photos/croissant-sm.webp','assets/photos/eiffel-sm.webp','manifest.webmanifest','version.json',
 'data/a1.js','data/a2.js','data/b1.js','data/b2.js','data/c1.js','data/c2.js',
 'data/parts/s2-a1a.js','data/parts/s2-a1b.js','data/parts/s2-a2a.js','data/parts/s2-a2b.js','data/stage2-loader.js',
 'data/parts/s3-b1a.js','data/parts/s3-b1b.js','data/parts/s3-b2a.js','data/parts/s3-b2b.js','data/stage3-loader.js',
-'data/audio-map.js','data/extra.js','data/parts/s4-c1a.js','data/parts/s4-c1b.js','data/parts/s4-c2a.js','data/parts/s4-c2b.js','data/stage4-loader.js'];
+'data/audio-map.js','data/extra.js','data/deep-a1.js','data/deep-a2.js','data/deep-b1.js','data/deep-b2.js','data/deep-c1.js','data/deep-c2.js','data/parts/s4-c1a.js','data/parts/s4-c1b.js','data/parts/s4-c2a.js','data/parts/s4-c2b.js','data/stage4-loader.js'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(CACHE)
  .then(c=>Promise.allSettled(CORE.map(u=>c.add(u))))
  .then(()=>self.skipWaiting()))});
@@ -12,7 +12,7 @@ self.addEventListener('fetch',e=>{
  if(e.request.method!=='GET')return;
  const url=new URL(e.request.url);
  if(url.origin!==self.location.origin)return; /* fonts/CDN: network as-is */
- const isAsset=/\.(mp3|png|jpg|jpeg|webp|svg|woff2?|ttf)$/i.test(url.pathname);
+ const isAsset=/\.(mp3|mp4|png|jpg|jpeg|webp|svg|woff2?|ttf)$/i.test(url.pathname);
  if(isAsset){ /* cache-first: audio/images/fonts rarely change */
   e.respondWith(caches.match(e.request,{ignoreSearch:true}).then(hit=>hit||fetch(e.request).then(res=>{
    if(res.ok){const copy=res.clone();caches.open(CACHE).then(c=>c.put(e.request,copy))}return res}
