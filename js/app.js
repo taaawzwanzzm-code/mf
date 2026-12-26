@@ -1,5 +1,5 @@
 'use strict';
-const MF_BUILD=39;
+const MF_BUILD=40;
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const LEVELS=['A1','A2','B1','B2','C1','C2'];
@@ -242,8 +242,8 @@ let muted=store.get('muted',false);
 /* Stage 22: heavy data (deep vocab, culture, reading-comp, extra phrases,
    audio map ≈1.9MB) loads after first paint / on demand, not upfront.
    The service worker still precaches it in the background for offline. */
-const MF_LAZY={audio:'data/audio-map.js?v=39',extra:'data/extra.js?v=39',culture:'data/culture.js?v=39',rc:'data/reading-comp.js?v=39',
- libA:'data/library-a.js?v=39',libX:'data/library-extra.js?v=39',slang:'data/slang.js?v=39',libB:'data/library-b.js?v=39',libC:'data/library-c.js?v=39',lib31a:'data/library31-a.js?v=39',lib31b:'data/library31-b.js?v=39',practice:'data/practice31.js?v=39',foundA:'data/found35-a.js?v=39',foundB:'data/found35-b.js?v=39',foundC:'data/found35-c.js?v=39',deepA1:'data/deep-a1.js?v=39',deepA2:'data/deep-a2.js?v=39',deepB1:'data/deep-b1.js?v=39',deepB2:'data/deep-b2.js?v=39',deepC1:'data/deep-c1.js?v=39',deepC2:'data/deep-c2.js?v=39'};
+const MF_LAZY={audio:'data/audio-map.js?v=40',extra:'data/extra.js?v=40',culture:'data/culture.js?v=40',rc:'data/reading-comp.js?v=40',
+ libA:'data/library-a.js?v=40',libX:'data/library-extra.js?v=40',slang:'data/slang.js?v=40',libB:'data/library-b.js?v=40',libC:'data/library-c.js?v=40',lib31a:'data/library31-a.js?v=40',lib31b:'data/library31-b.js?v=40',practice:'data/practice31.js?v=40',foundA:'data/found35-a.js?v=40',foundB:'data/found35-b.js?v=40',foundC:'data/found35-c.js?v=40',deepA1:'data/deep-a1.js?v=40',deepA2:'data/deep-a2.js?v=40',deepB1:'data/deep-b1.js?v=40',deepB2:'data/deep-b2.js?v=40',deepC1:'data/deep-c1.js?v=40',deepC2:'data/deep-c2.js?v=40'};
 const _lazyDone={};
 function loadLazy(name){if(_lazyDone[name])return _lazyDone[name];
  _lazyDone[name]=new Promise(res=>{const s=document.createElement('script');s.src=MF_LAZY[name];
@@ -533,7 +533,7 @@ function viewLevel(lv){const L=D[lv];if(!L)return view404();
   <a class="btn small gold" href="#/exam/${lv}">ابدأ الامتحان</a></li>
  </ol>
  <section class="block"><h3 class="title">${icon('target','section-icon')} تدريب ومكتبة مستوى ${lv}</h3>
- <div class="tools">
+ <div class="tools bento-grid">
   <a class="tool" href="#/foundation/${lv}"><span class="tool-icon">${icon('blocks')}</span><h3>${lv==='A1'?'البداية الصح + إكمال قواعد':'إكمال قواعد ومحادثة'} ${lv}</h3><p>${lv==='A1'?'الحروف والأرقام والتحية والتعارف والأسرة، وقواعد A1 الناقصة ومحادثة أول لقاء — ابدأ من هنا قبل الوحدة 1.':'القواعد اللي كانت ناقصة في المستوى ده بشرح وأمثلة بصوتها واختبار، ومحادثة موقف كاملة بصوتين.'}</p><span class="text-link">افتح الإكمال ←</span></a>
   <a class="tool" href="#/practice/${lv}"><span class="tool-icon">${icon('target')}</span><h3>تدريب مكثف ${lv}</h3><p>48 تدريب قواعد ومفردات و6 مهام كتابة و6 مهام تحدث بنماذج وعبارات بصوتها.</p><span class="text-link">ابدأ التدريب ←</span></a>
   <a class="tool" href="#/library/${lv}"><span class="tool-icon">${icon('book')}</span><h3>رف مكتبة ${lv}</h3><p>قصص ومحادثات ونصوص قراءة على مستواك، مترجمة وبصوت مسجل وأسئلة فهم.</p><span class="text-link">ادخل الرف ←</span></a>
@@ -1740,7 +1740,7 @@ function viewLibrary(lv,kind,idx){mergeLibraryExtra();
      <span class="text-link">ادخل رف ${l} ←</span></a>`}).join('')}
    </div></section>
   <section class="block"><h2 class="title big-title">${icon('sparkle','section-icon')} أقسام المكتبة</h2>
-   <div class="tools">${Object.keys(LIB_KINDS).map(k=>`
+   <div class="tools bento-grid">${Object.keys(LIB_KINDS).map(k=>`
     <a class="tool reveal" href="#/library/${mine}/${k}"><span class="tool-icon">${icon(LIB_KINDS[k][1])}</span>
      <h3>${LIB_KINDS[k][0]}</h3><p>${LIB_KINDS[k][2]}</p>
      <span class="text-link">${LEVELS.reduce((n,l)=>n+libCount(l,k),0)} نص على الست مستويات — ابدأ من ${mine} ←</span></a>`).join('')}
@@ -1846,8 +1846,9 @@ function viewFoundation(lv){lv=LEVELS.includes(lv)?lv:'A1';
     addXP(15,'لقواعد إكمال '+lv)}});
 })}
 
-function view404(){main.innerHTML=`<div class="card" style="text-align:center"><div class="celebrate">${icon('compass')}</div>
- <h2>الصفحة دي مش موجودة</h2><p><a class="btn" href="#/home">ارجع للرئيسية</a></p></div>`}
+function view404(){main.innerHTML=`<section class="empty-state"><span class="empty-icon">${icon('compass')}</span>
+ <h2>الصفحة دي مش موجودة</h2><p>يمكن الرابط اتغيّر أو الصفحة اتنقلت. ارجع للرئيسية أو كمّل من المستويات، وتقدمك محفوظ زي ما هو.</p>
+ <div class="hero-cta"><a class="btn gold" href="#/home">ارجع للرئيسية</a><a class="btn ghost" href="#/levels">تصفح المستويات</a></div></section>`}
 const navStack=[];
 function backFallback(parts){const[page,a,b]=parts;
  if(page==='lesson'&&a)return'#/level/'+a;
@@ -1871,6 +1872,16 @@ const ROUTE_TITLES={home:'MF — تعلّم الفرنسية من الصفر إ�
  grammar:'مرجع القواعد — MF',conjugation:'مدرب التصريف — MF',pronunciation:'تدريب النطق — MF',sounds:'الأصوات والربط والإملاء — MF',
  review:'المراجعة الذكية — MF',games:'الألعاب — MF',dashboard:'لوحة تقدمي — MF',
  plan:'خطة الدراسة — MF',search:'البحث — MF',culture:'تعبيرات وثقافة — MF',library:'مكتبة MF — قصص ومحادثات وقراءة',practice:'تدريب المستوى — MF',foundation:'إكمال المستوى — MF',about:'عن MF',privacy:'الخصوصية — MF',credits:'المصادر والتراخيص — MF'};
+function renderBreadcrumbs(parts){const el=$('#breadcrumbs');if(!el)return;const[page,a,b]=parts;
+ const names={levels:'المستويات',level:'خطة المستوى',lesson:'الدرس',placement:'اختبار المستوى',test:'اختبار الوحدة',exam:'امتحان المستوى',vocab:'المفردات والقاموس',grammar:'القواعد',conjugation:'التصريف',pronunciation:'النطق',sounds:'الأصوات',review:'المراجعة',games:'الألعاب',dashboard:'لوحة تقدمي',plan:'خطة الدراسة',search:'البحث',culture:'تعبيرات وثقافة',library:'المكتبة',practice:'تدريب مكثف',foundation:'إكمال المستوى',about:'عن الموقع',privacy:'الخصوصية',credits:'المصادر والتراخيص'};
+ const crumbs=[['الرئيسية','#/home']];
+ if(page==='level'&&a)crumbs.push(['المستويات','#/levels'],['مستوى '+a,'']);
+ else if((page==='lesson'||page==='test')&&a)crumbs.push(['المستويات','#/levels'],['مستوى '+a,'#/level/'+a],[(page==='lesson'?'وحدة ':'اختبار وحدة ')+(b||''),'']);
+ else if(page==='exam'&&a)crumbs.push(['المستويات','#/levels'],['مستوى '+a,'#/level/'+a],['امتحان المستوى','']);
+ else if(page==='library'&&a)crumbs.push(['المكتبة','#/library'],['رف '+a,'']);
+ else if((page==='foundation'||page==='practice')&&a)crumbs.push(['المستويات','#/levels'],['مستوى '+a,'#/level/'+a],[names[page],'']);
+ else if(names[page])crumbs.push([names[page],'']);
+ el.innerHTML=crumbs.map((c,i)=>i<crumbs.length-1&&c[1]?`<a href="${c[1]}">${c[0]}</a><span aria-hidden="true">‹</span>`:`<span aria-current="page">${c[0]}</span>`).join('')}
 function router(){
  if(examRestoring){examRestoring=false;if(examLock&&location.hash===examLock.hash)return}
  if(examLock&&location.hash!==examLock.hash){const intended=location.hash;
@@ -1882,14 +1893,14 @@ function router(){
   if(navStack.length>1&&navStack[navStack.length-2]===curHash)navStack.pop();
   else navStack.push(curHash)}
  const parts=(location.hash.replace(/^#\//,'')||'home').split('/');
- const backBar=$('#backBar');if(backBar)backBar.hidden=(parts[0]==='home'||!parts[0]);
+ const backBar=$('#backBar');if(backBar)backBar.hidden=(parts[0]==='home'||!parts[0]);renderBreadcrumbs(parts);
  const foot=$('#siteFooter');if(foot)foot.hidden=!(parts[0]==='home'||!parts[0]);
  document.querySelectorAll('.nav a,.mobile-nav a').forEach(a=>{const on=a.getAttribute('href')==='#/'+parts[0];if(on)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
  const[page,a,b]=parts;window.scrollTo({top:0});
  const coreNeed=(page==='lesson'||page==='test'||page==='exam')&&LEVELS.includes(a)?[a]
   :['grammar','vocab','search','games','placement','review'].includes(page)?LEVELS:[];
  if(coreNeed.some(lv=>!coreReady(lv))){const hash=location.hash;
-  main.innerHTML='<div class="card" style="text-align:center"><h2>بنجهّز المحتوى…</h2><p class="muted">ثواني والمحتوى الكامل هيظهر.</p></div>';
+  main.innerHTML='<section class="skeleton-page" role="status" aria-label="بنجهّز المحتوى"><div class="skeleton skeleton-title"></div><div class="skeleton-grid"><div class="skeleton skeleton-card"></div><div class="skeleton skeleton-card"></div><div class="skeleton skeleton-card"></div></div><p class="muted">بنجهّز المحتوى… ثواني وهيظهر كامل.</p></section>';
   Promise.all(coreNeed.map(loadCore)).then(()=>{if(location.hash===hash)router()});
   applyExplainMode(main);return}
  document.title=(page==='lesson'&&D[a])?`وحدة ${b} ${a} — MF`
@@ -1906,9 +1917,9 @@ function router(){
   if(!main.innerHTML.trim())throw new Error('empty view: '+page);
  }catch(err){
   console.error('MF router error',err);
-  main.innerHTML=`<div class="card" style="text-align:center"><h2>حصلت مشكلة في فتح الصفحة دي</h2>
+  main.innerHTML=`<section class="empty-state"><span class="empty-icon">${icon('compass')}</span><h2>حصلت مشكلة في فتح الصفحة دي</h2>
   <p class="muted">جرّب ترجع للرئيسية أو تحدّث الصفحة. تقدمك محفوظ ومش هيضيع.</p>
-  <p><a class="btn gold" href="#/home">ارجع للرئيسية</a> <a class="btn ghost" href="#/levels">المستويات</a></p></div>`}
+  <div class="hero-cta"><a class="btn gold" href="#/home">ارجع للرئيسية</a> <a class="btn ghost" href="#/levels">المستويات</a></div></section>`}
  if(page!=='home'){const h=main.querySelector('h2');if(h){const h1=document.createElement('h1');
    [...h.attributes].forEach(at=>h1.setAttribute(at.name,at.value));h1.innerHTML=h.innerHTML;h.replaceWith(h1)}}
  if(page!=='home'&&!main.querySelector('h2'))main.querySelectorAll('h3').forEach(h=>{const n=document.createElement('h2');
@@ -1919,6 +1930,11 @@ function router(){
  applyExplainMode(main);watchFusha();syncExplainToggle();
  main.focus({preventScroll:true})}
 const backBtnEl=$('#backBtn');if(backBtnEl)backBtnEl.onclick=goBack;
+const backTopEl=$('#backToTop');
+if(backTopEl){backTopEl.onclick=()=>window.scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});
+ const onScroll=()=>{backTopEl.hidden=window.scrollY<700||document.body.classList.contains('exam-locked');
+  document.body.classList.toggle('scrolled',window.scrollY>8)};
+ addEventListener('scroll',onScroll,{passive:true});onScroll()}
 window.addEventListener('hashchange',router);
 router();idlePreload();
 if('serviceWorker' in navigator&&location.protocol.startsWith('http')){
@@ -2087,7 +2103,7 @@ function viewHome(){const done=Object.keys(state.done).length;const due=dueCards
  </section>
  <section class="block">
   <h2 class="title big-title">${icon('blocks','section-icon')} كل اللي تحتاجه في مكان واحد</h2>
-  <div class="tools">
+  <div class="tools bento-grid">
    ${[['#/pronunciation','مدرب النطق','سجّل صوتك وقارنه بالنطق الصحيح، مع تعرف على الكلام.','mic'],
       ['#/review','المراجعة الذكية','بطاقات بتتكرر قبل ما تنسى، على نظام التكرار المتباعد.','refresh'],
       ['#/conjugation','مدرب التصريف','24 فعلًا أساسيًا في ستة أزمنة بصوت مسجل، بتدريب سريع.','repeat'],
@@ -2107,7 +2123,7 @@ function viewHome(){const done=Object.keys(state.done).length;const due=dueCards
  </section>
  <section class="block">
   <h2 class="title big-title">موقع معمول عشان تتعلم بجد،<br>مش عشان تتفرج</h2>
-  <div class="feat-grid">${feats.map(f=>`
+  <div class="feat-grid bento-grid feat-bento">${feats.map(f=>`
    <article class="feat reveal"><img src="assets/photos/${f[0]}-sm.webp" alt="${f[1]}" width="800" height="560" loading="lazy" decoding="async">
     <div class="feat-in"><h3>${f[1]}</h3><p>${f[2]}</p><a class="text-link" href="${f[3]}">${f[4]} ←</a></div></article>`).join('')}
   </div></section>

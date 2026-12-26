@@ -134,3 +134,17 @@ original SVG. Audio: Piper (MIT engine, CC0 voice data). Content: original.
   segmented control, flashcards, dashboard stats — light/dark tokens throughout.
 - Homepage section order preserved; back button on inner pages; footer compact,
   homepage only, English-only small credit "Developed by Mahmoud Essam Salah".
+
+## Stage 38 (build 40) — ready-pattern design upgrade
+Audit: 10 routes × mobile 390×844 + desktop 1440×900 headless screenshots.
+Weak spots found: crowded desktop nav, plain inner-page orientation,
+equal-weight tool/feature boxes, sparse dashboard metrics, plain 404/error
+and loading states, no long-page return affordance, hard lesson-chip edges.
+Named ready patterns adopted (namethatui.com): sticky header, breadcrumbs,
+bento grid, card grid, metric card, choice cards, skeleton, empty state,
+back-to-top, scroll-edge fade, accordion (existing FAQ).
+Licence check: pattern names/concepts are generic; MIT-licensed references
+(Velocity X, UIArc) checked for pattern scope only. No third-party code,
+copy, icons, or assets copied — implementation is original MF CSS/JS.
+Kept: website not app, Eiffel hero, real photos only, no drawings,
+no sideways page scroll, meaningful icons, level shine, compact footer.
