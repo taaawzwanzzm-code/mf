@@ -1,5 +1,5 @@
 'use strict';
-const MF_BUILD=29;
+const MF_BUILD=30;
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const LEVELS=['A1','A2','B1','B2','C1','C2'];
@@ -102,7 +102,7 @@ languages:'<path d="M4 5.5h8.5M8.2 3.8v1.7c0 3.8-2 7-4.2 8.8"/><path d="M5.8 8.6
 sparkle:'<path d="M12 3.5 13.8 9l5.7 2-5.7 2L12 18.5 10.2 13 4.5 11l5.7-2z"/>'};
 const icon=(n,cls='')=>`<svg class="icon ${cls}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">${ICON_PATHS[n]||''}</svg>`;
 const NAV_ICONS={'#/home':'home','#/levels':'layers','#/placement':'target','#/vocab':'book','#/review':'refresh','#/grammar':'blocks','#/conjugation':'repeat','#/pronunciation':'mic','#/games':'game','#/plan':'calendar','#/dashboard':'chart','#/search':'search','#/culture':'globe','#/library':'book','#/about':'info','#/privacy':'shield','#/credits':'file'};
-function decorateNav(){document.querySelectorAll('.nav a,.drawer-links a,.footer nav a').forEach(a=>{const n=NAV_ICONS[a.getAttribute('href')];if(n&&!a.querySelector('.icon'))a.insertAdjacentHTML('afterbegin',icon(n,'nav-icon'))});
+function decorateNav(){document.querySelectorAll('.nav a,.drawer-links a').forEach(a=>{const n=NAV_ICONS[a.getAttribute('href')];if(n&&!a.querySelector('.icon'))a.insertAdjacentHTML('afterbegin',icon(n,'nav-icon'))});
  const mb=$('#menuBtn');if(mb&&!mb.querySelector('.icon'))mb.innerHTML=icon('menu')}
 
 /* audio */
@@ -110,8 +110,8 @@ let muted=store.get('muted',false);
 /* Stage 22: heavy data (deep vocab, culture, reading-comp, extra phrases,
    audio map ≈1.9MB) loads after first paint / on demand, not upfront.
    The service worker still precaches it in the background for offline. */
-const MF_LAZY={audio:'data/audio-map.js?v=29',extra:'data/extra.js?v=29',culture:'data/culture.js?v=29',rc:'data/reading-comp.js?v=29',
- libA:'data/library-a.js?v=29',libB:'data/library-b.js?v=29',libC:'data/library-c.js?v=29',deepA1:'data/deep-a1.js?v=29',deepA2:'data/deep-a2.js?v=29',deepB1:'data/deep-b1.js?v=29',deepB2:'data/deep-b2.js?v=29',deepC1:'data/deep-c1.js?v=29',deepC2:'data/deep-c2.js?v=29'};
+const MF_LAZY={audio:'data/audio-map.js?v=30',extra:'data/extra.js?v=30',culture:'data/culture.js?v=30',rc:'data/reading-comp.js?v=30',
+ libA:'data/library-a.js?v=30',libB:'data/library-b.js?v=30',libC:'data/library-c.js?v=30',deepA1:'data/deep-a1.js?v=30',deepA2:'data/deep-a2.js?v=30',deepB1:'data/deep-b1.js?v=30',deepB2:'data/deep-b2.js?v=30',deepC1:'data/deep-c1.js?v=30',deepC2:'data/deep-c2.js?v=30'};
 const _lazyDone={};
 function loadLazy(name){if(_lazyDone[name])return _lazyDone[name];
  _lazyDone[name]=new Promise(res=>{const s=document.createElement('script');s.src=MF_LAZY[name];

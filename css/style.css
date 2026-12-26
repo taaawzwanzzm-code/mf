@@ -1002,3 +1002,109 @@ h2.h3like{font-size:1.12rem}
  .lib-hero h1{font-size:1.65rem}.lib-cover{width:88px;min-height:132px}
  .lib-level-hero{flex-direction:column}.lib-shelf-count{display:none}}
 @media(prefers-reduced-motion:reduce){.lib-book,.lib-level{transition:none}.lib-book:hover,.lib-level:hover{transform:none}}
+
+/* ============================================================
+   Stage 29 design audit — ready-template consolidation.
+   Audit findings (headless screenshots mobile 390 + desktop 1366,
+   18 routes): orange focus frame around <main>, duplicated MF
+   wordmark next to MF logo, reveal-opacity blank gaps, 16-chip
+   lesson wall, oversized roadmap card, gradient slop (gold buttons,
+   level medallions, progress, flashcards), cluttered icon footer,
+   unbalanced dashboard stat cards, crowded desktop nav, FAQ
+   marker arrows, glass stat boxes on library hero.
+   Replaced with named ready patterns (namethatui): sticky chip bar,
+   compact stepper/timeline, stat card, accordion with chevron,
+   clean footer columns, solid-color course card (Coursera-style).
+   ============================================================ */
+/* No orange frame: main is programmatically focused on route change */
+main:focus,main:focus-visible{outline:none}
+/* Brand: logo already says MF Français — drop duplicated wordmark */
+.topbar .brand-text,.drawer-head .brand-text{display:none}
+.topbar .brand-mark{width:52px;height:50px}
+.drawer-head .brand-mark{width:48px;height:46px}
+/* Desktop nav: 9 items must breathe */
+@media(max-width:1280px){.nav{gap:.05rem}.nav a{font-size:.88rem;padding:.45rem .42rem}.nav .nav-icon{display:none}}
+/* Reveal: never hide content (blank gaps in audit) — subtle rise only */
+.reveal{opacity:1;transform:none}
+.reveal.in,.reveal.shown{transition:none}
+/* Solid adult palette — gradients removed */
+.btn.gold{background:#b45309}
+.btn.gold:hover{background:#92400e;box-shadow:0 10px 24px rgba(180,83,9,.28)}
+.progress>i{background:var(--blue)}
+.seg-progress i.on{background:var(--c,var(--blue))}
+.level-card::before{background:var(--c,var(--blue))}
+.lc-icon{background:var(--c,var(--blue));box-shadow:none}
+.unit-num{background:var(--navy)}
+.unit-step.is-next .unit-num{background:#b45309}
+.unit-step.is-exam .unit-num{background:#92400e}
+.step-num{background:var(--navy)}
+.face{background:var(--navy)}
+.face.back{background:#92400e}
+.cta-band{background:var(--navy)}
+.level-hero{background:var(--navy)}
+.level-hero::after{display:none}
+.cov-stories{background:#0b1e4b}.cov-conversations{background:#92400e}.cov-readings{background:#0f766e}
+.verb-switch button[aria-pressed="true"]{background:var(--navy)}
+/* Hero: readable text, tower not behind copy */
+.phero-img{object-position:28% 50%}
+.phero-shade{background:linear-gradient(270deg,rgba(5,12,32,.92) 0%,rgba(5,12,32,.78) 52%,rgba(5,12,32,.28) 100%)}
+.phero h1{max-width:520px}
+.phero-sub{max-width:520px}
+/* Roadmap: compact stepper with connecting line (named pattern) */
+.roadmap-card{padding:1.15rem 1.25rem}
+.roadmap-card h3{font-size:1.08rem;margin-bottom:.4rem}
+.roadmap{gap:0;position:relative}
+.roadmap::before{content:"";position:absolute;top:18px;bottom:18px;width:2px;
+  inset-inline-start:16px;background:var(--line)}
+.roadmap li{position:relative;gap:.75rem;padding:.5rem 0;line-height:1.75;font-size:.97rem}
+.roadmap li>b{width:34px;height:34px;font-size:.92rem;border:3px solid var(--surface);
+  position:relative;z-index:1;margin-top:0}
+/* Lesson map: sticky horizontal chip bar instead of 16-chip wall */
+.lesson-map{position:sticky;top:calc(var(--header-h) + 6px);z-index:15;flex-wrap:nowrap;
+  overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;
+  margin:0 -0.25rem 1.2rem;padding:.45rem .25rem;
+  background:color-mix(in srgb,var(--bg) 92%,transparent);
+  -webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+.lesson-map::-webkit-scrollbar{display:none}
+.lesson-map-btn{flex:none;min-height:42px;font-size:.87rem;padding:.35rem .75rem;background:var(--surface)}
+.lesson-map-btn b{width:22px;height:22px;font-size:.78rem}
+/* Page titles: one consistent head pattern */
+main>h1.title,main>.section-head{margin-bottom:1.15rem}
+main>h1.title{display:flex;align-items:center;gap:.7rem}
+/* Dashboard/plan stat cards: aligned icon-value-label */
+.grid.c4>.card,.grid.c3>.card{text-align:start}
+.grid.c4>.card .stat,.grid.c3>.card .stat{font-size:1.5rem;color:var(--ink)}
+.grid.c4>.card .stat .icon{color:var(--gold);width:24px;height:24px;vertical-align:-4px}
+[data-theme=dark] .grid.c4>.card .stat,[data-theme=dark] .grid.c3>.card .stat{color:var(--ink)}
+/* Level cards: calmer meta, one rhythm */
+.level-card{border-radius:18px;padding:1.35rem 1.25rem 1.2rem;gap:.75rem}
+.lc-icon{width:56px;height:56px;border-radius:16px}
+.lc-icon .icon{width:28px;height:28px}
+.lc-meta{padding:.7rem 0;gap:.35rem}
+.lc-meta li{font-size:.92rem;font-weight:600;color:var(--muted)}
+.lc-meta li:first-child{color:var(--ink);font-weight:800}
+/* FAQ accordion: chevron, no marker arrows */
+.faq summary{list-style:none;display:flex;align-items:center;justify-content:space-between;gap:1rem}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"";flex:none;width:10px;height:10px;
+  border-inline-end:2.5px solid var(--gold);border-bottom:2.5px solid var(--gold);
+  transform:rotate(45deg);transition:transform .2s var(--ease)}
+.faq details[open] summary::after{transform:rotate(225deg)}
+/* Library hero stats: solid, readable */
+.lib-stats li{background:rgba(7,17,42,.72);border-color:rgba(255,255,255,.32)}
+.lib-hero-shade{background:linear-gradient(270deg,rgba(7,17,42,.93) 0%,rgba(7,17,42,.8) 58%,rgba(7,17,42,.45) 100%)}
+/* Footer: clean columns, no icon clutter */
+.footer{align-items:flex-start;gap:1rem 2.2rem;padding-top:1.4rem}
+.footer .nav-icon{display:none}
+.footer nav{display:grid;gap:.15rem}
+.footer nav a{min-height:36px;font-size:.88rem}
+.footer-logo{width:64px;height:62px}
+/* Cards/tools: one radius + border rhythm */
+.card,.tool,.feat,.vocab-card,.exercise,.lesson-step,.unit-step{border-radius:16px}
+section.block,.block{margin:2rem 0}
+@media(max-width:640px){
+  .topbar .brand-mark{width:46px;height:44px}
+  section.block,.block{margin:1.55rem 0}
+  .roadmap li{font-size:.94rem}
+  .footer nav{grid-template-columns:1fr 1fr}
+}
