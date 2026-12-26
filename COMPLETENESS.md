@@ -1,6 +1,6 @@
 # MF completeness audit vs original prompt (Stage 35)
 
-Live: https://taaawzwanzzm-code.github.io/mf-french-online/
+Live: https://taaawzwanzzm-code.github.io/mf-french/
 
 ## Present and verified in site
 - 6 CEFR levels A1–C2 × 12 units = 72 units, organized roadmap/level path/lesson steps.

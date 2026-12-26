@@ -1,6 +1,6 @@
 # MF validation report — Stage 36 (build 37)
 
-Live: https://taaawzwanzzm-code.github.io/mf-french-online/
+Live: https://taaawzwanzzm-code.github.io/mf-french/
 
 ## What these tests can and cannot certify
 
