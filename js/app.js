@@ -1,5 +1,5 @@
 'use strict';
-const MF_BUILD=74;
+const MF_BUILD=75;
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const LEVELS=['A1','A2','B1','B2','C1','C2'];
@@ -242,8 +242,8 @@ let muted=store.get('muted',false);
 /* Stage 22: heavy data (deep vocab, culture, reading-comp, extra phrases,
    audio map ≈1.9MB) loads after first paint / on demand, not upfront.
    The service worker still precaches it in the background for offline. */
-const MF_LAZY={audio:'data/audio-map.js?v=74',extra:'data/extra.js?v=74',culture:'data/culture.js?v=74',rc:'data/reading-comp.js?v=74',
- libA:'data/library-a.js?v=74',libX:'data/library-extra.js?v=74',slang:'data/slang.js?v=74',libB:'data/library-b.js?v=74',libC:'data/library-c.js?v=74',lib31a:'data/library31-a.js?v=74',lib31b:'data/library31-b.js?v=74',lib51:'data/library51.js?v=74',practice:'data/practice31.js?v=74',foundA:'data/found35-a.js?v=74',foundB:'data/found35-b.js?v=74',foundC:'data/found35-c.js?v=74',deepA1:'data/deep-a1.js?v=74',deepA2:'data/deep-a2.js?v=74',deepB1:'data/deep-b1.js?v=74',deepB2:'data/deep-b2.js?v=74',deepC1:'data/deep-c1.js?v=74',deepC2:'data/deep-c2.js?v=74',freedict:'data/free-dict.js?v=74'};
+const MF_LAZY={audio:'data/audio-map.js?v=75',extra:'data/extra.js?v=75',culture:'data/culture.js?v=75',rc:'data/reading-comp.js?v=75',
+ libA:'data/library-a.js?v=75',libX:'data/library-extra.js?v=75',slang:'data/slang.js?v=75',libB:'data/library-b.js?v=75',libC:'data/library-c.js?v=75',lib31a:'data/library31-a.js?v=75',lib31b:'data/library31-b.js?v=75',lib51:'data/library51.js?v=75',practice:'data/practice31.js?v=75',foundA:'data/found35-a.js?v=75',foundB:'data/found35-b.js?v=75',foundC:'data/found35-c.js?v=75',deepA1:'data/deep-a1.js?v=75',deepA2:'data/deep-a2.js?v=75',deepB1:'data/deep-b1.js?v=75',deepB2:'data/deep-b2.js?v=75',deepC1:'data/deep-c1.js?v=75',deepC2:'data/deep-c2.js?v=75',freedict:'data/free-dict.js?v=75'};
 const _lazyDone={};
 /* Stage 53 load safeguards: every dynamic script gets a 20s timeout and
    one retry; failure resolves false (never hangs, never loops) and the
@@ -1617,7 +1617,7 @@ function pronResultHTML(sc,said,conf){
    <p class="muted">سمعتك بتقول:${confNote}  <span class="fr" lang="fr">${esc(said)}</span></p>
    <p class="pron-words" lang="fr">${words.map(x=>`<span class="pron-word ${x.credit>=0.98?'is-ok':x.credit>0?'is-near':'is-miss'}" title="${x.credit>=0.98?'اتقالت صح':x.said?'اتسمعت: '+esc(x.said):'ما اتسمعتش'}">${esc(x.w)}</span>`).join(' ')}</p>
    <p class="muted"><span class="pron-dot is-ok"></span> صح · <span class="pron-dot is-near"></span> قريبة · <span class="pron-dot is-miss"></span> ما اتفهمتش${extra&&extra.length?` · كلمات زيادة: <span class="fr" lang="fr">${esc(extra.join(' '))}</span>`:''}</p>
-   ${missed&&missed.length?`<div class="pron-sound-box"><p class="muted">الأصوات اللي محتاجة ضبط (أخضر اتسمع صح، أحمر ما اتسمعش):</p>${[...new Map(missed.map(x=>[x.w.toLowerCase(),x])).values()].slice(0,4).map(x=>pronSoundHTML(x.w,x.said)).join('')}</div>`:''}
+   ${(()=>{const rows=missed?[...new Map(missed.map(x=>[x.w.toLowerCase(),x])).values()].slice(0,4).map(x=>pronSoundHTML(x.w,pronSim(pronNorm(x.w),pronNorm(x.said||''))>=.35?x.said:'')).filter(h=>h.includes('is-wrong')):[];return rows.length?`<div class="pron-sound-box"><p class="muted">الأصوات اللي محتاجة ضبط (أخضر اتسمع صح، أحمر ما اتسمعش):</p>${rows.join('')}</div>`:''})()}
    ${missed&&missed.length?`<p class="pron-focus"><span>ركّز على:</span> ${[...new Map(missed.map(x=>[x.w.toLowerCase(),x])).values()].map(x=>`<span class="pron-focus-chip"><span class="fr" lang="fr">${esc(x.w)}</span><button type="button" class="ac-btn pron-focus-play" data-act="play" data-speak="${esc(x.w)}" aria-label="اسمع ${esc(x.w)}" title="اسمع الكلمة">${icon('play')}</button></span>`).join('')}</p>`
     :'<p>كل الكلمات اتفهمت — جرّب اللي بعدها.</p>'}
   </div></div>`}
@@ -1642,7 +1642,7 @@ function pronRecognize(btn,out,target,onDone,scorer){
   finals.forEach(res=>{for(let i=0;i<res.length;i++){
    const said=res[i].transcript,conf=res[i].confidence||0;
    const sc=target?pronScore(target,said):null;
-   const rank=target?sc.pct:scorer?scorer(said)+(conf||0)*10:conf*100+said.length/100;
+   const rank=target?sc.pct+Math.min(pronWords(said).length,12):scorer?scorer(said)+Math.min(pronWords(said).length,12)*2+(conf||0)*5:conf*100+said.length/100;
    if(!best||rank>best.rank)best={said,sc,conf,rank}}});
   finish();onDone(best)};
  r.onerror=e=>{finish();
@@ -1717,7 +1717,11 @@ const PRON_COMMON='je tu il elle on nous vous ils elles me te se lui leur le la 
 let _freeDict=null,_freeDictPromise=null;
 const _freeCache=new Map();
 function freeDictAdd(map,tok,fr,ar){const k=pronNorm(tok).replace(/'/g,'');
- if(k.length<2||map.has(k))return;map.set(k,{fr:fr||tok,ar:ar||''})}
+ if(k.length<2)return;
+ const cur=map.get(k);
+ if(cur){if(fr&&/[àâäéèêëîïôöùûüçœ]/.test(fr)&&!/[àâäéèêëîïôöùûüçœ]/.test(cur.fr))cur.fr=fr;
+  if(ar&&!cur.ar&&k.length>2)cur.ar=ar;return}
+ map.set(k,{fr:fr||tok,ar:ar||''})}
 /* Stage 70 lag fix: free mode used to load the whole library and build
    the dictionary in one blocking pass. Now: only core+deep+extra+
    culture data, built in idle slices so the page never freezes, and
@@ -1806,7 +1810,7 @@ function freeResultHTML(sc,said,conf){
    <p class="pron-words" lang="fr">${words.map(x=>`<span class="pron-word ${x.credit>=.98?'is-ok':x.credit>0?'is-near':'is-miss'}" title="${x.credit>=.98?'كلمة فرنساوي مفهومة':x.near?'قريبة من: '+esc(x.near):'مش موجودة في قاموس الموقع'}">${esc(x.w)}</span>`).join(' ')}</p>
    <p class="muted"><span class="pron-dot is-ok"></span> مفهومة · <span class="pron-dot is-near"></span> قريبة من كلمة صح · <span class="pron-dot is-miss"></span> مش في قاموس الموقع</p>
    ${ok.length?`<p class="pron-focus"><span>قلت صح:</span> ${[...new Map(ok.map(x=>[x.w,x])).values()].slice(0,10).map(chip).join('')}</p>`:''}
-   ${near.length?`<div class="pron-sound-box"><p class="muted">الصوت اللي محتاج ضبط في كل كلمة قريبة (أخضر اتسمع، أحمر لأ):</p>${[...new Map(near.map(x=>[x.w,x])).values()].slice(0,4).map(x=>pronSoundHTML(x.near,x.w)).join('')}</div>`:''}
+   ${(()=>{const rows=[...new Map(near.map(x=>[x.w,x])).values()].slice(0,4).map(x=>pronSoundHTML(x.near,x.w)).filter(h=>h.includes('is-wrong'));return rows.length?`<div class="pron-sound-box"><p class="muted">الصوت اللي محتاج ضبط في كل كلمة قريبة (أخضر اتسمع، أحمر لأ):</p>${rows.join('')}</div>`:''})()}
    ${near.length?`<p class="pron-focus"><span>قصدك غالبًا:</span> ${[...new Map(near.map(x=>[x.w,x])).values()].map(chip).join('')}</p>`:''}
    ${unknown.length?`<p class="muted">مش موجودة في قاموس الموقع: <span class="fr" lang="fr">${esc([...new Set(unknown.map(x=>x.w))].join('، '))}</span> — ممكن تكون كلمة صح بره قاموسنا، أو نطقها ما اتفهمش.</p>`:''}
    <p class="muted pron-honest">الدقة دي على قد ما المتصفح سمع وفهم كلامك وقارنه بقاموس الموقع، صوت صوت — مش تحليل معمل صوتيات. كل ما تتكلم أوضح وأقرب للميكروفون، النتيجة تبقى أدق.</p>
