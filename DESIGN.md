@@ -99,3 +99,38 @@ original SVG. Audio: Piper (MIT engine, CC0 voice data). Content: original.
 - Back button: clear «→ رجوع» pill at top of every inner page (hidden on home); in-app nav stack returns to previous page, direct-landing fallback (lesson→its level, test→lesson, level/exam→levels, else home).
 - Footer: compact small type, homepage only; hidden on inner pages. About/privacy/credits small links live in the main (mobile) menu and at the bottom of the dashboard.
 - Developer credit English only, professional footer style: "Developed by Mahmoud Essam Salah".
+
+## Stage 13 (design system rewrite — supersedes scale/logo notes above)
+- `css/style.css` rewritten clean (stage patches removed, all JS class hooks kept).
+  Named patterns (namethatui.com): sticky top navigation bar, hamburger menu +
+  nav drawer, hero section, stat/proof bar, card grid, progress bar, accordion,
+  segmented control, back button, toast, FAQ, CTA band, compact footer.
+  Principles: ui-ux-pro-max (SVG icons never emoji, ≥42px targets, visible focus,
+  contrast), taste (hierarchy/whitespace, nothing over text), impeccable
+  (no slop: one accent system, no nested cards, no gradient text).
+- Type scale capped: h1 ≤2.2rem desktop / 1.7rem mobile (hero included),
+  h2 ≤1.75rem, section title 1.5/1.32rem, h3 1.12rem, body 16.5px, line-height 1.7.
+  Cairo 400/600/700/800, Inter, Fraunces 600/700 (level badges/French display only).
+- Logo: refined geometric MF monogram inline in `index.html` header — white M +
+  gold F on navy rounded square, flat, no cartoon/gradient. `assets/logo.svg`
+  remains favicon/PWA icon.
+- Icon system: inline SVG sprite in `index.html` (`#i-levels`, `#i-target`,
+  `#i-review`, `#i-grammar`, `#i-conjugation`, `#i-mic`, `#i-game`, `#i-dashboard`,
+  `#i-vocab`, `#i-plan`, `#i-search`, `#i-play/#i-pause/#i-stop/#i-slow`, `#i-check`,
+  `#i-book`, `#i-message`, `#i-headphones`, `#i-pen`, `#i-award`, …). Classes:
+  `.icon`, `.nav-icon`, `.section-icon`/`.tool-icon`/`.card-icon` (boxed tinted,
+  variants `.gold/.red/.green`), `.section-head`, `.done-check`.
+  Every nav/menu item carries a meaningful icon; section headings use boxed icons.
+- Audio controls: `.audio-ctl` solid pill (never transparent) with play (blue,
+  gold while playing) / stop / slow buttons, `.playing`/`.paused`/`.slow-on`
+  (aliases `.is-playing`) states, animated level bars; legacy `.speak` = solid pill.
+  JS hooks: `.ac-btn.ac-play/.ac-stop/.ac-slow`, `.ac-slow-label` (hidden ≤640px).
+- Header: clean website bar (blur, hairline border), icon nav, SVG theme/sound/
+  menu icon buttons (state via `data-theme`/`.is-muted`, never emoji textContent).
+  No bottom tab bar (website, not app). Real photos only, no drawings,
+  no sideways scroll (`overflow-x:clip`, capped grid minmax, tables scroll inside).
+- Inner pages share one system: cards, vocab tables (gender pills), dialogue
+  bubbles, exercises (options right/wrong + explained feedback panel), grammar
+  segmented control, flashcards, dashboard stats — light/dark tokens throughout.
+- Homepage section order preserved; back button on inner pages; footer compact,
+  homepage only, English-only small credit "Developed by Mahmoud Essam Salah".
