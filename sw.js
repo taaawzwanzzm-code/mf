@@ -1,4 +1,4 @@
-const CACHE='mf-v146-stage143';
+const CACHE='mf-v147-stage144';
 const ASSETS='mf-assets-v1'; /* Stage 135: ?v= stamped files immutable — survive build bumps, no cold start each build */
 const MEDIA='mf-media-v2'; /* audio/video/images survive version bumps */
 /* Stage 92 perf: precache ONLY the minimal shell. Version-stamped
@@ -6,18 +6,18 @@ const MEDIA='mf-media-v2'; /* audio/video/images survive version bumps */
    longer waits on the network for CSS/JS/data it already has. HTML
    stays network-first (fresh updates) but with a 2.5s timeout falling
    back to cache, so a slow network can never freeze entry. */
-const CORE=['./','index.html','css/style.min.css?v=146','js/app.min.js?v=146','data/meta.js?v=146','assets/logo-mf-book-sm.png?v=146','assets/photos/hero-eiffel-mobile.webp','manifest.webmanifest?v=146','version.json','404.html'];
+const CORE=['./','index.html','css/style.min.css?v=147','js/app.min.js?v=147','data/meta.js?v=147','assets/logo-mf-book-sm.png?v=147','assets/photos/hero-eiffel-mobile.webp','manifest.webmanifest','version.json','404.html'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(CACHE)
  .then(c=>Promise.allSettled(CORE.map(u=>c.add(u))))
  .then(()=>self.skipWaiting()))});
-self.addEventListener('activate',e=>{e.waitUntil((self.registration.navigationPreload?self.registration.navigationPreload.enable():Promise.resolve()).then(()=>caches.keys().then(ks=>Promise.all(ks.filter(k=>k.startsWith('mf-')&&k!==CACHE&&k!==MEDIA&&k!==ASSETS&&k!=='mf-freedict').map(k=>caches.delete(k))))).then(()=>Promise.all([caches.open(MEDIA),caches.open(ASSETS)]).then(cs=>cs[0])).then(async c=>{const ks=await c.keys();await Promise.all(ks.filter(r=>/\/(logo|favicon|icon)[^/]*\.png$/.test(new URL(r.url).pathname)).map(r=>c.delete(r)))}).then(()=>self.clients.claim()))});
+self.addEventListener('activate',e=>{e.waitUntil((self.registration.navigationPreload?self.registration.navigationPreload.enable():Promise.resolve()).then(()=>caches.keys().then(ks=>Promise.all(ks.filter(k=>k.startsWith('mf-')&&k!==CACHE&&k!==MEDIA&&k!==ASSETS&&k!=='mf-freedict').map(k=>caches.delete(k))))).then(()=>Promise.all([caches.open(MEDIA),caches.open(ASSETS)])).then(async cs=>{for(const c of cs){const ks=await c.keys();await Promise.all(ks.filter(r=>/(logo|favicon|icon|mf-francais)[^/]*\.(png|ico)$/.test(new URL(r.url).pathname)).map(r=>c.delete(r)))}}).then(()=>self.clients.claim()))});
 self.addEventListener('fetch',e=>{
  if(e.request.method!=='GET')return;
  const url=new URL(e.request.url);
  if(url.origin!==self.location.origin)return; /* fonts/CDN: network as-is */
  if(url.pathname.startsWith('/__/'))return; /* Stage 135: auth helper proxy — never cache/fallback */
  const isAsset=/\.(mp3|mp4|png|jpg|jpeg|webp|svg|woff2?|ttf)$/i.test(url.pathname);
- const stamped=/[?&]v=\d+/.test(url.search)&&/\.(js|css|png|jpg|jpeg|webp|svg|webmanifest)$/i.test(url.pathname); /* stamped = exact URL, never ignoreSearch (old-logo bug) */
+ const stamped=/[?&]v=\d+/.test(url.search)&&/\.(js|css|png|jpg|jpeg|webp|svg)$/i.test(url.pathname); /* manifest excluded: network-first, fresh PWA icons (Stage 144) */ /* stamped = exact URL, never ignoreSearch (old-logo bug) */
  if(isAsset||stamped){ /* cache-first: immutable or rarely-changing */
   /* Stage 99: iOS Safari media elements issue Range requests and can
      refuse a full 200 cached response; answer 206 slices from cache. */
