@@ -1,11 +1,11 @@
-const CACHE='mf-v101-stage98';
+const CACHE='mf-v102-stage99';
 const MEDIA='mf-media-v2'; /* audio/video/images survive version bumps */
 /* Stage 92 perf: precache ONLY the minimal shell. Version-stamped
    (?v=BUILD) assets are immutable, so they are cache-first — entry no
    longer waits on the network for CSS/JS/data it already has. HTML
    stays network-first (fresh updates) but with a 2.5s timeout falling
    back to cache, so a slow network can never freeze entry. */
-const CORE=['./','index.html','css/style.min.css?v=101','js/app.min.js?v=101','data/meta.js?v=101','assets/logo-sm.png','assets/photos/hero-eiffel-mobile.webp','manifest.webmanifest','version.json','404.html'];
+const CORE=['./','index.html','css/style.min.css?v=102','js/app.min.js?v=102','data/meta.js?v=102','assets/logo-sm.png','assets/photos/hero-eiffel-mobile.webp','manifest.webmanifest','version.json','404.html'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(CACHE)
  .then(c=>Promise.allSettled(CORE.map(u=>c.add(u))))
  .then(()=>self.skipWaiting()))});
@@ -17,6 +17,19 @@ self.addEventListener('fetch',e=>{
  const isAsset=/\.(mp3|mp4|png|jpg|jpeg|webp|svg|woff2?|ttf)$/i.test(url.pathname);
  const stamped=/[?&]v=\d+/.test(url.search)&&/\.(js|css)$/i.test(url.pathname);
  if(isAsset||stamped){ /* cache-first: immutable or rarely-changing */
+  /* Stage 99: iOS Safari media elements issue Range requests and can
+     refuse a full 200 cached response; answer 206 slices from cache. */
+  const range=e.request.headers.get('range');
+  if(range&&isAsset){e.respondWith(caches.match(e.request,{ignoreSearch:true}).then(async hit=>{
+   if(!hit)return fetch(e.request);
+   const buf=await hit.arrayBuffer();const m=/bytes=(\d*)-(\d*)/.exec(range);
+   let start=m&&m[1]?+m[1]:0,end=m&&m[2]?Math.min(+m[2],buf.byteLength-1):buf.byteLength-1;
+   if(start>end)start=0;
+   return new Response(buf.slice(start,end+1),{status:206,headers:{
+    'Content-Type':hit.headers.get('Content-Type')||'application/octet-stream',
+    'Content-Range':`bytes ${start}-${end}/${buf.byteLength}`,
+    'Content-Length':String(end-start+1),'Accept-Ranges':'bytes'}})}));
+   return}
   e.respondWith(caches.match(e.request,{ignoreSearch:!stamped}).then(hit=>hit||fetch(e.request).then(res=>{
    const len=+res.headers.get('content-length')||0;
    if(res.status===200&&!e.request.headers.get('range')&&len<=10485760){

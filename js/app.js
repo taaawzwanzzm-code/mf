@@ -1,5 +1,5 @@
 'use strict';
-const MF_BUILD=101;
+const MF_BUILD=102;
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const LEVELS=['A1','A2','B1','B2','C1','C2'];
@@ -269,8 +269,8 @@ let muted=store.get('muted',false);
 /* Stage 22: heavy data (deep vocab, culture, reading-comp, extra phrases,
    audio map ≈1.9MB) loads after first paint / on demand, not upfront.
    The service worker still precaches it in the background for offline. */
-const MF_LAZY={audio:'data/audio-map.js?v=101',extra:'data/extra.js?v=101',culture:'data/culture.js?v=101',rc:'data/reading-comp.js?v=101',
- libA:'data/library-a.js?v=101',libX:'data/library-extra.js?v=101',slang:'data/slang.js?v=101',libB:'data/library-b.js?v=101',libC:'data/library-c.js?v=101',lib31a:'data/library31-a.js?v=101',lib31b:'data/library31-b.js?v=101',lib51:'data/library51.js?v=101',lib73:'data/library73.js?v=101',practice:'data/practice31.js?v=101',foundA:'data/found35-a.js?v=101',foundB:'data/found35-b.js?v=101',foundC:'data/found35-c.js?v=101',deepA1:'data/deep-a1.js?v=101',deepA2:'data/deep-a2.js?v=101',deepB1:'data/deep-b1.js?v=101',deepB2:'data/deep-b2.js?v=101',deepC1:'data/deep-c1.js?v=101',deepC2:'data/deep-c2.js?v=101',freedict:'data/free-dict.js?v=101',gram75:'data/gram75.js?v=101',exam78:'data/exam78.js?v=101',tasks84:'data/tasks84.js?v=101'};
+const MF_LAZY={audio:'data/audio-map.js?v=102',extra:'data/extra.js?v=102',culture:'data/culture.js?v=102',rc:'data/reading-comp.js?v=102',
+ libA:'data/library-a.js?v=102',libX:'data/library-extra.js?v=102',slang:'data/slang.js?v=102',libB:'data/library-b.js?v=102',libC:'data/library-c.js?v=102',lib31a:'data/library31-a.js?v=102',lib31b:'data/library31-b.js?v=102',lib51:'data/library51.js?v=102',lib73:'data/library73.js?v=102',practice:'data/practice31.js?v=102',foundA:'data/found35-a.js?v=102',foundB:'data/found35-b.js?v=102',foundC:'data/found35-c.js?v=102',deepA1:'data/deep-a1.js?v=102',deepA2:'data/deep-a2.js?v=102',deepB1:'data/deep-b1.js?v=102',deepB2:'data/deep-b2.js?v=102',deepC1:'data/deep-c1.js?v=102',deepC2:'data/deep-c2.js?v=102',freedict:'data/free-dict.js?v=102',gram75:'data/gram75.js?v=102',exam78:'data/exam78.js?v=102',tasks84:'data/tasks84.js?v=102'};
 const _lazyDone={};
 /* Stage 53 load safeguards: every dynamic script gets a 20s timeout and
    one retry; failure resolves false (never hangs, never loops) and the
@@ -320,7 +320,9 @@ function idlePreload(){const c=navigator.connection;
    licensed Piper file; browser speech is used solely if a file fails to load. */
 function speakTTS(text,slow){try{const u=new SpeechSynthesisUtterance(text);
  u.lang='fr-FR';u.rate=slow?.65:.92;speechSynthesis.cancel();speechSynthesis.speak(u)}catch(e){}}
-function beep(ok=true){if(muted)return;try{const ctx=beep.ctx||(beep.ctx=new(window.AudioContext||window.webkitAudioContext)());const o=ctx.createOscillator(),g=ctx.createGain();o.frequency.value=ok?880:220;g.gain.setValueAtTime(.08,ctx.currentTime);g.gain.exponentialRampToValueAtTime(.001,ctx.currentTime+.18);o.connect(g).connect(ctx.destination);o.start();o.stop(ctx.currentTime+.2)}catch(e){}}
+function mkAudio(file){const a=new Audio(file);a.preload='auto';try{a.playsInline=true;a.setAttribute('playsinline','')}catch(e){}return a}
+document.addEventListener('pointerdown',()=>{try{if(beep.ctx&&beep.ctx.state==='suspended')beep.ctx.resume()}catch(e){}},{passive:true});
+function beep(ok=true){if(muted)return;try{const ctx=beep.ctx||(beep.ctx=new(window.AudioContext||window.webkitAudioContext)());if(ctx.state==='suspended')ctx.resume();const o=ctx.createOscillator(),g=ctx.createGain();o.frequency.value=ok?880:220;g.gain.setValueAtTime(.08,ctx.currentTime);g.gain.exponentialRampToValueAtTime(.001,ctx.currentTime+.18);o.connect(g).connect(ctx.destination);o.start();o.stop(ctx.currentTime+.2)}catch(e){}}
 let curAudio=null,curCtl=null,curSlow=false,curSeq=null;
 const normAudioKey=t=>String(t??'').toLowerCase().replace(/[\u2019\u2018`]/g,"'")
  .replace(/[«»"\u201c\u201d]/g,'').replace(/\s+/g,' ').replace(/\s+([.,!?;:])/g,'$1')
@@ -355,7 +357,7 @@ function speakSeq(parts,slow=false,ctl=null){
   if(seq.i>=parts.length){curSeq=null;curAudio=null;clearCtl();return}
   const file=resolveAudio(parts[seq.i],'');
   if(!file){curSeq=null;curAudio=null;clearCtl();speakTTS(parts.join(' '),slow);return}
-  const a=new Audio(file);curAudio=a;a.playbackRate=curSlow?.65:1;try{a.preservesPitch=true}catch(e){}
+  const a=mkAudio(file);curAudio=a;a.playbackRate=curSlow?.65:1;try{a.preservesPitch=true}catch(e){}
   a.onended=()=>{seq.i++;step()};
   a.onerror=()=>{if(curSeq===seq){curSeq=null;curAudio=null;clearCtl();speakTTS(parts.join(' '),slow)}};
   a.play().catch(()=>{if(curSeq===seq){curSeq=null;curAudio=null;clearCtl();speakTTS(parts.join(' '),slow)}})};
@@ -379,9 +381,18 @@ function speak(text,slow=false,audioFile='',ctl=null){
  /* Stage 97: sprite audio "sprite:file#start-end" — many clips packed
     into few files to stay under Cloudflare Pages' 20,000-file cap. */
  const spr=/^sprite:(.+)#([\d.]+)-([\d.]+)$/.exec(file);
- const a=new Audio(spr?spr[1]:file);curAudio=a;curCtl=ctl;curSlow=!!slow;
- if(spr){const st=+spr[2],en=+spr[3];a.addEventListener('loadedmetadata',()=>{try{a.currentTime=st}catch(e){}});
-  a.addEventListener('timeupdate',()=>{if(curAudio===a&&a.currentTime>=en){a.pause();curAudio=null;clearCtl()}})}
+ const a=mkAudio(spr?spr[1]:file);curAudio=a;curCtl=ctl;curSlow=!!slow;
+ let sprPlay=null;
+ if(spr){const st=+spr[2],en=+spr[3];
+  /* Stage 99 iOS/Android: seek BEFORE play (Safari ignores a seek issued
+     after play() on a fresh element and starts the sprite from 0), then
+     poll the end point — timeupdate alone is too coarse on iOS. */
+  sprPlay=()=>{let done=false;const go=()=>{if(done||curAudio!==a)return;done=true;a.play().catch(fallback)};
+   const seek=()=>{try{a.currentTime=st}catch(e){}
+    if(Math.abs(a.currentTime-st)<.3)go();else{a.addEventListener('seeked',go,{once:true});setTimeout(go,600)}};
+   if(a.readyState>=1)seek();else a.addEventListener('loadedmetadata',seek,{once:true})};
+  const iv=setInterval(()=>{if(curAudio!==a){clearInterval(iv);return}
+   if(!a.paused&&a.currentTime>=en){clearInterval(iv);a.pause();curAudio=null;clearCtl()}},50)}
  a.playbackRate=slow?.65:1;try{a.preservesPitch=true}catch(e){}
  if(ctl){ctl.classList.add('playing');ctl.classList.toggle('slow-on',!!slow);
   const pb=ctl.querySelector('[data-act="play"]');if(pb){pb.innerHTML=icon('pause')+'<span class="ac-play-label">وقف</span>';pb.setAttribute('aria-label','إيقاف مؤقت')}}
@@ -389,7 +400,7 @@ function speak(text,slow=false,audioFile='',ctl=null){
  const fallback=()=>{if(fellBack||curAudio!==a)return;fellBack=true;curAudio=null;clearCtl();speakTTS(text,slow)};
  a.onended=()=>{if(curAudio===a){curAudio=null;clearCtl()}};
  a.onerror=fallback;
- a.play().catch(fallback)}
+ if(sprPlay)sprPlay();else a.play().catch(fallback)}
 const audioCtl=attrs=>`<span class="audio-ctl" role="group" aria-label="أدوات الصوت"><button type="button" class="ac-btn ac-play" data-act="play" ${attrs} aria-label="تشغيل الصوت" title="اسمع النطق">${icon('play')}<span class="ac-play-label">اسمع</span></button><button type="button" class="ac-btn ac-stop" data-act="stop" aria-label="إيقاف الصوت" title="إيقاف">${icon('stop')}</button><button type="button" class="ac-btn ac-slow" data-act="slow" ${attrs} aria-label="نطق بطيء" title="ببطء">${icon('gauge')}<span class="ac-slow-label">بطيء</span></button></span>`;
 const speakBtnSeq=parts=>audioCtl(`data-seq="${esc(JSON.stringify(parts))}"`);
 const speakBtn=(text,audio='')=>audioCtl(`data-speak="${esc(text)}" data-audio="${esc(audio)}"`);
@@ -541,7 +552,7 @@ function wireExercises(root,exercises,onDone,opts={}){let answered=0,correct=0,d
     if(i>=lines.length){settle();return}
     const file=resolveAudio(lines[i]);
     if(!file){i++;next();return}
-    const a=new Audio(file);curAudio=a;
+    const a=mkAudio(file);curAudio=a;
     a.onended=()=>{i++;setTimeout(next,350)};
     a.onerror=()=>{i++;next()};
     a.play().catch(()=>{i++;next()})};
@@ -711,7 +722,7 @@ function viewLevel(lv){const L=D[lv];if(!L)return view404();
  </div></section>
  <section class="block"><h3 class="title">${icon('play','section-icon')} فيديوهات حوارات ومواقف — مستوى ${lv}</h3>
  <p class="muted">اسمع الموقف واقرأ الترجمة تحت كل جملة، وبعدين عيده وكرر بصوت عالي. فيديوهات كرتون متحركة بمونتاج سينمائي: لقطات قريبة على اللي بيتكلم ورد فعل اللي بيسمع، الشخصيات بتمثّل بإيديها وتعبيرات وشها وهي بتتكلم بصوتين، وكل كلمة فرنساوي بتتلوّن وهي بتتقال مع ترجمتها بالعربي، ومن غير موسيقى خالص.</p>
- <div class="video-grid">${[1,2,3,4,5,6,7,8,9,10,11,12].map(n=>{const uu=L.units[n-1];return `<figure class="video-card"><video controls preload="none" playsinline aria-label="فيديو حوار فرنسي بالترجمة" poster="assets/photos/${['croissant','cafe','study','library','library','croissant','eiffel','hero-paris','hero-paris','study','study','eiffel'][n-1]}-sm.webp" src="videos/${lv.toLowerCase()}-${n}.mp4?v=101"></video><figcaption>وحدة ${n}: ${esc(uu.titleAr)}</figcaption></figure>`}).join('')}</div></section>
+ <div class="video-grid">${[1,2,3,4,5,6,7,8,9,10,11,12].map(n=>{const uu=L.units[n-1];return `<figure class="video-card"><video controls preload="none" playsinline aria-label="فيديو حوار فرنسي بالترجمة" poster="assets/photos/${['croissant','cafe','study','library','library','croissant','eiffel','hero-paris','hero-paris','study','study','eiffel'][n-1]}-sm.webp" src="videos/${lv.toLowerCase()}-${n}.mp4?v=102"></video><figcaption>وحدة ${n}: ${esc(uu.titleAr)}</figcaption></figure>`}).join('')}</div></section>
  <section class="block"><h3 class="title">${icon('globe','section-icon')} تعبيرات وثقافة — مستوى ${lv}</h3>
  <p class="muted">32 تعبيرًا اصطلاحيًا و16 تعبير عامية وسجلات كلام و8 ملاحظات ثقافية عن فرنسا والعالم الناطق بالفرنساوي، كلها بصوتها المسجل وعلى قد مستواك.</p>
  <p><a class="btn" href="#/culture/${lv}">افتح تعبيرات وثقافة ${lv}</a></p></section>`}
@@ -828,7 +839,7 @@ function viewLesson(lv,id){const L=D[lv],u=L?.units.find(x=>x.id===+id);if(!u)re
   if(deep.dialogue&&deep.dialogue.length)steps.push(['حوار موقف كامل','message','step-deep-dialogue',
    `<p class="muted">موقف حقيقي كامل — اسمع كل سطر وكرره، وبعدين مثّل الحوار بصوت عالي لوحدك.</p><div class="dialogue">
    ${deep.dialogue.map((d,i)=>`<div class="bubble ${i%2?'alt':''}"><span class="fr" lang="fr">${esc(d[1])}</span> ${speakBtn(d[1])}<br><span class="muted">${esc(d[2])}</span></div>`).join('')}</div>
-   ${`<p class="muted">نفس الموقف فيديو كرتون متحرك بالترجمة:</p><figure class="video-card lesson-video"><video controls preload="none" playsinline aria-label="فيديو حوار فرنسي بالترجمة" src="videos/${lv.toLowerCase()}-${u.id}.mp4?v=101"></video></figure>`}`]);
+   ${`<p class="muted">نفس الموقف فيديو كرتون متحرك بالترجمة:</p><figure class="video-card lesson-video"><video controls preload="none" playsinline aria-label="فيديو حوار فرنسي بالترجمة" src="videos/${lv.toLowerCase()}-${u.id}.mp4?v=102"></video></figure>`}`]);
   if(deep.dialogue&&deep.dialogue.length>=6)steps.push(['تدريب استماع','volume','step-listening',
    `<p class="muted">اسمع الجملة من غير ما تقرأها، واختار معناها الصح. ده تدريب ودنك على الفرنساوي الحقيقي — عيد الصوت وبطّئه لو احتجت.</p><div id="listenBox"></div><div id="listenResult"></div>`]);
   if(deep.reading)steps.push(['قراءة موسّعة','book','step-deep-reading',
@@ -873,7 +884,7 @@ function viewLesson(lv,id){const L=D[lv],u=L?.units.find(x=>x.id===+id);if(!u)re
  const playAll=slow=>{stopAudio();const token=++playToken;let i=0;
   const next=()=>{if(token!==playToken||i>=u.dialogue.length)return;
    const line=u.dialogue[i],file='audio/dialogue/'+lv.toLowerCase()+'-'+u.id+'-'+(i+1)+'.mp3';i++;
-   const a=new Audio(file);curAudio=a;curCtl=null;curSlow=!!slow;
+   const a=mkAudio(file);curAudio=a;curCtl=null;curSlow=!!slow;
    a.playbackRate=slow?.65:1;try{a.preservesPitch=true}catch(e){}
    let advanced=false;
    const advance=()=>{if(advanced||token!==playToken)return;advanced=true;
