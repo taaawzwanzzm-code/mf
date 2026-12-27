@@ -1,19 +1,21 @@
-const CACHE='mf-v137-stage134';
+const CACHE='mf-v138-stage135';
+const ASSETS='mf-assets-v1'; /* Stage 135: ?v= stamped files immutable — survive build bumps, no cold start each build */
 const MEDIA='mf-media-v2'; /* audio/video/images survive version bumps */
 /* Stage 92 perf: precache ONLY the minimal shell. Version-stamped
    (?v=BUILD) assets are immutable, so they are cache-first — entry no
    longer waits on the network for CSS/JS/data it already has. HTML
    stays network-first (fresh updates) but with a 2.5s timeout falling
    back to cache, so a slow network can never freeze entry. */
-const CORE=['./','index.html','css/style.min.css?v=137','js/app.min.js?v=137','data/meta.js?v=137','assets/logo-mf-book-sm.png?v=137','assets/photos/hero-eiffel-mobile.webp','manifest.webmanifest','version.json','404.html'];
+const CORE=['./','index.html','css/style.min.css?v=138','js/app.min.js?v=138','data/meta.js?v=138','assets/logo-mf-book-sm.png?v=138','assets/photos/hero-eiffel-mobile.webp','manifest.webmanifest','version.json','404.html'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(CACHE)
  .then(c=>Promise.allSettled(CORE.map(u=>c.add(u))))
  .then(()=>self.skipWaiting()))});
-self.addEventListener('activate',e=>{e.waitUntil((self.registration.navigationPreload?self.registration.navigationPreload.enable():Promise.resolve()).then(()=>caches.keys().then(ks=>Promise.all(ks.filter(k=>k.startsWith('mf-')&&k!==CACHE&&k!==MEDIA&&k!=='mf-freedict').map(k=>caches.delete(k))))).then(()=>caches.open(MEDIA)).then(async c=>{const ks=await c.keys();await Promise.all(ks.filter(r=>/\/(logo-sm|logo|favicon|icon-180|icon-192|icon-512|icon-maskable-192|icon-maskable-512)\.png$/.test(new URL(r.url).pathname)).map(r=>c.delete(r)))}).then(()=>self.clients.claim()))});
+self.addEventListener('activate',e=>{e.waitUntil((self.registration.navigationPreload?self.registration.navigationPreload.enable():Promise.resolve()).then(()=>caches.keys().then(ks=>Promise.all(ks.filter(k=>k.startsWith('mf-')&&k!==CACHE&&k!==MEDIA&&k!==ASSETS&&k!=='mf-freedict').map(k=>caches.delete(k))))).then(()=>caches.open(MEDIA)).then(async c=>{const ks=await c.keys();await Promise.all(ks.filter(r=>/\/(logo-sm|logo|favicon|icon-180|icon-192|icon-512|icon-maskable-192|icon-maskable-512)\.png$/.test(new URL(r.url).pathname)).map(r=>c.delete(r)))}).then(()=>self.clients.claim()))});
 self.addEventListener('fetch',e=>{
  if(e.request.method!=='GET')return;
  const url=new URL(e.request.url);
  if(url.origin!==self.location.origin)return; /* fonts/CDN: network as-is */
+ if(url.pathname.startsWith('/__/'))return; /* Stage 135: auth helper proxy — never cache/fallback */
  const isAsset=/\.(mp3|mp4|png|jpg|jpeg|webp|svg|woff2?|ttf)$/i.test(url.pathname);
  const stamped=/[?&]v=\d+/.test(url.search)&&/\.(js|css|png|jpg|jpeg|webp|svg|webmanifest)$/i.test(url.pathname); /* stamped = exact URL, never ignoreSearch (old-logo bug) */
  if(isAsset||stamped){ /* cache-first: immutable or rarely-changing */
@@ -33,7 +35,7 @@ self.addEventListener('fetch',e=>{
   e.respondWith(caches.match(e.request,{ignoreSearch:!stamped}).then(hit=>hit||fetch(e.request).then(res=>{
    const len=+res.headers.get('content-length')||0;
    if(res.status===200&&!e.request.headers.get('range')&&len<=10485760){
-    const copy=res.clone();caches.open(stamped?CACHE:MEDIA).then(async c=>{await c.put(e.request,copy);
+    const copy=res.clone();caches.open(stamped?ASSETS:MEDIA).then(async c=>{await c.put(e.request,copy);
      if(!stamped){const ks=await c.keys();for(let i=0;i<ks.length-400;i++)await c.delete(ks[i])}}).catch(()=>{})}
    return res}
   ).catch(()=>new Response('',{status:504,statusText:'Offline'}))));

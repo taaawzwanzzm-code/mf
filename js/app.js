@@ -1,5 +1,5 @@
 'use strict';
-const MF_BUILD=137;
+const MF_BUILD=138;
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const LEVELS=['A1','A2','B1','B2','C1','C2'];
@@ -2329,7 +2329,7 @@ function viewProfile(){
   </div>`;
   const b=$('#profileLogin');if(b)b.onclick=()=>A&&A.open();
   if(A&&localStorage.getItem('mf.signedIn')==='1')
-   A.ready().then(()=>{if(location.hash==='#/profile')router()}).catch(()=>{});
+   Promise.race([A.ready(),new Promise(r=>setTimeout(r,8000))]).then(()=>{if(location.hash==='#/profile')router()}).catch(()=>{});
   return}
  const dev=A.isDev(u),verified=A.isVerified(u),done=Object.keys(state.done).length;
  const photo=A.photo();
@@ -2579,7 +2579,7 @@ function viewGames(){let level=state.placement||'A1';
     else{lock=true;beep(false);setTimeout(()=>{a.textContent=b.textContent='؟';lock=false},800)}}})};
  startMemory();
  $('#memRestart').onclick=startMemory;
- $$('[data-game-lv]').forEach(b=>b.onclick=()=>{level=b.dataset.gameLv;
+ $$('[data-game-lv]').forEach(b=>b.onclick=async()=>{level=b.dataset.gameLv;await loadCore(level); /* Stage 135: load only chosen level */
   $$('[data-game-lv]').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));
   startMemory();$('#listenBox').innerHTML='';$('#genderBox').innerHTML='';$('#speedBox').innerHTML='';
   $('#dictBox').innerHTML='';showDictBest()});
@@ -3249,7 +3249,7 @@ function router(){
  document.querySelectorAll('.nav a,.mobile-nav a').forEach(a=>{const on=a.getAttribute('href')==='#/'+parts[0];if(on)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
  const[page,a,b]=parts;window.scrollTo({top:0});
  const coreNeed=(page==='lesson'||page==='test'||page==='exam'||page==='exams')&&LEVELS.includes(a)?[a]
-  :['grammar','vocab','search','games','placement','review'].includes(page)?LEVELS:[];
+  :page==='review'?[]:page==='games'?[LEVELS.includes(state.placement)?state.placement:'A1']:['grammar','vocab','search','placement'].includes(page)?LEVELS:[];
  if(coreNeed.some(lv=>!coreReady(lv))){const hash=location.hash;
   main.innerHTML='<section class="skeleton-page" role="status" aria-label="بنجهّز المحتوى"><div class="skeleton skeleton-title"></div><div class="skeleton-grid"><div class="skeleton skeleton-card"></div><div class="skeleton skeleton-card"></div><div class="skeleton skeleton-card"></div></div><p class="muted">بنجهّز المحتوى… ثواني وهيظهر كامل.</p></section>';
   Promise.all(coreNeed.map(loadCore)).then(oks=>{if(location.hash!==hash)return;

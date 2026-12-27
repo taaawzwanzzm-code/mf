@@ -15,7 +15,7 @@ CAPS = {  # path: max bytes
     "index.html": 45 * KB,
     "css/style.min.css": 110 * KB,  # Stage 129: raised 104->110 (profile/social/theme UI; gzip ~22KB, see VALIDATION.md)
     "js/app.min.js": 292 * KB,  # Stage 129: raised 288->292 (icon-only dev links/bio editor; gzip ~93KB, see VALIDATION.md)
-    "js/auth.min.js": 15 * KB,  # Stage 96: raised 12->15 (sync hardening)
+    "js/auth.min.js": 17 * KB,  # Stage 135: raised 15->17 (GIS account chooser)
     "data/meta.js": 25 * KB,
     "sw.js": 8 * KB,
 }

@@ -1441,6 +1441,8 @@ body.exam-locked .scroll-progress{display:none}
 .modal-logo{margin:0 auto .4rem;background:#f5f4ef;border-radius:16px;padding:6px}
 .modal-card h2{margin:.2rem 0 .4rem;font-size:1.4rem}
 .modal-sub{color:var(--muted);margin:0 0 1.2rem}
+.gis-btn{display:flex;justify-content:center;min-height:52px}
+.gis-btn[hidden]{display:none}
 .google-btn{display:flex;align-items:center;justify-content:center;gap:.7rem;width:100%;min-height:52px;border-radius:14px;border:1px solid var(--line);background:#fff;color:#1f1f1f;font:inherit;font-weight:700;font-size:1.02rem;cursor:pointer;box-shadow:0 1px 3px rgba(0,0,0,.08)}
 .google-btn:hover{box-shadow:0 4px 14px rgba(0,0,0,.14)}
 .google-btn:disabled{opacity:.55;cursor:not-allowed}

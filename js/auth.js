@@ -168,6 +168,63 @@ function syncProgress(){
     .catch(function(){})
     .finally(function(){syncing=false});
 }
+
+/* Stage 135: Google Identity Services — the official Google button
+   opens the account-chooser box directly (accounts.google.com popup)
+   over MF; the returned ID token signs into Firebase via
+   signInWithCredential. No Firebase handler page is ever shown.
+   If GIS cannot load/render (offline, in-app webview), the custom
+   button stays and uses signInWithPopup on our own authDomain. */
+var gisP=null;
+function gisCredential(resp){
+  if(!resp||!resp.credential){authError(null);return}
+  boot().then(function(m){
+    var cred=m.a.GoogleAuthProvider.credential(resp.credential);
+    return m.a.signInWithCredential(m.auth,cred);
+  }).then(function(){
+    closeModal();toast('أهلًا بيك في MF');
+    setTimeout(function(){var chip=$('#authSlot .user-chip');if(chip)chip.focus()},350);
+  }).catch(authError);
+}
+function loadGIS(){
+  if(gisP)return gisP;
+  var cid=window.MF_FIREBASE&&window.MF_FIREBASE.googleClientId;
+  if(!cid)return Promise.reject(new Error('no-client-id'));
+  gisP=new Promise(function(resolve,reject){
+    var done=false;
+    var fail=function(){if(!done){done=true;reject(new Error('gis-load'))}};
+    var sc=document.createElement('script');
+    sc.src='https://accounts.google.com/gsi/client';sc.async=true;
+    sc.onload=function(){
+      try{
+        window.google.accounts.id.initialize({
+          client_id:cid,callback:gisCredential,
+          auto_select:false,cancel_on_tap_outside:true});
+        var host=$('#gisBtn');
+        if(host){
+          host.innerHTML='';
+          window.google.accounts.id.renderButton(host,{
+            type:'standard',theme:'outline',size:'large',
+            text:'continue_with',shape:'rectangular',
+            logo_alignment:'center',locale:'ar',
+            width:Math.min(400,Math.max(260,host.clientWidth||320))});
+          /* Swap only once Google's button actually rendered. */
+          setTimeout(function(){
+            if(host.querySelector('iframe,div[role="button"]')){
+              host.hidden=false;
+              var gb=$('#googleBtn');if(gb)gb.hidden=true;
+            }
+          },600);
+        }
+        if(!done){done=true;resolve(true)}
+      }catch(e){fail()}
+    };
+    sc.onerror=fail;
+    setTimeout(fail,6000);
+    document.head.appendChild(sc);
+  }).catch(function(e){gisP=null;throw e});
+  return gisP;
+}
 function popupSignIn(m){
   /* Stage 134: account-chooser POPUP over the site on every device
      (incl. iPhone) — never a redirect to the Firebase handler page.
@@ -250,9 +307,9 @@ function render(){
                         :'<span class="user-ava" aria-hidden="true">'+esc(initials(user.displayName))+'</span>')
         +(dev?devCrownHTML():'')+'</a>'
         +(dev&&el.id==='drawerAuth'?drawerDevHTML(user.displayName):'');
-    }else if(getFlag('mf.signedIn')==='1'&&cachedPhoto()){
+    }else if(getFlag('mf.signedIn')==='1'){ /* Stage 135: signed-in placeholder even without cached photo (other device) — never flash login button */
       var cdev=getFlag('mf.isDev')==='1';
-      el.innerHTML='<a class="user-chip'+(cdev?' dev-chip':'')+'" href="#/profile" aria-label="الملف الشخصي'+(cdev?' — المطوّر':'')+'"><img src="'+esc(cachedPhoto())+'" alt="" width="34" height="34">'+(cdev?devCrownHTML():'')+'</a>'
+      el.innerHTML='<a class="user-chip'+(cdev?' dev-chip':'')+'" href="#/profile" aria-label="الملف الشخصي'+(cdev?' — المطوّر':'')+'">'+(cachedPhoto()?'<img src="'+esc(cachedPhoto())+'" alt="" width="34" height="34">':'<span class="user-ava" aria-hidden="true">'+esc(initials(getFlag('mf.displayName')))+'</span>')+(cdev?devCrownHTML():'')+'</a>'
         +(cdev&&el.id==='drawerAuth'?drawerDevHTML(getFlag('mf.displayName')):'');
     }else{
       el.innerHTML='<button type="button" class="login-btn">تسجيل الدخول</button>';
@@ -278,14 +335,14 @@ function focusables(m){
 /* Stage 134: preload Firebase the moment a finger lands on any login
    button, so by the Google tap the popup can open synchronously. */
 document.addEventListener('pointerdown',function(e){
-  if(e.target.closest&&e.target.closest('.login-btn')&&configured())boot().catch(function(){});
+  if(e.target.closest&&e.target.closest('.login-btn')&&configured()){boot().catch(function(){});loadGIS().catch(function(){})}
 },{passive:true});
 function openModal(){
   var m=$('#loginModal');if(!m||!m.hidden)return;
   lastFocus=document.activeElement;
   m.hidden=false;document.body.classList.add('modal-open');
   var b=$('#googleBtn');if(b)b.focus();
-  if(configured())boot().catch(function(){});
+  if(configured()){boot().catch(function(){});loadGIS().catch(function(){})}
 }
 function closeModal(){
   var m=$('#loginModal');if(!m||m.hidden)return;
@@ -336,9 +393,9 @@ document.addEventListener('DOMContentLoaded',function(){
     else{
       var booted=false,bootOnce=function(){if(booted)return;booted=true;go()};
       window.addEventListener('hashchange',function(){if(needsNow())bootOnce()});
-      var arm=function(){if('requestIdleCallback' in window)requestIdleCallback(bootOnce,{timeout:9000});else setTimeout(bootOnce,6000)};
-      if(document.readyState==='complete')setTimeout(arm,4000);
-      else window.addEventListener('load',function(){setTimeout(arm,4000)},{once:true});
+      var arm=function(){if('requestIdleCallback' in window)requestIdleCallback(bootOnce,{timeout:2500});else setTimeout(bootOnce,1500)};
+      if(document.readyState==='complete')setTimeout(arm,800);
+      else window.addEventListener('load',function(){setTimeout(arm,800)},{once:true});
     }}
   if(/[?&#]login\b/.test(location.href))openModal();
 });
