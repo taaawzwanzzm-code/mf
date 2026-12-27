@@ -1,5 +1,5 @@
 'use strict';
-const MF_BUILD=84;
+const MF_BUILD=85;
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const LEVELS=['A1','A2','B1','B2','C1','C2'];
@@ -30,7 +30,8 @@ function cleanState(v){const o=(v&&typeof v==='object'&&!Array.isArray(v))?v:{};
  const srs={};Object.entries(obj(o.srs)).slice(0,5000).forEach(([k,c])=>{c=obj(c);
   if(typeof c.fr==='string'&&c.fr&&typeof c.ar==='string')srs[String(k).slice(0,120)]={fr:c.fr.slice(0,200),ar:c.ar.slice(0,200),
    ipa:typeof c.ipa==='string'?c.ipa.slice(0,60):'',audio:typeof c.audio==='string'&&/^[\w./-]+$/.test(c.audio)?c.audio:'',
-   due:dateOk(c.due)?c.due:today(),step:Math.round(num(c.step,0,6))}});
+   due:dateOk(c.due)?c.due:today(),step:Math.round(num(c.step,0,6)),
+   lapses:Math.round(num(c.lapses,0,999)),reps:Math.round(num(c.reps,0,9999))}});
  const badges=['first','ten','half','all','xp500','xp2000','streak7'];
  return{xp:Math.round(num(o.xp,0,1000000)),done:scores,tests,srs,
  streak:Math.round(num(o.streak,0,3650)),lastDay:dateOk(o.lastDay)?o.lastDay:'',
@@ -242,8 +243,8 @@ let muted=store.get('muted',false);
 /* Stage 22: heavy data (deep vocab, culture, reading-comp, extra phrases,
    audio map ≈1.9MB) loads after first paint / on demand, not upfront.
    The service worker still precaches it in the background for offline. */
-const MF_LAZY={audio:'data/audio-map.js?v=84',extra:'data/extra.js?v=84',culture:'data/culture.js?v=84',rc:'data/reading-comp.js?v=84',
- libA:'data/library-a.js?v=84',libX:'data/library-extra.js?v=84',slang:'data/slang.js?v=84',libB:'data/library-b.js?v=84',libC:'data/library-c.js?v=84',lib31a:'data/library31-a.js?v=84',lib31b:'data/library31-b.js?v=84',lib51:'data/library51.js?v=84',lib73:'data/library73.js?v=84',practice:'data/practice31.js?v=84',foundA:'data/found35-a.js?v=84',foundB:'data/found35-b.js?v=84',foundC:'data/found35-c.js?v=84',deepA1:'data/deep-a1.js?v=84',deepA2:'data/deep-a2.js?v=84',deepB1:'data/deep-b1.js?v=84',deepB2:'data/deep-b2.js?v=84',deepC1:'data/deep-c1.js?v=84',deepC2:'data/deep-c2.js?v=84',freedict:'data/free-dict.js?v=84',gram75:'data/gram75.js?v=84',exam78:'data/exam78.js?v=84'};
+const MF_LAZY={audio:'data/audio-map.js?v=85',extra:'data/extra.js?v=85',culture:'data/culture.js?v=85',rc:'data/reading-comp.js?v=85',
+ libA:'data/library-a.js?v=85',libX:'data/library-extra.js?v=85',slang:'data/slang.js?v=85',libB:'data/library-b.js?v=85',libC:'data/library-c.js?v=85',lib31a:'data/library31-a.js?v=85',lib31b:'data/library31-b.js?v=85',lib51:'data/library51.js?v=85',lib73:'data/library73.js?v=85',practice:'data/practice31.js?v=85',foundA:'data/found35-a.js?v=85',foundB:'data/found35-b.js?v=85',foundC:'data/found35-c.js?v=85',deepA1:'data/deep-a1.js?v=85',deepA2:'data/deep-a2.js?v=85',deepB1:'data/deep-b1.js?v=85',deepB2:'data/deep-b2.js?v=85',deepC1:'data/deep-c1.js?v=85',deepC2:'data/deep-c2.js?v=85',freedict:'data/free-dict.js?v=85',gram75:'data/gram75.js?v=85',exam78:'data/exam78.js?v=85'};
 const _lazyDone={};
 /* Stage 53 load safeguards: every dynamic script gets a 20s timeout and
    one retry; failure resolves false (never hangs, never loops) and the
@@ -665,7 +666,7 @@ function viewLevel(lv){const L=D[lv];if(!L)return view404();
  </div></section>
  <section class="block"><h3 class="title">${icon('play','section-icon')} فيديوهات حوارات ومواقف — مستوى ${lv}</h3>
  <p class="muted">اسمع الموقف واقرأ الترجمة تحت كل جملة، وبعدين عيده وكرر بصوت عالي. فيديوهات كرتون متحركة بمونتاج سينمائي: لقطات قريبة على اللي بيتكلم ورد فعل اللي بيسمع، الشخصيات بتمثّل بإيديها وتعبيرات وشها وهي بتتكلم بصوتين، وكل كلمة فرنساوي بتتلوّن وهي بتتقال مع ترجمتها بالعربي، ومن غير موسيقى خالص.</p>
- <div class="video-grid">${[1,2,3,4,5,6,7,8,9,10,11,12].map(n=>{const uu=L.units[n-1];return `<figure class="video-card"><video controls preload="none" playsinline aria-label="فيديو حوار فرنسي بالترجمة" poster="assets/photos/${['croissant','cafe','study','library','library','croissant','eiffel','hero-paris','hero-paris','study','study','eiffel'][n-1]}-sm.webp" src="videos/${lv.toLowerCase()}-${n}.mp4?v=84"></video><figcaption>وحدة ${n}: ${esc(uu.titleAr)}</figcaption></figure>`}).join('')}</div></section>
+ <div class="video-grid">${[1,2,3,4,5,6,7,8,9,10,11,12].map(n=>{const uu=L.units[n-1];return `<figure class="video-card"><video controls preload="none" playsinline aria-label="فيديو حوار فرنسي بالترجمة" poster="assets/photos/${['croissant','cafe','study','library','library','croissant','eiffel','hero-paris','hero-paris','study','study','eiffel'][n-1]}-sm.webp" src="videos/${lv.toLowerCase()}-${n}.mp4?v=85"></video><figcaption>وحدة ${n}: ${esc(uu.titleAr)}</figcaption></figure>`}).join('')}</div></section>
  <section class="block"><h3 class="title">${icon('globe','section-icon')} تعبيرات وثقافة — مستوى ${lv}</h3>
  <p class="muted">32 تعبيرًا اصطلاحيًا و16 تعبير عامية وسجلات كلام و8 ملاحظات ثقافية عن فرنسا والعالم الناطق بالفرنساوي، كلها بصوتها المسجل وعلى قد مستواك.</p>
  <p><a class="btn" href="#/culture/${lv}">افتح تعبيرات وثقافة ${lv}</a></p></section>`}
@@ -777,7 +778,7 @@ function viewLesson(lv,id){const L=D[lv],u=L?.units.find(x=>x.id===+id);if(!u)re
   if(deep.dialogue&&deep.dialogue.length)steps.push(['حوار موقف كامل','message','step-deep-dialogue',
    `<p class="muted">موقف حقيقي كامل — اسمع كل سطر وكرره، وبعدين مثّل الحوار بصوت عالي لوحدك.</p><div class="dialogue">
    ${deep.dialogue.map((d,i)=>`<div class="bubble ${i%2?'alt':''}"><span class="fr" lang="fr">${esc(d[1])}</span> ${speakBtn(d[1])}<br><span class="muted">${esc(d[2])}</span></div>`).join('')}</div>
-   ${`<p class="muted">نفس الموقف فيديو كرتون متحرك بالترجمة:</p><figure class="video-card lesson-video"><video controls preload="none" playsinline aria-label="فيديو حوار فرنسي بالترجمة" src="videos/${lv.toLowerCase()}-${u.id}.mp4?v=84"></video></figure>`}`]);
+   ${`<p class="muted">نفس الموقف فيديو كرتون متحرك بالترجمة:</p><figure class="video-card lesson-video"><video controls preload="none" playsinline aria-label="فيديو حوار فرنسي بالترجمة" src="videos/${lv.toLowerCase()}-${u.id}.mp4?v=85"></video></figure>`}`]);
   if(deep.dialogue&&deep.dialogue.length>=6)steps.push(['تدريب استماع','volume','step-listening',
    `<p class="muted">اسمع الجملة من غير ما تقرأها، واختار معناها الصح. ده تدريب ودنك على الفرنساوي الحقيقي — عيد الصوت وبطّئه لو احتجت.</p><div id="listenBox"></div><div id="listenResult"></div>`]);
   if(deep.reading)steps.push(['قراءة موسّعة','book','step-deep-reading',
@@ -2251,25 +2252,37 @@ function viewPublicProfile(uid){
  }).catch(()=>{main.innerHTML='<div class="card"><p>الملف ما اتحمّلش، جرب تاني.</p></div>'});
 }
 
-function dueCards(){const t=today();return Object.entries(state.srs).filter(([,c])=>c&&c.due<=t).map(([k,c])=>({...c,_k:k}))}
+function dueCards(){const t=today();return Object.entries(state.srs).filter(([,c])=>c&&c.due<=t)
+ .map(([k,c])=>({...c,_k:k})).sort((a,b)=>a.due<b.due?-1:a.due>b.due?1:(b.lapses||0)-(a.lapses||0))}
+const leechCards=()=>Object.entries(state.srs).filter(([,c])=>(c.lapses||0)>=3)
+ .map(([k,c])=>({...c,_k:k})).sort((a,b)=>b.lapses-a.lapses)
 function srsForecast(days=7){const out=[];
  for(let i=0;i<days;i++){const d=addDaysLocal(i);
   out.push({day:d,n:Object.values(state.srs).filter(c=>i===0?c.due<=d:c.due===d).length})}
  return out}
 function viewReview(){const due=dueCards();const total=Object.keys(state.srs).length;
  const forecast=srsForecast(7);
+ const leeches=leechCards(),overdue=Object.values(state.srs).filter(c=>c.due<today()).length;
+ const next30=Object.values(state.srs).filter(c=>c.due<=addDaysLocal(30)).length;
  const forecastHTML=total?`<section class="block"><h3>${icon('calendar','section-icon')} مراجعاتك الجاية</h3>
  <div class="forecast">${forecast.map((f,i)=>`<div class="forecast-day"><span>${i===0?'النهاردة':i===1?'بكرة':f.day.slice(5)}</span><span class="progress" role="progressbar" aria-label="${f.n} بطاقة" aria-valuemin="0" aria-valuemax="${Math.max(1,...forecast.map(x=>x.n))}" aria-valuenow="${f.n}"><i style="width:${Math.round(f.n/Math.max(1,...forecast.map(x=>x.n))*100)}%"></i></span><strong>${f.n}</strong></div>`).join('')}</div>
- <p class="muted">بطاقات متقنة (وصلت لآخر مراحل التكرار): ${Object.values(state.srs).filter(c=>c.step>=4).length} من ${total}.</p></section>`:'';
+ <p class="muted">بطاقات متقنة (وصلت لآخر مراحل التكرار): ${Object.values(state.srs).filter(c=>c.step>=4).length} من ${total} (${Math.round(Object.values(state.srs).filter(c=>c.step>=4).length/total*100)}%)${overdue?` · منها <strong>${overdue} متأخرة</strong> عن معادها`:''} · مجموع اللي جاي في 30 يوم: ${next30} بطاقة.</p>
+ ${leeches.length?`<h3>${icon('alert','section-icon')} كلمات بتتنسي كتير (${leeches.length})</h3>
+ <p class="muted">دي بطاقات نسيتها 3 مرات أو أكتر — إعادة تعلّمها من الأول أنفع من تكرارها بنفس الطريقة. اكتب كل كلمة في جملة من عندك، وبعدين دوس الزر:</p>
+ <ul class="score-list">${leeches.slice(0,8).map(c=>`<li><span><span class="fr" lang="fr"><strong>${esc(c.fr)}</strong></span> — ${esc(c.ar)}</span><strong>نسيتها ${c.lapses} مرات</strong></li>`).join('')}</ul>
+ <p><button type="button" class="btn small gold" id="leechReset">أعد تعلّم الكلمات دي من الأول</button></p>`:''}</section>`:'';
+ const wireLeech=()=>{const b=$('#leechReset');if(b)b.onclick=()=>{leeches.forEach(c=>{const x=state.srs[c._k];
+  if(x){x.step=0;x.lapses=0;x.due=today()}});save();toast('رجعت الكلمات الصعبة لأول المراجعة');viewReview()}};
  if(!total){main.innerHTML=`<div class="card narrow-card"><h2 class="title">${icon('refresh','section-icon')} المراجعة الذكية</h2>
  <p>لسه مفيش بطاقات. افتح أي درس ودوس «ضيف كلمات الوحدة للمراجعة»، أو ضيف أول وحدة A1 دلوقتي:</p>
  <button class="btn gold" id="seedSrs">ضيف كلمات أول وحدة</button></div>`;
   $('#seedSrs').onclick=()=>{D.A1.units[0].vocab.forEach(w=>state.srs['A1-1-'+w.fr]={fr:w.fr,ar:w.ar,ipa:w.ipa,audio:w.audio,due:today(),step:0});save();viewReview()};return}
  if(!due.length){main.innerHTML=`<div class="card" style="text-align:center"><div class="celebrate">${icon('trophy')}</div>
  <h2>خلصت مراجعة النهاردة!</h2><p>عندك ${total} بطاقة في المجموع. ارجع بكرة.</p>
- <a class="btn" href="#/levels">كمّل دروس جديدة</a></div>${forecastHTML}`;return}
- const dir=store.get('srsDir','fr');
+ <a class="btn" href="#/levels">كمّل دروس جديدة</a></div>${forecastHTML}`;wireLeech();return}
+ const dirPref=store.get('srsDir','fr');
  const card=due[0];const doneToday=store.get('srsDoneDay','')===today()?store.get('srsDone',0):0;
+ const dir=dirPref==='mix'?(doneToday%2?'ar':'fr'):dirPref;
  const sessionTotal=doneToday+due.length;
  const front=dir==='fr'?`<div class="fr serif flash-fr" lang="fr">${esc(card.fr)}</div><p class="fr">${esc(card.ipa||'')}</p><p>افتكر المعنى الأول، وبعدين دوس عشان تقلب البطاقة</p>`
   :`<div class="flash-ar">${esc(card.ar)}</div><p>قول الكلمة بالفرنساوي بصوت عالي، وبعدين دوس عشان تقلب البطاقة</p>`;
@@ -2277,8 +2290,9 @@ function viewReview(){const due=dueCards();const total=Object.keys(state.srs).le
   :`<div class="fr serif flash-fr" lang="fr">${esc(card.fr)}</div><p class="fr">${esc(card.ipa||'')}</p>`;
  main.innerHTML=`<h2 class="title">${icon('refresh','section-icon')} المراجعة الذكية</h2>
  <div class="filter-pills" role="group" aria-label="اتجاه المراجعة">
-  <button type="button" data-dir="fr" aria-pressed="${dir==='fr'}">فرنساوي ← عربي</button>
-  <button type="button" data-dir="ar" aria-pressed="${dir==='ar'}">عربي ← فرنساوي</button>
+  <button type="button" data-dir="fr" aria-pressed="${dirPref==='fr'}">فرنساوي ← عربي</button>
+  <button type="button" data-dir="ar" aria-pressed="${dirPref==='ar'}">عربي ← فرنساوي</button>
+  <button type="button" data-dir="mix" aria-pressed="${dirPref==='mix'}">مخلوط (يبدّل كل بطاقة)</button>
  </div>
  <p class="muted">بطاقة ${doneToday+1} من ${sessionTotal} النهاردة · ${due.length} مستحقة دلوقتي</p>
  <p><span class="progress" role="progressbar" aria-label="تقدم جلسة المراجعة" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${Math.round(doneToday/Math.max(1,sessionTotal)*100)}" style="display:block"><i style="width:${Math.round(doneToday/Math.max(1,sessionTotal)*100)}%"></i></span></p>
@@ -2292,7 +2306,7 @@ function viewReview(){const due=dueCards();const total=Object.keys(state.srs).le
  <button class="btn gold" data-grade="1" disabled>فاكرها بصعوبة</button>
  <button class="btn" data-grade="2" style="background:var(--ok)" disabled>فاكرها كويس</button></p>
  ${forecastHTML}`;
- $$('[data-dir]').forEach(b=>b.onclick=()=>{store.set('srsDir',b.dataset.dir);viewReview()});
+ $$('[data-dir]').forEach(b=>b.onclick=()=>{store.set('srsDir',b.dataset.dir);viewReview()});wireLeech();
  let flipped=false;
  const flip=()=>{if(flipped)return;flipped=true;$('#flash').classList.add('flipped');
   $$('[data-grade]').forEach(x=>x.disabled=false);
@@ -2300,6 +2314,7 @@ function viewReview(){const due=dueCards();const total=Object.keys(state.srs).le
  $('#flash').onclick=flip;
  const grade=g=>{if(!flipped)return;
   const c=state.srs[card._k]||card;const days=[0,1,3,7,14,30,60];
+  c.reps=(c.reps||0)+1;if(g===0)c.lapses=(c.lapses||0)+1;
   c.step=g===0?0:Math.min(c.step+g,days.length-1);
   c.due=addDaysLocal(days[c.step]);save();
   store.set('srsDoneDay',today());store.set('srsDone',doneToday+1);
@@ -2312,7 +2327,7 @@ function viewReview(){const due=dueCards();const total=Object.keys(state.srs).le
  onRouteCleanup(()=>document.removeEventListener('keydown',keyHandler))}
 function viewGames(){let level=state.placement||'A1';
  main.innerHTML=`<h2 class="title">${icon('game','section-icon')} الألعاب</h2>
- <p class="muted">أربع ألعاب مفردات بصوت فرنسي مسجل. اختر مستواك وابدأ أي لعبة.</p>
+ <p class="muted">خمس ألعاب مفردات بصوت فرنسي مسجل. اختر مستواك وابدأ أي لعبة.</p>
  <div class="filter-pills" role="group" aria-label="مستوى الألعاب">
  ${LEVELS.map(l=>`<button type="button" data-game-lv="${l}" aria-pressed="${l===level}">${l}</button>`).join('')}
  </div>
@@ -2326,6 +2341,9 @@ function viewGames(){let level=state.placement||'A1';
  <div class="card" style="margin-top:1rem"><h3>${icon('type','section-icon')} لعبة المذكر والمؤنث</h3>
  <p>الكلمة دي مذكر ولا مؤنث؟ 10 كلمات من مستواك، وكل إجابة بصوت الكلمة وشرحها.</p>
  <button class="btn gold" id="genderBtn">ابدأ لعبة المذكر والمؤنث</button><div id="genderBox"></div></div>
+ <div class="card" style="margin-top:1rem"><h3>${icon('pen','section-icon')} لعبة الإملاء: اسمع واكتب</h3>
+ <p>اسمع الكلمة واكتبها بالفرنساوي من غير ما تشوفها — 10 كلمات من مستواك، والهمزات (accents) مش شرط. <span class="muted" id="dictBest"></span></p>
+ <button class="btn gold" id="dictBtn">ابدأ لعبة الإملاء</button><div id="dictBox"></div></div>
  <div class="card" style="margin-top:1rem"><h3>${icon('zap','section-icon')} تحدي السرعة</h3><p>10 أسئلة مفردات، جاوب بسرعة ودقة.</p>
  <button class="btn gold" id="speedBtn">ابدأ التحدي</button><div id="speedBox"></div></div>`;
  const pool=()=>allWords().filter(w=>w.lv===level);
@@ -2346,7 +2364,8 @@ function viewGames(){let level=state.placement||'A1';
  $('#memRestart').onclick=startMemory;
  $$('[data-game-lv]').forEach(b=>b.onclick=()=>{level=b.dataset.gameLv;
   $$('[data-game-lv]').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));
-  startMemory();$('#listenBox').innerHTML='';$('#genderBox').innerHTML='';$('#speedBox').innerHTML=''});
+  startMemory();$('#listenBox').innerHTML='';$('#genderBox').innerHTML='';$('#speedBox').innerHTML='';
+  $('#dictBox').innerHTML='';showDictBest()});
  $('#listenBtn').onclick=()=>{const words=sample(pool(),10);
   const ex=words.map(w=>{const opts=shuffle([w.ar,...sample(pool(),3,w).map(x=>x.ar)]);
    return{q:`اسمع الكلمة واختار معناها: ${speakBtn(w.base,w.audio)}`,
@@ -2361,6 +2380,19 @@ function viewGames(){let level=state.placement||'A1';
     why:`الصواب: «${w.fr}» — ${w.gender}. احفظ الكلمة دايمًا مع أداتها.`}});
   $('#genderBox').innerHTML=ex.map(exerciseHTML).join('');
   wireExercises($('#genderBox'),ex,c=>addXP(c*3,'للعبة المذكر والمؤنث'))};
+ const showDictBest=()=>{const b=store.get('gameBest',{})['dict-'+level];
+  $('#dictBest').textContent=b!=null?`أحسن نتيجة ليك في ${level}: ${b}/10.`:'لسه ما لعبتش المستوى ده.'};
+ showDictBest();
+ $('#dictBtn').onclick=()=>{const words=sample(pool().filter(w=>w.base&&w.base.length<=20),10);
+  const ex=words.map(w=>({type:'input',
+   q:`اسمع واكتب الكلمة بالفرنساوي (معناها: ${esc(w.ar)}): ${speakBtn(w.base,w.audio)}`,
+   accept:[w.base,w.fr],why:`الكلمة هي «${w.fr}» ${w.ipa||''} ومعناها: ${w.ar}.`}));
+  $('#dictBox').innerHTML=ex.map(exerciseHTML).join('');
+  wireExercises($('#dictBox'),ex,c=>{const best=store.get('gameBest',{});
+   if(c>(best['dict-'+level]??-1)){best['dict-'+level]=c;store.set('gameBest',best)}
+   $('#dictBox').insertAdjacentHTML('beforeend',
+    `<div class="card" style="text-align:center"><h3>نتيجة الإملاء: ${c}/10</h3><p class="muted">${c>=8?'ودنك وإملاؤك ممتازين في المستوى ده.':c>=5?'كويس — راجع الكلمات اللي غلطت فيها فوق واسمعها تاني.':'اسمع كل كلمة ببطء (زر «بطيء») واكتبها تاني، هتتحسن بسرعة.'}</p></div>`);
+   showDictBest();addXP(c*3,'للعبة الإملاء')})};
  $('#speedBtn').onclick=()=>{const ex=quizFromWords(pool(),10);const t0=Date.now();
   $('#speedBox').innerHTML=ex.map(exerciseHTML).join('');
   wireExercises($('#speedBox'),ex,(c,t)=>{const sec=Math.round((Date.now()-t0)/1000);
@@ -2404,23 +2436,35 @@ function viewDashboard(){const done=Object.keys(state.done).length;checkBadges()
  ${doneRows?`<h3>الوحدات المكتملة</h3><ul class="score-list">${doneRows}</ul>`:''}</section>
  <section class="block"><h3>${icon('pen','section-icon')} كتاباتي المحفوظة وخطة الدراسة</h3>
  <p>${Object.values(state.writing).filter(w=>w.text&&w.text.trim()).length} نص كتابة محفوظ على جهازك (في دروس الوحدات وامتحانات المستويات)، بيرجعلك لما تفتح نفس الدرس.
- ${state.plan&&state.plan.level?`خطتك الحالية: من ${state.plan.level} لحد ${state.plan.target} بـ${state.plan.minutes} دقيقة يوميًا، والوصول المتوقع ${state.plan.finish}.`:'لسه ما عملتش خطة دراسة على قد وقتك.'}</p>
+ ${state.plan&&state.plan.level?(()=>{const pl=buildPlan(state.plan.level,state.plan.target||state.plan.level,state.plan.minutes||60,state.plan.daysPerWeek||6);
+  const elapsed=state.plan.start?Math.max(0,Math.floor((Date.now()-new Date(state.plan.start+'T00:00:00'))/864e5)):null;
+  const expected=elapsed!=null&&state.plan.perWeek?Math.min(pl.units,Math.floor(elapsed/7*state.plan.perWeek)):null;
+  const pace=expected==null?'':pl.doneUnits>=expected?` وانت ماشي على الخطة (خلّصت ${pl.doneUnits} وحدة، والمتوقع لحد دلوقتي ${expected}).`
+   :` وانت متأخر شوية عن الخطة (خلّصت ${pl.doneUnits} وحدة، والمتوقع لحد دلوقتي ${expected}) — زوّد دقايقك أو عدّل الخطة.`;
+  return `خطتك الحالية: من ${state.plan.level} لحد ${state.plan.target} بـ${state.plan.minutes} دقيقة يوميًا، فاضل ${pl.remainingUnits} وحدة والوصول المتوقع ${pl.finish}.${pace}`})()
+ :'لسه ما عملتش خطة دراسة على قد وقتك.'}</p>
  <p><a class="btn small" href="#/plan">${state.plan&&state.plan.level?'عدّل خطتي':'اعمل خطة دراسة'}</a></p></section>
  ${(()=>{const testVals=Object.values(state.tests);
   const avg=testVals.length?Math.round(testVals.reduce((a,b)=>a+b,0)/testVals.length):null;
   const weak=Object.entries(state.tests).filter(([k,v])=>/^(A1|A2|B1|B2|C1|C2)-\d+$/.test(k)&&v<70)
    .sort((a,b)=>a[1]-b[1]).slice(0,3);
   const fc=srsForecast(7);const mastered=Object.values(state.srs).filter(c=>c.step>=4).length;
-  const wordsSeen=LEVELS.reduce((n,lv)=>n+D[lv].units.filter(u=>state.done[lv+'-'+u.id]!=null)
-   .reduce((m,u)=>m+15+((deepUnit(lv,u.id)||{}).vocab||[]).length,0),0);
+  /* 75 words/unit (15 core + 60 deep) — fixed count, deep files lazy-load
+     and are usually absent on the dashboard, which undercounted before. */
+  const wordsSeen=done*75;
+  const leeches=leechCards().length,totalCards=Object.keys(state.srs).length;
   const rec=due?`عندك ${due} بطاقة مراجعة مستحقة — دي أهم خطوة النهاردة قبل أي درس جديد.`
+   :leeches?`عندك ${leeches} كلمة بتتنسي كتير — افتح المراجعة الذكية وأعد تعلّمها في جمل من عندك.`
    :weak.length?`أضعف نتيجة عندك في ${weak[0][0].replace('-',' وحدة ')} (${weak[0][1]}%) — أعد درسها واختبارها قبل ما تتقدم.`
    :nxt?`مفيش مراجعة مستحقة ولا نتائج ضعيفة — كمّل في ${nxt.lv} وحدة ${nxt.u.id}.`
    :'خلّصت المنهج كله — حافظ على مستواك بالمراجعة وامتحانات المستويات.';
   return `<section class="block"><h3>${icon('target','section-icon')} رؤى تقدمك</h3>
+  <div class="grid c3">
   <div class="card"><div class="stat">${wordsSeen}</div>كلمة درستها في وحدات مكتملة</div>
-  <div class="card"><div class="stat">${mastered}</div>بطاقة مراجعة متقنة</div>
-  <div class="card"><div class="stat">${fc.reduce((a,f)=>a+f.n,0)}</div>بطاقة مراجعة في الأسبوع الجاي</div></div>
+  <div class="card"><div class="stat">${avg!=null?avg+'%':'—'}</div>متوسط نتائج اختباراتك (${testVals.length} نتيجة)</div>
+  <div class="card"><div class="stat">${totalCards?Math.round(mastered/totalCards*100)+'%':'—'}</div>من بطاقات المراجعة وصلت للإتقان (${mastered} من ${totalCards})</div>
+  </div>
+  <p class="muted">بطاقات مراجعة جاية في الأسبوع الجاي: ${fc.reduce((a,f)=>a+f.n,0)}${leeches?` · كلمات بتتنسي كتير: ${leeches}`:''}.</p>
   <p><strong>توصية النهاردة:</strong> ${rec}</p>
   ${weak.length?`<p>وحدات محتاجة إعادة: ${weak.map(([k,v])=>{const[lv,id]=k.split('-');
    return `<a href="#/lesson/${lv}/${id}">${lv} وحدة ${id}</a> (${v}%)`}).join(' · ')}</p>`:''}
@@ -2453,16 +2497,28 @@ const LEVEL_HOURS_NUM={A1:100,A2:150,B1:150,B2:200,C1:200,C2:300}; /* per-level 
 function buildPlan(level,target,minutes,daysPerWeek){
  const li=LEVELS.indexOf(level),ti=Math.max(li,LEVELS.indexOf(target));
  const levels=LEVELS.slice(li,ti+1);
- const hours=levels.reduce((sum,l)=>sum+LEVEL_HOURS_NUM[l],0);
- const perWeekHours=minutes*daysPerWeek/60;
- const weeks=Math.max(1,Math.ceil(hours/perWeekHours));
+ const totalHours=levels.reduce((sum,l)=>sum+LEVEL_HOURS_NUM[l],0);
  const units=levels.length*12;
+ /* Stage 82: plan from REMAINING work — units already done in the range
+    shrink hours/weeks/finish instead of restarting the clock. */
+ const doneUnits=levels.reduce((n,lv)=>n+(D[lv]?.units||[])
+  .filter(u=>state.done[lv+'-'+u.id]!=null).length,0);
+ const remainingUnits=Math.max(0,units-doneUnits);
+ const hours=Math.ceil(totalHours*remainingUnits/units);
+ const perWeekHours=Math.max(.25,minutes*daysPerWeek/60);
+ const weeks=remainingUnits?Math.max(1,Math.ceil(hours/perWeekHours)):0;
  const finish=new Date();finish.setDate(finish.getDate()+weeks*7);
- const split=[['درس جديد (مفردات + قاعدة + حوار)',.45],['مراجعة ذكية',.2],
-  ['استماع ونطق',.2],['كتابة وتمارين',.15]]
-  .map(([label,f])=>[label,Math.max(5,Math.round(minutes*f/5)*5)]);
- return{levels,hours,weeks,units,finish:fmtDay(finish),
-  unitsPerWeek:Math.round(units/weeks*10)/10,split}}
+ /* daily split sums to exactly `minutes` (largest-remainder rounding) */
+ const parts=[['درس جديد (مفردات + قاعدة + حوار)',.45],['مراجعة ذكية',.2],
+  ['استماع ونطق',.2],['كتابة وتمارين',.15]];
+ const raw=parts.map(([,f])=>minutes*f),base=raw.map(Math.floor);
+ let left=minutes-base.reduce((a,b)=>a+b,0);
+ raw.map((v,i)=>[v-base[i],i]).sort((a,b)=>b[0]-a[0])
+  .forEach(([,i])=>{if(left>0){base[i]++;left--}});
+ const split=parts.map(([label],i)=>[label,base[i]]);
+ return{levels,hours,totalHours,weeks,units,doneUnits,remainingUnits,
+  finish:fmtDay(finish),
+  unitsPerWeek:weeks?Math.round(remainingUnits/weeks*10)/10:0,split}}
 function viewPlan(){
  const cur=state.plan||{};
  const startLevel=cur.level||state.placement||'A1';
@@ -2490,13 +2546,14 @@ function viewPlan(){
   $('#planOut').innerHTML=`<div class="plan-result">
    <h3>خطتك من ${level} لحد ${target}</h3>
    <div class="grid c3">
-    <div class="card"><div class="stat">${plan.hours}</div>ساعة دراسة تقريبًا (CEFR)</div>
+    <div class="card"><div class="stat">${plan.hours}</div>ساعة دراسة فاضلة تقريبًا (CEFR)</div>
     <div class="card"><div class="stat">${plan.weeks} أسبوع</div>بـ${minutes} دقيقة × ${daysPerWeek} أيام/أسبوع</div>
     <div class="card"><div class="stat">${plan.finish}</div>تاريخ الوصول المتوقع</div>
    </div>
-   <p><strong>${plan.units} وحدة</strong> في ${plan.levels.join(' ← ')}، يعني حوالي
+   ${plan.remainingUnits?`<p><strong>${plan.remainingUnits} وحدة فاضلة</strong> من ${plan.units} في ${plan.levels.join(' ← ')}${plan.doneUnits?` (خلّصت ${plan.doneUnits} منهم، والخطة محسوبة على اللي فاضل بس)`:''}، يعني حوالي
    <strong>${plan.unitsPerWeek>=1?plan.unitsPerWeek+' وحدة في الأسبوع':'وحدة كل '+Math.round(1/Math.max(plan.unitsPerWeek,.1))+' أسابيع تقريبًا (الوحدة موسّعة وبتتذاكر على أيام)'}</strong>،
-   وامتحان مستوى في نهاية كل مستوى قبل ما تطلع للي بعده.</p>
+   وامتحان مستوى في نهاية كل مستوى قبل ما تطلع للي بعده.</p>`
+   :'<p><strong>خلّصت كل وحدات الخطة دي!</strong> اختر هدف أعلى أو حافظ على مستواك بالمراجعة والامتحانات.</p>'}
    <h2 class="h3like">يومك الدراسي (${minutes} دقيقة) يتقسم كده</h2>
    <ul class="score-list">${plan.split.map(([label,m])=>`<li><span>${label}</span><strong>${m} دقيقة</strong></li>`).join('')}</ul>
    <h2 class="h3like">أسبوعك</h2>
@@ -2588,7 +2645,6 @@ function viewCulture(lv){const cur=LEVELS.includes(lv)?lv:(state.placement||'A1'
 const LIB_KINDS={stories:['قصص وروايات قصيرة','book','قصص أصلية متدرجة على مستواك، من حكايات قصيرة لرواية قصيرة كاملة.'],
  conversations:['محادثات','message','حوارات مواقف حقيقية بصوتين، سطر بسطر مع الترجمة.'],
  readings:['نصوص قراءة','file','نصوص عن الثقافة والحياة اليومية والعالم الفرنكوفوني.']};
-const LIB_WORDS={A1:6213,A2:8390,B1:11552,B2:14970,C1:18906,C2:23212}; /* Stage 73 measured totals, 252 texts / 83,243 words */
 const libWordsOf=it=>it.paras?it.paras.reduce((n,p)=>n+p[0].split(/\s+/).length,0)
  :(it.lines||[]).reduce((n,l)=>n+l[1].split(/\s+/).length,0);
 const libCount=(lv,k)=>((window.MF_LIBRARY||{})[lv]||{})[k]?.length||0;
@@ -3061,7 +3117,7 @@ function viewHome(){const done=Object.keys(state.done).length;const due=dueCards
       ['#/review','المراجعة الذكية','بطاقات بتتكرر قبل ما تنسى، على نظام التكرار المتباعد.','refresh'],
       ['#/conjugation','مدرب التصريف','30 فعلًا أساسيًا في 11 زمنًا وصيغة بصوت مسجل، بتدريب سريع وملاحظات على الشواذ.','repeat'],
       ['#/search','بحث وقاموس','دور على أي كلمة بالعربي أو الفرنساوي واسمعها فورًا.','search'],
-      ['#/games','ألعاب مفردات','ذاكرة وسمع ومذكر ومؤنث وتحدي سرعة، بمستواك.','game'],
+      ['#/games','ألعاب مفردات','ذاكرة وسمع وإملاء ومذكر ومؤنث وتحدي سرعة، بمستواك.','game'],
       ['#/plan','خطة دراسة','خطة على قد وقتك، وتقدمك محفوظ على جهازك.','calendar'],
 ['#/culture','تعبيرات وثقافة','192 تعبيرًا اصطلاحيًا و96 تعبير عامية وسجلات و48 ملاحظة ثقافية عن فرنسا والعالم الفرانكفوني، بمستواك وبصوت مسجل.','globe']]
      .map(t=>`<a class="tool reveal" href="${t[0]}"><span class="tool-icon">${icon(t[3])}</span><h3>${t[1]}</h3><p>${t[2]}</p><span class="text-link">افتح ←</span></a>`).join('')}

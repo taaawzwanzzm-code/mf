@@ -298,3 +298,34 @@ exam recordings.
   page/console errors 0, failed requests 0. node --check clean
   (app.js/app.min.js/audio-map.js); budgets OK after audioCtl refactor
   (app.min under 255 KB cap).
+
+## Stage 82 (build 85) — games + SRS + dashboard/study-plan completion
+- Games 4 -> 5: new dictation/typing game (listen to recorded word audio,
+  type the French, accent-insensitive, 10 rounds, level choice A1-C2,
+  score + verdict, per-level best score persisted in mf.gameBest, XP).
+  Memory/listening/gender/speed unchanged.
+- SRS: lapses/reps tracked per card (persisted through cleanState/import);
+  leech handling (forgotten >=3x listed with counts, one-tap re-learn
+  resets step/lapses/due); mixed direction mode alternating FR->AR /
+  AR->FR per card; due queue ordered most-overdue then most-forgotten;
+  forecast adds mastered %, overdue count and next-30-days total.
+- Dashboard: insights grid wrapper fixed (cards were ungridded); average
+  test score + SRS mastery % cards; leech-aware daily recommendation;
+  words-studied fixed to exact 75/unit (was 15/unit on dashboard because
+  deep files lazy-load); plan line recomputes remaining units/finish and
+  pace vs plan start (on-track/behind with expected units).
+- Study plan accuracy: buildPlan now counts REMAINING work only (done
+  units in range shrink hours/weeks/finish; all-done state handled);
+  daily split sums to exactly the chosen minutes (largest-remainder;
+  15 -> 7/3/3/2, 60 -> 27/12/12/9).
+- Budget: app.min cap deliberately raised 255 -> 262 KB in
+  scripts/check-budgets.py (+5KB feature code); SW precache 491.3/495 KB.
+  No new files (19,658; Cloudflare 20k cap).
+- Headless Chrome 390px interactive (seeded state): games 5 cards, B1
+  dictation 10 inputs + 20 audio buttons, answered 10, result + best
+  score stored; memory/listening still work (40 options); review mix
+  mode, flip+grade increments lapses 5->6/reps, leech list + reset
+  zeroes lapses/step; dashboard insights 3 cards, avg 69%, mastery 50%,
+  plan pace text; plan remaining 18/24 units, split sums exact.
+  Overflow 0 on games/review/dashboard/plan; page errors 0 (only sandbox
+  Google-Fonts tunnel failure). node --check clean (app.js/app.min.js).

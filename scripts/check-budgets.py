@@ -14,7 +14,7 @@ KB = 1024
 CAPS = {  # path: max bytes
     "index.html": 45 * KB,
     "css/style.min.css": 95 * KB,
-    "js/app.min.js": 255 * KB,  # Stage 75: raised (already 243KB at build 77; +3.5KB grammar pack wiring)
+    "js/app.min.js": 262 * KB,  # Stage 82: raised 255->262 (games/SRS/dashboard +5KB; precache still <495KB cap)
     "js/auth.min.js": 12 * KB,
     "data/meta.js": 25 * KB,
     "sw.js": 8 * KB,
