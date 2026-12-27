@@ -72,10 +72,11 @@ p{margin:0 0 .8rem}
 .skip:focus{top:.7rem;color:#fff}
 main{width:100%;max-width:var(--wrap);margin:0 auto;padding:clamp(1.1rem,3vw,2.2rem) clamp(1rem,3vw,2rem) 2.6rem;
   transition:opacity .35s var(--ease),transform .35s var(--ease)}
-main.page-enter{opacity:0;transform:translateY(10px)}
 section.block,.block{margin:2.2rem 0}
 .reveal{opacity:0;transform:translateY(18px)}
-.reveal.in,.reveal.shown{opacity:1;transform:none;transition:opacity .55s var(--ease),transform .55s var(--ease)}
+/* Stage 79: below-fold home sections skip offscreen rendering work */
+.cv{content-visibility:auto;contain-intrinsic-size:auto 640px}
+.reveal.shown{opacity:1;transform:none;transition:opacity .55s var(--ease),transform .55s var(--ease)}
 
 /* ---------- Type scale (capped — never huge, never jumbled) ---------- */
 h1{font-size:2.2rem}
@@ -83,7 +84,7 @@ h2.title,.title{font-size:1.5rem;letter-spacing:-.01em;margin-bottom:1rem}
 h2.big-title,.big-title{font-size:1.75rem;margin-bottom:1.3rem}
 h3{font-size:1.12rem}
 .card h3,.tool h3,.feat h3{font-size:1.1rem}
-small,.small-text{font-size:.86rem}
+small{font-size:.86rem}
 @media(max-width:640px){
   body{font-size:16px}
   h1{font-size:1.7rem}
@@ -99,30 +100,26 @@ small,.small-text{font-size:.86rem}
 .nav-icon{width:18px;height:18px;flex:none;color:var(--muted)}
 a:hover .nav-icon,a[aria-current="page"] .nav-icon{color:var(--gold)}
 /* Boxed section/tool/card icon: <span class="section-icon"><svg class="icon">…</svg></span> */
-.section-icon,.tool-icon,.card-icon{
+.section-icon,.tool-icon{
   display:inline-grid;place-items:center;flex:none;
   width:42px;height:42px;border-radius:12px;vertical-align:middle;
   background:color-mix(in srgb,var(--blue) 10%,var(--surface));
   color:var(--link);border:1px solid color-mix(in srgb,var(--blue) 18%,var(--line));
 }
-.section-icon .icon,.tool-icon .icon,.card-icon .icon{width:21px;height:21px;vertical-align:0}
-.section-icon.gold,.tool-icon.gold,.card-icon.gold{
+.section-icon .icon,.tool-icon .icon{width:21px;height:21px;vertical-align:0}
+.section-icon.gold,.tool-icon.gold{
   background:color-mix(in srgb,var(--gold-bright) 13%,var(--surface));
   color:var(--gold);border-color:color-mix(in srgb,var(--gold-bright) 26%,var(--line))}
-.section-icon.red,.tool-icon.red,.card-icon.red{
+.section-icon.red,.tool-icon.red{
   background:color-mix(in srgb,var(--red) 10%,var(--surface));
   color:var(--red);border-color:color-mix(in srgb,var(--red) 22%,var(--line))}
-.section-icon.green,.tool-icon.green,.card-icon.green{
+.section-icon.green,.tool-icon.green{
   background:color-mix(in srgb,var(--ok) 11%,var(--surface));
   color:var(--ok);border-color:color-mix(in srgb,var(--ok) 24%,var(--line))}
-/* Section head pattern: icon + heading (+ optional muted sub) on one row */
-.section-head{display:flex;align-items:center;gap:.8rem;margin-bottom:1rem;min-width:0}
-.section-head .title,.section-head h2,.section-head h3{margin:0}
-.section-head p{margin:.15rem 0 0;color:var(--muted);font-size:.95rem}
 /* Icon inside a heading (coordinator may prepend span into h2/h3) */
-.title .section-icon,.title .card-icon{margin-inline-end:.55rem}
-h3 .card-icon,h3 .tool-icon{width:36px;height:36px;border-radius:10px;margin-inline-end:.5rem}
-h3 .card-icon .icon,h3 .tool-icon .icon{width:18px;height:18px}
+.title .section-icon{margin-inline-end:.55rem}
+h3 .tool-icon{width:36px;height:36px;border-radius:10px;margin-inline-end:.5rem}
+h3 .tool-icon .icon{width:18px;height:18px}
 .tool .tool-icon{margin-bottom:.8rem}
 
 /* ---------- Header: clean website top bar ---------- */
@@ -157,9 +154,6 @@ h3 .card-icon .icon,h3 .tool-icon .icon{width:18px;height:18px}
 #themeBtn .icon-sun{display:none}
 [data-theme=dark] #themeBtn .icon-sun{display:block}
 [data-theme=dark] #themeBtn .icon-moon{display:none}
-#soundBtn .icon-muted{display:none}
-#soundBtn.is-muted .icon-sound,#soundBtn[aria-pressed="true"] .icon-sound{display:none}
-#soundBtn.is-muted .icon-muted,#soundBtn[aria-pressed="true"] .icon-muted{display:block}
 .menu-btn{display:none}
 
 /* Side drawer (namethatui "nav drawer" pattern): slide-in panel from the
@@ -226,62 +220,15 @@ html.drawer-open,html.drawer-open body{overflow:hidden}
 .text-link .icon{width:17px;height:17px}
 
 /* ---------- Audio controls (professional pill, solid surface) ----------
-   Coordinator markup:
-   <span class="audio-ctl" role="group" aria-label="أدوات الصوت">
-     <button class="audio-btn audio-play" data-speak="…" data-audio="…" aria-label="اسمع النطق">
-       <svg class="icon icon-play">…</svg><svg class="icon icon-pause">…</svg>
-       <span class="audio-bars" aria-hidden="true"><i></i><i></i><i></i></span>
-       <span class="audio-label">اسمع</span></button>
-     <button class="audio-btn audio-slow" data-speak="…" data-slow="1" …>… ببطء</button>
-     <button class="audio-btn audio-stop" data-stop aria-label="إيقاف">…</button>
-   </span>
-   Playing state: add .is-playing to .audio-ctl (CSS swaps play→pause,
-   animates bars, tints pill). Legacy .speak buttons keep working. */
+   Markup (speakBtn in js/app.js): .audio-ctl > .ac-btn.ac-play/.ac-stop/
+   .ac-slow; JS toggles .playing/.paused/.slow-on on .audio-ctl.
+   Stage 79: dead legacy .audio-btn/.speak/.is-playing rules removed. */
 .audio-ctl{
   display:inline-flex;flex:none;max-width:100%;white-space:nowrap;align-items:center;gap:2px;vertical-align:middle;
   background:var(--surface);border:1.5px solid var(--line);border-radius:999px;
   padding:3px;box-shadow:0 2px 10px rgba(11,30,75,.07);
   transition:border-color .2s,background .2s}
 .audio-ctl:hover{border-color:color-mix(in srgb,var(--blue) 38%,var(--line))}
-.audio-btn{
-  display:inline-flex;align-items:center;gap:.4rem;border:0;background:transparent;color:var(--ink);
-  font-weight:800;font-size:.88rem;line-height:1.3;border-radius:999px;
-  padding:.42rem .8rem;min-height:38px;transition:background .16s,color .16s}
-.audio-btn .icon{width:17px;height:17px;vertical-align:0}
-.audio-btn:hover{background:var(--surface-2)}
-.audio-btn:active{transform:scale(.97)}
-.audio-play{background:var(--blue);color:#fff;padding-inline:.95rem}
-.audio-play:hover{background:var(--navy);color:#fff}
-[data-theme=dark] .audio-play:hover{background:#1e40af}
-.audio-slow{color:var(--muted)}
-.audio-slow:hover{color:var(--ink)}
-.audio-stop{color:var(--muted);padding-inline:.6rem}
-.audio-stop:hover{color:var(--bad);background:var(--bad-bg)}
-.audio-play .icon-pause{display:none}
-.audio-bars{display:none;align-items:flex-end;gap:2.5px;height:14px}
-.audio-bars i{width:3px;border-radius:2px;background:currentColor;height:5px}
-.audio-ctl.is-playing{border-color:var(--gold-bright);
-  background:color-mix(in srgb,var(--gold-bright) 8%,var(--surface))}
-.audio-ctl.is-playing .audio-play{background:var(--gold-bright);color:#fff}
-.audio-ctl.is-playing .icon-play{display:none}
-.audio-ctl.is-playing .icon-pause{display:block}
-.audio-ctl.is-playing .audio-bars{display:inline-flex}
-.audio-ctl.is-playing .audio-bars i{animation:audiobar .9s ease-in-out infinite}
-.audio-ctl.is-playing .audio-bars i:nth-child(2){animation-delay:.18s}
-.audio-ctl.is-playing .audio-bars i:nth-child(3){animation-delay:.36s}
-@keyframes audiobar{0%,100%{height:5px}50%{height:14px}}
-/* Legacy single speak buttons (current JS) — solid pill, never transparent */
-.speak{
-  display:inline-grid;place-items:center;vertical-align:middle;
-  min-width:42px;min-height:42px;padding:.35rem .65rem;margin:.1rem 0;
-  border:1.5px solid var(--line);border-radius:999px;background:var(--surface);color:var(--link);
-  font-weight:800;font-size:.9rem;box-shadow:0 2px 8px rgba(11,30,75,.06);
-  transition:border-color .16s,background .16s,transform .16s var(--ease)}
-.speak .icon{width:18px;height:18px;vertical-align:0}
-.speak:hover{border-color:var(--blue);background:color-mix(in srgb,var(--blue) 7%,var(--surface))}
-.speak:active{transform:scale(.96)}
-.speak.is-playing{border-color:var(--gold-bright);color:var(--gold);
-  background:color-mix(in srgb,var(--gold-bright) 12%,var(--surface))}
 
 /* ---------- Cards & grids ---------- */
 .grid{display:grid;gap:1rem}
@@ -307,7 +254,6 @@ a.card{color:var(--ink);display:block;transition:transform .2s var(--ease),box-s
 [data-theme=dark] .stat{color:#f3c96b}
 .celebrate{font-size:2rem;line-height:1.3}
 .celebrate .icon{width:44px;height:44px;color:var(--gold)}
-
 
 /* ---------- Homepage (order preserved; real photos only) ---------- */
 .phero{position:relative;border-radius:24px;overflow:hidden;isolation:isolate;color:#fff;
@@ -434,7 +380,6 @@ details[open] summary{margin-bottom:.5rem}
 /* Dashboard / plan / misc tool pages */
 .dash-small{display:flex;flex-wrap:wrap;gap:.4rem 1.1rem;margin-top:1.6rem;padding-top:.85rem;border-top:1px solid var(--line)}
 .dash-small a{font-size:.85rem;font-weight:600;color:var(--muted)}
-.plan-btn{margin:.25rem}
 #memGrid .opt{justify-content:center;text-align:center;font-weight:800}
 /* ---------- Footer: compact, homepage only, English credit ---------- */
 .footer[hidden]{display:none!important}
@@ -484,10 +429,6 @@ details[open] summary{margin-bottom:.5rem}
   .card{padding:1.05rem}
   .grid.c4{grid-template-columns:repeat(2,1fr)}
   #memGrid{grid-template-columns:repeat(3,1fr)}
-  .audio-label{display:none}            /* pill stays compact in tables */
-  .audio-btn{padding:.42rem .62rem}
-  .audio-play{padding-inline:.75rem}
-  .section-head{gap:.65rem}
   .section-icon{width:38px;height:38px;border-radius:11px}
 }
 
@@ -518,14 +459,14 @@ details[open] summary{margin-bottom:.5rem}
 .ac-stop:hover{color:var(--bad);background:var(--bad-bg)}
 .audio-ctl.playing{border-color:var(--gold-bright);
   background:color-mix(in srgb,var(--gold-bright) 8%,var(--surface))}
-.audio-ctl.playing .ac-play,.audio-ctl.playing .audio-play{background:var(--gold-bright);color:#fff}
+.audio-ctl.playing .ac-play{background:var(--gold-bright);color:#fff}
 .audio-ctl.paused{border-color:var(--gold-bright)}
-.audio-ctl.slow-on .ac-slow,.audio-ctl.slow-on .audio-slow{color:var(--gold);
+.audio-ctl.slow-on .ac-slow{color:var(--gold);
   background:color-mix(in srgb,var(--gold-bright) 14%,var(--surface))}
-svg.section-icon,svg.card-icon,svg.tool-icon{
+svg.section-icon,svg.tool-icon{
   width:40px;height:40px;padding:9px;border-radius:12px;vertical-align:middle;
   margin-inline-end:.55rem}
-h3 svg.section-icon,h3 svg.card-icon{width:36px;height:36px;padding:8px;border-radius:10px}
+h3 svg.section-icon{width:36px;height:36px;padding:8px;border-radius:10px}
 .title svg.section-icon{width:42px;height:42px;padding:10px}
 .done-check{width:20px;height:20px;color:var(--ok);vertical-align:-4px}
 .footer nav a{display:inline-flex;align-items:center;gap:.35rem}
@@ -783,7 +724,7 @@ h1.title{font-size:1.5rem;letter-spacing:-.01em;margin-bottom:1rem}
 .vocab-card,.exercise,.grammar-acc,.tool,.feat,.unit-step{content-visibility:auto;contain-intrinsic-size:auto 180px}
 .exercise{contain-intrinsic-size:auto 220px}
 /* Contrast: gold fills carry dark text; gold button gradient darkened for white text */
-.audio-ctl.playing .ac-play,.audio-ctl.playing .audio-play,.audio-ctl.is-playing .audio-play{color:#1a1200}
+.audio-ctl.playing .ac-play{color:#1a1200}
 .btn.gold{background:linear-gradient(135deg,#b45309,#92400e)}
 /* Touch targets: audio + small menu links ≥40px */
 .ac-btn{min-height:40px}
@@ -811,7 +752,6 @@ h2.h3like{font-size:1.12rem}
   gap:1.15rem;margin:1.2rem 0}
 .split.solo .split-in{padding-bottom:.3rem}
 .home-levels{padding:0 clamp(1rem,3.5vw,2.6rem);margin-top:.6rem}
-.home-levels-more{padding:0 clamp(1rem,3.5vw,2.6rem);margin:0 0 1.7rem}
 .level-card{position:relative;display:flex;flex-direction:column;gap:.85rem;min-width:0;
   background:var(--surface);border:1px solid var(--line);border-radius:20px;
   padding:1.5rem 1.35rem 1.3rem;box-shadow:var(--shadow);overflow:hidden;
@@ -920,11 +860,10 @@ h2.h3like{font-size:1.12rem}
 }
 @media(prefers-reduced-motion:reduce){.level-card{transition:none}}
 
-.brand-mark{object-fit:contain}.footer-logo{object-fit:contain;display:block;margin-bottom:.35rem}
+.brand-mark{object-fit:contain}
 
 /* Stage 27 library */
-.lib-para{margin:0 0 1.1rem}.lib-para .reading-text{margin-bottom:.35rem}
-.lib-card h3{margin:.5rem 0 .25rem}.lib-q .opts{display:flex;flex-wrap:wrap;gap:.5rem;margin:.6rem 0}
+.lib-para{margin:0 0 1.1rem}.lib-para .reading-text{margin-bottom:.35rem}.lib-q .opts{display:flex;flex-wrap:wrap;gap:.5rem;margin:.6rem 0}
 .lib-q .opt{cursor:pointer}.lib-q .opt.correct{outline:2px solid #1a9e54}.lib-q .opt.wrong{outline:2px solid #d33}
 
 /* ===== Stage 28: library — hero, level shelves, category shelves, book covers
@@ -938,10 +877,6 @@ h2.h3like{font-size:1.12rem}
 .lib-hero-eyebrow .icon{width:22px;height:22px}
 .lib-hero h1{font-size:2.2rem;line-height:1.42;margin:0 0 .7rem}
 .lib-hero-in>p{color:#e8edf8;line-height:1.85;margin:0 0 1.2rem;max-width:600px}
-.lib-stats{display:flex;flex-wrap:wrap;gap:.7rem;list-style:none;margin:0 0 1.4rem;padding:0}
-.lib-stats li{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.25);border-radius:14px;padding:.55rem 1rem;text-align:center;min-width:104px}
-.lib-stats strong{display:block;font-size:1.35rem;line-height:1.3;color:#fff}
-.lib-stats span{font-size:.85rem;color:#dbe4f5}
 .lib-steps{margin-bottom:.4rem}
 .lib-levels{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr));gap:1.1rem}
 .lib-level{display:flex;flex-direction:column;gap:.35rem;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:1.25rem;text-decoration:none;color:var(--ink);box-shadow:var(--shadow);transition:transform .25s var(--ease),box-shadow .25s var(--ease)}
@@ -1026,7 +961,7 @@ main:focus,main:focus-visible{outline:none}
 @media(max-width:1280px){.nav{gap:.05rem}.nav a{font-size:.88rem;padding:.45rem .42rem}.nav .nav-icon{display:none}}
 /* Reveal: never hide content (blank gaps in audit) — subtle rise only */
 .reveal{opacity:1;transform:none}
-.reveal.in,.reveal.shown{transition:none}
+.reveal.shown{transition:none}
 /* Solid adult palette — gradients removed */
 .btn.gold{background:#b45309}
 .btn.gold:hover{background:#92400e;box-shadow:0 10px 24px rgba(180,83,9,.28)}
@@ -1069,7 +1004,7 @@ main:focus,main:focus-visible{outline:none}
 .lesson-map-btn{flex:none;min-height:42px;font-size:.87rem;padding:.35rem .75rem;background:var(--surface)}
 .lesson-map-btn b{width:22px;height:22px;font-size:.78rem}
 /* Page titles: one consistent head pattern */
-main>h1.title,main>.section-head{margin-bottom:1.15rem}
+main>h1.title{margin-bottom:1.15rem}
 main>h1.title{display:flex;align-items:center;gap:.7rem}
 /* Dashboard/plan stat cards: aligned icon-value-label */
 .grid.c4>.card,.grid.c3>.card{text-align:start}
@@ -1090,15 +1025,12 @@ main>h1.title{display:flex;align-items:center;gap:.7rem}
   border-inline-end:2.5px solid var(--gold);border-bottom:2.5px solid var(--gold);
   transform:rotate(45deg);transition:transform .2s var(--ease)}
 .faq details[open] summary::after{transform:rotate(225deg)}
-/* Library hero stats: solid, readable */
-.lib-stats li{background:rgba(7,17,42,.72);border-color:rgba(255,255,255,.32)}
 .lib-hero-shade{background:linear-gradient(270deg,rgba(7,17,42,.93) 0%,rgba(7,17,42,.8) 58%,rgba(7,17,42,.45) 100%)}
 /* Footer: clean columns, no icon clutter */
 .footer{align-items:flex-start;gap:1rem 2.2rem;padding-top:1.4rem}
 .footer .nav-icon{display:none}
 .footer nav{display:grid;gap:.15rem}
 .footer nav a{min-height:36px;font-size:.88rem}
-.footer-logo{width:64px;height:62px}
 /* Cards/tools: one radius + border rhythm */
 .card,.tool,.feat,.vocab-card,.exercise,.lesson-step,.unit-step{border-radius:16px}
 section.block,.block{margin:2rem 0}
@@ -1158,10 +1090,7 @@ section.block,.block{margin:2rem 0}
 
 /* ===== Stage 32: compact professional footer (user screenshot) ===== */
 .footer{display:grid;grid-template-columns:minmax(220px,1.4fr) 1fr 1fr;gap:1rem 2rem;align-items:start;padding:1.15rem clamp(1rem,3vw,2rem) .9rem;font-size:.82rem}
-.footer-about{max-width:340px;line-height:1.6}
-.footer-logo{width:46px;height:44px;margin-bottom:.3rem}
 .footer-col{display:grid;gap:0;align-content:start}
-.footer-h{margin:0 0 .35rem;color:var(--ink);font-weight:800;font-size:.85rem}
 .footer nav a{min-height:32px;display:flex;align-items:center;font-size:.83rem;padding:.1rem 0}
 .footer-social{display:flex;gap:.65rem;justify-content:center;width:100%;grid-column:1/-1;margin:.15rem 0 0}
 .social-btn{width:40px;height:40px;min-height:40px;padding:0;border-radius:50%;justify-content:center;box-shadow:0 4px 10px rgba(11,30,75,.18),inset 0 1px 0 rgba(255,255,255,.35)}
@@ -1169,7 +1098,6 @@ section.block,.block{margin:2rem 0}
 .footer-credit{grid-column:1/-1;margin-top:.1rem;padding-top:.55rem}
 @media(max-width:640px){
  .footer{grid-template-columns:1fr 1fr;gap:.9rem 1.4rem}
- .footer-about{grid-column:1/-1;max-width:none}
  .footer nav{grid-template-columns:1fr}
 }
 /* Stage 32b: minimal footer — site links only, social icons, credit */
@@ -1224,15 +1152,13 @@ main p a:not(.btn),main li a:not(.btn){text-decoration:underline;text-underline-
 /* Tablet portrait/landscape: use the width, keep burger until nav truly fits */
 @media(min-width:641px) and (max-width:900px){
   main{padding-inline:1.6rem}
-  .grid.c3,.levels-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .grid.c3{grid-template-columns:repeat(2,minmax(0,1fr))}
   .vocab-list{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
 /* Small phones (320-360): shorter hero, 2-col stats, no giant blocks */
 @media(max-width:400px){
   .phero{min-height:480px}
   .phero h1{font-size:1.5rem}
-  .lib-stats{display:grid;grid-template-columns:1fr 1fr}
-  .lib-stats li{min-width:0}
   .btn.big{width:100%}
   .hero-cta{gap:.55rem}
   h1.title{font-size:1.22rem}
@@ -1248,7 +1174,7 @@ main p a:not(.btn),main li a:not(.btn){text-decoration:underline;text-underline-
 /* Touch targets on coarse pointers (tablet/phone) */
 @media(pointer:coarse){
   .nav a,.drawer-links a{min-height:44px}
-  .unit-link,.lib-book a{min-height:40px}
+  .lib-book a{min-height:40px}
   input,select,textarea{font-size:16px} /* no iOS focus zoom */
 }
 /* Notched screens + dynamic viewport units */
@@ -1260,7 +1186,7 @@ img,video,iframe{max-width:100%}
 video{height:auto;aspect-ratio:16/9;background:#000}
 /* Print: clean lesson/library sheets */
 @media print{
-  .topbar,.backbar,.footer,.drawer-overlay,.mobile-nav,.audio-controls,.btn{display:none!important}
+  .topbar,.backbar,.footer,.drawer-overlay,.mobile-nav,.btn{display:none!important}
   body{background:#fff;color:#000}
   main{max-width:none;padding:0}
   .card{box-shadow:none;border:1px solid #ccc;break-inside:avoid}
@@ -1335,7 +1261,7 @@ main .block>.title.big-title::after{content:"";position:absolute;inset-inline-st
 .opt:focus-visible{outline:3px solid var(--gold-bright,#d97706);outline-offset:2px}
 
 /* Grammar/library cards: clearer scan line without decoration */
-.grammar-card,.lib-book,.vocab-card{box-shadow:0 8px 24px rgba(11,30,75,.06)}
+.lib-book,.vocab-card{box-shadow:0 8px 24px rgba(11,30,75,.06)}
 input[type="search"],input[type="text"],textarea,select{transition:border-color .16s var(--ease),box-shadow .16s var(--ease)}
 input[type="search"]:focus,input[type="text"]:focus,textarea:focus,select:focus{
   border-color:var(--blue);box-shadow:0 0 0 4px color-mix(in srgb,var(--blue) 14%,transparent);outline:none}
@@ -1391,14 +1317,11 @@ a,button,summary,[role="button"],input,select,textarea,label{
 button,a.btn,.opt,.chip,.nav a,.mobile-nav a,.level-card,.tool,.lib-book,.social-btn{
   -webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
 :focus:not(:focus-visible){outline:none}
-.btn,.icon-btn,.back-btn,.audio-btn,.speak,.ac-btn,.opt,.chip,.social-btn,
-.nav a,.mobile-nav a,.footer nav a,.breadcrumbs a,.text-link,summary,
-.level-card,.tool,.feat a,.lib-book,.unit-step,.explain-toggle button{
+.btn,.icon-btn,.back-btn,.ac-btn,.opt,.chip,.social-btn,.nav a,.mobile-nav a,.footer nav a,.breadcrumbs a,.text-link,summary,.level-card,.tool,.feat a,.lib-book,.unit-step,.explain-toggle button{
   transition:transform .14s var(--ease),background-color .14s var(--ease),
     border-color .14s var(--ease),box-shadow .14s var(--ease),filter .14s var(--ease)}
-.btn:active:not(:disabled),.icon-btn:active,.back-btn:active,.social-btn:active,
-.explain-toggle button:active{transform:scale(.97);filter:brightness(.94)}
-.audio-btn:active,.speak:active,.ac-btn:active,.chip:active{transform:scale(.96);filter:brightness(.95)}
+.btn:active:not(:disabled),.icon-btn:active,.back-btn:active,.social-btn:active,.explain-toggle button:active{transform:scale(.97);filter:brightness(.94)}
+.ac-btn:active,.chip:active{transform:scale(.96);filter:brightness(.95)}
 .opt:active{transform:scale(.99);background:color-mix(in srgb,var(--blue) 10%,var(--surface))}
 .nav a:active,.mobile-nav a:active,.footer nav a:active,.breadcrumbs a:active{
   background:var(--surface-2);text-decoration:none}
@@ -1412,9 +1335,7 @@ summary:active{filter:brightness(.96)}
     background:color-mix(in srgb,var(--blue) 9%,var(--surface))}
 }
 @media(prefers-reduced-motion:reduce){
-  .btn:active,.icon-btn:active,.back-btn:active,.social-btn:active,.audio-btn:active,
-  .speak:active,.ac-btn:active,.chip:active,.opt:active,.level-card:active,
-  .tool:active,.feat a:active,.lib-book:active,.unit-step:active{transform:none}
+  .btn:active,.icon-btn:active,.back-btn:active,.social-btn:active,.ac-btn:active,.chip:active,.opt:active,.level-card:active,.tool:active,.feat a:active,.lib-book:active,.unit-step:active{transform:none}
 }
 
 /* ===== Stage 43: expensive-feel polish (ready patterns, licence-checked) =====
@@ -1443,10 +1364,8 @@ html.theme-switching .phero-img{animation-play-state:paused}
   transition:transform .5s var(--ease),opacity .3s var(--ease)}
 #themeBtn .icon-moon{transform:rotate(0) scale(1);opacity:1}
 #themeBtn .icon-sun{display:block;transform:rotate(120deg) scale(.3);opacity:0}
-[data-theme=dark] #themeBtn .icon-moon,
-html.theme-fx-dark #themeBtn .icon-moon{display:block;transform:rotate(-120deg) scale(.3);opacity:0}
-[data-theme=dark] #themeBtn .icon-sun,
-html.theme-fx-dark #themeBtn .icon-sun{transform:rotate(0) scale(1);opacity:1;color:var(--gold)}
+[data-theme=dark] #themeBtn .icon-moon,html.theme-fx-dark #themeBtn .icon-moon{display:block;transform:rotate(-120deg) scale(.3);opacity:0}
+[data-theme=dark] #themeBtn .icon-sun,html.theme-fx-dark #themeBtn .icon-sun{transform:rotate(0) scale(1);opacity:1;color:var(--gold)}
 html.theme-fx-light #themeBtn .icon-moon{transform:rotate(0) scale(1);opacity:1}
 html.theme-fx-light #themeBtn .icon-sun{transform:rotate(120deg) scale(.3);opacity:0}
 
@@ -1488,7 +1407,7 @@ body.exam-locked .scroll-progress{display:none}
 @keyframes mf-kenburns{from{transform:scale(1)}to{transform:scale(1.07)}}
 
 /* Staggered scroll reveal (delay set per element in JS, capped) */
-.reveal.in,.reveal.shown{transition-delay:var(--d,0ms)}
+.reveal.shown{transition-delay:var(--d,0ms)}
 
 /* Slim themed scrollbar (desktop) */
 @media(pointer:fine){
@@ -1503,7 +1422,7 @@ body.exam-locked .scroll-progress{display:none}
   #themeBtn .icon{transition:none}
   .phero-img{animation:none}
   .nav a::after{transition:none}
-  .reveal.in,.reveal.shown{transition-delay:0ms}
+  .reveal.shown{transition-delay:0ms}
 }
 
 /* Stage 48: login (modal dialog, social sign-in, avatar chip, dropdown) */
@@ -1605,10 +1524,6 @@ a,button{-webkit-tap-highlight-color:transparent}
 .pron-dot.is-ok{background:#16a34a}.pron-dot.is-near{background:#f59e0b}
 .pron-dot.is-miss{background:var(--bad)}
 @media(prefers-reduced-motion:reduce){.pron-ring-fg{transition:none}}
-/* Stage 59: pronunciation ready-pattern UI (stepper + listening bars) */
-.pron-steps{display:flex;justify-content:center;gap:.5rem;flex-wrap:wrap;list-style:none;margin:1rem 0 .4rem;padding:0}
-.pron-steps li{display:flex;align-items:center;gap:.45rem;padding:.4rem .8rem;border:1px solid var(--line);border-radius:999px;font-weight:700;font-size:.92rem;background:var(--surface)}
-.pron-steps b{display:grid;place-items:center;width:1.45rem;height:1.45rem;border-radius:50%;background:var(--gold-bright,#d4a017);color:#1a1405;font-size:.85rem}
 .pron-mic{min-height:52px;padding-inline:1.4rem;font-size:1.05rem;border-radius:999px}
 .pron-listen{display:flex;justify-content:center;align-items:flex-end;gap:5px;height:44px;margin:.6rem 0}
 .pron-listen span{width:7px;border-radius:99px;background:linear-gradient(180deg,var(--gold-bright,#d4a017),#2563eb);animation:pronBar .7s ease-in-out infinite alternate}
@@ -1616,14 +1531,13 @@ a,button{-webkit-tap-highlight-color:transparent}
 .pron-listen span:nth-child(3){height:60%;animation-delay:.24s}.pron-listen span:nth-child(4){height:95%;animation-delay:.36s}
 .pron-listen span:nth-child(5){height:45%;animation-delay:.48s}
 @keyframes pronBar{from{transform:scaleY(.35)}to{transform:scaleY(1)}}
-@media(max-width:480px){.pron-result{flex-direction:column;text-align:center}.pron-words{justify-content:center}.pron-steps li{font-size:.85rem;padding:.35rem .6rem}}
+@media(max-width:480px){.pron-result{flex-direction:column;text-align:center}.pron-words{justify-content:center}}
 @media(min-width:1024px){.pron-ring,.pron-ring svg{width:128px;height:128px}}
 @media(prefers-reduced-motion:reduce){.pron-listen span{animation:none}}
 
 /* Stage 60: pronunciation page polish (user screenshot) — sentence never
    clipped under sticky header, equal prev/next row, tidy stat chips. */
 .pron-card{text-align:center;padding-top:1.4rem;scroll-margin-top:calc(var(--header-h) + 14px)}
-.pron-intro{max-width:42rem;margin-inline:auto}
 .pron-sentence{position:sticky;top:calc(var(--header-h) + 8px);z-index:5;
   margin:1.1rem auto .4rem;padding:1rem .9rem .9rem;max-width:44rem;
   background:var(--surface);border:1px solid var(--line);border-radius:18px;
@@ -1637,22 +1551,12 @@ a,button{-webkit-tap-highlight-color:transparent}
   gap:.7rem;max-width:34rem;margin:1rem auto .2rem;flex-wrap:nowrap}
 .pron-nav .btn{width:100%;min-height:48px;justify-content:center;white-space:nowrap}
 .pron-nav #pronCount{min-width:4.2rem;text-align:center;font-weight:800;color:var(--muted)}
-.pron-actions{display:flex;justify-content:center;gap:.6rem;flex-wrap:wrap;margin:.9rem 0 .2rem}
-.pron-actions .btn{flex:1 1 10rem;max-width:15rem;justify-content:center;min-height:48px}
-.pron-stats{display:flex;justify-content:center;gap:.55rem;flex-wrap:wrap;margin:.9rem auto .3rem;max-width:38rem}
-.pron-stat{display:grid;gap:.1rem;min-width:6.2rem;padding:.55rem .8rem;border:1px solid var(--line);
-  border-radius:14px;background:var(--surface-2,var(--surface))}
-.pron-stat small{color:var(--muted);font-weight:700}
-.pron-stat strong{font-size:1.15rem}
-.pron-stat-empty{display:block;min-width:0;color:var(--muted)}
 @media(max-width:480px){
   .pron-card{padding-inline:.9rem}
   .pron-sentence{top:calc(var(--header-h) + 6px);padding:.85rem .7rem .8rem;border-radius:16px}
   .pron-nav{gap:.5rem}
   .pron-nav .btn{padding-inline:.5rem;font-size:.95rem}
   .pron-nav #pronCount{min-width:3.6rem;font-size:.92rem}
-  .pron-stat{min-width:calc(50% - .55rem);flex:1 1 calc(50% - .55rem)}
-  .pron-steps{margin-top:.8rem}
 }
 
 /* Stage 60b: drastic simplification — one listen, one correct button. */
@@ -1669,8 +1573,6 @@ a,button{-webkit-tap-highlight-color:transparent}
 .pron-nav .btn{min-height:42px;font-size:.92rem}
 .pron-main-action{margin:1.4rem auto .4rem;max-width:26rem}
 .pron-mic{width:100%;min-height:60px;font-size:1.15rem;justify-content:center}
-.pron-stats{display:block;text-align:center;margin:1rem auto 0;font-size:.95rem}
-.pron-note{text-align:center;margin:.6rem auto 0;font-size:.88rem}
 
 /* Stage 61: pronunciation screenshot fixes + profile page.
    Sentence card no longer sticky (it overlapped the result), focus
@@ -1687,24 +1589,16 @@ a,button{-webkit-tap-highlight-color:transparent}
 .verified-badge{display:inline-flex;width:1.05em;height:1.05em;vertical-align:-.12em;line-height:0}
 .verified-badge svg{width:100%;height:100%;display:block}
 .profile-card{max-width:42rem;margin-inline:auto;text-align:center}
-.profile-head{display:flex;flex-direction:column;align-items:center;gap:.8rem}
 .profile-ava{width:88px;height:88px;border-radius:50%;object-fit:cover;border:3px solid var(--surface,#fff);box-shadow:0 0 0 3px var(--gold-bright,#d4a017);box-sizing:border-box}
 .profile-ava-empty{display:grid;place-items:center;background:var(--surface-2,var(--surface));
   font-size:2rem;font-weight:900;color:var(--muted)}
 .profile-ava-empty .icon{width:40px;height:40px}
-.profile-name{margin:0;font-size:1.5rem}
-.profile-level{margin:.45rem 0 0}
 .profile-form{max-width:30rem;margin:1.4rem auto 0;text-align:start}
 .profile-form label{display:block;font-weight:800;margin-bottom:.45rem}
 .profile-edit-row{display:flex;gap:.55rem;flex-wrap:wrap}
 .profile-edit-row input{flex:1 1 12rem;min-height:50px;padding:.6rem .9rem;border:1px solid var(--line);
   border-radius:14px;background:var(--surface);color:inherit;font:inherit}
 .profile-edit-row .btn{min-height:50px;justify-content:center}
-.profile-progress{display:grid;grid-template-columns:repeat(3,1fr);gap:.6rem;max-width:30rem;margin:1.4rem auto 0}
-.profile-progress>div{display:grid;gap:.1rem;padding:.8rem .4rem;border:1px solid var(--line);
-  border-radius:16px;background:var(--surface-2,var(--surface))}
-.profile-progress strong{font-size:1.35rem}
-.profile-progress small{color:var(--muted);font-weight:700}
 .profile-actions{display:flex;gap:.6rem;justify-content:center;flex-wrap:wrap;margin:1.4rem 0 0}
 .profile-signout{color:var(--bad)}
 @media(max-width:480px){.profile-edit-row .btn{flex:1 1 100%}}
@@ -1719,7 +1613,6 @@ a,button{-webkit-tap-highlight-color:transparent}
 .tt-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:.6rem;max-width:26rem;margin:1rem auto 0}
 .tt-stats>div{display:grid;gap:.1rem;padding:.7rem .3rem}
 .tt-stats strong{font-size:1.3rem}.tt-stats small{color:var(--muted);font-weight:700}
-.tt-actions{display:flex;gap:.6rem;justify-content:center;flex-wrap:wrap;margin:1rem 0 0}
 .tt-edit{margin-top:1rem;text-align:start}
 .tt-verify{margin-top:1rem;text-align:center}
 .tt-request{display:flex;align-items:center;gap:.7rem;padding:.6rem 0;border-bottom:1px solid var(--line)}

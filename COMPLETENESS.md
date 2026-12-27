@@ -31,3 +31,4 @@ Live: https://mf-french.pages.dev/
 - Repo is large (~850 MB with audio/video); GitHub Pages serving verified, worth watching.
 - Real-phone visual verdict remains the user's screenshot.
 - Stage 36 validation: VALIDATION.md (Lighthouse/axe/CEFR matrix/DELF-DALF alignment, honest verdict). Exam instant feedback removed (no right/wrong until submit); deep vocab now enters SRS; level data lazy-loads per route (first paint 586→160 KiB).
+- Stage 79 (build 82): speed/budget pass — dead CSS removed (112 branches), stronger CSS minify, app.js IIFE-wrapped minify, photos recompressed (-219KB), content-visibility on below-fold home sections; CSS 97.6->91.0KB (cap 95), app.min 254.0->243.6KB (cap 255), precache 475.1/495KB, Lighthouse mobile local-gzip performance 63->87/91 (a11y/SEO 100), SEO files rechecked (13/13 canonical/og/sitemap, stale favicon stamps fixed). Site files 19,062.

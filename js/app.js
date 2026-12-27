@@ -1,5 +1,5 @@
 'use strict';
-const MF_BUILD=81;
+const MF_BUILD=82;
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const LEVELS=['A1','A2','B1','B2','C1','C2'];
@@ -242,8 +242,8 @@ let muted=store.get('muted',false);
 /* Stage 22: heavy data (deep vocab, culture, reading-comp, extra phrases,
    audio map ≈1.9MB) loads after first paint / on demand, not upfront.
    The service worker still precaches it in the background for offline. */
-const MF_LAZY={audio:'data/audio-map.js?v=81',extra:'data/extra.js?v=81',culture:'data/culture.js?v=81',rc:'data/reading-comp.js?v=81',
- libA:'data/library-a.js?v=81',libX:'data/library-extra.js?v=81',slang:'data/slang.js?v=81',libB:'data/library-b.js?v=81',libC:'data/library-c.js?v=81',lib31a:'data/library31-a.js?v=81',lib31b:'data/library31-b.js?v=81',lib51:'data/library51.js?v=81',lib73:'data/library73.js?v=81',practice:'data/practice31.js?v=81',foundA:'data/found35-a.js?v=81',foundB:'data/found35-b.js?v=81',foundC:'data/found35-c.js?v=81',deepA1:'data/deep-a1.js?v=81',deepA2:'data/deep-a2.js?v=81',deepB1:'data/deep-b1.js?v=81',deepB2:'data/deep-b2.js?v=81',deepC1:'data/deep-c1.js?v=81',deepC2:'data/deep-c2.js?v=81',freedict:'data/free-dict.js?v=81',gram75:'data/gram75.js?v=81',exam78:'data/exam78.js?v=81'};
+const MF_LAZY={audio:'data/audio-map.js?v=82',extra:'data/extra.js?v=82',culture:'data/culture.js?v=82',rc:'data/reading-comp.js?v=82',
+ libA:'data/library-a.js?v=82',libX:'data/library-extra.js?v=82',slang:'data/slang.js?v=82',libB:'data/library-b.js?v=82',libC:'data/library-c.js?v=82',lib31a:'data/library31-a.js?v=82',lib31b:'data/library31-b.js?v=82',lib51:'data/library51.js?v=82',lib73:'data/library73.js?v=82',practice:'data/practice31.js?v=82',foundA:'data/found35-a.js?v=82',foundB:'data/found35-b.js?v=82',foundC:'data/found35-c.js?v=82',deepA1:'data/deep-a1.js?v=82',deepA2:'data/deep-a2.js?v=82',deepB1:'data/deep-b1.js?v=82',deepB2:'data/deep-b2.js?v=82',deepC1:'data/deep-c1.js?v=82',deepC2:'data/deep-c2.js?v=82',freedict:'data/free-dict.js?v=82',gram75:'data/gram75.js?v=82',exam78:'data/exam78.js?v=82'};
 const _lazyDone={};
 /* Stage 53 load safeguards: every dynamic script gets a 20s timeout and
    one retry; failure resolves false (never hangs, never loops) and the
@@ -639,7 +639,7 @@ function viewLevel(lv){const L=D[lv];if(!L)return view404();
  </div></section>
  <section class="block"><h3 class="title">${icon('play','section-icon')} فيديوهات حوارات ومواقف — مستوى ${lv}</h3>
  <p class="muted">اسمع الموقف واقرأ الترجمة تحت كل جملة، وبعدين عيده وكرر بصوت عالي. فيديوهات كرتون متحركة بمونتاج سينمائي: لقطات قريبة على اللي بيتكلم ورد فعل اللي بيسمع، الشخصيات بتمثّل بإيديها وتعبيرات وشها وهي بتتكلم بصوتين، وكل كلمة فرنساوي بتتلوّن وهي بتتقال مع ترجمتها بالعربي، ومن غير موسيقى خالص.</p>
- <div class="video-grid">${[1,2,3,4,5,6,7,8,9,10,11,12].map(n=>{const uu=L.units[n-1];return `<figure class="video-card"><video controls preload="none" playsinline aria-label="فيديو حوار فرنسي بالترجمة" poster="assets/photos/${['croissant','cafe','study','library','library','croissant','eiffel','hero-paris','hero-paris','study','study','eiffel'][n-1]}-sm.webp" src="videos/${lv.toLowerCase()}-${n}.mp4?v=81"></video><figcaption>وحدة ${n}: ${esc(uu.titleAr)}</figcaption></figure>`}).join('')}</div></section>
+ <div class="video-grid">${[1,2,3,4,5,6,7,8,9,10,11,12].map(n=>{const uu=L.units[n-1];return `<figure class="video-card"><video controls preload="none" playsinline aria-label="فيديو حوار فرنسي بالترجمة" poster="assets/photos/${['croissant','cafe','study','library','library','croissant','eiffel','hero-paris','hero-paris','study','study','eiffel'][n-1]}-sm.webp" src="videos/${lv.toLowerCase()}-${n}.mp4?v=82"></video><figcaption>وحدة ${n}: ${esc(uu.titleAr)}</figcaption></figure>`}).join('')}</div></section>
  <section class="block"><h3 class="title">${icon('globe','section-icon')} تعبيرات وثقافة — مستوى ${lv}</h3>
  <p class="muted">تعبيرات اصطلاحية بصوتها وملاحظات ثقافية عن فرنسا والعالم الناطق بالفرنساوي على قد مستواك.</p>
  <p><a class="btn" href="#/culture/${lv}">افتح تعبيرات وثقافة ${lv}</a></p></section>`}
@@ -751,7 +751,7 @@ function viewLesson(lv,id){const L=D[lv],u=L?.units.find(x=>x.id===+id);if(!u)re
   if(deep.dialogue&&deep.dialogue.length)steps.push(['حوار موقف كامل','message','step-deep-dialogue',
    `<p class="muted">موقف حقيقي كامل — اسمع كل سطر وكرره، وبعدين مثّل الحوار بصوت عالي لوحدك.</p><div class="dialogue">
    ${deep.dialogue.map((d,i)=>`<div class="bubble ${i%2?'alt':''}"><span class="fr" lang="fr">${esc(d[1])}</span> ${speakBtn(d[1])}<br><span class="muted">${esc(d[2])}</span></div>`).join('')}</div>
-   ${`<p class="muted">نفس الموقف فيديو كرتون متحرك بالترجمة:</p><figure class="video-card lesson-video"><video controls preload="none" playsinline aria-label="فيديو حوار فرنسي بالترجمة" src="videos/${lv.toLowerCase()}-${u.id}.mp4?v=81"></video></figure>`}`]);
+   ${`<p class="muted">نفس الموقف فيديو كرتون متحرك بالترجمة:</p><figure class="video-card lesson-video"><video controls preload="none" playsinline aria-label="فيديو حوار فرنسي بالترجمة" src="videos/${lv.toLowerCase()}-${u.id}.mp4?v=82"></video></figure>`}`]);
   if(deep.dialogue&&deep.dialogue.length>=6)steps.push(['تدريب استماع','volume','step-listening',
    `<p class="muted">اسمع الجملة من غير ما تقرأها، واختار معناها الصح. ده تدريب ودنك على الفرنساوي الحقيقي — عيد الصوت وبطّئه لو احتجت.</p><div id="listenBox"></div><div id="listenResult"></div>`]);
   if(deep.reading)steps.push(['قراءة موسّعة','book','step-deep-reading',
@@ -2911,7 +2911,7 @@ function viewHome(){const done=Object.keys(state.done).length;const due=dueCards
  </section>
 
 
- <section class="lib-home reveal">
+ <section class="lib-home reveal cv">
   <img src="assets/photos/library.webp" srcset="assets/photos/library-sm.webp 800w, assets/photos/library.webp 1600w" sizes="(max-width:820px) 100vw, 55vw" alt="مكتبة كبيرة مليانة كتب" width="1600" height="938" loading="lazy" decoding="async">
   <div class="lib-home-in">
    <p class="lib-hero-eyebrow">${icon('book')} مكتبة MF</p>
@@ -2922,7 +2922,7 @@ function viewHome(){const done=Object.keys(state.done).length;const due=dueCards
    <a class="btn ghost big" href="#/library/${state.placement||'A1'}/stories">ابدأ بقصة على مستواك</a></div>
   </div>
  </section>
- <section class="block">
+ <section class="block cv">
   <h2 class="title big-title">${icon('blocks','section-icon')} كل اللي تحتاجه في مكان واحد</h2>
   <div class="tools bento-grid">
    ${[['#/pronunciation','مدرب النطق وتصحيحه','اتكلم بالفرنساوي وخد نتيجتك بالنسبة المئوية وكلمة كلمة — بجمل كل مستوى، أو نطق حر من عندك، وتدريب نطق جوه كل درس.','mic'],
@@ -2935,7 +2935,7 @@ function viewHome(){const done=Object.keys(state.done).length;const due=dueCards
 ['#/culture','تعبيرات وثقافة','تعبيرات اصطلاحية وملاحظات عن فرنسا والعالم الفرانكفوني، بمستواك وبصوت مسجل.','globe']]
      .map(t=>`<a class="tool reveal" href="${t[0]}"><span class="tool-icon">${icon(t[3])}</span><h3>${t[1]}</h3><p>${t[2]}</p><span class="text-link">افتح ←</span></a>`).join('')}
   </div></section>
- <section class="split rev reveal">
+ <section class="split rev reveal cv">
   <img src="assets/photos/eiffel.webp" srcset="assets/photos/eiffel-sm.webp 800w, assets/photos/eiffel.webp 1600w" sizes="(max-width:820px) 100vw, 50vw" alt="برج إيفل في يوم مشمس" width="1600" height="1067" loading="lazy" decoding="async">
   <div class="split-in">
    <h2 class="title">${icon('grad','section-icon')} جاهز لـ DELF وDALF؟</h2>
@@ -2943,13 +2943,13 @@ function viewHome(){const done=Object.keys(state.done).length;const due=dueCards
    <div class="hero-cta"><a class="btn gold" href="#/exams">امتحانات الأقسام</a>
    <a class="btn ghost" href="#/dashboard">شوف تقدمك</a></div></div>
  </section>
- <section class="block">
+ <section class="block cv">
   <h2 class="title big-title">موقع معمول عشان تتعلم بجد،<br>مش عشان تتفرج</h2>
   <div class="feat-grid bento-grid feat-bento">${feats.map(f=>`
    <article class="feat reveal"><img src="assets/photos/${f[0]}-sm.webp" alt="${f[1]}" width="800" height="${{cafe:549,study:601,library:469,croissant:640}[f[0]]||560}" loading="lazy" decoding="async">
     <div class="feat-in"><h3>${f[1]}</h3><p>${f[2]}</p><a class="text-link" href="${f[3]}">${f[4]} ←</a></div></article>`).join('')}
   </div></section>
- <section class="block faq">
+ <section class="block faq cv">
   <h2 class="title big-title">قبل ما تبدأ</h2>
   ${[['الموقع مجاني فعلًا؟','أيوه، بالكامل. مفيش اشتراك ولا حساب ولا إعلانات، وتقدمك بيتحفظ على جهازك انت.'],
      ['أبدأ منين لو أنا صفر؟','من اختبار المستوى أو من أول درس في A1 «في المقهى»، وهتلاقي كل حاجة مشروحة بالعربي خطوة خطوة.'],
@@ -2957,7 +2957,7 @@ function viewHome(){const done=Object.keys(state.done).length;const due=dueCards
      ['بيشتغل من غير نت؟','بعد أول زيارة، الدروس والصوت اللي فتحتها بتفضل شغالة من غير إنترنت.']]
     .map(q=>`<details><summary>${q[0]}</summary><p>${q[1]}</p></details>`).join('')}
  </section>
- <section class="cta-band reveal">
+ <section class="cta-band reveal cv">
   <h2>أول جملة فرنسية ليك<br>تبدأ من هنا</h2>
   <p>ثلاث دقائق بس تعرف مستواك، وبعدها الطريق واضح لحد C2.</p>
   <a class="btn gold big" href="#/placement">اعرف مستواك دلوقتي</a>

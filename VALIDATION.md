@@ -235,3 +235,41 @@ logic lazy-loaded in data/exam78.js, exam routes only); css/style.min.css
 Honest limit unchanged: production self-checked, not examiner-graded;
 listening documents are assembled from unit dialogues, not studio
 exam recordings.
+
+## Stage 79 (build 82) — speed + budgets
+- CSS budget fixed: style.min.css 97.6KB (over 95KB cap) -> 91.0KB.
+  Removed 112 dead selector branches verified unused in index/app/auth/
+  landing pages (legacy .audio-btn/.audio-play/.speak/.is-playing,
+  .section-head, .card-icon, .lib-stats, .pron-*/.profile-* leftovers,
+  #soundBtn, @keyframes audiobar, main.page-enter, .reveal.in);
+  shared rules kept their live branches and cov-stories/conversations/
+  readings were kept (generated as cov-${kind}). Stronger safe minify
+  in scripts/minify-css.py (attr quotes, rgba->rgb slash, :root-defined
+  var() fallbacks, background:transparent->none, shrinkable hex).
+- JS headroom: app.min.js 254.0KB (cap 255) -> 243.6KB by wrapping in
+  an IIFE so terser mangles top-level names (all cross-script bridges
+  are window.*: MF_DATA/MF_AUTH/MF78/MF78F); passes=2. SW precache
+  492.6 -> 475.1KB (cap 495). Budgets all pass.
+- Images: photos recompressed WebP q72 (keep-if-smaller), total
+  1,450,362 -> 1,230,996 bytes (-219KB); hero-eiffel-mobile kept as-is
+  (already optimal), library-sm 81.0 -> 70.3KB. Fonts already async
+  display=optional with only used families; weights 600/900 synthesize
+  from 700/800, no change.
+- content-visibility:auto on below-fold home sections (.cv).
+- Lighthouse (mobile, local gzip server, before -> after x2):
+  performance 63 -> 87/91, accessibility 100, SEO 100, best practices
+  96 (sandbox Google-Fonts tunnel block only), FCP 1.3 -> 0.9-1.0s,
+  LCP 2.1 -> 1.8-1.9s, TBT 2590 -> 380-500ms, CLS 0 -> 0.004-0.03,
+  speed index 7.2 -> 1.4-1.5s, total weight 252 -> 238KiB.
+  Not 100: unused CSS/JS for other routes remains in the single
+  app shell by design (no FOUC on route change).
+- SEO recheck: 13/13 pages canonical = og:url = sitemap loc, unique
+  title/description, one H1 each, robots.txt allows all + sitemap,
+  404 noindex. Fixed stale favicon stamp v80 -> v82 on 404 + 12
+  landing pages; sitemap lastmod -> 2026-12-27.
+- Headless Chrome 390px: 28 routes, overflow 0, broken images 0,
+  console/page errors 0 (only sandbox font tunnel failure);
+  screenshots home/lesson/library/exam/pronunciation/vocab/drawer/
+  dark verified styled; B1 exam start renders 2 document players +
+  104 options under wrapped JS; theme toggle + drawer work.
+  Site files 19,062 (< 19,600).
