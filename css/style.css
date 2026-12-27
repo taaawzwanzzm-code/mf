@@ -1156,7 +1156,7 @@ main p a:not(.btn),main li a:not(.btn){text-decoration:underline;text-underline-
   .vocab-list{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
 /* Small phones (320-360): shorter hero, 2-col stats, no giant blocks */
-@media(max-width:400px){
+@media(max-width:359px){
   .phero{min-height:480px}
   .phero h1{font-size:1.5rem}
   .btn.big{width:100%}
@@ -1737,3 +1737,85 @@ a,button{-webkit-tap-highlight-color:transparent}
    still readable via bidi) */
 .t84-box{direction:auto;text-align:start;resize:vertical;min-height:52px}
 #step-tasks84 details summary{min-height:44px;display:flex;align-items:center;cursor:pointer}
+
+
+/* ============================================================
+   Stage 85 — professional header (ready pattern: education
+   platform top navigation bar, Coursera/Udemy-style layout:
+   logo lockup | centered text nav | grouped actions).
+   Original CSS, no third-party code/assets. User verdict:
+   old bar "not professional at all" — logo alone + icon links
+   crowded. Now: logo + wordmark, clean text nav, one divider,
+   ghost theme/menu circles, solid login pill / avatar ring.
+   ============================================================ */
+:root{--header-h:68px}
+.topbar{
+  min-height:68px;gap:1rem;
+  padding-block:.5rem;
+  padding-inline:max(1.1rem,calc((100vw - 1240px)/2));
+  background:color-mix(in srgb,var(--surface) 94%,transparent);
+  -webkit-backdrop-filter:saturate(1.4) blur(10px);
+  backdrop-filter:saturate(1.4) blur(10px);
+  border-bottom:1px solid var(--line);
+  box-shadow:0 1px 0 color-mix(in srgb,var(--navy) 4%,transparent);
+}
+body.scrolled .topbar{box-shadow:0 6px 24px rgba(11,30,75,.10)}
+/* Logo lockup: mark in a clean tile + MF + Arabic tagline */
+.topbar .brand,.drawer-head .brand{gap:.6rem}
+.topbar .brand-mark,.drawer-head .brand-mark{
+  width:44px;height:44px;object-fit:contain;
+  background:#fff;border:1px solid var(--line);border-radius:12px;
+  padding:3px;box-shadow:0 2px 8px rgba(11,30,75,.08)}
+.topbar .brand-text,.drawer-head .brand-text{
+  display:flex;flex-direction:column;justify-content:center;
+  line-height:1.15;gap:.05rem}
+.brand-name{font-family:Inter,system-ui,sans-serif;font-weight:800;
+  font-size:1.22rem;letter-spacing:.02em;color:var(--ink);text-align:start}
+.topbar .brand-text small,.drawer-head .brand-text small{
+  display:block;font-family:Cairo,system-ui,sans-serif;direction:rtl;
+  text-align:start;font-size:.72rem;font-weight:700;letter-spacing:0;
+  text-transform:none;color:var(--muted);white-space:nowrap}
+/* Center nav: text only, quiet pills, gold underline for current */
+.nav{margin-inline:auto;gap:.1rem}
+.nav .nav-icon{display:none}
+.nav a{font-size:.95rem;font-weight:700;color:var(--ink);
+  padding:.52rem .72rem;border-radius:999px;min-height:44px}
+.nav a:hover{background:var(--surface-2);text-decoration:none}
+.nav a[aria-current="page"]{color:var(--link);
+  background:color-mix(in srgb,var(--blue) 10%,var(--surface));box-shadow:none}
+.nav a::after{inset-inline:16px;bottom:4px;background:var(--gold-bright)}
+/* Actions: one grouped cluster after a divider */
+.top-actions{gap:.4rem;margin-inline-start:0;
+  padding-inline-start:.85rem;border-inline-start:1px solid var(--line)}
+.topbar .icon-btn{width:42px;height:42px;min-width:42px;min-height:42px;
+  border:1px solid transparent;border-radius:50%;background:transparent;
+  color:var(--ink)}
+.topbar .icon-btn:hover{background:var(--surface-2);border-color:var(--line)}
+.topbar .login-btn{min-height:42px;padding:.5rem 1.15rem;border-radius:999px;
+  border:1px solid var(--navy);background:var(--navy);color:#fff;
+  font-weight:800;font-size:.94rem;box-shadow:0 4px 14px rgba(11,30,75,.22)}
+.topbar .login-btn:hover{background:var(--blue);border-color:var(--blue)}
+[data-theme=dark] .topbar .login-btn{background:var(--blue);border-color:var(--blue)}
+.topbar .user-chip{width:42px;height:42px}
+.drawer-head .brand-mark{width:42px;height:42px}
+/* Tablet: nav still text, tighter */
+@media(max-width:1180px){
+  .nav a{font-size:.9rem;padding:.5rem .5rem}
+  .topbar{gap:.6rem}
+}
+/* Phone: logo lockup start, actions end, hamburger — one clean row */
+@media(max-width:900px){
+  :root{--header-h:62px}
+  .topbar{min-height:62px;gap:.5rem;padding-block:.45rem;
+    padding-inline:max(.85rem,env(safe-area-inset-left)) max(.85rem,env(safe-area-inset-right))}
+  .top-actions{margin-inline-start:auto;padding-inline-start:0;border-inline-start:0}
+  .topbar .brand-mark{width:42px;height:42px;border-radius:11px}
+  .brand-name{font-size:1.14rem}
+  .topbar .brand-text small{font-size:.68rem}
+  .topbar .login-btn{padding:.48rem .95rem;font-size:.9rem}
+}
+@media(max-width:359px){
+  .topbar .brand-text small{display:none}
+  .topbar .login-btn{padding:.48rem .8rem}
+  .top-actions{gap:.25rem}
+}
