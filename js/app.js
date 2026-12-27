@@ -1,5 +1,5 @@
 'use strict';
-const MF_BUILD=156;
+const MF_BUILD=157;
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const LEVELS=['A1','A2','B1','B2','C1','C2'];
@@ -397,7 +397,7 @@ let muted=store.get('muted',false);
 /* Stage 22: heavy data (deep vocab, culture, reading-comp, extra phrases,
    audio map ≈1.9MB) loads after first paint / on demand, not upfront.
    The service worker still precaches it in the background for offline. */
-const MF_LAZY={audio:'data/audio-map.js?v=156',extra:'data/extra.js?v=129',culture:'data/culture.js?v=129',rc:'data/reading-comp.js?v=129',
+const MF_LAZY={audio:'data/audio-map.js?v=157',extra:'data/extra.js?v=129',culture:'data/culture.js?v=129',rc:'data/reading-comp.js?v=129',
  libA:'data/library-a.js?v=129',libX:'data/library-extra.js?v=129',slang:'data/slang.js?v=129',libB:'data/library-b.js?v=129',libC:'data/library-c.js?v=129',lib31a:'data/library31-a.js?v=129',lib31b:'data/library31-b.js?v=129',lib51:'data/library51.js?v=129',lib73:'data/library73.js?v=129',practice:'data/practice31.js?v=129',foundA:'data/found35-a.js?v=129',foundB:'data/found35-b.js?v=129',foundC:'data/found35-c.js?v=129',deepA1:'data/deep-a1.js?v=129',deepA2:'data/deep-a2.js?v=129',deepB1:'data/deep-b1.js?v=134',deepB2:'data/deep-b2.js?v=129',deepC1:'data/deep-c1.js?v=134',deepC2:'data/deep-c2.js?v=129',freedict:'data/free-dict.js?v=129',gram75:'data/gram75.js?v=129',exam78:'data/exam78.js?v=129',tasks84:'data/tasks84.js?v=129',hours110:'data/hours110.js?v=129',lib110:'data/library110.js?v=129',curricula:'data/curricula114.js?v=129'};
 const _lazyDone={},_lazyLoaded={};
 /* Stage 53 load safeguards: every dynamic script gets a 20s timeout and
@@ -4101,7 +4101,7 @@ addEventListener('load',()=>setTimeout(()=>{try{
  }).catch(()=>{});
 }catch(e){}},2500),{once:true});
 
-/* ===== Stage 11: homepage order — welcome, levels, tools, exams, features, FAQ (Stage 9 design) (real photography, proven landing patterns) ===== */
+/* ===== Stage 11: homepage order — welcome, levels, curricula, library, graduates, tools (real photography, proven landing patterns) ===== */
 function viewHome(){const done=Object.keys(state.done).length;const due=dueCards().length;
  const welcomeName=(()=>{try{const u=window.MF_AUTH&&MF_AUTH.user&&MF_AUTH.user();if(u&&u.displayName)return u.displayName;return localStorage.getItem('mf.signedIn')==='1'?(localStorage.getItem('mf.displayName')||''):''}catch(e){return ''}})();
  main.innerHTML=`
@@ -4156,11 +4156,5 @@ function viewHome(){const done=Object.keys(state.done).length;const due=dueCards
       ['#/games','ألعاب مفردات','ذاكرة وإملاء وتحدي سرعة.','game']]
      .map(t=>`<a class="tool reveal" href="${t[0]}"><span class="tool-icon">${icon(t[3])}</span><h3>${t[1]}</h3><p>${t[2]}</p><span class="text-link">افتح ←</span></a>`).join('')}
   </div></section>
- <section class="block faq cv">
-  <h2 class="title big-title">قبل ما تبدأ</h2>
-  ${[['الموقع مجاني فعلًا؟','أيوه، بالكامل. مفيش اشتراك ولا حساب ولا إعلانات، وتقدمك بيتحفظ على جهازك انت.'],
-     ['أبدأ منين لو أنا صفر؟','من اختبار المستوى أو من أول درس في A1 «في المقهى»، وهتلاقي كل حاجة مشروحة بالعربي خطوة خطوة.'],
-     ['بيشتغل من غير نت؟','بعد أول زيارة، الدروس والصوت اللي فتحتها بتفضل شغالة من غير إنترنت.']]
-    .map(q=>`<details><summary>${q[0]}</summary><p>${q[1]}</p></details>`).join('')}
- </section>`;
+`;
  animateIn()}

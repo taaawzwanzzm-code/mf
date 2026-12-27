@@ -255,9 +255,6 @@ a.tool:hover{text-decoration:none;border-color:var(--gold-bright)}
 @media(hover:hover){.feat:hover img{transform:scale(1.035)}}
 .feat-in{padding:1.15rem 1.25rem 1.3rem}
 .feat p{color:var(--muted);line-height:1.8;margin-bottom:.75rem}
-.faq details{padding:.95rem 1.2rem;border-radius:14px}
-.faq summary{font-size:1.02rem}
-.faq p{color:var(--muted);line-height:1.85;margin:.45rem 0 .2rem}
 .cta-band{text-align:center;color:#fff;border-radius:22px;margin:2.4rem 0 .6rem;
   padding:clamp(2rem,5vw,3.2rem) 1.4rem;
   background:linear-gradient(135deg,var(--navy),#173a7d)}
@@ -982,13 +979,6 @@ main>h1.title{display:flex;align-items:center;gap:.7rem}
 .lc-meta{padding:.7rem 0;gap:.35rem}
 .lc-meta li{font-size:.92rem;font-weight:600;color:var(--muted)}
 .lc-meta li:first-child{color:var(--ink);font-weight:800}
-/* FAQ accordion: chevron, no marker arrows */
-.faq summary{list-style:none;display:flex;align-items:center;justify-content:space-between;gap:1rem}
-.faq summary::-webkit-details-marker{display:none}
-.faq summary::after{content:"";flex:none;width:10px;height:10px;
-  border-inline-end:2.5px solid var(--gold);border-bottom:2.5px solid var(--gold);
-  transform:rotate(45deg);transition:transform .2s var(--ease)}
-.faq details[open] summary::after{transform:rotate(225deg)}
 .lib-hero-shade{background:linear-gradient(270deg,rgba(7,17,42,.93) 0%,rgba(7,17,42,.8) 58%,rgba(7,17,42,.45) 100%)}
 /* Footer: clean columns, no icon clutter */
 .footer{align-items:flex-start;gap:1rem 2.2rem;padding-top:1.4rem}
@@ -2239,4 +2229,3 @@ body.inner-page main{padding-top:.4rem}
 /* Stage 152: audit fix — comfortable touch targets (Lighthouse target-size) */
 .footer .footer-col{gap:.35rem 1.15rem}
 .footer nav a{min-height:44px;padding:.35rem .4rem}
-.faq details{margin:.55rem 0}
