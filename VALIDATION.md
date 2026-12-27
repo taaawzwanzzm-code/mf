@@ -461,3 +461,5 @@ vocabulary/idiom additions) · audio map 17,832 entries, 0 missing files,
 ## Stage 110 budget note (2026-12-27)
 Caps raised deliberately: css/style.min.css 100->104KB, js/app.min.js 274->284KB, SW precache CORE 518->532KB. Reason: stages 96-110 features (pronunciation redesign, free-pronunciation cache, guided-hours program). Transfer sizes stay small: app.min.js gzip ~88KB, style.min.css gzip ~21KB; new content data is lazy-loaded per route (hours110 only on #/plan), so first paint is unchanged.
 Stage 111: data file cap 1750->1900KB for audio-map.js (18,121 entries, lazy-loaded on first audio use, not first paint).
+
+- Stage 123: app.min.js cap 284→288 KB and SW precache cap 532→536 KB for the curricula level-card template on the homepage/curricula pages (app.min.js gzip ~91 KB).

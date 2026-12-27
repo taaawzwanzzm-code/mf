@@ -1989,3 +1989,9 @@ html:not([data-theme=dark]) .curr-word{background:linear-gradient(180deg,#fff,va
 html:not([data-theme=dark]) .title{letter-spacing:-.01em}
 html:not([data-theme=dark]) .ex-input:focus{border-color:var(--gold-bright);box-shadow:0 0 0 3px color-mix(in srgb,var(--gold-bright) 18%,transparent);outline:none}
 html:not([data-theme=dark]) .opt:hover{border-color:var(--gold-bright);background:#fffaf0}
+
+/* Stage 123: curricula use the exact level-card template/order */
+.curr-grid{align-items:stretch}
+.curr-card .lc-titles h3{line-height:1.45}
+.curr-card .lc-desc{min-height:3.7em}
+@media(max-width:640px){.curr-card .lc-desc{min-height:0}}
