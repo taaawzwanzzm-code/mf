@@ -1,5 +1,5 @@
 'use strict';
-const MF_BUILD=132;
+const MF_BUILD=133;
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const LEVELS=['A1','A2','B1','B2','C1','C2'];
@@ -1438,7 +1438,7 @@ function dictSearch(q,lv){const fq=foldQ(q);const{words,phrases}=dictIndex();
 
 function viewVocab(){main.innerHTML=`<h2 class="title">${icon('book','section-icon')} المفردات والقاموس</h2>
  <p class="muted">دوّر على أي كلمة فرنساوي أو عربي — القاموس فيه كل كلمات الموقع وعباراته وتعبيراته الاصطلاحية والعامية وملاحظاته الثقافية، بصوتها. البحث بيشتغل من غير همزات فرنساوي كمان (اكتب cafe تلاقي café).</p>
- <div class="grid c2"><input id="dictQ" type="search" placeholder="ابحث بالفرنساوي أو العربي… مثال: café أو قهوة" aria-label="بحث في القاموس">
+ <div class="grid c2"><input id="dictQ" type="search" placeholder="ابحث: café أو قهوة" aria-label="بحث في القاموس">
  <select id="dictLv" aria-label="المستوى"><option value="">كل المستويات</option>${LEVELS.map(l=>`<option>${l}</option>`).join('')}</select></div>
  <p class="muted" id="dictCount" aria-live="polite">بيحمّل القاموس الكامل…</p><div class="vocab-list" id="dictBody"></div>
  <div id="dictPhrases"></div>
@@ -1872,13 +1872,13 @@ function pronSoundHTML(target,said){
   else if(dp[i+1][j]>=dp[i][j+1])i++;else j++}
  const bad=T.map((u,k)=>({u,k})).filter(({u,k})=>!ok[k]&&u.s!=='/∅/');
  const lines=bad.map(({u,k})=>
-  `<small class="pron-sound-tip is-wrong">❌ غلطت في نطق <b class="fr" lang="fr">${esc(u.g)}</b> ${esc(u.s)}${heard[k]?` — اتسمعت <b class="fr" lang="fr">${esc(heard[k])}</b>`:' — ما اتسمعتش خالص'}. المخرج الصح: ${esc(PRON_SOUND_TIPS[u.s]||'اسمع الكلمة ببطء وكرر الصوت ده لوحده')}</small>`).join('');
+  `<small class="pron-sound-tip is-wrong">غلطت في نطق <b class="fr" lang="fr">${esc(u.g)}</b> ${esc(u.s)}${heard[k]?` — اتسمعت <b class="fr" lang="fr">${esc(heard[k])}</b>`:' — ما اتسمعتش خالص'}. المخرج الصح: ${esc(PRON_SOUND_TIPS[u.s]||'اسمع الكلمة ببطء وكرر الصوت ده لوحده')}</small>`).join('');
  const good=T.filter((u,k)=>ok[k]&&u.s!=='/∅/').length;
  return `<span class="pron-sound-row"><span class="fr" lang="fr">${esc(target)}</span>
   <span class="pron-sounds-line" dir="ltr">${T.map((u,k)=>
    `<span class="pron-sound ${ok[k]?'is-ok':'is-miss'}" title="${ok[k]?'اتنطق صح':'غلط هنا — الصح '+esc(u.s)}">${esc(u.g)}<small>${esc(u.s)}</small></span>`).join('')}</span>
   <small class="pron-sound-count">${good} من ${T.filter(u=>u.s!=='/∅/').length} أصوات صح</small>
-  ${lines||'<small class="pron-sound-tip is-right">✅ كل أصوات الكلمة اتنطقت صح</small>'}</span>`}
+  ${lines||'<small class="pron-sound-tip is-right">كل أصوات الكلمة اتنطقت صح</small>'}</span>`}
 function pronScore(target,said){
  const T=pronWords(target),S=pronWords(said);
  if(!T.length)return{pct:0,words:[],missed:[],extra:S};
@@ -2332,7 +2332,7 @@ function viewProfile(){
   <div class="tt-head">
    <label class="tt-ava-wrap" title="غيّر صورتك">
     ${profileAvatarHTML(photo,u.displayName,'tt-ava')}
-    <span class="tt-ava-edit" aria-hidden="true">✎</span>
+    <span class="tt-ava-edit" aria-hidden="true">${icon('pen')}</span>
     <input type="file" id="profilePhoto" accept="image/*" hidden>
    </label>
    <h1 class="tt-name">${esc(u.displayName||'طالب MF')}${verified?' <span class="verified-badge" title="حساب موثّق" aria-label="حساب موثّق"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#1d9bf0" d="M12 1.7l2.5 2 3.1-.5 1 3 3 1-.5 3.1 2 2.5-2 2.5.5 3.1-3 1-1 3-3.1-.5-2.5 2-2.5-2-3.1.5-1-3-3-1 .5-3.1-2-2.5 2-2.5-.5-3.1 3-1 1-3 3.1.5z"/><path fill="#fff" d="m10.6 15.6-3-3 1.4-1.4 1.6 1.6 4.4-4.4 1.4 1.4z"/></svg></span>':''}</h1>
@@ -3101,7 +3101,7 @@ function currCard(c){return `<article class="level-card curr-card reveal" style=
   <p class="lc-fr fr" lang="fr">${esc(c[4])}</p></div></div>
  <p class="lc-desc">${c[5]}</p>
  <ul class="lc-meta">${c[6].map(m=>`<li>${icon(m[0])}<span>${m[1]}</span></li>`).join('')}</ul>
- <div class="lc-progress"><div class="seg-progress" role="img" aria-label="${esc(c[8])}">${'<i></i>'.repeat(c[7])}</div><span class="lc-pct">${c[7]}</span></div>
+ <div class="lc-progress"><div class="seg-progress" role="img" aria-label="${esc(c[8])}">${'<i></i>'.repeat(c[7])}</div><span class="lc-pct">${c[7]===3?'3 صفوف':'4 وحدات'}</span></div>
  ${c[9]||''}<div class="lc-actions">${c[10]}</div></article>`}
 function currDetails(label,items){return `<details class="lc-units"><summary>${icon('layers')} ${esc(label)}</summary><ol class="level-units">${items}</ol></details>`}
 function currTrackCardHTML(track){const m=CURR_TRACK_META[track];
@@ -3412,18 +3412,13 @@ addEventListener('load',()=>setTimeout(()=>{try{
 /* ===== Stage 11: homepage order — welcome, levels, tools, exams, features, FAQ (Stage 9 design) (real photography, proven landing patterns) ===== */
 function viewHome(){const done=Object.keys(state.done).length;const due=dueCards().length;
  const welcomeName=(()=>{try{const u=window.MF_AUTH&&MF_AUTH.user&&MF_AUTH.user();if(u&&u.displayName)return u.displayName;return localStorage.getItem('mf.signedIn')==='1'?(localStorage.getItem('mf.displayName')||''):''}catch(e){return ''}})();
- const feats=[
-  ['cafe','في المقهى والشارع','مواقف حقيقية من أول درس: تطلب، تسأل، وتتعامل بثقة في الحياة اليومية الفرنسية.','#/lesson/A1/1','ابدأ الدرس النموذجي'],
-  ['study','قواعد مشروحة بالعربي','كل قاعدة بأمثلة وأخطاء شائعة عند العرب، وتمارين بتصحيح فوري وشرح لكل إجابة.','#/grammar','تصفح القواعد'],
-  ['library','مكتبة مفردات بصوت حقيقي','كل كلمة بنوعها ونطقها ومثالها وصوتها، وحوارات كاملة بصوتين مختلفين وسرعة بطيئة.','#/vocab','افتح القاموس'],
-  ['croissant','ثقافة فرنسية حية','أكل وعادات ومدن وتعبيرات يومية، عشان اللغة تبقى حياة مش كلمات محفوظة.','#/levels','اكتشف المستويات']];
  main.innerHTML=`
  <section class="phero">
   <picture><source media="(max-width:700px)" srcset="assets/photos/hero-eiffel-mobile.webp"><img class="phero-img" src="assets/photos/hero-eiffel.webp" srcset="assets/photos/hero-eiffel-sm.webp 800w, assets/photos/hero-eiffel.webp 1600w" sizes="100vw" alt="برج إيفل، رمز باريس وفرنسا" width="1600" height="1064" fetchpriority="high" decoding="async"></picture>
   <div class="phero-shade"></div>
   <div class="phero-in">
    <h1>${welcomeName?`مرحبًا بك ${esc(welcomeName)}<br>في <span class="phero-brand" dir="ltr">MF</span> لتعلم اللغة الفرنسية`:'مرحبًا بك في <span class="phero-brand" dir="ltr">MF</span><br>لتعلم اللغة الفرنسية'}</h1>
-   <p class="phero-sub">منهج كامل على إطار CEFR الأوروبي، مشروح بالعربي، بصوت فرنسي حقيقي وتمارين وامتحانات.</p>
+   <p class="phero-sub">منهج كامل على إطار CEFR الأوروبي، مشروح بالعربي، بصوت فرنسي مسجل وتمارين وامتحانات.</p>
    <div class="hero-cta"><a class="btn gold big" href="#/placement">اعرف مستواك في 3 دقائق</a>
    <a class="btn glass big" href="#/lesson/A1/1">جرّب أول درس</a></div>
    ${done||due?`<p class="phero-next">أهلًا بيك من جديد${due?` — عندك ${due} بطاقة مراجعة مستحقة النهاردة`:''}.
@@ -3440,17 +3435,6 @@ function viewHome(){const done=Object.keys(state.done).length;const due=dueCards
  </section>
 
 
- <section class="lib-home reveal cv">
-  <img src="assets/photos/library.webp" srcset="assets/photos/library-480.webp 480w, assets/photos/library-sm.webp 800w, assets/photos/library.webp 1600w" sizes="(max-width:820px) 100vw, 55vw" alt="مكتبة كبيرة مليانة كتب" width="1600" height="938" loading="lazy" decoding="async">
-  <div class="lib-home-in">
-   <p class="lib-hero-eyebrow">${icon('book')} مكتبة MF</p>
-   <h2>عندنا مكتبة فرنسية كاملة</h2>
-   <p>270 قصة ورواية قصيرة ومحادثة ونص قراءة، مرتبين على رفوف من A1 لحد C2 — كل نص بصوت فرنسي مسجل وترجمة عربية وأسئلة فهم. اقرأ واسمع على قد مستواك، واطلع رف رف.</p>
-   <div class="lib-home-chips">${LEVELS.map(l=>`<a href="#/library/${l}">${icon(LEVEL_META[l].icon)} رف ${l}</a>`).join('')}</div>
-   <div class="hero-cta"><a class="btn gold big" href="#/library">ادخل المكتبة</a>
-   <a class="btn ghost big" href="#/library/${state.placement||'A1'}/stories">ابدأ بقصة على مستواك</a></div>
-  </div>
- </section>
  <section class="block cv">
   <h2 class="title big-title">${icon('blocks','section-icon')} كل اللي تحتاجه في مكان واحد</h2>
   <div class="tools bento-grid">
@@ -3464,6 +3448,17 @@ function viewHome(){const done=Object.keys(state.done).length;const due=dueCards
 ['#/culture','تعبيرات وثقافة','192 تعبيرًا اصطلاحيًا و96 تعبير عامية وسجلات و48 ملاحظة ثقافية عن فرنسا والعالم الفرانكفوني، بمستواك وبصوت مسجل.','globe']]
      .map(t=>`<a class="tool reveal" href="${t[0]}"><span class="tool-icon">${icon(t[3])}</span><h3>${t[1]}</h3><p>${t[2]}</p><span class="text-link">افتح ←</span></a>`).join('')}
   </div></section>
+ <section class="lib-home reveal cv">
+  <img src="assets/photos/library.webp" srcset="assets/photos/library-480.webp 480w, assets/photos/library-sm.webp 800w, assets/photos/library.webp 1600w" sizes="(max-width:820px) 100vw, 55vw" alt="مكتبة كبيرة مليانة كتب" width="1600" height="938" loading="lazy" decoding="async">
+  <div class="lib-home-in">
+   <p class="lib-hero-eyebrow">${icon('book')} مكتبة MF</p>
+   <h2>عندنا مكتبة فرنسية كاملة</h2>
+   <p>270 قصة ورواية قصيرة ومحادثة ونص قراءة، مرتبين على رفوف من A1 لحد C2 — كل نص بصوت فرنسي مسجل وترجمة عربية وأسئلة فهم. اقرأ واسمع على قد مستواك، واطلع رف رف.</p>
+   <div class="lib-home-chips">${LEVELS.map(l=>`<a href="#/library/${l}">${icon(LEVEL_META[l].icon)} رف ${l}</a>`).join('')}</div>
+   <div class="hero-cta"><a class="btn gold big" href="#/library">ادخل المكتبة</a>
+   <a class="btn ghost big" href="#/library/${state.placement||'A1'}/stories">ابدأ بقصة على مستواك</a></div>
+  </div>
+ </section>
  <section class="split rev reveal cv">
   <img src="assets/photos/eiffel.webp" srcset="assets/photos/eiffel-sm.webp 800w, assets/photos/eiffel.webp 1600w" sizes="(max-width:820px) 100vw, 50vw" alt="برج إيفل في يوم مشمس" width="1600" height="1067" loading="lazy" decoding="async">
   <div class="split-in">
@@ -3472,12 +3467,6 @@ function viewHome(){const done=Object.keys(state.done).length;const due=dueCards
    <div class="hero-cta"><a class="btn gold" href="#/exams">امتحانات الأقسام</a>
    <a class="btn ghost" href="#/dashboard">شوف تقدمك</a></div></div>
  </section>
- <section class="block cv">
-  <h2 class="title big-title">موقع معمول عشان تتعلم بجد،<br>مش عشان تتفرج</h2>
-  <div class="feat-grid bento-grid feat-bento">${feats.map(f=>`
-   <article class="feat reveal"><img src="assets/photos/${f[0]}-480.webp" alt="${f[1]}" width="800" height="${{cafe:549,study:601,library:469,croissant:640}[f[0]]||560}" loading="lazy" decoding="async">
-    <div class="feat-in"><h3>${f[1]}</h3><p>${f[2]}</p><a class="text-link" href="${f[3]}">${f[4]} ←</a></div></article>`).join('')}
-  </div></section>
  <section class="block faq cv">
   <h2 class="title big-title">قبل ما تبدأ</h2>
   ${[['الموقع مجاني فعلًا؟','أيوه، بالكامل. مفيش اشتراك ولا حساب ولا إعلانات، وتقدمك بيتحفظ على جهازك انت.'],
