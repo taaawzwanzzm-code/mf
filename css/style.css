@@ -1953,3 +1953,9 @@ body.scrolled .topbar{box-shadow:0 6px 24px rgba(11,30,75,.10)}
   .pron-free-hero{padding:1.25rem .9rem 1.1rem;border-radius:18px}
   .pron-free-ico{width:64px;height:64px}
 }
+
+/* Stage 110: guided-hours weekly routine day cards */
+.hours-day{margin:0 0 .9rem}
+.hours-day h3{display:flex;align-items:center;gap:.6rem;flex-wrap:wrap}
+.hours-day .score-list li{align-items:flex-start}
+.hours-day .score-list li>span{min-width:0;overflow-wrap:anywhere}

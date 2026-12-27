@@ -457,3 +457,6 @@ vocabulary/idiom additions) · audio map 17,832 entries, 0 missing files,
 - Not claimed: PageSpeed Insights / W3C / WAVE results for these builds
   (not measured in this pass); real Google sign-in, real mic, and the
   user's phone verdict remain the ground truth for those surfaces.
+
+## Stage 110 budget note (2026-12-27)
+Caps raised deliberately: css/style.min.css 100->104KB, js/app.min.js 274->284KB, SW precache CORE 518->532KB. Reason: stages 96-110 features (pronunciation redesign, free-pronunciation cache, guided-hours program). Transfer sizes stay small: app.min.js gzip ~88KB, style.min.css gzip ~21KB; new content data is lazy-loaded per route (hours110 only on #/plan), so first paint is unchanged.
