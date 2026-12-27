@@ -463,3 +463,4 @@ Caps raised deliberately: css/style.min.css 100->104KB, js/app.min.js 274->284KB
 Stage 111: data file cap 1750->1900KB for audio-map.js (18,121 entries, lazy-loaded on first audio use, not first paint).
 
 - Stage 123: app.min.js cap 284→288 KB and SW precache cap 532→536 KB for the curricula level-card template on the homepage/curricula pages (app.min.js gzip ~91 KB).
+- Stage 129: css/style.min.css cap 104→110 KB, js/app.min.js cap 288→292 KB, SW precache cap 536→544 KB for the professional bio card/editor, icon-only developer links, and detailed square sun/moon theme toggle (gzip ~22 KB CSS / ~93 KB JS).

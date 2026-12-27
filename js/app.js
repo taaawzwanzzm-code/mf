@@ -1,5 +1,5 @@
 'use strict';
-const MF_BUILD=131;
+const MF_BUILD=132;
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const LEVELS=['A1','A2','B1','B2','C1','C2'];
@@ -2337,7 +2337,7 @@ function viewProfile(){
    </label>
    <h1 class="tt-name">${esc(u.displayName||'طالب MF')}${verified?' <span class="verified-badge" title="حساب موثّق" aria-label="حساب موثّق"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#1d9bf0" d="M12 1.7l2.5 2 3.1-.5 1 3 3 1-.5 3.1 2 2.5-2 2.5.5 3.1-3 1-1 3-3.1-.5-2.5 2-2.5-2-3.1.5-1-3-3-1 .5-3.1-2-2.5 2-2.5-.5-3.1 3-1 1-3 3.1.5z"/><path fill="#fff" d="m10.6 15.6-3-3 1.4-1.4 1.6 1.6 4.4-4.4 1.4 1.4z"/></svg></span>':''}</h1>
    ${dev?`<p class="dev-pill-row">${devPillHTML()}</p>`:''}
-   ${bio?`<p class="tt-bio">${esc(bio)}</p>`:''}
+   ${bio?`<div class="profile-bio-card"><p class="tt-bio">${esc(bio)}</p></div>`:''}
    <div class="tt-stats" aria-label="ملخص تقدمك">
     <div><strong>${done}</strong><small>وحدة</small></div>
     <div><strong>${state.xp}</strong><small>نقطة</small></div>
@@ -2351,8 +2351,10 @@ function viewProfile(){
     <div class="profile-edit-row">
      <input id="profileName" type="text" maxlength="60" autocomplete="name" value="${esc(u.displayName||'')}">
     </div>
-    <label for="profileBio" style="margin-top:1rem">نبذة عنك (بايو)</label>
-    <textarea id="profileBio" rows="3" maxlength="300" placeholder="اكتب حاجة عن نفسك تظهر في ملفك…">${esc(bio)}</textarea>
+    <div class="bio-editor">
+     <div class="bio-editor-head"><label for="profileBio">نبذة عنك (بايو)</label><span class="bio-count" id="bioCount" aria-live="polite">${bio.length}/300</span></div>
+     <textarea id="profileBio" rows="3" maxlength="300" placeholder="اكتب حاجة عن نفسك تظهر في ملفك…">${esc(bio)}</textarea>
+    </div>
     <p class="profile-save-row"><button type="submit" class="btn gold" id="profileSave">حفظ الملف الشخصي</button></p>
    </form>
    ${verified?'':`<div class="tt-verify">
@@ -2362,9 +2364,11 @@ function viewProfile(){
    ${dev?'<div id="adminVerify"><h3 class="title">طلبات التوثيق</h3><p class="muted">بنحمّل الطلبات…</p></div>':''}
    <p class="profile-actions"><button type="button" class="btn ghost profile-signout" id="profileSignOut">تسجيل الخروج</button></p>
   </section>
-  ${dev?`<section class="card tt-edit"><h3 class="title">روابط المطوّر</h3>${devSocialsHTML()}</section>`:''}
+  ${dev?`<section class="card tt-edit dev-links-card" aria-label="روابط المطوّر">${devSocialsHTML()}</section>`:''}
  </div>`;
  const form=$('#profileForm');
+ const bioBox=$('#profileBio'),bioCount=$('#bioCount');
+ if(bioBox&&bioCount)bioBox.addEventListener('input',()=>{bioCount.textContent=bioBox.value.length+'/300'});
  if(form)form.onsubmit=e=>{e.preventDefault();
   const input=$('#profileName'),btn=$('#profileSave'),name=input.value.trim();
   if(!name){toast('اكتب اسمك الأول');input.focus();return}
@@ -2409,10 +2413,11 @@ function viewProfile(){
  const so=$('#profileSignOut');
  if(so)so.onclick=()=>{A.signOut();setTimeout(()=>{if(location.hash==='#/profile')router()},600)};
 }
-function devSocialsHTML(){return `<p class="dev-socials">
-  <a class="btn ghost small" href="https://wa.me/201094328190" target="_blank" rel="noopener">واتساب</a>
-  <a class="btn ghost small" href="https://www.instagram.com/mahmoud_esaam4" target="_blank" rel="noopener">إنستجرام</a>
-  <a class="btn ghost small" href="https://www.tiktok.com/@mahmoud.esaam80" target="_blank" rel="noopener">تيك توك</a></p>`}
+function devSocialsHTML(){return `<div class="dev-socials" role="group" aria-label="روابط المطوّر">
+  <a class="social-btn wa dev-social-btn" href="https://wa.me/201094328190" target="_blank" rel="noopener" aria-label="واتساب محمود عصام" title="WhatsApp"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.6-6.1c-.3-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.6-1.3a.5.5 0 0 0 0-.5L9.5 8c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.5.1-.7.3-.9.9-1.1 2.2-.2 3.9a11.6 11.6 0 0 0 4.5 4c1.7.8 2.4.9 3.2.7.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2 0-.1-.2-.2-.4-.3z"/></svg></a>
+  <a class="social-btn ig dev-social-btn" href="https://www.instagram.com/mahmoud_esaam4" target="_blank" rel="noopener" aria-label="إنستجرام محمود عصام" title="Instagram"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.2" cy="6.8" r="1.3" fill="currentColor"/></svg></a>
+  <a class="social-btn tt dev-social-btn" href="https://www.tiktok.com/@mahmoud.esaam80" target="_blank" rel="noopener" aria-label="تيك توك محمود عصام" title="TikTok"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M16.6 3c.4 2.2 1.8 3.7 4.1 3.9v3c-1.6 0-3-.5-4.1-1.4v6.6c0 3.9-2.6 6.4-6.2 6.4A6.1 6.1 0 0 1 4.2 15c0-3.6 2.9-6.3 6.6-6.1v3.2c-1.9-.4-3.4.8-3.4 2.8 0 1.7 1.3 3 3 3 1.9 0 3-1.3 3-3.7V3h3.2z"/></svg></a>
+ </div>`}
 function viewDeveloper(){
  const A=window.MF_AUTH;
  const socials=devSocialsHTML();
@@ -2423,7 +2428,7 @@ function viewDeveloper(){
    <span class="tt-ava-wrap">${profileAvatarHTML(photo,name,'tt-ava')}<span class="dev-crown dev-crown-lg" title="المطوّر" aria-label="المطوّر">${DEV_CROWN}</span></span>
    <h1 class="tt-name">${esc(name)} <span class="verified-badge" title="حساب موثّق" aria-label="حساب موثّق"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#1d9bf0" d="M12 1.7l2.5 2 3.1-.5 1 3 3 1-.5 3.1 2 2.5-2 2.5.5 3.1-3 1-1 3-3.1-.5-2.5 2-2.5-2-3.1.5-1-3-3-1 .5-3.1-2-2.5 2-2.5-.5-3.1 3-1 1-3 3.1.5z"/><path fill="#fff" d="m10.6 15.6-3-3 1.4-1.4 1.6 1.6 4.4-4.4 1.4 1.4z"/></svg></span></h1>
    <p class="dev-pill-row">${devPillHTML()}</p>
-   <p class="tt-bio">${esc(bio||'مطوّر موقع MF لتعلم اللغة الفرنسية.')}</p>
+   <div class="profile-bio-card profile-bio-card--dev"><p class="tt-bio">${esc(bio||'مطوّر موقع MF لتعلم اللغة الفرنسية.')}</p></div>
    ${socials}
   </div></div>`};
  main.innerHTML=`<div class="tt-profile"><div class="tt-head"><h2 class="title">عن المطوّر</h2><p class="muted" role="status">بنحمّل المعلومات…</p></div></div>`;
@@ -2449,7 +2454,7 @@ function viewPublicProfile(uid){
    <div class="tt-head"><span class="tt-ava-wrap">${profileAvatarHTML(p.photo,p.name,'tt-ava')}${p.developer?`<span class="dev-crown dev-crown-lg" title="المطوّر" aria-label="المطوّر">${DEV_CROWN}</span>`:''}</span>
    <h1 class="tt-name">${esc(p.name)}${p.verified?' <span class="verified-badge" title="حساب موثّق" aria-label="حساب موثّق"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#1d9bf0" d="M12 1.7l2.5 2 3.1-.5 1 3 3 1-.5 3.1 2 2.5-2 2.5.5 3.1-3 1-1 3-3.1-.5-2.5 2-2.5-2-3.1.5-1-3-3-1 .5-3.1-2-2.5 2-2.5-.5-3.1 3-1 1-3 3.1.5z"/><path fill="#fff" d="m10.6 15.6-3-3 1.4-1.4 1.6 1.6 4.4-4.4 1.4 1.4z"/></svg></span>':''}</h1>
    ${p.developer?`<p class="dev-pill-row">${devPillHTML()}</p>`:''}
-   ${p.bio?`<p class="tt-bio">${esc(p.bio)}</p>`:''}
+   ${p.bio?`<div class="profile-bio-card"><p class="tt-bio">${esc(p.bio)}</p></div>`:''}
    </div></div>`;
  }).catch(fail);
 }
