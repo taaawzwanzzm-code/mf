@@ -1,5 +1,5 @@
 'use strict';
-const MF_BUILD=138;
+const MF_BUILD=139;
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const LEVELS=['A1','A2','B1','B2','C1','C2'];
@@ -30,7 +30,7 @@ const deepWords=(lv,id)=>{const d=deepUnit(lv,id);return d?(d.vocab||[]).map(w=>
 const vocabCardHTML=w=>`<article class="vocab-card"><div class="vocab-head"><span class="vocab-word fr" lang="fr">${esc(w.fr)}</span><span class="gender ${(w.gender||'').includes('مؤنث')?'f':'m'}">${esc(genderOf(w))}</span><span class="vocab-ipa fr" lang="fr">${esc(ipaOf(w))}</span></div><p class="vocab-ar">${esc(w.ar)}</p><p class="vocab-ex fr" lang="fr">${esc(w.ex)}</p><p class="vocab-exar muted">${esc(w.exAr)}</p><div class="vocab-audio"><span class="va-label">الكلمة</span>${speakBtn(w.base,w.audio)}<span class="va-label">الجملة</span>${speakBtn(w.ex,w.exAudio)}</div></article>`;
 const allWords=()=>allUnits().flatMap(({lv,u})=>[...(u.vocab||[]).map(w=>({...w,lv,unit:u.id,topic:u.titleAr})),...deepWords(lv,u.id).map(w=>({...w,lv,unit:u.id,topic:u.titleAr}))]);
 const store={get(k,d){try{const v=localStorage.getItem('mf.'+k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem('mf.'+k,JSON.stringify(v))}catch(e){}}};
-const DEFSTATE={xp:0,done:{},tests:{},gates:{},srs:{},streak:0,lastDay:'',badges:[],plan:null,placement:'',writing:{},resetAt:0};
+const DEFSTATE={xp:0,done:{},tests:{},gates:{},certificates:{},srs:{},streak:0,lastDay:'',badges:[],plan:null,placement:'',writing:{},resetAt:0};
 function cleanState(v){const o=(v&&typeof v==='object'&&!Array.isArray(v))?v:{};
  const obj=x=>(x&&typeof x==='object'&&!Array.isArray(x))?x:{};
  const num=(x,lo,hi)=>Number.isFinite(+x)?Math.min(hi,Math.max(lo,+x)):lo;
@@ -38,13 +38,16 @@ function cleanState(v){const o=(v&&typeof v==='object'&&!Array.isArray(v))?v:{};
  const scores={};Object.entries(obj(o.done)).forEach(([k,val])=>{const v=num(val===true?100:val,0,100);if(/^(A1|A2|B1|B2|C1|C2)-(1[0-2]|[1-9])$/.test(k)&&v>0)scores[k]=v});
  const tests={};Object.entries(obj(o.tests)).forEach(([k,val])=>{if(/^(exam-(A1|A2|B1|B2|C1|C2)|sec-(A1|A2|B1|B2|C1|C2)-(vocab|grammar|listening|reading|mixed|conjugation)|(A1|A2|B1|B2|C1|C2)-(1[0-2]|[1-9])|placement)$/.test(k))tests[k]=num(val,0,100)});
  const gates={};LEVELS.forEach(l=>{if(typeof obj(o.gates)[l]==='boolean')gates[l]=o.gates[l]});
+ const certificates={};LEVELS.forEach(l=>{const c=obj(obj(o.certificates)[l]);
+  if(Number.isFinite(+c.pct)&&+c.pct>=50)certificates[l]={pct:Math.round(num(c.pct,0,100)),
+   date:dateOk(c.date)?c.date:today(),name:typeof c.name==='string'?c.name.slice(0,60):''}});
  const srs={};Object.entries(obj(o.srs)).slice(0,5000).forEach(([k,c])=>{c=obj(c);
   if(typeof c.fr==='string'&&c.fr&&typeof c.ar==='string')srs[String(k).slice(0,120)]={fr:c.fr.slice(0,200),ar:c.ar.slice(0,200),
    ipa:typeof c.ipa==='string'?c.ipa.slice(0,60):'',audio:typeof c.audio==='string'&&/^audio\/(?!.*\.\.)[\w./-]+\.mp3$/.test(c.audio)?c.audio:'',
    due:dateOk(c.due)?c.due:today(),step:Math.round(num(c.step,0,6)),
    lapses:Math.round(num(c.lapses,0,999)),reps:Math.round(num(c.reps,0,9999))}});
  const badges=['first','ten','half','all','xp500','xp2000','streak7'];
- return{xp:Math.round(num(o.xp,0,1000000)),done:scores,tests,gates,srs,
+ return{xp:Math.round(num(o.xp,0,1000000)),done:scores,tests,gates,certificates,srs,
  streak:Math.round(num(o.streak,0,3650)),lastDay:dateOk(o.lastDay)?o.lastDay:'',
  badges:Array.isArray(o.badges)?o.badges.filter(x=>badges.includes(x)):[],
  plan:obj(o.plan).days?{days:Math.round(num(o.plan.days,1,3650)),perWeek:Math.round(num(o.plan.perWeek,0,72)),start:dateOk(o.plan.start)?o.plan.start:'',
@@ -249,6 +252,7 @@ alert:'<path d="M12 3L2 20h20z"/><path d="M12 10v4"/><circle cx="12" cy="17.2" r
 plus:'<path d="M12 5v14M5 12h14"/>',
 compass:'<circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/>',
 download:'<path d="M12 3v12M7 10l5 5 5-5"/><path d="M4 21h16"/>',
+share:'<circle cx="6" cy="12" r="2.5"/><circle cx="17.5" cy="5.5" r="2.5"/><circle cx="17.5" cy="18.5" r="2.5"/><path d="m8.2 10.8 7-4M8.2 13.2l7 4"/>',
 zap:'<path d="M13 2L4 14h6l-1 8 9-12h-6z"/>',
 heart:'<path d="M12 21C7 16.5 3 13.3 3 9.3A4.8 4.8 0 0 1 12 6a4.8 4.8 0 0 1 9 3.3c0 4-4 7.2-9 11.7z"/>',
 type:'<path d="M5 6V4h14v2M12 4v16M9 20h6"/>',
@@ -718,6 +722,7 @@ function viewLevel(lv){const L=D[lv];if(!L)return view404();
   ${state.tests['exam-'+lv]!=null?`<p class="unit-status">أحسن نتيجة: ${state.tests['exam-'+lv]}%${state.gates&&state.gates[lv]?' · عدّيت البوابة':''}</p>`:''}</div>
   <a class="btn small gold" href="#/exam/${lv}">ابدأ الامتحان</a></li>
  </ol>
+ ${(state.certificates||{})[lv]?`<section class="card">${certificateHTML(lv,state.certificates[lv].pct)}</section>`:''}
  <section class="block"><h3 class="title">${icon('target','section-icon')} تدريب ومكتبة مستوى ${lv}</h3>
  <div class="tools bento-grid">
   <a class="tool" href="#/foundation/${lv}"><span class="tool-icon">${icon('blocks')}</span><h3>${lv==='A1'?'البداية الصح + إكمال قواعد':'إكمال قواعد ومحادثة'} ${lv}</h3><p>${lv==='A1'?'الحروف والأرقام والتحية والتعارف والأسرة، وقواعد A1 الناقصة و4 قواعد إكمال إضافية ومحادثة أول لقاء — ابدأ من هنا قبل الوحدة 1.':'القواعد اللي كانت ناقصة في المستوى ده و4 قواعد إكمال إضافية بشرح وأمثلة بصوتها واختبارات، ومحادثة موقف كاملة بصوتين.'}</p><span class="text-link">افتح الإكمال ←</span></a>
@@ -730,7 +735,8 @@ function viewLevel(lv){const L=D[lv];if(!L)return view404();
  <div class="video-grid">${[1,2,3,4,5,6,7,8,9,10,11,12].map(n=>{const uu=L.units[n-1];return `<figure class="video-card"><video controls preload="none" playsinline aria-label="فيديو حوار فرنسي بالترجمة" poster="assets/photos/${['croissant','cafe','study','library','library','croissant','eiffel','hero-paris','hero-paris','study','study','eiffel'][n-1]}-sm.webp" src="videos/${lv.toLowerCase()}-${n}.mp4?v=129"></video><figcaption>وحدة ${n}: ${esc(uu.titleAr)}</figcaption></figure>`}).join('')}</div></section>
  <section class="block"><h3 class="title">${icon('globe','section-icon')} تعبيرات وثقافة — مستوى ${lv}</h3>
  <p class="muted">32 تعبيرًا اصطلاحيًا و16 تعبير عامية وسجلات كلام و8 ملاحظات ثقافية عن فرنسا والعالم الناطق بالفرنساوي، كلها بصوتها المسجل وعلى قد مستواك.</p>
- <p><a class="btn" href="#/culture/${lv}">افتح تعبيرات وثقافة ${lv}</a></p></section>`}
+ <p><a class="btn" href="#/culture/${lv}">افتح تعبيرات وثقافة ${lv}</a></p></section>`;
+ wireCertificate(main)}
 function extraSectionHTML(lv,u){
  const raw=(window.MF_EXTRA||{})[lv+'-'+u.id];
  if(!raw)return'';
@@ -1178,6 +1184,87 @@ function startExamLock(lv,onInvalidate,fsWanted){releaseExamLock();closeMenu();
    .catch(()=>{L.fsWanted=false})}
  return L}
 
+/* Stage 136: level completion certificate (MF-internal, honestly
+   labelled not an official DELF/DALF certificate). Rendered on a
+   canvas on-device: downloadable PNG + Web Share where supported. */
+function certificateName(){
+ const A=window.MF_AUTH,u=A&&A.user&&A.user();
+ return (u&&u.displayName)||localStorage.getItem('mf.displayName')||''}
+function certificateHTML(lv,pct){
+ const cert=(state.certificates||{})[lv]||{};
+ return `<div class="cert-box" data-cert="${lv}">
+  <h3>${icon('trophy','section-icon')} شهادة إتمام مستوى ${lv}</h3>
+  <p class="muted">شهادة إتمام داخلية من MF بنتيجتك في محاكاة امتحان المستوى — <strong>مش شهادة DELF/DALF رسمية ومش معتمدة من أي جهة خارجية</strong>.</p>
+  <label class="cert-name-label" for="certName-${lv}">الاسم اللي يظهر على الشهادة</label>
+  <input id="certName-${lv}" class="cert-name" type="text" maxlength="60" autocomplete="name"
+   value="${esc(cert.name||certificateName())}" placeholder="اكتب اسمك">
+  <p class="cert-actions">
+   <button type="button" class="btn gold" data-cert-download="${lv}" data-pct="${pct}">${icon('download')} نزّل الشهادة</button>
+   <button type="button" class="btn ghost" data-cert-share="${lv}" data-pct="${pct}">${icon('share')} شاركها</button>
+  </p></div>`}
+function drawCertificate(lv,pct,name){
+ return new Promise((resolve,reject)=>{
+  const W=1600,H=1131,cv=document.createElement('canvas');cv.width=W;cv.height=H;
+  const x=cv.getContext('2d');if(!x){reject(new Error('canvas'));return}
+  const navy='#0b2a5b',gold='#c99700',gold2='#e3b505',ink='#16233a',muted='#5b6b82';
+  x.fillStyle='#fdfbf5';x.fillRect(0,0,W,H);
+  x.strokeStyle=navy;x.lineWidth=10;x.strokeRect(36,36,W-72,H-72);
+  x.strokeStyle=gold;x.lineWidth=3;x.strokeRect(58,58,W-116,H-116);
+  x.fillStyle=navy;x.fillRect(36,36,W-72,14);x.fillStyle=gold2;x.fillRect(36,H-50,W-72,14);
+  const center=(txt,y,font,color)=>{x.font=font;x.fillStyle=color;x.textAlign='center';
+   x.textBaseline='middle';x.fillText(txt,W/2,y)};
+  const fit=(txt,maxW,weight,size,family)=>{let s=size;
+   x.font=`${weight} ${s}px ${family}`;
+   while(x.measureText(txt).width>maxW&&s>24){s-=4;x.font=`${weight} ${s}px ${family}`}return x.font};
+  const finish=logo=>{
+   if(logo){const lh=170,lw=lh*logo.width/logo.height;x.drawImage(logo,(W-lw)/2,86,lw,lh)}
+   center('MF — لتعلم اللغة الفرنسية',logo?292:150,'700 40px system-ui, sans-serif',muted);
+   center('شهادة إتمام مستوى',392,fit('شهادة إتمام مستوى',1200,'800',92,'system-ui, sans-serif'),navy);
+   x.fillStyle=gold;x.fillRect(W/2-180,448,360,5);
+   center('تشهد منصة MF بأن',512,'600 42px system-ui, sans-serif',ink);
+   const nm=(name||'طالب MF').trim()||'طالب MF';
+   center(nm,592,fit(nm,1240,'800',84,'system-ui, sans-serif'),ink);
+   center(`أتمّ مستوى ${lv} في اللغة الفرنسية ونجح في محاكاة امتحان نهاية المستوى`,672,
+    fit(`أتمّ مستوى ${lv} في اللغة الفرنسية ونجح في محاكاة امتحان نهاية المستوى`,1300,'600',46,'system-ui, sans-serif'),ink);
+   center(`النتيجة: ${pct}%`,748,'800 56px system-ui, sans-serif',gold);
+   const date=new Date().toLocaleDateString('ar-EG',{year:'numeric',month:'long',day:'numeric'});
+   center(`التاريخ: ${date}`,824,'600 38px system-ui, sans-serif',muted);
+   center('شهادة إتمام داخلية من MF — ليست شهادة DELF/DALF رسمية ولا معتمدة من جهة خارجية',918,
+    fit('شهادة إتمام داخلية من MF — ليست شهادة DELF/DALF رسمية ولا معتمدة من جهة خارجية',1320,'700',34,'system-ui, sans-serif'),muted);
+   center('mf-french.pages.dev',982,'700 34px system-ui, sans-serif',navy);
+   cv.toBlob(b=>b?resolve(b):reject(new Error('blob')),'image/png')};
+  const img=new Image();
+  img.onload=()=>finish(img);img.onerror=()=>finish(null);
+  img.src='assets/logo-mf-book.png?v='+MF_BUILD})}
+function wireCertificate(root){
+ if(!root)return;
+ const get=btn=>{const lv=btn.dataset.certDownload||btn.dataset.certShare;
+  const input=root.querySelector('#certName-'+lv);
+  return{lv,pct:+btn.dataset.pct||0,name:input?input.value.trim():''}};
+ const saveName=(lv,name)=>{state.certificates=state.certificates||{};
+  const c=state.certificates[lv];if(c&&name){c.name=name;save()}};
+ root.querySelectorAll('[data-cert-download]').forEach(btn=>btn.onclick=()=>{
+  const{lv,pct,name}=get(btn);saveName(lv,name);
+  btn.disabled=true;const old=btn.innerHTML;btn.textContent='بنجهّز الشهادة…';
+  drawCertificate(lv,pct,name).then(blob=>{
+   const a=document.createElement('a');a.href=URL.createObjectURL(blob);
+   a.download=`MF-certificate-${lv}.png`;document.body.appendChild(a);a.click();a.remove();
+   setTimeout(()=>URL.revokeObjectURL(a.href),4000);toast('الشهادة نزلت')})
+  .catch(()=>toast('الشهادة ما اتعملتش، جرب تاني'))
+  .finally(()=>{btn.disabled=false;btn.innerHTML=old})});
+ root.querySelectorAll('[data-cert-share]').forEach(btn=>btn.onclick=()=>{
+  const{lv,pct,name}=get(btn);saveName(lv,name);
+  btn.disabled=true;const old=btn.innerHTML;btn.textContent='بنجهّز الشهادة…';
+  drawCertificate(lv,pct,name).then(async blob=>{
+   const file=new File([blob],`MF-certificate-${lv}.png`,{type:'image/png'});
+   const text=`أتممت مستوى ${lv} في الفرنسية على MF بنتيجة ${pct}% (شهادة إتمام داخلية، مش DELF/DALF رسمية)`;
+   if(navigator.canShare&&navigator.canShare({files:[file]}))
+    await navigator.share({files:[file],title:`شهادة إتمام ${lv} — MF`,text});
+   else if(navigator.share)await navigator.share({title:`شهادة إتمام ${lv} — MF`,text,url:'https://mf-french.pages.dev/'});
+   else{await navigator.clipboard.writeText(text+' https://mf-french.pages.dev/');
+    toast('نص المشاركة اتنسخ — نزّل الشهادة وشاركها كصورة')}})
+  .catch(e=>{if(!e||e.name!=='AbortError')toast('المشاركة ما تمتش، نزّل الشهادة وشاركها بنفسك')})
+  .finally(()=>{btn.disabled=false;btn.innerHTML=old})})}
 function viewExam(lv){if(!D[lv])return view404();
  /* DELF/DALF-style sections with per-skill scoring + countdown timer */
  const ex=[],usedV=new Set(),usedG=new Set();
@@ -1224,7 +1311,12 @@ function viewExam(lv){if(!D[lv])return view404();
     const weak=Object.entries(scores).filter(([,v])=>v.t&&v.c/v.t<.2);
     const pass=pct>=50&&!weak.length;const gate=pct>=70&&!weak.length;const nextLv=LEVELS[LEVELS.indexOf(lv)+1];
     const prevExam=bestTest('exam-'+lv,pct);
-    state.gates=state.gates||{};state.gates[lv]=!!(state.gates[lv]||gate);save();
+    state.gates=state.gates||{};state.gates[lv]=!!(state.gates[lv]||gate);
+    if(pass){state.certificates=state.certificates||{};
+     const oldCert=state.certificates[lv];
+     if(!oldCert||pct>=oldCert.pct)state.certificates[lv]={pct,date:today(),
+      name:(oldCert&&oldCert.name)||certificateName()}}
+    save();
     if(pass)addXP(xpRepeat(prevExam,100,50),'لامتحان المستوى');
     const writeKey='exam-'+lv,wr=state.writing[writeKey]||{text:'',checks:[]};
     const bank=examBank(lv);
@@ -1237,6 +1329,7 @@ function viewExam(lv){if(!D[lv])return view404();
     ${pct<50?`<p class="muted">المجموع أقل من 50% — راجع وحدات ${lv} بالترتيب وحاول تاني.</p>`:''}
     ${gate?`<p class="feedback ok">عدّيت بوابة الانتقال (70% على الأقل)${nextLv?` — جاهز تطلع لمستوى ${nextLv}`:' — ده أعلى مستوى، كمّل قراءة وممارسة'}.</p>`
       :pass?`<p class="feedback">نجحت في المحاكاة، بس لسه ما عدّيتش بوابة الانتقال 70% — راجع أضعف مهاراتك وأعد الامتحان قبل ما تطلع للمستوى اللي بعده.</p>`:''}
+    ${pass?certificateHTML(lv,Math.max(pct,(state.certificates[lv]||{}).pct||0)):''}
     <div style="text-align:start"><h3>${icon('pen','section-icon')} إنتاج كتابي (زي ${examName})</h3>
     ${wp?writingPromptHTML(lv,wp):`<p>${esc(prod.writing?.prompt||'')}</p>`}
     <p class="muted">التقييم هنا ذاتي بقائمة المراجعة، مش تصحيح مصحّح رسمي.</p>
@@ -1253,6 +1346,7 @@ function viewExam(lv){if(!D[lv])return view404();
      ['جاوبت على المطلوب في السؤال كله','عدد الكلمات جوه النطاق الرسمي','راجعت الاتفاق والتصريف','استخدمت روابط بين الجمل','كل جملة بتبدأ بحرف كبير وبتنتهي بنقطة']);
     if(wp)wireWordTarget('#examWrite','#examWordTarget',wp.words[0],wp.words[1]);
     if(op)wireOral($('#qResult'),op.prep,op.speak);
+    wireCertificate($('#qResult'));
     $('#qResult').scrollIntoView({behavior:'smooth',block:'start'})},
    {exam:true,onProgress:(a,t)=>{const el=$('#examProgress');if(el)el.textContent=`جاوبت ${a} من ${t}`;
      const bar=$('#examBar');if(bar){bar.style.width=Math.round(a/t*100)+'%';
@@ -2412,12 +2506,20 @@ function viewProfile(){
    box.innerHTML='<h3 class="title">طلبات التوثيق</h3>'+(list.length?list.map(r=>
     `<div class="tt-request">${profileAvatarHTML(r.photo,r.name,'tt-request-ava')}
      <strong>${esc(r.name||'طالب MF')}</strong>
-     <button type="button" class="btn gold tt-approve" data-uid="${esc(r.uid)}">وافق ووثّق</button></div>`).join('')
+     <span class="tt-request-actions">
+      <button type="button" class="btn gold tt-approve" data-uid="${esc(r.uid)}">وافق ووثّق</button>
+      <button type="button" class="btn ghost tt-reject" data-uid="${esc(r.uid)}" data-name="${esc(r.name||'طالب MF')}">إلغاء الطلب</button>
+     </span></div>`).join('')
     :'<p class="muted">مافيش طلبات توثيق مستنية.</p>');
    box.querySelectorAll('.tt-approve').forEach(btn=>btn.onclick=()=>{
     btn.disabled=true;btn.textContent='بيوثّق…';
     A.approveVerification(btn.dataset.uid).then(()=>router())
      .catch(()=>{btn.disabled=false;btn.textContent='وافق ووثّق';toast('التوثيق ما تمش، جرب تاني')})});
+   box.querySelectorAll('.tt-reject').forEach(btn=>btn.onclick=()=>{
+    if(!confirm('تلغي طلب توثيق «'+btn.dataset.name+'»؟ هيتشال من القائمة ويقدر يبعت طلب جديد بعدين.'))return;
+    btn.disabled=true;btn.textContent='بيتلغي…';
+    A.rejectVerification(btn.dataset.uid).then(()=>router())
+     .catch(()=>{btn.disabled=false;btn.textContent='إلغاء الطلب';toast('الطلب ما اتلغاش، جرب تاني')})});
   }).catch(()=>{const box=$('#adminVerify');
    if(box)box.innerHTML='<h3 class="title">طلبات التوثيق</h3><p class="muted">الطلبات ما اتحمّلتش. اتأكد إن قواعد Firestore الجديدة منشورة.</p>'})}
  const so=$('#profileSignOut');

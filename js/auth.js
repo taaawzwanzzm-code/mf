@@ -460,6 +460,16 @@ function approveVerification(uid){
     }).then(function(){toast('الحساب بقى موثّق');return true});
   });
 }
+function rejectVerification(uid){
+  return boot().then(function(){
+    if(!isDev(user))throw new Error('not-admin');
+    /* Rules already allow admin delete on mf_verify_requests, so no
+       rules republish is needed. Deleting (not status:'rejected')
+       lets the user send a fresh request later. */
+    return authMod.fs.deleteDoc(authMod.fs.doc(authMod.db,'mf_verify_requests',uid))
+      .then(function(){toast('طلب التوثيق اتلغى');return true});
+  });
+}
 function updateBio(bio){
   bio=String(bio||'').trim().slice(0,300);
   if(publicProfile)publicProfile.bio=bio;
@@ -495,6 +505,7 @@ window.MF_AUTH={open:openModal,close:closeModal,queueSync:queueSync,user:functio
   profileData:function(){return publicProfile},photo:currentPhoto,
   requestVerification:requestVerification,verifyStatus:function(){return verifyStatus},
   refreshVerify:loadVerifyStatus,listVerifyRequests:listVerifyRequests,
-  approveVerification:approveVerification,publicProfile:fetchPublicProfile,
+  approveVerification:approveVerification,rejectVerification:rejectVerification,
+  publicProfile:fetchPublicProfile,
   ready:function(){return boot()}};
 })();

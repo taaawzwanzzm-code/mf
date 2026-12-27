@@ -1619,9 +1619,16 @@ a,button{-webkit-tap-highlight-color:transparent}
 .tt-stats strong{font-size:1.3rem}.tt-stats small{color:var(--muted);font-weight:700}
 .tt-edit{margin-top:1rem;text-align:start}
 .tt-verify{margin-top:1rem;text-align:center}
-.tt-request{display:flex;align-items:center;gap:.7rem;padding:.6rem 0;border-bottom:1px solid var(--line)}
+.tt-request{display:flex;align-items:center;flex-wrap:wrap;gap:.7rem;padding:.6rem 0;border-bottom:1px solid var(--line)}
 .tt-request-ava{width:44px;height:44px;border-radius:50%;object-fit:cover;border:2px solid var(--surface,#fff);box-shadow:0 0 0 2px var(--gold-bright,#d4a017);box-sizing:border-box;display:inline-grid;place-items:center;background:var(--surface-2,var(--surface));font-weight:900}
-.tt-request strong{flex:1}
+.tt-request strong{flex:1;min-width:7rem}
+.tt-request-actions{display:flex;flex-wrap:wrap;gap:.45rem}
+.tt-request-actions .btn{white-space:nowrap}
+.cert-box{margin:1rem 0;padding:1rem;border:2px solid var(--gold-bright,#d4a017);border-radius:1rem;background:var(--surface-2,var(--surface));text-align:center}
+.cert-box h3{margin:.2rem 0 .5rem}
+.cert-name-label{display:block;font-weight:800;margin:.7rem 0 .35rem}
+.cert-name{width:min(26rem,100%);box-sizing:border-box;padding:.65rem .8rem;border:1px solid var(--line);border-radius:.7rem;background:var(--surface,#fff);color:inherit;font:inherit;text-align:center}
+.cert-actions{display:flex;flex-wrap:wrap;gap:.55rem;justify-content:center;margin:.8rem 0 .2rem}
 @media(max-width:480px){.tt-ava{width:92px;height:92px}}
 
 /* Stage 69: pronunciation modes (guided / free) + lesson training.
