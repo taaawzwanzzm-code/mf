@@ -1151,7 +1151,7 @@ video{height:auto;aspect-ratio:16/9;background:#000}
 /* ===== Stage 38: ready-pattern design upgrade =====
    Named patterns (namethatui.com visual dictionary): sticky header,
    breadcrumbs, bento grid, card grid, metric card, choice cards,
-   skeleton, empty state, back-to-top, scroll-edge fade, accordion.
+   skeleton, empty state, scroll-edge fade, accordion.
    Licence check: pattern names/concepts are generic; MIT-licensed
    references (Velocity X / UIArc) were checked for pattern scope only.
    No third-party code, copy, icons, or assets were copied — all CSS/JS
@@ -1234,7 +1234,7 @@ input[type="search"]:focus,input[type="text"]:focus,textarea:focus,select:focus{
 .skeleton-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(240px,100%),1fr));gap:1rem}
 .skeleton-card{height:170px}
 @keyframes mf-skeleton{to{background-position:-120% 0}}
-@media(prefers-reduced-motion:reduce){.skeleton{animation:none}.back-to-top{transition:none}}
+@media(prefers-reduced-motion:reduce){.skeleton{animation:none}}
 
 /* Empty state (404 / route error) */
 .empty-state{max-width:680px;margin:2.2rem auto;text-align:center;background:var(--surface);
@@ -1245,17 +1245,6 @@ input[type="search"]:focus,input[type="text"]:focus,textarea:focus,select:focus{
 .empty-icon .icon{width:34px;height:34px}
 .empty-state p{color:var(--muted);line-height:1.85;max-width:520px;margin:.4rem auto 1.2rem}
 .empty-state .hero-cta{justify-content:center}
-
-/* Back-to-top (website pattern; hidden during locked exams) */
-.back-to-top{position:fixed;inset-inline-end:1rem;bottom:calc(1rem + env(safe-area-inset-bottom));z-index:55;
-  width:48px;height:48px;border-radius:50%;display:grid;place-items:center;cursor:pointer;
-  border:1px solid color-mix(in srgb,var(--blue) 30%,var(--line));background:var(--navy);color:#fff;
-  box-shadow:0 14px 30px rgba(11,30,75,.28);transition:transform .18s var(--ease),background .18s var(--ease)}
-.back-to-top[hidden]{display:none!important}
-.back-to-top:hover{background:var(--blue);transform:translateY(-2px)}
-.back-to-top .icon{width:22px;height:22px}
-body.exam-locked .back-to-top{display:none!important}
-@media print{.back-to-top,.breadcrumbs{display:none!important}}
 
 /* ===== Stage 41: instant entry, no hang ===== */
 main{min-height:72vh}
@@ -1285,7 +1274,7 @@ button,a.btn,.opt,.chip,.nav a,.level-card,.tool,.lib-book,.social-btn{
   transform:scale(.99);filter:brightness(.98)}
 summary:active{filter:brightness(.96)}
 @media(hover:none){
-  .btn:hover,.social-btn:hover,.back-to-top:hover{transform:none}
+  .btn:hover,.social-btn:hover{transform:none}
   .nav a:hover:hover{background:transparent}
   .nav a[aria-current="page"]:hover{
     background:color-mix(in srgb,var(--blue) 9%,var(--surface))}
@@ -2232,3 +2221,9 @@ body.inner-page main{padding-top:.4rem}
 /* Stage 152: audit fix — comfortable touch targets (Lighthouse target-size) */
 .footer .footer-col{gap:.35rem 1.15rem}
 .footer nav a{min-height:44px;padding:.35rem .4rem}
+
+/* Stage 157 — footer without the two divider lines (above the links
+   and below the social icons), tighter but not cramped spacing. */
+.footer{border-top:none;margin-top:.35rem;padding-top:.45rem;gap:.35rem}
+.footer-social{margin:0}
+.footer-credit{border-top:none;margin-top:0;padding-top:.15rem}

@@ -1,5 +1,5 @@
 'use strict';
-const MF_BUILD=158;
+const MF_BUILD=159;
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const LEVELS=['A1','A2','B1','B2','C1','C2'];
@@ -397,7 +397,7 @@ let muted=store.get('muted',false);
 /* Stage 22: heavy data (deep vocab, culture, reading-comp, extra phrases,
    audio map ≈1.9MB) loads after first paint / on demand, not upfront.
    The service worker still precaches it in the background for offline. */
-const MF_LAZY={audio:'data/audio-map.js?v=158',extra:'data/extra.js?v=129',culture:'data/culture.js?v=129',rc:'data/reading-comp.js?v=129',
+const MF_LAZY={audio:'data/audio-map.js?v=159',extra:'data/extra.js?v=129',culture:'data/culture.js?v=129',rc:'data/reading-comp.js?v=129',
  libA:'data/library-a.js?v=129',libX:'data/library-extra.js?v=129',slang:'data/slang.js?v=129',libB:'data/library-b.js?v=129',libC:'data/library-c.js?v=129',lib31a:'data/library31-a.js?v=129',lib31b:'data/library31-b.js?v=129',lib51:'data/library51.js?v=129',lib73:'data/library73.js?v=129',practice:'data/practice31.js?v=129',foundA:'data/found35-a.js?v=129',foundB:'data/found35-b.js?v=129',foundC:'data/found35-c.js?v=129',deepA1:'data/deep-a1.js?v=129',deepA2:'data/deep-a2.js?v=129',deepB1:'data/deep-b1.js?v=134',deepB2:'data/deep-b2.js?v=129',deepC1:'data/deep-c1.js?v=134',deepC2:'data/deep-c2.js?v=129',freedict:'data/free-dict.js?v=129',gram75:'data/gram75.js?v=129',exam78:'data/exam78.js?v=129',tasks84:'data/tasks84.js?v=129',hours110:'data/hours110.js?v=129',lib110:'data/library110.js?v=129',curricula:'data/curricula114.js?v=129'};
 const _lazyDone={},_lazyLoaded={};
 /* Stage 53 load safeguards: every dynamic script gets a 20s timeout and
@@ -3993,11 +3993,10 @@ function router(){
  applyExplainMode(main);watchFusha();syncExplainToggle();applySiteLang();document.body.classList.add('app-ready');
  main.focus({preventScroll:true})}
 const backBtnEl=$('#backBtn');if(backBtnEl)backBtnEl.onclick=goBack;
-const backTopEl=$('#backToTop');
-if(backTopEl){backTopEl.onclick=()=>window.scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});
- const progEl=$('#scrollProgress');let progTick=false;
- const onScroll=()=>{backTopEl.hidden=window.scrollY<700||document.body.classList.contains('exam-locked');
-  document.body.classList.toggle('scrolled',window.scrollY>8);
+/* Stage 157: back-to-top button removed entirely (user order);
+   scroll handler keeps only the header shadow + progress bar. */
+{const progEl=$('#scrollProgress');let progTick=false;
+ const onScroll=()=>{document.body.classList.toggle('scrolled',window.scrollY>8);
   if(progEl&&!progTick){progTick=true;requestAnimationFrame(()=>{progTick=false;
    const max=document.documentElement.scrollHeight-innerHeight;
    progEl.style.transform='scaleX('+(max>0?Math.min(1,scrollY/max):0)+')'})}};
