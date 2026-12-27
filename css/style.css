@@ -1967,3 +1967,11 @@ body.scrolled .topbar{box-shadow:0 6px 24px rgba(11,30,75,.10)}
 
 /* Stage 113 CLS: reserve auth slot so login button injection doesn't shift header */
 .auth-slot{min-width:44px;min-height:44px;display:flex;align-items:center}
+
+/* Stage 114 curricula */
+.curr-vocab{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:.7rem;margin:1rem 0}
+.curr-word{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:.8rem;display:flex;flex-direction:column;gap:.35rem}
+.curr-word strong{font-size:1.05rem}.curr-word span{color:var(--muted)}
+.curr-lesson h3{margin-top:1.6rem}
+.curr-word .audio-ctl{max-width:100%;overflow:hidden}
+.curr-word .ac-btn{min-width:0;padding-inline:.55rem}
