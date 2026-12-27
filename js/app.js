@@ -1,5 +1,5 @@
 'use strict';
-const MF_BUILD=157;
+const MF_BUILD=158;
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const LEVELS=['A1','A2','B1','B2','C1','C2'];
@@ -397,7 +397,7 @@ let muted=store.get('muted',false);
 /* Stage 22: heavy data (deep vocab, culture, reading-comp, extra phrases,
    audio map ≈1.9MB) loads after first paint / on demand, not upfront.
    The service worker still precaches it in the background for offline. */
-const MF_LAZY={audio:'data/audio-map.js?v=157',extra:'data/extra.js?v=129',culture:'data/culture.js?v=129',rc:'data/reading-comp.js?v=129',
+const MF_LAZY={audio:'data/audio-map.js?v=158',extra:'data/extra.js?v=129',culture:'data/culture.js?v=129',rc:'data/reading-comp.js?v=129',
  libA:'data/library-a.js?v=129',libX:'data/library-extra.js?v=129',slang:'data/slang.js?v=129',libB:'data/library-b.js?v=129',libC:'data/library-c.js?v=129',lib31a:'data/library31-a.js?v=129',lib31b:'data/library31-b.js?v=129',lib51:'data/library51.js?v=129',lib73:'data/library73.js?v=129',practice:'data/practice31.js?v=129',foundA:'data/found35-a.js?v=129',foundB:'data/found35-b.js?v=129',foundC:'data/found35-c.js?v=129',deepA1:'data/deep-a1.js?v=129',deepA2:'data/deep-a2.js?v=129',deepB1:'data/deep-b1.js?v=134',deepB2:'data/deep-b2.js?v=129',deepC1:'data/deep-c1.js?v=134',deepC2:'data/deep-c2.js?v=129',freedict:'data/free-dict.js?v=129',gram75:'data/gram75.js?v=129',exam78:'data/exam78.js?v=129',tasks84:'data/tasks84.js?v=129',hours110:'data/hours110.js?v=129',lib110:'data/library110.js?v=129',curricula:'data/curricula114.js?v=129'};
 const _lazyDone={},_lazyLoaded={};
 /* Stage 53 load safeguards: every dynamic script gets a 20s timeout and
@@ -470,6 +470,22 @@ function stopAudio(){curSeq=null;if(curAudio){try{curAudio.pause();curAudio.curr
 /* Stage 81: compound tenses play two recorded clips back to back
    (auxiliary form + participe passé), reusing existing recordings
    instead of one new file per compound form. */
+function playFile(file,slow,onended,onerror){
+ /* Stage 156: one sprite-aware player for every playback path. */
+ const spr=/^sprite:(.+)#([\d.]+)-([\d.]+)$/.exec(file||'');
+ const a=mkAudio(spr?spr[1]:file);curAudio=a;
+ a.playbackRate=slow?.65:1;try{a.preservesPitch=true}catch(e){}
+ let done=false;const fin=fn=>{if(done)return;done=true;fn&&fn()};
+ a.onended=()=>fin(onended);a.onerror=()=>fin(onerror);
+ if(!spr){a.play().catch(()=>fin(onerror));return a}
+ const st=+spr[2],en=+spr[3];
+ const iv=setInterval(()=>{if(curAudio!==a||done){clearInterval(iv);return}
+  if(!a.paused&&a.currentTime>=en){clearInterval(iv);a.pause();fin(onended)}},50);
+ let started=false;const go=()=>{if(started||done)return;started=true;a.play().catch(()=>fin(onerror))};
+ const seek=()=>{try{a.currentTime=st}catch(e){}
+  if(Math.abs(a.currentTime-st)<.3)go();else{a.addEventListener('seeked',go,{once:true});setTimeout(go,600)}};
+ if(a.readyState>=1)seek();else a.addEventListener('loadedmetadata',seek,{once:true});
+ return a}
 function speakSeq(parts,slow=false,ctl=null){
  if(!window.MF_AUDIO_MAP){loadLazy('audio').then(ok=>{if(ok)speakSeq(parts,slow,ctl);else speakTTS(parts.join(' '),slow)});return}
  if(ctl&&curCtl===ctl&&curSeq&&curAudio&&!curAudio.ended){
@@ -485,10 +501,8 @@ function speakSeq(parts,slow=false,ctl=null){
   if(seq.i>=parts.length){curSeq=null;curAudio=null;clearCtl();return}
   const file=resolveAudio(parts[seq.i],'');
   if(!file){curSeq=null;curAudio=null;clearCtl();speakTTS(parts.join(' '),slow);return}
-  const a=mkAudio(file);curAudio=a;a.playbackRate=curSlow?.65:1;try{a.preservesPitch=true}catch(e){}
-  a.onended=()=>{seq.i++;step()};
-  a.onerror=()=>{if(curSeq===seq){curSeq=null;curAudio=null;clearCtl();speakTTS(parts.join(' '),slow)}};
-  a.play().catch(()=>{if(curSeq===seq){curSeq=null;curAudio=null;clearCtl();speakTTS(parts.join(' '),slow)}})};
+  playFile(file,curSlow,()=>{seq.i++;step()},
+   ()=>{if(curSeq===seq){curSeq=null;curAudio=null;clearCtl();speakTTS(parts.join(' '),slow)}})};
  step()}
 function speak(text,slow=false,audioFile='',ctl=null){
  const file=resolveAudio(text,audioFile);
@@ -664,10 +678,7 @@ function wireExercises(root,exercises,onDone,opts={}){let answered=0,correct=0,d
     if(i>=lines.length){settle();return}
     const file=resolveAudio(lines[i]);
     if(!file){i++;next();return}
-    const a=mkAudio(file);curAudio=a;
-    a.onended=()=>{i++;setTimeout(next,350)};
-    a.onerror=()=>{i++;next()};
-    a.play().catch(()=>{i++;next()})};
+    playFile(file,false,()=>{i++;setTimeout(next,350)},()=>{i++;next()})};
    next()}});
  const results=new Array(exercises.length).fill(null);
  const maybeDone=()=>{if(!done&&answered===exercises.length){done=true;onDone&&onDone(correct,exercises.length,results)}};
@@ -884,7 +895,7 @@ function wireWritingBox(key,taSel,countSel,savedSel,checksSel,items){
    cur.checks=items.map((_,i)=>!!box.querySelector(`input[data-check="${i}"]`).checked);
    cur.text=ta.value.slice(0,8000);cur.updated=new Date().toISOString();
    state.writing[key]=cur;save();score();
-   if(cur.checks.every(Boolean))addXP(10,'لإكمال تقييم الكتابة الذاتي')});
+   if(cur.checks.every(Boolean)&&!cur.xpDone){cur.xpDone=true;save();addXP(10,'لإكمال تقييم الكتابة الذاتي')}});
   score()}}
 /* Stage 84: production challenge (216 tasks) logic lives in lazy
    data/tasks84.js (MF84F), like exam78, to keep app.min in budget. */
@@ -2834,7 +2845,7 @@ function viewMessages(selectedId){
   </section>
  </div>`;
  let contacts=[],selected=null,detailSig='',msgUnsub=null,signalUnsub=null;
- let pc=null,localStream=null,sessionId='',incoming=null,pendingIce=[],callState='idle';
+ let pc=null,localStream=null,sessionId='',incoming=null,pendingIce=[],callState='idle';const endedSessions=new Set();
  const listEl=()=>$('#msgList'),detailEl=()=>$('#msgDetail');
  const fmtTime=t=>t?new Date(t).toLocaleString('ar-EG',{day:'numeric',month:'short',hour:'numeric',minute:'2-digit'}):'';
  function cleanupCall(sendEnd){
@@ -2846,7 +2857,7 @@ function viewMessages(selectedId){
   const stage=$('#callStage');if(stage)stage.hidden=true;
   const start=$('#callStart');if(start){start.disabled=false;start.innerHTML=icon('video')+' ابدأ مكالمة فيديو'}
  }
- onRouteCleanup(()=>{cleanupCall(false);if(msgUnsub)msgUnsub();if(signalUnsub)signalUnsub()});
+ onRouteCleanup(()=>{cleanupCall(true);if(msgUnsub)msgUnsub();if(signalUnsub)signalUnsub()});
  function renderList(){
   const el=listEl();if(!el)return;
   if(!contacts.length){el.innerHTML=`<div class="msg-empty">${icon('users')}<p>لسه مافيش طلبات. شوف خريجو MF وابعت طلب محادثة أو فيديو.</p><a class="btn gold" href="#/graduates">شوف الخريجين</a></div>`;return}
@@ -2875,6 +2886,7 @@ function viewMessages(selectedId){
   if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia)
    throw new Error('المتصفح ده مش بيدعم مكالمات الفيديو');
   localStream=await navigator.mediaDevices.getUserMedia({video:true,audio:true});
+  if(!location.hash.startsWith('#/messages')){localStream.getTracks().forEach(t=>t.stop());localStream=null;throw new Error('left')}
   const stage=$('#callStage');if(stage)stage.hidden=false;
   const lv=$('#localVideo');if(lv)lv.srcObject=localStream;
  }
@@ -2906,7 +2918,7 @@ function viewMessages(selectedId){
  }
  async function onSignal(sig){
   if(!selected||sig.createdAt<Date.now()-10*60*1000)return;
-  if(sig.kind==='offer'&&callState==='idle'){
+  if(sig.kind==='offer'&&callState==='idle'&&!endedSessions.has(sig.sessionId)){
    incoming=sig;const b=$('#incomingCall');if(b)b.hidden=false;
    const st=$('#callStatus');if(st)st.textContent='في مكالمة فيديو واردة.';
   }else if(sig.kind==='answer'&&pc&&sig.sessionId===sessionId){
@@ -2914,10 +2926,13 @@ function viewMessages(selectedId){
    for(const ice of pendingIce)await pc.addIceCandidate(new RTCIceCandidate(ice)).catch(()=>{});
    pendingIce=[];
   }else if(sig.kind==='ice'){
+   if(sig.sessionId!==sessionId&&(!incoming||sig.sessionId!==incoming.sessionId))return;
    if(pc&&pc.remoteDescription)await pc.addIceCandidate(new RTCIceCandidate(sig.payload)).catch(()=>{});
    else pendingIce.push(sig.payload);
-  }else if(sig.kind==='end'&&sig.sessionId===sessionId){
-   cleanupCall(false);toast('المكالمة انتهت');
+  }else if(sig.kind==='end'){
+   endedSessions.add(sig.sessionId);
+   if(incoming&&sig.sessionId===incoming.sessionId){incoming=null;const b=$('#incomingCall');if(b)b.hidden=true}
+   if(sig.sessionId===sessionId){cleanupCall(false);toast('المكالمة انتهت')}
   }
  }
  function renderDetail(c){
@@ -3197,7 +3212,8 @@ function viewReview(){const due=dueCards();const total=Object.keys(state.srs).le
   $$('[data-grade]').forEach(x=>x.disabled=false);
   const h=$('#gradeHint');if(h)h.textContent='قيّم نفسك: هترجعلك البطاقة حسب إجابتك.'};
  $('#flash').onclick=flip;
- const grade=g=>{if(!flipped)return;
+ let graded=false;
+ const grade=g=>{if(!flipped||graded)return;graded=true;
   const c=state.srs[card._k]||card;const days=[0,1,3,7,14,30,60];
   c.reps=(c.reps||0)+1;if(g===0)c.lapses=(c.lapses||0)+1;
   c.step=g===0?0:Math.min(c.step+g,days.length-1);
@@ -3205,9 +3221,12 @@ function viewReview(){const due=dueCards();const total=Object.keys(state.srs).le
   store.set('srsDoneDay',today());store.set('srsDone',doneToday+1);
   if(g===2)addXP(2,'للمراجعة');viewReview()};
  $$('[data-grade]').forEach(b=>b.onclick=e=>{e.stopPropagation();grade(+b.dataset.grade)});
+ if(window._mfReviewKey)document.removeEventListener('keydown',window._mfReviewKey);
  const keyHandler=e=>{if(location.hash!=='#/review'){document.removeEventListener('keydown',keyHandler);return}
+  const t=e.target;if(t&&(t.closest('button,input,textarea,select,a')||t.isContentEditable))return;
   if(e.key===' '){e.preventDefault();flip()}
   else if(flipped&&['1','2','3'].includes(e.key))grade(+e.key-1)};
+ window._mfReviewKey=keyHandler;
  document.addEventListener('keydown',keyHandler);
  onRouteCleanup(()=>document.removeEventListener('keydown',keyHandler))}
 function viewGames(){let level=state.placement||'A1';
@@ -3427,8 +3446,8 @@ function viewPlan(){
  <div id="planOut" style="margin-top:1rem"></div></div><div id="hours110"></div>`;
  const render=(level,target,minutes,daysPerWeek,saveIt)=>{
   const plan=buildPlan(level,target,minutes,daysPerWeek);
-  if(saveIt){state.plan={days:plan.weeks*7,perWeek:Math.ceil(plan.unitsPerWeek),start:today(),
-    level,target,minutes,daysPerWeek,finish:plan.finish};save();addXP(5,'لعمل خطة دراسة')}
+  if(saveIt){const firstPlan=!state.plan;state.plan={days:plan.weeks*7,perWeek:Math.ceil(plan.unitsPerWeek),start:today(),
+    level,target,minutes,daysPerWeek,finish:plan.finish};save();if(firstPlan)addXP(5,'لعمل خطة دراسة')}
   const nxt=nextUnit();
   $('#planOut').innerHTML=`<div class="plan-result">
    <h3>خطتك من ${level} لحد ${target}</h3>
@@ -3518,7 +3537,8 @@ function viewPrivacy(){main.innerHTML=`<div class="card narrow-card"><h2 class="
  <p>تقدر تستخدم MF بالكامل من غير حساب، ومفيش تتبع ولا إعلانات.</p>
  <ul><li>من غير تسجيل دخول: تقدمك (XP، الوحدات، بطاقات المراجعة) محفوظ في متصفحك بس عبر localStorage، ومش بيغادر جهازك.</li>
  <li>تسجيل الدخول بحساب Google اختياري: لو سجّلت، تقدمك واسمك وصورتك اللي تختارها بيتحفظوا في حسابك عشان تكمل من أي جهاز، ومش بنشاركهم مع حد.</li>
- <li>تسجيلات النطق لا تغادر جهازك أبدًا.</li>
+ <li>تدريب النطق بيستخدم خدمة التعرف على الكلام في متصفحك (في كروم الصوت بيتبعت لخوادم Google عشان يتحول لنص) — MF نفسه مش بيحفظ أي تسجيل صوتي.</li>
+<li>لو استخدمت خريجو MF: اسمك وصورتك وبايو وطلبات المحادثة والرسائل والبلاغات بتتحفظ في حسابك على Firebase عشان التواصل يشتغل، ومكالمة الفيديو نفسها مباشرة بينك وبين الطرف التاني ومش بتتسجل.</li>
  <li>تقدر تصدّر تقدمك أو تمسحه في أي وقت من <a href="#/dashboard">لوحة التقدم</a>.</li>
  <li>الخطوط بتتحمل من Google Fonts عند توفر الإنترنت، والموقع يشتغل من غيرها.</li></ul></div>`}
 function viewCredits(){main.innerHTML=`<div class="card narrow-card credits-card"><h2 class="title">المصادر والتراخيص</h2>
@@ -3901,8 +3921,10 @@ function renderBreadcrumbs(parts){const el=$('#breadcrumbs');if(!el)return;const
 /* Stage 95: after a sync merge, refresh in-memory state + re-render
    (never mid-exam: state refresh only, exam DOM untouched). */
 addEventListener('mf:state-synced',()=>{state=cleanState(store.get('state',DEFSTATE));
- if(!examLock&&!_userTouched&&typeof router==='function'){_preserveScroll=scrollY;router()}});
-let _userTouched=false,_preserveScroll=null;
+ if(!examLock&&!_userEngaged&&typeof router==='function'){_preserveScroll=scrollY;router()}});
+let _userTouched=false,_userEngaged=false,_preserveScroll=null;
+document.addEventListener('click',e=>{if(e.target.closest('.opt,.ex-check,[data-grade]'))_userEngaged=true});
+document.addEventListener('input',e=>{if(e.target.closest('main input,main textarea'))_userEngaged=true});
 document.addEventListener('pointerdown',()=>{_userTouched=true},{passive:true});
 document.addEventListener('keydown',()=>{_userTouched=true});
 function router(){
@@ -3965,7 +3987,7 @@ function router(){
    [...h.attributes].forEach(at=>n.setAttribute(at.name,at.value));n.classList.add('h3like');n.innerHTML=h.innerHTML;h.replaceWith(n)});
  const need=page==='curricula'?['curricula']:page==='lesson'&&LEVELS.includes(a)?['extra','rc','tasks84','deep'+a]:page==='culture'?['culture','slang']:page==='library'?['libA','libB','libC','libX','lib31a','lib31b','lib51','lib73','lib110']:page==='practice'?['practice']:page==='plan'?['hours110']:page==='foundation'?[{A1:'foundA',A2:'foundA',B1:'foundB',B2:'foundB',C1:'foundC',C2:'foundC'}[a]||'foundA','gram75']:page==='grammar'?['foundA','foundB','foundC','gram75']:page==='placement'?LEVELS.map(l=>'deep'+l):(page==='exam'||page==='exams')&&LEVELS.includes(a)?['deep'+a,'rc','exam78']:[];
  if(need.length&&need.some(n=>!lazyReady(n))){const hash=location.hash;
-  Promise.all(need.map(loadLazy)).then(oks=>{if(location.hash!==hash||examLock||_userTouched)return;
+  Promise.all(need.map(loadLazy)).then(oks=>{if(location.hash!==hash||examLock||_userEngaged)return;
    if(oks.every(Boolean)){_preserveScroll=scrollY;router()}
    else toast('جزء من المحتوى ما اتحمّلش — حدّث الصفحة لو لقيت حاجة ناقصة')})}
  applyExplainMode(main);watchFusha();syncExplainToggle();applySiteLang();document.body.classList.add('app-ready');
@@ -3980,7 +4002,7 @@ if(backTopEl){backTopEl.onclick=()=>window.scrollTo({top:0,behavior:matchMedia('
    const max=document.documentElement.scrollHeight-innerHeight;
    progEl.style.transform='scaleX('+(max>0?Math.min(1,scrollY/max):0)+')'})}};
  addEventListener('scroll',onScroll,{passive:true});onScroll()}
-window.addEventListener('hashchange',()=>{_userTouched=false;router()});
+window.addEventListener('hashchange',()=>{_userTouched=false;_userEngaged=false;router()});
 router();
 /* Stage 53: idle preload capped to ~155KB small files (see idlePreload);
    data loads on demand per route. SW registers after load, off the

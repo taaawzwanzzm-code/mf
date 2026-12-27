@@ -368,6 +368,9 @@ details[open] summary{margin-bottom:.5rem}
   padding:.68rem 1.25rem;border-radius:13px;font-weight:700;text-align:center;
   box-shadow:var(--shadow-lift);transition:transform .3s var(--ease)}
 .toast.show{transform:translateX(50%)}
+[dir="ltr"] .toast{transform:translateX(-50%) translateY(90px)}
+[dir="ltr"] .toast.show{transform:translateX(-50%)}
+[hidden]{display:none!important}
 
 /* ---------- Responsive: website, not app (no tab bar) ---------- */
 @media(max-width:1080px){
@@ -1046,8 +1049,8 @@ section.block,.block{margin:2rem 0}
 .footer{display:grid;grid-template-columns:minmax(220px,1.4fr) 1fr 1fr;gap:1rem 2rem;align-items:start;padding:1.15rem clamp(1rem,3vw,2rem) .9rem;font-size:.82rem}
 .footer-col{display:grid;gap:0;align-content:start}
 .footer nav a{min-height:32px;display:flex;align-items:center;font-size:.83rem;padding:.1rem 0}
-.footer-social{display:flex;gap:.65rem;justify-content:center;width:100%;grid-column:1/-1;margin:.15rem 0 0}
-.social-btn{width:40px;height:40px;min-height:40px;padding:0;border-radius:50%;justify-content:center;box-shadow:0 4px 10px rgba(11,30,75,.18),inset 0 1px 0 rgba(255,255,255,.35)}
+.footer-social{display:flex;gap:1.1rem;justify-content:center;width:100%;grid-column:1/-1;margin:.15rem 0 0}
+.social-btn{width:44px;height:44px;min-height:44px;padding:0;border-radius:50%;justify-content:center;box-shadow:0 4px 10px rgba(11,30,75,.18),inset 0 1px 0 rgba(255,255,255,.35)}
 .social-btn svg{width:19px;height:19px}
 .footer-credit{grid-column:1/-1;margin-top:.1rem;padding-top:.55rem}
 @media(max-width:640px){

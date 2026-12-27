@@ -108,7 +108,7 @@ function boot(){
   return bootP;
 }
 function localProgress(){
-  var out={},skip={'mf.reloadedFor':1,'mf.signedIn':1,'mf.displayName':1,'mf.authRedirect':1,'mf.lastSyncAt':1,'mf.lastUid':1,'mf.syncToastShown':1,'mf.isDev':1,'mf.bio':1};
+  var out={},skip={'mf.theme':1,'mf.sitelang':1,'mf.explain':1,'mf.muted':1,'mf.srsDir':1,'mf.reloadedFor':1,'mf.signedIn':1,'mf.displayName':1,'mf.authRedirect':1,'mf.lastSyncAt':1,'mf.lastUid':1,'mf.syncToastShown':1,'mf.isDev':1,'mf.bio':1};
   try{for(var i=0;i<localStorage.length;i++){var k=localStorage.key(i);
     if(k&&k.indexOf('mf.')===0&&!skip[k]&&k.indexOf('mf.customPhoto.')!==0)out[k]=localStorage.getItem(k)}}catch(e){}
   return out;
@@ -131,7 +131,12 @@ function mergeState(remoteStr,localStr){
     m.streak=Math.max(+r.streak||0,+l.streak||0);
     m.done=maxMap(r.done,l.done);
     m.tests=maxMap(r.tests,l.tests);
-    m.srs=Object.assign({},r.srs||{},l.srs||{});
+    m.srs=Object.assign({},r.srs||{});
+    Object.keys(l.srs||{}).forEach(function(k){var a=m.srs[k],b=l.srs[k];
+      if(!a||(+b.reps||0)>(+a.reps||0)||((+b.reps||0)=== (+a.reps||0)&&(b.due||'')>(a.due||'')))m.srs[k]=b});
+    m.certificates=Object.assign({},r.certificates||{});
+    Object.keys(l.certificates||{}).forEach(function(k){var a=m.certificates[k],b=l.certificates[k];
+      if(!a||(+b.pct||0)>(+a.pct||0))m.certificates[k]=b});
     m.writing=Object.assign({},r.writing||{},l.writing||{});
     m.badges=Array.from(new Set([].concat(r.badges||[],l.badges||[])));
     m.gates=Object.assign({},r.gates||{});
@@ -143,14 +148,17 @@ function mergeState(remoteStr,localStr){
     return JSON.stringify(m);
   }catch(e){return localStr||remoteStr}
 }
+var syncQueued=false;
 function syncProgress(){
-  if(!user||!authMod||syncing)return;
+  if(!user||!authMod)return;
+  if(syncing){syncQueued=true;return}
   syncing=true;
   var ref=authMod.fs.doc(authMod.db,'mf_users',user.uid);
   authMod.fs.getDoc(ref).then(function(snap){
     var data=(snap.exists()&&snap.data())||{};
     var remote=data.progress||{}, local=localProgress();
     var merged=Object.assign({},remote,local);
+    ['mf.theme','mf.sitelang','mf.explain','mf.muted','mf.srsDir'].forEach(function(k){delete merged[k]});
     if(remote['mf.state']||local['mf.state'])
       merged['mf.state']=mergeState(remote['mf.state'],local['mf.state']);
     var stateBefore=null;try{stateBefore=localStorage.getItem('mf.state')}catch(e){}
@@ -165,7 +173,7 @@ function syncProgress(){
       photo:currentPhoto(),progress:merged,updatedAt:Date.now()},{merge:true});
   }).then(function(){if(!getFlag('mf.syncToastShown')){flag('mf.syncToastShown','1');toast('تقدمك اتحفظ في حسابك')}})
     .catch(function(){})
-    .finally(function(){syncing=false});
+    .finally(function(){syncing=false;if(syncQueued){syncQueued=false;syncProgress()}});
 }
 
 /* Stage 135: Google Identity Services — the official Google button
@@ -266,6 +274,7 @@ document.addEventListener('visibilitychange',function(){
 });
 function signOut(){
   closeMenus();
+  if(syncTimer){clearTimeout(syncTimer);syncTimer=null;syncProgress()}
   if(!authMod)return;
   authMod.a.signOut(authMod.auth).then(function(){
     /* Stage 95: clear cached identity; keep mf.lastUid only as the
