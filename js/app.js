@@ -1,5 +1,5 @@
 'use strict';
-const MF_BUILD=89;
+const MF_BUILD=90;
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const LEVELS=['A1','A2','B1','B2','C1','C2'];
@@ -243,8 +243,8 @@ let muted=store.get('muted',false);
 /* Stage 22: heavy data (deep vocab, culture, reading-comp, extra phrases,
    audio map ≈1.9MB) loads after first paint / on demand, not upfront.
    The service worker still precaches it in the background for offline. */
-const MF_LAZY={audio:'data/audio-map.js?v=89',extra:'data/extra.js?v=89',culture:'data/culture.js?v=89',rc:'data/reading-comp.js?v=89',
- libA:'data/library-a.js?v=89',libX:'data/library-extra.js?v=89',slang:'data/slang.js?v=89',libB:'data/library-b.js?v=89',libC:'data/library-c.js?v=89',lib31a:'data/library31-a.js?v=89',lib31b:'data/library31-b.js?v=89',lib51:'data/library51.js?v=89',lib73:'data/library73.js?v=89',practice:'data/practice31.js?v=89',foundA:'data/found35-a.js?v=89',foundB:'data/found35-b.js?v=89',foundC:'data/found35-c.js?v=89',deepA1:'data/deep-a1.js?v=89',deepA2:'data/deep-a2.js?v=89',deepB1:'data/deep-b1.js?v=89',deepB2:'data/deep-b2.js?v=89',deepC1:'data/deep-c1.js?v=89',deepC2:'data/deep-c2.js?v=89',freedict:'data/free-dict.js?v=89',gram75:'data/gram75.js?v=89',exam78:'data/exam78.js?v=89',tasks84:'data/tasks84.js?v=89'};
+const MF_LAZY={audio:'data/audio-map.js?v=90',extra:'data/extra.js?v=90',culture:'data/culture.js?v=90',rc:'data/reading-comp.js?v=90',
+ libA:'data/library-a.js?v=90',libX:'data/library-extra.js?v=90',slang:'data/slang.js?v=90',libB:'data/library-b.js?v=90',libC:'data/library-c.js?v=90',lib31a:'data/library31-a.js?v=90',lib31b:'data/library31-b.js?v=90',lib51:'data/library51.js?v=90',lib73:'data/library73.js?v=90',practice:'data/practice31.js?v=90',foundA:'data/found35-a.js?v=90',foundB:'data/found35-b.js?v=90',foundC:'data/found35-c.js?v=90',deepA1:'data/deep-a1.js?v=90',deepA2:'data/deep-a2.js?v=90',deepB1:'data/deep-b1.js?v=90',deepB2:'data/deep-b2.js?v=90',deepC1:'data/deep-c1.js?v=90',deepC2:'data/deep-c2.js?v=90',freedict:'data/free-dict.js?v=90',gram75:'data/gram75.js?v=90',exam78:'data/exam78.js?v=90',tasks84:'data/tasks84.js?v=90'};
 const _lazyDone={};
 /* Stage 53 load safeguards: every dynamic script gets a 20s timeout and
    one retry; failure resolves false (never hangs, never loops) and the
@@ -666,7 +666,7 @@ function viewLevel(lv){const L=D[lv];if(!L)return view404();
  </div></section>
  <section class="block"><h3 class="title">${icon('play','section-icon')} فيديوهات حوارات ومواقف — مستوى ${lv}</h3>
  <p class="muted">اسمع الموقف واقرأ الترجمة تحت كل جملة، وبعدين عيده وكرر بصوت عالي. فيديوهات كرتون متحركة بمونتاج سينمائي: لقطات قريبة على اللي بيتكلم ورد فعل اللي بيسمع، الشخصيات بتمثّل بإيديها وتعبيرات وشها وهي بتتكلم بصوتين، وكل كلمة فرنساوي بتتلوّن وهي بتتقال مع ترجمتها بالعربي، ومن غير موسيقى خالص.</p>
- <div class="video-grid">${[1,2,3,4,5,6,7,8,9,10,11,12].map(n=>{const uu=L.units[n-1];return `<figure class="video-card"><video controls preload="none" playsinline aria-label="فيديو حوار فرنسي بالترجمة" poster="assets/photos/${['croissant','cafe','study','library','library','croissant','eiffel','hero-paris','hero-paris','study','study','eiffel'][n-1]}-sm.webp" src="videos/${lv.toLowerCase()}-${n}.mp4?v=89"></video><figcaption>وحدة ${n}: ${esc(uu.titleAr)}</figcaption></figure>`}).join('')}</div></section>
+ <div class="video-grid">${[1,2,3,4,5,6,7,8,9,10,11,12].map(n=>{const uu=L.units[n-1];return `<figure class="video-card"><video controls preload="none" playsinline aria-label="فيديو حوار فرنسي بالترجمة" poster="assets/photos/${['croissant','cafe','study','library','library','croissant','eiffel','hero-paris','hero-paris','study','study','eiffel'][n-1]}-sm.webp" src="videos/${lv.toLowerCase()}-${n}.mp4?v=90"></video><figcaption>وحدة ${n}: ${esc(uu.titleAr)}</figcaption></figure>`}).join('')}</div></section>
  <section class="block"><h3 class="title">${icon('globe','section-icon')} تعبيرات وثقافة — مستوى ${lv}</h3>
  <p class="muted">32 تعبيرًا اصطلاحيًا و16 تعبير عامية وسجلات كلام و8 ملاحظات ثقافية عن فرنسا والعالم الناطق بالفرنساوي، كلها بصوتها المسجل وعلى قد مستواك.</p>
  <p><a class="btn" href="#/culture/${lv}">افتح تعبيرات وثقافة ${lv}</a></p></section>`}
@@ -783,7 +783,7 @@ function viewLesson(lv,id){const L=D[lv],u=L?.units.find(x=>x.id===+id);if(!u)re
   if(deep.dialogue&&deep.dialogue.length)steps.push(['حوار موقف كامل','message','step-deep-dialogue',
    `<p class="muted">موقف حقيقي كامل — اسمع كل سطر وكرره، وبعدين مثّل الحوار بصوت عالي لوحدك.</p><div class="dialogue">
    ${deep.dialogue.map((d,i)=>`<div class="bubble ${i%2?'alt':''}"><span class="fr" lang="fr">${esc(d[1])}</span> ${speakBtn(d[1])}<br><span class="muted">${esc(d[2])}</span></div>`).join('')}</div>
-   ${`<p class="muted">نفس الموقف فيديو كرتون متحرك بالترجمة:</p><figure class="video-card lesson-video"><video controls preload="none" playsinline aria-label="فيديو حوار فرنسي بالترجمة" src="videos/${lv.toLowerCase()}-${u.id}.mp4?v=89"></video></figure>`}`]);
+   ${`<p class="muted">نفس الموقف فيديو كرتون متحرك بالترجمة:</p><figure class="video-card lesson-video"><video controls preload="none" playsinline aria-label="فيديو حوار فرنسي بالترجمة" src="videos/${lv.toLowerCase()}-${u.id}.mp4?v=90"></video></figure>`}`]);
   if(deep.dialogue&&deep.dialogue.length>=6)steps.push(['تدريب استماع','volume','step-listening',
    `<p class="muted">اسمع الجملة من غير ما تقرأها، واختار معناها الصح. ده تدريب ودنك على الفرنساوي الحقيقي — عيد الصوت وبطّئه لو احتجت.</p><div id="listenBox"></div><div id="listenResult"></div>`]);
   if(deep.reading)steps.push(['قراءة موسّعة','book','step-deep-reading',
@@ -2151,6 +2151,8 @@ function viewSounds(){main.innerHTML=`<h2 class="title">${icon('headphones','sec
    stats row, edit sheet) + photo edit + verification requests.
    Public view (#/u/uid) shows name + photo + badge ONLY; email is
    owner-private and never written to the public document. */
+const DEV_CROWN=`<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M3 8.5 7.2 12 12 5l4.8 7L21 8.5 19.4 18H4.6L3 8.5Zm1.8 11h14.4v2H4.8v-2Z"/></svg>`;
+function devPillHTML(){return `<span class="dev-pill" title="مطوّر MF" aria-label="مطوّر MF">${DEV_CROWN}<span>المطوّر</span></span>`}
 function profileAvatarHTML(photo,name,cls){
  return photo?`<img class="${cls}" src="${esc(photo)}" alt="" referrerpolicy="no-referrer">`
   :`<span class="${cls} profile-ava-empty" aria-hidden="true">${esc((name||'؟').trim().charAt(0))}</span>`}
@@ -2174,10 +2176,12 @@ function viewProfile(){
   <div class="tt-head">
    <label class="tt-ava-wrap" title="غيّر صورتك">
     ${profileAvatarHTML(photo,u.displayName,'tt-ava')}
+    ${dev?`<span class="dev-crown dev-crown-lg" title="المطوّر" aria-label="المطوّر">${DEV_CROWN}</span>`:''}
     <span class="tt-ava-edit" aria-hidden="true">✎</span>
     <input type="file" id="profilePhoto" accept="image/*" hidden>
    </label>
    <h1 class="tt-name">${esc(u.displayName||'طالب MF')}${verified?' <span class="verified-badge" title="حساب موثّق" aria-label="حساب موثّق"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#1d9bf0" d="M12 1.7l2.5 2 3.1-.5 1 3 3 1-.5 3.1 2 2.5-2 2.5.5 3.1-3 1-1 3-3.1-.5-2.5 2-2.5-2-3.1.5-1-3-3-1 .5-3.1-2-2.5 2-2.5-.5-3.1 3-1 1-3 3.1.5z"/><path fill="#fff" d="m10.6 15.6-3-3 1.4-1.4 1.6 1.6 4.4-4.4 1.4 1.4z"/></svg></span>':''}</h1>
+   ${dev?`<p class="dev-pill-row">${devPillHTML()}</p>`:''}
    <div class="tt-stats" aria-label="ملخص تقدمك">
     <div><strong>${done}</strong><small>وحدة</small></div>
     <div><strong>${state.xp}</strong><small>نقطة</small></div>
@@ -2258,8 +2262,9 @@ function viewPublicProfile(uid){
   if(!p){main.innerHTML='<div class="card"><h1 class="title">ملف طالب</h1><p>الملف ده مش موجود.</p><p><a class="btn gold" href="#/home">ارجع للرئيسية</a></p></div>';return}
   /* Public: name + photo + badge ONLY — no email, no progress. */
   main.innerHTML=`<div class="tt-profile">
-   <div class="tt-head">${profileAvatarHTML(p.photo,p.name,'tt-ava')}
+   <div class="tt-head"><span class="tt-ava-wrap">${profileAvatarHTML(p.photo,p.name,'tt-ava')}${p.developer?`<span class="dev-crown dev-crown-lg" title="المطوّر" aria-label="المطوّر">${DEV_CROWN}</span>`:''}</span>
    <h1 class="tt-name">${esc(p.name)}${p.verified?' <span class="verified-badge" title="حساب موثّق" aria-label="حساب موثّق"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#1d9bf0" d="M12 1.7l2.5 2 3.1-.5 1 3 3 1-.5 3.1 2 2.5-2 2.5.5 3.1-3 1-1 3-3.1-.5-2.5 2-2.5-2-3.1.5-1-3-3-1 .5-3.1-2-2.5 2-2.5-.5-3.1 3-1 1-3 3.1.5z"/><path fill="#fff" d="m10.6 15.6-3-3 1.4-1.4 1.6 1.6 4.4-4.4 1.4 1.4z"/></svg></span>':''}</h1>
+   ${p.developer?`<p class="dev-pill-row">${devPillHTML()}</p>`:''}
    </div></div>`;
  }).catch(fail);
 }

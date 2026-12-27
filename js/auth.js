@@ -16,6 +16,10 @@ var DEV_EMAIL='mohamedmosha142@gmail.com'; /* Stage 62: ONLY the developer's log
 var publicProfile=null, verifyStatus=null;
 function isDev(u){return !!(u&&u.email&&u.email.toLowerCase()===DEV_EMAIL)}
 function isVerified(u){return isDev(u)||!!(publicProfile&&publicProfile.verified)}
+var CROWN='<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M3 8.5 7.2 12 12 5l4.8 7L21 8.5 19.4 18H4.6L3 8.5Zm1.8 11h14.4v2H4.8v-2Z"/></svg>';
+function devPillHTML(){return '<span class="dev-pill" title="مطوّر MF">'+CROWN+'<span>المطوّر</span></span>'}
+function devCrownHTML(){return '<span class="dev-crown" title="المطوّر">'+CROWN+'</span>'}
+function drawerDevHTML(name){return '<span class="drawer-dev"><strong>'+esc(name||'طالب MF')+'</strong>'+devPillHTML()+'</span>'}
 function badgeHTML(u){return isVerified(u)?' <span class="verified-badge" title="حساب موثّق" aria-label="حساب موثّق"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#1d9bf0" d="M12 1.7l2.5 2 3.1-.5 1 3 3 1-.5 3.1 2 2.5-2 2.5.5 3.1-3 1-1 3-3.1-.5-2.5 2-2.5-2-3.1.5-1-3-3-1 .5-3.1-2-2.5 2-2.5-.5-3.1 3-1 1-3 3.1.5z"/><path fill="#fff" d="m10.6 15.6-3-3 1.4-1.4 1.6 1.6 4.4-4.4 1.4 1.4z"/></svg></span>':''}
 /* Stage 68: custom photo must win everywhere, instantly. It is cached
    on-device (keyed by uid) the moment it is set/loaded, so entry never
@@ -34,7 +38,7 @@ function loadPublicProfile(){
   return authMod.fs.getDoc(publicRef(user.uid)).then(function(snap){
     if(snap.exists()){publicProfile=snap.data()||{}}
     else{
-      publicProfile={name:user.displayName||'',photo:user.photoURL||'',verified:isDev(user)};
+      publicProfile={name:user.displayName||'',photo:user.photoURL||'',verified:isDev(user),developer:isDev(user)};
       return authMod.fs.setDoc(publicRef(user.uid),publicProfile,{merge:true}).then(function(){return publicProfile});
     }
     /* Keep public name/photo fresh, never email. Dev stays verified.
@@ -45,7 +49,7 @@ function loadPublicProfile(){
     if(publicProfile.photo&&publicProfile.photo.indexOf('data:')===0)cachePhoto(user.uid,publicProfile.photo);
     else if(cached)patch.photo=cached;
     else if(!publicProfile.photo&&user.photoURL)patch.photo=user.photoURL;
-    if(isDev(user))patch.verified=true;
+    if(isDev(user)){patch.verified=true;patch.developer=true}
     publicProfile=Object.assign({},publicProfile,patch);
     return authMod.fs.setDoc(publicRef(user.uid),patch,{merge:true}).then(function(){return publicProfile});
   }).then(function(){render();return publicProfile}).catch(function(){return publicProfile});
@@ -78,7 +82,7 @@ function boot(){
     var app=m[0].initializeApp(window.MF_FIREBASE);
     authMod={a:m[1],auth:m[1].getAuth(app),fs:m[2],db:m[2].getFirestore(app)};
     authMod.auth.languageCode='ar';
-    m[1].onAuthStateChanged(authMod.auth,function(u){user=u;publicProfile=null;verifyStatus=null;flag('mf.signedIn',u?'1':null);if(u)flag('mf.lastUid',u.uid);flag('mf.displayName',u&&u.displayName?u.displayName:null);render();if(u){loadPublicProfile().then(loadVerifyStatus);syncProgress()}});
+    m[1].onAuthStateChanged(authMod.auth,function(u){user=u;publicProfile=null;verifyStatus=null;flag('mf.signedIn',u?'1':null);flag('mf.isDev',u&&isDev(u)?'1':null);if(u)flag('mf.lastUid',u.uid);flag('mf.displayName',u&&u.displayName?u.displayName:null);render();if(u){loadPublicProfile().then(loadVerifyStatus);syncProgress()}});
     /* Complete a redirect sign-in (iOS / popup-blocked fallback).
        getRedirectResult surfaces errors (e.g. unauthorized domain)
        that onAuthStateChanged alone would swallow. */
@@ -93,7 +97,7 @@ function boot(){
   return bootP;
 }
 function localProgress(){
-  var out={},skip={'mf.reloadedFor':1,'mf.signedIn':1,'mf.displayName':1,'mf.authRedirect':1,'mf.lastSyncAt':1,'mf.lastUid':1,'mf.syncToastShown':1};
+  var out={},skip={'mf.reloadedFor':1,'mf.signedIn':1,'mf.displayName':1,'mf.authRedirect':1,'mf.lastSyncAt':1,'mf.lastUid':1,'mf.syncToastShown':1,'mf.isDev':1};
   try{for(var i=0;i<localStorage.length;i++){var k=localStorage.key(i);
     if(k&&k.indexOf('mf.')===0&&!skip[k]&&k.indexOf('mf.customPhoto.')!==0)out[k]=localStorage.getItem(k)}}catch(e){}
   return out;
@@ -173,7 +177,7 @@ function signOut(){
   closeMenus();
   if(!authMod)return;
   authMod.a.signOut(authMod.auth).then(function(){
-    flag('mf.signedIn',null);flag('mf.displayName',null);
+    flag('mf.signedIn',null);flag('mf.displayName',null);flag('mf.isDev',null);
     toast('خرجت من حسابك، تقدمك محفوظ على الجهاز');
   }).catch(function(){toast('حصلت مشكلة في الخروج، جرب تاني')});
 }
@@ -195,12 +199,16 @@ function render(){
     if(user){
       /* Stage 63: avatar ONLY in header/drawer — no name beside it;
          tapping it opens the profile page. */
-      el.innerHTML='<a class="user-chip" href="#/profile" aria-label="الملف الشخصي">'
+      var dev=isDev(user);
+      el.innerHTML='<a class="user-chip'+(dev?' dev-chip':'')+'" href="#/profile" aria-label="الملف الشخصي'+(dev?' — المطوّر':'')+'">'
         +(currentPhoto()?'<img src="'+esc(currentPhoto())+'" alt="" width="34" height="34" referrerpolicy="no-referrer">'
                         :'<span class="user-ava" aria-hidden="true">'+esc(initials(user.displayName))+'</span>')
-        +'</a>';
+        +(dev?devCrownHTML():'')+'</a>'
+        +(dev&&el.id==='drawerAuth'?drawerDevHTML(user.displayName):'');
     }else if(getFlag('mf.signedIn')==='1'&&cachedPhoto()){
-      el.innerHTML='<a class="user-chip" href="#/profile" aria-label="الملف الشخصي"><img src="'+esc(cachedPhoto())+'" alt="" width="34" height="34"></a>';
+      var cdev=getFlag('mf.isDev')==='1';
+      el.innerHTML='<a class="user-chip'+(cdev?' dev-chip':'')+'" href="#/profile" aria-label="الملف الشخصي'+(cdev?' — المطوّر':'')+'"><img src="'+esc(cachedPhoto())+'" alt="" width="34" height="34">'+(cdev?devCrownHTML():'')+'</a>'
+        +(cdev&&el.id==='drawerAuth'?drawerDevHTML(getFlag('mf.displayName')):'');
     }else{
       el.innerHTML='<button type="button" class="login-btn">تسجيل الدخول</button>';
       el.querySelector('.login-btn').addEventListener('click',openModal);
@@ -327,7 +335,7 @@ function fetchPublicProfile(uid){
       if(!snap.exists())return null;
       var d=snap.data()||{};
       /* Public view: name + photo + badge ONLY. Email never leaves owner doc. */
-      return {name:d.name||'طالب MF',photo:d.photo||'',verified:!!d.verified};
+      return {name:d.name||'طالب MF',photo:d.photo||'',verified:!!d.verified,developer:!!d.developer};
     });
   });
 }

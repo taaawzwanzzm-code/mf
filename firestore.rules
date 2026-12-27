@@ -1,7 +1,7 @@
 rules_version = '2';
 // MF Stage 62. Publish in Firebase console > Firestore > Rules.
 // mf_users/{uid}: private progress + email, owner only.
-// mf_public/{uid}: name + photo + verified ONLY (never email), public read.
+// mf_public/{uid}: name + photo + verified/developer ONLY (never email), public read.
 //   Owner may edit name/photo but cannot self-verify; admin can verify.
 // mf_verify_requests/{uid}: owner creates pending request; admin reviews.
 service cloud.firestore {
@@ -18,11 +18,16 @@ service cloud.firestore {
       allow create: if request.auth != null && request.auth.uid == uid
         && (!('verified' in request.resource.data)
             || request.resource.data.verified == false
+            || isAdmin())
+        && (!('developer' in request.resource.data)
+            || request.resource.data.developer == false
             || isAdmin());
       allow update: if isAdmin()
         || (request.auth != null && request.auth.uid == uid
             && (!('verified' in request.resource.data)
-                || request.resource.data.verified == resource.data.verified));
+                || request.resource.data.verified == resource.data.verified)
+            && (!('developer' in request.resource.data)
+                || request.resource.data.developer == resource.data.get('developer', false)));
       allow delete: if isAdmin();
     }
     match /mf_verify_requests/{uid} {

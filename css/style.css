@@ -1865,3 +1865,24 @@ body.scrolled .topbar{box-shadow:0 6px 24px rgba(11,30,75,.10)}
 }
 .drawer-head .brand{background:transparent}
 .drawer-head .brand:focus:not(:focus-visible),.drawer-close:focus:not(:focus-visible){outline:none}
+
+/* Stage 87 — developer distinction (ready role-badge pattern:
+   gold crown pill beside the name + crown seal on the avatar,
+   clearly different from the blue verified seal). */
+.dev-pill{display:inline-flex;align-items:center;gap:.38rem;padding:.34rem .85rem;border-radius:999px;
+  background:linear-gradient(135deg,#f6c453,#d4a017 55%,#b8860b);color:#231a02;font-weight:900;font-size:.92rem;
+  line-height:1.2;border:1px solid #8a6408;box-shadow:0 4px 14px rgba(212,160,23,.45)}
+.dev-pill svg{width:1.15em;height:1.15em;flex:none}
+.dev-pill-row{margin:.55rem 0 0;text-align:center}
+.dev-crown{position:absolute;inset-inline-end:-5px;bottom:-5px;width:20px;height:20px;display:grid;place-items:center;
+  border-radius:50%;background:linear-gradient(135deg,#f6c453,#d4a017);color:#231a02;
+  border:2px solid var(--surface,#fff);box-shadow:0 3px 10px rgba(212,160,23,.55);z-index:2}
+.dev-crown svg{width:12px;height:12px}
+.dev-crown-lg{width:34px;height:34px;inset-inline-end:-2px;bottom:2px}
+.dev-crown-lg svg{width:20px;height:20px}
+.user-chip.dev-chip{position:relative;overflow:visible;border-color:#d4a017;
+  box-shadow:0 0 0 2px rgba(212,160,23,.45),0 4px 14px rgba(212,160,23,.35)}
+.drawer-auth{display:flex;align-items:center;gap:.7rem}
+.drawer-dev{display:grid;gap:.3rem;justify-items:start;min-width:0}
+.drawer-dev strong{font-size:1.02rem;line-height:1.3;overflow-wrap:anywhere}
+.drawer-dev .dev-pill{font-size:.82rem;padding:.26rem .7rem}
