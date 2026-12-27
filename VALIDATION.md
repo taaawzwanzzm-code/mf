@@ -273,3 +273,9 @@ exam recordings.
   dark verified styled; B1 exam start renders 2 document players +
   104 options under wrapped JS; theme toggle + drawer work.
   Site files 19,062 (< 19,600).
+
+## Stage 80 (build 83) — idioms/slang/culture doubled
+- Content: +96 original idioms (16/level -> 32/level, 192 site), +48 slang/register items (8/level -> 16/level, 96 site; 46 عامية / 31 محايد / 19 رسمي), +24 culture/Francophone notes (4/level -> 8/level, 48 site). Every item: Arabic meaning, French example + Arabic translation (notes: Arabic body). No duplicate French headwords vs existing idioms/slang (checked normalized).
+- Audio: 312 new spoken texts, 308 new Piper siwis MP3s (sha256[:12] in audio/sent/), 4 reused existing recordings; audio map 17,228 -> 17,536 entries, 0 missing, 0 files under 1 KB. Site files 19,062 -> 19,370 (< 19,500 cap for this stage, Cloudflare 20k).
+- Search/dictionary: slang + culture notes added to allPhrases (previously idioms only), Arabic example/note body searchable, register pill + culture link in dictionary cards; dictionary total 5,400 words + 1,488 phrases/expressions. Culture page shows honest counts (192/96/48 site, 32/16/8 per level).
+- Headless Chrome 390px mobile: culture A1/B2/C2 render 48 items (32 idioms + 16 slang) + 8 notes each, headings show (32)/(8)/(16); search finds new slang (kiffer, la bagnole), new idiom (avoir un coup de cœur, avoir un chat dans la gorge) and culture note by Arabic (العلمانية); dictionary finds se barrer with register pill and example; new idiom audio button fetched MP3 200; overflow 0 on culture/search/dictionary, page errors 0 (only sandbox Google-Fonts tunnel failures). node --check clean on app.js/app.min.js/culture.js/slang.js/audio-map.js; budgets OK (app.min 244.7/255 KB, precache 476.1/495 KB).

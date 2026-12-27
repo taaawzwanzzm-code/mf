@@ -1,3 +1,4 @@
+/* MF slang/registers per level (16/level; Stage 80 doubled 8->16). Original content, Piper siwis audio. */
 window.MF_SLANG = {
   A1: [
     { fr: "Salut !", ar: "أهلًا! (تحية غير رسمية)", reg: "عامية", ex: "Salut, Karim ! Tu vas bien ?", exAr: "أهلًا يا كريم! إنت كويس؟" },
@@ -7,7 +8,15 @@ window.MF_SLANG = {
     { fr: "S'il vous plaît", ar: "من فضلك (بصيغة الاحترام)", reg: "رسمي", ex: "Un café, s'il vous plaît.", exAr: "قهوة واحدة، من فضلك." },
     { fr: "D'accord", ar: "تمام / موافق", reg: "محايد", ex: "On se voit à midi ? — D'accord.", exAr: "نتقابل الساعة اتناشر؟ — تمام." },
     { fr: "À tout à l'heure", ar: "أشوفك بعدين", reg: "محايد", ex: "Je pars maintenant. À tout à l'heure !", exAr: "أنا ماشي دلوقتي. أشوفك بعدين!" },
-    { fr: "Bon appétit !", ar: "بالهنا والشفا!", reg: "محايد", ex: "Le repas est prêt. Bon appétit !", exAr: "الأكل جاهز. بالهنا والشفا!" }
+    { fr: "Bon appétit !", ar: "بالهنا والشفا!", reg: "محايد", ex: "Le repas est prêt. Bon appétit !", exAr: "الأكل جاهز. بالهنا والشفا!" },
+    { fr: "Coucou !", ar: "أهلًا! (تحية خفيفة وودودة)", reg: "عامية", ex: "Coucou, tu es là ?", exAr: "أهلًا، إنت هنا؟" },
+    { fr: "Ça va bien, merci.", ar: "أنا كويس، شكرًا", reg: "محايد", ex: "Ça va bien, merci. Et toi ?", exAr: "أنا كويس، شكرًا. وإنت؟" },
+    { fr: "À demain !", ar: "أشوفك بكرة!", reg: "محايد", ex: "Au revoir, à demain !", exAr: "مع السلامة، أشوفك بكرة!" },
+    { fr: "Bonne journée !", ar: "يومك سعيد!", reg: "محايد", ex: "Merci, bonne journée !", exAr: "شكرًا، يومك سعيد!" },
+    { fr: "Excuse-moi", ar: "معلش / لو سمحت (لصاحبك)", reg: "عامية", ex: "Excuse-moi, où sont les toilettes ?", exAr: "لو سمحت، فين الحمّام؟" },
+    { fr: "Je ne sais pas", ar: "معرفش", reg: "محايد", ex: "Je ne sais pas, demande au professeur.", exAr: "معرفش، اسأل الأستاذ." },
+    { fr: "Bien sûr !", ar: "أكيد طبعًا!", reg: "محايد", ex: "Tu viens avec nous ? — Bien sûr !", exAr: "هتيجي معانا؟ — أكيد طبعًا!" },
+    { fr: "Avec plaisir", ar: "بكل سرور", reg: "محايد", ex: "Un thé ? — Avec plaisir, merci.", exAr: "شاي؟ — بكل سرور، شكرًا." }
   ],
   A2: [
     { fr: "Ça marche", ar: "ماشي / ينفع كده", reg: "عامية", ex: "On se retrouve à six heures ? — Ça marche.", exAr: "نتقابل الساعة ستة؟ — ماشي." },
@@ -17,7 +26,15 @@ window.MF_SLANG = {
     { fr: "En fait", ar: "في الحقيقة / أصل الموضوع...", reg: "محايد", ex: "En fait, je ne connais pas cette ville.", exAr: "في الحقيقة، أنا معرفش المدينة دي." },
     { fr: "Du coup", ar: "عشان كده / فبالتالي", reg: "عامية", ex: "Il pleuvait, du coup on est restés à la maison.", exAr: "كانت بتمطر، عشان كده قعدنا في البيت." },
     { fr: "Quand même", ar: "برضه / مع ذلك", reg: "محايد", ex: "C'est cher, mais je vais l'acheter quand même.", exAr: "ده غالي، بس هشتريه برضه." },
-    { fr: "Ça dépend", ar: "على حسب", reg: "محايد", ex: "Tu travailles le samedi ? — Ça dépend.", exAr: "بتشتغل يوم السبت؟ — على حسب." }
+    { fr: "Ça dépend", ar: "على حسب", reg: "محايد", ex: "Tu travailles le samedi ? — Ça dépend.", exAr: "بتشتغل يوم السبت؟ — على حسب." },
+    { fr: "Pas mal !", ar: "مش وحش! / كويس!", reg: "عامية", ex: "Ton dessin est pas mal !", exAr: "رسمتك كويسة مش وحشة!" },
+    { fr: "C'est vrai ?", ar: "بجد؟ / صحيح الكلام ده؟", reg: "محايد", ex: "C'est vrai ? Tu pars demain ?", exAr: "بجد؟ إنت مسافر بكرة؟" },
+    { fr: "Je rigole", ar: "أنا بهزّر", reg: "عامية", ex: "Ne te fâche pas, je rigole !", exAr: "ما تزعلش، أنا بهزّر!" },
+    { fr: "À plus !", ar: "أشوفك بعدين! (اختصار عامي)", reg: "عامية", ex: "Je pars, à plus !", exAr: "أنا ماشي، أشوفك بعدين!" },
+    { fr: "Bon courage !", ar: "ربنا يقويك / بالتوفيق في تعبك", reg: "محايد", ex: "Bon courage pour ton examen !", exAr: "ربنا يقويك في امتحانك!" },
+    { fr: "Ça me plaît", ar: "ده عاجبني", reg: "محايد", ex: "Cette chanson me plaît beaucoup.", exAr: "الأغنية دي عاجباني جدًا." },
+    { fr: "On y va !", ar: "يلا بينا!", reg: "عامية", ex: "On y va, le bus arrive !", exAr: "يلا بينا، الأتوبيس جاي!" },
+    { fr: "Je suis crevé", ar: "أنا تعبان جدًا ومهدود", reg: "عامية", ex: "Après ce voyage, je suis crevé.", exAr: "بعد السفر ده أنا تعبان جدًا ومهدود." }
   ],
   B1: [
     { fr: "Ça me dit bien", ar: "الفكرة عاجباني / موافق عليها", reg: "عامية", ex: "Un film ce soir ? — Oui, ça me dit bien.", exAr: "نشوف فيلم الليلة؟ — أيوه، الفكرة عاجباني." },
@@ -27,7 +44,15 @@ window.MF_SLANG = {
     { fr: "N'importe quoi !", ar: "أي كلام! / كلام فارغ!", reg: "عامية", ex: "Il dit que le train part à minuit. N'importe quoi !", exAr: "بيقول إن القطر بيتحرك نص الليل. أي كلام!" },
     { fr: "Ça y est", ar: "خلاص كده / تم", reg: "عامية", ex: "Ça y est, j'ai terminé mon travail.", exAr: "خلاص كده، أنا خلّصت شغلي." },
     { fr: "À mon avis", ar: "في رأيي", reg: "محايد", ex: "À mon avis, ce livre est très intéressant.", exAr: "في رأيي، الكتاب ده ممتع جدًا." },
-    { fr: "Bref", ar: "باختصار / المهم", reg: "محايد", ex: "On a parlé longtemps. Bref, on est d'accord.", exAr: "اتكلمنا كتير. المهم، إحنا متفقين." }
+    { fr: "Bref", ar: "باختصار / المهم", reg: "محايد", ex: "On a parlé longtemps. Bref, on est d'accord.", exAr: "اتكلمنا كتير. المهم، إحنا متفقين." },
+    { fr: "Ça m'énerve", ar: "ده بيعصّبني", reg: "عامية", ex: "Ce bruit m'énerve vraiment.", exAr: "الدوشة دي بتعصّبني بجد." },
+    { fr: "C'est génial !", ar: "ده رائع جدًا!", reg: "عامية", ex: "C'est génial, tu as réussi !", exAr: "ده رائع، إنت نجحت!" },
+    { fr: "Laisse tomber", ar: "سيبك منه / انسَ الموضوع", reg: "عامية", ex: "Laisse tomber, ce n'est pas important.", exAr: "سيبك منه، الموضوع مش مهم." },
+    { fr: "Tu rigoles ?", ar: "إنت بتهزّر؟ (مش معقول)", reg: "عامية", ex: "Tu rigoles ? C'est impossible !", exAr: "إنت بتهزّر؟ ده مستحيل!" },
+    { fr: "Ça roule", ar: "ماشية تمام / كله تمام", reg: "عامية", ex: "Comment va le travail ? — Ça roule.", exAr: "الشغل عامل إيه؟ — ماشي تمام." },
+    { fr: "Je te jure", ar: "أقسم لك / والله", reg: "عامية", ex: "Je te jure, c'est la vérité.", exAr: "أقسم لك، دي الحقيقة." },
+    { fr: "Pas question !", ar: "مستحيل! / مش ممكن أبدًا", reg: "عامية", ex: "Partir sans toi ? Pas question !", exAr: "أمشي من غيرك؟ مستحيل!" },
+    { fr: "C'est nul", ar: "ده وحش جدًا / مالوش لازمة", reg: "عامية", ex: "Ce film est nul, on part ?", exAr: "الفيلم ده وحش جدًا، نمشي؟" }
   ],
   B2: [
     { fr: "Franchement", ar: "بصراحة", reg: "محايد", ex: "Franchement, je préfère la première solution.", exAr: "بصراحة، أنا بفضّل الحل الأول." },
@@ -37,7 +62,15 @@ window.MF_SLANG = {
     { fr: "Se débrouiller", ar: "يتصرّف / يدبّر حاله", reg: "محايد", ex: "Ne t'inquiète pas, il sait se débrouiller tout seul.", exAr: "متقلقش، هو بيعرف يدبّر حاله لوحده." },
     { fr: "Au fur et à mesure", ar: "واحدة واحدة / بالتدريج مع الوقت", reg: "محايد", ex: "Tu comprendras au fur et à mesure.", exAr: "هتفهم واحدة واحدة مع الوقت." },
     { fr: "En revanche", ar: "في المقابل", reg: "رسمي", ex: "Ce quartier est calme ; en revanche, il est loin du centre.", exAr: "الحي ده هادي؛ في المقابل، هو بعيد عن وسط البلد." },
-    { fr: "D'ailleurs", ar: "على فكرة / وكمان", reg: "محايد", ex: "D'ailleurs, je voulais te parler de ce projet.", exAr: "على فكرة، كنت عايز أكلمك عن المشروع ده." }
+    { fr: "D'ailleurs", ar: "على فكرة / وكمان", reg: "محايد", ex: "D'ailleurs, je voulais te parler de ce projet.", exAr: "على فكرة، كنت عايز أكلمك عن المشروع ده." },
+    { fr: "bosser", ar: "يشتغل (عامية)", reg: "عامية", ex: "Il bosse dans un café le week-end.", exAr: "هو بيشتغل في قهوة في الويك إند." },
+    { fr: "un bouquin", ar: "كتاب (عامية)", reg: "عامية", ex: "Je lis un bouquin passionnant en ce moment.", exAr: "بقرأ كتاب شيّق دلوقتي." },
+    { fr: "le fric", ar: "الفلوس (عامية)", reg: "عامية", ex: "Il ne pense qu'au fric.", exAr: "هو مش بيفكر غير في الفلوس." },
+    { fr: "se barrer", ar: "يمشي ويخلع بسرعة (عامية)", reg: "عامية", ex: "Il est tard, je me barre.", exAr: "الوقت اتأخر، أنا هخلع." },
+    { fr: "un mec", ar: "راجل / صاحب (عامية)", reg: "عامية", ex: "C'est un mec très sympa.", exAr: "ده راجل لطيف جدًا." },
+    { fr: "kiffer", ar: "يحب حاجة جدًا (عامية شبابية)", reg: "عامية", ex: "Je kiffe cette musique !", exAr: "أنا بحب الموسيقى دي جدًا!" },
+    { fr: "C'est grave bien", ar: "ده حلو جدًا (عامية شبابية)", reg: "عامية", ex: "Ce restaurant est grave bien.", exAr: "المطعم ده حلو جدًا." },
+    { fr: "la galère", ar: "بهدلة ومعاناة (عامية)", reg: "عامية", ex: "Sans voiture ici, c'est la galère.", exAr: "من غير عربية هنا دي بهدلة." }
   ],
   C1: [
     { fr: "Il n'empêche que...", ar: "مع ذلك / رغم كده لسه...", reg: "محايد", ex: "Il n'empêche que le problème reste entier.", exAr: "مع ذلك، المشكلة لسه موجودة بالكامل." },
@@ -47,7 +80,15 @@ window.MF_SLANG = {
     { fr: "Mine de rien", ar: "من غير ما يبان / على الهادي كده", reg: "عامية", ex: "Mine de rien, il a beaucoup progressé cette année.", exAr: "من غير ما يبان، هو تقدّم كتير السنة دي." },
     { fr: "Quitte à...", ar: "حتى لو اضطريت إني...", reg: "محايد", ex: "Je finirai ce travail, quitte à y passer la nuit.", exAr: "هخلّص الشغل ده، حتى لو اضطريت أقضي الليل كله فيه." },
     { fr: "Faute de mieux", ar: "لعدم وجود أحسن من كده / مضطرين", reg: "محايد", ex: "Faute de mieux, nous prendrons le train de nuit.", exAr: "لعدم وجود أحسن من كده، هناخد قطر الليل." },
-    { fr: "À la limite", ar: "بالكتير / لو وصلت للحد", reg: "محايد", ex: "À la limite, je peux attendre jusqu'à vendredi.", exAr: "بالكتير، أقدر أستنى لحد يوم الجمعة." }
+    { fr: "À la limite", ar: "بالكتير / لو وصلت للحد", reg: "محايد", ex: "À la limite, je peux attendre jusqu'à vendredi.", exAr: "بالكتير، أقدر أستنى لحد يوم الجمعة." },
+    { fr: "relou", ar: "ممل ومزعج (فيرلان من lourd)", reg: "عامية", ex: "Ce cours est vraiment relou.", exAr: "الدرس ده ممل ومزعج بجد." },
+    { fr: "chelou", ar: "غريب ومريب (فيرلان من louche)", reg: "عامية", ex: "Son comportement est chelou.", exAr: "تصرفه غريب ومريب." },
+    { fr: "ouf", ar: "مجنون / مش معقول (فيرلان من fou)", reg: "عامية", ex: "C'est ouf, il a couru cinquante kilomètres !", exAr: "ده مش معقول، جري خمسين كيلو!" },
+    { fr: "zarbi", ar: "غريب عجيب (فيرلان من bizarre)", reg: "عامية", ex: "Quel rêve zarbi cette nuit !", exAr: "إيه الحلم الغريب العجيب ده الليلة دي!" },
+    { fr: "En outre", ar: "فضلًا عن كده / بالإضافة لكده", reg: "رسمي", ex: "En outre, ce projet crée des emplois.", exAr: "فضلًا عن كده، المشروع ده بيخلق فرص شغل." },
+    { fr: "Par ailleurs", ar: "ومن ناحية تانية", reg: "رسمي", ex: "Par ailleurs, les coûts restent élevés.", exAr: "ومن ناحية تانية، التكاليف لسه عالية." },
+    { fr: "Il convient de", ar: "ينبغي / من المناسب إن", reg: "رسمي", ex: "Il convient de vérifier les chiffres.", exAr: "ينبغي التحقق من الأرقام." },
+    { fr: "À titre d'exemple", ar: "على سبيل المثال", reg: "رسمي", ex: "À titre d'exemple, citons le cas de Lyon.", exAr: "على سبيل المثال، نذكر حالة مدينة ليون." }
   ],
   C2: [
     { fr: "Il va sans dire que...", ar: "غني عن القول إن...", reg: "رسمي", ex: "Il va sans dire que la qualité passe avant la quantité.", exAr: "غني عن القول إن الجودة أهم من الكمية." },
@@ -57,6 +98,14 @@ window.MF_SLANG = {
     { fr: "Tout bien pesé", ar: "بعد ما وزنّا كل حاجة / بعد تفكير", reg: "محايد", ex: "Tout bien pesé, nous avons choisi la solution la plus simple.", exAr: "بعد ما وزنّا كل حاجة، اخترنا الحل الأبسط." },
     { fr: "En tout état de cause", ar: "في كل الأحوال", reg: "رسمي", ex: "En tout état de cause, la décision sera prise demain.", exAr: "في كل الأحوال، القرار هيتاخد بكرة." },
     { fr: "Qui plus est", ar: "والأكتر من كده", reg: "رسمي", ex: "Ce texte est clair et, qui plus est, très bien écrit.", exAr: "النص ده واضح، والأكتر من كده مكتوب كويس جدًا." },
-    { fr: "Au demeurant", ar: "مع ذلك / على أي حال", reg: "رسمي", ex: "C'est un ouvrage exigeant, au demeurant remarquable.", exAr: "ده عمل صعب، ومع ذلك رائع." }
+    { fr: "Au demeurant", ar: "مع ذلك / على أي حال", reg: "رسمي", ex: "C'est un ouvrage exigeant, au demeurant remarquable.", exAr: "ده عمل صعب، ومع ذلك رائع." },
+    { fr: "Néanmoins", ar: "ومع ذلك", reg: "رسمي", ex: "Le chemin est long ; néanmoins, nous continuerons.", exAr: "الطريق طويل، ومع ذلك هنكمّل." },
+    { fr: "Dès lors", ar: "ومن هنا / وبالتالي", reg: "رسمي", ex: "Dès lors, la conclusion s'impose.", exAr: "ومن هنا، النتيجة بتفرض نفسها." },
+    { fr: "En l'espèce", ar: "في الحالة دي بالذات (لغة قانونية)", reg: "رسمي", ex: "En l'espèce, le contrat ne prévoit rien.", exAr: "في الحالة دي بالذات، العقد مش بينص على حاجة." },
+    { fr: "Au surplus", ar: "وزيادة على كده", reg: "رسمي", ex: "Au surplus, cette mesure est peu coûteuse.", exAr: "وزيادة على كده، الإجراء ده قليل التكلفة." },
+    { fr: "la bagnole", ar: "العربية (عامية)", reg: "عامية", ex: "Ma bagnole est encore en panne.", exAr: "عربيتي عطلانة تاني." },
+    { fr: "les fringues", ar: "الهدوم (عامية)", reg: "عامية", ex: "Il a acheté des fringues neuves.", exAr: "هو اشترى هدوم جديدة." },
+    { fr: "un boulot", ar: "شغل / وظيفة (عامية)", reg: "عامية", ex: "Elle a trouvé un boulot intéressant.", exAr: "هي لقت شغل شيّق." },
+    { fr: "piger", ar: "يفهم (عامية)", reg: "عامية", ex: "Tu piges ce que je veux dire ?", exAr: "إنت فاهم أنا قصدي إيه؟" }
   ]
 };

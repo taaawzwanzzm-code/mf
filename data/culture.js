@@ -1,4 +1,4 @@
-/* MF idioms/expressions + culture/Francophone notes per level (16 idioms/level).
+/* MF idioms/expressions + culture/Francophone notes per level (32 idioms, 8 notes/level; Stage 80 doubled 16->32 idioms, 4->8 notes).
    Original content. Spoken French pre-recorded with Piper fr_FR-siwis-medium
    (SIWIS corpus, CC BY 4.0) — see credits page. */
 window.MF_CULTURE={
@@ -99,6 +99,102 @@ window.MF_CULTURE={
     "تعبان",
     "Je suis fatigué après le travail.",
     "أنا تعبان بعد الشغل."
+   ],
+   [
+    "être en avance",
+    "بدري / واصل قبل المعاد",
+    "Nous sommes en avance, le cours commence à neuf heures.",
+    "إحنا بدري، الدرس بيبدأ الساعة تسعة."
+   ],
+   [
+    "être à l'heure",
+    "في معاده بالظبط",
+    "Le train est à l'heure aujourd'hui.",
+    "القطر في معاده النهاردة."
+   ],
+   [
+    "avoir le temps",
+    "عنده وقت كفاية",
+    "J'ai le temps de boire un café.",
+    "عندي وقت أشرب قهوة."
+   ],
+   [
+    "prendre son temps",
+    "ياخد وقته على مهله",
+    "Prends ton temps, il n'y a pas de problème.",
+    "خد وقتك على مهلك، مفيش مشكلة."
+   ],
+   [
+    "faire un tour",
+    "يتمشى لفة صغيرة",
+    "Après le dîner, nous faisons un tour dans le quartier.",
+    "بعد العشا بنتمشى لفة في الحي."
+   ],
+   [
+    "aller à pied",
+    "يروح ماشي على رجليه",
+    "Je vais à l'école à pied chaque matin.",
+    "بروح المدرسة ماشي كل صباح."
+   ],
+   [
+    "être chez soi",
+    "في بيته / مرتاح في مكانه",
+    "Le soir, je suis chez moi avec ma famille.",
+    "بالليل ببقى في بيتي مع عيلتي."
+   ],
+   [
+    "avoir un rendez-vous",
+    "عنده معاد",
+    "Elle a un rendez-vous chez le dentiste demain.",
+    "عندها معاد عند دكتور الأسنان بكرة."
+   ],
+   [
+    "dire bonjour",
+    "يسلّم ويقول صباح الخير",
+    "Dis bonjour à ton professeur !",
+    "سلّم على أستاذك وقوله صباح الخير!"
+   ],
+   [
+    "faire la queue",
+    "يقف في الطابور",
+    "Les gens font la queue devant la boulangerie.",
+    "الناس واقفة في الطابور قدام المخبز."
+   ],
+   [
+    "prendre le petit déjeuner",
+    "يفطر",
+    "Je prends le petit déjeuner à sept heures.",
+    "بفطر الساعة سبعة."
+   ],
+   [
+    "être en forme",
+    "صحته كويسة وفي لياقة",
+    "Tu es en forme aujourd'hui !",
+    "إنت صحتك كويسة النهاردة!"
+   ],
+   [
+    "faire du bruit",
+    "يعمل دوشة",
+    "Les enfants font du bruit dans le jardin.",
+    "العيال عاملين دوشة في الجنينة."
+   ],
+   [
+    "se coucher tard",
+    "ينام متأخر",
+    "Le vendredi, je me couche tard.",
+    "يوم الجمعة بنام متأخر."
+   ],
+   [
+    "travailler dur",
+    "يشتغل بجد وتعب",
+    "Mon père travaille dur chaque jour.",
+    "بابا بيشتغل بجد كل يوم."
+   ],
+   [
+    "apprendre par cœur",
+    "يحفظ عن ظهر قلب",
+    "J'apprends les mots nouveaux par cœur.",
+    "بحفظ الكلمات الجديدة عن ظهر قلب."
    ]
   ],
   "notes": [
@@ -121,6 +217,26 @@ window.MF_CULTURE={
     "الفرنساوي في المغرب العربي",
     "Le français au Maghreb.",
     "الفرنساوي منتشر جدًا في المغرب والجزائر وتونس في الدراسة والشغل والإدارة، وبيتخلط في الكلام اليومي مع العربي والدارجة. عشان كده تعلّمه بيفتح أبواب شغل كبيرة في المنطقة كلها."
+   ],
+   [
+    "لقب الاحترام",
+    "Monsieur, Madame.",
+    "مع الكبار أو اللي ما تعرفهمش بتقول Monsieur للراجل وMadame للست قبل الاسم أو لوحدهم في التحية. ده ذوق أساسي في فرنسا، وبيفرق جدًا في الانطباع الأول."
+   ],
+   [
+    "يوم الأحد الهادي",
+    "Le dimanche en France.",
+    "يوم الأحد في فرنسا هادي: محلات كتير بتقفل، والناس بتقضيه مع العيلة أو في تمشية. لو محتاج تشتري حاجة مهمة، خلّصها يوم السبت."
+   ],
+   [
+    "دخول المدارس",
+    "La rentrée des classes.",
+    "في أول سبتمبر بتبدأ السنة الدراسية واسمها la rentrée، ودي لحظة كبيرة في حياة العائلات الفرنسية: شنط جديدة وكتب وروتين جديد بعد أجازة الصيف الطويلة."
+   ],
+   [
+    "الفرنساوي في مصر",
+    "Le français en Égypte.",
+    "الفرنساوي له حضور قديم في مصر: مدارس فرنسية في القاهرة والإسكندرية، وجامعات ومراكز ثقافية بتدرّسه. تعلّمه بيفتح فرص في التعليم والسياحة والشغل مع شركات فرانكفونية."
    ]
   ]
  },
@@ -221,6 +337,102 @@ window.MF_CULTURE={
     "على سبيل المثال",
     "J'aime les fruits, par exemple les pommes.",
     "بحب الفاكهة، على سبيل المثال التفاح."
+   ],
+   [
+    "avoir l'intention de",
+    "ناوي يعمل حاجة",
+    "J'ai l'intention de visiter Lyon en été.",
+    "أنا ناوي أزور ليون في الصيف."
+   ],
+   [
+    "être sur le point de",
+    "على وشك يعمل حاجة",
+    "Le film est sur le point de commencer.",
+    "الفيلم على وشك يبدأ."
+   ],
+   [
+    "venir de",
+    "لسه عامل حاجة دلوقتي",
+    "Je viens de finir mes devoirs.",
+    "أنا لسه مخلّص واجبي دلوقتي."
+   ],
+   [
+    "être obligé de",
+    "مضطر يعمل حاجة",
+    "Nous sommes obligés de partir tôt demain.",
+    "إحنا مضطرين نمشي بدري بكرة."
+   ],
+   [
+    "faire de son mieux",
+    "يعمل أقصى ما عنده",
+    "Fais de ton mieux, c'est le plus important.",
+    "اعمل أقصى ما عندك، ده الأهم."
+   ],
+   [
+    "prendre soin de",
+    "يعتني بـ / يخلي باله من",
+    "Elle prend soin de sa grand-mère.",
+    "هي بتعتني بجدتها."
+   ],
+   [
+    "se passer",
+    "يحصل / يجري",
+    "Qu'est-ce qui se passe dans la rue ?",
+    "إيه اللي بيحصل في الشارع؟"
+   ],
+   [
+    "tomber amoureux",
+    "يقع في الحب",
+    "Il est tombé amoureux de cette ville.",
+    "هو وقع في حب المدينة دي."
+   ],
+   [
+    "se sentir mieux",
+    "يحس إنه أحسن",
+    "Après le repos, je me sens mieux.",
+    "بعد الراحة حاسس إني أحسن."
+   ],
+   [
+    "être en colère",
+    "غضبان",
+    "Le professeur est en colère parce que la classe est bruyante.",
+    "الأستاذ غضبان عشان الفصل عامل دوشة."
+   ],
+   [
+    "avoir honte",
+    "مكسوف / خجلان",
+    "Il a honte de son erreur.",
+    "هو مكسوف من غلطته."
+   ],
+   [
+    "passer du temps",
+    "يقضي وقت",
+    "Nous passons du temps ensemble le dimanche.",
+    "بنقضي وقت مع بعض يوم الأحد."
+   ],
+   [
+    "gagner sa vie",
+    "يكسب عيشه",
+    "Elle gagne sa vie comme professeur.",
+    "هي بتكسب عيشها كمدرّسة."
+   ],
+   [
+    "perdre son temps",
+    "يضيّع وقته",
+    "Ne perds pas ton temps avec ce jeu.",
+    "ما تضيّعش وقتك مع اللعبة دي."
+   ],
+   [
+    "changer d'avis",
+    "يغيّر رأيه",
+    "J'ai changé d'avis, je reste à la maison.",
+    "غيّرت رأيي، هقعد في البيت."
+   ],
+   [
+    "prendre une décision",
+    "ياخد قرار",
+    "Nous devons prendre une décision aujourd'hui.",
+    "لازم ناخد قرار النهاردة."
    ]
   ],
   "notes": [
@@ -243,6 +455,26 @@ window.MF_CULTURE={
     "الفرنساوي في السنغال",
     "Le français au Sénégal.",
     "في السنغال الفرنساوي هي اللغة الرسمية ولغة المدرسة والإدارة، وجنبها لغة الولوف في الكلام اليومي. داكار عاصمة ناطقة بالفرنساوي على المحيط الأطلسي."
+   ],
+   [
+    "الصيدلية والصليب الأخضر",
+    "La croix verte de la pharmacie.",
+    "الصيدلية في فرنسا بتتعرف من الصليب الأخضر المضيء بره المحل. الصيدلي هناك دوره كبير: بيديك نصيحة صحية وبيوجّهك قبل ما تروح للدكتور في الحالات البسيطة."
+   ],
+   [
+    "مترو باريس",
+    "Le métro parisien.",
+    "مترو باريس من أقدم وأكبر شبكات المترو في العالم، وكل محطة ليها اسم حي أو شخصية تاريخية. ركوبه أسرع وسيلة للتنقل في العاصمة، بس خلي بالك من الزحمة في ساعة الذروة."
+   ],
+   [
+    "الحدائق العامة",
+    "Les jardins publics.",
+    "الفرنساويين بيحبوا الحدائق العامة: قعدة على كرسي، قراية كتاب، أو لعب مع العيال. حدائق زي لوكسمبورغ في باريس جزء من الحياة اليومية مش بس للسياح."
+   ],
+   [
+    "العجل في المدينة",
+    "Le vélo en ville.",
+    "مدن فرنسية كتير بتشجع ركوب العجل بممرات مخصوصة وأنظمة تأجير بالساعة. ده بيقلل الزحمة والتلوث، وبقى جزء من صورة المدينة الحديثة هناك."
    ]
   ]
  },
@@ -343,6 +575,102 @@ window.MF_CULTURE={
     "أي كلام / أي حاجة",
     "Il dit n'importe quoi quand il est fatigué.",
     "بيقول أي كلام لما بيكون تعبان."
+   ],
+   [
+    "avoir un coup de cœur",
+    "يعجب بحاجة جدًا من أول مرة",
+    "J'ai eu un coup de cœur pour ce petit village.",
+    "عجبني القرية الصغيرة دي جدًا من أول مرة."
+   ],
+   [
+    "coûter les yeux de la tête",
+    "غالي جدًا (يكلّف عينيه)",
+    "Cette voiture coûte les yeux de la tête.",
+    "العربية دي غالية جدًا."
+   ],
+   [
+    "avoir la tête ailleurs",
+    "سرحان ومش مركّز",
+    "Pardon, j'avais la tête ailleurs pendant la réunion.",
+    "آسف، كنت سرحان ومش مركّز في الاجتماع."
+   ],
+   [
+    "mettre la main à la pâte",
+    "يساعد بنفسه في الشغل",
+    "Tout le monde a mis la main à la pâte pour préparer la fête.",
+    "الكل ساعد بنفسه في تجهيز الحفلة."
+   ],
+   [
+    "tomber dans les pommes",
+    "يغمى عليه",
+    "Il a eu si chaud qu'il est tombé dans les pommes.",
+    "الجو كان حر لدرجة إنه أغمى عليه."
+   ],
+   [
+    "avoir un chat dans la gorge",
+    "صوته مبحوح وفي حاجة في زوره",
+    "Je ne peux pas chanter, j'ai un chat dans la gorge.",
+    "مش قادر أغني، صوتي مبحوح."
+   ],
+   [
+    "poser un lapin à quelqu'un",
+    "يخلف معاد ويسيب حد مستني",
+    "Elle m'a posé un lapin hier soir.",
+    "هي خلفت معادها معايا وسيبتني مستني امبارح بالليل."
+   ],
+   [
+    "raconter des salades",
+    "يكدب ويألّف حكايات",
+    "Arrête de raconter des salades, dis la vérité !",
+    "بطّل تأليف حكايات، قول الحقيقة!"
+   ],
+   [
+    "avoir le moral",
+    "معنوياته عالية ومزاجه كويس",
+    "Après cette bonne nouvelle, elle a le moral.",
+    "بعد الخبر الحلو ده معنوياتها عالية."
+   ],
+   [
+    "être dans la lune",
+    "سرحان في عالم تاني",
+    "Tu es dans la lune aujourd'hui, écoute-moi !",
+    "إنت سرحان في عالم تاني النهاردة، اسمعني!"
+   ],
+   [
+    "donner un coup de main",
+    "يدّي مساعدة",
+    "Peux-tu me donner un coup de main avec ces cartons ?",
+    "تقدر تساعدني في الكراتين دي؟"
+   ],
+   [
+    "avoir le cafard",
+    "مزاجه وحش ومكتئب شوية",
+    "Quand il pleut, j'ai souvent le cafard.",
+    "لما الدنيا بتمطر مزاجي بيبقى وحش غالبًا."
+   ],
+   [
+    "faire la grasse matinée",
+    "ينام لوقت متأخر براحته",
+    "Le dimanche, je fais la grasse matinée.",
+    "يوم الأحد بنام لوقت متأخر براحتي."
+   ],
+   [
+    "prendre l'air",
+    "يخرج يشم هوا ويتمشى",
+    "Sortons prendre l'air après le travail.",
+    "يلا نخرج نشم هوا بعد الشغل."
+   ],
+   [
+    "être bouche bée",
+    "مذهول وساكت من الدهشة",
+    "Devant ce spectacle, les enfants étaient bouche bée.",
+    "قدام العرض ده العيال كانوا مذهولين وساكتين."
+   ],
+   [
+    "casser les pieds à quelqu'un",
+    "يزعج حد جدًا ويضايقه",
+    "Ce bruit me casse les pieds depuis ce matin.",
+    "الدوشة دي مضايقاني جدًا من الصبح."
    ]
   ],
   "notes": [
@@ -365,6 +693,26 @@ window.MF_CULTURE={
     "الفرنساوي في كوت ديفوار",
     "Le français en Côte d'Ivoire.",
     "كوت ديفوار من أكبر الدول الناطقة بالفرنساوي في أفريقيا، وأبيدجان مدينتها الكبيرة مركز اقتصادي وثقافي فرانكفوني مهم، وعندهم تعبيرات محلية خاصة بيهم."
+   ],
+   [
+    "ثقافة الإضراب",
+    "Le droit de grève.",
+    "الإضراب حق دستوري في فرنسا، والفرنساويين معروفين باستخدامه للدفاع عن حقوقهم في الشغل والمعاشات. لما يحصل إضراب مواصلات، الحياة بتتلخبط، فالناس بتتابع الأخبار أول بأول."
+   ],
+   [
+    "سعر الكتاب الموحّد",
+    "Le prix unique du livre.",
+    "في فرنسا سعر الكتاب الواحد ثابت في كل المكتبات بقانون، عشان المكتبات الصغيرة ما تموتش قدام المحلات الكبيرة. ده جزء من حماية الثقافة والقراءة عندهم."
+   ],
+   [
+    "الجمعيات الأهلية",
+    "Les associations.",
+    "ملايين الفرنساويين أعضاء في جمعيات: رياضة، فن، مساعدة اجتماعية، أو بيئة. الجمعية هناك وسيلة أساسية للمشاركة في حياة الحي والمدينة."
+   ],
+   [
+    "الفرنساوي في الكاميرون",
+    "Le français au Cameroun.",
+    "الكاميرون بلد رسميًا ثنائي اللغة: فرنساوي وإنجليزي، والفرنساوي هو الغالب في الإدارة والتعليم. هتسمع فيه تعبيرات محلية ملونة مختلفة عن فرنسا."
    ]
   ]
  },
@@ -465,6 +813,102 @@ window.MF_CULTURE={
     "على العكس تمامًا",
     "Il n'est pas paresseux, loin de là.",
     "هو مش كسول، على العكس تمامًا."
+   ],
+   [
+    "tirer les vers du nez",
+    "يستدرج حد عشان يقول السر",
+    "Elle a essayé de me tirer les vers du nez, sans succès.",
+    "حاولت تستدرجني أقول السر، من غير نتيجة."
+   ],
+   [
+    "mettre les pieds dans le plat",
+    "يقول كلام محرج من غير قصد",
+    "En parlant de son âge, il a mis les pieds dans le plat.",
+    "لما اتكلم عن سنها قال كلام محرج من غير قصد."
+   ],
+   [
+    "avoir d'autres chats à fouetter",
+    "عنده حاجات أهم يعملها",
+    "Je ne peux pas t'aider maintenant, j'ai d'autres chats à fouetter.",
+    "مش قادر أساعدك دلوقتي، عندي حاجات أهم."
+   ],
+   [
+    "ne pas être dans son assiette",
+    "مش على بعضه وتعبان شوية",
+    "Tu as l'air fatigué, tu n'es pas dans ton assiette ?",
+    "شكلك تعبان، إنت مش على بعضك؟"
+   ],
+   [
+    "jeter l'éponge",
+    "يستسلم ويوقف المحاولة",
+    "Après trois échecs, il a jeté l'éponge.",
+    "بعد تلات مرات فشل استسلم ووقف المحاولة."
+   ],
+   [
+    "prendre le taureau par les cornes",
+    "يواجه المشكلة بشجاعة ومباشرة",
+    "Il faut prendre le taureau par les cornes et parler au directeur.",
+    "لازم نواجه المشكلة بشجاعة ونتكلم مع المدير."
+   ],
+   [
+    "avoir le cœur sur la main",
+    "كريم وبيحب يساعد الناس",
+    "Ma voisine a le cœur sur la main, elle aide tout le monde.",
+    "جارتي كريمة وبتحب تساعد كل الناس."
+   ],
+   [
+    "coûter un bras",
+    "غالي جدًا",
+    "Réparer cette montre va coûter un bras.",
+    "تصليح الساعة دي هيبقى غالي جدًا."
+   ],
+   [
+    "être sur la même longueur d'onde",
+    "متفاهمين وعلى نفس الموجة",
+    "Avec mon collègue, nous sommes sur la même longueur d'onde.",
+    "أنا وزميلي متفاهمين وعلى نفس الموجة."
+   ],
+   [
+    "mettre la charrue avant les bœufs",
+    "يستعجل ويعكس ترتيب الخطوات",
+    "Tu mets la charrue avant les bœufs : apprends d'abord les bases.",
+    "إنت بتعكس الترتيب: اتعلم الأساسيات الأول."
+   ],
+   [
+    "voir le bout du tunnel",
+    "يشوف نهاية الصعوبات قربت",
+    "Après des mois difficiles, nous voyons enfin le bout du tunnel.",
+    "بعد شهور صعبة أخيرًا شايفين نهاية الصعوبات قربت."
+   ],
+   [
+    "faire d'une pierre deux coups",
+    "يضرب عصفورين بحجر واحد",
+    "En allant au marché, je fais d'une pierre deux coups.",
+    "وأنا رايح السوق بضرب عصفورين بحجر واحد."
+   ],
+   [
+    "avoir la main verte",
+    "شاطر في الزرع والنباتات",
+    "Ma mère a la main verte, son jardin est magnifique.",
+    "ماما شاطرة في الزرع، وجنينتها رائعة."
+   ],
+   [
+    "rentrer dans l'ordre",
+    "ترجع الأمور لطبيعتها",
+    "Après la tempête, tout est rentré dans l'ordre.",
+    "بعد العاصفة كل حاجة رجعت لطبيعتها."
+   ],
+   [
+    "prendre ses distances",
+    "يبعد وياخد مسافة",
+    "Depuis ce conflit, il a pris ses distances avec son ami.",
+    "من ساعة الخلاف ده وهو واخد مسافة من صاحبه."
+   ],
+   [
+    "tenir la route",
+    "يستحمل ويبقى منطقي ومقنع",
+    "Son argument ne tient pas la route.",
+    "حجته مش منطقية ومش مقنعة."
    ]
   ],
   "notes": [
@@ -487,6 +931,26 @@ window.MF_CULTURE={
     "الفرنساوي في هايتي",
     "Le français en Haïti.",
     "هايتي دولة ناطقة بالفرنساوي والكريول الهايتي في الكاريبي، وهي أول جمهورية مستقلة في أمريكا اللاتينية. الفرنساوي هناك لغة التعليم الرسمي والأدب."
+   ],
+   [
+    "العلمانية الفرنسية",
+    "La laïcité en France.",
+    "العلمانية laïcité مبدأ أساسي في الجمهورية الفرنسية: الدولة محايدة دينيًا، والمدرسة العامة مكان محايد. فهم المبدأ ده مهم لأي حد بيعيش أو بيشتغل في فرنسا."
+   ],
+   [
+    "سباق فرنسا للعجل",
+    "Le Tour de France.",
+    "سباق Tour de France للعجل حدث رياضي وشعبي ضخم كل صيف، بيعدي على مدن وقرى البلد كلها. الناس بتخرج تتفرج من الشوارع، وهو واجهة سياحية لفرنسا."
+   ],
+   [
+    "بلد الجبن",
+    "Les fromages de France.",
+    "فرنسا مشهورة بمئات أنواع الجبن، وكل منطقة ليها نوعها وطريقتها. الجبن عندهم مش مجرد أكل، ده تراث وحرفة بتتورث جيل بعد جيل."
+   ],
+   [
+    "الفرنساوي في مالي",
+    "Le français au Mali.",
+    "الفرنساوي لغة رسمية ولغة تعليم في مالي، جنب لغات محلية زي البامبارا. الأدب والموسيقى المالية بالفرنساوي معروفة في العالم الفرانكفوني كله."
    ]
   ]
  },
@@ -587,6 +1051,102 @@ window.MF_CULTURE={
     "وفوق ده كمان",
     "De surcroît, le prix a augmenté.",
     "وفوق ده كمان السعر زاد."
+   ],
+   [
+    "mettre la puce à l'oreille",
+    "يثير الشك وينبّه لحاجة غريبة",
+    "Son silence m'a mis la puce à l'oreille.",
+    "سكوته أثار شكي ونبّهني إن في حاجة غريبة."
+   ],
+   [
+    "avoir du pain sur la planche",
+    "عنده شغل كتير جاي",
+    "Avec ce nouveau projet, nous avons du pain sur la planche.",
+    "مع المشروع الجديد ده عندنا شغل كتير جاي."
+   ],
+   [
+    "ne pas y aller par quatre chemins",
+    "يتكلم مباشرة من غير لف ودوران",
+    "Elle n'y va pas par quatre chemins : elle dit ce qu'elle pense.",
+    "هي بتتكلم مباشرة من غير لف وبتقول اللي بتفكر فيه."
+   ],
+   [
+    "jeter de l'huile sur le feu",
+    "يصب الزيت على النار ويزوّد المشكلة",
+    "Ses remarques ont jeté de l'huile sur le feu.",
+    "ملاحظاته صبّت الزيت على النار وزوّدت المشكلة."
+   ],
+   [
+    "tourner autour du pot",
+    "يلف ويدور من غير ما يدخل في الموضوع",
+    "Arrête de tourner autour du pot et dis-moi la vérité.",
+    "بطّل لف ودوران وقولي الحقيقة."
+   ],
+   [
+    "vendre la mèche",
+    "يفشي السر",
+    "Quelqu'un a vendu la mèche avant la surprise.",
+    "حد أفشى السر قبل المفاجأة."
+   ],
+   [
+    "avoir une dent contre quelqu'un",
+    "شايل من حد وزعلان منه من زمان",
+    "Il a une dent contre son ancien collègue.",
+    "هو شايل من زميله القديم من زمان."
+   ],
+   [
+    "se serrer la ceinture",
+    "يشد الحزام ويقلل المصاريف",
+    "Ce mois-ci, nous devons nous serrer la ceinture.",
+    "الشهر ده لازم نشد الحزام ونقلل المصاريف."
+   ],
+   [
+    "enfoncer des portes ouvertes",
+    "يقول بديهيات معروفة للكل",
+    "Dire que l'eau mouille, c'est enfoncer des portes ouvertes.",
+    "إنك تقول إن المية بتبلّ ده كلام بديهي معروف للكل."
+   ],
+   [
+    "mettre de l'eau dans son vin",
+    "يخفف موقفه ويتنازل شوية",
+    "Après la discussion, chacun a mis de l'eau dans son vin.",
+    "بعد النقاش كل واحد خفف موقفه وتنازل شوية."
+   ],
+   [
+    "tirer son épingle du jeu",
+    "يخرج من موقف صعب بذكاء",
+    "Dans cette crise, elle a su tirer son épingle du jeu.",
+    "في الأزمة دي عرفت تخرج من الموقف الصعب بذكاء."
+   ],
+   [
+    "faire la sourde oreille",
+    "يعمل نفسه مش سامع",
+    "Il fait la sourde oreille quand on lui parle de ses devoirs.",
+    "بيعمل نفسه مش سامع لما نكلمه عن واجبه."
+   ],
+   [
+    "être au pied du mur",
+    "محصور ومضطر يتصرف",
+    "Au pied du mur, il a enfin pris sa décision.",
+    "وهو محصور ومضطر يتصرف، أخيرًا خد قراره."
+   ],
+   [
+    "prendre le dessus",
+    "يسيطر ويتفوق على غيره",
+    "La raison doit prendre le dessus sur la colère.",
+    "العقل لازم يسيطر على الغضب."
+   ],
+   [
+    "donner du fil à retordre",
+    "يسبب صعوبات ومشاكل لحد",
+    "Ce problème technique nous donne du fil à retordre.",
+    "المشكلة التقنية دي مسببة لنا صعوبات كتير."
+   ],
+   [
+    "jeter un coup d'œil",
+    "يبص بصّة سريعة",
+    "Jette un coup d'œil à ce rapport avant la réunion.",
+    "بص بصّة سريعة على التقرير ده قبل الاجتماع."
    ]
   ],
   "notes": [
@@ -609,6 +1169,26 @@ window.MF_CULTURE={
     "الفرانكفونية العالمية",
     "La Francophonie dans le monde.",
     "المنظمة الدولية للفرانكفونية بتجمع دول ناطقة بالفرنساوي في خمس قارات، وعدد الناطقين بالفرنساوي في العالم بيزيد خصوصًا في أفريقيا، وده بيخليها لغة مستقبل مش ماضي."
+   ],
+   [
+    "جائزة غونكور الأدبية",
+    "Le prix Goncourt.",
+    "جائزة Goncourt هي أشهر جائزة أدبية في فرنسا، وبتتعلن كل خريف. الكتاب اللي بيكسبها مبيعاته بتطير، وده بيوريك مكانة الأدب في الثقافة الفرنسية."
+   ],
+   [
+    "الصحافة الفرنسية",
+    "La presse française.",
+    "الصحافة في فرنسا ليها تاريخ طويل من النقاش والرأي، وجرائد زي لوموند معروفة عالميًا. قراءة الصحافة الفرنسية تدريب ممتاز على لغة الحجاج في مستواك."
+   ],
+   [
+    "البحث العلمي",
+    "Le CNRS et la recherche.",
+    "المركز الوطني للبحث العلمي CNRS من أكبر مؤسسات البحث في أوروبا، وبيشتغل فيه آلاف الباحثين. فرنسا بتستثمر في البحث كجزء من مكانتها العالمية."
+   ],
+   [
+    "سويسرا الناطقة بالفرنساوي",
+    "La Suisse romande.",
+    "الجزء الغربي من سويسرا بيتكلم فرنساوي واسمه Suisse romande، ومدنه جنيف ولوزان. هتلاقي كلمات محلية زي septante وnonante بدل أرقام فرنسا."
    ]
   ]
  },
@@ -709,6 +1289,102 @@ window.MF_CULTURE={
     "للوهلة الأولى",
     "De prime abord, l'idée semble simple.",
     "للوهلة الأولى الفكرة باينة بسيطة."
+   ],
+   [
+    "couper les cheveux en quatre",
+    "يدقق زيادة في تفاصيل تافهة",
+    "Cesse de couper les cheveux en quatre, l'essentiel est clair.",
+    "بطّل تدقيق زيادة في تفاصيل تافهة، الأساسي واضح."
+   ],
+   [
+    "mettre sa main au feu",
+    "متأكد تمامًا من حاجة",
+    "Je mettrais ma main au feu qu'il dit la vérité.",
+    "أنا متأكد تمامًا إنه بيقول الحقيقة."
+   ],
+   [
+    "brûler les étapes",
+    "يستعجل ويتخطى مراحل مهمة",
+    "À vouloir brûler les étapes, on finit par se tromper.",
+    "لما تستعجل وتتخطى مراحل مهمة بتنتهي بالغلط."
+   ],
+   [
+    "jeter son dévolu sur",
+    "يختار ويركّز اختياره على حاجة",
+    "Elle a jeté son dévolu sur une maison près de la mer.",
+    "هي اختارت وركّزت على بيت قريب من البحر."
+   ],
+   [
+    "faire mouche",
+    "يصيب الهدف ويأثر بقوة",
+    "Sa remarque a fait mouche, tout le monde s'est tu.",
+    "ملاحظته أصابت الهدف، والكل سكت."
+   ],
+   [
+    "tenir le haut du pavé",
+    "في مكانة مرموقة ومتصدّر المشهد",
+    "Cette famille tient le haut du pavé dans la région.",
+    "العيلة دي في مكانة مرموقة ومتصدّرة المشهد في المنطقة."
+   ],
+   [
+    "battre la campagne",
+    "يسرح بعقله ويهذي",
+    "Fatigué, il commence à battre la campagne.",
+    "وهو تعبان بيبدأ يسرح بعقله ويهذي."
+   ],
+   [
+    "mettre le doigt sur",
+    "يحدد المشكلة بالظبط",
+    "Tu as mis le doigt sur la vraie cause du problème.",
+    "إنت حددت السبب الحقيقي للمشكلة بالظبط."
+   ],
+   [
+    "avoir voix au chapitre",
+    "له رأي مسموع في القرار",
+    "Dans cette entreprise, les employés ont voix au chapitre.",
+    "في الشركة دي الموظفين ليهم رأي مسموع في القرار."
+   ],
+   [
+    "passer l'éponge",
+    "يسامح وينسى اللي فات",
+    "Après ses excuses, elle a passé l'éponge.",
+    "بعد اعتذاره سامحته ونسيت اللي فات."
+   ],
+   [
+    "faire table rase",
+    "يمسح القديم ويبدأ من الصفر",
+    "Il a fait table rase du passé pour recommencer ailleurs.",
+    "مسح الماضي وبدأ من الصفر في مكان تاني."
+   ],
+   [
+    "relever le gant",
+    "يقبل التحدي ويواجهه",
+    "Face à ce défi, elle a relevé le gant sans hésiter.",
+    "قدام التحدي ده قبلته وواجهته من غير تردد."
+   ],
+   [
+    "ne pas mâcher ses mots",
+    "يتكلم بصراحة قاسية من غير تجميل",
+    "Le directeur ne mâche pas ses mots avec son équipe.",
+    "المدير بيتكلم بصراحة قاسية مع فريقه من غير تجميل."
+   ],
+   [
+    "mettre les bouchées doubles",
+    "يضاعف جهده وسرعته",
+    "À l'approche de l'examen, elle met les bouchées doubles.",
+    "مع قرب الامتحان هي مضاعفة جهدها وسرعتها."
+   ],
+   [
+    "avoir les coudées franches",
+    "عنده حرية تصرف كاملة",
+    "Dans son nouveau poste, il a les coudées franches.",
+    "في منصبه الجديد عنده حرية تصرف كاملة."
+   ],
+   [
+    "se mettre en quatre",
+    "يبذل أقصى جهد عشان يساعد",
+    "Elle se met en quatre pour ses élèves.",
+    "هي بتبذل أقصى جهد عشان طلبتها."
    ]
   ],
   "notes": [
@@ -731,6 +1407,26 @@ window.MF_CULTURE={
     "الفرنساوي والعلوم",
     "Le français des sciences.",
     "علماء فرنساويين غيروا العالم: باستور في الطب، وماري كوري في الفيزياء، ولافوازييه في الكيمياء. الفرنساوي لسه لغة بحث علمي نشطة في جامعات ومعاهد عالمية."
+   ],
+   [
+    "القانون المدني الفرنساوي",
+    "Le code civil français.",
+    "القانون المدني اللي صدر في عهد نابليون أثّر في أنظمة قانونية في دول كتير حول العالم، ومنها دول عربية. لغة القانون الفرنسية دقيقة ومليانة صيغ ثابتة لازم تتعلمها لو هتشتغل في المجال."
+   ],
+   [
+    "التراث والمتاحف",
+    "Le patrimoine français.",
+    "فرنسا من أكتر دول العالم حفاظًا على تراثها: قصور وكاتدرائيات ومتاحف في كل مدينة. أيام التراث كل سبتمبر بتفتح أماكن مغلقة عادة للجمهور مجانًا."
+   ],
+   [
+    "الأرغو الباريسي والفيرلان",
+    "Le verlan parisien.",
+    "الشباب في باريس بيقلبوا مقاطع الكلمات وده اسمه verlan: كلمة louche بقت chelou. فهم الأرغو ده بيخليك تفهم الأفلام والأغاني والكلام اليومي الحقيقي."
+   ],
+   [
+    "الفرنساوي في العصر الرقمي",
+    "Le français numérique.",
+    "الفرنساوي بيتطور مع الإنترنت: كلمات جديدة واختصارات في الرسايل، والأكاديمية الفرنسية بتحاول تقترح بدائل فرنسية للمصطلحات الإنجليزية. اللغة الحية بتتغير، وإتقانها يعني متابعة تغيرها."
    ]
   ]
  }
