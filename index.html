@@ -33,21 +33,22 @@
 <link rel="canonical" href="https://mf-french.pages.dev/">
 <link rel="alternate" hreflang="ar" href="https://mf-french.pages.dev/">
 <link rel="alternate" hreflang="x-default" href="https://mf-french.pages.dev/">
-<link rel="icon" href="mf-favicon.png?v=152" type="image/png">
-<link rel="apple-touch-icon" href="mf-icon-180.png?v=152">
+<link rel="icon" href="mf-favicon.png?v=153" type="image/png">
+<link rel="apple-touch-icon" href="mf-icon-180.png?v=153">
 <link rel="manifest" href="app-manifest.webmanifest">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;800&family=Fraunces:opsz,wght@9..144,700&family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Inter:wght@400;700&display=optional" onload="this.onload=null;this.rel='stylesheet'"><noscript><link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;800&family=Fraunces:opsz,wght@9..144,700&family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Inter:wght@400;700&display=optional" rel="stylesheet"></noscript>
 <link rel="preload" as="image" media="(max-width:700px)" href="assets/photos/hero-eiffel-mobile.webp" fetchpriority="high">
 <link rel="preload" as="image" media="(min-width:701px)" href="assets/photos/hero-eiffel-sm.webp" imagesrcset="assets/photos/hero-eiffel-sm.webp 800w, assets/photos/hero-eiffel.webp 1600w" imagesizes="100vw" fetchpriority="high">
-<link rel="stylesheet" href="css/style.min.css?v=152">
+<link rel="stylesheet" href="css/style.min.css?v=153">
+<script>try{document.documentElement.dataset.route=(location.hash&&location.hash!=='#/'&&location.hash!=='#/home')?'inner':'home'}catch(e){}</script>
 <script>try{document.documentElement.dataset.theme=JSON.parse(localStorage.getItem('mf.theme')||'"light"')==='dark'?'dark':'light'}catch(e){document.documentElement.dataset.theme='light'}</script>
 <script>/* Stage 149: English site language from the first paint — whole
    site + French explanations in English, no Arabic flash. The English
    dictionary loads only for English users and is cached after. */
 try{if(JSON.parse(localStorage.getItem('mf.sitelang')||'"ar"')==='en'){
  document.documentElement.lang='en';document.documentElement.dir='ltr';
- document.write('<script src="data/en.js?v=152"><\/script>')}}catch(e){}</script>
+ document.write('<script src="data/en.js?v=153"><\/script>')}}catch(e){}</script>
 </head>
 <body>
 <!-- Icon sprite (Stage 13): one stroke-icon system for header, menus and
@@ -106,9 +107,9 @@ try{if(JSON.parse(localStorage.getItem('mf.sitelang')||'"ar"')==='en'){
 </defs></svg>
 <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
 <a class="skip" href="#main">تخطَّ إلى المحتوى</a>
-<header class="topbar">
+<header class="topbar" id="topbar">
  <a class="brand" href="#/home" aria-label="MF — الصفحة الرئيسية">
-  <img class="brand-mark" src="assets/logo-mf-book-sm.png?v=152" alt="MF Français" width="44" height="50">
+  <img class="brand-mark" src="assets/logo-mf-book-sm.png?v=153" alt="MF Français" width="44" height="50">
   <span class="brand-text"><span class="brand-name" dir="ltr">MF</span><small>لتعلم اللغة الفرنسية</small></span>
  </a>
  <nav class="nav" aria-label="التنقل الرئيسي">
@@ -125,38 +126,10 @@ try{if(JSON.parse(localStorage.getItem('mf.sitelang')||'"ar"')==='en'){
  <div class="top-actions">
   <div class="auth-slot" id="authSlot"></div>
   <button class="icon-btn" id="themeBtn" type="button" aria-label="الوضع الليلي أو النهاري"><svg class="icon icon-moon" aria-hidden="true"><use href="#i-moon"/></svg><svg class="icon icon-sun" aria-hidden="true"><use href="#i-sun"/></svg></button>
-  <button class="icon-btn menu-btn settings-gear-btn" id="menuBtn" type="button" aria-label="الإعدادات والقائمة" aria-expanded="false" aria-controls="mobileNav" aria-haspopup="dialog"><svg class="icon" aria-hidden="true"><use href="#i-gear"/></svg></button>
+  <a class="icon-btn settings-gear-btn" id="settingsBtn" href="#/settings" aria-label="الإعدادات"><svg class="icon" aria-hidden="true"><use href="#i-gear"/></svg></a>
  </div>
 </header>
-<div class="drawer-overlay" id="drawerOverlay" hidden></div>
-<aside class="mobile-nav drawer" id="mobileNav" role="dialog" aria-modal="true" aria-label="قائمة التنقل" aria-hidden="true" inert>
- <div class="drawer-head">
-  <a class="brand" href="#/home" aria-label="MF — الصفحة الرئيسية"><img class="brand-mark" src="assets/logo-mf-book-sm.png?v=152" alt="MF Français" width="40" height="45"><span class="brand-text"><span class="brand-name" dir="ltr">MF</span><small>لتعلم اللغة الفرنسية</small></span></a>
-  <button class="icon-btn drawer-close" id="drawerClose" type="button" aria-label="إغلاق القائمة"><svg class="icon" aria-hidden="true"><use href="#i-close"/></svg></button>
- </div>
- <div class="auth-slot drawer-auth" id="drawerAuth"></div>
- <a class="drawer-settings" href="#/settings"><span class="drawer-settings-icon"><svg class="icon" aria-hidden="true"><use href="#i-gear"/></svg></span><span class="drawer-settings-text">الإعدادات</span><span class="drawer-settings-chev" aria-hidden="true">‹</span></a>
- <nav class="drawer-links" aria-label="قائمة التنقل">
- <a href="#/levels"><svg class="icon nav-icon" aria-hidden="true"><use href="#i-levels"/></svg>المستويات</a>
- <a href="#/placement"><svg class="icon nav-icon" aria-hidden="true"><use href="#i-target"/></svg>اختبار المستوى</a>
- <a href="#/vocab"><svg class="icon nav-icon" aria-hidden="true"><use href="#i-vocab"/></svg>المفردات والقاموس</a>
- <a href="#/review"><svg class="icon nav-icon" aria-hidden="true"><use href="#i-review"/></svg>المراجعة الذكية</a>
- <a href="#/grammar"><svg class="icon nav-icon" aria-hidden="true"><use href="#i-grammar"/></svg>القواعد</a>
- <a href="#/conjugation"><svg class="icon nav-icon" aria-hidden="true"><use href="#i-conjugation"/></svg>مدرب التصريف</a>
- <a href="#/pronunciation"><svg class="icon nav-icon" aria-hidden="true"><use href="#i-mic"/></svg>النطق</a>
- <a href="#/games"><svg class="icon nav-icon" aria-hidden="true"><use href="#i-game"/></svg>الألعاب</a>
- <a href="#/plan"><svg class="icon nav-icon" aria-hidden="true"><use href="#i-plan"/></svg>خطة الدراسة</a>
- <a href="#/dashboard"><svg class="icon nav-icon" aria-hidden="true"><use href="#i-dashboard"/></svg>لوحة التقدم</a>
- <a href="#/search"><svg class="icon nav-icon" aria-hidden="true"><use href="#i-search"/></svg>البحث</a>
- <a href="#/culture"><svg class="icon nav-icon" aria-hidden="true"><use href="#i-globe"/></svg>تعبيرات وثقافة</a>
- <a href="#/library"><svg class="icon nav-icon" aria-hidden="true"><use href="#i-book"/></svg>مكتبة MF: قصص ومحادثات وقراءة</a>
- <a href="#/practice"><svg class="icon nav-icon" aria-hidden="true"><use href="#i-target"/></svg>تدريب مكثف لكل مستوى</a>
- <a href="#/exams"><svg class="icon nav-icon" aria-hidden="true"><use href="#i-cap"/></svg>امتحانات الأقسام لكل مستوى</a>
- <div class="menu-small"><a href="#/messages"><svg class="icon nav-icon" aria-hidden="true"><use href="#i-message"/></svg>محادثاتي</a><a href="#/graduates"><svg class="icon nav-icon" aria-hidden="true"><use href="#i-cap"/></svg>خريجو MF</a><a href="#/curricula"><svg class="icon nav-icon" aria-hidden="true"><use href="#i-cap"/></svg>مناهج المدرسة في مصر</a><a href="#/about"><svg class="icon nav-icon" aria-hidden="true"><use href="#i-info"/></svg>عن الموقع</a><a href="#/privacy"><svg class="icon nav-icon" aria-hidden="true"><use href="#i-shield"/></svg>الخصوصية</a><a href="#/credits"><svg class="icon nav-icon" aria-hidden="true"><use href="#i-credits"/></svg>المصادر والتراخيص</a></div>
- </nav>
- <div class="menu-dev"><a href="#/developer"><svg class="icon nav-icon" aria-hidden="true"><use href="#i-award"/></svg>عن المطوّر</a></div>
-</aside>
-<div class="backbar" id="backBar" hidden><button type="button" class="back-btn" id="backBtn" aria-label="رجوع للصفحة السابقة"><svg class="icon" aria-hidden="true"><use href="#i-back"/></svg>رجوع</button><nav class="breadcrumbs" id="breadcrumbs" aria-label="مسار التنقل"></nav></div>
+<div class="backbar" id="backBar" hidden><button type="button" class="back-btn" id="backBtn" aria-label="رجوع للصفحة السابقة"><svg class="icon" aria-hidden="true"><use href="#i-back"/></svg>رجوع</button></div>
 <main id="main" tabindex="-1">
  <!-- Stage 41: static hero paints instantly; JS replaces it with the full
       homepage. No empty-main hang, no footer-first flash. -->
@@ -206,14 +179,13 @@ try{var h=location.hash;if(h&&h!=='#/'&&h!=='#/home')document.getElementById('ma
  </div>
  <div class="footer-credit" lang="en" dir="ltr">Developed by <strong>Mahmoud Essam Salah</strong></div>
 </footer>
-<a class="grad-fab" id="gradFab" href="#/graduates" aria-label="خريجو MF — اسأل طالبًا موثّقًا"><span class="grad-fab-icon"><svg class="icon" aria-hidden="true"><use href="#i-cap"/></svg></span><span class="grad-fab-text">خريجو MF</span></a>
 <button class="back-to-top" id="backToTop" type="button" aria-label="ارجع لأعلى الصفحة" hidden><svg class="icon" aria-hidden="true"><use href="#i-up"/></svg></button>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
-<script defer src="data/meta.js?v=152"></script>
+<script defer src="data/meta.js?v=153"></script>
 <div class="modal-overlay" id="loginModal" hidden role="dialog" aria-modal="true" aria-labelledby="loginTitle" aria-describedby="loginDesc">
  <div class="modal-card">
   <button type="button" class="icon-btn modal-close" aria-label="إغلاق"><svg class="icon" aria-hidden="true"><use href="#i-close"/></svg></button>
-  <img class="modal-logo" src="assets/logo-mf-book-sm.png?v=152" alt="MF Français" width="72" height="81">
+  <img class="modal-logo" src="assets/logo-mf-book-sm.png?v=153" alt="MF Français" width="72" height="81">
   <h2 id="loginTitle">أهلًا بيك في MF</h2>
   <p class="modal-sub" id="loginDesc">سجّل دخولك عشان تقدمك يتحفظ وتكمل من أي جهاز: فون، تابلت، أو كمبيوتر.</p>
   <div id="gisBtn" class="gis-btn" hidden></div>
@@ -231,7 +203,7 @@ try{var h=location.hash;if(h&&h!=='#/'&&h!=='#/home')document.getElementById('ma
   <p class="modal-privacy">بالدخول انت موافق على <a href="#/privacy">سياسة الخصوصية</a>. مش بنشارك بياناتك مع حد.</p>
  </div>
 </div>
-<script defer src="js/app.min.js?v=152"></script>
-<script defer src="js/auth-config.js?v=152"></script>
-<script defer src="js/auth.min.js?v=152"></script>
+<script defer src="js/app.min.js?v=153"></script>
+<script defer src="js/auth-config.js?v=153"></script>
+<script defer src="js/auth.min.js?v=153"></script>
 </body></html>

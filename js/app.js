@@ -1,5 +1,5 @@
 'use strict';
-const MF_BUILD=152;
+const MF_BUILD=153;
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const LEVELS=['A1','A2','B1','B2','C1','C2'];
@@ -305,8 +305,8 @@ function applySiteLang(){
  document.documentElement.lang=en?'en':'ar';
  document.documentElement.dir=en?'ltr':'rtl';
  document.body.classList.toggle('lang-en',en);
- const mb=$('#menuBtn');
- if(mb)mb.setAttribute('aria-label',en?'Settings and menu':'الإعدادات والقائمة');
+ const mb=$('#settingsBtn');
+ if(mb)mb.setAttribute('aria-label',en?'Settings':'الإعدادات');
  if(!en){restoreRootAr(document.body);watchEnglish();return}
  if(enDict()){translateRootEn(document.body);watchEnglish();
   if(document.title)document.title=enTranslateText(document.title)}
@@ -389,8 +389,8 @@ gear:'<path d="M12.00 2.40L13.87 2.58L14.95 4.89L16.28 5.60L18.79 5.21L19.98 6.6
 dome:'<path d="M12 3v2"/><path d="M12 5c3.5 2 5.5 4.5 5.5 8H6.5C6.5 9.5 8.5 7 12 5z"/><path d="M4 21h16"/><path d="M6 21v-8M18 21v-8"/><path d="M10 21v-4a2 2 0 0 1 4 0v4"/>' };
 const icon=(n,cls='')=>`<svg class="icon ${cls}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">${ICON_PATHS[n]||''}</svg>`;
 const NAV_ICONS={'#/home':'home','#/levels':'layers','#/placement':'target','#/vocab':'book','#/review':'refresh','#/grammar':'blocks','#/conjugation':'repeat','#/pronunciation':'mic','#/exams':'grad','#/sounds':'headphones','#/games':'game','#/plan':'calendar','#/dashboard':'chart','#/search':'search','#/culture':'globe','#/library':'book','#/curricula':'school','#/graduates':'grad','#/messages':'message','#/about':'info','#/privacy':'shield','#/credits':'file'};
-function decorateNav(){document.querySelectorAll('.nav a,.drawer-links a').forEach(a=>{const n=NAV_ICONS[a.getAttribute('href')];if(n&&!a.querySelector('.icon'))a.insertAdjacentHTML('afterbegin',icon(n,'nav-icon'))});
- const mb=$('#menuBtn');if(mb&&!mb.querySelector('.icon'))mb.innerHTML=icon('gear')}
+function decorateNav(){document.querySelectorAll('.nav a').forEach(a=>{const n=NAV_ICONS[a.getAttribute('href')];if(n&&!a.querySelector('.icon'))a.insertAdjacentHTML('afterbegin',icon(n,'nav-icon'))});
+ const mb=$('#settingsBtn');if(mb&&!mb.querySelector('.icon'))mb.innerHTML=icon('gear')}
 
 /* audio */
 let muted=store.get('muted',false);
@@ -556,13 +556,13 @@ function syncTop(){const dark=document.documentElement.dataset.theme==='dark';
    clip-path repaint, no layout. ~660ms total. Instant under
    reduced-motion; rapid clicks finalise cleanly. */
 let _themeFx=null;
-$('#themeBtn').onclick=e=>{const root=document.documentElement;
- const cur=_themeFx?_themeFx.target:root.dataset.theme;
- const t=cur==='dark'?'light':'dark',dark=t==='dark';
+function setTheme(t,srcEl){const root=document.documentElement;
+ const dark=t==='dark';
  store.set('theme',t);
- const tb=e.currentTarget;
- tb.setAttribute('aria-pressed',String(dark));
- tb.setAttribute('aria-label',dark?'تفعيل الوضع النهاري':'تفعيل الوضع الليلي');
+ const tb=srcEl||$('#themeBtn');
+ const hb=$('#themeBtn');
+ hb.setAttribute('aria-pressed',String(dark));
+ hb.setAttribute('aria-label',dark?'تفعيل الوضع النهاري':'تفعيل الوضع الليلي');
  if(_themeFx)_themeFx.finish();
  if(matchMedia('(prefers-reduced-motion: reduce)').matches||!document.body.animate){
   root.dataset.theme=t;return}
@@ -598,38 +598,22 @@ $('#themeBtn').onclick=e=>{const root=document.documentElement;
   const fade=disc.animate([{opacity:1},{opacity:0}],
    {duration:200,easing:'ease-out',fill:'forwards'});
   fade.onfinish=()=>{if(!fx.done){fx.done=true;cleanup()}}};
- setTimeout(()=>fx.finish(),900)};
-/* Side drawer: slide-in panel + overlay (namethatui nav drawer pattern) */
-let _drawerReturnFocus=null;
-const drawerEl=()=>$('#mobileNav');
-const menuOpen=()=>drawerEl().classList.contains('open');
-function openMenu(){const n=drawerEl(),ov=$('#drawerOverlay');
- _drawerReturnFocus=document.activeElement;
- ov.hidden=false;requestAnimationFrame(()=>ov.classList.add('show'));
- n.removeAttribute('inert');n.setAttribute('aria-hidden','false');
- requestAnimationFrame(()=>n.classList.add('open'));
- $('#menuBtn').setAttribute('aria-expanded','true');
- document.documentElement.classList.add('drawer-open');
- setTimeout(()=>{const c=$('#drawerClose');if(c)c.focus({preventScroll:true})},60)}
-function closeMenu(restoreFocus){const n=drawerEl();if(!n||!menuOpen())return;
- const ov=$('#drawerOverlay');ov.classList.remove('show');
- setTimeout(()=>{ov.hidden=true},300);
- n.classList.remove('open');n.setAttribute('aria-hidden','true');n.setAttribute('inert','');
- $('#menuBtn').setAttribute('aria-expanded','false');
- document.documentElement.classList.remove('drawer-open');
- if(restoreFocus&&_drawerReturnFocus)_drawerReturnFocus.focus({preventScroll:true})}
-$('#menuBtn').onclick=e=>{e.stopPropagation();menuOpen()?closeMenu(true):openMenu()};
-$('#drawerClose').onclick=()=>closeMenu(true);
-$('#drawerOverlay').onclick=()=>closeMenu(true);
-$('#mobileNav').addEventListener('click',e=>{if(e.target.closest('a'))closeMenu()});
-document.addEventListener('keydown',e=>{
- if(!menuOpen())return;
- if(e.key==='Escape'){closeMenu(true);return}
- if(e.key==='Tab'){ /* focus trap inside drawer */
-  const f=[...drawerEl().querySelectorAll('a[href],button:not([disabled])')].filter(el=>el.offsetParent!==null);
-  if(!f.length)return;const first=f[0],last=f[f.length-1];
-  if(e.shiftKey&&document.activeElement===first){e.preventDefault();last.focus()}
-  else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus()}}});
+ setTimeout(()=>fx.finish(),900)}
+$('#themeBtn').onclick=e=>{const cur=_themeFx?_themeFx.target:document.documentElement.dataset.theme;
+ setTheme(cur==='dark'?'light':'dark',e.currentTarget)};
+document.addEventListener('click',e=>{const b=e.target.closest('[data-theme-opt]');if(!b)return;
+ setTheme(b.dataset.themeOpt,b);
+ $$('[data-theme-opt]').forEach(o=>{const on=o===b;o.classList.toggle('on',on);
+  o.setAttribute('aria-pressed',String(on));
+  const c=o.querySelector('.settings-opt-check');if(c)c.innerHTML=on?icon('check'):''})});
+document.addEventListener('click',e=>{const b=e.target.closest('[data-sound-opt]');if(!b)return;
+ muted=b.dataset.soundOpt==='off';store.set('muted',muted);
+ $$('[data-sound-opt]').forEach(o=>{const on=o===b;o.classList.toggle('on',on);
+  o.setAttribute('aria-pressed',String(on));
+  const c=o.querySelector('.settings-opt-check');if(c)c.innerHTML=on?icon('check'):''});
+ toast(muted?'أصوات التنبيه مقفولة':'أصوات التنبيه شغالة')});
+/* Stage 151: side drawer deleted entirely — the gear opens the
+   full settings page; no slide-in panel anywhere. */
 syncTop();
 let routeCleanups=[];
 const onRouteCleanup=fn=>routeCleanups.push(fn);
@@ -1279,7 +1263,7 @@ function examStrike(){if(!examLock)return;examLock.strikes++;
   <p><button type="button" class="btn gold" id="examContinue">فهمت، كمّل الامتحان</button></p>`);
  ov.querySelector('#examContinue').onclick=()=>{closeExamOverlay();
   if(examLock)examLock.graceUntil=Date.now()+1200}}
-function startExamLock(lv,onInvalidate,fsWanted){releaseExamLock();closeMenu();
+function startExamLock(lv,onInvalidate,fsWanted){releaseExamLock();
  const L={lv,hash:'#/exam/'+lv,strikes:0,graceUntil:Date.now()+2000,
   fsWanted:!!fsWanted,onInvalidate,handlers:{}};
  examLock=L;document.body.classList.add('exam-locked');
@@ -3051,30 +3035,44 @@ function viewMessages(selectedId){
  onRouteCleanup(()=>contactsUnsub&&contactsUnsub());
 }
 
-/* Stage 148: settings page — grouped settings-list template
-   (ready pattern: iOS/Material grouped list, icon tile + segmented
-   control rows), explanation language, site language, developer. */
+/* Stage 151: full settings page (ready pattern: iOS/Material grouped
+   settings list) — site settings ONLY, no main-menu items: site
+   language, explanation language, theme, alert sounds; then the
+   عن المطوّر section (whole card opens the developer profile),
+   social logos and the English credit at the very bottom. */
 function viewSettings(){
  const en=siteLang==='en',t=(ar,enT)=>en?enT:ar;
+ const dark=document.documentElement.dataset.theme==='dark';
  const seg=(attr,val,opts)=>`<div class="settings-opts" role="group">${opts.map(o=>`<button type="button" ${attr}="${o[0]}" aria-pressed="${String(val===o[0])}" class="settings-opt${val===o[0]?' on':''}"><span>${o[1]}</span><span class="settings-opt-check" aria-hidden="true">${val===o[0]?icon('check'):''}</span></button>`).join('')}</div>`;
  main.innerHTML=`<section class="settings-page" ${en?'dir="ltr" lang="en"':''}>
   <h1 class="title settings-title"><span class="settings-title-icon">${icon('gear')}</span>${t('الإعدادات','Settings')}</h1>
   <div class="settings-group">
-   <div class="settings-row"><span class="settings-row-icon">${icon('languages')}</span>
-    <div class="settings-row-text"><strong>${t('لغة الشرح','Explanation language')}</strong>
-    <span>${t('شرح الفرنساوي بالعامية المصرية ولا بالفصحى لما لغة الموقع عربي','How French is explained when the site language is Arabic')}</span></div>
-    ${seg('data-explain',explainMode,[['eg',t('عامية مصرية','Egyptian')],['fusha',t('فصحى','Fusha')]])}
-   </div>
    <div class="settings-row"><span class="settings-row-icon">${icon('globe')}</span>
     <div class="settings-row-text"><strong>${t('لغة الموقع','Site language')}</strong>
     <span>${t('الموقع كله وشرح الفرنساوي: عربي أو English','The whole site and French explanations: Arabic or English')}</span></div>
     ${seg('data-sitelang',siteLang,[['ar','العربية'],['en','English']])}
    </div>
+   <div class="settings-row"><span class="settings-row-icon">${icon('languages')}</span>
+    <div class="settings-row-text"><strong>${t('لغة الشرح','Explanation language')}</strong>
+    <span>${t('شرح الفرنساوي بالعامية المصرية ولا بالفصحى لما لغة الموقع عربي','How French is explained when the site language is Arabic')}</span></div>
+    ${seg('data-explain',explainMode,[['eg',t('عامية مصرية','Egyptian')],['fusha',t('فصحى','Fusha')]])}
+   </div>
+   <div class="settings-row"><span class="settings-row-icon">${icon(dark?'moon':'sun')}</span>
+    <div class="settings-row-text"><strong>${t('المظهر','Appearance')}</strong>
+    <span>${t('الوضع النهاري ولا الوضع الليلي','Light mode or dark mode')}</span></div>
+    ${seg('data-theme-opt',dark?'dark':'light',[['light',t('نهاري','Light')],['dark',t('ليلي','Dark')]])}
+   </div>
+   <div class="settings-row"><span class="settings-row-icon">${icon('volume')}</span>
+    <div class="settings-row-text"><strong>${t('أصوات التنبيه','Alert sounds')}</strong>
+    <span>${t('صوت الصح والغلط في التمارين','Right/wrong sounds in exercises')}</span></div>
+    ${seg('data-sound-opt',muted?'off':'on',[['on',t('شغالة','On')],['off',t('مقفولة','Off')]])}
+   </div>
   </div>
   <h2 class="settings-subtitle">${t('عن المطوّر','About the developer')}</h2>
-  <div class="settings-group settings-dev" id="settingsDev">
+  <a class="settings-group settings-dev settings-dev-card" id="settingsDev" href="#/developer" aria-label="${t('عن المطوّر — افتح ملف المطوّر','About the developer — open the developer profile')}">
    <p class="muted" role="status">${t('بنحمّل المعلومات…','Loading…')}</p>
-  </div>
+  </a>
+  <div class="settings-socials">${devSocialsHTML()}</div>
   <p class="settings-credit" lang="en" dir="ltr">Developed by <strong>Mahmoud Essam Salah</strong></p>
  </section>`;
  const renderDev=p=>{
@@ -3085,9 +3083,8 @@ function viewSettings(){
     <div class="settings-dev-text"><strong class="settings-dev-name">${esc(name)}</strong>
     ${devPillHTML()}
     <p class="tt-bio">${esc(bio||t('مطوّر موقع MF لتعلم اللغة الفرنسية.','Developer of MF, the French-learning site.'))}</p></div>
-   </div>
-   ${devSocialsHTML()}
-   <p class="settings-dev-link"><a class="text-link" href="#/developer">${t('صفحة المطوّر','Developer page')} ${en?'→':'←'}</a></p>`};
+    <span class="settings-dev-chev" aria-hidden="true">${en?'›':'‹'}</span>
+   </div>`};
  const A=window.MF_AUTH;
  if(!A||!A.developerProfile){renderDev(null);return}
  Promise.race([A.developerProfile(),
@@ -3910,15 +3907,21 @@ function router(){
  if(examLock&&location.hash!==examLock.hash){const intended=location.hash;
   examRestoring=true;location.hash=examLock.hash;showExamLeaveConfirm(intended);return}
  if(location.hash==='#main'){main.focus();return}
- runRouteCleanups();stopAudio();closeMenu();
+ runRouteCleanups();stopAudio();
  const curHash=location.hash&&location.hash.startsWith('#/')?location.hash:'#/home';
  if(navStack[navStack.length-1]!==curHash){
   if(navStack.length>1&&navStack[navStack.length-2]===curHash)navStack.pop();
   else navStack.push(curHash)}
  const parts=(location.hash.replace(/^#\//,'')||'home').split('/');
  const backBar=$('#backBar');if(backBar)backBar.hidden=(parts[0]==='home'||!parts[0]);renderBreadcrumbs(parts);
- const foot=$('#siteFooter');if(foot)foot.hidden=!(parts[0]==='home'||!parts[0]);const fab=$('#gradFab');if(fab)fab.hidden=(parts[0]==='graduates'||parts[0]==='messages');
- document.querySelectorAll('.nav a,.mobile-nav a').forEach(a=>{const on=a.getAttribute('href')==='#/'+parts[0];if(on)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
+ const isHome=(parts[0]==='home'||!parts[0]);
+ const foot=$('#siteFooter');if(foot)foot.hidden=!isHome;
+ /* Stage 151: header on the homepage ONLY — inner pages get the
+    back button alone, no header/nav/profile/theme/gear. */
+ const tb=$('#topbar');if(tb)tb.hidden=!isHome;
+ document.documentElement.dataset.route=isHome?'home':'inner';
+ document.body.classList.toggle('inner-page',!isHome);
+ document.querySelectorAll('.nav a').forEach(a=>{const on=a.getAttribute('href')==='#/'+parts[0];if(on)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
  const[page,a,b]=parts;window.scrollTo({top:0});
  const coreNeed=(page==='lesson'||page==='test'||page==='exam'||page==='exams')&&LEVELS.includes(a)?[a]
   :page==='review'?[]:page==='games'?[LEVELS.includes(state.placement)?state.placement:'A1']:['grammar','vocab','search','placement'].includes(page)?LEVELS:[];
@@ -4129,6 +4132,7 @@ function viewHome(){const done=Object.keys(state.done).length;const due=dueCards
 <section class="grad-home reveal cv" aria-labelledby="gradHomeTitle">
   <div class="grad-home-icon">${icon('grad')}</div>
   <div class="grad-home-main">
+   <p class="grad-home-eyebrow">مرشدون موثّقون</p>
    <h2 id="gradHomeTitle">خريجو MF</h2>
    <p>اسأل طالبًا موثّقًا وصل B2 أو أعلى، بمحادثة أو فيديو بموافقته.</p>
   </div>

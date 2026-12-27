@@ -19,7 +19,6 @@ function isVerified(u){return isDev(u)||!!(publicProfile&&publicProfile.verified
 var CROWN='<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M3 8.5 7.2 12 12 5l4.8 7L21 8.5 19.4 18H4.6L3 8.5Zm1.8 11h14.4v2H4.8v-2Z"/></svg>';
 function devPillHTML(){return '<span class="dev-pill" title="مطوّر MF">'+CROWN+'<span>المطوّر</span></span>'}
 function devCrownHTML(){return '<span class="dev-crown" title="المطوّر">'+CROWN+'</span>'}
-function drawerDevHTML(name){return '<span class="drawer-dev"><strong>'+esc(name||'طالب MF')+'</strong>'+devPillHTML()+'</span>'}
 function badgeHTML(u){return isVerified(u)?' <span class="verified-badge" title="حساب موثّق" aria-label="حساب موثّق"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#1d9bf0" d="M12 1.7l2.5 2 3.1-.5 1 3 3 1-.5 3.1 2 2.5-2 2.5.5 3.1-3 1-1 3-3.1-.5-2.5 2-2.5-2-3.1.5-1-3-3-1 .5-3.1-2-2.5 2-2.5-.5-3.1 3-1 1-3 3.1.5z"/><path fill="#fff" d="m10.6 15.6-3-3 1.4-1.4 1.6 1.6 4.4-4.4 1.4 1.4z"/></svg></span>':''}
 /* Stage 68: custom photo must win everywhere, instantly. It is cached
    on-device (keyed by uid) the moment it is set/loaded, so entry never
@@ -288,7 +287,7 @@ function closeMenus(){
 }
 var _renderSig='';
 function render(){
-  var slot=$('#authSlot'), dslot=$('#drawerAuth');
+  var slot=$('#authSlot');
   /* Stage 92 perf: hashchange used to rewrite the avatar <img> (a data:
      URL) on every route — skip when nothing visible changed. */
   var sig=(location.hash==='#/profile'?'p':'')+'|'+(user?user.uid+'|'+currentPhoto()+'|'+(user.displayName||'')+'|'+isVerified(user):(getFlag('mf.signedIn')||'')+'|'+cachedPhoto()+'|'+(getFlag('mf.displayName')||''));
@@ -296,21 +295,19 @@ function render(){
   /* Stage 64 (ready profile pattern): on the profile page itself the
      header avatar is redundant — hide it there, show it elsewhere. */
   if(slot)slot.hidden=(location.hash==='#/profile');
-  [slot,dslot].forEach(function(el){
+  [slot].forEach(function(el){
     if(!el)return;
     if(user){
-      /* Stage 63: avatar ONLY in header/drawer — no name beside it;
+      /* Stage 63: avatar ONLY in header — no name beside it;
          tapping it opens the profile page. */
       var dev=isDev(user);
       el.innerHTML='<a class="user-chip'+(dev?' dev-chip':'')+'" href="#/profile" aria-label="الملف الشخصي'+(dev?' — المطوّر':'')+'">'
         +(currentPhoto()?'<img src="'+esc(currentPhoto())+'" alt="" width="34" height="34" referrerpolicy="no-referrer">'
                         :'<span class="user-ava" aria-hidden="true">'+esc(initials(user.displayName))+'</span>')
-        +(dev?devCrownHTML():'')+'</a>'
-        +(dev&&el.id==='drawerAuth'?drawerDevHTML(user.displayName):'');
+        +(dev?devCrownHTML():'')+'</a>';
     }else if(getFlag('mf.signedIn')==='1'){ /* Stage 135: signed-in placeholder even without cached photo (other device) — never flash login button */
       var cdev=getFlag('mf.isDev')==='1';
-      el.innerHTML='<a class="user-chip'+(cdev?' dev-chip':'')+'" href="#/profile" aria-label="الملف الشخصي'+(cdev?' — المطوّر':'')+'">'+(cachedPhoto()?'<img src="'+esc(cachedPhoto())+'" alt="" width="34" height="34">':'<span class="user-ava" aria-hidden="true">'+esc(initials(getFlag('mf.displayName')))+'</span>')+(cdev?devCrownHTML():'')+'</a>'
-        +(cdev&&el.id==='drawerAuth'?drawerDevHTML(getFlag('mf.displayName')):'');
+      el.innerHTML='<a class="user-chip'+(cdev?' dev-chip':'')+'" href="#/profile" aria-label="الملف الشخصي'+(cdev?' — المطوّر':'')+'">'+(cachedPhoto()?'<img src="'+esc(cachedPhoto())+'" alt="" width="34" height="34">':'<span class="user-ava" aria-hidden="true">'+esc(initials(getFlag('mf.displayName')))+'</span>')+(cdev?devCrownHTML():'')+'</a>';
     }else{
       el.innerHTML='<button type="button" class="login-btn">تسجيل الدخول</button>';
       el.querySelector('.login-btn').addEventListener('click',openModal);

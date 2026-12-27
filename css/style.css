@@ -1,7 +1,7 @@
 /* ============================================================
    MF — Stage 13 design system (clean rewrite, replaces stage patches)
    Patterns: namethatui.com named UI patterns — sticky header / top
-   navigation bar, hamburger menu + nav drawer, hero section, card
+   navigation bar, settings gear, hero section, card
    grid, stat cards, progress bar, accordion, segmented control,
    breadcrumb-style back button, toast, FAQ accordion, CTA band,
    footer. Principles: ui-ux-pro-max (no emoji-as-icons, 44px touch
@@ -154,37 +154,7 @@ h3 .tool-icon .icon{width:18px;height:18px}
 #themeBtn .icon-sun{display:none}
 [data-theme=dark] #themeBtn .icon-sun{display:block}
 [data-theme=dark] #themeBtn .icon-moon{display:none}
-.menu-btn{display:none}
 
-/* Side drawer (namethatui "nav drawer" pattern): slide-in panel from the
-   inline-start side (right in RTL) over a dimmed overlay — not a dropdown. */
-.drawer-overlay{position:fixed;inset:0;z-index:58;background:rgba(8,15,35,.52);
-  opacity:0;transition:opacity .3s var(--ease)}
-.drawer-overlay[hidden]{display:none!important}
-.drawer-overlay.show{opacity:1}
-.mobile-nav{
-  position:fixed;top:0;bottom:0;inset-inline-start:0;z-index:59;
-  width:min(330px,87vw);display:flex;flex-direction:column;
-  background:var(--surface);border-inline-end:1px solid var(--line);
-  box-shadow:var(--shadow-lift);overscroll-behavior:contain;
-  transform:translateX(105%);visibility:hidden;
-  transition:transform .34s var(--ease),visibility 0s linear .34s}
-[dir="ltr"] .mobile-nav{transform:translateX(-105%)}
-.mobile-nav.open{transform:translateX(0);visibility:visible;
-  transition:transform .34s var(--ease),visibility 0s}
-.drawer-head{display:flex;align-items:center;justify-content:space-between;gap:1rem;
-  padding:.8rem 1rem;border-bottom:1px solid var(--line);flex:none}
-.drawer-close{flex:none}
-.drawer-links{display:grid;gap:.15rem;align-content:start;overflow-y:auto;
-  padding:.8rem .8rem 1.2rem;-webkit-overflow-scrolling:touch}
-.mobile-nav a{display:flex;align-items:center;gap:.65rem;color:var(--ink);font-weight:700;
-  padding:.62rem .7rem;border-radius:11px;min-height:46px}
-.mobile-nav a:hover{background:var(--surface-2);text-decoration:none}
-.mobile-nav a[aria-current="page"]{color:var(--link);background:color-mix(in srgb,var(--blue) 9%,var(--surface))}
-.menu-small{display:flex;flex-wrap:wrap;gap:.2rem 1rem;margin-top:.6rem;padding-top:.65rem;border-top:1px solid var(--line)}
-.menu-small a{font-size:.85rem;font-weight:600;color:var(--muted);padding:.35rem .3rem;min-height:38px}
-html.drawer-open,html.drawer-open body{overflow:hidden}
-@media(prefers-reduced-motion:reduce){.mobile-nav,.drawer-overlay{transition:none}}
 
 /* Back button (inner pages) */
 .backbar{width:100%;max-width:var(--wrap);margin:0 auto;padding:.95rem clamp(1rem,3vw,2rem) 0}
@@ -409,7 +379,6 @@ details[open] summary{margin-bottom:.5rem}
 }
 @media(max-width:900px){
   .nav{display:none}
-  .menu-btn{display:grid}
   .top-actions{margin-inline-start:auto}
   .split{grid-template-columns:1fr}
   .split img{min-height:230px;max-height:300px}
@@ -951,9 +920,8 @@ h2.h3like{font-size:1.12rem}
 /* No orange frame: main is programmatically focused on route change */
 main:focus,main:focus-visible{outline:none}
 /* Brand: logo already says MF Français — drop duplicated wordmark */
-.topbar .brand-text,.drawer-head .brand-text{display:none}
+.topbar .brand-text{display:none}
 .topbar .brand-mark{width:52px;height:50px}
-.drawer-head .brand-mark{width:48px;height:46px}
 /* Desktop nav: 9 items must breathe */
 @media(max-width:1280px){.nav{gap:.05rem}.nav a{font-size:.88rem;padding:.45rem .42rem}.nav .nav-icon{display:none}}
 /* Reveal: never hide content (blank gaps in audit) — subtle rise only */
@@ -1055,11 +1023,11 @@ section.block,.block{margin:2rem 0}
 .cov-conversations{background:linear-gradient(160deg,#7c2d12,#d97706)}
 .cov-readings{background:linear-gradient(160deg,#134e4a,#0f766e)}
 .lib-cover::before{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 35%,rgba(255,255,255,.22) 50%,transparent 65%);pointer-events:none}
-/* Icon tiles: tools, sections, drawer, dictionary/library items */
+/* Icon tiles: tools, sections, dictionary/library items */
 .tool-icon,svg.section-icon,.lib-shelf-icon{background:linear-gradient(145deg,#1d4ed8,var(--navy));color:#f3c96b;box-shadow:0 7px 16px rgba(11,30,75,.24),inset 0 1px 0 rgba(255,255,255,.38)}
 .tools .tool:nth-child(3n+2) .tool-icon{background:linear-gradient(145deg,#d97706,#92400e)}
 .tools .tool:nth-child(3n) .tool-icon{background:linear-gradient(145deg,#0f766e,#134e4a)}
-.drawer-links a .nav-icon,.nav a .nav-icon{color:var(--gold)}
+.nav a .nav-icon{color:var(--gold)}
 .vocab-card{border-inline-start:4px solid var(--blue)}
 .extra-phrase{border-inline-start:4px solid var(--gold-bright,#d97706)}
 .exercise{border-top:3px solid color-mix(in srgb,var(--blue) 55%,var(--line))}
@@ -1103,7 +1071,7 @@ section.block,.block{margin:2rem 0}
 .footer-social{margin:.1rem 0 0}
 .footer .footer-col{display:flex;flex-direction:row;flex-wrap:wrap;justify-content:center;gap:.2rem 1.3rem}
 
-/* Stage 33: explanation dialect toggle (drawer) */
+/* Stage 33: explanation dialect toggle */
 .explain-toggle{display:flex;align-items:center;gap:.45rem;padding:.7rem 1rem .2rem;flex-wrap:wrap}
 .explain-label{font-weight:700;font-size:.92rem;margin-inline-end:.2rem}
 .explain-toggle button{border:1.5px solid var(--border,#d8d5cc);background:var(--surface,#fff);color:inherit;
@@ -1120,7 +1088,7 @@ section.block,.block{margin:2rem 0}
 .exam-fs input{width:20px;height:20px;flex:none;margin-top:.25rem;accent-color:var(--navy)}
 .exam-lock-badge{display:inline-flex;align-items:center;gap:.4rem;font-weight:800;font-size:.88rem;
  color:var(--gold);border:1px solid var(--gold);border-radius:999px;padding:.3rem .7rem}
-body.exam-locked #menuBtn,body.exam-locked .nav,body.exam-locked #backBar{display:none!important}
+body.exam-locked #settingsBtn,body.exam-locked #themeBtn,body.exam-locked .nav,body.exam-locked #backBar{display:none!important}
 .exam-guard{position:fixed;inset:0;z-index:200;display:flex;align-items:center;justify-content:center;
  padding:1rem;background:rgba(10,15,30,.62)}
 .exam-guard-card{max-width:480px;width:100%;background:var(--surface);color:var(--ink);
@@ -1169,20 +1137,19 @@ main p a:not(.btn),main li a:not(.btn){text-decoration:underline;text-underline-
 }
 /* Touch targets on coarse pointers (tablet/phone) */
 @media(pointer:coarse){
-  .nav a,.drawer-links a{min-height:44px}
+  .nav a{min-height:44px}
   .lib-book a{min-height:40px}
   input,select,textarea{font-size:16px} /* no iOS focus zoom */
 }
 /* Notched screens + dynamic viewport units */
 .topbar{padding-inline:max(1rem,env(safe-area-inset-left)) max(1rem,env(safe-area-inset-right))}
-.mobile-nav{height:100dvh;padding-bottom:env(safe-area-inset-bottom)}
 .footer{padding-bottom:calc(1.4rem + env(safe-area-inset-bottom))}
 /* Media never overflows its column at any size */
 img,video,iframe{max-width:100%}
 video{height:auto;aspect-ratio:16/9;background:#000}
 /* Print: clean lesson/library sheets */
 @media print{
-  .topbar,.backbar,.footer,.drawer-overlay,.mobile-nav,.btn{display:none!important}
+  .topbar,.backbar,.footer,.btn{display:none!important}
   body{background:#fff;color:#000}
   main{max-width:none;padding:0}
   .card{box-shadow:none;border:1px solid #ccc;break-inside:avoid}
@@ -1310,24 +1277,24 @@ body:not(.app-ready) .footer{visibility:hidden}
 html{-webkit-tap-highlight-color:transparent}
 a,button,summary,[role="button"],input,select,textarea,label{
   -webkit-tap-highlight-color:transparent;touch-action:manipulation}
-button,a.btn,.opt,.chip,.nav a,.mobile-nav a,.level-card,.tool,.lib-book,.social-btn{
+button,a.btn,.opt,.chip,.nav a,.level-card,.tool,.lib-book,.social-btn{
   -webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
 :focus:not(:focus-visible){outline:none}
-.btn,.icon-btn,.back-btn,.ac-btn,.opt,.chip,.social-btn,.nav a,.mobile-nav a,.footer nav a,.breadcrumbs a,.text-link,summary,.level-card,.tool,.feat a,.lib-book,.unit-step,.explain-toggle button{
+.btn,.icon-btn,.back-btn,.ac-btn,.opt,.chip,.social-btn,.nav a,.footer nav a,.breadcrumbs a,.text-link,summary,.level-card,.tool,.feat a,.lib-book,.unit-step,.explain-toggle button{
   transition:transform .14s var(--ease),background-color .14s var(--ease),
     border-color .14s var(--ease),box-shadow .14s var(--ease),filter .14s var(--ease)}
 .btn:active:not(:disabled),.icon-btn:active,.back-btn:active,.social-btn:active,.explain-toggle button:active{transform:scale(.97);filter:brightness(.94)}
 .ac-btn:active,.chip:active{transform:scale(.96);filter:brightness(.95)}
 .opt:active{transform:scale(.99);background:color-mix(in srgb,var(--blue) 10%,var(--surface))}
-.nav a:active,.mobile-nav a:active,.footer nav a:active,.breadcrumbs a:active{
+.nav a:active:active,.footer nav a:active,.breadcrumbs a:active{
   background:var(--surface-2);text-decoration:none}
 .level-card:active,.tool:active,.feat a:active,.lib-book:active,.unit-step:active{
   transform:scale(.99);filter:brightness(.98)}
 summary:active{filter:brightness(.96)}
 @media(hover:none){
   .btn:hover,.social-btn:hover,.back-to-top:hover{transform:none}
-  .nav a:hover,.mobile-nav a:hover{background:transparent}
-  .nav a[aria-current="page"]:hover,.mobile-nav a[aria-current="page"]:hover{
+  .nav a:hover:hover{background:transparent}
+  .nav a[aria-current="page"]:hover{
     background:color-mix(in srgb,var(--blue) 9%,var(--surface))}
 }
 @media(prefers-reduced-motion:reduce){
@@ -1425,8 +1392,6 @@ body.exam-locked .scroll-progress{display:none}
 .auth-slot{position:relative;display:flex;align-items:center}.auth-slot[hidden]{display:none}
 .login-btn{min-height:40px;padding:.45rem 1rem;border-radius:999px;border:1px solid var(--gold-bright);background:var(--surface);color:var(--gold);font:inherit;font-weight:700;cursor:pointer;white-space:nowrap}
 .login-btn:hover{background:color-mix(in srgb,var(--gold-bright) 12%,var(--surface))}
-.drawer-auth{padding:.6rem 1rem 0;display:flex}
-.drawer-auth .login-btn{width:100%}
 .user-chip{display:grid;place-items:center;width:42px;height:42px;padding:2px;border-radius:50%;border:2px solid var(--gold-bright,#d4a017);background:var(--surface);cursor:pointer;text-decoration:none;overflow:hidden;box-sizing:border-box}
 .user-chip img{width:100%;height:100%;border-radius:50%;object-fit:cover;display:block}
 .user-ava{display:grid;place-items:center;width:100%;height:100%;border-radius:50%;background:var(--navy);color:#fff;font-weight:800}
@@ -1459,7 +1424,7 @@ body.modal-open{overflow:hidden}
 
 /* Stage 53 — ready-template polish (named patterns, original CSS):
    FAQ accordion chevron, sticky table header, elevated card edge,
-   stable scrollbar gutter (no layout shift when drawer/modal locks
+   stable scrollbar gutter (no layout shift when modal locks
    scroll), pretty paragraph wrap. No new downloads. */
 html{scrollbar-gutter:stable}
 p,li{text-wrap:pretty}
@@ -1786,17 +1751,17 @@ a,button{-webkit-tap-highlight-color:transparent}
 }
 body.scrolled .topbar{box-shadow:0 6px 24px rgba(11,30,75,.10)}
 /* Logo lockup: mark in a clean tile + MF + Arabic tagline */
-.topbar .brand,.drawer-head .brand{gap:.6rem}
-.topbar .brand-mark,.drawer-head .brand-mark{
+.topbar .brand{gap:.6rem}
+.topbar .brand-mark{
   width:44px;height:44px;object-fit:contain;
   background:#fff;border:1px solid var(--line);border-radius:12px;
   padding:3px;box-shadow:0 2px 8px rgba(11,30,75,.08)}
-.topbar .brand-text,.drawer-head .brand-text{
+.topbar .brand-text{
   display:flex;flex-direction:column;justify-content:center;
   line-height:1.15;gap:.05rem}
 .brand-name{font-family:Inter,system-ui,sans-serif;font-weight:800;
   font-size:1.22rem;letter-spacing:.02em;color:var(--ink);text-align:start}
-.topbar .brand-text small,.drawer-head .brand-text small{
+.topbar .brand-text small{
   display:block;font-family:Cairo,system-ui,sans-serif;direction:rtl;
   text-align:start;font-size:.72rem;font-weight:700;letter-spacing:0;
   text-transform:none;color:var(--muted);white-space:nowrap}
@@ -1822,7 +1787,6 @@ body.scrolled .topbar{box-shadow:0 6px 24px rgba(11,30,75,.10)}
 .topbar .login-btn:hover{background:var(--blue);border-color:var(--blue)}
 [data-theme=dark] .topbar .login-btn{background:var(--blue);border-color:var(--blue)}
 .topbar .user-chip{width:42px;height:42px}
-.drawer-head .brand-mark{width:42px;height:42px}
 /* Tablet: nav still text, tighter */
 @media(max-width:1180px){
   .nav a{font-size:.9rem;padding:.5rem .5rem}
@@ -1845,51 +1809,6 @@ body.scrolled .topbar{box-shadow:0 6px 24px rgba(11,30,75,.10)}
   .top-actions{gap:.25rem}
 }
 
-/* ============================================================
-   Stage 86 — professional side drawer (ready nav-drawer pattern:
-   fixed header, account row, segmented setting, full scrollable
-   link list). Fixes square avatar, visible scrollbar, cramped
-   dialect toggle and clipped/overlapping items from screenshot.
-   ============================================================ */
-.mobile-nav{width:min(340px,88vw);height:100dvh;overflow:hidden}
-.drawer-head{min-height:64px;padding:.65rem 1rem;flex:none;background:var(--surface)}
-.drawer-head .brand{min-height:44px;padding:0;border-radius:12px}
-.drawer-close{width:42px;height:42px;min-width:42px;min-height:42px;padding:0;
-  border:1px solid var(--line);border-radius:50%;background:var(--surface-2)}
-.drawer-auth{flex:none;align-items:center;padding:.85rem 1rem 0}
-.mobile-nav .drawer-auth .user-chip{width:48px;height:48px;min-width:48px;min-height:48px;
-  aspect-ratio:1;padding:2px;border-radius:50%;overflow:hidden;flex:none}
-.mobile-nav .drawer-auth .user-chip img,
-.mobile-nav .drawer-auth .user-chip .user-ava{width:100%;height:100%;border-radius:50%;object-fit:cover}
-.drawer-auth .login-btn{width:100%;min-height:46px}
-.explain-toggle{flex:none;display:grid;grid-template-columns:1fr 1fr;gap:.45rem;
-  margin:.8rem 1rem 0;padding:.65rem;border:1px solid var(--line);
-  border-radius:16px;background:var(--surface-2)}
-.explain-label{grid-column:1/-1;margin:0;padding-inline:.15rem;
-  color:var(--muted);font-size:.86rem;font-weight:800;line-height:1.4}
-.explain-toggle button{width:100%;min-width:0;min-height:44px;padding:.45rem .5rem;
-  border:1px solid transparent;border-radius:11px;background:transparent;
-  white-space:nowrap}
-.explain-toggle button[aria-pressed="true"]{background:#0b3478;border-color:#0b3478;color:#fff;
-  box-shadow:0 3px 10px rgba(11,52,120,.22)}
-.drawer-links{flex:1;min-height:0;display:flex;flex-direction:column;gap:.12rem;
-  overflow-y:auto;overscroll-behavior:contain;padding:.75rem .8rem calc(1.25rem + env(safe-area-inset-bottom));
-  scrollbar-width:none;-ms-overflow-style:none;-webkit-overflow-scrolling:touch}
-.drawer-links::-webkit-scrollbar{display:none;width:0;height:0}
-.drawer-links>a{width:100%;min-height:48px;padding:.6rem .7rem;border-radius:12px;
-  box-sizing:border-box;line-height:1.45}
-.drawer-links>a .nav-icon{width:22px;height:22px;flex:none}
-.menu-small{display:grid;grid-template-columns:1fr;gap:.05rem;margin-top:.55rem;
-  padding-top:.55rem;border-top:1px solid var(--line)}
-.menu-small a{width:100%;min-height:42px;padding:.5rem .7rem;border-radius:11px;box-sizing:border-box}
-@media(max-width:359px){
-  .mobile-nav{width:min(320px,92vw)}
-  .drawer-head,.drawer-auth{padding-inline:.8rem}
-  .explain-toggle{margin-inline:.8rem}
-  .drawer-links{padding-inline:.65rem}
-}
-.drawer-head .brand{background:transparent}
-.drawer-head .brand:focus:not(:focus-visible),.drawer-close:focus:not(:focus-visible){outline:none}
 
 /* Stage 87 — developer distinction (ready role-badge pattern:
    gold crown pill beside the name + crown seal on the avatar,
@@ -1907,10 +1826,6 @@ body.scrolled .topbar{box-shadow:0 6px 24px rgba(11,30,75,.10)}
 .dev-crown-lg svg{width:20px;height:20px}
 .user-chip.dev-chip{position:relative;overflow:visible;border-color:#d4a017;
   box-shadow:0 0 0 2px rgba(212,160,23,.45),0 4px 14px rgba(212,160,23,.35)}
-.drawer-auth{display:flex;align-items:center;gap:.7rem}
-.drawer-dev{display:grid;gap:.3rem;justify-items:start;min-width:0}
-.drawer-dev strong{font-size:1.02rem;line-height:1.3;overflow-wrap:anywhere}
-.drawer-dev .dev-pill{font-size:.82rem;padding:.26rem .7rem}
 
 /* Stage 108 — pronunciation correction redesign (ready professional
    pattern: focused practice card, sentence panel, segmented prev/count/
@@ -2185,24 +2100,8 @@ html:not([data-theme=dark]) .opt:hover{border-color:var(--gold-bright);backgroun
 .footer-group a{min-height:30px;display:flex;align-items:center}
 @media(max-width:480px){.footer-groups{gap:.6rem 2rem}}
 
-/* Stage 145: original minimal footer + floating graduates button
-   (ready WhatsApp-style floating action pill pattern, MF navy/gold) */
+/* Stage 145: original minimal footer */
 .footer-groups,.footer-group{display:none!important}
-.grad-fab{position:fixed;inset-inline-start:1rem;bottom:calc(1rem + env(safe-area-inset-bottom));z-index:56;
- display:flex;align-items:center;gap:.55rem;padding:.45rem .9rem .45rem .45rem;border-radius:999px;
- background:var(--navy,#0b3478);color:#fff;text-decoration:none;font-weight:900;font-size:.92rem;
- border:1px solid rgb(255 255 255/.22);box-shadow:0 16px 36px rgb(11 52 120/.34);
- transition:transform .18s var(--ease,ease),box-shadow .18s var(--ease,ease)}
-.grad-fab:hover{transform:translateY(-2px);box-shadow:0 20px 42px rgb(11 52 120/.4)}
-.grad-fab:active{transform:scale(.97)}
-.grad-fab[hidden]{display:none!important}
-.grad-fab-icon{flex:none;width:42px;height:42px;display:grid;place-items:center;border-radius:50%;
- background:rgb(255 255 255/.1);border:2px solid var(--gold-bright,#d4a017);color:var(--gold-bright,#d4a017)}
-.grad-fab-icon .icon{width:1.35rem;height:1.35rem}
-body.exam-locked .grad-fab{display:none!important}
-@media(max-width:480px){.grad-fab{padding:.4rem .8rem .4rem .4rem;font-size:.88rem}.grad-fab-icon{width:38px;height:38px}}
-@media print{.grad-fab{display:none!important}}
-@media(prefers-reduced-motion:reduce){.grad-fab{transition:none}}
 
 /* Stage 147: fluid welcome + library sizing (same design, clamp scale).
    Phone: noticeably smaller hero/library. Laptop: larger. Sizes grow
@@ -2238,18 +2137,8 @@ body.exam-locked .grad-fab{display:none!important}
  .phero-in{padding:1rem 1.3rem}
 }
 
-/* Stage 148: settings gear row in drawer + grouped settings page
+/* Stage 148: grouped settings page
    (ready pattern: grouped settings list, icon tiles, segmented control) */
-.drawer-settings{display:flex;align-items:center;gap:.7rem;margin:.55rem .8rem .2rem;
- padding:.55rem .7rem;border:1px solid var(--line);border-radius:14px;background:var(--surface);
- color:var(--ink);text-decoration:none;font-weight:800;min-height:52px}
-.drawer-settings:hover{border-color:var(--gold-bright)}
-.drawer-settings-icon{flex:none;width:38px;height:38px;display:grid;place-items:center;border-radius:11px;
- background:var(--navy);color:#f3c96b}
-.drawer-settings-icon .icon{width:21px;height:21px;transition:transform .35s var(--ease,ease)}
-.drawer-settings:hover .drawer-settings-icon .icon{transform:rotate(40deg)}
-.drawer-settings-text{flex:1}
-.drawer-settings-chev{color:var(--muted);font-size:1.3rem;line-height:1}
 .settings-page{max-width:680px;margin:0 auto}
 .settings-title{display:flex;align-items:center;gap:.6rem}
 .settings-title-icon{flex:none;width:42px;height:42px;display:grid;place-items:center;border-radius:12px;
@@ -2277,7 +2166,6 @@ body.exam-locked .grad-fab{display:none!important}
 .settings-dev .dev-socials{justify-content:center;margin-top:1rem}
 .settings-dev-link{margin:.9rem 0 0}
 .settings-credit{text-align:center;color:var(--muted);font-size:.92rem;margin:0 0 1rem}
-@media(prefers-reduced-motion:reduce){.drawer-settings-icon .icon{transition:none}}
 
 /* Stage 149 — settings gear replaces the three-line menu button
    (ready pattern: Material/iOS app-bar settings icon button, flat,
@@ -2300,7 +2188,50 @@ body.exam-locked .grad-fab{display:none!important}
 .settings-opt.on .settings-opt-check{background:var(--navy)}
 .settings-opt-check .icon{width:15px;height:15px}
 html[dir="ltr"] body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif}
-html[dir="ltr"] .drawer-settings-chev{transform:scaleX(-1)}
 @media(prefers-reduced-motion:reduce){.settings-gear-btn .icon{transition:none}}
 html[dir="ltr"] .lc-fr{text-align:left}
 html[dir="ltr"] .vocab-ar,html[dir="ltr"] .vocab-exar{text-align:left}
+
+/* Stage 151 — header action cluster at professional sizes (ready
+   pattern: Material/iOS app-bar icon buttons + 36px avatar, like
+   Coursera/Udemy/GitHub headers): theme square 44→38, profile
+   circle 42→36, gear matched at 38. Side drawer deleted; the gear
+   is always visible and opens the full settings page. */
+.top-actions{gap:.35rem}
+.topbar #themeBtn{width:38px;height:38px;min-width:38px;min-height:38px;border-radius:10px}
+.topbar #themeBtn .icon{width:19px;height:19px}
+.topbar .settings-gear-btn{width:38px;height:38px;min-width:38px;min-height:38px;
+ border-radius:10px;display:grid;place-items:center;text-decoration:none}
+.topbar .settings-gear-btn .icon{width:20px;height:20px}
+.topbar .user-chip{width:36px;height:36px;min-width:36px;min-height:36px;
+ padding:1.5px;border-width:1.5px}
+.topbar .user-chip .dev-crown{width:16px;height:16px;inset-inline-end:-4px;bottom:-4px}
+.topbar .user-chip .dev-crown svg{width:10px;height:10px}
+.topbar .login-btn{min-height:38px;padding:.42rem 1rem;font-size:.92rem}
+/* Settings: عن المطوّر whole card opens the developer profile;
+   social logos + English credit at the very bottom. */
+a.settings-dev-card{display:block;color:var(--ink);text-decoration:none;
+ transition:border-color .18s,box-shadow .18s}
+a.settings-dev-card:hover{border-color:var(--gold-bright);text-decoration:none;
+ box-shadow:var(--shadow-lift)}
+.settings-dev-card .settings-dev-head{position:relative}
+.settings-dev-chev{position:absolute;inset-inline-end:.2rem;top:50%;
+ transform:translateY(-50%);color:var(--muted);font-size:1.6rem;line-height:1}
+.settings-socials{display:flex;justify-content:center;margin:.2rem 0 .9rem}
+.settings-socials .dev-socials{justify-content:center;margin:0}
+
+/* Stage 151b — header homepage-only; inner pages back button only.
+   Graduates: no floating side button; a clean mentor-spotlight
+   section under the library (ready template, no clutter). */
+.topbar[hidden]{display:none!important}
+html[data-route="inner"] .topbar{display:none}
+body.inner-page main{padding-top:.4rem}
+.grad-home{gap:clamp(.8rem,2.5vw,1.4rem);margin:clamp(1.2rem,3vw,2.2rem) 0;
+ padding:clamp(1.1rem,3vw,1.8rem);flex-wrap:wrap}
+.grad-home-eyebrow{margin:0 0 .2rem;color:var(--gold-bright,#d4a017);
+ font-size:.85rem;font-weight:900;letter-spacing:.02em}
+.grad-home-main h2{font-size:clamp(1.3rem,1.1rem + 1vw,1.7rem)}
+.grad-home-main p{max-width:34rem}
+@media(max-width:560px){
+ .grad-home-icon{width:46px;height:46px}
+ .grad-home-cta{width:100%;text-align:center;justify-content:center}}
