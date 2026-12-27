@@ -1995,3 +1995,8 @@ html:not([data-theme=dark]) .opt:hover{border-color:var(--gold-bright);backgroun
 .curr-card .lc-titles h3{line-height:1.45}
 .curr-card .lc-desc{min-height:3.7em}
 @media(max-width:640px){.curr-card .lc-desc{min-height:0}}
+
+/* Stage 125: curricula arch shine icon + grade choices */
+.curr-card .lc-icon{border-radius:28px 28px 14px;box-shadow:inset 0 0 0 2px #fff6,0 8px 18px var(--c)}
+.curr-choose{flex:1}.curr-enter{width:100%;justify-content:center;list-style:none}
+.curr-enter::-webkit-details-marker{display:none}
