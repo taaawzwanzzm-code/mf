@@ -27,7 +27,7 @@ CORE = ["index.html", "css/style.min.css", "js/app.min.js", "js/auth.min.js",
         "version.json", "404.html", "assets/icon-192.png"]
 CORE_CAP = 532 * KB  # Stage 110: raised 518->532, follows caps above (VALIDATION.md)
 # No single on-demand data file may exceed this (audio-map is the largest).
-DATA_CAP = 1750 * KB
+DATA_CAP = 1900 * KB  # Stage 111: raised 1750->1900, audio-map growth (lazy, gzip ~450KB)
 
 fail = []
 for rel, cap in CAPS.items():
