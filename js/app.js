@@ -1,5 +1,5 @@
 'use strict';
-const MF_BUILD=162;
+const MF_BUILD=163;
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const LEVELS=['A1','A2','B1','B2','C1','C2'];
@@ -907,6 +907,7 @@ window.MF84={esc,icon,speakBtn,save,addXP,toast,$$,getState:()=>state};
 const tasks84HTML=(lv,u,deep)=>window.MF84F?MF84F.html(lv,u,deep):'';
 const wireTasks84=(lv,u)=>{if(window.MF84F)MF84F.wire(lv,u)};
 function viewLesson(lv,id){const L=D[lv],u=L?.units.find(x=>x.id===+id);if(!u)return view404();
+ const deep0=deepUnit(lv,u.id);const hasDeep=!!(deep0&&deep0.dialogue&&deep0.dialogue.length&&deep0.reading);const isSample=lv==='A1'&&u.id===1;
  const ex=lessonExercises(lv,u);
  const extraHTML=extraSectionHTML(lv,u);
  const g=u.grammar;
@@ -932,7 +933,7 @@ function viewLesson(lv,id){const L=D[lv],u=L?.units.find(x=>x.id===+id);if(!u)re
    ${g.examples.map(e=>`<p class="grammar-ex"><span class="fr" lang="fr">${esc(e.t)}</span> ${speakBtn(e.t)}<br><span class="muted">${esc(e.ar)}</span></p>`).join('')}</div>
    ${(g.mistakes||[]).length?`<div class="grammar-part"><h3>٤ · أخطاء شائعة عند العرب</h3>
    ${g.mistakes.map(m=>`<p class="mistake">${icon('alert')} <span class="fr" lang="fr"><s>${esc(m.w)}</s> ← <strong>${esc(m.r)}</strong></span><br><span class="muted">${esc(m.why)}</span></p>`).join('')}</div>`:''}`]);
- steps.push(['الحوار والاستماع والتحدث','message','step-dialogue',
+ if(!hasDeep||isSample)steps.push(['الحوار والاستماع والتحدث','message','step-dialogue',
   `<p class="muted">اسمع الحوار كله الأول من غير ما تقرأ، وبعدين اسمع كل سطر لوحده وكرره.</p>
    <p class="dialogue-controls"><button class="btn small" id="listenAll">${icon('play')} شغّل الحوار كله</button>
    <button class="btn small ghost" id="listenSlow">${icon('gauge')} ببطء</button>
@@ -945,7 +946,7 @@ function viewLesson(lv,id){const L=D[lv],u=L?.units.find(x=>x.id===+id);if(!u)re
    <p class="fr" lang="fr"><strong>${esc(u.dialogue[1].fr)}</strong></p>
    <a class="btn small" href="#/pronunciation">افتح مدرب النطق</a></div>`]);
  steps.push(['تدريب النطق على الدرس','mic','step-pron',lessonPronHTML(lv,u)]);
- steps.push(['القراءة','read' in ICON_PATHS?'read':'book','step-reading',
+ if(!hasDeep||isSample)steps.push(['القراءة','read' in ICON_PATHS?'read':'book','step-reading',
   `<p class="fr reading-text" lang="fr">${esc(u.reading.fr)}</p>${speakBtn(u.reading.fr)}
    <details><summary>الترجمة بالعربي</summary><p>${esc(u.reading.ar)}</p></details>`]);
  steps.push(['الكتابة','pen','step-writing',
@@ -957,7 +958,7 @@ function viewLesson(lv,id){const L=D[lv],u=L?.units.find(x=>x.id===+id);if(!u)re
  steps.push([`التمارين (${ex.length})`,'file','step-exercises',
   `<p class="muted">جاوب على كل التمارين، ولو جبت 70% أو أكتر الوحدة هتتسجل مكتملة وكلماتها هتدخل المراجعة الذكية لوحدها.</p>
    <div id="exBox">${ex.map(exerciseHTML).join('')}</div><div id="lessonResult"></div>`]);
- const deep=deepUnit(lv,u.id);
+ const deep=deep0;
  if(deep){
   const dw=deepWords(lv,u.id);
   steps.push([`مفردات موسّعة (${dw.length} كلمة)`,'book','step-deep-vocab',
@@ -1067,7 +1068,7 @@ function viewLesson(lv,id){const L=D[lv],u=L?.units.find(x=>x.id===+id);if(!u)re
    a.onended=advance;a.onerror=ttsFallback;
    a.play().catch(ttsFallback)};
   next()};
- $('#listenAll').onclick=()=>playAll(false);$('#listenSlow').onclick=()=>playAll(true);
+ const la=$('#listenAll');if(la)la.onclick=()=>playAll(false);const lsl=$('#listenSlow');if(lsl)lsl.onclick=()=>playAll(true);
  const ls=$('#listenStop');if(ls)ls.onclick=stopDialogue;
  wireLessonPron(lv,u);
  wireWritingBox(lv+'-'+u.id,'#writeBox','#wordCount','#writeSaved','#writeChecks',WRITING_CHECKS);
@@ -2003,9 +2004,12 @@ const PRON_SENTENCES=['Bonjour, je m’appelle Marie.','Je voudrais un café, s�
    explicit dialogue audio files) + the original foundation set. */
 function pronSentences(lv){
  if(lv==='base')return PRON_SENTENCES.map(t=>({fr:t,ar:'',audio:'',unit:''}));
- return D[lv].units.flatMap(u=>(u.dialogue||[]).map((d,i)=>({fr:d.fr,ar:d.ar,
+ return D[lv].units.flatMap(u=>{const deep=deepUnit(lv,u.id);
+  if(deep&&deep.dialogue&&deep.dialogue.length&&!(lv==='A1'&&u.id===1))
+   return deep.dialogue.map(d=>({fr:d[1],ar:d[2],unit:`وحدة ${u.id} — ${u.titleAr}`,audio:''}));
+  return (u.dialogue||[]).map((d,i)=>({fr:d.fr,ar:d.ar,
   unit:`وحدة ${u.id} — ${u.titleAr}`,
-  audio:'audio/dialogue/'+lv.toLowerCase()+'-'+u.id+'-'+(i+1)+'.mp3'})))}
+  audio:'audio/dialogue/'+lv.toLowerCase()+'-'+u.id+'-'+(i+1)+'.mp3'}))})}
 /* Stage 56: honest pronunciation scoring. The % is how much of the target
    sentence the browser's French speech recognizer understood, aligned
    word-by-word (exact=1, near-miss partial credit by edit distance,
@@ -2236,8 +2240,10 @@ function pronRecognize(btn,out,target,onDone,scorer){
 /* Lesson items: dialogue lines first, then grammar examples, then
    lesson words in their example sentences — the lesson's own content. */
 function lessonPronItems(lv,u){
- const items=[];
- (u.dialogue||[]).forEach((d,i)=>items.push({fr:d.fr,ar:d.ar,kind:'من حوار الدرس',
+ const items=[];const deepP=deepUnit(lv,u.id);
+ if(deepP&&deepP.dialogue&&deepP.dialogue.length&&!(lv==='A1'&&u.id===1))
+  deepP.dialogue.slice(0,6).forEach(d=>items.push({fr:d[1],ar:d[2],kind:'من حوار الدرس',audio:''}));
+ else (u.dialogue||[]).forEach((d,i)=>items.push({fr:d.fr,ar:d.ar,kind:'من حوار الدرس',
   audio:'audio/dialogue/'+lv.toLowerCase()+'-'+u.id+'-'+(i+1)+'.mp3'}));
  (u.grammar?.examples||[]).forEach(e=>items.push({fr:e.t,ar:e.ar,kind:'من أمثلة القاعدة',audio:''}));
  (u.vocab||[]).slice(0,6).forEach(w=>items.push({fr:w.ex,ar:w.exAr,kind:'كلمة الدرس: '+w.fr,audio:''}));
