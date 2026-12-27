@@ -38,7 +38,7 @@ function listeningDocExercises(lv,docs){
    why:`اتقالت الجملة: «${doc[i1][1]}» ومعناها: ${doc[i1][2]}`,
    lv,skill:'listening',doc:doc.map(l=>l[1])});
   const first=Math.random()<.5,target=first?doc[0]:doc[doc.length-1];
-  const o2=shuffle([target[1],...sample(doc.filter(l=>l!==target),3).map(l=>l[1])]);
+  const o2=shuffle([target[1],...sample([...new Set(doc.map(l=>l[1]))].filter(x=>x!==target[1]),3)]);
   out.push({q:`إيه ${first?'أول':'آخر'} جملة اتقالت في الوثيقة؟`,
    options:o2,answer:o2.indexOf(target[1]),
    why:`${first?'أول':'آخر'} جملة كانت: «${target[1]}» (${target[2]})`,
@@ -87,8 +87,8 @@ function readingDocExercises(lv,docs,perDoc){
   if(long.length>=4){
    const sent=sample(long,1)[0],ws=sent.trim().split(/\s+/),cut=Math.floor(ws.length/2);
    const head=ws.slice(0,cut).join(' '),tail=ws.slice(cut).join(' ');
-   const tails=sample(long.filter(x=>x!==sent),3).map(x=>{
-    const a=x.trim().split(/\s+/);return a.slice(Math.floor(a.length/2)).join(' ')});
+   const tails=sample([...new Set(long.filter(x=>x!==sent).map(x=>{
+    const a=x.trim().split(/\s+/);return a.slice(Math.floor(a.length/2)).join(' ')}))].filter(x=>x!==tail),3);
    const opts=shuffle([tail,...tails]);
    qs.push({q:`وصّل أول الجملة بآخرها زي ما جت في النص بالظبط: <span class="fr" lang="fr">«${esc(head)}…»</span>`,
     options:opts,answer:opts.indexOf(tail),
@@ -98,7 +98,7 @@ function readingDocExercises(lv,docs,perDoc){
   const fillPool=shuffle([...inText,...(deep.vocab||[]).filter(w=>!inText.includes(w))]);
   while(qs.length<perDoc&&fillPool.length>=4){
    const w=fillPool.pop();
-   const opts=shuffle([w[2],...sample(fillPool.filter(x=>x[2]!==w[2]),3).map(x=>x[2])]);
+   const opts=shuffle([w[2],...sample([...new Set(fillPool.map(x=>x[2]))].filter(x=>x!==w[2]),3)]);
    if(opts.length<4)break;
    qs.push({q:`في النص، كلمة <span class="fr" lang="fr">${esc(w[0])}</span> معناها إيه؟`,
     options:opts,answer:opts.indexOf(w[2]),
@@ -145,21 +145,22 @@ function wireOral(root,prepMin,speakMin){
  const clock=box.querySelector('[data-oral-clock]'),phase=box.querySelector('[data-oral-phase]');
  const bPrep=box.querySelector('[data-oral-prep]'),bQuick=box.querySelector('[data-oral-quick]');
  const bSpeak=box.querySelector('[data-oral-speak]'),bReset=box.querySelector('[data-oral-reset]');
- let timer=null,remain=0,mode='';
+ let timer=null,deadline=0,warned=false,mode='';
  const fmt=sec=>`${Math.floor(sec/60)}:${String(sec%60).padStart(2,'0')}`;
  const stop=()=>{if(timer)clearInterval(timer);timer=null};
  onRouteCleanup(stop);
- const run=(mins,label,done)=>{stop();remain=mins*60;mode=label;
-  clock.textContent=fmt(remain);
+ const run=(mins,label,done)=>{stop();deadline=Date.now()+mins*60000;warned=false;mode=label;
+  clock.textContent=fmt(mins*60);
   phase.textContent=label==='prep'
    ?'وقت التحضير شغال — اكتب أفكارك في نقط، ما تكتبش جمل كاملة تقراها.'
    :'وقت الكلام شغال — اتكلم بصوت عالي من غير ما تقرا، وبص على نقطك بس.';
   bPrep.hidden=bQuick.hidden=label!=='';
   bSpeak.hidden=label!=='prep';bReset.hidden=false;
   timer=setInterval(()=>{if(!document.contains(box)){stop();return}
-   remain--;clock.textContent=fmt(Math.max(0,remain));
-   if(remain===60)toast('فاضل دقيقة واحدة');
-   if(remain<=0){stop();beep(true);done()}},1000)};
+   const remain=Math.ceil((deadline-Date.now())/1000);
+   clock.textContent=fmt(Math.max(0,remain));
+   if(remain<=60&&remain>0&&!warned){warned=true;toast('فاضل دقيقة واحدة')}
+   if(remain<=0){stop();beep(true);done()}},250)};
  const startSpeak=()=>run(speakMin,'speak',()=>{
   phase.textContent='خلص وقت الكلام. سجّل نفسك من مدرب النطق وقارن، أو أعد المحاولة بموضوع تاني.';
   bSpeak.hidden=true;bPrep.hidden=bQuick.hidden=false;mode=''});
