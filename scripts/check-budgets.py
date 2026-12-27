@@ -20,11 +20,10 @@ CAPS = {  # path: max bytes
     "sw.js": 8 * KB,
 }
 # Everything the service worker precaches on first visit (sw.js CORE).
-CORE = ["index.html", "css/style.min.css", "js/app.min.js", "js/auth.min.js",
-        "js/auth-config.js", "data/meta.js", "assets/logo-sm.png",
+CORE = ["index.html", "css/style.min.css", "js/app.min.js",
+        "data/meta.js", "assets/logo-sm.png",
         "assets/photos/hero-eiffel-mobile.webp",
-        "assets/photos/hero-eiffel-sm.webp", "manifest.webmanifest",
-        "version.json", "404.html", "assets/icon-192.png"]
+        "manifest.webmanifest", "version.json", "404.html"]  # Stage 113: reconciled with sw.js CORE
 CORE_CAP = 532 * KB  # Stage 110: raised 518->532, follows caps above (VALIDATION.md)
 # No single on-demand data file may exceed this (audio-map is the largest).
 DATA_CAP = 1900 * KB  # Stage 111: raised 1750->1900, audio-map growth (lazy, gzip ~450KB)

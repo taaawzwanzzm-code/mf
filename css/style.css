@@ -1964,3 +1964,6 @@ body.scrolled .topbar{box-shadow:0 6px 24px rgba(11,30,75,.10)}
    viewport (content-visibility), intrinsic size keeps scrollbar stable. */
 .lib-book,.video-card,.hours-day{content-visibility:auto;contain-intrinsic-size:auto 220px}
 .tool{content-visibility:auto;contain-intrinsic-size:auto 150px}
+
+/* Stage 113 CLS: reserve auth slot so login button injection doesn't shift header */
+.auth-slot{min-width:44px;min-height:44px;display:flex;align-items:center}
