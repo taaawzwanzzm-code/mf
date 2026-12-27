@@ -1,5 +1,5 @@
 'use strict';
-const MF_BUILD=106;
+const MF_BUILD=107;
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const LEVELS=['A1','A2','B1','B2','C1','C2'];
@@ -15,7 +15,7 @@ B1:{cumHours:'400',cumWords:3000,topics:'التجارب والمشاريع وا�
 B2:{cumHours:'600',cumWords:5000,topics:'المناظرة والمقالات والاقتصاد والتكنولوجيا والثقافة والرسائل الرسمية وعرض رأي بحجج',grammar:'subjonctif présent وpassé · conditionnel passé · si + plus-que-parfait · الضمائر الموصولة المركبة lequel وauquel وduquel · الكلام المنقول في الماضي وتوافق الأزمنة · futur antérieur · infinitif passé · التحويل للمصادر nominalisation · روابط المعارضة والتنازل · التوكيد ce qui / ce que · السببية faire + infinitif · الأفعال وحروف جرها · au cas où وsi seulement · التراكيب غير الشخصية il s\u2019agit de'},
 C1:{cumHours:'800',cumWords:8000,topics:'نصوص أكاديمية ومهنية طويلة ومحاضرات وتلخيص وتركيب synthèse ومقال حجاجي ومستويات الأسلوب',grammar:'كل ما سبق بدقة · التعرف على passé simple · ne explétif · حالات subjonctif المتقدمة · اتفاق اسم المفعول في الحالات الصعبة · تنويع تركيب الجملة · الروابط المتقدمة quoique وnéanmoins وor وdès lors · الجملة الحالية participiale · avoir beau وà force de وfaute de · التحفظ il se peut que/soi-disant · القلب بعد peut-être/à peine/ainsi'},
 C2:{cumHours:'1000–1200',cumWords:10000,topics:'الأدب والصحافة المتخصصة والتعبيرات الاصطلاحية والسخرية والتلميح واللهجات الفرنكوفونية وإعادة الصياغة والإقناع بدقة عالية',grammar:'التمكن الكامل · passé antérieur والأزمنة الأدبية · subjonctif imparfait للفهم · الفروق الأسلوبية الدقيقة · الأزمنة النادرة passé surcomposé · لغة القانون attendu que/nonobstant · الصور البلاغية litote/hyperbole/chiasme · الأفعال الناقصة ci-gît/ouï dire'}};
-const LEVEL_HOURS=Object.fromEntries(LEVELS.map(lv=>[lv,`حوالي <bdi dir="ltr">${LEVEL_SPEC[lv].cumHours}</bdi> ساعة تراكمية من الصفر (CECRL) · هدف الكلمات التراكمي <bdi dir="ltr">${LEVEL_SPEC[lv].cumWords.toLocaleString('en-US')}</bdi> كلمة · كلمات الموقع لحد المستوى ده <bdi dir="ltr">${[900,1800,2700,4800,7989,9489][LEVELS.indexOf(lv)]}</bdi> كلمة بصوتها، والباقي بيتبني من المكتبة والقراءة والممارسة`]));
+const LEVEL_HOURS=Object.fromEntries(LEVELS.map(lv=>[lv,`حوالي <bdi dir="ltr">${LEVEL_SPEC[lv].cumHours}</bdi> ساعة تراكمية من الصفر (CECRL) · هدف الكلمات التراكمي <bdi dir="ltr">${LEVEL_SPEC[lv].cumWords.toLocaleString('en-US')}</bdi> كلمة · كلمات الموقع لحد المستوى ده <bdi dir="ltr">${[900,1800,2700,4800,8535,10035][LEVELS.indexOf(lv)]}</bdi> كلمة بصوتها، والباقي بيتبني من المكتبة والقراءة والممارسة`]));
 const deepUnit=(lv,id)=>((window.MF_DEEP||{})[lv]||{})[id]||null;
 /* Stage 94: gender backfill for l'/les nouns (article hides gender) +
    head-noun gender for phrases; verified vs site le/la cross-refs and
@@ -270,8 +270,8 @@ let muted=store.get('muted',false);
 /* Stage 22: heavy data (deep vocab, culture, reading-comp, extra phrases,
    audio map ≈1.9MB) loads after first paint / on demand, not upfront.
    The service worker still precaches it in the background for offline. */
-const MF_LAZY={audio:'data/audio-map.js?v=106',extra:'data/extra.js?v=106',culture:'data/culture.js?v=106',rc:'data/reading-comp.js?v=106',
- libA:'data/library-a.js?v=106',libX:'data/library-extra.js?v=106',slang:'data/slang.js?v=106',libB:'data/library-b.js?v=106',libC:'data/library-c.js?v=106',lib31a:'data/library31-a.js?v=106',lib31b:'data/library31-b.js?v=106',lib51:'data/library51.js?v=106',lib73:'data/library73.js?v=106',practice:'data/practice31.js?v=106',foundA:'data/found35-a.js?v=106',foundB:'data/found35-b.js?v=106',foundC:'data/found35-c.js?v=106',deepA1:'data/deep-a1.js?v=106',deepA2:'data/deep-a2.js?v=106',deepB1:'data/deep-b1.js?v=106',deepB2:'data/deep-b2.js?v=106',deepC1:'data/deep-c1.js?v=106',deepC2:'data/deep-c2.js?v=106',freedict:'data/free-dict.js?v=106',gram75:'data/gram75.js?v=106',exam78:'data/exam78.js?v=106',tasks84:'data/tasks84.js?v=106'};
+const MF_LAZY={audio:'data/audio-map.js?v=107',extra:'data/extra.js?v=107',culture:'data/culture.js?v=107',rc:'data/reading-comp.js?v=107',
+ libA:'data/library-a.js?v=107',libX:'data/library-extra.js?v=107',slang:'data/slang.js?v=107',libB:'data/library-b.js?v=107',libC:'data/library-c.js?v=107',lib31a:'data/library31-a.js?v=107',lib31b:'data/library31-b.js?v=107',lib51:'data/library51.js?v=107',lib73:'data/library73.js?v=107',practice:'data/practice31.js?v=107',foundA:'data/found35-a.js?v=107',foundB:'data/found35-b.js?v=107',foundC:'data/found35-c.js?v=107',deepA1:'data/deep-a1.js?v=107',deepA2:'data/deep-a2.js?v=107',deepB1:'data/deep-b1.js?v=107',deepB2:'data/deep-b2.js?v=107',deepC1:'data/deep-c1.js?v=107',deepC2:'data/deep-c2.js?v=107',freedict:'data/free-dict.js?v=107',gram75:'data/gram75.js?v=107',exam78:'data/exam78.js?v=107',tasks84:'data/tasks84.js?v=107'};
 const _lazyDone={};
 /* Stage 53 load safeguards: every dynamic script gets a 20s timeout and
    one retry; failure resolves false (never hangs, never loops) and the
@@ -627,7 +627,7 @@ const LEVEL_META={
  B2:{icon:'feather',dur:'<bdi dir="ltr">600</bdi> ساعة تراكمية · هدف <bdi dir="ltr">5,000</bdi> كلمة',desc:'ناقش وحلّل واكتب مقالات منظمة بطلاقة قريبة من أهل اللغة.'},
  C1:{icon:'grad',dur:'<bdi dir="ltr">800</bdi> ساعة تراكمية · هدف <bdi dir="ltr">8,000</bdi> كلمة',desc:'عبّر بدقة أكاديمية ومهنية، وافهم النصوص الصعبة بعمق.'},
  C2:{icon:'crown',dur:'<bdi dir="ltr">1000–1200</bdi> ساعة تراكمية · هدف <bdi dir="ltr">10,000+</bdi> كلمة',desc:'إتقان أسلوبي كامل: دقة وبلاغة وفهم لكل ظلال المعنى.'}};
-const LEVEL_VOCAB={A1:900,A2:900,B1:900,B2:2100,C1:3189,C2:1500};
+const LEVEL_VOCAB={A1:900,A2:900,B1:900,B2:2100,C1:3735,C2:1500};
 function segProgressHTML(lv){const done=D[lv].units.filter(u=>state.done[lv+'-'+u.id]).length;
  return `<div class="lc-progress"><div class="seg-progress" role="progressbar" aria-label="تقدم مستوى ${lv}: ${done} من 12 وحدة" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${levelProgress(lv)}">${D[lv].units.map(u=>`<i class="${state.done[lv+'-'+u.id]?'on':''}"></i>`).join('')}</div><span class="lc-pct">${levelProgress(lv)}%</span></div>`}
 function levelCardHTML(lv,opts={}){const L=D[lv],m=LEVEL_META[lv],pc=levelProgress(lv);
@@ -723,7 +723,7 @@ function viewLevel(lv){const L=D[lv];if(!L)return view404();
  </div></section>
  <section class="block"><h3 class="title">${icon('play','section-icon')} فيديوهات حوارات ومواقف — مستوى ${lv}</h3>
  <p class="muted">اسمع الموقف واقرأ الترجمة تحت كل جملة، وبعدين عيده وكرر بصوت عالي. فيديوهات كرتون متحركة بمونتاج سينمائي: لقطات قريبة على اللي بيتكلم ورد فعل اللي بيسمع، الشخصيات بتمثّل بإيديها وتعبيرات وشها وهي بتتكلم بصوتين، وكل كلمة فرنساوي بتتلوّن وهي بتتقال مع ترجمتها بالعربي، ومن غير موسيقى خالص.</p>
- <div class="video-grid">${[1,2,3,4,5,6,7,8,9,10,11,12].map(n=>{const uu=L.units[n-1];return `<figure class="video-card"><video controls preload="none" playsinline aria-label="فيديو حوار فرنسي بالترجمة" poster="assets/photos/${['croissant','cafe','study','library','library','croissant','eiffel','hero-paris','hero-paris','study','study','eiffel'][n-1]}-sm.webp" src="videos/${lv.toLowerCase()}-${n}.mp4?v=106"></video><figcaption>وحدة ${n}: ${esc(uu.titleAr)}</figcaption></figure>`}).join('')}</div></section>
+ <div class="video-grid">${[1,2,3,4,5,6,7,8,9,10,11,12].map(n=>{const uu=L.units[n-1];return `<figure class="video-card"><video controls preload="none" playsinline aria-label="فيديو حوار فرنسي بالترجمة" poster="assets/photos/${['croissant','cafe','study','library','library','croissant','eiffel','hero-paris','hero-paris','study','study','eiffel'][n-1]}-sm.webp" src="videos/${lv.toLowerCase()}-${n}.mp4?v=107"></video><figcaption>وحدة ${n}: ${esc(uu.titleAr)}</figcaption></figure>`}).join('')}</div></section>
  <section class="block"><h3 class="title">${icon('globe','section-icon')} تعبيرات وثقافة — مستوى ${lv}</h3>
  <p class="muted">32 تعبيرًا اصطلاحيًا و16 تعبير عامية وسجلات كلام و8 ملاحظات ثقافية عن فرنسا والعالم الناطق بالفرنساوي، كلها بصوتها المسجل وعلى قد مستواك.</p>
  <p><a class="btn" href="#/culture/${lv}">افتح تعبيرات وثقافة ${lv}</a></p></section>`}
@@ -839,7 +839,7 @@ function viewLesson(lv,id){const L=D[lv],u=L?.units.find(x=>x.id===+id);if(!u)re
   if(deep.dialogue&&deep.dialogue.length)steps.push(['حوار موقف كامل','message','step-deep-dialogue',
    `<p class="muted">موقف حقيقي كامل — اسمع كل سطر وكرره، وبعدين مثّل الحوار بصوت عالي لوحدك.</p><div class="dialogue">
    ${deep.dialogue.map((d,i)=>`<div class="bubble ${i%2?'alt':''}"><span class="fr" lang="fr">${esc(d[1])}</span> ${speakBtn(d[1])}<br><span class="muted">${esc(d[2])}</span></div>`).join('')}</div>
-   ${`<p class="muted">نفس الموقف فيديو كرتون متحرك بالترجمة:</p><figure class="video-card lesson-video"><video controls preload="none" playsinline aria-label="فيديو حوار فرنسي بالترجمة" src="videos/${lv.toLowerCase()}-${u.id}.mp4?v=106"></video></figure>`}`]);
+   ${`<p class="muted">نفس الموقف فيديو كرتون متحرك بالترجمة:</p><figure class="video-card lesson-video"><video controls preload="none" playsinline aria-label="فيديو حوار فرنسي بالترجمة" src="videos/${lv.toLowerCase()}-${u.id}.mp4?v=107"></video></figure>`}`]);
   if(deep.dialogue&&deep.dialogue.length>=6)steps.push(['تدريب استماع','volume','step-listening',
    `<p class="muted">اسمع الجملة من غير ما تقرأها، واختار معناها الصح. ده تدريب ودنك على الفرنساوي الحقيقي — عيد الصوت وبطّئه لو احتجت.</p><div id="listenBox"></div><div id="listenResult"></div>`]);
   if(deep.reading)steps.push(['قراءة موسّعة','book','step-deep-reading',
@@ -1392,7 +1392,7 @@ function viewExams(lv,kind){
     bar.parentElement.setAttribute('aria-valuenow',String(Math.round(a/t*100)))}}})}
 
 /* ===== Dictionary/search: ALL vocab + phrases + idioms/slang/culture =====
-   Covers every word (core + deep = 9489), unit phrases (deep + extra),
+   Covers every word (core + deep = 10035), unit phrases (deep + extra),
    192 culture idioms, 96 slang/register items and 48 culture notes
    (Stage 80). Accent-insensitive French, normalized Arabic. */
 const foldFr=v=>String(v??'').toLowerCase().replace(/[’‘`]/g,"'")
@@ -2744,7 +2744,7 @@ function viewSearch(){main.innerHTML=`<div class="narrow-page"><h2 class="title"
  if(!dictDataReady())ensureDictData().then(()=>{if($('#siteQ')&&$('#siteQ').value.trim().length>=2)run()})}
 function viewAbout(){main.innerHTML=`<div class="card narrow-card"><h2 class="title">عن MF</h2>
  <p>MF موقع مجاني بالكامل لتعليم الفرنسية للناطقين بالعربية، من الصفر (A1) إلى الإتقان (C2)، وفق الإطار الأوروبي المرجعي CEFR.</p>
- <p>72 وحدة، 9489 كلمة بصوت فرنسي، قواعد مشروحة بالعربي، حوارات وقراءة وكتابة وتحدث، تمارين بتصحيح فوري، مراجعة ذكية، وامتحانات على نمط DELF وDALF.</p>
+ <p>72 وحدة، 10035 كلمة بصوت فرنسي، قواعد مشروحة بالعربي، حوارات وقراءة وكتابة وتحدث، تمارين بتصحيح فوري، مراجعة ذكية، وامتحانات على نمط DELF وDALF.</p>
  <p>مفيش اشتراكات ولا إعلانات، وتسجيل الدخول اختياري — من غيره تقدمك بيتحفظ على جهازك انت بس.</p>
  <p><a class="btn gold" href="#/placement">ابدأ باختبار المستوى</a></p></div>`}
 function viewPrivacy(){main.innerHTML=`<div class="card narrow-card"><h2 class="title">الخصوصية</h2>
