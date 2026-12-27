@@ -215,3 +215,23 @@ Piper MP3s (siwis/gilles alternating by rule, sha256[:12] names in
 0 files under 1 KB. Site file count 17,860 → 17,991 (Cloudflare Pages
 20,000 cap). Budgets: app.min.js cap raised 230→255KB and SW precache 480→495KB (build 77 already measured 243KB/481KB; Stage 75 wiring adds ~3.5KB). Honest limit unchanged: B2–C2 volume vs full CEFR guided
 hours and self-checked production (see Stage 36 verdict).
+
+## Stage 78 (build 81) — DELF/DALF document exams
+
+Listening documents reuse recorded dialogue lines (verified 720/720 in
+audio map; 0 new MP3s, site files 19,061 → 19,062). Builder unit tests
+(30 trials × 6 levels): listening 5 docs = 15 Q, reading 3 texts = 15 Q,
+exam docs 12 Q, every question 4 distinct options + valid answer +
+explanation, every document line has recorded audio. Headless Chrome
+390px mobile flow: B1 exam intro → start (28 Q, 2 doc players, 2 reading
+passages) → document played/stopped twice then disabled → answered 28/28
+with 0 feedback before submit → submit → per-skill /25 result, writing
+prompt with word-target, oral prep timer running; section listening
+(15 Q/5 docs), reading (15 Q/3 passages), C1 writing, A1 speaking and
+A2 mixed (30 Q) all rendered; overflow 0 after settle, console errors 0.
+Budgets: app.min.js 254.0/255 KB and SW precache 492.6/495 KB (Stage 78
+logic lazy-loaded in data/exam78.js, exam routes only); css/style.min.css
+97.6/95 KB cap was already exceeded before this stage (file untouched).
+Honest limit unchanged: production self-checked, not examiner-graded;
+listening documents are assembled from unit dialogues, not studio
+exam recordings.
