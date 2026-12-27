@@ -2177,3 +2177,10 @@ html:not([data-theme=dark]) .opt:hover{border-color:var(--gold-bright);backgroun
  .msg-thread{max-height:55vh}.msg-bubble{max-width:88%}
  .msg-head{align-items:flex-start;flex-wrap:wrap}
 }
+
+/* Stage 142: footer branches grouped, important links only */
+.footer-groups{display:flex;flex-wrap:wrap;justify-content:center;gap:.6rem 3rem;text-align:start}
+.footer-group{display:grid;gap:.05rem;align-content:start}
+.footer-group h2{margin:0 0 .25rem;font-size:.82rem;font-weight:900;color:var(--ink)}
+.footer-group a{min-height:30px;display:flex;align-items:center}
+@media(max-width:480px){.footer-groups{gap:.6rem 2rem}}
