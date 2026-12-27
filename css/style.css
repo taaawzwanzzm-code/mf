@@ -1969,12 +1969,17 @@ body.scrolled .topbar{box-shadow:0 6px 24px rgba(11,30,75,.10)}
 .auth-slot{min-width:44px;min-height:44px;display:flex;align-items:center}
 
 /* Stage 114 curricula */
-.curr-vocab{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:.7rem;margin:1rem 0}
-.curr-word{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:.8rem;display:flex;flex-direction:column;gap:.35rem}
+.curr-vocab{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(175px,100%),1fr));gap:.7rem;margin:1rem 0}
+.curr-word{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:.8rem;display:flex;flex-direction:column;gap:.35rem;min-width:0;overflow:hidden}
 .curr-word strong{font-size:1.05rem}.curr-word span{color:var(--muted)}
 .curr-lesson h3{margin-top:1.6rem}
-.curr-word .audio-ctl{max-width:100%;overflow:hidden}
-.curr-word .ac-btn{min-width:0;padding-inline:.55rem}
+.curr-word .audio-ctl{display:flex;width:100%;max-width:100%;box-sizing:border-box;justify-content:space-between}
+.curr-word .ac-btn{min-width:0;padding-inline:.5rem;gap:.3rem}
+.curr-word .ac-play{background:var(--navy);color:#fff}
+.curr-word .ac-play-label{color:#fff;font-weight:900}
+.vocab-card .audio-ctl{max-width:100%}
+.vocab-card .ac-play{background:var(--navy);color:#fff}
+.vocab-card .ac-play-label{color:#fff;font-weight:900}
 .curr-objectives ul{margin:.4rem 0;padding-inline-start:1.2rem;line-height:1.9}
 .curr-writing{width:100%;box-sizing:border-box;resize:vertical}
 /* Stage 115 light-theme refinement: education-platform polish, same identity */
