@@ -1610,6 +1610,10 @@ a,button{-webkit-tap-highlight-color:transparent}
 .tt-ava-wrap{position:relative;display:inline-block;cursor:pointer}
 .tt-ava-edit{position:absolute;inset-inline-end:2px;bottom:6px;width:32px;height:32px;display:grid;place-items:center;border-radius:50%;background:var(--gold-bright,#d4a017);color:#fff;font-weight:900;border:3px solid var(--surface,#fff)}
 .tt-name{margin:.6rem 0 0;font-size:1.55rem;display:flex;align-items:center;justify-content:center;gap:.35rem}
+.tt-bio{max-width:30rem;margin:.8rem auto 0;line-height:1.9;white-space:pre-line;overflow-wrap:anywhere}
+.profile-form textarea{width:100%;box-sizing:border-box;resize:vertical;min-height:88px}
+.profile-save-row{margin:1rem 0 0;text-align:center}
+.dev-socials{display:flex;gap:.55rem;justify-content:center;flex-wrap:wrap;margin:1.2rem 0 0}
 .tt-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:.6rem;max-width:26rem;margin:1rem auto 0}
 .tt-stats>div{display:grid;gap:.1rem;padding:.7rem .3rem}
 .tt-stats strong{font-size:1.3rem}.tt-stats small{color:var(--muted);font-weight:700}

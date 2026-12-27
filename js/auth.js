@@ -38,7 +38,7 @@ function loadPublicProfile(){
   return authMod.fs.getDoc(publicRef(user.uid)).then(function(snap){
     if(snap.exists()){publicProfile=snap.data()||{}}
     else{
-      publicProfile={name:user.displayName||'',photo:user.photoURL||'',verified:isDev(user),developer:isDev(user)};
+      publicProfile={name:user.displayName||'',photo:user.photoURL||'',bio:'',verified:isDev(user),developer:isDev(user)};
       return authMod.fs.setDoc(publicRef(user.uid),publicProfile,{merge:true}).then(function(){return publicProfile});
     }
     /* Keep public name/photo fresh, never email. Dev stays verified.
@@ -52,7 +52,7 @@ function loadPublicProfile(){
     if(isDev(user)){patch.verified=true;patch.developer=true}
     publicProfile=Object.assign({},publicProfile,patch);
     return authMod.fs.setDoc(publicRef(user.uid),patch,{merge:true}).then(function(){return publicProfile});
-  }).then(function(){render();return publicProfile}).catch(function(){return publicProfile});
+  }).then(function(){if(publicProfile)flag('mf.bio',publicProfile.bio||null);render();return publicProfile}).catch(function(){return publicProfile});
 }
 function loadVerifyStatus(){
   if(!user||!authMod||isVerified(user))return Promise.resolve(verifyStatus);
@@ -97,7 +97,7 @@ function boot(){
   return bootP;
 }
 function localProgress(){
-  var out={},skip={'mf.reloadedFor':1,'mf.signedIn':1,'mf.displayName':1,'mf.authRedirect':1,'mf.lastSyncAt':1,'mf.lastUid':1,'mf.syncToastShown':1,'mf.isDev':1};
+  var out={},skip={'mf.reloadedFor':1,'mf.signedIn':1,'mf.displayName':1,'mf.authRedirect':1,'mf.lastSyncAt':1,'mf.lastUid':1,'mf.syncToastShown':1,'mf.isDev':1,'mf.bio':1};
   try{for(var i=0;i<localStorage.length;i++){var k=localStorage.key(i);
     if(k&&k.indexOf('mf.')===0&&!skip[k]&&k.indexOf('mf.customPhoto.')!==0)out[k]=localStorage.getItem(k)}}catch(e){}
   return out;
@@ -177,7 +177,7 @@ function signOut(){
   closeMenus();
   if(!authMod)return;
   authMod.a.signOut(authMod.auth).then(function(){
-    flag('mf.signedIn',null);flag('mf.displayName',null);flag('mf.isDev',null);
+    flag('mf.signedIn',null);flag('mf.displayName',null);flag('mf.isDev',null);flag('mf.bio',null);
     toast('خرجت من حسابك، تقدمك محفوظ على الجهاز');
   }).catch(function(){toast('حصلت مشكلة في الخروج، جرب تاني')});
 }
@@ -329,18 +329,38 @@ function approveVerification(uid){
     }).then(function(){toast('الحساب بقى موثّق');return true});
   });
 }
+function updateBio(bio){
+  bio=String(bio||'').trim().slice(0,300);
+  return boot().then(function(){
+    if(!user)throw new Error('signed-out');
+    if(!publicProfile)publicProfile={name:user.displayName||'',verified:isDev(user)};
+    publicProfile.bio=bio;flag('mf.bio',bio||null);
+    return authMod.fs.setDoc(publicRef(user.uid),{bio:bio},{merge:true})
+      .then(function(){render();return bio});
+  });
+}
+function fetchDeveloperProfile(){
+  return boot().then(function(){
+    var q=authMod.fs.query(authMod.fs.collection(authMod.db,'mf_public'),
+      authMod.fs.where('developer','==',true),authMod.fs.limit(1));
+    return authMod.fs.getDocs(q).then(function(snap){
+      var out=null;snap.forEach(function(d){var v=d.data()||{};
+        out={name:v.name||'محمود عصام صلاح',photo:v.photo||'',bio:v.bio||'',verified:true,developer:true}});
+      return out});
+  });
+}
 function fetchPublicProfile(uid){
   return boot().then(function(){
     return authMod.fs.getDoc(publicRef(uid)).then(function(snap){
       if(!snap.exists())return null;
       var d=snap.data()||{};
       /* Public view: name + photo + badge ONLY. Email never leaves owner doc. */
-      return {name:d.name||'طالب MF',photo:d.photo||'',verified:!!d.verified,developer:!!d.developer};
+      return {name:d.name||'طالب MF',photo:d.photo||'',bio:d.bio||'',verified:!!d.verified,developer:!!d.developer};
     });
   });
 }
 window.MF_AUTH={open:openModal,close:closeModal,user:function(){return user},
-  signOut:signOut,updateName:updateName,updatePhoto:updatePhoto,isDev:isDev,isVerified:isVerified,
+  signOut:signOut,updateName:updateName,updatePhoto:updatePhoto,updateBio:updateBio,developerProfile:fetchDeveloperProfile,isDev:isDev,isVerified:isVerified,
   profileData:function(){return publicProfile},photo:currentPhoto,
   requestVerification:requestVerification,verifyStatus:function(){return verifyStatus},
   refreshVerify:loadVerifyStatus,listVerifyRequests:listVerifyRequests,

@@ -1,5 +1,5 @@
 'use strict';
-const MF_BUILD=90;
+const MF_BUILD=91;
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const LEVELS=['A1','A2','B1','B2','C1','C2'];
@@ -243,8 +243,8 @@ let muted=store.get('muted',false);
 /* Stage 22: heavy data (deep vocab, culture, reading-comp, extra phrases,
    audio map ≈1.9MB) loads after first paint / on demand, not upfront.
    The service worker still precaches it in the background for offline. */
-const MF_LAZY={audio:'data/audio-map.js?v=90',extra:'data/extra.js?v=90',culture:'data/culture.js?v=90',rc:'data/reading-comp.js?v=90',
- libA:'data/library-a.js?v=90',libX:'data/library-extra.js?v=90',slang:'data/slang.js?v=90',libB:'data/library-b.js?v=90',libC:'data/library-c.js?v=90',lib31a:'data/library31-a.js?v=90',lib31b:'data/library31-b.js?v=90',lib51:'data/library51.js?v=90',lib73:'data/library73.js?v=90',practice:'data/practice31.js?v=90',foundA:'data/found35-a.js?v=90',foundB:'data/found35-b.js?v=90',foundC:'data/found35-c.js?v=90',deepA1:'data/deep-a1.js?v=90',deepA2:'data/deep-a2.js?v=90',deepB1:'data/deep-b1.js?v=90',deepB2:'data/deep-b2.js?v=90',deepC1:'data/deep-c1.js?v=90',deepC2:'data/deep-c2.js?v=90',freedict:'data/free-dict.js?v=90',gram75:'data/gram75.js?v=90',exam78:'data/exam78.js?v=90',tasks84:'data/tasks84.js?v=90'};
+const MF_LAZY={audio:'data/audio-map.js?v=91',extra:'data/extra.js?v=91',culture:'data/culture.js?v=91',rc:'data/reading-comp.js?v=91',
+ libA:'data/library-a.js?v=91',libX:'data/library-extra.js?v=91',slang:'data/slang.js?v=91',libB:'data/library-b.js?v=91',libC:'data/library-c.js?v=91',lib31a:'data/library31-a.js?v=91',lib31b:'data/library31-b.js?v=91',lib51:'data/library51.js?v=91',lib73:'data/library73.js?v=91',practice:'data/practice31.js?v=91',foundA:'data/found35-a.js?v=91',foundB:'data/found35-b.js?v=91',foundC:'data/found35-c.js?v=91',deepA1:'data/deep-a1.js?v=91',deepA2:'data/deep-a2.js?v=91',deepB1:'data/deep-b1.js?v=91',deepB2:'data/deep-b2.js?v=91',deepC1:'data/deep-c1.js?v=91',deepC2:'data/deep-c2.js?v=91',freedict:'data/free-dict.js?v=91',gram75:'data/gram75.js?v=91',exam78:'data/exam78.js?v=91',tasks84:'data/tasks84.js?v=91'};
 const _lazyDone={};
 /* Stage 53 load safeguards: every dynamic script gets a 20s timeout and
    one retry; failure resolves false (never hangs, never loops) and the
@@ -666,7 +666,7 @@ function viewLevel(lv){const L=D[lv];if(!L)return view404();
  </div></section>
  <section class="block"><h3 class="title">${icon('play','section-icon')} فيديوهات حوارات ومواقف — مستوى ${lv}</h3>
  <p class="muted">اسمع الموقف واقرأ الترجمة تحت كل جملة، وبعدين عيده وكرر بصوت عالي. فيديوهات كرتون متحركة بمونتاج سينمائي: لقطات قريبة على اللي بيتكلم ورد فعل اللي بيسمع، الشخصيات بتمثّل بإيديها وتعبيرات وشها وهي بتتكلم بصوتين، وكل كلمة فرنساوي بتتلوّن وهي بتتقال مع ترجمتها بالعربي، ومن غير موسيقى خالص.</p>
- <div class="video-grid">${[1,2,3,4,5,6,7,8,9,10,11,12].map(n=>{const uu=L.units[n-1];return `<figure class="video-card"><video controls preload="none" playsinline aria-label="فيديو حوار فرنسي بالترجمة" poster="assets/photos/${['croissant','cafe','study','library','library','croissant','eiffel','hero-paris','hero-paris','study','study','eiffel'][n-1]}-sm.webp" src="videos/${lv.toLowerCase()}-${n}.mp4?v=90"></video><figcaption>وحدة ${n}: ${esc(uu.titleAr)}</figcaption></figure>`}).join('')}</div></section>
+ <div class="video-grid">${[1,2,3,4,5,6,7,8,9,10,11,12].map(n=>{const uu=L.units[n-1];return `<figure class="video-card"><video controls preload="none" playsinline aria-label="فيديو حوار فرنسي بالترجمة" poster="assets/photos/${['croissant','cafe','study','library','library','croissant','eiffel','hero-paris','hero-paris','study','study','eiffel'][n-1]}-sm.webp" src="videos/${lv.toLowerCase()}-${n}.mp4?v=91"></video><figcaption>وحدة ${n}: ${esc(uu.titleAr)}</figcaption></figure>`}).join('')}</div></section>
  <section class="block"><h3 class="title">${icon('globe','section-icon')} تعبيرات وثقافة — مستوى ${lv}</h3>
  <p class="muted">32 تعبيرًا اصطلاحيًا و16 تعبير عامية وسجلات كلام و8 ملاحظات ثقافية عن فرنسا والعالم الناطق بالفرنساوي، كلها بصوتها المسجل وعلى قد مستواك.</p>
  <p><a class="btn" href="#/culture/${lv}">افتح تعبيرات وثقافة ${lv}</a></p></section>`}
@@ -783,7 +783,7 @@ function viewLesson(lv,id){const L=D[lv],u=L?.units.find(x=>x.id===+id);if(!u)re
   if(deep.dialogue&&deep.dialogue.length)steps.push(['حوار موقف كامل','message','step-deep-dialogue',
    `<p class="muted">موقف حقيقي كامل — اسمع كل سطر وكرره، وبعدين مثّل الحوار بصوت عالي لوحدك.</p><div class="dialogue">
    ${deep.dialogue.map((d,i)=>`<div class="bubble ${i%2?'alt':''}"><span class="fr" lang="fr">${esc(d[1])}</span> ${speakBtn(d[1])}<br><span class="muted">${esc(d[2])}</span></div>`).join('')}</div>
-   ${`<p class="muted">نفس الموقف فيديو كرتون متحرك بالترجمة:</p><figure class="video-card lesson-video"><video controls preload="none" playsinline aria-label="فيديو حوار فرنسي بالترجمة" src="videos/${lv.toLowerCase()}-${u.id}.mp4?v=90"></video></figure>`}`]);
+   ${`<p class="muted">نفس الموقف فيديو كرتون متحرك بالترجمة:</p><figure class="video-card lesson-video"><video controls preload="none" playsinline aria-label="فيديو حوار فرنسي بالترجمة" src="videos/${lv.toLowerCase()}-${u.id}.mp4?v=91"></video></figure>`}`]);
   if(deep.dialogue&&deep.dialogue.length>=6)steps.push(['تدريب استماع','volume','step-listening',
    `<p class="muted">اسمع الجملة من غير ما تقرأها، واختار معناها الصح. ده تدريب ودنك على الفرنساوي الحقيقي — عيد الصوت وبطّئه لو احتجت.</p><div id="listenBox"></div><div id="listenResult"></div>`]);
   if(deep.reading)steps.push(['قراءة موسّعة','book','step-deep-reading',
@@ -2171,6 +2171,7 @@ function viewProfile(){
   return}
  const dev=A.isDev(u),verified=A.isVerified(u),done=Object.keys(state.done).length;
  const photo=A.photo();
+ const bio=(A.profileData&&A.profileData()&&A.profileData().bio)||localStorage.getItem('mf.bio')||'';
  const vstat=A.verifyStatus();
  main.innerHTML=`<div class="tt-profile">
   <div class="tt-head">
@@ -2182,6 +2183,7 @@ function viewProfile(){
    </label>
    <h1 class="tt-name">${esc(u.displayName||'طالب MF')}${verified?' <span class="verified-badge" title="حساب موثّق" aria-label="حساب موثّق"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#1d9bf0" d="M12 1.7l2.5 2 3.1-.5 1 3 3 1-.5 3.1 2 2.5-2 2.5.5 3.1-3 1-1 3-3.1-.5-2.5 2-2.5-2-3.1.5-1-3-3-1 .5-3.1-2-2.5 2-2.5-.5-3.1 3-1 1-3 3.1.5z"/><path fill="#fff" d="m10.6 15.6-3-3 1.4-1.4 1.6 1.6 4.4-4.4 1.4 1.4z"/></svg></span>':''}</h1>
    ${dev?`<p class="dev-pill-row">${devPillHTML()}</p>`:''}
+   ${bio?`<p class="tt-bio">${esc(bio)}</p>`:''}
    <div class="tt-stats" aria-label="ملخص تقدمك">
     <div><strong>${done}</strong><small>وحدة</small></div>
     <div><strong>${state.xp}</strong><small>نقطة</small></div>
@@ -2194,8 +2196,10 @@ function viewProfile(){
     <label for="profileName">الاسم اللي يظهر للناس</label>
     <div class="profile-edit-row">
      <input id="profileName" type="text" maxlength="60" autocomplete="name" value="${esc(u.displayName||'')}">
-     <button type="submit" class="btn gold" id="profileSave">حفظ الاسم</button>
     </div>
+    <label for="profileBio" style="margin-top:1rem">نبذة عنك (بايو)</label>
+    <textarea id="profileBio" rows="3" maxlength="300" placeholder="اكتب حاجة عن نفسك تظهر في ملفك…">${esc(bio)}</textarea>
+    <p class="profile-save-row"><button type="submit" class="btn gold" id="profileSave">حفظ الملف الشخصي</button></p>
    </form>
    ${verified?'':`<div class="tt-verify">
      ${vstat==='pending'?'<p class="tt-verify-status">طلب التوثيق بتاعك قيد المراجعة.</p>'
@@ -2210,8 +2214,10 @@ function viewProfile(){
   const input=$('#profileName'),btn=$('#profileSave'),name=input.value.trim();
   if(!name){toast('اكتب اسمك الأول');input.focus();return}
   btn.disabled=true;btn.textContent='بيحفظ…';
-  A.updateName(name).then(()=>{if(location.hash==='#/profile')router()})
-   .catch(()=>{btn.disabled=false;btn.textContent='حفظ الاسم';toast('الاسم ما اتحفظش، جرب تاني')})};
+  const bioInput=$('#profileBio');
+  A.updateName(name).then(()=>A.updateBio? A.updateBio(bioInput?bioInput.value:''):null)
+   .then(()=>{toast('ملفك الشخصي اتحفظ');if(location.hash==='#/profile')router()})
+   .catch(()=>{btn.disabled=false;btn.textContent='حفظ الملف الشخصي';toast('الملف ما اتحفظش، جرب تاني')})};
  const photoInput=$('#profilePhoto');
  if(photoInput)photoInput.onchange=()=>{
   const file=photoInput.files&&photoInput.files[0];if(!file)return;
@@ -2248,6 +2254,28 @@ function viewProfile(){
  const so=$('#profileSignOut');
  if(so)so.onclick=()=>{A.signOut();setTimeout(()=>{if(location.hash==='#/profile')router()},600)};
 }
+function viewDeveloper(){
+ const A=window.MF_AUTH;
+ const socials=`<p class="dev-socials">
+  <a class="btn ghost small" href="https://www.instagram.com/mahmoud_esaam4" target="_blank" rel="noopener">إنستجرام</a>
+  <a class="btn ghost small" href="https://www.tiktok.com/@mahmoud.esaam80" target="_blank" rel="noopener">تيك توك</a>
+  <a class="btn ghost small" href="https://wa.me/201094328190" target="_blank" rel="noopener">واتساب</a></p>`;
+ const renderDev=p=>{
+  if(location.hash!=='#/developer')return;
+  const name=(p&&p.name)||'محمود عصام صلاح',photo=(p&&p.photo)||'',bio=(p&&p.bio)||'';
+  main.innerHTML=`<div class="tt-profile"><div class="tt-head">
+   <span class="tt-ava-wrap">${profileAvatarHTML(photo,name,'tt-ava')}<span class="dev-crown dev-crown-lg" title="المطوّر" aria-label="المطوّر">${DEV_CROWN}</span></span>
+   <h1 class="tt-name">${esc(name)} <span class="verified-badge" title="حساب موثّق" aria-label="حساب موثّق"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#1d9bf0" d="M12 1.7l2.5 2 3.1-.5 1 3 3 1-.5 3.1 2 2.5-2 2.5.5 3.1-3 1-1 3-3.1-.5-2.5 2-2.5-2-3.1.5-1-3-3-1 .5-3.1-2-2.5 2-2.5-.5-3.1 3-1 1-3 3.1.5z"/><path fill="#fff" d="m10.6 15.6-3-3 1.4-1.4 1.6 1.6 4.4-4.4 1.4 1.4z"/></svg></span></h1>
+   <p class="dev-pill-row">${devPillHTML()}</p>
+   <p class="tt-bio">${esc(bio||'مطوّر موقع MF لتعلم اللغة الفرنسية.')}</p>
+   ${socials}
+  </div></div>`};
+ main.innerHTML=`<div class="tt-profile"><div class="tt-head"><h2 class="title">عن المطوّر</h2><p class="muted" role="status">بنحمّل المعلومات…</p></div></div>`;
+ if(!A||!A.developerProfile){renderDev(null);return}
+ Promise.race([A.developerProfile(),
+  new Promise((_,rej)=>setTimeout(()=>rej(new Error('timeout')),8000))])
+  .then(renderDev).catch(()=>renderDev(null));
+}
 function viewPublicProfile(uid){
  main.innerHTML=`<div class="tt-profile">
   <div class="tt-head"><h2 class="title">ملف طالب</h2><p class="muted" role="status">بنحمّل الملف…</p></div></div>`;
@@ -2265,6 +2293,7 @@ function viewPublicProfile(uid){
    <div class="tt-head"><span class="tt-ava-wrap">${profileAvatarHTML(p.photo,p.name,'tt-ava')}${p.developer?`<span class="dev-crown dev-crown-lg" title="المطوّر" aria-label="المطوّر">${DEV_CROWN}</span>`:''}</span>
    <h1 class="tt-name">${esc(p.name)}${p.verified?' <span class="verified-badge" title="حساب موثّق" aria-label="حساب موثّق"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#1d9bf0" d="M12 1.7l2.5 2 3.1-.5 1 3 3 1-.5 3.1 2 2.5-2 2.5.5 3.1-3 1-1 3-3.1-.5-2.5 2-2.5-2-3.1.5-1-3-3-1 .5-3.1-2-2.5 2-2.5-.5-3.1 3-1 1-3 3.1.5z"/><path fill="#fff" d="m10.6 15.6-3-3 1.4-1.4 1.6 1.6 4.4-4.4 1.4 1.4z"/></svg></span>':''}</h1>
    ${p.developer?`<p class="dev-pill-row">${devPillHTML()}</p>`:''}
+   ${p.bio?`<p class="tt-bio">${esc(p.bio)}</p>`:''}
    </div></div>`;
  }).catch(fail);
 }
@@ -2881,9 +2910,9 @@ const ROUTE_TITLES={home:'MF — تعلّم الفرنسية من الصفر إ�
  test:'اختبار الوحدة — MF',exam:'امتحان المستوى — MF',vocab:'المفردات والقاموس — MF',
  grammar:'مرجع القواعد — MF',conjugation:'مدرب التصريف — MF',pronunciation:'تدريب النطق — MF',sounds:'الأصوات والربط والإملاء — MF',
  review:'المراجعة الذكية — MF',games:'الألعاب — MF',dashboard:'لوحة تقدمي — MF',
- plan:'خطة الدراسة — MF',search:'البحث — MF',culture:'تعبيرات وثقافة — MF',library:'مكتبة MF — قصص ومحادثات وقراءة',practice:'تدريب المستوى — MF',foundation:'إكمال المستوى — MF',exams:'امتحانات الأقسام — MF',about:'عن MF',privacy:'الخصوصية — MF',credits:'المصادر والتراخيص — MF',profile:'الملف الشخصي — MF',u:'ملف طالب — MF'};
+ plan:'خطة الدراسة — MF',search:'البحث — MF',culture:'تعبيرات وثقافة — MF',library:'مكتبة MF — قصص ومحادثات وقراءة',practice:'تدريب المستوى — MF',foundation:'إكمال المستوى — MF',exams:'امتحانات الأقسام — MF',about:'عن MF',privacy:'الخصوصية — MF',credits:'المصادر والتراخيص — MF',profile:'الملف الشخصي — MF',u:'ملف طالب — MF',developer:'عن المطوّر — MF'};
 function renderBreadcrumbs(parts){const el=$('#breadcrumbs');if(!el)return;const[page,a,b]=parts;
- const names={levels:'المستويات',level:'خطة المستوى',lesson:'الدرس',placement:'اختبار المستوى',test:'اختبار الوحدة',exam:'امتحان المستوى',vocab:'المفردات والقاموس',grammar:'القواعد',conjugation:'التصريف',pronunciation:'النطق',sounds:'الأصوات',review:'المراجعة',games:'الألعاب',dashboard:'لوحة تقدمي',plan:'خطة الدراسة',search:'البحث',culture:'تعبيرات وثقافة',library:'المكتبة',practice:'تدريب مكثف',foundation:'إكمال المستوى',exams:'امتحانات الأقسام',about:'عن الموقع',privacy:'الخصوصية',credits:'المصادر والتراخيص',profile:'الملف الشخصي',u:'ملف طالب'};
+ const names={levels:'المستويات',level:'خطة المستوى',lesson:'الدرس',placement:'اختبار المستوى',test:'اختبار الوحدة',exam:'امتحان المستوى',vocab:'المفردات والقاموس',grammar:'القواعد',conjugation:'التصريف',pronunciation:'النطق',sounds:'الأصوات',review:'المراجعة',games:'الألعاب',dashboard:'لوحة تقدمي',plan:'خطة الدراسة',search:'البحث',culture:'تعبيرات وثقافة',library:'المكتبة',practice:'تدريب مكثف',foundation:'إكمال المستوى',exams:'امتحانات الأقسام',about:'عن الموقع',privacy:'الخصوصية',credits:'المصادر والتراخيص',profile:'الملف الشخصي',u:'ملف طالب',developer:'عن المطوّر'};
  const crumbs=[['الرئيسية','#/home']];
  if(page==='level'&&a)crumbs.push(['المستويات','#/levels'],['مستوى '+a,'']);
  else if((page==='lesson'||page==='test')&&a)crumbs.push(['المستويات','#/levels'],['مستوى '+a,'#/level/'+a],[(page==='lesson'?'وحدة ':'اختبار وحدة ')+(b||''),'']);
@@ -2929,7 +2958,7 @@ function router(){
     placement:viewPlacement,test:()=>viewTest(a,b),exam:()=>viewExam(a),vocab:viewVocab,
     grammar:viewGrammar,conjugation:viewConjugation,pronunciation:viewPronunciation,sounds:viewSounds,
     review:viewReview,games:viewGames,dashboard:viewDashboard,plan:viewPlan,search:viewSearch,
-    culture:()=>viewCulture(a),practice:()=>viewPractice(a),foundation:()=>viewFoundation(a),exams:()=>viewExams(a,b),library:()=>viewLibrary(a,b,parts[3]),profile:viewProfile,u:()=>viewPublicProfile(a),about:viewAbout,privacy:viewPrivacy,credits:viewCredits}[page]||view404)();
+    culture:()=>viewCulture(a),practice:()=>viewPractice(a),foundation:()=>viewFoundation(a),exams:()=>viewExams(a,b),library:()=>viewLibrary(a,b,parts[3]),profile:viewProfile,u:()=>viewPublicProfile(a),developer:viewDeveloper,about:viewAbout,privacy:viewPrivacy,credits:viewCredits}[page]||view404)();
   if(!main.innerHTML.trim())throw new Error('empty view: '+page);
  }catch(err){
   console.error('MF router error',err);
