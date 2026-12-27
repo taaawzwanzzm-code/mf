@@ -67,7 +67,7 @@ service cloud.firestore {
     match /mf_graduates/{uid} {
       allow read: if true;
       allow create, update: if request.resource.data.keys()
-          .hasOnly(['name', 'photo', 'level', 'pct', 'bio', 'contact', 'consent', 'status', 'tip', 'updatedAt', 'approvedAt'])
+          .hasOnly(['name', 'photo', 'level', 'pct', 'bio', 'contact', 'consent', 'status', 'tip', 'acceptChat', 'acceptVideo', 'updatedAt', 'approvedAt'])
         && request.resource.data.consent == true
         && request.resource.data.level in ['B2', 'C1', 'C2']
         && request.resource.data.pct is number
@@ -81,6 +81,8 @@ service cloud.firestore {
         && request.resource.data.get('bio', '').size() <= 300
         && request.resource.data.get('tip', '') is string
         && request.resource.data.get('tip', '').size() <= 300
+        && request.resource.data.get('acceptChat', true) is bool
+        && request.resource.data.get('acceptVideo', true) is bool
         && request.resource.data.get('contact', '') is string
         && request.resource.data.get('contact', '').size() <= 200
         && (request.resource.data.get('contact', '') == ''
@@ -91,6 +93,168 @@ service cloud.firestore {
                 && request.resource.data.status == 'pending'
                 && get(/databases/$(database)/documents/mf_public/$(uid)).data.get('verified', false) == true));
       allow delete: if isAdmin() || isOwner(uid);
+    }
+
+    // Stage 140: in-site graduate chat + video. A student may only
+    // REQUEST contact; messages/video signaling unlock solely after
+    // the approved graduate accepts. Participants-only reads, block
+    // checks both ways, reports for admin moderation. No email here.
+    function gradDoc(uid) {
+      return get(/databases/$(database)/documents/mf_graduates/$(uid)).data;
+    }
+    function blockedEither(a, b) {
+      return exists(/databases/$(database)/documents/mf_blocks/$(a + '_' + b))
+        || exists(/databases/$(database)/documents/mf_blocks/$(b + '_' + a));
+    }
+    function contactOk() {
+      return request.resource.data.keys().hasOnly([
+          'requesterUid', 'graduateUid', 'participants', 'type', 'status',
+          'intro', 'requesterName', 'requesterPhoto', 'graduateName',
+          'graduatePhoto', 'createdAt', 'updatedAt', 'decidedAt'])
+        && request.resource.data.requesterUid is string
+        && request.resource.data.graduateUid is string
+        && request.resource.data.participants is list
+        && request.resource.data.participants.size() == 2
+        && request.resource.data.participants[0] == request.resource.data.requesterUid
+        && request.resource.data.participants[1] == request.resource.data.graduateUid
+        && request.resource.data.type in ['chat', 'video']
+        && request.resource.data.status in ['pending', 'approved', 'rejected', 'cancelled', 'blocked', 'ended']
+        && request.resource.data.get('intro', '') is string
+        && request.resource.data.get('intro', '').size() <= 500
+        && request.resource.data.get('requesterName', '') is string
+        && request.resource.data.get('requesterName', '').size() <= 100
+        && request.resource.data.get('graduateName', '') is string
+        && request.resource.data.get('graduateName', '').size() <= 100
+        && request.resource.data.get('requesterPhoto', '') is string
+        && request.resource.data.get('requesterPhoto', '').size() <= 200000
+        && request.resource.data.get('graduatePhoto', '') is string
+        && request.resource.data.get('graduatePhoto', '').size() <= 200000
+        && request.resource.data.createdAt is number
+        && request.resource.data.updatedAt is number;
+    }
+    function contactCoreSame() {
+      return request.resource.data.requesterUid == resource.data.requesterUid
+        && request.resource.data.graduateUid == resource.data.graduateUid
+        && request.resource.data.participants == resource.data.participants
+        && request.resource.data.type == resource.data.type
+        && request.resource.data.intro == resource.data.intro
+        && request.resource.data.requesterName == resource.data.requesterName
+        && request.resource.data.requesterPhoto == resource.data.requesterPhoto
+        && request.resource.data.graduateName == resource.data.graduateName
+        && request.resource.data.graduatePhoto == resource.data.graduatePhoto
+        && request.resource.data.createdAt == resource.data.createdAt;
+    }
+    match /mf_contact_requests/{requestId} {
+      allow read: if isAdmin()
+        || (request.auth != null && request.auth.uid in resource.data.participants);
+      allow create: if contactOk()
+        && request.auth != null
+        && request.resource.data.requesterUid == request.auth.uid
+        && request.resource.data.graduateUid != request.auth.uid
+        && request.resource.data.status == 'pending'
+        && gradDoc(request.resource.data.graduateUid).status == 'approved'
+        && gradDoc(request.resource.data.graduateUid).consent == true
+        && (request.resource.data.type == 'chat'
+            ? gradDoc(request.resource.data.graduateUid).get('acceptChat', true) == true
+            : gradDoc(request.resource.data.graduateUid).get('acceptVideo', true) == true)
+        && !blockedEither(request.resource.data.requesterUid,
+                           request.resource.data.graduateUid);
+      allow update: if contactOk() && contactCoreSame() && (isAdmin()
+        || (request.auth != null
+            && resource.data.status == 'pending'
+            && request.auth.uid == resource.data.graduateUid
+            && request.resource.data.status in ['approved', 'rejected'])
+        || (request.auth != null
+            && request.auth.uid == resource.data.requesterUid
+            && resource.data.status in ['pending', 'approved']
+            && request.resource.data.status == 'cancelled')
+        || (request.auth != null
+            && request.auth.uid in resource.data.participants
+            && resource.data.status in ['pending', 'approved']
+            && request.resource.data.status in ['blocked', 'ended']));
+      allow delete: if isAdmin();
+
+      match /messages/{messageId} {
+        allow read: if isAdmin()
+          || (request.auth != null
+              && request.auth.uid in get(/databases/$(database)/documents/mf_contact_requests/$(requestId)).data.participants);
+        allow create: if request.auth != null
+          && request.resource.data.keys().hasOnly(['senderUid', 'text', 'createdAt'])
+          && request.resource.data.senderUid == request.auth.uid
+          && request.resource.data.text is string
+          && request.resource.data.text.size() >= 1
+          && request.resource.data.text.size() <= 1000
+          && request.resource.data.createdAt is number
+          && get(/databases/$(database)/documents/mf_contact_requests/$(requestId)).data.status == 'approved'
+          && request.auth.uid in get(/databases/$(database)/documents/mf_contact_requests/$(requestId)).data.participants
+          && !blockedEither(
+               get(/databases/$(database)/documents/mf_contact_requests/$(requestId)).data.requesterUid,
+               get(/databases/$(database)/documents/mf_contact_requests/$(requestId)).data.graduateUid);
+        allow update: if false;
+        allow delete: if isAdmin();
+      }
+      // WebRTC signaling (offer/answer/ICE/end) — approved video only.
+      match /signals/{signalId} {
+        allow read: if request.auth != null
+          && request.auth.uid in get(/databases/$(database)/documents/mf_contact_requests/$(requestId)).data.participants;
+        allow create: if request.auth != null
+          && request.resource.data.keys().hasOnly(['senderUid', 'sessionId', 'kind', 'payload', 'createdAt'])
+          && request.resource.data.senderUid == request.auth.uid
+          && request.resource.data.sessionId is string
+          && request.resource.data.sessionId.size() <= 80
+          && request.resource.data.kind in ['offer', 'answer', 'ice', 'end']
+          && request.resource.data.payload is string
+          && request.resource.data.payload.size() <= 30000
+          && request.resource.data.createdAt is number
+          && get(/databases/$(database)/documents/mf_contact_requests/$(requestId)).data.status == 'approved'
+          && get(/databases/$(database)/documents/mf_contact_requests/$(requestId)).data.type == 'video'
+          && request.auth.uid in get(/databases/$(database)/documents/mf_contact_requests/$(requestId)).data.participants
+          && !blockedEither(
+               get(/databases/$(database)/documents/mf_contact_requests/$(requestId)).data.requesterUid,
+               get(/databases/$(database)/documents/mf_contact_requests/$(requestId)).data.graduateUid);
+        allow update: if false;
+        allow delete: if isAdmin()
+          || (request.auth != null && request.auth.uid == resource.data.senderUid);
+      }
+    }
+    match /mf_blocks/{blockId} {
+      allow read: if isAdmin()
+        || (request.auth != null && request.auth.uid == resource.data.blockerUid);
+      allow create: if request.auth != null
+        && request.resource.data.keys().hasOnly(['blockerUid', 'blockedUid', 'createdAt'])
+        && request.resource.data.blockerUid == request.auth.uid
+        && request.resource.data.blockedUid is string
+        && request.resource.data.blockedUid != request.auth.uid
+        && blockId == request.resource.data.blockerUid + '_' + request.resource.data.blockedUid
+        && request.resource.data.createdAt is number;
+      allow update: if false;
+      allow delete: if isAdmin()
+        || (request.auth != null && request.auth.uid == resource.data.blockerUid);
+    }
+    match /mf_reports/{reportId} {
+      allow read: if isAdmin()
+        || (request.auth != null && request.auth.uid == resource.data.reporterUid);
+      allow create: if request.auth != null
+        && request.resource.data.keys().hasOnly([
+             'reporterUid', 'reportedUid', 'requestId', 'reason',
+             'details', 'status', 'createdAt'])
+        && request.resource.data.reporterUid == request.auth.uid
+        && request.resource.data.reportedUid is string
+        && request.resource.data.reportedUid != request.auth.uid
+        && request.resource.data.requestId is string
+        && request.resource.data.reason in ['spam', 'harassment', 'inappropriate', 'scam', 'other']
+        && request.resource.data.get('details', '') is string
+        && request.resource.data.get('details', '').size() <= 1000
+        && request.resource.data.status == 'pending'
+        && request.resource.data.createdAt is number
+        && request.auth.uid in get(/databases/$(database)/documents/mf_contact_requests/$(request.resource.data.requestId)).data.participants
+        && request.resource.data.reportedUid in get(/databases/$(database)/documents/mf_contact_requests/$(request.resource.data.requestId)).data.participants;
+      allow update: if isAdmin()
+        && request.resource.data.keys().hasOnly([
+             'reporterUid', 'reportedUid', 'requestId', 'reason',
+             'details', 'status', 'createdAt', 'resolvedAt'])
+        && request.resource.data.status in ['pending', 'resolved'];
+      allow delete: if isAdmin();
     }
     match /{document=**} {
       allow read, write: if false;

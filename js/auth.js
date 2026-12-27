@@ -388,7 +388,7 @@ document.addEventListener('DOMContentLoaded',function(){
        first idle and freeze entry on phones. Cached avatar/name paint
        instantly; the real boot waits for a quiet moment after load,
        unless the user heads to profile/developer or taps login. */
-    var needsNow=function(){return /^#\/(profile|developer|graduates|u\b)/.test(location.hash)};
+    var needsNow=function(){return /^#\/(profile|developer|graduates|messages|u\b)/.test(location.hash)};
     if(redirecting||needsNow())go();
     else{
       var booted=false,bootOnce=function(){if(booted)return;booted=true;go()};
@@ -501,7 +501,7 @@ function publishGraduate(d){
       photo:currentPhoto().slice(0,200000),level:level,pct:pct,
       bio:String((d&&d.bio)||'').trim().slice(0,300),
       contact:cleanContact(d&&d.contact),consent:true,status:'pending',
-      tip:String((d&&d.tip)||'').trim().slice(0,300),updatedAt:Date.now()};
+      tip:String((d&&d.tip)||'').trim().slice(0,300),acceptChat:!(d&&d.acceptChat===false),acceptVideo:!(d&&d.acceptVideo===false),updatedAt:Date.now()};
     return withTimeout(authMod.fs.setDoc(gradRef(user.uid),doc)).then(function(r){
       graduateProfile=doc;toast(r==='queued'?'اتحفظ وهيتزامن لما النت يرجع':'طلبك اتبعت للإدارة للمراجعة');return doc});
   });
@@ -529,7 +529,7 @@ function listGraduates(){
       var out=[];snap.forEach(function(d){var v=d.data()||{};
         if(v.consent===true&&v.status==='approved'&&['B2','C1','C2'].includes(v.level))
           out.push({uid:d.id,name:v.name||'طالب MF',photo:v.photo||'',level:v.level,
-            pct:Math.round(+v.pct||0),bio:v.bio||'',contact:v.contact||'',tip:v.tip||''})});
+            pct:Math.round(+v.pct||0),bio:v.bio||'',contact:v.contact||'',tip:v.tip||'',acceptChat:v.acceptChat!==false,acceptVideo:v.acceptVideo!==false})});
       var rank={C2:3,C1:2,B2:1};
       return out.sort(function(a,b){return rank[b.level]-rank[a.level]||b.pct-a.pct});
     });
@@ -568,6 +568,139 @@ function isMentor(uid){
       return !!(v&&v.status==='approved'&&v.consent===true)?v.level||'':''});
   }).catch(function(){return ''});
 }
+
+/* Stage 140: in-site graduate chat + video. Contact starts as a
+   REQUEST; the graduate approves/rejects before any message or
+   WebRTC signal can be written (enforced again in Firestore rules).
+   Block/report are first-class safety actions. */
+function contactRef(id){return authMod.fs.doc(authMod.db,'mf_contact_requests',id)}
+function requireUser(){if(!user)throw new Error('signed-out');return user}
+function requestContact(g,type,intro){
+  return boot().then(function(){
+    var u=requireUser();
+    if(!g||!g.uid||g.uid===u.uid)throw new Error('graduate');
+    type=type==='video'?'video':'chat';
+    var now=Date.now();
+    var doc={requesterUid:u.uid,graduateUid:g.uid,participants:[u.uid,g.uid],
+      type:type,status:'pending',intro:String(intro||'').trim().slice(0,500),
+      requesterName:String(u.displayName||'طالب MF').slice(0,100),
+      requesterPhoto:currentPhoto().slice(0,200000),
+      graduateName:String(g.name||'خريج MF').slice(0,100),
+      graduatePhoto:String(g.photo||'').slice(0,200000),
+      createdAt:now,updatedAt:now};
+    return authMod.fs.addDoc(authMod.fs.collection(authMod.db,'mf_contact_requests'),doc)
+      .then(function(ref){toast('طلبك اتبعت للخريج للموافقة');return Object.assign({id:ref.id},doc)});
+  });
+}
+function watchContacts(cb,errCb){
+  var unsub=null,cancelled=false;
+  boot().then(function(){
+    if(cancelled||!user){if(cb)cb([]);return}
+    var q=authMod.fs.query(authMod.fs.collection(authMod.db,'mf_contact_requests'),
+      authMod.fs.where('participants','array-contains',user.uid),authMod.fs.limit(100));
+    unsub=authMod.fs.onSnapshot(q,function(snap){
+      var out=[];snap.forEach(function(d){out.push(Object.assign({id:d.id},d.data()))});
+      out.sort(function(a,b){return (b.updatedAt||0)-(a.updatedAt||0)});
+      if(cb)cb(out);
+    },function(e){if(errCb)errCb(e)});
+  }).catch(function(e){if(errCb)errCb(e)});
+  return function(){cancelled=true;if(unsub)unsub()};
+}
+function decideContact(id,status){
+  return boot().then(function(){
+    requireUser();
+    if(!['approved','rejected','cancelled','blocked','ended'].includes(status))throw new Error('status');
+    return authMod.fs.setDoc(contactRef(id),
+      {status:status,updatedAt:Date.now(),decidedAt:Date.now()},{merge:true})
+      .then(function(){toast(status==='approved'?'وافقت على الطلب':status==='rejected'?'رفضت الطلب':'اتحدثت المحادثة');return true});
+  });
+}
+function watchMessages(id,cb,errCb){
+  var unsub=null,cancelled=false;
+  boot().then(function(){
+    if(cancelled||!user)return;
+    var q=authMod.fs.query(authMod.fs.collection(authMod.db,'mf_contact_requests',id,'messages'),
+      authMod.fs.orderBy('createdAt','asc'),authMod.fs.limit(200));
+    unsub=authMod.fs.onSnapshot(q,function(snap){
+      var out=[];snap.forEach(function(d){out.push(Object.assign({id:d.id},d.data()))});
+      if(cb)cb(out);
+    },function(e){if(errCb)errCb(e)});
+  }).catch(function(e){if(errCb)errCb(e)});
+  return function(){cancelled=true;if(unsub)unsub()};
+}
+function sendMessage(id,text){
+  return boot().then(function(){
+    var u=requireUser();text=String(text||'').trim().slice(0,1000);
+    if(!text)throw new Error('empty');
+    return authMod.fs.addDoc(authMod.fs.collection(authMod.db,'mf_contact_requests',id,'messages'),
+      {senderUid:u.uid,text:text,createdAt:Date.now()});
+  });
+}
+function sendSignal(id,sessionId,kind,payload){
+  return boot().then(function(){
+    var u=requireUser();
+    return authMod.fs.addDoc(authMod.fs.collection(authMod.db,'mf_contact_requests',id,'signals'),
+      {senderUid:u.uid,sessionId:String(sessionId).slice(0,80),kind:kind,
+       payload:JSON.stringify(payload||{}).slice(0,30000),createdAt:Date.now()});
+  });
+}
+function watchSignals(id,cb,errCb){
+  var unsub=null,cancelled=false,seen={};
+  boot().then(function(){
+    if(cancelled||!user)return;
+    var q=authMod.fs.query(authMod.fs.collection(authMod.db,'mf_contact_requests',id,'signals'),
+      authMod.fs.orderBy('createdAt','asc'),authMod.fs.limit(200));
+    unsub=authMod.fs.onSnapshot(q,function(snap){
+      snap.docChanges().forEach(function(ch){
+        if(ch.type!=='added'||seen[ch.doc.id])return;seen[ch.doc.id]=1;
+        var v=ch.doc.data()||{};if(v.senderUid===user.uid)return;
+        var payload={};try{payload=JSON.parse(v.payload||'{}')}catch(e){}
+        if(cb)cb({id:ch.doc.id,senderUid:v.senderUid,sessionId:v.sessionId,
+          kind:v.kind,payload:payload,createdAt:v.createdAt});
+      });
+    },function(e){if(errCb)errCb(e)});
+  }).catch(function(e){if(errCb)errCb(e)});
+  return function(){cancelled=true;if(unsub)unsub()};
+}
+function blockUser(otherUid,requestId){
+  return boot().then(function(){
+    var u=requireUser();
+    var ref=authMod.fs.doc(authMod.db,'mf_blocks',u.uid+'_'+otherUid);
+    return authMod.fs.setDoc(ref,{blockerUid:u.uid,blockedUid:otherUid,createdAt:Date.now()})
+      .then(function(){
+        if(requestId)return authMod.fs.setDoc(contactRef(requestId),
+          {status:'blocked',updatedAt:Date.now(),decidedAt:Date.now()},{merge:true});
+      }).then(function(){toast('اتحظر المستخدم ومش هيقدر يتواصل معاك');return true});
+  });
+}
+function reportUser(otherUid,requestId,reason,details){
+  return boot().then(function(){
+    var u=requireUser();
+    if(!['spam','harassment','inappropriate','scam','other'].includes(reason))reason='other';
+    return authMod.fs.addDoc(authMod.fs.collection(authMod.db,'mf_reports'),
+      {reporterUid:u.uid,reportedUid:otherUid,requestId:requestId,reason:reason,
+       details:String(details||'').trim().slice(0,1000),status:'pending',createdAt:Date.now()})
+      .then(function(){toast('بلاغك وصل للإدارة للمراجعة');return true});
+  });
+}
+function listReports(){
+  return boot().then(function(){
+    if(!isDev(user))throw new Error('not-admin');
+    var q=authMod.fs.query(authMod.fs.collection(authMod.db,'mf_reports'),
+      authMod.fs.where('status','==','pending'),authMod.fs.limit(50));
+    return authMod.fs.getDocs(q).then(function(snap){
+      var out=[];snap.forEach(function(d){out.push(Object.assign({id:d.id},d.data()))});
+      return out.sort(function(a,b){return (b.createdAt||0)-(a.createdAt||0)})});
+  });
+}
+function resolveReport(id){
+  return boot().then(function(){
+    if(!isDev(user))throw new Error('not-admin');
+    return authMod.fs.setDoc(authMod.fs.doc(authMod.db,'mf_reports',id),
+      {status:'resolved',resolvedAt:Date.now()},{merge:true})
+      .then(function(){toast('البلاغ اتقفل');return true});
+  });
+}
 function fetchDeveloperProfile(){
   return boot().then(function(){
     var q=authMod.fs.query(authMod.fs.collection(authMod.db,'mf_public'),
@@ -594,6 +727,6 @@ window.MF_AUTH={open:openModal,close:closeModal,queueSync:queueSync,user:functio
   requestVerification:requestVerification,verifyStatus:function(){return verifyStatus},
   refreshVerify:loadVerifyStatus,listVerifyRequests:listVerifyRequests,
   approveVerification:approveVerification,rejectVerification:rejectVerification,
-  publicProfile:fetchPublicProfile,publishGraduate:publishGraduate,unpublishGraduate:unpublishGraduate,myGraduate:myGraduate,listGraduates:listGraduates,listGraduateRequests:listGraduateRequests,approveGraduate:approveGraduate,rejectGraduate:rejectGraduate,isMentor:isMentor,
+  publicProfile:fetchPublicProfile,publishGraduate:publishGraduate,unpublishGraduate:unpublishGraduate,myGraduate:myGraduate,listGraduates:listGraduates,listGraduateRequests:listGraduateRequests,approveGraduate:approveGraduate,rejectGraduate:rejectGraduate,isMentor:isMentor,requestContact:requestContact,watchContacts:watchContacts,decideContact:decideContact,watchMessages:watchMessages,sendMessage:sendMessage,sendSignal:sendSignal,watchSignals:watchSignals,blockUser:blockUser,reportUser:reportUser,listReports:listReports,resolveReport:resolveReport,
   ready:function(){return boot()}};
 })();

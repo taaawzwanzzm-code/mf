@@ -13,9 +13,9 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 KB = 1024
 CAPS = {  # path: max bytes
     "index.html": 45 * KB,
-    "css/style.min.css": 112 * KB,  # Stage 136: raised 110->111 (certificate box; gzip ~22KB, see VALIDATION.md)
-    "js/app.min.js": 307 * KB,  # Stage 138: raised 298->305 (certificates in profile + graduates section; gzip ~97KB, see VALIDATION.md)
-    "js/auth.min.js": 20 * KB,  # Stage 138: raised 17->19 (graduates publish/list)
+    "css/style.min.css": 117 * KB,  # Stage 140: messaging/video + graduates home band (gzip ~23KB)
+    "js/app.min.js": 326 * KB,  # Stage 140: inbox/chat/WebRTC UI + graduates home band (gzip ~101KB)
+    "js/auth.min.js": 24 * KB,  # Stage 140: contact requests/messages/signals/block/report API (gzip ~7.5KB)
     "data/meta.js": 25 * KB,
     "sw.js": 8 * KB,
 }
@@ -24,7 +24,7 @@ CORE = ["index.html", "css/style.min.css", "js/app.min.js",
         "data/meta.js", "assets/logo-mf-book-sm.png",
         "assets/photos/hero-eiffel-mobile.webp",
         "manifest.webmanifest", "version.json", "404.html"]  # Stage 113: reconciled with sw.js CORE
-CORE_CAP = 560 * KB  # Stage 138: raised 551->560, follows caps above (VALIDATION.md)
+CORE_CAP = 563 * KB  # Stage 140: follows caps above (VALIDATION.md)
 # No single on-demand data file may exceed this (audio-map is the largest).
 DATA_CAP = 1900 * KB  # Stage 111: raised 1750->1900, audio-map growth (lazy, gzip ~450KB)
 

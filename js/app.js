@@ -1,5 +1,5 @@
 'use strict';
-const MF_BUILD=142;
+const MF_BUILD=143;
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const LEVELS=['A1','A2','B1','B2','C1','C2'];
@@ -267,9 +267,13 @@ sparkle:'<path d="M12 3.5 13.8 9l5.7 2-5.7 2L12 18.5 10.2 13 4.5 11l5.7-2z"/>',
 backpack:'<path d="M9 6V5a3 3 0 0 1 6 0v1"/><path d="M6 21a2 2 0 0 1-2-2V9a5 5 0 0 1 5-5h6a5 5 0 0 1 5 5v10a2 2 0 0 1-2 2z"/><path d="M8 21v-5a4 4 0 0 1 8 0v5"/><path d="M4 13H2.5M21.5 13H20"/>',
 notebook:'<path d="M7 3h12a1 1 0 0 1 1 1v16a1 1 0 0 1-1 1H7"/><path d="M7 3v18"/><path d="M4 7h3M4 12h3M4 17h3"/><path d="M11 8h6M11 12h6"/>',
 school:'<path d="M12 2v3"/><path d="M12 5h4l-1.5 1.5L16 8h-4"/><path d="M3 21h18"/><path d="M5 21V11l7-3 7 3v10"/><path d="M10 21v-5a2 2 0 0 1 4 0v5"/><path d="M7.5 12h.01M16.5 12h.01"/>',
+video:'<rect x="3" y="6" width="13" height="12" rx="2"/><path d="m16 10 5-3v10l-5-3"/>',
+send:'<path d="m3 11 18-8-8 18-2.5-7.5z"/><path d="m10.5 13.5 10.5-10.5"/>',
+ban:'<circle cx="12" cy="12" r="9"/><path d="m5.5 5.5 13 13"/>',
+flag:'<path d="M5 21V4"/><path d="M5 4h12l-2.5 4L17 12H5"/>',
 dome:'<path d="M12 3v2"/><path d="M12 5c3.5 2 5.5 4.5 5.5 8H6.5C6.5 9.5 8.5 7 12 5z"/><path d="M4 21h16"/><path d="M6 21v-8M18 21v-8"/><path d="M10 21v-4a2 2 0 0 1 4 0v4"/>' };
 const icon=(n,cls='')=>`<svg class="icon ${cls}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">${ICON_PATHS[n]||''}</svg>`;
-const NAV_ICONS={'#/home':'home','#/levels':'layers','#/placement':'target','#/vocab':'book','#/review':'refresh','#/grammar':'blocks','#/conjugation':'repeat','#/pronunciation':'mic','#/exams':'grad','#/sounds':'headphones','#/games':'game','#/plan':'calendar','#/dashboard':'chart','#/search':'search','#/culture':'globe','#/library':'book','#/curricula':'school','#/graduates':'grad','#/about':'info','#/privacy':'shield','#/credits':'file'};
+const NAV_ICONS={'#/home':'home','#/levels':'layers','#/placement':'target','#/vocab':'book','#/review':'refresh','#/grammar':'blocks','#/conjugation':'repeat','#/pronunciation':'mic','#/exams':'grad','#/sounds':'headphones','#/games':'game','#/plan':'calendar','#/dashboard':'chart','#/search':'search','#/culture':'globe','#/library':'book','#/curricula':'school','#/graduates':'grad','#/messages':'message','#/about':'info','#/privacy':'shield','#/credits':'file'};
 function decorateNav(){document.querySelectorAll('.nav a,.drawer-links a').forEach(a=>{const n=NAV_ICONS[a.getAttribute('href')];if(n&&!a.querySelector('.icon'))a.insertAdjacentHTML('afterbegin',icon(n,'nav-icon'))});
  const mb=$('#menuBtn');if(mb&&!mb.querySelector('.icon'))mb.innerHTML=icon('menu')}
 
@@ -2451,6 +2455,9 @@ function viewProfile(){
    </div>
   </div>
   ${profileCertificatesHTML()}
+  <section class="card tt-edit"><h3 class="title">${icon('message','section-icon')} محادثاتي مع خريجو MF</h3>
+   <p class="muted">طلبات المحادثة والفيديو والمحادثات الموافق عليها كلها هنا. مافيش رسالة أو مكالمة بتبدأ إلا بموافقة الخريج.</p>
+   <p><a class="btn gold" href="#/messages">افتح محادثاتي</a></p></section>
   ${graduateOptInHTML(verified)}
   <section class="card tt-edit">
    <h3 class="title">تعديل الملف الشخصي</h3>
@@ -2551,6 +2558,19 @@ function viewProfile(){
      .catch(()=>{btn.disabled=false;btn.textContent='إلغاء الطلب';toast('الطلب ما اتلغاش، جرب تاني')})});
   }).catch(()=>{const box=$('#adminGrads');
    if(box)box.innerHTML='<h3 class="title">طلبات خريجو MF</h3><p class="muted">الطلبات ما اتحمّلتش. اتأكد إن قواعد Firestore الجديدة منشورة.</p>'})}
+ if(dev&&A.listReports){
+  A.listReports().then(list=>{
+   const box=$('#adminReports');if(!box)return;
+   const reasons={spam:'سبام',harassment:'مضايقة',inappropriate:'محتوى غير لائق',scam:'احتيال',other:'سبب آخر'};
+   box.innerHTML='<h3 class="title">بلاغات المحادثات</h3>'+(list.length?list.map(r=>
+    `<div class="tt-request"><span><strong>${esc(reasons[r.reason]||r.reason)}</strong><br><small>${esc(r.details||'من غير تفاصيل')} · ${new Date(r.createdAt||Date.now()).toLocaleString('ar-EG')}</small></span>
+     <span class="tt-request-actions"><button type="button" class="btn gold tt-resolve" data-id="${esc(r.id)}">تمت المراجعة</button></span></div>`).join('')
+    :'<p class="muted">مافيش بلاغات مستنية.</p>');
+   box.querySelectorAll('.tt-resolve').forEach(btn=>btn.onclick=()=>{
+    btn.disabled=true;A.resolveReport(btn.dataset.id).then(()=>router())
+     .catch(()=>{btn.disabled=false;toast('البلاغ ما اتقفلش، جرب تاني')})});
+  }).catch(()=>{const box=$('#adminReports');
+   if(box)box.innerHTML='<h3 class="title">بلاغات المحادثات</h3><p class="muted">البلاغات ما اتحمّلتش. اتأكد إن قواعد Firestore الجديدة منشورة.</p>'})}
  const so=$('#profileSignOut');
  if(so)so.onclick=()=>{A.signOut();setTimeout(()=>{if(location.hash==='#/profile')router()},600)};
  wireCertificate(main);wireGraduateOptIn(A,bio);
@@ -2589,6 +2609,8 @@ function graduateOptInHTML(verified){
   <input id="gradContact" class="cert-name grad-contact" type="url" dir="ltr" maxlength="200" placeholder="https://wa.me/2010..." autocomplete="url" ${verified?'':'disabled'}>
   <label class="grad-contact-label" for="gradTip">نصيحة مثبتة للطلاب الجداد (اختياري)</label>
   <textarea id="gradTip" class="grad-tip" rows="2" maxlength="300" placeholder="أهم نصيحة من تجربتك في تعلم الفرنساوي…" ${verified?'':'disabled'}></textarea>
+  <label class="grad-consent"><input type="checkbox" id="gradAcceptChat" checked> أقبل طلبات محادثة جوه MF بعد موافقتي على كل طلب</label>
+  <label class="grad-consent"><input type="checkbox" id="gradAcceptVideo" checked> أقبل طلبات مكالمة فيديو جوه MF بعد موافقتي على كل طلب</label>
   <label class="grad-consent"><input type="checkbox" id="gradConsent" ${verified?'':'disabled'}> موافق أظهر في قسم «خريجو MF» بالبيانات دي، وأقدر ألغي ظهوري أي وقت</label>
   <p class="cert-actions"><button type="button" class="btn gold" id="gradPublish" ${verified?'':'disabled'}>ابعت طلب الظهور للإدارة</button>
   <button type="button" class="btn ghost" id="gradUnpublish" hidden>شيلني من خريجو MF</button>
@@ -2597,8 +2619,8 @@ function graduateOptInHTML(verified){
 function wireGraduateOptIn(A,bio){
  const box=$('#gradOptIn');if(!box||!A||!A.publishGraduate)return;
  const top=highestCert(3);if(!top)return;
- const pub=$('#gradPublish'),unpub=$('#gradUnpublish'),status=$('#gradStatus'),contact=$('#gradContact'),consent=$('#gradConsent'),tip=$('#gradTip');
- const showListed=g=>{if(!g)return;contact.value=g.contact||'';if(tip)tip.value=g.tip||'';consent.checked=true;unpub.hidden=false;
+ const pub=$('#gradPublish'),unpub=$('#gradUnpublish'),status=$('#gradStatus'),contact=$('#gradContact'),consent=$('#gradConsent'),tip=$('#gradTip'),acceptChat=$('#gradAcceptChat'),acceptVideo=$('#gradAcceptVideo');
+ const showListed=g=>{if(!g)return;contact.value=g.contact||'';if(tip)tip.value=g.tip||'';if(acceptChat)acceptChat.checked=g.acceptChat!==false;if(acceptVideo)acceptVideo.checked=g.acceptVideo!==false;consent.checked=true;unpub.hidden=false;
   pub.textContent='حدّث طلبي';
   status.textContent=g.status==='approved'?'أنت ظاهر دلوقتي في «خريجو MF» كمرشد بمستوى '+g.level+'. أي تعديل هيحتاج موافقة الإدارة من جديد.'
    :'طلبك قيد مراجعة الإدارة. هتظهر في «خريجو MF» بعد الموافقة.'};
@@ -2606,7 +2628,7 @@ function wireGraduateOptIn(A,bio){
  pub.onclick=()=>{
   if(!consent.checked){toast('علّم على الموافقة الأول');consent.focus();return}
   pub.disabled=true;const old=pub.textContent;pub.textContent='بيتنشر…';
-  A.publishGraduate({level:top.lv,pct:top.pct,bio:bio||'',contact:contact.value.trim(),tip:tip?tip.value.trim():''})
+  A.publishGraduate({level:top.lv,pct:top.pct,bio:bio||'',contact:contact.value.trim(),tip:tip?tip.value.trim():'',acceptChat:!acceptChat||acceptChat.checked,acceptVideo:!acceptVideo||acceptVideo.checked})
    .then(g=>{showListed(g)})
    .catch(e=>toast(e&&e.message==='not-verified'?'لازم حسابك يكون موثّق الأول':e&&e.message==='contact'?'رابط التواصل لازم يكون واتساب أو إنستجرام أو تيليجرام أو تيك توك ويبدأ بـ https':'ما اتنشرش، اتأكد إن قواعد Firestore الجديدة منشورة وجرب تاني'))
    .finally(()=>{pub.disabled=false;pub.textContent=old})};
@@ -2617,9 +2639,24 @@ function wireGraduateOptIn(A,bio){
    status.textContent='اتشلت من «خريجو MF». تقدر ترجع تظهر أي وقت بموافقتك.'})
    .catch(()=>toast('ما اتشالش، جرب تاني')).finally(()=>{unpub.disabled=false})};
 }
+/* Stage 140: graduate contact is request-first. Ready messaging
+   pattern (inbox list + conversation pane + bubbles + composer),
+   adapted to MF identity. Chat/video unlock only after the graduate
+   approves; block/report live in every conversation. */
+function contactOther(c,uid){
+ const grad=c.graduateUid!==uid;
+ return{name:grad?c.graduateName:c.requesterName,
+  photo:grad?c.graduatePhoto:c.requesterPhoto,
+  uid:grad?c.graduateUid:c.requesterUid,role:grad?'مرشد MF':'طالب MF'}}
+function contactStatusAr(c,uid){
+ if(c.status==='pending')return c.graduateUid===uid?'طلب جديد مستني موافقتك':'مستني موافقة الخريج';
+ return{approved:c.type==='video'?'مكالمة فيديو موافق عليها':'محادثة مفتوحة',
+  rejected:'الطلب اترفض',cancelled:'الطلب اتلغى',blocked:'محادثة محظورة',ended:'المحادثة انتهت'}[c.status]||c.status}
 function viewGraduates(){
  main.innerHTML=`<h2 class="title">${icon('grad','section-icon')} خريجو MF</h2>
- <p class="muted">مرشدون موثّقون وصلوا لمستوى B2 أو أعلى على MF ووافقت الإدارة على ظهورهم هنا عشان تسألهم عن تجربتهم وطريقتهم في المذاكرة. دي مستويات داخلية في محاكاة MF، مش شهادات DELF/DALF رسمية.</p>
+ <p class="muted">مرشدون موثّقون وصلوا لمستوى B2 أو أعلى على MF ووافقت الإدارة على ظهورهم هنا. ابعت طلب محادثة أو مكالمة فيديو، والخريج يوافق أو يرفض قبل ما أي تواصل يبدأ. دي مستويات داخلية في محاكاة MF، مش شهادات DELF/DALF رسمية.</p>
+ <p class="cert-actions"><a class="btn gold" href="#/messages">${icon('message')} محادثاتي وطلباتي</a></p>
+ <section class="card contact-request" id="contactRequest" hidden aria-live="polite"></section>
  <div id="gradList" role="status"><p class="muted">بنحمّل الخريجين…</p></div>`;
  const A=window.MF_AUTH,box=()=>$('#gradList');
  const empty=msg=>{const b=box();if(b&&location.hash==='#/graduates')b.innerHTML=`<section class="empty-state"><span class="empty-icon">${icon('grad')}</span><h3>لسه مافيش خريجين ظاهرين</h3><p class="muted">${msg}</p><p><a class="btn gold" href="#/levels">ابدأ مستواك</a></p></section>`};
@@ -2628,6 +2665,7 @@ function viewGraduates(){
   .then(list=>{
    if(location.hash!=='#/graduates')return;
    if(!list.length){empty('أول خريج موثّق يوصل B2 أو أعلى وتوافق الإدارة على ظهوره، هيبقى هنا. يمكن تكون أنت!');return}
+   const me=A.user&&A.user();
    box().innerHTML=`<div class="grad-grid">${list.map(g=>`<article class="card grad-card">
      ${profileAvatarHTML(g.photo,g.name,'grad-ava')}
      <h3 class="grad-name">${esc(g.name)}</h3>
@@ -2636,9 +2674,266 @@ function viewGraduates(){
      ${g.tip?`<blockquote class="grad-tip-box"><strong>نصيحة مثبتة:</strong> ${esc(g.tip)}</blockquote>`:''}
      ${g.bio?`<p class="muted grad-bio">${esc(g.bio)}</p>`:''}
      <p class="cert-actions"><a class="btn ghost" href="#/u/${esc(g.uid)}">ملفه</a>
-     ${g.contact?`<a class="btn gold" href="${esc(g.contact)}" target="_blank" rel="noopener noreferrer">اسأله</a>`:''}</p>
-    </article>`).join('')}</div>`})
+     ${me&&me.uid===g.uid?'<span class="pill">ده أنت</span>':`
+     <button type="button" class="btn gold grad-ask" data-type="chat" data-uid="${esc(g.uid)}" ${g.acceptChat===false?'disabled title="الخريج مش بيقبل محادثات دلوقتي"':''}>${icon('message')} اطلب محادثة</button>
+     <button type="button" class="btn ghost grad-ask" data-type="video" data-uid="${esc(g.uid)}" ${g.acceptVideo===false?'disabled title="الخريج مش بيقبل مكالمات فيديو دلوقتي"':''}>${icon('video')} اطلب فيديو</button>`}</p>
+    </article>`).join('')}</div>`;
+   box().querySelectorAll('.grad-ask').forEach(btn=>btn.onclick=()=>{
+    const g=list.find(x=>x.uid===btn.dataset.uid);if(!g)return;
+    const u=A.user&&A.user();
+    if(!u){toast('سجّل دخولك الأول عشان تبعت طلب');A.open&&A.open();return}
+    const panel=$('#contactRequest'),type=btn.dataset.type;
+    panel.hidden=false;
+    panel.innerHTML=`<h3 class="title">${icon(type==='video'?'video':'message','section-icon')} طلب ${type==='video'?'مكالمة فيديو':'محادثة'} مع ${esc(g.name)}</h3>
+     <p class="muted">الطلب هيوصل للخريج، ومافيش ${type==='video'?'مكالمة':'رسائل'} هتبدأ إلا لو وافق. اكتب تعريف قصير وسؤالك.</p>
+     <label class="grad-contact-label" for="contactIntro">رسالة التعريف</label>
+     <textarea id="contactIntro" class="grad-tip" rows="3" maxlength="500" placeholder="أهلًا، أنا بتعلم فرنساوي وعايز أسألك عن…"></textarea>
+     <p class="cert-actions"><button type="button" class="btn gold" id="contactSend">${icon('send')} ابعت الطلب</button>
+     <button type="button" class="btn ghost" id="contactCancel">إلغاء</button></p>`;
+    panel.scrollIntoView({behavior:'smooth',block:'center'});
+    $('#contactCancel').onclick=()=>{panel.hidden=true;panel.innerHTML=''};
+    $('#contactSend').onclick=async()=>{
+     const send=$('#contactSend');send.disabled=true;send.textContent='بيتبعت…';
+     try{
+      const existing=await new Promise(resolve=>{
+       let done=false;const un=A.watchContacts(cs=>{if(done)return;done=true;un&&un();resolve(cs)},
+        ()=>{if(!done){done=true;resolve([])}});
+       setTimeout(()=>{if(!done){done=true;un&&un();resolve([])}},5000)});
+      const dup=existing.find(c=>c.graduateUid===g.uid&&c.type===type&&['pending','approved'].includes(c.status));
+      if(dup){toast('عندك طلب أو محادثة مفتوحة مع الخريج ده');location.hash='#/messages/'+dup.id;return}
+      const req=await A.requestContact(g,type,$('#contactIntro').value);
+      location.hash='#/messages/'+req.id;
+     }catch(e){send.disabled=false;send.textContent='ابعت الطلب';
+      toast('الطلب ما اتبعتش. اتأكد إن قواعد Firestore الجديدة منشورة وجرب تاني')}};
+   });
+  })
   .catch(()=>empty('الخريجين ما اتحمّلوش دلوقتي. جرب تاني بعد شوية.'));
+}
+
+function viewMessages(selectedId){
+ const A=window.MF_AUTH,u=A&&A.user();
+ if(!u){
+  main.innerHTML=`<h2 class="title">${icon('message','section-icon')} محادثاتي</h2>
+  <div class="card profile-card profile-empty">
+   <span class="profile-ava profile-ava-empty" aria-hidden="true">${icon('message')}</span>
+   <p>سجّل دخولك عشان تشوف طلبات المحادثة والفيديو مع خريجو MF وترد عليها.</p>
+   <p><button type="button" class="btn gold" id="messagesLogin">تسجيل الدخول</button></p></div>`;
+  const b=$('#messagesLogin');if(b)b.onclick=()=>A&&A.open();
+  if(A&&localStorage.getItem('mf.signedIn')==='1')
+   Promise.race([A.ready(),new Promise(r=>setTimeout(r,8000))])
+    .then(()=>{if(location.hash.startsWith('#/messages'))router()}).catch(()=>{});
+  return}
+ main.innerHTML=`<h2 class="title">${icon('message','section-icon')} محادثاتي</h2>
+ <p class="muted">طلبات خريجو MF والمحادثات الموافق عليها. أي محادثة أو مكالمة بتبدأ بموافقة الخريج، وتقدر تحظر أو تبلّغ في أي وقت.</p>
+ <div class="msg-shell${selectedId?' has-detail':''}">
+  <aside class="msg-list card" aria-label="قائمة المحادثات">
+   <div class="msg-list-head"><strong>الطلبات والمحادثات</strong><a class="btn small ghost" href="#/graduates">خريجو MF</a></div>
+   <div id="msgList" role="status"><p class="muted">بنحمّل…</p></div>
+  </aside>
+  <section class="msg-detail card" id="msgDetail" aria-label="المحادثة">
+   <div class="msg-empty">${icon('message')}<p>${selectedId?'بنفتح المحادثة…':'اختار طلب أو محادثة من القائمة.'}</p></div>
+  </section>
+ </div>`;
+ let contacts=[],selected=null,detailSig='',msgUnsub=null,signalUnsub=null;
+ let pc=null,localStream=null,sessionId='',incoming=null,pendingIce=[],callState='idle';
+ const listEl=()=>$('#msgList'),detailEl=()=>$('#msgDetail');
+ const fmtTime=t=>t?new Date(t).toLocaleString('ar-EG',{day:'numeric',month:'short',hour:'numeric',minute:'2-digit'}):'';
+ function cleanupCall(sendEnd){
+  if(sendEnd&&selected&&sessionId&&A.sendSignal)
+   A.sendSignal(selected.id,sessionId,'end',{}).catch(()=>{});
+  if(localStream)localStream.getTracks().forEach(t=>t.stop());
+  if(pc)pc.close();
+  pc=null;localStream=null;sessionId='';incoming=null;pendingIce=[];callState='idle';
+  const stage=$('#callStage');if(stage)stage.hidden=true;
+  const start=$('#callStart');if(start){start.disabled=false;start.innerHTML=icon('video')+' ابدأ مكالمة فيديو'}
+ }
+ onRouteCleanup(()=>{cleanupCall(false);if(msgUnsub)msgUnsub();if(signalUnsub)signalUnsub()});
+ function renderList(){
+  const el=listEl();if(!el)return;
+  if(!contacts.length){el.innerHTML=`<div class="msg-empty">${icon('users')}<p>لسه مافيش طلبات. شوف خريجو MF وابعت طلب محادثة أو فيديو.</p><a class="btn gold" href="#/graduates">شوف الخريجين</a></div>`;return}
+  el.innerHTML=contacts.map(c=>{const o=contactOther(c,u.uid);
+   return `<a class="msg-item${selected&&selected.id===c.id?' active':''}" href="#/messages/${esc(c.id)}">
+    ${profileAvatarHTML(o.photo,o.name,'msg-ava')}
+    <span class="msg-item-main"><strong>${esc(o.name)}</strong>
+    <small>${icon(c.type==='video'?'video':'message')} ${esc(contactStatusAr(c,u.uid))}</small></span>
+    ${c.status==='pending'&&c.graduateUid===u.uid?'<span class="msg-dot" aria-label="طلب جديد"></span>':''}
+   </a>`}).join('');
+ }
+ async function setupPeer(){
+  pc=new RTCPeerConnection({iceServers:[{urls:'stun:stun.l.google.com:19302'}]});
+  localStream.getTracks().forEach(t=>pc.addTrack(t,localStream));
+  pc.ontrack=e=>{const v=$('#remoteVideo');if(v&&e.streams[0])v.srcObject=e.streams[0];
+   const st=$('#callStatus');if(st)st.textContent='المكالمة شغالة'};
+  pc.onicecandidate=e=>{if(e.candidate&&selected&&sessionId)
+   A.sendSignal(selected.id,sessionId,'ice',e.candidate.toJSON()).catch(()=>{})};
+  pc.onconnectionstatechange=()=>{
+   const st=$('#callStatus');if(!st||!pc)return;
+   if(pc.connectionState==='connected')st.textContent='المكالمة شغالة';
+   else if(['failed','disconnected'].includes(pc.connectionState))
+    st.textContent='الاتصال ضعف أو قطع. جرّب تقفل وتفتح المكالمة تاني.'};
+ }
+ async function getMedia(){
+  if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia)
+   throw new Error('المتصفح ده مش بيدعم مكالمات الفيديو');
+  localStream=await navigator.mediaDevices.getUserMedia({video:true,audio:true});
+  const stage=$('#callStage');if(stage)stage.hidden=false;
+  const lv=$('#localVideo');if(lv)lv.srcObject=localStream;
+ }
+ async function startCall(){
+  if(!selected||selected.status!=='approved'||selected.type!=='video')return;
+  const btn=$('#callStart');if(btn){btn.disabled=true;btn.textContent='بنجهّز الكاميرا…'}
+  try{
+   sessionId='s'+Date.now().toString(36)+Math.random().toString(36).slice(2,10);
+   callState='calling';await getMedia();await setupPeer();
+   const offer=await pc.createOffer();await pc.setLocalDescription(offer);
+   await A.sendSignal(selected.id,sessionId,'offer',offer);
+   const st=$('#callStatus');if(st)st.textContent='بنرن على الطرف التاني… خليه يفتح المحادثة دي ويوافق على المكالمة.';
+  }catch(e){cleanupCall(false);toast(e&&e.name==='NotAllowedError'?'لازم تسمح بالكاميرا والميكروفون للمكالمة':'المكالمة ما بدأتش، جرب تاني')}
+ }
+ async function joinCall(){
+  if(!incoming||!selected)return;
+  const btn=$('#callJoin');if(btn){btn.disabled=true;btn.textContent='بنوصل…'}
+  try{
+   sessionId=incoming.sessionId;callState='joining';
+   await getMedia();await setupPeer();
+   await pc.setRemoteDescription(new RTCSessionDescription(incoming.payload));
+   for(const ice of pendingIce)await pc.addIceCandidate(new RTCIceCandidate(ice)).catch(()=>{});
+   pendingIce=[];
+   const answer=await pc.createAnswer();await pc.setLocalDescription(answer);
+   await A.sendSignal(selected.id,sessionId,'answer',answer);
+   incoming=null;const b=$('#incomingCall');if(b)b.hidden=true;
+   const st=$('#callStatus');if(st)st.textContent='بنوصل المكالمة…';
+  }catch(e){cleanupCall(false);toast(e&&e.name==='NotAllowedError'?'لازم تسمح بالكاميرا والميكروفون للمكالمة':'المكالمة ما اتوصلتش، جرب تاني')}
+ }
+ async function onSignal(sig){
+  if(!selected||sig.createdAt<Date.now()-10*60*1000)return;
+  if(sig.kind==='offer'&&callState==='idle'){
+   incoming=sig;const b=$('#incomingCall');if(b)b.hidden=false;
+   const st=$('#callStatus');if(st)st.textContent='في مكالمة فيديو واردة.';
+  }else if(sig.kind==='answer'&&pc&&sig.sessionId===sessionId){
+   await pc.setRemoteDescription(new RTCSessionDescription(sig.payload)).catch(()=>{});
+   for(const ice of pendingIce)await pc.addIceCandidate(new RTCIceCandidate(ice)).catch(()=>{});
+   pendingIce=[];
+  }else if(sig.kind==='ice'){
+   if(pc&&pc.remoteDescription)await pc.addIceCandidate(new RTCIceCandidate(sig.payload)).catch(()=>{});
+   else pendingIce.push(sig.payload);
+  }else if(sig.kind==='end'&&sig.sessionId===sessionId){
+   cleanupCall(false);toast('المكالمة انتهت');
+  }
+ }
+ function renderDetail(c){
+  const el=detailEl();if(!el)return;
+  const draft=($('#msgInput')||{}).value||'';
+  if(!c){el.innerHTML=`<div class="msg-empty">${icon('message')}<p>اختار طلب أو محادثة من القائمة.</p></div>`;return}
+  const o=contactOther(c,u.uid),incomingReq=c.status==='pending'&&c.graduateUid===u.uid;
+  el.innerHTML=`
+   <header class="msg-head">
+    ${profileAvatarHTML(o.photo,o.name,'msg-ava')}
+    <span class="msg-head-main"><strong>${esc(o.name)}</strong><small>${esc(o.role)} · ${esc(contactStatusAr(c,u.uid))}</small></span>
+    <span class="msg-head-actions">
+     <button type="button" class="btn small ghost" id="msgReport">${icon('flag')} إبلاغ</button>
+     <button type="button" class="btn small ghost danger" id="msgBlock">${icon('ban')} حظر</button>
+    </span>
+   </header>
+   <form class="msg-report" id="reportForm" hidden>
+    <label>سبب البلاغ <select id="reportReason">
+     <option value="spam">سبام</option><option value="harassment">مضايقة</option>
+     <option value="inappropriate">محتوى غير لائق</option><option value="scam">احتيال</option>
+     <option value="other">سبب آخر</option></select></label>
+    <textarea id="reportDetails" rows="2" maxlength="1000" placeholder="تفاصيل تساعد الإدارة (اختياري)"></textarea>
+    <p class="cert-actions"><button type="submit" class="btn gold">ابعت البلاغ للإدارة</button>
+    <button type="button" class="btn ghost" id="reportCancel">إلغاء</button></p>
+   </form>
+   ${c.intro?`<div class="msg-intro"><strong>رسالة الطلب:</strong> ${esc(c.intro)}</div>`:''}
+   ${incomingReq?`<div class="msg-decide">
+     <p><strong>طلب ${c.type==='video'?'مكالمة فيديو':'محادثة'} جديد.</strong> لو وافقت هيتفتح التواصل جوه MF، ولو رفضت مش هيوصلك منه حاجة.</p>
+     <p class="cert-actions"><button type="button" class="btn gold" id="contactApprove">أوافق</button>
+     <button type="button" class="btn ghost" id="contactReject">أرفض الطلب</button></p></div>`:''}
+   ${c.status==='pending'&&c.requesterUid===u.uid?`<div class="msg-decide"><p>طلبك مستني موافقة الخريج.</p>
+     <p class="cert-actions"><button type="button" class="btn ghost" id="contactCancelReq">إلغاء الطلب</button></p></div>`:''}
+   ${c.status==='approved'&&c.type==='video'?`<section class="call-box">
+     <div class="call-stage" id="callStage" hidden>
+      <video id="remoteVideo" autoplay playsinline aria-label="فيديو الطرف التاني"></video>
+      <video id="localVideo" autoplay muted playsinline aria-label="فيديوك"></video>
+     </div>
+     <p class="call-status" id="callStatus" role="status">مكالمة الفيديو موافق عليها. ابدأ لما تكون جاهز، والطرف التاني يوافق من نفس المحادثة.</p>
+     <div class="incoming-call" id="incomingCall" hidden>
+      <strong>${icon('video')} مكالمة فيديو واردة</strong>
+      <span><button type="button" class="btn gold" id="callJoin">رد على المكالمة</button>
+      <button type="button" class="btn ghost" id="callDecline">مش دلوقتي</button></span>
+     </div>
+     <p class="cert-actions"><button type="button" class="btn gold" id="callStart">${icon('video')} ابدأ مكالمة فيديو</button>
+     <button type="button" class="btn ghost" id="callMute" hidden>كتم الصوت</button>
+     <button type="button" class="btn ghost" id="callCam" hidden>إيقاف الكاميرا</button>
+     <button type="button" class="btn ghost danger" id="callEnd" hidden>إنهاء المكالمة</button></p>
+    </section>`:''}
+   <div class="msg-thread" id="msgThread" aria-live="polite">
+    <p class="muted">${c.status==='approved'?'بنحمّل الرسائل…':'الرسائل هتتفتح بعد موافقة الخريج.'}</p>
+   </div>
+   ${c.status==='approved'?`<form class="msg-composer" id="msgComposer">
+     <textarea id="msgInput" rows="1" maxlength="1000" placeholder="اكتب رسالتك…" aria-label="رسالتك">${esc(draft)}</textarea>
+     <button type="submit" class="btn gold" aria-label="ابعت">${icon('send')}</button>
+    </form>`:''}`;
+  const decide=(id,status)=>{const b=$(id);if(b)b.onclick=()=>{
+   b.disabled=true;A.decideContact(c.id,status).catch(()=>{b.disabled=false;
+    toast('القرار ما اتحفظش. اتأكد إن قواعد Firestore الجديدة منشورة')})}};
+  decide('#contactApprove','approved');decide('#contactReject','rejected');
+  decide('#contactCancelReq','cancelled');
+  const block=$('#msgBlock');
+  if(block)block.onclick=()=>{
+   if(!confirm('تحظر «'+o.name+'»؟ المحادثة هتتقفل ومش هيقدر يبعتلك طلبات تانية.'))return;
+   cleanupCall(true);block.disabled=true;
+   A.blockUser(o.uid,c.id).catch(()=>{block.disabled=false;toast('الحظر ما تمش، جرب تاني')})};
+  const report=$('#msgReport'),form=$('#reportForm');
+  if(report&&form)report.onclick=()=>{form.hidden=!form.hidden};
+  const rc=$('#reportCancel');if(rc)rc.onclick=()=>{form.hidden=true};
+  if(form)form.onsubmit=e=>{e.preventDefault();
+   A.reportUser(o.uid,c.id,$('#reportReason').value,$('#reportDetails').value)
+    .then(()=>{form.hidden=true;form.reset()})
+    .catch(()=>toast('البلاغ ما اتبعتش، جرب تاني'))};
+  const composer=$('#msgComposer');
+  if(composer)composer.onsubmit=e=>{e.preventDefault();
+   const input=$('#msgInput'),text=input.value.trim();if(!text)return;
+   input.value='';A.sendMessage(c.id,text).catch(()=>{input.value=text;toast('الرسالة ما اتبعتش، جرب تاني')})};
+  const start=$('#callStart');if(start)start.onclick=startCall;
+  const join=$('#callJoin');if(join)join.onclick=joinCall;
+  const decline=$('#callDecline');if(decline)decline.onclick=()=>{
+   incoming=null;$('#incomingCall').hidden=true;
+   const st=$('#callStatus');if(st)st.textContent='رفضت المكالمة دي.'};
+  const mute=$('#callMute'),cam=$('#callCam'),end=$('#callEnd');
+  const showControls=()=>{[mute,cam,end].forEach(b=>{if(b)b.hidden=!localStream})};
+  const stageObs=setInterval(()=>{showControls();if(!document.body.contains(el))clearInterval(stageObs)},800);
+  onRouteCleanup(()=>clearInterval(stageObs));
+  if(mute)mute.onclick=()=>{const t=localStream&&localStream.getAudioTracks()[0];
+   if(t){t.enabled=!t.enabled;mute.textContent=t.enabled?'كتم الصوت':'تشغيل الصوت'}};
+  if(cam)cam.onclick=()=>{const t=localStream&&localStream.getVideoTracks()[0];
+   if(t){t.enabled=!t.enabled;cam.textContent=t.enabled?'إيقاف الكاميرا':'تشغيل الكاميرا'}};
+  if(end)end.onclick=()=>cleanupCall(true);
+  if(msgUnsub)msgUnsub();msgUnsub=null;
+  if(signalUnsub)signalUnsub();signalUnsub=null;
+  if(c.status==='approved'){
+   msgUnsub=A.watchMessages(c.id,msgs=>{
+    const thread=$('#msgThread');if(!thread||!selected||selected.id!==c.id)return;
+    thread.innerHTML=msgs.length?msgs.map(m=>
+     `<div class="msg-bubble${m.senderUid===u.uid?' mine':''}"><p>${esc(m.text)}</p><small>${fmtTime(m.createdAt)}</small></div>`).join('')
+     :'<p class="muted msg-none">لسه مافيش رسائل. ابدأ بسؤالك.</p>';
+    thread.scrollTop=thread.scrollHeight;
+   },()=>{const thread=$('#msgThread');
+    if(thread)thread.innerHTML='<p class="muted">الرسائل ما اتحمّلتش. اتأكد إن قواعد Firestore الجديدة منشورة.</p>'});
+   if(c.type==='video')signalUnsub=A.watchSignals(c.id,onSignal,()=>{});
+  }
+ }
+ const contactsUnsub=A.watchContacts(list=>{
+  contacts=list;
+  selected=selectedId?contacts.find(c=>c.id===selectedId)||null
+   :contacts.find(c=>c.status==='pending'&&c.graduateUid===u.uid)||contacts[0]||null;
+  renderList();
+  const sig=selected?selected.id+'|'+selected.status+'|'+selected.type:'none';
+  if(sig!==detailSig){detailSig=sig;cleanupCall(false);renderDetail(selected)}
+ },()=>{
+  const el=listEl();if(el)el.innerHTML='<p class="muted">المحادثات ما اتحمّلتش. اتأكد إن قواعد Firestore الجديدة منشورة وجرب تاني.</p>';
+ });
+ onRouteCleanup(()=>contactsUnsub&&contactsUnsub());
 }
 
 function viewDeveloper(){
@@ -3422,6 +3717,7 @@ function backFallback(parts){const[page,a,b]=parts;
  if(page==='exams'&&a)return'#/level/'+a;
  if(page==='curricula'&&a&&b)return'#/curricula/'+a;
  if(page==='curricula'&&a)return'#/curricula';
+ if(page==='messages'&&a)return'#/messages';
  return'#/home'}
 function goBack(){const cur=navStack[navStack.length-1];
  if(navStack.length>1){navStack.pop();location.hash=navStack[navStack.length-1];return}
@@ -3435,9 +3731,9 @@ const ROUTE_TITLES={home:'MF — تعلّم الفرنسية من الصفر إ�
  test:'اختبار الوحدة — MF',exam:'امتحان المستوى — MF',vocab:'المفردات والقاموس — MF',
  grammar:'مرجع القواعد — MF',conjugation:'مدرب التصريف — MF',pronunciation:'تدريب النطق — MF',sounds:'الأصوات والربط والإملاء — MF',
  review:'المراجعة الذكية — MF',games:'الألعاب — MF',dashboard:'لوحة تقدمي — MF',
- plan:'خطة الدراسة — MF',search:'البحث — MF',culture:'تعبيرات وثقافة — MF',library:'مكتبة MF — قصص ومحادثات وقراءة',practice:'تدريب المستوى — MF',foundation:'إكمال المستوى — MF',exams:'امتحانات الأقسام — MF',curricula:'مناهج الفرنساوي في مصر — MF',about:'عن MF',privacy:'الخصوصية — MF',credits:'المصادر والتراخيص — MF',profile:'الملف الشخصي — MF',graduates:'خريجو MF',u:'ملف طالب — MF',developer:'عن المطوّر — MF'};
+ plan:'خطة الدراسة — MF',search:'البحث — MF',culture:'تعبيرات وثقافة — MF',library:'مكتبة MF — قصص ومحادثات وقراءة',practice:'تدريب المستوى — MF',foundation:'إكمال المستوى — MF',exams:'امتحانات الأقسام — MF',curricula:'مناهج الفرنساوي في مصر — MF',about:'عن MF',privacy:'الخصوصية — MF',credits:'المصادر والتراخيص — MF',profile:'الملف الشخصي — MF',graduates:'خريجو MF',messages:'محادثاتي — MF',u:'ملف طالب — MF',developer:'عن المطوّر — MF'};
 function renderBreadcrumbs(parts){const el=$('#breadcrumbs');if(!el)return;const[page,a,b]=parts;
- const names={levels:'المستويات',level:'خطة المستوى',lesson:'الدرس',placement:'اختبار المستوى',test:'اختبار الوحدة',exam:'امتحان المستوى',vocab:'المفردات والقاموس',grammar:'القواعد',conjugation:'التصريف',pronunciation:'النطق',sounds:'الأصوات',review:'المراجعة',games:'الألعاب',dashboard:'لوحة تقدمي',plan:'خطة الدراسة',search:'البحث',culture:'تعبيرات وثقافة',library:'المكتبة',practice:'تدريب مكثف',foundation:'إكمال المستوى',exams:'امتحانات الأقسام',curricula:'المناهج',about:'عن الموقع',privacy:'الخصوصية',credits:'المصادر والتراخيص',profile:'الملف الشخصي',graduates:'خريجو MF',u:'ملف طالب',developer:'عن المطوّر'};
+ const names={levels:'المستويات',level:'خطة المستوى',lesson:'الدرس',placement:'اختبار المستوى',test:'اختبار الوحدة',exam:'امتحان المستوى',vocab:'المفردات والقاموس',grammar:'القواعد',conjugation:'التصريف',pronunciation:'النطق',sounds:'الأصوات',review:'المراجعة',games:'الألعاب',dashboard:'لوحة تقدمي',plan:'خطة الدراسة',search:'البحث',culture:'تعبيرات وثقافة',library:'المكتبة',practice:'تدريب مكثف',foundation:'إكمال المستوى',exams:'امتحانات الأقسام',curricula:'المناهج',about:'عن الموقع',privacy:'الخصوصية',credits:'المصادر والتراخيص',profile:'الملف الشخصي',graduates:'خريجو MF',messages:'محادثاتي',u:'ملف طالب',developer:'عن المطوّر'};
  const crumbs=[['الرئيسية','#/home']];
  if(page==='level'&&a)crumbs.push(['المستويات','#/levels'],['مستوى '+a,'']);
  else if((page==='lesson'||page==='test')&&a)crumbs.push(['المستويات','#/levels'],['مستوى '+a,'#/level/'+a],[(page==='lesson'?'وحدة ':'اختبار وحدة ')+(b||''),'']);
@@ -3487,7 +3783,7 @@ function router(){
     placement:viewPlacement,test:()=>viewTest(a,b),exam:()=>viewExam(a),vocab:viewVocab,
     grammar:viewGrammar,conjugation:viewConjugation,pronunciation:()=>viewPronunciation(a),sounds:viewSounds,
     review:viewReview,games:viewGames,dashboard:viewDashboard,plan:viewPlan,search:viewSearch,
-    culture:()=>viewCulture(a),practice:()=>viewPractice(a),foundation:()=>viewFoundation(a),exams:()=>viewExams(a,b),library:()=>viewLibrary(a,b,parts[3]),curricula:()=>viewCurricula(a,b),profile:viewProfile,graduates:viewGraduates,u:()=>viewPublicProfile(a),developer:viewDeveloper,about:viewAbout,privacy:viewPrivacy,credits:viewCredits}[page]||view404)();
+    culture:()=>viewCulture(a),practice:()=>viewPractice(a),foundation:()=>viewFoundation(a),exams:()=>viewExams(a,b),library:()=>viewLibrary(a,b,parts[3]),curricula:()=>viewCurricula(a,b),profile:viewProfile,graduates:viewGraduates,messages:()=>viewMessages(a),u:()=>viewPublicProfile(a),developer:viewDeveloper,about:viewAbout,privacy:viewPrivacy,credits:viewCredits}[page]||view404)();
   if(!main.innerHTML.trim())throw new Error('empty view: '+page);
  }catch(err){
   console.error('MF router error',err);
@@ -3661,6 +3957,16 @@ function viewHome(){const done=Object.keys(state.done).length;const due=dueCards
    <div class="level-grid home-levels curr-grid">${Object.keys(CURR_TRACK_META).map(currTrackCardHTML).join('')}</div>
  </section>
 
+ <section class="grad-home reveal cv" aria-labelledby="gradHomeTitle">
+  <div class="grad-home-icon">${icon('grad')}</div>
+  <div class="grad-home-main">
+   <p class="lib-hero-eyebrow">مرشدون من طلاب MF</p>
+   <h2 id="gradHomeTitle">خريجو MF</h2>
+   <p>طلاب موثّقون وصلوا B2 أو أعلى. ابعت طلب محادثة أو مكالمة فيديو، والتواصل يبدأ بموافقة الخريج جوه الموقع.</p>
+   <div class="grad-home-chips"><span>${icon('message')} محادثة بموافقة</span><span>${icon('video')} فيديو بموافقة</span><span>${icon('shield')} حظر وإبلاغ</span></div>
+  </div>
+  <a class="btn gold big grad-home-cta" href="#/graduates">شوف الخريجين</a>
+ </section>
 
  <section class="block cv">
   <h2 class="title big-title">${icon('blocks','section-icon')} كل اللي تحتاجه في مكان واحد</h2>
