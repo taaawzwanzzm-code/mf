@@ -407,3 +407,53 @@ vocabulary/idiom additions) · audio map 17,832 entries, 0 missing files,
 - node --check clean (app.js, app.min.js, data/tasks84.js); budgets OK
   (app.min 260.5/262 KB, style.min 91.5/95 KB, precache 492.4/495 KB);
   stamps/SW/version bumped together to build 87/stage84, minified.
+
+## Stages 93–96 (builds 96–99) — audit fixes + budget caps
+- Stage 93 (build 96): exam gate stored as boolean (70% + no skill <20%)
+  so the level page matches the exam result; best scores kept for
+  unit/section/exam/placement; exam/section questions sampled without
+  replacement and generated distractors deduped by word; placement text
+  honest for non-contiguous/all-mastered profiles; exam + oral timers on
+  deadline timestamps; cleanState tightened (unit ids 1–12, real calendar
+  dates, SRS audio whitelist `audio/…​.mp3`, done=0 dropped); XP full on
+  first pass, small on repeats.
+- Stage 94 (build 97): prev-lesson button, mastery % in lesson header,
+  exercise retry (re-render, XP once per view); trivial true/false
+  replaced with a meaning check; data fixes (11 phrase head-noun genders,
+  C2 douloureuse example, C1 «de la une», biais d'échantillonnage IPA,
+  quintessentiel gloss); gender backfill for 124 l'/les nouns via override
+  map in app.js (verified against site le/la cross-references and standard
+  dictionary gender); head-word-only IPA on multiword entries marked «…».
+- Stage 95 (build 98): sync merge refreshes in-memory state + re-renders
+  (never mid-exam); debounced upload on save while signed in (+flush on
+  hide); sign-out clears cached name/photo, different-uid sign-in resets
+  local progress instead of merging the previous user's; reset/import
+  tombstone (`resetAt`) respected in merge; firestore.rules hardened
+  (email_verified admin, `.get('verified',false)`, admin can create public
+  doc, field whitelists) — **rules file only, must be published in the
+  Firebase console to take effect**; exercise option order, listening
+  transcript and exercise audio moved to JS-side registries (no
+  data-j/data-doc/data-speak in exam DOM); exam-lock wording softened to
+  an honest training-simulation claim.
+- Stage 96 (build 99): SEO landing favicon stamps current; 404 title set
+  by the 404 view (invalid lesson/unknown/library index); library invalid
+  kind/index renders 404; free-pronunciation text-input fallback when the
+  mic/SpeechRecognition is unavailable (labelled writing check, not
+  pronunciation); dashboard sync text honest for signed-in vs guest.
+- Budgets: dead/duplicate CSS trimmed first (duplicate .cov-* rules,
+  ~0.3 KB minified; a class-usage audit found only ~0.6 KB of truly dead
+  CSS). Remaining growth is real features from stages 85–95 (header/drawer
+  redesign, developer profile, sync hardening, gender map), so caps were
+  raised deliberately: style.min.css 95→100 KB, app.min.js 262→274 KB,
+  auth.min.js 12→15 KB, SW precache 495→518 KB. Gzipped on the wire these
+  are roughly 20 KB / 86 KB / 5 KB, and precache is one-time then
+  cache-first; first paint still loads only the shell + meta stubs.
+- Tests per stage: node --check, minify, headless Chrome (390px) key
+  routes with 0 page errors, simulated exam-gate state (82% + gate=false
+  shows not-passed on next level), cleanState seeding, lesson
+  prev/mastery/retry clicks, exam DOM leakage scan (0 data-j/data-doc/
+  data-speak), sync-event state refresh, and Node unit tests for
+  mergeState (tombstone both directions, max/gates-OR, corrupt guards).
+- Not claimed: PageSpeed Insights / W3C / WAVE results for these builds
+  (not measured in this pass); real Google sign-in, real mic, and the
+  user's phone verdict remain the ground truth for those surfaces.

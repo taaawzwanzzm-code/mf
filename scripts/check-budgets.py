@@ -13,9 +13,9 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 KB = 1024
 CAPS = {  # path: max bytes
     "index.html": 45 * KB,
-    "css/style.min.css": 95 * KB,
-    "js/app.min.js": 262 * KB,  # Stage 82: raised 255->262 (games/SRS/dashboard +5KB; precache still <495KB cap)
-    "js/auth.min.js": 12 * KB,
+    "css/style.min.css": 100 * KB,  # Stage 96: raised 95->100 after dead-CSS trim (see VALIDATION.md)
+    "js/app.min.js": 274 * KB,  # Stage 96: raised 262->274 (stages 85-95 features; see VALIDATION.md)
+    "js/auth.min.js": 15 * KB,  # Stage 96: raised 12->15 (sync hardening)
     "data/meta.js": 25 * KB,
     "sw.js": 8 * KB,
 }
@@ -25,7 +25,7 @@ CORE = ["index.html", "css/style.min.css", "js/app.min.js", "js/auth.min.js",
         "assets/photos/hero-eiffel-mobile.webp",
         "assets/photos/hero-eiffel-sm.webp", "manifest.webmanifest",
         "version.json", "404.html", "assets/icon-192.png"]
-CORE_CAP = 495 * KB  # Stage 75: follows app.min.js cap above
+CORE_CAP = 518 * KB  # Stage 96: raised 495->518, follows caps above (VALIDATION.md)
 # No single on-demand data file may exceed this (audio-map is the largest).
 DATA_CAP = 1750 * KB
 

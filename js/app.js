@@ -1,5 +1,5 @@
 'use strict';
-const MF_BUILD=98;
+const MF_BUILD=99;
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const LEVELS=['A1','A2','B1','B2','C1','C2'];
@@ -269,8 +269,8 @@ let muted=store.get('muted',false);
 /* Stage 22: heavy data (deep vocab, culture, reading-comp, extra phrases,
    audio map ≈1.9MB) loads after first paint / on demand, not upfront.
    The service worker still precaches it in the background for offline. */
-const MF_LAZY={audio:'data/audio-map.js?v=98',extra:'data/extra.js?v=98',culture:'data/culture.js?v=98',rc:'data/reading-comp.js?v=98',
- libA:'data/library-a.js?v=98',libX:'data/library-extra.js?v=98',slang:'data/slang.js?v=98',libB:'data/library-b.js?v=98',libC:'data/library-c.js?v=98',lib31a:'data/library31-a.js?v=98',lib31b:'data/library31-b.js?v=98',lib51:'data/library51.js?v=98',lib73:'data/library73.js?v=98',practice:'data/practice31.js?v=98',foundA:'data/found35-a.js?v=98',foundB:'data/found35-b.js?v=98',foundC:'data/found35-c.js?v=98',deepA1:'data/deep-a1.js?v=98',deepA2:'data/deep-a2.js?v=98',deepB1:'data/deep-b1.js?v=98',deepB2:'data/deep-b2.js?v=98',deepC1:'data/deep-c1.js?v=98',deepC2:'data/deep-c2.js?v=98',freedict:'data/free-dict.js?v=98',gram75:'data/gram75.js?v=98',exam78:'data/exam78.js?v=98',tasks84:'data/tasks84.js?v=98'};
+const MF_LAZY={audio:'data/audio-map.js?v=99',extra:'data/extra.js?v=99',culture:'data/culture.js?v=99',rc:'data/reading-comp.js?v=99',
+ libA:'data/library-a.js?v=99',libX:'data/library-extra.js?v=99',slang:'data/slang.js?v=99',libB:'data/library-b.js?v=99',libC:'data/library-c.js?v=99',lib31a:'data/library31-a.js?v=99',lib31b:'data/library31-b.js?v=99',lib51:'data/library51.js?v=99',lib73:'data/library73.js?v=99',practice:'data/practice31.js?v=99',foundA:'data/found35-a.js?v=99',foundB:'data/found35-b.js?v=99',foundC:'data/found35-c.js?v=99',deepA1:'data/deep-a1.js?v=99',deepA2:'data/deep-a2.js?v=99',deepB1:'data/deep-b1.js?v=99',deepB2:'data/deep-b2.js?v=99',deepC1:'data/deep-c1.js?v=99',deepC2:'data/deep-c2.js?v=99',freedict:'data/free-dict.js?v=99',gram75:'data/gram75.js?v=99',exam78:'data/exam78.js?v=99',tasks84:'data/tasks84.js?v=99'};
 const _lazyDone={};
 /* Stage 53 load safeguards: every dynamic script gets a 20s timeout and
    one retry; failure resolves false (never hangs, never loops) and the
@@ -706,7 +706,7 @@ function viewLevel(lv){const L=D[lv];if(!L)return view404();
  </div></section>
  <section class="block"><h3 class="title">${icon('play','section-icon')} فيديوهات حوارات ومواقف — مستوى ${lv}</h3>
  <p class="muted">اسمع الموقف واقرأ الترجمة تحت كل جملة، وبعدين عيده وكرر بصوت عالي. فيديوهات كرتون متحركة بمونتاج سينمائي: لقطات قريبة على اللي بيتكلم ورد فعل اللي بيسمع، الشخصيات بتمثّل بإيديها وتعبيرات وشها وهي بتتكلم بصوتين، وكل كلمة فرنساوي بتتلوّن وهي بتتقال مع ترجمتها بالعربي، ومن غير موسيقى خالص.</p>
- <div class="video-grid">${[1,2,3,4,5,6,7,8,9,10,11,12].map(n=>{const uu=L.units[n-1];return `<figure class="video-card"><video controls preload="none" playsinline aria-label="فيديو حوار فرنسي بالترجمة" poster="assets/photos/${['croissant','cafe','study','library','library','croissant','eiffel','hero-paris','hero-paris','study','study','eiffel'][n-1]}-sm.webp" src="videos/${lv.toLowerCase()}-${n}.mp4?v=98"></video><figcaption>وحدة ${n}: ${esc(uu.titleAr)}</figcaption></figure>`}).join('')}</div></section>
+ <div class="video-grid">${[1,2,3,4,5,6,7,8,9,10,11,12].map(n=>{const uu=L.units[n-1];return `<figure class="video-card"><video controls preload="none" playsinline aria-label="فيديو حوار فرنسي بالترجمة" poster="assets/photos/${['croissant','cafe','study','library','library','croissant','eiffel','hero-paris','hero-paris','study','study','eiffel'][n-1]}-sm.webp" src="videos/${lv.toLowerCase()}-${n}.mp4?v=99"></video><figcaption>وحدة ${n}: ${esc(uu.titleAr)}</figcaption></figure>`}).join('')}</div></section>
  <section class="block"><h3 class="title">${icon('globe','section-icon')} تعبيرات وثقافة — مستوى ${lv}</h3>
  <p class="muted">32 تعبيرًا اصطلاحيًا و16 تعبير عامية وسجلات كلام و8 ملاحظات ثقافية عن فرنسا والعالم الناطق بالفرنساوي، كلها بصوتها المسجل وعلى قد مستواك.</p>
  <p><a class="btn" href="#/culture/${lv}">افتح تعبيرات وثقافة ${lv}</a></p></section>`}
@@ -823,7 +823,7 @@ function viewLesson(lv,id){const L=D[lv],u=L?.units.find(x=>x.id===+id);if(!u)re
   if(deep.dialogue&&deep.dialogue.length)steps.push(['حوار موقف كامل','message','step-deep-dialogue',
    `<p class="muted">موقف حقيقي كامل — اسمع كل سطر وكرره، وبعدين مثّل الحوار بصوت عالي لوحدك.</p><div class="dialogue">
    ${deep.dialogue.map((d,i)=>`<div class="bubble ${i%2?'alt':''}"><span class="fr" lang="fr">${esc(d[1])}</span> ${speakBtn(d[1])}<br><span class="muted">${esc(d[2])}</span></div>`).join('')}</div>
-   ${`<p class="muted">نفس الموقف فيديو كرتون متحرك بالترجمة:</p><figure class="video-card lesson-video"><video controls preload="none" playsinline aria-label="فيديو حوار فرنسي بالترجمة" src="videos/${lv.toLowerCase()}-${u.id}.mp4?v=98"></video></figure>`}`]);
+   ${`<p class="muted">نفس الموقف فيديو كرتون متحرك بالترجمة:</p><figure class="video-card lesson-video"><video controls preload="none" playsinline aria-label="فيديو حوار فرنسي بالترجمة" src="videos/${lv.toLowerCase()}-${u.id}.mp4?v=99"></video></figure>`}`]);
   if(deep.dialogue&&deep.dialogue.length>=6)steps.push(['تدريب استماع','volume','step-listening',
    `<p class="muted">اسمع الجملة من غير ما تقرأها، واختار معناها الصح. ده تدريب ودنك على الفرنساوي الحقيقي — عيد الصوت وبطّئه لو احتجت.</p><div id="listenBox"></div><div id="listenResult"></div>`]);
   if(deep.reading)steps.push(['قراءة موسّعة','book','step-deep-reading',
@@ -2089,7 +2089,7 @@ function freeScore(said){
  const pct=toks.length?Math.max(0,Math.min(100,
   Math.round(words.reduce((a,x)=>a+x.credit,0)/toks.length*100))):0;
  return{pct,words}}
-function freeResultHTML(sc,said,conf){
+function freeResultHTML(sc,said,conf,typed){
  const{pct,words}=sc;
  const ok=words.filter(x=>x.credit>=.98),near=words.filter(x=>x.credit>0&&x.credit<.98),
   unknown=words.filter(x=>!x.credit);
@@ -2103,7 +2103,7 @@ function freeResultHTML(sc,said,conf){
     stroke-dasharray="${ring.toFixed(1)}" stroke-dashoffset="${(ring*(1-pct/100)).toFixed(1)}"/></svg>
    <strong>${pct}%</strong></div>
   <div class="pron-detail"><h3>${grade}</h3>
-   <p class="muted">سمعتك بتقول:${conf&&conf<0.5?' (سمعتك بصعوبة، قرّب من الميكروفون)':''}  <span class="fr" lang="fr">${esc(said)}</span></p>
+   <p class="muted">${typed?'كتبت':'سمعتك بتقول'}:${!typed&&conf&&conf<0.5?' (سمعتك بصعوبة، قرّب من الميكروفون)':''}  <span class="fr" lang="fr">${esc(said)}</span></p>
    <p class="pron-words" lang="fr">${words.map(x=>`<span class="pron-word ${x.credit>=.98?'is-ok':x.credit>0?'is-near':'is-miss'}" title="${x.credit>=.98?'كلمة فرنساوي مفهومة':x.near?'قريبة من: '+esc(x.near):'مش موجودة في قاموس الموقع'}">${esc(x.w)}</span>`).join(' ')}</p>
    <p class="muted"><span class="pron-dot is-ok"></span> مفهومة · <span class="pron-dot is-near"></span> قريبة من كلمة صح · <span class="pron-dot is-miss"></span> مش في قاموس الموقع</p>
    ${ok.length?`<p class="pron-focus"><span>قلت صح:</span> ${[...new Map(ok.map(x=>[x.w,x])).values()].slice(0,10).map(chip).join('')}</p>`:''}
@@ -2128,6 +2128,13 @@ function viewPronunciation(){let rec=null,chunks=[],stream=null,sr=null;
  <div class="card pron-card" id="pronFree" hidden>
   <p class="muted" id="freeIntro">اتكلم أي كلام فرنساوي من عندك — كلمة أو جملة — وهنسمعك ونقولك نسبة الكلمات المفهومة، وإيه اللي قلته صح، وتصحيح اللي قربت منه.</p>
   <p class="pron-main-action"><button class="btn gold pron-mic" id="freeBtn">${icon('mic')} اتكلم بحرية</button></p>
+  <div class="pron-text-fallback">
+   <p class="muted">${(window.SpeechRecognition||window.webkitSpeechRecognition)
+    ?'الميكروفون مش شغال أو عايز تجرب بسرعة؟ اكتب الجملة الفرنساوي وهنفحص كلماتها في قاموس الموقع (فحص كتابة، مش نطق).'
+    :'متصفحك مش بيدعم التعرف على الكلام، فمفيش تصحيح نطق بالميكروفون هنا. البديل: اكتب الجملة الفرنساوي وهنفحص كلماتها في قاموس الموقع (فحص كتابة، مش نطق)، واسمعها بصوتها المسجل وكررها بصوت عالي.'}</p>
+   <p><input id="freeText" class="ex-input" dir="ltr" lang="fr" aria-label="اكتب جملة فرنساوي" placeholder="Écris une phrase en français…">
+   <button type="button" class="btn small" id="freeTextBtn">افحص الكلمات</button></p>
+  </div>
   <div id="freeOut" aria-live="polite"></div>
  </div>
  <div class="card pron-card" id="pronGuided">
@@ -2177,6 +2184,13 @@ function viewPronunciation(){let rec=null,chunks=[],stream=null,sr=null;
    if(location.hash!=='#/pronunciation')return;
    freeReady=true;$('#freeBtn').disabled=false;
    $('#freeIntro').textContent=`اتكلم أي كلام فرنساوي من عندك — كلمة أو جملة — وهنقارن كلامك بقاموس الموقع (${freeDict().size.toLocaleString('en-US')} كلمة) ونقولك نسبة الكلمات المفهومة، وإيه اللي قلته صح، والصوت اللي محتاج ضبط في كل كلمة.`}});
+ $('#freeTextBtn').onclick=async()=>{const text=$('#freeText').value.trim();
+  if(!text){toast('اكتب جملة فرنساوي الأول');return}
+  if(!freeReady){$('#freeTextBtn').disabled=true;await freeDictAsync(()=>{});
+   freeReady=true;$('#freeTextBtn').disabled=false;$('#freeBtn').disabled=false}
+  const sc=freeScore(text);
+  $('#freeOut').innerHTML='<p class="feedback">ده فحص كلمات مكتوبة في قاموس الموقع، مش تقييم نطق — النطق بيحتاج ميكروفون ومتصفح بيدعم التعرف على الكلام.</p>'
+   +freeResultHTML(sc,text,1,true)};
  $('#freeBtn').onclick=()=>{sr=pronRecognize($('#freeBtn'),$('#freeOut'),null,best=>{
   const sc=freeScore(best.said);
   pronSaveScore(sc.pct);
@@ -2580,7 +2594,9 @@ function viewDashboard(){const done=Object.keys(state.done).length;checkBadges()
   </section>`})()}
  <section class="block"><h3>${icon('trophy','section-icon')} الشارات</h3><p>${Object.entries(badgeNames).map(([k,v])=>`<span class="pill${state.badges.includes(k)?'':' locked'}">${v}</span>`).join(' ')}</p></section>
  <section class="block card"><h3>${icon('download','section-icon')} نسخة احتياطية من تقدمك</h3>
- <p class="muted">تقدمك محفوظ على جهازك بس (localStorage). صدّره عشان تنقله لجهاز تاني.</p>
+ <p class="muted">${(()=>{try{return localStorage.getItem('mf.signedIn')==='1'}catch(e){return false}})()
+ ?'تقدمك محفوظ على جهازك وبيتزامن مع حسابك وانت مسجل دخول، فتقدر تكمل من أي جهاز. التصدير نسخة احتياطية إضافية.'
+ :'من غير تسجيل دخول تقدمك محفوظ على جهازك بس. سجّل دخول بحساب Google عشان يتزامن ويكمل معاك على أي جهاز، أو صدّره عشان تنقله بنفسك.'}</p>
  <p><button class="btn small" id="exportBtn">${icon('download')} تصدير التقدم</button>
  <label class="btn small ghost" style="cursor:pointer">استيراد<input type="file" id="importFile" accept=".json,application/json" hidden></label>
  <button class="btn small" id="resetBtn" style="background:var(--bad)">تصفير التقدم</button></p></section>
@@ -2853,6 +2869,8 @@ function viewLibrary(lv,kind,idx){mergeLibraryExtra();
     const fb=el.querySelector('.fb');fb.hidden=false;
     fb.innerHTML=(ok?'أحسنت! ':'مش دي. ')+esc(q[3]||'');if(ok)addXP(5,'سؤال مكتبة')})});
   return}
+ if(kind&&(!LIB_KINDS[kind]||(idx!==undefined&&!(L[kind]||[])[+idx]))
+   &&['libA','libB','libC','libX','lib31a','lib31b','lib51','lib73'].every(lazyReady))return view404();
  /* Category page: one shelf, all texts */
  if(kind&&LIB_KINDS[kind]){
   main.innerHTML=`${libCrumbs([['المكتبة','#/library'],['رف '+cur,'#/library/'+cur],[LIB_KINDS[kind][0]]])}
@@ -2946,7 +2964,7 @@ function viewFoundation(lv){lv=LEVELS.includes(lv)?lv:'A1';
    if(r)r.innerHTML=`<div class="card" style="text-align:center"><h3>نتيجتك في القاعدة دي: ${c}/${t} (${Math.round(c/t*100)}%)</h3><p class="muted">${c/t>=.7?'ممتاز — القاعدة دي بقت عندك.':'راجع الشرح والأمثلة والأخطاء الشائعة فوق وعيد الأسئلة.'}</p></div>`;
    addXP(10,'لقاعدة إكمال إضافية '+lv)})})}
 
-function view404(){main.innerHTML=`<section class="empty-state"><span class="empty-icon">${icon('compass')}</span>
+function view404(){document.title='الصفحة مش موجودة — MF';main.innerHTML=`<section class="empty-state"><span class="empty-icon">${icon('compass')}</span>
  <h2>الصفحة دي مش موجودة</h2><p>يمكن الرابط اتغيّر أو الصفحة اتنقلت. ارجع للرئيسية أو كمّل من المستويات، وتقدمك محفوظ زي ما هو.</p>
  <div class="hero-cta"><a class="btn gold" href="#/home">ارجع للرئيسية</a><a class="btn ghost" href="#/levels">تصفح المستويات</a></div></section>`}
 const navStack=[];

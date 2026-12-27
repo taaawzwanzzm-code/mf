@@ -909,9 +909,6 @@ h2.h3like{font-size:1.12rem}
 .lib-book:hover{transform:translateY(-3px);box-shadow:var(--shadow-lift)}
 .lib-cover{flex:none;width:104px;min-height:150px;border-radius:8px 14px 14px 8px;color:#fff;display:flex;flex-direction:column;gap:.4rem;padding:.8rem .7rem;position:relative;overflow:hidden;box-shadow:inset 6px 0 10px rgba(0,0,0,.25)}
 .lib-cover::after{content:"";position:absolute;inset-inline-start:7px;top:0;bottom:0;width:2px;background:rgba(255,255,255,.35)}
-.cov-stories{background:linear-gradient(160deg,#0b1e4b,#1d4ed8)}
-.cov-conversations{background:linear-gradient(160deg,#7c2d12,#d97706)}
-.cov-readings{background:linear-gradient(160deg,#134e4a,#0f766e)}
 .lib-cover-icon .icon{width:24px;height:24px;color:#f3c96b}
 .lib-cover-lv{font-family:Inter,sans-serif;font-weight:800;letter-spacing:.08em;font-size:.8rem;opacity:.85}
 .lib-cover-title{font-family:Fraunces,Inter,serif;font-weight:700;line-height:1.35;font-size:1.02rem;overflow-wrap:break-word}
@@ -978,7 +975,6 @@ main:focus,main:focus-visible{outline:none}
 .cta-band{background:var(--navy)}
 .level-hero{background:var(--navy)}
 .level-hero::after{display:none}
-.cov-stories{background:#0b1e4b}.cov-conversations{background:#92400e}.cov-readings{background:#0f766e}
 .verb-switch button[aria-pressed="true"]{background:var(--navy)}
 /* Hero: readable text, tower not behind copy */
 .phero-img{object-position:28% 50%}
