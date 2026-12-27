@@ -617,9 +617,9 @@ function watchMessages(id,cb,errCb){
   boot().then(function(){
     if(cancelled||!user)return;
     var q=authMod.fs.query(authMod.fs.collection(authMod.db,'mf_contact_requests',id,'messages'),
-      authMod.fs.orderBy('createdAt','asc'),authMod.fs.limit(200));
+      authMod.fs.orderBy('createdAt','desc'),authMod.fs.limit(200));
     unsub=authMod.fs.onSnapshot(q,function(snap){
-      var out=[];snap.forEach(function(d){out.push(Object.assign({id:d.id},d.data()))});
+      var out=[];snap.forEach(function(d){out.push(Object.assign({id:d.id},d.data()))});out.reverse();
       if(cb)cb(out);
     },function(e){if(errCb)errCb(e)});
   }).catch(function(e){if(errCb)errCb(e)});
@@ -646,9 +646,9 @@ function watchSignals(id,cb,errCb){
   boot().then(function(){
     if(cancelled||!user)return;
     var q=authMod.fs.query(authMod.fs.collection(authMod.db,'mf_contact_requests',id,'signals'),
-      authMod.fs.orderBy('createdAt','asc'),authMod.fs.limit(200));
+      authMod.fs.orderBy('createdAt','desc'),authMod.fs.limit(200));
     unsub=authMod.fs.onSnapshot(q,function(snap){
-      snap.docChanges().forEach(function(ch){
+      snap.docChanges().slice().reverse().forEach(function(ch){
         if(ch.type!=='added'||seen[ch.doc.id])return;seen[ch.doc.id]=1;
         var v=ch.doc.data()||{};if(v.senderUid===user.uid)return;
         var payload={};try{payload=JSON.parse(v.payload||'{}')}catch(e){}

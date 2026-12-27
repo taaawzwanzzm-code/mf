@@ -1,5 +1,5 @@
 'use strict';
-const MF_BUILD=155;
+const MF_BUILD=156;
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const LEVELS=['A1','A2','B1','B2','C1','C2'];
@@ -397,9 +397,9 @@ let muted=store.get('muted',false);
 /* Stage 22: heavy data (deep vocab, culture, reading-comp, extra phrases,
    audio map ≈1.9MB) loads after first paint / on demand, not upfront.
    The service worker still precaches it in the background for offline. */
-const MF_LAZY={audio:'data/audio-map.js?v=155',extra:'data/extra.js?v=129',culture:'data/culture.js?v=129',rc:'data/reading-comp.js?v=129',
+const MF_LAZY={audio:'data/audio-map.js?v=156',extra:'data/extra.js?v=129',culture:'data/culture.js?v=129',rc:'data/reading-comp.js?v=129',
  libA:'data/library-a.js?v=129',libX:'data/library-extra.js?v=129',slang:'data/slang.js?v=129',libB:'data/library-b.js?v=129',libC:'data/library-c.js?v=129',lib31a:'data/library31-a.js?v=129',lib31b:'data/library31-b.js?v=129',lib51:'data/library51.js?v=129',lib73:'data/library73.js?v=129',practice:'data/practice31.js?v=129',foundA:'data/found35-a.js?v=129',foundB:'data/found35-b.js?v=129',foundC:'data/found35-c.js?v=129',deepA1:'data/deep-a1.js?v=129',deepA2:'data/deep-a2.js?v=129',deepB1:'data/deep-b1.js?v=134',deepB2:'data/deep-b2.js?v=129',deepC1:'data/deep-c1.js?v=134',deepC2:'data/deep-c2.js?v=129',freedict:'data/free-dict.js?v=129',gram75:'data/gram75.js?v=129',exam78:'data/exam78.js?v=129',tasks84:'data/tasks84.js?v=129',hours110:'data/hours110.js?v=129',lib110:'data/library110.js?v=129',curricula:'data/curricula114.js?v=129'};
-const _lazyDone={};
+const _lazyDone={},_lazyLoaded={};
 /* Stage 53 load safeguards: every dynamic script gets a 20s timeout and
    one retry; failure resolves false (never hangs, never loops) and the
    caller decides. A failed file is NOT marked done, so a later visit
@@ -412,9 +412,9 @@ function loadScriptOnce(src){return new Promise(res=>{const sc=document.createEl
 async function loadScriptRetry(src){if(await loadScriptOnce(src))return true;
  await new Promise(r=>setTimeout(r,800));return loadScriptOnce(src)}
 function loadLazy(name){if(!MF_LAZY[name])return Promise.resolve(false);if(_lazyDone[name])return _lazyDone[name];
- _lazyDone[name]=loadScriptRetry(MF_LAZY[name]).then(ok=>{if(!ok)delete _lazyDone[name];return ok});
+ _lazyDone[name]=loadScriptRetry(MF_LAZY[name]).then(ok=>{if(ok)_lazyLoaded[name]=true;else delete _lazyDone[name];return ok});
  return _lazyDone[name]}
-const lazyReady=name=>!!_lazyDone[name];
+const lazyReady=name=>!!_lazyLoaded[name];
 /* Stage 36: full level data (base + hand-written parts) loads on demand;
    data/meta.js stubs keep home/levels/dashboard instant. */
 const MF_CORE_FILES={A1:['data/a1.js','data/parts/s2-a1a.js','data/parts/s2-a1b.js','data/stage2-loader.js'],
@@ -2575,7 +2575,7 @@ function viewProfile(){
      ${vstat==='pending'?'<p class="tt-verify-status">طلب التوثيق بتاعك قيد المراجعة.</p>'
       :'<button type="button" class="btn gold" id="requestVerify">طلب توثيق</button>'}
     </div>`}
-   ${dev?'<div id="adminVerify"><h3 class="title">طلبات التوثيق</h3><p class="muted">بنحمّل الطلبات…</p></div><div id="adminGrads"><h3 class="title">طلبات خريجو MF</h3><p class="muted">بنحمّل الطلبات…</p></div>':''}
+   ${dev?'<div id="adminReports"><h3 class="title">بلاغات المحادثات</h3><p class="muted">بنحمّل البلاغات…</p></div><div id="adminVerify"><h3 class="title">طلبات التوثيق</h3><p class="muted">بنحمّل الطلبات…</p></div><div id="adminGrads"><h3 class="title">طلبات خريجو MF</h3><p class="muted">بنحمّل الطلبات…</p></div>':''}
    <p class="profile-actions"><button type="button" class="btn ghost profile-signout" id="profileSignOut">تسجيل الخروج</button></p>
   </section>
   ${dev?`<section class="card tt-edit dev-links-card" aria-label="روابط المطوّر">${devSocialsHTML()}</section>`:''}
@@ -3161,7 +3161,7 @@ function viewReview(){const due=dueCards();const total=Object.keys(state.srs).le
  if(!total){main.innerHTML=`<div class="card narrow-card"><h2 class="title">${icon('refresh','section-icon')} المراجعة الذكية</h2>
  <p>لسه مفيش بطاقات. افتح أي درس ودوس «ضيف كلمات الوحدة للمراجعة»، أو ضيف أول وحدة A1 دلوقتي:</p>
  <button class="btn gold" id="seedSrs">ضيف كلمات أول وحدة</button></div>`;
-  $('#seedSrs').onclick=()=>{D.A1.units[0].vocab.forEach(w=>state.srs['A1-1-'+w.fr]={fr:w.fr,ar:w.ar,ipa:w.ipa,audio:w.audio,due:today(),step:0});save();viewReview()};return}
+  $('#seedSrs').onclick=async e=>{e.target.disabled=true;e.target.textContent='بنجهّز الكلمات…';if(!await loadCore('A1')){toast('ما قدرناش نحمّل الكلمات — جرّب تاني');e.target.disabled=false;return}D.A1.units[0].vocab.forEach(w=>state.srs['A1-1-'+w.fr]={fr:w.fr,ar:w.ar,ipa:w.ipa,audio:w.audio,due:today(),step:0});save();viewReview()};return}
  if(!due.length){main.innerHTML=`<div class="card" style="text-align:center"><div class="celebrate">${icon('trophy')}</div>
  <h2>خلصت مراجعة النهاردة!</h2><p>عندك ${total} بطاقة في المجموع. ارجع بكرة.</p>
  <a class="btn" href="#/levels">كمّل دروس جديدة</a></div>${forecastHTML}`;wireLeech();return}
@@ -3901,7 +3901,10 @@ function renderBreadcrumbs(parts){const el=$('#breadcrumbs');if(!el)return;const
 /* Stage 95: after a sync merge, refresh in-memory state + re-render
    (never mid-exam: state refresh only, exam DOM untouched). */
 addEventListener('mf:state-synced',()=>{state=cleanState(store.get('state',DEFSTATE));
- if(!examLock&&typeof router==='function')router()});
+ if(!examLock&&!_userTouched&&typeof router==='function'){_preserveScroll=scrollY;router()}});
+let _userTouched=false,_preserveScroll=null;
+document.addEventListener('pointerdown',()=>{_userTouched=true},{passive:true});
+document.addEventListener('keydown',()=>{_userTouched=true});
 function router(){
  if(examRestoring){examRestoring=false;if(examLock&&location.hash===examLock.hash)return}
  if(examLock&&location.hash!==examLock.hash){const intended=location.hash;
@@ -3922,7 +3925,11 @@ function router(){
  document.documentElement.dataset.route=isHome?'home':'inner';
  document.body.classList.toggle('inner-page',!isHome);
  document.querySelectorAll('.nav a').forEach(a=>{const on=a.getAttribute('href')==='#/'+parts[0];if(on)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
- const[page,a,b]=parts;window.scrollTo({top:0});
+ const[page,a,b]=parts;window.scrollTo({top:_preserveScroll||0});_preserveScroll=null;
+ if(['profile','messages','graduates','u','developer'].includes(page)&&!window.MF_AUTH){const hash=location.hash;
+  main.innerHTML='<section class="skeleton-page" role="status" aria-label="بنجهّز حسابك"><div class="skeleton skeleton-title"></div><div class="skeleton skeleton-card"></div><p class="muted">بنجهّز حسابك… ثواني.</p></section>';
+  let tries=0;const iv=setInterval(()=>{if(location.hash!==hash){clearInterval(iv);return}
+   if(window.MF_AUTH||++tries>50){clearInterval(iv);router()}},100);return}
  const coreNeed=(page==='lesson'||page==='test'||page==='exam'||page==='exams')&&LEVELS.includes(a)?[a]
   :page==='review'?[]:page==='games'?[LEVELS.includes(state.placement)?state.placement:'A1']:['grammar','vocab','search','placement'].includes(page)?LEVELS:[];
  if(coreNeed.some(lv=>!coreReady(lv))){const hash=location.hash;
@@ -3958,8 +3965,8 @@ function router(){
    [...h.attributes].forEach(at=>n.setAttribute(at.name,at.value));n.classList.add('h3like');n.innerHTML=h.innerHTML;h.replaceWith(n)});
  const need=page==='curricula'?['curricula']:page==='lesson'&&LEVELS.includes(a)?['extra','rc','tasks84','deep'+a]:page==='culture'?['culture','slang']:page==='library'?['libA','libB','libC','libX','lib31a','lib31b','lib51','lib73','lib110']:page==='practice'?['practice']:page==='plan'?['hours110']:page==='foundation'?[{A1:'foundA',A2:'foundA',B1:'foundB',B2:'foundB',C1:'foundC',C2:'foundC'}[a]||'foundA','gram75']:page==='grammar'?['foundA','foundB','foundC','gram75']:page==='placement'?LEVELS.map(l=>'deep'+l):(page==='exam'||page==='exams')&&LEVELS.includes(a)?['deep'+a,'rc','exam78']:[];
  if(need.length&&need.some(n=>!lazyReady(n))){const hash=location.hash;
-  Promise.all(need.map(loadLazy)).then(oks=>{if(location.hash!==hash||examLock)return;
-   if(oks.every(Boolean))router();
+  Promise.all(need.map(loadLazy)).then(oks=>{if(location.hash!==hash||examLock||_userTouched)return;
+   if(oks.every(Boolean)){_preserveScroll=scrollY;router()}
    else toast('جزء من المحتوى ما اتحمّلش — حدّث الصفحة لو لقيت حاجة ناقصة')})}
  applyExplainMode(main);watchFusha();syncExplainToggle();applySiteLang();document.body.classList.add('app-ready');
  main.focus({preventScroll:true})}
@@ -3973,7 +3980,7 @@ if(backTopEl){backTopEl.onclick=()=>window.scrollTo({top:0,behavior:matchMedia('
    const max=document.documentElement.scrollHeight-innerHeight;
    progEl.style.transform='scaleX('+(max>0?Math.min(1,scrollY/max):0)+')'})}};
  addEventListener('scroll',onScroll,{passive:true});onScroll()}
-window.addEventListener('hashchange',router);
+window.addEventListener('hashchange',()=>{_userTouched=false;router()});
 router();
 /* Stage 53: idle preload capped to ~155KB small files (see idlePreload);
    data loads on demand per route. SW registers after load, off the
