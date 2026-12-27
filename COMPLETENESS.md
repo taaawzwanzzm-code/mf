@@ -1,6 +1,16 @@
-# MF completeness audit vs original prompt (Stage 35)
+# MF completeness audit vs original prompt (Stage 35, updated Stage 83)
 
-Live: https://mf-french.pages.dev/
+Live: https://mf-french.pages.dev/ (build 86, stage 83)
+
+## Current real totals (measured Stage 83)
+72 units (6 levels x 12) · 5,400 vocabulary (75/unit, 900/level) ·
+252 library texts · 130 grammar rules · 192 idioms + 96 slang/register
+items + 48 culture notes · conjugation 30 verbs x 11 tenses/moods
+(1,887 forms) · free-pronunciation dictionary 70,616 words as displayed
+on site (70,000 Lexique 3.83 forms merged with site vocabulary) ·
+72 animated dialogue videos · recorded-audio map 17,832 entries,
+0 missing files · dictionary 5,400 words + 1,488 phrases/expressions ·
+site files 19,658 (Cloudflare 20,000 cap).
 
 ## Present and verified in site
 - 6 CEFR levels A1–C2 × 12 units = 72 units, organized roadmap/level path/lesson steps.
@@ -21,6 +31,8 @@ Live: https://mf-french.pages.dev/
 - Stage 78 (build 81): DELF/DALF exams deepened to document-based format. Listening = full multi-sentence dialogue documents (A1 4, A2 5, B1/B2 6, C1/C2 8 recorded lines, two voices) heard at most twice like the real exam (play counted at start, stopping cannot farm replays), 3 questions per document (detail, order, true/false+justify by speaker attribution); all 720 dialogue lines reused existing Piper audio, 0 new audio files. Reading = long deep texts (120–267 words) with RC bank + true/false+justify (vocab meaning, evidence sentence) + matching sentence halves. Level exam 26→28 questions (2 listening docs + 2 reading docs), minutes raised (25/30/35/45/50/50); section exams: listening 5 docs×3=15, reading 3 texts×5=15, mixed sectioned 30 with documents. New production bank data/exam78.js (lazy, exam routes only): 3 writing + 3 oral prompts per level (36) at official word counts (A1 40–60, A2 2×60–80, B1 160–200, B2 250–300, C1 synthesis 220–240+essay 250 with source dossier, C2 compte rendu ~700 with dossier) with live word-target feedback, and oral prompts with official-style prep/speaking timers (prep 10/10/10/30/60/60, speak 5/7/12/18/25/25) plus 2-minute quick-prep training mode; writing/speaking added as section exams. Exam security lock, 50% pass + 5/25 skill floor, 70% MF gate and feedback-after-submit unchanged. Site files 19,062.
 - Stage 80 (build 83): idioms/slang/culture doubled with original content — +16 idioms/level (32/level, 192 site; Arabic meaning, example + translation), +8 slang/register items/level (16/level, 96 site; registers: 46 عامية, 31 محايد, 19 رسمي, incl. verlan at C1 and argot at C2), +4 culture/Francophone notes/level (8/level, 48 site). 312 new spoken texts, 308 new Piper siwis MP3s, 4 reused existing recordings; audio map 17,228 -> 17,536 entries, 0 missing. Search + dictionary now include slang and culture notes too (previously idioms only), with register pills and culture-page links; dictionary phrases total 1,488. Site files 19,370 (< 19,500).
 - Stage 81 (build 84): conjugation expansion — 24 -> 30 verbs (+appeler, acheter, boire, tenir, suivre, vivre) and 6 -> 11 tenses/moods (+impératif A1, plus-que-parfait B1, futur antérieur B2, conditionnel passé B2, subjonctif passé C1; pouvoir honestly has no imperative). 864 -> 1,887 forms, each with an Arabic irregular-highlight note + auxiliary/participe pill. Compound tenses (passé composé + 4 new) play two reused recorded clips (auxiliary form + participe passé) instead of a file per form: 296 new spoken texts, 288 new Piper siwis MP3s, 8 homophone/plural reuses (allé/allés~aller, parlé~parler, appelé~appeler, acheté~acheter, pris~prix, partis~parti, venus~venu); audio map 17,536 -> 17,832 entries, 0 missing. Conjugation section exams include the new tenses by level (A1 present+impératif ... C1/C2 all 11), options deduplicated. Site files 19,370 -> 19,658 (< 19,700; Cloudflare 20k cap).
+- Stage 82 (build 85): games 4 -> 5 (dictation typing game with per-level best score), SRS lapses/leech re-learn + mixed direction + forecast (overdue/30-day/mastered %), dashboard insights corrected (average score, SRS mastery, 75 words/unit) + plan pace, study plan counts remaining work with exact daily minute split.
+- Stage 83 (build 86): final overnight QA — full route sweep (37 routes x mobile 390px + desktop 1280px), axe-core WCAG 2A/AA (light all routes, dark 12 routes) 0 violations, offline PWA verified, login/profile/pronunciation/exam flows simulated; fixes: touch targets raised to >=44px everywhere (audio controls, conjugation table, pronunciation pills/nav, login/explain/lesson-map buttons), public-profile page no longer hangs on unreachable Firebase (8s timeout + heading in every state), manifest icon stamps bumped with the build. No new files (19,658).
 - Arabic RTL / French LTR, light/dark, offline PWA + network-first updates, accessibility audit, SEO, credits/licenses page, English-only developer credit.
 - Audio: pre-recorded licensed Piper voices (siwis CC BY 4.0, gilles CC0); browser TTS is error-fallback only.
 

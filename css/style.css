@@ -1723,3 +1723,12 @@ a,button{-webkit-tap-highlight-color:transparent}
 .lesson-toc[open]>summary{border-bottom:1px solid var(--line)}
 .lesson-toc .lesson-map{position:static;padding:.8rem 1rem;margin:0}
 @media(max-width:560px){.conj-table td{padding-inline:.2rem}.conj-table .ac-btn{padding-inline:.34rem}}
+
+/* Stage 83 final QA: every interactive target >=44px tall (audio
+   play/stop/slow, conjugation table audio, pronunciation level pills
+   and nav, search example chips, small menu links, exam fullscreen
+   label). Earlier stage rules had drifted to 36-40px. */
+.audio-ctl .ac-btn,.conj-table .ac-btn,.pron-audio .ac-slow{min-height:44px}
+.pron-levels button,.pron-nav .btn,.search-examples .chip,.menu-small a{min-height:44px}
+.exam-fs{min-height:44px;align-items:center}
+.login-btn,.explain-toggle button,.lesson-map-btn{min-height:44px}

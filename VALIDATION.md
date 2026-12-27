@@ -329,3 +329,57 @@ exam recordings.
   plan pace text; plan remaining 18/24 units, split sums exact.
   Overflow 0 on games/review/dashboard/plan; page errors 0 (only sandbox
   Google-Fonts tunnel failure). node --check clean (app.js/app.min.js).
+
+## Stage 83 (build 86) — final overnight QA
+
+Current real totals re-measured: 72 units · 5,400 vocab (75/unit,
+900/level; dictionary page itself reports "5400 words + 1488
+phrases/expressions") · 252 library texts · 130 grammar rules (grammar
+page renders 130 cards) · 192 idioms + 96 slang + 48 culture notes ·
+conjugation 30 verbs x 11 tenses/moods (1,887 forms) · free-pronunciation
+dictionary 70,616 words as displayed on site (70,000 Lexique 3.83 forms
+merged with site vocabulary; earlier 70,504 count predates later
+vocabulary/idiom additions) · audio map 17,832 entries, 0 missing files,
+0 under 1 KB · 72 dialogue videos present · site files 19,658/20,000.
+
+- Route sweep: 37 routes (home, levels, level A1/C2, lessons A1-1/B2-6/
+  C2-12, unit test, placement, level exam, section exams incl. writing/
+  speaking, vocab, grammar, conjugation, pronunciation, sounds, review,
+  games, dashboard, plan, search, culture + level, practice, foundation
+  A1/C1, library + shelf + reader, profile, about, privacy, credits,
+  public profile, 404 routes) at mobile 390px and desktop 1280px:
+  horizontal overflow 0 everywhere, page errors 0, failed local requests
+  0, broken images 0, dead links 0, exactly one h1 per route, no
+  unlabelled inputs, no nameless buttons/links, no positive tabindex.
+  Only console errors were sandbox-blocked Google Fonts/Firebase tunnel
+  failures (not present on the live site).
+- Accessibility: axe-core WCAG 2A/AA on all 37 routes (light) and 12
+  routes (dark) — 0 violations (contrast, labels, names, landmarks).
+  Login modal focus trap cycles Google/privacy/close with a visible 3px
+  focus outline; Escape closes it. Touch targets: sweep found audio
+  play/stop/slow (36-38px), conjugation-table audio (36px),
+  pronunciation level pills (38px), login (40px), explain toggle (43px)
+  and lesson-map buttons (42px) below 44px — all raised to >=44px and
+  re-swept clean at the 44px threshold (checkboxes sit inside >=44px
+  labels). Overflow stayed 0 after the taller targets.
+- Flows simulated headlessly: profile (logged out) -> login modal opens,
+  focus lands on Google button; pronunciation guided next/prev + recorded
+  MP3 fetched 200, free mode builds the 70,616-word dictionary; lesson
+  exercises render; dictionary search "cafe" -> 20 words + 11 phrases;
+  library reader opens (#/library/A1/stories/0); search finds bonjour;
+  level exam A1: 28 questions, no right/wrong feedback before submit,
+  submit confirm dialog, result with per-skill /25 scores + weak-skill
+  floor message, score persisted, exam lock released afterwards.
+- Offline PWA: service worker active/controlling (cache mf-v86-stage83
+  after bump + mf-media-v2); with network off, reload of a visited lesson
+  renders fully from cache and hash navigation to levels works offline.
+- Static checks: every local src/href in index/404/12 SEO landing pages
+  exists, manifest icons exist, sitemap 13 URLs all resolve locally,
+  budgets OK (app.min 260.0/262 KB, style.min 91.3/95 KB, precache
+  491.8/495 KB), node --check clean on app.js/app.min.js/auth.min.js.
+- Fix: public profile (#/u/<uid>) hung forever on "loading" with no h1
+  when Firebase was unreachable; now an 8s timeout lands in a headed
+  error state with a home link (verified headlessly). Manifest icon
+  stamps were stale at ?v=70; bumped with the build to ?v=86.
+- Honest limits unchanged: synthetic Piper voices, self-checked exam
+  production, B2-C2 guided-hours gap, real-phone verdict is the user's.
