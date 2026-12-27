@@ -1,5 +1,5 @@
 'use strict';
-const MF_BUILD=78;
+const MF_BUILD=79;
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const LEVELS=['A1','A2','B1','B2','C1','C2'];
@@ -242,8 +242,8 @@ let muted=store.get('muted',false);
 /* Stage 22: heavy data (deep vocab, culture, reading-comp, extra phrases,
    audio map ≈1.9MB) loads after first paint / on demand, not upfront.
    The service worker still precaches it in the background for offline. */
-const MF_LAZY={audio:'data/audio-map.js?v=78',extra:'data/extra.js?v=78',culture:'data/culture.js?v=78',rc:'data/reading-comp.js?v=78',
- libA:'data/library-a.js?v=78',libX:'data/library-extra.js?v=78',slang:'data/slang.js?v=78',libB:'data/library-b.js?v=78',libC:'data/library-c.js?v=78',lib31a:'data/library31-a.js?v=78',lib31b:'data/library31-b.js?v=78',lib51:'data/library51.js?v=78',lib73:'data/library73.js?v=78',practice:'data/practice31.js?v=78',foundA:'data/found35-a.js?v=78',foundB:'data/found35-b.js?v=78',foundC:'data/found35-c.js?v=78',deepA1:'data/deep-a1.js?v=78',deepA2:'data/deep-a2.js?v=78',deepB1:'data/deep-b1.js?v=78',deepB2:'data/deep-b2.js?v=78',deepC1:'data/deep-c1.js?v=78',deepC2:'data/deep-c2.js?v=78',freedict:'data/free-dict.js?v=78',gram75:'data/gram75.js?v=78'};
+const MF_LAZY={audio:'data/audio-map.js?v=79',extra:'data/extra.js?v=79',culture:'data/culture.js?v=79',rc:'data/reading-comp.js?v=79',
+ libA:'data/library-a.js?v=79',libX:'data/library-extra.js?v=79',slang:'data/slang.js?v=79',libB:'data/library-b.js?v=79',libC:'data/library-c.js?v=79',lib31a:'data/library31-a.js?v=79',lib31b:'data/library31-b.js?v=79',lib51:'data/library51.js?v=79',lib73:'data/library73.js?v=79',practice:'data/practice31.js?v=79',foundA:'data/found35-a.js?v=79',foundB:'data/found35-b.js?v=79',foundC:'data/found35-c.js?v=79',deepA1:'data/deep-a1.js?v=79',deepA2:'data/deep-a2.js?v=79',deepB1:'data/deep-b1.js?v=79',deepB2:'data/deep-b2.js?v=79',deepC1:'data/deep-c1.js?v=79',deepC2:'data/deep-c2.js?v=79',freedict:'data/free-dict.js?v=79',gram75:'data/gram75.js?v=79'};
 const _lazyDone={};
 /* Stage 53 load safeguards: every dynamic script gets a 20s timeout and
    one retry; failure resolves false (never hangs, never loops) and the
@@ -532,8 +532,8 @@ function levelCardHTML(lv,opts={}){const L=D[lv],m=LEVEL_META[lv],pc=levelProgre
   ${opts.units?`<details class="lc-units"><summary>${icon('layers')} وحدات المستوى بالترتيب</summary>
    <ol class="level-units">${L.units.map(u=>`<li class="${state.done[lv+'-'+u.id]?'is-done':''}"><a href="#/lesson/${lv}/${u.id}">${esc(u.titleAr)}</a>${state.done[lv+'-'+u.id]?icon('check','done-check'):''}</li>`).join('')}</ol></details>`:''}
   <div class="lc-actions">
-   ${first?`<a class="btn gold" href="#/lesson/${lv}/${first.id}">${pc?'كمّل':'ابدأ'} وحدة ${first.id}</a>`
-          :`<a class="btn gold" href="#/exam/${lv}">${icon('grad')} امتحان المستوى</a>`}
+   ${first?`<a class="btn gold" href="#/lesson/${lv}/${first.id}">${pc?'كمّل':'ابدأ'} ${lv} · وحدة ${first.id}</a>`
+          :`<a class="btn gold" href="#/exam/${lv}">${icon('grad')} امتحان ${lv}</a>`}
    <a class="btn ghost" href="#/level/${lv}">خطة ${lv} بالترتيب</a>
   </div>
  </article>`}
@@ -609,7 +609,7 @@ function viewLevel(lv){const L=D[lv];if(!L)return view404();
  </div></section>
  <section class="block"><h3 class="title">${icon('play','section-icon')} فيديوهات حوارات ومواقف — مستوى ${lv}</h3>
  <p class="muted">اسمع الموقف واقرأ الترجمة تحت كل جملة، وبعدين عيده وكرر بصوت عالي. فيديوهات كرتون متحركة بمونتاج سينمائي: لقطات قريبة على اللي بيتكلم ورد فعل اللي بيسمع، الشخصيات بتمثّل بإيديها وتعبيرات وشها وهي بتتكلم بصوتين، وكل كلمة فرنساوي بتتلوّن وهي بتتقال مع ترجمتها بالعربي، ومن غير موسيقى خالص.</p>
- <div class="video-grid">${[1,2,3,4,5,6,7,8,9,10,11,12].map(n=>{const uu=L.units[n-1];return `<figure class="video-card"><video controls preload="none" playsinline aria-label="فيديو حوار فرنسي بالترجمة" poster="assets/photos/${['croissant','cafe','study','library','library','croissant','eiffel','hero-paris','hero-paris','study','study','eiffel'][n-1]}-sm.webp" src="videos/${lv.toLowerCase()}-${n}.mp4?v=78"></video><figcaption>وحدة ${n}: ${esc(uu.titleAr)}</figcaption></figure>`}).join('')}</div></section>
+ <div class="video-grid">${[1,2,3,4,5,6,7,8,9,10,11,12].map(n=>{const uu=L.units[n-1];return `<figure class="video-card"><video controls preload="none" playsinline aria-label="فيديو حوار فرنسي بالترجمة" poster="assets/photos/${['croissant','cafe','study','library','library','croissant','eiffel','hero-paris','hero-paris','study','study','eiffel'][n-1]}-sm.webp" src="videos/${lv.toLowerCase()}-${n}.mp4?v=79"></video><figcaption>وحدة ${n}: ${esc(uu.titleAr)}</figcaption></figure>`}).join('')}</div></section>
  <section class="block"><h3 class="title">${icon('globe','section-icon')} تعبيرات وثقافة — مستوى ${lv}</h3>
  <p class="muted">تعبيرات اصطلاحية بصوتها وملاحظات ثقافية عن فرنسا والعالم الناطق بالفرنساوي على قد مستواك.</p>
  <p><a class="btn" href="#/culture/${lv}">افتح تعبيرات وثقافة ${lv}</a></p></section>`}
@@ -721,7 +721,7 @@ function viewLesson(lv,id){const L=D[lv],u=L?.units.find(x=>x.id===+id);if(!u)re
   if(deep.dialogue&&deep.dialogue.length)steps.push(['حوار موقف كامل','message','step-deep-dialogue',
    `<p class="muted">موقف حقيقي كامل — اسمع كل سطر وكرره، وبعدين مثّل الحوار بصوت عالي لوحدك.</p><div class="dialogue">
    ${deep.dialogue.map((d,i)=>`<div class="bubble ${i%2?'alt':''}"><span class="fr" lang="fr">${esc(d[1])}</span> ${speakBtn(d[1])}<br><span class="muted">${esc(d[2])}</span></div>`).join('')}</div>
-   ${`<p class="muted">نفس الموقف فيديو كرتون متحرك بالترجمة:</p><figure class="video-card lesson-video"><video controls preload="none" playsinline aria-label="فيديو حوار فرنسي بالترجمة" src="videos/${lv.toLowerCase()}-${u.id}.mp4?v=78"></video></figure>`}`]);
+   ${`<p class="muted">نفس الموقف فيديو كرتون متحرك بالترجمة:</p><figure class="video-card lesson-video"><video controls preload="none" playsinline aria-label="فيديو حوار فرنسي بالترجمة" src="videos/${lv.toLowerCase()}-${u.id}.mp4?v=79"></video></figure>`}`]);
   if(deep.dialogue&&deep.dialogue.length>=6)steps.push(['تدريب استماع','volume','step-listening',
    `<p class="muted">اسمع الجملة من غير ما تقرأها، واختار معناها الصح. ده تدريب ودنك على الفرنساوي الحقيقي — عيد الصوت وبطّئه لو احتجت.</p><div id="listenBox"></div><div id="listenResult"></div>`]);
   if(deep.reading)steps.push(['قراءة موسّعة','book','step-deep-reading',
@@ -740,9 +740,10 @@ function viewLesson(lv,id){const L=D[lv],u=L?.units.find(x=>x.id===+id);if(!u)re
  if(extraHTML)steps.push(['عبارات إضافية ونصيحة','sparkle' in ICON_PATHS?'sparkle':'star','step-extra',extraHTML]);
  main.innerHTML=`<a href="#/level/${lv}">← خطة مستوى ${lv} بالترتيب</a>
  <h2 class="title">وحدة ${u.id}: ${esc(u.titleAr)} <span class="pill">${lv}</span></h2>
+ <details class="lesson-toc"><summary>${icon('layers')} خطوات الدرس (${steps.length}) — افتح وروح لأي خطوة</summary>
  <nav class="lesson-map" aria-label="خطوات الدرس بالترتيب">
   ${steps.map((st,i)=>`<button type="button" class="lesson-map-btn" data-goto="${st[2]}"><b>${i+1}</b>${st[0].replace(/<[^>]+>/g,'')}</button>`).join('')}
- </nav>
+ </nav></details>
  ${steps.map((st,i)=>`<section class="block lesson-step" id="${st[2]}">
    <div class="step-head"><span class="step-num" aria-hidden="true">${i+1}</span>
    <h2 class="title">${icon(st[1],'section-icon')} ${st[0]}</h2></div>
@@ -1252,7 +1253,7 @@ function viewGrammar(){
  <p class="muted">${totalRules} قاعدة مرتبة بالمستوى: قواعد الوحدات بترتيب ظهورها، وبعدها قواعد الإكمال اللي بتسد فجوات منهج CECRL في كل مستوى. كل قاعدة بشرح وتركيب وأمثلة بصوتها المسجل وأخطاء شائعة عند العرب واختبار سريع. اختر مستواك أو ابحث، وافتح القاعدة اللي عايز تراجعها — ولو لسه بتتعلمها أول مرة، ادرسها جوه درسها أو صفحة إكمال مستواك بالترتيب.</p>
  <input id="gramQ" type="search" placeholder="ابحث في القواعد بالفرنساوي أو العربي… (مثال: subjonctif أو الماضي)" aria-label="بحث في القواعد">
  <p class="muted" id="gramCount" aria-live="polite"></p>
- <div class="filter-pills" role="group" aria-label="تصفية حسب المستوى">
+ <div class="filter-pills pills-all" role="group" aria-label="تصفية حسب المستوى">
   <button type="button" data-glv="" aria-pressed="true">كل المستويات</button>
   ${LEVELS.map(lv=>`<button type="button" data-glv="${lv}" aria-pressed="false">${lv}</button>`).join('')}
  </div>
@@ -2037,7 +2038,7 @@ function viewReview(){const due=dueCards();const total=Object.keys(state.srs).le
  const forecastHTML=total?`<section class="block"><h3>${icon('calendar','section-icon')} مراجعاتك الجاية</h3>
  <div class="forecast">${forecast.map((f,i)=>`<div class="forecast-day"><span>${i===0?'النهاردة':i===1?'بكرة':f.day.slice(5)}</span><span class="progress" role="progressbar" aria-label="${f.n} بطاقة" aria-valuemin="0" aria-valuemax="${Math.max(1,...forecast.map(x=>x.n))}" aria-valuenow="${f.n}"><i style="width:${Math.round(f.n/Math.max(1,...forecast.map(x=>x.n))*100)}%"></i></span><strong>${f.n}</strong></div>`).join('')}</div>
  <p class="muted">بطاقات متقنة (وصلت لآخر مراحل التكرار): ${Object.values(state.srs).filter(c=>c.step>=4).length} من ${total}.</p></section>`:'';
- if(!total){main.innerHTML=`<div class="card"><h2 class="title">${icon('refresh','section-icon')} المراجعة الذكية</h2>
+ if(!total){main.innerHTML=`<div class="card narrow-card"><h2 class="title">${icon('refresh','section-icon')} المراجعة الذكية</h2>
  <p>لسه مفيش بطاقات. افتح أي درس ودوس «ضيف كلمات الوحدة للمراجعة»، أو ضيف أول وحدة A1 دلوقتي:</p>
  <button class="btn gold" id="seedSrs">ضيف كلمات أول وحدة</button></div>`;
   $('#seedSrs').onclick=()=>{D.A1.units[0].vocab.forEach(w=>state.srs['A1-1-'+w.fr]={fr:w.fr,ar:w.ar,ipa:w.ipa,audio:w.audio,due:today(),step:0});save();viewReview()};return}
@@ -2173,7 +2174,7 @@ function viewDashboard(){const done=Object.keys(state.done).length;checkBadges()
  <div class="card"><div class="stat">${state.streak} ${icon('flame')}</div>أيام متواصلة</div>
  <div class="card"><div class="stat">${done}/72</div>وحدة مكتملة</div>
  <div class="card"><div class="stat">${Object.keys(state.srs).length}</div>بطاقة مراجعة</div></div>
- <section class="block"><h3>تقدم المستويات</h3>${LEVELS.map(lv=>`<p><a href="#/level/${lv}">${lv}</a> <span class="progress" role="progressbar" aria-label="تقدم مستوى ${lv}" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${levelProgress(lv)}" style="display:inline-block;width:60%;vertical-align:middle"><i style="width:${levelProgress(lv)}%"></i></span> ${levelProgress(lv)}%</p>`).join('')}</section>
+ <section class="block"><h3>تقدم المستويات</h3><div class="level-progress">${LEVELS.map(lv=>`<div class="level-progress-row"><a href="#/level/${lv}">${lv}</a><span class="progress" role="progressbar" aria-label="تقدم مستوى ${lv}" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${levelProgress(lv)}"><i style="width:${levelProgress(lv)}%"></i></span><strong>${levelProgress(lv)}%</strong></div>`).join('')}</div></section>
  <section class="block"><h3>${icon('file','section-icon')} نتائج اختباراتي</h3>
  ${scoreRows.length?`<ul class="score-list">${scoreRows.map(r=>`<li><a href="${r[2]}">${esc(r[0])}</a><strong>${r[1]}%</strong></li>`).join('')}</ul>`
   :'<p class="muted">لسه مفيش نتائج — اعمل <a href="#/placement">اختبار المستوى</a> أو اختبار أي وحدة وهتظهر نتيجتك هنا.</p>'}
@@ -2194,8 +2195,6 @@ function viewDashboard(){const done=Object.keys(state.done).length;checkBadges()
    :nxt?`مفيش مراجعة مستحقة ولا نتائج ضعيفة — كمّل في ${nxt.lv} وحدة ${nxt.u.id}.`
    :'خلّصت المنهج كله — حافظ على مستواك بالمراجعة وامتحانات المستويات.';
   return `<section class="block"><h3>${icon('target','section-icon')} رؤى تقدمك</h3>
-  <div class="grid c4">
-  <div class="card"><div class="stat">${avg==null?'—':avg+'%'}</div>متوسط نتائج اختباراتك (${testVals.length} اختبار)</div>
   <div class="card"><div class="stat">${wordsSeen}</div>كلمة درستها في وحدات مكتملة</div>
   <div class="card"><div class="stat">${mastered}</div>بطاقة مراجعة متقنة</div>
   <div class="card"><div class="stat">${fc.reduce((a,f)=>a+f.n,0)}</div>بطاقة مراجعة في الأسبوع الجاي</div></div>
@@ -2245,7 +2244,7 @@ function viewPlan(){
  const cur=state.plan||{};
  const startLevel=cur.level||state.placement||'A1';
  const targetLevel=cur.target||'B2';
- main.innerHTML=`<h2 class="title">${icon('calendar','section-icon')} خطة الدراسة</h2><div class="card">
+ main.innerHTML=`<h2 class="title">${icon('calendar','section-icon')} خطة الدراسة</h2><div class="card narrow-card">
  <p>قولنا مستواك الحالي وعايز توصل لإيه ووقتك اليومي، وهنعملك خطة واقعية على ساعات CEFR الحقيقية لكل مستوى — مش وعود فاضية.</p>
  <form id="planForm" class="plan-form">
   <label>مستواك الحالي
@@ -2289,12 +2288,13 @@ function viewPlan(){
  $('#planForm').onsubmit=e=>{e.preventDefault();
   render($('#planLevel').value,$('#planTarget').value,+$('#planMinutes').value,+$('#planDays').value,true)};
  if(cur.level&&cur.minutes)render(cur.level,cur.target||'B2',cur.minutes,cur.daysPerWeek||6,false)}
-function viewSearch(){main.innerHTML=`<h2 class="title">${icon('search','section-icon')} البحث</h2>
+function viewSearch(){main.innerHTML=`<div class="narrow-page"><h2 class="title">${icon('search','section-icon')} البحث</h2>
  <p class="muted">دوّر على أي كلمة أو عبارة بالفرنساوي أو العربي — البحث بيشمل كل كلمات الموقع وعباراته وتعبيراته، وبيشتغل من غير همزات.</p>
  <input id="siteQ" type="search" placeholder="ابحث في الكلمات والعبارات والوحدات والقواعد…" aria-label="بحث في الموقع">
- <div id="searchOut" style="margin-top:1rem"></div>`;
+ <div class="search-examples" aria-label="أمثلة بحث جاهزة"><span class="muted">جرّب:</span>${['café','قهوة','merci','مدرسة','bonjour'].map(q=>`<button type="button" class="chip" data-q="${q}">${q}</button>`).join('')}</div>
+ <div id="searchOut" style="margin-top:1rem"></div></div>`;
  const run=()=>{const q=$('#siteQ').value.trim();
-  if(q.length<2){$('#searchOut').innerHTML='';return}
+  if(q.length<2){$('#searchOut').innerHTML=q?'<p class="muted">اكتب حرفين على الأقل عشان البحث يبدأ.</p>':'';return}
   const{words,phrases}=dictSearch(q,'');
   const fq=foldQ(q);
   const libHits=[];const LIB=window.MF_LIBRARY||{};
@@ -2305,27 +2305,31 @@ function viewSearch(){main.innerHTML=`<h2 class="title">${icon('search','section
   const gs=[];for(const lv of LEVELS){
    (((window.MF_FOUND35||{})[lv]||{}).grammar||[]).forEach(g=>{if(foldFr(g.t).includes(fq)||foldAr(g.ta).includes(fq))gs.push({lv,t:g.t,ta:g.ta})});
    (((window.MF_GRAM75||{})[lv])||[]).forEach(g=>{if(foldFr(g.t).includes(fq)||foldAr(g.ta).includes(fq))gs.push({lv,t:g.t,ta:g.ta})})}
+  if(!words.length&&!phrases.length&&!libHits.length&&!us.length&&!gs.length){
+   $('#searchOut').innerHTML=`<section class="empty-state"><span class="empty-icon">${icon('search')}</span><h3>مفيش نتائج عن «${esc(q)}»</h3><p class="muted">جرّب كلمة أقصر، أو من غير همزات، أو بالعربي بدل الفرنساوي (والعكس).</p></section>`;return}
   $('#searchOut').innerHTML=`<h3>كلمات (${words.length})</h3>${words.slice(0,30).map(w=>`<p><span class="fr" lang="fr"><strong>${esc(w.fr)}</strong></span> <span class="fr" lang="fr">${esc(w.ipa||'')}</span> — ${esc(w.ar)} <span class="pill">${w.lv}</span> <a href="#/lesson/${w.lv}/${w.unit}">وحدة ${w.unit}</a> ${speakBtn(w.base,w.audio)}</p>`).join('')||'<p class="muted">لا نتائج</p>'}
   ${phrases.length?`<h3>عبارات وتعبيرات (${phrases.length})</h3>${phrases.slice(0,20).map(p=>`<p><span class="pill">${esc(p.kind)}</span> <span class="fr" lang="fr"><strong>${esc(p.fr)}</strong></span> — ${esc(p.ar)} <span class="pill">${p.lv}</span> ${speakBtn(p.fr)}</p>`).join('')}`:''}
   ${libHits.length?`<h3>من المكتبة (${libHits.length})</h3>${libHits.map(h=>`<p><span class="pill">${h.lv}</span> <a href="${h.href}"><span class="fr" lang="fr"><strong>${esc(h.t)}</strong></span> — ${esc(h.ta)}</a></p>`).join('')}`:''}
   <h3>وحدات وقواعد (${us.length+gs.length})</h3>${us.map(({lv,u})=>`<p><a href="#/lesson/${lv}/${u.id}">${lv} · وحدة ${u.id}: ${esc(u.titleAr)}</a> — قاعدة <span class="fr" lang="fr">${esc(u.grammar.title)}</span></p>`).join('')}${gs.map(g=>`<p><a href="#/foundation/${g.lv}">${g.lv} · إكمال: ${esc(g.ta)}</a> — قاعدة <span class="fr" lang="fr">${esc(g.t)}</span></p>`).join('')}${us.length+gs.length?'':'<p class="muted">لا نتائج</p>'}`};
  let deb;$('#siteQ').oninput=()=>{clearTimeout(deb);deb=setTimeout(run,120)};
+ $$('.search-examples [data-q]').forEach(b=>b.onclick=()=>{$('#siteQ').value=b.dataset.q;run();$('#siteQ').focus()});
  Promise.all(['foundA','foundB','foundC','gram75'].map(loadLazy)).then(()=>{if($('#siteQ')&&$('#siteQ').value.trim().length>=2)run()});
  if(!dictDataReady())ensureDictData().then(()=>{if($('#siteQ')&&$('#siteQ').value.trim().length>=2)run()})}
-function viewAbout(){main.innerHTML=`<div class="card"><h2 class="title">عن MF</h2>
+function viewAbout(){main.innerHTML=`<div class="card narrow-card"><h2 class="title">عن MF</h2>
  <p>MF موقع مجاني بالكامل لتعليم الفرنسية للناطقين بالعربية، من الصفر (A1) إلى الإتقان (C2)، وفق الإطار الأوروبي المرجعي CEFR.</p>
  <p>72 وحدة، 4320 كلمة بصوت فرنسي، قواعد مشروحة بالعربي، حوارات وقراءة وكتابة وتحدث، تمارين بتصحيح فوري، مراجعة ذكية، وامتحانات على نمط DELF وDALF.</p>
- <p>مفيش حسابات ولا اشتراكات ولا إعلانات — تقدمك بيتحفظ على جهازك انت بس.</p>
+ <p>مفيش اشتراكات ولا إعلانات، وتسجيل الدخول اختياري — من غيره تقدمك بيتحفظ على جهازك انت بس.</p>
  <p><a class="btn gold" href="#/placement">ابدأ باختبار المستوى</a></p></div>`}
-function viewPrivacy(){main.innerHTML=`<div class="card"><h2 class="title">الخصوصية</h2>
- <p>MF لا يجمع أي بيانات شخصية. لا توجد حسابات، ولا خوادم، ولا تتبع.</p>
- <ul><li>تقدمك (XP، الوحدات، بطاقات المراجعة) محفوظ في متصفحك فقط عبر localStorage.</li>
+function viewPrivacy(){main.innerHTML=`<div class="card narrow-card"><h2 class="title">الخصوصية</h2>
+ <p>تقدر تستخدم MF بالكامل من غير حساب، ومفيش تتبع ولا إعلانات.</p>
+ <ul><li>من غير تسجيل دخول: تقدمك (XP، الوحدات، بطاقات المراجعة) محفوظ في متصفحك بس عبر localStorage، ومش بيغادر جهازك.</li>
+ <li>تسجيل الدخول بحساب Google اختياري: لو سجّلت، تقدمك واسمك وصورتك اللي تختارها بيتحفظوا في حسابك عشان تكمل من أي جهاز، ومش بنشاركهم مع حد.</li>
  <li>تسجيلات النطق لا تغادر جهازك أبدًا.</li>
  <li>تقدر تصدّر تقدمك أو تمسحه في أي وقت من <a href="#/dashboard">لوحة التقدم</a>.</li>
- <li>الخطوط والمكتبات الحركية بتتحمل من شبكات توصيل عامة (Google Fonts وjsDelivr) عند توفر الإنترنت، والموقع يشتغل من غيرها.</li></ul></div>`}
-function viewCredits(){main.innerHTML=`<div class="card"><h2 class="title">المصادر والتراخيص</h2>
+ <li>الخطوط بتتحمل من Google Fonts عند توفر الإنترنت، والموقع يشتغل من غيرها.</li></ul></div>`}
+function viewCredits(){main.innerHTML=`<div class="card narrow-card credits-card"><h2 class="title">المصادر والتراخيص</h2>
  <table class="credits-table"><thead><tr><th>العنصر</th><th>المصدر</th><th>الترخيص</th></tr></thead><tbody>
- <tr><td>المحتوى التعليمي (مفردات، قواعد، حوارات)</td><td>محتوى أصلي مكتوب لمشروع MF وame</td><td>أصلي</td></tr>
+ <tr><td>المحتوى التعليمي (مفردات، قواعد، حوارات)</td><td>محتوى أصلي مكتوب لموقع MF</td><td>أصلي</td></tr>
  <tr><td>الصوت الفرنسي — الكلمات والجمل والقراءة والمتحدثة الأولى في الحوارات</td><td>Piper TTS — صوت fr_FR-siwis (مدوّنة SIWIS، جامعة إدنبرة)</td><td>CC BY 4.0 (بيانات الصوت)</td></tr>
  <tr><td>الصوت الفرنسي — المتحدث الثاني في الحوارات</td><td>Piper TTS — صوت fr_FR-gilles (CSS10 / LibriVox، قراءة Gilles G. Le Blanc)</td><td>CC0 (بيانات الصوت)</td></tr>
  <tr><td>محرك توليد الصوت</td><td>Piper (استُخدم محليًا لتوليد الملفات، ولا يُشحن مع الموقع)</td><td>GPL-3.0</td></tr>
@@ -2406,11 +2410,6 @@ function viewLibrary(lv,kind,idx){mergeLibraryExtra();
    <div class="lib-hero-in"><p class="lib-hero-eyebrow">${icon('book')} مكتبة MF</p>
     <h1>مكتبة فرنسية كاملة،<br>مرتبة على مستواك</h1>
     <p>قصص وروايات قصيرة ومحادثات ونصوص قراءة أصلية من A1 لحد C2 — كل نص بصوت فرنسي مسجل وترجمة عربية وأسئلة فهم.</p>
-    <ul class="lib-stats">
-     <li><strong>${LEVELS.reduce((n,l)=>n+Object.keys(LIB_KINDS).reduce((m,k)=>m+libCount(l,k),0),0)}</strong><span>نصًا متدرجًا</span></li>
-     <li><strong>${LEVELS.reduce((n,l)=>n+libWordsTotal(l),0).toLocaleString('en-US')}</strong><span>كلمة فرنسية</span></li>
-     <li><strong>6</strong><span>مستويات A1–C2</span></li>
-     <li><strong>${LEVELS.reduce((n,l)=>n+Object.keys(LIB_KINDS).reduce((m,k)=>m+libCount(l,k),0),0)*3}</strong><span>سؤال فهم</span></li></ul>
     <div class="hero-cta"><a class="btn gold big" href="#/library/${mine}">ادخل رف مستواك ${mine}</a>
     <a class="btn glass big" href="#/placement">مش عارف مستواك؟ اعرفه الأول</a></div>
    </div></section>
@@ -2817,7 +2816,6 @@ function viewHome(){const done=Object.keys(state.done).length;const due=dueCards
    </ol>
    </div>
    <div class="level-grid home-levels">${LEVELS.map(lv=>levelCardHTML(lv)).join('')}</div>
-   <p class="home-levels-more"><a class="btn" href="#/levels">تصفح كل المستويات ووحداتها</a></p>
  </section>
 
 
@@ -2842,7 +2840,7 @@ function viewHome(){const done=Object.keys(state.done).length;const due=dueCards
       ['#/search','بحث وقاموس','دور على أي كلمة بالعربي أو الفرنساوي واسمعها فورًا.','search'],
       ['#/games','ألعاب مفردات','ذاكرة وسمع ومذكر ومؤنث وتحدي سرعة، بمستواك.','game'],
       ['#/plan','خطة دراسة','خطة على قد وقتك، وتقدمك محفوظ على جهازك.','calendar'],
-      ['#/library','المكتبة','قصص وروايات قصيرة ومحادثات ونصوص قراءة على مستواك، مترجمة وبصوت مسجل وأسئلة فهم.','book'],['#/culture','تعبيرات وثقافة','تعبيرات اصطلاحية وملاحظات عن فرنسا والعالم الفرانكفوني، بمستواك وبصوت مسجل.','globe']]
+['#/culture','تعبيرات وثقافة','تعبيرات اصطلاحية وملاحظات عن فرنسا والعالم الفرانكفوني، بمستواك وبصوت مسجل.','globe']]
      .map(t=>`<a class="tool reveal" href="${t[0]}"><span class="tool-icon">${icon(t[3])}</span><h3>${t[1]}</h3><p>${t[2]}</p><span class="text-link">افتح ←</span></a>`).join('')}
   </div></section>
  <section class="split rev reveal">
@@ -2850,7 +2848,7 @@ function viewHome(){const done=Object.keys(state.done).length;const due=dueCards
   <div class="split-in">
    <h2 class="title">${icon('grad','section-icon')} جاهز لـ DELF وDALF؟</h2>
    <p>اختبار تحديد مستوى، واختبار بعد كل وحدة، وامتحان نهاية مستوى على نمط الامتحانات الفرنسية الرسمية: فهم سمعي وقراءة وقواعد وإنتاج كتابي وشفهي بنماذج إجابة.</p>
-   <div class="hero-cta"><a class="btn gold" href="#/placement">ابدأ اختبار المستوى</a>
+   <div class="hero-cta"><a class="btn gold" href="#/exams">امتحانات الأقسام</a>
    <a class="btn ghost" href="#/dashboard">شوف تقدمك</a></div></div>
  </section>
  <section class="block">
