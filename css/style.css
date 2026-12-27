@@ -1819,3 +1819,49 @@ body.scrolled .topbar{box-shadow:0 6px 24px rgba(11,30,75,.10)}
   .topbar .login-btn{padding:.48rem .8rem}
   .top-actions{gap:.25rem}
 }
+
+/* ============================================================
+   Stage 86 — professional side drawer (ready nav-drawer pattern:
+   fixed header, account row, segmented setting, full scrollable
+   link list). Fixes square avatar, visible scrollbar, cramped
+   dialect toggle and clipped/overlapping items from screenshot.
+   ============================================================ */
+.mobile-nav{width:min(340px,88vw);height:100dvh;overflow:hidden}
+.drawer-head{min-height:64px;padding:.65rem 1rem;flex:none;background:var(--surface)}
+.drawer-head .brand{min-height:44px;padding:0;border-radius:12px}
+.drawer-close{width:42px;height:42px;min-width:42px;min-height:42px;padding:0;
+  border:1px solid var(--line);border-radius:50%;background:var(--surface-2)}
+.drawer-auth{flex:none;align-items:center;padding:.85rem 1rem 0}
+.mobile-nav .drawer-auth .user-chip{width:48px;height:48px;min-width:48px;min-height:48px;
+  aspect-ratio:1;padding:2px;border-radius:50%;overflow:hidden;flex:none}
+.mobile-nav .drawer-auth .user-chip img,
+.mobile-nav .drawer-auth .user-chip .user-ava{width:100%;height:100%;border-radius:50%;object-fit:cover}
+.drawer-auth .login-btn{width:100%;min-height:46px}
+.explain-toggle{flex:none;display:grid;grid-template-columns:1fr 1fr;gap:.45rem;
+  margin:.8rem 1rem 0;padding:.65rem;border:1px solid var(--line);
+  border-radius:16px;background:var(--surface-2)}
+.explain-label{grid-column:1/-1;margin:0;padding-inline:.15rem;
+  color:var(--muted);font-size:.86rem;font-weight:800;line-height:1.4}
+.explain-toggle button{width:100%;min-width:0;min-height:44px;padding:.45rem .5rem;
+  border:1px solid transparent;border-radius:11px;background:transparent;
+  white-space:nowrap}
+.explain-toggle button[aria-pressed="true"]{background:#0b3478;border-color:#0b3478;color:#fff;
+  box-shadow:0 3px 10px rgba(11,52,120,.22)}
+.drawer-links{flex:1;min-height:0;display:flex;flex-direction:column;gap:.12rem;
+  overflow-y:auto;overscroll-behavior:contain;padding:.75rem .8rem calc(1.25rem + env(safe-area-inset-bottom));
+  scrollbar-width:none;-ms-overflow-style:none;-webkit-overflow-scrolling:touch}
+.drawer-links::-webkit-scrollbar{display:none;width:0;height:0}
+.drawer-links>a{width:100%;min-height:48px;padding:.6rem .7rem;border-radius:12px;
+  box-sizing:border-box;line-height:1.45}
+.drawer-links>a .nav-icon{width:22px;height:22px;flex:none}
+.menu-small{display:grid;grid-template-columns:1fr;gap:.05rem;margin-top:.55rem;
+  padding-top:.55rem;border-top:1px solid var(--line)}
+.menu-small a{width:100%;min-height:42px;padding:.5rem .7rem;border-radius:11px;box-sizing:border-box}
+@media(max-width:359px){
+  .mobile-nav{width:min(320px,92vw)}
+  .drawer-head,.drawer-auth{padding-inline:.8rem}
+  .explain-toggle{margin-inline:.8rem}
+  .drawer-links{padding-inline:.65rem}
+}
+.drawer-head .brand{background:transparent}
+.drawer-head .brand:focus:not(:focus-visible),.drawer-close:focus:not(:focus-visible){outline:none}
