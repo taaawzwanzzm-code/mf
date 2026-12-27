@@ -1,5 +1,5 @@
 'use strict';
-const MF_BUILD=143;
+const MF_BUILD=144;
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const LEVELS=['A1','A2','B1','B2','C1','C2'];
@@ -3960,25 +3960,21 @@ function viewHome(){const done=Object.keys(state.done).length;const due=dueCards
  <section class="grad-home reveal cv" aria-labelledby="gradHomeTitle">
   <div class="grad-home-icon">${icon('grad')}</div>
   <div class="grad-home-main">
-   <p class="lib-hero-eyebrow">مرشدون من طلاب MF</p>
    <h2 id="gradHomeTitle">خريجو MF</h2>
-   <p>طلاب موثّقون وصلوا B2 أو أعلى. ابعت طلب محادثة أو مكالمة فيديو، والتواصل يبدأ بموافقة الخريج جوه الموقع.</p>
-   <div class="grad-home-chips"><span>${icon('message')} محادثة بموافقة</span><span>${icon('video')} فيديو بموافقة</span><span>${icon('shield')} حظر وإبلاغ</span></div>
+   <p>اسأل طالبًا موثّقًا وصل B2 أو أعلى، بمحادثة أو فيديو بموافقته.</p>
   </div>
-  <a class="btn gold big grad-home-cta" href="#/graduates">شوف الخريجين</a>
+  <a class="btn gold grad-home-cta" href="#/graduates">شوف الخريجين</a>
  </section>
 
  <section class="block cv">
   <h2 class="title big-title">${icon('blocks','section-icon')} كل اللي تحتاجه في مكان واحد</h2>
   <div class="tools bento-grid">
-   ${[['#/pronunciation','مدرب النطق وتصحيحه','اتكلم بالفرنساوي وخد نتيجتك بالنسبة المئوية وكلمة كلمة — بجمل كل مستوى، أو نطق حر من عندك، وتدريب نطق جوه كل درس.','mic'],
-      ['#/exams','امتحانات الأقسام','امتحان مستقل للمفردات والقواعد والاستماع والقراءة والتصريف والنطق في كل مستوى، أسئلة جديدة كل مرة.','grad'],
-      ['#/review','المراجعة الذكية','بطاقات بتتكرر قبل ما تنسى، على نظام التكرار المتباعد.','refresh'],
-      ['#/conjugation','مدرب التصريف','30 فعلًا أساسيًا في 11 زمنًا وصيغة بصوت مسجل، بتدريب سريع وملاحظات على الشواذ.','repeat'],
-      ['#/search','بحث وقاموس','دور على أي كلمة بالعربي أو الفرنساوي واسمعها فورًا.','search'],
-      ['#/games','ألعاب مفردات','ذاكرة وسمع وإملاء ومذكر ومؤنث وتحدي سرعة، بمستواك.','game'],
-      ['#/plan','خطة دراسة','خطة على قد وقتك، وتقدمك محفوظ على جهازك.','calendar'],
-['#/culture','تعبيرات وثقافة','192 تعبيرًا اصطلاحيًا و96 تعبير عامية وسجلات و48 ملاحظة ثقافية عن فرنسا والعالم الفرانكفوني، بمستواك وبصوت مسجل.','globe']]
+   ${[['#/pronunciation','مدرب النطق','نتيجتك بالنسبة المئوية، كلمة كلمة.','mic'],
+      ['#/exams','امتحانات الأقسام','امتحان لكل مهارة في كل مستوى.','grad'],
+      ['#/review','المراجعة الذكية','بطاقات قبل ما تنسى.','refresh'],
+      ['#/conjugation','مدرب التصريف','30 فعلًا في 11 زمنًا بصوت مسجل.','repeat'],
+      ['#/search','بحث وقاموس','دور على أي كلمة واسمعها.','search'],
+      ['#/games','ألعاب مفردات','ذاكرة وإملاء وتحدي سرعة.','game']]
      .map(t=>`<a class="tool reveal" href="${t[0]}"><span class="tool-icon">${icon(t[3])}</span><h3>${t[1]}</h3><p>${t[2]}</p><span class="text-link">افتح ←</span></a>`).join('')}
   </div></section>
  <section class="lib-home reveal cv">
@@ -3986,31 +3982,15 @@ function viewHome(){const done=Object.keys(state.done).length;const due=dueCards
   <div class="lib-home-in">
    <p class="lib-hero-eyebrow">${icon('book')} مكتبة MF</p>
    <h2>عندنا مكتبة فرنسية كاملة</h2>
-   <p>270 قصة ورواية قصيرة ومحادثة ونص قراءة، مرتبين على رفوف من A1 لحد C2 — كل نص بصوت فرنسي مسجل وترجمة عربية وأسئلة فهم. اقرأ واسمع على قد مستواك، واطلع رف رف.</p>
-   <div class="lib-home-chips">${LEVELS.map(l=>`<a href="#/library/${l}">${icon(LEVEL_META[l].icon)} رف ${l}</a>`).join('')}</div>
-   <div class="hero-cta"><a class="btn gold big" href="#/library">ادخل المكتبة</a>
-   <a class="btn ghost big" href="#/library/${state.placement||'A1'}/stories">ابدأ بقصة على مستواك</a></div>
+   <p>270 نصًا من A1 لحد C2، بصوت مسجل وترجمة وأسئلة فهم.</p>
+   <div class="hero-cta"><a class="btn gold big" href="#/library">ادخل المكتبة</a></div>
   </div>
- </section>
- <section class="split rev reveal cv">
-  <img src="assets/photos/eiffel.webp" srcset="assets/photos/eiffel-sm.webp 800w, assets/photos/eiffel.webp 1600w" sizes="(max-width:820px) 100vw, 50vw" alt="برج إيفل في يوم مشمس" width="1600" height="1067" loading="lazy" decoding="async">
-  <div class="split-in">
-   <h2 class="title">${icon('grad','section-icon')} جاهز لـ DELF وDALF؟</h2>
-   <p>اختبار تحديد مستوى، واختبار بعد كل وحدة، وامتحان نهاية مستوى على نمط الامتحانات الفرنسية الرسمية: فهم سمعي وقراءة وقواعد وإنتاج كتابي وشفهي بنماذج إجابة.</p>
-   <div class="hero-cta"><a class="btn gold" href="#/exams">امتحانات الأقسام</a>
-   <a class="btn ghost" href="#/dashboard">شوف تقدمك</a></div></div>
  </section>
  <section class="block faq cv">
   <h2 class="title big-title">قبل ما تبدأ</h2>
   ${[['الموقع مجاني فعلًا؟','أيوه، بالكامل. مفيش اشتراك ولا حساب ولا إعلانات، وتقدمك بيتحفظ على جهازك انت.'],
      ['أبدأ منين لو أنا صفر؟','من اختبار المستوى أو من أول درس في A1 «في المقهى»، وهتلاقي كل حاجة مشروحة بالعربي خطوة خطوة.'],
-     ['المحتوى معتمد على إيه؟','على إطار CEFR الأوروبي لتعليم اللغات، بأهداف واضحة لكل مستوى من A1 لحد C2، وامتحانات على نمط DELF/DALF.'],
      ['بيشتغل من غير نت؟','بعد أول زيارة، الدروس والصوت اللي فتحتها بتفضل شغالة من غير إنترنت.']]
     .map(q=>`<details><summary>${q[0]}</summary><p>${q[1]}</p></details>`).join('')}
- </section>
- <section class="cta-band reveal cv">
-  <h2>أول جملة فرنسية ليك<br>تبدأ من هنا</h2>
-  <p>ثلاث دقائق بس تعرف مستواك، وبعدها الطريق واضح لحد C2.</p>
-  <a class="btn gold big" href="#/placement">اعرف مستواك دلوقتي</a>
  </section>`;
  animateIn()}

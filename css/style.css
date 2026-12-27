@@ -2104,14 +2104,14 @@ html:not([data-theme=dark]) .opt:hover{border-color:var(--gold-bright);backgroun
 /* Stage 140: graduates home band + messaging/video template.
    Ready patterns: mentor spotlight band, inbox list, conversation
    pane, chat bubbles, sticky composer, video stage with PiP. */
-.grad-home{display:flex;align-items:center;gap:1.1rem;margin:1.2rem 0;padding:1.25rem;
+.grad-home{display:flex;align-items:center;gap:.9rem;margin:1rem 0;padding:.9rem 1rem;
  border-radius:1.25rem;background:var(--navy,#0b3478);color:#fff;
  box-shadow:0 14px 34px rgb(11 52 120/.22)}
-.grad-home-icon{flex:none;width:72px;height:72px;display:grid;place-items:center;border-radius:50%;
+.grad-home-icon{flex:none;width:52px;height:52px;display:grid;place-items:center;border-radius:50%;
  background:rgb(255 255 255/.1);border:2px solid var(--gold-bright,#d4a017);color:var(--gold-bright,#d4a017)}
-.grad-home-icon .icon{width:2.2rem;height:2.2rem}
-.grad-home-main{flex:1;min-width:0}.grad-home-main h2{margin:.15rem 0 .35rem;font-size:1.65rem}
-.grad-home-main p{margin:.2rem 0;line-height:1.8;color:rgb(255 255 255/.88)}
+.grad-home-icon .icon{width:1.6rem;height:1.6rem}
+.grad-home-main{flex:1;min-width:0}.grad-home-main h2{margin:0;font-size:1.3rem}
+.grad-home-main p{margin:.15rem 0 0;line-height:1.6;color:rgb(255 255 255/.88)}
 .grad-home .lib-hero-eyebrow{color:var(--gold-bright,#d4a017);font-weight:900}
 .grad-home-chips{display:flex;flex-wrap:wrap;gap:.45rem;margin-top:.7rem}
 .grad-home-chips span{display:inline-flex;align-items:center;gap:.35rem;padding:.32rem .7rem;
@@ -2170,7 +2170,7 @@ html:not([data-theme=dark]) .opt:hover{border-color:var(--gold-bright);backgroun
  padding:.8rem;border:1px solid var(--gold-bright,#d4a017);border-radius:.8rem}
 .incoming-call .icon{width:1.1rem;height:1.1rem;vertical-align:-.2rem}
 @media(max-width:760px){
- .grad-home{flex-wrap:wrap}.grad-home-cta{width:100%;text-align:center}
+ .grad-home{flex-wrap:nowrap}.grad-home-cta{width:auto;text-align:center}
  .msg-shell{grid-template-columns:1fr}
  .msg-shell.has-detail .msg-list{display:none}
  .msg-shell:not(.has-detail) .msg-detail{display:none}
