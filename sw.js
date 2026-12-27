@@ -1,15 +1,15 @@
-const CACHE='mf-v111-stage108';
+const CACHE='mf-v112-stage109';
 const MEDIA='mf-media-v2'; /* audio/video/images survive version bumps */
 /* Stage 92 perf: precache ONLY the minimal shell. Version-stamped
    (?v=BUILD) assets are immutable, so they are cache-first — entry no
    longer waits on the network for CSS/JS/data it already has. HTML
    stays network-first (fresh updates) but with a 2.5s timeout falling
    back to cache, so a slow network can never freeze entry. */
-const CORE=['./','index.html','css/style.min.css?v=111','js/app.min.js?v=111','data/meta.js?v=111','assets/logo-sm.png','assets/photos/hero-eiffel-mobile.webp','manifest.webmanifest','version.json','404.html'];
+const CORE=['./','index.html','css/style.min.css?v=112','js/app.min.js?v=112','data/meta.js?v=112','assets/logo-sm.png','assets/photos/hero-eiffel-mobile.webp','manifest.webmanifest','version.json','404.html'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(CACHE)
  .then(c=>Promise.allSettled(CORE.map(u=>c.add(u))))
  .then(()=>self.skipWaiting()))});
-self.addEventListener('activate',e=>{e.waitUntil((self.registration.navigationPreload?self.registration.navigationPreload.enable():Promise.resolve()).then(()=>caches.keys().then(ks=>Promise.all(ks.filter(k=>k.startsWith('mf-')&&k!==CACHE&&k!==MEDIA).map(k=>caches.delete(k)))).then(()=>self.clients.claim())))});
+self.addEventListener('activate',e=>{e.waitUntil((self.registration.navigationPreload?self.registration.navigationPreload.enable():Promise.resolve()).then(()=>caches.keys().then(ks=>Promise.all(ks.filter(k=>k.startsWith('mf-')&&k!==CACHE&&k!==MEDIA&&k!=='mf-freedict').map(k=>caches.delete(k)))).then(()=>self.clients.claim())))});
 self.addEventListener('fetch',e=>{
  if(e.request.method!=='GET')return;
  const url=new URL(e.request.url);

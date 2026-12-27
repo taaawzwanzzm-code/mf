@@ -1,5 +1,5 @@
 'use strict';
-const MF_BUILD=111;
+const MF_BUILD=112;
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const LEVELS=['A1','A2','B1','B2','C1','C2'];
@@ -270,8 +270,8 @@ let muted=store.get('muted',false);
 /* Stage 22: heavy data (deep vocab, culture, reading-comp, extra phrases,
    audio map ≈1.9MB) loads after first paint / on demand, not upfront.
    The service worker still precaches it in the background for offline. */
-const MF_LAZY={audio:'data/audio-map.js?v=111',extra:'data/extra.js?v=111',culture:'data/culture.js?v=111',rc:'data/reading-comp.js?v=111',
- libA:'data/library-a.js?v=111',libX:'data/library-extra.js?v=111',slang:'data/slang.js?v=111',libB:'data/library-b.js?v=111',libC:'data/library-c.js?v=111',lib31a:'data/library31-a.js?v=111',lib31b:'data/library31-b.js?v=111',lib51:'data/library51.js?v=111',lib73:'data/library73.js?v=111',practice:'data/practice31.js?v=111',foundA:'data/found35-a.js?v=111',foundB:'data/found35-b.js?v=111',foundC:'data/found35-c.js?v=111',deepA1:'data/deep-a1.js?v=111',deepA2:'data/deep-a2.js?v=111',deepB1:'data/deep-b1.js?v=111',deepB2:'data/deep-b2.js?v=111',deepC1:'data/deep-c1.js?v=111',deepC2:'data/deep-c2.js?v=111',freedict:'data/free-dict.js?v=111',gram75:'data/gram75.js?v=111',exam78:'data/exam78.js?v=111',tasks84:'data/tasks84.js?v=111'};
+const MF_LAZY={audio:'data/audio-map.js?v=112',extra:'data/extra.js?v=112',culture:'data/culture.js?v=112',rc:'data/reading-comp.js?v=112',
+ libA:'data/library-a.js?v=112',libX:'data/library-extra.js?v=112',slang:'data/slang.js?v=112',libB:'data/library-b.js?v=112',libC:'data/library-c.js?v=112',lib31a:'data/library31-a.js?v=112',lib31b:'data/library31-b.js?v=112',lib51:'data/library51.js?v=112',lib73:'data/library73.js?v=112',practice:'data/practice31.js?v=112',foundA:'data/found35-a.js?v=112',foundB:'data/found35-b.js?v=112',foundC:'data/found35-c.js?v=112',deepA1:'data/deep-a1.js?v=112',deepA2:'data/deep-a2.js?v=112',deepB1:'data/deep-b1.js?v=112',deepB2:'data/deep-b2.js?v=112',deepC1:'data/deep-c1.js?v=112',deepC2:'data/deep-c2.js?v=112',freedict:'data/free-dict.js?v=112',gram75:'data/gram75.js?v=112',exam78:'data/exam78.js?v=112',tasks84:'data/tasks84.js?v=112'};
 const _lazyDone={};
 /* Stage 53 load safeguards: every dynamic script gets a 20s timeout and
    one retry; failure resolves false (never hangs, never loops) and the
@@ -723,7 +723,7 @@ function viewLevel(lv){const L=D[lv];if(!L)return view404();
  </div></section>
  <section class="block"><h3 class="title">${icon('play','section-icon')} فيديوهات حوارات ومواقف — مستوى ${lv}</h3>
  <p class="muted">اسمع الموقف واقرأ الترجمة تحت كل جملة، وبعدين عيده وكرر بصوت عالي. فيديوهات كرتون متحركة بمونتاج سينمائي: لقطات قريبة على اللي بيتكلم ورد فعل اللي بيسمع، الشخصيات بتمثّل بإيديها وتعبيرات وشها وهي بتتكلم بصوتين، وكل كلمة فرنساوي بتتلوّن وهي بتتقال مع ترجمتها بالعربي، ومن غير موسيقى خالص.</p>
- <div class="video-grid">${[1,2,3,4,5,6,7,8,9,10,11,12].map(n=>{const uu=L.units[n-1];return `<figure class="video-card"><video controls preload="none" playsinline aria-label="فيديو حوار فرنسي بالترجمة" poster="assets/photos/${['croissant','cafe','study','library','library','croissant','eiffel','hero-paris','hero-paris','study','study','eiffel'][n-1]}-sm.webp" src="videos/${lv.toLowerCase()}-${n}.mp4?v=111"></video><figcaption>وحدة ${n}: ${esc(uu.titleAr)}</figcaption></figure>`}).join('')}</div></section>
+ <div class="video-grid">${[1,2,3,4,5,6,7,8,9,10,11,12].map(n=>{const uu=L.units[n-1];return `<figure class="video-card"><video controls preload="none" playsinline aria-label="فيديو حوار فرنسي بالترجمة" poster="assets/photos/${['croissant','cafe','study','library','library','croissant','eiffel','hero-paris','hero-paris','study','study','eiffel'][n-1]}-sm.webp" src="videos/${lv.toLowerCase()}-${n}.mp4?v=112"></video><figcaption>وحدة ${n}: ${esc(uu.titleAr)}</figcaption></figure>`}).join('')}</div></section>
  <section class="block"><h3 class="title">${icon('globe','section-icon')} تعبيرات وثقافة — مستوى ${lv}</h3>
  <p class="muted">32 تعبيرًا اصطلاحيًا و16 تعبير عامية وسجلات كلام و8 ملاحظات ثقافية عن فرنسا والعالم الناطق بالفرنساوي، كلها بصوتها المسجل وعلى قد مستواك.</p>
  <p><a class="btn" href="#/culture/${lv}">افتح تعبيرات وثقافة ${lv}</a></p></section>`}
@@ -839,7 +839,7 @@ function viewLesson(lv,id){const L=D[lv],u=L?.units.find(x=>x.id===+id);if(!u)re
   if(deep.dialogue&&deep.dialogue.length)steps.push(['حوار موقف كامل','message','step-deep-dialogue',
    `<p class="muted">موقف حقيقي كامل — اسمع كل سطر وكرره، وبعدين مثّل الحوار بصوت عالي لوحدك.</p><div class="dialogue">
    ${deep.dialogue.map((d,i)=>`<div class="bubble ${i%2?'alt':''}"><span class="fr" lang="fr">${esc(d[1])}</span> ${speakBtn(d[1])}<br><span class="muted">${esc(d[2])}</span></div>`).join('')}</div>
-   ${`<p class="muted">نفس الموقف فيديو كرتون متحرك بالترجمة:</p><figure class="video-card lesson-video"><video controls preload="none" playsinline aria-label="فيديو حوار فرنسي بالترجمة" src="videos/${lv.toLowerCase()}-${u.id}.mp4?v=111"></video></figure>`}`]);
+   ${`<p class="muted">نفس الموقف فيديو كرتون متحرك بالترجمة:</p><figure class="video-card lesson-video"><video controls preload="none" playsinline aria-label="فيديو حوار فرنسي بالترجمة" src="videos/${lv.toLowerCase()}-${u.id}.mp4?v=112"></video></figure>`}`]);
   if(deep.dialogue&&deep.dialogue.length>=6)steps.push(['تدريب استماع','volume','step-listening',
    `<p class="muted">اسمع الجملة من غير ما تقرأها، واختار معناها الصح. ده تدريب ودنك على الفرنساوي الحقيقي — عيد الصوت وبطّئه لو احتجت.</p><div id="listenBox"></div><div id="listenResult"></div>`]);
   if(deep.reading)steps.push(['قراءة موسّعة','book','step-deep-reading',
@@ -2045,10 +2045,36 @@ function freeDictAdd(map,tok,fr,ar){const k=pronNorm(tok).replace(/'/g,'');
    the dictionary in one blocking pass. Now: only core+deep+extra+
    culture data, built in idle slices so the page never freezes, and
    near-miss lookup uses first-letter+length buckets with a token cache. */
-function freeDictAsync(onProgress){
- if(_freeDict)return Promise.resolve(_freeDict);
- if(_freeDictPromise)return _freeDictPromise;
- _freeDictPromise=(async()=>{
+/* Stage 109: the built dictionary is cached on the device (Cache
+   Storage, exempt from SW version cleanup) so free mode opens
+   instantly on every later entry — first build only, then a silent
+   idle refresh once per site build keeps new vocab flowing in. */
+const FREE_DICT_CACHE='mf-freedict';
+async function freeDictFromCache(){
+ try{if(!window.caches)return null;
+  const c=await caches.open(FREE_DICT_CACHE);
+  const hit=await c.match('free-dict-built.json');
+  if(!hit)return null;
+  const data=await hit.json();
+  if(!data||!data.keys)return null;
+  const map=new Map(),byKey={};
+  data.keys.split(' ').forEach(k=>{if(!k)return;
+   const ex=(data.extra||{})[k];
+   map.set(k,ex?{fr:ex[0]||k,ar:ex[1]||''}:{fr:k,ar:''});
+   const bk=k[0]+':'+k.length;(byKey[bk]=byKey[bk]||[]).push(k)});
+  return{dict:{map,byKey,size:map.size},build:data.build||0};
+ }catch(e){return null}}
+async function freeDictSave(dict){
+ try{if(!window.caches)return;
+  const keys=[],extra={};
+  dict.map.forEach((v,k)=>{keys.push(k);
+   if(v.fr!==k||v.ar)extra[k]=[v.fr,v.ar]});
+  const c=await caches.open(FREE_DICT_CACHE);
+  await c.put('free-dict-built.json',new Response(
+   JSON.stringify({build:MF_BUILD,keys:keys.join(' '),extra}),
+   {headers:{'Content-Type':'application/json'}}));
+ }catch(e){}}
+async function freeDictBuild(onProgress){
   await Promise.all([loadAllCore(),...LEVELS.map(lv=>loadLazy('deep'+lv)),
    loadLazy('extra'),loadLazy('culture'),loadLazy('freedict')]);
   const jobs=[];
@@ -2061,9 +2087,6 @@ function freeDictAsync(onProgress){
    allUnits().forEach(({u})=>{(u.dialogue||[]).forEach(d=>
     pronWords(d.fr).forEach(t=>jobs.push([t,t,''])))});
   }catch(e){}
-  /* Stage 71: 70,000 most frequent French forms from Lexique 3.83
-     (CC BY-SA 4.0, credited) so free speech rarely hits
-     'not in dictionary'. Lazy-loaded only on the free tab. */
   if(window.MF_FREE_DICT)window.MF_FREE_DICT.split(' ')
    .forEach(w=>jobs.push([w,w,'']));
   const map=new Map();const CHUNK=4000;
@@ -2075,7 +2098,28 @@ function freeDictAsync(onProgress){
   const byKey={};
   map.forEach((v,k)=>{const key=k[0]+':'+k.length;
    (byKey[key]=byKey[key]||[]).push(k)});
-  _freeDict={map,byKey,size:map.size};
+  return{map,byKey,size:map.size}}
+function freeDictRefreshLater(){
+ const c=navigator.connection;
+ if(c&&c.saveData)return;
+ try{if(localStorage.getItem('mf.freeDictBuild')===String(MF_BUILD))return;
+  localStorage.setItem('mf.freeDictBuild',String(MF_BUILD))}catch(e){}
+ const run=()=>{freeDictBuild().then(d=>{_freeDict=d;_freeCache.clear();
+  freeDictSave(d)}).catch(()=>{})};
+ if('requestIdleCallback' in window)
+  setTimeout(()=>requestIdleCallback(run,{timeout:20000}),10000);
+ else setTimeout(run,12000)}
+function freeDictAsync(onProgress){
+ if(_freeDict)return Promise.resolve(_freeDict);
+ if(_freeDictPromise)return _freeDictPromise;
+ _freeDictPromise=(async()=>{
+  const cached=await freeDictFromCache();
+  if(cached&&cached.dict.size>1000){_freeDict=cached.dict;
+   if(cached.build!==MF_BUILD)freeDictRefreshLater();
+   return _freeDict}
+  _freeDict=await freeDictBuild(onProgress);
+  freeDictSave(_freeDict);
+  try{localStorage.setItem('mf.freeDictBuild',String(MF_BUILD))}catch(e){}
   return _freeDict})();
  return _freeDictPromise}
 function freeDict(){return _freeDict||{map:new Map(),byKey:{},size:0}}
@@ -2115,7 +2159,7 @@ function freeResultHTML(sc,said,conf,typed){
  const{pct,words}=sc;
  const ok=words.filter(x=>x.credit>=.98),near=words.filter(x=>x.credit>0&&x.credit<.98),
   unknown=words.filter(x=>!x.credit);
- const grade=pct>=90?'كلامك مفهوم وواضح جدًا!':pct>=75?'كلامك مفهوم كويس قوي':pct>=55?'جزء كبير اتفهم، وفي كلمات محتاجة شغل':pct>=35?'جزء صغير بس اللي اتفهم — اتكلم أبطأ وقرّب من الميكروفون':'ما اتفهمش كلام فرنساوي واضح — جرّب جملة قصيرة بصوت عالي';
+ const grade=pct>=90?'مفهوم وواضح جدًا':pct>=75?'مفهوم كويس':pct>=55?'جزء كبير اتفهم':pct>=35?'اتكلم أبطأ وقرّب من الميكروفون':'جرّب جملة قصيرة بصوت عالي';
  const ring=2*Math.PI*34;
  const chip=x=>`<span class="pron-focus-chip"><span class="fr" lang="fr">${esc(x.near||x.fr||x.w)}</span>${x.ar?`<small>${esc(x.ar)}</small>`:''}<button type="button" class="ac-btn pron-focus-play" data-act="play" data-speak="${esc(x.near||x.fr||x.w)}" aria-label="اسمع ${esc(x.near||x.fr||x.w)}" title="اسمع النطق الصح">${icon('play')}</button></span>`;
  return `<div class="pron-result">
@@ -2125,14 +2169,13 @@ function freeResultHTML(sc,said,conf,typed){
     stroke-dasharray="${ring.toFixed(1)}" stroke-dashoffset="${(ring*(1-pct/100)).toFixed(1)}"/></svg>
    <strong>${pct}%</strong></div>
   <div class="pron-detail"><h3>${grade}</h3>
-   <p class="muted">${typed?'كتبت':'سمعتك بتقول'}:${!typed&&conf&&conf<0.5?' (سمعتك بصعوبة، قرّب من الميكروفون)':''}  <span class="fr" lang="fr">${esc(said)}</span></p>
+   <p class="muted">${typed?'كتبت':'سمعتك'}:${!typed&&conf&&conf<0.5?' (بصعوبة — قرّب من الميكروفون)':''}  <span class="fr" lang="fr">${esc(said)}</span></p>
    <p class="pron-words" lang="fr">${words.map(x=>`<span class="pron-word ${x.credit>=.98?'is-ok':x.credit>0?'is-near':'is-miss'}" title="${x.credit>=.98?'كلمة فرنساوي مفهومة':x.near?'قريبة من: '+esc(x.near):'مش موجودة في قاموس الموقع'}">${esc(x.w)}</span>`).join(' ')}</p>
-   <p class="muted"><span class="pron-dot is-ok"></span> مفهومة · <span class="pron-dot is-near"></span> قريبة من كلمة صح · <span class="pron-dot is-miss"></span> مش في قاموس الموقع</p>
    ${ok.length?`<p class="pron-focus"><span>قلت صح:</span> ${[...new Map(ok.map(x=>[x.w,x])).values()].slice(0,10).map(chip).join('')}</p>`:''}
-   ${(()=>{const rows=[...new Map(near.map(x=>[x.w,x])).values()].slice(0,4).map(x=>pronSoundHTML(x.near,x.w)).filter(h=>h.includes('is-wrong'));return rows.length?`<div class="pron-sound-box"><p class="muted">الصوت اللي محتاج ضبط في كل كلمة قريبة (أخضر اتسمع، أحمر لأ):</p>${rows.join('')}</div>`:''})()}
+   ${(()=>{const rows=[...new Map(near.map(x=>[x.w,x])).values()].slice(0,4).map(x=>pronSoundHTML(x.near,x.w)).filter(h=>h.includes('is-wrong'));return rows.length?`<div class="pron-sound-box"><p class="muted">اضبط الصوت الأحمر:</p>${rows.join('')}</div>`:''})()}
    ${near.length?`<p class="pron-focus"><span>قصدك غالبًا:</span> ${[...new Map(near.map(x=>[x.w,x])).values()].map(chip).join('')}</p>`:''}
-   ${unknown.length?`<p class="muted">مش موجودة في قاموس الموقع: <span class="fr" lang="fr">${esc([...new Set(unknown.map(x=>x.w))].join('، '))}</span> — ممكن تكون كلمة صح بره قاموسنا، أو نطقها ما اتفهمش.</p>`:''}
-   <p class="muted pron-honest">الدقة دي على قد ما المتصفح سمع وفهم كلامك وقارنه بقاموس الموقع، صوت صوت — مش تحليل معمل صوتيات. كل ما تتكلم أوضح وأقرب للميكروفون، النتيجة تبقى أدق.</p>
+   ${unknown.length?`<p class="muted">مش في القاموس: <span class="fr" lang="fr">${esc([...new Set(unknown.map(x=>x.w))].join('، '))}</span></p>`:''}
+   <p class="muted pron-honest">النسبة على قد ما المتصفح فهم كلامك.</p>
   </div></div>`}
 
 function viewPronunciation(){let rec=null,chunks=[],stream=null,sr=null;
@@ -2147,15 +2190,20 @@ function viewPronunciation(){let rec=null,chunks=[],stream=null,sr=null;
   <button type="button" role="tab" data-pron-mode="guided" aria-selected="true">تدريب بجمل</button>
   <button type="button" role="tab" data-pron-mode="free" aria-selected="false">نطق حر</button>
  </div>
- <div class="card pron-card" id="pronFree" hidden>
-  <p class="muted" id="freeIntro">اتكلم أي كلام فرنساوي من عندك — كلمة أو جملة — وهنسمعك ونقولك نسبة الكلمات المفهومة، وإيه اللي قلته صح، وتصحيح اللي قربت منه.</p>
-  <p class="pron-main-action"><button class="btn gold pron-mic" id="freeBtn">${icon('mic')} اتكلم بحرية</button></p>
+ <div class="card pron-card pron-free-card" id="pronFree" hidden>
+  <div class="pron-free-hero"><span class="pron-free-ico" aria-hidden="true">${icon('mic')}</span>
+   <h3>اتكلم بحرية</h3>
+   <p>أي كلمة أو جملة فرنساوي من عندك، وهنقولك إيه اللي اتفهم.</p></div>
+  <p class="pron-main-action"><button class="btn gold pron-mic" id="freeBtn">${icon('mic')} اتكلم دلوقتي</button></p>
+  <div class="pron-free-load" id="freeLoad" hidden role="status">
+   <span class="pron-free-bar"><i id="freeBar"></i></span>
+   <small>بنجهّز القاموس لأول مرة بس…</small></div>
   <div class="pron-text-fallback">
-   <p class="muted">${(window.SpeechRecognition||window.webkitSpeechRecognition)
-    ?'الميكروفون مش شغال أو عايز تجرب بسرعة؟ اكتب الجملة الفرنساوي وهنفحص كلماتها في قاموس الموقع (فحص كتابة، مش نطق).'
-    :'متصفحك مش بيدعم التعرف على الكلام، فمفيش تصحيح نطق بالميكروفون هنا. البديل: اكتب الجملة الفرنساوي وهنفحص كلماتها في قاموس الموقع (فحص كتابة، مش نطق)، واسمعها بصوتها المسجل وكررها بصوت عالي.'}</p>
-   <p><input id="freeText" class="ex-input" dir="ltr" lang="fr" aria-label="اكتب جملة فرنساوي" placeholder="Écris une phrase en français…">
-   <button type="button" class="btn small" id="freeTextBtn">افحص الكلمات</button></p>
+   <label for="freeText">${(window.SpeechRecognition||window.webkitSpeechRecognition)
+    ?'أو اكتب جملة':'الميكروفون مش متاح هنا — اكتب جملة'}</label>
+   <div class="pron-free-row">
+    <input id="freeText" class="ex-input" dir="ltr" lang="fr" aria-label="اكتب جملة فرنساوي" placeholder="Écris une phrase…">
+    <button type="button" class="btn small" id="freeTextBtn">افحص</button></div>
   </div>
   <div id="freeOut" aria-live="polite"></div>
  </div>
@@ -2193,25 +2241,30 @@ function viewPronunciation(){let rec=null,chunks=[],stream=null,sr=null;
   $('#srOut').innerHTML=pronResultHTML(best.sc,best.said,best.conf);
   if(best.sc.pct>=75)addXP(10,'لنطق واضح '+best.sc.pct+'%');
   else if(best.sc.pct>=50)addXP(5,'لتدريب النطق')})};
- /* Stage 69: free mode — dictionary loads on first open only. */
- let freeReady=false;
+ /* Stage 109: free mode — dictionary cached on device after the
+    first build, so later entries open instantly with no loading. */
+ let freeReady=!!_freeDict;
+ const freeLoadUI=async()=>{
+  if(freeReady)return;
+  $('#freeBtn').disabled=true;
+  const showT=setTimeout(()=>{const el=$('#freeLoad');if(el)el.hidden=false},350);
+  await freeDictAsync(pct=>{const bar=$('#freeBar');
+   if(bar)bar.style.width=pct+'%'});
+  clearTimeout(showT);
+  const el=$('#freeLoad');if(el)el.hidden=true;
+  freeReady=true;
+  const b=$('#freeBtn');if(b)b.disabled=false};
  $$('[data-pron-mode]').forEach(tab=>tab.onclick=async()=>{
   const free=tab.dataset.pronMode==='free';
   $$('[data-pron-mode]').forEach(x=>x.setAttribute('aria-selected',String(x===tab)));
   $('#pronFree').hidden=!free;$('#pronGuided').hidden=free;stopAudio();
-  if(free&&!freeReady){$('#freeBtn').disabled=true;
-   $('#freeIntro').textContent='بنجهّز قاموس الموقع… 0%';
-   await freeDictAsync(pct=>{const el=$('#freeIntro');
-    if(el)el.textContent='بنجهّز قاموس الموقع… '+pct+'%'});
-   if(location.hash!=='#/pronunciation')return;
-   freeReady=true;$('#freeBtn').disabled=false;
-   $('#freeIntro').textContent=`اتكلم أي كلام فرنساوي من عندك — كلمة أو جملة — وهنقارن كلامك بقاموس الموقع (${freeDict().size.toLocaleString('en-US')} كلمة) ونقولك نسبة الكلمات المفهومة، وإيه اللي قلته صح، والصوت اللي محتاج ضبط في كل كلمة.`}});
+  if(free)await freeLoadUI()});
  $('#freeTextBtn').onclick=async()=>{const text=$('#freeText').value.trim();
   if(!text){toast('اكتب جملة فرنساوي الأول');return}
-  if(!freeReady){$('#freeTextBtn').disabled=true;await freeDictAsync(()=>{});
-   freeReady=true;$('#freeTextBtn').disabled=false;$('#freeBtn').disabled=false}
+  if(!freeReady){$('#freeTextBtn').disabled=true;await freeLoadUI();
+   $('#freeTextBtn').disabled=false}
   const sc=freeScore(text);
-  $('#freeOut').innerHTML='<p class="feedback">ده فحص كلمات مكتوبة في قاموس الموقع، مش تقييم نطق — النطق بيحتاج ميكروفون ومتصفح بيدعم التعرف على الكلام.</p>'
+  $('#freeOut').innerHTML='<p class="feedback">فحص كلمات مكتوبة، مش تقييم نطق.</p>'
    +freeResultHTML(sc,text,1,true)};
  $('#freeBtn').onclick=()=>{sr=pronRecognize($('#freeBtn'),$('#freeOut'),null,best=>{
   const sc=freeScore(best.said);

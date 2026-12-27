@@ -1923,3 +1923,33 @@ body.scrolled .topbar{box-shadow:0 6px 24px rgba(11,30,75,.10)}
   .pron-nav .btn{font-size:.8rem;padding-inline:.2rem}
   .pron-nav #pronCount,.pron-nav #lpCount{min-width:2.9rem;font-size:.84rem}
 }
+
+/* Stage 109: free pronunciation — ready speech-trainer pattern
+   (centered mic hero panel, one line, one action, tidy typed row).
+   No explanatory paragraphs; loading bar shows on first build only. */
+.pron-free-hero{max-width:26rem;margin:0 auto;padding:1.5rem 1.1rem 1.3rem;
+  border-radius:20px;color:#fff;text-align:center;
+  background:linear-gradient(160deg,#12306e,var(--navy) 65%);
+  box-shadow:0 14px 34px rgba(11,30,75,.22)}
+.pron-free-ico{display:grid;place-items:center;width:72px;height:72px;margin:0 auto .8rem;
+  border-radius:50%;background:rgba(255,255,255,.12);
+  box-shadow:inset 0 0 0 2px rgba(243,201,107,.75),0 0 0 8px rgba(255,255,255,.06)}
+.pron-free-ico .icon{width:34px;height:34px;color:#f3c96b}
+.pron-free-hero h3{margin:0 0 .3rem;font-size:1.35rem;color:#fff}
+.pron-free-hero p{margin:0;color:rgba(255,255,255,.82);font-size:.98rem}
+.pron-free-card .pron-main-action{margin-top:1.1rem}
+.pron-free-load{max-width:26rem;margin:.9rem auto 0;text-align:center;color:var(--muted)}
+.pron-free-load small{font-weight:700}
+.pron-free-bar{display:block;height:8px;margin-bottom:.45rem;border-radius:99px;
+  background:var(--surface-2);overflow:hidden}
+.pron-free-bar i{display:block;height:100%;width:0;border-radius:99px;
+  background:linear-gradient(90deg,var(--gold-bright),#2563eb);transition:width .25s var(--ease)}
+.pron-text-fallback{max-width:26rem;margin:1.3rem auto 0;text-align:start}
+.pron-text-fallback label{display:block;font-weight:800;margin-bottom:.45rem;text-align:center;color:var(--muted)}
+.pron-free-row{display:flex;gap:.55rem}
+.pron-free-row .ex-input{flex:1 1 auto;min-width:0;min-height:52px}
+.pron-free-row .btn{flex:none;min-height:52px;padding-inline:1.2rem;justify-content:center}
+@media(max-width:480px){
+  .pron-free-hero{padding:1.25rem .9rem 1.1rem;border-radius:18px}
+  .pron-free-ico{width:64px;height:64px}
+}
