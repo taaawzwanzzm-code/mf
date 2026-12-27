@@ -50,7 +50,9 @@ function loadPublicProfile(){
     else if(cached)patch.photo=cached;
     else if(!publicProfile.photo&&user.photoURL)patch.photo=user.photoURL;
     if(isDev(user)){patch.verified=true;patch.developer=true}
+    var changed=Object.keys(patch).some(function(k){return publicProfile[k]!==patch[k]});
     publicProfile=Object.assign({},publicProfile,patch);
+    if(!changed)return publicProfile; /* no Firestore write on plain entry */
     return authMod.fs.setDoc(publicRef(user.uid),patch,{merge:true}).then(function(){return publicProfile});
   }).then(function(){if(publicProfile)flag('mf.bio',publicProfile.bio||null);render();return publicProfile}).catch(function(){return publicProfile});
 }
@@ -135,8 +137,9 @@ function syncProgress(){
     var merged=Object.assign({},remote,local);
     if(remote['mf.state']||local['mf.state'])
       merged['mf.state']=mergeState(remote['mf.state'],local['mf.state']);
-    Object.keys(merged).forEach(function(k){try{localStorage.setItem(k,merged[k])}catch(e){}});
+    Object.keys(merged).forEach(function(k){try{if(localStorage.getItem(k)!==merged[k])localStorage.setItem(k,merged[k])}catch(e){}});
     flag('mf.lastSyncAt',String(Date.now()));
+    if(JSON.stringify(merged)===JSON.stringify(remote))return null; /* nothing new to save */
     return authMod.fs.setDoc(ref,{name:user.displayName||'',email:user.email||'',
       photo:currentPhoto(),progress:merged,updatedAt:Date.now()},{merge:true});
   }).then(function(){if(!getFlag('mf.syncToastShown')){flag('mf.syncToastShown','1');toast('تقدمك اتحفظ في حسابك')}})
@@ -189,8 +192,13 @@ function closeMenus(){
     if(chip)chip.setAttribute('aria-expanded','false');
   });
 }
+var _renderSig='';
 function render(){
   var slot=$('#authSlot'), dslot=$('#drawerAuth');
+  /* Stage 92 perf: hashchange used to rewrite the avatar <img> (a data:
+     URL) on every route — skip when nothing visible changed. */
+  var sig=(location.hash==='#/profile'?'p':'')+'|'+(user?user.uid+'|'+currentPhoto()+'|'+(user.displayName||'')+'|'+isVerified(user):(getFlag('mf.signedIn')||'')+'|'+cachedPhoto()+'|'+(getFlag('mf.displayName')||''));
+  if(sig===_renderSig&&slot&&slot.innerHTML)return;_renderSig=sig;
   /* Stage 64 (ready profile pattern): on the profile page itself the
      header avatar is redundant — hide it there, show it elsewhere. */
   if(slot)slot.hidden=(location.hash==='#/profile');
@@ -277,8 +285,19 @@ document.addEventListener('DOMContentLoaded',function(){
   var redirecting=!!getFlag('mf.authRedirect');
   var returning=getFlag('mf.signedIn')==='1'||redirecting;
   if(configured()&&returning){var go=function(){boot().catch(function(){})};
-    if(redirecting)go(); /* finish login now, not at idle */
-    else if('requestIdleCallback' in window)requestIdleCallback(go,{timeout:3000});else setTimeout(go,1200)}
+    /* Stage 92 perf: Firebase (auth+firestore modules) used to boot at
+       first idle and freeze entry on phones. Cached avatar/name paint
+       instantly; the real boot waits for a quiet moment after load,
+       unless the user heads to profile/developer or taps login. */
+    var needsNow=function(){return /^#\/(profile|developer|u\b)/.test(location.hash)};
+    if(redirecting||needsNow())go();
+    else{
+      var booted=false,bootOnce=function(){if(booted)return;booted=true;go()};
+      window.addEventListener('hashchange',function(){if(needsNow())bootOnce()});
+      var arm=function(){if('requestIdleCallback' in window)requestIdleCallback(bootOnce,{timeout:9000});else setTimeout(bootOnce,6000)};
+      if(document.readyState==='complete')setTimeout(arm,4000);
+      else window.addEventListener('load',function(){setTimeout(arm,4000)},{once:true});
+    }}
   if(/[?&#]login\b/.test(location.href))openModal();
 });
 function updateName(name){

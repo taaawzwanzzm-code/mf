@@ -1,5 +1,5 @@
 'use strict';
-const MF_BUILD=94;
+const MF_BUILD=95;
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const LEVELS=['A1','A2','B1','B2','C1','C2'];
@@ -155,16 +155,21 @@ const FUSHA_PHRASES=[
 ['كل يوم','كل يوم'],['كل أسبوع','كل أسبوع'],['كل شهر','كل شهر'],
 ['من دلوقتي','من الآن'],['لحد دلوقتي','حتى الآن'],['قبل كده','قبل ذلك'],['بعد كده','بعد ذلك'],
 ['مع كده','مع ذلك'],['غير كده','غير ذلك'],['زي كده','مثل ذلك'],['كده تمام','هكذا حسنًا']];
-const FUSHA_SORTED=[...FUSHA_PHRASES].sort((a,b)=>b[0].length-a[0].length);
+/* Stage 92 perf: regexes precompiled once + conversion cache. The old
+   code rebuilt ~330 RegExps per Arabic text node, and the observer
+   below re-ran on its own edits — entry froze in Fusha mode. */
+const FUSHA_SORTED=[...FUSHA_PHRASES].sort((a,b)=>b[0].length-a[0].length)
+ .map(([eg,fu])=>[eg,fu,new RegExp('(?<![\u0600-\u06FF])'+eg.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+'(?![\u0600-\u06FF])','g')]);
+const _fushaCache=new Map();
 function fushaConvert(s){
  if(!/[\u0600-\u06FF]/.test(s))return s;
+ const hit=_fushaCache.get(s);if(hit!==undefined)return hit;
  let out=s;
- for(const [eg,fu] of FUSHA_SORTED){
-  if(!out.includes(eg))continue;
-  const escRe=eg.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');
-  out=out.replace(new RegExp('(?<![\u0600-\u06FF])'+escRe+'(?![\u0600-\u06FF])','g'),fu);
+ for(const [eg,fu,re] of FUSHA_SORTED){
+  if(out.includes(eg))out=out.replace(re,fu);
  }
- return out}
+ if(_fushaCache.size>3000)_fushaCache.clear();
+ _fushaCache.set(s,out);return out}
 function applyExplainMode(root){
  if(explainMode!=='fusha'||!root)return;
  const walker=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,{acceptNode(n){
@@ -177,10 +182,15 @@ function syncExplainToggle(){$$('[data-explain]').forEach(b=>b.setAttribute('ari
 function setExplainMode(mode){explainMode=mode==='fusha'?'fusha':'eg';store.set('explain',explainMode);
  syncExplainToggle();toast(explainMode==='fusha'?'الشرح بالفصحى':'الشرح بالعامية المصرية');router()}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-explain]');if(b)setExplainMode(b.dataset.explain)});
-let _fushaObs=null;
+let _fushaObs=null,_fushaQueued=false;
 function watchFusha(){if(_fushaObs||explainMode!=='fusha')return;
- _fushaObs=new MutationObserver(()=>{applyExplainMode(main)});
- _fushaObs.observe(main,{childList:true,subtree:true,characterData:true})}
+ /* Debounced + disconnected while applying, so our own text edits
+    can never retrigger a full-page reconversion loop. */
+ _fushaObs=new MutationObserver(()=>{if(_fushaQueued)return;_fushaQueued=true;
+  requestAnimationFrame(()=>{_fushaQueued=false;if(!_fushaObs)return;
+   _fushaObs.disconnect();applyExplainMode(main);
+   _fushaObs.observe(main,{childList:true,subtree:true})})});
+ _fushaObs.observe(main,{childList:true,subtree:true})}
 
 
 /* ===== Stage 13: professional SVG icon system (named UI patterns, no emoji) ===== */
@@ -243,8 +253,8 @@ let muted=store.get('muted',false);
 /* Stage 22: heavy data (deep vocab, culture, reading-comp, extra phrases,
    audio map ≈1.9MB) loads after first paint / on demand, not upfront.
    The service worker still precaches it in the background for offline. */
-const MF_LAZY={audio:'data/audio-map.js?v=94',extra:'data/extra.js?v=94',culture:'data/culture.js?v=94',rc:'data/reading-comp.js?v=94',
- libA:'data/library-a.js?v=94',libX:'data/library-extra.js?v=94',slang:'data/slang.js?v=94',libB:'data/library-b.js?v=94',libC:'data/library-c.js?v=94',lib31a:'data/library31-a.js?v=94',lib31b:'data/library31-b.js?v=94',lib51:'data/library51.js?v=94',lib73:'data/library73.js?v=94',practice:'data/practice31.js?v=94',foundA:'data/found35-a.js?v=94',foundB:'data/found35-b.js?v=94',foundC:'data/found35-c.js?v=94',deepA1:'data/deep-a1.js?v=94',deepA2:'data/deep-a2.js?v=94',deepB1:'data/deep-b1.js?v=94',deepB2:'data/deep-b2.js?v=94',deepC1:'data/deep-c1.js?v=94',deepC2:'data/deep-c2.js?v=94',freedict:'data/free-dict.js?v=94',gram75:'data/gram75.js?v=94',exam78:'data/exam78.js?v=94',tasks84:'data/tasks84.js?v=94'};
+const MF_LAZY={audio:'data/audio-map.js?v=95',extra:'data/extra.js?v=95',culture:'data/culture.js?v=95',rc:'data/reading-comp.js?v=95',
+ libA:'data/library-a.js?v=95',libX:'data/library-extra.js?v=95',slang:'data/slang.js?v=95',libB:'data/library-b.js?v=95',libC:'data/library-c.js?v=95',lib31a:'data/library31-a.js?v=95',lib31b:'data/library31-b.js?v=95',lib51:'data/library51.js?v=95',lib73:'data/library73.js?v=95',practice:'data/practice31.js?v=95',foundA:'data/found35-a.js?v=95',foundB:'data/found35-b.js?v=95',foundC:'data/found35-c.js?v=95',deepA1:'data/deep-a1.js?v=95',deepA2:'data/deep-a2.js?v=95',deepB1:'data/deep-b1.js?v=95',deepB2:'data/deep-b2.js?v=95',deepC1:'data/deep-c1.js?v=95',deepC2:'data/deep-c2.js?v=95',freedict:'data/free-dict.js?v=95',gram75:'data/gram75.js?v=95',exam78:'data/exam78.js?v=95',tasks84:'data/tasks84.js?v=95'};
 const _lazyDone={};
 /* Stage 53 load safeguards: every dynamic script gets a 20s timeout and
    one retry; failure resolves false (never hangs, never loops) and the
@@ -666,7 +676,7 @@ function viewLevel(lv){const L=D[lv];if(!L)return view404();
  </div></section>
  <section class="block"><h3 class="title">${icon('play','section-icon')} فيديوهات حوارات ومواقف — مستوى ${lv}</h3>
  <p class="muted">اسمع الموقف واقرأ الترجمة تحت كل جملة، وبعدين عيده وكرر بصوت عالي. فيديوهات كرتون متحركة بمونتاج سينمائي: لقطات قريبة على اللي بيتكلم ورد فعل اللي بيسمع، الشخصيات بتمثّل بإيديها وتعبيرات وشها وهي بتتكلم بصوتين، وكل كلمة فرنساوي بتتلوّن وهي بتتقال مع ترجمتها بالعربي، ومن غير موسيقى خالص.</p>
- <div class="video-grid">${[1,2,3,4,5,6,7,8,9,10,11,12].map(n=>{const uu=L.units[n-1];return `<figure class="video-card"><video controls preload="none" playsinline aria-label="فيديو حوار فرنسي بالترجمة" poster="assets/photos/${['croissant','cafe','study','library','library','croissant','eiffel','hero-paris','hero-paris','study','study','eiffel'][n-1]}-sm.webp" src="videos/${lv.toLowerCase()}-${n}.mp4?v=94"></video><figcaption>وحدة ${n}: ${esc(uu.titleAr)}</figcaption></figure>`}).join('')}</div></section>
+ <div class="video-grid">${[1,2,3,4,5,6,7,8,9,10,11,12].map(n=>{const uu=L.units[n-1];return `<figure class="video-card"><video controls preload="none" playsinline aria-label="فيديو حوار فرنسي بالترجمة" poster="assets/photos/${['croissant','cafe','study','library','library','croissant','eiffel','hero-paris','hero-paris','study','study','eiffel'][n-1]}-sm.webp" src="videos/${lv.toLowerCase()}-${n}.mp4?v=95"></video><figcaption>وحدة ${n}: ${esc(uu.titleAr)}</figcaption></figure>`}).join('')}</div></section>
  <section class="block"><h3 class="title">${icon('globe','section-icon')} تعبيرات وثقافة — مستوى ${lv}</h3>
  <p class="muted">32 تعبيرًا اصطلاحيًا و16 تعبير عامية وسجلات كلام و8 ملاحظات ثقافية عن فرنسا والعالم الناطق بالفرنساوي، كلها بصوتها المسجل وعلى قد مستواك.</p>
  <p><a class="btn" href="#/culture/${lv}">افتح تعبيرات وثقافة ${lv}</a></p></section>`}
@@ -783,7 +793,7 @@ function viewLesson(lv,id){const L=D[lv],u=L?.units.find(x=>x.id===+id);if(!u)re
   if(deep.dialogue&&deep.dialogue.length)steps.push(['حوار موقف كامل','message','step-deep-dialogue',
    `<p class="muted">موقف حقيقي كامل — اسمع كل سطر وكرره، وبعدين مثّل الحوار بصوت عالي لوحدك.</p><div class="dialogue">
    ${deep.dialogue.map((d,i)=>`<div class="bubble ${i%2?'alt':''}"><span class="fr" lang="fr">${esc(d[1])}</span> ${speakBtn(d[1])}<br><span class="muted">${esc(d[2])}</span></div>`).join('')}</div>
-   ${`<p class="muted">نفس الموقف فيديو كرتون متحرك بالترجمة:</p><figure class="video-card lesson-video"><video controls preload="none" playsinline aria-label="فيديو حوار فرنسي بالترجمة" src="videos/${lv.toLowerCase()}-${u.id}.mp4?v=94"></video></figure>`}`]);
+   ${`<p class="muted">نفس الموقف فيديو كرتون متحرك بالترجمة:</p><figure class="video-card lesson-video"><video controls preload="none" playsinline aria-label="فيديو حوار فرنسي بالترجمة" src="videos/${lv.toLowerCase()}-${u.id}.mp4?v=95"></video></figure>`}`]);
   if(deep.dialogue&&deep.dialogue.length>=6)steps.push(['تدريب استماع','volume','step-listening',
    `<p class="muted">اسمع الجملة من غير ما تقرأها، واختار معناها الصح. ده تدريب ودنك على الفرنساوي الحقيقي — عيد الصوت وبطّئه لو احتجت.</p><div id="listenBox"></div><div id="listenResult"></div>`]);
   if(deep.reading)steps.push(['قراءة موسّعة','book','step-deep-reading',
@@ -3091,10 +3101,8 @@ function animateIn(){const reduced=matchMedia('(prefers-reduced-motion: reduce)'
   e.target.classList.add('shown');
   io.unobserve(e.target)}}),{threshold:0,rootMargin:'0px 0px -4% 0px'});
  $$('.reveal').forEach((e,i)=>{e.style.setProperty('--d',((i%6)*60)+'ms');io.observe(e)});
- /* safety net: content must never stay invisible */
- setTimeout(()=>{$$('.reveal').forEach(e=>{
-   const r=e.getBoundingClientRect();
-   if(r.top<innerHeight&&r.bottom>0)e.classList.add('shown')})},1600)}
+ /* safety net: content must never stay invisible (no layout reads) */
+ setTimeout(showAll,2500)}
 /* Native smooth scroll (CSS) — no scroll-jacking library. */
 injectGrammar();
 
