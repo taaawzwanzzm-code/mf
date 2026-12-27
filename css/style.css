@@ -1959,3 +1959,8 @@ body.scrolled .topbar{box-shadow:0 6px 24px rgba(11,30,75,.10)}
 .hours-day h3{display:flex;align-items:center;gap:.6rem;flex-wrap:wrap}
 .hours-day .score-list li{align-items:flex-start}
 .hours-day .score-list li>span{min-width:0;overflow-wrap:anywhere}
+
+/* Stage 112 speed/design: skip rendering off-screen cards until near
+   viewport (content-visibility), intrinsic size keeps scrollbar stable. */
+.lib-book,.video-card,.hours-day{content-visibility:auto;contain-intrinsic-size:auto 220px}
+.tool{content-visibility:auto;contain-intrinsic-size:auto 150px}

@@ -1,11 +1,11 @@
-const CACHE='mf-v114-stage111';
+const CACHE='mf-v115-stage112';
 const MEDIA='mf-media-v2'; /* audio/video/images survive version bumps */
 /* Stage 92 perf: precache ONLY the minimal shell. Version-stamped
    (?v=BUILD) assets are immutable, so they are cache-first — entry no
    longer waits on the network for CSS/JS/data it already has. HTML
    stays network-first (fresh updates) but with a 2.5s timeout falling
    back to cache, so a slow network can never freeze entry. */
-const CORE=['./','index.html','css/style.min.css?v=114','js/app.min.js?v=114','data/meta.js?v=114','assets/logo-sm.png','assets/photos/hero-eiffel-mobile.webp','manifest.webmanifest','version.json','404.html'];
+const CORE=['./','index.html','css/style.min.css?v=115','js/app.min.js?v=115','data/meta.js?v=115','assets/logo-sm.png','assets/photos/hero-eiffel-mobile.webp','manifest.webmanifest','version.json','404.html'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(CACHE)
  .then(c=>Promise.allSettled(CORE.map(u=>c.add(u))))
  .then(()=>self.skipWaiting()))});
