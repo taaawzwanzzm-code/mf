@@ -137,7 +137,9 @@ function mergeState(remoteStr,localStr){
     m.certificates=Object.assign({},r.certificates||{});
     Object.keys(l.certificates||{}).forEach(function(k){var a=m.certificates[k],b=l.certificates[k];
       if(!a||(+b.pct||0)>(+a.pct||0))m.certificates[k]=b});
-    m.writing=Object.assign({},r.writing||{},l.writing||{});
+    m.writing=Object.assign({},r.writing||{});
+    Object.keys(l.writing||{}).forEach(function(k){var a=m.writing[k],b=l.writing[k];
+      if(!a||String(b.updated||'')>=String(a.updated||''))m.writing[k]=b});
     m.lessonDone={};[r.lessonDone||{},l.lessonDone||{}].forEach(function(src){
       Object.keys(src).forEach(function(k){
         m.lessonDone[k]=Array.from(new Set([].concat(m.lessonDone[k]||[],src[k]||[])))})});
@@ -153,11 +155,11 @@ function mergeState(remoteStr,localStr){
 }
 var syncQueued=false;
 function syncProgress(){
-  if(!user||!authMod)return;
-  if(syncing){syncQueued=true;return}
+  if(!user||!authMod)return Promise.resolve();
+  if(syncing){syncQueued=true;return Promise.resolve()}
   syncing=true;
   var ref=authMod.fs.doc(authMod.db,'mf_users',user.uid);
-  authMod.fs.getDoc(ref).then(function(snap){
+  return authMod.fs.getDoc(ref).then(function(snap){
     var data=(snap.exists()&&snap.data())||{};
     var remote=data.progress||{}, local=localProgress();
     var merged=Object.assign({},remote,local);
@@ -277,8 +279,10 @@ document.addEventListener('visibilitychange',function(){
 });
 function signOut(){
   closeMenus();
-  if(syncTimer){clearTimeout(syncTimer);syncTimer=null;syncProgress()}
+  var pending=null;
+  if(syncTimer){clearTimeout(syncTimer);syncTimer=null;pending=syncProgress()}
   if(!authMod)return;
+  var doOut=function(){
   authMod.a.signOut(authMod.auth).then(function(){
     /* Stage 95: clear cached identity; keep mf.lastUid only as the
        partition marker so the next different uid starts clean. */
@@ -287,7 +291,9 @@ function signOut(){
     flag('mf.signedIn',null);flag('mf.displayName',null);flag('mf.isDev',null);flag('mf.bio',null);
     _renderSig='';render();
     toast('خرجت من حسابك');
-  }).catch(function(){toast('حصلت مشكلة في الخروج، جرب تاني')});
+  }).catch(function(){toast('حصلت مشكلة في الخروج، جرب تاني')});};
+  if(pending)Promise.race([pending,new Promise(function(r){setTimeout(r,4000)})]).then(doOut,doOut);
+  else doOut();
 }
 function initials(n){return (n||'؟').trim().charAt(0)}
 function closeMenus(){
@@ -523,7 +529,7 @@ function unpublishGraduate(){
   });
 }
 function myGraduate(){
-  if(graduateProfile)return Promise.resolve(graduateProfile);
+  if(graduateProfile&&graduateProfile.status==='approved')return Promise.resolve(graduateProfile);
   return boot().then(function(){
     if(!user)return null;
     return authMod.fs.getDoc(gradRef(user.uid)).then(function(snap){

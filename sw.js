@@ -1,4 +1,4 @@
-const CACHE='mf-v160-stage158';
+const CACHE='mf-v161-stage159';
 const ASSETS='mf-assets-v1'; /* Stage 135: ?v= stamped files immutable — survive build bumps, no cold start each build */
 const MEDIA='mf-media-v2'; /* audio/video/images survive version bumps */
 /* Stage 92 perf: precache ONLY the minimal shell. Version-stamped
@@ -6,7 +6,7 @@ const MEDIA='mf-media-v2'; /* audio/video/images survive version bumps */
    longer waits on the network for CSS/JS/data it already has. HTML
    stays network-first (fresh updates) but with a 2.5s timeout falling
    back to cache, so a slow network can never freeze entry. */
-const CORE=['./','index.html','css/style.min.css?v=160','js/app.min.js?v=160','data/meta.js?v=160','assets/logo-mf-book-sm.png?v=160','assets/photos/hero-eiffel-mobile.webp','app-manifest.webmanifest','version.json','404.html'];
+const CORE=['./','index.html','css/style.min.css?v=161','js/app.min.js?v=161','data/meta.js?v=161','assets/logo-mf-book-sm.png?v=161','assets/photos/hero-eiffel-mobile.webp','app-manifest.webmanifest','version.json','404.html'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(CACHE)
  .then(c=>Promise.allSettled(CORE.map(u=>c.add(u))))
  .then(()=>self.skipWaiting()))});
@@ -25,8 +25,10 @@ self.addEventListener('fetch',e=>{
   if(range&&isAsset){e.respondWith(caches.match(e.request,{ignoreSearch:true}).then(async hit=>{
    if(!hit)return fetch(e.request);
    const buf=await hit.arrayBuffer();const m=/bytes=(\d*)-(\d*)/.exec(range);
-   let start=m&&m[1]?+m[1]:0,end=m&&m[2]?Math.min(+m[2],buf.byteLength-1):buf.byteLength-1;
-   if(start>end)start=0;
+   let start,end;
+   if(m&&!m[1]&&m[2]){const n=+m[2];start=Math.max(0,buf.byteLength-n);end=buf.byteLength-1}
+   else{start=m&&m[1]?+m[1]:0;end=m&&m[2]?Math.min(+m[2],buf.byteLength-1):buf.byteLength-1}
+   if(start>=buf.byteLength||start>end)return new Response('',{status:416,headers:{'Content-Range':'bytes */'+buf.byteLength}});
    return new Response(buf.slice(start,end+1),{status:206,headers:{
     'Content-Type':hit.headers.get('Content-Type')||'application/octet-stream',
     'Content-Range':`bytes ${start}-${end}/${buf.byteLength}`,

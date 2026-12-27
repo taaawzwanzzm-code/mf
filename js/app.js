@@ -1,5 +1,5 @@
 'use strict';
-const MF_BUILD=160;
+const MF_BUILD=161;
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const LEVELS=['A1','A2','B1','B2','C1','C2'];
@@ -41,9 +41,9 @@ function cleanState(v){const o=(v&&typeof v==='object'&&!Array.isArray(v))?v:{};
  const certificates={};LEVELS.forEach(l=>{const c=obj(obj(o.certificates)[l]);
   if(Number.isFinite(+c.pct)&&+c.pct>=50)certificates[l]={pct:Math.round(num(c.pct,0,100)),
    date:dateOk(c.date)?c.date:today(),name:typeof c.name==='string'?c.name.slice(0,60):''}});
- const srs={};Object.entries(obj(o.srs)).slice(0,5000).forEach(([k,c])=>{c=obj(c);
+ const srs={};Object.entries(obj(o.srs)).slice(0,12000).forEach(([k,c])=>{c=obj(c);
   if(typeof c.fr==='string'&&c.fr&&typeof c.ar==='string')srs[String(k).slice(0,120)]={fr:c.fr.slice(0,200),ar:c.ar.slice(0,200),
-   ipa:typeof c.ipa==='string'?c.ipa.slice(0,60):'',audio:typeof c.audio==='string'&&/^audio\/(?!.*\.\.)[\w./-]+\.mp3$/.test(c.audio)?c.audio:'',
+   ipa:typeof c.ipa==='string'?c.ipa.slice(0,60):'',audio:typeof c.audio==='string'&&/^(sprite:)?audio\/(?!.*\.\.)[\w./-]+\.mp3(#[\d.]+-[\d.]+)?$/.test(c.audio)?c.audio:'',
    due:dateOk(c.due)?c.due:today(),step:Math.round(num(c.step,0,6)),
    lapses:Math.round(num(c.lapses,0,999)),reps:Math.round(num(c.reps,0,9999))}});
  const badges=['first','ten','half','all','xp500','xp2000','streak7'];
@@ -59,10 +59,10 @@ function cleanState(v){const o=(v&&typeof v==='object'&&!Array.isArray(v))?v:{};
   .filter(([k,v])=>/^[\w-]{1,40}$/.test(k)&&v&&typeof v==='object')
   .map(([k,v])=>[k,{text:typeof v.text==='string'?v.text.slice(0,8000):'',
    checks:Array.isArray(v.checks)?v.checks.slice(0,12).map(Boolean):[],
-   updated:typeof v.updated==='string'?v.updated.slice(0,30):''}])),
+   updated:typeof v.updated==='string'?v.updated.slice(0,30):'',xpDone:!!v.xpDone}])),
  lessonDone:Object.fromEntries(Object.entries(obj(o.lessonDone)).slice(0,72)
   .filter(([k,v])=>/^(A1|A2|B1|B2|C1|C2)-(1[0-2]|[1-9])$/.test(k)&&Array.isArray(v))
-  .map(([k,v])=>[k,[...new Set(v.filter(x=>typeof x==='string'&&/^step-[a-z-]{1,30}$/.test(x)))].slice(0,24)])),
+  .map(([k,v])=>[k,[...new Set(v.filter(x=>typeof x==='string'&&/^step-[a-z0-9-]{1,30}$/.test(x)))].slice(0,24)])),
  resetAt:Math.round(num(o.resetAt,0,4102444800000))}}
 let state=cleanState(store.get('state',DEFSTATE));
 const save=()=>{store.set('state',state);
@@ -1029,6 +1029,7 @@ function viewLesson(lv,id){const L=D[lv],u=L?.units.find(x=>x.id===+id);if(!u)re
    const num=row.querySelector('.lr-num');if(num)num.innerHTML=isDone?icon('check'):String(i+1);
    const stEl=row.querySelector('.lr-state');if(stEl)stEl.textContent=isDone?'خلصته':'ادخل القسم'})};
  const showStep=i=>{
+  window._lessonStepBack=i!==null?()=>{refreshMenu();showStep(null)}:null;
   menuEl.hidden=i!==null;
   sectionEls.forEach((el,k)=>{if(el)el.hidden=k!==i});
   window.scrollTo({top:0,behavior:'auto'})};
@@ -1274,7 +1275,7 @@ function examOverlay(html){closeExamOverlay();
  ov.innerHTML=`<div class="exam-guard-card">${html}</div>`;document.body.appendChild(ov);
  const b=ov.querySelector('button');if(b)b.focus({preventScroll:true});return ov}
 function closeExamOverlay(){const ov=$('#examGuard');if(ov)ov.remove()}
-function releaseExamLock(){if(!examLock)return;const L=examLock;examLock=null;
+function releaseExamLock(){if(!examLock)return;const L=examLock;examLock=null;clearTimeout(L.hiddenTimer);
  Object.entries(L.handlers).forEach(([ev,fn])=>{
   const t=['visibilitychange','contextmenu','copy','click'].includes(ev)?document:window;
   t.removeEventListener(ev,fn,true);t.removeEventListener(ev,fn)});
@@ -1320,7 +1321,10 @@ function startExamLock(lv,onInvalidate,fsWanted){releaseExamLock();
  const L={lv,hash:'#/exam/'+lv,strikes:0,graceUntil:Date.now()+2000,
   fsWanted:!!fsWanted,onInvalidate,handlers:{}};
  examLock=L;document.body.classList.add('exam-locked');
- L.handlers.visibilitychange=()=>{if(examLock===L&&document.hidden)invalidateExam('tab')};
+ L.handlers.visibilitychange=()=>{if(examLock!==L)return;
+  if(document.hidden){L.hiddenAt=Date.now();L.hiddenTimer=setTimeout(()=>{if(examLock===L&&document.hidden)invalidateExam('tab')},8000)}
+  else if(L.hiddenAt){clearTimeout(L.hiddenTimer);const away=Date.now()-L.hiddenAt;L.hiddenAt=0;
+   if(away>1500)examStrike()}};
  L.handlers.pagehide=()=>{if(examLock===L)invalidateExam('pagehide')};
  L.handlers.blur=()=>{if(examLock===L&&Date.now()>L.graceUntil&&!document.hidden)examStrike()};
  L.handlers.beforeunload=e=>{if(examLock===L){e.preventDefault();e.returnValue=''}};
@@ -1642,9 +1646,10 @@ function viewExams(lv,kind){
    <h3>${meta.name} ${lv}: ${c}/${t} (${pct}%)</h3>
    <h4>نتيجتك في كل مهارة</h4>${skillBarsHTML(skillScores(ex,results))}
    <p class="muted">${pct>=90?'ممتاز، القسم ده بقى قوي عندك.':pct>=70?'ناجح! راجع الشرح تحت الأسئلة اللي غلطت فيها وكمل.':'أقل من 70% — راجع دروس القسم ده واعمل الامتحان تاني، الأسئلة هتتغير.'}</p>
-   <p><a class="btn gold" href="#/exams/${lv}/${kind}">امتحان جديد بأسئلة مختلفة</a>
+   <p><button type="button" class="btn gold" id="secNewExam">امتحان جديد بأسئلة مختلفة</button>
    <a class="btn ghost" href="#/exams/${lv}">كل امتحانات ${lv}</a>
    <a class="btn ghost" href="#/level/${lv}">خطة المستوى</a></p></div>`;
+  const nb=$('#secNewExam');if(nb)nb.onclick=()=>viewExams(lv,kind);
   $('#secResult').scrollIntoView({behavior:'smooth',block:'start'})},
   {onProgress:(a,t)=>{const el=$('#secProgress');if(el)el.textContent=`جاوبت ${a} من ${t}`;
    const bar=$('#secBar');if(bar){bar.style.width=Math.round(a/t*100)+'%';
@@ -2825,6 +2830,7 @@ function viewGraduates(){
      <p><span class="mentor-pill">${icon('grad')} مرشد MF</span></p>
      ${g.tip?`<blockquote class="grad-tip-box"><strong>نصيحة مثبتة:</strong> ${esc(g.tip)}</blockquote>`:''}
      ${g.bio?`<p class="muted grad-bio">${esc(g.bio)}</p>`:''}
+     ${g.contact&&/^https:\/\/(wa\.me|www\.instagram\.com|instagram\.com|t\.me|www\.tiktok\.com|tiktok\.com)\//.test(g.contact)?`<p><a class="btn ghost" href="${esc(g.contact)}" target="_blank" rel="noopener noreferrer">رابط تواصل الخريج</a></p>`:''}
      <p class="cert-actions"><a class="btn ghost" href="#/u/${esc(g.uid)}">ملفه</a>
      ${me&&me.uid===g.uid?'<span class="pill">ده أنت</span>':`
      <button type="button" class="btn gold grad-ask" data-type="chat" data-uid="${esc(g.uid)}" ${g.acceptChat===false?'disabled title="الخريج مش بيقبل محادثات دلوقتي"':''}>${icon('message')} اطلب محادثة</button>
@@ -3142,11 +3148,14 @@ function viewSettings(){
     <p class="tt-bio">${esc(bio||t('مطوّر موقع MF لتعلم اللغة الفرنسية.','Developer of MF, the French-learning site.'))}</p></div>
     <span class="settings-dev-chev" aria-hidden="true">${en?'›':'‹'}</span>
    </div>`};
- const A=window.MF_AUTH;
- if(!A||!A.developerProfile){renderDev(null);return}
- Promise.race([A.developerProfile(),
-  new Promise((_,rej)=>setTimeout(()=>rej(new Error('timeout')),8000))])
-  .then(renderDev).catch(()=>renderDev(null));
+ const loadDev=()=>{const A=window.MF_AUTH;
+  if(!A||!A.developerProfile){renderDev(null);return}
+  Promise.race([A.developerProfile(),
+   new Promise((_,rej)=>setTimeout(()=>rej(new Error('timeout')),8000))])
+   .then(renderDev).catch(()=>renderDev(null))};
+ if(window.MF_AUTH)loadDev();
+ else{let tries=0;const iv=setInterval(()=>{if(location.hash!=='#/settings'){clearInterval(iv);return}
+  if(window.MF_AUTH||++tries>30){clearInterval(iv);loadDev()}},100)}
 }
 
 function viewDeveloper(){
@@ -3937,7 +3946,8 @@ function backFallback(parts){const[page,a,b]=parts;
  if(page==='curricula'&&a)return'#/curricula';
  if(page==='messages'&&a)return'#/messages';
  return'#/home'}
-function goBack(){const cur=navStack[navStack.length-1];
+function goBack(){if(window._lessonStepBack&&(location.hash||'').startsWith('#/lesson/')){const f=window._lessonStepBack;window._lessonStepBack=null;f();return}
+ const cur=navStack[navStack.length-1];
  if(navStack.length>1){navStack.pop();location.hash=navStack[navStack.length-1];return}
  const parts=(cur||'#/home').replace(/^#\//,'').split('/');
  const fb=backFallback(parts);
@@ -3965,7 +3975,7 @@ function renderBreadcrumbs(parts){const el=$('#breadcrumbs');if(!el)return;const
 addEventListener('mf:state-synced',()=>{state=cleanState(store.get('state',DEFSTATE));
  if(!examLock&&!_userEngaged&&typeof router==='function'){_preserveScroll=scrollY;router()}});
 let _userTouched=false,_userEngaged=false,_preserveScroll=null;
-document.addEventListener('click',e=>{if(e.target.closest('.opt,.ex-check,[data-grade]'))_userEngaged=true});
+document.addEventListener('click',e=>{if(e.target.closest('.opt,.ex-check,[data-grade],.lesson-row,[data-finish-step],[data-lesson-menu]'))_userEngaged=true});
 document.addEventListener('input',e=>{if(e.target.closest('main input,main textarea'))_userEngaged=true});
 document.addEventListener('pointerdown',()=>{_userTouched=true},{passive:true});
 document.addEventListener('keydown',()=>{_userTouched=true});
