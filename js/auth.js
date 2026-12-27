@@ -14,7 +14,7 @@
 var FBV='10.12.2', bootP=null, user=null, authMod=null, lastFocus=null, syncing=false;
 var DEV_EMAIL='mohamedmosha142@gmail.com'; /* Stage 62: ONLY the developer's login email is verified */
 var publicProfile=null, verifyStatus=null;
-function isDev(u){return !!(u&&u.email&&u.email.toLowerCase()===DEV_EMAIL)}
+function isDev(u){return !!(u&&u.email&&u.emailVerified&&u.email.toLowerCase()===DEV_EMAIL)}
 function isVerified(u){return isDev(u)||!!(publicProfile&&publicProfile.verified)}
 var CROWN='<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M3 8.5 7.2 12 12 5l4.8 7L21 8.5 19.4 18H4.6L3 8.5Zm1.8 11h14.4v2H4.8v-2Z"/></svg>';
 function devPillHTML(){return '<span class="dev-pill" title="مطوّر MF">'+CROWN+'<span>المطوّر</span></span>'}
@@ -84,7 +84,17 @@ function boot(){
     var app=m[0].initializeApp(window.MF_FIREBASE);
     authMod={a:m[1],auth:m[1].getAuth(app),fs:m[2],db:m[2].getFirestore(app)};
     authMod.auth.languageCode='ar';
-    m[1].onAuthStateChanged(authMod.auth,function(u){user=u;publicProfile=null;verifyStatus=null;flag('mf.signedIn',u?'1':null);flag('mf.isDev',u&&isDev(u)?'1':null);if(u)flag('mf.lastUid',u.uid);flag('mf.displayName',u&&u.displayName?u.displayName:null);render();if(u){loadPublicProfile().then(loadVerifyStatus);syncProgress()}});
+    m[1].onAuthStateChanged(authMod.auth,function(u){
+      /* Stage 95 partition: a different uid on this device must not
+         inherit/merge the previous user's local progress. */
+      if(u){var prevUid=getFlag('mf.lastUid');
+        if(prevUid&&prevUid!==u.uid){
+          ['mf.state','mf.pron','mf.gameBest','mf.srsDir','mf.srsDone','mf.srsDoneDay'].forEach(function(k){flag(k,null)});
+          try{window.dispatchEvent(new CustomEvent('mf:state-synced'))}catch(e){}
+        }
+        flag('mf.lastUid',u.uid);
+      }
+      user=u;publicProfile=null;verifyStatus=null;flag('mf.signedIn',u?'1':null);flag('mf.isDev',u&&isDev(u)?'1':null);flag('mf.displayName',u&&u.displayName?u.displayName:null);render();if(u){loadPublicProfile().then(loadVerifyStatus);syncProgress()}});
     /* Complete a redirect sign-in (iOS / popup-blocked fallback).
        getRedirectResult surfaces errors (e.g. unauthorized domain)
        that onAuthStateChanged alone would swallow. */
@@ -110,8 +120,12 @@ function mergeState(remoteStr,localStr){
      synced last. Other mf.* keys: local (this device) wins. */
   try{
     var r=JSON.parse(remoteStr||'{}'), l=JSON.parse(localStr||'{}');
-    if(!r||typeof r!=='object')return localStr;
-    if(!l||typeof l!=='object')return remoteStr;
+    if(!r||typeof r!=='object'||Array.isArray(r))return localStr;
+    if(!l||typeof l!=='object'||Array.isArray(l))return remoteStr;
+    /* Stage 95 reset tombstone: the side with the newer reset wins
+       outright, so reset/import is not undone by max/union merge. */
+    if((+l.resetAt||0)>(+r.resetAt||0))return localStr;
+    if((+r.resetAt||0)>(+l.resetAt||0))return remoteStr;
     var maxMap=function(a,b){var o=Object.assign({},a||{});Object.keys(b||{}).forEach(function(k){o[k]=Math.max(+o[k]||0,+b[k]||0)});return o};
     var m=Object.assign({},r,l);
     m.xp=Math.max(+r.xp||0,+l.xp||0);
@@ -121,6 +135,9 @@ function mergeState(remoteStr,localStr){
     m.srs=Object.assign({},r.srs||{},l.srs||{});
     m.writing=Object.assign({},r.writing||{},l.writing||{});
     m.badges=Array.from(new Set([].concat(r.badges||[],l.badges||[])));
+    m.gates=Object.assign({},r.gates||{});
+    Object.keys(l.gates||{}).forEach(function(k){m.gates[k]=!!(m.gates[k]||l.gates[k])});
+    m.resetAt=Math.max(+r.resetAt||0,+l.resetAt||0);
     if(!m.placement)m.placement=r.placement||'';
     if(!m.plan)m.plan=r.plan||null;
     m.lastDay=(l.lastDay||'')>(r.lastDay||'')?l.lastDay:(r.lastDay||'');
@@ -137,8 +154,13 @@ function syncProgress(){
     var merged=Object.assign({},remote,local);
     if(remote['mf.state']||local['mf.state'])
       merged['mf.state']=mergeState(remote['mf.state'],local['mf.state']);
+    var stateBefore=null;try{stateBefore=localStorage.getItem('mf.state')}catch(e){}
     Object.keys(merged).forEach(function(k){try{if(localStorage.getItem(k)!==merged[k])localStorage.setItem(k,merged[k])}catch(e){}});
     flag('mf.lastSyncAt',String(Date.now()));
+    /* Stage 95: pulled progress must show now, not after reload, and
+       must not be clobbered by stale in-memory state on next save. */
+    try{if(merged['mf.state']&&merged['mf.state']!==stateBefore)
+      window.dispatchEvent(new CustomEvent('mf:state-synced'))}catch(e){}
     if(JSON.stringify(merged)===JSON.stringify(remote))return null; /* nothing new to save */
     return authMod.fs.setDoc(ref,{name:user.displayName||'',email:user.email||'',
       photo:currentPhoto(),progress:merged,updatedAt:Date.now()},{merge:true});
@@ -176,12 +198,27 @@ function signIn(){
   }).catch(function(e){flag('mf.authRedirect',null);authError(e)})
   .finally(function(){if(btn&&!navigating){btn.disabled=false;btn.classList.remove('loading')}});
 }
+var syncTimer=null;
+function queueSync(){
+  /* Stage 95: debounced upload on save while signed in. */
+  if(!user||!authMod)return;
+  clearTimeout(syncTimer);
+  syncTimer=setTimeout(function(){syncTimer=null;syncProgress()},2500);
+}
+document.addEventListener('visibilitychange',function(){
+  if(document.hidden&&syncTimer){clearTimeout(syncTimer);syncTimer=null;syncProgress()}
+});
 function signOut(){
   closeMenus();
   if(!authMod)return;
   authMod.a.signOut(authMod.auth).then(function(){
+    /* Stage 95: clear cached identity; keep mf.lastUid only as the
+       partition marker so the next different uid starts clean. */
+    var lastUid=getFlag('mf.lastUid');
+    if(lastUid)flag('mf.customPhoto.'+lastUid,null);
     flag('mf.signedIn',null);flag('mf.displayName',null);flag('mf.isDev',null);flag('mf.bio',null);
-    toast('خرجت من حسابك، تقدمك محفوظ على الجهاز');
+    _renderSig='';render();
+    toast('خرجت من حسابك');
   }).catch(function(){toast('حصلت مشكلة في الخروج، جرب تاني')});
 }
 function initials(n){return (n||'؟').trim().charAt(0)}
@@ -378,7 +415,7 @@ function fetchPublicProfile(uid){
     });
   });
 }
-window.MF_AUTH={open:openModal,close:closeModal,user:function(){return user},
+window.MF_AUTH={open:openModal,close:closeModal,queueSync:queueSync,user:function(){return user},
   signOut:signOut,updateName:updateName,updatePhoto:updatePhoto,updateBio:updateBio,developerProfile:fetchDeveloperProfile,isDev:isDev,isVerified:isVerified,
   profileData:function(){return publicProfile},photo:currentPhoto,
   requestVerification:requestVerification,verifyStatus:function(){return verifyStatus},

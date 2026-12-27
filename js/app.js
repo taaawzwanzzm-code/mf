@@ -1,5 +1,5 @@
 'use strict';
-const MF_BUILD=97;
+const MF_BUILD=98;
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const LEVELS=['A1','A2','B1','B2','C1','C2'];
@@ -29,7 +29,7 @@ const ipaOf=w=>{const ipa=w.ipa||'';return(ipa&&w.base&&w.base.includes(' ')&&!i
 const deepWords=(lv,id)=>{const d=deepUnit(lv,id);return d?(d.vocab||[]).map(w=>fixGender({fr:w[0],base:w[1],ar:w[2],gender:w[3],ipa:w[4],ex:w[5],exAr:w[6],audio:''})):[]};
 const allWords=()=>allUnits().flatMap(({lv,u})=>[...(u.vocab||[]).map(w=>({...w,lv,unit:u.id,topic:u.titleAr})),...deepWords(lv,u.id).map(w=>({...w,lv,unit:u.id,topic:u.titleAr}))]);
 const store={get(k,d){try{const v=localStorage.getItem('mf.'+k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem('mf.'+k,JSON.stringify(v))}catch(e){}}};
-const DEFSTATE={xp:0,done:{},tests:{},gates:{},srs:{},streak:0,lastDay:'',badges:[],plan:null,placement:'',writing:{}};
+const DEFSTATE={xp:0,done:{},tests:{},gates:{},srs:{},streak:0,lastDay:'',badges:[],plan:null,placement:'',writing:{},resetAt:0};
 function cleanState(v){const o=(v&&typeof v==='object'&&!Array.isArray(v))?v:{};
  const obj=x=>(x&&typeof x==='object'&&!Array.isArray(x))?x:{};
  const num=(x,lo,hi)=>Number.isFinite(+x)?Math.min(hi,Math.max(lo,+x)):lo;
@@ -55,9 +55,12 @@ function cleanState(v){const o=(v&&typeof v==='object'&&!Array.isArray(v))?v:{};
   .filter(([k,v])=>/^[\w-]{1,40}$/.test(k)&&v&&typeof v==='object')
   .map(([k,v])=>[k,{text:typeof v.text==='string'?v.text.slice(0,8000):'',
    checks:Array.isArray(v.checks)?v.checks.slice(0,12).map(Boolean):[],
-   updated:typeof v.updated==='string'?v.updated.slice(0,30):''}]))}}
+   updated:typeof v.updated==='string'?v.updated.slice(0,30):''}])),
+ resetAt:Math.round(num(o.resetAt,0,4102444800000))}}
 let state=cleanState(store.get('state',DEFSTATE));
-const save=()=>store.set('state',state);
+const save=()=>{store.set('state',state);
+/* Stage 95: upload progress (debounced in auth.js) while signed in. */
+ try{window.MF_AUTH&&MF_AUTH.queueSync&&MF_AUTH.queueSync()}catch(e){}};
 function fmtDay(d){return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
 function today(){return fmtDay(new Date())}
 function addDaysLocal(n){const d=new Date();d.setDate(d.getDate()+n);return fmtDay(d)}
@@ -266,8 +269,8 @@ let muted=store.get('muted',false);
 /* Stage 22: heavy data (deep vocab, culture, reading-comp, extra phrases,
    audio map ≈1.9MB) loads after first paint / on demand, not upfront.
    The service worker still precaches it in the background for offline. */
-const MF_LAZY={audio:'data/audio-map.js?v=97',extra:'data/extra.js?v=97',culture:'data/culture.js?v=97',rc:'data/reading-comp.js?v=97',
- libA:'data/library-a.js?v=97',libX:'data/library-extra.js?v=97',slang:'data/slang.js?v=97',libB:'data/library-b.js?v=97',libC:'data/library-c.js?v=97',lib31a:'data/library31-a.js?v=97',lib31b:'data/library31-b.js?v=97',lib51:'data/library51.js?v=97',lib73:'data/library73.js?v=97',practice:'data/practice31.js?v=97',foundA:'data/found35-a.js?v=97',foundB:'data/found35-b.js?v=97',foundC:'data/found35-c.js?v=97',deepA1:'data/deep-a1.js?v=97',deepA2:'data/deep-a2.js?v=97',deepB1:'data/deep-b1.js?v=97',deepB2:'data/deep-b2.js?v=97',deepC1:'data/deep-c1.js?v=97',deepC2:'data/deep-c2.js?v=97',freedict:'data/free-dict.js?v=97',gram75:'data/gram75.js?v=97',exam78:'data/exam78.js?v=97',tasks84:'data/tasks84.js?v=97'};
+const MF_LAZY={audio:'data/audio-map.js?v=98',extra:'data/extra.js?v=98',culture:'data/culture.js?v=98',rc:'data/reading-comp.js?v=98',
+ libA:'data/library-a.js?v=98',libX:'data/library-extra.js?v=98',slang:'data/slang.js?v=98',libB:'data/library-b.js?v=98',libC:'data/library-c.js?v=98',lib31a:'data/library31-a.js?v=98',lib31b:'data/library31-b.js?v=98',lib51:'data/library51.js?v=98',lib73:'data/library73.js?v=98',practice:'data/practice31.js?v=98',foundA:'data/found35-a.js?v=98',foundB:'data/found35-b.js?v=98',foundC:'data/found35-c.js?v=98',deepA1:'data/deep-a1.js?v=98',deepA2:'data/deep-a2.js?v=98',deepB1:'data/deep-b1.js?v=98',deepB2:'data/deep-b2.js?v=98',deepC1:'data/deep-c1.js?v=98',deepC2:'data/deep-c2.js?v=98',freedict:'data/free-dict.js?v=98',gram75:'data/gram75.js?v=98',exam78:'data/exam78.js?v=98',tasks84:'data/tasks84.js?v=98'};
 const _lazyDone={};
 /* Stage 53 load safeguards: every dynamic script gets a 20s timeout and
    one retry; failure resolves false (never hangs, never loops) and the
@@ -388,8 +391,9 @@ const speakBtn=(text,audio='')=>audioCtl(`data-speak="${esc(text)}" data-audio="
 document.addEventListener('click',e=>{
  const stop=e.target.closest('[data-act="stop"]');
  if(stop){stopAudio();return}
- const b=e.target.closest('[data-speak],[data-seq]');
- if(b&&b.dataset.seq){try{speakSeq(JSON.parse(b.dataset.seq),b.dataset.act==='slow',b.closest('.audio-ctl'))}catch(e){}}
+ const b=e.target.closest('[data-speak],[data-seq],[data-exaudio]');
+ if(b&&b.dataset.exaudio){const r=_exReg.get(+b.dataset.exaudio)||{};speak(r.t,b.dataset.act==='slow',r.a,b.closest('.audio-ctl'))}
+ else if(b&&b.dataset.seq){try{speakSeq(JSON.parse(b.dataset.seq),b.dataset.act==='slow',b.closest('.audio-ctl'))}catch(e){}}
  else if(b)speak(b.dataset.speak,b.dataset.act==='slow',b.dataset.audio,b.closest('.audio-ctl'))});
 /* theme/sound/menu */
 function syncTop(){const dark=document.documentElement.dataset.theme==='dark';
@@ -495,20 +499,25 @@ const optsFor=(correct,pool,n=3)=>shuffle([correct,...sample(uniqVals(pool).filt
 const pickUnused=(pool,used,key)=>{const fresh=pool.filter(x=>!used.has(key(x)));const w=sample(fresh.length?fresh:pool,1)[0];if(w)used.add(key(w));return w};
 /* exercise engine */
 const SKILLS={vocab:['مفردات','book'],grammar:['قواعد','blocks'],listening:['استماع','headphones'],reading:['قراءة وفهم','read' in ICON_PATHS?'read':'book'],writing:['كتابة','pen'],speaking:['تحدث','mic']};
-function exerciseHTML(ex,i){return `<div class="exercise" data-ex="${i}">${ex.skill&&SKILLS[ex.skill]?`<p class="skill-tag">${icon(SKILLS[ex.skill][1])} ${SKILLS[ex.skill][0]}${ex.lv?' · '+ex.lv:''}</p>`:''}
+/* Stage 95: option order + listening transcript/audio live in JS-side
+   registries, never in DOM attributes (data-j/data-doc/data-speak). */
+const _exReg=new Map();let _exSeq=0;
+const _reg=v=>{const id=++_exSeq;_exReg.set(id,v);return id};
+function exerciseHTML(ex,i){const order=ex.options?shuffle(ex.options.map((o,j)=>j)):null;
+ return `<div class="exercise" data-ex="${i}"${order?` data-optid="${_reg(order)}"`:''}>${ex.skill&&SKILLS[ex.skill]?`<p class="skill-tag">${icon(SKILLS[ex.skill][1])} ${SKILLS[ex.skill][0]}${ex.lv?' · '+ex.lv:''}</p>`:''}
  ${ex.passage?`<div class="passage fr" lang="fr">${esc(ex.passage)}</div>`:''}
- ${ex.doc?`<div class="passage doc-player" style="text-align:start" data-doc="${esc(JSON.stringify(ex.doc))}"><p><strong>${icon('headphones')} وثيقة استماع كاملة — ${ex.doc.length} جمل بصوتين</strong><br><span class="muted">زي DELF/DALF الحقيقي: هتسمع الوثيقة <strong>مرتين بس</strong>، وبعدين تجاوب الأسئلة اللي تحتها. اقرا الأسئلة الأول قبل ما تشغّل.</span></p><p><button type="button" class="btn small gold doc-play">${icon('play')} اسمع الوثيقة (المرة الأولى)</button> <span class="muted doc-status" aria-live="polite"></span></p></div>`:''}
+ ${ex.doc?`<div class="passage doc-player" style="text-align:start" data-docid="${_reg(ex.doc)}"><p><strong>${icon('headphones')} وثيقة استماع كاملة — ${ex.doc.length} جمل بصوتين</strong><br><span class="muted">زي DELF/DALF الحقيقي: هتسمع الوثيقة <strong>مرتين بس</strong>، وبعدين تجاوب الأسئلة اللي تحتها. اقرا الأسئلة الأول قبل ما تشغّل.</span></p><p><button type="button" class="btn small gold doc-play">${icon('play')} اسمع الوثيقة (المرة الأولى)</button> <span class="muted doc-status" aria-live="polite"></span></p></div>`:''}
  ${ex.docRef?`<p class="muted">${icon('headphones')} نفس وثيقة الاستماع اللي فوق — جاوب من اللي سمعته.</p>`:''}
- <p><strong>${i+1}.</strong> ${ex.q}</p>${(ex.audio||ex.audioText)?`<p>${speakBtn(ex.audioText||'',ex.audio||'')}</p>`:''}
+ <p><strong>${i+1}.</strong> ${ex.q}</p>${(ex.audio||ex.audioText)?`<p>${audioCtl(`data-exaudio="${_reg({t:ex.audioText||'',a:ex.audio||''})}"`)}</p>`:''}
  ${ex.type==='input'?`<input class="ex-input" aria-label="إجابتك" placeholder="اكتب إجابتك بالفرنساوي"><p><button type="button" class="btn small ex-check">تحقق</button></p>`
- :shuffle(ex.options.map((o,j)=>[o,j])).map(([o,j])=>`<button type="button" class="opt" data-j="${j}">${esc(o)}</button>`).join('')}
+ :order.map(j=>`<button type="button" class="opt">${esc(ex.options[j])}</button>`).join('')}
  <div class="feedback" aria-live="polite"></div></div>`}
 function wireExercises(root,exercises,onDone,opts={}){let answered=0,correct=0,done=false;
  /* Stage 78: listening document player — full multi-sentence document from
     existing recorded dialogue lines, heard at most twice (DELF/DALF rule).
     A play is counted when it STARTS, so stopping cannot farm replays. */
  root.querySelectorAll('.doc-player').forEach(box=>{
-  let lines=[];try{lines=JSON.parse(box.dataset.doc)}catch(e){}
+  const lines=_exReg.get(+box.dataset.docid)||[];
   let plays=0,playing=false,token=0;
   const btn=box.querySelector('.doc-play'),st=box.querySelector('.doc-status');
   const settle=msg=>{playing=false;
@@ -539,8 +548,9 @@ function wireExercises(root,exercises,onDone,opts={}){let answered=0,correct=0,d
    if(was===null){results[+el.dataset.ex]=false;answered++}
    if(results[+el.dataset.ex])correct++;
    el.querySelectorAll('.opt,.ex-check,.ex-input').forEach(x=>x.disabled=true);
-   el.querySelectorAll('.opt').forEach(x=>{const sel=x.classList.contains('selected');x.classList.remove('selected');
-    if(+x.dataset.j===ex.answer)x.classList.add('right');
+   const ord=_exReg.get(+el.dataset.optid)||[];
+   el.querySelectorAll('.opt').forEach((x,bi)=>{const sel=x.classList.contains('selected');x.classList.remove('selected');
+    if(ord[bi]===ex.answer)x.classList.add('right');
     else if(was===false&&sel)x.classList.add('wrong')});
    const fb=el.querySelector('.feedback');
    fb.className='feedback '+(results[+el.dataset.ex]?'ok':'no');
@@ -553,14 +563,14 @@ function wireExercises(root,exercises,onDone,opts={}){let answered=0,correct=0,d
    el.querySelector('.feedback').textContent=(ok?'صح! ':'مش صح. ')+ex.why;
    opts.onProgress&&opts.onProgress(answered,exercises.length);
    maybeDone()};
-  el.querySelectorAll('.opt').forEach(btn=>btn.onclick=()=>{const j=+btn.dataset.j;
+  el.querySelectorAll('.opt').forEach((btn,bi)=>btn.onclick=()=>{const j=(_exReg.get(+el.dataset.optid)||[])[bi];
    if(opts.exam){/* exam validity: no right/wrong feedback until submit; answer changeable */
     const first=results[+el.dataset.ex]===null;
     el.querySelectorAll('.opt').forEach(x=>x.classList.remove('selected'));
     btn.classList.add('selected');results[+el.dataset.ex]=(j===ex.answer);
     if(first)answered++;opts.onProgress&&opts.onProgress(answered,exercises.length);return}
    btn.classList.add(j===ex.answer?'right':'wrong');
-   el.querySelectorAll('.opt').forEach(x=>{if(+x.dataset.j===ex.answer)x.classList.add('right')});finish(j===ex.answer)});
+   const ord=_exReg.get(+el.dataset.optid)||[];el.querySelectorAll('.opt').forEach((x,bi)=>{if(ord[bi]===ex.answer)x.classList.add('right')});finish(j===ex.answer)});
   const fold=v=>v.trim().toLowerCase().replace(/[’]/g,"'").normalize('NFD').replace(/[\u0300-\u036f]/g,'');
   const chk=el.querySelector('.ex-check');if(chk){chk.onclick=()=>finish(ex.accept.map(fold).includes(fold(el.querySelector('.ex-input').value)));
    el.querySelector('.ex-input').addEventListener('keydown',e=>{if(e.key==='Enter')chk.click()})}});
@@ -696,7 +706,7 @@ function viewLevel(lv){const L=D[lv];if(!L)return view404();
  </div></section>
  <section class="block"><h3 class="title">${icon('play','section-icon')} فيديوهات حوارات ومواقف — مستوى ${lv}</h3>
  <p class="muted">اسمع الموقف واقرأ الترجمة تحت كل جملة، وبعدين عيده وكرر بصوت عالي. فيديوهات كرتون متحركة بمونتاج سينمائي: لقطات قريبة على اللي بيتكلم ورد فعل اللي بيسمع، الشخصيات بتمثّل بإيديها وتعبيرات وشها وهي بتتكلم بصوتين، وكل كلمة فرنساوي بتتلوّن وهي بتتقال مع ترجمتها بالعربي، ومن غير موسيقى خالص.</p>
- <div class="video-grid">${[1,2,3,4,5,6,7,8,9,10,11,12].map(n=>{const uu=L.units[n-1];return `<figure class="video-card"><video controls preload="none" playsinline aria-label="فيديو حوار فرنسي بالترجمة" poster="assets/photos/${['croissant','cafe','study','library','library','croissant','eiffel','hero-paris','hero-paris','study','study','eiffel'][n-1]}-sm.webp" src="videos/${lv.toLowerCase()}-${n}.mp4?v=97"></video><figcaption>وحدة ${n}: ${esc(uu.titleAr)}</figcaption></figure>`}).join('')}</div></section>
+ <div class="video-grid">${[1,2,3,4,5,6,7,8,9,10,11,12].map(n=>{const uu=L.units[n-1];return `<figure class="video-card"><video controls preload="none" playsinline aria-label="فيديو حوار فرنسي بالترجمة" poster="assets/photos/${['croissant','cafe','study','library','library','croissant','eiffel','hero-paris','hero-paris','study','study','eiffel'][n-1]}-sm.webp" src="videos/${lv.toLowerCase()}-${n}.mp4?v=98"></video><figcaption>وحدة ${n}: ${esc(uu.titleAr)}</figcaption></figure>`}).join('')}</div></section>
  <section class="block"><h3 class="title">${icon('globe','section-icon')} تعبيرات وثقافة — مستوى ${lv}</h3>
  <p class="muted">32 تعبيرًا اصطلاحيًا و16 تعبير عامية وسجلات كلام و8 ملاحظات ثقافية عن فرنسا والعالم الناطق بالفرنساوي، كلها بصوتها المسجل وعلى قد مستواك.</p>
  <p><a class="btn" href="#/culture/${lv}">افتح تعبيرات وثقافة ${lv}</a></p></section>`}
@@ -813,7 +823,7 @@ function viewLesson(lv,id){const L=D[lv],u=L?.units.find(x=>x.id===+id);if(!u)re
   if(deep.dialogue&&deep.dialogue.length)steps.push(['حوار موقف كامل','message','step-deep-dialogue',
    `<p class="muted">موقف حقيقي كامل — اسمع كل سطر وكرره، وبعدين مثّل الحوار بصوت عالي لوحدك.</p><div class="dialogue">
    ${deep.dialogue.map((d,i)=>`<div class="bubble ${i%2?'alt':''}"><span class="fr" lang="fr">${esc(d[1])}</span> ${speakBtn(d[1])}<br><span class="muted">${esc(d[2])}</span></div>`).join('')}</div>
-   ${`<p class="muted">نفس الموقف فيديو كرتون متحرك بالترجمة:</p><figure class="video-card lesson-video"><video controls preload="none" playsinline aria-label="فيديو حوار فرنسي بالترجمة" src="videos/${lv.toLowerCase()}-${u.id}.mp4?v=97"></video></figure>`}`]);
+   ${`<p class="muted">نفس الموقف فيديو كرتون متحرك بالترجمة:</p><figure class="video-card lesson-video"><video controls preload="none" playsinline aria-label="فيديو حوار فرنسي بالترجمة" src="videos/${lv.toLowerCase()}-${u.id}.mp4?v=98"></video></figure>`}`]);
   if(deep.dialogue&&deep.dialogue.length>=6)steps.push(['تدريب استماع','volume','step-listening',
    `<p class="muted">اسمع الجملة من غير ما تقرأها، واختار معناها الصح. ده تدريب ودنك على الفرنساوي الحقيقي — عيد الصوت وبطّئه لو احتجت.</p><div id="listenBox"></div><div id="listenResult"></div>`]);
   if(deep.reading)steps.push(['قراءة موسّعة','book','step-deep-reading',
@@ -1161,11 +1171,12 @@ function viewExam(lv){if(!D[lv])return view404();
  وبعدها إنتاج كتابي بعدد كلمات ${examName} الرسمي وشفهي بمؤقت تحضير، بتقييم ذاتي. الوقت: <strong>${minutes} دقيقة</strong>، ولما يخلص الامتحان هيتسلم لوحده.
  مافيش تصحيح فوري أثناء الامتحان — هتعرف الصح والغلط بعد التسليم بس، وتقدر تغيّر إجابتك قبل ما تسلّم. النجاح في المحاكاة من 50% في المجموع، وبشرط ما تنزلش عن 5/25 (20%) في أي مهارة، زي الامتحان الحقيقي. <strong>وبوابة الانتقال في MF أعلى: 70% على الأقل</strong> عشان نرشّح لك المستوى اللي بعده.</p>
  <div class="skill-chips">${['vocab','grammar','listening','reading','writing','speaking'].map(k=>`<span class="pill">${icon(SKILLS[k][1])} ${SKILLS[k][0]}</span>`).join('')}</div>
- <div class="exam-security">${icon('shield','section-icon')}<div><strong>نظام أمان الامتحان — اقرا قبل ما تبدأ:</strong>
+ <div class="exam-security">${icon('shield','section-icon')}<div><strong>قواعد محاولة الامتحان — اقرا قبل ما تبدأ:</strong>
  <ul><li>أول ما الامتحان يبدأ، ما تخرجش منه وما تبدّلش التبويب أو التطبيق وما تقفلش الصفحة.</li>
  <li>الخروج أو تبديل التبويب <strong>يلغي المحاولة ومش هتتحسب</strong>، ولو رجعت هتبدأ من الأول — زي منصات الامتحانات التعليمية.</li>
  <li>زرار الرجوع وأي رابط لصفحة تانية هيطلب تأكيد، والتأكيد معناه إلغاء المحاولة.</li>
- <li>فقدان تركيز النافذة مرة = تحذير، والتانية = إلغاء. النسخ والقائمة الجانبية وروابط بره الموقع مقفولة أثناء الامتحان.</li></ul>
+ <li>فقدان تركيز النافذة مرة = تحذير، والتانية = إلغاء. النسخ والقائمة الجانبية وروابط بره الموقع مقفولة أثناء الامتحان.</li>
+ <li>بصراحة: دي محاكاة تدريبية على جهازك، والقفل ده بيقلل التشتت وبيخلي المحاولة شبه الحقيقية، لكنه مش مراقبة رسمية ومش بيمنع كل طرق الغش — النتيجة قيمتها إنك تقيس نفسك بصدق.</li></ul>
  <label class="exam-fs"><input type="checkbox" id="examFs"> ادخل وضع ملء الشاشة أثناء الامتحان (اختياري — والخروج منه يلغي المحاولة)</label></div></div>
  <p><button class="btn gold" id="startExam">ابدأ الامتحان (${minutes} دقيقة)</button>
  <a class="btn ghost" href="#/level/${lv}">ارجع لخطة ${lv}</a></p></div>`;
@@ -1173,7 +1184,7 @@ function viewExam(lv){if(!D[lv])return view404();
   main.innerHTML=`<h2 class="title">${icon('grad','section-icon')} امتحان ${lv} — محاكاة ${examName}</h2>
   <div class="exam-bar" role="timer" aria-label="الوقت المتبقي">
    <span class="exam-clock">${icon('compass')} <strong id="examClock">${minutes}:00</strong></span>
-   <span class="exam-lock-badge">${icon('shield')} وضع الامتحان الآمن شغال — الخروج يلغي المحاولة</span>
+   <span class="exam-lock-badge">${icon('shield')} وضع الامتحان شغال — الخروج يلغي المحاولة</span>
    <span id="examProgress">جاوبت 0 من ${ex.length}</span>
    <span class="progress" role="progressbar" aria-label="تقدم الامتحان" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i id="examBar" style="width:0%"></i></span>
    <button type="button" class="btn small ghost" id="examSubmit">سلّم دلوقتي</button></div>
@@ -1300,7 +1311,7 @@ function viewExams(lv,kind){
    <h3>تدريب كتابة وتحدث ${lv}</h3><p>مهام إضافية بنماذج وقوائم مراجعة ذاتية على نمط DELF/DALF.</p>
    <span class="text-link">افتح المهام ←</span></a>
    <a class="tool" href="#/exam/${lv}"><span class="tool-icon">${icon('shield')}</span>
-   <h3>امتحان نهاية مستوى ${lv}</h3><p>المحاكاة الكاملة بنظام أمان الامتحان وبوابة انتقال 70%.</p>
+   <h3>امتحان نهاية مستوى ${lv}</h3><p>المحاكاة الكاملة بقواعد محاولة الامتحان وبوابة انتقال 70%.</p>
    ${state.tests['exam-'+lv]!=null?`<span class="pill">${icon('check')} أحسن نتيجة: ${state.tests['exam-'+lv]}%</span>`:''}
    <span class="text-link">ابدأ المحاكاة ←</span></a>
   </div>`;
@@ -2587,8 +2598,8 @@ function viewDashboard(){const done=Object.keys(state.done).length;checkBadges()
    const clean=cleanState(parsed);
    const summary=`وحدات مكتملة: ${Object.keys(clean.done).length} · بطاقات مراجعة: ${Object.keys(clean.srs).length} · XP: ${clean.xp}`;
    if(!confirm('استيراد التقدم ده هيستبدل تقدمك الحالي على الجهاز ده.\n'+summary+'\nمتأكد؟'))return;
-   state=clean;save();toast('تم استيراد التقدم');viewDashboard()}).catch(()=>toast('مقدرناش نقرأ الملف'))};
- $('#resetBtn').onclick=()=>{if(confirm('متأكد؟ هيتمسح كل تقدمك.')){state=cleanState(null);save();viewDashboard()}}}
+   clean.resetAt=Date.now();state=clean;save();toast('تم استيراد التقدم');viewDashboard()}).catch(()=>toast('مقدرناش نقرأ الملف'))};
+ $('#resetBtn').onclick=()=>{if(confirm('متأكد؟ هيتمسح كل تقدمك.')){state=cleanState({resetAt:Date.now()});save();viewDashboard()}}}
 
 /* Study plan generated from current level + target + minutes/day (CEFR hours). */
 const LEVEL_HOURS_NUM={A1:100,A2:150,B1:150,B2:200,C1:200,C2:300}; /* per-level hours; cumulative 100/250/400/600/800/1100 (CECRL spec) */
@@ -2973,6 +2984,10 @@ function renderBreadcrumbs(parts){const el=$('#breadcrumbs');if(!el)return;const
  else if((page==='foundation'||page==='practice'||page==='exams')&&a)crumbs.push(['المستويات','#/levels'],['مستوى '+a,'#/level/'+a],[names[page],'']);
  else if(names[page])crumbs.push([names[page],'']);
  el.innerHTML=crumbs.map((c,i)=>i<crumbs.length-1&&c[1]?`<a href="${c[1]}">${c[0]}</a><span aria-hidden="true">‹</span>`:`<span aria-current="page">${c[0]}</span>`).join('')}
+/* Stage 95: after a sync merge, refresh in-memory state + re-render
+   (never mid-exam: state refresh only, exam DOM untouched). */
+addEventListener('mf:state-synced',()=>{state=cleanState(store.get('state',DEFSTATE));
+ if(!examLock&&typeof router==='function')router()});
 function router(){
  if(examRestoring){examRestoring=false;if(examLock&&location.hash===examLock.hash)return}
  if(examLock&&location.hash!==examLock.hash){const intended=location.hash;
