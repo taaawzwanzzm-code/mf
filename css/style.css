@@ -630,7 +630,7 @@ ul.grammar-form li{margin:.25rem 0}
 }
 /* Verb/tense switch pills wrap cleanly */
 .verb-switch{border-radius:18px;width:auto;max-width:100%}
-.verb-switch button{flex:1 1 auto;min-height:44px}
+.verb-switch button{flex:1 1 42%;min-height:44px;padding:.42rem .4rem;font-size:.92rem}
 /* 44px touch targets everywhere interactive */
 .icon-btn{width:44px;height:44px;min-width:44px;min-height:44px}
 .back-btn{min-height:44px}

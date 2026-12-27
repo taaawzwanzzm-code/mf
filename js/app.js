@@ -1,5 +1,5 @@
 'use strict';
-const MF_BUILD=83;
+const MF_BUILD=84;
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const LEVELS=['A1','A2','B1','B2','C1','C2'];
@@ -242,8 +242,8 @@ let muted=store.get('muted',false);
 /* Stage 22: heavy data (deep vocab, culture, reading-comp, extra phrases,
    audio map ≈1.9MB) loads after first paint / on demand, not upfront.
    The service worker still precaches it in the background for offline. */
-const MF_LAZY={audio:'data/audio-map.js?v=83',extra:'data/extra.js?v=83',culture:'data/culture.js?v=83',rc:'data/reading-comp.js?v=83',
- libA:'data/library-a.js?v=83',libX:'data/library-extra.js?v=83',slang:'data/slang.js?v=83',libB:'data/library-b.js?v=83',libC:'data/library-c.js?v=83',lib31a:'data/library31-a.js?v=83',lib31b:'data/library31-b.js?v=83',lib51:'data/library51.js?v=83',lib73:'data/library73.js?v=83',practice:'data/practice31.js?v=83',foundA:'data/found35-a.js?v=83',foundB:'data/found35-b.js?v=83',foundC:'data/found35-c.js?v=83',deepA1:'data/deep-a1.js?v=83',deepA2:'data/deep-a2.js?v=83',deepB1:'data/deep-b1.js?v=83',deepB2:'data/deep-b2.js?v=83',deepC1:'data/deep-c1.js?v=83',deepC2:'data/deep-c2.js?v=83',freedict:'data/free-dict.js?v=83',gram75:'data/gram75.js?v=83',exam78:'data/exam78.js?v=83'};
+const MF_LAZY={audio:'data/audio-map.js?v=84',extra:'data/extra.js?v=84',culture:'data/culture.js?v=84',rc:'data/reading-comp.js?v=84',
+ libA:'data/library-a.js?v=84',libX:'data/library-extra.js?v=84',slang:'data/slang.js?v=84',libB:'data/library-b.js?v=84',libC:'data/library-c.js?v=84',lib31a:'data/library31-a.js?v=84',lib31b:'data/library31-b.js?v=84',lib51:'data/library51.js?v=84',lib73:'data/library73.js?v=84',practice:'data/practice31.js?v=84',foundA:'data/found35-a.js?v=84',foundB:'data/found35-b.js?v=84',foundC:'data/found35-c.js?v=84',deepA1:'data/deep-a1.js?v=84',deepA2:'data/deep-a2.js?v=84',deepB1:'data/deep-b1.js?v=84',deepB2:'data/deep-b2.js?v=84',deepC1:'data/deep-c1.js?v=84',deepC2:'data/deep-c2.js?v=84',freedict:'data/free-dict.js?v=84',gram75:'data/gram75.js?v=84',exam78:'data/exam78.js?v=84'};
 const _lazyDone={};
 /* Stage 53 load safeguards: every dynamic script gets a 20s timeout and
    one retry; failure resolves false (never hangs, never loops) and the
@@ -293,7 +293,7 @@ function idlePreload(){const c=navigator.connection;
 function speakTTS(text,slow){try{const u=new SpeechSynthesisUtterance(text);
  u.lang='fr-FR';u.rate=slow?.65:.92;speechSynthesis.cancel();speechSynthesis.speak(u)}catch(e){}}
 function beep(ok=true){if(muted)return;try{const ctx=beep.ctx||(beep.ctx=new(window.AudioContext||window.webkitAudioContext)());const o=ctx.createOscillator(),g=ctx.createGain();o.frequency.value=ok?880:220;g.gain.setValueAtTime(.08,ctx.currentTime);g.gain.exponentialRampToValueAtTime(.001,ctx.currentTime+.18);o.connect(g).connect(ctx.destination);o.start();o.stop(ctx.currentTime+.2)}catch(e){}}
-let curAudio=null,curCtl=null,curSlow=false;
+let curAudio=null,curCtl=null,curSlow=false,curSeq=null;
 const normAudioKey=t=>String(t??'').toLowerCase().replace(/[\u2019\u2018`]/g,"'")
  .replace(/[«»"\u201c\u201d]/g,'').replace(/\s+/g,' ').replace(/\s+([.,!?;:])/g,'$1')
  .trim().replace(/[.!?…]+$/,'').trim();
@@ -307,8 +307,31 @@ function resolveAudio(text,audioFile){
 function clearCtl(){if(curCtl){curCtl.classList.remove('playing','paused','slow-on');
  const pb=curCtl.querySelector('[data-act="play"]');
  if(pb){pb.innerHTML=icon('play')+'<span class="ac-play-label">اسمع</span>';pb.setAttribute('aria-label','تشغيل الصوت')}curCtl=null}curSlow=false}
-function stopAudio(){if(curAudio){try{curAudio.pause();curAudio.currentTime=0}catch(e){}curAudio=null}
+function stopAudio(){curSeq=null;if(curAudio){try{curAudio.pause();curAudio.currentTime=0}catch(e){}curAudio=null}
  clearCtl();try{speechSynthesis.cancel()}catch(e){}}
+/* Stage 81: compound tenses play two recorded clips back to back
+   (auxiliary form + participe passé), reusing existing recordings
+   instead of one new file per compound form. */
+function speakSeq(parts,slow=false,ctl=null){
+ if(!window.MF_AUDIO_MAP){loadLazy('audio').then(ok=>{if(ok)speakSeq(parts,slow,ctl);else speakTTS(parts.join(' '),slow)});return}
+ if(ctl&&curCtl===ctl&&curSeq&&curAudio&&!curAudio.ended){
+  if(slow===curSlow){if(curAudio.paused){curAudio.play().catch(()=>{});ctl.classList.add('playing');ctl.classList.remove('paused')}
+   else{curAudio.pause();ctl.classList.remove('playing');ctl.classList.add('paused')}}
+  else{curSlow=slow;curAudio.playbackRate=slow?.65:1;ctl.classList.toggle('slow-on',!!slow);
+   if(curAudio.paused){curAudio.play().catch(()=>{});ctl.classList.add('playing');ctl.classList.remove('paused')}}
+  return}
+ stopAudio();const seq={parts,i:0};curSeq=seq;curCtl=ctl;curSlow=!!slow;
+ if(ctl){ctl.classList.add('playing');ctl.classList.toggle('slow-on',!!slow);
+  const pb=ctl.querySelector('[data-act="play"]');if(pb){pb.innerHTML=icon('pause')+'<span class="ac-play-label">وقف</span>';pb.setAttribute('aria-label','إيقاف مؤقت')}}
+ const step=()=>{if(curSeq!==seq)return;
+  if(seq.i>=parts.length){curSeq=null;curAudio=null;clearCtl();return}
+  const file=resolveAudio(parts[seq.i],'');
+  if(!file){curSeq=null;curAudio=null;clearCtl();speakTTS(parts.join(' '),slow);return}
+  const a=new Audio(file);curAudio=a;a.playbackRate=curSlow?.65:1;try{a.preservesPitch=true}catch(e){}
+  a.onended=()=>{seq.i++;step()};
+  a.onerror=()=>{if(curSeq===seq){curSeq=null;curAudio=null;clearCtl();speakTTS(parts.join(' '),slow)}};
+  a.play().catch(()=>{if(curSeq===seq){curSeq=null;curAudio=null;clearCtl();speakTTS(parts.join(' '),slow)}})};
+ step()}
 function speak(text,slow=false,audioFile='',ctl=null){
  const file=resolveAudio(text,audioFile);
  if(!file&&!audioFile&&!window.MF_AUDIO_MAP){loadLazy('audio').then(ok=>{if(ok)speak(text,slow,audioFile,ctl);else speakTTS(text,slow)});return}
@@ -334,12 +357,15 @@ function speak(text,slow=false,audioFile='',ctl=null){
  a.onended=()=>{if(curAudio===a){curAudio=null;clearCtl()}};
  a.onerror=fallback;
  a.play().catch(fallback)}
-const speakBtn=(text,audio='')=>`<span class="audio-ctl" role="group" aria-label="أدوات الصوت"><button type="button" class="ac-btn ac-play" data-act="play" data-speak="${esc(text)}" data-audio="${esc(audio)}" aria-label="تشغيل الصوت" title="اسمع النطق">${icon('play')}<span class="ac-play-label">اسمع</span></button><button type="button" class="ac-btn ac-stop" data-act="stop" aria-label="إيقاف الصوت" title="إيقاف">${icon('stop')}</button><button type="button" class="ac-btn ac-slow" data-act="slow" data-speak="${esc(text)}" data-audio="${esc(audio)}" aria-label="نطق بطيء" title="ببطء">${icon('gauge')}<span class="ac-slow-label">بطيء</span></button></span>`;
+const audioCtl=attrs=>`<span class="audio-ctl" role="group" aria-label="أدوات الصوت"><button type="button" class="ac-btn ac-play" data-act="play" ${attrs} aria-label="تشغيل الصوت" title="اسمع النطق">${icon('play')}<span class="ac-play-label">اسمع</span></button><button type="button" class="ac-btn ac-stop" data-act="stop" aria-label="إيقاف الصوت" title="إيقاف">${icon('stop')}</button><button type="button" class="ac-btn ac-slow" data-act="slow" ${attrs} aria-label="نطق بطيء" title="ببطء">${icon('gauge')}<span class="ac-slow-label">بطيء</span></button></span>`;
+const speakBtnSeq=parts=>audioCtl(`data-seq="${esc(JSON.stringify(parts))}"`);
+const speakBtn=(text,audio='')=>audioCtl(`data-speak="${esc(text)}" data-audio="${esc(audio)}"`);
 document.addEventListener('click',e=>{
  const stop=e.target.closest('[data-act="stop"]');
  if(stop){stopAudio();return}
- const b=e.target.closest('[data-speak]');
- if(b)speak(b.dataset.speak,b.dataset.act==='slow',b.dataset.audio,b.closest('.audio-ctl'))});
+ const b=e.target.closest('[data-speak],[data-seq]');
+ if(b&&b.dataset.seq){try{speakSeq(JSON.parse(b.dataset.seq),b.dataset.act==='slow',b.closest('.audio-ctl'))}catch(e){}}
+ else if(b)speak(b.dataset.speak,b.dataset.act==='slow',b.dataset.audio,b.closest('.audio-ctl'))});
 /* theme/sound/menu */
 function syncTop(){const dark=document.documentElement.dataset.theme==='dark';
  const tb=$('#themeBtn');
@@ -639,7 +665,7 @@ function viewLevel(lv){const L=D[lv];if(!L)return view404();
  </div></section>
  <section class="block"><h3 class="title">${icon('play','section-icon')} فيديوهات حوارات ومواقف — مستوى ${lv}</h3>
  <p class="muted">اسمع الموقف واقرأ الترجمة تحت كل جملة، وبعدين عيده وكرر بصوت عالي. فيديوهات كرتون متحركة بمونتاج سينمائي: لقطات قريبة على اللي بيتكلم ورد فعل اللي بيسمع، الشخصيات بتمثّل بإيديها وتعبيرات وشها وهي بتتكلم بصوتين، وكل كلمة فرنساوي بتتلوّن وهي بتتقال مع ترجمتها بالعربي، ومن غير موسيقى خالص.</p>
- <div class="video-grid">${[1,2,3,4,5,6,7,8,9,10,11,12].map(n=>{const uu=L.units[n-1];return `<figure class="video-card"><video controls preload="none" playsinline aria-label="فيديو حوار فرنسي بالترجمة" poster="assets/photos/${['croissant','cafe','study','library','library','croissant','eiffel','hero-paris','hero-paris','study','study','eiffel'][n-1]}-sm.webp" src="videos/${lv.toLowerCase()}-${n}.mp4?v=83"></video><figcaption>وحدة ${n}: ${esc(uu.titleAr)}</figcaption></figure>`}).join('')}</div></section>
+ <div class="video-grid">${[1,2,3,4,5,6,7,8,9,10,11,12].map(n=>{const uu=L.units[n-1];return `<figure class="video-card"><video controls preload="none" playsinline aria-label="فيديو حوار فرنسي بالترجمة" poster="assets/photos/${['croissant','cafe','study','library','library','croissant','eiffel','hero-paris','hero-paris','study','study','eiffel'][n-1]}-sm.webp" src="videos/${lv.toLowerCase()}-${n}.mp4?v=84"></video><figcaption>وحدة ${n}: ${esc(uu.titleAr)}</figcaption></figure>`}).join('')}</div></section>
  <section class="block"><h3 class="title">${icon('globe','section-icon')} تعبيرات وثقافة — مستوى ${lv}</h3>
  <p class="muted">32 تعبيرًا اصطلاحيًا و16 تعبير عامية وسجلات كلام و8 ملاحظات ثقافية عن فرنسا والعالم الناطق بالفرنساوي، كلها بصوتها المسجل وعلى قد مستواك.</p>
  <p><a class="btn" href="#/culture/${lv}">افتح تعبيرات وثقافة ${lv}</a></p></section>`}
@@ -751,7 +777,7 @@ function viewLesson(lv,id){const L=D[lv],u=L?.units.find(x=>x.id===+id);if(!u)re
   if(deep.dialogue&&deep.dialogue.length)steps.push(['حوار موقف كامل','message','step-deep-dialogue',
    `<p class="muted">موقف حقيقي كامل — اسمع كل سطر وكرره، وبعدين مثّل الحوار بصوت عالي لوحدك.</p><div class="dialogue">
    ${deep.dialogue.map((d,i)=>`<div class="bubble ${i%2?'alt':''}"><span class="fr" lang="fr">${esc(d[1])}</span> ${speakBtn(d[1])}<br><span class="muted">${esc(d[2])}</span></div>`).join('')}</div>
-   ${`<p class="muted">نفس الموقف فيديو كرتون متحرك بالترجمة:</p><figure class="video-card lesson-video"><video controls preload="none" playsinline aria-label="فيديو حوار فرنسي بالترجمة" src="videos/${lv.toLowerCase()}-${u.id}.mp4?v=83"></video></figure>`}`]);
+   ${`<p class="muted">نفس الموقف فيديو كرتون متحرك بالترجمة:</p><figure class="video-card lesson-video"><video controls preload="none" playsinline aria-label="فيديو حوار فرنسي بالترجمة" src="videos/${lv.toLowerCase()}-${u.id}.mp4?v=84"></video></figure>`}`]);
   if(deep.dialogue&&deep.dialogue.length>=6)steps.push(['تدريب استماع','volume','step-listening',
    `<p class="muted">اسمع الجملة من غير ما تقرأها، واختار معناها الصح. ده تدريب ودنك على الفرنساوي الحقيقي — عيد الصوت وبطّئه لو احتجت.</p><div id="listenBox"></div><div id="listenResult"></div>`]);
   if(deep.reading)steps.push(['قراءة موسّعة','book','step-deep-reading',
@@ -1161,17 +1187,24 @@ function dedupeEx(list,n){const seen=new Set(),out=[];
   if(seen.has(k))continue;seen.add(k);out.push(ex);if(out.length>=n)break}
  return out}
 function conjugationExercise(lv){const verbs=Object.keys(VERBS);
- const maxTense={A1:['present'],A2:['present','passe','imparfait','futur'],
-  B1:['present','passe','imparfait','futur','conditionnel','subjonctif'],
-  B2:['present','passe','imparfait','futur','conditionnel','subjonctif'],
-  C1:['present','passe','imparfait','futur','conditionnel','subjonctif'],
-  C2:['present','passe','imparfait','futur','conditionnel','subjonctif']}[lv];
- const v=sample(verbs,1)[0],tense=sample(maxTense,1)[0],i=Math.floor(Math.random()*6);
- const forms=VERBS[v][tense];
- const others=sample(verbs.filter(x=>x!==v),2).map(x=>VERBS[x][tense][i]);
- const opts=shuffle([forms[i],...others,forms[(i+2)%6]]);
- return{q:`صرف <span class="fr" lang="fr">${v}</span> (${VERB_BASE[v].ar}) في ${TENSES[tense][0]} مع <span class="fr" lang="fr">${PERSONS[i]}</span>:`,
-  options:opts,answer:opts.indexOf(forms[i]),why:`الصواب: ${forms[i]}.`,lv,skill:'grammar'}}
+ const maxTense={A1:['present','imperatif'],
+  A2:['present','imperatif','passe','imparfait','futur'],
+  B1:['present','imperatif','passe','imparfait','futur','conditionnel','subjonctif','plusque'],
+  B2:['present','imperatif','passe','imparfait','futur','conditionnel','subjonctif','plusque','futurant','condpasse'],
+  C1:['present','imperatif','passe','imparfait','futur','conditionnel','subjonctif','plusque','futurant','condpasse','subjpasse'],
+  C2:['present','imperatif','passe','imparfait','futur','conditionnel','subjonctif','plusque','futurant','condpasse','subjpasse']}[lv];
+ for(let attempt=0;attempt<30;attempt++){
+  const v=sample(verbs,1)[0],tense=sample(maxTense,1)[0];
+  const forms=VERBS[v][tense];if(!forms)continue; /* pouvoir has no imperative */
+  const i=Math.floor(Math.random()*forms.length);
+  const others=[...new Set(sample(verbs.filter(x=>x!==v&&VERBS[x][tense]),6)
+   .map(x=>VERBS[x][tense][i]).concat(forms[(i+2)%forms.length]))].filter(x=>x!==forms[i]);
+  if(others.length<3)continue;
+  const opts=shuffle([forms[i],...others.slice(0,3)]);
+  const person=tense==='imperatif'?['tu','nous','vous'][i]:PERSONS[i];
+  return{q:`صرف <span class="fr" lang="fr">${v}</span> (${VERB_BASE[v].ar}) في ${TENSES[tense][0]} مع <span class="fr" lang="fr">${person}</span>:`,
+   options:opts,answer:opts.indexOf(forms[i]),why:`الصواب: ${forms[i]}.`,lv,skill:'grammar'}}
+ return conjugationExercise('A1')}
 function sectionExamQuestions(lv,kind){
  const gen=(fn,count)=>dedupeEx(Array.from({length:count*3},fn),count);
  if(kind==='vocab')return gen(()=>vocabExercise(lv),20);
@@ -1462,50 +1495,145 @@ attendre:{ar:'ينتظر',present:['j’attends','tu attends','il attend','nous 
  futur:['j’attendrai','tu attendras','il attendra','nous attendrons','vous attendrez','ils attendront'],imp:'attend',subj:['attend','attend']},
 choisir:{ar:'يختار',present:['je choisis','tu choisis','il choisit','nous choisissons','vous choisissez','ils choisissent'],
  passe:['j’ai choisi','tu as choisi','il a choisi','nous avons choisi','vous avez choisi','ils ont choisi'],
- futur:['je choisirai','tu choisiras','il choisira','nous choisirons','vous choisirez','ils choisiront'],imp:'choisiss',subj:['choisiss','choisiss']}};
+ futur:['je choisirai','tu choisiras','il choisira','nous choisirons','vous choisirez','ils choisiront'],imp:'choisiss',subj:['choisiss','choisiss']},
+/* Stage 81: six more essential verbs (30 total). */
+appeler:{ar:'ينادي / يتصل بـ',present:['j’appelle','tu appelles','il appelle','nous appelons','vous appelez','ils appellent'],
+ passe:['j’ai appelé','tu as appelé','il a appelé','nous avons appelé','vous avez appelé','ils ont appelé'],
+ futur:['j’appellerai','tu appelleras','il appellera','nous appellerons','vous appellerez','ils appelleront'],imp:'appel',subj:['appell','appel']},
+acheter:{ar:'يشتري',present:['j’achète','tu achètes','il achète','nous achetons','vous achetez','ils achètent'],
+ passe:['j’ai acheté','tu as acheté','il a acheté','nous avons acheté','vous avez acheté','ils ont acheté'],
+ futur:['j’achèterai','tu achèteras','il achètera','nous achèterons','vous achèterez','ils achèteront'],imp:'achet',subj:['achèt','achet']},
+boire:{ar:'يشرب',present:['je bois','tu bois','il boit','nous buvons','vous buvez','ils boivent'],
+ passe:['j’ai bu','tu as bu','il a bu','nous avons bu','vous avez bu','ils ont bu'],
+ futur:['je boirai','tu boiras','il boira','nous boirons','vous boirez','ils boiront'],imp:'buv',subj:['boiv','buv']},
+tenir:{ar:'يمسك / يتمسك بـ',present:['je tiens','tu tiens','il tient','nous tenons','vous tenez','ils tiennent'],
+ passe:['j’ai tenu','tu as tenu','il a tenu','nous avons tenu','vous avez tenu','ils ont tenu'],
+ futur:['je tiendrai','tu tiendras','il tiendra','nous tiendrons','vous tiendrez','ils tiendront'],imp:'ten',subj:['tienn','ten']},
+suivre:{ar:'يتبع / يتابع',present:['je suis','tu suis','il suit','nous suivons','vous suivez','ils suivent'],
+ passe:['j’ai suivi','tu as suivi','il a suivi','nous avons suivi','vous avez suivi','ils ont suivi'],
+ futur:['je suivrai','tu suivras','il suivra','nous suivrons','vous suivrez','ils suivront'],imp:'suiv',subj:['suiv','suiv']},
+vivre:{ar:'يعيش',present:['je vis','tu vis','il vit','nous vivons','vous vivez','ils vivent'],
+ passe:['j’ai vécu','tu as vécu','il a vécu','nous avons vécu','vous avez vécu','ils ont vécu'],
+ futur:['je vivrai','tu vivras','il vivra','nous vivrons','vous vivrez','ils vivront'],imp:'viv',subj:['viv','viv']}};
+/* Stage 81 irregular highlights: what makes each verb special, in Arabic. */
+const VERB_NOTES={
+être:'شاذ بالكامل: suis/es/est/sommes/êtes/sont، والماضي الناقص j’étais، والمنصوب que je sois، والأمر sois !',
+avoir:'شاذ: j’ai/as/a/avons/avez/ont، والمستقبل j’aurai، والمنصوب que j’aie، والأمر aie !',
+aller:'ثلاثة جذور: je vais / nous allons / j’irai، وبياخد être في الماضي (je suis allé)، والأمر va ! مش vas.',
+faire:'nous faisons وvous faites وils font شاذة، والمستقبل je ferai، والمنصوب que je fasse.',
+parler:'منتظم من مجموعة -er: النموذج اللي تقيس عليه باقي أفعال -er.',
+finir:'منتظم من مجموعة -ir بـ -iss-: nous finissons، واسم المفعول fini.',
+vendre:'منتظم من مجموعة -re: je vends / il vend من غير نهاية، واسم المفعول vendu.',
+pouvoir:'je peux / nous pouvons / ils peuvent، والمستقبل je pourrai، والمنصوب que je puisse — ومالوش صيغة أمر مستخدمة.',
+vouloir:'je veux / nous voulons / ils veulent، والمنصوب que je veuille، والأمر الرسمي veuillez (veuillez patienter).',
+venir:'je viens / nous venons / ils viennent، والمستقبل je viendrai، وبياخد être (je suis venu).',
+devoir:'je dois / nous devons / ils doivent، واسم المفعول dû بعلامة ^ عشان يفرق عن du.',
+savoir:'je sais، والمستقبل je saurai، والمنصوب que je sache، والأمر sache !',
+prendre:'je prends / nous prenons / ils prennent (n بتتضاعف)، واسم المفعول pris.',
+mettre:'je mets / nous mettons، واسم المفعول mis — زي prendre بالظبط في النمط.',
+dire:'vous dites شاذة (مش disez)، واسم المفعول dit.',
+voir:'je vois / nous voyons / ils voient، والمستقبل je verrai بـ r مضاعفة.',
+connaître:'je connais / nous connaissons، وعلامة ^ في il connaît، واسم المفعول connu.',
+écrire:'j’écris / nous écrivons (v بتظهر في الجمع)، واسم المفعول écrit.',
+lire:'je lis / nous lisons، واسم المفعول lu القصير.',
+ouvrir:'بيتصرف زي -er في المضارع (j’ouvre)، واسم المفعول ouvert، والأمر ouvre ! من غير s.',
+partir:'je pars / nous partons، وبياخد être (je suis parti).',
+dormir:'je dors / nous dormons: حرف m بيختفي في المفرد.',
+attendre:'منتظم من مجموعة -re زي vendre، واسم المفعول attendu.',
+choisir:'منتظم من مجموعة -ir بـ -iss- زي finir، واسم المفعول choisi.',
+appeler:'الـ l بتتضاعف: j’appelle / nous appelons، والمستقبل j’appellerai.',
+acheter:'الـ e بتقلب è: j’achète / nous achetons، والمستقبل j’achèterai.',
+boire:'جذران: je bois / nous buvons / ils boivent، واسم المفعول bu.',
+tenir:'je tiens / nous tenons / ils tiennent، والمستقبل je tiendrai — زي venir.',
+suivre:'je suis هنا معناها «أنا أتابع» مش «أنا أكون»! واسم المفعول suivi.',
+vivre:'je vis / nous vivons، واسم المفعول vécu.'};
 const PRON6=['je','tu','il','nous','vous','ils'];
 const withPron=(stem,end,i)=>{const w=stem+end;
  return i===0&&/^[aeiouyàâéèêëîïôöùûü]/i.test(w)?'j’'+w:PRON6[i]+' '+w};
 const IMP_END=['ais','ais','ait','ions','iez','aient'];
 const SUBJ_END=['e','es','e','ions','iez','ent'];
 const VERBS={};
-Object.entries(VERB_BASE).forEach(([v,d])=>{
+const IMP_OVER={être:['sois','soyons','soyez'],avoir:['aie','ayons','ayez'],
+ savoir:['sache','sachons','sachez'],vouloir:['veuille','veuillons','veuillez'],
+ aller:['va','allons','allez'],pouvoir:null};
+const simpleTables=d=>{
  const futStem=d.futur[0].replace(/^(je |j’)/,'').replace(/ai$/,'');
- VERBS[v]={ar:d.ar,present:d.present,passe:d.passe,futur:d.futur,
+ return{present:d.present,futur:d.futur,
   imparfait:IMP_END.map((e,i)=>withPron(d.imp,e,i)),
   conditionnel:IMP_END.map((e,i)=>withPron(futStem,e,i)),
   subjonctif:d.subjForms||SUBJ_END.map((e,i)=>{
    const stem=i===3||i===4?d.subj[1]:d.subj[0];const w=stem+e;
    return i===0&&/^[aeiouyàâéèêëîïôöùûü]/i.test(w)?'que j’'+w:
-    (i===2?'qu’il ':i===5?'qu’ils ':'que '+PRON6[i]+' ')+w})}});
+    (i===2?'qu’il ':i===5?'qu’ils ':'que '+PRON6[i]+' ')+w})}};
+const AUX_TABLES={avoir:simpleTables(VERB_BASE.avoir),être:simpleTables(VERB_BASE.être)};
+Object.entries(VERB_BASE).forEach(([v,d])=>{
+ const{imparfait,conditionnel,subjonctif}=simpleTables(d);
+ /* Stage 81: auxiliary + participe passé, parsed from passé composé.
+    Compound tenses are built from the auxiliary's own tables, and their
+    audio reuses two recorded clips (auxiliary form + participe). */
+ const aux=d.passe[0].startsWith('je suis')?'être':'avoir';
+ const pp=d.passe[0].replace(/^(j’ai|je suis) /,'');
+ const ppPl=d.passe[3].split(' ').pop();
+ const ppAt=i=>(i>=3?ppPl:pp);
+ const compound=auxForms=>auxForms.map((a,i)=>a+' '+ppAt(i));
+ const auxOf=t=>AUX_TABLES[aux][t];
+ /* For être/avoir themselves the auxiliary is avoir (j’ai été / j’ai eu). */
+ const parts={};
+ const withParts=(key,auxForms)=>{parts[key]=auxForms.map((a,i)=>[a,ppAt(i)]);
+  return compound(auxForms)};
+ let imperatif=null;
+ if(v in IMP_OVER)imperatif=IMP_OVER[v];
+ else{let tu=d.present[1].replace(/^tu /,'');
+  if(/es$/.test(tu)&&(v.endsWith('er')||v==='ouvrir'))tu=tu.replace(/s$/,'');
+  imperatif=[tu,d.present[3].replace(/^nous /,''),d.present[4].replace(/^vous /,'')]}
+ VERBS[v]={ar:d.ar,aux,pp,parts,present:d.present,passe:withParts('passe',auxOf('present')),
+  imparfait,futur:d.futur,conditionnel,subjonctif,imperatif,
+  plusque:withParts('plusque',auxOf('imparfait')),
+  futurant:withParts('futurant',auxOf('futur')),
+  condpasse:withParts('condpasse',auxOf('conditionnel')),
+  subjpasse:withParts('subjpasse',auxOf('subjonctif'))}});
 const TENSES={present:['المضارع','Présent','A1','للحاضر والعادة اليومية والحقائق العامة.'],
+ imperatif:['الأمر','Impératif','A1','للطلب والأمر والنصيحة من غير ضمير: Parle ! / Parlons ! / Parlez ! — أفعال -er بتشيل الـ s في المفرد (parle مش parles)، وaller أمرها va.'],
  passe:['الماضي المركب','Passé composé','A2','لحدث خلص في الماضي: avoir أو être في المضارع + اسم المفعول (participe passé). أفعال الحركة زي aller وvenir وpartir بتاخد être واسم المفعول بيتفق مع الفاعل (allé / allée / allés).'],
  imparfait:['الماضي الناقص','Imparfait','A2','للوصف والعادات في الماضي: جذر nous في المضارع + نهايات -ais, -ais, -ait, -ions, -iez, -aient. الاستثناء الوحيد être: j’étais.'],
  futur:['المستقبل البسيط','Futur simple','A2','للي هيحصل بعدين: جذر المستقبل + نهايات -ai, -as, -a, -ons, -ez, -ont.'],
  conditionnel:['الشرطي','Conditionnel présent','B1','للطلب المؤدب والافتراض: جذر المستقبل + نهايات الماضي الناقص. Je voudrais = عايز من فضلك.'],
- subjonctif:['المنصوب','Subjonctif présent','B1','بعد il faut que و je veux que والتعبير عن ضرورة أو رغبة أو شك: جذر ils في المضارع + نهايات -e, -es, -e, -ions, -iez, -ent.']};
+ subjonctif:['المنصوب','Subjonctif présent','B1','بعد il faut que و je veux que والتعبير عن ضرورة أو رغبة أو شك: جذر ils في المضارع + نهايات -e, -es, -e, -ions, -iez, -ent.'],
+ plusque:['الماضي التام','Plus-que-parfait','B1','لحدث حصل قبل حدث تاني في الماضي: avoir/être في الماضي الناقص + اسم المفعول. J’avais déjà mangé quand il est arrivé.'],
+ futurant:['المستقبل التام','Futur antérieur','B2','لحدث هيكون خلص قبل لحظة في المستقبل: avoir/être في المستقبل + اسم المفعول. Quand tu arriveras, j’aurai fini.'],
+ condpasse:['الشرطي الماضي','Conditionnel passé','B2','للندم والافتراض في الماضي: avoir/être في الشرطي + اسم المفعول. J’aurais voulu venir = كنت عايز آجي (وما حصلش).'],
+ subjpasse:['المنصوب الماضي','Subjonctif passé','C1','بعد il faut que لما الحدث خلص قبل الكلام: avoir/être في المنصوب + اسم المفعول، وبيظهر أكتر في الكتابة الرسمية. Je suis content que tu sois venu.']};
 const PERSONS=['je','tu','il/elle','nous','vous','ils/elles'];
 function viewConjugation(){const verbs=Object.keys(VERBS);let tense='present';
  main.innerHTML=`<h2 class="title">${icon('type','section-icon')} مدرب التصريف</h2><div class="card">
- <p class="muted">${verbs.length} فعلًا أساسيًا في ستة أزمنة: المضارع والماضي المركب والماضي الناقص والمستقبل والشرطي والمنصوب، وكل صيغة بصوت فرنسي مسجل. اختر الفعل والزمن، اسمع وكرر، وبعدين اختبر نفسك تحت.</p>
+ <p class="muted">${verbs.length} فعلًا أساسيًا في 11 زمنًا وصيغة: المضارع والأمر والماضي المركب والماضي الناقص والمستقبل والشرطي والمنصوب، وزودنا الماضي التام والمستقبل التام والشرطي الماضي والمنصوب الماضي — وكل صيغة بصوت فرنسي مسجل. اختر الفعل والزمن، اسمع وكرر، وبعدين اختبر نفسك تحت.</p>
  <label>الفعل <select id="verbSel" aria-label="اختر الفعل">${verbs.map(v=>`<option value="${v}">${v} — ${VERB_BASE[v].ar}</option>`).join('')}</select></label>
+ <p id="verbNote" style="margin:.6rem 0 0"></p>
  <div class="verb-switch" role="group" aria-label="اختر الزمن">
  ${Object.entries(TENSES).map(([k,t])=>`<button type="button" data-tense="${k}" aria-pressed="${k==='present'}">${t[0]} · ${t[1]} <span class="pill">${t[2]}</span></button>`).join('')}
  </div>
  <p class="muted" id="tenseNote"></p>
  <div class="table-wrap" id="conjTable"></div>
- <p><button class="btn small ghost" id="conjAll">${icon('volume')} اسمع الست صيغ ورا بعض</button></p></div>
+ <p><button class="btn small ghost" id="conjAll">${icon('volume')} اسمع الصيغ ورا بعض</button></p></div>
  <div class="card" style="margin-top:1rem"><h3>اختبر نفسك</h3><div id="conjQuiz"></div></div>`;
  const render=()=>{const v=$('#verbSel').value,forms=VERBS[v][tense];
   $('#tenseNote').textContent=TENSES[tense][3];
+  $('#verbNote').innerHTML=`<span class="pill">${icon('alert')} انتبه</span> ${esc(VERB_NOTES[v]||'')}
+   <span class="pill">المساعد: <span class="fr" lang="fr">${VERBS[v].aux}</span> + <span class="fr" lang="fr">${esc(VERBS[v].pp)}</span></span>`;
+  if(!forms){$('#conjTable').innerHTML=`<p class="muted">فعل <span class="fr" lang="fr">${v}</span> مالوش صيغة أمر مستخدمة في الفرنساوي — بنستخدم مكانه تركيب تاني زي <span class="fr" lang="fr">il faut</span> أو الشرطي المؤدب <span class="fr" lang="fr">pourriez-vous…</span></p>`;
+   $('#conjQuiz').innerHTML='<p class="muted">اختار زمن تاني عشان تختبر نفسك في الفعل ده.</p>';
+   $('#conjAll').onclick=null;return}
+  const persons=tense==='imperatif'?['tu','nous','vous']:PERSONS;
+  const parts=VERBS[v].parts[tense];
   $('#conjTable').innerHTML=`<table class="conj-table"><thead><tr><th>الضمير</th><th>${TENSES[tense][0]}</th><th>اسمع</th></tr></thead><tbody>
-  ${forms.map((f,i)=>`<tr><td class="fr" lang="fr">${PERSONS[i]}</td><td class="fr" lang="fr"><strong>${esc(f)}</strong></td><td>${speakBtn(f)}</td></tr>`).join('')}</tbody></table>`;
+  ${forms.map((f,i)=>`<tr><td class="fr" lang="fr">${persons[i]}</td><td class="fr" lang="fr"><strong>${esc(f)}</strong></td><td>${parts?speakBtnSeq(parts[i]):speakBtn(f)}</td></tr>`).join('')}</tbody></table>`;
   $('#conjAll').onclick=()=>{let i=0;const step=()=>{if(i>=forms.length||location.hash!=='#/conjugation')return;
-    speak(forms[i]);i++;setTimeout(step,1500)};step()};
-  const i=Math.floor(Math.random()*6);
-  const others=sample(Object.keys(VERBS).filter(x=>x!==v),2).map(x=>VERBS[x][tense][i]);
-  const opts=shuffle([forms[i],...others,VERBS[v][tense][(i+2)%6]]);
-  const ex=[{q:`صرف <span class="fr" lang="fr">${v}</span> (${VERB_BASE[v].ar}) في ${TENSES[tense][0]} مع <span class="fr" lang="fr">${PERSONS[i]}</span>:`,options:opts,answer:opts.indexOf(forms[i]),why:`الصواب: ${forms[i]}.`}];
+    if(parts)speakSeq(parts[i]);else speak(forms[i]);i++;setTimeout(step,1900)};step()};
+  const i=Math.floor(Math.random()*forms.length);
+  const others=[...new Set(sample(Object.keys(VERBS).filter(x=>x!==v&&VERBS[x][tense]),6)
+   .map(x=>VERBS[x][tense][i]).concat(forms[(i+2)%forms.length]))].filter(x=>x!==forms[i]);
+  const opts=shuffle([forms[i],...others.slice(0,3)]);
+  const ex=[{q:`صرف <span class="fr" lang="fr">${v}</span> (${VERB_BASE[v].ar}) في ${TENSES[tense][0]} مع <span class="fr" lang="fr">${persons[i]}</span>:`,options:opts,answer:opts.indexOf(forms[i]),why:`الصواب: ${forms[i]}.`}];
   $('#conjQuiz').innerHTML=ex.map(exerciseHTML).join('');
   wireExercises($('#conjQuiz'),ex,(c)=>{if(c)addXP(5,'للتصريف');
    setTimeout(()=>{if($('#verbSel')&&location.hash==='#/conjugation')render()},1600)})};
@@ -2931,7 +3059,7 @@ function viewHome(){const done=Object.keys(state.done).length;const due=dueCards
    ${[['#/pronunciation','مدرب النطق وتصحيحه','اتكلم بالفرنساوي وخد نتيجتك بالنسبة المئوية وكلمة كلمة — بجمل كل مستوى، أو نطق حر من عندك، وتدريب نطق جوه كل درس.','mic'],
       ['#/exams','امتحانات الأقسام','امتحان مستقل للمفردات والقواعد والاستماع والقراءة والتصريف والنطق في كل مستوى، أسئلة جديدة كل مرة.','grad'],
       ['#/review','المراجعة الذكية','بطاقات بتتكرر قبل ما تنسى، على نظام التكرار المتباعد.','refresh'],
-      ['#/conjugation','مدرب التصريف','24 فعلًا أساسيًا في ستة أزمنة بصوت مسجل، بتدريب سريع.','repeat'],
+      ['#/conjugation','مدرب التصريف','30 فعلًا أساسيًا في 11 زمنًا وصيغة بصوت مسجل، بتدريب سريع وملاحظات على الشواذ.','repeat'],
       ['#/search','بحث وقاموس','دور على أي كلمة بالعربي أو الفرنساوي واسمعها فورًا.','search'],
       ['#/games','ألعاب مفردات','ذاكرة وسمع ومذكر ومؤنث وتحدي سرعة، بمستواك.','game'],
       ['#/plan','خطة دراسة','خطة على قد وقتك، وتقدمك محفوظ على جهازك.','calendar'],

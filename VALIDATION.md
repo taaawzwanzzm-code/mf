@@ -279,3 +279,22 @@ exam recordings.
 - Audio: 312 new spoken texts, 308 new Piper siwis MP3s (sha256[:12] in audio/sent/), 4 reused existing recordings; audio map 17,228 -> 17,536 entries, 0 missing, 0 files under 1 KB. Site files 19,062 -> 19,370 (< 19,500 cap for this stage, Cloudflare 20k).
 - Search/dictionary: slang + culture notes added to allPhrases (previously idioms only), Arabic example/note body searchable, register pill + culture link in dictionary cards; dictionary total 5,400 words + 1,488 phrases/expressions. Culture page shows honest counts (192/96/48 site, 32/16/8 per level).
 - Headless Chrome 390px mobile: culture A1/B2/C2 render 48 items (32 idioms + 16 slang) + 8 notes each, headings show (32)/(8)/(16); search finds new slang (kiffer, la bagnole), new idiom (avoir un coup de cœur, avoir un chat dans la gorge) and culture note by Arabic (العلمانية); dictionary finds se barrer with register pill and example; new idiom audio button fetched MP3 200; overflow 0 on culture/search/dictionary, page errors 0 (only sandbox Google-Fonts tunnel failures). node --check clean on app.js/app.min.js/culture.js/slang.js/audio-map.js; budgets OK (app.min 244.7/255 KB, precache 476.1/495 KB).
+
+## Stage 81 (build 84) — conjugation expansion
+- 30 verbs (24 + appeler/acheter/boire/tenir/suivre/vivre) x 11 tenses/moods
+  (present, impératif, passé composé, imparfait, futur, conditionnel,
+  subjonctif, plus-que-parfait, futur antérieur, conditionnel passé,
+  subjonctif passé) = 1,887 forms (pouvoir: no imperative, stated in UI).
+  Node extraction check: every form present, compound parts join to the
+  displayed form, Arabic irregular note for all 30 verbs.
+- Audio: compound forms reuse two recorded clips (auxiliary + participe)
+  via speakSeq; 296 new spoken texts, 288 new Piper siwis MP3s, 8
+  homophone/plural reuses; audio map 17,536 -> 17,832, 0 missing for all
+  1,019 unique spoken conjugation texts. Site files 19,658 (< 19,700).
+- Headless Chrome 390px: conjugation renders 30 verbs / 11 tense buttons,
+  every tense table + quiz correct (impératif 3 rows, others 6), boire
+  plus-que-parfait seq audio fetched 2 MP3s 200, pouvoir imperative note,
+  conjugation section exams A1/B2/C1 render 20 questions, overflow 0,
+  page/console errors 0, failed requests 0. node --check clean
+  (app.js/app.min.js/audio-map.js); budgets OK after audioCtl refactor
+  (app.min under 255 KB cap).
