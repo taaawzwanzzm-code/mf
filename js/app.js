@@ -1,5 +1,5 @@
 'use strict';
-const MF_BUILD=139;
+const MF_BUILD=140;
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const LEVELS=['A1','A2','B1','B2','C1','C2'];
@@ -1217,24 +1217,29 @@ function drawCertificate(lv,pct,name){
    x.font=`${weight} ${s}px ${family}`;
    while(x.measureText(txt).width>maxW&&s>24){s-=4;x.font=`${weight} ${s}px ${family}`}return x.font};
   const finish=logo=>{
-   if(logo){const lh=170,lw=lh*logo.width/logo.height;x.drawImage(logo,(W-lw)/2,86,lw,lh)}
-   center('MF — لتعلم اللغة الفرنسية',logo?292:150,'700 40px system-ui, sans-serif',muted);
-   center('شهادة إتمام مستوى',392,fit('شهادة إتمام مستوى',1200,'800',92,'system-ui, sans-serif'),navy);
-   x.fillStyle=gold;x.fillRect(W/2-180,448,360,5);
-   center('تشهد منصة MF بأن',512,'600 42px system-ui, sans-serif',ink);
-   const nm=(name||'طالب MF').trim()||'طالب MF';
-   center(nm,592,fit(nm,1240,'800',84,'system-ui, sans-serif'),ink);
-   center(`أتمّ مستوى ${lv} في اللغة الفرنسية ونجح في محاكاة امتحان نهاية المستوى`,672,
-    fit(`أتمّ مستوى ${lv} في اللغة الفرنسية ونجح في محاكاة امتحان نهاية المستوى`,1300,'600',46,'system-ui, sans-serif'),ink);
-   center(`النتيجة: ${pct}%`,748,'800 56px system-ui, sans-serif',gold);
-   const date=new Date().toLocaleDateString('ar-EG',{year:'numeric',month:'long',day:'numeric'});
-   center(`التاريخ: ${date}`,824,'600 38px system-ui, sans-serif',muted);
-   center('شهادة إتمام داخلية من MF — ليست شهادة DELF/DALF رسمية ولا معتمدة من جهة خارجية',918,
-    fit('شهادة إتمام داخلية من MF — ليست شهادة DELF/DALF رسمية ولا معتمدة من جهة خارجية',1320,'700',34,'system-ui, sans-serif'),muted);
-   center('mf-french.pages.dev',982,'700 34px system-ui, sans-serif',navy);
+   if(logo){const lh=170,lw=lh*logo.width/logo.height;x.drawImage(logo,(W-lw)/2,78,lw,lh)}
+   const serif='"Playfair Display", "Cormorant Garamond", Georgia, serif';
+   center('CERTIFICAT D\u2019ACCOMPLISSEMENT',372,fit('CERTIFICAT D\u2019ACCOMPLISSEMENT',1280,'700',76,serif),navy);
+   x.fillStyle=gold;x.fillRect(W/2-190,424,380,4);
+   center('La plateforme MF certifie que',486,'italic 600 44px '+serif,ink);
+   const nm=(name||'Apprenant MF').trim()||'Apprenant MF';
+   center(nm,570,fit(nm,1240,'700',82,serif),ink);
+   center(`a achevé avec succès le niveau ${lv} de français`,650,
+    fit(`a achevé avec succès le niveau ${lv} de français`,1300,'600',48,serif),ink);
+   center('et a réussi l\u2019examen de fin de niveau',706,'italic 600 42px '+serif,muted);
+   center(`Résultat : ${pct} %`,782,'700 54px '+serif,gold);
+   const date=new Date().toLocaleDateString('fr-FR',{year:'numeric',month:'long',day:'numeric'});
+   center(`Délivré le ${date}`,852,'600 38px '+serif,muted);
+   center('Certificat interne délivré par MF — document non officiel, sans valeur de diplôme DELF ou DALF',946,
+    fit('Certificat interne délivré par MF — document non officiel, sans valeur de diplôme DELF ou DALF',1320,'600',32,serif),muted);
+   center('MF FRANÇAIS',1012,'700 36px '+serif,navy);
    cv.toBlob(b=>b?resolve(b):reject(new Error('blob')),'image/png')};
+  const ready=(document.fonts&&document.fonts.load)?Promise.all([
+   document.fonts.load('700 76px "Playfair Display"'),
+   document.fonts.load('italic 600 44px "Playfair Display"'),
+   document.fonts.load('600 48px "Playfair Display"')]).catch(()=>{}):Promise.resolve();
   const img=new Image();
-  img.onload=()=>finish(img);img.onerror=()=>finish(null);
+  img.onload=()=>ready.then(()=>finish(img));img.onerror=()=>ready.then(()=>finish(null));
   img.src='assets/logo-mf-book.png?v='+MF_BUILD})}
 function wireCertificate(root){
  if(!root)return;
@@ -1257,11 +1262,11 @@ function wireCertificate(root){
   btn.disabled=true;const old=btn.innerHTML;btn.textContent='بنجهّز الشهادة…';
   drawCertificate(lv,pct,name).then(async blob=>{
    const file=new File([blob],`MF-certificate-${lv}.png`,{type:'image/png'});
-   const text=`أتممت مستوى ${lv} في الفرنسية على MF بنتيجة ${pct}% (شهادة إتمام داخلية، مش DELF/DALF رسمية)`;
+   const text=`J'ai achevé le niveau ${lv} de français sur MF avec un résultat de ${pct} % (certificat interne, document non officiel).`;
    if(navigator.canShare&&navigator.canShare({files:[file]}))
-    await navigator.share({files:[file],title:`شهادة إتمام ${lv} — MF`,text});
-   else if(navigator.share)await navigator.share({title:`شهادة إتمام ${lv} — MF`,text,url:'https://mf-french.pages.dev/'});
-   else{await navigator.clipboard.writeText(text+' https://mf-french.pages.dev/');
+    await navigator.share({files:[file],title:`Certificat d'accomplissement ${lv} — MF`,text});
+   else if(navigator.share)await navigator.share({title:`Certificat d'accomplissement ${lv} — MF`,text});
+   else{await navigator.clipboard.writeText(text);
     toast('نص المشاركة اتنسخ — نزّل الشهادة وشاركها كصورة')}})
   .catch(e=>{if(!e||e.name!=='AbortError')toast('المشاركة ما تمتش، نزّل الشهادة وشاركها بنفسك')})
   .finally(()=>{btn.disabled=false;btn.innerHTML=old})})}
