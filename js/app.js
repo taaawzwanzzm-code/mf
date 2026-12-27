@@ -1,5 +1,5 @@
 'use strict';
-const MF_BUILD=126;
+const MF_BUILD=127;
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const LEVELS=['A1','A2','B1','B2','C1','C2'];
@@ -259,9 +259,13 @@ users:'<circle cx="9" cy="8" r="3.5"/><path d="M3 20c0-3.3 2.7-5.5 6-5.5s6 2.2 6
 feather:'<path d="M20 4c-6 0-12 4-13.5 11L5 20l1.5-1.5C13 17 20 11 20 4z"/><path d="M5 20C8 14 12 10 17 7"/>',
 crown:'<path d="M2.5 18h19"/><path d="M3.5 18L2 8l5.5 4L12 5l4.5 7L22 8l-1.5 10z"/>',
 languages:'<path d="M4 5.5h8.5M8.2 3.8v1.7c0 3.8-2 7-4.2 8.8"/><path d="M5.8 8.6c1 2.8 3 5 5.7 6.2"/><path d="m13.2 20.5 4-9.5 4 9.5M14.7 17h4.9"/>',
-sparkle:'<path d="M12 3.5 13.8 9l5.7 2-5.7 2L12 18.5 10.2 13 4.5 11l5.7-2z"/>'};
+sparkle:'<path d="M12 3.5 13.8 9l5.7 2-5.7 2L12 18.5 10.2 13 4.5 11l5.7-2z"/>',
+backpack:'<path d="M9 6V5a3 3 0 0 1 6 0v1"/><path d="M6 21a2 2 0 0 1-2-2V9a5 5 0 0 1 5-5h6a5 5 0 0 1 5 5v10a2 2 0 0 1-2 2z"/><path d="M8 21v-5a4 4 0 0 1 8 0v5"/><path d="M4 13H2.5M21.5 13H20"/>',
+notebook:'<path d="M7 3h12a1 1 0 0 1 1 1v16a1 1 0 0 1-1 1H7"/><path d="M7 3v18"/><path d="M4 7h3M4 12h3M4 17h3"/><path d="M11 8h6M11 12h6"/>',
+school:'<path d="M12 2v3"/><path d="M12 5h4l-1.5 1.5L16 8h-4"/><path d="M3 21h18"/><path d="M5 21V11l7-3 7 3v10"/><path d="M10 21v-5a2 2 0 0 1 4 0v5"/><path d="M7.5 12h.01M16.5 12h.01"/>',
+dome:'<path d="M12 3v2"/><path d="M12 5c3.5 2 5.5 4.5 5.5 8H6.5C6.5 9.5 8.5 7 12 5z"/><path d="M4 21h16"/><path d="M6 21v-8M18 21v-8"/><path d="M10 21v-4a2 2 0 0 1 4 0v4"/>' };
 const icon=(n,cls='')=>`<svg class="icon ${cls}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">${ICON_PATHS[n]||''}</svg>`;
-const NAV_ICONS={'#/home':'home','#/levels':'layers','#/placement':'target','#/vocab':'book','#/review':'refresh','#/grammar':'blocks','#/conjugation':'repeat','#/pronunciation':'mic','#/exams':'grad','#/sounds':'headphones','#/games':'game','#/plan':'calendar','#/dashboard':'chart','#/search':'search','#/culture':'globe','#/library':'book','#/curricula':'grad','#/about':'info','#/privacy':'shield','#/credits':'file'};
+const NAV_ICONS={'#/home':'home','#/levels':'layers','#/placement':'target','#/vocab':'book','#/review':'refresh','#/grammar':'blocks','#/conjugation':'repeat','#/pronunciation':'mic','#/exams':'grad','#/sounds':'headphones','#/games':'game','#/plan':'calendar','#/dashboard':'chart','#/search':'search','#/culture':'globe','#/library':'book','#/curricula':'school','#/about':'info','#/privacy':'shield','#/credits':'file'};
 function decorateNav(){document.querySelectorAll('.nav a,.drawer-links a').forEach(a=>{const n=NAV_ICONS[a.getAttribute('href')];if(n&&!a.querySelector('.icon'))a.insertAdjacentHTML('afterbegin',icon(n,'nav-icon'))});
  const mb=$('#menuBtn');if(mb&&!mb.querySelector('.icon'))mb.innerHTML=icon('menu')}
 
@@ -270,8 +274,8 @@ let muted=store.get('muted',false);
 /* Stage 22: heavy data (deep vocab, culture, reading-comp, extra phrases,
    audio map ≈1.9MB) loads after first paint / on demand, not upfront.
    The service worker still precaches it in the background for offline. */
-const MF_LAZY={audio:'data/audio-map.js?v=126',extra:'data/extra.js?v=126',culture:'data/culture.js?v=126',rc:'data/reading-comp.js?v=126',
- libA:'data/library-a.js?v=126',libX:'data/library-extra.js?v=126',slang:'data/slang.js?v=126',libB:'data/library-b.js?v=126',libC:'data/library-c.js?v=126',lib31a:'data/library31-a.js?v=126',lib31b:'data/library31-b.js?v=126',lib51:'data/library51.js?v=126',lib73:'data/library73.js?v=126',practice:'data/practice31.js?v=126',foundA:'data/found35-a.js?v=126',foundB:'data/found35-b.js?v=126',foundC:'data/found35-c.js?v=126',deepA1:'data/deep-a1.js?v=126',deepA2:'data/deep-a2.js?v=126',deepB1:'data/deep-b1.js?v=126',deepB2:'data/deep-b2.js?v=126',deepC1:'data/deep-c1.js?v=126',deepC2:'data/deep-c2.js?v=126',freedict:'data/free-dict.js?v=126',gram75:'data/gram75.js?v=126',exam78:'data/exam78.js?v=126',tasks84:'data/tasks84.js?v=126',hours110:'data/hours110.js?v=126',lib110:'data/library110.js?v=126',curricula:'data/curricula114.js?v=126'};
+const MF_LAZY={audio:'data/audio-map.js?v=127',extra:'data/extra.js?v=127',culture:'data/culture.js?v=127',rc:'data/reading-comp.js?v=127',
+ libA:'data/library-a.js?v=127',libX:'data/library-extra.js?v=127',slang:'data/slang.js?v=127',libB:'data/library-b.js?v=127',libC:'data/library-c.js?v=127',lib31a:'data/library31-a.js?v=127',lib31b:'data/library31-b.js?v=127',lib51:'data/library51.js?v=127',lib73:'data/library73.js?v=127',practice:'data/practice31.js?v=127',foundA:'data/found35-a.js?v=127',foundB:'data/found35-b.js?v=127',foundC:'data/found35-c.js?v=127',deepA1:'data/deep-a1.js?v=127',deepA2:'data/deep-a2.js?v=127',deepB1:'data/deep-b1.js?v=127',deepB2:'data/deep-b2.js?v=127',deepC1:'data/deep-c1.js?v=127',deepC2:'data/deep-c2.js?v=127',freedict:'data/free-dict.js?v=127',gram75:'data/gram75.js?v=127',exam78:'data/exam78.js?v=127',tasks84:'data/tasks84.js?v=127',hours110:'data/hours110.js?v=127',lib110:'data/library110.js?v=127',curricula:'data/curricula114.js?v=127'};
 const _lazyDone={};
 /* Stage 53 load safeguards: every dynamic script gets a 20s timeout and
    one retry; failure resolves false (never hangs, never loops) and the
@@ -723,7 +727,7 @@ function viewLevel(lv){const L=D[lv];if(!L)return view404();
  </div></section>
  <section class="block"><h3 class="title">${icon('play','section-icon')} فيديوهات حوارات ومواقف — مستوى ${lv}</h3>
  <p class="muted">اسمع الموقف واقرأ الترجمة تحت كل جملة، وبعدين عيده وكرر بصوت عالي. فيديوهات كرتون متحركة بمونتاج سينمائي: لقطات قريبة على اللي بيتكلم ورد فعل اللي بيسمع، الشخصيات بتمثّل بإيديها وتعبيرات وشها وهي بتتكلم بصوتين، وكل كلمة فرنساوي بتتلوّن وهي بتتقال مع ترجمتها بالعربي، ومن غير موسيقى خالص.</p>
- <div class="video-grid">${[1,2,3,4,5,6,7,8,9,10,11,12].map(n=>{const uu=L.units[n-1];return `<figure class="video-card"><video controls preload="none" playsinline aria-label="فيديو حوار فرنسي بالترجمة" poster="assets/photos/${['croissant','cafe','study','library','library','croissant','eiffel','hero-paris','hero-paris','study','study','eiffel'][n-1]}-sm.webp" src="videos/${lv.toLowerCase()}-${n}.mp4?v=126"></video><figcaption>وحدة ${n}: ${esc(uu.titleAr)}</figcaption></figure>`}).join('')}</div></section>
+ <div class="video-grid">${[1,2,3,4,5,6,7,8,9,10,11,12].map(n=>{const uu=L.units[n-1];return `<figure class="video-card"><video controls preload="none" playsinline aria-label="فيديو حوار فرنسي بالترجمة" poster="assets/photos/${['croissant','cafe','study','library','library','croissant','eiffel','hero-paris','hero-paris','study','study','eiffel'][n-1]}-sm.webp" src="videos/${lv.toLowerCase()}-${n}.mp4?v=127"></video><figcaption>وحدة ${n}: ${esc(uu.titleAr)}</figcaption></figure>`}).join('')}</div></section>
  <section class="block"><h3 class="title">${icon('globe','section-icon')} تعبيرات وثقافة — مستوى ${lv}</h3>
  <p class="muted">32 تعبيرًا اصطلاحيًا و16 تعبير عامية وسجلات كلام و8 ملاحظات ثقافية عن فرنسا والعالم الناطق بالفرنساوي، كلها بصوتها المسجل وعلى قد مستواك.</p>
  <p><a class="btn" href="#/culture/${lv}">افتح تعبيرات وثقافة ${lv}</a></p></section>`}
@@ -839,7 +843,7 @@ function viewLesson(lv,id){const L=D[lv],u=L?.units.find(x=>x.id===+id);if(!u)re
   if(deep.dialogue&&deep.dialogue.length)steps.push(['حوار موقف كامل','message','step-deep-dialogue',
    `<p class="muted">موقف حقيقي كامل — اسمع كل سطر وكرره، وبعدين مثّل الحوار بصوت عالي لوحدك.</p><div class="dialogue">
    ${deep.dialogue.map((d,i)=>`<div class="bubble ${i%2?'alt':''}"><span class="fr" lang="fr">${esc(d[1])}</span> ${speakBtn(d[1])}<br><span class="muted">${esc(d[2])}</span></div>`).join('')}</div>
-   ${`<p class="muted">نفس الموقف فيديو كرتون متحرك بالترجمة:</p><figure class="video-card lesson-video"><video controls preload="none" playsinline aria-label="فيديو حوار فرنسي بالترجمة" src="videos/${lv.toLowerCase()}-${u.id}.mp4?v=126"></video></figure>`}`]);
+   ${`<p class="muted">نفس الموقف فيديو كرتون متحرك بالترجمة:</p><figure class="video-card lesson-video"><video controls preload="none" playsinline aria-label="فيديو حوار فرنسي بالترجمة" src="videos/${lv.toLowerCase()}-${u.id}.mp4?v=127"></video></figure>`}`]);
   if(deep.dialogue&&deep.dialogue.length>=6)steps.push(['تدريب استماع','volume','step-listening',
    `<p class="muted">اسمع الجملة من غير ما تقرأها، واختار معناها الصح. ده تدريب ودنك على الفرنساوي الحقيقي — عيد الصوت وبطّئه لو احتجت.</p><div id="listenBox"></div><div id="listenResult"></div>`]);
   if(deep.reading)steps.push(['قراءة موسّعة','book','step-deep-reading',
@@ -3082,10 +3086,10 @@ const MF_CURR_NOTE=g=>window.MF_CURR_NOTES?.[g]||'';
 const currTermName=t=>t===1?'الترم الأول':'الترم الثاني';
 
 const CURR_TRACK_META={
- 'ابتدائي لغات':['sprout','#2563eb','Primaire — langues',[['p4','الرابع الابتدائي لغات'],['p5','الخامس الابتدائي لغات'],['p6','السادس الابتدائي لغات']]],
- 'إعدادي لغات':['compass','#0891b2','Collège — langues',[['m1','الأول الإعدادي لغات'],['m2','الثاني الإعدادي لغات'],['m3','الثالث الإعدادي لغات']]],
- 'ثانوي عام':['grad','#7c3aed','Lycée général',[['s1','الأول الثانوي عام'],['s2','الثاني الثانوي عام'],['s3','الثالث الثانوي عام']]],
- 'ثانوي أزهري':['book','#b45309','Lycée azhari',[['a1','الأول الثانوي أزهري'],['a2','الثاني الثانوي أزهري'],['a3','الثالث الثانوي أزهري']]]};
+ 'ابتدائي لغات':['backpack','#2563eb','Primaire — langues',[['p4','الرابع الابتدائي لغات'],['p5','الخامس الابتدائي لغات'],['p6','السادس الابتدائي لغات']]],
+ 'إعدادي لغات':['notebook','#0891b2','Collège — langues',[['m1','الأول الإعدادي لغات'],['m2','الثاني الإعدادي لغات'],['m3','الثالث الإعدادي لغات']]],
+ 'ثانوي عام':['school','#7c3aed','Lycée général',[['s1','الأول الثانوي عام'],['s2','الثاني الثانوي عام'],['s3','الثالث الثانوي عام']]],
+ 'ثانوي أزهري':['dome','#b45309','Lycée azhari',[['a1','الأول الثانوي أزهري'],['a2','الثاني الثانوي أزهري'],['a3','الثالث الثانوي أزهري']]]};
 function currCard(c){return `<article class="level-card curr-card reveal" style="--c:${c[0]}">
  <div class="lc-head"><span class="lc-icon" aria-hidden="true">${icon(c[1])}</span>
   <div class="lc-titles"><h3><span class="lc-code">${esc(c[2])}</span> ${esc(c[3])}</h3>
@@ -3106,7 +3110,7 @@ function currGradeCardHTML(g){const m=CURR_TRACK_META[g.track],vocab=g.units.red
  t1=g.units.filter(u=>currTerm(u,g.id)===1),t2=g.units.filter(u=>currTerm(u,g.id)===2);
  return currCard([m[1],m[0],g.track,g.name,m[2],
   `${t1.length?'الترم الأول: '+t1.map(u=>esc(u.ar)).join('، ')+'. ':'الترم الأول: مفيش فرنساوي رسميًا — بيبدأ الترم الثاني. '}الترم الثاني: ${t2.map(u=>esc(u.ar)).join('، ')}.`,
-  [['layers','4 وحدات بالترتيب · ترمين'],['book',vocab+' كلمة بصوتها في الصف'],['grad','امتحان لكل ترم وامتحان صف كامل']],
+  [['layers','4 وحدات بالترتيب · ترمين'],['book',vocab+' كلمة بصوتها في الصف'],['trophy','امتحان لكل ترم وامتحان صف كامل']],
   4,'أربع وحدات بالترتيب',
   currDetails('وحدات الصف بالترتيب',g.units.map(u=>`<li><a href="#/curricula/${g.id}/${u.n}">الوحدة ${u.n}: ${esc(u.ar)} — ${currTermName(currTerm(u,g.id))}</a></li>`).join('')),
   `<a class="btn gold" href="#/curricula/${g.id}">افتح منهجك</a><a class="btn ghost" href="#/curricula/${g.id}/exam">امتحان الصف</a>`])}
@@ -3118,7 +3122,7 @@ function viewCurricula(gid,unit){
   const term=unit==='exam'?0:+unit.slice(4);
   const units=term?grade.units.filter(u=>currTerm(u,gid)===term):grade.units;
   const qs=units.flatMap(u=>currQuiz(u,Math.max(1,Math.round(20/Math.max(1,units.length))))).slice(0,20);
-  main.innerHTML=`<section class="block curr-lesson"><p class="lib-hero-eyebrow">${icon('grad')} ${esc(grade.name)}</p>
+  main.innerHTML=`<section class="block curr-lesson"><p class="lib-hero-eyebrow">${icon(CURR_TRACK_META[grade.track][0])} ${esc(grade.name)}</p>
    <h2 class="title big-title">${term?'امتحان '+currTermName(term):'امتحان الصف الكامل'}</h2><p class="muted">${qs.length} سؤال من ${term?'وحدتي '+currTermName(term):'وحدات منهجك الأربع'} (${units.map(u=>'الوحدة '+u.n+': '+esc(u.ar)).join('، ')}) بتصحيح فوري وشرح.</p>
    <div id="currQuiz">${qs.map((q,i)=>exerciseHTML(q,i)).join('')}</div>
    <p class="lib-prevnext"><a class="btn ghost" href="#/curricula/${gid}">رجوع للصف</a></p></section>`;
@@ -3126,7 +3130,7 @@ function viewCurricula(gid,unit){
  if(grade&&unit){const u=grade.units[+unit-1];if(!u)return view404();
   const quiz=currQuiz(u,10);
   main.innerHTML=`<section class="block curr-lesson">
-   <p class="lib-hero-eyebrow">${icon('grad')} ${esc(grade.name)} — ${currTermName(currTerm(u,gid))} · الوحدة ${u.n} من ${grade.units.length}</p>
+   <p class="lib-hero-eyebrow">${icon(CURR_TRACK_META[grade.track][0])} ${esc(grade.name)} — ${currTermName(currTerm(u,gid))} · الوحدة ${u.n} من ${grade.units.length}</p>
    <h2 class="title big-title" dir="ltr">${esc(u.fr)}</h2><p class="muted">${esc(u.ar)} — بشرح أصلي من MF وصوت وامتحانات.</p>
    <div class="card curr-objectives"><h3>${icon('target','section-icon')} أهداف الوحدة</h3><ul>${(u.objectives||[]).map(o=>`<li>${esc(o)}</li>`).join('')}</ul></div>
    <h3>${icon('book','section-icon')} الدرس الأول: كلمات الوحدة (${u.vocab.length} كلمة)</h3>
@@ -3148,14 +3152,14 @@ function viewCurricula(gid,unit){
   return}
  if(grade){const m=CURR_TRACK_META[grade.track];
   main.innerHTML=`<section class="block">
-   <p class="lib-hero-eyebrow">${icon('grad')} مناهج مصر — ${esc(grade.track)}</p>
+   <p class="lib-hero-eyebrow">${icon(m[0])} مناهج مصر — ${esc(grade.track)}</p>
    <h2 class="title big-title">${esc(grade.name)}</h2>
    <p class="muted">${gid==='a1'?'رسميًا في البكالوريا الأزهرية 2026/2027: الفرنساوي (اللغة التانية) في الترم الثاني فقط وخارج المجموع، فكل وحداتك هنا في الترم الثاني، والترم الأول مفيهوش فرنساوي.':'منهجك متقسم ترمين، ولكل ترم وحداته وامتحانه.'}</p>${window.MF_CURR_NOTE?`<div class="card"><strong>رسميًا:</strong> ${MF_CURR_NOTE(gid)}</div>`:''}
    ${[1,2].map(t=>`<h3 class="title">${icon('calendar','section-icon')} ${currTermName(t)}</h3><div class="level-grid curr-grid">${grade.units.filter(u=>currTerm(u,gid)===t).map(u=>currCard([m[1],'book','وحدة '+u.n,u.ar,u.fr,
      'كلمات وقاعدة وحوار وقراءة وتدريبات وكتابة بترتيب الدرس المدرسي.',
      [['book',u.vocab.length+' كلمة بصوتها'],['blocks',esc(u.grammar[0])],['target','تدريبات بتصحيح فوري']],
      4,'أربعة دروس داخل الوحدة','',`<a class="btn gold" href="#/curricula/${gid}/${u.n}">ادخل الوحدة ${u.n}</a>`])).join('')}
-   ${grade.units.some(u=>currTerm(u,gid)===t)?currCard(['#b45309','grad','امتحان',currTermName(t),'20 سؤال من وحدتي الترم',
+   ${grade.units.some(u=>currTerm(u,gid)===t)?currCard(['#b45309','trophy','امتحان',currTermName(t),'20 سؤال من وحدتي الترم',
      'امتحان وحدات '+currTermName(t)+' بتصحيح وشرح فوري.',
      [['target','20 سؤال'],['check','تصحيح وشرح فوري']],2,'وحدتا الترم','',
      `<a class="btn gold" href="#/curricula/${gid}/exam${t}">ابدأ الامتحان</a>`]):'<div class="card"><strong>الترم الأول: مفيش فرنساوي رسميًا</strong><p class="muted">في البكالوريا الأزهرية 2026/2027 اللغة التانية بتتدرس في الترم الثاني فقط، فابدأ من وحدات الترم الثاني تحت.</p></div>'}</div>`).join('')}
@@ -3163,10 +3167,10 @@ function viewCurricula(gid,unit){
  const tracks=[...new Set(data.map(g=>g.track))];
  main.innerHTML=`<section class="lib-home reveal">
    <img src="assets/photos/study.webp" srcset="assets/photos/study-480.webp 480w, assets/photos/study-sm.webp 800w, assets/photos/study.webp 1600w" sizes="(max-width:820px) 100vw, 55vw" alt="طالب يذاكر" width="1600" height="1202" fetchpriority="high" decoding="async">
-   <div class="lib-home-in"><p class="lib-hero-eyebrow">${icon('grad')} قسم المناهج</p>
+   <div class="lib-home-in"><p class="lib-hero-eyebrow">${icon('school')} قسم المناهج</p>
    <h2>منهج الفرنساوي بتاع مدرستك، مشروح هنا</h2>
    <p>ابتدائي وإعدادي لغات وثانوي عام وأزهري، ترمين وامتحان لكل ترم. وحدات MF شرح أصلي، وكل صف وضعه الرسمي 2026/2027.</p></div></section>
-  ${tracks.map(t=>`<section class="block cv"><h2 class="title">${icon('layers','section-icon')} ${esc(t)}</h2>
+  ${tracks.map(t=>`<section class="block cv"><h2 class="title">${icon(CURR_TRACK_META[t][0],'section-icon')} ${esc(t)}</h2>
    <div class="level-grid curr-grid">${data.filter(g=>g.track===t).map(currGradeCardHTML).join('')}</div></section>`).join('')}`;
  animateIn()}
 
@@ -3426,7 +3430,7 @@ function viewHome(){const done=Object.keys(state.done).length;const due=dueCards
    <div class="level-grid home-levels">${LEVELS.map(lv=>levelCardHTML(lv)).join('')}</div>
  </section>
  <section class="block reveal cv">
-   <h2 class="title big-title">${icon('grad','section-icon')} مناهج المدرسة في مصر</h2>
+   <h2 class="title big-title">${icon('school','section-icon')} مناهج المدرسة في مصر</h2>
    <div class="level-grid home-levels curr-grid">${Object.keys(CURR_TRACK_META).map(currTrackCardHTML).join('')}</div>
  </section>
 
