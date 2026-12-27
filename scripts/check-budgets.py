@@ -13,9 +13,9 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 KB = 1024
 CAPS = {  # path: max bytes
     "index.html": 45 * KB,
-    "css/style.min.css": 111 * KB,  # Stage 136: raised 110->111 (certificate box; gzip ~22KB, see VALIDATION.md)
-    "js/app.min.js": 305 * KB,  # Stage 138: raised 298->305 (certificates in profile + graduates section; gzip ~97KB, see VALIDATION.md)
-    "js/auth.min.js": 19 * KB,  # Stage 138: raised 17->19 (graduates publish/list)
+    "css/style.min.css": 112 * KB,  # Stage 136: raised 110->111 (certificate box; gzip ~22KB, see VALIDATION.md)
+    "js/app.min.js": 307 * KB,  # Stage 138: raised 298->305 (certificates in profile + graduates section; gzip ~97KB, see VALIDATION.md)
+    "js/auth.min.js": 20 * KB,  # Stage 138: raised 17->19 (graduates publish/list)
     "data/meta.js": 25 * KB,
     "sw.js": 8 * KB,
 }

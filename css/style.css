@@ -1639,6 +1639,10 @@ a,button{-webkit-tap-highlight-color:transparent}
 .grad-contact{width:100%}
 .grad-consent{display:flex;gap:.55rem;align-items:flex-start;margin:.9rem 0 0;font-weight:700;cursor:pointer}
 .grad-consent input{width:1.3rem;height:1.3rem;flex:none;margin-top:.15rem;accent-color:var(--navy,#0b3478)}
+.mentor-pill{display:inline-flex;align-items:center;gap:.35rem;padding:.32rem .8rem;border-radius:999px;background:var(--navy,#0b3478);color:#fff;font-weight:800;font-size:.88rem}
+.mentor-pill .icon{width:1rem;height:1rem}
+.grad-tip{width:100%;box-sizing:border-box;resize:vertical;padding:.65rem .8rem;border:1px solid var(--line);border-radius:.7rem;background:var(--surface,#fff);color:inherit;font:inherit}
+.grad-tip-box{margin:.7rem 0;padding:.7rem .8rem;border-inline-start:4px solid var(--gold-bright,#d4a017);background:var(--surface-2,var(--surface));border-radius:.6rem;text-align:start;overflow-wrap:anywhere}
 @media(max-width:480px){.tt-ava{width:92px;height:92px}}
 
 /* Stage 69: pronunciation modes (guided / free) + lesson training.

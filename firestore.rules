@@ -60,13 +60,14 @@ service cloud.firestore {
                 && request.resource.data.get('status', '') == 'pending'));
       allow delete: if isAdmin();
     }
-    // Stage 138: MF graduates — opt-in public listing (B2+), explicit
-    // consent required, contact is a graduate-chosen https link only.
+    // Stage 138/139: MF graduates — verified B2+ users request listing
+    // (explicit consent, graduate-chosen contact link, pinned tip);
+    // only admin approval (status approved) makes them public mentors.
+    // Any owner edit resets to pending. Email is never stored here.
     match /mf_graduates/{uid} {
       allow read: if true;
-      allow create, update: if (isAdmin() || isOwner(uid))
-        && request.resource.data.keys()
-          .hasOnly(['name', 'photo', 'level', 'pct', 'bio', 'contact', 'consent', 'updatedAt'])
+      allow create, update: if request.resource.data.keys()
+          .hasOnly(['name', 'photo', 'level', 'pct', 'bio', 'contact', 'consent', 'status', 'tip', 'updatedAt', 'approvedAt'])
         && request.resource.data.consent == true
         && request.resource.data.level in ['B2', 'C1', 'C2']
         && request.resource.data.pct is number
@@ -78,11 +79,17 @@ service cloud.firestore {
         && request.resource.data.get('photo', '').size() <= 200000
         && request.resource.data.get('bio', '') is string
         && request.resource.data.get('bio', '').size() <= 300
+        && request.resource.data.get('tip', '') is string
+        && request.resource.data.get('tip', '').size() <= 300
         && request.resource.data.get('contact', '') is string
         && request.resource.data.get('contact', '').size() <= 200
         && (request.resource.data.get('contact', '') == ''
             || request.resource.data.contact.matches(
-                 'https://(wa[.]me|api[.]whatsapp[.]com|www[.]instagram[.]com|instagram[.]com|t[.]me|www[.]tiktok[.]com)/.*'));
+                 'https://(wa[.]me|api[.]whatsapp[.]com|www[.]instagram[.]com|instagram[.]com|t[.]me|www[.]tiktok[.]com)/.*'))
+        && (isAdmin()
+            || (isOwner(uid)
+                && request.resource.data.status == 'pending'
+                && get(/databases/$(database)/documents/mf_public/$(uid)).data.get('verified', false) == true));
       allow delete: if isAdmin() || isOwner(uid);
     }
     match /{document=**} {

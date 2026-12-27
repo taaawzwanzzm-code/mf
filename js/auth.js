@@ -493,15 +493,17 @@ function cleanContact(v){
 function publishGraduate(d){
   return boot().then(function(){
     if(!user)throw new Error('signed-out');
+    if(!isVerified(user))throw new Error('not-verified');
     var level=['B2','C1','C2'].includes(d&&d.level)?d.level:'';
     var pct=Math.round(Math.min(100,Math.max(0,+(d&&d.pct)||0)));
     if(!level||pct<50)throw new Error('level');
     var doc={name:String(user.displayName||'طالب MF').slice(0,100),
       photo:currentPhoto().slice(0,200000),level:level,pct:pct,
       bio:String((d&&d.bio)||'').trim().slice(0,300),
-      contact:cleanContact(d&&d.contact),consent:true,updatedAt:Date.now()};
+      contact:cleanContact(d&&d.contact),consent:true,status:'pending',
+      tip:String((d&&d.tip)||'').trim().slice(0,300),updatedAt:Date.now()};
     return withTimeout(authMod.fs.setDoc(gradRef(user.uid),doc)).then(function(r){
-      graduateProfile=doc;toast(r==='queued'?'اتحفظ وهيتزامن لما النت يرجع':'بقيت ظاهر في خريجو MF');return doc});
+      graduateProfile=doc;toast(r==='queued'?'اتحفظ وهيتزامن لما النت يرجع':'طلبك اتبعت للإدارة للمراجعة');return doc});
   });
 }
 function unpublishGraduate(){
@@ -522,16 +524,49 @@ function myGraduate(){
 function listGraduates(){
   return boot().then(function(){
     var q=authMod.fs.query(authMod.fs.collection(authMod.db,'mf_graduates'),
-      authMod.fs.where('consent','==',true),authMod.fs.limit(60));
+      authMod.fs.where('status','==','approved'),authMod.fs.limit(60));
     return authMod.fs.getDocs(q).then(function(snap){
       var out=[];snap.forEach(function(d){var v=d.data()||{};
-        if(v.consent===true&&['B2','C1','C2'].includes(v.level))
+        if(v.consent===true&&v.status==='approved'&&['B2','C1','C2'].includes(v.level))
           out.push({uid:d.id,name:v.name||'طالب MF',photo:v.photo||'',level:v.level,
-            pct:Math.round(+v.pct||0),bio:v.bio||'',contact:v.contact||''})});
+            pct:Math.round(+v.pct||0),bio:v.bio||'',contact:v.contact||'',tip:v.tip||''})});
       var rank={C2:3,C1:2,B2:1};
       return out.sort(function(a,b){return rank[b.level]-rank[a.level]||b.pct-a.pct});
     });
   });
+}
+function listGraduateRequests(){
+  return boot().then(function(){
+    if(!isDev(user))throw new Error('not-admin');
+    var q=authMod.fs.query(authMod.fs.collection(authMod.db,'mf_graduates'),
+      authMod.fs.where('status','==','pending'));
+    return authMod.fs.getDocs(q).then(function(snap){
+      var out=[];snap.forEach(function(d){var v=d.data()||{};
+        out.push({uid:d.id,name:v.name||'طالب MF',photo:v.photo||'',level:v.level||'',
+          pct:Math.round(+v.pct||0),bio:v.bio||'',contact:v.contact||'',tip:v.tip||''})});
+      return out});
+  });
+}
+function approveGraduate(uid){
+  return boot().then(function(){
+    if(!isDev(user))throw new Error('not-admin');
+    return authMod.fs.setDoc(gradRef(uid),{status:'approved',approvedAt:Date.now()},{merge:true})
+      .then(function(){toast('الخريج بقى ظاهر ومرشد MF');return true});
+  });
+}
+function rejectGraduate(uid){
+  return boot().then(function(){
+    if(!isDev(user))throw new Error('not-admin');
+    return authMod.fs.deleteDoc(gradRef(uid))
+      .then(function(){toast('طلب الخريج اتلغى');return true});
+  });
+}
+function isMentor(uid){
+  return boot().then(function(){
+    return authMod.fs.getDoc(gradRef(uid)).then(function(snap){
+      var v=snap.exists()?snap.data():null;
+      return !!(v&&v.status==='approved'&&v.consent===true)?v.level||'':''});
+  }).catch(function(){return ''});
 }
 function fetchDeveloperProfile(){
   return boot().then(function(){
@@ -559,6 +594,6 @@ window.MF_AUTH={open:openModal,close:closeModal,queueSync:queueSync,user:functio
   requestVerification:requestVerification,verifyStatus:function(){return verifyStatus},
   refreshVerify:loadVerifyStatus,listVerifyRequests:listVerifyRequests,
   approveVerification:approveVerification,rejectVerification:rejectVerification,
-  publicProfile:fetchPublicProfile,publishGraduate:publishGraduate,unpublishGraduate:unpublishGraduate,myGraduate:myGraduate,listGraduates:listGraduates,
+  publicProfile:fetchPublicProfile,publishGraduate:publishGraduate,unpublishGraduate:unpublishGraduate,myGraduate:myGraduate,listGraduates:listGraduates,listGraduateRequests:listGraduateRequests,approveGraduate:approveGraduate,rejectGraduate:rejectGraduate,isMentor:isMentor,
   ready:function(){return boot()}};
 })();

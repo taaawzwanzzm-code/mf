@@ -1,5 +1,5 @@
 'use strict';
-const MF_BUILD=141;
+const MF_BUILD=142;
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const LEVELS=['A1','A2','B1','B2','C1','C2'];
@@ -2451,7 +2451,7 @@ function viewProfile(){
    </div>
   </div>
   ${profileCertificatesHTML()}
-  ${graduateOptInHTML()}
+  ${graduateOptInHTML(verified)}
   <section class="card tt-edit">
    <h3 class="title">تعديل الملف الشخصي</h3>
    <form class="profile-form" id="profileForm">
@@ -2469,7 +2469,7 @@ function viewProfile(){
      ${vstat==='pending'?'<p class="tt-verify-status">طلب التوثيق بتاعك قيد المراجعة.</p>'
       :'<button type="button" class="btn gold" id="requestVerify">طلب توثيق</button>'}
     </div>`}
-   ${dev?'<div id="adminVerify"><h3 class="title">طلبات التوثيق</h3><p class="muted">بنحمّل الطلبات…</p></div>':''}
+   ${dev?'<div id="adminVerify"><h3 class="title">طلبات التوثيق</h3><p class="muted">بنحمّل الطلبات…</p></div><div id="adminGrads"><h3 class="title">طلبات خريجو MF</h3><p class="muted">بنحمّل الطلبات…</p></div>':''}
    <p class="profile-actions"><button type="button" class="btn ghost profile-signout" id="profileSignOut">تسجيل الخروج</button></p>
   </section>
   ${dev?`<section class="card tt-edit dev-links-card" aria-label="روابط المطوّر">${devSocialsHTML()}</section>`:''}
@@ -2529,6 +2529,28 @@ function viewProfile(){
      .catch(()=>{btn.disabled=false;btn.textContent='إلغاء الطلب';toast('الطلب ما اتلغاش، جرب تاني')})});
   }).catch(()=>{const box=$('#adminVerify');
    if(box)box.innerHTML='<h3 class="title">طلبات التوثيق</h3><p class="muted">الطلبات ما اتحمّلتش. اتأكد إن قواعد Firestore الجديدة منشورة.</p>'})}
+ if(dev&&A.listGraduateRequests){
+  A.listGraduateRequests().then(list=>{
+   const box=$('#adminGrads');if(!box)return;
+   box.innerHTML='<h3 class="title">طلبات خريجو MF</h3>'+(list.length?list.map(r=>
+    `<div class="tt-request">${profileAvatarHTML(r.photo,r.name,'tt-request-ava')}
+     <span><strong>${esc(r.name)}</strong><br><small>${esc(r.level)} · ${r.pct}٪${r.tip?' · '+esc(r.tip):''}</small></span>
+     <span class="tt-request-actions">
+      <button type="button" class="btn gold tt-approve" data-uid="${esc(r.uid)}">وافق كمرشد</button>
+      <button type="button" class="btn ghost tt-reject" data-uid="${esc(r.uid)}" data-name="${esc(r.name)}">إلغاء الطلب</button>
+     </span></div>`).join('')
+    :'<p class="muted">مافيش طلبات خريجين مستنية.</p>');
+   box.querySelectorAll('.tt-approve').forEach(btn=>btn.onclick=()=>{
+    btn.disabled=true;btn.textContent='بيتوافق…';
+    A.approveGraduate(btn.dataset.uid).then(()=>router())
+     .catch(()=>{btn.disabled=false;btn.textContent='وافق كمرشد';toast('الموافقة ما تمتش، جرب تاني')})});
+   box.querySelectorAll('.tt-reject').forEach(btn=>btn.onclick=()=>{
+    if(!confirm('تلغي طلب خريج «'+btn.dataset.name+'»؟'))return;
+    btn.disabled=true;btn.textContent='بيتلغي…';
+    A.rejectGraduate(btn.dataset.uid).then(()=>router())
+     .catch(()=>{btn.disabled=false;btn.textContent='إلغاء الطلب';toast('الطلب ما اتلغاش، جرب تاني')})});
+  }).catch(()=>{const box=$('#adminGrads');
+   if(box)box.innerHTML='<h3 class="title">طلبات خريجو MF</h3><p class="muted">الطلبات ما اتحمّلتش. اتأكد إن قواعد Firestore الجديدة منشورة.</p>'})}
  const so=$('#profileSignOut');
  if(so)so.onclick=()=>{A.signOut();setTimeout(()=>{if(location.hash==='#/profile')router()},600)};
  wireCertificate(main);wireGraduateOptIn(A,bio);
@@ -2554,45 +2576,50 @@ function profileCertificatesHTML(){
   <p><a class="btn ghost" href="#/levels">روح للمستويات</a></p></section>`;
  return `<section class="card tt-edit"><h3 class="title">${icon('trophy','section-icon')} شهاداتك (${certs.length})</h3>
   ${certs.map(lv=>certificateHTML(lv,state.certificates[lv].pct)).join('')}</section>`}
-function graduateOptInHTML(){
+function graduateOptInHTML(verified){
  const top=highestCert(3); /* B2 index 3 */
  if(!top)return `<section class="card tt-edit"><h3 class="title">${icon('grad','section-icon')} خريجو MF</h3>
   <p class="muted">لما توصل لمستوى B2 أو أعلى وتنجح في امتحانه، هتقدر تظهر في قسم «خريجو MF» عشان الطلاب الجداد يسألوك ويستفيدوا من خبرتك.</p>
   <p><a class="btn ghost" href="#/graduates">شوف خريجو MF</a></p></section>`;
  return `<section class="card tt-edit" id="gradOptIn"><h3 class="title">${icon('grad','section-icon')} خريجو MF</h3>
-  <p>أنت واصل لمستوى <strong dir="ltr">${top.lv}</strong> بنتيجة ${top.pct}٪. تقدر تظهر في قسم «خريجو MF» عشان الطلاب الجداد يسألوك عن تجربتك.</p>
+  <p>أنت واصل لمستوى <strong dir="ltr">${top.lv}</strong> بنتيجة ${top.pct}٪. تقدر تطلب الظهور في قسم «خريجو MF» كمرشد للطلاب الجداد.</p>
+  ${verified?'<p class="muted">حسابك موثّق. طلبك هيتراجع من الإدارة، وبعد الموافقة هتظهر بشارة «مرشد MF» ونصيحتك هتتثبت في كارتك.</p>':'<p class="muted"><strong>لازم حسابك يكون موثّق الأول</strong> عشان تطلب الظهور كخريج. اطلب التوثيق من تحت، وبعد ما يتوافق عليك ارجع هنا.</p>'}
   <p class="muted">اللي هيظهر بس: اسمك وصورتك ومستواك ونتيجتك ونبذتك، ورابط تواصل تختاره أنت لو حبيت. إيميل حسابك مش هيظهر أبدًا، وتقدر تشيل نفسك في أي وقت.</p>
   <label class="grad-contact-label" for="gradContact">رابط تواصل اختياري (واتساب أو إنستجرام أو تيليجرام أو تيك توك)</label>
-  <input id="gradContact" class="cert-name grad-contact" type="url" dir="ltr" maxlength="200" placeholder="https://wa.me/2010..." autocomplete="url">
-  <label class="grad-consent"><input type="checkbox" id="gradConsent"> موافق أظهر في قسم «خريجو MF» بالبيانات دي، وأقدر ألغي ظهوري أي وقت</label>
-  <p class="cert-actions"><button type="button" class="btn gold" id="gradPublish">اظهر في خريجو MF</button>
+  <input id="gradContact" class="cert-name grad-contact" type="url" dir="ltr" maxlength="200" placeholder="https://wa.me/2010..." autocomplete="url" ${verified?'':'disabled'}>
+  <label class="grad-contact-label" for="gradTip">نصيحة مثبتة للطلاب الجداد (اختياري)</label>
+  <textarea id="gradTip" class="grad-tip" rows="2" maxlength="300" placeholder="أهم نصيحة من تجربتك في تعلم الفرنساوي…" ${verified?'':'disabled'}></textarea>
+  <label class="grad-consent"><input type="checkbox" id="gradConsent" ${verified?'':'disabled'}> موافق أظهر في قسم «خريجو MF» بالبيانات دي، وأقدر ألغي ظهوري أي وقت</label>
+  <p class="cert-actions"><button type="button" class="btn gold" id="gradPublish" ${verified?'':'disabled'}>ابعت طلب الظهور للإدارة</button>
   <button type="button" class="btn ghost" id="gradUnpublish" hidden>شيلني من خريجو MF</button>
   <a class="btn ghost" href="#/graduates">شوف القسم</a></p>
   <p class="muted" id="gradStatus" role="status"></p></section>`}
 function wireGraduateOptIn(A,bio){
  const box=$('#gradOptIn');if(!box||!A||!A.publishGraduate)return;
  const top=highestCert(3);if(!top)return;
- const pub=$('#gradPublish'),unpub=$('#gradUnpublish'),status=$('#gradStatus'),contact=$('#gradContact'),consent=$('#gradConsent');
- const showListed=g=>{if(!g)return;contact.value=g.contact||'';consent.checked=true;unpub.hidden=false;
-  pub.textContent='حدّث ظهوري';status.textContent='أنت ظاهر دلوقتي في «خريجو MF» بمستوى '+g.level+'.'};
+ const pub=$('#gradPublish'),unpub=$('#gradUnpublish'),status=$('#gradStatus'),contact=$('#gradContact'),consent=$('#gradConsent'),tip=$('#gradTip');
+ const showListed=g=>{if(!g)return;contact.value=g.contact||'';if(tip)tip.value=g.tip||'';consent.checked=true;unpub.hidden=false;
+  pub.textContent='حدّث طلبي';
+  status.textContent=g.status==='approved'?'أنت ظاهر دلوقتي في «خريجو MF» كمرشد بمستوى '+g.level+'. أي تعديل هيحتاج موافقة الإدارة من جديد.'
+   :'طلبك قيد مراجعة الإدارة. هتظهر في «خريجو MF» بعد الموافقة.'};
  if(A.myGraduate)A.myGraduate().then(showListed).catch(()=>{});
  pub.onclick=()=>{
   if(!consent.checked){toast('علّم على الموافقة الأول');consent.focus();return}
   pub.disabled=true;const old=pub.textContent;pub.textContent='بيتنشر…';
-  A.publishGraduate({level:top.lv,pct:top.pct,bio:bio||'',contact:contact.value.trim()})
-   .then(g=>{showListed(g);status.textContent='أنت ظاهر دلوقتي في «خريجو MF» بمستوى '+g.level+'.'})
-   .catch(e=>toast(e&&e.message==='contact'?'رابط التواصل لازم يكون واتساب أو إنستجرام أو تيليجرام أو تيك توك ويبدأ بـ https':'ما اتنشرش، اتأكد إن قواعد Firestore الجديدة منشورة وجرب تاني'))
+  A.publishGraduate({level:top.lv,pct:top.pct,bio:bio||'',contact:contact.value.trim(),tip:tip?tip.value.trim():''})
+   .then(g=>{showListed(g)})
+   .catch(e=>toast(e&&e.message==='not-verified'?'لازم حسابك يكون موثّق الأول':e&&e.message==='contact'?'رابط التواصل لازم يكون واتساب أو إنستجرام أو تيليجرام أو تيك توك ويبدأ بـ https':'ما اتنشرش، اتأكد إن قواعد Firestore الجديدة منشورة وجرب تاني'))
    .finally(()=>{pub.disabled=false;pub.textContent=old})};
  unpub.onclick=()=>{
   if(!confirm('تشيل نفسك من قسم «خريجو MF»؟ بياناتك هتتشال من القسم فورًا.'))return;
   unpub.disabled=true;
-  A.unpublishGraduate().then(()=>{unpub.hidden=true;consent.checked=false;pub.textContent='اظهر في خريجو MF';
+  A.unpublishGraduate().then(()=>{unpub.hidden=true;consent.checked=false;pub.textContent='ابعت طلب الظهور للإدارة';
    status.textContent='اتشلت من «خريجو MF». تقدر ترجع تظهر أي وقت بموافقتك.'})
    .catch(()=>toast('ما اتشالش، جرب تاني')).finally(()=>{unpub.disabled=false})};
 }
 function viewGraduates(){
  main.innerHTML=`<h2 class="title">${icon('grad','section-icon')} خريجو MF</h2>
- <p class="muted">طلاب وصلوا لمستوى B2 أو أعلى على MF واختاروا بنفسهم يظهروا هنا عشان تسألهم عن تجربتهم وطريقتهم في المذاكرة. دي مستويات داخلية في محاكاة MF، مش شهادات DELF/DALF رسمية.</p>
+ <p class="muted">مرشدون موثّقون وصلوا لمستوى B2 أو أعلى على MF ووافقت الإدارة على ظهورهم هنا عشان تسألهم عن تجربتهم وطريقتهم في المذاكرة. دي مستويات داخلية في محاكاة MF، مش شهادات DELF/DALF رسمية.</p>
  <div id="gradList" role="status"><p class="muted">بنحمّل الخريجين…</p></div>`;
  const A=window.MF_AUTH,box=()=>$('#gradList');
  const empty=msg=>{const b=box();if(b&&location.hash==='#/graduates')b.innerHTML=`<section class="empty-state"><span class="empty-icon">${icon('grad')}</span><h3>لسه مافيش خريجين ظاهرين</h3><p class="muted">${msg}</p><p><a class="btn gold" href="#/levels">ابدأ مستواك</a></p></section>`};
@@ -2600,11 +2627,13 @@ function viewGraduates(){
  Promise.race([A.listGraduates(),new Promise((_,rej)=>setTimeout(()=>rej(new Error('timeout')),10000))])
   .then(list=>{
    if(location.hash!=='#/graduates')return;
-   if(!list.length){empty('أول خريج يوصل B2 أو أعلى ويوافق يظهر، هيبقى هنا. يمكن تكون أنت!');return}
+   if(!list.length){empty('أول خريج موثّق يوصل B2 أو أعلى وتوافق الإدارة على ظهوره، هيبقى هنا. يمكن تكون أنت!');return}
    box().innerHTML=`<div class="grad-grid">${list.map(g=>`<article class="card grad-card">
      ${profileAvatarHTML(g.photo,g.name,'grad-ava')}
      <h3 class="grad-name">${esc(g.name)}</h3>
      <p class="grad-level"><span dir="ltr">${esc(g.level)}</span> · ${g.pct}٪</p>
+     <p><span class="mentor-pill">${icon('grad')} مرشد MF</span></p>
+     ${g.tip?`<blockquote class="grad-tip-box"><strong>نصيحة مثبتة:</strong> ${esc(g.tip)}</blockquote>`:''}
      ${g.bio?`<p class="muted grad-bio">${esc(g.bio)}</p>`:''}
      <p class="cert-actions"><a class="btn ghost" href="#/u/${esc(g.uid)}">ملفه</a>
      ${g.contact?`<a class="btn gold" href="${esc(g.contact)}" target="_blank" rel="noopener noreferrer">اسأله</a>`:''}</p>
@@ -2648,8 +2677,12 @@ function viewPublicProfile(uid){
    <div class="tt-head"><span class="tt-ava-wrap">${profileAvatarHTML(p.photo,p.name,'tt-ava')}${p.developer?`<span class="dev-crown dev-crown-lg" title="المطوّر" aria-label="المطوّر">${DEV_CROWN}</span>`:''}</span>
    <h1 class="tt-name">${esc(p.name)}${p.verified?' <span class="verified-badge" title="حساب موثّق" aria-label="حساب موثّق"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#1d9bf0" d="M12 1.7l2.5 2 3.1-.5 1 3 3 1-.5 3.1 2 2.5-2 2.5.5 3.1-3 1-1 3-3.1-.5-2.5 2-2.5-2-3.1.5-1-3-3-1 .5-3.1-2-2.5 2-2.5-.5-3.1 3-1 1-3 3.1.5z"/><path fill="#fff" d="m10.6 15.6-3-3 1.4-1.4 1.6 1.6 4.4-4.4 1.4 1.4z"/></svg></span>':''}</h1>
    ${p.developer?`<p class="dev-pill-row">${devPillHTML()}</p>`:''}
+   <p class="dev-pill-row" id="mentorPill" hidden></p>
    ${p.bio?`<div class="profile-bio-card"><p class="tt-bio">${esc(p.bio)}</p></div>`:''}
    </div></div>`;
+  if(A.isMentor)A.isMentor(uid).then(lv=>{const el=$('#mentorPill');
+   if(el&&lv&&location.hash==='#/u/'+uid){el.hidden=false;
+    el.innerHTML=`<span class="mentor-pill">${icon('grad')} مرشد MF · <span dir="ltr">${esc(lv)}</span></span>`}}).catch(()=>{});
  }).catch(fail);
 }
 
