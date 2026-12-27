@@ -1,5 +1,5 @@
 'use strict';
-const MF_BUILD=136;
+const MF_BUILD=137;
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const LEVELS=['A1','A2','B1','B2','C1','C2'];
@@ -2381,22 +2381,25 @@ function viewProfile(){
   if(!name){toast('اكتب اسمك الأول');input.focus();return}
   btn.disabled=true;btn.textContent='بيحفظ…';
   const bioInput=$('#profileBio');
-  A.updateName(name).then(()=>A.updateBio? A.updateBio(bioInput?bioInput.value:''):null)
-   .then(()=>{toast('ملفك الشخصي اتحفظ');if(location.hash==='#/profile')router()})
+  (A.updateProfileFields?A.updateProfileFields(name,bioInput?bioInput.value:''):A.updateName(name))
+   .then(r=>{toast(r==='queued'?'اتحفظ على الجهاز وهيتزامن لما النت يرجع':'ملفك الشخصي اتحفظ');if(location.hash==='#/profile')router()})
    .catch(()=>{btn.disabled=false;btn.textContent='حفظ الملف الشخصي';toast('الملف ما اتحفظش، جرب تاني')})};
  const photoInput=$('#profilePhoto');
  if(photoInput)photoInput.onchange=()=>{
   const file=photoInput.files&&photoInput.files[0];if(!file)return;
-  const img=new Image(),url=URL.createObjectURL(file);
-  img.onload=()=>{URL.revokeObjectURL(url);
-   const size=256,canvas=document.createElement('canvas');canvas.width=size;canvas.height=size;
-   const ctx=canvas.getContext('2d'),side=Math.min(img.width,img.height);
-   ctx.drawImage(img,(img.width-side)/2,(img.height-side)/2,side,side,0,0,size,size);
-   A.updatePhoto(canvas.toDataURL('image/jpeg',.82))
+  toast('بنجهّز صورتك…');
+  const draw=src=>{const size=192,canvas=document.createElement('canvas');canvas.width=size;canvas.height=size;
+   const ctx=canvas.getContext('2d'),side=Math.min(src.width,src.height);
+   ctx.drawImage(src,(src.width-side)/2,(src.height-side)/2,side,side,0,0,size,size);
+   A.updatePhoto(canvas.toDataURL('image/jpeg',.8))
     .then(()=>{if(location.hash==='#/profile')router()})
     .catch(()=>toast('الصورة ما اتحفظتش، جرب صورة تانية'))};
-  img.onerror=()=>{URL.revokeObjectURL(url);toast('الصورة دي ما اتفتحتش، جرب غيرها')};
-  img.src=url};
+  if(window.createImageBitmap)createImageBitmap(file,{resizeWidth:512,resizeQuality:'medium'})
+   .then(draw).catch(()=>toast('الصورة دي ما اتفتحتش، جرب غيرها'));
+  else{const img=new Image(),url=URL.createObjectURL(file);
+   img.onload=()=>{URL.revokeObjectURL(url);draw(img)};
+   img.onerror=()=>{URL.revokeObjectURL(url);toast('الصورة دي ما اتفتحتش، جرب غيرها')};
+   img.src=url}};
  const rv=$('#requestVerify');
  if(rv)rv.onclick=()=>{rv.disabled=true;rv.textContent='بيتبعت…';
   A.requestVerification().then(()=>{if(location.hash==='#/profile')router()})

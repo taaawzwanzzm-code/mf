@@ -168,35 +168,35 @@ function syncProgress(){
     .catch(function(){})
     .finally(function(){syncing=false});
 }
-function redirectSignIn(m,provider){
-  /* Flag survives the round-trip so boot() completes the flow. */
-  flag('mf.authRedirect','1');
-  return m.a.signInWithRedirect(m.auth,provider);
+function popupSignIn(m){
+  /* Stage 134: account-chooser POPUP over the site on every device
+     (incl. iPhone) — never a redirect to the Firebase handler page.
+     prompt=select_account always shows the user's Google accounts. */
+  var provider=new m.a.GoogleAuthProvider();
+  provider.setCustomParameters({prompt:'select_account'});
+  return m.a.signInWithPopup(m.auth,provider);
 }
 function signIn(){
   if(!configured()){toast('تسجيل الدخول بيتم تفعيله دلوقتي، جرب كمان شوية');return}
-  var btn=$('#googleBtn');if(btn){btn.disabled=true;btn.classList.add('loading')}
-  var navigating=false;
-  boot().then(function(m){
-    var provider=new m.a.GoogleAuthProvider();
-    provider.setCustomParameters({prompt:'select_account'});
-    /* iOS Safari popup is unreliable: redirect there, popup elsewhere. */
-    var ios=/iP(hone|ad|od)/.test(navigator.userAgent);
-    if(ios){navigating=true;return redirectSignIn(m,provider)}
-    return m.a.signInWithPopup(m.auth,provider).catch(function(e){
-      /* Popup blocked/unsupported: fall back to redirect instead of
-         dead-ending the user. */
-      if(e&&(e.code==='auth/popup-blocked'||e.code==='auth/operation-not-supported-in-this-environment')){
-        navigating=true;return redirectSignIn(m,provider);
-      }
-      throw e;
-    });
-  }).then(function(){
-    if(navigating)return; /* page is leaving; welcome toast on return */
+  var btn=$('#googleBtn'), note=$('#popupNote');
+  if(note)note.hidden=true;
+  if(btn){btn.disabled=true;btn.classList.add('loading')}
+  /* If Firebase already booted (it preloads when the modal opens),
+     open the popup SYNCHRONOUSLY inside the tap — Safari/Chrome only
+     allow popups tied directly to the user gesture, an awaited import
+     first is what got the popup blocked and forced the old redirect. */
+  var attempt=authMod?popupSignIn(authMod):boot().then(popupSignIn);
+  attempt.then(function(){
     closeModal();toast('أهلًا بيك في MF');
     setTimeout(function(){var chip=$('#authSlot .user-chip');if(chip)chip.focus()},350);
-  }).catch(function(e){flag('mf.authRedirect',null);authError(e)})
-  .finally(function(){if(btn&&!navigating){btn.disabled=false;btn.classList.remove('loading')}});
+  }).catch(function(e){
+    if(e&&(e.code==='auth/popup-blocked'||e.code==='auth/operation-not-supported-in-this-environment')){
+      /* No redirect page: explain in the modal and let them retry /
+         open in the real browser (in-app webviews block popups). */
+      if(note)note.hidden=false;
+      toast('المتصفح منع نافذة اختيار الحساب');
+    }else authError(e);
+  }).finally(function(){if(btn){btn.disabled=false;btn.classList.remove('loading')}});
 }
 var syncTimer=null;
 function queueSync(){
@@ -275,6 +275,11 @@ function focusables(m){
     m.querySelectorAll('button,a[href],[tabindex]:not([tabindex="-1"])'),
     function(el){return !el.disabled&&el.offsetParent!==null});
 }
+/* Stage 134: preload Firebase the moment a finger lands on any login
+   button, so by the Google tap the popup can open synchronously. */
+document.addEventListener('pointerdown',function(e){
+  if(e.target.closest&&e.target.closest('.login-btn')&&configured())boot().catch(function(){});
+},{passive:true});
 function openModal(){
   var m=$('#loginModal');if(!m||!m.hidden)return;
   lastFocus=document.activeElement;
@@ -337,25 +342,38 @@ document.addEventListener('DOMContentLoaded',function(){
     }}
   if(/[?&#]login\b/.test(location.href))openModal();
 });
-function updateName(name){
-  name=String(name||'').trim().slice(0,60);
+/* Stage 134: profile edits are optimistic + time-boxed. Before, save
+   chained updateProfile -> setDoc -> full progress sync -> bio setDoc
+   with no timeout: on a slow second device Firestore's setDoc promise
+   stays pending until server ack, so the button hung on "بيحفظ…".
+   Now the UI updates instantly, one merged write runs in background,
+   and after 9s we report queued (Firestore syncs it when back). */
+function withTimeout(p,ms){return Promise.race([p,new Promise(function(r){setTimeout(function(){r('queued')},ms||9000)})])}
+function updateProfileFields(name,bio){
+  name=String(name||'').trim().slice(0,60);bio=String(bio||'').trim().slice(0,300);
   if(!name)return Promise.reject(new Error('empty'));
+  if(publicProfile){publicProfile.name=name;publicProfile.bio=bio}
+  flag('mf.displayName',name);flag('mf.bio',bio||null);render();
   return boot().then(function(m){
     if(!user)throw new Error('signed-out');
-    return m.a.updateProfile(user,{displayName:name}).then(function(){
-      if(publicProfile)publicProfile.name=name;flag('mf.displayName',name);
-      return authMod.fs.setDoc(publicRef(user.uid),{name:name},{merge:true}).catch(function(){});
-    }).then(function(){render();syncProgress();toast('اسمك اتحدّث');return name});
+    var writes=[authMod.fs.setDoc(publicRef(user.uid),{name:name,bio:bio},{merge:true}),
+                m.a.updateProfile(user,{displayName:name})];
+    return withTimeout(Promise.all(writes)).then(function(r){render();return r});
   });
 }
+function updateName(name){return updateProfileFields(name,publicProfile?publicProfile.bio:'')}
 function updatePhoto(dataUrl){
   if(!dataUrl||dataUrl.length>180000)return Promise.reject(new Error('photo-size'));
+  if(!publicProfile)publicProfile={name:(user&&user.displayName)||'',verified:isDev(user)};
+  publicProfile.photo=dataUrl;
+  if(user)cachePhoto(user.uid,dataUrl);
+  render(); /* instant preview everywhere, upload continues behind */
   return boot().then(function(){
     if(!user)throw new Error('signed-out');
-    if(!publicProfile)publicProfile={name:user.displayName||'',verified:isDev(user)};
-    publicProfile.photo=dataUrl;cachePhoto(user.uid,dataUrl);
-    return authMod.fs.setDoc(publicRef(user.uid),{photo:dataUrl,name:user.displayName||''},{merge:true})
-      .then(function(){render();toast('صورتك اتحدّثت');return dataUrl});
+    cachePhoto(user.uid,dataUrl);
+    return withTimeout(authMod.fs.setDoc(publicRef(user.uid),
+      {photo:dataUrl,name:user.displayName||''},{merge:true}))
+      .then(function(r){toast(r==='queued'?'صورتك اتحفظت وهتتزامن لما النت يرجع':'صورتك اتحدّثت');return dataUrl});
   });
 }
 function requestVerification(){
@@ -387,11 +405,11 @@ function approveVerification(uid){
 }
 function updateBio(bio){
   bio=String(bio||'').trim().slice(0,300);
+  if(publicProfile)publicProfile.bio=bio;
+  flag('mf.bio',bio||null);render();
   return boot().then(function(){
     if(!user)throw new Error('signed-out');
-    if(!publicProfile)publicProfile={name:user.displayName||'',verified:isDev(user)};
-    publicProfile.bio=bio;flag('mf.bio',bio||null);
-    return authMod.fs.setDoc(publicRef(user.uid),{bio:bio},{merge:true})
+    return withTimeout(authMod.fs.setDoc(publicRef(user.uid),{bio:bio},{merge:true}))
       .then(function(){render();return bio});
   });
 }
@@ -416,7 +434,7 @@ function fetchPublicProfile(uid){
   });
 }
 window.MF_AUTH={open:openModal,close:closeModal,queueSync:queueSync,user:function(){return user},
-  signOut:signOut,updateName:updateName,updatePhoto:updatePhoto,updateBio:updateBio,developerProfile:fetchDeveloperProfile,isDev:isDev,isVerified:isVerified,
+  signOut:signOut,updateName:updateName,updateProfileFields:updateProfileFields,updatePhoto:updatePhoto,updateBio:updateBio,developerProfile:fetchDeveloperProfile,isDev:isDev,isVerified:isVerified,
   profileData:function(){return publicProfile},photo:currentPhoto,
   requestVerification:requestVerification,verifyStatus:function(){return verifyStatus},
   refreshVerify:loadVerifyStatus,listVerifyRequests:listVerifyRequests,
