@@ -1732,3 +1732,8 @@ a,button{-webkit-tap-highlight-color:transparent}
 .pron-levels button,.pron-nav .btn,.search-examples .chip,.menu-small a{min-height:44px}
 .exam-fs{min-height:44px;align-items:center}
 .login-btn,.explain-toggle button,.lesson-map-btn{min-height:44px}
+
+/* Stage 84: production-challenge answer boxes (French LTR, Arabic notes
+   still readable via bidi) */
+.t84-box{direction:auto;text-align:start;resize:vertical;min-height:52px}
+#step-tasks84 details summary{min-height:44px;display:flex;align-items:center;cursor:pointer}

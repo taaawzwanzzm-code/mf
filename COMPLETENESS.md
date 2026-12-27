@@ -1,8 +1,8 @@
-# MF completeness audit vs original prompt (Stage 35, updated Stage 83)
+# MF completeness audit vs original prompt (Stage 35, updated Stage 84)
 
-Live: https://mf-french.pages.dev/ (build 86, stage 83)
+Live: https://mf-french.pages.dev/ (build 87, stage 84)
 
-## Current real totals (measured Stage 83)
+## Current real totals (measured Stage 84)
 72 units (6 levels x 12) · 5,400 vocabulary (75/unit, 900/level) ·
 252 library texts · 130 grammar rules · 192 idioms + 96 slang/register
 items + 48 culture notes · conjugation 30 verbs x 11 tenses/moods
@@ -10,7 +10,7 @@ items + 48 culture notes · conjugation 30 verbs x 11 tenses/moods
 on site (70,000 Lexique 3.83 forms merged with site vocabulary) ·
 72 animated dialogue videos · recorded-audio map 17,832 entries,
 0 missing files · dictionary 5,400 words + 1,488 phrases/expressions ·
-site files 19,658 (Cloudflare 20,000 cap).
+production challenge 216 tasks (3/unit) · site files 19,659 (Cloudflare 20,000 cap).
 
 ## Present and verified in site
 - 6 CEFR levels A1–C2 × 12 units = 72 units, organized roadmap/level path/lesson steps.
@@ -33,6 +33,7 @@ site files 19,658 (Cloudflare 20,000 cap).
 - Stage 81 (build 84): conjugation expansion — 24 -> 30 verbs (+appeler, acheter, boire, tenir, suivre, vivre) and 6 -> 11 tenses/moods (+impératif A1, plus-que-parfait B1, futur antérieur B2, conditionnel passé B2, subjonctif passé C1; pouvoir honestly has no imperative). 864 -> 1,887 forms, each with an Arabic irregular-highlight note + auxiliary/participe pill. Compound tenses (passé composé + 4 new) play two reused recorded clips (auxiliary form + participe passé) instead of a file per form: 296 new spoken texts, 288 new Piper siwis MP3s, 8 homophone/plural reuses (allé/allés~aller, parlé~parler, appelé~appeler, acheté~acheter, pris~prix, partis~parti, venus~venu); audio map 17,536 -> 17,832 entries, 0 missing. Conjugation section exams include the new tenses by level (A1 present+impératif ... C1/C2 all 11), options deduplicated. Site files 19,370 -> 19,658 (< 19,700; Cloudflare 20k cap).
 - Stage 82 (build 85): games 4 -> 5 (dictation typing game with per-level best score), SRS lapses/leech re-learn + mixed direction + forecast (overdue/30-day/mastered %), dashboard insights corrected (average score, SRS mastery, 75 words/unit) + plan pace, study plan counts remaining work with exact daily minute split.
 - Stage 83 (build 86): final overnight QA — full route sweep (37 routes x mobile 390px + desktop 1280px), axe-core WCAG 2A/AA (light all routes, dark 12 routes) 0 violations, offline PWA verified, login/profile/pronunciation/exam flows simulated; fixes: touch targets raised to >=44px everywhere (audio controls, conjugation table, pronunciation pills/nav, login/explain/lesson-map buttons), public-profile page no longer hangs on unreachable Firebase (8s timeout + heading in every state), manifest icon stamps bumped with the build. No new files (19,658).
+- Stage 84 (build 87): last overnight content stage, text only, 0 new audio files. New lesson step «تحدي الإنتاج» in all 72 units: +216 authored production tasks (3/unit = 36/level: guided writing at level word targets A1 40-60 ... C2 140-180, sentence transformation targeting the unit grammar, speaking/discussion), each with an original French model answer, answer boxes saved locally with word counts, one-time +15 XP on completion (all 3 answers required). Speaking starter reuses an existing recorded unit phrase (all 72 starters verified present in the audio map, 0 missing, map unchanged at 17,832). Logic+data in lazy data/tasks84.js (lesson routes only, exam78 pattern) so app.min stays in budget (260.5/262 KB, precache 492.4/495 KB). Site files 19,658 -> 19,659.
 - Arabic RTL / French LTR, light/dark, offline PWA + network-first updates, accessibility audit, SEO, credits/licenses page, English-only developer credit.
 - Audio: pre-recorded licensed Piper voices (siwis CC BY 4.0, gilles CC0); browser TTS is error-fallback only.
 

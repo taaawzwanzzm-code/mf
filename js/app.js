@@ -1,5 +1,5 @@
 'use strict';
-const MF_BUILD=86;
+const MF_BUILD=87;
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const LEVELS=['A1','A2','B1','B2','C1','C2'];
@@ -243,8 +243,8 @@ let muted=store.get('muted',false);
 /* Stage 22: heavy data (deep vocab, culture, reading-comp, extra phrases,
    audio map ≈1.9MB) loads after first paint / on demand, not upfront.
    The service worker still precaches it in the background for offline. */
-const MF_LAZY={audio:'data/audio-map.js?v=86',extra:'data/extra.js?v=86',culture:'data/culture.js?v=86',rc:'data/reading-comp.js?v=86',
- libA:'data/library-a.js?v=86',libX:'data/library-extra.js?v=86',slang:'data/slang.js?v=86',libB:'data/library-b.js?v=86',libC:'data/library-c.js?v=86',lib31a:'data/library31-a.js?v=86',lib31b:'data/library31-b.js?v=86',lib51:'data/library51.js?v=86',lib73:'data/library73.js?v=86',practice:'data/practice31.js?v=86',foundA:'data/found35-a.js?v=86',foundB:'data/found35-b.js?v=86',foundC:'data/found35-c.js?v=86',deepA1:'data/deep-a1.js?v=86',deepA2:'data/deep-a2.js?v=86',deepB1:'data/deep-b1.js?v=86',deepB2:'data/deep-b2.js?v=86',deepC1:'data/deep-c1.js?v=86',deepC2:'data/deep-c2.js?v=86',freedict:'data/free-dict.js?v=86',gram75:'data/gram75.js?v=86',exam78:'data/exam78.js?v=86'};
+const MF_LAZY={audio:'data/audio-map.js?v=87',extra:'data/extra.js?v=87',culture:'data/culture.js?v=87',rc:'data/reading-comp.js?v=87',
+ libA:'data/library-a.js?v=87',libX:'data/library-extra.js?v=87',slang:'data/slang.js?v=87',libB:'data/library-b.js?v=87',libC:'data/library-c.js?v=87',lib31a:'data/library31-a.js?v=87',lib31b:'data/library31-b.js?v=87',lib51:'data/library51.js?v=87',lib73:'data/library73.js?v=87',practice:'data/practice31.js?v=87',foundA:'data/found35-a.js?v=87',foundB:'data/found35-b.js?v=87',foundC:'data/found35-c.js?v=87',deepA1:'data/deep-a1.js?v=87',deepA2:'data/deep-a2.js?v=87',deepB1:'data/deep-b1.js?v=87',deepB2:'data/deep-b2.js?v=87',deepC1:'data/deep-c1.js?v=87',deepC2:'data/deep-c2.js?v=87',freedict:'data/free-dict.js?v=87',gram75:'data/gram75.js?v=87',exam78:'data/exam78.js?v=87',tasks84:'data/tasks84.js?v=87'};
 const _lazyDone={};
 /* Stage 53 load safeguards: every dynamic script gets a 20s timeout and
    one retry; failure resolves false (never hangs, never loops) and the
@@ -636,7 +636,7 @@ function viewLevel(lv){const L=D[lv];if(!L)return view404();
  <p class="muted">مدة المستوى الواقعية (إطار CECRL الأوروبي والمجلد المصاحب 2020): <strong>${LEVEL_HOURS[lv]}</strong> — امشِ وحدة وحدة ومتستعجلش، المستوى الحقيقي بيتبني بالتكرار والمراجعة.</p>
  <p><strong>موضوعات المستوى:</strong> ${LEVEL_SPEC[lv].topics}.</p>
  <p><strong>قواعد المستوى:</strong> ${LEVEL_SPEC[lv].grammar}.</p>
- <p class="muted">كل وحدة فيها: هدف «أقدر أعمل كذا»، مفردات، قاعدة، نطق، استماع، قراءة، محادثة، كتابة، تمارين بتصحيح، ومراجعة بالتكرار المتباعد. وفي نهاية المستوى امتحان على نمط ${lv[0]==='C'?'DALF':'DELF'} للمهارات الأربع — <strong>بوابة الانتقال في MF: 70% على الأقل</strong> قبل ما نرشّح لك المستوى اللي بعده.</p>
+ <p class="muted">كل وحدة فيها: هدف «أقدر أعمل كذا»، مفردات، قاعدة، نطق، استماع، قراءة، محادثة، كتابة، تمارين بتصحيح، تحدي إنتاج (3 مهام: كتابة موجهة وتحويل جملة وتحدث)، ومراجعة بالتكرار المتباعد. وفي نهاية المستوى امتحان على نمط ${lv[0]==='C'?'DALF':'DELF'} للمهارات الأربع — <strong>بوابة الانتقال في MF: 70% على الأقل</strong> قبل ما نرشّح لك المستوى اللي بعده.</p>
  ${(()=>{const i=LEVELS.indexOf(lv);if(!i)return'';const prev=LEVELS[i-1],sc=state.tests['exam-'+prev];
    return sc==null?`<p class="feedback">تنبيه ترتيب: لسه ما عملتش امتحان ${prev}. الأفضل تخلّصه وتجيب 70% على الأقل قبل ما تبدأ ${lv} بجد — بس تقدر تتصفح الوحدات عادي.</p>`
    :sc<70?`<p class="feedback no">آخر امتحان ${prev} كان ${sc}% — أقل من بوابة 70%. راجع ${prev} وأعد الامتحان قبل ما تكمل في ${lv}، عشان ما تبنيش على أساس ناقص.</p>`
@@ -647,7 +647,7 @@ function viewLevel(lv){const L=D[lv];if(!L)return view404();
   return `<li class="unit-step${done?' is-done':''}${isNext?' is-next':''}" style="--c:${L.color}">
    <span class="unit-num" aria-hidden="true">${done?icon('check'):u.id}</span>
    <div class="unit-body"><h3><a href="#/lesson/${lv}/${u.id}">وحدة ${u.id}: ${esc(u.titleAr)}</a></h3>
-   <p class="muted">القاعدة: ${esc(u.grammar.titleAr)} · 75 كلمة بصوتها وبجملها · حوار وقراءة وكتابة وتمارين</p>
+   <p class="muted">القاعدة: ${esc(u.grammar.titleAr)} · 75 كلمة بصوتها وبجملها · حوار وقراءة وكتابة وتمارين وتحدي إنتاج (3 مهام)</p>
    <p class="unit-status"><span class="status-pill ${done?'is-done':isNext?'is-next':''}">${done?icon('check')+` مكتملة — نتيجتك ${done}%`:isNext?icon('play')+' ابدأ من هنا':'بعد ما تخلّص اللي قبلها'}</span></p></div>
    <a class="btn small ${isNext?'gold':'ghost'}" href="#/lesson/${lv}/${u.id}">${done?'راجع الدرس':isNext?'ابدأ الدرس':'افتح الدرس'}</a>
   </li>`}).join('')}
@@ -666,7 +666,7 @@ function viewLevel(lv){const L=D[lv];if(!L)return view404();
  </div></section>
  <section class="block"><h3 class="title">${icon('play','section-icon')} فيديوهات حوارات ومواقف — مستوى ${lv}</h3>
  <p class="muted">اسمع الموقف واقرأ الترجمة تحت كل جملة، وبعدين عيده وكرر بصوت عالي. فيديوهات كرتون متحركة بمونتاج سينمائي: لقطات قريبة على اللي بيتكلم ورد فعل اللي بيسمع، الشخصيات بتمثّل بإيديها وتعبيرات وشها وهي بتتكلم بصوتين، وكل كلمة فرنساوي بتتلوّن وهي بتتقال مع ترجمتها بالعربي، ومن غير موسيقى خالص.</p>
- <div class="video-grid">${[1,2,3,4,5,6,7,8,9,10,11,12].map(n=>{const uu=L.units[n-1];return `<figure class="video-card"><video controls preload="none" playsinline aria-label="فيديو حوار فرنسي بالترجمة" poster="assets/photos/${['croissant','cafe','study','library','library','croissant','eiffel','hero-paris','hero-paris','study','study','eiffel'][n-1]}-sm.webp" src="videos/${lv.toLowerCase()}-${n}.mp4?v=86"></video><figcaption>وحدة ${n}: ${esc(uu.titleAr)}</figcaption></figure>`}).join('')}</div></section>
+ <div class="video-grid">${[1,2,3,4,5,6,7,8,9,10,11,12].map(n=>{const uu=L.units[n-1];return `<figure class="video-card"><video controls preload="none" playsinline aria-label="فيديو حوار فرنسي بالترجمة" poster="assets/photos/${['croissant','cafe','study','library','library','croissant','eiffel','hero-paris','hero-paris','study','study','eiffel'][n-1]}-sm.webp" src="videos/${lv.toLowerCase()}-${n}.mp4?v=87"></video><figcaption>وحدة ${n}: ${esc(uu.titleAr)}</figcaption></figure>`}).join('')}</div></section>
  <section class="block"><h3 class="title">${icon('globe','section-icon')} تعبيرات وثقافة — مستوى ${lv}</h3>
  <p class="muted">32 تعبيرًا اصطلاحيًا و16 تعبير عامية وسجلات كلام و8 ملاحظات ثقافية عن فرنسا والعالم الناطق بالفرنساوي، كلها بصوتها المسجل وعلى قد مستواك.</p>
  <p><a class="btn" href="#/culture/${lv}">افتح تعبيرات وثقافة ${lv}</a></p></section>`}
@@ -716,6 +716,11 @@ function wireWritingBox(key,taSel,countSel,savedSel,checksSel,items){
    state.writing[key]=cur;save();score();
    if(cur.checks.every(Boolean))addXP(10,'لإكمال تقييم الكتابة الذاتي')});
   score()}}
+/* Stage 84: production challenge (216 tasks) logic lives in lazy
+   data/tasks84.js (MF84F), like exam78, to keep app.min in budget. */
+window.MF84={esc,icon,speakBtn,save,addXP,toast,$$,getState:()=>state};
+const tasks84HTML=(lv,u,deep)=>window.MF84F?MF84F.html(lv,u,deep):'';
+const wireTasks84=(lv,u)=>{if(window.MF84F)MF84F.wire(lv,u)};
 function viewLesson(lv,id){const L=D[lv],u=L?.units.find(x=>x.id===+id);if(!u)return view404();
  const ex=lessonExercises(lv,u);
  const extraHTML=extraSectionHTML(lv,u);
@@ -778,7 +783,7 @@ function viewLesson(lv,id){const L=D[lv],u=L?.units.find(x=>x.id===+id);if(!u)re
   if(deep.dialogue&&deep.dialogue.length)steps.push(['حوار موقف كامل','message','step-deep-dialogue',
    `<p class="muted">موقف حقيقي كامل — اسمع كل سطر وكرره، وبعدين مثّل الحوار بصوت عالي لوحدك.</p><div class="dialogue">
    ${deep.dialogue.map((d,i)=>`<div class="bubble ${i%2?'alt':''}"><span class="fr" lang="fr">${esc(d[1])}</span> ${speakBtn(d[1])}<br><span class="muted">${esc(d[2])}</span></div>`).join('')}</div>
-   ${`<p class="muted">نفس الموقف فيديو كرتون متحرك بالترجمة:</p><figure class="video-card lesson-video"><video controls preload="none" playsinline aria-label="فيديو حوار فرنسي بالترجمة" src="videos/${lv.toLowerCase()}-${u.id}.mp4?v=86"></video></figure>`}`]);
+   ${`<p class="muted">نفس الموقف فيديو كرتون متحرك بالترجمة:</p><figure class="video-card lesson-video"><video controls preload="none" playsinline aria-label="فيديو حوار فرنسي بالترجمة" src="videos/${lv.toLowerCase()}-${u.id}.mp4?v=87"></video></figure>`}`]);
   if(deep.dialogue&&deep.dialogue.length>=6)steps.push(['تدريب استماع','volume','step-listening',
    `<p class="muted">اسمع الجملة من غير ما تقرأها، واختار معناها الصح. ده تدريب ودنك على الفرنساوي الحقيقي — عيد الصوت وبطّئه لو احتجت.</p><div id="listenBox"></div><div id="listenResult"></div>`]);
   if(deep.reading)steps.push(['قراءة موسّعة','book','step-deep-reading',
@@ -794,6 +799,8 @@ function viewLesson(lv,id){const L=D[lv],u=L?.units.find(x=>x.id===+id);if(!u)re
   if(deep.exercises&&deep.exercises.length)steps.push([`تمارين إضافية (${deep.exercises.length})`,'file','step-deep-ex',
    `<p class="muted">تمارين تانية على محتوى الوحدة الموسّع — حلها بعد ما تذاكر الكلمات والحوار.</p><div id="deepExBox"></div><div id="deepExResult"></div>`]);
  }
+ const t84=tasks84HTML(lv,u,deepUnit(lv,u.id));
+ if(t84)steps.push(['تحدي الإنتاج (3 مهام)','target','step-tasks84',t84]);
  if(extraHTML)steps.push(['عبارات إضافية ونصيحة','sparkle' in ICON_PATHS?'sparkle':'star','step-extra',extraHTML]);
  main.innerHTML=`<a href="#/level/${lv}">← خطة مستوى ${lv} بالترتيب</a>
  <h2 class="title">وحدة ${u.id}: ${esc(u.titleAr)} <span class="pill">${lv}</span></h2>
@@ -832,6 +839,7 @@ function viewLesson(lv,id){const L=D[lv],u=L?.units.find(x=>x.id===+id);if(!u)re
  const ls=$('#listenStop');if(ls)ls.onclick=stopDialogue;
  wireLessonPron(lv,u);
  wireWritingBox(lv+'-'+u.id,'#writeBox','#wordCount','#writeSaved','#writeChecks',WRITING_CHECKS);
+ wireTasks84(lv,u);
  wireExercises($('#exBox'),ex,(c,t)=>{const pct=Math.round(c/t*100);
   let added=0;
   if(pct>=70)added=addUnitToSrs(lv,u);
@@ -2927,7 +2935,7 @@ function router(){
    [...h.attributes].forEach(at=>h1.setAttribute(at.name,at.value));h1.innerHTML=h.innerHTML;h.replaceWith(h1)}}
  if(page!=='home'&&!main.querySelector('h2'))main.querySelectorAll('h3').forEach(h=>{const n=document.createElement('h2');
    [...h.attributes].forEach(at=>n.setAttribute(at.name,at.value));n.classList.add('h3like');n.innerHTML=h.innerHTML;h.replaceWith(n)});
- const need=page==='lesson'&&LEVELS.includes(a)?['extra','rc','deep'+a]:page==='culture'?['culture','slang']:page==='library'?['libA','libB','libC','libX','lib31a','lib31b','lib51','lib73']:page==='practice'?['practice']:page==='foundation'?[{A1:'foundA',A2:'foundA',B1:'foundB',B2:'foundB',C1:'foundC',C2:'foundC'}[a]||'foundA','gram75']:page==='grammar'?['foundA','foundB','foundC','gram75']:page==='placement'?LEVELS.map(l=>'deep'+l):(page==='exam'||page==='exams')&&LEVELS.includes(a)?['deep'+a,'rc','exam78']:[];
+ const need=page==='lesson'&&LEVELS.includes(a)?['extra','rc','tasks84','deep'+a]:page==='culture'?['culture','slang']:page==='library'?['libA','libB','libC','libX','lib31a','lib31b','lib51','lib73']:page==='practice'?['practice']:page==='foundation'?[{A1:'foundA',A2:'foundA',B1:'foundB',B2:'foundB',C1:'foundC',C2:'foundC'}[a]||'foundA','gram75']:page==='grammar'?['foundA','foundB','foundC','gram75']:page==='placement'?LEVELS.map(l=>'deep'+l):(page==='exam'||page==='exams')&&LEVELS.includes(a)?['deep'+a,'rc','exam78']:[];
  if(need.length&&need.some(n=>!lazyReady(n))){const hash=location.hash;
   Promise.all(need.map(loadLazy)).then(oks=>{if(location.hash!==hash||examLock)return;
    if(oks.every(Boolean))router();

@@ -383,3 +383,27 @@ vocabulary/idiom additions) · audio map 17,832 entries, 0 missing files,
   stamps were stale at ?v=70; bumped with the build to ?v=86.
 - Honest limits unchanged: synthetic Piper voices, self-checked exam
   production, B2-C2 guided-hours gap, real-phone verdict is the user's.
+
+## Stage 84 (build 87) — production challenge, +216 text tasks, 0 new audio
+- New data/tasks84.js (lazy, lesson routes only): 72 units x 3 authored
+  tasks (guided writing / sentence transformation on the unit grammar /
+  speaking-discussion) = 216 tasks, 36 per level, each with an original
+  French model answer; writing targets scale A1 40-60 to C2 140-180 words.
+  Data validated programmatically: 6 levels x 12 units x 6 fields, all
+  non-empty.
+- Wired as a new lesson step «تحدي الإنتاج (3 مهام)» in every unit:
+  answer textareas save locally (state.writing, word count, persist after
+  reload verified), completion button requires 3 real answers and awards
+  +15 XP once. Speaking starter = existing recorded deep phrase of the
+  unit; all 72 starters verified in audio map (17,832 entries, unchanged,
+  0 missing, 0 new audio files; site files 19,658 -> 19,659).
+- Headless mobile 390px: lessons A1/1, A1/12, A2/7, B1/3, B2/9, B2/5,
+  C1/5, C2/1, C2/12 + home/level/practice — step renders with 3 boxes +
+  1 starter audio control in every sampled lesson, horizontal overflow 0
+  everywhere, 0 page errors (2 sandbox ERR_TUNNEL external-resource
+  failures, fonts/Firebase, not app code). Interaction verified: fill 3
+  answers, complete -> result + XP toast, reload -> answers and completed
+  state persist.
+- node --check clean (app.js, app.min.js, data/tasks84.js); budgets OK
+  (app.min 260.5/262 KB, style.min 91.5/95 KB, precache 492.4/495 KB);
+  stamps/SW/version bumped together to build 87/stage84, minified.
