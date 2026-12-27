@@ -1613,6 +1613,8 @@ a,button{-webkit-tap-highlight-color:transparent}
 .tt-bio{max-width:30rem;margin:.8rem auto 0;line-height:1.9;white-space:pre-line;overflow-wrap:anywhere}
 .profile-form textarea{width:100%;box-sizing:border-box;resize:vertical;min-height:88px}
 .profile-save-row{margin:1rem 0 0;text-align:center}
+.menu-dev{margin-top:.6rem;padding-top:.6rem;border-top:1px solid var(--line);text-align:center}
+.menu-dev a{display:inline-flex;align-items:center;gap:.4rem;font-size:.92rem;font-weight:700;color:var(--muted);padding:.45rem .8rem}
 .dev-socials{display:flex;gap:.55rem;justify-content:center;flex-wrap:wrap;margin:1.2rem 0 0}
 .tt-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:.6rem;max-width:26rem;margin:1rem auto 0}
 .tt-stats>div{display:grid;gap:.1rem;padding:.7rem .3rem}
