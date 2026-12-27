@@ -1,5 +1,5 @@
 'use strict';
-const MF_BUILD=135;
+const MF_BUILD=136;
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const LEVELS=['A1','A2','B1','B2','C1','C2'];
@@ -1967,8 +1967,8 @@ function pronRecognize(btn,out,target,onDone,scorer){
    const sc=target?pronScore(target,said):null;
    const rank=target?sc.pct+Math.min(pronWords(said).length,12):scorer?scorer(said)+Math.min(pronWords(said).length,12)*2+(conf||0)*5:conf*100+said.length/100;
    if(!best||rank>best.rank)best={said,sc,conf,rank}}});
-  finish();onDone(best)};
- r.onerror=e=>{finish();
+  if(done)return;finish();onDone(best)};
+ r.onerror=e=>{if(done)return;finish();
   out.innerHTML='<p class="feedback no">'+(e.error==='not-allowed'?'المتصفح منع الميكروفون — اسمح بيه من إعدادات الموقع وحاول تاني.':'محصلش تعرف على الكلام، حاول تاني في مكان هادي وقرّب من الميكروفون.')+'</p>'};
  r.onend=finish;
  try{r.start()}catch(e){finish();toast('التعرف على الكلام مش جاهز دلوقتي، حاول تاني')}
@@ -2182,7 +2182,10 @@ function freeResultHTML(sc,said,conf,typed){
    <p class="muted pron-honest">النسبة على قد ما المتصفح فهم كلامك.</p>
   </div></div>`}
 
-function viewPronunciation(){let rec=null,chunks=[],stream=null,sr=null;
+function viewPronunciation(modeArg){let rec=null,chunks=[],stream=null,sr=null;
+ /* Stage 133: free mode lives in the hash (#/pronunciation/free) so a
+    re-render/reload after scoring can never bounce back to guided. */
+ let pronMode=modeArg==='free'?'free':'guided';
  let level=state.placement||'A1',idx=0;
  if(!coreReady(level)){main.innerHTML='<section class="skeleton-page" role="status" aria-label="بنجهّز جمل النطق"><div class="skeleton skeleton-title"></div><div class="skeleton skeleton-card"></div><p class="muted">بنجهّز جمل النطق…</p></section>';
   const hash=location.hash;loadCore(level).then(ok=>{if(location.hash===hash&&ok)router()});return}
@@ -2191,14 +2194,14 @@ function viewPronunciation(){let rec=null,chunks=[],stream=null,sr=null;
   try{if(stream)stream.getTracks().forEach(t=>t.stop())}catch(e){}});
  main.innerHTML=`<h2 class="title">${icon('mic','section-icon')} تدريب النطق</h2>
  <div class="pron-tabs" role="tablist" aria-label="وضع تدريب النطق">
-  <button type="button" role="tab" data-pron-mode="guided" aria-selected="true">تدريب بجمل</button>
-  <button type="button" role="tab" data-pron-mode="free" aria-selected="false">نطق حر</button>
+  <button type="button" role="tab" data-pron-mode="guided" aria-selected="${pronMode==='guided'}">تدريب بجمل</button>
+  <button type="button" role="tab" data-pron-mode="free" aria-selected="${pronMode==='free'}">نطق حر</button>
  </div>
- <div class="card pron-card pron-free-card" id="pronFree" hidden>
+ <div class="card pron-card pron-free-card" id="pronFree" ${pronMode==='free'?'':'hidden'}>
   <div class="pron-free-hero"><span class="pron-free-ico" aria-hidden="true">${icon('mic')}</span>
    <h3>اتكلم بحرية</h3>
    <p>أي كلمة أو جملة فرنساوي من عندك، وهنقولك إيه اللي اتفهم.</p></div>
-  <p class="pron-main-action"><button class="btn gold pron-mic" id="freeBtn">${icon('mic')} اتكلم دلوقتي</button></p>
+  <p class="pron-main-action"><button type="button" class="btn gold pron-mic" id="freeBtn">${icon('mic')} اتكلم دلوقتي</button></p>
   <div class="pron-free-load" id="freeLoad" hidden role="status">
    <span class="pron-free-bar"><i id="freeBar"></i></span>
    <small>بنجهّز القاموس لأول مرة بس…</small></div>
@@ -2211,7 +2214,7 @@ function viewPronunciation(){let rec=null,chunks=[],stream=null,sr=null;
   </div>
   <div id="freeOut" aria-live="polite"></div>
  </div>
- <div class="card pron-card" id="pronGuided">
+ <div class="card pron-card" id="pronGuided" ${pronMode==='free'?'hidden':''}>
  <div class="filter-pills pron-levels" role="group" aria-label="اختر المستوى">
   ${LEVELS.map(l=>`<button type="button" data-pron-lv="${l}" aria-pressed="${l===level}">${l}</button>`).join('')}
   <button type="button" data-pron-lv="base" aria-pressed="false">أساسيات</button>
@@ -2220,10 +2223,10 @@ function viewPronunciation(){let rec=null,chunks=[],stream=null,sr=null;
  <p class="fr serif" lang="fr" id="pronText"></p>
  <p class="muted" id="pronAr"></p>
  <p class="pron-audio"><span id="pronCtl"></span></p></div>
- <p class="pron-nav"><button class="btn ghost" id="pronPrev">→ اللي قبلها</button>
+ <p class="pron-nav"><button type="button" class="btn ghost" id="pronPrev">→ اللي قبلها</button>
  <span id="pronCount" aria-live="polite"></span>
- <button class="btn ghost" id="pronNext">اللي بعدها ←</button></p>
- <p class="pron-main-action"><button class="btn gold pron-mic" id="srBtn">${icon('mic')} صحّح نطقي</button></p>
+ <button type="button" class="btn ghost" id="pronNext">اللي بعدها ←</button></p>
+ <p class="pron-main-action"><button type="button" class="btn gold pron-mic" id="srBtn">${icon('mic')} صحّح نطقي</button></p>
  <div id="srOut" aria-live="polite"></div></div>`;
  const current=()=>pronSentences(level)[idx];
  const show=()=>{const list=pronSentences(level),cur=current();
@@ -2237,7 +2240,7 @@ function viewPronunciation(){let rec=null,chunks=[],stream=null,sr=null;
  $$('[data-pron-lv]').forEach(btn=>btn.onclick=async()=>{level=btn.dataset.pronLv;idx=0;
   $$('[data-pron-lv]').forEach(x=>x.setAttribute('aria-pressed',String(x===btn)));stopAudio();
   if(level!=='base'&&!coreReady(level)){toast('بنجهّز جمل '+level+'…');await loadCore(level)}
-  if(location.hash==='#/pronunciation')show()});
+  if(location.hash.startsWith('#/pronunciation'))show()});
  $('#pronNext').onclick=()=>{idx=(idx+1)%pronSentences(level).length;stopAudio();show()};
  $('#pronPrev').onclick=()=>{const n=pronSentences(level).length;idx=(idx-1+n)%n;stopAudio();show()};
  $('#srBtn').onclick=()=>{sr=pronRecognize($('#srBtn'),$('#srOut'),current().fr,best=>{
@@ -2258,11 +2261,15 @@ function viewPronunciation(){let rec=null,chunks=[],stream=null,sr=null;
   const el=$('#freeLoad');if(el)el.hidden=true;
   freeReady=true;
   const b=$('#freeBtn');if(b)b.disabled=false};
- $$('[data-pron-mode]').forEach(tab=>tab.onclick=async()=>{
-  const free=tab.dataset.pronMode==='free';
-  $$('[data-pron-mode]').forEach(x=>x.setAttribute('aria-selected',String(x===tab)));
+ const setPronMode=async(mode)=>{
+  pronMode=mode==='free'?'free':'guided';const free=pronMode==='free';
+  $$('[data-pron-mode]').forEach(x=>x.setAttribute('aria-selected',String(x.dataset.pronMode===pronMode)));
   $('#pronFree').hidden=!free;$('#pronGuided').hidden=free;stopAudio();
-  if(free)await freeLoadUI()});
+  const h=free?'#/pronunciation/free':'#/pronunciation';
+  if(location.hash!==h)history.replaceState(null,'',h);
+  if(free)await freeLoadUI()};
+ $$('[data-pron-mode]').forEach(tab=>tab.onclick=()=>setPronMode(tab.dataset.pronMode));
+ if(pronMode==='free')freeLoadUI();
  $('#freeTextBtn').onclick=async()=>{const text=$('#freeText').value.trim();
   if(!text){toast('اكتب جملة فرنساوي الأول');return}
   if(!freeReady){$('#freeTextBtn').disabled=true;await freeLoadUI();
@@ -3258,7 +3265,7 @@ function router(){
  try{
   ({home:viewHome,levels:viewLevels,level:()=>viewLevel(a),lesson:()=>viewLesson(a,b),
     placement:viewPlacement,test:()=>viewTest(a,b),exam:()=>viewExam(a),vocab:viewVocab,
-    grammar:viewGrammar,conjugation:viewConjugation,pronunciation:viewPronunciation,sounds:viewSounds,
+    grammar:viewGrammar,conjugation:viewConjugation,pronunciation:()=>viewPronunciation(a),sounds:viewSounds,
     review:viewReview,games:viewGames,dashboard:viewDashboard,plan:viewPlan,search:viewSearch,
     culture:()=>viewCulture(a),practice:()=>viewPractice(a),foundation:()=>viewFoundation(a),exams:()=>viewExams(a,b),library:()=>viewLibrary(a,b,parts[3]),curricula:()=>viewCurricula(a,b),profile:viewProfile,u:()=>viewPublicProfile(a),developer:viewDeveloper,about:viewAbout,privacy:viewPrivacy,credits:viewCredits}[page]||view404)();
   if(!main.innerHTML.trim())throw new Error('empty view: '+page);
