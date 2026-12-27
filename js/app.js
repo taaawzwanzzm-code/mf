@@ -1,5 +1,5 @@
 'use strict';
-const MF_BUILD=159;
+const MF_BUILD=160;
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const LEVELS=['A1','A2','B1','B2','C1','C2'];
@@ -30,7 +30,7 @@ const deepWords=(lv,id)=>{const d=deepUnit(lv,id);return d?(d.vocab||[]).map(w=>
 const vocabCardHTML=w=>`<article class="vocab-card"><div class="vocab-head"><span class="vocab-word fr" lang="fr">${esc(w.fr)}</span><span class="gender ${(w.gender||'').includes('مؤنث')?'f':'m'}">${esc(genderOf(w))}</span><span class="vocab-ipa fr" lang="fr">${esc(ipaOf(w))}</span></div><p class="vocab-ar">${esc(w.ar)}</p><p class="vocab-ex fr" lang="fr">${esc(w.ex)}</p><p class="vocab-exar muted">${esc(w.exAr)}</p><div class="vocab-audio"><span class="va-label">الكلمة</span>${speakBtn(w.base,w.audio)}<span class="va-label">الجملة</span>${speakBtn(w.ex,w.exAudio)}</div></article>`;
 const allWords=()=>allUnits().flatMap(({lv,u})=>[...(u.vocab||[]).map(w=>({...w,lv,unit:u.id,topic:u.titleAr})),...deepWords(lv,u.id).map(w=>({...w,lv,unit:u.id,topic:u.titleAr}))]);
 const store={get(k,d){try{const v=localStorage.getItem('mf.'+k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem('mf.'+k,JSON.stringify(v))}catch(e){}}};
-const DEFSTATE={xp:0,done:{},tests:{},gates:{},certificates:{},srs:{},streak:0,lastDay:'',badges:[],plan:null,placement:'',writing:{},resetAt:0};
+const DEFSTATE={xp:0,done:{},tests:{},gates:{},certificates:{},srs:{},streak:0,lastDay:'',badges:[],plan:null,placement:'',writing:{},lessonDone:{},resetAt:0};
 function cleanState(v){const o=(v&&typeof v==='object'&&!Array.isArray(v))?v:{};
  const obj=x=>(x&&typeof x==='object'&&!Array.isArray(x))?x:{};
  const num=(x,lo,hi)=>Number.isFinite(+x)?Math.min(hi,Math.max(lo,+x)):lo;
@@ -60,6 +60,9 @@ function cleanState(v){const o=(v&&typeof v==='object'&&!Array.isArray(v))?v:{};
   .map(([k,v])=>[k,{text:typeof v.text==='string'?v.text.slice(0,8000):'',
    checks:Array.isArray(v.checks)?v.checks.slice(0,12).map(Boolean):[],
    updated:typeof v.updated==='string'?v.updated.slice(0,30):''}])),
+ lessonDone:Object.fromEntries(Object.entries(obj(o.lessonDone)).slice(0,72)
+  .filter(([k,v])=>/^(A1|A2|B1|B2|C1|C2)-(1[0-2]|[1-9])$/.test(k)&&Array.isArray(v))
+  .map(([k,v])=>[k,[...new Set(v.filter(x=>typeof x==='string'&&/^step-[a-z-]{1,30}$/.test(x)))].slice(0,24)])),
  resetAt:Math.round(num(o.resetAt,0,4102444800000))}}
 let state=cleanState(store.get('state',DEFSTATE));
 const save=()=>{store.set('state',state);
@@ -212,6 +215,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-explain]')
 let siteLang=store.get('sitelang','ar')==='en'?'en':'ar';
 const UI_EN={'المستويات':'Levels','اختبار المستوى':'Placement test','المراجعة':'Review','المراجعة الذكية':'Smart review','القواعد':'Grammar','التصريف':'Conjugation','مدرب التصريف':'Conjugation trainer','النطق':'Pronunciation','ألعاب':'Games','الألعاب':'Games','المكتبة':'Library','لوحتي':'My dashboard','المفردات والقاموس':'Vocabulary & dictionary','خطة الدراسة':'Study plan','لوحة التقدم':'Progress dashboard','البحث':'Search','تعبيرات وثقافة':'Expressions & culture','مكتبة MF: قصص ومحادثات وقراءة':'MF Library: stories & reading','تدريب مكثف لكل مستوى':'Intensive practice','امتحانات الأقسام لكل مستوى':'Section exams','محادثاتي':'My messages','خريجو MF':'MF Graduates','مناهج المدرسة في مصر':'Egypt school curricula','عن الموقع':'About','الخصوصية':'Privacy','المصادر والتراخيص':'Sources & licences','عن المطوّر':'About the developer','الإعدادات':'Settings','لتعلم اللغة الفرنسية':'Learn French','عن MF':'About MF','رجوع':'Back','الرئيسية':'Home','مذكر':'masculine','مؤنث':'feminine','جمع مذكر':'masculine plural','جمع مؤنث':'feminine plural','جمع':'plural','الكلمة':'Word','الجملة':'Sentence','اسمع':'Listen','اسمعها':'Listen','المثال':'Example','صح':'True','غلط':'False','نعم':'Yes','لا':'No','وحدة':'Unit','درس':'Lesson','امتحان':'Exam','سؤال':'Question','إجابة':'Answer','النتيجة':'Score','ابدأ':'Start','كمّل':'Continue','التالي':'Next','السابق':'Previous','إغلاق':'Close','حفظ':'Save','إلغاء':'Cancel','حذف':'Delete','تعديل':'Edit','تسجيل الدخول':'Sign in','تسجيل الخروج':'Sign out','الملف الشخصي':'Profile','مرحبًا بك':'Welcome','مرحبًا بك في':'Welcome to','لغة الموقع':'Site language','لغة الشرح':'Explanation language','عامية مصرية':'Egyptian dialect','فصحى':'Fusha','العربية':'Arabic','المطوّر':'Developer','موثّق':'Verified','شهاداتك':'Your certificates','خطة المستوى':'Level plan','تدريب مكثف':'Intensive practice','أساسيات المستوى':'Level foundations','إكمال المستوى':'Completing the level','امتحان المستوى':'Level exam','اختبار الوحدة':'Unit test','لوحة تقدمي':'My progress','المناهج':'Curricula','المصادر والتراخيص':'Sources & licences','صفحة المطوّر':'Developer page','بنحمّل المعلومات…':'Loading…','بنفتح المحادثة…':'Opening the conversation…'};
 Object.assign(UI_EN,{'فحص':'Check','المذكر والمؤنث والجمع':'masculine, feminine and plurals','مستقل':'separate','لكل قسم':'for each section','بأسئلة':'with questions','جديدة':'new','كل مرة':'every time','من بنك':'from the bank','الإعدادات — MF':'Settings — MF','لوحة تقدمي — MF':'My progress — MF','البحث — MF':'Search — MF','مرجع القواعد — MF':'Grammar reference — MF','مدرب التصريف — MF':'Conjugation trainer — MF','تدريب النطق — MF':'Pronunciation practice — MF','المفردات والقاموس — MF':'Vocabulary & dictionary — MF','المستويات A1–C2 — MF':'Levels A1–C2 — MF','MF — تعلّم الفرنسية من الصفر إلى C2':'MF — Learn French from zero to C2','مكتبة MF — قصص ومحادثات وقراءة':'MF Library — stories & reading','مناهج الفرنساوي في مصر — MF':'Egypt school curricula — MF','امتحانات الأقسام — MF':'Section exams — MF','اختبار تحديد المستوى — MF':'Placement test — MF','تخطَّ إلى المحتوى':'Skip to content','مفردات':'vocabulary','المفردات':'Vocabulary','قواعد':'grammar','القواعد':'Grammar','تمارين':'exercises','التمارين':'Exercises','استماع':'listening','قراءة':'reading','كتابة':'writing','محادثة':'speaking','نطق':'pronunciation','كلمة':'word','كلمات':'words','وحدة':'unit','الوحدة':'the unit','مستوى':'level','المستوى':'the level','درس':'lesson','الدرس':'the lesson','امتحان':'exam','اختبار':'test','سؤال':'question','أسئلة':'questions','إجابة':'answer','هدف':'goal','خطة':'plan','مراجعة':'review','المراجعة':'Review','ترم':'term','الترم':'the term','الأول':'first','الثاني':'second','تراكمي':'cumulative','التراكمي':'cumulative','بصوتها':'with audio','في':'in','من':'from','إلى':'to','على':'on','كل':'every','بعد':'after','قبل':'before','مع':'with','عن':'about','لحد':'up to','عشان':'so that','لما':'when','لو':'if','مش':'not','لسه':'still','كده':'like this','دلوقتي':'now','النهارده':'today','بكرة':'tomorrow','أسبوع':'week','يوم':'day','دقيقة':'minute','ساعة':'hour','ساعات':'hours','شهر':'month','سنة':'year','طالب':'student','طلاب':'students','مدرسة':'school','صف':'grade','منهج':'curriculum','مناهج':'curricula','قصة':'story','قصص':'stories','نص':'text','نصوص':'texts','حوار':'dialogue','جملة':'sentence','حرف':'letter','صوت':'sound','معنى':'meaning','ترجمة':'translation','شرح':'explanation','مثال':'example','أمثلة':'examples','قاعدة':'rule','فعل':'verb','أفعال':'verbs','اسم':'noun','صفة':'adjective','ضمير':'pronoun','زمن':'tense','نهاية':'ending','نهايات':'endings','صح':'correct','غلط':'wrong','نتيجة':'score','تقدم':'progress','تقدمك':'your progress','حساب':'account','دخول':'sign-in','مجاني':'free','بالكامل':'completely','فرنساوي':'French','الفرنساوي':'French','فرنسية':'French','الفرنسية':'French','عربي':'Arabic','العربي':'Arabic','بالعربي':'in Arabic','مصري':'Egyptian','مصر':'Egypt','أساسيات':'basics','الأساسيات':'the basics','إضافية':'extra','موسّعة':'expanded','شامل':'comprehensive','كامل':'complete','كاملة':'complete','جديد':'new','جديدة':'new','أول':'first','آخر':'last','التالي':'next','السابق':'previous','ابدأ':'Start','كمّل':'Continue','افتح':'Open','ادخل':'Enter','شوف':'See','جرّب':'Try','اسمع':'Listen','اقرأ':'Read','اكتب':'Write','قول':'Say','خد':'Take','حط':'Put','سيب':'Leave','استنى':'Wait','ركّز':'Focus','دقائق':'minutes','ثواني':'seconds','مرة':'time','مرات':'times','نقطة':'point','نقاط':'points','شارة':'badge','شهادة':'certificate','خريج':'graduate','خريجون':'graduates','مرشد':'mentor','محادثات':'conversations','رسالة':'message','طلب':'request','موافقة':'approval','حظر':'block','بلاغ':'report','إعدادات':'settings','لغة':'language','اللغة':'the language','موقع':'site','الموقع':'the site','صفحة':'page','قائمة':'menu','رابط':'link','ملف':'file','صورة':'photo','اسم':'name','بريد':'email','كلمة سر':'password'});
+Object.assign(UI_EN,{'قائمة الدرس':'Lesson menu','أقسام الدرس':'Lesson sections','خلصت، اللي بعده':'Done — next section','خلصت الدرس، ارجع للقائمة':'Lesson done — back to menu','خلصته':'Done','ادخل القسم':'Open section','خلصت':'Done','قسم':'sections','اختار قسم وادخله، وخلّصه وبعدين روح للي بعده':'Pick a section, finish it, then move to the next one','خلصت أقسام الدرس كلها، أحسنت!':'You finished every lesson section — well done!'});
 let _enDict=null,_enLoading=null,_enKeys=null;
 const _enCache=new Map();
 function enDict(){return _enDict||window.MF_EN||null}
@@ -397,7 +401,7 @@ let muted=store.get('muted',false);
 /* Stage 22: heavy data (deep vocab, culture, reading-comp, extra phrases,
    audio map ≈1.9MB) loads after first paint / on demand, not upfront.
    The service worker still precaches it in the background for offline. */
-const MF_LAZY={audio:'data/audio-map.js?v=159',extra:'data/extra.js?v=129',culture:'data/culture.js?v=129',rc:'data/reading-comp.js?v=129',
+const MF_LAZY={audio:'data/audio-map.js?v=160',extra:'data/extra.js?v=129',culture:'data/culture.js?v=129',rc:'data/reading-comp.js?v=129',
  libA:'data/library-a.js?v=129',libX:'data/library-extra.js?v=129',slang:'data/slang.js?v=129',libB:'data/library-b.js?v=129',libC:'data/library-c.js?v=129',lib31a:'data/library31-a.js?v=129',lib31b:'data/library31-b.js?v=129',lib51:'data/library51.js?v=129',lib73:'data/library73.js?v=129',practice:'data/practice31.js?v=129',foundA:'data/found35-a.js?v=129',foundB:'data/found35-b.js?v=129',foundC:'data/found35-c.js?v=129',deepA1:'data/deep-a1.js?v=129',deepA2:'data/deep-a2.js?v=129',deepB1:'data/deep-b1.js?v=134',deepB2:'data/deep-b2.js?v=129',deepC1:'data/deep-c1.js?v=134',deepC2:'data/deep-c2.js?v=129',freedict:'data/free-dict.js?v=129',gram75:'data/gram75.js?v=129',exam78:'data/exam78.js?v=129',tasks84:'data/tasks84.js?v=129',hours110:'data/hours110.js?v=129',lib110:'data/library110.js?v=129',curricula:'data/curricula114.js?v=129'};
 const _lazyDone={},_lazyLoaded={};
 /* Stage 53 load safeguards: every dynamic script gets a 20s timeout and
@@ -910,7 +914,7 @@ function viewLesson(lv,id){const L=D[lv],u=L?.units.find(x=>x.id===+id);if(!u)re
  const steps=[];
  steps.push(['هدف الدرس','target','step-goal',
   `<p>${esc(u.objective)}</p>${u.explain?`<p class="muted">${esc(u.explain)}</p>`:''}
-   <p class="muted">امشِ على خطوات الدرس بالترتيب من فوق لتحت، ومتتخطاش خطوة قبل ما تخلّص اللي قبلها.</p>`]);
+   <p class="muted">اختار قسم وادخله، وخلّصه وبعدين روح للي بعده.</p>`]);
  steps.push(['المفردات الأساسية (15 كلمة)','book','step-vocab',
   `<p class="muted">اسمع كل كلمة وكررها، وخد بالك من نوعها (مذكر/مؤنث) والمثال اللي جت فيه.</p>
    <div class="vocab-list">
@@ -984,22 +988,60 @@ function viewLesson(lv,id){const L=D[lv],u=L?.units.find(x=>x.id===+id);if(!u)re
  if(extraHTML)steps.push(['عبارات إضافية ونصيحة','sparkle' in ICON_PATHS?'sparkle':'star','step-extra',extraHTML]);
  const prevLesson=u.id>1?{lv,id:u.id-1}:(LEVELS.indexOf(lv)>0?{lv:LEVELS[LEVELS.indexOf(lv)-1],id:12}:null);
  const mastery=state.done[lv+'-'+u.id];
+ const doneSteps=new Set((state.lessonDone||{})[lv+'-'+u.id]||[]);
+ const doneCount=steps.filter(st=>doneSteps.has(st[2])).length;
  main.innerHTML=`<a href="#/level/${lv}">← خطة مستوى ${lv} بالترتيب</a>
  <h2 class="title">وحدة ${u.id}: ${esc(u.titleAr)} <span class="pill">${lv}</span> <span class="pill">${mastery?`إتقانك ${mastery}%`:'لسه ما خلّصتش الوحدة'}</span></h2>
- ${prevLesson?`<p><a class="btn small ghost" href="#/lesson/${prevLesson.lv}/${prevLesson.id}">→ الدرس اللي قبله (${prevLesson.lv} · وحدة ${prevLesson.id})</a></p>`:''}
- <details class="lesson-toc"><summary>${icon('layers')} خطوات الدرس (${steps.length}) — افتح وروح لأي خطوة</summary>
- <nav class="lesson-map" aria-label="خطوات الدرس بالترتيب">
-  ${steps.map((st,i)=>`<button type="button" class="lesson-map-btn" data-goto="${st[2]}"><b>${i+1}</b>${st[0].replace(/<[^>]+>/g,'')}</button>`).join('')}
- </nav></details>
- ${steps.map((st,i)=>`<section class="block lesson-step" id="${st[2]}">
+ <div class="lesson-menu" id="lessonMenu">
+  <div class="lesson-progress"><span id="lessonProgText">خلصت: ${doneCount} / ${steps.length} قسم</span>
+   <div class="lp-bar" aria-hidden="true"><i id="lessonProgBar" style="width:${steps.length?Math.round(doneCount/steps.length*100):0}%"></i></div></div>
+  <p class="muted lesson-menu-hint">اختار قسم وادخله، وخلّصه وبعدين روح للي بعده</p>
+  <ol class="lesson-list" aria-label="أقسام الدرس">
+  ${steps.map((st,i)=>`<li><button type="button" class="lesson-row${doneSteps.has(st[2])?' is-done':''}" data-open-step="${i}">
+    <span class="lr-num" aria-hidden="true">${doneSteps.has(st[2])?icon('check'):i+1}</span>
+    <span class="lr-icon" aria-hidden="true">${icon(st[1])}</span>
+    <span class="lr-title">${st[0]}</span>
+    <span class="lr-state">${doneSteps.has(st[2])?'خلصته':'ادخل القسم'}</span>
+    <span class="lr-chev" aria-hidden="true">‹</span></button></li>`).join('')}
+  </ol>
+  <p class="lesson-nav">${prevLesson?`<a class="btn ghost" href="#/lesson/${prevLesson.lv}/${prevLesson.id}">→ الدرس اللي قبله</a>`:''}<a class="btn ghost" href="#/test/${lv}/${u.id}">اختبار الوحدة</a>
+  ${u.id<12?`<a class="btn" href="#/lesson/${lv}/${u.id+1}">الوحدة اللي بعدها (${u.id+1}) ←</a>`:`<a class="btn gold" href="#/exam/${lv}">امتحان المستوى</a>`}</p>
+ </div>
+ ${steps.map((st,i)=>`<section class="block lesson-step" id="${st[2]}" hidden>
    <div class="step-head"><span class="step-num" aria-hidden="true">${i+1}</span>
    <h2 class="title">${icon(st[1],'section-icon')} ${st[0]}</h2></div>
-   ${st[3]}</section>`).join('')}
- <p class="lesson-nav">${prevLesson?`<a class="btn ghost" href="#/lesson/${prevLesson.lv}/${prevLesson.id}">→ الدرس اللي قبله</a>`:''}<a class="btn ghost" href="#/test/${lv}/${u.id}">اختبار الوحدة</a>
- ${u.id<12?`<a class="btn" href="#/lesson/${lv}/${u.id+1}">الوحدة اللي بعدها (${u.id+1}) ←</a>`:`<a class="btn gold" href="#/exam/${lv}">امتحان المستوى</a>`}</p>`;
- $$('.lesson-map-btn').forEach(btn=>btn.onclick=()=>{
-  const el=document.getElementById(btn.dataset.goto);if(!el)return;
-  el.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'})});
+   ${st[3]}
+   <div class="lesson-step-nav">
+    <button type="button" class="btn ghost" data-lesson-menu>${icon('layers')} قائمة الدرس</button>
+    <button type="button" class="btn gold" data-finish-step="${i}">${i<steps.length-1?'خلصت، اللي بعده ←':'خلصت الدرس، ارجع للقائمة'}</button>
+   </div></section>`).join('')}`;
+ /* Stage 158: lesson = menu list; one section open at a time.
+    Enter a section, finish it, move to the next — no long page. */
+ const menuEl=$('#lessonMenu');
+ const sectionEls=steps.map(st=>document.getElementById(st[2]));
+ const refreshMenu=()=>{
+  const done=new Set((state.lessonDone||{})[lv+'-'+u.id]||[]);
+  const n=steps.filter(st=>done.has(st[2])).length;
+  const t=$('#lessonProgText');if(t)t.textContent=`خلصت: ${n} / ${steps.length} قسم`;
+  const bar=$('#lessonProgBar');if(bar)bar.style.width=(steps.length?Math.round(n/steps.length*100):0)+'%';
+  $$('.lesson-row').forEach((row,i)=>{const isDone=done.has(steps[i][2]);
+   row.classList.toggle('is-done',isDone);
+   const num=row.querySelector('.lr-num');if(num)num.innerHTML=isDone?icon('check'):String(i+1);
+   const stEl=row.querySelector('.lr-state');if(stEl)stEl.textContent=isDone?'خلصته':'ادخل القسم'})};
+ const showStep=i=>{
+  menuEl.hidden=i!==null;
+  sectionEls.forEach((el,k)=>{if(el)el.hidden=k!==i});
+  window.scrollTo({top:0,behavior:'auto'})};
+ $$('.lesson-row').forEach(row=>row.onclick=()=>showStep(+row.dataset.openStep));
+ $$('[data-lesson-menu]').forEach(b=>b.onclick=()=>{refreshMenu();showStep(null)});
+ $$('[data-finish-step]').forEach(b=>b.onclick=()=>{
+  const i=+b.dataset.finishStep;
+  state.lessonDone=state.lessonDone||{};
+  const key=lv+'-'+u.id;
+  const arr=state.lessonDone[key]||(state.lessonDone[key]=[]);
+  if(!arr.includes(steps[i][2]))arr.push(steps[i][2]);
+  save();refreshMenu();
+  if(i<steps.length-1)showStep(i+1);else{showStep(null);toast('خلصت أقسام الدرس كلها، أحسنت!')}});
  $('#addSrs').onclick=()=>{const added=addUnitToSrs(lv,u);save();
   toast(added?('اتضافت '+added+' بطاقة للمراجعة'):'كلمات الوحدة دي موجودة أصلًا في المراجعة')};
  const dvm=$('#deepVocabMore');

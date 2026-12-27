@@ -138,6 +138,9 @@ function mergeState(remoteStr,localStr){
     Object.keys(l.certificates||{}).forEach(function(k){var a=m.certificates[k],b=l.certificates[k];
       if(!a||(+b.pct||0)>(+a.pct||0))m.certificates[k]=b});
     m.writing=Object.assign({},r.writing||{},l.writing||{});
+    m.lessonDone={};[r.lessonDone||{},l.lessonDone||{}].forEach(function(src){
+      Object.keys(src).forEach(function(k){
+        m.lessonDone[k]=Array.from(new Set([].concat(m.lessonDone[k]||[],src[k]||[])))})});
     m.badges=Array.from(new Set([].concat(r.badges||[],l.badges||[])));
     m.gates=Object.assign({},r.gates||{});
     Object.keys(l.gates||{}).forEach(function(k){m.gates[k]=!!(m.gates[k]||l.gates[k])});

@@ -2227,3 +2227,44 @@ body.inner-page main{padding-top:.4rem}
 .footer{border-top:none;margin-top:.35rem;padding-top:.45rem;gap:.35rem}
 .footer-social{margin:0}
 .footer-credit{border-top:none;margin-top:0;padding-top:.15rem}
+
+/* Stage 158 — lesson menu list (ready course-outline template pattern:
+   numbered/check rows, one section open at a time, finish → next).
+   No more whole lesson stacked on one long page. */
+.lesson-menu{max-width:760px;margin:0 auto}
+.lesson-progress{display:flex;align-items:center;gap:.8rem;margin:.4rem 0 .2rem;
+ font-weight:800;color:var(--ink)}
+.lp-bar{flex:1;display:flex;justify-content:flex-start;height:9px;border-radius:99px;background:var(--line);overflow:hidden}
+.lp-bar i{display:block;height:100%;border-radius:99px;
+ background:linear-gradient(90deg,var(--gold-bright,#d97706),var(--gold,#b8860b));
+ transition:width .35s var(--ease)}
+.lesson-menu-hint{margin:.2rem 0 .9rem}
+.lesson-list{list-style:none;margin:0 0 1.2rem;padding:0;display:grid;gap:.55rem}
+.lesson-row{width:100%;display:flex;align-items:center;gap:.8rem;text-align:start;
+ min-height:60px;padding:.65rem .9rem;cursor:pointer;
+ background:var(--surface);border:1px solid var(--line);border-radius:15px;
+ color:var(--ink);font:inherit;box-shadow:0 2px 8px rgba(11,30,75,.05);
+ transition:border-color .18s var(--ease),transform .18s var(--ease)}
+.lesson-row:hover{border-color:var(--gold-bright,#d97706);transform:translateY(-1px)}
+.lesson-row:active{transform:scale(.99)}
+.lr-num{flex:none;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;
+ background:var(--navy);color:#fff;font-weight:900;font-size:.95rem}
+.lr-num .icon{width:18px;height:18px}
+.lesson-row.is-done .lr-num{background:#1a9e54}
+.lr-icon{flex:none;width:38px;height:38px;border-radius:11px;display:grid;place-items:center;
+ background:color-mix(in srgb,var(--gold-bright,#d97706) 12%,var(--surface));color:var(--gold,#b8860b)}
+.lr-icon .icon{width:20px;height:20px}
+.lr-title{flex:1;font-weight:800;line-height:1.5}
+.lr-state{flex:none;font-size:.82rem;font-weight:800;color:var(--muted)}
+.lesson-row.is-done .lr-state{color:#1a9e54}
+.lr-chev{flex:none;font-size:1.35rem;line-height:1;color:var(--muted)}
+html[dir="ltr"] .lr-chev{transform:scaleX(-1)}
+.lesson-step[hidden],.lesson-menu[hidden]{display:none!important}
+.lesson-step-nav{display:flex;flex-wrap:wrap;gap:.7rem;justify-content:space-between;
+ margin-top:1.6rem;padding-top:1rem;border-top:1px solid var(--line)}
+.lesson-step-nav .btn{min-height:48px}
+@media(max-width:480px){
+ .lr-icon{display:none}
+ .lesson-row{gap:.65rem;padding:.6rem .75rem}
+ .lesson-step-nav .btn{flex:1;justify-content:center;text-align:center}}
+@media(prefers-reduced-motion:reduce){.lesson-row,.lp-bar i{transition:none}}
