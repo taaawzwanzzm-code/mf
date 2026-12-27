@@ -9,31 +9,31 @@
  "theme_color": "#f7f6f2",
  "icons": [
   {
-   "src": "assets/mf-francais-icon-192.png",
+   "src": "mf-icon-192.png",
    "sizes": "192x192",
    "type": "image/png",
    "purpose": "any"
   },
   {
-   "src": "assets/mf-francais-icon-512.png",
+   "src": "mf-icon-512.png",
    "sizes": "512x512",
    "type": "image/png",
    "purpose": "any"
   },
   {
-   "src": "assets/mf-francais-maskable-192.png",
+   "src": "mf-icon-maskable-192.png",
    "sizes": "192x192",
    "type": "image/png",
    "purpose": "maskable"
   },
   {
-   "src": "assets/mf-francais-maskable-512.png",
+   "src": "mf-icon-maskable-512.png",
    "sizes": "512x512",
    "type": "image/png",
    "purpose": "maskable"
   }
  ],
- "id": "./",
+ "id": "/mf-app",
  "scope": "./",
  "description": "تعلّم اللغة الفرنسية من الصفر مجانًا بالعربية من A1 إلى C2: دروس وقواعد ومفردات ونطق ومحادثات وامتحانات DELF/DALF.",
  "categories": [
