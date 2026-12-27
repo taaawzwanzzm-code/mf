@@ -2237,3 +2237,44 @@ body.exam-locked .grad-fab{display:none!important}
  .phero{min-height:0}
  .phero-in{padding:1rem 1.3rem}
 }
+
+/* Stage 148: settings gear row in drawer + grouped settings page
+   (ready pattern: grouped settings list, icon tiles, segmented control) */
+.drawer-settings{display:flex;align-items:center;gap:.7rem;margin:.55rem .8rem .2rem;
+ padding:.55rem .7rem;border:1px solid var(--line);border-radius:14px;background:var(--surface);
+ color:var(--ink);text-decoration:none;font-weight:800;min-height:52px}
+.drawer-settings:hover{border-color:var(--gold-bright)}
+.drawer-settings-icon{flex:none;width:38px;height:38px;display:grid;place-items:center;border-radius:11px;
+ background:var(--navy);color:#f3c96b}
+.drawer-settings-icon .icon{width:21px;height:21px;transition:transform .35s var(--ease,ease)}
+.drawer-settings:hover .drawer-settings-icon .icon{transform:rotate(40deg)}
+.drawer-settings-text{flex:1}
+.drawer-settings-chev{color:var(--muted);font-size:1.3rem;line-height:1}
+.settings-page{max-width:680px;margin:0 auto}
+.settings-title{display:flex;align-items:center;gap:.6rem}
+.settings-title-icon{flex:none;width:42px;height:42px;display:grid;place-items:center;border-radius:12px;
+ background:var(--navy);color:#f3c96b}
+.settings-title-icon .icon{width:23px;height:23px}
+.settings-group{background:var(--surface);border:1px solid var(--line);border-radius:18px;
+ overflow:hidden;box-shadow:var(--shadow);margin-bottom:1.4rem}
+.settings-row{display:flex;align-items:center;gap:.8rem;padding:1rem 1.1rem;flex-wrap:wrap}
+.settings-row+.settings-row{border-top:1px solid var(--line)}
+.settings-row-icon{flex:none;width:40px;height:40px;display:grid;place-items:center;border-radius:11px;
+ background:var(--surface-2);color:var(--gold)}
+.settings-row-icon .icon{width:21px;height:21px}
+.settings-row-text{flex:1 1 180px;min-width:0;display:grid;gap:.15rem}
+.settings-row-text span{color:var(--muted);font-size:.9rem;line-height:1.6}
+.settings-page .seg{display:flex;gap:.3rem;background:var(--surface-2);border:1px solid var(--line);
+ border-radius:999px;padding:.28rem}
+.settings-page .seg button{border:0;background:none;color:var(--muted);font:inherit;font-weight:800;
+ padding:.45rem .95rem;border-radius:999px;cursor:pointer;min-height:40px;transition:background .18s,color .18s}
+.settings-page .seg button.on{background:var(--navy);color:#fff;box-shadow:0 4px 12px rgb(11 52 120/.25)}
+.settings-subtitle{font-size:1.05rem;margin:0 .2rem .6rem}
+.settings-dev{padding:1.2rem 1.1rem;text-align:center}
+.settings-dev-head{display:flex;flex-direction:column;align-items:center;gap:.4rem}
+.settings-dev-name{font-size:1.25rem}
+.settings-dev .tt-bio{margin:.3rem 0 0;color:var(--muted);line-height:1.8}
+.settings-dev .dev-socials{justify-content:center;margin-top:1rem}
+.settings-dev-link{margin:.9rem 0 0}
+.settings-credit{text-align:center;color:var(--muted);font-size:.92rem;margin:0 0 1rem}
+@media(prefers-reduced-motion:reduce){.drawer-settings-icon .icon{transition:none}}

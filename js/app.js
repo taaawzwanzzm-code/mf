@@ -1,5 +1,5 @@
 'use strict';
-const MF_BUILD=150;
+const MF_BUILD=151;
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const LEVELS=['A1','A2','B1','B2','C1','C2'];
@@ -202,6 +202,22 @@ function syncExplainToggle(){$$('[data-explain]').forEach(b=>b.setAttribute('ari
 function setExplainMode(mode){explainMode=mode==='fusha'?'fusha':'eg';store.set('explain',explainMode);
  syncExplainToggle();toast(explainMode==='fusha'?'الشرح بالفصحى':'الشرح بالعامية المصرية');router()}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-explain]');if(b)setExplainMode(b.dataset.explain)});
+/* Stage 148: site language (Arabic/English interface). Lesson
+   explanations stay Arabic, governed by the Fusha/Egyptian choice. */
+let siteLang=store.get('sitelang','ar')==='en'?'en':'ar';
+const UI_EN={'المستويات':'Levels','اختبار المستوى':'Placement test','المراجعة':'Review','المراجعة الذكية':'Smart review','القواعد':'Grammar','التصريف':'Conjugation','مدرب التصريف':'Conjugation trainer','النطق':'Pronunciation','ألعاب':'Games','الألعاب':'Games','المكتبة':'Library','لوحتي':'My dashboard','المفردات والقاموس':'Vocabulary & dictionary','خطة الدراسة':'Study plan','لوحة التقدم':'Progress dashboard','البحث':'Search','تعبيرات وثقافة':'Expressions & culture','مكتبة MF: قصص ومحادثات وقراءة':'MF Library: stories & reading','تدريب مكثف لكل مستوى':'Intensive practice','امتحانات الأقسام لكل مستوى':'Section exams','محادثاتي':'My messages','خريجو MF':'MF Graduates','مناهج المدرسة في مصر':'Egypt school curricula','عن الموقع':'About','الخصوصية':'Privacy','المصادر والتراخيص':'Sources & licences','عن المطوّر':'About the developer','الإعدادات':'Settings','لتعلم اللغة الفرنسية':'Learn French','عن MF':'About MF','رجوع':'Back','الرئيسية':'Home'};
+function applySiteLang(){
+ document.documentElement.lang=siteLang==='en'?'en':'ar';
+ document.querySelectorAll('header.topbar,.mobile-nav,.footer,#backBar,#gradFab').forEach(root=>{
+  const walker=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);const nodes=[];
+  while(walker.nextNode())nodes.push(walker.currentNode);
+  nodes.forEach(n=>{if(n.__ar===undefined)n.__ar=n.nodeValue;
+   const key=n.__ar.trim();
+   n.nodeValue=(siteLang==='en'&&UI_EN[key])?n.__ar.replace(key,UI_EN[key]):n.__ar})})}
+function setSiteLang(lang){siteLang=lang==='en'?'en':'ar';store.set('sitelang',siteLang);
+ applySiteLang();toast(siteLang==='en'?'Site language: English':'لغة الموقع: العربية');router()}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-sitelang]');if(b)setSiteLang(b.dataset.sitelang)});
+
 let _fushaObs=null,_fushaQueued=false;
 function watchFusha(){if(_fushaObs||explainMode!=='fusha')return;
  /* Debounced + disconnected while applying, so our own text edits
@@ -271,6 +287,7 @@ video:'<rect x="3" y="6" width="13" height="12" rx="2"/><path d="m16 10 5-3v10l-
 send:'<path d="m3 11 18-8-8 18-2.5-7.5z"/><path d="m10.5 13.5 10.5-10.5"/>',
 ban:'<circle cx="12" cy="12" r="9"/><path d="m5.5 5.5 13 13"/>',
 flag:'<path d="M5 21V4"/><path d="M5 4h12l-2.5 4L17 12H5"/>',
+gear:'<path d="M12.00 2.40L13.87 2.58L14.95 4.89L16.28 5.60L18.79 5.21L19.98 6.67L19.11 9.05L19.55 10.50L21.60 12.00L21.42 13.87L19.11 14.95L18.40 16.28L18.79 18.79L17.33 19.98L14.95 19.11L13.50 19.55L12.00 21.60L10.13 21.42L9.05 19.11L7.72 18.40L5.21 18.79L4.02 17.33L4.89 14.95L4.45 13.50L2.40 12.00L2.58 10.13L4.89 9.05L5.60 7.72L5.21 5.21L6.67 4.02L9.05 4.89L10.50 4.45Z"/><circle cx="12" cy="12" r="3.1"/>',
 dome:'<path d="M12 3v2"/><path d="M12 5c3.5 2 5.5 4.5 5.5 8H6.5C6.5 9.5 8.5 7 12 5z"/><path d="M4 21h16"/><path d="M6 21v-8M18 21v-8"/><path d="M10 21v-4a2 2 0 0 1 4 0v4"/>' };
 const icon=(n,cls='')=>`<svg class="icon ${cls}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">${ICON_PATHS[n]||''}</svg>`;
 const NAV_ICONS={'#/home':'home','#/levels':'layers','#/placement':'target','#/vocab':'book','#/review':'refresh','#/grammar':'blocks','#/conjugation':'repeat','#/pronunciation':'mic','#/exams':'grad','#/sounds':'headphones','#/games':'game','#/plan':'calendar','#/dashboard':'chart','#/search':'search','#/culture':'globe','#/library':'book','#/curricula':'school','#/graduates':'grad','#/messages':'message','#/about':'info','#/privacy':'shield','#/credits':'file'};
@@ -2936,6 +2953,50 @@ function viewMessages(selectedId){
  onRouteCleanup(()=>contactsUnsub&&contactsUnsub());
 }
 
+/* Stage 148: settings page — grouped settings-list template
+   (ready pattern: iOS/Material grouped list, icon tile + segmented
+   control rows), explanation language, site language, developer. */
+function viewSettings(){
+ const en=siteLang==='en',t=(ar,enT)=>en?enT:ar;
+ const seg=(attr,val,opts)=>`<div class="seg" role="group">${opts.map(o=>`<button type="button" ${attr}="${o[0]}" aria-pressed="${String(val===o[0])}" class="${val===o[0]?'on':''}">${o[1]}</button>`).join('')}</div>`;
+ main.innerHTML=`<section class="settings-page" ${en?'dir="ltr" lang="en"':''}>
+  <h1 class="title settings-title"><span class="settings-title-icon">${icon('gear')}</span>${t('الإعدادات','Settings')}</h1>
+  <div class="settings-group">
+   <div class="settings-row"><span class="settings-row-icon">${icon('languages')}</span>
+    <div class="settings-row-text"><strong>${t('لغة الشرح','Explanation language')}</strong>
+    <span>${t('شرح الدروس بالعامية المصرية ولا بالفصحى','Lessons explained in Egyptian dialect or Fusha')}</span></div>
+    ${seg('data-explain',explainMode,[['eg',t('عامية مصرية','Egyptian')],['fusha',t('فصحى','Fusha')]])}
+   </div>
+   <div class="settings-row"><span class="settings-row-icon">${icon('globe')}</span>
+    <div class="settings-row-text"><strong>${t('لغة الموقع','Site language')}</strong>
+    <span>${t('لغة القوائم والإعدادات','Menus and settings language')}</span></div>
+    ${seg('data-sitelang',siteLang,[['ar','العربية'],['en','English']])}
+   </div>
+  </div>
+  <h2 class="settings-subtitle">${t('عن المطوّر','About the developer')}</h2>
+  <div class="settings-group settings-dev" id="settingsDev">
+   <p class="muted" role="status">${t('بنحمّل المعلومات…','Loading…')}</p>
+  </div>
+  <p class="settings-credit" lang="en" dir="ltr">Developed by <strong>Mahmoud Essam Salah</strong></p>
+ </section>`;
+ const renderDev=p=>{
+  const box=$('#settingsDev');if(!box||location.hash!=='#/settings')return;
+  const name=(p&&p.name)||'محمود عصام صلاح',photo=(p&&p.photo)||'',bio=(p&&p.bio)||'';
+  box.innerHTML=`<div class="settings-dev-head">
+    <span class="tt-ava-wrap">${profileAvatarHTML(photo,name,'tt-ava')}<span class="dev-crown dev-crown-lg" title="${t('المطوّر','Developer')}" aria-label="${t('المطوّر','Developer')}">${DEV_CROWN}</span></span>
+    <div class="settings-dev-text"><strong class="settings-dev-name">${esc(name)}</strong>
+    ${devPillHTML()}
+    <p class="tt-bio">${esc(bio||t('مطوّر موقع MF لتعلم اللغة الفرنسية.','Developer of MF, the French-learning site.'))}</p></div>
+   </div>
+   ${devSocialsHTML()}
+   <p class="settings-dev-link"><a class="text-link" href="#/developer">${t('صفحة المطوّر','Developer page')} ${en?'→':'←'}</a></p>`};
+ const A=window.MF_AUTH;
+ if(!A||!A.developerProfile){renderDev(null);return}
+ Promise.race([A.developerProfile(),
+  new Promise((_,rej)=>setTimeout(()=>rej(new Error('timeout')),8000))])
+  .then(renderDev).catch(()=>renderDev(null));
+}
+
 function viewDeveloper(){
  const A=window.MF_AUTH;
  const socials=devSocialsHTML();
@@ -3731,9 +3792,9 @@ const ROUTE_TITLES={home:'MF — تعلّم الفرنسية من الصفر إ�
  test:'اختبار الوحدة — MF',exam:'امتحان المستوى — MF',vocab:'المفردات والقاموس — MF',
  grammar:'مرجع القواعد — MF',conjugation:'مدرب التصريف — MF',pronunciation:'تدريب النطق — MF',sounds:'الأصوات والربط والإملاء — MF',
  review:'المراجعة الذكية — MF',games:'الألعاب — MF',dashboard:'لوحة تقدمي — MF',
- plan:'خطة الدراسة — MF',search:'البحث — MF',culture:'تعبيرات وثقافة — MF',library:'مكتبة MF — قصص ومحادثات وقراءة',practice:'تدريب المستوى — MF',foundation:'إكمال المستوى — MF',exams:'امتحانات الأقسام — MF',curricula:'مناهج الفرنساوي في مصر — MF',about:'عن MF',privacy:'الخصوصية — MF',credits:'المصادر والتراخيص — MF',profile:'الملف الشخصي — MF',graduates:'خريجو MF',messages:'محادثاتي — MF',u:'ملف طالب — MF',developer:'عن المطوّر — MF'};
+ plan:'خطة الدراسة — MF',search:'البحث — MF',culture:'تعبيرات وثقافة — MF',library:'مكتبة MF — قصص ومحادثات وقراءة',practice:'تدريب المستوى — MF',foundation:'إكمال المستوى — MF',exams:'امتحانات الأقسام — MF',curricula:'مناهج الفرنساوي في مصر — MF',about:'عن MF',privacy:'الخصوصية — MF',credits:'المصادر والتراخيص — MF',profile:'الملف الشخصي — MF',graduates:'خريجو MF',messages:'محادثاتي — MF',u:'ملف طالب — MF',developer:'عن المطوّر — MF',settings:'الإعدادات — MF'};
 function renderBreadcrumbs(parts){const el=$('#breadcrumbs');if(!el)return;const[page,a,b]=parts;
- const names={levels:'المستويات',level:'خطة المستوى',lesson:'الدرس',placement:'اختبار المستوى',test:'اختبار الوحدة',exam:'امتحان المستوى',vocab:'المفردات والقاموس',grammar:'القواعد',conjugation:'التصريف',pronunciation:'النطق',sounds:'الأصوات',review:'المراجعة',games:'الألعاب',dashboard:'لوحة تقدمي',plan:'خطة الدراسة',search:'البحث',culture:'تعبيرات وثقافة',library:'المكتبة',practice:'تدريب مكثف',foundation:'إكمال المستوى',exams:'امتحانات الأقسام',curricula:'المناهج',about:'عن الموقع',privacy:'الخصوصية',credits:'المصادر والتراخيص',profile:'الملف الشخصي',graduates:'خريجو MF',messages:'محادثاتي',u:'ملف طالب',developer:'عن المطوّر'};
+ const names={levels:'المستويات',level:'خطة المستوى',lesson:'الدرس',placement:'اختبار المستوى',test:'اختبار الوحدة',exam:'امتحان المستوى',vocab:'المفردات والقاموس',grammar:'القواعد',conjugation:'التصريف',pronunciation:'النطق',sounds:'الأصوات',review:'المراجعة',games:'الألعاب',dashboard:'لوحة تقدمي',plan:'خطة الدراسة',search:'البحث',culture:'تعبيرات وثقافة',library:'المكتبة',practice:'تدريب مكثف',foundation:'إكمال المستوى',exams:'امتحانات الأقسام',curricula:'المناهج',about:'عن الموقع',privacy:'الخصوصية',credits:'المصادر والتراخيص',profile:'الملف الشخصي',graduates:'خريجو MF',messages:'محادثاتي',u:'ملف طالب',developer:'عن المطوّر',settings:'الإعدادات'};
  const crumbs=[['الرئيسية','#/home']];
  if(page==='level'&&a)crumbs.push(['المستويات','#/levels'],['مستوى '+a,'']);
  else if((page==='lesson'||page==='test')&&a)crumbs.push(['المستويات','#/levels'],['مستوى '+a,'#/level/'+a],[(page==='lesson'?'وحدة ':'اختبار وحدة ')+(b||''),'']);
@@ -3783,7 +3844,7 @@ function router(){
     placement:viewPlacement,test:()=>viewTest(a,b),exam:()=>viewExam(a),vocab:viewVocab,
     grammar:viewGrammar,conjugation:viewConjugation,pronunciation:()=>viewPronunciation(a),sounds:viewSounds,
     review:viewReview,games:viewGames,dashboard:viewDashboard,plan:viewPlan,search:viewSearch,
-    culture:()=>viewCulture(a),practice:()=>viewPractice(a),foundation:()=>viewFoundation(a),exams:()=>viewExams(a,b),library:()=>viewLibrary(a,b,parts[3]),curricula:()=>viewCurricula(a,b),profile:viewProfile,graduates:viewGraduates,messages:()=>viewMessages(a),u:()=>viewPublicProfile(a),developer:viewDeveloper,about:viewAbout,privacy:viewPrivacy,credits:viewCredits}[page]||view404)();
+    culture:()=>viewCulture(a),practice:()=>viewPractice(a),foundation:()=>viewFoundation(a),exams:()=>viewExams(a,b),library:()=>viewLibrary(a,b,parts[3]),curricula:()=>viewCurricula(a,b),profile:viewProfile,graduates:viewGraduates,messages:()=>viewMessages(a),u:()=>viewPublicProfile(a),developer:viewDeveloper,settings:viewSettings,about:viewAbout,privacy:viewPrivacy,credits:viewCredits}[page]||view404)();
   if(!main.innerHTML.trim())throw new Error('empty view: '+page);
  }catch(err){
   console.error('MF router error',err);
@@ -3799,7 +3860,7 @@ function router(){
   Promise.all(need.map(loadLazy)).then(oks=>{if(location.hash!==hash||examLock)return;
    if(oks.every(Boolean))router();
    else toast('جزء من المحتوى ما اتحمّلش — حدّث الصفحة لو لقيت حاجة ناقصة')})}
- applyExplainMode(main);watchFusha();syncExplainToggle();document.body.classList.add('app-ready');
+ applyExplainMode(main);watchFusha();syncExplainToggle();applySiteLang();document.body.classList.add('app-ready');
  main.focus({preventScroll:true})}
 const backBtnEl=$('#backBtn');if(backBtnEl)backBtnEl.onclick=goBack;
 const backTopEl=$('#backToTop');
