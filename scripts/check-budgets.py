@@ -21,7 +21,7 @@ CAPS = {  # path: max bytes
 }
 # Everything the service worker precaches on first visit (sw.js CORE).
 CORE = ["index.html", "css/style.min.css", "js/app.min.js",
-        "data/meta.js", "assets/logo-sm.png",
+        "data/meta.js", "assets/logo-mf-book-sm.png",
         "assets/photos/hero-eiffel-mobile.webp",
         "manifest.webmanifest", "version.json", "404.html"]  # Stage 113: reconciled with sw.js CORE
 CORE_CAP = 536 * KB  # Stage 123: raised 532->536, follows caps above (VALIDATION.md)

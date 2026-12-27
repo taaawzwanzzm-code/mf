@@ -1,21 +1,21 @@
-const CACHE='mf-v130-stage127';
+const CACHE='mf-v131-stage128';
 const MEDIA='mf-media-v2'; /* audio/video/images survive version bumps */
 /* Stage 92 perf: precache ONLY the minimal shell. Version-stamped
    (?v=BUILD) assets are immutable, so they are cache-first — entry no
    longer waits on the network for CSS/JS/data it already has. HTML
    stays network-first (fresh updates) but with a 2.5s timeout falling
    back to cache, so a slow network can never freeze entry. */
-const CORE=['./','index.html','css/style.min.css?v=130','js/app.min.js?v=130','data/meta.js?v=130','assets/logo-sm.png?v=130','assets/photos/hero-eiffel-mobile.webp','manifest.webmanifest','version.json','404.html'];
+const CORE=['./','index.html','css/style.min.css?v=131','js/app.min.js?v=131','data/meta.js?v=131','assets/logo-mf-book-sm.png?v=131','assets/photos/hero-eiffel-mobile.webp','manifest.webmanifest','version.json','404.html'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(CACHE)
  .then(c=>Promise.allSettled(CORE.map(u=>c.add(u))))
  .then(()=>self.skipWaiting()))});
-self.addEventListener('activate',e=>{e.waitUntil((self.registration.navigationPreload?self.registration.navigationPreload.enable():Promise.resolve()).then(()=>caches.keys().then(ks=>Promise.all(ks.filter(k=>k.startsWith('mf-')&&k!==CACHE&&k!==MEDIA&&k!=='mf-freedict').map(k=>caches.delete(k)))).then(()=>self.clients.claim())))});
+self.addEventListener('activate',e=>{e.waitUntil((self.registration.navigationPreload?self.registration.navigationPreload.enable():Promise.resolve()).then(()=>caches.keys().then(ks=>Promise.all(ks.filter(k=>k.startsWith('mf-')&&k!==CACHE&&k!==MEDIA&&k!=='mf-freedict').map(k=>caches.delete(k))))).then(()=>caches.open(MEDIA)).then(async c=>{const ks=await c.keys();await Promise.all(ks.filter(r=>/\/(logo-sm|logo|favicon|icon-180|icon-192|icon-512|icon-maskable-192|icon-maskable-512)\.png$/.test(new URL(r.url).pathname)).map(r=>c.delete(r)))}).then(()=>self.clients.claim()))});
 self.addEventListener('fetch',e=>{
  if(e.request.method!=='GET')return;
  const url=new URL(e.request.url);
  if(url.origin!==self.location.origin)return; /* fonts/CDN: network as-is */
  const isAsset=/\.(mp3|mp4|png|jpg|jpeg|webp|svg|woff2?|ttf)$/i.test(url.pathname);
- const stamped=/[?&]v=\d+/.test(url.search)&&/\.(js|css)$/i.test(url.pathname);
+ const stamped=/[?&]v=\d+/.test(url.search)&&/\.(js|css|png|jpg|jpeg|webp|svg|webmanifest)$/i.test(url.pathname); /* stamped = exact URL, never ignoreSearch (old-logo bug) */
  if(isAsset||stamped){ /* cache-first: immutable or rarely-changing */
   /* Stage 99: iOS Safari media elements issue Range requests and can
      refuse a full 200 cached response; answer 206 slices from cache. */

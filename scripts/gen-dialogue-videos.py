@@ -568,7 +568,7 @@ LOGO = None
 def logo_img(h):
     global LOGO
     if LOGO is None:
-        LOGO = Image.open(SITE / 'assets/logo.png').convert('RGBA')
+        LOGO = Image.open(SITE / 'assets/logo-mf-book.png').convert('RGBA')
     w = int(LOGO.width * h / LOGO.height)
     return LOGO.resize((w, h), Image.BILINEAR)
 
