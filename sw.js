@@ -1,4 +1,4 @@
-const CACHE='mf-v145-stage142';
+const CACHE='mf-v146-stage143';
 const ASSETS='mf-assets-v1'; /* Stage 135: ?v= stamped files immutable — survive build bumps, no cold start each build */
 const MEDIA='mf-media-v2'; /* audio/video/images survive version bumps */
 /* Stage 92 perf: precache ONLY the minimal shell. Version-stamped
@@ -6,11 +6,11 @@ const MEDIA='mf-media-v2'; /* audio/video/images survive version bumps */
    longer waits on the network for CSS/JS/data it already has. HTML
    stays network-first (fresh updates) but with a 2.5s timeout falling
    back to cache, so a slow network can never freeze entry. */
-const CORE=['./','index.html','css/style.min.css?v=145','js/app.min.js?v=145','data/meta.js?v=145','assets/logo-mf-book-sm.png?v=145','assets/photos/hero-eiffel-mobile.webp','manifest.webmanifest','version.json','404.html'];
+const CORE=['./','index.html','css/style.min.css?v=146','js/app.min.js?v=146','data/meta.js?v=146','assets/logo-mf-book-sm.png?v=146','assets/photos/hero-eiffel-mobile.webp','manifest.webmanifest?v=146','version.json','404.html'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(CACHE)
  .then(c=>Promise.allSettled(CORE.map(u=>c.add(u))))
  .then(()=>self.skipWaiting()))});
-self.addEventListener('activate',e=>{e.waitUntil((self.registration.navigationPreload?self.registration.navigationPreload.enable():Promise.resolve()).then(()=>caches.keys().then(ks=>Promise.all(ks.filter(k=>k.startsWith('mf-')&&k!==CACHE&&k!==MEDIA&&k!==ASSETS&&k!=='mf-freedict').map(k=>caches.delete(k))))).then(()=>caches.open(MEDIA)).then(async c=>{const ks=await c.keys();await Promise.all(ks.filter(r=>/\/(logo-sm|logo|favicon|icon-180|icon-192|icon-512|icon-maskable-192|icon-maskable-512)\.png$/.test(new URL(r.url).pathname)).map(r=>c.delete(r)))}).then(()=>self.clients.claim()))});
+self.addEventListener('activate',e=>{e.waitUntil((self.registration.navigationPreload?self.registration.navigationPreload.enable():Promise.resolve()).then(()=>caches.keys().then(ks=>Promise.all(ks.filter(k=>k.startsWith('mf-')&&k!==CACHE&&k!==MEDIA&&k!==ASSETS&&k!=='mf-freedict').map(k=>caches.delete(k))))).then(()=>Promise.all([caches.open(MEDIA),caches.open(ASSETS)]).then(cs=>cs[0])).then(async c=>{const ks=await c.keys();await Promise.all(ks.filter(r=>/\/(logo|favicon|icon)[^/]*\.png$/.test(new URL(r.url).pathname)).map(r=>c.delete(r)))}).then(()=>self.clients.claim()))});
 self.addEventListener('fetch',e=>{
  if(e.request.method!=='GET')return;
  const url=new URL(e.request.url);
