@@ -1,5 +1,5 @@
 'use strict';
-const MF_BUILD=133;
+const MF_BUILD=134;
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const LEVELS=['A1','A2','B1','B2','C1','C2'];
@@ -15,7 +15,7 @@ B1:{cumHours:'400',cumWords:3000,topics:'التجارب والمشاريع وا�
 B2:{cumHours:'600',cumWords:5000,topics:'المناظرة والمقالات والاقتصاد والتكنولوجيا والثقافة والرسائل الرسمية وعرض رأي بحجج',grammar:'subjonctif présent وpassé · conditionnel passé · si + plus-que-parfait · الضمائر الموصولة المركبة lequel وauquel وduquel · الكلام المنقول في الماضي وتوافق الأزمنة · futur antérieur · infinitif passé · التحويل للمصادر nominalisation · روابط المعارضة والتنازل · التوكيد ce qui / ce que · السببية faire + infinitif · الأفعال وحروف جرها · au cas où وsi seulement · التراكيب غير الشخصية il s\u2019agit de'},
 C1:{cumHours:'800',cumWords:8000,topics:'نصوص أكاديمية ومهنية طويلة ومحاضرات وتلخيص وتركيب synthèse ومقال حجاجي ومستويات الأسلوب',grammar:'كل ما سبق بدقة · التعرف على passé simple · ne explétif · حالات subjonctif المتقدمة · اتفاق اسم المفعول في الحالات الصعبة · تنويع تركيب الجملة · الروابط المتقدمة quoique وnéanmoins وor وdès lors · الجملة الحالية participiale · avoir beau وà force de وfaute de · التحفظ il se peut que/soi-disant · القلب بعد peut-être/à peine/ainsi'},
 C2:{cumHours:'1000–1200',cumWords:10000,topics:'الأدب والصحافة المتخصصة والتعبيرات الاصطلاحية والسخرية والتلميح واللهجات الفرنكوفونية وإعادة الصياغة والإقناع بدقة عالية',grammar:'التمكن الكامل · passé antérieur والأزمنة الأدبية · subjonctif imparfait للفهم · الفروق الأسلوبية الدقيقة · الأزمنة النادرة passé surcomposé · لغة القانون attendu que/nonobstant · الصور البلاغية litote/hyperbole/chiasme · الأفعال الناقصة ci-gît/ouï dire'}};
-const LEVEL_HOURS=Object.fromEntries(LEVELS.map(lv=>[lv,`حوالي <bdi dir="ltr">${LEVEL_SPEC[lv].cumHours}</bdi> ساعة تراكمية من الصفر (CECRL) · هدف الكلمات التراكمي <bdi dir="ltr">${LEVEL_SPEC[lv].cumWords.toLocaleString('en-US')}</bdi> كلمة · كلمات الموقع لحد المستوى ده <bdi dir="ltr">${[1050,2216,3299,5399,9134,11427][LEVELS.indexOf(lv)]}</bdi> كلمة بصوتها، والباقي بيتبني من المكتبة والقراءة والممارسة`]));
+const LEVEL_HOURS=Object.fromEntries(LEVELS.map(lv=>[lv,`حوالي <bdi dir="ltr">${LEVEL_SPEC[lv].cumHours}</bdi> ساعة تراكمية من الصفر (CECRL) · هدف الكلمات التراكمي <bdi dir="ltr">${LEVEL_SPEC[lv].cumWords.toLocaleString('en-US')}</bdi> كلمة · كلمات الموقع لحد المستوى ده <bdi dir="ltr">${[1050,2130,3112,5071,8660,10843][LEVELS.indexOf(lv)]}</bdi> كلمة فريدة بصوتها، والباقي بيتبني من المكتبة والقراءة والممارسة`]));
 const deepUnit=(lv,id)=>((window.MF_DEEP||{})[lv]||{})[id]||null;
 /* Stage 94: gender backfill for l'/les nouns (article hides gender) +
    head-noun gender for phrases; verified vs site le/la cross-refs and
@@ -274,8 +274,8 @@ let muted=store.get('muted',false);
 /* Stage 22: heavy data (deep vocab, culture, reading-comp, extra phrases,
    audio map ≈1.9MB) loads after first paint / on demand, not upfront.
    The service worker still precaches it in the background for offline. */
-const MF_LAZY={audio:'data/audio-map.js?v=129',extra:'data/extra.js?v=129',culture:'data/culture.js?v=129',rc:'data/reading-comp.js?v=129',
- libA:'data/library-a.js?v=129',libX:'data/library-extra.js?v=129',slang:'data/slang.js?v=129',libB:'data/library-b.js?v=129',libC:'data/library-c.js?v=129',lib31a:'data/library31-a.js?v=129',lib31b:'data/library31-b.js?v=129',lib51:'data/library51.js?v=129',lib73:'data/library73.js?v=129',practice:'data/practice31.js?v=129',foundA:'data/found35-a.js?v=129',foundB:'data/found35-b.js?v=129',foundC:'data/found35-c.js?v=129',deepA1:'data/deep-a1.js?v=129',deepA2:'data/deep-a2.js?v=129',deepB1:'data/deep-b1.js?v=129',deepB2:'data/deep-b2.js?v=129',deepC1:'data/deep-c1.js?v=129',deepC2:'data/deep-c2.js?v=129',freedict:'data/free-dict.js?v=129',gram75:'data/gram75.js?v=129',exam78:'data/exam78.js?v=129',tasks84:'data/tasks84.js?v=129',hours110:'data/hours110.js?v=129',lib110:'data/library110.js?v=129',curricula:'data/curricula114.js?v=129'};
+const MF_LAZY={audio:'data/audio-map.js?v=134',extra:'data/extra.js?v=129',culture:'data/culture.js?v=129',rc:'data/reading-comp.js?v=129',
+ libA:'data/library-a.js?v=129',libX:'data/library-extra.js?v=129',slang:'data/slang.js?v=129',libB:'data/library-b.js?v=129',libC:'data/library-c.js?v=129',lib31a:'data/library31-a.js?v=129',lib31b:'data/library31-b.js?v=129',lib51:'data/library51.js?v=129',lib73:'data/library73.js?v=129',practice:'data/practice31.js?v=129',foundA:'data/found35-a.js?v=129',foundB:'data/found35-b.js?v=129',foundC:'data/found35-c.js?v=129',deepA1:'data/deep-a1.js?v=129',deepA2:'data/deep-a2.js?v=129',deepB1:'data/deep-b1.js?v=134',deepB2:'data/deep-b2.js?v=129',deepC1:'data/deep-c1.js?v=134',deepC2:'data/deep-c2.js?v=129',freedict:'data/free-dict.js?v=129',gram75:'data/gram75.js?v=129',exam78:'data/exam78.js?v=129',tasks84:'data/tasks84.js?v=129',hours110:'data/hours110.js?v=129',lib110:'data/library110.js?v=129',curricula:'data/curricula114.js?v=129'};
 const _lazyDone={};
 /* Stage 53 load safeguards: every dynamic script gets a 20s timeout and
    one retry; failure resolves false (never hangs, never loops) and the
@@ -708,7 +708,7 @@ function viewLevel(lv){const L=D[lv];if(!L)return view404();
   return `<li class="unit-step${done?' is-done':''}${isNext?' is-next':''}" style="--c:${L.color}">
    <span class="unit-num" aria-hidden="true">${done?icon('check'):u.id}</span>
    <div class="unit-body"><h3><a href="#/lesson/${lv}/${u.id}">وحدة ${u.id}: ${esc(u.titleAr)}</a></h3>
-   <p class="muted">القاعدة: ${esc(u.grammar.titleAr)} · 75 كلمة بصوتها وبجملها · حوار وقراءة وكتابة وتمارين وتحدي إنتاج (3 مهام)</p>
+   <p class="muted">القاعدة: ${esc(u.grammar.titleAr)} · حوالي ${{A1:88,A2:98,B1:91,B2:175,C1:310,C2:192}[lv]} كلمة بصوتها وبجملها · حوار وقراءة وكتابة وتمارين وتحدي إنتاج (3 مهام)</p>
    <p class="unit-status"><span class="status-pill ${done?'is-done':isNext?'is-next':''}">${done?icon('check')+` مكتملة — نتيجتك ${done}%`:isNext?icon('play')+' ابدأ من هنا':'بعد ما تخلّص اللي قبلها'}</span></p></div>
    <a class="btn small ${isNext?'gold':'ghost'}" href="#/lesson/${lv}/${u.id}">${done?'راجع الدرس':isNext?'ابدأ الدرس':'افتح الدرس'}</a>
   </li>`}).join('')}
@@ -2833,7 +2833,7 @@ function viewSearch(){main.innerHTML=`<div class="narrow-page"><h2 class="title"
  if(!dictDataReady())ensureDictData().then(()=>{if($('#siteQ')&&$('#siteQ').value.trim().length>=2)run()})}
 function viewAbout(){main.innerHTML=`<div class="card narrow-card"><h2 class="title">عن MF</h2>
  <p>MF موقع مجاني بالكامل لتعليم الفرنسية للناطقين بالعربية، من الصفر (A1) إلى الإتقان (C2)، وفق الإطار الأوروبي المرجعي CEFR.</p>
- <p>72 وحدة، 11427 كلمة بصوت فرنسي، قواعد مشروحة بالعربي، حوارات وقراءة وكتابة وتحدث، تمارين بتصحيح فوري، مراجعة ذكية، وامتحانات على نمط DELF وDALF.</p>
+ <p>72 وحدة، 10843 كلمة فريدة بصوت فرنسي مسجل، قواعد مشروحة بالعربي، حوارات وقراءة وكتابة وتحدث، تمارين بتصحيح فوري، مراجعة ذكية، وامتحانات على نمط DELF وDALF.</p>
  <p>مفيش اشتراكات ولا إعلانات، وتسجيل الدخول اختياري — من غيره تقدمك بيتحفظ على جهازك انت بس.</p>
  <p><a class="btn gold" href="#/placement">ابدأ باختبار المستوى</a></p></div>`}
 function viewPrivacy(){main.innerHTML=`<div class="card narrow-card"><h2 class="title">الخصوصية</h2>
@@ -3084,7 +3084,7 @@ function currQuiz(u,count){
  for(let i=0;i<2&&u.expr;i++){const v=u.expr[i];
   qs.push({q:`ما معنى «${v[0]}»؟`,options:[v[1],u.expr[(i+1)%4][1],u.expr[(i+2)%4][1],u.expr[(i+3)%4][1]],answer:0,why:`معناها: ${v[1]}`})}
  u.dialogue.slice(0,2).forEach(d=>qs.push({q:`ترجم: «${d[0]}»`,options:[d[1],u.dialogue[2][1],u.dialogue[3][1],u.grammar[3]],answer:0,why:`الترجمة: ${d[1]}`}));
- return qs.slice(0,count||10)}
+ qs.forEach(q=>{q.options=[...new Set(q.options)];while(q.options.length<4)q.options.push('لا أعرف')});return qs.slice(0,count||10)}
 const currTerm=(u,gid)=>gid==='a1'?2:(u.n<=2?1:2);
 const MF_CURR_NOTE=g=>window.MF_CURR_NOTES?.[g]||'';
 
@@ -3173,7 +3173,7 @@ function viewCurricula(gid,unit){
  main.innerHTML=`<section class="lib-home reveal">
    <img src="assets/photos/study.webp" srcset="assets/photos/study-480.webp 480w, assets/photos/study-sm.webp 800w, assets/photos/study.webp 1600w" sizes="(max-width:820px) 100vw, 55vw" alt="طالب يذاكر" width="1600" height="1202" fetchpriority="high" decoding="async">
    <div class="lib-home-in"><p class="lib-hero-eyebrow">${icon('school')} قسم المناهج</p>
-   <h2>منهج الفرنساوي بتاع مدرستك، مشروح هنا</h2>
+   <h2>موضوعات منهج الفرنساوي في مدرستك، مشروحة هنا</h2>
    <p>ابتدائي وإعدادي لغات وثانوي عام وأزهري، ترمين وامتحان لكل ترم. وحدات MF شرح أصلي، وكل صف وضعه الرسمي 2026/2027.</p></div></section>
   ${tracks.map(t=>`<section class="block cv"><h2 class="title">${icon(CURR_TRACK_META[t][0],'section-icon')} ${esc(t)}</h2>
    <div class="level-grid curr-grid">${data.filter(g=>g.track===t).map(currGradeCardHTML).join('')}</div></section>`).join('')}`;
