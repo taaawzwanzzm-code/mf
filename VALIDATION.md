@@ -466,3 +466,5 @@ Stage 111: data file cap 1750->1900KB for audio-map.js (18,121 entries, lazy-loa
 - Stage 129: css/style.min.css cap 104→110 KB, js/app.min.js cap 288→292 KB, SW precache cap 536→544 KB for the professional bio card/editor, icon-only developer links, and detailed square sun/moon theme toggle (gzip ~22 KB CSS / ~93 KB JS).
 
 - Stage 136: css/style.min.css cap 110→111 KB, js/app.min.js cap 292→298 KB, SW precache cap 544→551 KB for the level completion certificate (canvas PNG download/share, honestly labelled not official DELF/DALF) and admin reject/cancel verification request (gzip ~22 KB CSS / ~95 KB JS).
+
+- Stage 138: js/app.min.js cap 298→305 KB, js/auth.min.js cap 17→19 KB, SW precache cap 551→560 KB for certificates in profile and the opt-in «خريجو MF» graduates section (B2+, explicit consent, graduate-chosen contact link, email never shown). Firestore rules for mf_graduates added to firestore.rules — must be published in Firebase console for listing/publishing to work live.

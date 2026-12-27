@@ -13,7 +13,7 @@
 'use strict';
 var FBV='10.12.2', bootP=null, user=null, authMod=null, lastFocus=null, syncing=false;
 var DEV_EMAIL='mohamedmosha142@gmail.com'; /* Stage 62: ONLY the developer's login email is verified */
-var publicProfile=null, verifyStatus=null;
+var publicProfile=null, verifyStatus=null, graduateProfile=null;
 function isDev(u){return !!(u&&u.email&&u.emailVerified&&u.email.toLowerCase()===DEV_EMAIL)}
 function isVerified(u){return isDev(u)||!!(publicProfile&&publicProfile.verified)}
 var CROWN='<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M3 8.5 7.2 12 12 5l4.8 7L21 8.5 19.4 18H4.6L3 8.5Zm1.8 11h14.4v2H4.8v-2Z"/></svg>';
@@ -94,7 +94,7 @@ function boot(){
         }
         flag('mf.lastUid',u.uid);
       }
-      user=u;publicProfile=null;verifyStatus=null;flag('mf.signedIn',u?'1':null);flag('mf.isDev',u&&isDev(u)?'1':null);flag('mf.displayName',u&&u.displayName?u.displayName:null);render();if(u){loadPublicProfile().then(loadVerifyStatus);syncProgress()}});
+      user=u;publicProfile=null;verifyStatus=null;graduateProfile=null;flag('mf.signedIn',u?'1':null);flag('mf.isDev',u&&isDev(u)?'1':null);flag('mf.displayName',u&&u.displayName?u.displayName:null);render();if(u){loadPublicProfile().then(loadVerifyStatus);syncProgress()}});
     /* Complete a redirect sign-in (iOS / popup-blocked fallback).
        getRedirectResult surfaces errors (e.g. unauthorized domain)
        that onAuthStateChanged alone would swallow. */
@@ -388,7 +388,7 @@ document.addEventListener('DOMContentLoaded',function(){
        first idle and freeze entry on phones. Cached avatar/name paint
        instantly; the real boot waits for a quiet moment after load,
        unless the user heads to profile/developer or taps login. */
-    var needsNow=function(){return /^#\/(profile|developer|u\b)/.test(location.hash)};
+    var needsNow=function(){return /^#\/(profile|developer|graduates|u\b)/.test(location.hash)};
     if(redirecting||needsNow())go();
     else{
       var booted=false,bootOnce=function(){if(booted)return;booted=true;go()};
@@ -480,6 +480,59 @@ function updateBio(bio){
       .then(function(){render();return bio});
   });
 }
+/* Stage 138: MF graduates — opt-in public listing for B2+ only.
+   Consent is explicit; contact is a link the graduate chooses to
+   publish (never the account email). Removing consent deletes doc. */
+function gradRef(uid){return authMod.fs.doc(authMod.db,'mf_graduates',uid)}
+function cleanContact(v){
+  v=String(v||'').trim().slice(0,200);
+  if(!v)return '';
+  if(!/^https:\/\/(wa\.me|api\.whatsapp\.com|www\.instagram\.com|instagram\.com|t\.me|www\.tiktok\.com)\//.test(v))throw new Error('contact');
+  return v;
+}
+function publishGraduate(d){
+  return boot().then(function(){
+    if(!user)throw new Error('signed-out');
+    var level=['B2','C1','C2'].includes(d&&d.level)?d.level:'';
+    var pct=Math.round(Math.min(100,Math.max(0,+(d&&d.pct)||0)));
+    if(!level||pct<50)throw new Error('level');
+    var doc={name:String(user.displayName||'طالب MF').slice(0,100),
+      photo:currentPhoto().slice(0,200000),level:level,pct:pct,
+      bio:String((d&&d.bio)||'').trim().slice(0,300),
+      contact:cleanContact(d&&d.contact),consent:true,updatedAt:Date.now()};
+    return withTimeout(authMod.fs.setDoc(gradRef(user.uid),doc)).then(function(r){
+      graduateProfile=doc;toast(r==='queued'?'اتحفظ وهيتزامن لما النت يرجع':'بقيت ظاهر في خريجو MF');return doc});
+  });
+}
+function unpublishGraduate(){
+  return boot().then(function(){
+    if(!user)throw new Error('signed-out');
+    return authMod.fs.deleteDoc(gradRef(user.uid)).then(function(){
+      graduateProfile=null;toast('اتشلت من خريجو MF');return true});
+  });
+}
+function myGraduate(){
+  if(graduateProfile)return Promise.resolve(graduateProfile);
+  return boot().then(function(){
+    if(!user)return null;
+    return authMod.fs.getDoc(gradRef(user.uid)).then(function(snap){
+      graduateProfile=snap.exists()?snap.data():null;return graduateProfile});
+  }).catch(function(){return null});
+}
+function listGraduates(){
+  return boot().then(function(){
+    var q=authMod.fs.query(authMod.fs.collection(authMod.db,'mf_graduates'),
+      authMod.fs.where('consent','==',true),authMod.fs.limit(60));
+    return authMod.fs.getDocs(q).then(function(snap){
+      var out=[];snap.forEach(function(d){var v=d.data()||{};
+        if(v.consent===true&&['B2','C1','C2'].includes(v.level))
+          out.push({uid:d.id,name:v.name||'طالب MF',photo:v.photo||'',level:v.level,
+            pct:Math.round(+v.pct||0),bio:v.bio||'',contact:v.contact||''})});
+      var rank={C2:3,C1:2,B2:1};
+      return out.sort(function(a,b){return rank[b.level]-rank[a.level]||b.pct-a.pct});
+    });
+  });
+}
 function fetchDeveloperProfile(){
   return boot().then(function(){
     var q=authMod.fs.query(authMod.fs.collection(authMod.db,'mf_public'),
@@ -506,6 +559,6 @@ window.MF_AUTH={open:openModal,close:closeModal,queueSync:queueSync,user:functio
   requestVerification:requestVerification,verifyStatus:function(){return verifyStatus},
   refreshVerify:loadVerifyStatus,listVerifyRequests:listVerifyRequests,
   approveVerification:approveVerification,rejectVerification:rejectVerification,
-  publicProfile:fetchPublicProfile,
+  publicProfile:fetchPublicProfile,publishGraduate:publishGraduate,unpublishGraduate:unpublishGraduate,myGraduate:myGraduate,listGraduates:listGraduates,
   ready:function(){return boot()}};
 })();

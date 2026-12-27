@@ -1,5 +1,5 @@
 'use strict';
-const MF_BUILD=140;
+const MF_BUILD=141;
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const LEVELS=['A1','A2','B1','B2','C1','C2'];
@@ -269,7 +269,7 @@ notebook:'<path d="M7 3h12a1 1 0 0 1 1 1v16a1 1 0 0 1-1 1H7"/><path d="M7 3v18"/
 school:'<path d="M12 2v3"/><path d="M12 5h4l-1.5 1.5L16 8h-4"/><path d="M3 21h18"/><path d="M5 21V11l7-3 7 3v10"/><path d="M10 21v-5a2 2 0 0 1 4 0v5"/><path d="M7.5 12h.01M16.5 12h.01"/>',
 dome:'<path d="M12 3v2"/><path d="M12 5c3.5 2 5.5 4.5 5.5 8H6.5C6.5 9.5 8.5 7 12 5z"/><path d="M4 21h16"/><path d="M6 21v-8M18 21v-8"/><path d="M10 21v-4a2 2 0 0 1 4 0v4"/>' };
 const icon=(n,cls='')=>`<svg class="icon ${cls}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">${ICON_PATHS[n]||''}</svg>`;
-const NAV_ICONS={'#/home':'home','#/levels':'layers','#/placement':'target','#/vocab':'book','#/review':'refresh','#/grammar':'blocks','#/conjugation':'repeat','#/pronunciation':'mic','#/exams':'grad','#/sounds':'headphones','#/games':'game','#/plan':'calendar','#/dashboard':'chart','#/search':'search','#/culture':'globe','#/library':'book','#/curricula':'school','#/about':'info','#/privacy':'shield','#/credits':'file'};
+const NAV_ICONS={'#/home':'home','#/levels':'layers','#/placement':'target','#/vocab':'book','#/review':'refresh','#/grammar':'blocks','#/conjugation':'repeat','#/pronunciation':'mic','#/exams':'grad','#/sounds':'headphones','#/games':'game','#/plan':'calendar','#/dashboard':'chart','#/search':'search','#/culture':'globe','#/library':'book','#/curricula':'school','#/graduates':'grad','#/about':'info','#/privacy':'shield','#/credits':'file'};
 function decorateNav(){document.querySelectorAll('.nav a,.drawer-links a').forEach(a=>{const n=NAV_ICONS[a.getAttribute('href')];if(n&&!a.querySelector('.icon'))a.insertAdjacentHTML('afterbegin',icon(n,'nav-icon'))});
  const mb=$('#menuBtn');if(mb&&!mb.querySelector('.icon'))mb.innerHTML=icon('menu')}
 
@@ -2450,6 +2450,8 @@ function viewProfile(){
     <div><strong>${state.streak}</strong><small>يوم متتالي</small></div>
    </div>
   </div>
+  ${profileCertificatesHTML()}
+  ${graduateOptInHTML()}
   <section class="card tt-edit">
    <h3 class="title">تعديل الملف الشخصي</h3>
    <form class="profile-form" id="profileForm">
@@ -2529,12 +2531,87 @@ function viewProfile(){
    if(box)box.innerHTML='<h3 class="title">طلبات التوثيق</h3><p class="muted">الطلبات ما اتحمّلتش. اتأكد إن قواعد Firestore الجديدة منشورة.</p>'})}
  const so=$('#profileSignOut');
  if(so)so.onclick=()=>{A.signOut();setTimeout(()=>{if(location.hash==='#/profile')router()},600)};
+ wireCertificate(main);wireGraduateOptIn(A,bio);
 }
 function devSocialsHTML(){return `<div class="dev-socials" role="group" aria-label="روابط المطوّر">
   <a class="social-btn wa dev-social-btn" href="https://wa.me/201094328190" target="_blank" rel="noopener" aria-label="واتساب محمود عصام" title="WhatsApp"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.6-6.1c-.3-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.6-1.3a.5.5 0 0 0 0-.5L9.5 8c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.5.1-.7.3-.9.9-1.1 2.2-.2 3.9a11.6 11.6 0 0 0 4.5 4c1.7.8 2.4.9 3.2.7.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2 0-.1-.2-.2-.4-.3z"/></svg></a>
   <a class="social-btn ig dev-social-btn" href="https://www.instagram.com/mahmoud_esaam4" target="_blank" rel="noopener" aria-label="إنستجرام محمود عصام" title="Instagram"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.2" cy="6.8" r="1.3" fill="currentColor"/></svg></a>
   <a class="social-btn tt dev-social-btn" href="https://www.tiktok.com/@mahmoud.esaam80" target="_blank" rel="noopener" aria-label="تيك توك محمود عصام" title="TikTok"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M16.6 3c.4 2.2 1.8 3.7 4.1 3.9v3c-1.6 0-3-.5-4.1-1.4v6.6c0 3.9-2.6 6.4-6.2 6.4A6.1 6.1 0 0 1 4.2 15c0-3.6 2.9-6.3 6.6-6.1v3.2c-1.9-.4-3.4.8-3.4 2.8 0 1.7 1.3 3 3 3 1.9 0 3-1.3 3-3.7V3h3.2z"/></svg></a>
  </div>`}
+
+/* Stage 138: certificates live in the profile; B2+ graduates may
+   opt in (explicit consent) to the public «خريجو MF» section so
+   newer students can ask them. Contact is only a link they choose
+   to publish — the account email is never shown. */
+function highestCert(minIdx=0){
+ const certs=state.certificates||{};
+ for(let i=LEVELS.length-1;i>=minIdx;i--)if(certs[LEVELS[i]])return{lv:LEVELS[i],...certs[LEVELS[i]]};
+ return null}
+function profileCertificatesHTML(){
+ const certs=LEVELS.filter(lv=>(state.certificates||{})[lv]);
+ if(!certs.length)return `<section class="card tt-edit"><h3 class="title">${icon('trophy','section-icon')} شهاداتك</h3>
+  <p class="muted">لسه مافيش شهادة. انجح في امتحان نهاية أي مستوى وشهادتك هتتحفظ هنا في ملفك تقدر تنزّلها أو تشاركها أي وقت.</p>
+  <p><a class="btn ghost" href="#/levels">روح للمستويات</a></p></section>`;
+ return `<section class="card tt-edit"><h3 class="title">${icon('trophy','section-icon')} شهاداتك (${certs.length})</h3>
+  ${certs.map(lv=>certificateHTML(lv,state.certificates[lv].pct)).join('')}</section>`}
+function graduateOptInHTML(){
+ const top=highestCert(3); /* B2 index 3 */
+ if(!top)return `<section class="card tt-edit"><h3 class="title">${icon('grad','section-icon')} خريجو MF</h3>
+  <p class="muted">لما توصل لمستوى B2 أو أعلى وتنجح في امتحانه، هتقدر تظهر في قسم «خريجو MF» عشان الطلاب الجداد يسألوك ويستفيدوا من خبرتك.</p>
+  <p><a class="btn ghost" href="#/graduates">شوف خريجو MF</a></p></section>`;
+ return `<section class="card tt-edit" id="gradOptIn"><h3 class="title">${icon('grad','section-icon')} خريجو MF</h3>
+  <p>أنت واصل لمستوى <strong dir="ltr">${top.lv}</strong> بنتيجة ${top.pct}٪. تقدر تظهر في قسم «خريجو MF» عشان الطلاب الجداد يسألوك عن تجربتك.</p>
+  <p class="muted">اللي هيظهر بس: اسمك وصورتك ومستواك ونتيجتك ونبذتك، ورابط تواصل تختاره أنت لو حبيت. إيميل حسابك مش هيظهر أبدًا، وتقدر تشيل نفسك في أي وقت.</p>
+  <label class="grad-contact-label" for="gradContact">رابط تواصل اختياري (واتساب أو إنستجرام أو تيليجرام أو تيك توك)</label>
+  <input id="gradContact" class="cert-name grad-contact" type="url" dir="ltr" maxlength="200" placeholder="https://wa.me/2010..." autocomplete="url">
+  <label class="grad-consent"><input type="checkbox" id="gradConsent"> موافق أظهر في قسم «خريجو MF» بالبيانات دي، وأقدر ألغي ظهوري أي وقت</label>
+  <p class="cert-actions"><button type="button" class="btn gold" id="gradPublish">اظهر في خريجو MF</button>
+  <button type="button" class="btn ghost" id="gradUnpublish" hidden>شيلني من خريجو MF</button>
+  <a class="btn ghost" href="#/graduates">شوف القسم</a></p>
+  <p class="muted" id="gradStatus" role="status"></p></section>`}
+function wireGraduateOptIn(A,bio){
+ const box=$('#gradOptIn');if(!box||!A||!A.publishGraduate)return;
+ const top=highestCert(3);if(!top)return;
+ const pub=$('#gradPublish'),unpub=$('#gradUnpublish'),status=$('#gradStatus'),contact=$('#gradContact'),consent=$('#gradConsent');
+ const showListed=g=>{if(!g)return;contact.value=g.contact||'';consent.checked=true;unpub.hidden=false;
+  pub.textContent='حدّث ظهوري';status.textContent='أنت ظاهر دلوقتي في «خريجو MF» بمستوى '+g.level+'.'};
+ if(A.myGraduate)A.myGraduate().then(showListed).catch(()=>{});
+ pub.onclick=()=>{
+  if(!consent.checked){toast('علّم على الموافقة الأول');consent.focus();return}
+  pub.disabled=true;const old=pub.textContent;pub.textContent='بيتنشر…';
+  A.publishGraduate({level:top.lv,pct:top.pct,bio:bio||'',contact:contact.value.trim()})
+   .then(g=>{showListed(g);status.textContent='أنت ظاهر دلوقتي في «خريجو MF» بمستوى '+g.level+'.'})
+   .catch(e=>toast(e&&e.message==='contact'?'رابط التواصل لازم يكون واتساب أو إنستجرام أو تيليجرام أو تيك توك ويبدأ بـ https':'ما اتنشرش، اتأكد إن قواعد Firestore الجديدة منشورة وجرب تاني'))
+   .finally(()=>{pub.disabled=false;pub.textContent=old})};
+ unpub.onclick=()=>{
+  if(!confirm('تشيل نفسك من قسم «خريجو MF»؟ بياناتك هتتشال من القسم فورًا.'))return;
+  unpub.disabled=true;
+  A.unpublishGraduate().then(()=>{unpub.hidden=true;consent.checked=false;pub.textContent='اظهر في خريجو MF';
+   status.textContent='اتشلت من «خريجو MF». تقدر ترجع تظهر أي وقت بموافقتك.'})
+   .catch(()=>toast('ما اتشالش، جرب تاني')).finally(()=>{unpub.disabled=false})};
+}
+function viewGraduates(){
+ main.innerHTML=`<h2 class="title">${icon('grad','section-icon')} خريجو MF</h2>
+ <p class="muted">طلاب وصلوا لمستوى B2 أو أعلى على MF واختاروا بنفسهم يظهروا هنا عشان تسألهم عن تجربتهم وطريقتهم في المذاكرة. دي مستويات داخلية في محاكاة MF، مش شهادات DELF/DALF رسمية.</p>
+ <div id="gradList" role="status"><p class="muted">بنحمّل الخريجين…</p></div>`;
+ const A=window.MF_AUTH,box=()=>$('#gradList');
+ const empty=msg=>{const b=box();if(b&&location.hash==='#/graduates')b.innerHTML=`<section class="empty-state"><span class="empty-icon">${icon('grad')}</span><h3>لسه مافيش خريجين ظاهرين</h3><p class="muted">${msg}</p><p><a class="btn gold" href="#/levels">ابدأ مستواك</a></p></section>`};
+ if(!A||!A.listGraduates){empty('القسم بيتم تجهيزه دلوقتي.');return}
+ Promise.race([A.listGraduates(),new Promise((_,rej)=>setTimeout(()=>rej(new Error('timeout')),10000))])
+  .then(list=>{
+   if(location.hash!=='#/graduates')return;
+   if(!list.length){empty('أول خريج يوصل B2 أو أعلى ويوافق يظهر، هيبقى هنا. يمكن تكون أنت!');return}
+   box().innerHTML=`<div class="grad-grid">${list.map(g=>`<article class="card grad-card">
+     ${profileAvatarHTML(g.photo,g.name,'grad-ava')}
+     <h3 class="grad-name">${esc(g.name)}</h3>
+     <p class="grad-level"><span dir="ltr">${esc(g.level)}</span> · ${g.pct}٪</p>
+     ${g.bio?`<p class="muted grad-bio">${esc(g.bio)}</p>`:''}
+     <p class="cert-actions"><a class="btn ghost" href="#/u/${esc(g.uid)}">ملفه</a>
+     ${g.contact?`<a class="btn gold" href="${esc(g.contact)}" target="_blank" rel="noopener noreferrer">اسأله</a>`:''}</p>
+    </article>`).join('')}</div>`})
+  .catch(()=>empty('الخريجين ما اتحمّلوش دلوقتي. جرب تاني بعد شوية.'));
+}
+
 function viewDeveloper(){
  const A=window.MF_AUTH;
  const socials=devSocialsHTML();
@@ -3325,9 +3402,9 @@ const ROUTE_TITLES={home:'MF — تعلّم الفرنسية من الصفر إ�
  test:'اختبار الوحدة — MF',exam:'امتحان المستوى — MF',vocab:'المفردات والقاموس — MF',
  grammar:'مرجع القواعد — MF',conjugation:'مدرب التصريف — MF',pronunciation:'تدريب النطق — MF',sounds:'الأصوات والربط والإملاء — MF',
  review:'المراجعة الذكية — MF',games:'الألعاب — MF',dashboard:'لوحة تقدمي — MF',
- plan:'خطة الدراسة — MF',search:'البحث — MF',culture:'تعبيرات وثقافة — MF',library:'مكتبة MF — قصص ومحادثات وقراءة',practice:'تدريب المستوى — MF',foundation:'إكمال المستوى — MF',exams:'امتحانات الأقسام — MF',curricula:'مناهج الفرنساوي في مصر — MF',about:'عن MF',privacy:'الخصوصية — MF',credits:'المصادر والتراخيص — MF',profile:'الملف الشخصي — MF',u:'ملف طالب — MF',developer:'عن المطوّر — MF'};
+ plan:'خطة الدراسة — MF',search:'البحث — MF',culture:'تعبيرات وثقافة — MF',library:'مكتبة MF — قصص ومحادثات وقراءة',practice:'تدريب المستوى — MF',foundation:'إكمال المستوى — MF',exams:'امتحانات الأقسام — MF',curricula:'مناهج الفرنساوي في مصر — MF',about:'عن MF',privacy:'الخصوصية — MF',credits:'المصادر والتراخيص — MF',profile:'الملف الشخصي — MF',graduates:'خريجو MF',u:'ملف طالب — MF',developer:'عن المطوّر — MF'};
 function renderBreadcrumbs(parts){const el=$('#breadcrumbs');if(!el)return;const[page,a,b]=parts;
- const names={levels:'المستويات',level:'خطة المستوى',lesson:'الدرس',placement:'اختبار المستوى',test:'اختبار الوحدة',exam:'امتحان المستوى',vocab:'المفردات والقاموس',grammar:'القواعد',conjugation:'التصريف',pronunciation:'النطق',sounds:'الأصوات',review:'المراجعة',games:'الألعاب',dashboard:'لوحة تقدمي',plan:'خطة الدراسة',search:'البحث',culture:'تعبيرات وثقافة',library:'المكتبة',practice:'تدريب مكثف',foundation:'إكمال المستوى',exams:'امتحانات الأقسام',curricula:'المناهج',about:'عن الموقع',privacy:'الخصوصية',credits:'المصادر والتراخيص',profile:'الملف الشخصي',u:'ملف طالب',developer:'عن المطوّر'};
+ const names={levels:'المستويات',level:'خطة المستوى',lesson:'الدرس',placement:'اختبار المستوى',test:'اختبار الوحدة',exam:'امتحان المستوى',vocab:'المفردات والقاموس',grammar:'القواعد',conjugation:'التصريف',pronunciation:'النطق',sounds:'الأصوات',review:'المراجعة',games:'الألعاب',dashboard:'لوحة تقدمي',plan:'خطة الدراسة',search:'البحث',culture:'تعبيرات وثقافة',library:'المكتبة',practice:'تدريب مكثف',foundation:'إكمال المستوى',exams:'امتحانات الأقسام',curricula:'المناهج',about:'عن الموقع',privacy:'الخصوصية',credits:'المصادر والتراخيص',profile:'الملف الشخصي',graduates:'خريجو MF',u:'ملف طالب',developer:'عن المطوّر'};
  const crumbs=[['الرئيسية','#/home']];
  if(page==='level'&&a)crumbs.push(['المستويات','#/levels'],['مستوى '+a,'']);
  else if((page==='lesson'||page==='test')&&a)crumbs.push(['المستويات','#/levels'],['مستوى '+a,'#/level/'+a],[(page==='lesson'?'وحدة ':'اختبار وحدة ')+(b||''),'']);
@@ -3377,7 +3454,7 @@ function router(){
     placement:viewPlacement,test:()=>viewTest(a,b),exam:()=>viewExam(a),vocab:viewVocab,
     grammar:viewGrammar,conjugation:viewConjugation,pronunciation:()=>viewPronunciation(a),sounds:viewSounds,
     review:viewReview,games:viewGames,dashboard:viewDashboard,plan:viewPlan,search:viewSearch,
-    culture:()=>viewCulture(a),practice:()=>viewPractice(a),foundation:()=>viewFoundation(a),exams:()=>viewExams(a,b),library:()=>viewLibrary(a,b,parts[3]),curricula:()=>viewCurricula(a,b),profile:viewProfile,u:()=>viewPublicProfile(a),developer:viewDeveloper,about:viewAbout,privacy:viewPrivacy,credits:viewCredits}[page]||view404)();
+    culture:()=>viewCulture(a),practice:()=>viewPractice(a),foundation:()=>viewFoundation(a),exams:()=>viewExams(a,b),library:()=>viewLibrary(a,b,parts[3]),curricula:()=>viewCurricula(a,b),profile:viewProfile,graduates:viewGraduates,u:()=>viewPublicProfile(a),developer:viewDeveloper,about:viewAbout,privacy:viewPrivacy,credits:viewCredits}[page]||view404)();
   if(!main.innerHTML.trim())throw new Error('empty view: '+page);
  }catch(err){
   console.error('MF router error',err);

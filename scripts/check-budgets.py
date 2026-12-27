@@ -14,8 +14,8 @@ KB = 1024
 CAPS = {  # path: max bytes
     "index.html": 45 * KB,
     "css/style.min.css": 111 * KB,  # Stage 136: raised 110->111 (certificate box; gzip ~22KB, see VALIDATION.md)
-    "js/app.min.js": 298 * KB,  # Stage 136: raised 292->298 (certificate canvas/share + reject request; gzip ~95KB, see VALIDATION.md)
-    "js/auth.min.js": 17 * KB,  # Stage 135: raised 15->17 (GIS account chooser)
+    "js/app.min.js": 305 * KB,  # Stage 138: raised 298->305 (certificates in profile + graduates section; gzip ~97KB, see VALIDATION.md)
+    "js/auth.min.js": 19 * KB,  # Stage 138: raised 17->19 (graduates publish/list)
     "data/meta.js": 25 * KB,
     "sw.js": 8 * KB,
 }
@@ -24,7 +24,7 @@ CORE = ["index.html", "css/style.min.css", "js/app.min.js",
         "data/meta.js", "assets/logo-mf-book-sm.png",
         "assets/photos/hero-eiffel-mobile.webp",
         "manifest.webmanifest", "version.json", "404.html"]  # Stage 113: reconciled with sw.js CORE
-CORE_CAP = 551 * KB  # Stage 136: raised 544->551, follows caps above (VALIDATION.md)
+CORE_CAP = 560 * KB  # Stage 138: raised 551->560, follows caps above (VALIDATION.md)
 # No single on-demand data file may exceed this (audio-map is the largest).
 DATA_CAP = 1900 * KB  # Stage 111: raised 1750->1900, audio-map growth (lazy, gzip ~450KB)
 

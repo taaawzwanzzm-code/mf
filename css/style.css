@@ -1629,6 +1629,16 @@ a,button{-webkit-tap-highlight-color:transparent}
 .cert-name-label{display:block;font-weight:800;margin:.7rem 0 .35rem}
 .cert-name{width:min(26rem,100%);box-sizing:border-box;padding:.65rem .8rem;border:1px solid var(--line);border-radius:.7rem;background:var(--surface,#fff);color:inherit;font:inherit;text-align:center}
 .cert-actions{display:flex;flex-wrap:wrap;gap:.55rem;justify-content:center;margin:.8rem 0 .2rem}
+.grad-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(15rem,1fr));gap:1rem;margin-top:1rem}
+.grad-card{text-align:center;padding:1.2rem 1rem}
+.grad-ava{width:76px;height:76px;border-radius:50%;object-fit:cover;border:3px solid var(--surface,#fff);box-shadow:0 0 0 3px var(--gold-bright,#d4a017);box-sizing:border-box;background:var(--surface-2,var(--surface));display:inline-grid;place-items:center;font-size:1.8rem;font-weight:900;color:var(--muted)}
+.grad-name{margin:.6rem 0 .2rem}
+.grad-level{margin:.2rem 0;font-weight:900;color:var(--gold-ink,var(--gold-bright,#b8860b))}
+.grad-bio{overflow-wrap:anywhere}
+.grad-contact-label{display:block;font-weight:800;margin:.8rem 0 .35rem}
+.grad-contact{width:100%}
+.grad-consent{display:flex;gap:.55rem;align-items:flex-start;margin:.9rem 0 0;font-weight:700;cursor:pointer}
+.grad-consent input{width:1.3rem;height:1.3rem;flex:none;margin-top:.15rem;accent-color:var(--navy,#0b3478)}
 @media(max-width:480px){.tt-ava{width:92px;height:92px}}
 
 /* Stage 69: pronunciation modes (guided / free) + lesson training.
