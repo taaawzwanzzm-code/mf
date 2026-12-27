@@ -2235,3 +2235,8 @@ body.inner-page main{padding-top:.4rem}
 @media(max-width:560px){
  .grad-home-icon{width:46px;height:46px}
  .grad-home-cta{width:100%;text-align:center;justify-content:center}}
+
+/* Stage 152: audit fix — comfortable touch targets (Lighthouse target-size) */
+.footer .footer-col{gap:.35rem 1.15rem}
+.footer nav a{min-height:44px;padding:.35rem .4rem}
+.faq details{margin:.55rem 0}
