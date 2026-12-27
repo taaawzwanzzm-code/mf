@@ -1,5 +1,5 @@
 'use strict';
-const MF_BUILD=147;
+const MF_BUILD=148;
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const LEVELS=['A1','A2','B1','B2','C1','C2'];
@@ -3758,7 +3758,7 @@ function router(){
   else navStack.push(curHash)}
  const parts=(location.hash.replace(/^#\//,'')||'home').split('/');
  const backBar=$('#backBar');if(backBar)backBar.hidden=(parts[0]==='home'||!parts[0]);renderBreadcrumbs(parts);
- const foot=$('#siteFooter');if(foot)foot.hidden=!(parts[0]==='home'||!parts[0]);
+ const foot=$('#siteFooter');if(foot)foot.hidden=!(parts[0]==='home'||!parts[0]);const fab=$('#gradFab');if(fab)fab.hidden=(parts[0]==='graduates'||parts[0]==='messages');
  document.querySelectorAll('.nav a,.mobile-nav a').forEach(a=>{const on=a.getAttribute('href')==='#/'+parts[0];if(on)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
  const[page,a,b]=parts;window.scrollTo({top:0});
  const coreNeed=(page==='lesson'||page==='test'||page==='exam'||page==='exams')&&LEVELS.includes(a)?[a]
@@ -3957,7 +3957,17 @@ function viewHome(){const done=Object.keys(state.done).length;const due=dueCards
    <div class="level-grid home-levels curr-grid">${Object.keys(CURR_TRACK_META).map(currTrackCardHTML).join('')}</div>
  </section>
 
- <section class="grad-home reveal cv" aria-labelledby="gradHomeTitle">
+
+<section class="lib-home reveal cv">
+  <img src="assets/photos/library.webp" srcset="assets/photos/library-480.webp 480w, assets/photos/library-sm.webp 800w, assets/photos/library.webp 1600w" sizes="(max-width:820px) 100vw, 55vw" alt="مكتبة كبيرة مليانة كتب" width="1600" height="938" loading="lazy" decoding="async">
+  <div class="lib-home-in">
+   <p class="lib-hero-eyebrow">${icon('book')} مكتبة MF</p>
+   <h2>عندنا مكتبة فرنسية كاملة</h2>
+   <p>270 نصًا من A1 لحد C2، بصوت مسجل وترجمة وأسئلة فهم.</p>
+   <div class="hero-cta"><a class="btn gold big" href="#/library">ادخل المكتبة</a></div>
+  </div>
+ </section>
+<section class="grad-home reveal cv" aria-labelledby="gradHomeTitle">
   <div class="grad-home-icon">${icon('grad')}</div>
   <div class="grad-home-main">
    <h2 id="gradHomeTitle">خريجو MF</h2>
@@ -3965,7 +3975,6 @@ function viewHome(){const done=Object.keys(state.done).length;const due=dueCards
   </div>
   <a class="btn gold grad-home-cta" href="#/graduates">شوف الخريجين</a>
  </section>
-
  <section class="block cv">
   <h2 class="title big-title">${icon('blocks','section-icon')} كل اللي تحتاجه في مكان واحد</h2>
   <div class="tools bento-grid">
@@ -3977,15 +3986,6 @@ function viewHome(){const done=Object.keys(state.done).length;const due=dueCards
       ['#/games','ألعاب مفردات','ذاكرة وإملاء وتحدي سرعة.','game']]
      .map(t=>`<a class="tool reveal" href="${t[0]}"><span class="tool-icon">${icon(t[3])}</span><h3>${t[1]}</h3><p>${t[2]}</p><span class="text-link">افتح ←</span></a>`).join('')}
   </div></section>
- <section class="lib-home reveal cv">
-  <img src="assets/photos/library.webp" srcset="assets/photos/library-480.webp 480w, assets/photos/library-sm.webp 800w, assets/photos/library.webp 1600w" sizes="(max-width:820px) 100vw, 55vw" alt="مكتبة كبيرة مليانة كتب" width="1600" height="938" loading="lazy" decoding="async">
-  <div class="lib-home-in">
-   <p class="lib-hero-eyebrow">${icon('book')} مكتبة MF</p>
-   <h2>عندنا مكتبة فرنسية كاملة</h2>
-   <p>270 نصًا من A1 لحد C2، بصوت مسجل وترجمة وأسئلة فهم.</p>
-   <div class="hero-cta"><a class="btn gold big" href="#/library">ادخل المكتبة</a></div>
-  </div>
- </section>
  <section class="block faq cv">
   <h2 class="title big-title">قبل ما تبدأ</h2>
   ${[['الموقع مجاني فعلًا؟','أيوه، بالكامل. مفيش اشتراك ولا حساب ولا إعلانات، وتقدمك بيتحفظ على جهازك انت.'],
