@@ -1,5 +1,5 @@
 'use strict';
-const MF_BUILD=96;
+const MF_BUILD=97;
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const LEVELS=['A1','A2','B1','B2','C1','C2'];
@@ -17,7 +17,16 @@ C1:{cumHours:'800',cumWords:8000,topics:'نصوص أكاديمية ومهنية 
 C2:{cumHours:'1000–1200',cumWords:10000,topics:'الأدب والصحافة المتخصصة والتعبيرات الاصطلاحية والسخرية والتلميح واللهجات الفرنكوفونية وإعادة الصياغة والإقناع بدقة عالية',grammar:'التمكن الكامل · passé antérieur والأزمنة الأدبية · subjonctif imparfait للفهم · الفروق الأسلوبية الدقيقة · الأزمنة النادرة passé surcomposé · لغة القانون attendu que/nonobstant · الصور البلاغية litote/hyperbole/chiasme · الأفعال الناقصة ci-gît/ouï dire'}};
 const LEVEL_HOURS=Object.fromEntries(LEVELS.map(lv=>[lv,`حوالي <bdi dir="ltr">${LEVEL_SPEC[lv].cumHours}</bdi> ساعة تراكمية من الصفر (CECRL) · هدف الكلمات التراكمي <bdi dir="ltr">${LEVEL_SPEC[lv].cumWords.toLocaleString('en-US')}</bdi> كلمة · كلمات الموقع لحد المستوى ده <bdi dir="ltr">${(LEVELS.indexOf(lv)+1)*900}</bdi> كلمة بصوتها، والباقي بيتبني من المكتبة والقراءة والممارسة`]));
 const deepUnit=(lv,id)=>((window.MF_DEEP||{})[lv]||{})[id]||null;
-const deepWords=(lv,id)=>{const d=deepUnit(lv,id);return d?(d.vocab||[]).map(w=>({fr:w[0],base:w[1],ar:w[2],gender:w[3],ipa:w[4],ex:w[5],exAr:w[6],audio:''})):[]};
+/* Stage 94: gender backfill for l'/les nouns (article hides gender) +
+   head-noun gender for phrases; verified vs site le/la cross-refs and
+   standard dictionary gender. Keyed by base form. */
+const GENDER_FIX={};[['مذكر',"œuf,ordinateur,enfant,étudiant,œil,après-midi,ovale,escalier,aspirateur,ascenseur,estomac,infirmier,employé,entretien,horaire,ingénieur,avion,expéditeur,immeuble,entretien d’embauche,avenir,état des lieux,accusé,asile,algorithme,absurde,échantillon,écart,ambassadeur,animateur,inconscient,empire,empereur,examen minutieux,oxymore,implicite,amalgame,esprit critique,azur,abîme,orateur,être,huissier,audimat,emballement médiatique,intérim,héritage culturel"],['مؤنث',"orange,école,écharpe,armoire,avenue,adresse,entreprise,eau minérale,imprimante,enveloppe,expérience professionnelle,enquête,opinion publique,amitié,agence immobilière,éthique,intrigue,urne,image professionnelle,antithèse,orthographe,expression idiomatique,ellipse,anaphore,hyperbole,onde,angoisse,astrophysique,édition spéciale"],['جمع مذكر',"yeux,médias,déchets,meubles,revenus,congés payés,faits divers,frais d’inscription,bagages,travaux de rénovation,horaires d’ouverture,impôts,droits civiques,droits de l’homme,gros titres,préjugés,résultats officiels,travailleurs indépendants,horaires flexibles,pourparlers,réseaux sociaux,médias de masse"],['جمع مؤنث',"bottes,vacances,compétences,heures supplémentaires,énergies renouvelables,boissons sucrées,données personnelles,traditions locales,charges comprises,charges,démarches administratives,élections,données,fausses nouvelles,plateformes sociales,valeurs,racines culturelles,nouvelles technologies,données massives,élections municipales,compétences recherchées,compétences numériques,compétences relationnelles,archives,racines"]]
+ .forEach(([g,list])=>list.split(',').forEach(b=>GENDER_FIX[b]=g));
+const genderOf=w=>(w.gender==='—'||w.gender==='جمع'||!w.gender)?(GENDER_FIX[w.base]||w.gender):w.gender;
+const fixGender=w=>{w.gender=genderOf(w);return w};
+/* Multiword entries often carry head-word-only IPA: mark it with … */
+const ipaOf=w=>{const ipa=w.ipa||'';return(ipa&&w.base&&w.base.includes(' ')&&!ipa.includes(' '))?ipa.replace(/\/$/,'…/'):ipa};
+const deepWords=(lv,id)=>{const d=deepUnit(lv,id);return d?(d.vocab||[]).map(w=>fixGender({fr:w[0],base:w[1],ar:w[2],gender:w[3],ipa:w[4],ex:w[5],exAr:w[6],audio:''})):[]};
 const allWords=()=>allUnits().flatMap(({lv,u})=>[...(u.vocab||[]).map(w=>({...w,lv,unit:u.id,topic:u.titleAr})),...deepWords(lv,u.id).map(w=>({...w,lv,unit:u.id,topic:u.titleAr}))]);
 const store={get(k,d){try{const v=localStorage.getItem('mf.'+k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem('mf.'+k,JSON.stringify(v))}catch(e){}}};
 const DEFSTATE={xp:0,done:{},tests:{},gates:{},srs:{},streak:0,lastDay:'',badges:[],plan:null,placement:'',writing:{}};
@@ -257,8 +266,8 @@ let muted=store.get('muted',false);
 /* Stage 22: heavy data (deep vocab, culture, reading-comp, extra phrases,
    audio map ≈1.9MB) loads after first paint / on demand, not upfront.
    The service worker still precaches it in the background for offline. */
-const MF_LAZY={audio:'data/audio-map.js?v=96',extra:'data/extra.js?v=96',culture:'data/culture.js?v=96',rc:'data/reading-comp.js?v=96',
- libA:'data/library-a.js?v=96',libX:'data/library-extra.js?v=96',slang:'data/slang.js?v=96',libB:'data/library-b.js?v=96',libC:'data/library-c.js?v=96',lib31a:'data/library31-a.js?v=96',lib31b:'data/library31-b.js?v=96',lib51:'data/library51.js?v=96',lib73:'data/library73.js?v=96',practice:'data/practice31.js?v=96',foundA:'data/found35-a.js?v=96',foundB:'data/found35-b.js?v=96',foundC:'data/found35-c.js?v=96',deepA1:'data/deep-a1.js?v=96',deepA2:'data/deep-a2.js?v=96',deepB1:'data/deep-b1.js?v=96',deepB2:'data/deep-b2.js?v=96',deepC1:'data/deep-c1.js?v=96',deepC2:'data/deep-c2.js?v=96',freedict:'data/free-dict.js?v=96',gram75:'data/gram75.js?v=96',exam78:'data/exam78.js?v=96',tasks84:'data/tasks84.js?v=96'};
+const MF_LAZY={audio:'data/audio-map.js?v=97',extra:'data/extra.js?v=97',culture:'data/culture.js?v=97',rc:'data/reading-comp.js?v=97',
+ libA:'data/library-a.js?v=97',libX:'data/library-extra.js?v=97',slang:'data/slang.js?v=97',libB:'data/library-b.js?v=97',libC:'data/library-c.js?v=97',lib31a:'data/library31-a.js?v=97',lib31b:'data/library31-b.js?v=97',lib51:'data/library51.js?v=97',lib73:'data/library73.js?v=97',practice:'data/practice31.js?v=97',foundA:'data/found35-a.js?v=97',foundB:'data/found35-b.js?v=97',foundC:'data/found35-c.js?v=97',deepA1:'data/deep-a1.js?v=97',deepA2:'data/deep-a2.js?v=97',deepB1:'data/deep-b1.js?v=97',deepB2:'data/deep-b2.js?v=97',deepC1:'data/deep-c1.js?v=97',deepC2:'data/deep-c2.js?v=97',freedict:'data/free-dict.js?v=97',gram75:'data/gram75.js?v=97',exam78:'data/exam78.js?v=97',tasks84:'data/tasks84.js?v=97'};
 const _lazyDone={};
 /* Stage 53 load safeguards: every dynamic script gets a 20s timeout and
    one retry; failure resolves false (never hangs, never loops) and the
@@ -292,6 +301,7 @@ function loadCore(lv){if(_coreDone[lv])return Promise.resolve(true);
    if(!await loadScriptFile(f)){delete _coreLoading[lv];return false}}
   applySampleLesson();
   if(window.applyStage2)applyStage2();if(window.applyStage3)applyStage3();if(window.applyStage4)applyStage4();
+  (D[lv]?.units||[]).forEach(u=>(u.vocab||[]).forEach(fixGender));
   _coreDone[lv]=true;return true})();
  return _coreLoading[lv]}
 const loadAllCore=()=>Promise.all(LEVELS.map(loadCore));
@@ -569,7 +579,8 @@ function generatedLessonExercises(lv,u){const v=u.vocab,ex=[];
  ex.push({type:'input',q:`اكتب بالفرنساوي كلمة معناها «${esc(v[5].ar)}» (من غير أداة التعريف):`,accept:[v[5].base,v[5].fr],why:`الإجابة: ${v[5].fr}.`});
  const dw=v[7],dopts=optsFor(dw.ar,v.map(x=>x.ar));
  mk(`في الحوار والقراءة، كلمة <span class="fr" lang="fr">${esc(dw.base)}</span> معناها إيه؟`,dopts,dopts.indexOf(dw.ar),`معناها «${dw.ar}».`);
- mk(`صح ولا غلط: موضوع الوحدة هو «${esc(u.titleAr)}».`,['صح','غلط'],0,`صح، وكل كلمات الوحدة حوالين الموضوع ده.`);
+ const tf=v[9],tfWrong=v.find(x=>x!==tf&&x.ar!==tf.ar);
+ mk(`صح ولا غلط: كلمة <span class="fr" lang="fr">«${esc(tf.fr)}»</span> معناها «${esc(tfWrong.ar)}».`,['صح','غلط'],1,`غلط — «${tf.fr}» معناها «${tf.ar}»، و«${tfWrong.ar}» دي معنى «${tfWrong.fr}».`);
  return ex.slice(0,12)}
 /* views */
 const main=$('#main');
@@ -685,7 +696,7 @@ function viewLevel(lv){const L=D[lv];if(!L)return view404();
  </div></section>
  <section class="block"><h3 class="title">${icon('play','section-icon')} فيديوهات حوارات ومواقف — مستوى ${lv}</h3>
  <p class="muted">اسمع الموقف واقرأ الترجمة تحت كل جملة، وبعدين عيده وكرر بصوت عالي. فيديوهات كرتون متحركة بمونتاج سينمائي: لقطات قريبة على اللي بيتكلم ورد فعل اللي بيسمع، الشخصيات بتمثّل بإيديها وتعبيرات وشها وهي بتتكلم بصوتين، وكل كلمة فرنساوي بتتلوّن وهي بتتقال مع ترجمتها بالعربي، ومن غير موسيقى خالص.</p>
- <div class="video-grid">${[1,2,3,4,5,6,7,8,9,10,11,12].map(n=>{const uu=L.units[n-1];return `<figure class="video-card"><video controls preload="none" playsinline aria-label="فيديو حوار فرنسي بالترجمة" poster="assets/photos/${['croissant','cafe','study','library','library','croissant','eiffel','hero-paris','hero-paris','study','study','eiffel'][n-1]}-sm.webp" src="videos/${lv.toLowerCase()}-${n}.mp4?v=96"></video><figcaption>وحدة ${n}: ${esc(uu.titleAr)}</figcaption></figure>`}).join('')}</div></section>
+ <div class="video-grid">${[1,2,3,4,5,6,7,8,9,10,11,12].map(n=>{const uu=L.units[n-1];return `<figure class="video-card"><video controls preload="none" playsinline aria-label="فيديو حوار فرنسي بالترجمة" poster="assets/photos/${['croissant','cafe','study','library','library','croissant','eiffel','hero-paris','hero-paris','study','study','eiffel'][n-1]}-sm.webp" src="videos/${lv.toLowerCase()}-${n}.mp4?v=97"></video><figcaption>وحدة ${n}: ${esc(uu.titleAr)}</figcaption></figure>`}).join('')}</div></section>
  <section class="block"><h3 class="title">${icon('globe','section-icon')} تعبيرات وثقافة — مستوى ${lv}</h3>
  <p class="muted">32 تعبيرًا اصطلاحيًا و16 تعبير عامية وسجلات كلام و8 ملاحظات ثقافية عن فرنسا والعالم الناطق بالفرنساوي، كلها بصوتها المسجل وعلى قد مستواك.</p>
  <p><a class="btn" href="#/culture/${lv}">افتح تعبيرات وثقافة ${lv}</a></p></section>`}
@@ -752,7 +763,7 @@ function viewLesson(lv,id){const L=D[lv],u=L?.units.find(x=>x.id===+id);if(!u)re
  steps.push(['المفردات الأساسية (15 كلمة)','book','step-vocab',
   `<p class="muted">اسمع كل كلمة وكررها، وخد بالك من نوعها (مذكر/مؤنث) والمثال اللي جت فيه.</p>
    <div class="vocab-list">
-   ${u.vocab.map(w=>`<article class="vocab-card"><div class="vocab-head"><span class="vocab-word fr" lang="fr">${esc(w.fr)}</span><span class="gender ${w.gender==='مؤنث'?'f':'m'}">${esc(w.gender)}</span><span class="vocab-ipa fr" lang="fr">${esc(w.ipa)}</span></div>
+   ${u.vocab.map(w=>`<article class="vocab-card"><div class="vocab-head"><span class="vocab-word fr" lang="fr">${esc(w.fr)}</span><span class="gender ${(w.gender||'').includes('مؤنث')?'f':'m'}">${esc(genderOf(w))}</span><span class="vocab-ipa fr" lang="fr" title="النطق الصوتي${w.base&&w.base.includes(' ')&&!(w.ipa||'').includes(' ')?' للكلمة الأولى بس':''}">${esc(ipaOf(w))}</span></div>
    <p class="vocab-ar">${esc(w.ar)}</p><p class="vocab-ex fr" lang="fr">${esc(w.ex)}</p><p class="vocab-exar muted">${esc(w.exAr)}</p>
    <div class="vocab-audio"><span class="va-label">الكلمة</span>${speakBtn(w.base,w.audio)}<span class="va-label">الجملة</span>${speakBtn(w.ex)}</div></article>`).join('')}
    </div><p><button class="btn small" id="addSrs">${icon('plus')} ضيف كلمات الوحدة للمراجعة الذكية</button></p>`]);
@@ -796,13 +807,13 @@ function viewLesson(lv,id){const L=D[lv],u=L?.units.find(x=>x.id===+id);if(!u)re
   const dw=deepWords(lv,u.id);
   steps.push([`مفردات موسّعة (${dw.length} كلمة)`,'book','step-deep-vocab',
    `<p class="muted">دي كلمات الوحدة الكاملة — ادرسها على كذا يوم، مش في قعدة واحدة، وارجع لها في المراجعة الذكية.</p><div class="vocab-list">
-   ${dw.map(w=>`<article class="vocab-card"><div class="vocab-head"><span class="vocab-word fr" lang="fr">${esc(w.fr)}</span><span class="gender ${w.gender==='مؤنث'?'f':'m'}">${esc(w.gender)}</span><span class="vocab-ipa fr" lang="fr">${esc(w.ipa)}</span></div>
+   ${dw.map(w=>`<article class="vocab-card"><div class="vocab-head"><span class="vocab-word fr" lang="fr">${esc(w.fr)}</span><span class="gender ${(w.gender||'').includes('مؤنث')?'f':'m'}">${esc(genderOf(w))}</span><span class="vocab-ipa fr" lang="fr" title="النطق الصوتي${w.base&&w.base.includes(' ')&&!(w.ipa||'').includes(' ')?' للكلمة الأولى بس':''}">${esc(ipaOf(w))}</span></div>
    <p class="vocab-ar">${esc(w.ar)}</p><p class="vocab-ex fr" lang="fr">${esc(w.ex)}</p><p class="vocab-exar muted">${esc(w.exAr)}</p>
    <div class="vocab-audio"><span class="va-label">الكلمة</span>${speakBtn(w.base)}<span class="va-label">الجملة</span>${speakBtn(w.ex)}</div></article>`).join('')}</div>`]);
   if(deep.dialogue&&deep.dialogue.length)steps.push(['حوار موقف كامل','message','step-deep-dialogue',
    `<p class="muted">موقف حقيقي كامل — اسمع كل سطر وكرره، وبعدين مثّل الحوار بصوت عالي لوحدك.</p><div class="dialogue">
    ${deep.dialogue.map((d,i)=>`<div class="bubble ${i%2?'alt':''}"><span class="fr" lang="fr">${esc(d[1])}</span> ${speakBtn(d[1])}<br><span class="muted">${esc(d[2])}</span></div>`).join('')}</div>
-   ${`<p class="muted">نفس الموقف فيديو كرتون متحرك بالترجمة:</p><figure class="video-card lesson-video"><video controls preload="none" playsinline aria-label="فيديو حوار فرنسي بالترجمة" src="videos/${lv.toLowerCase()}-${u.id}.mp4?v=96"></video></figure>`}`]);
+   ${`<p class="muted">نفس الموقف فيديو كرتون متحرك بالترجمة:</p><figure class="video-card lesson-video"><video controls preload="none" playsinline aria-label="فيديو حوار فرنسي بالترجمة" src="videos/${lv.toLowerCase()}-${u.id}.mp4?v=97"></video></figure>`}`]);
   if(deep.dialogue&&deep.dialogue.length>=6)steps.push(['تدريب استماع','volume','step-listening',
    `<p class="muted">اسمع الجملة من غير ما تقرأها، واختار معناها الصح. ده تدريب ودنك على الفرنساوي الحقيقي — عيد الصوت وبطّئه لو احتجت.</p><div id="listenBox"></div><div id="listenResult"></div>`]);
   if(deep.reading)steps.push(['قراءة موسّعة','book','step-deep-reading',
@@ -821,8 +832,11 @@ function viewLesson(lv,id){const L=D[lv],u=L?.units.find(x=>x.id===+id);if(!u)re
  const t84=tasks84HTML(lv,u,deepUnit(lv,u.id));
  if(t84)steps.push(['تحدي الإنتاج (3 مهام)','target','step-tasks84',t84]);
  if(extraHTML)steps.push(['عبارات إضافية ونصيحة','sparkle' in ICON_PATHS?'sparkle':'star','step-extra',extraHTML]);
+ const prevLesson=u.id>1?{lv,id:u.id-1}:(LEVELS.indexOf(lv)>0?{lv:LEVELS[LEVELS.indexOf(lv)-1],id:12}:null);
+ const mastery=state.done[lv+'-'+u.id];
  main.innerHTML=`<a href="#/level/${lv}">← خطة مستوى ${lv} بالترتيب</a>
- <h2 class="title">وحدة ${u.id}: ${esc(u.titleAr)} <span class="pill">${lv}</span></h2>
+ <h2 class="title">وحدة ${u.id}: ${esc(u.titleAr)} <span class="pill">${lv}</span> <span class="pill">${mastery?`إتقانك ${mastery}%`:'لسه ما خلّصتش الوحدة'}</span></h2>
+ ${prevLesson?`<p><a class="btn small ghost" href="#/lesson/${prevLesson.lv}/${prevLesson.id}">→ الدرس اللي قبله (${prevLesson.lv} · وحدة ${prevLesson.id})</a></p>`:''}
  <details class="lesson-toc"><summary>${icon('layers')} خطوات الدرس (${steps.length}) — افتح وروح لأي خطوة</summary>
  <nav class="lesson-map" aria-label="خطوات الدرس بالترتيب">
   ${steps.map((st,i)=>`<button type="button" class="lesson-map-btn" data-goto="${st[2]}"><b>${i+1}</b>${st[0].replace(/<[^>]+>/g,'')}</button>`).join('')}
@@ -831,7 +845,7 @@ function viewLesson(lv,id){const L=D[lv],u=L?.units.find(x=>x.id===+id);if(!u)re
    <div class="step-head"><span class="step-num" aria-hidden="true">${i+1}</span>
    <h2 class="title">${icon(st[1],'section-icon')} ${st[0]}</h2></div>
    ${st[3]}</section>`).join('')}
- <p class="lesson-nav"><a class="btn ghost" href="#/test/${lv}/${u.id}">اختبار الوحدة</a>
+ <p class="lesson-nav">${prevLesson?`<a class="btn ghost" href="#/lesson/${prevLesson.lv}/${prevLesson.id}">→ الدرس اللي قبله</a>`:''}<a class="btn ghost" href="#/test/${lv}/${u.id}">اختبار الوحدة</a>
  ${u.id<12?`<a class="btn" href="#/lesson/${lv}/${u.id+1}">الوحدة اللي بعدها (${u.id+1}) ←</a>`:`<a class="btn gold" href="#/exam/${lv}">امتحان المستوى</a>`}</p>`;
  $$('.lesson-map-btn').forEach(btn=>btn.onclick=()=>{
   const el=document.getElementById(btn.dataset.goto);if(!el)return;
@@ -859,15 +873,21 @@ function viewLesson(lv,id){const L=D[lv],u=L?.units.find(x=>x.id===+id);if(!u)re
  wireLessonPron(lv,u);
  wireWritingBox(lv+'-'+u.id,'#writeBox','#wordCount','#writeSaved','#writeChecks',WRITING_CHECKS);
  wireTasks84(lv,u);
- wireExercises($('#exBox'),ex,(c,t)=>{const pct=Math.round(c/t*100);
+ let lessonXpDone=false;
+ const wireLessonEx=()=>wireExercises($('#exBox'),lessonExercises(lv,u),(c,t)=>{const pct=Math.round(c/t*100);
   let added=0;
   if(pct>=70)added=addUnitToSrs(lv,u);
   $('#lessonResult').innerHTML=`<div class="card" style="text-align:center"><div class="celebrate">${icon(pct>=70?'trophy':'heart')}</div>
   <h3>نتيجتك ${c}/${t} (${pct}%)</h3><p>${pct>=70?'أحسنت! الوحدة اتسجلت كمكتملة.'+(added?` واتضافت ${added} بطاقة للمراجعة الذكية.`:' وكلماتها موجودة في المراجعة الذكية.'):'راجع الكلمات وحاول تاني، انت قربت.'}</p>
-  ${pct>=70?`<p><a class="btn gold" href="${u.id<12?`#/lesson/${lv}/${u.id+1}`:`#/exam/${lv}`}">${u.id<12?'كمّل للوحدة اللي بعدها':'اعمل امتحان المستوى'}</a></p>`:''}</div>`;
+  <p><button type="button" class="btn ghost" id="retryEx">عيد التمارين</button>
+  ${pct>=70?`<a class="btn gold" href="${u.id<12?`#/lesson/${lv}/${u.id+1}`:`#/exam/${lv}`}">${u.id<12?'كمّل للوحدة اللي بعدها':'اعمل امتحان المستوى'}</a>`:''}</p></div>`;
+  const rb=$('#retryEx');if(rb)rb.onclick=()=>{$('#exBox').innerHTML=lessonExercises(lv,u).map(exerciseHTML).join('');
+   $('#lessonResult').innerHTML='';wireLessonEx();
+   $('#step-exercises')?.scrollIntoView({behavior:'smooth',block:'start'})};
   if(pct>=70){celebrate();const wasDone=!!state.done[lv+'-'+u.id];
    if(!wasDone||pct>state.done[lv+'-'+u.id])state.done[lv+'-'+u.id]=pct;
-   addXP(wasDone?5:50,wasDone?'للمراجعة':'لإكمال الوحدة')}save()});
+   if(!lessonXpDone){lessonXpDone=true;addXP(wasDone?5:50,wasDone?'للمراجعة':'لإكمال الوحدة')}}save()});
+ wireLessonEx();
  const deepL=deepUnit(lv,u.id);
  if(deepL&&deepL.dialogue&&deepL.dialogue.length>=6&&$('#listenBox')){
   const lines=deepL.dialogue;
@@ -1387,7 +1407,7 @@ function viewVocab(){main.innerHTML=`<h2 class="title">${icon('book','section-ic
  <div id="dictPhrases"></div>
  <p style="text-align:center;margin-top:1rem"><button class="btn ghost" id="dictMore" hidden>عرض المزيد</button></p>`;
  let shown=60,current={words:[],phrases:[]};
- const wordCard=w=>`<article class="vocab-card"><div class="vocab-head"><span class="vocab-word fr" lang="fr">${esc(w.fr)}</span><span class="gender ${w.gender==='مؤنث'?'f':'m'}">${esc(w.gender)}</span><span class="vocab-ipa fr" lang="fr">${esc(w.ipa)}</span><span class="pill">${w.lv}</span></div><p class="vocab-ar">${esc(w.ar)}</p>${w.ex?`<p class="vocab-ex fr" lang="fr">${esc(w.ex)}</p><p class="vocab-exar muted">${esc(w.exAr||'')}</p>`:``}<p class="muted"><a href="#/lesson/${w.lv}/${w.unit}">${w.lv} · وحدة ${w.unit}: ${esc(w.topic||'')}</a></p><div class="vocab-audio"><span class="va-label">الكلمة</span>${speakBtn(w.base,w.audio)}${w.ex?`<span class="va-label">الجملة</span>${speakBtn(w.ex)}`:``}</div></article>`;
+ const wordCard=w=>`<article class="vocab-card"><div class="vocab-head"><span class="vocab-word fr" lang="fr">${esc(w.fr)}</span><span class="gender ${(w.gender||'').includes('مؤنث')?'f':'m'}">${esc(genderOf(w))}</span><span class="vocab-ipa fr" lang="fr" title="النطق الصوتي${w.base&&w.base.includes(' ')&&!(w.ipa||'').includes(' ')?' للكلمة الأولى بس':''}">${esc(ipaOf(w))}</span><span class="pill">${w.lv}</span></div><p class="vocab-ar">${esc(w.ar)}</p>${w.ex?`<p class="vocab-ex fr" lang="fr">${esc(w.ex)}</p><p class="vocab-exar muted">${esc(w.exAr||'')}</p>`:``}<p class="muted"><a href="#/lesson/${w.lv}/${w.unit}">${w.lv} · وحدة ${w.unit}: ${esc(w.topic||'')}</a></p><div class="vocab-audio"><span class="va-label">الكلمة</span>${speakBtn(w.base,w.audio)}${w.ex?`<span class="va-label">الجملة</span>${speakBtn(w.ex)}`:``}</div></article>`;
  const phraseCard=p=>`<article class="vocab-card"><div class="vocab-head"><span class="pill">${esc(p.kind)}</span>${p.reg?`<span class="pill gold">${esc(p.reg)}</span>`:''}<span class="pill">${p.lv}</span></div><p class="vocab-ex fr" lang="fr">${esc(p.fr)}</p><p class="vocab-ar">${esc(p.ar)}</p>${p.ex?`<p class="vocab-ex fr" lang="fr">${esc(p.ex)}</p>`:``}${p.exAr?`<p class="vocab-exar muted">${esc(p.exAr)}</p>`:``}${p.unit?`<p class="muted"><a href="#/lesson/${p.lv}/${p.unit}">${p.lv} · وحدة ${p.unit}</a></p>`:`<p class="muted"><a href="#/culture/${p.lv}">تعبيرات وثقافة ${p.lv}</a></p>`}<div class="vocab-audio"><span class="va-label">اسمعها</span>${speakBtn(p.fr)}${p.ex?`<span class="va-label">المثال</span>${speakBtn(p.ex)}`:``}</div></article>`;
  const paint=()=>{const rows=current.words.slice(0,shown);
   const idx=dictIndex();
