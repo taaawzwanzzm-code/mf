@@ -1,5 +1,5 @@
 'use strict';
-const MF_BUILD=222;
+const MF_BUILD=223;
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const LEVELS=['A1','A2','B1','B2','C1','C2'];
@@ -262,7 +262,7 @@ function ensureEnDict(){
  if(_enLoading)return _enLoading;
  _enLoading=new Promise(res=>{
   const sc=document.createElement('script');
-  sc.src='data/en.js';sc.async=true;
+  sc.src='data/en.js?v='+MF_BUILD;sc.async=true;
   let done=false;const fin=ok=>{if(done)return;done=true;res(ok)};
   sc.onload=()=>{const late=done;_enMain=true;mergeEnPart2();
    _enDict=window.MF_EN||{};
@@ -1990,7 +1990,7 @@ async function bigDictSearch(q){
 }
 
 function viewVocab(){main.innerHTML=`<h2 class="title">${icon('book','section-icon')} المفردات والقاموس</h2>
- <p class="muted">دوّر على أي كلمة فرنساوي أو عربي — كلمات الموقع بالعربي والصوت، وقاموس كبير فيه 2,111,644 صيغة ومدخل فرنساوي بشرحها. البحث بيشتغل من غير همزات فرنساوي كمان (اكتب cafe تلاقي café).</p>
+ <p class="muted">دوّر على أي كلمة فرنساوي أو عربي — كلمات الموقع بالعربي والصوت، وقاموس كبير فيه 2,111,644 صيغة ومدخل فرنساوي بشرح فرنسي/إنجليزي. البحث بيشتغل من غير همزات فرنساوي كمان (اكتب cafe تلاقي café).</p>
  <div class="grid c2"><input id="dictQ" type="search" maxlength="80" placeholder="ابحث: café أو قهوة" aria-label="بحث في القاموس">
  <select id="dictLv" aria-label="المستوى"><option value="">كل المستويات</option>${LEVELS.map(l=>`<option>${l}</option>`).join('')}</select></div>
  <p class="muted" id="dictCount" aria-live="polite">بيحمّل القاموس الكامل…</p><div class="vocab-list" id="dictBody"></div>
@@ -2039,7 +2039,7 @@ function viewGrammar(){
  const totalRules=LEVELS.reduce((n,lv)=>n+unitRules(lv).length+extraRules(lv).length,0);
  const rules={};let ri=0;
  main.innerHTML=`<h2 class="title">${icon('blocks','section-icon')} مرجع القواعد</h2>
- <p class="muted">${totalRules} قاعدة مرتبة بالمستوى: قواعد الوحدات بترتيب ظهورها، وبعدها قواعد الإكمال اللي بتسد فجوات منهج CECRL في كل مستوى. كل قاعدة بشرح وتركيب وأمثلة بصوتها المسجل وأخطاء شائعة عند العرب واختبار سريع. اختر مستواك أو ابحث، وافتح القاعدة اللي عايز تراجعها — ولو لسه بتتعلمها أول مرة، ادرسها جوه درسها أو صفحة إكمال مستواك بالترتيب.</p>
+ <p class="muted">${totalRules} قاعدة مرتبة بالمستوى: قواعد الوحدات بترتيب ظهورها، وبعدها قواعد الإكمال اللي بتسد فجوات منهج CECRL في كل مستوى. أغلب القواعد بشرح وتركيب وأمثلة بصوتها وأخطاء شائعة عند العرب واختبار سريع. اختر مستواك أو ابحث، وافتح القاعدة اللي عايز تراجعها — ولو لسه بتتعلمها أول مرة، ادرسها جوه درسها أو صفحة إكمال مستواك بالترتيب.</p>
  <input id="gramQ" type="search" maxlength="80" placeholder="ابحث في القواعد بالفرنساوي أو العربي… (مثال: subjonctif أو الماضي)" aria-label="بحث في القواعد">
  <p class="muted" id="gramCount" aria-live="polite"></p>
  <div class="filter-pills pills-all" role="group" aria-label="تصفية حسب المستوى">
@@ -4261,7 +4261,16 @@ function viewSearch(){main.innerHTML=`<div class="narrow-page"><h2 class="title"
  if(!dictDataReady())ensureDictData().then(()=>{if($('#siteQ')&&$('#siteQ').value.trim().length>=2)run()})}
 function viewAbout(){main.innerHTML=`<div class="card narrow-card"><h2 class="title">عن MF</h2>
  <p>MF موقع مجاني بالكامل لتعليم الفرنسية للناطقين بالعربية، من الصفر (A1) إلى الإتقان (C2)، وفق الإطار الأوروبي المرجعي CEFR.</p>
- <p>72 وحدة، 10881 كلمة فريدة بصوت فرنسي مسجل، قواعد مشروحة بالعربي، حوارات وقراءة وكتابة وتحدث، تمارين بتصحيح فوري، مراجعة ذكية، وامتحانات على نمط DELF وDALF.</p>
+ <p>72 وحدة، 10881 صيغة ومدخلًا فريدًا بصوت فرنسي مولّد آليًا واضح (مش تسجيلات بشرية)، قواعد مشروحة بالعربي، حوارات وقراءة وكتابة وتحدث، تمارين بتصحيح فوري، مراجعة ذكية، وامتحانات محاكاة على نمط DELF وDALF.</p>
+ <h3 class="title">مستويات CEFR: هتقدر تعمل إيه؟</h3>
+ <ul><li><strong>A1:</strong> تعرّف بنفسك وتسأل وتجاوب عن معلومات بسيطة لو اللي قدامك بيتكلم ببطء.</li>
+ <li><strong>A2:</strong> تتعامل في مواقف يومية بسيطة: شراء، عيلة، شغل، وصف مكانك.</li>
+ <li><strong>B1:</strong> تفهم النقط الأساسية في كلام واضح عن موضوعات مألوفة، وتسافر وتكتب نصًا مترابطًا وتقول رأيك بسبب.</li>
+ <li><strong>B2:</strong> تتكلم مع ناطقين بطلاقة من غير مجهود كبير، وتفهم نصوص معقدة وتدافع عن وجهة نظرك.</li>
+ <li><strong>C1:</strong> تفهم نصوصًا طويلة وصعبة ومعاني ضمنية، وتستخدم الفرنسية بمرونة في الدراسة والشغل.</li>
+ <li><strong>C2:</strong> تفهم تقريبًا كل اللي بتسمعه وتقراه، وتلخص من مصادر مختلفة وتعبّر بدقة عن فروق المعنى الدقيقة.</li></ul>
+ <p>مهارة الوساطة جزء من CEFR الحديث: لخّص نصًا فرنسيًا بالعربي، واشرح فكرة من مصدر لشخص تاني، وقارن بين رأيين — درّبها في القراءة والكتابة والمحادثة.</p>
+ <p>بصراحة: MF يبني أساسك ويدربك لحد محتوى C2، بس المستويات العالية B2–C2 محتاجة كمان قراءة واستماع أصيلين وكتابة ومحادثة بتصحيح بشري بره الموقع، وامتحانات الموقع محاكاة تدريبية مش شهادة رسمية.</p>
  <p>مفيش اشتراكات ولا إعلانات، وتسجيل الدخول اختياري — من غيره تقدمك بيتحفظ على جهازك انت بس.</p>
  <p><a class="btn gold" href="#/placement">ابدأ باختبار المستوى</a></p></div>`}
 function viewPrivacy(){main.innerHTML=`<div class="card narrow-card"><h2 class="title">الخصوصية</h2>
@@ -4281,11 +4290,13 @@ function viewCredits(){main.innerHTML=`<div class="card narrow-card credits-card
  <tr><td>محرك توليد الصوت</td><td>Piper (استُخدم محليًا لتوليد الملفات، ولا يُشحن مع الموقع)</td><td>GPL-3.0</td></tr>
  <tr><td>قاموس النطق الحر (70,000 كلمة فرنسية)</td><td>Lexique 3.83 — New, Pallier, Brysbaert &amp; Ferrand (lexique.org)، قائمة مشتقة من أكثر الصيغ تكرارًا</td><td>CC BY-SA 4.0</td></tr>
  <tr><td>القاموس الكبير (2,111,644 صيغة ومدخل فرنساوي)</td><td>ويكشنري الفرنسي Wiktionnaire ومساهموه، واستخراج kaikki.org/wiktextract من Wiktionary، وLexique 3.83 — قائمة مشتقة ومدمجة</td><td>CC BY-SA 4.0</td></tr>
+ <tr><td>تصحيح الكتابة عند الضغط على الزرار</td><td>LanguageTool (languagetool.org) — خدمة خارجية مجانية</td><td>خدمة خارجية</td></tr>
+ <tr><td>خط Playfair Display (الشهادة)</td><td>Google Fonts</td><td>SIL Open Font License</td></tr>
  <tr><td>خط Cairo</td><td>Google Fonts</td><td>SIL Open Font License</td></tr>
  <tr><td>خطا Fraunces وInter</td><td>Google Fonts</td><td>SIL Open Font License</td></tr>
  <tr><td>صور باريس والمقهى والمكتبة والكرواسون</td><td>Unsplash (images.unsplash.com) — صور حقيقية لمصورين مستقلين</td><td>Unsplash License (استخدام مجاني)</td></tr>
  <tr><td>الشعار والأيقونات</td><td>SVG أصلي مرسوم للموقع</td><td>أصلي</td></tr>
- </tbody></table><p class="muted">كل العناصر مجانية ومرخصة للاستخدام العام. لا توجد واجهات برمجة مدفوعة ولا مفاتيح API.</p></div>`}
+ </tbody></table><p class="muted">كل العناصر مجانية ومرخصة للاستخدام العام. لا توجد واجهات برمجة مدفوعة؛ الخدمات الخارجية المجانية مذكورة فوق وفي صفحة الخصوصية.</p></div>`}
 function viewCulture(lv){const cur=LEVELS.includes(lv)?lv:(state.placement||'A1');
  if(!window.MF_CULTURE){main.innerHTML=`<h2 class="title">${icon('globe','section-icon')} تعبيرات وثقافة فرانكفونية</h2><p class="muted" data-load-wait>التعبيرات بتتحمل…</p>`;return}
  const C=(window.MF_CULTURE||{})[cur]||{idioms:[],notes:[]};
