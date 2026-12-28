@@ -1548,3 +1548,59 @@ Stage 111: data file cap 1750->1900KB for audio-map.js (18,121 entries, lazy-loa
   grammar + lesson video — 0 page errors (only sandbox-blocked
   Google Fonts/Firebase loads), 0 overflow. No commit/build
   bump (parent decides).
+
+## Round 32 — EN grammar B2–C2 complete / dead-key reclamation (2026-12-28)
+- Space first, no split needed: en.js had 41,168 keys at
+  5,299.2/5,300 KB. Corpus = 62 app/data/HTML source files
+  (9.19M chars, en.js excluded); 682 keys (151.6 KB) are absent
+  as substrings. Candidates len>=40 with no digits/$/%: 209;
+  translator equivalence over 47,042 corpus Arabic strings
+  (data values + app/auth/index literals and template fragments)
+  proved 35 of them live as mixed second-lookup intermediates
+  (kept), 174 dropped (56.9 KB). Second tier len 30–39: 51
+  candidates, 12 live intermediates kept, 39 dropped (4.0 KB).
+  Total 213 provably dead entries dropped, 0 corpus regressions;
+  data/en2.js split therefore not needed, file count unchanged
+  (19,847). One regression caught by the equivalence diff and
+  fixed with an exact key (تكرار الأصوات, whose mixed
+  intermediate depended on the old الأصوات="Voices").
+- EN grammar: hand-translated the remaining 287 unit strings
+  (B2 95 + C1 96 + C2 96; examples/mistakes/quiz why) + 4
+  grammar-reference quiz notes (B2 x3, C1 x1) as exact-key
+  overrides (stamp ?v=201). Re-extraction: grammar EN missing
+  0 at every level A1–C2 (577 unit strings; the one remaining
+  reference string differs only by a trailing space and is
+  trim-matched). Headless EN grammar sections B2-1/B2-12/
+  C1-1/C1-12/C2-1/C2-12: 0 Arabic chars, LTR, 0 overflow.
+  en.js 5,295.8/5,300 KB after all additions.
+- Breadcrumb/fragment sample (13 EN routes headless): library
+  crumbs now "Library ‹ Shelf B2" (exact رف/مستوى/وحدة/
+  اختبار وحدة + level/unit combos; رف "Raf."->"Shelf",
+  اختبار وحدة "One test."->"Unit test", ملف طالب->"Student
+  profile", امتحانات الأقسام->"Section exams", إكمال
+  المستوى->"Level completion", الأصوات->"Sounds", مسار
+  التنقل->"Breadcrumb", الترم الأول/الثاني->"Term 1/2").
+  Fixed sampled leftovers: sounds title "Voices, ties and
+  loyalties"->"Sounds, linking and spelling", level-page
+  guidance sentence and LEVEL_SPEC grammar lists A1/B1/B2
+  (exact; B2 level page now 0 Arabic nodes), grammar-reference
+  advanced-negation heading, dictionary count line
+  ("Full dictionary: 11408 words + 1488 phrases and
+  expressions — results: ... showing 60 words of them").
+  Honest leftovers: curricula unit-title lists and some vocab
+  example sentences still partly Arabic/MT in EN; lesson title
+  fragment lowercase ("unit 12 C2 — MF"); EN elsewhere still
+  partly MT. Global #breadcrumbs element does not exist in
+  index.html (renderBreadcrumbs is a no-op; back button only,
+  library .crumbs are the real crumbs) — noted, not redesigned.
+- Regression: AR home/lesson fetched no en.js; EN fetched
+  data/en.js?v=201 once, service worker cached it in
+  mf-assets-v1, EN reload made 0 server hits for it, and
+  offline EN reload of lesson C2-12 after warm cache rendered
+  LTR English with 0 Arabic in the grammar section. Tests:
+  minify-js.sh, node --check app/app.min/en, budgets OK
+  (app.min 354.7/368, auth.min 29.5/30, css 120.0/126,
+  precache 583.7/610, 19,847 files, no new files); headless
+  Chrome 390px AR/EN routes above — 0 page errors, 0 overflow.
+  No commit/build bump (parent decides; stage 198 landed
+  during the round, en.js is the only uncommitted change).
