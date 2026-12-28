@@ -92,24 +92,8 @@ function boot(){
     import('https://www.gstatic.com/firebasejs/'+FBV+'/firebase-app.js'),
     import('https://www.gstatic.com/firebasejs/'+FBV+'/firebase-auth.js'),
     import('https://www.gstatic.com/firebasejs/'+FBV+'/firebase-firestore.js')
-  ]).then(async m=>{
+  ]).then(m=>{
     var app=m[0].initializeApp(window.MF_FIREBASE);
-    /* Stage 209 App Check: active ONLY when a reCAPTCHA v3 site key
-       is configured (js/auth-config.js appCheckSiteKey). Until the
-       owner registers it in Firebase Console and pastes the public
-       site key, this is a no-op and login/sync are untouched.
-       Enforcement is a Console switch — see APP-CHECK.md. Never
-       enforce before tokens are verified flowing. */
-    var ack=window.MF_FIREBASE&&window.MF_FIREBASE.appCheckSiteKey;
-    if(ack){
-      try{
-        var ac=await import('https://www.gstatic.com/firebasejs/'+FBV+'/firebase-app-check.js');
-        ac.initializeAppCheck(app,{provider:new ac.ReCaptchaV3Provider(ack),
-          isTokenAutoRefreshEnabled:true});
-      }catch(e){/* App Check failure must not break sign-in while
-        enforcement is off; if enforcement is on, Firestore will
-        reject and the error surfaces through normal sync paths. */}
-    }
     authMod={a:m[1],auth:m[1].getAuth(app),fs:m[2],db:m[2].getFirestore(app)};
     authMod.auth.languageCode='ar';
     m[1].onAuthStateChanged(authMod.auth,u=>{

@@ -14,9 +14,5 @@ window.MF_FIREBASE = {
   projectId: "mf-french",
   storageBucket: "mf-french.firebasestorage.app",
   messagingSenderId: "586935338629",
-  /* Stage 209: paste the PUBLIC reCAPTCHA v3 site key here after
-     registering App Check in Firebase Console (APP-CHECK.md).
-     Empty = App Check off. The secret key never goes in code. */
-  appCheckSiteKey: "",
   appId: "1:586935338629:web:2e2c3f68547ea97a244bec"
 };
