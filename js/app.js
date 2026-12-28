@@ -1,5 +1,5 @@
 'use strict';
-const MF_BUILD=172;
+const MF_BUILD=173;
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const LEVELS=['A1','A2','B1','B2','C1','C2'];
@@ -3987,7 +3987,7 @@ function renderBreadcrumbs(parts){const el=$('#breadcrumbs');if(!el)return;const
 addEventListener('mf:state-synced',()=>{state=cleanState(store.get('state',DEFSTATE));
  if(!examLock&&!_userEngaged&&typeof router==='function'){_preserveScroll=scrollY;router()}});
 let _userTouched=false,_userEngaged=false,_preserveScroll=null;
-document.addEventListener('click',e=>{if(e.target.closest('.opt,.ex-check,[data-grade],.lesson-row,[data-finish-step],[data-lesson-menu],#startP,button'))_userEngaged=true});
+document.addEventListener('click',e=>{if(e.target.closest('.opt,.ex-check,[data-grade],.lesson-row,[data-finish-step],[data-lesson-menu],#startP'))_userEngaged=true});
 document.addEventListener('input',e=>{if(e.target.closest('main input,main textarea'))_userEngaged=true});
 document.addEventListener('pointerdown',()=>{_userTouched=true},{passive:true});
 document.addEventListener('keydown',()=>{_userTouched=true});
@@ -4031,7 +4031,13 @@ function router(){
  const gateNeed=page==='placement'?LEVELS.map(l=>'deep'+l):(page==='exam'||page==='exams')&&LEVELS.includes(a)?['deep'+a,'rc','exam78']:page==='grammar'?['foundA','foundB','foundC','gram75']:page==='games'?['deep'+(LEVELS.includes(state.placement)?state.placement:'A1')]:[];
  if(gateNeed.length&&gateNeed.some(n=>!lazyReady(n))){const hash=location.hash;
   main.innerHTML='<section class="skeleton-page" role="status" aria-label="بنجهّز المحتوى"><div class="skeleton skeleton-title"></div><div class="skeleton-grid"><div class="skeleton skeleton-card"></div><div class="skeleton skeleton-card"></div><div class="skeleton skeleton-card"></div></div><p class="muted">بنجهّز المحتوى كامل… ثواني.</p></section>';
-  Promise.all(gateNeed.map(loadLazy)).then(()=>{if(location.hash===hash)router()});
+  Promise.all(gateNeed.map(loadLazy)).then(oks=>{if(location.hash!==hash)return;
+   if(oks.every(Boolean))router();
+   else{main.innerHTML=`<section class="empty-state"><span class="empty-icon">${icon('compass')}</span><h2>المحتوى ما اتحمّلش</h2>
+    <p class="muted">شكل الاتصال قطع لحظة. تقدمك محفوظ، جرّب تاني.</p>
+    <div class="hero-cta"><button type="button" class="btn gold" id="loadRetry">حاول تاني</button>
+    <a class="btn ghost" href="#/home">ارجع للرئيسية</a></div></section>`;
+    const rb=$('#loadRetry');if(rb)rb.onclick=()=>router()}});
   applyExplainMode(main);return}
  document.title=((page==='lesson'||page==='test'||page==='level'||page==='exam')&&a&&!LEVELS.includes(a))?'الصفحة مش موجودة — MF'
   :(page==='lesson'&&D[a])?`وحدة ${b} ${a} — MF`
