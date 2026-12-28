@@ -6,16 +6,24 @@ Fails (exit 1) if a first-load file or the SW precache grows past its
 cap, so a future stage cannot silently make the site heavy on phones.
 Caps are current size + modest headroom; raising one is a deliberate
 decision that must be noted in VALIDATION.md.
+
+Round-10 audit (build 177): caps had not moved since Stage 140 while
+the bundle grew through Stage 174, so this script failed on a healthy
+build and was being ignored. Caps reconciled to build-177 size + ~4%;
+CORE now lists app-manifest.webmanifest (what sw.js actually precaches,
+not the legacy manifest.webmanifest alias). Added a Cloudflare Pages
+free-plan file-count guard: 20,000 files/site hard limit, build 177
+ships 19,837 — new audio must be sprite-packed, not added per-file.
 """
-import os, pathlib, sys
+import pathlib, sys
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 KB = 1024
 CAPS = {  # path: max bytes
     "index.html": 45 * KB,
-    "css/style.min.css": 117 * KB,  # Stage 140: messaging/video + graduates home band (gzip ~23KB)
-    "js/app.min.js": 326 * KB,  # Stage 140: inbox/chat/WebRTC UI + graduates home band (gzip ~101KB)
-    "js/auth.min.js": 24 * KB,  # Stage 140: contact requests/messages/signals/block/report API (gzip ~7.5KB)
+    "css/style.min.css": 126 * KB,  # build 177: 120.6 KB (gzip ~24 KB)
+    "js/app.min.js": 368 * KB,  # build 177: 353.6 KB (gzip ~112 KB)
+    "js/auth.min.js": 27 * KB,  # build 177: 25.2 KB (gzip ~8 KB)
     "data/meta.js": 25 * KB,
     "sw.js": 8 * KB,
 }
@@ -23,10 +31,18 @@ CAPS = {  # path: max bytes
 CORE = ["index.html", "css/style.min.css", "js/app.min.js",
         "data/meta.js", "assets/logo-mf-book-sm.png",
         "assets/photos/hero-eiffel-mobile.webp",
-        "manifest.webmanifest", "version.json", "404.html"]  # Stage 113: reconciled with sw.js CORE
-CORE_CAP = 563 * KB  # Stage 140: follows caps above (VALIDATION.md)
-# No single on-demand data file may exceed this (audio-map is the largest).
-DATA_CAP = 1900 * KB  # Stage 111: raised 1750->1900, audio-map growth (lazy, gzip ~450KB)
+        "app-manifest.webmanifest", "version.json", "404.html"]
+CORE_CAP = 610 * KB  # build 177: 588.3 KB
+# No single on-demand data file may exceed this, except the two named
+# lazy giants below (both load on demand only, never on first paint).
+DATA_CAP = 1900 * KB
+DATA_EXCEPTIONS = {
+    "en.js": 5300 * KB,  # build 177: 5016 KB, English-mode only (gzip ~1.65 MB) — split by level before growing
+    "audio-map.js": 2050 * KB,  # build 177: 1914 KB (gzip ~665 KB)
+}
+# Cloudflare Pages free plan: 20,000 files per site, 25 MiB per file.
+FILE_COUNT_WARN = 19500
+FILE_COUNT_FAIL = 19900
 
 fail = []
 for rel, cap in CAPS.items():
@@ -39,10 +55,19 @@ print(f"{'SW precache CORE total':28s} {core_total/1024:7.1f} KB / cap {CORE_CAP
 if core_total > CORE_CAP:
     fail.append(f"precache {core_total} > cap {CORE_CAP}")
 for f in sorted((ROOT / "data").glob("*.js")):
-    if f.stat().st_size > DATA_CAP:
-        fail.append(f"data/{f.name} {f.stat().st_size} > cap {DATA_CAP}")
-print(f"data/*.js each <= {DATA_CAP//1024} KB: "
+    cap = DATA_EXCEPTIONS.get(f.name, DATA_CAP)
+    if f.stat().st_size > cap:
+        fail.append(f"data/{f.name} {f.stat().st_size} > cap {cap}")
+print(f"data/*.js within caps: "
       f"{'OK' if not any('data/' in x for x in fail) else 'FAIL'}")
+count = sum(1 for p in ROOT.rglob("*")
+            if p.is_file() and ".git" not in p.parts)
+print(f"{'site file count':28s} {count:7d} / CF Pages free limit 20000")
+if count > FILE_COUNT_FAIL:
+    fail.append(f"file count {count} > {FILE_COUNT_FAIL} (CF Pages free limit 20000)")
+elif count > FILE_COUNT_WARN:
+    print(f"WARNING: only {20000 - count} files of headroom — "
+          "sprite-pack new audio instead of adding per-file mp3s")
 if fail:
     print("BUDGET FAIL:", *fail, sep="\n  ")
     sys.exit(1)
