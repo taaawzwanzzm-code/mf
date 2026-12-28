@@ -31,7 +31,7 @@ CAPS = {  # path: max bytes
 CORE = ["index.html", "css/style.min.css", "js/app.min.js",
         "data/meta.js", "assets/logo-mf-book-sm.png",
         "assets/photos/hero-eiffel-mobile.webp",
-        "app-manifest.webmanifest", "version.json", "404.html"]
+        "app-manifest.webmanifest", "version.json"]
 CORE_CAP = 610 * KB  # build 177: 588.3 KB
 # No single on-demand data file may exceed this, except the two named
 # lazy giants below (both load on demand only, never on first paint).

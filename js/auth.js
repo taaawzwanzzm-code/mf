@@ -878,8 +878,12 @@ function blockUser(otherUid,requestId){
         return FS().setDoc(ref,{blockerUid:u.uid,blockedUid:otherUid,createdAt:Date.now()});
       })
       .then(()=>{
+        /* round-24: the block doc alone already stops messages/signals
+           in the rules; a failed status stamp must not report the
+           block itself as failed. */
         if(requestId)return FS().setDoc(contactRef(requestId),
-          {status:'blocked',updatedAt:Date.now(),decidedAt:Date.now()},{merge:true});
+          {status:'blocked',updatedAt:Date.now(),decidedAt:Date.now()},{merge:true})
+          .catch(()=>null);
       }).then(()=>{toast('اتحظر المستخدم ومش هيقدر يتواصل معاك');return true});
   });
 }

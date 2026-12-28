@@ -1,5 +1,5 @@
 'use strict';
-const MF_BUILD=192;
+const MF_BUILD=193;
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const LEVELS=['A1','A2','B1','B2','C1','C2'];
@@ -36,7 +36,7 @@ let _allWords=null,_lvWords={},_allPhrases=null;
 const _wordsStale=()=>{_allWords=null;_lvWords={};_allPhrases=null};
 const allWords=()=>_allWords||(_allWords=allUnits().flatMap(({lv,u})=>[...(u.vocab||[]).map(w=>({...w,lv,unit:u.id,topic:u.titleAr})),...deepWords(lv,u.id).map(w=>({...w,lv,unit:u.id,topic:u.titleAr}))]));
 const levelWords=lv=>_lvWords[lv]||(_lvWords[lv]=allWords().filter(w=>w.lv===lv));
-const store={get(k,d){try{const v=localStorage.getItem('mf.'+k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem('mf.'+k,JSON.stringify(v))}catch(e){}}};
+const store={get(k,d){try{const v=localStorage.getItem('mf.'+k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem('mf.'+k,JSON.stringify(v));return true}catch(e){return false}}};
 /* Round-9 games cap: 60 XP/day across ALL games (= two perfect games;
    a lesson pays 50, so games supplement study, never replace/farm it).
    Ledger lives in state so it syncs and resets/imports with progress. */
@@ -111,7 +111,14 @@ function cleanState(v){const o=(v&&typeof v==='object'&&!Array.isArray(v))?v:{};
   .map(([k,v])=>[k,[...new Set(v.filter(x=>typeof x==='string'&&/^step-[a-z0-9-]{1,30}$/.test(x)))].slice(0,24)])),
  resetAt:Math.round(num(o.resetAt,0,4102444800000))}}
 let state=cleanState(store.get('state',DEFSTATE));
-const save=()=>{store.set('state',state);
+/* Round-24: a quota/private-mode save failure was silent — XP/plan
+   toasts said success and a reload lost everything. Warn once per
+   session (export still works from memory); a later good save re-arms. */
+let _saveWarned=false;
+const save=()=>{if(store.set('state',state))_saveWarned=false;
+ else if(!_saveWarned){_saveWarned=true;
+  const warn=()=>{try{toast('مساحة المتصفح مليانة أو الحفظ مقفول — تقدمك مش بيتحفظ على الجهاز ده. صدّره من لوحة تقدمك أو فضّي مساحة')}catch(e){}};
+  warn();setTimeout(()=>{if(_saveWarned)warn()},3200)}
 /* Stage 95: upload progress (debounced in auth.js) while signed in. */
  try{window.MF_AUTH&&MF_AUTH.queueSync&&MF_AUTH.queueSync()}catch(e){}};
 function fmtDay(d){return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
@@ -316,7 +323,7 @@ function ensureEnDict(){
  if(_enLoading)return _enLoading;
  _enLoading=new Promise(res=>{
   const sc=document.createElement('script');
-  sc.src='data/en.js?v=192';sc.async=true;
+  sc.src='data/en.js?v=193';sc.async=true;
   let done=false;const fin=ok=>{if(done)return;done=true;
    if(!ok)_enLoading=null;res(ok)};
   sc.onload=()=>{_enDict=window.MF_EN||{};fin(true)};
@@ -503,8 +510,8 @@ let muted=store.get('muted',false)===true;
 /* Stage 22: heavy data (deep vocab, culture, reading-comp, extra phrases,
    audio map ≈1.9MB) loads after first paint / on demand, not upfront.
    The service worker still precaches it in the background for offline. */
-const MF_LAZY={audio:'data/audio-map.js?v=180',extra:'data/extra.js?v=129',culture:'data/culture.js?v=192',rc:'data/reading-comp.js?v=129',
- libA:'data/library-a.js?v=192',libX:'data/library-extra.js?v=129',slang:'data/slang.js?v=129',libB:'data/library-b.js?v=129',libC:'data/library-c.js?v=129',lib31a:'data/library31-a.js?v=129',lib31b:'data/library31-b.js?v=129',lib51:'data/library51.js?v=129',lib73:'data/library73.js?v=129',practice:'data/practice31.js?v=165',foundA:'data/found35-a.js?v=192',foundB:'data/found35-b.js?v=129',foundC:'data/found35-c.js?v=192',deepA1:'data/deep-a1.js?v=129',deepA2:'data/deep-a2.js?v=129',deepB1:'data/deep-b1.js?v=134',deepB2:'data/deep-b2.js?v=129',deepC1:'data/deep-c1.js?v=165',deepC2:'data/deep-c2.js?v=129',freedict:'data/free-dict.js?v=129',gram75:'data/gram75.js?v=129',exam78:'data/exam78.js?v=192',tasks84:'data/tasks84.js?v=192',hours110:'data/hours110.js?v=129',lib110:'data/library110.js?v=129',curricula:'data/curricula114.js?v=192'};
+const MF_LAZY={audio:'data/audio-map.js?v=180',extra:'data/extra.js?v=129',culture:'data/culture.js?v=193',rc:'data/reading-comp.js?v=129',
+ libA:'data/library-a.js?v=193',libX:'data/library-extra.js?v=129',slang:'data/slang.js?v=129',libB:'data/library-b.js?v=129',libC:'data/library-c.js?v=129',lib31a:'data/library31-a.js?v=129',lib31b:'data/library31-b.js?v=129',lib51:'data/library51.js?v=129',lib73:'data/library73.js?v=129',practice:'data/practice31.js?v=165',foundA:'data/found35-a.js?v=193',foundB:'data/found35-b.js?v=129',foundC:'data/found35-c.js?v=193',deepA1:'data/deep-a1.js?v=129',deepA2:'data/deep-a2.js?v=129',deepB1:'data/deep-b1.js?v=134',deepB2:'data/deep-b2.js?v=129',deepC1:'data/deep-c1.js?v=165',deepC2:'data/deep-c2.js?v=129',freedict:'data/free-dict.js?v=129',gram75:'data/gram75.js?v=129',exam78:'data/exam78.js?v=193',tasks84:'data/tasks84.js?v=193',hours110:'data/hours110.js?v=129',lib110:'data/library110.js?v=129',curricula:'data/curricula114.js?v=193'};
 const _lazyDone={},_lazyLoaded={};
 /* Stage 53 load safeguards: every dynamic script gets a 20s timeout and
    one retry; failure resolves false (never hangs, never loops) and the
@@ -1500,7 +1507,7 @@ function startExamLock(lv,onInvalidate,fsWanted){releaseExamLock();
    canvas on-device: downloadable PNG + Web Share where supported. */
 function certificateName(){
  const A=window.MF_AUTH,u=A&&A.user&&A.user();
- return (u&&u.displayName)||localStorage.getItem('mf.displayName')||''}
+ return (u&&u.displayName)||(()=>{try{return localStorage.getItem('mf.displayName')||''}catch(e){return ''}})()}
 function certificateHTML(lv,pct){
  const cert=(state.certificates||{})[lv]||{};
  return `<div class="cert-box" data-cert="${lv}">
@@ -2823,10 +2830,11 @@ function profileAvatarHTML(photo,name,cls){
    loop (boot() can resolve before onAuthStateChanged fires, and the
    old race+router() spun viewProfile/viewMessages until it did). */
 function waitForAuth(A,hashPrefix){
- if(!A||localStorage.getItem('mf.signedIn')!=='1')return;
+ const signed=()=>{try{return localStorage.getItem('mf.signedIn')==='1'}catch(e){return false}};
+ if(!A||!signed())return;
  let tries=0;const iv=setInterval(()=>{
   if(!location.hash.startsWith(hashPrefix)||++tries>40
-     ||localStorage.getItem('mf.signedIn')!=='1'){clearInterval(iv);return}
+     ||!signed()){clearInterval(iv);return}
   if(A.user()){clearInterval(iv);router()}},250);
  A.ready().catch(()=>{})}
 function viewProfile(){
@@ -2842,7 +2850,7 @@ function viewProfile(){
   waitForAuth(A,'#/profile');return}
  const dev=A.isDev(u),verified=A.isVerified(u),done=Object.keys(state.done).length;
  const photo=A.photo();
- const bio=(A.profileData&&A.profileData()&&A.profileData().bio)||localStorage.getItem('mf.bio')||'';
+ const bio=(A.profileData&&A.profileData()&&A.profileData().bio)||(()=>{try{return localStorage.getItem('mf.bio')||''}catch(e){return ''}})();
  const vstat=A.verifyStatus();
  main.innerHTML=`<div class="tt-profile">
   <div class="tt-head">
@@ -3192,18 +3200,31 @@ function viewMessages(selectedId){
   </section>
  </div>`;
  let contacts=[],selected=null,detailSig='',msgUnsub=null,signalUnsub=null,detailFor='',stageObs=null;
- let pc=null,localStream=null,sessionId='',incoming=null,pendingIce=[],callState='idle';const endedSessions=new Set();
+ let pc=null,localStream=null,sessionId='',incoming=null,pendingIce=[],callState='idle',callGen=0;const endedSessions=new Set();
+ /* Round-24 call fixes: answering never left 'calling', so the 45s
+    ring timer killed CONNECTED outgoing calls; joining had no
+    timeout; ICE arriving before its offer (clock skew/glare) was
+    dropped; a second offer during a call rang forever. callGen
+    invalidates stale async start/join attempts (glare, navigate). */
  const listEl=()=>$('#msgList'),detailEl=()=>$('#msgDetail');
  const fmtTime=t=>Number.isFinite(+t)&&+t>0?new Date(+t).toLocaleString(siteLang==='en'?'en-GB':'ar-EG',{day:'numeric',month:'short',hour:'numeric',minute:'2-digit'}):'';
- function cleanupCall(sendEnd){
-  if(sendEnd&&selected&&sessionId&&A.sendSignal)
-   A.sendSignal(selected.id,sessionId,'end',{}).catch(()=>{});
+ function cleanupCall(sendEnd,targetId){
+  callGen++;
+  const tid=targetId||(selected&&selected.id);
+  if(sendEnd&&tid&&sessionId&&A.sendSignal)
+   A.sendSignal(tid,sessionId,'end',{}).catch(()=>{});
   if(localStream)localStream.getTracks().forEach(t=>t.stop());
   if(pc)pc.close();
   pc=null;localStream=null;sessionId='';incoming=null;pendingIce=[];callState='idle';
   const stage=$('#callStage');if(stage)stage.hidden=true;
+  const inc=$('#incomingCall');if(inc)inc.hidden=true;
+  const join=$('#callJoin');if(join){join.disabled=false;join.textContent='رد على المكالمة'}
   const start=$('#callStart');if(start){start.disabled=false;start.innerHTML=icon('video')+' ابدأ مكالمة فيديو'}
  }
+ async function drainIce(sid){
+  const mine=pendingIce.filter(x=>x.sid===sid);
+  pendingIce=pendingIce.filter(x=>x.sid!==sid);
+  for(const x of mine)await pc.addIceCandidate(new RTCIceCandidate(x.c)).catch(()=>{})}
  onRouteCleanup(()=>{cleanupCall(true);if(msgUnsub)msgUnsub();if(signalUnsub)signalUnsub()});
  function renderList(){
   const el=listEl();if(!el)return;
@@ -3227,24 +3248,27 @@ function viewMessages(selectedId){
     ${unread?'<span class="msg-dot" aria-label="غير مقروءة"></span>':''}
    </a>`}).join('');
  }
- async function setupPeer(){
+ async function setupPeer(gen){
   pc=new RTCPeerConnection({iceServers:[{urls:'stun:stun.l.google.com:19302'}]});
   localStream.getTracks().forEach(t=>pc.addTrack(t,localStream));
-  pc.ontrack=e=>{const v=$('#remoteVideo');if(v&&e.streams[0])v.srcObject=e.streams[0];
+  pc.ontrack=e=>{if(gen!==callGen)return;callState='connected';
+   const v=$('#remoteVideo');if(v&&e.streams[0])v.srcObject=e.streams[0];
    const st=$('#callStatus');if(st)st.textContent='المكالمة شغالة'};
-  pc.onicecandidate=e=>{if(e.candidate&&selected&&sessionId)
+  pc.onicecandidate=e=>{if(e.candidate&&selected&&sessionId&&gen===callGen)
    A.sendSignal(selected.id,sessionId,'ice',e.candidate.toJSON()).catch(()=>{})};
   pc.onconnectionstatechange=()=>{
-   const st=$('#callStatus');if(!st||!pc)return;
-   if(pc.connectionState==='connected')st.textContent='المكالمة شغالة';
+   const st=$('#callStatus');if(!st||!pc||gen!==callGen)return;
+   if(pc.connectionState==='connected'){callState='connected';st.textContent='المكالمة شغالة'}
    else if(['failed','disconnected'].includes(pc.connectionState))
     st.textContent='الاتصال ضعف أو قطع. جرّب تقفل وتفتح المكالمة تاني.'};
  }
- async function getMedia(){
+ async function getMedia(gen){
   if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia)
    throw new Error('المتصفح ده مش بيدعم مكالمات الفيديو');
-  localStream=await navigator.mediaDevices.getUserMedia({video:true,audio:true});
-  if(!location.hash.startsWith('#/messages')){localStream.getTracks().forEach(t=>t.stop());localStream=null;throw new Error('left')}
+  const stream=await navigator.mediaDevices.getUserMedia({video:true,audio:true});
+  if(gen!==callGen||!location.hash.startsWith('#/messages')){
+   stream.getTracks().forEach(t=>t.stop());throw new Error('left')}
+  localStream=stream;
   const stage=$('#callStage');if(stage)stage.hidden=false;
   const lv=$('#localVideo');if(lv)lv.srcObject=localStream;
  }
@@ -3252,55 +3276,66 @@ function viewMessages(selectedId){
   if(callState!=='idle')return;
   if(!selected||selected.status!=='approved'||selected.type!=='video')return;
   const btn=$('#callStart');if(btn){btn.disabled=true;btn.textContent='بنجهّز الكاميرا…'}
-  const callFor=selected.id;
+  const callFor=selected.id,gen=++callGen;
   try{
    sessionId='s'+Date.now().toString(36)+Math.random().toString(36).slice(2,10);
-   callState='calling';await getMedia();
-   if(!selected||selected.id!==callFor)throw new Error('left');
-   await setupPeer();
+   callState='calling';await getMedia(gen);
+   if(gen!==callGen||!selected||selected.id!==callFor)throw new Error('left');
+   await setupPeer(gen);
    const offer=await pc.createOffer();await pc.setLocalDescription(offer);
+   if(gen!==callGen)throw new Error('left');
    await A.sendSignal(selected.id,sessionId,'offer',offer);
    const st=$('#callStatus');if(st)st.textContent='بنرن على الطرف التاني… خليه يفتح المحادثة دي ويوافق على المكالمة.';
-   const ringSession=sessionId;setTimeout(()=>{if(callState==='calling'&&sessionId===ringSession){
+   const ringSession=sessionId;setTimeout(()=>{if(callState==='calling'&&sessionId===ringSession&&gen===callGen){
     cleanupCall(true);toast('مافيش رد على المكالمة')}},45000);
-  }catch(e){cleanupCall(false);toast(e&&e.name==='NotAllowedError'?'لازم تسمح بالكاميرا والميكروفون للمكالمة':'المكالمة ما بدأتش، جرب تاني')}
+  }catch(e){if(gen!==callGen||(e&&e.message==='left'))return;
+   cleanupCall(false);toast(e&&e.name==='NotAllowedError'?'لازم تسمح بالكاميرا والميكروفون للمكالمة':'المكالمة ما بدأتش، جرب تاني')}
  }
  async function joinCall(){
   if(callState!=='idle'&&callState!=='calling')return;
   if(!incoming||!selected)return;
   const btn=$('#callJoin');if(btn){btn.disabled=true;btn.textContent='بنوصل…'}
-  const callFor=selected.id;
+  const callFor=selected.id,gen=++callGen,offer=incoming;
   try{
-   sessionId=incoming.sessionId;callState='joining';
-   await getMedia();
-   if(!selected||selected.id!==callFor)throw new Error('left');
-   await setupPeer();
-   await pc.setRemoteDescription(new RTCSessionDescription(incoming.payload));
-   for(const ice of pendingIce)await pc.addIceCandidate(new RTCIceCandidate(ice)).catch(()=>{});
-   pendingIce=[];
+   sessionId=offer.sessionId;callState='joining';
+   await getMedia(gen);
+   if(gen!==callGen||!selected||selected.id!==callFor)throw new Error('left');
+   await setupPeer(gen);
+   await pc.setRemoteDescription(new RTCSessionDescription(offer.payload));
+   await drainIce(sessionId);
    const answer=await pc.createAnswer();await pc.setLocalDescription(answer);
+   if(gen!==callGen)throw new Error('left');
    await A.sendSignal(selected.id,sessionId,'answer',answer);
    incoming=null;const b=$('#incomingCall');if(b)b.hidden=true;
    const st=$('#callStatus');if(st)st.textContent='بنوصل المكالمة…';
-  }catch(e){cleanupCall(false);toast(e&&e.name==='NotAllowedError'?'لازم تسمح بالكاميرا والميكروفون للمكالمة':'المكالمة ما اتوصلتش، جرب تاني')}
+   const joinSession=sessionId;setTimeout(()=>{if(callState==='joining'&&sessionId===joinSession&&gen===callGen){
+    cleanupCall(true);toast('المكالمة ما اتوصلتش، جرب تاني')}},45000);
+  }catch(e){if(gen!==callGen||(e&&e.message==='left'))return;
+   cleanupCall(false);toast(e&&e.name==='NotAllowedError'?'لازم تسمح بالكاميرا والميكروفون للمكالمة':'المكالمة ما اتوصلتش، جرب تاني')}
  }
  async function onSignal(sig){
   if(!selected||sig.createdAt<Date.now()-10*60*1000||sig.createdAt>Date.now()+5*60*1000)return; /* future-dated signal = phantom call on every visit */
-  if(sig.kind==='offer'&&callState==='calling'&&!endedSessions.has(sig.sessionId)&&sig.sessionId!==sessionId){
-   if(u.uid<sig.senderUid){cleanupCall(false);incoming=sig;joinCall()}return}
-  if(sig.kind==='offer'&&callState==='idle'&&!endedSessions.has(sig.sessionId)){
-   incoming=sig;const b=$('#incomingCall');if(b)b.hidden=false;
-   const st=$('#callStatus');if(st)st.textContent='في مكالمة فيديو واردة.';
-  }else if(sig.kind==='answer'&&pc&&sig.sessionId===sessionId){
+  if(sig.kind==='offer'&&!endedSessions.has(sig.sessionId)&&sig.sessionId!==sessionId){
+   if(callState==='calling'){
+    if(u.uid<sig.senderUid){cleanupCall(false);incoming=sig;joinCall()}return}
+   if(callState==='idle'){
+    incoming=sig;const b=$('#incomingCall');if(b)b.hidden=false;
+    const st=$('#callStatus');if(st)st.textContent='في مكالمة فيديو واردة.';return}
+   /* busy in another call: decline at once instead of ringing out */
+   endedSessions.add(sig.sessionId);
+   A.sendSignal(selected.id,sig.sessionId,'end',{}).catch(()=>{});return}
+  if(sig.kind==='answer'&&pc&&sig.sessionId===sessionId){
    await pc.setRemoteDescription(new RTCSessionDescription(sig.payload)).catch(()=>{});
-   for(const ice of pendingIce)await pc.addIceCandidate(new RTCIceCandidate(ice)).catch(()=>{});
-   pendingIce=[];
+   callState='connected'; /* peer accepted: ring timer must not kill it */
+   await drainIce(sessionId);
   }else if(sig.kind==='ice'){
-   if(sig.sessionId!==sessionId&&(!incoming||sig.sessionId!==incoming.sessionId))return;
-   if(pc&&pc.remoteDescription)await pc.addIceCandidate(new RTCIceCandidate(sig.payload)).catch(()=>{});
-   else if(pendingIce.length<100)pendingIce.push(sig.payload);
+   if(endedSessions.has(sig.sessionId))return;
+   if(pc&&pc.remoteDescription&&sig.sessionId===sessionId)
+    await pc.addIceCandidate(new RTCIceCandidate(sig.payload)).catch(()=>{});
+   else if(pendingIce.length<100)pendingIce.push({sid:sig.sessionId,c:sig.payload});
   }else if(sig.kind==='end'){
    endedSessions.add(sig.sessionId);
+   pendingIce=pendingIce.filter(x=>x.sid!==sig.sessionId);
    if(incoming&&sig.sessionId===incoming.sessionId){incoming=null;const b=$('#incomingCall');if(b)b.hidden=true}
    if(sig.sessionId===sessionId){cleanupCall(false);toast('المكالمة انتهت')}
   }
@@ -3431,7 +3466,7 @@ function viewMessages(selectedId){
      &&A.markContactRead)A.markContactRead(selected.id);
   const sig=selected?selected.id+'|'+selected.status+'|'+selected.type
    :selectedId?'missing:'+selectedId:'none';
-  if(sig!==detailSig){detailSig=sig;cleanupCall(false);
+  if(sig!==detailSig){detailSig=sig;cleanupCall(true,detailFor||undefined);
    if(!selected&&selectedId){const el=detailEl();
     if(el)el.innerHTML=`<div class="msg-empty">${icon('message')}<p>المحادثة دي مش موجودة أو مش متاحة ليك.</p><a class="btn gold" href="#/messages">ارجع لمحادثاتي</a></div>`}
    else renderDetail(selected)}
@@ -3822,29 +3857,38 @@ function viewDashboard(){const done=Object.keys(state.done).length;
  <label class="btn small ghost" style="cursor:pointer">استيراد<input type="file" id="importFile" accept=".json,application/json" hidden></label>
  <button class="btn small" id="resetBtn" style="background:var(--bad)">تصفير التقدم</button></p></section>
  <nav class="dash-small" aria-label="روابط الموقع"><a href="#/about">عن الموقع</a><a href="#/privacy">الخصوصية</a><a href="#/credits">المصادر والتراخيص</a></nav>`;
+ /* Round-24: compact export — pretty-printing pushed a full-SRS
+    export (2.56MB) past the import cap, so MF could not re-import
+    its own backup. */
  $('#exportBtn').onclick=()=>{const blob=new Blob([JSON.stringify(
-  {mfExport:1,state,pron:pronStats(),gameBest:store.get('gameBest',{})},null,2)],
+  {mfExport:1,state,pron:pronStats(),gameBest:store.get('gameBest',{})})],
   {type:'application/json'});
   const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='mf-progress.json';
   document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000)};
  $('#importFile').onchange=e=>{const f=e.target.files[0];e.target.value='';if(!f)return;
-  if(f.size>2*1024*1024){toast('الملف كبير أوي — ملف تقدم MF أصغر من كده بكتير');return}
+  if(f.size>8*1024*1024){toast('الملف كبير أوي — ملف تقدم MF أصغر من كده بكتير');return}
   f.text().then(t=>{let parsed;
    try{parsed=JSON.parse(t)}catch(err){toast('الملف مش صالح (مش JSON)');return}
    /* current exports wrap state+pron+gameBest; older raw-state
       exports still import (round-14) */
    const wrapped=parsed&&typeof parsed==='object'&&!Array.isArray(parsed)
     &&parsed.state&&typeof parsed.state==='object';
+   /* Round-24: a newer export format must not import half-silently
+      (unknown fields dropped) — say update first. */
+   if(wrapped&&+parsed.mfExport>1){toast('الملف ده من نسخة أحدث من MF — حدّث الصفحة الأول وبعدين استورده');return}
    const rawState=wrapped?parsed.state:parsed;
    if(!rawState||typeof rawState!=='object'||Array.isArray(rawState)||
       !['xp','done','tests','srs','streak'].some(k=>k in rawState)){
     toast('ده مش ملف تقدم MF');return}
    const clean=cleanState(rawState);
-   const summary=`وحدات مكتملة: ${Object.keys(clean.done).length} · بطاقات مراجعة: ${Object.keys(clean.srs).length} · XP: ${clean.xp}`;
+   const summary=`وحدات مكتملة: ${Object.keys(clean.done).length} · بطاقات مراجعة: ${Object.keys(clean.srs).length} · XP: ${clean.xp} · سلسلة: ${clean.streak} يوم · شهادات: ${Object.keys(clean.certificates).length}`;
    if(!confirm('استيراد التقدم ده هيستبدل تقدمك الحالي على الجهاز ده.\n'+summary+'\nمتأكد؟'))return;
    clean.resetAt=Date.now();state=clean;
    ['mf.pron','mf.gameBest','mf.srsDone','mf.srsDoneDay'].forEach(k=>{try{localStorage.removeItem(k)}catch(e){}});
-   if(wrapped){if(parsed.pron&&typeof parsed.pron==='object')store.set('pron',parsed.pron);
+   if(wrapped){if(parsed.pron&&typeof parsed.pron==='object'&&!Array.isArray(parsed.pron)){
+     const pn=(x,hi)=>Number.isFinite(+x)?Math.min(hi,Math.max(0,Math.round(+x))):0;
+     store.set('pron',{attempts:pn(parsed.pron.attempts,1e6),best:pn(parsed.pron.best,100),
+      sum:pn(parsed.pron.sum,1e8),last:pn(parsed.pron.last,100)})}
     if(parsed.gameBest&&typeof parsed.gameBest==='object'&&!Array.isArray(parsed.gameBest))
      store.set('gameBest',Object.fromEntries(Object.entries(parsed.gameBest)
       .filter(([k,v])=>/^[\w-]{1,30}$/.test(k)&&Number.isFinite(+v))
@@ -4444,7 +4488,7 @@ function renderBreadcrumbs(parts){const el=$('#breadcrumbs');if(!el)return;const
    (never mid-exam: state refresh only, exam DOM untouched). */
 addEventListener('mf:state-synced',()=>{state=cleanState(store.get('state',DEFSTATE));
  if(!examLock&&!_userEngaged&&typeof router==='function'){_preserveScroll=scrollY;router()}});
-let _userTouched=false,_userEngaged=false,_preserveScroll=null;
+let _userTouched=false,_userEngaged=false,_preserveScroll=null,_authWait={hash:'',n:0},_pendingBuild=0;
 document.addEventListener('click',e=>{if(e.target.closest('.opt,.ex-check,[data-grade],.lesson-row,[data-finish-step],[data-lesson-menu],#startP'))_userEngaged=true});
 document.addEventListener('input',e=>{if(e.target.closest('main input,main textarea'))_userEngaged=true});
 document.addEventListener('pointerdown',()=>{_userTouched=true},{passive:true});
@@ -4452,6 +4496,7 @@ document.addEventListener('keydown',()=>{_userTouched=true});
 const SKEL=m=>`<section class="skeleton-page" role="status" aria-label="بنجهّز المحتوى"><div class="skeleton skeleton-title"></div><div class="skeleton-grid"><div class="skeleton skeleton-card"></div><div class="skeleton skeleton-card"></div><div class="skeleton skeleton-card"></div></div><p class="muted">${m}</p></section>`;
 const LOAD_FAIL=`<section class="empty-state"><span class="empty-icon">${icon('compass')}</span><h2>المحتوى ما اتحمّلش</h2><p class="muted">شكل الاتصال قطع لحظة. تقدمك محفوظ، جرّب تاني.</p><div class="hero-cta"><button type="button" class="btn gold" id="loadRetry">حاول تاني</button> <a class="btn ghost" href="#/home">ارجع للرئيسية</a></div></section>`;
 function router(){
+ if(_pendingBuild&&!examLock){const b=_pendingBuild;_pendingBuild=0;reloadForBuild(b);return}
  if(examRestoring){examRestoring=false;if(examLock&&location.hash===examLock.hash)return}
  if(examLock&&location.hash!==examLock.hash){const intended=location.hash;
   examRestoring=true;location.hash=examLock.hash;showExamLeaveConfirm(intended);return}
@@ -4473,9 +4518,16 @@ function router(){
  document.querySelectorAll('.nav a').forEach(a=>{const on=a.getAttribute('href')==='#/'+parts[0];if(on)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
  const[page,a,b]=parts;window.scrollTo({top:_preserveScroll||0});_preserveScroll=null;
  if(['profile','messages','graduates','u','developer'].includes(page)&&!window.MF_AUTH){const hash=location.hash;
+  /* Round-24: auth script unreachable (offline before it was ever
+     cached) looped this skeleton forever — cap the wait and say so. */
+  if(_authWait.hash===hash&&_authWait.n>50){
+   main.innerHTML='<section class="empty-state"><h2>الحساب مش متاح دلوقتي</h2><p class="muted">شكل الاتصال قطع قبل ما جزء الحساب يتحمّل. تقدمك ودروسك شغالين عادي، وجرّب تاني لما النت يرجع.</p><div class="hero-cta"><button type="button" class="btn gold" id="authRetry">حاول تاني</button> <a class="btn ghost" href="#/home">ارجع للرئيسية</a></div></section>';
+   const rb=$('#authRetry');if(rb)rb.onclick=()=>{_authWait={hash:'',n:0};location.reload()};
+   applyExplainMode(main);return}
+  if(_authWait.hash!==hash)_authWait={hash,n:0};
   main.innerHTML='<section class="skeleton-page" role="status" aria-label="بنجهّز حسابك"><div class="skeleton skeleton-title"></div><div class="skeleton skeleton-card"></div><p class="muted">بنجهّز حسابك… ثواني.</p></section>';
-  let tries=0;const iv=setInterval(()=>{if(location.hash!==hash){clearInterval(iv);return}
-   if(window.MF_AUTH||++tries>50){clearInterval(iv);router()}},100);return}
+  const iv=setInterval(()=>{if(location.hash!==hash){clearInterval(iv);return}
+   if(window.MF_AUTH||++_authWait.n>50){clearInterval(iv);router()}},100);return}
  const coreNeed=(page==='lesson'||page==='test'||page==='exam'||page==='exams')&&LEVELS.includes(a)?[a]
   :page==='review'?[]:page==='games'?[LEVELS.includes(state.placement)?state.placement:'A1']:['grammar','vocab','search','placement'].includes(page)?LEVELS:[];
  if(coreNeed.some(lv=>!coreReady(lv))){const hash=location.hash;
@@ -4535,7 +4587,22 @@ router();
 /* Stage 53: idle preload capped to ~155KB small files (see idlePreload);
    data loads on demand per route. SW registers after load, off the
    critical path, so first paint/interaction are never competing with it. */
-addEventListener('load',()=>{idlePreload();const reg=()=>{if('serviceWorker' in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('sw.js').then(r=>{r.update().catch(()=>{});document.addEventListener('visibilitychange',()=>{if(!document.hidden)r.update().catch(()=>{})})}).catch(()=>{})};
+addEventListener('load',()=>{idlePreload();const reg=()=>{if('serviceWorker' in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('sw.js').then(r=>{r.update().catch(()=>{});document.addEventListener('visibilitychange',()=>{if(!document.hidden)r.update().catch(()=>{})});
+ /* Round-24 offline warm-up: auth scripts and the desktop hero are
+    fetched before the SW controls the first visit, so an offline
+    reload had no login/avatar and a broken hero. Re-fetch them
+    through the SW once it controls the page (HTTP cache makes this
+    ~free) so they land in the runtime caches; precache budget
+    cannot hold them. */
+ const warm=()=>{if(!navigator.serviceWorker.controller)return;
+  const hero=document.querySelector('.phero-img');
+  ['js/auth-config.js?v='+MF_BUILD,'js/auth.min.js?v='+MF_BUILD,
+   hero&&hero.currentSrc?new URL(hero.currentSrc).pathname.replace(/^\//,''):'']
+   .filter(Boolean).forEach(u=>fetch(u).then(x=>x.arrayBuffer()).catch(()=>{}));
+  try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist().catch(()=>{})}catch(e){}};
+ if(navigator.serviceWorker.controller)warm();
+ else navigator.serviceWorker.addEventListener('controllerchange',warm,{once:true});
+}).catch(()=>{})};
  if('requestIdleCallback' in window)requestIdleCallback(reg,{timeout:4000});else setTimeout(reg,1500)},{once:true});
 
 /* ===== Stage 1: premium home, motion, sample lesson A1-1 ===== */
@@ -4639,17 +4706,29 @@ function animateIn(){const reduced=matchMedia('(prefers-reduced-motion: reduce)'
 /* Native smooth scroll (CSS) — no scroll-jacking library. */
 injectGrammar();
 
-/* update check: if server build is newer, reload once (guarded) */
-addEventListener('load',()=>setTimeout(()=>{try{
+/* Update check (round-24): a tab left open never learned about a new
+   build (check ran once at load, and was skipped entirely if an exam
+   was locked at that moment), while the new SW already claimed the
+   page — old JS then lazy-loaded new-build data. Now: check on load
+   and on return to the tab (throttled); reload at once only when
+   idle, otherwise defer to the next navigation (router applies
+   _pendingBuild, never mid-exam). Reload once per build. */
+function reloadForBuild(build){
+ try{if(sessionStorage.getItem('mf.reloadedFor')===String(build))return;
+  sessionStorage.setItem('mf.reloadedFor',String(build))}catch(e){}
+ const go=()=>location.reload();
+ if(navigator.serviceWorker&&navigator.serviceWorker.getRegistration)
+  navigator.serviceWorker.getRegistration().then(reg=>reg?reg.update():null).then(go).catch(go);
+ else go()}
+let _updChecked=0;
+function checkUpdate(){
+ if(Date.now()-_updChecked<60000)return;_updChecked=Date.now();
  fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.json()).then(v=>{
-  if(v&&v.build>MF_BUILD&&!examLock&&sessionStorage.getItem('mf.reloadedFor')!==String(v.build)){
-   sessionStorage.setItem('mf.reloadedFor',String(v.build));
-   const go=()=>location.reload();
-   if(navigator.serviceWorker&&navigator.serviceWorker.getRegistration)
-    navigator.serviceWorker.getRegistration().then(reg=>reg?reg.update():null).then(go).catch(go);
-   else go();}
- }).catch(()=>{});
-}catch(e){}},2500),{once:true});
+  if(!v||!(v.build>MF_BUILD))return;
+  if(examLock||_userEngaged){_pendingBuild=v.build;return}
+  reloadForBuild(v.build)}).catch(()=>{})}
+addEventListener('load',()=>setTimeout(checkUpdate,2500),{once:true});
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)checkUpdate()});
 
 /* ===== Stage 11: homepage order — welcome, levels, curricula, library, graduates, tools (real photography, proven landing patterns) ===== */
 function viewHome(){const done=Object.keys(state.done).length;const due=dueCards().length;

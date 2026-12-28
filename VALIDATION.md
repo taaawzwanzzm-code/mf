@@ -904,3 +904,123 @@ Stage 111: data file cap 1750->1900KB for audio-map.js (18,121 entries, lazy-loa
   book-aligned; a few EN dictionary values still carry machine-
   translation name errors (e.g. Layla) beyond the Lily->Lina fix.
   No build bump/commit in this round (parent decides).
+
+## Round 24 — offline/PWA, import/export, dashboard math, storage, chat/video, first-load perf (2026-12-28)
+- Offline/PWA (headless Chrome, server killed after warm cache — CDP
+  offline emulation does not block SW fetches, so it was not trusted):
+  warm home/lesson/library offline reloads, cached audio range
+  (206 slices, suffix range, 416) and media-element playback all
+  passed. Clear bugs fixed: (1) auth scripts and the desktop hero
+  were fetched before the SW controlled the first visit, so a
+  first-visit offline reload had no login/avatar, a broken hero
+  (naturalWidth 0) and the profile route looped its skeleton
+  forever — the page now re-fetches auth-config/auth.min and the
+  hero actually in use through the SW once it controls the page
+  (HTTP cache makes it ~free; precache budget cannot hold them),
+  requests persistent storage, and the auth-wait route caps at ~5s
+  into an honest unavailable message with retry; (2) a range
+  cache-miss offline rejected the fetch instead of the honest 504
+  other assets get; (3) slow HTML losing the 2.5s navigate race was
+  thrown away — the cache-put now rides the network promise, so it
+  still refreshes the cache in the background; navigate with no
+  cached shell returns an honest Arabic offline page instead of a
+  network error; (4) 404.html dropped from precache (SW never served
+  it; navigate fallback is the shell) and check-budgets CORE updated
+  to match. Cache caps verified: 135 stamped fetches settle at
+  exactly 120 ASSETS entries, CORE untouched. Update flow: the
+  version check ran once at load and was skipped entirely if an
+  exam was locked then, while the new SW already claimed the tab
+  (old JS lazy-loading new-build data). It now rechecks on return
+  to the tab (60s throttle), reloads at once only when idle, and
+  defers to the next navigation when an exam is locked or the user
+  is mid-exercise (router applies the pending build, never
+  mid-exam; once-per-build session guard, storage-denial safe).
+  Verified: served build 193 to a build-192 tab -> exactly one
+  reload, no loop; no reload during a running exam.
+- Import/export: round-trip is exact (state incl. certificates,
+  streak, plan, writing, lessonDone, XP-cap ledgers, pron, gameBest;
+  only resetAt bumps for sync). Corrupt JSON, arrays, wrong-format
+  and oversized files all fail honestly with state untouched;
+  hostile values clamp (xp, done keys/scores, cert pct/date/name,
+  SRS audio path, badges, streak, plan target). Fixed: a full-SRS
+  export pretty-printed to 2.56MB, past the 2MB import cap — MF
+  could not re-import its own backup. Export is now compact
+  (1.53MB for 10,843 cards) and the import cap is 8MB (cleanState
+  caps still bound everything); a future mfExport>1 file is refused
+  with an update-first message instead of importing half-silently;
+  imported pron stats are sanitized on write like gameBest already
+  was; the confirm summary now also shows streak and certificates.
+- Dashboard/plan/streak/badges (seeded states, reload each): streak
+  today/yesterday alive, 2-days-dead 0, future lastDay clamped,
+  undated 0; badge thresholds exact (xp 499/500, done 9/10, 35/36,
+  72 + streak7) and stored badges stable across reloads (award
+  once); dashboard numbers match seeded state (XP, 13/72, test
+  rows, pron best, average of bests); plan math exact per level
+  (A1 100h/17wk at 60minx6, A1->C2 1100h/184wk, remaining-work
+  per-level hours, target-below-level clamp with notice, finish =
+  today + weeks*7, fractional perWeek stored); dashboard pace
+  on/behind correct against baseline at 14 days. No XP-level or
+  weekly-goal system exists beyond badges/plan pace — nothing to
+  fix there. No changes needed in this scope.
+- Storage pressure: filling localStorage to quota made plan+XP
+  toasts claim success while nothing saved (reload lost the plan,
+  silently). store.set now reports failure and save() warns once
+  per session (immediately and again after 3.2s, since the +XP
+  toast overwrote the first warning), pointing at export; a later
+  good save re-arms the warning. Storage-denied (localStorage
+  getter throws): profile route crashed into the router error page
+  via unwrapped reads in waitForAuth/certificateName/profile bio —
+  all wrapped; home/dashboard/lesson/plan/profile now render with
+  0 errors, as does setItem-throws private mode.
+- Chat/video/graduates (fake MF_AUTH + fake RTC/media, client only;
+  no Firestore rules change, nothing to publish): CRITICAL — an
+  answered outgoing call never left 'calling', so the 45s ring
+  timer killed connected calls with a "no answer" toast and an end
+  signal. Answer/ontrack/connection-state now mark it connected.
+  Also fixed: joining had no timeout (45s now, with cleanup+toast);
+  ICE arriving before its offer (clock skew/glare) was dropped —
+  candidates are buffered per session and drained on join/answer;
+  a second offer during a call rang out — it is declined at once;
+  switching conversation/status mid-call sent no end signal (and
+  would have sent it to the newly selected conversation) — cleanup
+  now ends the call to the old conversation; a generation guard
+  invalidates stale async start/join (glare during camera prompt,
+  navigate mid-setup) so a superseded attempt cannot kill or
+  hijack the live call; join button re-enabled on cleanup.
+  Transitions verified with the fake: pending-for-me first, unread
+  = pending-incoming + approved-other-newer (2 dots + header count,
+  own-last-message read), approve/cancel/report/block all dispatch
+  correctly, mark-read on open. Rules re-read: status transitions,
+  message/signal creation and block/report are participant- and
+  state-bound as intended. auth.js: a block whose status stamp
+  fails after the block doc lands no longer reports the block as
+  failed (rules already stop messages/signals). Leftovers (not
+  fixed): watchContacts limit(100) without orderBy can miss a
+  pending request past 100 contacts (orderBy needs a composite
+  index created in the console); messages show latest 200 with no
+  earlier-history paging; duplicate contact requests are only
+  client-checked (two-tab race); reports are not deduplicated.
+- First-load performance (local headless, gzip server; PageSpeed
+  API retried once, still 429 RESOURCE_EXHAUSTED quota — no PSI
+  numbers claimed): mobile 390px Slow-4G + 4x CPU first load was
+  FCP/LCP ~0.99s, DCL ~2.0s, 230KB transfer / 9 requests; after
+  the round FCP ~0.76s, LCP ~0.93s, 228KB (single-run local
+  numbers, fonts unreachable in the sandbox so font bytes are not
+  in either figure; font CSS is async display=optional). Desktop
+  LCP ~0.41s, 269KB (1600w hero). Repeat visit FCP ~0.08-0.13s,
+  ~32KB. Safe wins only, no design change: logo-mf-book-sm.png
+  resized 176->144w (still 2x its largest 72px display size,
+  22.8->19.1KB, also shrinks precache) and low-priority preloads
+  for data/meta.js + js/app.min.js so they download in parallel
+  with the render-blocking CSS without competing with the hero.
+  Render-blocking CSS (120.8KB raw / ~24KB gz), app.min.js
+  (362.8KB / ~114KB gz) and the 4 font families are the remaining
+  weight; splitting any of them is a design/architecture decision,
+  not done here.
+- Verified: node --check (app, auth, sw), minify-js.sh, budgets OK
+  (app.min 362.8/368 KB, auth.min 29.5/30 KB, precache 592.6/610
+  KB, 19,846 files, no new files, no lazy data changed so no stamp
+  bump), headless Chrome 390px smoke of 23 routes (0 page errors,
+  0 horizontal overflow) plus the offline/import/state/storage/
+  chat/update suites above, all 0 errors. No build bump/commit in
+  this round (parent decides).

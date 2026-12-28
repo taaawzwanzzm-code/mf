@@ -1,4 +1,4 @@
-const CACHE='mf-v192-stage189';
+const CACHE='mf-v193-stage190';
 const ASSETS='mf-assets-v1'; /* Stage 135: ?v= stamped files immutable — survive build bumps, no cold start each build */
 const MEDIA='mf-media-v2'; /* audio/video/images survive version bumps */
 /* Stage 92 perf: precache ONLY the minimal shell. Version-stamped
@@ -6,7 +6,7 @@ const MEDIA='mf-media-v2'; /* audio/video/images survive version bumps */
    longer waits on the network for CSS/JS/data it already has. HTML
    stays network-first (fresh updates) but with a 2.5s timeout falling
    back to cache, so a slow network can never freeze entry. */
-const CORE=['./','index.html','css/style.min.css?v=192','js/app.min.js?v=192','data/meta.js?v=192','assets/logo-mf-book-sm.png?v=192','assets/photos/hero-eiffel-mobile.webp','app-manifest.webmanifest','version.json','404.html'];
+const CORE=['./','index.html','css/style.min.css?v=193','js/app.min.js?v=193','data/meta.js?v=193','assets/logo-mf-book-sm.png?v=193','assets/photos/hero-eiffel-mobile.webp','app-manifest.webmanifest','version.json'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(CACHE)
  .then(c=>Promise.allSettled(CORE.map(u=>c.add(u))))
  .then(()=>self.skipWaiting()))});
@@ -23,7 +23,9 @@ self.addEventListener('fetch',e=>{
      refuse a full 200 cached response; answer 206 slices from cache. */
   const range=e.request.headers.get('range');
   if(range&&isAsset){e.respondWith(caches.match(e.request,{ignoreSearch:true}).then(async hit=>{
-   if(!hit)return fetch(e.request);
+   /* round-24: a range cache-miss offline rejected the fetch
+      (media error) instead of the honest 504 other assets get */
+   if(!hit)return fetch(e.request).catch(()=>new Response('',{status:504,statusText:'Offline'}));
    const buf=await hit.arrayBuffer();const m=/bytes=(\d*)-(\d*)/.exec(range);
    let start,end;
    if(m&&!m[1]&&m[2]){const n=+m[2];start=Math.max(0,buf.byteLength-n);end=buf.byteLength-1}
@@ -45,14 +47,21 @@ self.addEventListener('fetch',e=>{
  }
  /* network-first with timeout: HTML/version fresh when online,
     cache fallback offline or when the network hangs */
- const net=(e.preloadResponse?e.preloadResponse.then(r=>r||fetch(e.request)):fetch(e.request));
+ const rawNet=(e.preloadResponse?e.preloadResponse.then(r=>r||fetch(e.request)):fetch(e.request));
+ /* round-24: cache-put rides the network promise itself, so a slow
+    HTML response that loses the 2.5s race still refreshes the cache
+    for next time instead of being thrown away. */
+ const net=rawNet.then(res=>{
+   if(res.ok&&!url.pathname.endsWith('version.json')){const copy=res.clone();caches.open(CACHE).then(c=>c.put(e.request,copy)).catch(()=>{})}
+   return res});
  const timed=e.request.mode==='navigate'
   ?Promise.race([net,new Promise((_,rej)=>setTimeout(()=>rej(new Error('slow')),2500))])
   :net;
- e.respondWith(timed.then(res=>{
-   if(res.ok&&!url.pathname.endsWith('version.json')){const copy=res.clone();caches.open(CACHE).then(c=>c.put(e.request,copy))}return res;
-  }).catch(()=>caches.match(e.request,{ignoreSearch:true}).then(hit=>{
+ e.respondWith(timed.catch(()=>caches.match(e.request,{ignoreSearch:true}).then(async hit=>{
     if(hit)return hit;
-    if(e.request.mode==='navigate')return caches.match('index.html');
+    if(e.request.mode==='navigate'){
+     const shell=await caches.match('index.html');
+     if(shell)return shell;
+     return new Response('<!doctype html><html lang="ar" dir="rtl"><meta charset="utf-8"><title>MF</title><p>الموقع مش متاح من غير نت لسه — افتحه مرة وانت متصل وبعدين هيشتغل من غير نت.</p>',{status:504,headers:{'Content-Type':'text/html; charset=utf-8'}})}
     return new Response('',{status:504,statusText:'Offline'});})));
 });
