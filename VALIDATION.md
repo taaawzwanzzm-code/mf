@@ -1604,3 +1604,82 @@ Stage 111: data file cap 1750->1900KB for audio-map.js (18,121 entries, lazy-loa
   Chrome 390px AR/EN routes above — 0 page errors, 0 overflow.
   No commit/build bump (parent decides; stage 198 landed
   during the round, en.js is the only uncommitted change).
+
+## Round 33 — EN curricula/A1 vocab / error states / onboarding / deep links (2026-12-28)
+- EN leftovers extracted: curricula unit titles 17/48 exact (31
+  missing), grade-card joined term lists 12/12 still Arabic,
+  vocab example sentences (exAr) core 26/1080 exact (1013 still
+  partly Arabic; A1 core 19/180) + deep 10305/10310 exact
+  (5 missing). Lesson title fragment lowercase ("unit 12 C2").
+- Space: another dead tier reclaimed, no split. 215 candidates
+  (absent from 71-file source corpus via Aho-Corasick, len>=10,
+  no digits/$/%); instrumented translator over 45,397 corpus
+  Arabic strings proved 63 live mixed second-lookup intermediates
+  (kept), 152 dropped (15.9 KB). Equivalence with the original
+  enTranslateText before/after removal: 0 diffs. Verified vs git
+  HEAD: 152 removed (all in dead set), 199 added, 15 values
+  changed in place (term labels + egregious title MT: "First
+  tram…trampoline", "Greetings and knowledge", "My house and my
+  life", "Travel and communications" etc).
+- EN fixes: hand-translated 31 curricula unit titles + 2 term-list
+  fallbacks (joined lists now 12/12 full English, e.g. "Term 1:
+  Greetings and introductions, In the classroom. Term 2: My
+  family, Colours and numbers."), ALL 161 missing A1 core vocab
+  example sentences (A1 core now 180/180 exact) + 5 deep
+  leftovers (deep now 10310/10310). Remaining vocab examples:
+  core A2–C2 870 still partly Arabic/MT. en.js 5,297.3/5,300 KB
+  (~2.7 KB headroom; next batch needs another reclaim or split).
+  Stamp en.js ?v=204 (parent published build 203/stage200 during
+  the round with the old en.js at ?v=203, so 204 busts that cache).
+- EN polish in translator: joined lists kept Arabic punctuation
+  ("Greetings.، In class..") — ،/؛ and doubled terminal
+  punctuation normalised once no Arabic letters remain (ellipsis/
+  decimals untouched). Document title capitalised only when it
+  starts lowercase: "Unit 2 A1 — MF"; other titles untouched
+  (caught "LEarn" from a first-lowercase-anywhere replace).
+- Error/empty states headless (390px): invalid hash/level/unit/
+  grade already 404 with recovery, but culture/practice/
+  foundation/exams/library invalid level, exams invalid kind,
+  pronunciation invalid mode, curricula invalid grade and #/u/
+  silently fell back to A1/landing — all now honest Arabic 404;
+  valid no-arg defaults unchanged. Offline lazy-load failure left
+  skeleton/"loading" placeholders forever (curricula, culture,
+  library, practice, foundation, exams writing) with only a
+  toast — now full LOAD_FAIL state with retry (verified blocked
+  curricula/culture, retry recovers after unblock); culture no
+  longer renders fake 0 counts while loading; plan hours box
+  gets an honest inline failure line. Graduates Firebase-
+  unreachable heading said "no graduates yet" — now distinct
+  load-failed heading + retry; messages list/thread errors get
+  retry buttons and drop the Firestore-rules jargon. Verified
+  already-good: empty/blank search, SRS empty + no-due, signed-
+  out profile/messages prompts, public-profile unreachable,
+  mic denied (message + button restored), speech-recognition
+  unsupported, clipboard denied on certificate share (toast +
+  download recovery, button restored).
+- First-visit onboarding (fresh profile): home CTA placement
+  first + try-lesson, no login modal nag; placement 24 questions
+  answered end-to-end, guest result/placement/XP saved to
+  localStorage, level page -> lesson menu -> finish section
+  saves lessonDone; reload keeps placement and home CTA switches
+  to continue-lesson (no placement nag).
+- Deep-link/share: OG/Twitter tags present in index.html
+  (title/description/url/image 1200x630 verified on disk, live
+  page fetch shows matching title/description; hash routes share
+  the static preview since fragments never reach the server).
+  Lesson sections were not browser-history aware: back left the
+  lesson. Now each opened section pushes a history state
+  (#/lesson/LV/N/step-xxx, no router re-render), browser
+  back/forward walk sections<->menu, in-app back returns to the
+  menu, and a shared step deep link opens that section directly
+  (invalid step 404 once lazy data has loaded; deep sections
+  resolve after lazy load instead of flashing 404).
+- Tests: minify-js.sh; node --check app/app.min/auth.min/en;
+  budgets OK (app.min 356.8/368, auth.min 29.5/30, css
+  120.9/126 incl. parent stage-200 CSS, precache 589.1/610,
+  19,847 files, no new files); headless Chrome 390px invalid
+  routes, onboarding, history, EN curricula (0 Arabic chars in
+  main) + EN A1-2 vocab, empty/error/offline/mic/clipboard
+  states, AR/EN smoke home/lesson/curricula/library — 0 page
+  errors (only sandbox-blocked Firebase), 0 overflow.
+  No commit/build bump (parent decides).

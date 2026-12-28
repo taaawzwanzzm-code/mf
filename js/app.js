@@ -1,5 +1,5 @@
 'use strict';
-const MF_BUILD=203;
+const MF_BUILD=204;
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const LEVELS=['A1','A2','B1','B2','C1','C2'];
@@ -243,7 +243,7 @@ function ensureEnDict(){
  if(_enLoading)return _enLoading;
  _enLoading=new Promise(res=>{
   const sc=document.createElement('script');
-  sc.src='data/en.js?v=203';sc.async=true;
+  sc.src='data/en.js?v=204';sc.async=true;
   let done=false;const fin=ok=>{if(done)return;done=true;
    if(!ok)_enLoading=null;res(ok)};
   sc.onload=()=>{_enDict=window.MF_EN||{};fin(true)};
@@ -290,6 +290,13 @@ function enTranslateText(raw){
  if(out!==null&&/[\u0600-\u06FF]/.test(out)){
    const second=UI_EN[out.trim()]||dict[out.trim()];
    if(second)out=second}
+ /* Round-33: joined lists kept Arabic punctuation in EN output
+    ("Term 1: Greetings.، In class..") — normalise once no Arabic
+    remains (ellipsis and decimals untouched). */
+ if(out!==null&&!/[\u0621-\u064A\u066E-\u06D3]/.test(out))
+  out=out.replace(/،/g,',').replace(/؛/g,';')
+   .replace(/([.!?]),/g,'$1').replace(/,([.!?])/g,'$1')
+   .replace(/(?<!\.)\.\.(?!\.)/g,'.');
  const res=out===null?raw:lead+out+trail;
  if(_enCache.size>6000)_enCache.clear();
  _enCache.set(raw,res);return res}
@@ -340,7 +347,8 @@ function applySiteLang(){
  if(mb)mb.setAttribute('aria-label',en?'Settings':'الإعدادات');
  if(siteLang!=='en'){restoreRootAr(document.body);watchEnglish();return}
  if(en){translateRootEn(document.body);watchEnglish();
-  if(document.title)document.title=enTranslateText(document.title)}
+  if(document.title){const t=enTranslateText(document.title);
+   document.title=t.replace(/^[a-z]/,c=>c.toUpperCase())}}
  else ensureEnDict().then(ok=>{if(siteLang!=='en')return;
   if(ok)applySiteLang();
   else if(!_enFailToast){_enFailToast=true;
@@ -430,8 +438,8 @@ let muted=store.get('muted',false)===true;
 /* Stage 22: heavy data (deep vocab, culture, reading-comp, extra phrases,
    audio map ≈1.9MB) loads after first paint / on demand, not upfront.
    The service worker still precaches it in the background for offline. */
-const MF_LAZY={audio:'data/audio-map.js?v=180',extra:'data/extra.js?v=203',culture:'data/culture.js?v=203',rc:'data/reading-comp.js?v=129',
- libA:'data/library-a.js?v=203',libX:'data/library-extra.js?v=129',slang:'data/slang.js?v=129',libB:'data/library-b.js?v=129',libC:'data/library-c.js?v=129',lib31a:'data/library31-a.js?v=129',lib31b:'data/library31-b.js?v=129',lib51:'data/library51.js?v=129',lib73:'data/library73.js?v=129',practice:'data/practice31.js?v=165',foundA:'data/found35-a.js?v=203',foundB:'data/found35-b.js?v=129',foundC:'data/found35-c.js?v=203',deepA1:'data/deep-a1.js?v=203',deepA2:'data/deep-a2.js?v=203',deepB1:'data/deep-b1.js?v=203',deepB2:'data/deep-b2.js?v=203',deepC1:'data/deep-c1.js?v=203',deepC2:'data/deep-c2.js?v=203',freedict:'data/free-dict.js?v=129',gram75:'data/gram75.js?v=129',exam78:'data/exam78.js?v=203',tasks84:'data/tasks84.js?v=203',hours110:'data/hours110.js?v=129',lib110:'data/library110.js?v=129',curricula:'data/curricula114.js?v=203'};
+const MF_LAZY={audio:'data/audio-map.js?v=180',extra:'data/extra.js?v=204',culture:'data/culture.js?v=204',rc:'data/reading-comp.js?v=129',
+ libA:'data/library-a.js?v=204',libX:'data/library-extra.js?v=129',slang:'data/slang.js?v=129',libB:'data/library-b.js?v=129',libC:'data/library-c.js?v=129',lib31a:'data/library31-a.js?v=129',lib31b:'data/library31-b.js?v=129',lib51:'data/library51.js?v=129',lib73:'data/library73.js?v=129',practice:'data/practice31.js?v=165',foundA:'data/found35-a.js?v=204',foundB:'data/found35-b.js?v=129',foundC:'data/found35-c.js?v=204',deepA1:'data/deep-a1.js?v=204',deepA2:'data/deep-a2.js?v=204',deepB1:'data/deep-b1.js?v=204',deepB2:'data/deep-b2.js?v=204',deepC1:'data/deep-c1.js?v=204',deepC2:'data/deep-c2.js?v=204',freedict:'data/free-dict.js?v=129',gram75:'data/gram75.js?v=129',exam78:'data/exam78.js?v=204',tasks84:'data/tasks84.js?v=204',hours110:'data/hours110.js?v=129',lib110:'data/library110.js?v=129',curricula:'data/curricula114.js?v=204'};
 const _lazyDone={},_lazyLoaded={};
 /* Stage 53 load safeguards: every dynamic script gets a 20s timeout and
    one retry; failure resolves false (never hangs, never loops) and the
@@ -1013,7 +1021,7 @@ function wireWritingBox(key,taSel,countSel,savedSel,checksSel,items){
 window.MF84={esc,icon,speakBtn,save,addXP,toast,$$,getState:()=>state};
 const tasks84HTML=(lv,u,deep)=>window.MF84F?MF84F.html(lv,u,deep):'';
 const wireTasks84=(lv,u)=>{if(window.MF84F)MF84F.wire(lv,u)};
-function viewLesson(lv,id){const L=D[lv],u=L?.units.find(x=>x.id===+id);if(!u)return view404();
+function viewLesson(lv,id,stepId){const L=D[lv],u=L?.units.find(x=>x.id===+id);if(!u)return view404();
  const deep0=deepUnit(lv,u.id);const hasDeep=!!(deep0&&deep0.dialogue&&deep0.dialogue.length&&deep0.reading);const isSample=lv==='A1'&&u.id===1;
  const ex=lessonExercises(lv,u);
  const extraHTML=extraSectionHTML(lv,u);
@@ -1136,11 +1144,27 @@ function viewLesson(lv,id){const L=D[lv],u=L?.units.find(x=>x.id===+id);if(!u)re
    row.classList.toggle('is-done',isDone);
    const num=row.querySelector('.lr-num');if(num)num.innerHTML=isDone?icon('check'):String(i+1);
    const stEl=row.querySelector('.lr-state');if(stEl)stEl.textContent=isDone?'خلصته':'ادخل القسم'})};
- const showStep=i=>{
-  window._lessonStepBack=i!==null?()=>{refreshMenu();showStep(null)}:null;
+ /* Round-33: browser back/forward through lesson sections. Each
+    opened section pushes a history state on the same hash (router
+    listens to hashchange only, so no re-render); popstate restores
+    the section/menu. A shared #/lesson/LV/N/step-xxx link opens
+    that section directly. */
+ const lessonHash='#/lesson/'+lv+'/'+u.id;
+ let curStep=null;
+ const showStep=(i,push=true)=>{
+  curStep=i;
+  window._lessonStepBack=i!==null?()=>{
+   if(history.state&&history.state.mfDeep){refreshMenu();showStep(null)}
+   else history.back()}:null;
   menuEl.hidden=i!==null;
   sectionEls.forEach((el,k)=>{if(el)el.hidden=k!==i});
+  if(push)history.pushState({mfStep:i},'',i===null?lessonHash:lessonHash+'/'+steps[i][2]);
   window.scrollTo({top:0,behavior:'auto'})};
+ const onPop=()=>{if(!location.hash.startsWith(lessonHash))return;
+  const st=history.state;
+  refreshMenu();showStep(st&&typeof st.mfStep==='number'?st.mfStep:null,false)};
+ addEventListener('popstate',onPop);
+ onRouteCleanup(()=>{removeEventListener('popstate',onPop);window._lessonStepBack=null});
  $$('.lesson-row').forEach(row=>row.onclick=()=>showStep(+row.dataset.openStep));
  $$('[data-lesson-menu]').forEach(b=>b.onclick=()=>{refreshMenu();showStep(null)});
  $$('[data-finish-step]').forEach(b=>b.onclick=()=>{
@@ -1151,6 +1175,11 @@ function viewLesson(lv,id){const L=D[lv],u=L?.units.find(x=>x.id===+id);if(!u)re
   if(!arr.includes(steps[i][2]))arr.push(steps[i][2]);
   save();refreshMenu();
   if(i<steps.length-1)showStep(i+1);else{showStep(null);toast('خلصت أقسام الدرس كلها، أحسنت!')}});
+ if(stepId){const si=steps.findIndex(st=>st[2]===stepId);
+  if(si>=0){history.replaceState({mfStep:si,mfDeep:1},'',location.hash);showStep(si,false)}
+  /* deep/extra sections appear only after lazy data lands and the
+     router re-renders — 404 only once everything has loaded */
+  else if(['deep'+lv,'extra','tasks84','rc'].every(lazyReady))return view404()}
  $('#addSrs').onclick=()=>{const added=addUnitToSrs(lv,u);save();
   toast(added?('اتضافت '+added+' بطاقة للمراجعة'):'كلمات الوحدة دي موجودة أصلًا في المراجعة')};
  const dvm=$('#deepVocabMore');
@@ -1719,7 +1748,7 @@ function viewExams(lv,kind){
   return}
  if(kind==='writing'||kind==='speaking'){
   const bank=examBank(lv);
-  if(!bank){main.innerHTML=`<h2 class="title">${icon('grad','section-icon')} امتحانات الأقسام — ${lv}</h2>${pills}<p class="muted">مواضيع الإنتاج بتتحمل…</p>`;return}
+  if(!bank){main.innerHTML=`<h2 class="title">${icon('grad','section-icon')} امتحانات الأقسام — ${lv}</h2>${pills}<p class="muted" data-load-wait>مواضيع الإنتاج بتتحمل…</p>`;return}
   const examName=lv[0]==='C'?'DALF':'DELF';
   if(kind==='writing'){
    const wp=sample(bank.writing,1)[0],key='secw-'+lv+'-'+(Math.abs([...JSON.stringify(wp)].reduce((h,c)=>(h*31+c.charCodeAt(0))|0,7))%100000);
@@ -3096,7 +3125,9 @@ function viewGraduates(){
  <section class="card contact-request" id="contactRequest" hidden aria-live="polite"></section>
  <div id="gradList" role="status"><p class="muted">بنحمّل الخريجين…</p></div>`;
  const A=window.MF_AUTH,box=()=>$('#gradList');
- const empty=msg=>{const b=box();if(b&&location.hash==='#/graduates')b.innerHTML=`<section class="empty-state"><span class="empty-icon">${icon('grad')}</span><h3>لسه مافيش خريجين ظاهرين</h3><p class="muted">${msg}</p><p><a class="btn gold" href="#/levels">ابدأ مستواك</a></p></section>`};
+ const empty=(msg,failed)=>{const b=box();if(b&&location.hash==='#/graduates'){
+  b.innerHTML=`<section class="empty-state"><span class="empty-icon">${icon('grad')}</span><h3>${failed?'الخريجين ما اتحمّلوش':'لسه مافيش خريجين ظاهرين'}</h3><p class="muted">${msg}</p><p>${failed?'<button type="button" class="btn gold" id="gradRetry">حاول تاني</button> ':''}<a class="btn ${failed?'ghost':'gold'}" href="#/levels">ابدأ مستواك</a></p></section>`;
+  const rb=$('#gradRetry');if(rb)rb.onclick=()=>router()}};
  if(!A||!A.listGraduates){empty('القسم بيتم تجهيزه دلوقتي.');return}
  Promise.race([A.listGraduates(),new Promise((_,rej)=>setTimeout(()=>rej(new Error('timeout')),10000))])
   .then(list=>{
@@ -3145,7 +3176,7 @@ function viewGraduates(){
       toast('الطلب ما اتبعتش. اتأكد إن قواعد Firestore الجديدة منشورة وجرب تاني')}};
    });
   })
-  .catch(()=>empty('الخريجين ما اتحمّلوش دلوقتي. جرب تاني بعد شوية.'));
+  .catch(()=>empty('شكل الاتصال قطع. تقدمك ودروسك شغالين عادي، وحاول تاني لما النت يرجع.',true));
 }
 
 function viewMessages(selectedId){
@@ -3423,7 +3454,8 @@ function viewMessages(selectedId){
     if(nearBottom||(msgs.length&&msgs[msgs.length-1].senderUid===u.uid))
      thread.scrollTop=thread.scrollHeight;
    },()=>{const thread=$('#msgThread');
-    if(thread)thread.innerHTML='<p class="muted">الرسائل ما اتحمّلتش. اتأكد إن قواعد Firestore الجديدة منشورة.</p>'});
+    if(thread){thread.innerHTML='<p class="muted">الرسائل ما اتحمّلتش. اتأكد من النت وحاول تاني.</p><p><button type="button" class="btn gold" id="msgRetry">حاول تاني</button></p>';
+     const rb=$('#msgRetry');if(rb)rb.onclick=()=>router()}});
    if(c.type==='video')signalUnsub=A.watchSignals(c.id,onSignal,()=>{});
   }
  }
@@ -3441,7 +3473,8 @@ function viewMessages(selectedId){
     if(el)el.innerHTML=`<div class="msg-empty">${icon('message')}<p>المحادثة دي مش موجودة أو مش متاحة ليك.</p><a class="btn gold" href="#/messages">ارجع لمحادثاتي</a></div>`}
    else renderDetail(selected)}
  },()=>{
-  const el=listEl();if(el)el.innerHTML='<p class="muted">المحادثات ما اتحمّلتش. اتأكد إن قواعد Firestore الجديدة منشورة وجرب تاني.</p>';
+  const el=listEl();if(el){el.innerHTML='<p class="muted">المحادثات ما اتحمّلتش. اتأكد من النت وحاول تاني.</p><p><button type="button" class="btn gold" id="msgListRetry">حاول تاني</button></p>';
+   const rb=$('#msgListRetry');if(rb)rb.onclick=()=>router()}
  });
  onRouteCleanup(()=>contactsUnsub&&contactsUnsub());
 }
@@ -4002,7 +4035,7 @@ function viewPlan(){
 function renderHours110(lv){
  const box=$('#hours110');if(!box)return;
  const H=window.MF_HOURS110;
- if(!H){box.innerHTML='<section class="block"><p class="muted">برنامج الساعات الموجهة بيتحمل…</p></section>';return}
+ if(!H){box.innerHTML='<section class="block"><p class="muted" data-load-wait-soft>برنامج الساعات الموجهة بيتحمل…</p></section>';return}
  const L=H.levels[lv]||H.levels.A1;
  const days=[...new Set(L.weeklyRoutine.map(r=>r.dayAr))];
  box.innerHTML=`<section class="block"><h2 class="title">${icon('clock','section-icon')} ${esc(H.titleAr)}</h2>
@@ -4085,6 +4118,7 @@ function viewCredits(){main.innerHTML=`<div class="card narrow-card credits-card
  <tr><td>الشعار والأيقونات</td><td>SVG أصلي مرسوم للموقع</td><td>أصلي</td></tr>
  </tbody></table><p class="muted">كل العناصر مجانية ومرخصة للاستخدام العام. لا توجد واجهات برمجة مدفوعة ولا مفاتيح API.</p></div>`}
 function viewCulture(lv){const cur=LEVELS.includes(lv)?lv:(state.placement||'A1');
+ if(!window.MF_CULTURE){main.innerHTML=`<h2 class="title">${icon('globe','section-icon')} تعبيرات وثقافة فرانكفونية</h2><p class="muted" data-load-wait>التعبيرات بتتحمل…</p>`;return}
  const C=(window.MF_CULTURE||{})[cur]||{idioms:[],notes:[]};
  main.innerHTML=`<h2 class="title">${icon('globe','section-icon')} تعبيرات وثقافة فرانكفونية</h2>
  <p class="muted">192 تعبيرًا اصطلاحيًا و96 تعبير عامية وسجلات كلام و48 ملاحظة ثقافية عن فرنسا والعالم الناطق بالفرنساوي — 32 تعبيرًا و16 عامية و8 ملاحظات في كل مستوى، مرتبة على مستواك، وكل فرنساوي فيها بصوته المسجل.</p>
@@ -4182,7 +4216,7 @@ function viewLibrary(lv,kind,idx){mergeLibraryExtra();
   animateIn();return}
  const cur=lv,L=LIB[cur];
  const pills=`<nav class="filter-pills lib-pills" aria-label="اختر المستوى">${LEVELS.map(l=>`<a class="btn small ${l===cur?'gold':'ghost'}" href="#/library/${l}" ${l===cur?'aria-current="page"':''}>${icon(LEVEL_META[l].icon)} ${l}</a>`).join('')}</nav>`;
- if(!L){main.innerHTML=`<h2 class="title">${icon('book','section-icon')} مكتبة MF</h2>${pills}<p class="muted">المكتبة بتتحمل…</p>`;return}
+ if(!L){main.innerHTML=`<h2 class="title">${icon('book','section-icon')} مكتبة MF</h2>${pills}<p class="muted" data-load-wait>المكتبة بتتحمل…</p>`;return}
  /* Single text reader */
  if(kind&&LIB_KINDS[kind]&&idx!==undefined&&(L[kind]||[])[+idx]){
   const it=L[kind][+idx],n=+idx,total=L[kind].length;
@@ -4231,7 +4265,7 @@ function viewLibrary(lv,kind,idx){mergeLibraryExtra();
 function viewPractice(lv){lv=LEVELS.includes(lv)?lv:(state.placement||'A1');
  const P=(window.MF_PRACTICE31||{})[lv];
  const pills=`<nav class="filter-pills lib-pills" aria-label="اختر المستوى">${LEVELS.map(l=>`<a class="btn small ${l===lv?'gold':'ghost'}" href="#/practice/${l}" ${l===lv?'aria-current="page"':''}>${icon(LEVEL_META[l].icon)} ${l}</a>`).join('')}</nav>`;
- if(!P){main.innerHTML=`<h2 class="title">${icon('target','section-icon')} تدريب المستوى ${lv}</h2>${pills}<p class="muted">التدريبات بتتحمل…</p>`;return}
+ if(!P){main.innerHTML=`<h2 class="title">${icon('target','section-icon')} تدريب المستوى ${lv}</h2>${pills}<p class="muted" data-load-wait>التدريبات بتتحمل…</p>`;return}
  const drills=[...(P.grammarDrills||[]).map(d=>({q:`<span class="fr" lang="fr">${esc(d.q)}</span>`,options:d.o,answer:d.a,why:d.why,skill:'grammar',lv})),
   ...(P.vocabDrills||[]).map(d=>({q:esc(d.q),options:d.o,answer:d.a,why:d.why,skill:'vocab',lv}))];
  main.innerHTML=`<h2 class="title">${icon('target','section-icon')} تدريب مكثف — مستوى ${lv}</h2>
@@ -4257,7 +4291,7 @@ function viewPractice(lv){lv=LEVELS.includes(lv)?lv:(state.placement||'A1');
 function viewFoundation(lv){lv=LEVELS.includes(lv)?lv:'A1';
  const F=(window.MF_FOUND35||{})[lv];
  const pills=`<nav class="filter-pills lib-pills" aria-label="اختر المستوى">${LEVELS.map(l=>`<a class="btn small ${l===lv?'gold':'ghost'}" href="#/foundation/${l}" ${l===lv?'aria-current="page"':''}>${icon(LEVEL_META[l].icon)} ${l}</a>`).join('')}</nav>`;
- if(!F){main.innerHTML=`<h2 class="title">${icon('blocks','section-icon')} إكمال مستوى ${lv}</h2>${pills}<p class="muted">المحتوى بيتحمل…</p>`;return}
+ if(!F){main.innerHTML=`<h2 class="title">${icon('blocks','section-icon')} إكمال مستوى ${lv}</h2>${pills}<p class="muted" data-load-wait>المحتوى بيتحمل…</p>`;return}
  const quizzes=F.grammar.map(g=>({q:`<span class="fr" lang="fr">${esc(g.quiz.q)}</span>`,options:g.quiz.o,answer:g.quiz.a,why:g.quiz.why,skill:'grammar',lv}));
  /* Stage 75 gap pack: 4 more CEFR rules per level, full when/form/
     examples/mistakes + 3 quizzes each (data/gram75.js). */
@@ -4353,6 +4387,7 @@ function viewCurricula(gid,unit){
  const data=window.MF_CURRICULA||[];
  if(!data.length){main.innerHTML='<section class="skeleton-page"><div class="skeleton skeleton-title"></div><div class="skeleton-grid"><div class="skeleton skeleton-card"></div><div class="skeleton skeleton-card"></div></div></section>';return}
  const grade=data.find(g=>g.id===gid);
+ if(gid&&!grade)return view404();
  if(grade&&(unit==='exam'||unit==='exam1'||unit==='exam2')){
   const term=unit==='exam'?0:+unit.slice(4);
   const units=term?grade.units.filter(u=>currTerm(u,gid)===term):grade.units;
@@ -4524,13 +4559,22 @@ function router(){
    else{main.innerHTML=LOAD_FAIL;
     const rb=$('#loadRetry');if(rb)rb.onclick=()=>router()}});
   applyExplainMode(main);return}
+ /* Round-33: an invalid level/kind/mode id used to silently fall
+    back to A1/placement/landing — a shared typo looked like the
+    wrong page with no explanation. Honest 404 with recovery. */
+ const badId=(['culture','practice','foundation','exams','library'].includes(page)&&a&&!LEVELS.includes(a))
+  ||(page==='exams'&&b&&!SECTION_EXAMS[b]&&b!=='writing'&&b!=='speaking')
+  ||(page==='pronunciation'&&a&&a!=='free')
+  ||(page==='u'&&!a);
+ if(badId){document.title='الصفحة مش موجودة — MF';view404();
+  applyExplainMode(main);applySiteLang();return}
  document.title=((page==='lesson'||page==='test'||page==='level'||page==='exam')&&a&&!LEVELS.includes(a))?'الصفحة مش موجودة — MF'
   :(page==='lesson'&&D[a])?`وحدة ${b} ${a} — MF`
   :(page==='level'||page==='exam')&&a?`${a} — MF`
   :(ROUTE_TITLES[page]||'MF — تعلّم الفرنسية من الصفر إلى C2');
  /* Stage 41: no page-enter forced reflow — instant route paint. */
  try{
-  ({home:viewHome,levels:viewLevels,level:()=>viewLevel(a),lesson:()=>viewLesson(a,b),
+  ({home:viewHome,levels:viewLevels,level:()=>viewLevel(a),lesson:()=>viewLesson(a,b,parts[3]),
     placement:viewPlacement,test:()=>viewTest(a,b),exam:()=>viewExam(a),vocab:viewVocab,
     grammar:viewGrammar,conjugation:viewConjugation,pronunciation:()=>viewPronunciation(a),sounds:viewSounds,
     review:viewReview,games:viewGames,dashboard:viewDashboard,plan:viewPlan,search:viewSearch,
@@ -4549,7 +4593,15 @@ function router(){
  if(need.length&&need.some(n=>!lazyReady(n))){const hash=location.hash;
   Promise.all(need.map(loadLazy)).then(oks=>{if(location.hash!==hash||examLock)return;if(_userEngaged&&page!=='lesson')return;
    if(oks.every(Boolean)){_preserveScroll=scrollY;router()}
-   else toast('جزء من المحتوى ما اتحمّلش — حدّث الصفحة لو لقيت حاجة ناقصة')})}
+   else if(main.querySelector('.skeleton-page,[data-load-wait]')){
+    /* Round-33: offline lazy-load failure left skeleton/"loading"
+       placeholders forever with only a toast. Full error state. */
+    main.innerHTML=LOAD_FAIL;
+    const rb=$('#loadRetry');if(rb)rb.onclick=()=>router();
+    applyExplainMode(main);applySiteLang()}
+   else{const soft=main.querySelector('[data-load-wait-soft]');
+    if(soft)soft.textContent='البرنامج ما اتحمّلش — اتأكد من النت وحدّث الصفحة.';
+    toast('جزء من المحتوى ما اتحمّلش — حدّث الصفحة لو لقيت حاجة ناقصة')}})}
  applyExplainMode(main);watchFusha();syncExplainToggle();applySiteLang();document.body.classList.add('app-ready');
  main.focus({preventScroll:true})}
 const backBtnEl=$('#backBtn');if(backBtnEl)backBtnEl.onclick=goBack;
