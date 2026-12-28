@@ -1,5 +1,5 @@
 'use strict';
-const MF_BUILD=225;
+const MF_BUILD=226;
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const LEVELS=['A1','A2','B1','B2','C1','C2'];
@@ -649,12 +649,12 @@ function syncTop(){const dark=document.documentElement.dataset.theme==='dark';
  tb.setAttribute('aria-pressed',String(dark));
  tb.setAttribute('aria-label',dark?'تفعيل الوضع النهاري':'تفعيل الوضع الليلي');
  decorateNav()}
-/* Stage 222 theme flip: ready circular-reveal pattern, GPU-light.
+/* Stage 223 theme flip: ready circular-reveal pattern, GPU-light.
    Solid pre-warmed layers, transform/opacity only. The theme itself
    swaps only after the disc fully covers the screen, so the heavy
    full-page repaint happens hidden underneath and cannot stall the
    visible motion. No universal transition freeze (that invalidated
-   every element on tap). Total ~1.45s: clearly noticeable, smooth. */
+   every element on tap). Total exactly 1.8s: clearly noticeable, smooth. */
 let _themeFx=null,_themeLayers=null;
 function themeLayers(){if(_themeLayers)return _themeLayers;
  const mk=cls=>{const el=document.createElement('div');el.className=cls;
@@ -695,14 +695,14 @@ function setTheme(t,srcEl){const root=document.documentElement;
  /* Two gold ripples trailing the disc: the noticeable motion. */
  layers[1].animate([{transform:'scale(.05)',opacity:.95},
    {transform:`scale(${sc*1.03})`,opacity:0}],
-  {duration:1180,delay:70,easing:'cubic-bezier(.22,1,.36,1)',fill:'forwards'});
+  {duration:1500,delay:90,easing:'cubic-bezier(.22,1,.36,1)',fill:'forwards'});
  layers[0].animate([{transform:'scale(.05)',opacity:.55},
    {transform:`scale(${sc*1.10})`,opacity:0}],
-  {duration:1420,delay:190,easing:'cubic-bezier(.22,1,.36,1)',fill:'forwards'});
+  {duration:1580,delay:220,easing:'cubic-bezier(.22,1,.36,1)',fill:'forwards'});
  const grow=disc.animate([{transform:'scale(.05)',opacity:1},
    {transform:`scale(${sc*.42})`,opacity:1,offset:.38},
    {transform:`scale(${sc})`,opacity:1}],
-  {duration:1040,easing:'cubic-bezier(.65,0,.25,1)',fill:'forwards'});
+  {duration:1320,easing:'cubic-bezier(.65,0,.25,1)',fill:'forwards'});
  /* Settings sync after motion has started, never before first frame. */
  requestAnimationFrame(()=>syncSettingsControls(t));
  grow.onfinish=()=>{if(fx.done)return;
@@ -710,9 +710,9 @@ function setTheme(t,srcEl){const root=document.documentElement;
   requestAnimationFrame(()=>requestAnimationFrame(()=>{
    if(fx.done)return;
    const fade=disc.animate([{opacity:1},{opacity:0}],
-    {duration:380,easing:'ease-out',fill:'forwards'});
+    {duration:480,easing:'ease-out',fill:'forwards'});
    fade.onfinish=()=>{if(!fx.done){fx.done=true;cleanup()}}}))};
- setTimeout(()=>fx.finish(),1900)}
+ setTimeout(()=>fx.finish(),2100)}
 $('#themeBtn').onclick=e=>{const cur=_themeFx?_themeFx.target:document.documentElement.dataset.theme;
  setTheme(cur==='dark'?'light':'dark',e.currentTarget)};
 /* Settings row icons + segmented checks must follow state wherever it
