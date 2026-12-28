@@ -115,8 +115,13 @@ function localProgress(){
 }
 function mergeState(remoteStr,localStr){
   /* Progress must never be lost either way: union completed units /
-     tests / SRS cards and keep the higher XP/streak, whichever device
-     synced last. Other mf.* keys: local (this device) wins. */
+     tests / SRS cards and keep the higher XP, whichever device synced
+     last. Day+value pairs (streak/lastDay, gameXpToday/gameXpDay) are
+     taken WHOLE from the side with the later day — maxing each field
+     separately resurrects a dead streak on a fresh date, or pairs a
+     spent games cap with a new day. Same day: higher value wins
+     (idempotent re-sync; never sum, that double-counts one ledger).
+     Other mf.* keys: local (this device) wins. */
   try{
     var r=JSON.parse(remoteStr||'{}'), l=JSON.parse(localStr||'{}');
     if(!r||typeof r!=='object'||Array.isArray(r))return localStr;
@@ -128,7 +133,16 @@ function mergeState(remoteStr,localStr){
     var maxMap=function(a,b){var o={};var val=function(v){return v===true?100:(+v||0)};Object.keys(a||{}).forEach(function(k){o[k]=val(a[k])});Object.keys(b||{}).forEach(function(k){o[k]=Math.max(o[k]||0,val(b[k]))});return o};
     var m=Object.assign({},r,l);
     m.xp=Math.max(+r.xp||0,+l.xp||0);
-    m.streak=Math.max(+r.streak||0,+l.streak||0);
+    var dayPair=function(rDay,rVal,lDay,lVal,cap){
+      rDay=typeof rDay==='string'?rDay:'';lDay=typeof lDay==='string'?lDay:'';
+      var rv=Math.max(0,+rVal||0),lv=Math.max(0,+lVal||0);
+      if(cap){rv=Math.min(cap,rv);lv=Math.min(cap,lv)}
+      if(rDay===lDay)return[rDay,Math.max(rv,lv)];
+      return rDay>lDay?[rDay,rv]:[lDay,lv]};
+    var sp=dayPair(r.lastDay,r.streak,l.lastDay,l.streak,0);
+    m.lastDay=sp[0];m.streak=sp[1];
+    var gp=dayPair(r.gameXpDay,r.gameXpToday,l.gameXpDay,l.gameXpToday,60);
+    m.gameXpDay=gp[0];m.gameXpToday=gp[1];
     m.done=maxMap(r.done,l.done);
     m.tests=maxMap(r.tests,l.tests);
     m.srs=Object.assign({},r.srs||{});
@@ -149,7 +163,6 @@ function mergeState(remoteStr,localStr){
     m.resetAt=Math.max(+r.resetAt||0,+l.resetAt||0);
     if(!m.placement)m.placement=r.placement||'';
     if(!m.plan)m.plan=r.plan||null;
-    m.lastDay=(l.lastDay||'')>(r.lastDay||'')?l.lastDay:(r.lastDay||'');
     return JSON.stringify(m);
   }catch(e){return localStr||remoteStr}
 }

@@ -1,5 +1,5 @@
 'use strict';
-const MF_BUILD=176;
+const MF_BUILD=177;
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const LEVELS=['A1','A2','B1','B2','C1','C2'];
@@ -30,7 +30,11 @@ const deepWords=(lv,id)=>{const d=deepUnit(lv,id);return d?(d.vocab||[]).map(w=>
 const vocabCardHTML=w=>`<article class="vocab-card"><div class="vocab-head"><span class="vocab-word fr" lang="fr">${esc(w.fr)}</span><span class="gender ${(w.gender||'').includes('مؤنث')?'f':'m'}">${esc(genderOf(w))}</span><span class="vocab-ipa fr" lang="fr">${esc(ipaOf(w))}</span></div><p class="vocab-ar">${esc(w.ar)}</p><p class="vocab-ex fr" lang="fr">${esc(w.ex)}</p><p class="vocab-exar muted">${esc(w.exAr)}</p><div class="vocab-audio"><span class="va-label">الكلمة</span>${speakBtn(w.base,w.audio)}<span class="va-label">الجملة</span>${speakBtn(w.ex,w.exAudio)}</div></article>`;
 const allWords=()=>allUnits().flatMap(({lv,u})=>[...(u.vocab||[]).map(w=>({...w,lv,unit:u.id,topic:u.titleAr})),...deepWords(lv,u.id).map(w=>({...w,lv,unit:u.id,topic:u.titleAr}))]);
 const store={get(k,d){try{const v=localStorage.getItem('mf.'+k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem('mf.'+k,JSON.stringify(v))}catch(e){}}};
-const DEFSTATE={xp:0,done:{},tests:{},gates:{},certificates:{},srs:{},streak:0,lastDay:'',badges:[],plan:null,placement:'',writing:{},lessonDone:{},resetAt:0};
+/* Round-9 games cap: 60 XP/day across ALL games (= two perfect games;
+   a lesson pays 50, so games supplement study, never replace/farm it).
+   Ledger lives in state so it syncs and resets/imports with progress. */
+const GAME_XP_DAILY_CAP=60;
+const DEFSTATE={xp:0,done:{},tests:{},gates:{},certificates:{},srs:{},streak:0,lastDay:'',gameXpDay:'',gameXpToday:0,badges:[],plan:null,placement:'',writing:{},lessonDone:{},resetAt:0};
 function cleanState(v){const o=(v&&typeof v==='object'&&!Array.isArray(v))?v:{};
  const obj=x=>(x&&typeof x==='object'&&!Array.isArray(x))?x:{};
  const num=(x,lo,hi)=>Number.isFinite(+x)?Math.min(hi,Math.max(lo,+x)):lo;
@@ -49,6 +53,9 @@ function cleanState(v){const o=(v&&typeof v==='object'&&!Array.isArray(v))?v:{};
  const badges=['first','ten','half','all','xp500','xp2000','streak7'];
  return{xp:Math.round(num(o.xp,0,1000000)),done:scores,tests,gates,certificates,srs,
  streak:Math.round(num(o.streak,0,3650)),lastDay:dateOk(o.lastDay)?o.lastDay:'',
+ /* day+amount are a pair: an amount without a valid day is meaningless */
+ gameXpDay:dateOk(o.gameXpDay)?o.gameXpDay:'',
+ gameXpToday:dateOk(o.gameXpDay)?Math.round(num(o.gameXpToday,0,GAME_XP_DAILY_CAP)):0,
  badges:Array.isArray(o.badges)?o.badges.filter(x=>badges.includes(x)):[],
  plan:(obj(o.plan).days||LEVELS.includes(obj(o.plan).level))?(()=>{const pl=obj(o.plan),
    lv=LEVELS.includes(pl.level)?pl.level:'',tg=LEVELS.includes(pl.target)?pl.target:lv;
@@ -81,13 +88,33 @@ const save=()=>{store.set('state',state);
 function fmtDay(d){return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
 function today(){return fmtDay(new Date())}
 function addDaysLocal(n){const d=new Date();d.setDate(d.getDate()+n);return fmtDay(d)}
-function touchStreak(){const t=today();if(state.lastDay!==t){state.streak=state.lastDay===addDaysLocal(-1)?state.streak+1:1;state.lastDay=t;save()}}
+/* A streak is only alive if last activity was today or yesterday;
+   older (or undated) values are history, not a current streak. */
+function currentStreak(){return(state.lastDay===today()||state.lastDay===addDaysLocal(-1))?state.streak:0}
+function touchStreak(){const t=today();if(state.lastDay<t){state.streak=state.lastDay===addDaysLocal(-1)?state.streak+1:1;state.lastDay=t;save()}}
 function addXP(n,why){if(n>0){state.xp+=n;touchStreak();checkBadges();save();toast(`+${n} XP ${why||''}`)}}
+const gameXpUsedToday=()=>state.gameXpDay===today()?Math.min(GAME_XP_DAILY_CAP,Math.max(0,state.gameXpToday||0)):0;
+const gameXpStatusText=()=>{const used=gameXpUsedToday();
+ return used>=GAME_XP_DAILY_CAP
+  ?`XP الألعاب النهاردة: ${used}/${GAME_XP_DAILY_CAP} — وصلت للحد اليومي، العب براحتك وXP الألعاب يرجع بكرة.`
+  :`XP الألعاب النهاردة: ${used}/${GAME_XP_DAILY_CAP} — فاضل ${GAME_XP_DAILY_CAP-used} XP من الألعاب النهاردة.`};
+/* Partial award at the cap boundary; capped play still counts as a
+   study day for the streak, and score/best handling stays with caller. */
+function addGameXP(n,why,winMsg){n=Math.max(0,Math.round(n||0));
+ const used=gameXpUsedToday(),award=Math.min(n,GAME_XP_DAILY_CAP-used);
+ state.gameXpDay=today();state.gameXpToday=used+award;save();
+ if(award>0){addXP(award,why);
+  if(award<n)toast(`+${award} XP ${why||''} — ${winMsg?winMsg+' ':''}وصلت لحد ألعاب النهاردة (${GAME_XP_DAILY_CAP} XP)، والباقي يرجع بكرة`);
+  else if(winMsg)toast(winMsg)}
+ else if(n>0){touchStreak();save();
+  toast(`${winMsg?winMsg+' ':''}وصلت لحد XP الألعاب النهاردة (${GAME_XP_DAILY_CAP}) — العب براحتك، وXP الألعاب يرجع بكرة`)}
+ const el=$('#gameXpStatus');if(el)el.textContent=gameXpStatusText();
+ return award}
 /* Stage 93: best score is kept; XP full on first pass, small on repeats. */
 const bestTest=(k,pct)=>{const prev=state.tests[k];if(prev==null||pct>prev)state.tests[k]=pct;return prev};
 const xpRepeat=(prev,full,threshold=70)=>(prev==null||prev<threshold)?full:Math.max(1,Math.round(full/10));
-function checkBadges(){const done=Object.keys(state.done).length;const b=[['first','أول وحدة',done>=1],['ten','10 وحدات',done>=10],['half','نص الطريق',done>=36],['all','C2 كامل',done>=72],['xp500','500 XP',state.xp>=500],['xp2000','2000 XP',state.xp>=2000],['streak7','أسبوع متواصل',state.streak>=7]];
- state.badges=b.filter(x=>x[2]).map(x=>x[0]);}
+function checkBadges(){const done=Object.keys(state.done).length;const b=[['first','أول وحدة',done>=1],['ten','10 وحدات',done>=10],['half','نص الطريق',done>=36],['all','C2 كامل',done>=72],['xp500','500 XP',state.xp>=500],['xp2000','2000 XP',state.xp>=2000],['streak7','أسبوع متواصل',currentStreak()>=7]];
+ state.badges=[...new Set([...(state.badges||[]),...b.filter(x=>x[2]).map(x=>x[0])])];}
 let toastT;function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('show');clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove('show'),2600)}
 /* ===== Stage 33: explanation dialect option — Egyptian (default) / Fusha =====
    The site's explanations are written in Egyptian Arabic. Choosing Fusha
@@ -592,6 +619,7 @@ function setTheme(t,srcEl){const root=document.documentElement;
  const hb=$('#themeBtn');
  hb.setAttribute('aria-pressed',String(dark));
  hb.setAttribute('aria-label',dark?'تفعيل الوضع النهاري':'تفعيل الوضع الليلي');
+ syncSettingsControls(t);
  if(_themeFx)_themeFx.finish();
  if(matchMedia('(prefers-reduced-motion: reduce)').matches||!document.body.animate){
   root.dataset.theme=t;return}
@@ -630,16 +658,21 @@ function setTheme(t,srcEl){const root=document.documentElement;
  setTimeout(()=>fx.finish(),900)}
 $('#themeBtn').onclick=e=>{const cur=_themeFx?_themeFx.target:document.documentElement.dataset.theme;
  setTheme(cur==='dark'?'light':'dark',e.currentTarget)};
-document.addEventListener('click',e=>{const b=e.target.closest('[data-theme-opt]');if(!b)return;
- setTheme(b.dataset.themeOpt,b);
- $$('[data-theme-opt]').forEach(o=>{const on=o===b;o.classList.toggle('on',on);
-  o.setAttribute('aria-pressed',String(on));
-  const c=o.querySelector('.settings-opt-check');if(c)c.innerHTML=on?icon('check'):''})});
-document.addEventListener('click',e=>{const b=e.target.closest('[data-sound-opt]');if(!b)return;
- muted=b.dataset.soundOpt==='off';store.set('muted',muted);
- $$('[data-sound-opt]').forEach(o=>{const on=o===b;o.classList.toggle('on',on);
-  o.setAttribute('aria-pressed',String(on));
+/* Settings row icons + segmented checks must follow state wherever it
+   changed (settings page OR header theme button), never go stale.
+   themeArg: dataset.theme swaps mid-animation, so callers pass target. */
+function syncSettingsControls(themeArg){
+ const theme=themeArg||(_themeFx?_themeFx.target:document.documentElement.dataset.theme);
+ const segSync=(sel,val)=>$$(sel).forEach(o=>{const on=o.dataset.themeOpt===val||o.dataset.soundOpt===val;
+  o.classList.toggle('on',on);o.setAttribute('aria-pressed',String(on));
   const c=o.querySelector('.settings-opt-check');if(c)c.innerHTML=on?icon('check'):''});
+ segSync('[data-theme-opt]',theme);segSync('[data-sound-opt]',muted?'off':'on');
+ const ti=$('[data-settings-icon="theme"]');if(ti)ti.innerHTML=icon(theme==='dark'?'moon':'sun');
+ const si=$('[data-settings-icon="sound"]');if(si)si.innerHTML=icon(muted?'volx':'volume')}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-theme-opt]');if(!b)return;
+ setTheme(b.dataset.themeOpt,b)});
+document.addEventListener('click',e=>{const b=e.target.closest('[data-sound-opt]');if(!b)return;
+ muted=b.dataset.soundOpt==='off';store.set('muted',muted);syncSettingsControls();
  toast(muted?'أصوات التنبيه مقفولة':'أصوات التنبيه شغالة')});
 /* Stage 151: side drawer deleted entirely — the gear opens the
    full settings page; no slide-in panel anywhere. */
@@ -2638,7 +2671,7 @@ function viewProfile(){
    <div class="tt-stats" aria-label="ملخص تقدمك">
     <div><strong>${done}</strong><small>وحدة</small></div>
     <div><strong>${state.xp}</strong><small>نقطة</small></div>
-    <div><strong>${state.streak}</strong><small>يوم متتالي</small></div>
+    <div><strong>${currentStreak()}</strong><small>يوم متتالي</small></div>
    </div>
   </div>
   ${profileCertificatesHTML()}
@@ -3173,12 +3206,12 @@ function viewSettings(){
     <span>${t('شرح الفرنساوي بالعامية المصرية ولا بالفصحى لما لغة الموقع عربي','How French is explained when the site language is Arabic')}</span></div>
     ${seg('data-explain',explainMode,[['eg',t('عامية مصرية','Egyptian')],['fusha',t('فصحى','Fusha')]])}
    </div>
-   <div class="settings-row"><span class="settings-row-icon">${icon(dark?'moon':'sun')}</span>
+   <div class="settings-row"><span class="settings-row-icon" data-settings-icon="theme">${icon(dark?'moon':'sun')}</span>
     <div class="settings-row-text"><strong>${t('المظهر','Appearance')}</strong>
     <span>${t('الوضع النهاري ولا الوضع الليلي','Light mode or dark mode')}</span></div>
     ${seg('data-theme-opt',dark?'dark':'light',[['light',t('نهاري','Light')],['dark',t('ليلي','Dark')]])}
    </div>
-   <div class="settings-row"><span class="settings-row-icon">${icon('volume')}</span>
+   <div class="settings-row"><span class="settings-row-icon" data-settings-icon="sound">${icon(muted?'volx':'volume')}</span>
     <div class="settings-row-text"><strong>${t('أصوات التنبيه','Alert sounds')}</strong>
     <span>${t('صوت الصح والغلط في التمارين','Right/wrong sounds in exercises')}</span></div>
     ${seg('data-sound-opt',muted?'off':'on',[['on',t('شغالة','On')],['off',t('مقفولة','Off')]])}
@@ -3336,6 +3369,7 @@ function viewReview(){const due=dueCards();const total=Object.keys(state.srs).le
 function viewGames(){let level=state.placement||'A1';
  main.innerHTML=`<h2 class="title">${icon('game','section-icon')} الألعاب</h2>
  <p class="muted">خمس ألعاب مفردات بصوت فرنسي مسجل. اختر مستواك وابدأ أي لعبة.</p>
+ <p class="muted" id="gameXpStatus" role="status">${gameXpStatusText()}</p>
  <div class="filter-pills" role="group" aria-label="مستوى الألعاب">
  ${LEVELS.map(l=>`<button type="button" data-game-lv="${l}" aria-pressed="${l===level}">${l}</button>`).join('')}
  </div>
@@ -3366,7 +3400,7 @@ function viewGames(){let level=state.placement||'A1';
     if(a.dataset.k===b.dataset.k){a.disabled=b.disabled=true;a.classList.add('right');b.classList.add('right');
      score++;$('#memScore').textContent=score;beep(true);
      const w=words.find(x=>x.fr===a.dataset.k);if(w)speak(w.base,false,w.audio);
-     if(score===6){addXP(30,'للفوز في لعبة الذاكرة');toast('كسبت لعبة الذاكرة!')}}
+     if(score===6)addGameXP(30,'للفوز في لعبة الذاكرة','كسبت لعبة الذاكرة!')}
     else{lock=true;beep(false);setTimeout(()=>{a.textContent=b.textContent='؟';lock=false},800)}}})};
  startMemory();
  $('#memRestart').onclick=startMemory;
@@ -3380,14 +3414,14 @@ function viewGames(){let level=state.placement||'A1';
     options:opts,answer:opts.indexOf(w.ar),
     why:`الكلمة هي «${w.fr}» ومعناها: ${w.ar}.`}});
   $('#listenBox').innerHTML=ex.map(exerciseHTML).join('');
-  wireExercises($('#listenBox'),ex,c=>addXP(c*3,'للعبة السمع'))};
+  wireExercises($('#listenBox'),ex,c=>addGameXP(c*3,'للعبة السمع'))};
  $('#genderBtn').onclick=()=>{const words=sample(pool().filter(w=>w.gender==='مذكر'||w.gender==='مؤنث'),10);
   const ex=words.map(w=>{const bare=w.fr.replace(/^(le |la |les |l['’])/,'' );
    return{q:`<span class="fr" lang="fr"><strong>${esc(bare)}</strong></span> (${esc(w.ar)}) — مذكر ولا مؤنث؟ ${speakBtn(w.base,w.audio)}`,
     options:['مذكر (le)','مؤنث (la)'],answer:w.gender==='مذكر'?0:1,
     why:`الصواب: «${w.fr}» — ${w.gender}. احفظ الكلمة دايمًا مع أداتها.`}});
   $('#genderBox').innerHTML=ex.map(exerciseHTML).join('');
-  wireExercises($('#genderBox'),ex,c=>addXP(c*3,'للعبة المذكر والمؤنث'))};
+  wireExercises($('#genderBox'),ex,c=>addGameXP(c*3,'للعبة المذكر والمؤنث'))};
  const showDictBest=()=>{const b=store.get('gameBest',{})['dict-'+level];
   $('#dictBest').textContent=b!=null?`أحسن نتيجة ليك في ${level}: ${b}/10.`:'لسه ما لعبتش المستوى ده.'};
  showDictBest();
@@ -3400,12 +3434,12 @@ function viewGames(){let level=state.placement||'A1';
    if(c>(best['dict-'+level]??-1)){best['dict-'+level]=c;store.set('gameBest',best)}
    $('#dictBox').insertAdjacentHTML('beforeend',
     `<div class="card" style="text-align:center"><h3>نتيجة الإملاء: ${c}/10</h3><p class="muted">${c>=8?'ودنك وإملاؤك ممتازين في المستوى ده.':c>=5?'كويس — راجع الكلمات اللي غلطت فيها فوق واسمعها تاني.':'اسمع كل كلمة ببطء (زر «بطيء») واكتبها تاني، هتتحسن بسرعة.'}</p></div>`);
-   showDictBest();addXP(c*3,'للعبة الإملاء')})};
+   showDictBest();addGameXP(c*3,'للعبة الإملاء')})};
  $('#speedBtn').onclick=()=>{const ex=quizFromWords(pool(),10);const t0=Date.now();
   $('#speedBox').innerHTML=ex.map(exerciseHTML).join('');
   wireExercises($('#speedBox'),ex,(c,t)=>{const sec=Math.round((Date.now()-t0)/1000);
    $('#speedBox').insertAdjacentHTML('beforeend',`<div class="card" style="text-align:center"><h3>${c}/${t} في ${sec} ثانية</h3></div>`);
-   addXP(c*3,'لتحدي السرعة')})}}
+   addGameXP(c*3,'لتحدي السرعة')})}}
 function viewDashboard(){const done=Object.keys(state.done).length;checkBadges();
  const badgeNames={first:'أول وحدة',ten:'10 وحدات',half:'نص الطريق',all:'C2 كامل',xp500:'500 XP',xp2000:'2000 XP',streak7:'أسبوع متواصل'};
  const nxt=nextUnit(),due=dueCards().length;
@@ -3434,7 +3468,7 @@ function viewDashboard(){const done=Object.keys(state.done).length;checkBadges()
  </div>
  <div class="grid c4">
  <div class="card"><div class="stat">${state.xp}</div>XP</div>
- <div class="card"><div class="stat">${state.streak} ${icon('flame')}</div>أيام متواصلة</div>
+ <div class="card"><div class="stat">${currentStreak()} ${icon('flame')}</div>أيام متواصلة</div>
  <div class="card"><div class="stat">${done}/72</div>وحدة مكتملة</div>
  <div class="card"><div class="stat">${Object.keys(state.srs).length}</div>بطاقة مراجعة</div></div>
  <section class="block"><h3>تقدم المستويات</h3><div class="level-progress">${LEVELS.map(lv=>`<div class="level-progress-row"><a href="#/level/${lv}">${lv}</a><span class="progress" role="progressbar" aria-label="تقدم مستوى ${lv}" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${levelProgress(lv)}"><i style="width:${levelProgress(lv)}%"></i></span><strong>${levelProgress(lv)}%</strong></div>`).join('')}</div></section>
@@ -4278,6 +4312,34 @@ addEventListener('load',()=>setTimeout(()=>{try{
 
 /* ===== Stage 11: homepage order — welcome, levels, curricula, library, graduates, tools (real photography, proven landing patterns) ===== */
 function viewHome(){const done=Object.keys(state.done).length;const due=dueCards().length;
+ const nxt=nextUnit(),streak=currentStreak();
+ const returning=!!(done||due||state.placement||state.xp>0||streak);
+ /* CTA follows the learner, not the brochure: review first when due,
+    then continue where they stopped; placement only for newcomers
+    (or as secondary for someone who played but never placed). */
+ const cta=due
+  ?`<a class="btn gold big" href="#/review">ابدأ المراجعة (${due} بطاقة)</a>
+   ${nxt?`<a class="btn glass big" href="#/lesson/${nxt.lv}/${nxt.u.id}">كمّل ${nxt.lv} · وحدة ${nxt.u.id}</a>`:`<a class="btn glass big" href="#/dashboard">لوحة تقدمي</a>`}`
+  :done&&nxt
+  ?`<a class="btn gold big" href="#/lesson/${nxt.lv}/${nxt.u.id}">كمّل من حيث وقفت: ${nxt.lv} · وحدة ${nxt.u.id}</a>
+   <a class="btn glass big" href="#/dashboard">لوحة تقدمي</a>`
+  :done
+  ?`<a class="btn gold big" href="#/dashboard">لوحة تقدمي</a>
+   <a class="btn glass big" href="#/exams">امتحانات الأقسام</a>`
+  :state.placement
+  ?`<a class="btn gold big" href="#/lesson/${state.placement}/1">ابدأ من مستواك ${state.placement} · وحدة 1</a>
+   <a class="btn glass big" href="#/levels">تصفح المستويات</a>`
+  :returning
+  ?`<a class="btn gold big" href="#/lesson/A1/1">ابدأ أول درس</a>
+   <a class="btn glass big" href="#/placement">اعرف مستواك في 3 دقائق</a>`
+  :`<a class="btn gold big" href="#/placement">اعرف مستواك في 3 دقائق</a>
+   <a class="btn glass big" href="#/lesson/A1/1">جرّب أول درس</a>`;
+ const streakTxt=streak===1?'يوم واحد':streak===2?'يومين':streak<=10?streak+' أيام':streak+' يوم';
+ const nextParts=[];
+ if(streak)nextParts.push(`${icon('flame')} سلسلتك ${streakTxt}${state.lastDay===today()?' وكمّلت النهاردة':' — ذاكر النهاردة عشان ما تقعش'}`);
+ if(due)nextParts.push(`عندك ${due} بطاقة مراجعة مستحقة النهاردة`);
+ else if(done)nextParts.push(`خلّصت ${done} من 72 وحدة`);
+ else if(state.placement)nextParts.push(`مستواك المقترح ${state.placement}`);
  const welcomeName=(()=>{try{const u=window.MF_AUTH&&MF_AUTH.user&&MF_AUTH.user();if(u&&u.displayName)return u.displayName;return localStorage.getItem('mf.signedIn')==='1'?(localStorage.getItem('mf.displayName')||''):''}catch(e){return ''}})();
  main.innerHTML=`
  <section class="phero">
@@ -4286,10 +4348,8 @@ function viewHome(){const done=Object.keys(state.done).length;const due=dueCards
   <div class="phero-in">
    <h1>${welcomeName?`مرحبًا بك ${esc(welcomeName)}<br>في <span class="phero-brand" dir="ltr">MF</span> لتعلم اللغة الفرنسية`:'مرحبًا بك في <span class="phero-brand" dir="ltr">MF</span><br>لتعلم اللغة الفرنسية'}</h1>
    <p class="phero-sub">منهج كامل على إطار CEFR الأوروبي، مشروح بالعربي، بصوت فرنسي مسجل وتمارين وامتحانات.</p>
-   <div class="hero-cta"><a class="btn gold big" href="#/placement">اعرف مستواك في 3 دقائق</a>
-   <a class="btn glass big" href="#/lesson/A1/1">جرّب أول درس</a></div>
-   ${done||due?`<p class="phero-next">أهلًا بيك من جديد${due?` — عندك ${due} بطاقة مراجعة مستحقة النهاردة`:''}.
-   <a href="${due?'#/review':'#/dashboard'}">${due?'ابدأ المراجعة':'كمّل من حيث وقفت'} ←</a></p>`:''}
+   <div class="hero-cta">${cta}</div>
+   ${returning&&nextParts.length?`<p class="phero-next">أهلًا بيك من جديد — ${nextParts.join(' · ')}.</p>`:''}
   </div>
  </section>
  <section class="block reveal">
