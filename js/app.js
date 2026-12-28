@@ -1,5 +1,5 @@
 'use strict';
-const MF_BUILD=236;
+const MF_BUILD=237;
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const LEVELS=['A1','A2','B1','B2','C1','C2'];
@@ -1385,7 +1385,7 @@ function readingExercise(lv,used){const u=used?pickUnused(D[lv].units,used,x=>x.
    data/exam78.js, lazy-loaded only on exam routes so first paint stays
    light. Fallbacks keep exams working if that file ever fails to load. */
 const DOC_LINES={A1:4,A2:5,B1:6,B2:6,C1:8,C2:8};
-window.MF78={D,deepUnit,sample,shuffle,optsFor,esc,icon,DOC_LINES,
+window.MF78={D,LEVELS,deepUnit,sample,shuffle,optsFor,esc,icon,DOC_LINES,
  listeningExercise,readingExercise,onRouteCleanup,beep,toast};
 const listeningDocExercises=(lv,docs)=>window.MF78F
  ?MF78F.listeningDocExercises(lv,docs)
@@ -1407,33 +1407,40 @@ function skillBarsHTML(scores){return `<div class="skill-bars">${Object.entries(
  <span class="progress" role="progressbar" aria-label="${SKILLS[k]?SKILLS[k][0]:k}" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${pct}"><i style="width:${pct}%"></i></span>
  <strong>${v.c}/${v.t} · ${pct}%</strong><span class="muted">(${Math.round(pct/4)}/25)</span></div>`}).join('')}</div>`}
 
+
+const placementExercises=()=>window.MF78F?MF78F.placementExercises():[];
 function viewPlacement(){
- /* Multi-skill: 4 questions per level (vocab, grammar, listening, reading) = 24 */
- let ex=[];
- LEVELS.forEach(lv=>{ex.push(vocabExercise(lv),grammarExercise(lv),listeningExercise(lv),readingExercise(lv))});
+ const ex=placementExercises();
  main.innerHTML=`<div class="card"><h2 class="title">${icon('target','section-icon')} اختبار تحديد المستوى</h2>
- <p>اختبار مهارات متعددة: <strong>24 سؤال</strong> — من كل مستوى (A1 لحد C2) سؤال مفردات وقواعد واستماع وقراءة وفهم.
- أسئلة الاستماع بصوت فرنسي مسجل، شغّله وبطّئه لو احتجت. جاوب بصدق من غير تخمين كتير، وهنقولك تبدأ منين وليه.</p>
- <div class="skill-chips">${['vocab','grammar','listening','reading'].map(k=>`<span class="pill">${icon(SKILLS[k][1])} ${SKILLS[k][0]}</span>`).join('')}</div>
+ <p>اختبار قوي على منطق <strong>CEFR وDELF/DALF</strong>: <strong>${ex.length} سؤال</strong> — 9 أسئلة من كل مستوى من A1 لحد C2: نص قراءة بأسئلة تفاصيل واستنتاج، قواعد ومفردات وصياغة في سياق، ووثيقة استماع بصوت مسجل تسمعها <strong>مرتين بس</strong> زي الامتحان الحقيقي.</p>
+ <p>مفيش تصحيح أثناء الحل، وتقدر تغيّر إجابتك قبل التسليم. الوقت <strong>50 دقيقة</strong>. المستوى يتحسب متقن بس لو جبت <strong>7 من 9 على الأقل</strong> ومفيش مهارة واقعة منك، فمفيش مستوى هيتخطى بالحظ.</p>
+ <div class="skill-chips">${['listening','reading','grammar','vocab','writing'].map(k=>`<span class="pill">${icon(SKILLS[k][1])} ${SKILLS[k][0]}</span>`).join('')}</div>
+ <p class="muted">الاختبار بيقيس الفهم واستخدام اللغة بدقة. الكتابة والتحدث الحر محتاجين تصحيح بشري، فالنتيجة نقطة بداية صادقة مش شهادة مستوى رسمية.</p>
  <p><button class="btn gold" id="startP">ابدأ الاختبار</button></p></div>`;
  $('#startP').onclick=()=>{
   main.innerHTML=`<h2 class="title">${icon('target','section-icon')} اختبار تحديد المستوى</h2>
   <div class="exam-bar"><span id="pProgress">جاوبت 0 من ${ex.length}</span>
-  <span class="progress" role="progressbar" aria-label="تقدم الاختبار" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i id="pBar" style="width:0%"></i></span></div>
-  <div id="qBox">${ex.map(exerciseHTML).join('')}</div><div id="qResult"></div>`;
-  wireExercises($('#qBox'),ex,(c,t,results)=>{
+  <span class="progress" role="progressbar" aria-label="تقدم الاختبار" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i id="pBar" style="width:0%"></i></span>
+  <strong id="pTimer" aria-label="الوقت المتبقي">50:00</strong></div>
+  <div id="qBox">${ex.map(exerciseHTML).join('')}</div>
+  <p><button class="btn gold big" id="submitP">سلّم الاختبار وشوف نتيجتك</button></p><div id="qResult"></div>`;
+  let submitted=false,left=50*60;
+  const wired=wireExercises($('#qBox'),ex,(c,t,results)=>{
+   submitted=true;clearInterval(timer);
    const pct=Math.round(c/t*100);
    const perLevel={},perSkill=skillScores(ex,results);
-   LEVELS.forEach(l=>perLevel[l]={c:0,t:0});
-   ex.forEach((e,i)=>{perLevel[e.lv].t++;if(results[i])perLevel[e.lv].c++});
-   /* recommended = first level not yet mastered (>=3 of its 4 skill questions) */
-   const allMastered=LEVELS.every(l=>perLevel[l].c>=3);
-   const rec=LEVELS.find(l=>perLevel[l].c<3)||'C2';
-   const mastered=LEVELS.filter(l=>perLevel[l].c>=3);
-   const prevPlace=bestTest('placement',pct);
-   const keptBest=prevPlace!=null&&(prevPlace>pct||(prevPlace===pct&&state.placement&&LEVELS.indexOf(state.placement)>LEVELS.indexOf(rec)));
-   if(!keptBest||!state.placement)state.placement=rec;
-   save();
+   LEVELS.forEach(l=>perLevel[l]={c:0,t:0,skills:{}});
+   ex.forEach((e,i)=>{const L=perLevel[e.lv];L.t++;if(results[i])L.c++;
+    const k=e.skill||'vocab';L.skills[k]=L.skills[k]||{c:0,t:0};L.skills[k].t++;if(results[i])L.skills[k].c++});
+   const masteredLv=l=>{const L=perLevel[l];
+    return L.c>=7&&Object.values(L.skills).every(v=>v.c*2>=v.t)};
+   const mastered=LEVELS.filter(masteredLv);
+   const allMastered=mastered.length===LEVELS.length;
+   const rec=LEVELS.find(l=>!masteredLv(l))||'C2';
+   const first=state.tests.placement==null;
+   /* New calibrated standard replaces any old easy-test result. */
+   state.tests.placement=pct;state.placement=rec;save();
+   $('#submitP').disabled=true;
    $('#qResult').innerHTML=`<div class="card"><div class="celebrate" style="text-align:center">${icon(pct>=60?'trophy':'heart')}</div>
    <h3 style="text-align:center">نتيجتك ${c}/${t} (${pct}%)</h3>
    <h4>نتيجتك في كل مهارة</h4>${skillBarsHTML(perSkill)}
@@ -1441,20 +1448,29 @@ function viewPlacement(){
    <div class="skill-bars">${LEVELS.map(l=>{const v=perLevel[l],pc=Math.round(v.c/v.t*100);
      return `<div class="skill-row"><span class="skill-name"><strong>${l}</strong></span>
      <span class="progress" role="progressbar" aria-label="مستوى ${l}" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${pc}"><i style="width:${pc}%"></i></span>
-     <strong>${v.c}/${v.t}</strong><span class="muted">${v.c>=3?'متقنه':'لسه محتاج شغل'}</span></div>`}).join('')}</div>
-   <p>المستوى المقترح ليك: <strong style="font-size:1.6rem">${state.placement}</strong>
-   ${allMastered?'— جبت 3 من 4 على الأقل في كل المستويات لحد C2، فابدأ من C2 وراجع اللي وقع منك، واعرف إن الاختبار القصير ده مش شهادة مستوى.'
-    :mastered.length?`— أول مستوى ما جبتش فيه 3 من 4 هو ${rec}، فهو نقطة بدايتك. ${mastered.some(l=>LEVELS.indexOf(l)>LEVELS.indexOf(rec))?'خد بالك: نتيجتك مش متسلسلة (فيه مستويات أعلى جبت فيها أحسن من مستويات أقل)، فابدأ من الأقل اللي وقع منك وما تتخطاهوش.':'المستويات اللي قبلها جبت فيها 3 من 4 على الأقل.'}`
-    :'— ابدأ من الأساس وامشِ بالترتيب.'}</p>
-   ${keptBest?`<p class="feedback">نتيجتك المرة دي (${pct}%) أقل من أحسن نتيجة سابقة (${prevPlace}%)، فاحتفظنا بالمستوى المقترح من أحسن محاولة: ${state.placement}.</p>`:''}
-   <p class="muted">ابدأ من وحدة 1 في ${state.placement} وامشِ بالترتيب لحد 12، وبعدها امتحان المستوى ثم المستوى اللي بعده. أحسن نتيجة اتسجلت في لوحتك.</p>
-   <p><a class="btn gold" href="#/level/${state.placement}">افتح خطة ${state.placement} بالترتيب</a>
+     <strong>${v.c}/${v.t}</strong><span class="muted">${masteredLv(l)?'متقنه':'لسه محتاج شغل'}</span></div>`}).join('')}</div>
+   <p>المستوى المقترح ليك: <strong style="font-size:1.6rem">${rec}</strong>
+   ${allMastered?'— جبت 7 من 9 على الأقل في كل المستويات لحد C2 ومن غير مهارة واقعة، فابدأ من C2 وراجع اللي وقع منك. الاختبار ده مش شهادة مستوى رسمية.'
+    :mastered.length?`— أول مستوى ما أتقنتوش بمعيار 7 من 9 هو ${rec}، فهو نقطة بدايتك الحقيقية. ${mastered.some(l=>LEVELS.indexOf(l)>LEVELS.indexOf(rec))?'خد بالك: نتيجتك مش متسلسلة، فيه مستويات أعلى أحسن من مستويات أقل، فابدأ من الأقل اللي وقع منك وما تتخطاهوش.':'المستويات اللي قبله أتقنتها بمعيار الاختبار.'}`
+    :'— ابدأ من الأساس وامشِ بالترتيب، وده طبيعي وصادق أحسن من مستوى عالي بالحظ.'}</p>
+   <p class="muted">ابدأ من وحدة 1 في ${rec} وامشِ بالترتيب لحد 12، وبعدها امتحان المستوى ثم المستوى اللي بعده. نتيجتك اتسجلت في لوحتك، والإجابات الصح باينة فوق كل سؤال للمراجعة.</p>
+   <p><a class="btn gold" href="#/level/${rec}">افتح خطة ${rec} بالترتيب</a>
    <a class="btn ghost" href="#/plan">اعمل خطة دراسة على قد وقتك</a></p></div>`;
    $('#qResult').scrollIntoView({behavior:'smooth',block:'start'});
-   if(prevPlace==null)addXP(20,'لاختبار المستوى');else addPracticeXP(5,'لاختبار المستوى')},
-  {onProgress:(a,t)=>{const el=$('#pProgress');if(el)el.textContent=`جاوبت ${a} من ${t}`;
+   if(first)addXP(20,'لاختبار المستوى');else addPracticeXP(5,'لاختبار المستوى')},
+  {exam:true,onProgress:(a,t)=>{const el=$('#pProgress');if(el)el.textContent=`جاوبت ${a} من ${t}`;
     const bar=$('#pBar');if(bar){bar.style.width=Math.round(a/t*100)+'%';
-     bar.parentElement.setAttribute('aria-valuenow',String(Math.round(a/t*100)))}}})}}
+     bar.parentElement.setAttribute('aria-valuenow',String(Math.round(a/t*100)))}}});
+  const timer=setInterval(()=>{if(submitted){clearInterval(timer);return}
+   left--;const el=$('#pTimer');
+   if(el)el.textContent=String(Math.floor(left/60)).padStart(2,'0')+':'+String(left%60).padStart(2,'0');
+   if(left<=0){clearInterval(timer);toast('خلص الوقت — اتسلّم الاختبار تلقائيًا');wired.finishAll()}},1000);
+  onRouteCleanup(()=>clearInterval(timer));
+  $('#submitP').onclick=()=>{
+   const a=wired.answered();
+   if(a<ex.length&&!confirm(`لسه ما جاوبتش على ${ex.length-a} سؤال. تسلّم كده؟ اللي ما اتجاوبش هيتحسب غلط.`))return;
+   wired.finishAll()}}}
+
 function viewTest(lv,id){id=+id;const u=D[lv]?.units.find(x=>x.id===id);if(!u)return view404();
  const ex=[...quizFromWords(u.vocab.map(w=>({...w,lv})),10),
   ...(u.grammar.quiz||[]).map(q=>({q:`<span class="fr" lang="fr">${esc(q.q)}</span>`,options:q.o,answer:q.a,why:q.why,lv,skill:'grammar'})),
@@ -4737,7 +4753,7 @@ function router(){
    else{main.innerHTML=LOAD_FAIL;
     const rb=$('#loadRetry');if(rb)rb.onclick=()=>router()}});
   applyExplainMode(main);return}
- const gateNeed=page==='placement'?LEVELS.map(l=>'deep'+l):(page==='exam'||page==='exams')&&LEVELS.includes(a)?['deep'+a,'rc','exam78']:page==='grammar'?['foundA','foundB','foundC','gram75']:page==='games'?['deep'+(LEVELS.includes(state.placement)?state.placement:'A1')]:[];
+ const gateNeed=page==='placement'?[...LEVELS.map(l=>'deep'+l),'rc','exam78']:(page==='exam'||page==='exams')&&LEVELS.includes(a)?['deep'+a,'rc','exam78']:page==='grammar'?['foundA','foundB','foundC','gram75']:page==='games'?['deep'+(LEVELS.includes(state.placement)?state.placement:'A1')]:[];
  if(gateNeed.length&&gateNeed.some(n=>!lazyReady(n))){const hash=location.hash;
   main.innerHTML=SKEL('بنجهّز المحتوى كامل… ثواني.');
   Promise.all(gateNeed.map(loadLazy)).then(oks=>{if(location.hash!==hash)return;
@@ -4775,7 +4791,7 @@ function router(){
    [...h.attributes].forEach(at=>h1.setAttribute(at.name,at.value));h1.innerHTML=h.innerHTML;h.replaceWith(h1)}}
  if(page!=='home'&&!main.querySelector('h2'))main.querySelectorAll('h3').forEach(h=>{const n=document.createElement('h2');
    [...h.attributes].forEach(at=>n.setAttribute(at.name,at.value));n.classList.add('h3like');n.innerHTML=h.innerHTML;h.replaceWith(n)});
- const need=page==='curricula'?['curricula']:page==='lesson'&&LEVELS.includes(a)?['extra','rc','tasks84','conv209','deep'+a]:page==='culture'?['culture','slang']:page==='library'?['libA','libB','libC','libX','lib31a','lib31b','lib51','lib73','lib110']:page==='practice'?['practice']:page==='plan'?['hours110']:page==='foundation'?[{A1:'foundA',A2:'foundA',B1:'foundB',B2:'foundB',C1:'foundC',C2:'foundC'}[a]||'foundA','gram75']:page==='grammar'?['foundA','foundB','foundC','gram75']:page==='placement'?LEVELS.map(l=>'deep'+l):(page==='exam'||page==='exams')&&LEVELS.includes(a)?['deep'+a,'rc','exam78']:[];
+ const need=page==='curricula'?['curricula']:page==='lesson'&&LEVELS.includes(a)?['extra','rc','tasks84','conv209','deep'+a]:page==='culture'?['culture','slang']:page==='library'?['libA','libB','libC','libX','lib31a','lib31b','lib51','lib73','lib110']:page==='practice'?['practice']:page==='plan'?['hours110']:page==='foundation'?[{A1:'foundA',A2:'foundA',B1:'foundB',B2:'foundB',C1:'foundC',C2:'foundC'}[a]||'foundA','gram75']:page==='grammar'?['foundA','foundB','foundC','gram75']:page==='placement'?[...LEVELS.map(l=>'deep'+l),'rc','exam78']:(page==='exam'||page==='exams')&&LEVELS.includes(a)?['deep'+a,'rc','exam78']:[];
  if(need.length&&need.some(n=>!lazyReady(n))){const hash=location.hash;
   Promise.all(need.map(loadLazy)).then(oks=>{if(location.hash!==hash||examLock)return;if(_userEngaged&&page!=='lesson')return;
    if(oks.every(Boolean)){_preserveScroll=scrollY;router()}
@@ -5087,8 +5103,8 @@ function viewHome(){const done=Object.keys(state.done).length;const due=dueCards
    <a class="btn glass big" href="#/levels">تصفح المستويات</a>`
   :returning
   ?`<a class="btn gold big" href="#/lesson/A1/1">ابدأ أول درس</a>
-   <a class="btn glass big" href="#/placement">اعرف مستواك في 3 دقائق</a>`
-  :`<a class="btn gold big" href="#/placement">اعرف مستواك في 3 دقائق</a>
+   <a class="btn glass big" href="#/placement">اعرف مستواك الحقيقي</a>`
+  :`<a class="btn gold big" href="#/placement">اعرف مستواك الحقيقي</a>
    <a class="btn glass big" href="#/lesson/A1/1">جرّب أول درس</a>`;
  const enHome=siteLang==='en';
  const streakTxt=enHome?(streak===1?'1 day':streak+' days'):(streak===1?'يوم واحد':streak===2?'يومين':streak<=10?streak+' أيام':streak+' يوم');
