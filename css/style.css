@@ -1259,12 +1259,15 @@ summary:active{filter:brightness(.96)}
    reveal. Concepts only — no third-party code/assets copied. All motion is
    transform/opacity/clip-path, reduced-motion safe, zero new downloads. */
 
-/* Theme flip (Stage 45): heavy circular-reveal motion graphic.
-   Pre-rendered disc in the new theme colour with a gold rim + trailing
-   gold ring, both transform/opacity only (compositor layers), theme
-   swaps under full cover, disc fades to reveal. Hero drift pauses. */
-.theme-disc,.theme-ring{position:fixed;border-radius:50%;pointer-events:none;
-  will-change:transform,opacity;transform:scale(.02)}
+/* Theme flip (Stage 221): ready circular-reveal pattern, pre-warmed
+   256px layers reused forever; page transitions frozen mid-flip so
+   they cannot stall the disc. Transform/opacity only. */
+.theme-disc,.theme-ring{position:fixed;left:0;top:0;width:256px;height:256px;
+  border-radius:50%;pointer-events:none;opacity:0;contain:strict;
+  will-change:transform,opacity;transform:scale(.02);backface-visibility:hidden}
+html.theme-switching *,html.theme-switching *::before,html.theme-switching *::after{
+  transition:none!important}
+html.theme-switching #themeBtn .icon{transition:transform .34s var(--ease),opacity .2s var(--ease)!important}
 .theme-disc{z-index:49}
 .theme-disc.to-dark{background:radial-gradient(circle,#0a1122 0 82%,#13234a 90%,#f59e0b 96%,rgba(245,158,11,0) 100%)}
 .theme-disc.to-light{background:radial-gradient(circle,#f7f6f2 0 82%,#f3e9d2 90%,#f59e0b 96%,rgba(245,158,11,0) 100%)}
@@ -1275,7 +1278,7 @@ html.theme-switching .phero-img{animation-play-state:paused}
    classes start the morph at click, data-theme keeps the end state. */
 #themeBtn{position:relative;overflow:hidden}
 #themeBtn .icon{position:absolute;inset:0;margin:auto;
-  transition:transform .5s var(--ease),opacity .3s var(--ease)}
+  transition:transform .34s var(--ease),opacity .2s var(--ease)}
 #themeBtn .icon-moon{transform:rotate(0) scale(1);opacity:1}
 #themeBtn .icon-sun{display:block;transform:rotate(120deg) scale(.3);opacity:0}
 [data-theme=dark] #themeBtn .icon-moon,html.theme-fx-dark #themeBtn .icon-moon{display:block;transform:rotate(-120deg) scale(.3);opacity:0}

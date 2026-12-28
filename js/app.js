@@ -1,5 +1,5 @@
 'use strict';
-const MF_BUILD=223;
+const MF_BUILD=224;
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const LEVELS=['A1','A2','B1','B2','C1','C2'];
@@ -649,15 +649,24 @@ function syncTop(){const dark=document.documentElement.dataset.theme==='dark';
  tb.setAttribute('aria-pressed',String(dark));
  tb.setAttribute('aria-label',dark?'تفعيل الوضع النهاري':'تفعيل الوضع الليلي');
  decorateNav()}
-/* Stage 45 theme flip: HEAVY visible motion graphic, GPU-smooth.
-   A pre-rendered disc in the NEW theme colour (gold rim) grows from the
-   toggle and covers the screen (transform only, one compositor layer),
-   the theme swaps underneath at full cover, then the disc fades to reveal
-   the new theme. A trailing gold ring adds the motion-graphic feel.
-   No View Transition snapshot (Stage 43 measured ~83ms stall), no
-   clip-path repaint, no layout. ~660ms total. Instant under
-   reduced-motion; rapid clicks finalise cleanly. */
-let _themeFx=null;
+/* Stage 221 theme flip: ready circular-reveal pattern, pre-warmed.
+   The two compositor layers are created and rasterised during idle
+   time, then reused forever — first click no longer pays gradient
+   raster + layer promotion. Page transitions are frozen while the
+   disc grows, so hundreds of background transitions cannot fight
+   the motion. Transform/opacity only, ~430ms total. */
+let _themeFx=null,_themeLayers=null;
+function themeLayers(){if(_themeLayers)return _themeLayers;
+ const mk=cls=>{const el=document.createElement('div');el.className=cls;
+  el.setAttribute('aria-hidden','true');document.body.appendChild(el);return el};
+ _themeLayers={ring:mk('theme-ring'),disc:mk('theme-disc to-dark')};
+ return _themeLayers}
+function warmThemeFx(){if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+ const{ring,disc}=themeLayers();
+ /* Force first raster/promotion now, invisibly, not on first tap. */
+ [ring,disc].forEach(el=>{el.style.opacity='0.001';el.style.transform='scale(.02)'});
+ requestAnimationFrame(()=>requestAnimationFrame(()=>{
+  [ring,disc].forEach(el=>{el.style.opacity='';el.style.transform=''})}))}
 function setTheme(t,srcEl){const root=document.documentElement;
  const dark=t==='dark';
  store.set('theme',t);
@@ -672,37 +681,30 @@ function setTheme(t,srcEl){const root=document.documentElement;
   root.dataset.theme=t;return}
  const r=tb.getBoundingClientRect(),x=r.left+r.width/2,y=r.top+r.height/2;
  const d=Math.ceil(Math.hypot(Math.max(x,innerWidth-x),Math.max(y,innerHeight-y))*2)+8;
- /* 512px pre-rendered disc scaled up by transform: rasterising a
-    full-screen gradient on a phone is the expensive part, scaling a
-    small cached layer is free — and the rim reads as a soft glow. */
- const S=512,sc=d/S;
- const mk=cls=>{const el=document.createElement('div');el.className=cls;
-  el.style.width=el.style.height=S+'px';
-  el.style.left=(x-S/2)+'px';el.style.top=(y-S/2)+'px';
-  document.body.appendChild(el);return el};
- const ring=mk('theme-ring'),disc=mk('theme-disc '+(dark?'to-dark':'to-light'));
+ const S=256,sc=d/S,{ring,disc}=themeLayers();
+ disc.className='theme-disc '+(dark?'to-dark':'to-light');
+ [ring,disc].forEach(el=>{el.getAnimations().forEach(a=>a.cancel());
+  el.style.left=(x-S/2)+'px';el.style.top=(y-S/2)+'px';el.style.opacity='1'});
  root.classList.add('theme-switching',dark?'theme-fx-dark':'theme-fx-light');
  const fx={target:t,done:false};
- const cleanup=()=>{ring.remove();disc.remove();
+ const cleanup=()=>{[ring,disc].forEach(el=>{el.getAnimations().forEach(a=>a.cancel());
+   el.style.opacity='0'});
   root.classList.remove('theme-switching','theme-fx-dark','theme-fx-light');
   if(_themeFx===fx)_themeFx=null};
  fx.finish=()=>{if(fx.done)return;fx.done=true;root.dataset.theme=t;cleanup()};
  _themeFx=fx;
- ring.animate([{transform:'scale(.04)',opacity:.95},
-   {transform:`scale(${sc*1.05})`,opacity:0}],
-  {duration:640,delay:70,easing:'cubic-bezier(.22,1,.36,1)',fill:'forwards'});
- const grow=disc.animate([{transform:'scale(.04)'},
-   {transform:`scale(${sc*.58})`,offset:.55},{transform:`scale(${sc*1.02})`} ],
-  {duration:460,easing:'cubic-bezier(.65,0,.25,1)',fill:'forwards'});
- /* Swap mid-grow: the disc animation runs on the compositor, so the
-    full-page theme repaint happens underneath the expanding disc and
-    never stalls the visible motion or the reveal fade. */
- setTimeout(()=>{if(!fx.done)root.dataset.theme=t},240);
+ ring.animate([{transform:'scale(.03)',opacity:.9},
+   {transform:`scale(${sc*1.04})`,opacity:0}],
+  {duration:430,delay:35,easing:'cubic-bezier(.22,1,.36,1)',fill:'forwards'});
+ const grow=disc.animate([{transform:'scale(.03)'},
+   {transform:`scale(${sc*.62})`,offset:.55},{transform:`scale(${sc*1.02})`}],
+  {duration:320,easing:'cubic-bezier(.65,0,.25,1)',fill:'forwards'});
+ setTimeout(()=>{if(!fx.done)root.dataset.theme=t},165);
  grow.onfinish=()=>{if(fx.done)return;root.dataset.theme=t;
   const fade=disc.animate([{opacity:1},{opacity:0}],
-   {duration:200,easing:'ease-out',fill:'forwards'});
+   {duration:130,easing:'ease-out',fill:'forwards'});
   fade.onfinish=()=>{if(!fx.done){fx.done=true;cleanup()}}};
- setTimeout(()=>fx.finish(),900)}
+ setTimeout(()=>fx.finish(),650)}
 $('#themeBtn').onclick=e=>{const cur=_themeFx?_themeFx.target:document.documentElement.dataset.theme;
  setTheme(cur==='dark'?'light':'dark',e.currentTarget)};
 /* Settings row icons + segmented checks must follow state wherever it
@@ -754,6 +756,7 @@ document.addEventListener('click',e=>{
 /* Stage 151: side drawer deleted entirely — the gear opens the
    full settings page; no slide-in panel anywhere. */
 syncTop();
+{const warm=()=>warmThemeFx();if('requestIdleCallback' in window)requestIdleCallback(warm,{timeout:1200});else setTimeout(warm,350)}
 let routeCleanups=[];
 const onRouteCleanup=fn=>routeCleanups.push(fn);
 function runRouteCleanups(){const fns=routeCleanups;routeCleanups=[];fns.forEach(f=>{try{f()}catch(e){}})}
