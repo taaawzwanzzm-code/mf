@@ -117,3 +117,4 @@ Object.assign(window.MF_EN2,{
 "بعد الأسبوع 12 كمّل بنفس الروتين الأسبوعي لحد الأسبوع":"After week 12, keep the same weekly routine until week",
 ": الوحدات والنصوص بتتقدم، والجلسات ثابتة. كل 6 أسابيع أعد الامتحان الشامل المصغر وقارن نتيجتك بالمرة اللي قبلها.":": the units and texts move forward while the sessions stay the same. Every 6 weeks, retake the mini comprehensive exam and compare your result with the previous one."
 });
+Object.assign(window.MF_EN2,{"شهادة إتمام من MF بنتيجتك في امتحان المستوى.":"An MF completion certificate with your level-exam result.","مرشدون موثّقون وصلوا لمستوى B2 أو أعلى على MF ووافقت الإدارة على ظهورهم هنا. ابعت طلب محادثة أو مكالمة فيديو، والخريج يوافق أو يرفض قبل ما أي تواصل يبدأ.":"Verified mentors who reached B2 or higher on MF and whom the administration approved to appear here. Send a request for a speaking session or video call, and the graduate accepts or declines before any contact begins."});

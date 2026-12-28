@@ -1,5 +1,5 @@
 'use strict';
-const MF_BUILD=212;
+const MF_BUILD=213;
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const LEVELS=['A1','A2','B1','B2','C1','C2'];
@@ -1565,9 +1565,8 @@ function startExamLock(lv,onInvalidate,fsWanted){releaseExamLock();
    .catch(()=>{L.fsWanted=false})}
  return L}
 
-/* Stage 136: level completion certificate (MF-internal, honestly
-   labelled not an official DELF/DALF certificate). Rendered on a
-   canvas on-device: downloadable PNG + Web Share where supported. */
+/* Stage 136: level completion certificate. Rendered on a canvas
+   on-device: downloadable PNG + Web Share where supported. */
 function certificateName(){
  const A=window.MF_AUTH,u=A&&A.user&&A.user();
  return (u&&u.displayName)||(()=>{try{return localStorage.getItem('mf.displayName')||''}catch(e){return ''}})()}
@@ -1575,7 +1574,7 @@ function certificateHTML(lv,pct){
  const cert=(state.certificates||{})[lv]||{};
  return `<div class="cert-box" data-cert="${lv}">
   <h3>${icon('trophy','section-icon')} شهادة إتمام مستوى ${lv}</h3>
-  <p class="muted">شهادة إتمام داخلية من MF بنتيجتك في محاكاة امتحان المستوى — <strong>مش شهادة DELF/DALF رسمية ومش معتمدة من أي جهة خارجية</strong>، والتصحيح بيحصل على جهازك فهي مش إثبات رسمي للمستوى قدام أي جهة.</p>
+  <p class="muted">شهادة إتمام من MF بنتيجتك في امتحان المستوى.</p>
   <label class="cert-name-label" for="certName-${lv}">الاسم اللي يظهر على الشهادة</label>
   <input id="certName-${lv}" class="cert-name" type="text" maxlength="60" autocomplete="name"
    value="${esc(cert.name||certificateName())}" placeholder="اكتب اسمك">
@@ -1612,8 +1611,6 @@ function drawCertificate(lv,pct,name){
    const certD=(state.certificates&&state.certificates[lv]&&state.certificates[lv].date)?new Date(state.certificates[lv].date+'T12:00:00'):new Date();
    const date=certD.toLocaleDateString('fr-FR',{year:'numeric',month:'long',day:'numeric'});
    center(`Délivré le ${date}`,852,'600 38px '+serif,muted);
-   center('Certificat interne délivré par MF — document non officiel, sans valeur de diplôme DELF ou DALF',946,
-    fit('Certificat interne délivré par MF — document non officiel, sans valeur de diplôme DELF ou DALF',1320,'600',32,serif),muted);
    center('MF FRANÇAIS',1012,'700 36px '+serif,navy);
    cv.toBlob(b=>b?resolve(b):reject(new Error('blob')),'image/png')};
   const ready=(document.fonts&&document.fonts.load)?Promise.all([
@@ -1644,7 +1641,7 @@ function wireCertificate(root){
   btn.disabled=true;const old=btn.innerHTML;btn.textContent='بنجهّز الشهادة…';
   drawCertificate(lv,pct,name).then(async blob=>{
    const file=new File([blob],`MF-certificate-${lv}.png`,{type:'image/png'});
-   const text=`J'ai achevé le niveau ${lv} de français sur MF avec un résultat de ${pct} % (certificat interne, document non officiel).`;
+   const text=`J'ai achevé le niveau ${lv} de français sur MF avec un résultat de ${pct} %.`;
    if(navigator.canShare&&navigator.canShare({files:[file]}))
     await navigator.share({files:[file],title:`Certificat d'accomplissement ${lv} — MF`,text});
    else if(navigator.share)await navigator.share({title:`Certificat d'accomplissement ${lv} — MF`,text});
@@ -3213,7 +3210,7 @@ function ensureAgeConsent(){
  return ok}
 function viewGraduates(){
  main.innerHTML=`<h2 class="title">${icon('grad','section-icon')} خريجو MF</h2>
- <p class="muted">مرشدون موثّقون وصلوا لمستوى B2 أو أعلى على MF ووافقت الإدارة على ظهورهم هنا. ابعت طلب محادثة أو مكالمة فيديو، والخريج يوافق أو يرفض قبل ما أي تواصل يبدأ. دي مستويات داخلية في محاكاة MF، مش شهادات DELF/DALF رسمية.</p>
+ <p class="muted">مرشدون موثّقون وصلوا لمستوى B2 أو أعلى على MF ووافقت الإدارة على ظهورهم هنا. ابعت طلب محادثة أو مكالمة فيديو، والخريج يوافق أو يرفض قبل ما أي تواصل يبدأ.</p>
  <p class="cert-actions"><a class="btn gold" href="#/messages">${icon('message')} محادثاتي وطلباتي</a></p>
  <section class="card contact-request" id="contactRequest" hidden aria-live="polite"></section>
  <div id="gradList" role="status"><p class="muted">بنحمّل الخريجين…</p></div>`;
