@@ -676,3 +676,62 @@ Stage 111: data file cap 1750->1900KB for audio-map.js (18,121 entries, lazy-loa
   flows save results, search XSS payload renders as text, and a
   seeded 12,000-card review loads in ~1s. No build bump/commit in
   this round (parent decides).
+
+- Round-21 audit (after build 189, uncommitted): full-route crawl +
+  assets + scoring/performance. Headless Chrome 390px crawled 389
+  hash routes (home/levels/6 level plans/72 lessons/72 unit tests/
+  6 level exams/section exams all kinds/placement/tools/library
+  shelves+kinds+texts/culture/practice/foundation/curricula 12
+  grades+48 units+term/full exams/profile/graduates/messages/
+  developer/settings/legal/404s) opening all 1,154 lesson sections:
+  0 page errors, 0 horizontal overflow, 0 empty/skeleton/broken-image
+  renders, 0 local 4xx (only sandbox ERR_TUNNEL for external
+  fonts/Firebase); back chain home→levels→level→lesson→step→back
+  verified. Asset integrity: audio-map 20,063 entries (17,849 plain
+  + 2,214 sprite), all files exist; every sprite reference in the
+  whole site (14,268 refs / 164 sprite files incl. curricula
+  curr130) has start<end and end within the file's ffprobe duration;
+  18,917 unique plain audio refs, 72/72 videos, manifest icons,
+  photos — 0 missing (fonts are Google-hosted, display=optional).
+  Dictation scoring was positional: one extra/missing word shifted
+  the rest (extra first word 18%, missing first word 0%); now LCS
+  alignment with % over the longer side (extra/missing ≈73–82%,
+  exact/no-accents 100%, dumping the whole dialogue 100%→33%),
+  hyphen/apostrophe tokenization and typed digits ("2" = deux)
+  normalized. Exam/vocab generation on low-end: sample()/optsFor()
+  shuffle-sorted the whole level pool per question and allWords()
+  rebuilt ~11.4k word objects per vocab question/dictionary
+  keystroke (C1 vocab question 5.3ms desktop, ~107ms per 20-question
+  section before DOM); now rejection sampling (distinct
+  indices/values, chi² distractor 99.8/99df, answer-position
+  4.26/3df over 120k, 0 duplicate options, tiny-pool safe) plus
+  cached allWords/levelWords/allPhrases invalidated on any
+  core/lazy load — vocab question ~0.002ms, optsFor pool-1800
+  16.3s→8.8ms per 20k. English mode: 47 main routes 0 errors/
+  overflow LTR; dictionary-load failure used to leave Arabic text
+  in a mirrored LTR layout silently — now Arabic RTL is kept, a
+  bilingual toast shows once, next route retries; curricula exam
+  card Arabic subtitle sat in a .fr element excluded from
+  translation (now conditional), library word counts/message dates
+  follow site language, ~30 dynamic-template fragments added to
+  UI_EN (routes with Arabic fragments 22→18 of 47; remainder are
+  long template sentences/content meanings + developer name).
+  Pronunciation edges: empty/punctuation-only/Arabic/emoji
+  transcripts score 0 without crashing; years now expand
+  ("2026" vs deux mille vingt-six 39%→100%, 1100 likewise);
+  repeated extra words no longer zero a half-correct sentence
+  (extra penalty capped at half the earned credit, 0%→25%);
+  word-pair similarity memoized + transcript capped (270-word
+  scoring 2,855ms→276ms desktop). Funded inside the existing cap
+  by removing verified dead bytes (15 duplicate UI_EN keys, 5
+  duplicate PRON_SOUND_TIPS keys, 15 UI_EN entries identical to
+  en.js) and extracting the duplicated router skeleton/load-fail
+  HTML. No lazy data file changed (en.js stamp ?v=182 untouched).
+  Verified: node --check (app + minified), budgets OK (app.min
+  368.0/368 KB — only ~49 bytes headroom, next round must reclaim
+  before adding; auth.min 29.4/30 KB, precache 603.0/610 KB,
+  19,846 files), Node unit tests (dictation/pronunciation cases,
+  uniformity), post-change EN crawl + EN-blocked + interaction
+  pass (C1 vocab section 20 exercises, dictation check flow, all
+  four games start, dictionary «قهوة»→le café first, 0 errors).
+  No build bump/commit in this round (parent decides).

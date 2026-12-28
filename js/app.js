@@ -1,5 +1,5 @@
 'use strict';
-const MF_BUILD=189;
+const MF_BUILD=190;
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const LEVELS=['A1','A2','B1','B2','C1','C2'];
@@ -28,7 +28,14 @@ const fixGender=w=>{w.gender=genderOf(w);return w};
 const ipaOf=w=>{const ipa=w.ipa||'';return(ipa&&w.base&&w.base.includes(' ')&&!ipa.includes(' '))?ipa.replace(/\/$/,'…/'):ipa};
 const deepWords=(lv,id)=>{const d=deepUnit(lv,id);return d?(d.vocab||[]).map(w=>fixGender({fr:w[0],base:w[1],ar:w[2],gender:w[3],ipa:w[4],ex:w[5],exAr:w[6],audio:w[7]||'',exAudio:w[8]||''})):[]};
 const vocabCardHTML=w=>`<article class="vocab-card"><div class="vocab-head"><span class="vocab-word fr" lang="fr">${esc(w.fr)}</span><span class="gender ${(w.gender||'').includes('مؤنث')?'f':'m'}">${esc(genderOf(w))}</span><span class="vocab-ipa fr" lang="fr">${esc(ipaOf(w))}</span></div><p class="vocab-ar">${esc(w.ar)}</p><p class="vocab-ex fr" lang="fr">${esc(w.ex)}</p><p class="vocab-exar muted">${esc(w.exAr)}</p><div class="vocab-audio"><span class="va-label">الكلمة</span>${speakBtn(w.base,w.audio)}<span class="va-label">الجملة</span>${speakBtn(w.ex,w.exAudio)}</div></article>`;
-const allWords=()=>allUnits().flatMap(({lv,u})=>[...(u.vocab||[]).map(w=>({...w,lv,unit:u.id,topic:u.titleAr})),...deepWords(lv,u.id).map(w=>({...w,lv,unit:u.id,topic:u.titleAr}))]);
+/* Round-21: allWords rebuilt ~11.4k word objects on EVERY vocab
+   question / dictionary keystroke (2.5–5.3ms each on desktop, far
+   worse on a low-end phone). Cache it (+ per-level lists + phrases);
+   any core/lazy data load invalidates, so content is never stale. */
+let _allWords=null,_lvWords={},_allPhrases=null;
+const _wordsStale=()=>{_allWords=null;_lvWords={};_allPhrases=null};
+const allWords=()=>_allWords||(_allWords=allUnits().flatMap(({lv,u})=>[...(u.vocab||[]).map(w=>({...w,lv,unit:u.id,topic:u.titleAr})),...deepWords(lv,u.id).map(w=>({...w,lv,unit:u.id,topic:u.titleAr}))]));
+const levelWords=lv=>_lvWords[lv]||(_lvWords[lv]=allWords().filter(w=>w.lv===lv));
 const store={get(k,d){try{const v=localStorage.getItem('mf.'+k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem('mf.'+k,JSON.stringify(v))}catch(e){}}};
 /* Round-9 games cap: 60 XP/day across ALL games (= two perfect games;
    a lesson pays 50, so games supplement study, never replace/farm it).
@@ -294,13 +301,16 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-explain]')
    original Arabic everywhere. French text, user writing, chat
    messages and profile names/bios are never translated. */
 let siteLang=store.get('sitelang','ar')==='en'?'en':'ar';
-const UI_EN={'المستويات':'Levels','اختبار المستوى':'Placement test','المراجعة':'Review','المراجعة الذكية':'Smart review','القواعد':'Grammar','التصريف':'Conjugation','مدرب التصريف':'Conjugation trainer','النطق':'Pronunciation','ألعاب':'Games','الألعاب':'Games','المكتبة':'Library','لوحتي':'My dashboard','المفردات والقاموس':'Vocabulary & dictionary','خطة الدراسة':'Study plan','لوحة التقدم':'Progress dashboard','البحث':'Search','تعبيرات وثقافة':'Expressions & culture','مكتبة MF: قصص ومحادثات وقراءة':'MF Library: stories & reading','تدريب مكثف لكل مستوى':'Intensive practice','امتحانات الأقسام لكل مستوى':'Section exams','محادثاتي':'My messages','خريجو MF':'MF Graduates','مناهج المدرسة في مصر':'Egypt school curricula','عن الموقع':'About','الخصوصية':'Privacy','المصادر والتراخيص':'Sources & licences','عن المطوّر':'About the developer','الإعدادات':'Settings','لتعلم اللغة الفرنسية':'Learn French','عن MF':'About MF','رجوع':'Back','الرئيسية':'Home','مذكر':'masculine','مؤنث':'feminine','جمع مذكر':'masculine plural','جمع مؤنث':'feminine plural','جمع':'plural','الكلمة':'Word','الجملة':'Sentence','اسمع':'Listen','اسمعها':'Listen','المثال':'Example','صح':'True','غلط':'False','نعم':'Yes','لا':'No','وحدة':'Unit','درس':'Lesson','امتحان':'Exam','سؤال':'Question','إجابة':'Answer','النتيجة':'Score','ابدأ':'Start','كمّل':'Continue','التالي':'Next','السابق':'Previous','إغلاق':'Close','حفظ':'Save','إلغاء':'Cancel','حذف':'Delete','تعديل':'Edit','تسجيل الدخول':'Sign in','تسجيل الخروج':'Sign out','الملف الشخصي':'Profile','مرحبًا بك':'Welcome','مرحبًا بك في':'Welcome to','لغة الموقع':'Site language','لغة الشرح':'Explanation language','عامية مصرية':'Egyptian dialect','فصحى':'Fusha','العربية':'Arabic','المطوّر':'Developer','موثّق':'Verified','شهاداتك':'Your certificates','خطة المستوى':'Level plan','تدريب مكثف':'Intensive practice','أساسيات المستوى':'Level foundations','إكمال المستوى':'Completing the level','امتحان المستوى':'Level exam','اختبار الوحدة':'Unit test','لوحة تقدمي':'My progress','المناهج':'Curricula','صفحة المطوّر':'Developer page','بنحمّل المعلومات…':'Loading…','بنفتح المحادثة…':'Opening the conversation…'};
-Object.assign(UI_EN,{'فحص':'Check','المذكر والمؤنث والجمع':'masculine, feminine and plurals','مستقل':'separate','لكل قسم':'for each section','بأسئلة':'with questions','جديدة':'new','كل مرة':'every time','من بنك':'from the bank','الإعدادات — MF':'Settings — MF','لوحة تقدمي — MF':'My progress — MF','البحث — MF':'Search — MF','مرجع القواعد — MF':'Grammar reference — MF','مدرب التصريف — MF':'Conjugation trainer — MF','تدريب النطق — MF':'Pronunciation practice — MF','المفردات والقاموس — MF':'Vocabulary & dictionary — MF','المستويات A1–C2 — MF':'Levels A1–C2 — MF','MF — تعلّم الفرنسية من الصفر إلى C2':'MF — Learn French from zero to C2','مكتبة MF — قصص ومحادثات وقراءة':'MF Library — stories & reading','مناهج الفرنساوي في مصر — MF':'Egypt school curricula — MF','امتحانات الأقسام — MF':'Section exams — MF','اختبار تحديد المستوى — MF':'Placement test — MF','تخطَّ إلى المحتوى':'Skip to content','مفردات':'vocabulary','المفردات':'Vocabulary','قواعد':'grammar','القواعد':'Grammar','تمارين':'exercises','التمارين':'Exercises','استماع':'listening','قراءة':'reading','كتابة':'writing','محادثة':'speaking','نطق':'pronunciation','كلمة':'word','كلمات':'words','وحدة':'unit','الوحدة':'the unit','مستوى':'level','المستوى':'the level','درس':'lesson','الدرس':'the lesson','امتحان':'exam','اختبار':'test','سؤال':'question','أسئلة':'questions','إجابة':'answer','هدف':'goal','خطة':'plan','مراجعة':'review','المراجعة':'Review','ترم':'term','الترم':'the term','الأول':'first','الثاني':'second','تراكمي':'cumulative','التراكمي':'cumulative','بصوتها':'with audio','في':'in','من':'from','إلى':'to','على':'on','كل':'every','بعد':'after','قبل':'before','مع':'with','عن':'about','لحد':'up to','عشان':'so that','لما':'when','لو':'if','مش':'not','لسه':'still','كده':'like this','دلوقتي':'now','النهارده':'today','بكرة':'tomorrow','أسبوع':'week','يوم':'day','دقيقة':'minute','ساعة':'hour','ساعات':'hours','شهر':'month','سنة':'year','طالب':'student','طلاب':'students','مدرسة':'school','صف':'grade','منهج':'curriculum','مناهج':'curricula','قصة':'story','قصص':'stories','نص':'text','نصوص':'texts','حوار':'dialogue','جملة':'sentence','حرف':'letter','صوت':'sound','معنى':'meaning','ترجمة':'translation','شرح':'explanation','مثال':'example','أمثلة':'examples','قاعدة':'rule','فعل':'verb','أفعال':'verbs','اسم':'noun','صفة':'adjective','ضمير':'pronoun','زمن':'tense','نهاية':'ending','نهايات':'endings','صح':'correct','غلط':'wrong','نتيجة':'score','تقدم':'progress','تقدمك':'your progress','حساب':'account','دخول':'sign-in','مجاني':'free','بالكامل':'completely','فرنساوي':'French','الفرنساوي':'French','فرنسية':'French','الفرنسية':'French','عربي':'Arabic','العربي':'Arabic','بالعربي':'in Arabic','مصري':'Egyptian','مصر':'Egypt','أساسيات':'basics','الأساسيات':'the basics','إضافية':'extra','موسّعة':'expanded','شامل':'comprehensive','كامل':'complete','كاملة':'complete','جديد':'new','أول':'first','آخر':'last','التالي':'next','السابق':'previous','ابدأ':'Start','كمّل':'Continue','افتح':'Open','ادخل':'Enter','شوف':'See','جرّب':'Try','اسمع':'Listen','اقرأ':'Read','اكتب':'Write','قول':'Say','خد':'Take','حط':'Put','سيب':'Leave','استنى':'Wait','ركّز':'Focus','دقائق':'minutes','ثواني':'seconds','مرة':'time','مرات':'times','نقطة':'point','نقاط':'points','شارة':'badge','شهادة':'certificate','خريج':'graduate','خريجون':'graduates','مرشد':'mentor','محادثات':'conversations','رسالة':'message','طلب':'request','موافقة':'approval','حظر':'block','بلاغ':'report','إعدادات':'settings','لغة':'language','اللغة':'the language','موقع':'site','الموقع':'the site','صفحة':'page','قائمة':'menu','رابط':'link','ملف':'file','صورة':'photo','اسم':'name','بريد':'email','كلمة سر':'password'});
+const UI_EN={'اختبار المستوى':'Placement test','المراجعة الذكية':'Smart review','التصريف':'Conjugation','مدرب التصريف':'Conjugation trainer','النطق':'Pronunciation','ألعاب':'Games','الألعاب':'Games','لوحتي':'My dashboard','المفردات والقاموس':'Vocabulary & dictionary','خطة الدراسة':'Study plan','لوحة التقدم':'Progress dashboard','البحث':'Search','تعبيرات وثقافة':'Expressions & culture','مكتبة MF: قصص ومحادثات وقراءة':'MF Library: stories & reading','تدريب مكثف لكل مستوى':'Intensive practice','امتحانات الأقسام لكل مستوى':'Section exams','محادثاتي':'My messages','مناهج المدرسة في مصر':'Egypt school curricula','عن الموقع':'About','المصادر والتراخيص':'Sources & licences','عن المطوّر':'About the developer','الإعدادات':'Settings','لتعلم اللغة الفرنسية':'Learn French','عن MF':'About MF','رجوع':'Back','الرئيسية':'Home','جمع':'plural','الكلمة':'Word','الجملة':'Sentence','اسمعها':'Listen','المثال':'Example','نعم':'Yes','لا':'No','النتيجة':'Score','إغلاق':'Close','حفظ':'Save','إلغاء':'Cancel','حذف':'Delete','تعديل':'Edit','تسجيل الدخول':'Sign in','تسجيل الخروج':'Sign out','الملف الشخصي':'Profile','مرحبًا بك':'Welcome','مرحبًا بك في':'Welcome to','لغة الموقع':'Site language','لغة الشرح':'Explanation language','عامية مصرية':'Egyptian dialect','فصحى':'Fusha','العربية':'Arabic','المطوّر':'Developer','موثّق':'Verified','شهاداتك':'Your certificates','تدريب مكثف':'Intensive practice','أساسيات المستوى':'Level foundations','إكمال المستوى':'Completing the level','اختبار الوحدة':'Unit test','لوحة تقدمي':'My progress','صفحة المطوّر':'Developer page','بنحمّل المعلومات…':'Loading…','بنفتح المحادثة…':'Opening the conversation…'};
+Object.assign(UI_EN,{'فحص':'Check','المذكر والمؤنث والجمع':'masculine, feminine and plurals','مستقل':'separate','لكل قسم':'for each section','بأسئلة':'with questions','جديدة':'new','كل مرة':'every time','من بنك':'from the bank','الإعدادات — MF':'Settings — MF','لوحة تقدمي — MF':'My progress — MF','البحث — MF':'Search — MF','مدرب التصريف — MF':'Conjugation trainer — MF','تدريب النطق — MF':'Pronunciation practice — MF','المفردات والقاموس — MF':'Vocabulary & dictionary — MF','المستويات A1–C2 — MF':'Levels A1–C2 — MF','MF — تعلّم الفرنسية من الصفر إلى C2':'MF — Learn French from zero to C2','مكتبة MF — قصص ومحادثات وقراءة':'MF Library — stories & reading','مناهج الفرنساوي في مصر — MF':'Egypt school curricula — MF','امتحانات الأقسام — MF':'Section exams — MF','اختبار تحديد المستوى — MF':'Placement test — MF','تخطَّ إلى المحتوى':'Skip to content','المفردات':'Vocabulary','قواعد':'grammar','القواعد':'Grammar','تمارين':'exercises','استماع':'listening','قراءة':'reading','كتابة':'writing','محادثة':'speaking','نطق':'pronunciation','كلمة':'word','كلمات':'words','وحدة':'unit','الوحدة':'the unit','مستوى':'level','المستوى':'the level','درس':'lesson','الدرس':'the lesson','امتحان':'exam','اختبار':'test','سؤال':'question','أسئلة':'questions','إجابة':'answer','هدف':'goal','خطة':'plan','مراجعة':'review','المراجعة':'Review','ترم':'term','الترم':'the term','الأول':'first','الثاني':'second','تراكمي':'cumulative','التراكمي':'cumulative','بصوتها':'with audio','في':'in','من':'from','إلى':'to','على':'on','كل':'every','بعد':'after','قبل':'before','مع':'with','عن':'about','لحد':'up to','عشان':'so that','لما':'when','لو':'if','مش':'not','لسه':'still','كده':'like this','دلوقتي':'now','النهارده':'today','بكرة':'tomorrow','أسبوع':'week','يوم':'day','دقيقة':'minute','ساعة':'hour','ساعات':'hours','شهر':'month','سنة':'year','طالب':'student','طلاب':'students','مدرسة':'school','صف':'grade','منهج':'curriculum','مناهج':'curricula','قصة':'story','قصص':'stories','نص':'text','نصوص':'texts','حوار':'dialogue','جملة':'sentence','حرف':'letter','صوت':'sound','معنى':'meaning','ترجمة':'translation','شرح':'explanation','مثال':'example','أمثلة':'examples','قاعدة':'rule','فعل':'verb','أفعال':'verbs','صفة':'adjective','ضمير':'pronoun','زمن':'tense','نهاية':'ending','نهايات':'endings','صح':'correct','غلط':'wrong','نتيجة':'score','تقدم':'progress','تقدمك':'your progress','حساب':'account','دخول':'sign-in','مجاني':'free','بالكامل':'completely','فرنساوي':'French','الفرنساوي':'French','فرنسية':'French','عربي':'Arabic','العربي':'Arabic','بالعربي':'in Arabic','مصري':'Egyptian','مصر':'Egypt','أساسيات':'basics','الأساسيات':'the basics','إضافية':'extra','موسّعة':'expanded','شامل':'comprehensive','كامل':'complete','كاملة':'complete','جديد':'new','أول':'first','آخر':'last','التالي':'next','السابق':'previous','ابدأ':'Start','كمّل':'Continue','افتح':'Open','ادخل':'Enter','شوف':'See','جرّب':'Try','اسمع':'Listen','اقرأ':'Read','اكتب':'Write','قول':'Say','خد':'Take','حط':'Put','سيب':'Leave','استنى':'Wait','ركّز':'Focus','دقائق':'minutes','ثواني':'seconds','مرة':'time','مرات':'times','نقطة':'point','نقاط':'points','شارة':'badge','شهادة':'certificate','خريج':'graduate','خريجون':'graduates','مرشد':'mentor','محادثات':'conversations','رسالة':'message','طلب':'request','موافقة':'approval','حظر':'block','بلاغ':'report','إعدادات':'settings','لغة':'language','اللغة':'the language','موقع':'site','الموقع':'the site','صفحة':'page','قائمة':'menu','رابط':'link','ملف':'file','صورة':'photo','اسم':'name','بريد':'email','كلمة سر':'password'});
 Object.assign(UI_EN,{'قائمة الدرس':'Lesson menu','أقسام الدرس':'Lesson sections','خلصت، اللي بعده':'Done — next section','خلصت الدرس، ارجع للقائمة':'Lesson done — back to menu','خلصته':'Done','ادخل القسم':'Open section','خلصت':'Done','قسم':'sections','اختار قسم وادخله، وخلّصه وبعدين روح للي بعده':'Pick a section, finish it, then move to the next one','خلصت أقسام الدرس كلها، أحسنت!':'You finished every lesson section — well done!'});
 /* Round-12: en.js machine translation garbles school terms
    (الترم = "trampoline/tumor"); UI_EN is consulted before the dict,
    so these overrides win in exact, chunk and fragment matching. */
 Object.assign(UI_EN,{'الترم الأول':'the first term','الترم الثاني':'the second term','ترم أول':'first term','ترم تاني':'second term','ترمين':'two terms','وحدتي':'the two units','وحدتا الترم':'the two units of the term','وحدتان':'2 units','وحدات':'units','20 سؤال من وحدتي الترم':'20 questions from the two units of the term','امتحان الترم الأول':'first-term exam','امتحان الترم الثاني':'second-term exam','الترم الأول: مفيش فرنساوي رسميًا':'First term: no official French','4 دروس':'4 lessons','ترم تاني فقط':'second term only','كلمات الوحدة':'unit words','حوار الوحدة':'unit dialogue','تدريبات الوحدة':'unit exercises','أهداف الوحدة':'unit objectives','مهمة كتابة':'writing task','امتحان الترم الثاني ←':'second-term exam','امتحان الترم الأول ←':'first-term exam','الترم الثاني ←':'the second term','الترم الثاني:':'the second term:','الترم الأول:':'the first term:'});
+/* Round-21: dynamic template fragments the dictionary missed
+   (exam progress, dashboard, games XP, pronunciation nav). */
+Object.assign(UI_EN,{'اللي قبلها':'Previous','اللي بعدها':'Next','جاوبت':'Answered','فاضل':'remaining','مكتملة':'completed','بطاقات':'cards','مستحقة':'due','تحضير':'Preparation','موضوع':'topic','تقدير':'estimate','متوسط':'average','نتائجك':'your results','مراحل متقدمة':'advanced stages','والأيام الستة الجاية':'and the next six days','بالنسبة المئوية':'as a percentage','فيها':'in it','امتحانات':'exams','محاكاة':'mock exam','مفردات وقواعد واستماع وقراءة وفهم':'vocabulary, grammar, listening and reading','روتين أسبوعي ثابت':'A fixed weekly routine','جلسة':'session','بوقت محدد':'at a set time','ومهارة':'and a skill','ورابط':'and a link','محسوبة':'calculated','ناقص':'short of','الحد الأدنى الرسمي':'the official minimum','كلام':'speaking','عبارات تفتح بيها كلامك':'Phrases to open with','على نمط':'in the style of','كلها':'all','وكلمة كلمة':'word by word','جملة موقف':'situation sentences','امتحان الشفهي':'Speaking exam','امتحان الكتابة':'Writing exam'});
 let _enDict=null,_enLoading=null,_enKeys=null;
 const _enCache=new Map();
 function enDict(){return _enDict||window.MF_EN||null}
@@ -392,18 +402,25 @@ function watchEnglish(){
    _enObs.disconnect();translateRootEn(document.body);
    _enObs.observe(document.body,{childList:true,subtree:true})})});
  _enObs.observe(document.body,{childList:true,subtree:true})}
+let _enFailToast=false;
 function applySiteLang(){
- const en=siteLang==='en';
+ /* Round-21: LTR/English only once the dictionary is actually here —
+    a failed load used to leave Arabic text in a mirrored LTR layout
+    with no message. Failure keeps Arabic RTL and says so once;
+    the next route retries the load. */
+ const en=siteLang==='en'&&!!enDict();
  document.documentElement.lang=en?'en':'ar';
  document.documentElement.dir=en?'ltr':'rtl';
  document.body.classList.toggle('lang-en',en);
  const mb=$('#settingsBtn');
  if(mb)mb.setAttribute('aria-label',en?'Settings':'الإعدادات');
- if(!en){restoreRootAr(document.body);watchEnglish();return}
- if(enDict()){translateRootEn(document.body);watchEnglish();
+ if(siteLang!=='en'){restoreRootAr(document.body);watchEnglish();return}
+ if(en){translateRootEn(document.body);watchEnglish();
   if(document.title)document.title=enTranslateText(document.title)}
- else ensureEnDict().then(ok=>{if(ok&&siteLang==='en'){translateRootEn(document.body);watchEnglish();
-  if(document.title)document.title=enTranslateText(document.title)}})}
+ else ensureEnDict().then(ok=>{if(siteLang!=='en')return;
+  if(ok)applySiteLang();
+  else if(!_enFailToast){_enFailToast=true;
+   toast('English could not load — check connection / تعذّر تحميل الإنجليزية')}})}
 function setSiteLang(lang){siteLang=lang==='en'?'en':'ar';store.set('sitelang',siteLang);
  applySiteLang();toast(siteLang==='en'?'Site language: English — the whole site and explanations are now in English':'لغة الموقع: العربية — الموقع كله والشرح بالعربي');
  router();applySiteLang()}
@@ -490,7 +507,7 @@ let muted=store.get('muted',false)===true;
    audio map ≈1.9MB) loads after first paint / on demand, not upfront.
    The service worker still precaches it in the background for offline. */
 const MF_LAZY={audio:'data/audio-map.js?v=180',extra:'data/extra.js?v=129',culture:'data/culture.js?v=129',rc:'data/reading-comp.js?v=129',
- libA:'data/library-a.js?v=129',libX:'data/library-extra.js?v=129',slang:'data/slang.js?v=129',libB:'data/library-b.js?v=129',libC:'data/library-c.js?v=129',lib31a:'data/library31-a.js?v=129',lib31b:'data/library31-b.js?v=129',lib51:'data/library51.js?v=129',lib73:'data/library73.js?v=129',practice:'data/practice31.js?v=165',foundA:'data/found35-a.js?v=129',foundB:'data/found35-b.js?v=129',foundC:'data/found35-c.js?v=129',deepA1:'data/deep-a1.js?v=129',deepA2:'data/deep-a2.js?v=129',deepB1:'data/deep-b1.js?v=134',deepB2:'data/deep-b2.js?v=129',deepC1:'data/deep-c1.js?v=165',deepC2:'data/deep-c2.js?v=129',freedict:'data/free-dict.js?v=129',gram75:'data/gram75.js?v=129',exam78:'data/exam78.js?v=189',tasks84:'data/tasks84.js?v=165',hours110:'data/hours110.js?v=129',lib110:'data/library110.js?v=129',curricula:'data/curricula114.js?v=181'};
+ libA:'data/library-a.js?v=129',libX:'data/library-extra.js?v=129',slang:'data/slang.js?v=129',libB:'data/library-b.js?v=129',libC:'data/library-c.js?v=129',lib31a:'data/library31-a.js?v=129',lib31b:'data/library31-b.js?v=129',lib51:'data/library51.js?v=129',lib73:'data/library73.js?v=129',practice:'data/practice31.js?v=165',foundA:'data/found35-a.js?v=129',foundB:'data/found35-b.js?v=129',foundC:'data/found35-c.js?v=129',deepA1:'data/deep-a1.js?v=129',deepA2:'data/deep-a2.js?v=129',deepB1:'data/deep-b1.js?v=134',deepB2:'data/deep-b2.js?v=129',deepC1:'data/deep-c1.js?v=165',deepC2:'data/deep-c2.js?v=129',freedict:'data/free-dict.js?v=129',gram75:'data/gram75.js?v=129',exam78:'data/exam78.js?v=190',tasks84:'data/tasks84.js?v=165',hours110:'data/hours110.js?v=129',lib110:'data/library110.js?v=129',curricula:'data/curricula114.js?v=181'};
 const _lazyDone={},_lazyLoaded={};
 /* Stage 53 load safeguards: every dynamic script gets a 20s timeout and
    one retry; failure resolves false (never hangs, never loops) and the
@@ -504,7 +521,7 @@ function loadScriptOnce(src){return new Promise(res=>{const sc=document.createEl
 async function loadScriptRetry(src){if(await loadScriptOnce(src))return true;
  await new Promise(r=>setTimeout(r,800));return loadScriptOnce(src)}
 function loadLazy(name){if(!MF_LAZY[name])return Promise.resolve(false);if(_lazyDone[name])return _lazyDone[name];
- _lazyDone[name]=loadScriptRetry(MF_LAZY[name]).then(ok=>{if(ok)_lazyLoaded[name]=true;else delete _lazyDone[name];return ok});
+ _lazyDone[name]=loadScriptRetry(MF_LAZY[name]).then(ok=>{if(ok){_lazyLoaded[name]=true;_wordsStale()}else delete _lazyDone[name];return ok});
  return _lazyDone[name]}
 const lazyReady=name=>!!_lazyLoaded[name];
 /* Stage 36: full level data (base + hand-written parts) loads on demand;
@@ -525,7 +542,7 @@ function loadCore(lv){if(_coreDone[lv])return Promise.resolve(true);
   applySampleLesson();
   if(window.applyStage2)applyStage2();if(window.applyStage3)applyStage3();if(window.applyStage4)applyStage4();
   (D[lv]?.units||[]).forEach(u=>(u.vocab||[]).forEach(fixGender));
-  _coreDone[lv]=true;return true})();
+  _wordsStale();_coreDone[lv]=true;return true})();
  return _coreLoading[lv]}
 const loadAllCore=()=>Promise.all(LEVELS.map(loadCore));
 /* Stage 53: idle preload is capped to ~155KB of small, widely-used files
@@ -738,11 +755,27 @@ let routeCleanups=[];
 const onRouteCleanup=fn=>routeCleanups.push(fn);
 function runRouteCleanups(){const fns=routeCleanups;routeCleanups=[];fns.forEach(f=>{try{f()}catch(e){}})}
 const shuffle=a=>a.map(x=>[Math.random(),x]).sort((x,y)=>x[0]-y[0]).map(x=>x[1]);
-const sample=(a,n,ex)=>shuffle(a.filter(x=>x!==ex)).slice(0,n);
+/* Round-21: sample/optsFor used to shuffle-sort the WHOLE level pool
+   (up to ~3.7k words) for every single question. Rejection sampling
+   picks distinct indices/values directly — same uniform distribution
+   (chi²-checked), no duplicate options, ~1000× faster on big pools. */
+const sample=(a,n,ex)=>{const out=[],used=new Set();let g=0;
+ while(out.length<n&&g++<n*30+60&&used.size<a.length){
+  const i=Math.random()*a.length|0;
+  if(!used.has(i)){used.add(i);if(a[i]!==ex)out.push(a[i])}}
+ return out.length<n?[...out,...shuffle(a.filter(x=>x!==ex&&!out.includes(x)))].slice(0,n):out};
 /* Stage 93: distractors deduped by displayed word; questions sampled
    without replacement (used-set) in exams/sections. */
-const uniqVals=a=>[...new Set(a)];
-const optsFor=(correct,pool,n=3)=>shuffle([correct,...sample(uniqVals(pool).filter(x=>x!==correct),n)]);
+const optsFor=(correct,pool,n=3)=>{const out=[correct];
+ if(pool.length){const seen=new Set([correct]);let guard=0;
+  while(out.length<=n&&guard++<pool.length*4+40){
+   const v=pool[Math.random()*pool.length|0];
+   if(seen.has(v))continue;seen.add(v);out.push(v)}
+  if(out.length<=n)for(const v of pool){if(out.length>n)break;
+   if(!seen.has(v)){seen.add(v);out.push(v)}}}
+ for(let i=out.length-1;i>0;i--){const j=Math.random()*(i+1)|0;
+  [out[i],out[j]]=[out[j],out[i]]}
+ return out};
 const pickUnused=(pool,used,key)=>{const fresh=pool.filter(x=>!used.has(key(x)));const w=sample(fresh.length?fresh:pool,1)[0];if(w)used.add(key(w));return w};
 /* exercise engine */
 const SKILLS={vocab:['مفردات','book'],grammar:['قواعد','blocks'],listening:['استماع','headphones'],reading:['قراءة وفهم','read' in ICON_PATHS?'read':'book'],writing:['كتابة','pen'],speaking:['تحدث','mic']};
@@ -1225,7 +1258,7 @@ function viewLesson(lv,id){const L=D[lv],u=L?.units.find(x=>x.id===+id);if(!u)re
   const lines=deepL.dialogue;
   const picks=[1,3,5,7].filter(i=>i<lines.length);
   const foldD=v=>String(v).trim().toLowerCase().replace(/[\u2019\u2018]/g,"'")
-   .replace(/[«»".,!?;:…]/g,'').replace(/\s+/g,' ')
+   .replace(/[«»".,!?;:…]/g,'').replace(/['\-]/g,' ').replace(/\s+/g,' ')
    .normalize('NFD').replace(/[\u0300-\u036f]/g,'');
   let dictDone=0,dictScore=0;
   $('#dictBox').innerHTML=picks.map((li,k)=>{const line=lines[li];
@@ -1239,9 +1272,16 @@ function viewLesson(lv,id){const L=D[lv],u=L?.units.find(x=>x.id===+id);if(!u)re
    const target=lines[picks[k]][1];let locked=false;
    const check=()=>{if(locked)return;locked=true;
     const got=el.querySelector('.dict-input').value;
-    const a=foldD(got).split(' ').filter(Boolean),b=foldD(target).split(' ').filter(Boolean);
-    const hit=b.filter((w,i)=>a[i]===w).length;
-    const pct=b.length?Math.round(hit/b.length*100):0;
+    const a=foldD(got).split(' ').filter(Boolean).flatMap(pronDigitWords),
+     b=foldD(target).split(' ').filter(Boolean).flatMap(pronDigitWords);
+    /* Round-21: LCS alignment, not positional — one extra/missing
+       word used to shift every later word and zero the rest. Extra
+       words still cost: % is over the longer of the two. */
+    const dp=Array.from({length:b.length+1},()=>Array(a.length+1).fill(0));
+    for(let i=b.length-1;i>=0;i--)for(let j=a.length-1;j>=0;j--)
+     dp[i][j]=a[j]===b[i]?dp[i+1][j+1]+1:Math.max(dp[i+1][j],dp[i][j+1]);
+    const hit=dp[0][0];
+    const pct=b.length?Math.round(hit/Math.max(a.length,b.length)*100):0;
     dictDone++;dictScore+=pct;
     el.querySelectorAll('.dict-input,.dict-check').forEach(x=>x.disabled=true);
     const fb=el.querySelector('.feedback');fb.className='feedback '+(pct>=80?'ok':'no');
@@ -1263,7 +1303,7 @@ function runQuiz(title,exercises,onDone){main.innerHTML=`<h2 class="title">${tit
   onDone&&onDone(c,t,pct,$('#qExtra'))})}
 
 /* ===== Stage 19: multi-skill question builders (recorded audio only) ===== */
-function vocabExercise(lv,used){const words=allWords().filter(w=>w.lv===lv);
+function vocabExercise(lv,used){const words=levelWords(lv);
  const w=used?pickUnused(words,used,x=>x.fr):sample(words,1)[0];
  const opts=optsFor(w.ar,words.filter(x=>x.fr!==w.fr).map(x=>x.ar)); /* twin entry, same fr other ar = also correct */
  return{q:`ما معنى <span class="fr" lang="fr">${esc(w.fr)}</span>؟`,options:opts,answer:opts.indexOf(w.ar),
@@ -1782,7 +1822,7 @@ const foldQ=q=>foldAr(foldFr(q)).trim();
 let _dictIndex=null,_dictKey='';
 function dictDataReady(){return LEVELS.every(lv=>(window.MF_DEEP||{})[lv])&&!!window.MF_EXTRA&&!!window.MF_CULTURE&&!!window.MF_SLANG}
 function ensureDictData(){return Promise.all([loadAllCore(),...LEVELS.map(lv=>loadLazy('deep'+lv)),loadLazy('extra'),loadLazy('culture'),loadLazy('slang'),loadLazy('libA'),loadLazy('libB'),loadLazy('libC'),loadLazy('libX'),loadLazy('lib31a'),loadLazy('lib31b'),loadLazy('lib51'),loadLazy('lib73'),loadLazy('lib110')]).then(r=>{try{mergeLibraryExtra()}catch(e){}return r})}
-function allPhrases(){const out=[];
+function allPhrases(){if(_allPhrases)return _allPhrases;const out=[];
  allUnits().forEach(({lv,u})=>{const d=deepUnit(lv,u.id);
   (d?.phrases||[]).forEach(p=>out.push({fr:p[0],ar:p[1],lv,unit:u.id,kind:'عبارة'}));
   ((window.MF_EXTRA||{})[lv+'-'+u.id]?.phrases||[]).forEach(p=>out.push({fr:p[0],ar:p[1],lv,unit:u.id,kind:'عبارة'}))});
@@ -1790,7 +1830,7 @@ function allPhrases(){const out=[];
   (C.idioms||[]).forEach(p=>out.push({fr:p[0],ar:p[1],ex:p[2],exAr:p[3],lv,unit:0,kind:'تعبير اصطلاحي'}));
   (C.notes||[]).forEach(p=>out.push({fr:p[1],ar:p[0],ex:'',exAr:p[2],lv,unit:0,kind:'ثقافة فرانكفونية'}));
   ((window.MF_SLANG||{})[lv]||[]).forEach(x=>out.push({fr:x.fr,ar:x.ar,ex:x.ex,exAr:x.exAr,reg:x.reg,lv,unit:0,kind:'عامية وسجلات'}))});
- return out}
+ return _allPhrases=out}
 function dictIndex(){const words=allWords(),phrases=allPhrases();
  const key=words.length+'/'+phrases.length;
  if(_dictIndex&&_dictKey===key)return _dictIndex;
@@ -2150,6 +2190,8 @@ function pronDigitWords(w){if(!/^\d+$/.test(w))return[w];
   return[...PRON_NUM[t].split(' '),...(u===1?['et','un']:[PRON_NUM[u]])]}
  if(n>100&&n<1000){const h=Math.floor(n/100),r=n%100;
   return[...(h>1?[PRON_NUM[h]]:[]),'cent',...(r?pronDigitWords(String(r)):[])]}
+ if(n>=1000&&n<10000){const th=Math.floor(n/1000),r=n%1000; /* years: 2026 */
+  return[...(th>1?[PRON_NUM[th]]:[]),'mille',...(r?pronDigitWords(String(r)):[])]}
  return[w]}
 const pronWords=x=>pronNorm(x).split(' ').filter(Boolean)
  .flatMap(w=>w.split("'").filter(Boolean)).flatMap(pronDigitWords);
@@ -2183,9 +2225,9 @@ const PRON_SOUND_TIPS={'/ɑ̃/':'صوت أنفي an/en — من المناخير
  '/œ̃/':'صوت أنفي un — من المناخير بشفايف مدوّرة',
  '/y/':'حرف u الضيق — ضيّق شفايفك وقول «ي»',
  '/u/':'صوت ou — «و» واضحة بشفايف مدوّرة',
- '/wa/':'صوت oi بيتنطق «وا»','/wɛ̃/':'صوت oin — «وا» أنفية',
- '/ɲ/':'صوت gn بيتنطق «ني»','/ʃ/':'صوت ch بيتنطق «ش»',
- '/ʒ/':'صوت j/g الناعم — زي «ج» الشامية','/ʁ/':'حرف r الفرنساوي من آخر الحلق',
+ '/wɛ̃/':'صوت oin — «وا» أنفية',
+ 
+ 
  '/e/':'صوت é — «إيه» قصيرة ومقفولة','/ɛ/':'صوت è — «إيه» مفتوحة',
  '/ø/':'صوت eu — بين «أو» و«إيه» بشفايف مدوّرة',
  '/∅/':'حرف أخير صامت — ما بيتنطقش','/ij/':'صوت ill بيتنطق «ي»',
@@ -2281,7 +2323,11 @@ function pronSoundHTML(target,said){
   <small class="pron-sound-count">${good} من ${T.filter(u=>u.s!=='/∅/').length} أصوات صح</small>
   ${lines||'<small class="pron-sound-tip is-right">كل أصوات الكلمة اتنطقت صح</small>'}</span>`}
 function pronScore(target,said){
- const T=pronWords(target),S=pronWords(said);
+ const T=pronWords(target),S=pronWords(said).slice(0,Math.max(80,T.length*3));
+ /* Round-21: memoize word-pair similarity (DP revisits pairs; a long
+    transcript froze low-end phones) and cap the transcript scored. */
+ const _sim=new Map(),simOf=(x,y)=>{const k=x+'|'+y;let v=_sim.get(k);
+  if(v===undefined){v=pronSim(x,y);_sim.set(k,v)}return v};
  if(!T.length)return{pct:0,words:[],missed:[],extra:S};
  /* sequence alignment (DP): match / skip-target / extra-spoken, plus
     merge (two target words heard as one liaison token) and split
@@ -2292,7 +2338,7 @@ function pronScore(target,said){
  dp[0][0]=0;
  for(let i=0;i<=m;i++)for(let j=0;j<=n;j++){const cur=dp[i][j];if(cur===NEG)continue;
   const go=(ni,nj,val,op)=>{if(val>dp[ni][nj]){dp[ni][nj]=val;bk[ni][nj]={i,j,op}}};
-  if(i<m&&j<n){const sim=pronSim(T[i],S[j]);
+  if(i<m&&j<n){const sim=simOf(T[i],S[j]);
    go(i+1,j+1,cur+(sim>=.55?sim:sim-.6),{t:'match',sim})}
   if(i<m)go(i+1,j,cur,{t:'miss'});
   if(j<n)go(i,j+1,cur-.25,{t:'extra'});
@@ -2301,10 +2347,10 @@ function pronScore(target,said){
      with its neighbour and the omission scores ~90% (round-14) */
   if(i+1<m&&j<n&&pronCanon(S[j])!==pronCanon(T[i])&&pronCanon(S[j])!==pronCanon(T[i+1])){
    const merged=T[i]+T[i+1],base=T[i].replace(/[stx]$/,''),lia=base+'z'+T[i+1],liaT=base+'t'+T[i+1];
-   const sim=Math.max(pronSim(merged,S[j]),pronSim(lia,S[j]),pronSim(liaT,S[j]));
+   const sim=Math.max(simOf(merged,S[j]),simOf(lia,S[j]),simOf(liaT,S[j]));
    if(sim>=.8)go(i+2,j+1,cur+2*sim,{t:'merge',sim})}
   if(i<m&&j+1<n&&pronCanon(S[j])!==pronCanon(T[i])&&pronCanon(S[j+1])!==pronCanon(T[i])){
-   const sim=pronSim(T[i],S[j]+S[j+1]);
+   const sim=simOf(T[i],S[j]+S[j+1]);
    if(sim>=.8)go(i+1,j+2,cur+sim,{t:'split',sim})}}
  const words=T.map(w=>({w,said:'',credit:0})),extra=[];
  let i=m,j=n;
@@ -2317,7 +2363,9 @@ function pronScore(target,said){
   else if(op.t==='split'){words[b.i].said=S[b.j]+' '+S[b.j+1];
    words[b.i].credit=op.sim>=.98?1:Math.round(op.sim*100)/100}
   i=b.i;j=b.j}
- const raw=words.reduce((a,x)=>a+x.credit,0)-extra.length*.25;
+ const credit=words.reduce((a,x)=>a+x.credit,0);
+ /* extra words cost, but never erase correctly spoken words entirely */
+ const raw=Math.max(credit/2,credit-extra.length*.25);
  const pct=Math.max(0,Math.min(100,Math.round(raw/T.length*100)));
  return{pct,words,missed:words.filter(x=>x.credit<.98),extra}}
 function pronStats(){const o=store.get('pron',{}),v=(o&&typeof o==='object'&&!Array.isArray(o))?o:{};
@@ -3149,7 +3197,7 @@ function viewMessages(selectedId){
  let contacts=[],selected=null,detailSig='',msgUnsub=null,signalUnsub=null,detailFor='',stageObs=null;
  let pc=null,localStream=null,sessionId='',incoming=null,pendingIce=[],callState='idle';const endedSessions=new Set();
  const listEl=()=>$('#msgList'),detailEl=()=>$('#msgDetail');
- const fmtTime=t=>Number.isFinite(+t)&&+t>0?new Date(+t).toLocaleString('ar-EG',{day:'numeric',month:'short',hour:'numeric',minute:'2-digit'}):'';
+ const fmtTime=t=>Number.isFinite(+t)&&+t>0?new Date(+t).toLocaleString(siteLang==='en'?'en-GB':'ar-EG',{day:'numeric',month:'short',hour:'numeric',minute:'2-digit'}):'';
  function cleanupCall(sendEnd){
   if(sendEnd&&selected&&sessionId&&A.sendSignal)
    A.sendSignal(selected.id,sessionId,'end',{}).catch(()=>{});
@@ -3631,7 +3679,7 @@ function viewGames(){let level=state.placement||'A1';
  <button class="btn gold" id="dictBtn">ابدأ لعبة الإملاء</button><div id="dictBox"></div></div>
  <div class="card" style="margin-top:1rem"><h3>${icon('zap','section-icon')} تحدي السرعة</h3><p>10 أسئلة مفردات، جاوب بسرعة ودقة.</p>
  <button class="btn gold" id="speedBtn">ابدأ التحدي</button><div id="speedBox"></div></div>`;
- const pool=()=>[...new Map(allWords().filter(w=>w.lv===level).map(w=>[w.fr,w])).values()]; /* dedupe twin fr: memory pairs/questions */
+ const pool=()=>[...new Map(levelWords(level).map(w=>[w.fr,w])).values()]; /* dedupe twin fr: memory pairs/questions */
  const startMemory=()=>{const words=sample(pool(),6);
   const cards=shuffle(words.flatMap((w,wi)=>[{t:w.fr,k:wi},{t:w.ar,k:wi}])); /* pair by index: homonyms share fr */
   $('#memScore').textContent='0';
@@ -4102,7 +4150,7 @@ function viewLibrary(lv,kind,idx){mergeLibraryExtra();
      <span class="lib-level-code" lang="fr">${l}</span>
      <strong>${D[l].nameAr}</strong>
      <span class="lib-level-counts">${icon('book')} ${libCount(l,'stories')} قصص · ${icon('message')} ${libCount(l,'conversations')} محادثات · ${icon('file')} ${libCount(l,'readings')} قراءة</span>
-     <span class="muted">${libWordsTotal(l).toLocaleString('ar-EG')} كلمة فرنسية بصوتها وترجمتها</span>
+     <span class="muted">${libWordsTotal(l).toLocaleString(siteLang==='en'?'en-US':'ar-EG')} كلمة فرنسية بصوتها وترجمتها</span>
      <span class="text-link">ادخل رف ${l} ←</span></a>`}).join('')}
    </div></section>
   <section class="block"><h2 class="title big-title">${icon('sparkle','section-icon')} أقسام المكتبة</h2>
@@ -4155,7 +4203,7 @@ function viewLibrary(lv,kind,idx){mergeLibraryExtra();
  main.innerHTML=`${libCrumbs([['المكتبة','#/library'],['رف '+cur]])}
  <section class="lib-level-hero"><span class="lib-level-icon big">${icon(LEVEL_META[cur].icon)}</span>
   <div><h2 class="title">رف ${cur} — ${D[cur].nameAr}</h2>
-  <p class="muted">${total} نص مرتبين في 3 أقسام: قصص، محادثات، ونصوص قراءة — ${libWordsTotal(cur).toLocaleString('ar-EG')} كلمة فرنسية، كلها مترجمة وبصوت مسجل وأسئلة فهم. ابدأ بالقصص، وبعدين المحادثات، وبعدين القراءة.</p></div></section>
+  <p class="muted">${total} نص مرتبين في 3 أقسام: قصص، محادثات، ونصوص قراءة — ${libWordsTotal(cur).toLocaleString(siteLang==='en'?'en-US':'ar-EG')} كلمة فرنسية، كلها مترجمة وبصوت مسجل وأسئلة فهم. ابدأ بالقصص، وبعدين المحادثات، وبعدين القراءة.</p></div></section>
  ${pills}
  ${Object.keys(LIB_KINDS).map(k=>libShelfHTML(cur,k,3)).join('')}`}
 
@@ -4260,7 +4308,7 @@ const CURR_TRACK_META={
 function currCard(c){return `<article class="level-card curr-card reveal" style="--c:${c[0]}">
  <div class="lc-head"><span class="lc-icon" aria-hidden="true">${icon(c[1])}</span>
   <div class="lc-titles"><h3><span class="lc-code">${esc(c[2])}</span> ${esc(c[3])}</h3>
-  <p class="lc-fr fr" lang="fr">${esc(c[4])}</p></div></div>
+  <p class="lc-fr${/[\u0600-\u06FF]/.test(c[4])?'':' fr" lang="fr'}">${esc(c[4])}</p></div></div>
  <p class="lc-desc">${c[5]}</p>
  <ul class="lc-meta">${c[6].map(m=>`<li>${icon(m[0])}<span>${m[1]}</span></li>`).join('')}</ul>
  <div class="lc-progress"><div class="seg-progress" role="img" aria-label="${esc(c[8])}">${'<i></i>'.repeat(c[7])}</div><span class="lc-pct">${c[11]||(c[7]===3?'3 صفوف':'4 وحدات')}</span></div>
@@ -4402,6 +4450,8 @@ document.addEventListener('click',e=>{if(e.target.closest('.opt,.ex-check,[data-
 document.addEventListener('input',e=>{if(e.target.closest('main input,main textarea'))_userEngaged=true});
 document.addEventListener('pointerdown',()=>{_userTouched=true},{passive:true});
 document.addEventListener('keydown',()=>{_userTouched=true});
+const SKEL=m=>`<section class="skeleton-page" role="status" aria-label="بنجهّز المحتوى"><div class="skeleton skeleton-title"></div><div class="skeleton-grid"><div class="skeleton skeleton-card"></div><div class="skeleton skeleton-card"></div><div class="skeleton skeleton-card"></div></div><p class="muted">${m}</p></section>`;
+const LOAD_FAIL=`<section class="empty-state"><span class="empty-icon">${icon('compass')}</span><h2>المحتوى ما اتحمّلش</h2><p class="muted">شكل الاتصال قطع لحظة. تقدمك محفوظ، جرّب تاني.</p><div class="hero-cta"><button type="button" class="btn gold" id="loadRetry">حاول تاني</button> <a class="btn ghost" href="#/home">ارجع للرئيسية</a></div></section>`;
 function router(){
  if(examRestoring){examRestoring=false;if(examLock&&location.hash===examLock.hash)return}
  if(examLock&&location.hash!==examLock.hash){const intended=location.hash;
@@ -4430,24 +4480,18 @@ function router(){
  const coreNeed=(page==='lesson'||page==='test'||page==='exam'||page==='exams')&&LEVELS.includes(a)?[a]
   :page==='review'?[]:page==='games'?[LEVELS.includes(state.placement)?state.placement:'A1']:['grammar','vocab','search','placement'].includes(page)?LEVELS:[];
  if(coreNeed.some(lv=>!coreReady(lv))){const hash=location.hash;
-  main.innerHTML='<section class="skeleton-page" role="status" aria-label="بنجهّز المحتوى"><div class="skeleton skeleton-title"></div><div class="skeleton-grid"><div class="skeleton skeleton-card"></div><div class="skeleton skeleton-card"></div><div class="skeleton skeleton-card"></div></div><p class="muted">بنجهّز المحتوى… ثواني وهيظهر كامل.</p></section>';
+  main.innerHTML=SKEL('بنجهّز المحتوى… ثواني وهيظهر كامل.');
   Promise.all(coreNeed.map(loadCore)).then(oks=>{if(location.hash!==hash)return;
    if(oks.every(Boolean))router();
-   else{main.innerHTML=`<section class="empty-state"><span class="empty-icon">${icon('compass')}</span><h2>المحتوى ما اتحمّلش</h2>
-    <p class="muted">شكل الاتصال قطع لحظة. تقدمك محفوظ، جرّب تاني.</p>
-    <div class="hero-cta"><button type="button" class="btn gold" id="loadRetry">حاول تاني</button>
-    <a class="btn ghost" href="#/home">ارجع للرئيسية</a></div></section>`;
+   else{main.innerHTML=LOAD_FAIL;
     const rb=$('#loadRetry');if(rb)rb.onclick=()=>router()}});
   applyExplainMode(main);return}
  const gateNeed=page==='placement'?LEVELS.map(l=>'deep'+l):(page==='exam'||page==='exams')&&LEVELS.includes(a)?['deep'+a,'rc','exam78']:page==='grammar'?['foundA','foundB','foundC','gram75']:page==='games'?['deep'+(LEVELS.includes(state.placement)?state.placement:'A1')]:[];
  if(gateNeed.length&&gateNeed.some(n=>!lazyReady(n))){const hash=location.hash;
-  main.innerHTML='<section class="skeleton-page" role="status" aria-label="بنجهّز المحتوى"><div class="skeleton skeleton-title"></div><div class="skeleton-grid"><div class="skeleton skeleton-card"></div><div class="skeleton skeleton-card"></div><div class="skeleton skeleton-card"></div></div><p class="muted">بنجهّز المحتوى كامل… ثواني.</p></section>';
+  main.innerHTML=SKEL('بنجهّز المحتوى كامل… ثواني.');
   Promise.all(gateNeed.map(loadLazy)).then(oks=>{if(location.hash!==hash)return;
    if(oks.every(Boolean))router();
-   else{main.innerHTML=`<section class="empty-state"><span class="empty-icon">${icon('compass')}</span><h2>المحتوى ما اتحمّلش</h2>
-    <p class="muted">شكل الاتصال قطع لحظة. تقدمك محفوظ، جرّب تاني.</p>
-    <div class="hero-cta"><button type="button" class="btn gold" id="loadRetry">حاول تاني</button>
-    <a class="btn ghost" href="#/home">ارجع للرئيسية</a></div></section>`;
+   else{main.innerHTML=LOAD_FAIL;
     const rb=$('#loadRetry');if(rb)rb.onclick=()=>router()}});
   applyExplainMode(main);return}
  document.title=((page==='lesson'||page==='test'||page==='level'||page==='exam')&&a&&!LEVELS.includes(a))?'الصفحة مش موجودة — MF'
