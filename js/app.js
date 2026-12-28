@@ -1,5 +1,5 @@
 'use strict';
-const MF_BUILD=170;
+const MF_BUILD=171;
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const LEVELS=['A1','A2','B1','B2','C1','C2'];
@@ -715,7 +715,7 @@ function wireExercises(root,exercises,onDone,opts={}){let answered=0,correct=0,d
     if(first)answered++;opts.onProgress&&opts.onProgress(answered,exercises.length);return}
    btn.classList.add(j===ex.answer?'right':'wrong');
    const ord=_exReg.get(+el.dataset.optid)||[];el.querySelectorAll('.opt').forEach((x,bi)=>{if(ord[bi]===ex.answer)x.classList.add('right')});finish(j===ex.answer)});
-  const fold=v=>v.trim().toLowerCase().replace(/[’]/g,"'").normalize('NFD').replace(/[\u0300-\u036f]/g,'');
+  const fold=v=>v.trim().toLowerCase().replace(/[’‘]/g,"'").replace(/œ/g,'oe').replace(/æ/g,'ae').replace(/[-']/g,' ').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/\s+/g,' ');
   const chk=el.querySelector('.ex-check');if(chk){chk.onclick=()=>finish(ex.accept.map(fold).includes(fold(el.querySelector('.ex-input').value)));
    el.querySelector('.ex-input').addEventListener('keydown',e=>{if(e.key==='Enter')chk.click()})}});
  return{finishAll,results,answered:()=>answered}}
@@ -1223,8 +1223,8 @@ function viewPlacement(){
    const rec=LEVELS.find(l=>perLevel[l].c<3)||'C2';
    const mastered=LEVELS.filter(l=>perLevel[l].c>=3);
    const prevPlace=bestTest('placement',pct);
-   const keptBest=prevPlace!=null&&prevPlace>pct;
-   if(!keptBest)state.placement=rec;
+   const keptBest=prevPlace!=null&&(prevPlace>pct||(prevPlace===pct&&state.placement&&LEVELS.indexOf(state.placement)>LEVELS.indexOf(rec)));
+   if(!keptBest||!state.placement)state.placement=rec;
    save();
    $('#qResult').innerHTML=`<div class="card"><div class="celebrate" style="text-align:center">${icon(pct>=60?'trophy':'heart')}</div>
    <h3 style="text-align:center">نتيجتك ${c}/${t} (${pct}%)</h3>
@@ -1390,7 +1390,8 @@ function drawCertificate(lv,pct,name){
     fit(`a achevé avec succès le niveau ${lv} de français`,1300,'600',48,serif),ink);
    center('et a réussi l\u2019examen de fin de niveau',706,'italic 600 42px '+serif,muted);
    center(`Résultat : ${pct} %`,782,'700 54px '+serif,gold);
-   const date=new Date().toLocaleDateString('fr-FR',{year:'numeric',month:'long',day:'numeric'});
+   const certD=(state.certificates&&state.certificates[lv]&&state.certificates[lv].date)?new Date(state.certificates[lv].date+'T12:00:00'):new Date();
+   const date=certD.toLocaleDateString('fr-FR',{year:'numeric',month:'long',day:'numeric'});
    center(`Délivré le ${date}`,852,'600 38px '+serif,muted);
    center('Certificat interne délivré par MF — document non officiel, sans valeur de diplôme DELF ou DALF',946,
     fit('Certificat interne délivré par MF — document non officiel, sans valeur de diplôme DELF ou DALF',1320,'600',32,serif),muted);
@@ -3278,7 +3279,7 @@ function viewReview(){const due=dueCards();const total=Object.keys(state.srs).le
   const c=state.srs[card._k]||card;const days=[0,1,3,7,14,30,60];
   c.reps=(c.reps||0)+1;if(g===0)c.lapses=(c.lapses||0)+1;
   c.step=g===0?0:Math.min(c.step+g,days.length-1);
-  c.due=addDaysLocal(days[c.step]);save();
+  c.due=g===0?addDaysLocal(1):addDaysLocal(days[c.step]);save();
   store.set('srsDoneDay',today());store.set('srsDone',doneToday+1);
   if(g===2)addXP(2,'للمراجعة');viewReview()};
  $$('[data-grade]').forEach(b=>b.onclick=e=>{e.stopPropagation();grade(+b.dataset.grade)});
@@ -3416,7 +3417,7 @@ function viewDashboard(){const done=Object.keys(state.done).length;checkBadges()
   const fc=srsForecast(7);const mastered=Object.values(state.srs).filter(c=>c.step>=4).length;
   /* 75 words/unit (15 core + 60 deep) — fixed count, deep files lazy-load
      and are usually absent on the dashboard, which undercounted before. */
-  const wordsSeen=done*75;
+  const wordsSeen=Object.keys(state.done).reduce((n,k)=>n+({A1:88,A2:97,B1:90,B2:175,C1:311,C2:191}[k.split('-')[0]]||75),0);
   const leeches=leechCards().length,totalCards=Object.keys(state.srs).length;
   const rec=due?`عندك ${due} بطاقة مراجعة مستحقة — دي أهم خطوة النهاردة قبل أي درس جديد.`
    :leeches?`عندك ${leeches} كلمة بتتنسي كتير — افتح المراجعة الذكية وأعد تعلّمها في جمل من عندك.`

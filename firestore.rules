@@ -65,7 +65,9 @@ service cloud.firestore {
     // only admin approval (status approved) makes them public mentors.
     // Any owner edit resets to pending. Email is never stored here.
     match /mf_graduates/{uid} {
-      allow read: if true;
+      allow read: if resource.data.status == 'approved'
+        || (request.auth != null && request.auth.uid == uid)
+        || isAdmin();
       allow create, update: if request.resource.data.keys()
           .hasOnly(['name', 'photo', 'level', 'pct', 'bio', 'contact', 'consent', 'status', 'tip', 'acceptChat', 'acceptVideo', 'updatedAt', 'approvedAt'])
         && request.resource.data.consent == true
