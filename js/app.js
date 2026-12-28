@@ -1,5 +1,5 @@
 'use strict';
-const MF_BUILD=233;
+const MF_BUILD=234;
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const LEVELS=['A1','A2','B1','B2','C1','C2'];
@@ -4802,15 +4802,26 @@ router();
 
 /* Stage 228: gentle PWA install prompt. Phone/tablet: stays on screen
    until installed (or snoozed with "not now"). Windows/Mac/laptop:
-   appears briefly and disappears by itself after 10 seconds. */
-let _installEvent=null,_installEl=null,_installTimer=0,_installShown=false,_installRelated=false;
+   appears briefly and disappears by itself after 10 seconds.
+   Stage 230 fix: tapping Install did not install — the banner showed
+   at 1.4s but the service worker registered on idle (up to 2.5s) and
+   beforeinstallprompt was only caught in app.js, so the tap often
+   found no install event and fell back to help text. The event is now
+   captured in boot-head.js from first paint, the SW registers as soon
+   as app.js runs, the tap waits briefly for the event, a dismissed
+   native prompt no longer snoozes the banner for 7 days, and an
+   already-installed WebAPK (icon removed from the home screen) is
+   detected via related_applications and explained instead of
+   pretending a reinstall happened. */
+let _installEvent=window.__mfInstallEvent||null,_installEl=null,_installTimer=0,_installShown=false,_installRelated=false,_installBusy=false;
 const _installStandalone=()=>matchMedia('(display-mode: standalone)').matches||matchMedia('(display-mode: fullscreen)').matches||matchMedia('(display-mode: minimal-ui)').matches||navigator.standalone===true;
 const _installTouchDevice=()=>matchMedia('(pointer: coarse)').matches||((navigator.maxTouchPoints||0)>0&&Math.min(screen.width||innerWidth,innerHeight)<=1180);
+const _installIos=()=>/iPad|iPhone|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&(navigator.maxTouchPoints||0)>1);
 /* Stage 229 fix: stage 228 permanently marked the prompt done the first
    time the site was opened as an installed app, so after removing the
    app from the home screen the banner never came back. New keys reset
-   that stale flag, standalone/related-app detection now only hides the
-   banner for the current visit, and proof the app is NOT installed
+   that stale flag, standalone detection only hides the banner for the
+   current visit, and proof the app is NOT installed
    (beforeinstallprompt, or no related apps) clears the done flag. */
 try{localStorage.removeItem('mf.installPromptDone');localStorage.removeItem('mf.installPromptSnooze')}catch(e){}
 function _installMarkDone(){try{localStorage.setItem('mf.installPromptDone2','1');localStorage.removeItem('mf.installPromptSnooze2')}catch(e){}}
@@ -4818,21 +4829,45 @@ function _installClearDone(){try{localStorage.removeItem('mf.installPromptDone2'
 function _installHide(snoozeDays){if(_installEl)_installEl.classList.remove('show');clearTimeout(_installTimer);
  if(snoozeDays){try{localStorage.setItem('mf.installPromptSnooze2',String(Date.now()+snoozeDays*864e5))}catch(e){}}
  setTimeout(()=>{if(_installEl){_installEl.remove();_installEl=null}},450)}
-function _installCanShow(){if(_installStandalone()||_installRelated)return false;
- try{
-  if(localStorage.getItem('mf.installPromptDone2')==='1')return false;
-  if(+localStorage.getItem('mf.installPromptSnooze2')>Date.now())return false}catch(e){}
+function _installCanShow(){if(_installStandalone())return false;
+ try{if(+localStorage.getItem('mf.installPromptSnooze2')>Date.now())return false}catch(e){}
+ if(_installRelated)return true; /* installed but icon may be gone: explain */
+ try{if(localStorage.getItem('mf.installPromptDone2')==='1')return false}catch(e){}
  return true}
+function _installSteps(){
+ if(_installRelated)return 'MF متثبت على جهازك أصلًا. لو الأيقونة مش على الشاشة الرئيسية، افتح قائمة المتصفح (⋮) واختار «إضافة إلى الشاشة الرئيسية» عشان ترجعها.';
+ if(_installIos())return 'من Safari: دوس زر المشاركة، وبعدين «إضافة إلى الشاشة الرئيسية»، وبعدين «إضافة».';
+ if(_installTouchDevice())return 'دوس قائمة المتصفح (⋮) فوق، واختار «تثبيت التطبيق» أو «إضافة إلى الشاشة الرئيسية»، وبعدين «تثبيت». لو لقيت «فتح التطبيق» يبقى MF متثبت عندك أصلًا.';
+ return 'دوس أيقونة التثبيت في شريط العنوان، أو افتح قائمة المتصفح واختار «تثبيت MF».'}
+function _installHelp(msg){if(!_installEl)return;const h=_installEl.querySelector('.install-help');
+ if(h){h.hidden=false;h.textContent=msg}applySiteLang()}
+function _installSyncUi(){if(!_installEl||_installBusy)return;
+ const go=_installEl.querySelector('.install-go'),
+  title=_installEl.querySelector('.install-title'),
+  sub=_installEl.querySelector('.install-sub');
+ if(_installRelated){title.textContent='MF متثبت على جهازك';
+  sub.textContent='لو الأيقونة اتشالت من الشاشة الرئيسية، رجّعها من قائمة المتصفح.';
+  go.textContent='رجّع الأيقونة'}
+ else{title.textContent='ثبّت MF على شاشتك';
+  sub.textContent='افتحه بسرعة زي التطبيق، وكمّل مذاكرتك من نفس المكان.';
+  go.textContent='ثبّت التطبيق'}
+ go.disabled=false;applySiteLang()}
+function _installSetEvent(e){_installEvent=e;window.__mfInstallEvent=e;
+ _installRelated=false;_installClearDone();_installSyncUi();setTimeout(_installShow,300)}
+function _installWaitEvent(ms){if(_installEvent)return Promise.resolve(_installEvent);
+ return new Promise(res=>{const done=()=>{removeEventListener('mf-install-ready',done);
+   clearTimeout(t);res(_installEvent||window.__mfInstallEvent||null)};
+  const t=setTimeout(done,ms);addEventListener('mf-install-ready',done)})}
 function _installShow(){if(_installShown||_installEl||!_installCanShow())return;
  if(document.hidden||examLock||($('#loginModal')&&!$('#loginModal').hidden)){setTimeout(_installShow,2500);return}
  _installShown=true;
- const touch=_installTouchDevice(),ios=/iPad|iPhone|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&(navigator.maxTouchPoints||0)>1);
+ const touch=_installTouchDevice();
  const el=document.createElement('aside');el.className='install-prompt';el.id='installPrompt';
  el.setAttribute('role','complementary');el.setAttribute('aria-label','تثبيت MF على الشاشة');
  el.innerHTML=`<img class="install-logo" src="assets/logo-mf-book-sm.png?v=${MF_BUILD}" alt="MF" width="54" height="61">
-  <div class="install-copy"><strong>ثبّت MF على شاشتك</strong>
-  <span>افتحه بسرعة زي التطبيق، وكمّل مذاكرتك من نفس المكان.</span>
-  <small class="install-help" hidden></small></div>
+  <div class="install-copy"><strong class="install-title">ثبّت MF على شاشتك</strong>
+  <span class="install-sub">افتحه بسرعة زي التطبيق، وكمّل مذاكرتك من نفس المكان.</span>
+  <small class="install-help" aria-live="polite" hidden></small></div>
   <div class="install-actions">
    <button type="button" class="btn gold install-go">ثبّت التطبيق</button>
    <button type="button" class="install-later">مش دلوقتي</button>
@@ -4840,24 +4875,41 @@ function _installShow(){if(_installShown||_installEl||!_installCanShow())return;
   <button type="button" class="install-close" aria-label="إغلاق تنبيه التثبيت"><svg class="icon" aria-hidden="true"><use href="#i-close"/></svg></button>`;
  document.body.appendChild(el);_installEl=el;
  requestAnimationFrame(()=>requestAnimationFrame(()=>el.classList.add('show')));
- applySiteLang();
- const help=el.querySelector('.install-help'),go=el.querySelector('.install-go');
+ const go=el.querySelector('.install-go');
  const snooze=()=>_installHide(7);
  el.querySelector('.install-close').onclick=snooze;
  el.querySelector('.install-later').onclick=snooze;
- go.onclick=async()=>{if(_installEvent){const ev=_installEvent;_installEvent=null;go.disabled=true;
-    try{ev.prompt();const choice=await ev.userChoice;
-     if(choice&&choice.outcome==='accepted'){_installMarkDone();_installHide(0);toast('تمام، MF بيتم تثبيته على شاشتك')}
-     else{go.disabled=false;_installHide(7)}}
-    catch(e){go.disabled=false;help.hidden=false;help.textContent='افتح قائمة المتصفح واختار «تثبيت التطبيق» أو «إضافة إلى الشاشة الرئيسية».';applySiteLang()}
-    return}
-   help.hidden=false;
-   help.textContent=ios?'من Safari: دوس زر المشاركة، وبعدين «إضافة إلى الشاشة الرئيسية».':'افتح قائمة المتصفح واختار «تثبيت التطبيق» أو «إضافة إلى الشاشة الرئيسية».';
-   applySiteLang()};
+ _installSyncUi();
+ go.onclick=async()=>{if(_installBusy)return;
+  if(_installRelated){_installHelp(_installSteps());return}
+  _installBusy=true;
+  try{
+   if(!_installEvent&&!_installIos()){
+    go.disabled=true;go.textContent='بيجهّز التثبيت…';applySiteLang();
+    /* Stay inside the tap's transient activation window so Chrome
+       still accepts prompt() when the event lands. */
+    _installEvent=await _installWaitEvent(2500)}
+   if(_installEvent){const ev=_installEvent;_installEvent=null;window.__mfInstallEvent=null;
+    go.disabled=true;go.textContent='بيفتح التثبيت…';applySiteLang();
+    await ev.prompt();const choice=await ev.userChoice;
+    if(choice&&choice.outcome==='accepted'){
+     go.textContent='بيتثبت…';applySiteLang();
+     _installHelp('وافق على التثبيت واستنى ثواني، وهتلاقي أيقونة MF على شاشتك.');
+     /* appinstalled marks done + hides; if it never arrives, give the
+        manual steps instead of leaving a dead disabled button. */
+     setTimeout(()=>{if(_installEl){_installBusy=false;_installSyncUi();
+      _installHelp(_installSteps())}},20000)}
+    else{_installBusy=false;_installSyncUi();_installHelp(_installSteps())}}
+   else{_installBusy=false;_installSyncUi();_installHelp(_installSteps())}}
+  catch(e){_installBusy=false;_installSyncUi();_installHelp(_installSteps())}};
  if(!touch)_installTimer=setTimeout(()=>_installHide(7),10000)}
-addEventListener('beforeinstallprompt',e=>{e.preventDefault();_installEvent=e;_installRelated=false;_installClearDone();setTimeout(_installShow,700)});
-addEventListener('appinstalled',()=>{_installMarkDone();_installHide(0);toast('تمام، MF اتثبت على شاشتك')});
-if(navigator.getInstalledRelatedApps)navigator.getInstalledRelatedApps().then(apps=>{if(apps&&apps.length){_installRelated=true;_installHide(0)}else _installClearDone()}).catch(()=>{});
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();_installSetEvent(e)});
+addEventListener('mf-install-ready',()=>{if(window.__mfInstallEvent)_installSetEvent(window.__mfInstallEvent)});
+addEventListener('appinstalled',()=>{_installEvent=null;window.__mfInstallEvent=null;
+ _installBusy=false;_installMarkDone();_installHide(0);toast('تمام، MF اتثبت على شاشتك')});
+if(navigator.getInstalledRelatedApps)navigator.getInstalledRelatedApps().then(apps=>{
+ if(apps&&apps.length){_installRelated=true;_installSyncUi();setTimeout(_installShow,300)}
+ else if(!_installEvent)_installClearDone()}).catch(()=>{});
 setTimeout(_installShow,1400);
 
 /* Stage 53: idle preload capped to ~155KB small files (see idlePreload);
@@ -4879,7 +4931,10 @@ setTimeout(_installShow,1400);
  if(navigator.serviceWorker.controller)warm();
  else navigator.serviceWorker.addEventListener('controllerchange',warm,{once:true});
 }).catch(()=>{})};
- if('requestIdleCallback' in window)requestIdleCallback(reg,{timeout:2500});else setTimeout(reg,1200)};
+ /* Stage 230: register now, not on idle — beforeinstallprompt only
+    fires once a SW with a fetch handler controls the page, and the
+    install banner tap used to arrive before that. */
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',reg,{once:true});else reg()};
 
 /* ===== Stage 1: premium home, motion, sample lesson A1-1 ===== */
 function applySampleLesson(){try{const u=D.A1.units[0];

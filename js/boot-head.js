@@ -5,3 +5,10 @@ try{var _t=JSON.parse(localStorage.getItem('mf.theme')||'"light"')==='dark'?'dar
    dictionary loads only for English users and is cached after. */
 try{if(JSON.parse(localStorage.getItem('mf.sitelang')||'"ar"')==='en'){
  document.documentElement.lang='en';document.documentElement.dir='ltr'}}catch(e){}
+/* Stage 230: capture the install event from the first paint. The banner
+   used to appear before app.js/SW registration caught
+   beforeinstallprompt, so tapping Install found no event and only
+   showed fallback text instead of actually installing. */
+window.__mfInstallEvent=null;
+addEventListener('beforeinstallprompt',function(e){e.preventDefault();window.__mfInstallEvent=e;dispatchEvent(new Event('mf-install-ready'))});
+addEventListener('appinstalled',function(){window.__mfInstallEvent=null});

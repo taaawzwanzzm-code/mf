@@ -39,5 +39,13 @@
  "categories": [
   "education",
   "language"
+ ],
+ "prefer_related_applications": false,
+ "related_applications": [
+  {
+   "platform": "webapp",
+   "url": "https://mf-french.pages.dev/app-manifest.webmanifest",
+   "id": "/mf-app"
+  }
  ]
 }
