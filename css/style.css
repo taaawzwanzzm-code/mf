@@ -1987,8 +1987,8 @@ html:not([data-theme=dark]) .opt:hover{border-color:var(--gold-bright);backgroun
 @media(max-width:430px){.topbar .brand-text small{display:none}.topbar{gap:.35rem}.topbar .login-btn{padding:.48rem .7rem;font-size:.88rem}.top-actions{gap:.25rem}}
 .curr-choose{border:0!important;padding:0!important;margin:0;background:none!important;box-shadow:none!important}
 .curr-enter::after{color:#fff!important}
-.lc-code,.lc-pct{color:color-mix(in srgb,var(--c) 72%,#000)}
-[data-theme=dark] .lc-code,[data-theme=dark] .lc-pct{color:color-mix(in srgb,var(--c) 55%,#fff)}
+.lc-code,.lc-pct{color:color-mix(in srgb,var(--c,var(--blue)) 72%,#000)}
+[data-theme=dark] .lc-code,[data-theme=dark] .lc-pct{color:color-mix(in srgb,var(--c,var(--blue)) 55%,#fff)}
 .pill{color:#1e40af}[data-theme=dark] .pill{color:#93c5fd}
 .crumbs a,.footer nav a,.level-units a{min-height:44px;display:inline-flex;align-items:center}
 .ac-stop{min-width:44px;justify-content:center}
