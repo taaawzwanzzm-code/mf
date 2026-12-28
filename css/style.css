@@ -61,7 +61,7 @@ img,video,canvas,svg{max-width:100%}
 a{color:var(--link);text-decoration:none}
 a:hover{text-decoration:underline;text-underline-offset:3px}
 button{font-family:inherit;cursor:pointer}
-:focus-visible{outline:3px solid var(--gold-bright);outline-offset:2px;border-radius:8px}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px;border-radius:8px}
 h1,h2,h3,h4{text-wrap:balance;line-height:1.4;margin:0 0 .6rem;font-weight:800}
 p{margin:0 0 .8rem}
 .fr,[lang=fr]{font-family:Inter,system-ui,sans-serif;direction:ltr;unicode-bidi:isolate;overflow-wrap:break-word}
@@ -587,7 +587,7 @@ ul.grammar-form li{margin:.25rem 0}
 .face{overflow-y:auto;overflow-wrap:break-word}
 .flash-fr{font-size:clamp(1.45rem,6vw,2.2rem);line-height:1.4;overflow-wrap:break-word}
 .flash-ar{font-size:clamp(1.35rem,5.5vw,1.8rem);font-weight:800;line-height:1.5;overflow-wrap:break-word}
-.flash:focus-visible{outline:3px solid var(--gold-bright);outline-offset:3px;border-radius:18px}
+.flash:focus-visible{outline:3px solid var(--gold);outline-offset:3px;border-radius:18px}
 /* Memory game cells */
 #memGrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.6rem}
 #memGrid .mem-cell{justify-content:center;text-align:center;font-weight:800;
@@ -703,7 +703,7 @@ h1.title{font-size:1.5rem;letter-spacing:-.01em;margin-bottom:1rem}
 .split img{aspect-ratio:3/2}
 .phero-img{aspect-ratio:3/2}
 /* Visible focus on summary/accordion + range-like controls */
-summary:focus-visible{outline:3px solid var(--gold-bright);outline-offset:2px;border-radius:8px}
+summary:focus-visible{outline:3px solid var(--gold);outline-offset:2px;border-radius:8px}
 @media(forced-colors:active){.btn,.ac-btn,.icon-btn{border:1px solid ButtonText}}
 
 h2.h3like{font-size:1.12rem}
@@ -1203,7 +1203,7 @@ main .block>.title.big-title::after{content:"";position:absolute;inset-inline-st
 .tool::after{content:"";position:absolute;inset-inline:1.3rem;bottom:0;height:3px;border-radius:99px 99px 0 0;
   background:linear-gradient(90deg,var(--blue),var(--gold-bright,#d97706));opacity:0;transition:opacity .2s var(--ease)}
 .tool:hover::after,.tool:focus-visible::after{opacity:1}
-.tool:focus-visible,.feat a:focus-visible,.level-card:focus-visible{outline:3px solid var(--gold-bright,#d97706);outline-offset:3px}
+.tool:focus-visible,.feat a:focus-visible,.level-card:focus-visible{outline:3px solid var(--gold,#b45309);outline-offset:3px}
 
 /* Metric cards (dashboard/plan): value first, label quiet, icon tile */
 .grid.c4>.card,.grid.c3>.card{border-top:3px solid color-mix(in srgb,var(--blue) 42%,var(--line))}
@@ -1214,7 +1214,7 @@ main .block>.title.big-title::after{content:"";position:absolute;inset-inline-st
 /* Choice cards: exercises read as selectable cards, not plain rows */
 .opt{border-radius:14px;transition:border-color .16s var(--ease),background .16s var(--ease),transform .16s var(--ease)}
 @media(hover:hover){.opt:not(:disabled):hover{transform:translateY(-1px);border-color:color-mix(in srgb,var(--blue) 45%,var(--line))}}
-.opt:focus-visible{outline:3px solid var(--gold-bright,#d97706);outline-offset:2px}
+.opt:focus-visible{outline:3px solid var(--gold,#b45309);outline-offset:2px}
 
 /* Grammar/library cards: clearer scan line without decoration */
 .lib-book,.vocab-card{box-shadow:0 8px 24px rgba(11,30,75,.06)}
@@ -1951,7 +1951,7 @@ html:not([data-theme=dark]) .opt:hover{border-color:var(--gold-bright);backgroun
 .dev-social-btn{width:52px;height:52px;min-height:52px;border:2px solid color-mix(in srgb,#fff 72%,transparent);
   box-shadow:0 9px 22px rgba(11,30,75,.2),inset 0 1px 0 rgba(255,255,255,.45)}
 .dev-social-btn svg{width:25px;height:25px}
-.dev-social-btn:focus-visible{outline:3px solid var(--gold-bright);outline-offset:3px}
+.dev-social-btn:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
 
 /* Stage 132: flat square theme toggle, human professional, no shine */
 .topbar #themeBtn{width:44px;height:44px;min-width:44px;min-height:44px;border-radius:12px;

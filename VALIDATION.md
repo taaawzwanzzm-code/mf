@@ -569,3 +569,59 @@ Stage 111: data file cap 1750->1900KB for audio-map.js (18,121 entries, lazy-loa
   exceed it and sync then fails silently (needs sharding/compression,
   not a small patch). No build bump/commit in this round (parent
   decides).
+
+- Round-19 audit (after build 187, uncommitted): progress-sync size
+  ceiling closed client-side — syncProgress now measures the
+  serialized state in BYTES (Arabic = 2 bytes/char; the 900K-char
+  rule cap alone could still break the ~1MiB Firestore doc) and
+  trims only the UPLOADED copy to fit (budget 940K minus other keys
+  and photo): oldest writing texts first (newest 30 keep 600 chars,
+  stubs keep checks/xpDone), then SRS ipa/audio extras (fr/ar +
+  schedule kept), then never-reviewed/farthest-due cards as a last
+  resort; a data: photo yields its mf_users copy first when state
+  is big (it lives in mf_public and is never read back). Local
+  progress stays complete, mergeState now restores fuller local
+  writing text (same stamp, longer wins) and SRS ipa/audio so a
+  trimmed remote copy cannot erase local extras, and trimming /
+  size-rejection shows a one-time honest toast instead of failing
+  silently. Account deletion: partial failure (docs deleted, Auth
+  delete failed) now carries e.partial and the UI says part was
+  deleted and to press delete again to finish (deleteDoc on a
+  missing doc succeeds, so retry completes it) instead of falsely
+  claiming the account is untouched. Accessibility: focus outline
+  gold-bright #d97706 was 2.95:1 on the light background (<3:1
+  non-text) — all 6 focus-visible outlines now use --gold
+  (4.64:1 light / 11.99:1 dark); gold/navy/muted text contrast,
+  icon-button aria labels, input labels, single h1, reduced-motion
+  (CSS + JS) and 390px tap targets audited clean (header 38px
+  icon buttons are the stage-151 design and pass WCAG AA 24px).
+  SEO/PWA: 12 landing pages + index checked (unique titles/
+  descriptions, canonical/OG match, JSON-LD parses, no broken
+  internal links, sitemap 13 URLs all exist, robots ok, manifest
+  icons/theme match); library claim corrected 252 -> 270 texts
+  (library110 added 18 after the claim was written; app already
+  said 270) and «صوت مسجل» (recorded voice) softened to «صوت
+  فرنسي» on landing/index meta since voices are Piper-generated
+  (credits page already discloses this; in-app strings untouched
+  because EN dictionary keys on them). Dark theme-color aligned
+  to the actual bg #0a1122 and set at first paint for returning
+  dark users. French spot-check: all 10,347 deep vocab entries
+  machine-checked for article/gender agreement and elision (only
+  hits were correct «la une»), suffix-gender exceptions reviewed
+  (compounds resolve to their head noun), 60-entry random sample
+  across A1-C2 read clean, core titleFr Arabic placeholders are
+  overwritten by the parts loaders for all 72 units — no content
+  errors found, no data file changed. auth.js anonymous callbacks
+  converted to arrows (app.js style; no this/arguments in file)
+  to fund the sync code inside the existing cap. Verified:
+  node --check (app/auth + minified), budgets OK (app.min
+  366.8/368 KB, auth.min 29.4/30 KB, precache 601.8/610 KB,
+  19,846 files), seeded oversized-state unit test (600 writing
+  texts + 8,000 SRS cards, 5.7MB -> 868KB uploaded copy fits,
+  xp/done/gates/writing stubs/all cards kept, merge restores full
+  local text + ipa/audio; 12,000-card extreme also fits), headless
+  Chrome 390px home/profile/dashboard/review/library/lesson with
+  a 2.3MB seeded state + dark theme: 0 page errors, no horizontal
+  overflow, MF_AUTH/deleteAccount present, theme-color correct,
+  focus outline visible; landing + 404 routes render. No build
+  bump/commit in this round (parent decides).

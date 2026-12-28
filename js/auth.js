@@ -9,11 +9,12 @@
    after the round-trip (before, nothing booted and login silently
    never finished); popup-blocked falls back to redirect; display
    name/photo are HTML-escaped; modal traps focus and returns it. */
-(function(){
+(()=>{
 'use strict';
 var FBV='10.12.2', bootP=null, user=null, authMod=null, lastFocus=null, syncing=false;
 var DEV_EMAIL='mohamedmosha142@gmail.com'; /* Stage 62: ONLY the developer's login email is verified */
 var publicProfile=null, verifyStatus=null, graduateProfile=null;
+function FS(){return authMod.fs}
 function isDev(u){return !!(u&&u.email&&u.emailVerified&&u.email.toLowerCase()===DEV_EMAIL)}
 function isVerified(u){return isDev(u)||!!(publicProfile&&publicProfile.verified)}
 var CROWN='<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M3 8.5 7.2 12 12 5l4.8 7L21 8.5 19.4 18H4.6L3 8.5Zm1.8 11h14.4v2H4.8v-2Z"/></svg>';
@@ -37,18 +38,18 @@ function currentPhoto(){
   if(publicProfile&&publicProfile.photo)return safePhoto(publicProfile.photo);
   return safePhoto((user&&user.photoURL)||'');
 }
-function publicRef(uid){return authMod.fs.doc(authMod.db,'mf_public',uid)}
+function publicRef(uid){return FS().doc(authMod.db,'mf_public',uid)}
 function loadPublicProfile(){
   if(!user||!authMod)return Promise.resolve(null);
   /* round-18: capture the account — a switch mid-flight must not
      write the old profile patch into the new account's doc */
   var u=user,uid=u.uid;
-  return authMod.fs.getDoc(publicRef(uid)).then(function(snap){
+  return FS().getDoc(publicRef(uid)).then(snap=>{
     if(!user||user.uid!==uid)return null;
     if(snap.exists()){publicProfile=snap.data()||{}}
     else{
       publicProfile={name:String(u.displayName||'').slice(0,100),photo:u.photoURL||'',bio:'',verified:isDev(u),developer:isDev(u)};
-      return authMod.fs.setDoc(publicRef(uid),publicProfile,{merge:true}).then(function(){return publicProfile});
+      return FS().setDoc(publicRef(uid),publicProfile,{merge:true}).then(()=>{return publicProfile});
     }
     /* Keep public name/photo fresh, never email. Dev stays verified.
        A custom photo (data:) is never overwritten by the Google one;
@@ -59,24 +60,24 @@ function loadPublicProfile(){
     else if(cached)patch.photo=cached;
     else if(!publicProfile.photo&&u.photoURL)patch.photo=u.photoURL;
     if(isDev(u)){patch.verified=true;patch.developer=true}
-    var changed=Object.keys(patch).some(function(k){return publicProfile[k]!==patch[k]});
+    var changed=Object.keys(patch).some(k=>{return publicProfile[k]!==patch[k]});
     publicProfile=Object.assign({},publicProfile,patch);
     if(!changed)return publicProfile; /* no Firestore write on plain entry */
-    return authMod.fs.setDoc(publicRef(uid),patch,{merge:true}).then(function(){return publicProfile});
-  }).then(function(){if(publicProfile)flag('mf.bio',publicProfile.bio||null);render();return publicProfile}).catch(function(){return publicProfile});
+    return FS().setDoc(publicRef(uid),patch,{merge:true}).then(()=>{return publicProfile});
+  }).then(()=>{if(publicProfile)flag('mf.bio',publicProfile.bio||null);render();return publicProfile}).catch(()=>{return publicProfile});
 }
 function loadVerifyStatus(){
   if(!user||!authMod||isVerified(user))return Promise.resolve(verifyStatus);
   var uid=user.uid;
-  return authMod.fs.getDoc(authMod.fs.doc(authMod.db,'mf_verify_requests',uid))
-    .then(function(snap){if(!user||user.uid!==uid)return verifyStatus;
+  return FS().getDoc(FS().doc(authMod.db,'mf_verify_requests',uid))
+    .then(snap=>{if(!user||user.uid!==uid)return verifyStatus;
       verifyStatus=snap.exists()?(snap.data().status||'pending'):null;return verifyStatus})
-    .catch(function(){return verifyStatus});
+    .catch(()=>{return verifyStatus});
 }
 function $(s){return document.querySelector(s)}
-function toast(m){var t=$('#toast');if(!t)return;t.textContent=m;t.classList.add('show');clearTimeout(t._h);t._h=setTimeout(function(){t.classList.remove('show')},3200)}
+function toast(m){var t=$('#toast');if(!t)return;t.textContent=m;t.classList.add('show');clearTimeout(t._h);t._h=setTimeout(()=>{t.classList.remove('show')},3200)}
 function configured(){return !!(window.MF_FIREBASE&&window.MF_FIREBASE.apiKey)}
-function esc(s){return String(s||'').replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+function esc(s){return String(s||'').replace(/[&<>"']/g,c=>{return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
 function flag(k,v){try{if(v)localStorage.setItem(k,v);else localStorage.removeItem(k)}catch(e){}}
 function getFlag(k){try{return localStorage.getItem(k)}catch(e){return null}}
 function authError(e){
@@ -91,16 +92,16 @@ function boot(){
     import('https://www.gstatic.com/firebasejs/'+FBV+'/firebase-app.js'),
     import('https://www.gstatic.com/firebasejs/'+FBV+'/firebase-auth.js'),
     import('https://www.gstatic.com/firebasejs/'+FBV+'/firebase-firestore.js')
-  ]).then(function(m){
+  ]).then(m=>{
     var app=m[0].initializeApp(window.MF_FIREBASE);
     authMod={a:m[1],auth:m[1].getAuth(app),fs:m[2],db:m[2].getFirestore(app)};
     authMod.auth.languageCode='ar';
-    m[1].onAuthStateChanged(authMod.auth,function(u){
+    m[1].onAuthStateChanged(authMod.auth,u=>{
       /* Stage 95 partition: a different uid on this device must not
          inherit/merge the previous user's local progress. */
       if(u){var prevUid=getFlag('mf.lastUid');
         if(prevUid&&prevUid!==u.uid){
-          ['mf.state','mf.pron','mf.gameBest','mf.srsDir','mf.srsDone','mf.srsDoneDay','mf.bio'].forEach(function(k){flag(k,null)});
+          ['mf.state','mf.pron','mf.gameBest','mf.srsDir','mf.srsDone','mf.srsDoneDay','mf.bio'].forEach(k=>{flag(k,null)});
           try{window.dispatchEvent(new CustomEvent('mf:state-synced'))}catch(e){}
         }
         flag('mf.lastUid',u.uid);
@@ -111,12 +112,12 @@ function boot(){
        that onAuthStateChanged alone would swallow. */
     if(getFlag('mf.authRedirect')){
       flag('mf.authRedirect',null);
-      m[1].getRedirectResult(authMod.auth).then(function(r){
+      m[1].getRedirectResult(authMod.auth).then(r=>{
         if(r&&r.user){closeModal();toast('أهلًا بيك في MF')}
       }).catch(authError);
     }
     return authMod;
-  }).catch(function(e){bootP=null;throw e});
+  }).catch(e=>{bootP=null;throw e});
   return bootP;
 }
 /* Round-14: sync ONLY progress keys (whitelist). The old "every mf.*
@@ -126,13 +127,13 @@ function boot(){
 var SYNC_KEYS=['mf.state','mf.pron','mf.gameBest','mf.srsDone','mf.srsDoneDay'];
 function localProgress(){
   var out={};
-  try{SYNC_KEYS.forEach(function(k){var v=localStorage.getItem(k);
+  try{SYNC_KEYS.forEach(k=>{var v=localStorage.getItem(k);
     if(v!=null)out[k]=v})}catch(e){}
   return out;
 }
 function mergePron(rStr,lStr){
   try{var r=JSON.parse(rStr||'{}'),l=JSON.parse(lStr||'{}');
-    var n=function(o,k,h){var v=o&&+o[k];return Number.isFinite(v)?Math.min(h,Math.max(0,Math.round(v))):0};
+    var n=(o,k,h)=>{var v=o&&+o[k];return Number.isFinite(v)?Math.min(h,Math.max(0,Math.round(v))):0};
     var ra=n(r,'attempts',1e6),la=n(l,'attempts',1e6),w=la>=ra?l:r;
     return JSON.stringify({attempts:Math.max(ra,la),best:Math.max(n(r,'best',100),n(l,'best',100)),
       sum:Math.max(n(r,'sum',1e8),n(l,'sum',1e8)),last:n(w,'last',100)});
@@ -140,8 +141,8 @@ function mergePron(rStr,lStr){
 }
 function mergeGameBest(rStr,lStr){
   try{var o={};
-    [JSON.parse(rStr||'{}'),JSON.parse(lStr||'{}')].forEach(function(src){
-      if(src&&typeof src==='object'&&!Array.isArray(src))Object.keys(src).forEach(function(k){
+    [JSON.parse(rStr||'{}'),JSON.parse(lStr||'{}')].forEach(src=>{
+      if(src&&typeof src==='object'&&!Array.isArray(src))Object.keys(src).forEach(k=>{
         var v=+src[k];if(/^[\w-]{1,30}$/.test(k)&&Number.isFinite(v))
           o[k]=Math.max(o[k]||0,Math.min(1000,Math.max(0,Math.round(v))))})});
     return JSON.stringify(o);
@@ -164,10 +165,10 @@ function mergeState(remoteStr,localStr){
        outright, so reset/import is not undone by max/union merge. */
     if((+l.resetAt||0)>(+r.resetAt||0))return localStr;
     if((+r.resetAt||0)>(+l.resetAt||0))return remoteStr;
-    var maxMap=function(a,b){var o={};var val=function(v){return v===true?100:(+v||0)};Object.keys(a||{}).forEach(function(k){o[k]=val(a[k])});Object.keys(b||{}).forEach(function(k){o[k]=Math.max(o[k]||0,val(b[k]))});return o};
+    var maxMap=(a,b)=>{var o={};var val=v=>{return v===true?100:(+v||0)};Object.keys(a||{}).forEach(k=>{o[k]=val(a[k])});Object.keys(b||{}).forEach(k=>{o[k]=Math.max(o[k]||0,val(b[k]))});return o};
     var m=Object.assign({},r,l);
     m.xp=Math.max(+r.xp||0,+l.xp||0);
-    var dayPair=function(rDay,rVal,lDay,lVal,cap){
+    var dayPair=(rDay,rVal,lDay,lVal,cap)=>{
       rDay=typeof rDay==='string'?rDay:'';lDay=typeof lDay==='string'?lDay:'';
       var rv=Math.max(0,+rVal||0),lv=Math.max(0,+lVal||0);
       if(cap){rv=Math.min(cap,rv);lv=Math.min(cap,lv)}
@@ -188,27 +189,78 @@ function mergeState(remoteStr,localStr){
     m.done=maxMap(r.done,l.done);
     m.tests=maxMap(r.tests,l.tests);
     m.srs=Object.assign({},r.srs||{});
-    Object.keys(l.srs||{}).forEach(function(k){var a=m.srs[k],b=l.srs[k];
-      if(!a||(+b.reps||0)>(+a.reps||0)||((+b.reps||0)=== (+a.reps||0)&&(b.due||'')>(a.due||'')))m.srs[k]=b});
+    Object.keys(l.srs||{}).forEach(k=>{var a=m.srs[k],b=l.srs[k];
+      if(!a){m.srs[k]=b;return}
+      var w=((+b.reps||0)>(+a.reps||0)||((+b.reps||0)===(+a.reps||0)&&(b.due||'')>(a.due||'')))?b:a,
+          o=w===b?a:b;
+      /* Round-19: the synced copy may be trimmed (ipa/audio dropped
+         to fit Firestore) — merging it back must not erase the
+         fuller local card's extras. */
+      m.srs[k]=Object.assign({},o,w);
+      if(!m.srs[k].ipa&&o.ipa)m.srs[k].ipa=o.ipa;
+      if(!m.srs[k].audio&&o.audio)m.srs[k].audio=o.audio});
     m.certificates=Object.assign({},r.certificates||{});
-    Object.keys(l.certificates||{}).forEach(function(k){var a=m.certificates[k],b=l.certificates[k];
+    Object.keys(l.certificates||{}).forEach(k=>{var a=m.certificates[k],b=l.certificates[k];
       if(!a||(+b.pct||0)>(+a.pct||0))m.certificates[k]=b});
     m.writing=Object.assign({},r.writing||{});
-    Object.keys(l.writing||{}).forEach(function(k){var a=m.writing[k],b=l.writing[k];
-      if(!a||String(b.updated||'')>=String(a.updated||''))m.writing[k]=b});
-    m.lessonDone={};[r.lessonDone||{},l.lessonDone||{}].forEach(function(src){
-      Object.keys(src).forEach(function(k){
+    Object.keys(l.writing||{}).forEach(k=>{var a=m.writing[k],b=l.writing[k];
+      if(!a){m.writing[k]=b;return}
+      var w=String(b.updated||'')>=String(a.updated||'')?b:a,o=w===b?a:b;
+      m.writing[k]=Object.assign({},w);
+      /* Round-19: same stamp, longer text wins — a trimmed synced
+         copy must not overwrite the full local writing. */
+      if(String(a.updated||'')===String(b.updated||'')
+        &&String(o.text||'').length>String(w.text||'').length)
+        m.writing[k].text=o.text;
+      m.writing[k].xpDone=!!(a.xpDone||b.xpDone)});
+    m.lessonDone={};[r.lessonDone||{},l.lessonDone||{}].forEach(src=>{
+      Object.keys(src).forEach(k=>{
         m.lessonDone[k]=Array.from(new Set([].concat(m.lessonDone[k]||[],src[k]||[])))})});
     m.badges=Array.from(new Set([].concat(r.badges||[],l.badges||[])));
     m.gates=Object.assign({},r.gates||{});
-    Object.keys(l.gates||{}).forEach(function(k){m.gates[k]=!!(m.gates[k]||l.gates[k])});
+    Object.keys(l.gates||{}).forEach(k=>{m.gates[k]=!!(m.gates[k]||l.gates[k])});
     m.resetAt=Math.max(+r.resetAt||0,+l.resetAt||0);
     if(!m.placement)m.placement=r.placement||'';
     if(!m.plan)m.plan=r.plan||null;
     return JSON.stringify(m);
   }catch(e){return localStr||remoteStr}
 }
-var syncQueued=false;
+var syncQueued=false,syncTrimToast=false;
+function byteLen(s){return new Blob([s]).size}
+/* Round-19: mf_users.progress is capped at 900K chars by the rules
+   and the whole Firestore doc at ~1MiB — a heavy SRS+writing user
+   (600 writing texts, thousands of cards, Arabic = 2 bytes/char)
+   silently stopped syncing. The LOCAL copy stays complete; only
+   the uploaded copy is trimmed, least-critical first: old writing
+   texts (stubs keep checks/xpDone), then SRS ipa/audio extras
+   (schedule + fr/ar kept; mergeState restores extras locally),
+   then never-reviewed / farthest-due cards as a last resort. */
+function trimStateForSync(str,budget){
+  var fit=x=>{return x.length<=880000&&byteLen(x)<=budget};
+  if(fit(str))return str;
+  var o;try{o=JSON.parse(str)}catch(e){return str}
+  if(!o||typeof o!=='object'||Array.isArray(o))return str;
+  var r=null,out=()=>{var x=JSON.stringify(o);return fit(x)?x:null};
+  var wk=Object.keys(o.writing||{}).sort((a,b)=>{
+    return ((o.writing[b]||{}).updated||'')>((o.writing[a]||{}).updated||'')?1:-1});
+  var cap=(n,keep)=>{wk.forEach((k,i)=>{var w=o.writing[k];
+    if(w)w.text=i<keep?String(w.text||'').slice(0,n)
+      .replace(/[\uD800-\uDBFF]$/,''):''})};
+  cap(600,30);r=out();if(r)return r;
+  cap(0,0);r=out();if(r)return r;
+  Object.values(o.srs||{}).forEach(c=>{
+    if(c){delete c.ipa;delete c.audio}});
+  r=out();if(r)return r;
+  var sk=Object.keys(o.srs||{}).sort((a,b)=>{
+    var x=o.srs[a]||{},y=o.srs[b]||{};
+    return ((x.reps||x.step)?1:0)-((y.reps||y.step)?1:0)
+      ||((y.due||'')>(x.due||'')?1:-1)});
+  while(sk.length&&!r){
+    sk.splice(0,Math.max(50,Math.floor(sk.length/10)))
+      .forEach(k=>{delete o.srs[k]});
+    r=out()}
+  return r||JSON.stringify(o);
+}
 function syncProgress(){
   if(!user||!authMod||deletingAccount)return Promise.resolve();
   if(syncing){syncQueued=true;return Promise.resolve()}
@@ -217,14 +269,14 @@ function syncProgress(){
      while getDoc is in flight wrote the new name/email/photo into
      the old account's doc (and merged its progress locally) */
   var u=user,uid=u.uid;
-  var ref=authMod.fs.doc(authMod.db,'mf_users',uid);
-  return authMod.fs.getDoc(ref).then(function(snap){
+  var ref=FS().doc(authMod.db,'mf_users',uid);
+  return FS().getDoc(ref).then(snap=>{
     if(!user||user.uid!==uid)return null;
     var data=(snap.exists()&&snap.data())||{};
     var remoteAll=data.progress||{}, local=localProgress();
-    var remote={};SYNC_KEYS.forEach(function(k){
+    var remote={};SYNC_KEYS.forEach(k=>{
       if(typeof remoteAll[k]==='string')remote[k]=remoteAll[k]});
-    var resetAt=function(str){try{return +JSON.parse(str||'{}').resetAt||0}catch(e){return 0}};
+    var resetAt=str=>{try{return +JSON.parse(str||'{}').resetAt||0}catch(e){return 0}};
     var lReset=resetAt(local['mf.state']),rReset=resetAt(remote['mf.state']);
     var merged;
     if(lReset>rReset)merged=Object.assign({},local);       /* reset/import wins whole */
@@ -245,9 +297,9 @@ function syncProgress(){
         merged['mf.srsDone']=String(Math.max(parseInt(remote['mf.srsDone'])||0,
           parseInt(local['mf.srsDone'])||0))
     }
-    Object.keys(merged).forEach(function(k){if(merged[k]==null)delete merged[k]});
+    Object.keys(merged).forEach(k=>{if(merged[k]==null)delete merged[k]});
     var stateBefore=null;try{stateBefore=localStorage.getItem('mf.state')}catch(e){}
-    SYNC_KEYS.forEach(function(k){try{
+    SYNC_KEYS.forEach(k=>{try{
       if(merged[k]==null){if(rReset>lReset)localStorage.removeItem(k)}
       else if(localStorage.getItem(k)!==merged[k])localStorage.setItem(k,merged[k]);
     }catch(e){}});
@@ -256,14 +308,33 @@ function syncProgress(){
        must not be clobbered by stale in-memory state on next save. */
     try{if(merged['mf.state']&&merged['mf.state']!==stateBefore)
       window.dispatchEvent(new CustomEvent('mf:state-synced'))}catch(e){}
-    if(JSON.stringify(merged)===JSON.stringify(remote)&&Object.keys(remoteAll).length===Object.keys(remote).length)return null; /* nothing new to save */
+    /* Round-19: upload copy may be trimmed to fit the doc ceiling;
+       `merged` above already landed in localStorage complete. */
+    var photo=currentPhoto(),up=Object.assign({},merged),trimmed=false;
+    if(up['mf.state']){
+      var other=0;SYNC_KEYS.forEach(k=>{
+        if(k!=='mf.state'&&up[k])other+=byteLen(up[k])});
+      /* the data: photo lives in mf_public; its mf_users copy is
+         never read back, so it yields space first when state is big */
+      if(photo.indexOf('data:')===0&&byteLen(up['mf.state'])>650000)photo='';
+      var t=trimStateForSync(up['mf.state'],940000-other-byteLen(photo));
+      if(t!==up['mf.state']){up['mf.state']=t;trimmed=true}
+    }
+    if(JSON.stringify(up)===JSON.stringify(remote)&&Object.keys(remoteAll).length===Object.keys(remote).length)return null; /* nothing new to save */
     /* no merge:true — a merged write would keep deleted progress
        keys (mf.pron after reset) alive inside the remote map */
-    return authMod.fs.setDoc(ref,{name:String(u.displayName||'').slice(0,200),email:u.email||'',
-      photo:currentPhoto(),progress:merged,updatedAt:Date.now()});
-  }).then(function(){if(!getFlag('mf.syncToastShown')){flag('mf.syncToastShown','1');toast('تقدمك اتحفظ في حسابك')}})
-    .catch(function(){})
-    .finally(function(){syncing=false;if(syncQueued){syncQueued=false;syncProgress()}});
+    return FS().setDoc(ref,{name:String(u.displayName||'').slice(0,200),email:u.email||'',
+      photo:photo,progress:up,updatedAt:Date.now()})
+      .then(()=>{if(trimmed&&!syncTrimToast){syncTrimToast=true;
+        toast('تقدمك كبير: النسخة المتزامنة مختصرة، والكاملة على جهازك زي ما هي')}});
+  }).then(()=>{if(!getFlag('mf.syncToastShown')){flag('mf.syncToastShown','1');toast('تقدمك اتحفظ في حسابك')}})
+    .catch(e=>{
+      /* A size rejection must not stay silent (offline stays quiet:
+         Firestore queues and retries those itself). */
+      if(e&&(e.code==='invalid-argument'||e.code==='resource-exhausted')
+        &&!syncTrimToast){syncTrimToast=true;
+        toast('المزامنة ما تمتش عشان الحجم، وتقدمك محفوظ على جهازك')}})
+    .finally(()=>{syncing=false;if(syncQueued){syncQueued=false;syncProgress()}});
 }
 
 /* Stage 135: Google Identity Services — the official Google button
@@ -275,24 +346,24 @@ function syncProgress(){
 var gisP=null;
 function gisCredential(resp){
   if(!resp||!resp.credential){authError(null);return}
-  boot().then(function(m){
+  boot().then(m=>{
     var cred=m.a.GoogleAuthProvider.credential(resp.credential);
     return m.a.signInWithCredential(m.auth,cred);
-  }).then(function(){
+  }).then(()=>{
     closeModal();toast('أهلًا بيك في MF');
-    setTimeout(function(){var chip=$('#authSlot .user-chip');if(chip)chip.focus()},350);
+    setTimeout(()=>{var chip=$('#authSlot .user-chip');if(chip)chip.focus()},350);
   }).catch(authError);
 }
 function loadGIS(){
   if(gisP)return gisP;
   var cid=window.MF_FIREBASE&&window.MF_FIREBASE.googleClientId;
   if(!cid)return Promise.reject(new Error('no-client-id'));
-  gisP=new Promise(function(resolve,reject){
+  gisP=new Promise((resolve,reject)=>{
     var done=false;
-    var fail=function(){if(!done){done=true;reject(new Error('gis-load'))}};
+    var fail=()=>{if(!done){done=true;reject(new Error('gis-load'))}};
     var sc=document.createElement('script');
     sc.src='https://accounts.google.com/gsi/client';sc.async=true;
-    sc.onload=function(){
+    sc.onload=()=>{
       try{
         window.google.accounts.id.initialize({
           client_id:cid,callback:gisCredential,
@@ -306,7 +377,7 @@ function loadGIS(){
             logo_alignment:'center',locale:'ar',
             width:Math.min(400,Math.max(260,host.clientWidth||320))});
           /* Swap only once Google's button actually rendered. */
-          setTimeout(function(){
+          setTimeout(()=>{
             if(host.querySelector('iframe,div[role="button"]')){
               host.hidden=false;
               var gb=$('#googleBtn');if(gb)gb.hidden=true;
@@ -319,7 +390,7 @@ function loadGIS(){
     sc.onerror=fail;
     setTimeout(fail,6000);
     document.head.appendChild(sc);
-  }).catch(function(e){gisP=null;throw e});
+  }).catch(e=>{gisP=null;throw e});
   return gisP;
 }
 function popupSignIn(m){
@@ -340,26 +411,26 @@ function signIn(){
      allow popups tied directly to the user gesture, an awaited import
      first is what got the popup blocked and forced the old redirect. */
   var attempt=authMod?popupSignIn(authMod):boot().then(popupSignIn);
-  attempt.then(function(){
+  attempt.then(()=>{
     closeModal();toast('أهلًا بيك في MF');
-    setTimeout(function(){var chip=$('#authSlot .user-chip');if(chip)chip.focus()},350);
-  }).catch(function(e){
+    setTimeout(()=>{var chip=$('#authSlot .user-chip');if(chip)chip.focus()},350);
+  }).catch(e=>{
     if(e&&(e.code==='auth/popup-blocked'||e.code==='auth/operation-not-supported-in-this-environment')){
       /* No redirect page: explain in the modal and let them retry /
          open in the real browser (in-app webviews block popups). */
       if(note)note.hidden=false;
       toast('المتصفح منع نافذة اختيار الحساب');
     }else authError(e);
-  }).finally(function(){if(btn){btn.disabled=false;btn.classList.remove('loading')}});
+  }).finally(()=>{if(btn){btn.disabled=false;btn.classList.remove('loading')}});
 }
 var syncTimer=null,deletingAccount=false;
 function queueSync(){
   /* Stage 95: debounced upload on save while signed in. */
   if(!user||!authMod||deletingAccount)return;
   clearTimeout(syncTimer);
-  syncTimer=setTimeout(function(){syncTimer=null;syncProgress()},2500);
+  syncTimer=setTimeout(()=>{syncTimer=null;syncProgress()},2500);
 }
-document.addEventListener('visibilitychange',function(){
+document.addEventListener('visibilitychange',()=>{
   if(document.hidden&&syncTimer){clearTimeout(syncTimer);syncTimer=null;syncProgress()}
 });
 function signOut(){
@@ -367,8 +438,8 @@ function signOut(){
   var pending=null;
   if(syncTimer){clearTimeout(syncTimer);syncTimer=null;pending=syncProgress()}
   if(!authMod)return;
-  var doOut=function(){
-  authMod.a.signOut(authMod.auth).then(function(){
+  var doOut=()=>{
+  authMod.a.signOut(authMod.auth).then(()=>{
     /* Stage 95: clear cached identity; keep mf.lastUid only as the
        partition marker so the next different uid starts clean. */
     var lastUid=getFlag('mf.lastUid');
@@ -376,13 +447,13 @@ function signOut(){
     flag('mf.signedIn',null);flag('mf.displayName',null);flag('mf.isDev',null);flag('mf.bio',null);
     _renderSig='';render();
     toast('خرجت من حسابك');
-  }).catch(function(){toast('حصلت مشكلة في الخروج، جرب تاني')});};
-  if(pending)Promise.race([pending,new Promise(function(r){setTimeout(r,4000)})]).then(doOut,doOut);
+  }).catch(()=>{toast('حصلت مشكلة في الخروج، جرب تاني')});};
+  if(pending)Promise.race([pending,new Promise(r=>{setTimeout(r,4000)})]).then(doOut,doOut);
   else doOut();
 }
 function initials(n){return [...(n||'؟').trim()][0]||'؟'}
 function closeMenus(){
-  document.querySelectorAll('.user-menu').forEach(function(menu){
+  document.querySelectorAll('.user-menu').forEach(menu=>{
     menu.hidden=true;
     var chip=menu.parentElement&&menu.parentElement.querySelector('.user-chip');
     if(chip)chip.setAttribute('aria-expanded','false');
@@ -398,7 +469,7 @@ function render(){
   /* Stage 64 (ready profile pattern): on the profile page itself the
      header avatar is redundant — hide it there, show it elsewhere. */
   if(slot)slot.hidden=(location.hash==='#/profile');
-  [slot].forEach(function(el){
+  [slot].forEach(el=>{
     if(!el)return;
     if(user){
       /* Stage 63: avatar ONLY in header — no name beside it;
@@ -430,19 +501,19 @@ function render(){
 function focusables(m){
   return Array.prototype.filter.call(
     m.querySelectorAll('button,a[href],[tabindex]:not([tabindex="-1"])'),
-    function(el){return !el.disabled&&el.offsetParent!==null});
+    el=>{return !el.disabled&&el.offsetParent!==null});
 }
 /* Stage 134: preload Firebase the moment a finger lands on any login
    button, so by the Google tap the popup can open synchronously. */
-document.addEventListener('pointerdown',function(e){
-  if(e.target.closest&&e.target.closest('.login-btn')&&configured()){boot().catch(function(){});loadGIS().catch(function(){})}
+document.addEventListener('pointerdown',e=>{
+  if(e.target.closest&&e.target.closest('.login-btn')&&configured()){boot().catch(()=>{});loadGIS().catch(()=>{})}
 },{passive:true});
 function openModal(){
   var m=$('#loginModal');if(!m||!m.hidden)return;
   lastFocus=document.activeElement;
   m.hidden=false;document.body.classList.add('modal-open');
   var b=$('#googleBtn');if(b&&!b.hidden)b.focus();else{var g=$('#gisBtn');if(g)g.setAttribute('tabindex','-1'),g.focus()}
-  if(configured()){boot().catch(function(){});loadGIS().catch(function(){})}
+  if(configured()){boot().catch(()=>{});loadGIS().catch(()=>{})}
 }
 function closeModal(){
   var m=$('#loginModal');if(!m||m.hidden)return;
@@ -451,18 +522,18 @@ function closeModal(){
   else{var chip=$('#authSlot .user-chip, #authSlot .login-btn');if(chip)chip.focus()}
   lastFocus=null;
 }
-document.addEventListener('DOMContentLoaded',function(){
+document.addEventListener('DOMContentLoaded',()=>{
   render();
   window.addEventListener('hashchange',render);
   var gb=$('#googleBtn');if(gb)gb.addEventListener('click',signIn);
   var m=$('#loginModal');
   if(m){
-    m.addEventListener('click',function(e){if(e.target===m)closeModal()});
+    m.addEventListener('click',e=>{if(e.target===m)closeModal()});
     var x=m.querySelector('.modal-close');if(x)x.addEventListener('click',closeModal);
     var priv=m.querySelector('.modal-privacy a');
     if(priv)priv.addEventListener('click',closeModal);
   }
-  document.addEventListener('keydown',function(e){
+  document.addEventListener('keydown',e=>{
     if(e.key==='Escape'){closeModal();closeMenus();return}
     /* Focus trap: Tab cycles inside the open modal only. */
     if(e.key==='Tab'&&m&&!m.hidden){
@@ -473,8 +544,8 @@ document.addEventListener('DOMContentLoaded',function(){
       else if(!m.contains(document.activeElement)){e.preventDefault();first.focus()}
     }
   });
-  document.addEventListener('click',function(e){
-    document.querySelectorAll('.user-menu').forEach(function(menu){
+  document.addEventListener('click',e=>{
+    document.querySelectorAll('.user-menu').forEach(menu=>{
       if(!menu.hidden&&!menu.parentElement.contains(e.target))closeMenus()});
   });
   /* Stage 50: Firebase loads ONLY on login tap, or on return visits of a
@@ -483,19 +554,19 @@ document.addEventListener('DOMContentLoaded',function(){
      iOS flow never completes. */
   var redirecting=!!getFlag('mf.authRedirect');
   var returning=getFlag('mf.signedIn')==='1'||redirecting;
-  if(configured()&&returning){var go=function(){boot().catch(function(){})};
+  if(configured()&&returning){var go=()=>{boot().catch(()=>{})};
     /* Stage 92 perf: Firebase (auth+firestore modules) used to boot at
        first idle and freeze entry on phones. Cached avatar/name paint
        instantly; the real boot waits for a quiet moment after load,
        unless the user heads to profile/developer or taps login. */
-    var needsNow=function(){return /^#\/(profile|developer|graduates|messages|u\b)/.test(location.hash)};
+    var needsNow=()=>{return /^#\/(profile|developer|graduates|messages|u\b)/.test(location.hash)};
     if(redirecting||needsNow())go();
     else{
-      var booted=false,bootOnce=function(){if(booted)return;booted=true;go()};
-      window.addEventListener('hashchange',function(){if(needsNow())bootOnce()});
-      var arm=function(){if('requestIdleCallback' in window)requestIdleCallback(bootOnce,{timeout:2500});else setTimeout(bootOnce,1500)};
+      var booted=false,bootOnce=()=>{if(booted)return;booted=true;go()};
+      window.addEventListener('hashchange',()=>{if(needsNow())bootOnce()});
+      var arm=()=>{if('requestIdleCallback' in window)requestIdleCallback(bootOnce,{timeout:2500});else setTimeout(bootOnce,1500)};
       if(document.readyState==='complete')setTimeout(arm,800);
-      else window.addEventListener('load',function(){setTimeout(arm,800)},{once:true});
+      else window.addEventListener('load',()=>{setTimeout(arm,800)},{once:true});
     }}
   if(/[?&#]login\b/.test(location.href))openModal();
 });
@@ -505,17 +576,17 @@ document.addEventListener('DOMContentLoaded',function(){
    stays pending until server ack, so the button hung on "بيحفظ…".
    Now the UI updates instantly, one merged write runs in background,
    and after 9s we report queued (Firestore syncs it when back). */
-function withTimeout(p,ms){return Promise.race([p,new Promise(function(r){setTimeout(function(){r('queued')},ms||9000)})])}
+function withTimeout(p,ms){return Promise.race([p,new Promise(r=>{setTimeout(()=>{r('queued')},ms||9000)})])}
 function updateProfileFields(name,bio){
   name=String(name||'').trim().slice(0,60);bio=String(bio||'').trim().slice(0,300);
   if(!name)return Promise.reject(new Error('empty'));
   if(publicProfile){publicProfile.name=name;publicProfile.bio=bio}
   flag('mf.displayName',name);flag('mf.bio',bio||null);render();
-  return boot().then(function(m){
+  return boot().then(m=>{
     if(!user)throw new Error('signed-out');
-    var writes=[authMod.fs.setDoc(publicRef(user.uid),{name:name,bio:bio},{merge:true}),
+    var writes=[FS().setDoc(publicRef(user.uid),{name:name,bio:bio},{merge:true}),
                 m.a.updateProfile(user,{displayName:name})];
-    return withTimeout(Promise.all(writes)).then(function(r){render();return r});
+    return withTimeout(Promise.all(writes)).then(r=>{render();return r});
   });
 }
 function updateName(name){return updateProfileFields(name,publicProfile?publicProfile.bio:'')}
@@ -525,72 +596,72 @@ function updatePhoto(dataUrl){
   publicProfile.photo=dataUrl;
   if(user)cachePhoto(user.uid,dataUrl);
   render(); /* instant preview everywhere, upload continues behind */
-  return boot().then(function(){
+  return boot().then(()=>{
     if(!user)throw new Error('signed-out');
     cachePhoto(user.uid,dataUrl);
-    return withTimeout(authMod.fs.setDoc(publicRef(user.uid),
+    return withTimeout(FS().setDoc(publicRef(user.uid),
       {photo:dataUrl,name:String(user.displayName||'').slice(0,100)},{merge:true}))
-      .then(function(r){toast(r==='queued'?'صورتك اتحفظت وهتتزامن لما النت يرجع':'صورتك اتحدّثت');return dataUrl});
+      .then(r=>{toast(r==='queued'?'صورتك اتحفظت وهتتزامن لما النت يرجع':'صورتك اتحدّثت');return dataUrl});
   });
 }
 function requestVerification(){
-  return boot().then(function(){
+  return boot().then(()=>{
     if(!user)throw new Error('signed-out');
     if(isVerified(user))return 'verified';
     if(verifyStatus==='pending')return 'pending';
-    return authMod.fs.getDoc(authMod.fs.doc(authMod.db,'mf_verify_requests',user.uid))
-     .then(function(snap){
+    return FS().getDoc(FS().doc(authMod.db,'mf_verify_requests',user.uid))
+     .then(snap=>{
        if(snap.exists()){var st=snap.data().status;
          if(st==='approved'){verifyStatus=null;return 'verified'}
          if(st==='pending'){verifyStatus='pending';return 'pending'}}
-       return authMod.fs.setDoc(authMod.fs.doc(authMod.db,'mf_verify_requests',user.uid),
+       return FS().setDoc(FS().doc(authMod.db,'mf_verify_requests',user.uid),
         {uid:user.uid,name:String(user.displayName||'').slice(0,200),photo:currentPhoto(),status:'pending',createdAt:Date.now()},{merge:true})
-        .then(function(){verifyStatus='pending';toast('طلب التوثيق اتبعت');return 'pending'});
+        .then(()=>{verifyStatus='pending';toast('طلب التوثيق اتبعت');return 'pending'});
      });
   });
 }
 function listVerifyRequests(){
-  return boot().then(function(){
+  return boot().then(()=>{
     if(!isDev(user))throw new Error('not-admin');
-    var q=authMod.fs.query(authMod.fs.collection(authMod.db,'mf_verify_requests'),
-      authMod.fs.where('status','==','pending'));
-    return authMod.fs.getDocs(q).then(function(snap){
-      var out=[];snap.forEach(function(d){out.push(Object.assign({uid:d.id},d.data()))});return out});
+    var q=FS().query(FS().collection(authMod.db,'mf_verify_requests'),
+      FS().where('status','==','pending'));
+    return FS().getDocs(q).then(snap=>{
+      var out=[];snap.forEach(d=>{out.push(Object.assign({uid:d.id},d.data()))});return out});
   });
 }
 function approveVerification(uid){
-  return boot().then(function(){
+  return boot().then(()=>{
     if(!isDev(user))throw new Error('not-admin');
-    return authMod.fs.setDoc(publicRef(uid),{verified:true},{merge:true}).then(function(){
-      return authMod.fs.setDoc(authMod.fs.doc(authMod.db,'mf_verify_requests',uid),
+    return FS().setDoc(publicRef(uid),{verified:true},{merge:true}).then(()=>{
+      return FS().setDoc(FS().doc(authMod.db,'mf_verify_requests',uid),
         {status:'approved',approvedAt:Date.now()},{merge:true});
-    }).then(function(){toast('الحساب بقى موثّق');return true});
+    }).then(()=>{toast('الحساب بقى موثّق');return true});
   });
 }
 function rejectVerification(uid){
-  return boot().then(function(){
+  return boot().then(()=>{
     if(!isDev(user))throw new Error('not-admin');
     /* Rules already allow admin delete on mf_verify_requests, so no
        rules republish is needed. Deleting (not status:'rejected')
        lets the user send a fresh request later. */
-    return authMod.fs.deleteDoc(authMod.fs.doc(authMod.db,'mf_verify_requests',uid))
-      .then(function(){toast('طلب التوثيق اتلغى');return true});
+    return FS().deleteDoc(FS().doc(authMod.db,'mf_verify_requests',uid))
+      .then(()=>{toast('طلب التوثيق اتلغى');return true});
   });
 }
 function updateBio(bio){
   bio=String(bio||'').trim().slice(0,300);
   if(publicProfile)publicProfile.bio=bio;
   flag('mf.bio',bio||null);render();
-  return boot().then(function(){
+  return boot().then(()=>{
     if(!user)throw new Error('signed-out');
-    return withTimeout(authMod.fs.setDoc(publicRef(user.uid),{bio:bio},{merge:true}))
-      .then(function(){render();return bio});
+    return withTimeout(FS().setDoc(publicRef(user.uid),{bio:bio},{merge:true}))
+      .then(()=>{render();return bio});
   });
 }
 /* Stage 138: MF graduates — opt-in public listing for B2+ only.
    Consent is explicit; contact is a link the graduate chooses to
    publish (never the account email). Removing consent deletes doc. */
-function gradRef(uid){return authMod.fs.doc(authMod.db,'mf_graduates',uid)}
+function gradRef(uid){return FS().doc(authMod.db,'mf_graduates',uid)}
 function cleanContact(v){
   v=String(v||'').trim().slice(0,200);
   if(!v)return '';
@@ -598,7 +669,7 @@ function cleanContact(v){
   return v;
 }
 function publishGraduate(d){
-  return boot().then(function(){
+  return boot().then(()=>{
     if(!user)throw new Error('signed-out');
     if(!isVerified(user))throw new Error('not-verified');
     var level=['B2','C1','C2'].includes(d&&d.level)?d.level:'';
@@ -609,46 +680,46 @@ function publishGraduate(d){
       bio:String((d&&d.bio)||'').trim().slice(0,300),
       contact:cleanContact(d&&d.contact),consent:true,status:'pending',
       tip:String((d&&d.tip)||'').trim().slice(0,300),acceptChat:!(d&&d.acceptChat===false),acceptVideo:!(d&&d.acceptVideo===false),updatedAt:Date.now()};
-    return withTimeout(authMod.fs.setDoc(gradRef(user.uid),doc)).then(function(r){
+    return withTimeout(FS().setDoc(gradRef(user.uid),doc)).then(r=>{
       graduateProfile=doc;toast(r==='queued'?'اتحفظ وهيتزامن لما النت يرجع':'طلبك اتبعت للإدارة للمراجعة');return doc});
   });
 }
 function unpublishGraduate(){
-  return boot().then(function(){
+  return boot().then(()=>{
     if(!user)throw new Error('signed-out');
-    return authMod.fs.deleteDoc(gradRef(user.uid)).then(function(){
+    return FS().deleteDoc(gradRef(user.uid)).then(()=>{
       graduateProfile=null;toast('اتشلت من خريجو MF');return true});
   });
 }
 function myGraduate(){
   if(graduateProfile&&graduateProfile.status==='approved')return Promise.resolve(graduateProfile);
-  return boot().then(function(){
+  return boot().then(()=>{
     if(!user)return null;
-    return authMod.fs.getDoc(gradRef(user.uid)).then(function(snap){
+    return FS().getDoc(gradRef(user.uid)).then(snap=>{
       graduateProfile=snap.exists()?snap.data():null;return graduateProfile});
-  }).catch(function(){return null});
+  }).catch(()=>{return null});
 }
 function listGraduates(){
-  return boot().then(function(){
-    var q=authMod.fs.query(authMod.fs.collection(authMod.db,'mf_graduates'),
-      authMod.fs.where('status','==','approved'),authMod.fs.limit(60));
-    return authMod.fs.getDocs(q).then(function(snap){
-      var out=[];snap.forEach(function(d){var v=d.data()||{};
+  return boot().then(()=>{
+    var q=FS().query(FS().collection(authMod.db,'mf_graduates'),
+      FS().where('status','==','approved'),FS().limit(60));
+    return FS().getDocs(q).then(snap=>{
+      var out=[];snap.forEach(d=>{var v=d.data()||{};
         if(v.consent===true&&v.status==='approved'&&['B2','C1','C2'].includes(v.level))
           out.push({uid:d.id,name:v.name||'طالب MF',photo:v.photo||'',level:v.level,
             pct:Math.round(+v.pct||0),bio:v.bio||'',contact:v.contact||'',tip:v.tip||'',acceptChat:v.acceptChat!==false,acceptVideo:v.acceptVideo!==false})});
       var rank={C2:3,C1:2,B2:1};
-      return out.sort(function(a,b){return rank[b.level]-rank[a.level]||b.pct-a.pct});
+      return out.sort((a,b)=>{return rank[b.level]-rank[a.level]||b.pct-a.pct});
     });
   });
 }
 function listGraduateRequests(){
-  return boot().then(function(){
+  return boot().then(()=>{
     if(!isDev(user))throw new Error('not-admin');
-    var q=authMod.fs.query(authMod.fs.collection(authMod.db,'mf_graduates'),
-      authMod.fs.where('status','==','pending'));
-    return authMod.fs.getDocs(q).then(function(snap){
-      var out=[];snap.forEach(function(d){var v=d.data()||{};
+    var q=FS().query(FS().collection(authMod.db,'mf_graduates'),
+      FS().where('status','==','pending'));
+    return FS().getDocs(q).then(snap=>{
+      var out=[];snap.forEach(d=>{var v=d.data()||{};
         out.push({uid:d.id,name:v.name||'طالب MF',photo:v.photo||'',level:v.level||'',
           pct:Math.round(+v.pct||0),bio:v.bio||'',contact:v.contact||'',tip:v.tip||'',
           acceptChat:v.acceptChat!==false,acceptVideo:v.acceptVideo!==false,
@@ -657,35 +728,35 @@ function listGraduateRequests(){
   });
 }
 function approveGraduate(uid){
-  return boot().then(function(){
+  return boot().then(()=>{
     if(!isDev(user))throw new Error('not-admin');
-    return authMod.fs.setDoc(gradRef(uid),{status:'approved',approvedAt:Date.now()},{merge:true})
-      .then(function(){toast('الخريج بقى ظاهر ومرشد MF');return true});
+    return FS().setDoc(gradRef(uid),{status:'approved',approvedAt:Date.now()},{merge:true})
+      .then(()=>{toast('الخريج بقى ظاهر ومرشد MF');return true});
   });
 }
 function rejectGraduate(uid){
-  return boot().then(function(){
+  return boot().then(()=>{
     if(!isDev(user))throw new Error('not-admin');
-    return authMod.fs.deleteDoc(gradRef(uid))
-      .then(function(){toast('طلب الخريج اتلغى');return true});
+    return FS().deleteDoc(gradRef(uid))
+      .then(()=>{toast('طلب الخريج اتلغى');return true});
   });
 }
 function isMentor(uid){
-  return boot().then(function(){
-    return authMod.fs.getDoc(gradRef(uid)).then(function(snap){
+  return boot().then(()=>{
+    return FS().getDoc(gradRef(uid)).then(snap=>{
       var v=snap.exists()?snap.data():null;
       return !!(v&&v.status==='approved'&&v.consent===true)?v.level||'':''});
-  }).catch(function(){return ''});
+  }).catch(()=>{return ''});
 }
 
 /* Stage 140: in-site graduate chat + video. Contact starts as a
    REQUEST; the graduate approves/rejects before any message or
    WebRTC signal can be written (enforced again in Firestore rules).
    Block/report are first-class safety actions. */
-function contactRef(id){return authMod.fs.doc(authMod.db,'mf_contact_requests',id)}
+function contactRef(id){return FS().doc(authMod.db,'mf_contact_requests',id)}
 function requireUser(){if(!user)throw new Error('signed-out');return user}
 function requestContact(g,type,intro){
-  return boot().then(function(){
+  return boot().then(()=>{
     var u=requireUser();
     if(!g||!g.uid||g.uid===u.uid)throw new Error('graduate');
     type=type==='video'?'video':'chat';
@@ -697,147 +768,147 @@ function requestContact(g,type,intro){
       graduateName:String(g.name||'خريج MF').slice(0,100),
       graduatePhoto:String(g.photo||'').slice(0,200000),
       createdAt:now,updatedAt:now};
-    return authMod.fs.addDoc(authMod.fs.collection(authMod.db,'mf_contact_requests'),doc)
-      .then(function(ref){toast('طلبك اتبعت للخريج للموافقة');return Object.assign({id:ref.id},doc)});
+    return FS().addDoc(FS().collection(authMod.db,'mf_contact_requests'),doc)
+      .then(ref=>{toast('طلبك اتبعت للخريج للموافقة');return Object.assign({id:ref.id},doc)});
   });
 }
 function watchContacts(cb,errCb){
   var unsub=null,cancelled=false;
-  boot().then(function(){
+  boot().then(()=>{
     if(cancelled||!user){if(cb)cb([]);return}
-    var q=authMod.fs.query(authMod.fs.collection(authMod.db,'mf_contact_requests'),
-      authMod.fs.where('participants','array-contains',user.uid),authMod.fs.limit(100));
-    unsub=authMod.fs.onSnapshot(q,function(snap){
-      var out=[];snap.forEach(function(d){out.push(Object.assign({id:d.id},d.data()))});
+    var q=FS().query(FS().collection(authMod.db,'mf_contact_requests'),
+      FS().where('participants','array-contains',user.uid),FS().limit(100));
+    unsub=FS().onSnapshot(q,snap=>{
+      var out=[];snap.forEach(d=>{out.push(Object.assign({id:d.id},d.data()))});
       /* Round-15: order by last ACTIVITY — a new message bumps the
          conversation (sendMessage stamps lastMessageAt), not only
          request decisions. */
-      var cap=Date.now()+300000,act=function(c){return Math.min(cap,
+      var cap=Date.now()+300000,act=c=>{return Math.min(cap,
         Math.max(c.lastMessageAt||0,c.updatedAt||0,c.createdAt||0))};
-      out.sort(function(a,b){return act(b)-act(a)});
+      out.sort((a,b)=>{return act(b)-act(a)});
       if(cb)cb(out);
-    },function(e){if(errCb)errCb(e)});
-  }).catch(function(e){if(errCb)errCb(e)});
-  return function(){cancelled=true;if(unsub)unsub()};
+    },e=>{if(errCb)errCb(e)});
+  }).catch(e=>{if(errCb)errCb(e)});
+  return ()=>{cancelled=true;if(unsub)unsub()};
 }
 function decideContact(id,status){
-  return boot().then(function(){
+  return boot().then(()=>{
     requireUser();
     if(!['approved','rejected','cancelled','blocked','ended'].includes(status))throw new Error('status');
-    return authMod.fs.setDoc(contactRef(id),
+    return FS().setDoc(contactRef(id),
       {status:status,updatedAt:Date.now(),decidedAt:Date.now()},{merge:true})
-      .then(function(){toast(status==='approved'?'وافقت على الطلب':status==='rejected'?'رفضت الطلب':'اتحدثت المحادثة');return true});
+      .then(()=>{toast(status==='approved'?'وافقت على الطلب':status==='rejected'?'رفضت الطلب':'اتحدثت المحادثة');return true});
   });
 }
 function watchMessages(id,cb,errCb){
   var unsub=null,cancelled=false;
-  boot().then(function(){
+  boot().then(()=>{
     if(cancelled||!user)return;
-    var q=authMod.fs.query(authMod.fs.collection(authMod.db,'mf_contact_requests',id,'messages'),
-      authMod.fs.orderBy('createdAt','desc'),authMod.fs.limit(200));
-    unsub=authMod.fs.onSnapshot(q,function(snap){
-      var out=[];snap.forEach(function(d){out.push(Object.assign({id:d.id},d.data()))});out.reverse();
+    var q=FS().query(FS().collection(authMod.db,'mf_contact_requests',id,'messages'),
+      FS().orderBy('createdAt','desc'),FS().limit(200));
+    unsub=FS().onSnapshot(q,snap=>{
+      var out=[];snap.forEach(d=>{out.push(Object.assign({id:d.id},d.data()))});out.reverse();
       if(cb)cb(out);
-    },function(e){if(errCb)errCb(e)});
-  }).catch(function(e){if(errCb)errCb(e)});
-  return function(){cancelled=true;if(unsub)unsub()};
+    },e=>{if(errCb)errCb(e)});
+  }).catch(e=>{if(errCb)errCb(e)});
+  return ()=>{cancelled=true;if(unsub)unsub()};
 }
 function sendMessage(id,text){
-  return boot().then(function(){
+  return boot().then(()=>{
     var u=requireUser();text=String(text||'').trim().slice(0,1000);
     if(!text)throw new Error('empty');
     var now=Date.now();
-    return authMod.fs.addDoc(authMod.fs.collection(authMod.db,'mf_contact_requests',id,'messages'),
-      {senderUid:u.uid,text:text,createdAt:now}).then(function(ref){
+    return FS().addDoc(FS().collection(authMod.db,'mf_contact_requests',id,'messages'),
+      {senderUid:u.uid,text:text,createdAt:now}).then(ref=>{
       /* Round-15 inbox metadata: last-message stamp/preview drives
          list order + unread. Best-effort — if the updated Firestore
          rules are not published yet this write is denied, and the
          message itself must still count as sent. */
       var readBy={};readBy[u.uid]=now;
-      return authMod.fs.setDoc(contactRef(id),
+      return FS().setDoc(contactRef(id),
         {lastMessageAt:now,lastMessageBy:u.uid,
          lastMessageText:text.slice(0,120),updatedAt:now,readBy:readBy},
-        {merge:true}).catch(function(){}).then(function(){return ref});
+        {merge:true}).catch(()=>{}).then(()=>{return ref});
     });
   });
 }
 function markContactRead(id){
-  return boot().then(function(){
+  return boot().then(()=>{
     var u=requireUser();var readBy={};readBy[u.uid]=Date.now();
     /* best-effort like sendMessage's stamp (rules may lag deploy) */
-    return authMod.fs.setDoc(contactRef(id),{readBy:readBy},{merge:true})
-      .catch(function(){});
-  }).catch(function(){});
+    return FS().setDoc(contactRef(id),{readBy:readBy},{merge:true})
+      .catch(()=>{});
+  }).catch(()=>{});
 }
 function sendSignal(id,sessionId,kind,payload){
-  return boot().then(function(){
+  return boot().then(()=>{
     var u=requireUser();
-    return authMod.fs.addDoc(authMod.fs.collection(authMod.db,'mf_contact_requests',id,'signals'),
+    return FS().addDoc(FS().collection(authMod.db,'mf_contact_requests',id,'signals'),
       {senderUid:u.uid,sessionId:String(sessionId).slice(0,80),kind:kind,
        payload:JSON.stringify(payload||{}).slice(0,30000),createdAt:Date.now()});
   });
 }
 function watchSignals(id,cb,errCb){
   var unsub=null,cancelled=false,seen={};
-  boot().then(function(){
+  boot().then(()=>{
     if(cancelled||!user)return;
-    var q=authMod.fs.query(authMod.fs.collection(authMod.db,'mf_contact_requests',id,'signals'),
-      authMod.fs.orderBy('createdAt','desc'),authMod.fs.limit(200));
-    unsub=authMod.fs.onSnapshot(q,function(snap){
-      snap.docChanges().slice().reverse().forEach(function(ch){
+    var q=FS().query(FS().collection(authMod.db,'mf_contact_requests',id,'signals'),
+      FS().orderBy('createdAt','desc'),FS().limit(200));
+    unsub=FS().onSnapshot(q,snap=>{
+      snap.docChanges().slice().reverse().forEach(ch=>{
         if(ch.type!=='added'||seen[ch.doc.id])return;seen[ch.doc.id]=1;
         var v=ch.doc.data()||{};if(v.senderUid===user.uid)return;
         var payload={};try{payload=JSON.parse(v.payload||'{}')}catch(e){}
         if(cb)cb({id:ch.doc.id,senderUid:v.senderUid,sessionId:v.sessionId,
           kind:v.kind,payload:payload,createdAt:v.createdAt});
       });
-    },function(e){if(errCb)errCb(e)});
-  }).catch(function(e){if(errCb)errCb(e)});
-  return function(){cancelled=true;if(unsub)unsub()};
+    },e=>{if(errCb)errCb(e)});
+  }).catch(e=>{if(errCb)errCb(e)});
+  return ()=>{cancelled=true;if(unsub)unsub()};
 }
 function blockUser(otherUid,requestId){
-  return boot().then(function(){
+  return boot().then(()=>{
     var u=requireUser();
-    var ref=authMod.fs.doc(authMod.db,'mf_blocks',u.uid+'_'+otherUid);
+    var ref=FS().doc(authMod.db,'mf_blocks',u.uid+'_'+otherUid);
     /* re-blocking: the block doc may already exist and rules deny
        update, so check first (a missing doc may read-deny = absent) */
-    return authMod.fs.getDoc(ref).catch(function(){return null})
-      .then(function(snap){
+    return FS().getDoc(ref).catch(()=>{return null})
+      .then(snap=>{
         if(snap&&snap.exists())return null;
-        return authMod.fs.setDoc(ref,{blockerUid:u.uid,blockedUid:otherUid,createdAt:Date.now()});
+        return FS().setDoc(ref,{blockerUid:u.uid,blockedUid:otherUid,createdAt:Date.now()});
       })
-      .then(function(){
-        if(requestId)return authMod.fs.setDoc(contactRef(requestId),
+      .then(()=>{
+        if(requestId)return FS().setDoc(contactRef(requestId),
           {status:'blocked',updatedAt:Date.now(),decidedAt:Date.now()},{merge:true});
-      }).then(function(){toast('اتحظر المستخدم ومش هيقدر يتواصل معاك');return true});
+      }).then(()=>{toast('اتحظر المستخدم ومش هيقدر يتواصل معاك');return true});
   });
 }
 function reportUser(otherUid,requestId,reason,details){
-  return boot().then(function(){
+  return boot().then(()=>{
     var u=requireUser();
     if(!['spam','harassment','inappropriate','scam','other'].includes(reason))reason='other';
-    return authMod.fs.addDoc(authMod.fs.collection(authMod.db,'mf_reports'),
+    return FS().addDoc(FS().collection(authMod.db,'mf_reports'),
       {reporterUid:u.uid,reportedUid:otherUid,requestId:requestId,reason:reason,
        details:String(details||'').trim().slice(0,1000),status:'pending',createdAt:Date.now()})
-      .then(function(){toast('بلاغك وصل للإدارة للمراجعة');return true});
+      .then(()=>{toast('بلاغك وصل للإدارة للمراجعة');return true});
   });
 }
 function listReports(){
-  return boot().then(function(){
+  return boot().then(()=>{
     if(!isDev(user))throw new Error('not-admin');
-    var q=authMod.fs.query(authMod.fs.collection(authMod.db,'mf_reports'),
-      authMod.fs.where('status','==','pending'),authMod.fs.limit(50));
-    return authMod.fs.getDocs(q).then(function(snap){
-      var out=[];snap.forEach(function(d){out.push(Object.assign({id:d.id},d.data()))});
-      return out.sort(function(a,b){return (b.createdAt||0)-(a.createdAt||0)})});
+    var q=FS().query(FS().collection(authMod.db,'mf_reports'),
+      FS().where('status','==','pending'),FS().limit(50));
+    return FS().getDocs(q).then(snap=>{
+      var out=[];snap.forEach(d=>{out.push(Object.assign({id:d.id},d.data()))});
+      return out.sort((a,b)=>{return (b.createdAt||0)-(a.createdAt||0)})});
   });
 }
 function resolveReport(id){
-  return boot().then(function(){
+  return boot().then(()=>{
     if(!isDev(user))throw new Error('not-admin');
-    return authMod.fs.setDoc(authMod.fs.doc(authMod.db,'mf_reports',id),
+    return FS().setDoc(FS().doc(authMod.db,'mf_reports',id),
       {status:'resolved',resolvedAt:Date.now()},{merge:true})
-      .then(function(){toast('البلاغ اتقفل');return true});
+      .then(()=>{toast('البلاغ اتقفل');return true});
   });
 }
 /* Round-15 account deletion. Order matters: reauthenticate first
@@ -851,7 +922,7 @@ function resolveReport(id){
    them would erase the other participant's copy, so they stay (the
    profile UI says so plainly before confirming). */
 function deleteAccount(){
-  if(!authMod||!user)return boot().then(function(){
+  if(!authMod||!user)return boot().then(()=>{
     if(!user)throw new Error('signed-out');return deleteAccount()});
   var u=user,uid=u.uid,m=authMod;
   deletingAccount=true;
@@ -862,39 +933,47 @@ function deleteAccount(){
   var reauth;
   try{reauth=m.a.reauthenticateWithPopup(u,provider)}
   catch(e){deletingAccount=false;return Promise.reject(e)}
-  return reauth.then(function(){
+  /* Round-19: track how far deletion got. If Auth deletion fails
+     after docs are gone, the account is NOT "untouched" — the error
+     carries .partial so the UI says so and points at retrying
+     (deleteDoc on a missing doc succeeds, so a second run simply
+     finishes the job; local progress is still on the device). */
+  var gone=0;
+  return reauth.then(()=>{
     if(!user||user.uid!==uid)throw new Error('user-mismatch');
     var fs=m.fs,db=m.db;
-    return fs.deleteDoc(fs.doc(db,'mf_public',uid))
-      .then(function(){return fs.deleteDoc(fs.doc(db,'mf_verify_requests',uid))})
-      .then(function(){return fs.deleteDoc(gradRef(uid))})
-      .then(function(){return fs.deleteDoc(fs.doc(db,'mf_users',uid))})
-      .then(function(){return m.a.deleteUser(u)});
-  }).then(function(){
+    var del=ref=>{return fs.deleteDoc(ref).then(()=>{gone++})};
+    return del(fs.doc(db,'mf_public',uid))
+      .then(()=>{return del(fs.doc(db,'mf_verify_requests',uid))})
+      .then(()=>{return del(gradRef(uid))})
+      .then(()=>{return del(fs.doc(db,'mf_users',uid))})
+      .then(()=>{return m.a.deleteUser(u)});
+  }).then(()=>{
     ['mf.state','mf.pron','mf.gameBest','mf.srsDir','mf.srsDone',
      'mf.srsDoneDay','mf.bio','mf.signedIn','mf.displayName','mf.isDev',
      'mf.lastUid','mf.customPhoto.'+uid,'mf.syncToastShown','mf.lastSyncAt']
-      .forEach(function(k){flag(k,null)});
+      .forEach(k=>{flag(k,null)});
     publicProfile=null;verifyStatus=null;graduateProfile=null;user=null;
     deletingAccount=false;_renderSig='';render();
     try{window.dispatchEvent(new CustomEvent('mf:state-synced'))}catch(e){}
     toast('اتحذف حسابك وبياناتك من MF');
     return true;
-  }).catch(function(e){deletingAccount=false;throw e});
+  }).catch(e=>{deletingAccount=false;
+    if(gone&&e)e.partial=true;throw e});
 }
 function fetchDeveloperProfile(){
-  return boot().then(function(){
-    var q=authMod.fs.query(authMod.fs.collection(authMod.db,'mf_public'),
-      authMod.fs.where('developer','==',true),authMod.fs.limit(1));
-    return authMod.fs.getDocs(q).then(function(snap){
-      var out=null;snap.forEach(function(d){var v=d.data()||{};
+  return boot().then(()=>{
+    var q=FS().query(FS().collection(authMod.db,'mf_public'),
+      FS().where('developer','==',true),FS().limit(1));
+    return FS().getDocs(q).then(snap=>{
+      var out=null;snap.forEach(d=>{var v=d.data()||{};
         out={name:v.name||'محمود عصام صلاح',photo:v.photo||'',bio:v.bio||'',verified:true,developer:true}});
       return out});
   });
 }
 function fetchPublicProfile(uid){
-  return boot().then(function(){
-    return authMod.fs.getDoc(publicRef(uid)).then(function(snap){
+  return boot().then(()=>{
+    return FS().getDoc(publicRef(uid)).then(snap=>{
       if(!snap.exists())return null;
       var d=snap.data()||{};
       /* Public view: name + photo + badge ONLY. Email never leaves owner doc. */
@@ -902,13 +981,13 @@ function fetchPublicProfile(uid){
     });
   });
 }
-window.MF_AUTH={open:openModal,close:closeModal,queueSync:queueSync,user:function(){return user},
+window.MF_AUTH={open:openModal,close:closeModal,queueSync:queueSync,user:()=>{return user},
   signOut:signOut,updateName:updateName,updateProfileFields:updateProfileFields,updatePhoto:updatePhoto,updateBio:updateBio,developerProfile:fetchDeveloperProfile,isDev:isDev,isVerified:isVerified,
-  profileData:function(){return publicProfile},photo:currentPhoto,
-  requestVerification:requestVerification,verifyStatus:function(){return verifyStatus},
+  profileData:()=>{return publicProfile},photo:currentPhoto,
+  requestVerification:requestVerification,verifyStatus:()=>{return verifyStatus},
   refreshVerify:loadVerifyStatus,listVerifyRequests:listVerifyRequests,
   approveVerification:approveVerification,rejectVerification:rejectVerification,
   publicProfile:fetchPublicProfile,publishGraduate:publishGraduate,unpublishGraduate:unpublishGraduate,myGraduate:myGraduate,listGraduates:listGraduates,listGraduateRequests:listGraduateRequests,approveGraduate:approveGraduate,rejectGraduate:rejectGraduate,isMentor:isMentor,requestContact:requestContact,watchContacts:watchContacts,decideContact:decideContact,watchMessages:watchMessages,sendMessage:sendMessage,markContactRead:markContactRead,sendSignal:sendSignal,watchSignals:watchSignals,blockUser:blockUser,reportUser:reportUser,listReports:listReports,resolveReport:resolveReport,
   deleteAccount:deleteAccount,
-  ready:function(){return boot()}};
+  ready:()=>{return boot()}};
 })();

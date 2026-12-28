@@ -1,5 +1,5 @@
 'use strict';
-const MF_BUILD=187;
+const MF_BUILD=188;
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const LEVELS=['A1','A2','B1','B2','C1','C2'];
@@ -669,7 +669,7 @@ let _themeFx=null;
 function setTheme(t,srcEl){const root=document.documentElement;
  const dark=t==='dark';
  store.set('theme',t);
- {const tc=document.querySelector('meta[name="theme-color"]');if(tc)tc.setAttribute('content',dark?'#0b1226':'#f7f6f2')}
+ {const tc=document.querySelector('meta[name="theme-color"]');if(tc)tc.setAttribute('content',dark?'#0a1122':'#f7f6f2')}
  const tb=srcEl||$('#themeBtn');
  const hb=$('#themeBtn');
  hb.setAttribute('aria-pressed',String(dark));
@@ -2959,7 +2959,9 @@ function viewProfile(){
   del.disabled=true;del.textContent='بنحذف حسابك… هيطلب منك تأكيد حساب Google';
   A.deleteAccount().then(()=>{location.hash='#/home';router()})
    .catch(e=>{del.disabled=false;del.textContent='حذف حسابي نهائيًا';
-    toast(e&&(e.code==='auth/popup-closed-by-user'||e.code==='auth/cancelled-popup-request')
+    toast(e&&e.partial
+     ?'اتمسح جزء من بياناتك ولسه الحساب موجود — دوس «حذف حسابي نهائيًا» تاني عشان تكمّل الحذف'
+     :e&&(e.code==='auth/popup-closed-by-user'||e.code==='auth/cancelled-popup-request')
      ?'اتلغى حذف الحساب'
      :e&&e.code==='permission-denied'
      ?'الحذف ما تمش — قواعد الحذف لسه ما اتنشرتش على الخادم، وحسابك زي ما هو'
