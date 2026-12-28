@@ -1,5 +1,5 @@
 'use strict';
-const MF_BUILD=214;
+const MF_BUILD=215;
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const LEVELS=['A1','A2','B1','B2','C1','C2'];
@@ -1037,14 +1037,14 @@ function wireWritingBox(key,taSel,countSel,savedSel,checksSel,items,opts){
   const el=$(savedSel);if(el)el.textContent='محفوظ على جهازك ✓'};
  if(opts&&opts.correct&&!ta.dataset.corrWired){ta.dataset.corrWired='1';
   const wrap=document.createElement('div');wrap.className='write-correct';
-  wrap.innerHTML='<p><button type="button" class="btn small gold">صحّح كتابتي</button> <span class="muted">تصحيح آلي مساعد لأشهر الأخطاء — مش مدرس ومش درجة رسمية.</span></p><div class="write-correct-out" role="status"></div>';
+  wrap.innerHTML='<p><button type="button" class="btn small gold">صحّح كتابتي</button> <span class="muted">تصحيح آلي ببنك أكتر من 100 ألف جملة نموذجية A1–C2 وقواعد أخطاء — مساعد تدريبي، مش مدرس ومش درجة رسمية.</span></p><div class="write-correct-out" role="status"></div>';
   ta.insertAdjacentElement('afterend',wrap);
   wrap.querySelector('button').onclick=async()=>{
    if(!window.MF209)await loadLazy('conv209');
    const out=wrap.querySelector('.write-correct-out');
    if(!window.MF209){out.innerHTML='<div class="tip-box">المصحح ما اتحمّلش — اتأكد من النت وجرب تاني.</div>';return}
    const r=MF209.analyzeWriting(ta.value);
-   out.innerHTML=`<div class="tip-box"><strong>تقدير تدريبي: ${r.score}/100</strong> · ${r.stats.words} كلمة · ${r.stats.sentences} جملة · ${r.stats.connectors} رابط
+   out.innerHTML=`<div class="tip-box"><strong>تقدير تدريبي: ${r.score}/100</strong> · ${r.stats.words} كلمة · ${r.stats.sentences} جملة · ${r.stats.connectors} رابط${r.stats.bank?' · بنك '+r.stats.bank.toLocaleString('ar-EG')+' جملة':''}
    ${r.issues.length?'<ul>'+r.issues.map(i=>`<li>${i.type==='fix'?'✏️':i.type==='warn'?'⚠️':'💡'} ${esc(i.msg)}</li>`).join('')+'</ul>':'<p>مافيش أخطاء واضحة من اللي بنراجعها — راجع المعنى والاتفاق بنفسك برضه.</p>'}
    ${r.fixed!==ta.value?'<p><button type="button" class="btn small" data-apply-fix>طبّق التصحيحات الآمنة</button></p><p class="fr" lang="fr">'+esc(r.fixed)+'</p>':''}</div>`;
    const ap=out.querySelector('[data-apply-fix]');
