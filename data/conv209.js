@@ -33,13 +33,19 @@ const FR_SAFE_FIXES=[
  [/\bcest\b/gi,"c'est","c'est بفاصلة علوية"],
  [/\bparis\b/g,'Paris','Paris اسم مدينة بحرف كبير'],
  [/\bfrance\b/g,'France','France اسم بلد بحرف كبير'],
- [/\begypte\b/gi,'Égypte','Égypte اسم بلد بحرف كبير وaccent']];
+ [/\begypte\b/gi,'Égypte','Égypte اسم بلد بحرف كبير وaccent'],
+ [/\bje suis (\d+) ans\b/gi,"j'ai $1 ans",'العمر بـavoir مش être: j\'ai … ans'],
+ [/\bil a allé(?![\p{L}])/giu,'il est allé','فعل aller بيتصرف مع être في الماضي: il est allé'],
+ [/\belle a allée\b/gi,'elle est allée','فعل aller بيتصرف مع être في الماضي: elle est allée'],
+ [/(?<![\p{L}])[aà] le école(?![\p{L}])/giu,"à l'école",'قبل حرف متحرك le بتبقى l\' : à l\'école'],
+ [/(?<![\p{L}])[aà] le marché(?![\p{L}])/giu,'au marché','à + le بتندمج وتبقى au: au marché'],
+ [/(?<![\p{L}])[aà] les amis(?![\p{L}])/giu,'aux amis','à + les بتندمج وتبقى aux: aux amis']];
 function analyzeWriting(text){
  const issues=[];let fixed=String(text||'');
  const words=(fixed.match(/[\p{L}\p{N}][\p{L}\p{N}'-]*/gu)||[]);
  if(words.length<5)return{issues:[{type:'warn',msg:'اكتب 5 كلمات على الأقل عشان أقدر أراجع معاك.'}],fixed,score:0,stats:{words:words.length,sentences:0,connectors:0}};
  for(const[re,to,why]of FR_SAFE_FIXES){if(!why)continue;
-  const m=fixed.match(re);if(m){issues.push({type:'fix',msg:`«${m[0]}» ← «${to}» — ${why}`});fixed=fixed.replace(re,to)}}
+  const m=fixed.match(re);if(m){const shown=m[0].replace(re,to);issues.push({type:'fix',msg:`«${m[0]}» ← «${shown}» — ${why}`});fixed=fixed.replace(re,to)}}
  if(/ {2,}/.test(fixed)){issues.push({type:'fix',msg:'مسافات مزدوجة اتشالت.'});fixed=fixed.replace(/ {2,}/g,' ')}
  if(/\s+[,.]/.test(fixed)){issues.push({type:'fix',msg:'مافيش مسافة قبل النقطة أو الفاصلة في الفرنساوي.'});fixed=fixed.replace(/\s+([,.])/g,'$1')}
  if(/[^ \n][?!;:]/.test(fixed)){issues.push({type:'fix',msg:'في الفرنساوي بنسيب مسافة قبل ? ! ; : — اتضافت.'});fixed=fixed.replace(/([^\s])([?!;:])/g,'$1 $2')}
