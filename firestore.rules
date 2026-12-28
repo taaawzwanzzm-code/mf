@@ -222,6 +222,10 @@ service cloud.firestore {
         && request.resource.data.status == 'pending'
         && request.resource.data.get('lastMessageAt', 0) == 0
         && request.resource.data.get('lastMessageBy', '') == ''
+        // Round-18: preview/decidedAt were presettable on create —
+        // a fake last-message preview showed before any message
+        && request.resource.data.get('lastMessageText', '') == ''
+        && request.resource.data.get('decidedAt', 0) == 0
         && request.resource.data.get('readBy', {}).size() == 0
         && gradDoc(request.resource.data.graduateUid).status == 'approved'
         && gradDoc(request.resource.data.graduateUid).consent == true
@@ -323,6 +327,7 @@ service cloud.firestore {
         && request.resource.data.keys().hasOnly(['blockerUid', 'blockedUid', 'createdAt'])
         && request.resource.data.blockerUid == request.auth.uid
         && request.resource.data.blockedUid is string
+        && request.resource.data.blockedUid.size() <= 128
         && request.resource.data.blockedUid != request.auth.uid
         && blockId == request.resource.data.blockerUid + '_' + request.resource.data.blockedUid
         && notFuture(request.resource.data.createdAt);
@@ -339,8 +344,10 @@ service cloud.firestore {
              'details', 'status', 'createdAt'])
         && request.resource.data.reporterUid == request.auth.uid
         && request.resource.data.reportedUid is string
+        && request.resource.data.reportedUid.size() <= 128
         && request.resource.data.reportedUid != request.auth.uid
         && request.resource.data.requestId is string
+        && request.resource.data.requestId.size() <= 128
         && request.resource.data.reason in ['spam', 'harassment', 'inappropriate', 'scam', 'other']
         && request.resource.data.get('details', '') is string
         && request.resource.data.get('details', '').size() <= 1000

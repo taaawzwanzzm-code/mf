@@ -40,31 +40,37 @@ function currentPhoto(){
 function publicRef(uid){return authMod.fs.doc(authMod.db,'mf_public',uid)}
 function loadPublicProfile(){
   if(!user||!authMod)return Promise.resolve(null);
-  return authMod.fs.getDoc(publicRef(user.uid)).then(function(snap){
+  /* round-18: capture the account — a switch mid-flight must not
+     write the old profile patch into the new account's doc */
+  var u=user,uid=u.uid;
+  return authMod.fs.getDoc(publicRef(uid)).then(function(snap){
+    if(!user||user.uid!==uid)return null;
     if(snap.exists()){publicProfile=snap.data()||{}}
     else{
-      publicProfile={name:user.displayName||'',photo:user.photoURL||'',bio:'',verified:isDev(user),developer:isDev(user)};
-      return authMod.fs.setDoc(publicRef(user.uid),publicProfile,{merge:true}).then(function(){return publicProfile});
+      publicProfile={name:String(u.displayName||'').slice(0,100),photo:u.photoURL||'',bio:'',verified:isDev(u),developer:isDev(u)};
+      return authMod.fs.setDoc(publicRef(uid),publicProfile,{merge:true}).then(function(){return publicProfile});
     }
     /* Keep public name/photo fresh, never email. Dev stays verified.
        A custom photo (data:) is never overwritten by the Google one;
        if this device has it cached but the doc lost it, restore it. */
-    var patch={name:user.displayName||publicProfile.name||''};
-    var cached=cachedPhoto(user.uid);
-    if(publicProfile.photo&&publicProfile.photo.indexOf('data:')===0)cachePhoto(user.uid,publicProfile.photo);
+    var patch={name:String(u.displayName||publicProfile.name||'').slice(0,100)};
+    var cached=cachedPhoto(uid);
+    if(publicProfile.photo&&publicProfile.photo.indexOf('data:')===0)cachePhoto(uid,publicProfile.photo);
     else if(cached)patch.photo=cached;
-    else if(!publicProfile.photo&&user.photoURL)patch.photo=user.photoURL;
-    if(isDev(user)){patch.verified=true;patch.developer=true}
+    else if(!publicProfile.photo&&u.photoURL)patch.photo=u.photoURL;
+    if(isDev(u)){patch.verified=true;patch.developer=true}
     var changed=Object.keys(patch).some(function(k){return publicProfile[k]!==patch[k]});
     publicProfile=Object.assign({},publicProfile,patch);
     if(!changed)return publicProfile; /* no Firestore write on plain entry */
-    return authMod.fs.setDoc(publicRef(user.uid),patch,{merge:true}).then(function(){return publicProfile});
+    return authMod.fs.setDoc(publicRef(uid),patch,{merge:true}).then(function(){return publicProfile});
   }).then(function(){if(publicProfile)flag('mf.bio',publicProfile.bio||null);render();return publicProfile}).catch(function(){return publicProfile});
 }
 function loadVerifyStatus(){
   if(!user||!authMod||isVerified(user))return Promise.resolve(verifyStatus);
-  return authMod.fs.getDoc(authMod.fs.doc(authMod.db,'mf_verify_requests',user.uid))
-    .then(function(snap){verifyStatus=snap.exists()?(snap.data().status||'pending'):null;return verifyStatus})
+  var uid=user.uid;
+  return authMod.fs.getDoc(authMod.fs.doc(authMod.db,'mf_verify_requests',uid))
+    .then(function(snap){if(!user||user.uid!==uid)return verifyStatus;
+      verifyStatus=snap.exists()?(snap.data().status||'pending'):null;return verifyStatus})
     .catch(function(){return verifyStatus});
 }
 function $(s){return document.querySelector(s)}
@@ -177,6 +183,8 @@ function mergeState(remoteStr,localStr){
     m.srsXpDay=xp2[0];m.srsXpToday=xp2[1];
     var nw=dayPair(r.srsNewDay,r.srsNewToday,l.srsNewDay,l.srsNewToday,20);
     m.srsNewDay=nw[0];m.srsNewToday=nw[1];
+    var px=dayPair(r.practiceXpDay,r.practiceXpToday,l.practiceXpDay,l.practiceXpToday,60);
+    m.practiceXpDay=px[0];m.practiceXpToday=px[1];
     m.done=maxMap(r.done,l.done);
     m.tests=maxMap(r.tests,l.tests);
     m.srs=Object.assign({},r.srs||{});
@@ -205,8 +213,13 @@ function syncProgress(){
   if(!user||!authMod||deletingAccount)return Promise.resolve();
   if(syncing){syncQueued=true;return Promise.resolve()}
   syncing=true;
-  var ref=authMod.fs.doc(authMod.db,'mf_users',user.uid);
+  /* round-18: capture the account — signing out/in as someone else
+     while getDoc is in flight wrote the new name/email/photo into
+     the old account's doc (and merged its progress locally) */
+  var u=user,uid=u.uid;
+  var ref=authMod.fs.doc(authMod.db,'mf_users',uid);
   return authMod.fs.getDoc(ref).then(function(snap){
+    if(!user||user.uid!==uid)return null;
     var data=(snap.exists()&&snap.data())||{};
     var remoteAll=data.progress||{}, local=localProgress();
     var remote={};SYNC_KEYS.forEach(function(k){
@@ -246,7 +259,7 @@ function syncProgress(){
     if(JSON.stringify(merged)===JSON.stringify(remote)&&Object.keys(remoteAll).length===Object.keys(remote).length)return null; /* nothing new to save */
     /* no merge:true — a merged write would keep deleted progress
        keys (mf.pron after reset) alive inside the remote map */
-    return authMod.fs.setDoc(ref,{name:user.displayName||'',email:user.email||'',
+    return authMod.fs.setDoc(ref,{name:String(u.displayName||'').slice(0,200),email:u.email||'',
       photo:currentPhoto(),progress:merged,updatedAt:Date.now()});
   }).then(function(){if(!getFlag('mf.syncToastShown')){flag('mf.syncToastShown','1');toast('تقدمك اتحفظ في حسابك')}})
     .catch(function(){})
@@ -367,7 +380,7 @@ function signOut(){
   if(pending)Promise.race([pending,new Promise(function(r){setTimeout(r,4000)})]).then(doOut,doOut);
   else doOut();
 }
-function initials(n){return (n||'؟').trim().charAt(0)}
+function initials(n){return [...(n||'؟').trim()][0]||'؟'}
 function closeMenus(){
   document.querySelectorAll('.user-menu').forEach(function(menu){
     menu.hidden=true;
@@ -516,7 +529,7 @@ function updatePhoto(dataUrl){
     if(!user)throw new Error('signed-out');
     cachePhoto(user.uid,dataUrl);
     return withTimeout(authMod.fs.setDoc(publicRef(user.uid),
-      {photo:dataUrl,name:user.displayName||''},{merge:true}))
+      {photo:dataUrl,name:String(user.displayName||'').slice(0,100)},{merge:true}))
       .then(function(r){toast(r==='queued'?'صورتك اتحفظت وهتتزامن لما النت يرجع':'صورتك اتحدّثت');return dataUrl});
   });
 }
@@ -531,7 +544,7 @@ function requestVerification(){
          if(st==='approved'){verifyStatus=null;return 'verified'}
          if(st==='pending'){verifyStatus='pending';return 'pending'}}
        return authMod.fs.setDoc(authMod.fs.doc(authMod.db,'mf_verify_requests',user.uid),
-        {uid:user.uid,name:user.displayName||'',photo:currentPhoto(),status:'pending',createdAt:Date.now()},{merge:true})
+        {uid:user.uid,name:String(user.displayName||'').slice(0,200),photo:currentPhoto(),status:'pending',createdAt:Date.now()},{merge:true})
         .then(function(){verifyStatus='pending';toast('طلب التوثيق اتبعت');return 'pending'});
      });
   });

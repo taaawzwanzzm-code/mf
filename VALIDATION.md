@@ -513,3 +513,59 @@ Stage 111: data file cap 1750->1900KB for audio-map.js (18,121 entries, lazy-loa
   crafted-hash route: 0 page errors (4 sandbox ERR_TUNNEL external
   resources), no horizontal overflow, memory game pairs to 6/6.
   No build bump/commit in this round (parent decides).
+
+- Round-18 audit (after build 186, uncommitted): stale-data fix —
+  curricula114.js changed in build 181 but its lazy stamp stayed
+  ?v=180, and /data/* is immutable + SW cache-first, so returning
+  users would have kept the old curricula forever; stamp -> ?v=181
+  (systematic stamp-vs-last-change check: this was the only stale
+  one). XP economy: repeatable micro-XP (conjugation — answer visible
+  in the table above, +5/2s — grammar, library, lesson sub-exercises,
+  practice, foundation, curricula, lesson/placement repeats) now
+  shares a 60/day practice cap like games/pron/SRS (first lesson
+  completion still +50, practice/scoring unlimited); several awards
+  were unconditional at 0% and now need a passing/correct score.
+  Unit-test hash id normalized (#/test/A1/01 stored a key cleanState
+  dropped on reload — repeatable full-XP farm + lost score); writing
+  persist kept xpDone (blur+recheck refarmed +10) and textareas got
+  maxlength=8000 (tail was silently cut on reload); curricula unit
+  writing now saves/restores like every other writing box.
+  cleanState: filter-before-cap for SRS/writing/lessonDone (poisoned
+  entries crowded out legit ones), writing cap 300->600 (legit keys
+  reach ~420), future lastDay/XP-cap days/certificate dates clamp to
+  today (future lastDay froze the streak forever), badges deduped.
+  Audio: norm index no longer built empty before the map loads
+  (poisoned for the session), same-control double-tap while the map
+  loads no longer queues a pause-toggle, listening-doc play is
+  claimed before the await (double-tap counted both listens).
+  Auth account-switch races: syncProgress/loadPublicProfile/
+  loadVerifyStatus capture the uid and abort if the account changed
+  mid-flight (new account's name/email/photo could land in the old
+  account's doc); public/verify/private names sliced to rule caps.
+  Messages/WebRTC: draft no longer carries into another conversation,
+  stageObs interval no longer leaks per render, fmtTime validates
+  timestamps, pendingIce capped, call start/join abort if the
+  conversation changed during the camera prompt (offer/answer went
+  to the newly selected conversation). Free pronunciation: a failed
+  free-dict load no longer builds+caches a partial dictionary as
+  complete for the whole build, and free text/voice no longer score
+  against an empty dictionary. Misc: api.whatsapp.com graduate
+  contact links shown again, muted requires boolean true, gameBest
+  type-guarded, games level-change race, EN dictionary 15s timeout
+  (hung load was unretryable), navStack capped, surrogate-safe
+  avatar initials, 15MB profile-photo guard. Firestore rules:
+  contact create cannot preset lastMessageText/decidedAt (fake
+  preview), blockedUid/reportedUid/requestId size-capped.
+  **Updated firestore.rules must be published in the Firebase
+  console** to take effect. Verified: node --check (app/auth +
+  minified), budgets OK (app.min 366.6/368 KB, auth.min 29.2/30 KB,
+  precache 601.6/610 KB), headless Chrome 390px 29 routes incl.
+  #/test/A1/01 and curricula unit: 0 page errors, no horizontal
+  overflow; seeded-state checks: future lastDay clamps (streak
+  preserved), badges deduped, practice cap partial award (+2 of +5
+  at 58/60 with cap toast), curricula writing persists. Known
+  ceiling left for a later round: mf_users.progress 900K-char rule
+  cap vs ~1MiB Firestore doc limit — a heavy SRS+writing user can
+  exceed it and sync then fails silently (needs sharding/compression,
+  not a small patch). No build bump/commit in this round (parent
+  decides).

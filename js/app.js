@@ -1,5 +1,5 @@
 'use strict';
-const MF_BUILD=186;
+const MF_BUILD=187;
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const LEVELS=['A1','A2','B1','B2','C1','C2'];
@@ -41,7 +41,12 @@ const PRON_XP_DAILY_CAP=30; /* round-14: same sentence repeated must not farm XP
    hundreds of new cards due today. Started/overdue reviews are never
    held back, and reviewing itself stays unlimited past the XP cap. */
 const SRS_XP_DAILY_CAP=40,SRS_NEW_DAILY_CAP=20;
-const DEFSTATE={xp:0,done:{},tests:{},gates:{},certificates:{},srs:{},streak:0,lastDay:'',gameXpDay:'',gameXpToday:0,pronXpDay:'',pronXpToday:0,srsXpDay:'',srsXpToday:0,srsNewDay:'',srsNewToday:0,badges:[],plan:null,placement:'',writing:{},lessonDone:{},resetAt:0};
+/* Round-18: repeatable micro-XP (conjugation/grammar/library/lesson
+   sub-exercises/practice/foundation/curricula) capped like games —
+   the conjugation answer sits in the table above its quiz, so +5
+   every ~2s farmed badges; a lesson pays 50, cap is 60/day. */
+const PRACTICE_XP_DAILY_CAP=60;
+const DEFSTATE={xp:0,done:{},tests:{},gates:{},certificates:{},srs:{},streak:0,lastDay:'',gameXpDay:'',gameXpToday:0,pronXpDay:'',pronXpToday:0,srsXpDay:'',srsXpToday:0,srsNewDay:'',srsNewToday:0,practiceXpDay:'',practiceXpToday:0,badges:[],plan:null,placement:'',writing:{},lessonDone:{},resetAt:0};
 function cleanState(v){const o=(v&&typeof v==='object'&&!Array.isArray(v))?v:{};
  const obj=x=>(x&&typeof x==='object'&&!Array.isArray(x))?x:{};
  const num=(x,lo,hi)=>Number.isFinite(+x)?Math.min(hi,Math.max(lo,+x)):lo;
@@ -51,25 +56,29 @@ function cleanState(v){const o=(v&&typeof v==='object'&&!Array.isArray(v))?v:{};
  const gates={};LEVELS.forEach(l=>{if(typeof obj(o.gates)[l]==='boolean')gates[l]=o.gates[l]});
  const certificates={};LEVELS.forEach(l=>{const c=obj(obj(o.certificates)[l]);
   if(Number.isFinite(+c.pct)&&+c.pct>=50)certificates[l]={pct:Math.round(num(c.pct,0,100)),
-   date:dateOk(c.date)?c.date:today(),name:typeof c.name==='string'?c.name.slice(0,60):''}});
- const srs={};Object.entries(obj(o.srs)).slice(0,12000).forEach(([k,c])=>{c=obj(c);
-  if(typeof c.fr==='string'&&c.fr&&typeof c.ar==='string')srs[String(k).slice(0,120)]={fr:c.fr.slice(0,200),ar:c.ar.slice(0,200),
+   date:dateOk(c.date)&&c.date<=today()?c.date:today(),name:typeof c.name==='string'?c.name.slice(0,60):''}});
+ const srs={};Object.entries(obj(o.srs)).forEach(([k,c])=>{c=obj(c);
+  if(Object.keys(srs).length<12000&&typeof c.fr==='string'&&c.fr&&typeof c.ar==='string')srs[String(k).slice(0,120)]={fr:c.fr.slice(0,200),ar:c.ar.slice(0,200),
    ipa:typeof c.ipa==='string'?c.ipa.slice(0,60):'',audio:typeof c.audio==='string'&&/^(sprite:)?audio\/(?!.*\.\.)[\w./-]+\.mp3(#[\d.]+-[\d.]+)?$/.test(c.audio)?c.audio:'',
    due:dateOk(c.due)?c.due:today(),step:Math.round(num(c.step,0,6)),
    lapses:Math.round(num(c.lapses,0,999)),reps:Math.round(num(c.reps,0,9999))}});
  const badges=['first','ten','half','all','xp500','xp2000','streak7'];
+ /* day+amount are a pair; a future day (clock skew/import) clamps to
+    today — otherwise lastDay in the future froze the streak forever
+    and a future XP-cap day reset the cap on the other device */
+ const tdy=today(),pair=(d,v,cap)=>dateOk(d)?[d>tdy?tdy:d,Math.round(num(v,0,cap))]:['',0];
+ const gp=pair(o.gameXpDay,o.gameXpToday,GAME_XP_DAILY_CAP),
+  pp=pair(o.pronXpDay,o.pronXpToday,PRON_XP_DAILY_CAP),
+  sp=pair(o.srsXpDay,o.srsXpToday,SRS_XP_DAILY_CAP),
+  np=pair(o.srsNewDay,o.srsNewToday,SRS_NEW_DAILY_CAP),
+  xp3=pair(o.practiceXpDay,o.practiceXpToday,PRACTICE_XP_DAILY_CAP);
  return{xp:Math.round(num(o.xp,0,1000000)),done:scores,tests,gates,certificates,srs,
- streak:Math.round(num(o.streak,0,3650)),lastDay:dateOk(o.lastDay)?o.lastDay:'',
- /* day+amount are a pair: an amount without a valid day is meaningless */
- gameXpDay:dateOk(o.gameXpDay)?o.gameXpDay:'',
- gameXpToday:dateOk(o.gameXpDay)?Math.round(num(o.gameXpToday,0,GAME_XP_DAILY_CAP)):0,
- pronXpDay:dateOk(o.pronXpDay)?o.pronXpDay:'',
- pronXpToday:dateOk(o.pronXpDay)?Math.round(num(o.pronXpToday,0,PRON_XP_DAILY_CAP)):0,
- srsXpDay:dateOk(o.srsXpDay)?o.srsXpDay:'',
- srsXpToday:dateOk(o.srsXpDay)?Math.round(num(o.srsXpToday,0,SRS_XP_DAILY_CAP)):0,
- srsNewDay:dateOk(o.srsNewDay)?o.srsNewDay:'',
- srsNewToday:dateOk(o.srsNewDay)?Math.round(num(o.srsNewToday,0,SRS_NEW_DAILY_CAP)):0,
- badges:Array.isArray(o.badges)?o.badges.filter(x=>badges.includes(x)):[],
+ streak:Math.round(num(o.streak,0,3650)),
+ lastDay:dateOk(o.lastDay)?(o.lastDay>tdy?tdy:o.lastDay):'',
+ gameXpDay:gp[0],gameXpToday:gp[1],pronXpDay:pp[0],pronXpToday:pp[1],
+ srsXpDay:sp[0],srsXpToday:sp[1],srsNewDay:np[0],srsNewToday:np[1],
+ practiceXpDay:xp3[0],practiceXpToday:xp3[1],
+ badges:Array.isArray(o.badges)?[...new Set(o.badges.filter(x=>badges.includes(x)))]:[],
  plan:(obj(o.plan).days||LEVELS.includes(obj(o.plan).level))?(()=>{const pl=obj(o.plan),
    lv=LEVELS.includes(pl.level)?pl.level:'',tg=LEVELS.includes(pl.target)?pl.target:lv;
    return{days:Math.round(num(pl.days,0,3650)),
@@ -85,13 +94,13 @@ function cleanState(v){const o=(v&&typeof v==='object'&&!Array.isArray(v))?v:{};
     ?Math.round(num(pl.baselineDone,0,72)):null,
    finish:dateOk(pl.finish)?pl.finish:''}})():null,
  placement:typeof o.placement==='string'&&LEVELS.includes(o.placement)?o.placement:'',
- writing:Object.fromEntries(Object.entries(obj(o.writing)).slice(0,300)
-  .filter(([k,v])=>/^[\w-]{1,40}$/.test(k)&&v&&typeof v==='object')
+ writing:Object.fromEntries(Object.entries(obj(o.writing))
+  .filter(([k,v])=>/^[\w-]{1,40}$/.test(k)&&v&&typeof v==='object').slice(0,600)
   .map(([k,v])=>[k,{text:typeof v.text==='string'?v.text.slice(0,8000):'',
    checks:Array.isArray(v.checks)?v.checks.slice(0,12).map(Boolean):[],
    updated:typeof v.updated==='string'?v.updated.slice(0,30):'',xpDone:!!v.xpDone}])),
- lessonDone:Object.fromEntries(Object.entries(obj(o.lessonDone)).slice(0,72)
-  .filter(([k,v])=>/^(A1|A2|B1|B2|C1|C2)-(1[0-2]|[1-9])$/.test(k)&&Array.isArray(v))
+ lessonDone:Object.fromEntries(Object.entries(obj(o.lessonDone))
+  .filter(([k,v])=>/^(A1|A2|B1|B2|C1|C2)-(1[0-2]|[1-9])$/.test(k)&&Array.isArray(v)).slice(0,72)
   .map(([k,v])=>[k,[...new Set(v.filter(x=>typeof x==='string'&&/^step-[a-z0-9-]{1,30}$/.test(x)))].slice(0,24)])),
  resetAt:Math.round(num(o.resetAt,0,4102444800000))}}
 let state=cleanState(store.get('state',DEFSTATE));
@@ -125,23 +134,24 @@ function addGameXP(n,why,winMsg){n=Math.max(0,Math.round(n||0));
  return award}
 /* Round-14: pronunciation XP capped per day (30 = three clear
    attempts); practice/scoring itself stays unlimited. */
-function addPronXP(n,why){n=Math.max(0,Math.round(n||0));if(!n)return 0;
- const used=state.pronXpDay===today()?Math.min(PRON_XP_DAILY_CAP,Math.max(0,state.pronXpToday||0)):0;
- const award=Math.min(n,PRON_XP_DAILY_CAP-used);
- state.pronXpDay=today();state.pronXpToday=used+award;save();
- if(award>0)addXP(award,why+(award<n?' — وصلت لحد XP النطق النهاردة ('+PRON_XP_DAILY_CAP+')':''));
- else{touchStreak();save();toast('وصلت لحد XP النطق النهاردة ('+PRON_XP_DAILY_CAP+') — كمّل تدريب، وXP النطق يرجع بكرة')}
+/* One capped-XP ledger for pron/SRS/practice (round-18): partial
+   award at the boundary, capped work still counts as a study day. */
+function addCappedXP(dayF,todayF,cap,label,verb,n,why){
+ n=Math.max(0,Math.round(n||0));if(!n)return 0;
+ const used=state[dayF]===today()?Math.min(cap,Math.max(0,state[todayF]||0)):0;
+ const award=Math.min(n,cap-used);
+ state[dayF]=today();state[todayF]=used+award;save();
+ if(award>0)addXP(award,why+(award<n?' — وصلت لحد XP '+label+' النهاردة ('+cap+')':''));
+ else{touchStreak();save();
+  toast('وصلت لحد XP '+label+' النهاردة ('+cap+') — كمّل '+verb+'، وXP '+label+' يرجع بكرة')}
  return award}
+const addPronXP=(n,why)=>addCappedXP('pronXpDay','pronXpToday',PRON_XP_DAILY_CAP,'النطق','تدريب',n,why);
+const addPracticeXP=(n,why)=>addCappedXP('practiceXpDay','practiceXpToday',PRACTICE_XP_DAILY_CAP,'التدريب','مذاكرة',n,why);
 const srsXpUsedToday=()=>state.srsXpDay===today()
  ?Math.min(SRS_XP_DAILY_CAP,Math.max(0,state.srsXpToday||0)):0;
 const srsNewUsedToday=()=>state.srsNewDay===today()
  ?Math.min(SRS_NEW_DAILY_CAP,Math.max(0,state.srsNewToday||0)):0;
-function addSrsXP(n,why){n=Math.max(0,Math.round(n||0));if(!n)return 0;
- const used=srsXpUsedToday(),award=Math.min(n,SRS_XP_DAILY_CAP-used);
- state.srsXpDay=today();state.srsXpToday=used+award;save();
- if(award>0)addXP(award,why+(award<n?' — وصلت لحد XP المراجعة النهاردة ('+SRS_XP_DAILY_CAP+')':''));
- else{touchStreak();save();toast('وصلت لحد XP المراجعة النهاردة ('+SRS_XP_DAILY_CAP+') — كمّل مراجعة، وXP المراجعة يرجع بكرة')}
- return award}
+const addSrsXP=(n,why)=>addCappedXP('srsXpDay','srsXpToday',SRS_XP_DAILY_CAP,'المراجعة','مراجعة',n,why);
 /* Stage 93: best score is kept; XP full on first pass, small on repeats. */
 const bestTest=(k,pct)=>{const prev=state.tests[k];if(prev==null||pct>prev)state.tests[k]=pct;return prev};
 const xpRepeat=(prev,full,threshold=70)=>(prev==null||prev<threshold)?full:Math.max(1,Math.round(full/10));
@@ -298,8 +308,11 @@ function ensureEnDict(){
  _enLoading=new Promise(res=>{
   const sc=document.createElement('script');
   sc.src='data/en.js?v=182';sc.async=true;
-  sc.onload=()=>{_enDict=window.MF_EN||{};res(true)};
-  sc.onerror=()=>{_enLoading=null;res(false)};
+  let done=false;const fin=ok=>{if(done)return;done=true;
+   if(!ok)_enLoading=null;res(ok)};
+  sc.onload=()=>{_enDict=window.MF_EN||{};fin(true)};
+  sc.onerror=()=>fin(false);
+  setTimeout(()=>fin(!!enDict()),15000); /* round-18: hung load = retryable */
   document.head.appendChild(sc)});
  return _enLoading}
 function enTranslateText(raw){
@@ -470,12 +483,12 @@ function decorateNav(){document.querySelectorAll('.nav a').forEach(a=>{const n=N
  const mb=$('#settingsBtn');if(mb&&!mb.querySelector('.icon'))mb.innerHTML=icon('gear')}
 
 /* audio */
-let muted=store.get('muted',false);
+let muted=store.get('muted',false)===true;
 /* Stage 22: heavy data (deep vocab, culture, reading-comp, extra phrases,
    audio map ≈1.9MB) loads after first paint / on demand, not upfront.
    The service worker still precaches it in the background for offline. */
 const MF_LAZY={audio:'data/audio-map.js?v=180',extra:'data/extra.js?v=129',culture:'data/culture.js?v=129',rc:'data/reading-comp.js?v=129',
- libA:'data/library-a.js?v=129',libX:'data/library-extra.js?v=129',slang:'data/slang.js?v=129',libB:'data/library-b.js?v=129',libC:'data/library-c.js?v=129',lib31a:'data/library31-a.js?v=129',lib31b:'data/library31-b.js?v=129',lib51:'data/library51.js?v=129',lib73:'data/library73.js?v=129',practice:'data/practice31.js?v=165',foundA:'data/found35-a.js?v=129',foundB:'data/found35-b.js?v=129',foundC:'data/found35-c.js?v=129',deepA1:'data/deep-a1.js?v=129',deepA2:'data/deep-a2.js?v=129',deepB1:'data/deep-b1.js?v=134',deepB2:'data/deep-b2.js?v=129',deepC1:'data/deep-c1.js?v=165',deepC2:'data/deep-c2.js?v=129',freedict:'data/free-dict.js?v=129',gram75:'data/gram75.js?v=129',exam78:'data/exam78.js?v=170',tasks84:'data/tasks84.js?v=165',hours110:'data/hours110.js?v=129',lib110:'data/library110.js?v=129',curricula:'data/curricula114.js?v=180'};
+ libA:'data/library-a.js?v=129',libX:'data/library-extra.js?v=129',slang:'data/slang.js?v=129',libB:'data/library-b.js?v=129',libC:'data/library-c.js?v=129',lib31a:'data/library31-a.js?v=129',lib31b:'data/library31-b.js?v=129',lib51:'data/library51.js?v=129',lib73:'data/library73.js?v=129',practice:'data/practice31.js?v=165',foundA:'data/found35-a.js?v=129',foundB:'data/found35-b.js?v=129',foundC:'data/found35-c.js?v=129',deepA1:'data/deep-a1.js?v=129',deepA2:'data/deep-a2.js?v=129',deepB1:'data/deep-b1.js?v=134',deepB2:'data/deep-b2.js?v=129',deepC1:'data/deep-c1.js?v=165',deepC2:'data/deep-c2.js?v=129',freedict:'data/free-dict.js?v=129',gram75:'data/gram75.js?v=129',exam78:'data/exam78.js?v=170',tasks84:'data/tasks84.js?v=165',hours110:'data/hours110.js?v=129',lib110:'data/library110.js?v=129',curricula:'data/curricula114.js?v=181'};
 const _lazyDone={},_lazyLoaded={};
 /* Stage 53 load safeguards: every dynamic script gets a 20s timeout and
    one retry; failure resolves false (never hangs, never loops) and the
@@ -537,7 +550,10 @@ function resolveAudio(text,audioFile){
  if(audioFile)return audioFile;
  const map=window.MF_AUDIO_MAP||{};
  if(map[text])return map[text];
- if(!_audioNorm){_audioNorm={};Object.keys(map).forEach(k=>{const n=normAudioKey(k);if(n&&!_audioNorm[n])_audioNorm[n]=map[k]})}
+ /* round-18: building the norm index before the map loads poisoned
+    it empty for the whole session (normalized lookups fell to TTS) */
+ if(!_audioNorm&&Object.keys(map).length){_audioNorm={};Object.keys(map).forEach(k=>{const n=normAudioKey(k);if(n&&!_audioNorm[n])_audioNorm[n]=map[k]})}
+ if(!_audioNorm)return''
  return _audioNorm[normAudioKey(text)]||''}
 function clearCtl(){if(curCtl){curCtl.classList.remove('playing','paused','slow-on');
  const pb=curCtl.querySelector('[data-act="play"]');
@@ -563,8 +579,10 @@ function playFile(file,slow,onended,onerror){
   if(Math.abs(a.currentTime-st)<.3)go();else{a.addEventListener('seeked',go,{once:true});setTimeout(go,600)}};
  if(a.readyState>=1)seek();else a.addEventListener('loadedmetadata',seek,{once:true});
  return a}
+let _audioPendingCtl=null;
 function speakSeq(parts,slow=false,ctl=null){
- if(!window.MF_AUDIO_MAP){loadLazy('audio').then(ok=>{if(ok)speakSeq(parts,slow,ctl);else speakTTS(parts.join(' '),slow)});return}
+ if(!window.MF_AUDIO_MAP){if(ctl&&_audioPendingCtl===ctl)return;_audioPendingCtl=ctl;
+  loadLazy('audio').then(ok=>{_audioPendingCtl=null;if(ok)speakSeq(parts,slow,ctl);else speakTTS(parts.join(' '),slow)});return}
  if(ctl&&curCtl===ctl&&curSeq&&curAudio&&!curAudio.ended){
   if(slow===curSlow){if(curAudio.paused){curAudio.play().catch(()=>{});ctl.classList.add('playing');ctl.classList.remove('paused')}
    else{curAudio.pause();ctl.classList.remove('playing');ctl.classList.add('paused')}}
@@ -583,7 +601,8 @@ function speakSeq(parts,slow=false,ctl=null){
  step()}
 function speak(text,slow=false,audioFile='',ctl=null){
  const file=resolveAudio(text,audioFile);
- if(!file&&!audioFile&&!window.MF_AUDIO_MAP){loadLazy('audio').then(ok=>{if(ok)speak(text,slow,audioFile,ctl);else speakTTS(text,slow)});return}
+ if(!file&&!audioFile&&!window.MF_AUDIO_MAP){if(ctl&&_audioPendingCtl===ctl)return;_audioPendingCtl=ctl;
+  loadLazy('audio').then(ok=>{_audioPendingCtl=null;if(ok)speak(text,slow,audioFile,ctl);else speakTTS(text,slow)});return}
  if(!file){stopAudio();speakTTS(text,slow);return}
  if(ctl&&curCtl===ctl&&curAudio&&!curAudio.ended){
   if(slow===curSlow){ /* same speed: toggle pause/resume */
@@ -760,8 +779,11 @@ function wireExercises(root,exercises,onDone,opts={}){let answered=0,correct=0,d
   btn.onclick=async()=>{
    if(playing){token++;stopAudio();settle('وقفت الوثيقة، والمرة دي اتحسبت عليك زي الامتحان الحقيقي.');return}
    if(plays>=2||!lines.length)return;
-   if(!window.MF_AUDIO_MAP)await loadLazy('audio');
+   /* round-18: claim the play before the await — a double-tap while
+      the map loaded counted BOTH listens for one hearing */
    plays++;playing=true;const my=++token;let i=0;
+   if(!window.MF_AUDIO_MAP)await loadLazy('audio');
+   if(my!==token)return;
    btn.innerHTML=icon('stop')+' وقّف الوثيقة';
    st.textContent=`بيتشغل دلوقتي: المرة ${plays} من 2 — ركّز في التفاصيل والترتيب ومين قال إيه.`;
    const next=()=>{if(my!==token)return;
@@ -966,7 +988,10 @@ function wireWritingBox(key,taSel,countSel,savedSel,checksSel,items){
  const count=()=>{const n=ta.value.trim()?ta.value.trim().split(/\s+/).filter(Boolean).length:0;
   const el=$(countSel);if(el)el.textContent=n+' كلمة'};
  const persist=()=>{state.writing[key]={text:ta.value.slice(0,8000),
-   checks:(state.writing[key]?.checks||saved.checks||[]),updated:new Date().toISOString()};save();
+   checks:(state.writing[key]?.checks||saved.checks||[]),
+   /* round-18: dropping xpDone here let blur+recheck refarm the +10 */
+   xpDone:!!(state.writing[key]?.xpDone||saved.xpDone),
+   updated:new Date().toISOString()};save();
   const el=$(savedSel);if(el)el.textContent='محفوظ على جهازك ✓'};
  let debounce;ta.addEventListener('input',()=>{count();
   const el=$(savedSel);if(el)el.textContent='بيتحفظ…';
@@ -1037,7 +1062,7 @@ function viewLesson(lv,id){const L=D[lv],u=L?.units.find(x=>x.id===+id);if(!u)re
    <details><summary>الترجمة بالعربي</summary><p>${esc(u.reading.ar)}</p></details>`]);
  steps.push(['الكتابة','pen','step-writing',
   `<p>${esc(u.writing.prompt)}</p>
-   <textarea id="writeBox" rows="5" aria-label="اكتب إجابتك" placeholder="Écris ici…"></textarea>
+   <textarea id="writeBox" rows="5" maxlength="8000" aria-label="اكتب إجابتك" placeholder="Écris ici…"></textarea>
    <p class="muted"><span id="wordCount">0 كلمة</span> · <span id="writeSaved">بيتحفظ لوحده على جهازك وانت بتكتب، ويرجعلك لما تفتح الدرس تاني</span></p>
    <div class="check-list" id="writeChecks"></div>
    <details><summary>نموذج إجابة للمقارنة</summary><p class="fr" lang="fr">${esc(u.writing.model)}</p></details>`]);
@@ -1172,7 +1197,7 @@ function viewLesson(lv,id){const L=D[lv],u=L?.units.find(x=>x.id===+id);if(!u)re
    $('#step-exercises')?.scrollIntoView({behavior:'smooth',block:'start'})};
   if(pct>=70){celebrate();const wasDone=!!state.done[lv+'-'+u.id];
    if(!wasDone||pct>state.done[lv+'-'+u.id])state.done[lv+'-'+u.id]=pct;
-   if(!lessonXpDone){lessonXpDone=true;addXP(wasDone?5:50,wasDone?'للمراجعة':'لإكمال الوحدة')}}save()});
+   if(!lessonXpDone){lessonXpDone=true;if(wasDone)addPracticeXP(5,'للمراجعة');else addXP(50,'لإكمال الوحدة')}}save()});
  wireLessonEx();
  const deepL=deepUnit(lv,u.id);
  if(deepL&&deepL.dialogue&&deepL.dialogue.length>=6&&$('#listenBox')){
@@ -1183,17 +1208,17 @@ function viewLesson(lv,id){const L=D[lv],u=L?.units.find(x=>x.id===+id);if(!u)re
    return{q:'اسمع الجملة واختار معناها الصح:',options:opts,answer:opts.indexOf(line[2]),
     why:`الجملة كانت: «${line[1]}» ومعناها: ${line[2]}`,audioText:line[1]}});
   $('#listenBox').innerHTML=lex.map(exerciseHTML).join('');
-  wireExercises($('#listenBox'),lex,(c,t)=>{const r=$('#listenResult');if(r)r.innerHTML=`<div class="card" style="text-align:center"><h3>نتيجة الاستماع: ${c}/${t}</h3></div>`;addXP(10,'لتدريب الاستماع')})}
+  wireExercises($('#listenBox'),lex,(c,t)=>{const r=$('#listenResult');if(r)r.innerHTML=`<div class="card" style="text-align:center"><h3>نتيجة الاستماع: ${c}/${t}</h3></div>`;if(c)addPracticeXP(10,'لتدريب الاستماع')})}
  const deep2=deepUnit(lv,u.id);
  if(deep2&&deep2.exercises&&deep2.exercises.length&&$('#deepExBox')){
   const dex=deep2.exercises.map(e=>({q:`<span class="fr" lang="fr">${esc(e[0])}</span>`,options:e[1],answer:e[2],why:e[3]}));
   $('#deepExBox').innerHTML=dex.map(exerciseHTML).join('');
-  wireExercises($('#deepExBox'),dex,(c,t)=>{const r=$('#deepExResult');if(r)r.innerHTML=`<div class="card" style="text-align:center"><h3>نتيجة التمارين الإضافية: ${c}/${t}</h3></div>`;addXP(10,'للتمارين الإضافية')})}
+  wireExercises($('#deepExBox'),dex,(c,t)=>{const r=$('#deepExResult');if(r)r.innerHTML=`<div class="card" style="text-align:center"><h3>نتيجة التمارين الإضافية: ${c}/${t}</h3></div>`;if(c)addPracticeXP(10,'للتمارين الإضافية')})}
  const rcQ=((window.MF_RC||{})[lv]||{})[u.id];
  if(rcQ&&rcQ.length&&$('#rcBox')){
   const rex=rcQ.map(q=>({q:esc(q[0]),options:q[1],answer:q[2],why:q[3],skill:'reading',lv}));
   $('#rcBox').innerHTML=rex.map(exerciseHTML).join('');
-  wireExercises($('#rcBox'),rex,(c,t)=>{const r=$('#rcResult');if(r)r.innerHTML=`<div class="card" style="text-align:center"><h3>نتيجة فهم القراءة: ${c}/${t}</h3></div>`;addXP(10,'لأسئلة فهم القراءة')})}
+  wireExercises($('#rcBox'),rex,(c,t)=>{const r=$('#rcResult');if(r)r.innerHTML=`<div class="card" style="text-align:center"><h3>نتيجة فهم القراءة: ${c}/${t}</h3></div>`;if(c)addPracticeXP(10,'لأسئلة فهم القراءة')})}
  if(deepL&&deepL.dialogue&&deepL.dialogue.length>=6&&$('#dictBox')){
   const lines=deepL.dialogue;
   const picks=[1,3,5,7].filter(i=>i<lines.length);
@@ -1223,7 +1248,7 @@ function viewLesson(lv,id){const L=D[lv],u=L?.units.find(x=>x.id===+id);if(!u)re
     beep(pct>=80);
     if(dictDone===picks.length){const avg=Math.round(dictScore/picks.length);
      const r=$('#dictResult');if(r)r.innerHTML=`<div class="card" style="text-align:center"><h3>نتيجة الإملاء: ${avg}%</h3><p class="muted">${avg>=80?'ودنك بقت قوية، كمّل كده.':'عيد سماع الحوار وكرر الإملاء بكرة، هتتحسن بسرعة.'}</p></div>`;
-     addXP(10,'لتدريب الإملاء')}};
+     if(avg>=50)addPracticeXP(10,'لتدريب الإملاء')}};
    el.querySelector('.dict-check').onclick=check;
    el.querySelector('.dict-input').addEventListener('keydown',e=>{if(e.key==='Enter')check()})})}}
 function quizFromWords(words,n){const uniq=[...new Map(words.map(w=>[w.fr,w])).values()];
@@ -1328,11 +1353,11 @@ function viewPlacement(){
    <p><a class="btn gold" href="#/level/${state.placement}">افتح خطة ${state.placement} بالترتيب</a>
    <a class="btn ghost" href="#/plan">اعمل خطة دراسة على قد وقتك</a></p></div>`;
    $('#qResult').scrollIntoView({behavior:'smooth',block:'start'});
-   addXP(prevPlace==null?20:5,'لاختبار المستوى')},
+   if(prevPlace==null)addXP(20,'لاختبار المستوى');else addPracticeXP(5,'لاختبار المستوى')},
   {onProgress:(a,t)=>{const el=$('#pProgress');if(el)el.textContent=`جاوبت ${a} من ${t}`;
     const bar=$('#pBar');if(bar){bar.style.width=Math.round(a/t*100)+'%';
      bar.parentElement.setAttribute('aria-valuenow',String(Math.round(a/t*100)))}}})}}
-function viewTest(lv,id){const u=D[lv]?.units.find(x=>x.id===+id);if(!u)return view404();
+function viewTest(lv,id){id=+id;const u=D[lv]?.units.find(x=>x.id===id);if(!u)return view404();
  const ex=[...quizFromWords(u.vocab.map(w=>({...w,lv})),10),
   ...(u.grammar.quiz||[]).map(q=>({q:`<span class="fr" lang="fr">${esc(q.q)}</span>`,options:q.o,answer:q.a,why:q.why,lv,skill:'grammar'})),
   ...sample(u.vocab.filter(w=>w.gender==='مذكر'||w.gender==='مؤنث'),3).map(w=>{
@@ -1586,7 +1611,7 @@ function viewExam(lv){if(!D[lv])return view404();
     <div style="text-align:start"><h3>${icon('pen','section-icon')} إنتاج كتابي (زي ${examName})</h3>
     ${wp?writingPromptHTML(lv,wp):`<p>${esc(prod.writing?.prompt||'')}</p>`}
     <p class="muted">التقييم هنا ذاتي بقائمة المراجعة، مش تصحيح مصحّح رسمي.</p>
-    <textarea id="examWrite" rows="8" aria-label="إنتاجك الكتابي" placeholder="Écris ici…">${esc(wr.text)}</textarea>
+    <textarea id="examWrite" rows="8" maxlength="8000" aria-label="إنتاجك الكتابي" placeholder="Écris ici…">${esc(wr.text)}</textarea>
     <p class="muted"><span id="examWordCount">0 كلمة</span> · <span id="examWordTarget"></span> · <span id="examSaved">${wr.text?'محفوظ على جهازك':'بيتحفظ لوحده على جهازك وانت بتكتب'}</span></p>
     <div class="check-list" id="examChecks"></div>
     ${wp?'':`<details><summary>نموذج إجابة للمراجعة الذاتية</summary><p class="fr" lang="fr">${esc(prod.writing?.model||'')}</p></details>`}
@@ -1699,7 +1724,7 @@ function viewExams(lv,kind){
    main.innerHTML=`<h2 class="title">${icon('pen','section-icon')} امتحان الكتابة — ${lv}</h2>
    <p class="muted">موضوع على نمط ${examName} ${lv} بعدد الكلمات الرسمي. اكتب من غير ما تبص على نموذج، وبعدين قيّم نفسك بالقائمة — مفيش درجة وهمية، التقييم ذاتي زي ما بيحصل في التدريب.</p>${pills}
    <div class="card">${writingPromptHTML(lv,wp)}
-   <textarea id="secWrite" rows="10" aria-label="إنتاجك الكتابي" placeholder="Écris ici…">${esc(wr.text)}</textarea>
+   <textarea id="secWrite" rows="10" maxlength="8000" aria-label="إنتاجك الكتابي" placeholder="Écris ici…">${esc(wr.text)}</textarea>
    <p class="muted"><span id="secWordCount">0 كلمة</span> · <span id="secWordTarget"></span> · <span id="secSaved">${wr.text?'محفوظ على جهازك':'بيتحفظ لوحده على جهازك وانت بتكتب'}</span></p>
    <div class="check-list" id="secChecks"></div>
    <p><button type="button" class="btn gold" id="secNewTopic">موضوع كتابة تاني</button>
@@ -1851,7 +1876,7 @@ function viewGrammar(){
   <p><a class="text-link" href="${unit?`#/lesson/${lv}/${unit}`:`#/foundation/${lv}`}">${unit?`ادرسها في وحدة ${unit}`:`ادرسها في إكمال مستوى ${lv}`} ←</a></p>`;
   const box=acc.querySelector('.gram-quiz');
   if(box){const ex=(g.quiz||[]).map(q=>({q:`<span class="fr" lang="fr">${esc(q.q)}</span>`,options:q.o,answer:q.a,why:q.why}));
-   if(ex.length){box.innerHTML=ex.map(exerciseHTML).join('');wireExercises(box,ex,c=>{if(c)addXP(3,'لمراجعة قاعدة')})}}
+   if(ex.length){box.innerHTML=ex.map(exerciseHTML).join('');wireExercises(box,ex,c=>{if(c)addPracticeXP(3,'لمراجعة قاعدة')})}}
  }));
  let gLv='';
  const applyGramFilter=()=>{const q=$('#gramQ').value.trim().toLowerCase();let shown=0;
@@ -2080,7 +2105,7 @@ function viewConjugation(){const verbs=Object.keys(VERBS);let tense='present';
   const opts=shuffle([forms[i],...others.slice(0,3)]);
   const ex=[{q:`صرف <span class="fr" lang="fr">${v}</span> (${VERB_BASE[v].ar}) في ${TENSES[tense][0]} مع <span class="fr" lang="fr">${persons[i]}</span>:`,options:opts,answer:opts.indexOf(forms[i]),why:`الصواب: ${forms[i]}.`}];
   $('#conjQuiz').innerHTML=ex.map(exerciseHTML).join('');
-  wireExercises($('#conjQuiz'),ex,(c)=>{if(c)addXP(5,'للتصريف');
+  wireExercises($('#conjQuiz'),ex,(c)=>{if(c)addPracticeXP(5,'للتصريف');
    setTimeout(()=>{if($('#verbSel')&&location.hash==='#/conjugation')render()},1600)})};
  $$('[data-tense]').forEach(btn=>btn.onclick=()=>{tense=btn.dataset.tense;
   $$('[data-tense]').forEach(x=>x.setAttribute('aria-pressed',String(x===btn)));render()});
@@ -2483,6 +2508,10 @@ async function freeDictSave(dict){
 async function freeDictBuild(onProgress){
   await Promise.all([loadAllCore(),...LEVELS.map(lv=>loadLazy('deep'+lv)),
    loadLazy('extra'),loadLazy('culture'),loadLazy('freedict')]);
+  /* round-18: a failed freedict load built+cached a tiny partial
+     dictionary as if complete for this whole build — fail instead,
+     so the UI offers a retry and nothing partial is cached */
+  if(!window.MF_FREE_DICT)throw new Error('freedict-load');
   const jobs=[];
   PRON_COMMON.split(' ').forEach(w=>jobs.push([w,w,'']));
   try{const{words,phrases}=dictIndex();
@@ -2682,11 +2711,12 @@ function viewPronunciation(modeArg){let rec=null,chunks=[],stream=null,sr=null;
  $('#freeTextBtn').onclick=async()=>{const text=$('#freeText').value.trim();
   if(!text){toast('اكتب جملة فرنساوي الأول');return}
   if(!freeReady){$('#freeTextBtn').disabled=true;await freeLoadUI();
-   $('#freeTextBtn').disabled=false}
+   $('#freeTextBtn').disabled=false;
+   if(!freeReady)return} /* round-18: no fake 0% from an empty dict */
   const sc=freeScore(text);
   $('#freeOut').innerHTML='<p class="feedback">فحص كلمات مكتوبة، مش تقييم نطق.</p>'
    +freeResultHTML(sc,text,1,true)};
- $('#freeBtn').onclick=()=>{sr=pronRecognize($('#freeBtn'),$('#freeOut'),null,best=>{
+ $('#freeBtn').onclick=()=>{if(!freeReady){freeLoadUI().then(()=>{if(freeReady)toast('القاموس جاهز — دوس «اتكلم دلوقتي»')});return}sr=pronRecognize($('#freeBtn'),$('#freeOut'),null,best=>{
   const sc=freeScore(best.said);
   pronSaveScore(sc.pct);
   $('#freeOut').innerHTML=freeResultHTML(sc,best.said,best.conf);
@@ -2739,7 +2769,7 @@ function profileAvatarHTML(photo,name,cls){
  const ok=typeof photo==='string'&&(/^(data:image\/(jpeg|png|webp|gif);base64,)/.test(photo)
   ||/^https:\/\/[a-z0-9-]+\.googleusercontent\.com\//.test(photo));
  return ok?`<img class="${cls}" src="${esc(photo)}" alt="" referrerpolicy="no-referrer">`
-  :`<span class="${cls} profile-ava-empty" aria-hidden="true">${esc((name||'؟').trim().charAt(0))}</span>`}
+  :`<span class="${cls} profile-ava-empty" aria-hidden="true">${esc([...(name||'؟').trim()][0]||'؟')}</span>`}
 /* Round-14: wait for a returning session without re-routing in a
    loop (boot() can resolve before onAuthStateChanged fires, and the
    old race+router() spun viewProfile/viewMessages until it did). */
@@ -2827,6 +2857,7 @@ function viewProfile(){
  const photoInput=$('#profilePhoto');
  if(photoInput)photoInput.onchange=()=>{
   const file=photoInput.files&&photoInput.files[0];if(!file)return;
+  if(file.size>15*1024*1024){toast('الصورة كبيرة أوي — اختار صورة أصغر من 15 ميجا');return}
   toast('بنجهّز صورتك…');
   const draw=src=>{const size=192,canvas=document.createElement('canvas');canvas.width=size;canvas.height=size;
    const ctx=canvas.getContext('2d'),side=Math.min(src.width,src.height);
@@ -3050,7 +3081,7 @@ function viewGraduates(){
      <p><span class="mentor-pill">${icon('grad')} مرشد MF</span></p>
      ${g.tip?`<blockquote class="grad-tip-box"><strong>نصيحة مثبتة:</strong> ${esc(g.tip)}</blockquote>`:''}
      ${g.bio?`<p class="muted grad-bio">${esc(g.bio)}</p>`:''}
-     ${g.contact&&/^https:\/\/(wa\.me|www\.instagram\.com|instagram\.com|t\.me|www\.tiktok\.com)\//.test(g.contact)?`<p><a class="btn ghost" href="${esc(g.contact)}" target="_blank" rel="noopener noreferrer">رابط تواصل الخريج</a></p>`:''}
+     ${g.contact&&/^https:\/\/(wa\.me|api\.whatsapp\.com|www\.instagram\.com|instagram\.com|t\.me|www\.tiktok\.com)\//.test(g.contact)?`<p><a class="btn ghost" href="${esc(g.contact)}" target="_blank" rel="noopener noreferrer">رابط تواصل الخريج</a></p>`:''}
      <p class="cert-actions"><a class="btn ghost" href="#/u/${esc(g.uid)}">ملفه</a>
      ${me&&me.uid===g.uid?'<span class="pill">ده أنت</span>':`
      <button type="button" class="btn gold grad-ask" data-type="chat" data-uid="${esc(g.uid)}" ${g.acceptChat===false?'disabled title="الخريج مش بيقبل محادثات دلوقتي"':''}>${icon('message')} اطلب محادثة</button>
@@ -3109,10 +3140,10 @@ function viewMessages(selectedId){
    <div class="msg-empty">${icon('message')}<p>${selectedId?'بنفتح المحادثة…':'اختار طلب أو محادثة من القائمة.'}</p></div>
   </section>
  </div>`;
- let contacts=[],selected=null,detailSig='',msgUnsub=null,signalUnsub=null;
+ let contacts=[],selected=null,detailSig='',msgUnsub=null,signalUnsub=null,detailFor='',stageObs=null;
  let pc=null,localStream=null,sessionId='',incoming=null,pendingIce=[],callState='idle';const endedSessions=new Set();
  const listEl=()=>$('#msgList'),detailEl=()=>$('#msgDetail');
- const fmtTime=t=>t?new Date(t).toLocaleString('ar-EG',{day:'numeric',month:'short',hour:'numeric',minute:'2-digit'}):'';
+ const fmtTime=t=>Number.isFinite(+t)&&+t>0?new Date(+t).toLocaleString('ar-EG',{day:'numeric',month:'short',hour:'numeric',minute:'2-digit'}):'';
  function cleanupCall(sendEnd){
   if(sendEnd&&selected&&sessionId&&A.sendSignal)
    A.sendSignal(selected.id,sessionId,'end',{}).catch(()=>{});
@@ -3170,9 +3201,12 @@ function viewMessages(selectedId){
   if(callState!=='idle')return;
   if(!selected||selected.status!=='approved'||selected.type!=='video')return;
   const btn=$('#callStart');if(btn){btn.disabled=true;btn.textContent='بنجهّز الكاميرا…'}
+  const callFor=selected.id;
   try{
    sessionId='s'+Date.now().toString(36)+Math.random().toString(36).slice(2,10);
-   callState='calling';await getMedia();await setupPeer();
+   callState='calling';await getMedia();
+   if(!selected||selected.id!==callFor)throw new Error('left');
+   await setupPeer();
    const offer=await pc.createOffer();await pc.setLocalDescription(offer);
    await A.sendSignal(selected.id,sessionId,'offer',offer);
    const st=$('#callStatus');if(st)st.textContent='بنرن على الطرف التاني… خليه يفتح المحادثة دي ويوافق على المكالمة.';
@@ -3184,9 +3218,12 @@ function viewMessages(selectedId){
   if(callState!=='idle'&&callState!=='calling')return;
   if(!incoming||!selected)return;
   const btn=$('#callJoin');if(btn){btn.disabled=true;btn.textContent='بنوصل…'}
+  const callFor=selected.id;
   try{
    sessionId=incoming.sessionId;callState='joining';
-   await getMedia();await setupPeer();
+   await getMedia();
+   if(!selected||selected.id!==callFor)throw new Error('left');
+   await setupPeer();
    await pc.setRemoteDescription(new RTCSessionDescription(incoming.payload));
    for(const ice of pendingIce)await pc.addIceCandidate(new RTCIceCandidate(ice)).catch(()=>{});
    pendingIce=[];
@@ -3210,7 +3247,7 @@ function viewMessages(selectedId){
   }else if(sig.kind==='ice'){
    if(sig.sessionId!==sessionId&&(!incoming||sig.sessionId!==incoming.sessionId))return;
    if(pc&&pc.remoteDescription)await pc.addIceCandidate(new RTCIceCandidate(sig.payload)).catch(()=>{});
-   else pendingIce.push(sig.payload);
+   else if(pendingIce.length<100)pendingIce.push(sig.payload);
   }else if(sig.kind==='end'){
    endedSessions.add(sig.sessionId);
    if(incoming&&sig.sessionId===incoming.sessionId){incoming=null;const b=$('#incomingCall');if(b)b.hidden=true}
@@ -3219,7 +3256,9 @@ function viewMessages(selectedId){
  }
  function renderDetail(c){
   const el=detailEl();if(!el)return;
-  const draft=($('#msgInput')||{}).value||'';
+  /* round-18: a draft typed for one conversation must never appear
+     (and be sendable) in another */
+  const draft=c&&detailFor===c.id?($('#msgInput')||{}).value||'':'';detailFor=c?c.id:'';
   if(!c){el.innerHTML=`<div class="msg-empty">${icon('message')}<p>اختار طلب أو محادثة من القائمة.</p></div>`;return}
   const o=contactOther(c,u.uid),incomingReq=c.status==='pending'&&c.graduateUid===u.uid;
   el.innerHTML=`
@@ -3308,7 +3347,8 @@ function viewMessages(selectedId){
    const st=$('#callStatus');if(st)st.textContent='رفضت المكالمة دي.'};
   const mute=$('#callMute'),cam=$('#callCam'),end=$('#callEnd');
   const showControls=()=>{[mute,cam,end].forEach(b=>{if(b)b.hidden=!localStream})};
-  const stageObs=setInterval(()=>{showControls();if(!document.body.contains(el))clearInterval(stageObs)},800);
+  if(stageObs)clearInterval(stageObs); /* round-18: one observer, not one per render */
+  stageObs=setInterval(()=>{showControls();if(!document.body.contains(el))clearInterval(stageObs)},800);
   onRouteCleanup(()=>clearInterval(stageObs));
   if(mute)mute.onclick=()=>{const t=localStream&&localStream.getAudioTracks()[0];
    if(t){t.enabled=!t.enabled;mute.textContent=t.enabled?'كتم الصوت':'تشغيل الصوت'}};
@@ -3601,7 +3641,8 @@ function viewGames(){let level=state.placement||'A1';
     else{lock=true;beep(false);setTimeout(()=>{a.textContent=b.textContent='؟';lock=false},800)}}})};
  startMemory();
  $('#memRestart').onclick=startMemory;
- $$('[data-game-lv]').forEach(b=>b.onclick=async()=>{level=b.dataset.gameLv;await loadCore(level); /* Stage 135: load only chosen level */
+ $$('[data-game-lv]').forEach(b=>b.onclick=async()=>{const lv=b.dataset.gameLv;level=lv;await loadCore(lv); /* Stage 135: load only chosen level */
+  if(level!==lv||location.hash!=='#/games')return; /* round-18: rapid level taps raced */
   $$('[data-game-lv]').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));
   startMemory();$('#listenBox').innerHTML='';$('#genderBox').innerHTML='';$('#speedBox').innerHTML='';
   $('#dictBox').innerHTML='';showDictBest()});
@@ -3619,7 +3660,7 @@ function viewGames(){let level=state.placement||'A1';
     why:`الصواب: «${w.fr}» — ${w.gender}. احفظ الكلمة دايمًا مع أداتها.`}});
   $('#genderBox').innerHTML=ex.map(exerciseHTML).join('');
   wireExercises($('#genderBox'),ex,c=>addGameXP(c*3,'للعبة المذكر والمؤنث'))};
- const showDictBest=()=>{const b=store.get('gameBest',{})['dict-'+level];
+ const showDictBest=()=>{const gb=store.get('gameBest',{}),b=(gb&&typeof gb==='object'&&!Array.isArray(gb)?gb:{})['dict-'+level];
   $('#dictBest').textContent=b!=null?`أحسن نتيجة ليك في ${level}: ${b}/10.`:'لسه ما لعبتش المستوى ده.'};
  showDictBest();
  $('#dictBtn').onclick=()=>{const words=sample(pool().filter(w=>w.base&&w.base.length<=20),10);
@@ -3627,7 +3668,7 @@ function viewGames(){let level=state.placement||'A1';
    q:`اسمع واكتب الكلمة بالفرنساوي (معناها: ${esc(w.ar)}): ${speakBtn(w.base,w.audio)}`,
    accept:[w.base,w.fr],why:`الكلمة هي «${w.fr}» ${w.ipa||''} ومعناها: ${w.ar}.`}));
   $('#dictBox').innerHTML=ex.map(exerciseHTML).join('');
-  wireExercises($('#dictBox'),ex,c=>{const best=store.get('gameBest',{});
+  wireExercises($('#dictBox'),ex,c=>{const gb=store.get('gameBest',{}),best=(gb&&typeof gb==='object'&&!Array.isArray(gb))?gb:{};
    if(c>(best['dict-'+level]??-1)){best['dict-'+level]=c;store.set('gameBest',best)}
    $('#dictBox').insertAdjacentHTML('beforeend',
     `<div class="card" style="text-align:center"><h3>نتيجة الإملاء: ${c}/10</h3><p class="muted">${c>=8?'ودنك وإملاؤك ممتازين في المستوى ده.':c>=5?'كويس — راجع الكلمات اللي غلطت فيها فوق واسمعها تاني.':'اسمع كل كلمة ببطء (زر «بطيء») واكتبها تاني، هتتحسن بسرعة.'}</p></div>`);
@@ -4092,7 +4133,7 @@ function viewLibrary(lv,kind,idx){mergeLibraryExtra();
    el.querySelectorAll('.opt').forEach(btn=>btn.onclick=()=>{const oi=+btn.dataset.oi,ok=oi===q[2];
     el.querySelectorAll('.opt').forEach(b=>{b.disabled=true;if(+b.dataset.oi===q[2])b.classList.add('correct');else if(+b.dataset.oi===oi)b.classList.add('wrong')});
     const fb=el.querySelector('.fb');fb.hidden=false;
-    fb.innerHTML=(ok?'أحسنت! ':'مش دي. ')+esc(q[3]||'');if(ok)addXP(5,'سؤال مكتبة')})});
+    fb.innerHTML=(ok?'أحسنت! ':'مش دي. ')+esc(q[3]||'');if(ok)addPracticeXP(5,'سؤال مكتبة')})});
   return}
  if(kind&&(!LIB_KINDS[kind]||(idx!==undefined&&!(L[kind]||[])[+idx]))
    &&['libA','libB','libC','libX','lib31a','lib31b','lib51','lib73','lib110'].every(lazyReady))return view404();
@@ -4135,7 +4176,7 @@ function viewPractice(lv){lv=LEVELS.includes(lv)?lv:(state.placement||'A1');
   <ul class="extra-list">${(t.phrases||[]).map(ph=>`<li class="extra-phrase"><span class="fr" lang="fr"><strong>${esc(ph)}</strong></span>${speakBtn(ph)}</li>`).join('')}</ul></article>`).join('')}</section>`;
  wireExercises($('#practiceBox'),drills,(c,t)=>{const r=$('#practiceResult');
   if(r)r.innerHTML=`<div class="card" style="text-align:center"><div class="celebrate">${icon(c/t>=.7?'trophy':'heart')}</div><h3>نتيجتك في تدريب ${lv}: ${c}/${t} (${Math.round(c/t*100)}%)</h3><p class="muted">${c/t>=.7?'ممتاز، كمل على المكتبة والامتحان.':'راجع الشرح تحت كل سؤال وارجع للوحدات، وبعدين عيد التدريب.'}</p></div>`;
-  addXP(20,'لتدريب المستوى')})}
+  if(c/t>=.5)addPracticeXP(20,'لتدريب المستوى')})}
 
 
 /* ===== Stage 35: per-level completion pack (missing grammar/conversation/audio) ===== */
@@ -4181,13 +4222,13 @@ function viewFoundation(lv){lv=LEVELS.includes(lv)?lv:'A1';
   wireExercises(box,[quizzes[i]].map((q,j)=>q),c=>{answered++;correct+=c;
    if(answered===quizzes.length){const r=$('#foundResult');
     if(r)r.innerHTML=`<div class="card" style="text-align:center"><div class="celebrate">${icon(correct/quizzes.length>=.7?'trophy':'heart')}</div><h3>نتيجتك في قواعد إكمال ${lv}: ${correct}/${quizzes.length} (${Math.round(correct/quizzes.length*100)}%)</h3><p class="muted">${correct/quizzes.length>=.7?'ممتاز — القواعد دي بقت عندك، كمل وحدات المستوى.':'راجع الشرح والأمثلة تحت كل قاعدة وعيد الاختبار.'}</p></div>`;
-    addXP(15,'لقواعد إكمال '+lv)}});
+    if(correct/quizzes.length>=.5)addPracticeXP(15,'لقواعد إكمال '+lv)}});
  });
  /* Stage 75 quizzes: each rule scored on its own 3 questions. */
  $$('.gram75-quiz').forEach(box=>{const i=+box.dataset.i;
   wireExercises(box,g75Quizzes[i],(c,t)=>{const r=document.querySelector(`.gram75-result[data-i="${i}"]`);
    if(r)r.innerHTML=`<div class="card" style="text-align:center"><h3>نتيجتك في القاعدة دي: ${c}/${t} (${Math.round(c/t*100)}%)</h3><p class="muted">${c/t>=.7?'ممتاز — القاعدة دي بقت عندك.':'راجع الشرح والأمثلة والأخطاء الشائعة فوق وعيد الأسئلة.'}</p></div>`;
-   addXP(10,'لقاعدة إكمال إضافية '+lv)})})}
+   if(c/t>=.5)addPracticeXP(10,'لقاعدة إكمال إضافية '+lv)})})}
 
 /* ===== Stages 114-115: Egyptian school curricula, book-like structure,
    original MF wording (no textbook text copied) ===== */
@@ -4247,7 +4288,7 @@ function viewCurricula(gid,unit){
    <h2 class="title big-title">${term?'امتحان '+currTermName(term):'امتحان الصف الكامل'}</h2><p class="muted">${qs.length} سؤال من ${term?(units.length===2?'وحدتي '+currTermName(term):units.length+' وحدات '+currTermName(term)):'وحدات منهجك الأربع'} (${units.map(u=>'الوحدة '+u.n+': '+esc(u.ar)).join('، ')}) بتصحيح فوري وشرح.</p>
    <div id="currQuiz">${qs.map((q,i)=>exerciseHTML(q,i)).join('')}</div>
    <p class="lib-prevnext"><a class="btn ghost" href="#/curricula/${gid}">رجوع للصف</a></p></section>`;
-  const box=$('#currQuiz');wireExercises(box,qs,(c,t)=>{box.insertAdjacentHTML('beforeend',`<div class="card"><strong>نتيجتك في ${term?'امتحان '+currTermName(term):'امتحان الصف الكامل'} — ${esc(grade.name)}: ${c}/${t} (${Math.round(c/t*100)}%)</strong><p class="muted">${c/t>=.7?'ممتاز — منهجك ثابت، راجع أخطاءك بس.':'راجع الوحدات اللي غلطت فيها وعيد الامتحان.'}</p></div>`);addXP(25,'لامتحان منهج '+grade.name)});return}
+  const box=$('#currQuiz');wireExercises(box,qs,(c,t)=>{box.insertAdjacentHTML('beforeend',`<div class="card"><strong>نتيجتك في ${term?'امتحان '+currTermName(term):'امتحان الصف الكامل'} — ${esc(grade.name)}: ${c}/${t} (${Math.round(c/t*100)}%)</strong><p class="muted">${c/t>=.7?'ممتاز — منهجك ثابت، راجع أخطاءك بس.':'راجع الوحدات اللي غلطت فيها وعيد الامتحان.'}</p></div>`);if(c/t>=.5)addPracticeXP(25,'لامتحان منهج '+grade.name)});return}
  if(grade&&unit){const u=grade.units[+unit-1];if(!u)return view404();
   const quiz=currQuiz(u,10);
   main.innerHTML=`<section class="block curr-lesson">
@@ -4266,10 +4307,19 @@ function viewCurricula(gid,unit){
    <div class="card"><p class="fr reading-text" dir="ltr" lang="fr">${esc(u.reading[0])}</p>${speakBtn(u.reading[0])}<p class="muted">${esc(u.reading[1])}</p></div>
    <h3>${icon('target','section-icon')} تدريبات الوحدة (${quiz.length} أسئلة)</h3><div id="currQuiz">${quiz.map((q,i)=>exerciseHTML(q,i)).join('')}</div>
    <h3>${icon('pen','section-icon')} مهمة كتابة</h3>
-   <div class="card"><p>${esc(u.writing||'')}</p><textarea class="ex-input curr-writing" rows="4" aria-label="إجابتك بالفرنساوي" placeholder="اكتب إجابتك بالفرنساوي هنا، واستخدم كلمات الوحدة والقاعدة"></textarea><p class="muted">راجع كتابتك بنفسك: استخدمت كلمات الوحدة؟ طبّقت القاعدة؟</p></div>
+   <div class="card"><p>${esc(u.writing||'')}</p><textarea class="ex-input curr-writing" id="currWrite" rows="4" maxlength="8000" aria-label="إجابتك بالفرنساوي" placeholder="اكتب إجابتك بالفرنساوي هنا، واستخدم كلمات الوحدة والقاعدة"></textarea><p class="muted">راجع كتابتك بنفسك: استخدمت كلمات الوحدة؟ طبّقت القاعدة؟ <span id="currWriteSaved">كتابتك بتتحفظ على جهازك وترجعلك لما تفتح الوحدة تاني</span></p></div>
    <p class="lib-prevnext">${+unit>1?`<a class="btn ghost" href="#/curricula/${gid}/${+unit-1}">→ الوحدة اللي قبلها</a>`:`<a class="btn ghost" href="#/curricula/${gid}">وحدات الصف</a>`}
    ${+unit===2&&gid!=='a1'?`<a class="btn gold" href="#/curricula/${gid}/exam1">امتحان الترم الأول ←</a><a class="btn ghost" href="#/curricula/${gid}/3">الترم الثاني ←</a>`:+unit<grade.units.length?`<a class="btn gold" href="#/curricula/${gid}/${+unit+1}">الوحدة اللي بعدها ←</a>`:`<a class="btn gold" href="#/curricula/${gid}/exam2">امتحان الترم الثاني ←</a><a class="btn ghost" href="#/curricula/${gid}/exam">امتحان الصف الكامل</a>`}</p></section>`;
-  const box=$('#currQuiz');if(box)wireExercises(box,quiz,(c,t)=>{box.insertAdjacentHTML('beforeend',`<div class="card"><strong>نتيجتك في تدريبات الوحدة: ${c}/${t} (${Math.round(c/t*100)}%)</strong></div>`);addXP(15,'لتدريبات منهج '+grade.name)});
+  const box=$('#currQuiz');if(box)wireExercises(box,quiz,(c,t)=>{box.insertAdjacentHTML('beforeend',`<div class="card"><strong>نتيجتك في تدريبات الوحدة: ${c}/${t} (${Math.round(c/t*100)}%)</strong></div>`);if(c/t>=.5)addPracticeXP(15,'لتدريبات منهج '+grade.name)});
+  /* round-18: curricula writing was the only writing box that lost
+     the student's text on navigation — save it like lesson writing */
+  const cw=$('#currWrite'),cwKey='curr-'+gid+'-'+u.n;
+  if(cw){const sv=state.writing[cwKey];if(sv&&sv.text)cw.value=sv.text;
+   let deb;cw.addEventListener('input',()=>{clearTimeout(deb);
+    deb=setTimeout(()=>{const cur=state.writing[cwKey]||{};
+     cur.text=cw.value.slice(0,8000);cur.updated=new Date().toISOString();
+     state.writing[cwKey]=cur;save();
+     const el=$('#currWriteSaved');if(el)el.textContent='محفوظ على جهازك ✓'},500)})}
   return}
  if(grade){const m=CURR_TRACK_META[grade.track];
   main.innerHTML=`<section class="block">
@@ -4355,7 +4405,7 @@ function router(){
  const curHash=location.hash&&location.hash.startsWith('#/')?location.hash:'#/home';
  if(navStack[navStack.length-1]!==curHash){
   if(navStack.length>1&&navStack[navStack.length-2]===curHash)navStack.pop();
-  else navStack.push(curHash)}
+  else{navStack.push(curHash);if(navStack.length>60)navStack.splice(0,navStack.length-60)}}
  const parts=(location.hash.replace(/^#\//,'')||'home').split('/');
  const backBar=$('#backBar');if(backBar)backBar.hidden=(parts[0]==='home'||!parts[0]);renderBreadcrumbs(parts);
  const isHome=(parts[0]==='home'||!parts[0]);
