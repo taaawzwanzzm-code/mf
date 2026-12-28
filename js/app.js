@@ -1,5 +1,5 @@
 'use strict';
-const MF_BUILD=240;
+const MF_BUILD=241;
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 /* Arabic text with French verb endings (-er/-ir/-re): isolate LTR so
@@ -4810,13 +4810,9 @@ function router(){
  applyExplainMode(main);watchFusha();syncExplainToggle();applySiteLang();document.body.classList.add('app-ready');
  main.focus({preventScroll:true})}
 const backBtnEl=$('#backBtn');if(backBtnEl)backBtnEl.onclick=goBack;
-/* Stage 157: back-to-top button removed entirely (user order);
-   scroll handler keeps only the header shadow + progress bar. */
-{const progEl=$('#scrollProgress');let progTick=false;
- const onScroll=()=>{document.body.classList.toggle('scrolled',window.scrollY>8);
-  if(progEl&&!progTick){progTick=true;requestAnimationFrame(()=>{progTick=false;
-   const max=document.documentElement.scrollHeight-innerHeight;
-   progEl.style.transform='scaleX('+(max>0?Math.min(1,scrollY/max):0)+')'})}};
+/* Stage 241: top colored scroll progress bar removed entirely (user order);
+   scroll handler keeps only the header shadow. */
+{const onScroll=()=>document.body.classList.toggle('scrolled',window.scrollY>8);
  addEventListener('scroll',onScroll,{passive:true});onScroll()}
 window.addEventListener('hashchange',()=>{_userTouched=false;_userEngaged=false;router()});
 router();
