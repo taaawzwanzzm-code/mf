@@ -1,8 +1,129 @@
 /* Indexable lesson pages: /lessons/a1/1/ … /lessons/c2/12/
    Rendered from the same lesson data the app uses, so Google can index
-   each lesson as its own page while the app keeps its hash routes. */
+   each lesson as its own page while the app keeps its hash routes.
+   Round-35: the base data/<level>.js files hold templated placeholder
+   objective/dialogue/vocab examples; the hand-written content lives in
+   data/parts/s?-<level><a|b>.js overrides (applied by the stage loaders
+   in the app). This function now merges the same override, so the
+   indexed page shows the real lesson, not the template. Workers cannot
+   eval, so the parts literal is read with the small parser below
+   (objects/arrays/strings/numbers/booleans only — verified against all
+   12 parts files). If the override cannot be read, the base unit still
+   renders instead of failing the page. */
 const LEVELS = ["A1", "A2", "B1", "B2", "C1", "C2"];
+const PART_STAGE = { A1: "s2", A2: "s2", B1: "s3", B2: "s3", C1: "s4", C2: "s4" };
 const esc = (x) => String(x ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+
+/* Minimal JS-literal parser for the parts files:
+   Object.assign(window.MF_STAGE3||{},{ "B2-1": { ... }, ... }); */
+function parseLiteral(src, start) {
+  let i = start;
+  const ws = () => { while (i < src.length && /\s/.test(src[i])) i++; };
+  function str() {
+    const q = src[i++]; let out = "";
+    while (i < src.length) {
+      const c = src[i++];
+      if (c === q) return out;
+      if (c === "\\") {
+        const e = src[i++];
+        if (e === "n") out += "\n";
+        else if (e === "r") out += "\r";
+        else if (e === "t") out += "\t";
+        else if (e === "b") out += "\b";
+        else if (e === "f") out += "\f";
+        else if (e === "v") out += "\v";
+        else if (e === "0") out += "\0";
+        else if (e === "u") { out += String.fromCharCode(parseInt(src.slice(i, i + 4), 16)); i += 4; }
+        else if (e === "x") { out += String.fromCharCode(parseInt(src.slice(i, i + 2), 16)); i += 2; }
+        else out += e; // \' \" \\ \/ and any other escaped char
+      } else out += c;
+    }
+    throw new Error("unterminated string");
+  }
+  function value() {
+    ws();
+    const c = src[i];
+    if (c === "{") {
+      i++; const obj = {}; ws();
+      if (src[i] === "}") { i++; return obj; }
+      for (;;) {
+        ws();
+        let key;
+        if (src[i] === '"' || src[i] === "'") key = str();
+        else { const m = /^[A-Za-z_$][\w$]*/.exec(src.slice(i)); if (!m) throw new Error("bad key"); key = m[0]; i += key.length; }
+        ws(); if (src[i] !== ":") throw new Error("expected :"); i++;
+        obj[key] = value();
+        ws();
+        if (src[i] === ",") { i++; ws(); if (src[i] === "}") { i++; return obj; } continue; }
+        if (src[i] === "}") { i++; return obj; }
+        throw new Error("expected , or }");
+      }
+    }
+    if (c === "[") {
+      i++; const arr = []; ws();
+      if (src[i] === "]") { i++; return arr; }
+      for (;;) {
+        arr.push(value());
+        ws();
+        if (src[i] === ",") { i++; ws(); if (src[i] === "]") { i++; return arr; } continue; }
+        if (src[i] === "]") { i++; return arr; }
+        throw new Error("expected , or ]");
+      }
+    }
+    if (c === '"' || c === "'") return str();
+    const rest = src.slice(i);
+    let m = /^-?\d+(?:\.\d+)?(?:[eE][+-]?\d+)?/.exec(rest);
+    if (m) { i += m[0].length; return Number(m[0]); }
+    m = /^(true|false|null|undefined)\b/.exec(rest);
+    if (m) { i += m[0].length; return m[0] === "true" ? true : m[0] === "false" ? false : null; }
+    throw new Error("unexpected token");
+  }
+  return value();
+}
+
+function parseParts(text) {
+  const at = text.indexOf(",{");
+  if (at < 0) throw new Error("parts object not found");
+  return parseLiteral(text, at + 1);
+}
+
+/* Same merge the stage loaders apply in the app. */
+function applyOverride(unit, c) {
+  if (!c) return unit;
+  if (c.titleFr) unit.titleFr = c.titleFr;
+  if (c.objective) unit.objective = c.objective;
+  if (c.explain) unit.explain = c.explain;
+  if (c.vocab) (unit.vocab || []).forEach((w) => { const v = c.vocab[w.base]; if (v) { w.ipa = v[0]; w.ex = v[1]; w.exAr = v[2]; } });
+  if (c.grammar) unit.grammar = c.grammar;
+  if (c.dialogue) unit.dialogue = c.dialogue;
+  if (c.reading) unit.reading = c.reading;
+  if (c.writing) unit.writing = c.writing;
+  return unit;
+}
+
+const STYLE = `body{margin:0;background:#f7f6f2;color:#17203a;font-family:system-ui,-apple-system,"Segoe UI",Tahoma,Arial,sans-serif;line-height:1.9}header,main,footer{max-width:880px;margin:auto;padding:24px}header{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}a{color:#0b3478;font-weight:700}h1{line-height:1.45;font-size:clamp(1.8rem,5vw,3rem)}.card{background:#fff;border:1px solid #e2e0d8;border-radius:20px;padding:28px}.btn{display:inline-block;background:#b45309;color:#fff!important;text-decoration:none;padding:12px 22px;border-radius:999px}.fr{font-weight:700}li{margin:8px 0}.theme-toggle{border:1px solid #d8d5cb;background:transparent;color:inherit;border-radius:999px;padding:8px 14px;font:inherit;cursor:pointer}html[data-theme=dark]{color-scheme:dark}html[data-theme=dark] body{background:#0a1122;color:#eef2fb}html[data-theme=dark] .card{background:#111a30;border-color:#263355}html[data-theme=dark] a{color:#93c5fd}html[data-theme=dark] .theme-toggle{border-color:#33436b}@media(max-width:640px){.card{padding:20px}}`;
+const THEME_SCRIPT = `<script src="/js/seo-theme.js"></script>`;
+
+function notFound() {
+  const body = `<!doctype html><html lang="ar" dir="rtl" data-theme="light"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>الدرس غير موجود | MF</title><meta name="robots" content="noindex,follow">
+<meta name="theme-color" content="#f7f6f2"><meta name="color-scheme" content="light dark">
+<link rel="icon" href="/mf-favicon.png" type="image/png">
+<style>${STYLE}</style>
+${THEME_SCRIPT}
+</head><body>
+<header><a href="/">MF — تعلم الفرنسية</a></header>
+<main><article class="card">
+<h1>الدرس غير موجود</h1>
+<p>الرابط ده مش بيودّي لدرس موجود. الدروس من A1 إلى C2، وكل مستوى فيه 12 درسًا.</p>
+<p><a class="btn" href="/">ابدأ من الصفحة الرئيسية</a></p>
+<p><a href="/learn-french/">كل المستويات من A1 إلى C2</a></p>
+</article></main>
+<footer lang="en" dir="ltr">Developed by <strong>Mahmoud Essam Salah</strong></footer>
+</body></html>`;
+  return new Response(body, { status: 404, headers: { "content-type": "text/html; charset=utf-8" } });
+}
 
 export async function onRequest(context) {
   const url = new URL(context.request.url);
@@ -10,27 +131,40 @@ export async function onRequest(context) {
   const level = (parts[1] || "").toUpperCase();
   const id = Number(parts[2]);
   if (!LEVELS.includes(level) || !Number.isInteger(id) || id < 1 || id > 12 || parts.length !== 3) {
-    return new Response("الدرس غير موجود", { status: 404, headers: { "content-type": "text/plain; charset=utf-8" } });
+    return notFound();
   }
-  const dataUrl = new URL(`/data/${level.toLowerCase()}.js`, url.origin);
-  const res = await fetch(dataUrl);
+  const lc = level.toLowerCase();
+  /* One canonical URL per lesson: /lessons/A1/1, /lessons/a1/01/ and the
+     no-trailing-slash form all redirect to /lessons/a1/1/. */
+  if (url.pathname !== `/lessons/${lc}/${id}/`) {
+    return Response.redirect(`${url.origin}/lessons/${lc}/${id}/`, 301);
+  }
+  const half = id <= 6 ? "a" : "b";
+  let build = "";
+  try { const v = await fetch(new URL("/version.json", url.origin)); if (v.ok) build = "?v=" + (await v.json()).build; } catch {}
+  const [res, partRes] = await Promise.all([
+    fetch(new URL(`/data/${lc}.js${build}`, url.origin)),
+    fetch(new URL(`/data/parts/${PART_STAGE[level]}-${lc}${half}.js${build}`, url.origin)).catch(() => null),
+  ]);
   if (!res.ok) return new Response("تعذر تحميل الدرس", { status: 502 });
   const text = await res.text();
-  const json = text.slice(text.indexOf("=") + 1).replace(/;\s*$/, "");
   // data files assign window.MF_DATA.A1={...}; take object after last '='
   const objText = text.slice(text.lastIndexOf("={") + 1).replace(/;\s*$/, "");
   let data;
   try { data = JSON.parse(objText); } catch { return new Response("تعذر قراءة الدرس", { status: 502 }); }
-  const unit = (data.units || []).find((u) => u.id === id);
-  if (!unit) return new Response("الدرس غير موجود", { status: 404 });
-  const canonical = `https://mf-french.pages.dev/lessons/${level.toLowerCase()}/${id}/`;
+  let unit = (data.units || []).find((u) => u.id === id);
+  if (!unit) return notFound();
+  if (partRes && partRes.ok) {
+    try { unit = applyOverride(unit, parseParts(await partRes.text())[`${level}-${id}`]); } catch { /* base unit still renders */ }
+  }
+  const canonical = `https://mf-french.pages.dev/lessons/${lc}/${id}/`;
   const title = `درس الفرنسية ${level} ${id}: ${unit.titleAr} | MF`;
   const desc = (unit.objective || `درس ${unit.titleAr} في مستوى ${level} بالعربية مع المفردات والقواعد والأمثلة.`).slice(0, 180);
-  const vocab = (unit.vocab || []).slice(0, 12);
+  const vocab = unit.vocab || [];
   const examples = unit.grammar?.examples || [];
-  const dialogue = (unit.dialogue || []).slice(0, 6);
-  const prev = id > 1 ? `<a href="/lessons/${level.toLowerCase()}/${id - 1}/">الدرس السابق</a>` : "";
-  const next = id < 12 ? `<a href="/lessons/${level.toLowerCase()}/${id + 1}/">الدرس التالي</a>` : "";
+  const dialogue = unit.dialogue || [];
+  const prev = id > 1 ? `<a href="/lessons/${lc}/${id - 1}/">الدرس السابق</a>` : "";
+  const next = id < 12 ? `<a href="/lessons/${lc}/${id + 1}/">الدرس التالي</a>` : "";
   const ld = { "@context": "https://schema.org", "@type": "LearningResource", name: title, description: desc, url: canonical, inLanguage: ["ar", "fr"], educationalLevel: level, isPartOf: { "@id": "https://mf-french.pages.dev/#course" }, provider: { "@type": "Person", name: "Mahmoud Essam Salah" } };
   const body = `<!doctype html><html lang="ar" dir="rtl" data-theme="light"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
@@ -45,18 +179,20 @@ export async function onRequest(context) {
 <meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="${esc(title)}">
 <meta name="twitter:description" content="${esc(desc)}"><meta name="twitter:image" content="https://mf-french.pages.dev/assets/og-image.jpg">
 <script type="application/ld+json">${JSON.stringify(ld)}</script>
-<style>body{margin:0;background:#f7f6f2;color:#17203a;font-family:system-ui,-apple-system,"Segoe UI",Tahoma,Arial,sans-serif;line-height:1.9}header,main,footer{max-width:880px;margin:auto;padding:24px}header{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}a{color:#0b3478;font-weight:700}h1{line-height:1.45;font-size:clamp(1.8rem,5vw,3rem)}.card{background:#fff;border:1px solid #e2e0d8;border-radius:20px;padding:28px}.btn{display:inline-block;background:#b45309;color:#fff!important;text-decoration:none;padding:12px 22px;border-radius:999px}.fr{font-weight:700}li{margin:8px 0}.theme-toggle{border:1px solid #d8d5cb;background:transparent;color:inherit;border-radius:999px;padding:8px 14px;font:inherit;cursor:pointer}html[data-theme=dark]{color-scheme:dark}html[data-theme=dark] body{background:#0a1122;color:#eef2fb}html[data-theme=dark] .card{background:#111a30;border-color:#263355}html[data-theme=dark] a{color:#93c5fd}html[data-theme=dark] .theme-toggle{border-color:#33436b}@media(max-width:640px){.card{padding:20px}}</style>
-<script>try{var _t=JSON.parse(localStorage.getItem('mf.theme')||'"light"')==='dark'?'dark':'light';document.documentElement.dataset.theme=_t;document.querySelector('meta[name="theme-color"]').setAttribute('content',_t==='dark'?'#0a1122':'#f7f6f2')}catch(e){}</script>
+<style>${STYLE}</style>
+${THEME_SCRIPT}
 </head><body>
-<header><a href="/">MF — تعلم الفرنسية</a><span><a href="/learn-french-${level.toLowerCase()}/">مستوى ${level}</a> <button class="theme-toggle" type="button" aria-label="الوضع الليلي أو النهاري" onclick="var d=document.documentElement.dataset.theme!=='dark';document.documentElement.dataset.theme=d?'dark':'light';try{localStorage.setItem('mf.theme',JSON.stringify(d?'dark':'light'))}catch(e){}document.querySelector('meta[name=theme-color]').setAttribute('content',d?'#0a1122':'#f7f6f2')">الوضع الليلي / النهاري</button></span></header>
+<header><a href="/">MF — تعلم الفرنسية</a><span><a href="/learn-french-${lc}/">مستوى ${level}</a> <button class="theme-toggle" type="button" aria-label="الوضع الليلي أو النهاري">الوضع الليلي / النهاري</button></span></header>
 <main><article class="card">
-<p><a href="/">الرئيسية</a> ‹ <a href="/learn-french-${level.toLowerCase()}/">مستوى ${level}</a> ‹ الدرس ${id}</p>
+<p><a href="/">الرئيسية</a> ‹ <a href="/learn-french-${lc}/">مستوى ${level}</a> ‹ الدرس ${id}</p>
 <h1>درس ${level} ${id}: ${esc(unit.titleAr)}</h1>
 <p>${esc(unit.objective || "")}</p>
-${unit.grammar ? `<h2>${esc(unit.grammar.titleAr || unit.grammar.title || "القاعدة")}</h2><p>${esc(unit.grammar.when || unit.explain || "")}</p><p>${esc(unit.grammar.form || "")}</p>` : ""}
+${unit.explain ? `<p>${esc(unit.explain)}</p>` : ""}
+${unit.grammar ? `<h2>${esc(unit.grammar.titleAr || unit.grammar.title || "القاعدة")}</h2><p>${esc(unit.grammar.when || "")}</p><p>${esc(unit.grammar.form || "")}</p>` : ""}
 ${examples.length ? `<h2>أمثلة</h2><ul>${examples.map((e) => `<li><span class="fr" lang="fr" dir="ltr">${esc(e.t)}</span> — ${esc(e.ar)}</li>`).join("")}</ul>` : ""}
-${vocab.length ? `<h2>مفردات الدرس</h2><ul>${vocab.map((v) => `<li><span class="fr" lang="fr" dir="ltr">${esc(v.fr)}</span>${v.ipa ? ` <span dir="ltr">${esc(v.ipa)}</span>` : ""} — ${esc(v.ar)}${v.gender ? ` (${esc(v.gender)})` : ""}</li>`).join("")}</ul>` : ""}
+${vocab.length ? `<h2>مفردات الدرس</h2><ul>${vocab.map((v) => `<li><span class="fr" lang="fr" dir="ltr">${esc(v.fr)}</span>${v.ipa ? ` <span dir="ltr">${esc(v.ipa)}</span>` : ""} — ${esc(v.ar)}${v.gender && v.gender !== "—" ? ` (${esc(v.gender)})` : ""}${v.ex ? `<br><span lang="fr" dir="ltr">${esc(v.ex)}</span> — ${esc(v.exAr || "")}` : ""}</li>`).join("")}</ul>` : ""}
 ${dialogue.length ? `<h2>حوار قصير</h2><ul>${dialogue.map((d) => `<li><span class="fr" lang="fr" dir="ltr">${esc(d.fr)}</span> — ${esc(d.ar)}</li>`).join("")}</ul>` : ""}
+${unit.reading?.fr ? `<h2>قراءة</h2><p lang="fr" dir="ltr">${esc(unit.reading.fr)}</p><p>${esc(unit.reading.ar || "")}</p>` : ""}
 <p><a class="btn" href="/#/lesson/${level}/${id}">ابدأ الدرس كاملًا بالصوت والتمارين</a></p>
 <p>${prev} ${next}</p>
 </article></main>

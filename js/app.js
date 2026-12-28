@@ -1,5 +1,5 @@
 'use strict';
-const MF_BUILD=205;
+const MF_BUILD=206;
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const LEVELS=['A1','A2','B1','B2','C1','C2'];
@@ -262,7 +262,7 @@ function ensureEnDict(){
  if(_enLoading)return _enLoading;
  _enLoading=new Promise(res=>{
   const sc=document.createElement('script');
-  sc.src='data/en.js?v=205';sc.async=true;
+  sc.src='data/en.js';sc.async=true;
   let done=false;const fin=ok=>{if(done)return;done=true;res(ok)};
   sc.onload=()=>{const late=done;_enMain=true;mergeEnPart2();
    _enDict=window.MF_EN||{};
@@ -462,8 +462,8 @@ let muted=store.get('muted',false)===true;
 /* Stage 22: heavy data (deep vocab, culture, reading-comp, extra phrases,
    audio map ≈1.9MB) loads after first paint / on demand, not upfront.
    The service worker still precaches it in the background for offline. */
-const MF_LAZY={en2:'data/en2.js?v=205',audio:'data/audio-map.js?v=180',extra:'data/extra.js?v=205',culture:'data/culture.js?v=205',rc:'data/reading-comp.js?v=129',
- libA:'data/library-a.js?v=205',libX:'data/library-extra.js?v=129',slang:'data/slang.js?v=129',libB:'data/library-b.js?v=129',libC:'data/library-c.js?v=129',lib31a:'data/library31-a.js?v=129',lib31b:'data/library31-b.js?v=129',lib51:'data/library51.js?v=129',lib73:'data/library73.js?v=129',practice:'data/practice31.js?v=165',foundA:'data/found35-a.js?v=205',foundB:'data/found35-b.js?v=129',foundC:'data/found35-c.js?v=205',deepA1:'data/deep-a1.js?v=205',deepA2:'data/deep-a2.js?v=205',deepB1:'data/deep-b1.js?v=205',deepB2:'data/deep-b2.js?v=205',deepC1:'data/deep-c1.js?v=205',deepC2:'data/deep-c2.js?v=205',freedict:'data/free-dict.js?v=129',gram75:'data/gram75.js?v=129',exam78:'data/exam78.js?v=205',tasks84:'data/tasks84.js?v=205',hours110:'data/hours110.js?v=129',lib110:'data/library110.js?v=129',curricula:'data/curricula114.js?v=205'};
+const MF_LAZY={en2:'data/en2.js',audio:'data/audio-map.js',extra:'data/extra.js',culture:'data/culture.js',rc:'data/reading-comp.js',
+ libA:'data/library-a.js',libX:'data/library-extra.js',slang:'data/slang.js',libB:'data/library-b.js',libC:'data/library-c.js',lib31a:'data/library31-a.js',lib31b:'data/library31-b.js',lib51:'data/library51.js',lib73:'data/library73.js',practice:'data/practice31.js',foundA:'data/found35-a.js',foundB:'data/found35-b.js',foundC:'data/found35-c.js',deepA1:'data/deep-a1.js',deepA2:'data/deep-a2.js',deepB1:'data/deep-b1.js',deepB2:'data/deep-b2.js',deepC1:'data/deep-c1.js',deepC2:'data/deep-c2.js',freedict:'data/free-dict.js',gram75:'data/gram75.js',exam78:'data/exam78.js',tasks84:'data/tasks84.js',hours110:'data/hours110.js',lib110:'data/library110.js',curricula:'data/curricula114.js'};
 const _lazyDone={},_lazyLoaded={};
 /* Stage 53 load safeguards: every dynamic script gets a 20s timeout and
    one retry; failure resolves false (never hangs, never loops) and the
@@ -477,7 +477,7 @@ function loadScriptOnce(src){return new Promise(res=>{const sc=document.createEl
 async function loadScriptRetry(src){if(await loadScriptOnce(src))return true;
  await new Promise(r=>setTimeout(r,800));return loadScriptOnce(src)}
 function loadLazy(name){if(!MF_LAZY[name])return Promise.resolve(false);if(_lazyDone[name])return _lazyDone[name];
- _lazyDone[name]=loadScriptRetry(MF_LAZY[name]).then(ok=>{if(ok){_lazyLoaded[name]=true;_wordsStale()}else delete _lazyDone[name];return ok});
+ _lazyDone[name]=loadScriptRetry(MF_LAZY[name]+'?v='+MF_BUILD).then(ok=>{if(ok){_lazyLoaded[name]=true;_wordsStale()}else delete _lazyDone[name];return ok});
  return _lazyDone[name]}
 const lazyReady=name=>!!_lazyLoaded[name];
 /* Stage 36: full level data (base + hand-written parts) loads on demand;
@@ -989,9 +989,6 @@ function viewLevel(lv){const L=D[lv];if(!L)return view404();
   <a class="tool" href="#/exams/${lv}"><span class="tool-icon">${icon('grad')}</span><h3>امتحانات أقسام ${lv}</h3><p>امتحان مستقل للمفردات والقواعد والاستماع والقراءة والتصريف والنطق، وشامل مصغر — أسئلة جديدة كل مرة ونتيجة محفوظة لكل قسم.</p><span class="text-link">افتح الامتحانات ←</span></a>
   <a class="tool" href="#/library/${lv}"><span class="tool-icon">${icon('book')}</span><h3>رف مكتبة ${lv}</h3><p>قصص ومحادثات ونصوص قراءة على مستواك، مترجمة وبصوت مسجل وأسئلة فهم.</p><span class="text-link">ادخل الرف ←</span></a>
  </div></section>
- <section class="block"><h3 class="title">${icon('play','section-icon')} فيديوهات حوارات ومواقف — مستوى ${lv}</h3>
- <p class="muted">اسمع الموقف واقرأ الترجمة تحت كل جملة، وبعدين عيده وكرر بصوت عالي. فيديوهات كرتون متحركة بمونتاج سينمائي: لقطات قريبة على اللي بيتكلم ورد فعل اللي بيسمع، الشخصيات بتمثّل بإيديها وتعبيرات وشها وهي بتتكلم بصوتين، وكل كلمة فرنساوي بتتلوّن وهي بتتقال مع ترجمتها بالعربي، ومن غير موسيقى خالص.</p>
- <div class="video-grid">${[1,2,3,4,5,6,7,8,9,10,11,12].map(n=>{const uu=L.units[n-1];return `<figure class="video-card"><video controls preload="none" playsinline aria-label="فيديو حوار وحدة ${n}: ${esc(uu.titleAr)} بالترجمة" poster="assets/photos/${['croissant','cafe','study','library','library','croissant','eiffel','hero-paris','hero-paris','study','study','eiffel'][n-1]}-sm.webp" src="videos/${lv.toLowerCase()}-${n}.mp4?v=129"></video><figcaption>وحدة ${n}: ${esc(uu.titleAr)}</figcaption></figure>`}).join('')}</div></section>
  <section class="block"><h3 class="title">${icon('globe','section-icon')} تعبيرات وثقافة — مستوى ${lv}</h3>
  <p class="muted">32 تعبيرًا اصطلاحيًا و16 تعبير عامية وسجلات كلام و8 ملاحظات ثقافية عن فرنسا والعالم الناطق بالفرنساوي، كلها بصوتها المسجل وعلى قد مستواك.</p>
  <p><a class="btn" href="#/culture/${lv}">افتح تعبيرات وثقافة ${lv}</a></p></section>`;
@@ -1111,8 +1108,7 @@ function viewLesson(lv,id,stepId){const L=D[lv],u=L?.units.find(x=>x.id===+id);i
   window.__mfDeepDw=dw;
   if(deep.dialogue&&deep.dialogue.length)steps.push(['حوار موقف كامل','message','step-deep-dialogue',
    `<p class="muted">موقف حقيقي كامل — اسمع كل سطر وكرره، وبعدين مثّل الحوار بصوت عالي لوحدك.</p><div class="dialogue">
-   ${deep.dialogue.map((d,i)=>`<div class="bubble ${i%2?'alt':''}"><span class="fr" lang="fr">${esc(d[1])}</span> ${speakBtn(d[1])}<br><span class="muted">${esc(d[2])}</span></div>`).join('')}</div>
-   ${`<p class="muted">نفس الموقف فيديو كرتون متحرك بالترجمة:</p><figure class="video-card lesson-video"><video controls preload="none" playsinline aria-label="فيديو حوار وحدة ${u.id}: ${esc(u.titleAr||'')} بالترجمة" poster="assets/photos/${['croissant','cafe','study','library','library','croissant','eiffel','hero-paris','hero-paris','study','study','eiffel'][u.id-1]}-sm.webp" src="videos/${lv.toLowerCase()}-${u.id}.mp4?v=129"></video></figure>`}`]);
+   ${deep.dialogue.map((d,i)=>`<div class="bubble ${i%2?'alt':''}"><span class="fr" lang="fr">${esc(d[1])}</span> ${speakBtn(d[1])}<br><span class="muted">${esc(d[2])}</span></div>`).join('')}</div>`]);
   if(deep.dialogue&&deep.dialogue.length>=6)steps.push(['تدريب استماع','volume','step-listening',
    `<p class="muted">اسمع الجملة من غير ما تقرأها، واختار معناها الصح. ده تدريب ودنك على الفرنساوي الحقيقي — عيد الصوت وبطّئه لو احتجت.</p><div id="listenBox"></div><div id="listenResult"></div>`]);
   if(deep.reading)steps.push(['قراءة موسّعة','book','step-deep-reading',
@@ -1468,7 +1464,7 @@ function examOverlay(html){closeExamOverlay();
 function closeExamOverlay(){const ov=$('#examGuard');if(!ov)return;
  const pf=ov._prevFocus;ov.remove();
  if(pf&&document.contains(pf)&&!pf.closest('[hidden]'))pf.focus({preventScroll:true})}
-function releaseExamLock(){if(!examLock)return;const L=examLock;examLock=null;clearTimeout(L.hiddenTimer);
+function releaseExamLock(){if(!examLock)return;const L=examLock;examLock=null;clearTimeout(L.hiddenTimer);clearTimeout(L.blurTimer);
  Object.entries(L.handlers).forEach(([ev,fn])=>{
   const t=['visibilitychange','contextmenu','copy','click'].includes(ev)?document:window;
   t.removeEventListener(ev,fn,true);t.removeEventListener(ev,fn)});
@@ -1515,11 +1511,11 @@ function startExamLock(lv,onInvalidate,fsWanted){releaseExamLock();
   fsWanted:!!fsWanted,onInvalidate,handlers:{}};
  examLock=L;document.body.classList.add('exam-locked');
  L.handlers.visibilitychange=()=>{if(examLock!==L)return;
-  if(document.hidden){L.hiddenAt=Date.now();L.hiddenTimer=setTimeout(()=>{if(examLock===L&&document.hidden)invalidateExam('tab')},8000)}
+  if(document.hidden){L.hiddenAt=Date.now();L.hiddenTimer=setTimeout(()=>{if(examLock===L&&document.hidden)invalidateExam('tab')},30000)}
   else if(L.hiddenAt){clearTimeout(L.hiddenTimer);const away=Date.now()-L.hiddenAt;L.hiddenAt=0;
-   if(away>1500)examStrike()}};
- L.handlers.pagehide=()=>{if(examLock===L)invalidateExam('pagehide')};
- L.handlers.blur=()=>{if(examLock===L&&Date.now()>L.graceUntil&&!document.hidden)examStrike()};
+   if(away>20000)examStrike()}};
+ L.handlers.pagehide=e=>{if(examLock===L&&!e.persisted)invalidateExam('pagehide')};
+ L.handlers.blur=()=>{if(examLock!==L||Date.now()<=L.graceUntil||document.hidden)return;clearTimeout(L.blurTimer);L.blurTimer=setTimeout(()=>{if(examLock===L&&!document.hasFocus()&&!document.hidden)examStrike()},4000)};
  L.handlers.beforeunload=e=>{if(examLock===L){e.preventDefault();e.returnValue=''}};
  L.handlers.fullscreenchange=()=>{if(examLock===L&&L.fsWanted&&!document.fullscreenElement
    &&Date.now()>L.graceUntil)invalidateExam('fullscreen')};

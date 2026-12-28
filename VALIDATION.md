@@ -1762,3 +1762,65 @@ Stage 111: data file cap 1750->1900KB for audio-map.js (18,121 entries, lazy-loa
   Slow 4G/3G + keyboard + print — 0 page errors, 0 overflow.
   No commit/build bump (parent decides; en/en2 stamps are
   ?v=205 ready for build 205).
+
+## Round 35 — EN B2-C2 core examples complete / SEO lessons real content / claims (2026-12-28)
+- EN content: hand-translated ALL 534 remaining core vocab example
+  sentences (B2 176 + C1 179 + C2 179) into data/en2.js as three
+  Object.assign batches; stamp en2 ?v=206 (app.js MF_LAZY only).
+  Re-extraction (core data + parts overrides applied, exact-key
+  lookup in en.js+en2.js): A1-A2-B1-B2-C1-C2 all 180/180 — core
+  examples exact 1080/1080 at every level. en2.js 41.8 -> 114.7 KB
+  of its 160 KB cap (894 entries). Equivalence: old en2 entries
+  0 removed / 0 changed, 534 added, 0 Arabic in new values; real
+  enTranslateText old-vs-new over 4,614 Arabic strings from merged
+  A1+B2+C1+C2 units: 527 diffs, 513 Arabic->full English, 14
+  fragment-MT English replaced by equal/better hand translations
+  (incl. one garbage MT), 0 regressions. Headless EN vocab
+  B2-1/12, C1-1/12, C2-1/12: 95/95 examples English (core+deep in
+  DOM), 0 Arabic chars, LTR; core section alone B2-5/C1-7/C2-9:
+  15/15 English.
+- SEO lessons function DEFECT found live: /lessons/<lv>/<id>/ rendered
+  the raw base data/<level>.js, whose objective/dialogue/vocab
+  examples are templated placeholders ("J'apprends le mot…",
+  "Tu peux m'expliquer… c'est lié à <Arabic topic>") — the
+  hand-written content lives in data/parts/ overrides the app
+  applies but the function ignored, all 72 pages. FIXED in
+  functions/lessons/[[path]].js: fetches base + the unit's parts
+  half in parallel, parses the JS literal with a small safe parser
+  (Workers cannot eval; objects/arrays/strings/numbers/booleans),
+  merges exactly like the stage loaders, falls back to the base unit
+  if the override cannot be read. Page now shows real objective,
+  explain, grammar when/form + all examples, all 15 vocab with
+  example sentences, full dialogue and reading (was 12 vocab / 6
+  dialogue lines / no examples): min 655 words/page, 72 unique
+  titles, 72 unique descriptions, 0 template markers. Also: gender
+  "(—)" no longer printed; URL variants (/lessons/A1/1/,
+  /lessons/a1/01/, no trailing slash) 301 to the canonical;
+  invalid lesson is now an HTML 404 with noindex + recovery links
+  (was bare text). Design/CSS/head unchanged. Verified by running
+  the function locally over all 72 lessons + 8 invalid + 3 variant
+  URLs. NOTE: live still serves build-205 function until parent
+  publishes; A1-1 SEO title/objective follow the parts override,
+  not the app-only sample-lesson title tweak.
+- Sitemap/robots/share: live sitemap 85 URLs, no duplicates, all
+  85 return 200; robots.txt Allow: / + sitemap line; og-image.jpg
+  live 200, 1200x630 JPEG, referenced by home, all 13 landing pages
+  and lesson pages (og/twitter/canonical checked live + local).
+  Dark SEO lesson + landing pages headless: theme applies, body
+  rgb(10,17,34) / text rgb(238,242,251), card rgb(17,26,48),
+  0 overflow at 390px; light landing likewise readable.
+- Claims spot-check vs source: 72 units (6x12) exact; library
+  270 texts exact (A1-A2-B1 42 each, B2-C1-C2 48 each, merged as
+  the app merges); unique words 10,881 exact (fr trimmed/lower/
+  apostrophe-normalised, cumulative 1050/2132/3120/5077/8698/
+  10881, 11,408 entries) — landing copy (72 وحدة, 270 قصة) and
+  home/LEVEL_HOURS claims all match; no copy change needed.
+- Tests: minify-js.sh; node --check app/app.min/en2/lessons
+  function; budgets OK (app.min 358.3/368, auth.min 29.5/30, css
+  121.7/126, precache 591.3/610, en2 within cap, 19,849 files, no
+  new files from this round); headless Chrome 390px EN vocab above
+  + AR/EN smoke home/lesson/library/settings + dark/light SEO —
+  0 page errors, 0 overflow. No commit/build bump (parent decides;
+  en2 stamp ?v=206 ready for build 206). Concurrent parent edits
+  to landing pages/boot scripts were present in the tree during
+  the round and were not touched.

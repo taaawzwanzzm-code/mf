@@ -601,10 +601,6 @@ label.btn{min-height:44px}
 /* Reveal must never leave content invisible without JS/IO */
 @media(scripting:none){.reveal{opacity:1;transform:none}}
 /* stage17 videos: named pattern = video card grid (namethatui) */
-.video-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr));gap:1rem}
-.video-card{margin:0;background:var(--card,#fff);border:1px solid var(--line,#e5e0d5);border-radius:14px;overflow:hidden}
-.video-card video{display:block;width:100%;aspect-ratio:16/9;background:#0b1e3a;object-fit:cover}
-.video-card figcaption{padding:.6rem .9rem;font-weight:600}
 .lesson-video{max-width:640px}
 
 /* Stage 18: labeled word/example audio rows, visible play/slow labels */
@@ -1847,7 +1843,7 @@ body.scrolled .topbar{box-shadow:0 6px 24px rgba(11,30,75,.10)}
 
 /* Stage 112 speed/design: skip rendering off-screen cards until near
    viewport (content-visibility), intrinsic size keeps scrollbar stable. */
-.lib-book,.video-card,.hours-day{content-visibility:auto;contain-intrinsic-size:auto 220px}
+.lib-book,.hours-day{content-visibility:auto;contain-intrinsic-size:auto 220px}
 .tool{content-visibility:auto;contain-intrinsic-size:auto 150px}
 
 /* Stage 113 CLS: reserve auth slot so login button injection doesn't shift header */

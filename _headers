@@ -13,8 +13,6 @@
   Cache-Control: public, max-age=2592000
 /audio/*
   Cache-Control: public, max-age=2592000
-/videos/*
-  Cache-Control: public, max-age=2592000
 /sw.js
   Cache-Control: no-cache
 /version.json
@@ -32,8 +30,9 @@
 # Round-26 audit: no COOP/CORP — COOP same-origin would sever the
 # Google sign-in popup's opener channel; test same-origin-allow-popups
 # on a real phone login before adding it.
-# Round-10 audit: still Report-Only (enforcing today would break the
-# 4 inline boot scripts + 86 inline onclick handlers in app templates).
+# Enforced: inline boot/theme scripts moved to js/boot-*.js and
+# js/seo-theme.js, inline onclick removed from static pages, and app
+# templates use DOM handlers (no onclick attributes).
 # Gaps closed so a future enforce does not break login/photo upload:
 # frame-src 'self' = same-origin /__/auth/ helper iframe (Stage 135);
 # img-src blob: = profile-photo crop fallback; connect-src wss: =
@@ -46,4 +45,4 @@
   X-Frame-Options: SAMEORIGIN
   Permissions-Policy: camera=(self), microphone=(self), geolocation=(), payment=(), usb=(), bluetooth=(), serial=(), hid=(), midi=(), display-capture=(), xr-spatial-tracking=()
   X-Permitted-Cross-Domain-Policies: none
-  Content-Security-Policy-Report-Only: default-src 'self'; script-src 'self' https://www.gstatic.com https://apis.google.com https://accounts.google.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob: https:; media-src 'self' blob:; connect-src 'self' https://accounts.google.com https://*.googleapis.com wss://*.googleapis.com https://*.firebaseio.com wss://*.firebaseio.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com; frame-src 'self' https://*.firebaseapp.com https://accounts.google.com; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self' https://accounts.google.com; frame-ancestors 'self'
+  Content-Security-Policy: default-src 'self'; script-src 'self' https://www.gstatic.com https://apis.google.com https://accounts.google.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob: https:; media-src 'self' blob:; connect-src 'self' https://accounts.google.com https://*.googleapis.com wss://*.googleapis.com https://*.firebaseio.com wss://*.firebaseio.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com; frame-src 'self' https://*.firebaseapp.com https://accounts.google.com; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self' https://accounts.google.com; frame-ancestors 'self'

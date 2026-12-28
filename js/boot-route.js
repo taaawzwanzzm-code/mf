@@ -1,0 +1,2 @@
+/* deep link: don't flash the homepage hero before the router runs */
+try{var h=location.hash;if(h&&h!=='#/'&&h!=='#/home')document.getElementById('main').innerHTML='<section class="skeleton-page" role="status" aria-label="بنجهّز المحتوى"><div class="skeleton skeleton-title"></div><div class="skeleton-grid"><div class="skeleton skeleton-card"></div><div class="skeleton skeleton-card"></div><div class="skeleton skeleton-card"></div></div></section>'}catch(e){}
