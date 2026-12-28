@@ -1,5 +1,5 @@
 'use strict';
-const MF_BUILD=182;
+const MF_BUILD=183;
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const LEVELS=['A1','A2','B1','B2','C1','C2'];
@@ -34,7 +34,8 @@ const store={get(k,d){try{const v=localStorage.getItem('mf.'+k);return v?JSON.pa
    a lesson pays 50, so games supplement study, never replace/farm it).
    Ledger lives in state so it syncs and resets/imports with progress. */
 const GAME_XP_DAILY_CAP=60;
-const DEFSTATE={xp:0,done:{},tests:{},gates:{},certificates:{},srs:{},streak:0,lastDay:'',gameXpDay:'',gameXpToday:0,badges:[],plan:null,placement:'',writing:{},lessonDone:{},resetAt:0};
+const PRON_XP_DAILY_CAP=30; /* round-14: same sentence repeated must not farm XP */
+const DEFSTATE={xp:0,done:{},tests:{},gates:{},certificates:{},srs:{},streak:0,lastDay:'',gameXpDay:'',gameXpToday:0,pronXpDay:'',pronXpToday:0,badges:[],plan:null,placement:'',writing:{},lessonDone:{},resetAt:0};
 function cleanState(v){const o=(v&&typeof v==='object'&&!Array.isArray(v))?v:{};
  const obj=x=>(x&&typeof x==='object'&&!Array.isArray(x))?x:{};
  const num=(x,lo,hi)=>Number.isFinite(+x)?Math.min(hi,Math.max(lo,+x)):lo;
@@ -56,6 +57,8 @@ function cleanState(v){const o=(v&&typeof v==='object'&&!Array.isArray(v))?v:{};
  /* day+amount are a pair: an amount without a valid day is meaningless */
  gameXpDay:dateOk(o.gameXpDay)?o.gameXpDay:'',
  gameXpToday:dateOk(o.gameXpDay)?Math.round(num(o.gameXpToday,0,GAME_XP_DAILY_CAP)):0,
+ pronXpDay:dateOk(o.pronXpDay)?o.pronXpDay:'',
+ pronXpToday:dateOk(o.pronXpDay)?Math.round(num(o.pronXpToday,0,PRON_XP_DAILY_CAP)):0,
  badges:Array.isArray(o.badges)?o.badges.filter(x=>badges.includes(x)):[],
  plan:(obj(o.plan).days||LEVELS.includes(obj(o.plan).level))?(()=>{const pl=obj(o.plan),
    lv=LEVELS.includes(pl.level)?pl.level:'',tg=LEVELS.includes(pl.target)?pl.target:lv;
@@ -109,6 +112,15 @@ function addGameXP(n,why,winMsg){n=Math.max(0,Math.round(n||0));
  else if(n>0){touchStreak();save();
   toast(`${winMsg?winMsg+' ':''}وصلت لحد XP الألعاب النهاردة (${GAME_XP_DAILY_CAP}) — العب براحتك، وXP الألعاب يرجع بكرة`)}
  const el=$('#gameXpStatus');if(el)el.textContent=gameXpStatusText();
+ return award}
+/* Round-14: pronunciation XP capped per day (30 = three clear
+   attempts); practice/scoring itself stays unlimited. */
+function addPronXP(n,why){n=Math.max(0,Math.round(n||0));if(!n)return 0;
+ const used=state.pronXpDay===today()?Math.min(PRON_XP_DAILY_CAP,Math.max(0,state.pronXpToday||0)):0;
+ const award=Math.min(n,PRON_XP_DAILY_CAP-used);
+ state.pronXpDay=today();state.pronXpToday=used+award;save();
+ if(award>0)addXP(award,why+(award<n?' — وصلت لحد XP النطق النهاردة ('+PRON_XP_DAILY_CAP+')':''));
+ else{touchStreak();save();toast('وصلت لحد XP النطق النهاردة ('+PRON_XP_DAILY_CAP+') — كمّل تدريب، وXP النطق يرجع بكرة')}
  return award}
 /* Stage 93: best score is kept; XP full on first pass, small on repeats. */
 const bestTest=(k,pct)=>{const prev=state.tests[k];if(prev==null||pct>prev)state.tests[k]=pct;return prev};
@@ -788,7 +800,7 @@ const main=$('#main');
 function nextUnit(){for(const lv of LEVELS){const u=(D[lv]?.units||[]).find(u=>!state.done[lv+'-'+u.id]);if(u)return{lv,u}}return null}
 function addUnitToSrs(lv,u){let added=0;[...u.vocab,...deepWords(lv,u.id)].forEach(w=>{const k=lv+'-'+u.id+'-'+w.fr;
  if(!state.srs[k]){state.srs[k]={fr:w.fr,ar:w.ar,ipa:w.ipa,audio:w.audio,due:today(),step:0};added++}});return added}
-function levelProgress(lv){const us=D[lv].units;const d=us.filter(u=>state.done[lv+'-'+u.id]).length;return Math.round(d/us.length*100)}
+function levelProgress(lv){const us=D[lv]?.units||[];if(!us.length)return 0;const d=us.filter(u=>state.done[lv+'-'+u.id]).length;return Math.round(d/us.length*100)}
 /* Level design: premium course-card pattern (Coursera-style card grid +
    namethatui badge / segmented progress bar / accordion), adult not childish.
    One meaningful icon per level; vocab = 12 units × (15 core + 60 deep) = 900,
@@ -2053,7 +2065,7 @@ const PRON_SENTENCES=['Bonjour, je m’appelle Marie.','Je voudrais un café, s�
    explicit dialogue audio files) + the original foundation set. */
 function pronSentences(lv){
  if(lv==='base')return PRON_SENTENCES.map(t=>({fr:t,ar:'',audio:'',unit:''}));
- return D[lv].units.flatMap(u=>{const deep=deepUnit(lv,u.id);
+ return (D[lv]?.units||[]).flatMap(u=>{const deep=deepUnit(lv,u.id);
   if(deep&&deep.dialogue&&deep.dialogue.length&&!(lv==='A1'&&u.id===1))
    return deep.dialogue.map(d=>({fr:d[1],ar:d[2],unit:`وحدة ${u.id} — ${u.titleAr}`,audio:''}));
   return (u.dialogue||[]).map((d,i)=>({fr:d.fr,ar:d.ar,
@@ -2067,14 +2079,31 @@ function pronSentences(lv){
 const pronNorm=x=>String(x||'').toLowerCase().replace(/[’‘]/g,"'")
  .normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/œ/g,'oe').replace(/æ/g,'ae')
  .replace(/[^a-z0-9' ]+/g,' ').replace(/\s+/g,' ').trim();
+/* Round-14: recognizers often return digits ("2 enfants", "8 heures")
+   for a spoken number word — expand them so they score as the word. */
+const PRON_NUM={0:'zero',1:'un',2:'deux',3:'trois',4:'quatre',5:'cinq',6:'six',
+ 7:'sept',8:'huit',9:'neuf',10:'dix',11:'onze',12:'douze',13:'treize',
+ 14:'quatorze',15:'quinze',16:'seize',17:'dix sept',18:'dix huit',19:'dix neuf',
+ 20:'vingt',30:'trente',40:'quarante',50:'cinquante',60:'soixante',
+ 70:'soixante dix',80:'quatre vingts',90:'quatre vingt dix',100:'cent',1000:'mille'};
+function pronDigitWords(w){if(!/^\d+$/.test(w))return[w];
+ const n=+w;if(PRON_NUM[n])return PRON_NUM[n].split(' ');
+ if(n>20&&n<100){const t=Math.floor(n/10)*10,u=n%10;
+  if(n>=70&&n<80)return['soixante',...(n===71?['et','onze']:PRON_NUM[10+u].split(' '))];
+  if(n>=90)return['quatre','vingt',...PRON_NUM[10+u].split(' ')];
+  if(n>80)return['quatre','vingt',PRON_NUM[u]];
+  return[...PRON_NUM[t].split(' '),...(u===1?['et','un']:[PRON_NUM[u]])]}
+ if(n>100&&n<1000){const h=Math.floor(n/100),r=n%100;
+  return[...(h>1?[PRON_NUM[h]]:[]),'cent',...(r?pronDigitWords(String(r)):[])]}
+ return[w]}
 const pronWords=x=>pronNorm(x).split(' ').filter(Boolean)
- .flatMap(w=>w.split("'").filter(Boolean));
+ .flatMap(w=>w.split("'").filter(Boolean)).flatMap(pronDigitWords);
 /* Stage 59 accuracy: homophones the recognizer legitimately swaps, elision
    contractions (je suis heard as "jsuis"), and liaison merges (les amis
    heard as one token "lezami") must not be punished as wrong words. */
-const PRON_HOMO={a:'a',as:'a',est:'e',et:'e',es:'e',son:'son',sont:'son',
- ce:'se',se:'se',ces:'se',ses:'se',cest:'se',mais:'me',mes:'me',met:'me',
- ou:'ou',on:'on',ont:'on',peu:'pe',peut:'pe',deux:'de',de:'de',des:'de',
+const PRON_HOMO={a:'a',as:'a',est:'est',es:'est',son:'son',sont:'son',
+ ce:'se',se:'se',ces:'ses',ses:'ses',cest:'ses',mais:'me',mes:'me',met:'me',
+ ou:'ou',on:'on',ont:'on',peu:'pe',peut:'pe',
  la:'la',las:'la',leur:'leur',leurs:'leur',quand:'kan',quant:'kan',
  sans:'san',cent:'san',sang:'san',ver:'ver',vers:'ver',vert:'ver',verre:'ver'};
 const pronCanon=w=>PRON_HOMO[w]||w;
@@ -2142,21 +2171,25 @@ function pronSoundUnits(word){
   if(r.startsWith('oeu')){take(3,'/ø/');continue}
   if(/^(ain|ein|aim|eim)(?![aeiouyàâéèêîôùû])/.test(r)){take(3,'/ɛ̃/');continue}
   if(r.startsWith('oin')){take(3,'/wɛ̃/');continue}
-  if(r.startsWith('ill')){take(3,'/ij/');continue}
+  if(r.startsWith('ill')&&!/^(ville|mille)/.test(w)){take(3,'/ij/');continue} /* ville/mille = /il/, not /ij/ */
   if(r.startsWith('ail')){take(3,'/aj/');continue}
   if(r.startsWith('eil')){take(3,'/ɛj/');continue}
   const two=r.slice(0,2),after=r[2]||'';
-  const nasal=/^(an|en|am|em)$/.test(two)&&!/[aeiouyàâéèêîôùû]/.test(after)?'/ɑ̃/'
-   :/^(on|om)$/.test(two)&&!/[aeiouyàâéèêîôùû]/.test(after)?'/ɔ̃/'
-   :/^(in|im|yn|ym)$/.test(two)&&!/[aeiouyàâéèêîôùû]/.test(after)?'/ɛ̃/'
-   :/^(un|um)$/.test(two)&&!/[aeiouyàâéèêîôùû]/.test(after)?'/œ̃/':null;
+  /* doubled n/m (bonne, femme, année) is oral, never nasal */
+  const oralNext=/[aeiouyàâéèêîôùû]/.test(after)||after===two[1];
+  const nasal=/^(an|en|am|em)$/.test(two)&&!oralNext?'/ɑ̃/'
+   :/^(on|om)$/.test(two)&&!oralNext?'/ɔ̃/'
+   :/^(in|im|yn|ym)$/.test(two)&&!oralNext?'/ɛ̃/'
+   :/^(un|um)$/.test(two)&&!oralNext?'/œ̃/':null;
   if(nasal){take(2,nasal);continue}
   const digraph={ou:'/u/',oi:'/wa/',au:'/o/',eu:'/ø/',gn:'/ɲ/',ch:'/ʃ/',
    ph:'/f/',qu:'/k/',ai:'/ɛ/',ei:'/ɛ/',oe:'/ø/'}[two];
   if(digraph){take(2,digraph);continue}
   if(two==='gu'&&/[eiéèy]/.test(after)){take(2,'/g/');continue}
   const c=w[i];
+  if(last&&c==='s'&&['bus','fils','mars','sens','ours','tous','os'].includes(w)){take(1,'/s/');continue}
   if(last&&'estdxpz'.includes(c)&&units.length){take(1,'/∅/');continue}
+  if(c==='e'&&i===1&&/^(les|des|mes|tes|ses|ces)$/.test(w)){take(1,'/e/');continue}
   if(c==='c'&&/[eiéèy]/.test(r[1]||'')){take(1,'/s/');continue}
   if(c==='g'&&/[eiéèy]/.test(r[1]||'')){take(1,'/ʒ/');continue}
   const single={a:'/a/',à:'/a/',â:'/a/',e:'/ə/',é:'/e/',è:'/ɛ/',ê:'/ɛ/',ë:'/ɛ/',
@@ -2208,16 +2241,21 @@ function pronScore(target,said){
    go(i+1,j+1,cur+(sim>=.55?sim:sim-.6),{t:'match',sim})}
   if(i<m)go(i+1,j,cur,{t:'miss'});
   if(j<n)go(i,j+1,cur-.25,{t:'extra'});
-  if(i+1<m&&j<n){const merged=T[i]+T[i+1],base=T[i].replace(/[stx]$/,''),lia=base+'z'+T[i+1],liaT=base+'t'+T[i+1];
+  /* merge/split only when the heard token is not exactly one side —
+     otherwise a dropped short word (à, ne) masquerades as a merge
+     with its neighbour and the omission scores ~90% (round-14) */
+  if(i+1<m&&j<n&&pronCanon(S[j])!==pronCanon(T[i])&&pronCanon(S[j])!==pronCanon(T[i+1])){
+   const merged=T[i]+T[i+1],base=T[i].replace(/[stx]$/,''),lia=base+'z'+T[i+1],liaT=base+'t'+T[i+1];
    const sim=Math.max(pronSim(merged,S[j]),pronSim(lia,S[j]),pronSim(liaT,S[j]));
    if(sim>=.8)go(i+2,j+1,cur+2*sim,{t:'merge',sim})}
-  if(i<m&&j+1<n){const sim=pronSim(T[i],S[j]+S[j+1]);
+  if(i<m&&j+1<n&&pronCanon(S[j])!==pronCanon(T[i])&&pronCanon(S[j+1])!==pronCanon(T[i])){
+   const sim=pronSim(T[i],S[j]+S[j+1]);
    if(sim>=.8)go(i+1,j+2,cur+sim,{t:'split',sim})}}
  const words=T.map(w=>({w,said:'',credit:0})),extra=[];
  let i=m,j=n;
  while(i>0||j>0){const b=bk[i][j];if(!b)break;const op=b.op;
-  if(op.t==='match'){if(op.sim>=.55){words[b.i].said=S[b.j];
-    words[b.i].credit=op.sim>=.98?1:Math.round(op.sim*100)/100}}
+  if(op.t==='match'){words[b.i].said=S[b.j];
+    if(op.sim>=.55)words[b.i].credit=op.sim>=.98?1:Math.round(op.sim*100)/100}
   else if(op.t==='extra')extra.unshift(S[b.j]);
   else if(op.t==='merge'){words[b.i].said=S[b.j];words[b.i+1].said=S[b.j];
    words[b.i].credit=words[b.i+1].credit=op.sim>=.98?1:Math.round(op.sim*100)/100}
@@ -2227,7 +2265,10 @@ function pronScore(target,said){
  const raw=words.reduce((a,x)=>a+x.credit,0)-extra.length*.25;
  const pct=Math.max(0,Math.min(100,Math.round(raw/T.length*100)));
  return{pct,words,missed:words.filter(x=>x.credit<.98),extra}}
-function pronStats(){return store.get('pron',{attempts:0,best:0,sum:0,last:0})}
+function pronStats(){const o=store.get('pron',{}),v=(o&&typeof o==='object'&&!Array.isArray(o))?o:{};
+ const num=(x,hi)=>Number.isFinite(+x)?Math.min(hi,Math.max(0,Math.round(+x))):0;
+ return{attempts:num(v.attempts,1000000),best:num(v.best,100),
+  sum:num(v.sum,100000000),last:num(v.last,100)}}
 function pronSaveScore(pct){const st=pronStats();st.attempts++;st.sum+=pct;
  st.last=pct;st.best=Math.max(st.best,pct);store.set('pron',st);return st}
 
@@ -2262,28 +2303,45 @@ function pronResultHTML(sc,said,conf){
 function pronRecognize(btn,out,target,onDone,scorer){
  const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
  if(!SR){out.innerHTML='<p class="feedback no">تصحيح النطق التلقائي مش متاح في متصفحك (بيشتغل أحسن في Chrome). جرّب Chrome عشان التصحيح يشتغل.</p>';return null}
- const r=new SR();r.lang='fr-FR';r.interimResults=true;r.maxAlternatives=5;
+ const r=new SR();r.lang='fr-FR';r.interimResults=true;r.continuous=false;r.maxAlternatives=5;
  const label=btn.innerHTML;btn.disabled=true;
  btn.innerHTML=icon('mic')+' بيسمعك… اتكلم دلوقتي';
  out.innerHTML='<div class="pron-listen" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></div><p class="muted">بيسمعك… اتكلم بالفرنساوي</p>';
- let done=false,lastInterim='',lastInterimAt=0;
- const finish=()=>{if(done)return;done=true;btn.disabled=false;btn.innerHTML=label};
+ let done=false,lastInterim='',lastInterimAt=0,timer=null;
+ const finish=()=>{if(done)return false;done=true;clearTimeout(timer);
+  btn.disabled=false;btn.innerHTML=label;return true};
+ const deliver=(said,conf)=>{if(!finish())return;
+  const sc=target?pronScore(target,said):null;
+  onDone({said,sc,conf})};
+ /* a hung recognizer (network) must not leave the button dead */
+ timer=setTimeout(()=>{try{r.abort()}catch(e){}
+  if(finish())out.innerHTML='<p class="feedback no">التعرف على الكلام أخد وقت طويل. قرّب من الميكروفون وحاول تاني.</p>'},20000);
  r.onresult=e=>{let interim='';const finals=[];
   for(const res of e.results){if(res.isFinal)finals.push(res);else interim+=res[0].transcript}
-  if(interim&&!finals.length){const now=Date.now();
-   if(interim!==lastInterim&&now-lastInterimAt>150){lastInterim=interim;lastInterimAt=now;
+  if(interim&&!finals.length){lastInterim=interim;const now=Date.now();
+   if(now-lastInterimAt>150){lastInterimAt=now;
     out.innerHTML=`<p class="muted">بيسمعك: <span class="fr" lang="fr">${esc(interim)}</span>…</p>`}return}
-  if(!finals.length)return;
-  let best=null;
-  finals.forEach(res=>{for(let i=0;i<res.length;i++){
-   const said=res[i].transcript,conf=res[i].confidence||0;
+  if(!finals.length||done)return;
+  /* Alternatives are per segment: concatenate the same alternative
+     index across ALL final segments (round-14 — picking the best
+     single segment discarded the rest of a multi-segment result),
+     and rank by score first, confidence only as a tiebreak. */
+  let best=null;const altCount=Math.max(...finals.map(res=>res.length));
+  for(let i=0;i<altCount;i++){
+   const said=finals.map(res=>res[Math.min(i,res.length-1)].transcript).join(' ').trim();
+   if(!said)continue;
+   const conf=finals.reduce((a,res)=>a+(res[Math.min(i,res.length-1)].confidence||0),0)/finals.length;
    const sc=target?pronScore(target,said):null;
-   const rank=target?sc.pct+Math.min(pronWords(said).length,12):scorer?scorer(said)+Math.min(pronWords(said).length,12)*2+(conf||0)*5:conf*100+said.length/100;
-   if(!best||rank>best.rank)best={said,sc,conf,rank}}});
-  if(done)return;finish();onDone(best)};
- r.onerror=e=>{if(done)return;finish();
-  out.innerHTML='<p class="feedback no">'+(e.error==='not-allowed'?'المتصفح منع الميكروفون — اسمح بيه من إعدادات الموقع وحاول تاني.':'محصلش تعرف على الكلام، حاول تاني في مكان هادي وقرّب من الميكروفون.')+'</p>'};
- r.onend=finish;
+   const rank=(target?sc.pct:scorer?scorer(said):conf*100)+Math.min(conf,1);
+   if(!best||rank>best.rank)best={said,sc,conf,rank}}
+  if(best)deliver(best.said,best.conf)};
+ r.onerror=e=>{if(!finish())return;
+  out.innerHTML='<p class="feedback no">'+(e.error==='not-allowed'||e.error==='service-not-allowed'?'المتصفح منع الميكروفون — اسمح بيه من إعدادات الموقع وحاول تاني.':e.error==='no-speech'?'ما سمعناش صوت. قرّب من الميكروفون واتكلم بصوت عالي وحاول تاني.':'محصلش تعرف على الكلام، حاول تاني في مكان هادي وقرّب من الميكروفون.')+'</p>'};
+ r.onend=()=>{if(done)return;
+  /* ended with only an interim transcript: score what was heard
+     instead of leaving the listening UI up with no result */
+  if(lastInterim.trim())deliver(lastInterim.trim(),0);
+  else if(finish())out.innerHTML='<p class="feedback no">ما سمعناش كلام واضح. حاول تاني وقرّب من الميكروفون.</p>'};
  try{r.start()}catch(e){finish();toast('التعرف على الكلام مش جاهز دلوقتي، حاول تاني')}
  return r}
 /* Lesson items: dialogue lines first, then grammar examples, then
@@ -2348,14 +2406,17 @@ function wireLessonPron(lv,u){
  btn.onclick=()=>{sr=pronRecognize(btn,$('#lpOut'),items[idx].fr,best=>{
   pronSaveScore(best.sc.pct);
   $('#lpOut').innerHTML=pronResultHTML(best.sc,best.said,best.conf);
-  if(best.sc.pct>=75)addXP(10,'لنطق واضح '+best.sc.pct+'%');
-  else if(best.sc.pct>=50)addXP(5,'لتدريب نطق الدرس')})}}
+  if(best.sc.pct>=75)addPronXP(10,'لنطق واضح '+best.sc.pct+'%');
+  else if(best.sc.pct>=50)addPronXP(5,'لتدريب نطق الدرس')})}}
 /* ===== Free pronunciation: any French, checked vs site dictionary ===== */
 const PRON_COMMON='je tu il elle on nous vous ils elles me te se lui leur le la les un une des du de au aux et ou mais donc car que qui quoi dont où quand comment pourquoi est sont suis es sommes êtes ai as a avons avez ont être avoir fait faire dit dire va vais aller veux vouloir peux pouvoir sais savoir viens venir merci bonjour salut oui non pas plus très bien mal beaucoup peu toujours jamais aujourd hui demain hier maintenant ici là avec sans pour dans sur sous chez entre avant après pendant depuis bon bonne grand grande petit petite nouveau nouvelle même autre tout toute tous toutes ce cet cette ces mon ma mes ton ta tes son sa ses notre nos votre vos jour matin soir nuit merci beaucoup s il vous plaît excusez moi pardon d accord bien sûr peut être parce que alors ensuite enfin déjà encore aussi comme quand même vraiment seulement presque trop assez chaque quelque chose quelqu un personne rien';
 let _freeDict=null,_freeDictPromise=null;
 const _freeCache=new Map();
 function freeDictAdd(map,tok,fr,ar){const k=pronNorm(tok).replace(/'/g,'');
- if(k.length<2)return;
+ /* single-letter French words/elisions (à, y, l', d'…) are real
+    tokens after pronWords splitting — dropping them capped every
+    free-mode sentence containing one below 100% (round-14) */
+ if(k.length<2&&!'ayldjmnstc'.includes(k))return;
  const cur=map.get(k);
  if(cur){if(fr&&/[àâäéèêëîïôöùûüçœ]/.test(fr)&&!/[àâäéèêëîïôöùûüçœ]/.test(cur.fr))cur.fr=fr;
   if(ar&&!cur.ar&&k.length>2)cur.ar=ar;return}
@@ -2454,6 +2515,8 @@ function freeScore(said){
  const{map,byKey}=freeDict();
  const toks=pronWords(said);
  const words=toks.map(t=>{
+  if(t.length===1&&'ayldjmnstc'.includes(t))
+   return{w:t,credit:1,fr:t==='a'?'à':t,ar:''}; /* also covers pre-fix cached dicts */
   if(_freeCache.has(t))return _freeCache.get(t);
   let res;
   const hit=map.get(t)||map.get(pronCanon(t));
@@ -2544,7 +2607,8 @@ function viewPronunciation(modeArg){let rec=null,chunks=[],stream=null,sr=null;
  <p class="pron-main-action"><button type="button" class="btn gold pron-mic" id="srBtn">${icon('mic')} صحّح نطقي</button></p>
  <div id="srOut" aria-live="polite"></div></div>`;
  const current=()=>pronSentences(level)[idx];
- const show=()=>{const list=pronSentences(level),cur=current();
+ const show=()=>{const list=pronSentences(level);if(!list.length)return;
+  idx=Math.min(idx,list.length-1);const cur=current();
   $('#pronText').textContent=cur.fr;
   $('#pronAr').textContent=cur.ar||'';
   $('#pronMeta').textContent=level==='base'?'جمل الأساسيات':`${level} · ${cur.unit}`;
@@ -2554,15 +2618,16 @@ function viewPronunciation(modeArg){let rec=null,chunks=[],stream=null,sr=null;
  show();
  $$('[data-pron-lv]').forEach(btn=>btn.onclick=async()=>{level=btn.dataset.pronLv;idx=0;
   $$('[data-pron-lv]').forEach(x=>x.setAttribute('aria-pressed',String(x===btn)));stopAudio();
-  if(level!=='base'&&!coreReady(level)){toast('بنجهّز جمل '+level+'…');await loadCore(level)}
+  if(level!=='base'&&!coreReady(level)){toast('بنجهّز جمل '+level+'…');
+   if(!await loadCore(level)){toast('جمل المستوى ده ما اتحمّلتش — جرّب تاني');return}}
   if(location.hash.startsWith('#/pronunciation'))show()});
- $('#pronNext').onclick=()=>{idx=(idx+1)%pronSentences(level).length;stopAudio();show()};
- $('#pronPrev').onclick=()=>{const n=pronSentences(level).length;idx=(idx-1+n)%n;stopAudio();show()};
+ $('#pronNext').onclick=()=>{const n=pronSentences(level).length;if(!n)return;idx=(idx+1)%n;stopAudio();show()};
+ $('#pronPrev').onclick=()=>{const n=pronSentences(level).length;if(!n)return;idx=(idx-1+n)%n;stopAudio();show()};
  $('#srBtn').onclick=()=>{sr=pronRecognize($('#srBtn'),$('#srOut'),current().fr,best=>{
   pronSaveScore(best.sc.pct);
   $('#srOut').innerHTML=pronResultHTML(best.sc,best.said,best.conf);
-  if(best.sc.pct>=75)addXP(10,'لنطق واضح '+best.sc.pct+'%');
-  else if(best.sc.pct>=50)addXP(5,'لتدريب النطق')})};
+  if(best.sc.pct>=75)addPronXP(10,'لنطق واضح '+best.sc.pct+'%');
+  else if(best.sc.pct>=50)addPronXP(5,'لتدريب النطق')})};
  /* Stage 109: free mode — dictionary cached on device after the
     first build, so later entries open instantly with no loading. */
  let freeReady=!!_freeDict;
@@ -2599,8 +2664,8 @@ function viewPronunciation(modeArg){let rec=null,chunks=[],stream=null,sr=null;
   const sc=freeScore(best.said);
   pronSaveScore(sc.pct);
   $('#freeOut').innerHTML=freeResultHTML(sc,best.said,best.conf);
-  if(sc.pct>=75)addXP(10,'لنطق حر واضح '+sc.pct+'%');
-  else if(sc.pct>=50)addXP(5,'لتدريب النطق الحر')},said=>freeScore(said).pct)}}
+  if(sc.pct>=75)addPronXP(10,'لنطق حر واضح '+sc.pct+'%');
+  else if(sc.pct>=50)addPronXP(5,'لتدريب النطق الحر')},said=>freeScore(said).pct)}}
 
 /* Stage 30: phonetics / liaison / spelling mini-course (prompt gap) */
 const SOUNDS=[
@@ -2643,8 +2708,22 @@ const adminProfileLink=(uid,label)=>uid
  ?`<a href="#/u/${esc(uid)}">${esc(label||uid)}</a>`:'—';
 const adminMetaStyle='flex:1;min-width:min(16rem,100%);overflow-wrap:anywhere';
 function profileAvatarHTML(photo,name,cls){
- return photo?`<img class="${cls}" src="${esc(photo)}" alt="" referrerpolicy="no-referrer">`
+ /* only our own data: photos or Google-hosted ones render — a
+    public doc must not turn viewers into tracking-pixel loads */
+ const ok=typeof photo==='string'&&(/^(data:image\/(jpeg|png|webp|gif);base64,)/.test(photo)
+  ||/^https:\/\/[a-z0-9-]+\.googleusercontent\.com\//.test(photo));
+ return ok?`<img class="${cls}" src="${esc(photo)}" alt="" referrerpolicy="no-referrer">`
   :`<span class="${cls} profile-ava-empty" aria-hidden="true">${esc((name||'؟').trim().charAt(0))}</span>`}
+/* Round-14: wait for a returning session without re-routing in a
+   loop (boot() can resolve before onAuthStateChanged fires, and the
+   old race+router() spun viewProfile/viewMessages until it did). */
+function waitForAuth(A,hashPrefix){
+ if(!A||localStorage.getItem('mf.signedIn')!=='1')return;
+ let tries=0;const iv=setInterval(()=>{
+  if(!location.hash.startsWith(hashPrefix)||++tries>40
+     ||localStorage.getItem('mf.signedIn')!=='1'){clearInterval(iv);return}
+  if(A.user()){clearInterval(iv);router()}},250);
+ A.ready().catch(()=>{})}
 function viewProfile(){
  const A=window.MF_AUTH,u=A&&A.user();
  if(!u){
@@ -2655,9 +2734,7 @@ function viewProfile(){
    <p><button type="button" class="btn gold" id="profileLogin">تسجيل الدخول</button></p>
   </div>`;
   const b=$('#profileLogin');if(b)b.onclick=()=>A&&A.open();
-  if(A&&localStorage.getItem('mf.signedIn')==='1')
-   Promise.race([A.ready(),new Promise(r=>setTimeout(r,8000))]).then(()=>{if(location.hash==='#/profile')router()}).catch(()=>{});
-  return}
+  waitForAuth(A,'#/profile');return}
  const dev=A.isDev(u),verified=A.isVerified(u),done=Object.keys(state.done).length;
  const photo=A.photo();
  const bio=(A.profileData&&A.profileData()&&A.profileData().bio)||localStorage.getItem('mf.bio')||'';
@@ -2667,7 +2744,7 @@ function viewProfile(){
    <label class="tt-ava-wrap" title="غيّر صورتك">
     ${profileAvatarHTML(photo,u.displayName,'tt-ava')}
     <span class="tt-ava-edit" aria-hidden="true">${icon('pen')}</span>
-    <input type="file" id="profilePhoto" accept="image/*" hidden>
+    <input type="file" id="profilePhoto" accept="image/*" aria-label="غيّر صورتك" style="position:absolute;inset:0;opacity:0;cursor:pointer">
    </label>
    <h1 class="tt-name">${esc(u.displayName||'طالب MF')}${verified?' <span class="verified-badge" title="حساب موثّق" aria-label="حساب موثّق"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#1d9bf0" d="M12 1.7l2.5 2 3.1-.5 1 3 3 1-.5 3.1 2 2.5-2 2.5.5 3.1-3 1-1 3-3.1-.5-2.5 2-2.5-2-3.1.5-1-3-3-1 .5-3.1-2-2.5 2-2.5-.5-3.1 3-1 1-3 3.1.5z"/><path fill="#fff" d="m10.6 15.6-3-3 1.4-1.4 1.6 1.6 4.4-4.4 1.4 1.4z"/></svg></span>':''}</h1>
    ${dev?`<p class="dev-pill-row">${devPillHTML()}</p>`:''}
@@ -2859,10 +2936,17 @@ function wireGraduateOptIn(A,bio){
  const box=$('#gradOptIn');if(!box||!A||!A.publishGraduate)return;
  const top=highestCert(3);if(!top)return;
  const pub=$('#gradPublish'),unpub=$('#gradUnpublish'),status=$('#gradStatus'),contact=$('#gradContact'),consent=$('#gradConsent'),tip=$('#gradTip'),acceptChat=$('#gradAcceptChat'),acceptVideo=$('#gradAcceptVideo');
- const showListed=g=>{if(!g)return;contact.value=g.contact||'';if(tip)tip.value=g.tip||'';if(acceptChat)acceptChat.checked=g.acceptChat!==false;if(acceptVideo)acceptVideo.checked=g.acceptVideo!==false;consent.checked=true;unpub.hidden=false;
+ const showListed=g=>{if(!g)return;
+  /* a slow myGraduate() must not overwrite what the user just typed */
+  if(!contact.value)contact.value=g.contact||'';
+  if(tip&&!tip.value)tip.value=g.tip||'';
+  if(acceptChat&&!acceptChat.dataset.dirty)acceptChat.checked=g.acceptChat!==false;
+  if(acceptVideo&&!acceptVideo.dataset.dirty)acceptVideo.checked=g.acceptVideo!==false;
+  consent.checked=true;unpub.hidden=false;
   pub.textContent='حدّث طلبي';
   status.textContent=g.status==='approved'?'أنت ظاهر دلوقتي في «خريجو MF» كمرشد بمستوى '+g.level+'. أي تعديل هيحتاج موافقة الإدارة من جديد.'
    :'طلبك قيد مراجعة الإدارة. هتظهر في «خريجو MF» بعد الموافقة.'};
+ [acceptChat,acceptVideo].forEach(x=>{if(x)x.addEventListener('change',()=>x.dataset.dirty='1')});
  if(A.myGraduate)A.myGraduate().then(showListed).catch(()=>{});
  pub.onclick=()=>{
   if(!consent.checked){toast('علّم على الموافقة الأول');consent.focus();return}
@@ -2870,7 +2954,7 @@ function wireGraduateOptIn(A,bio){
   A.publishGraduate({level:top.lv,pct:top.pct,bio:bio||'',contact:contact.value.trim(),tip:tip?tip.value.trim():'',acceptChat:!acceptChat||acceptChat.checked,acceptVideo:!acceptVideo||acceptVideo.checked})
    .then(g=>{showListed(g)})
    .catch(e=>toast(e&&e.message==='not-verified'?'لازم حسابك يكون موثّق الأول':e&&e.message==='contact'?'رابط التواصل لازم يكون واتساب أو إنستجرام أو تيليجرام أو تيك توك ويبدأ بـ https':'ما اتنشرش، اتأكد إن قواعد Firestore الجديدة منشورة وجرب تاني'))
-   .finally(()=>{pub.disabled=false;pub.textContent=old})};
+   .finally(()=>{pub.disabled=false;if(pub.textContent==='بيتنشر…')pub.textContent=old})};
  unpub.onclick=()=>{
   if(!confirm('تشيل نفسك من قسم «خريجو MF»؟ بياناتك هتتشال من القسم فورًا.'))return;
   unpub.disabled=true;
@@ -2935,10 +3019,10 @@ function viewGraduates(){
     $('#contactSend').onclick=async()=>{
      const send=$('#contactSend');send.disabled=true;send.textContent='بيتبعت…';
      try{
-      const existing=await new Promise(resolve=>{
+      const existing=await new Promise((resolve,reject)=>{
        let done=false;const un=A.watchContacts(cs=>{if(done)return;done=true;un&&un();resolve(cs)},
-        ()=>{if(!done){done=true;resolve([])}});
-       setTimeout(()=>{if(!done){done=true;un&&un();resolve([])}},5000)});
+        e=>{if(!done){done=true;un&&un();reject(e)}});
+       setTimeout(()=>{if(!done){done=true;un&&un();reject(new Error('timeout'))}},5000)});
       const dup=existing.find(c=>c.graduateUid===g.uid&&c.type===type&&['pending','approved'].includes(c.status));
       if(dup){toast('عندك طلب أو محادثة مفتوحة مع الخريج ده');location.hash='#/messages/'+dup.id;return}
       const req=await A.requestContact(g,type,$('#contactIntro').value);
@@ -2959,10 +3043,7 @@ function viewMessages(selectedId){
    <p>سجّل دخولك عشان تشوف طلبات المحادثة والفيديو مع خريجو MF وترد عليها.</p>
    <p><button type="button" class="btn gold" id="messagesLogin">تسجيل الدخول</button></p></div>`;
   const b=$('#messagesLogin');if(b)b.onclick=()=>A&&A.open();
-  if(A&&localStorage.getItem('mf.signedIn')==='1')
-   Promise.race([A.ready(),new Promise(r=>setTimeout(r,8000))])
-    .then(()=>{if(location.hash.startsWith('#/messages'))router()}).catch(()=>{});
-  return}
+  waitForAuth(A,'#/messages');return}
  main.innerHTML=`<h2 class="title">${icon('message','section-icon')} محادثاتي</h2>
  <p class="muted">طلبات خريجو MF والمحادثات الموافق عليها. أي محادثة أو مكالمة بتبدأ بموافقة الخريج، وتقدر تحظر أو تبلّغ في أي وقت.</p>
  <div class="msg-shell${selectedId?' has-detail':''}">
@@ -3138,13 +3219,21 @@ function viewMessages(selectedId){
   if(report&&form)report.onclick=()=>{form.hidden=!form.hidden};
   const rc=$('#reportCancel');if(rc)rc.onclick=()=>{form.hidden=true};
   if(form)form.onsubmit=e=>{e.preventDefault();
+   const sb=form.querySelector('[type=submit]');if(sb&&sb.disabled)return;
+   if(sb)sb.disabled=true;
    A.reportUser(o.uid,c.id,$('#reportReason').value,$('#reportDetails').value)
     .then(()=>{form.hidden=true;form.reset()})
-    .catch(()=>toast('البلاغ ما اتبعتش، جرب تاني'))};
+    .catch(()=>toast('البلاغ ما اتبعتش، جرب تاني'))
+    .finally(()=>{if(sb)sb.disabled=false})};
   const composer=$('#msgComposer');
-  if(composer)composer.onsubmit=e=>{e.preventDefault();
-   const input=$('#msgInput'),text=input.value.trim();if(!text)return;
-   input.value='';A.sendMessage(c.id,text).catch(()=>{input.value=text;toast('الرسالة ما اتبعتش، جرب تاني')})};
+  if(composer){const input=$('#msgInput');
+   if(input)input.addEventListener('keydown',e=>{
+    if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();composer.requestSubmit()}});
+   composer.onsubmit=e=>{e.preventDefault();
+    const text=input.value.trim();if(!text)return;
+    input.value='';A.sendMessage(c.id,text).catch(()=>{
+     if(!input.value)input.value=text; /* don't clobber a newer draft */
+     toast('الرسالة ما اتبعتش، جرب تاني')})}}
   const start=$('#callStart');if(start)start.onclick=startCall;
   const join=$('#callJoin');if(join)join.onclick=joinCall;
   const decline=$('#callDecline');if(decline)decline.onclick=()=>{
@@ -3166,10 +3255,12 @@ function viewMessages(selectedId){
   if(c.status==='approved'){
    msgUnsub=A.watchMessages(c.id,msgs=>{
     const thread=$('#msgThread');if(!thread||!selected||selected.id!==c.id)return;
+    const nearBottom=thread.scrollHeight-thread.scrollTop-thread.clientHeight<140;
     thread.innerHTML=msgs.length?msgs.map(m=>
      `<div class="msg-bubble${m.senderUid===u.uid?' mine':''}"><p>${esc(m.text)}</p><small>${fmtTime(m.createdAt)}</small></div>`).join('')
      :'<p class="muted msg-none">لسه مافيش رسائل. ابدأ بسؤالك.</p>';
-    thread.scrollTop=thread.scrollHeight;
+    if(nearBottom||(msgs.length&&msgs[msgs.length-1].senderUid===u.uid))
+     thread.scrollTop=thread.scrollHeight;
    },()=>{const thread=$('#msgThread');
     if(thread)thread.innerHTML='<p class="muted">الرسائل ما اتحمّلتش. اتأكد إن قواعد Firestore الجديدة منشورة.</p>'});
    if(c.type==='video')signalUnsub=A.watchSignals(c.id,onSignal,()=>{});
@@ -3180,8 +3271,12 @@ function viewMessages(selectedId){
   selected=selectedId?contacts.find(c=>c.id===selectedId)||null
    :contacts.find(c=>c.status==='pending'&&c.graduateUid===u.uid)||contacts[0]||null;
   renderList();
-  const sig=selected?selected.id+'|'+selected.status+'|'+selected.type:'none';
-  if(sig!==detailSig){detailSig=sig;cleanupCall(false);renderDetail(selected)}
+  const sig=selected?selected.id+'|'+selected.status+'|'+selected.type
+   :selectedId?'missing:'+selectedId:'none';
+  if(sig!==detailSig){detailSig=sig;cleanupCall(false);
+   if(!selected&&selectedId){const el=detailEl();
+    if(el)el.innerHTML=`<div class="msg-empty">${icon('message')}<p>المحادثة دي مش موجودة أو مش متاحة ليك.</p><a class="btn gold" href="#/messages">ارجع لمحادثاتي</a></div>`}
+   else renderDetail(selected)}
  },()=>{
   const el=listEl();if(el)el.innerHTML='<p class="muted">المحادثات ما اتحمّلتش. اتأكد إن قواعد Firestore الجديدة منشورة وجرب تاني.</p>';
  });
@@ -3294,7 +3389,17 @@ function viewPublicProfile(uid){
 }
 
 function dueCards(){const t=today();return Object.entries(state.srs).filter(([,c])=>c&&c.due<=t)
- .map(([k,c])=>({...c,_k:k})).sort((a,b)=>a.due<b.due?-1:a.due>b.due?1:(b.lapses||0)-(a.lapses||0))}
+ .map(([k,c])=>({...c,_k:k})).sort((a,b)=>a.due<b.due?-1:a.due>b.due?1:
+  /* same due date: started cards before brand-new ones, then leeches */
+  ((a.reps?0:1)-(b.reps?0:1))||((b.lapses||0)-(a.lapses||0)))}
+/* Round-14: a forgotten card returns later in the SAME session
+   (after the other due cards), not only tomorrow. In-memory only;
+   its stored due stays tomorrow so leaving mid-session is safe. */
+let _srsRequeue=[],_srsRequeueDay='',_srsRequeueReset=-1;
+function srsRequeue(){if(_srsRequeueDay!==today()||_srsRequeueReset!==(state.resetAt||0)){
+  _srsRequeue=[];_srsRequeueDay=today();_srsRequeueReset=state.resetAt||0}
+ _srsRequeue=_srsRequeue.filter(k=>state.srs[k]&&state.srs[k].due>today());
+ return _srsRequeue}
 const leechCards=()=>Object.entries(state.srs).filter(([,c])=>(c.lapses||0)>=3)
  .map(([k,c])=>({...c,_k:k})).sort((a,b)=>b.lapses-a.lapses)
 function srsForecast(days=7){const out=[];
@@ -3307,24 +3412,31 @@ function viewReview(){const due=dueCards();const total=Object.keys(state.srs).le
  const next30=Object.values(state.srs).filter(c=>c.due<=addDaysLocal(30)).length;
  const forecastHTML=total?`<section class="block"><h3>${icon('calendar','section-icon')} مراجعاتك الجاية</h3>
  <div class="forecast">${forecast.map((f,i)=>`<div class="forecast-day"><span>${i===0?'النهاردة':i===1?'بكرة':f.day.slice(5)}</span><span class="progress" role="progressbar" aria-label="${f.n} بطاقة" aria-valuemin="0" aria-valuemax="${Math.max(1,...forecast.map(x=>x.n))}" aria-valuenow="${f.n}"><i style="width:${Math.round(f.n/Math.max(1,...forecast.map(x=>x.n))*100)}%"></i></span><strong>${f.n}</strong></div>`).join('')}</div>
- <p class="muted">بطاقات متقنة (وصلت لآخر مراحل التكرار): ${Object.values(state.srs).filter(c=>c.step>=4).length} من ${total} (${Math.round(Object.values(state.srs).filter(c=>c.step>=4).length/total*100)}%)${overdue?` · منها <strong>${overdue} متأخرة</strong> عن معادها`:''} · مجموع اللي جاي في 30 يوم: ${next30} بطاقة.</p>
+ <p class="muted">بطاقات في مراحل متقدمة (خطوة 4 أو أكتر من 6): ${Object.values(state.srs).filter(c=>c.step>=4).length} من ${total} (${Math.round(Object.values(state.srs).filter(c=>c.step>=4).length/total*100)}%)${overdue?` · منها <strong>${overdue} متأخرة</strong> عن معادها`:''} · مجموع المستحق لحد 30 يوم جايين: ${next30} بطاقة.</p>
  ${leeches.length?`<h3>${icon('alert','section-icon')} كلمات بتتنسي كتير (${leeches.length})</h3>
  <p class="muted">دي بطاقات نسيتها 3 مرات أو أكتر — إعادة تعلّمها من الأول أنفع من تكرارها بنفس الطريقة. اكتب كل كلمة في جملة من عندك، وبعدين دوس الزر:</p>
  <ul class="score-list">${leeches.slice(0,8).map(c=>`<li><span><span class="fr" lang="fr"><strong>${esc(c.fr)}</strong></span> — ${esc(c.ar)}</span><strong>نسيتها ${c.lapses} مرات</strong></li>`).join('')}</ul>
  <p><button type="button" class="btn small gold" id="leechReset">أعد تعلّم الكلمات دي من الأول</button></p>`:''}</section>`:'';
  const wireLeech=()=>{const b=$('#leechReset');if(b)b.onclick=()=>{leeches.forEach(c=>{const x=state.srs[c._k];
-  if(x){x.step=0;x.lapses=0;x.due=today()}});save();toast('رجعت الكلمات الصعبة لأول المراجعة');viewReview()}};
+  if(x){x.step=0;x.lapses=0;x.due=today()}});
+  _srsRequeue=srsRequeue().filter(k=>!leeches.some(c=>c._k===k));
+  save();toast('رجعت الكلمات الصعبة لأول المراجعة');viewReview()}};
  if(!total){main.innerHTML=`<div class="card narrow-card"><h2 class="title">${icon('refresh','section-icon')} المراجعة الذكية</h2>
  <p>لسه مفيش بطاقات. افتح أي درس ودوس «ضيف كلمات الوحدة للمراجعة»، أو ضيف أول وحدة A1 دلوقتي:</p>
  <button class="btn gold" id="seedSrs">ضيف كلمات أول وحدة</button></div>`;
-  $('#seedSrs').onclick=async e=>{e.target.disabled=true;e.target.textContent='بنجهّز الكلمات…';if(!await loadCore('A1')){toast('ما قدرناش نحمّل الكلمات — جرّب تاني');e.target.disabled=false;return}D.A1.units[0].vocab.forEach(w=>state.srs['A1-1-'+w.fr]={fr:w.fr,ar:w.ar,ipa:w.ipa,audio:w.audio,due:today(),step:0});save();viewReview()};return}
- if(!due.length){main.innerHTML=`<div class="card" style="text-align:center"><div class="celebrate">${icon('trophy')}</div>
+  $('#seedSrs').onclick=async e=>{e.target.disabled=true;e.target.textContent='بنجهّز الكلمات…';if(!await loadCore('A1')){toast('ما قدرناش نحمّل الكلمات — جرّب تاني');e.target.disabled=false;return}D.A1.units[0].vocab.forEach(w=>{if(!state.srs['A1-1-'+w.fr])state.srs['A1-1-'+w.fr]={fr:w.fr,ar:w.ar,ipa:w.ipa,audio:w.audio,due:today(),step:0}});save();viewReview()};return}
+ if(!due.length&&!srsRequeue().length){main.innerHTML=`<div class="card" style="text-align:center"><div class="celebrate">${icon('trophy')}</div>
  <h2>خلصت مراجعة النهاردة!</h2><p>عندك ${total} بطاقة في المجموع. ارجع بكرة.</p>
  <a class="btn" href="#/levels">كمّل دروس جديدة</a></div>${forecastHTML}`;wireLeech();return}
- const dirPref=store.get('srsDir','fr');
- const card=due[0];const doneToday=store.get('srsDoneDay','')===today()?store.get('srsDone',0):0;
+ const dirRaw=store.get('srsDir','fr');
+ const dirPref=['fr','ar','mix'].includes(dirRaw)?dirRaw:'fr';
+ const rq=srsRequeue();
+ const card=due[0]||{...state.srs[rq[0]],_k:rq[0]};
+ const doneRaw=store.get('srsDone',0);
+ const doneToday=store.get('srsDoneDay','')===today()&&Number.isFinite(+doneRaw)
+  ?Math.min(100000,Math.max(0,Math.round(+doneRaw))):0;
  const dir=dirPref==='mix'?(doneToday%2?'ar':'fr'):dirPref;
- const sessionTotal=doneToday+due.length;
+ const sessionTotal=doneToday+due.length+rq.length;
  const front=dir==='fr'?`<div class="fr serif flash-fr" lang="fr">${esc(card.fr)}</div><p class="fr">${esc(card.ipa||'')}</p><p>افتكر المعنى الأول، وبعدين دوس عشان تقلب البطاقة</p>`
   :`<div class="flash-ar">${esc(card.ar)}</div><p>قول الكلمة بالفرنساوي بصوت عالي، وبعدين دوس عشان تقلب البطاقة</p>`;
  const back=dir==='fr'?`<div class="flash-ar">${esc(card.ar)}</div><p class="fr" lang="fr">${esc(card.fr)}</p>`
@@ -3335,13 +3447,13 @@ function viewReview(){const due=dueCards();const total=Object.keys(state.srs).le
   <button type="button" data-dir="ar" aria-pressed="${dirPref==='ar'}">عربي ← فرنساوي</button>
   <button type="button" data-dir="mix" aria-pressed="${dirPref==='mix'}">مخلوط (يبدّل كل بطاقة)</button>
  </div>
- <p class="muted">بطاقة ${doneToday+1} من ${sessionTotal} النهاردة · ${due.length} مستحقة دلوقتي</p>
+ <p class="muted">بطاقة ${doneToday+1} من ${sessionTotal} النهاردة · ${due.length+rq.length} مستحقة دلوقتي${!due.length&&rq.length?' (بطاقات نسيتها ورجعتلك في نفس الجلسة)':''}</p>
  <p><span class="progress" role="progressbar" aria-label="تقدم جلسة المراجعة" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${Math.round(doneToday/Math.max(1,sessionTotal)*100)}" style="display:block"><i style="width:${Math.round(doneToday/Math.max(1,sessionTotal)*100)}%"></i></span></p>
- <div class="flash" id="flash" role="button" tabindex="0" aria-label="بطاقة مراجعة — دوس أو اضغط مسافة عشان تقلبها"><div class="flash-inner">
+ <div class="flash" id="flash" role="button" tabindex="0" aria-label="بطاقة مراجعة — دوس أو اضغط مسافة أو Enter عشان تقلبها"><div class="flash-inner">
  <div class="face"><div>${front}</div></div>
  <div class="face back"><div>${back}</div></div>
  </div></div>
- <p style="text-align:center">${speakBtn(card.fr.replace(/^(le |la |les |l['’])/,''),card.audio)}</p>
+ <p style="text-align:center" id="srsSpeak" ${dir==='ar'?'hidden':''}>${speakBtn(card.fr.replace(/^(le |la |les |l['’])/,''),card.audio)}</p>
  <p class="muted" id="gradeHint" style="text-align:center">اقلب البطاقة الأول عشان تقيّم نفسك بصدق. (لوحة مفاتيح: مسافة للقلب، 1 نسيتها، 2 بصعوبة، 3 كويس)</p>
  <p style="text-align:center"><button class="btn" data-grade="0" disabled>نسيتها</button>
  <button class="btn gold" data-grade="1" disabled>فاكرها بصعوبة</button>
@@ -3350,6 +3462,7 @@ function viewReview(){const due=dueCards();const total=Object.keys(state.srs).le
  $$('[data-dir]').forEach(b=>b.onclick=()=>{store.set('srsDir',b.dataset.dir);viewReview()});wireLeech();
  let flipped=false;
  const flip=()=>{if(flipped)return;flipped=true;$('#flash').classList.add('flipped');
+  const sp=$('#srsSpeak');if(sp)sp.hidden=false;
   $$('[data-grade]').forEach(x=>x.disabled=false);
   const h=$('#gradeHint');if(h)h.textContent='قيّم نفسك: هترجعلك البطاقة حسب إجابتك.'};
  $('#flash').onclick=flip;
@@ -3358,14 +3471,17 @@ function viewReview(){const due=dueCards();const total=Object.keys(state.srs).le
   const c=state.srs[card._k]||card;const days=[0,1,3,7,14,30,60];
   c.reps=(c.reps||0)+1;if(g===0)c.lapses=(c.lapses||0)+1;
   c.step=g===0?0:Math.min(c.step+g,days.length-1);
-  c.due=g===0?addDaysLocal(1):addDaysLocal(days[c.step]);save();
+  c.due=g===0?addDaysLocal(1):addDaysLocal(days[c.step]);
+  _srsRequeue=srsRequeue().filter(k=>k!==card._k);
+  if(g===0)_srsRequeue.push(card._k); /* back later this session */
+  save();
   store.set('srsDoneDay',today());store.set('srsDone',doneToday+1);
   if(g===2)addXP(2,'للمراجعة');viewReview()};
  $$('[data-grade]').forEach(b=>b.onclick=e=>{e.stopPropagation();grade(+b.dataset.grade)});
  if(window._mfReviewKey)document.removeEventListener('keydown',window._mfReviewKey);
  const keyHandler=e=>{if(location.hash!=='#/review'){document.removeEventListener('keydown',keyHandler);return}
   const t=e.target;if(t&&(t.closest('button,input,textarea,select,a')||t.isContentEditable))return;
-  if(e.key===' '){e.preventDefault();flip()}
+  if(e.key===' '||e.key==='Enter'){e.preventDefault();flip()}
   else if(flipped&&['1','2','3'].includes(e.key))grade(+e.key-1)};
  window._mfReviewKey=keyHandler;
  document.addEventListener('keydown',keyHandler);
@@ -3444,7 +3560,9 @@ function viewGames(){let level=state.placement||'A1';
   wireExercises($('#speedBox'),ex,(c,t)=>{const sec=Math.round((Date.now()-t0)/1000);
    $('#speedBox').insertAdjacentHTML('beforeend',`<div class="card" style="text-align:center"><h3>${c}/${t} في ${sec} ثانية</h3></div>`);
    addGameXP(c*3,'لتحدي السرعة')})}}
-function viewDashboard(){const done=Object.keys(state.done).length;checkBadges();
+function viewDashboard(){const done=Object.keys(state.done).length;
+ const _badgesBefore=(state.badges||[]).join(',');checkBadges();
+ if((state.badges||[]).join(',')!==_badgesBefore)save(); /* persist earned badges */
  const badgeNames={first:'أول وحدة',ten:'10 وحدات',half:'نص الطريق',all:'C2 كامل',xp500:'500 XP',xp2000:'2000 XP',streak7:'أسبوع متواصل'};
  const nxt=nextUnit(),due=dueCards().length;
  const scoreRows=[];
@@ -3455,9 +3573,12 @@ function viewDashboard(){const done=Object.keys(state.done).length;checkBadges()
    scoreRows.push([`${(SECTION_EXAMS[kind]||{}).name||'امتحان قسم'} — ${lv}`,v,`#/exams/${lv}/${kind}`])});
  const _pron=pronStats();
  if(_pron.attempts)scoreRows.push([`تصحيح النطق — أحسن نتيجة من ${_pron.attempts} محاولة`,_pron.best,'#/pronunciation']);
- Object.entries(state.tests).filter(([k])=>/^(A1|A2|B1|B2|C1|C2)-\d+$/.test(k)).sort()
+ Object.entries(state.tests).filter(([k])=>/^(A1|A2|B1|B2|C1|C2)-\d+$/.test(k))
+  .sort((x,y)=>x[0].split('-')[0].localeCompare(y[0].split('-')[0])||+x[0].split('-')[1]-+y[0].split('-')[1])
   .forEach(([k,v])=>{const[lv,id]=k.split('-');scoreRows.push([`اختبار وحدة ${id} — ${lv}`,v,`#/lesson/${lv}/${id}`])});
- const doneRows=Object.entries(state.done).sort().map(([k,v])=>{const[lv,id]=k.split('-');
+ const doneRows=Object.entries(state.done)
+  .sort((x,y)=>x[0].split('-')[0].localeCompare(y[0].split('-')[0])||+x[0].split('-')[1]-+y[0].split('-')[1])
+  .map(([k,v])=>{const[lv,id]=k.split('-');
   const u=D[lv]?.units.find(x=>x.id===+id);
   return `<li><a href="#/lesson/${lv}/${id}">${lv} · وحدة ${id}${u?' — '+esc(u.titleAr):''}</a><strong>${v}%</strong></li>`}).join('');
  main.innerHTML=`<h2 class="title">${icon('chart','section-icon')} لوحة تقدمي</h2>
@@ -3495,7 +3616,7 @@ function viewDashboard(){const done=Object.keys(state.done).length;checkBadges()
   const pace=expected==null?'':pl.doneUnits>=expected
    ?` وانت ماشي على الخطة (خلّصت ${sincePlan} وحدة من بداية الخطة، والمتوقع لحد دلوقتي ${Math.max(0,expected-baseline)}).`
    :` وانت متأخر شوية عن الخطة (خلّصت ${sincePlan} وحدة من بداية الخطة، والمتوقع لحد دلوقتي ${Math.max(0,expected-baseline)}) — زوّد دقايقك أو عدّل الخطة.`;
-  return `خطتك الحالية: من ${pl.level} لحد ${pl.target} بـ${state.plan.minutes} دقيقة يوميًا، فاضل ${pl.remainingUnits} وحدة والوصول المتوقع ${pl.finish}.${pace}`})()
+  return `خطتك الحالية: من ${pl.level} لحد ${pl.target} بـ${state.plan.minutes} دقيقة في اليوم، ${state.plan.daysPerWeek||6} أيام في الأسبوع، فاضل ${pl.remainingUnits} وحدة والوصول المتوقع ${pl.finish}.${pace}`})()
  :'لسه ما عملتش خطة دراسة على قد وقتك.'}</p>
  <p><a class="btn small" href="#/plan">${state.plan&&state.plan.level?'عدّل خطتي':'اعمل خطة دراسة'}</a></p></section>
  ${(()=>{const testVals=Object.values(state.tests);
@@ -3514,11 +3635,11 @@ function viewDashboard(){const done=Object.keys(state.done).length;checkBadges()
    :'خلّصت المنهج كله — حافظ على مستواك بالمراجعة وامتحانات المستويات.';
   return `<section class="block"><h3>${icon('target','section-icon')} رؤى تقدمك</h3>
   <div class="grid c3">
-  <div class="card"><div class="stat">${wordsSeen}</div>كلمة درستها في وحدات مكتملة</div>
-  <div class="card"><div class="stat">${avg!=null?avg+'%':'—'}</div>متوسط نتائج اختباراتك (${testVals.length} نتيجة)</div>
-  <div class="card"><div class="stat">${totalCards?Math.round(mastered/totalCards*100)+'%':'—'}</div>من بطاقات المراجعة وصلت للإتقان (${mastered} من ${totalCards})</div>
+  <div class="card"><div class="stat">≈${wordsSeen}</div>كلمة في وحدات مكتملة (تقدير)</div>
+  <div class="card"><div class="stat">${avg!=null?avg+'%':'—'}</div>متوسط أحسن نتائجك (${testVals.length} نتيجة)</div>
+  <div class="card"><div class="stat">${totalCards?Math.round(mastered/totalCards*100)+'%':'—'}</div>من بطاقات المراجعة في مراحل متقدمة (${mastered} من ${totalCards})</div>
   </div>
-  <p class="muted">بطاقات مراجعة جاية في الأسبوع الجاي: ${fc.reduce((a,f)=>a+f.n,0)}${leeches?` · كلمات بتتنسي كتير: ${leeches}`:''}.</p>
+  <p class="muted">بطاقات مراجعة مستحقة النهاردة والأيام الستة الجاية: ${fc.reduce((a,f)=>a+f.n,0)}${leeches?` · كلمات بتتنسي كتير: ${leeches}`:''}.</p>
   <p><strong>توصية النهاردة:</strong> ${rec}</p>
   ${weak.length?`<p>وحدات محتاجة إعادة: ${weak.map(([k,v])=>{const[lv,id]=k.split('-');
    return `<a href="#/lesson/${lv}/${id}">${lv} وحدة ${id}</a> (${v}%)`}).join(' · ')}</p>`:''}
@@ -3532,20 +3653,34 @@ function viewDashboard(){const done=Object.keys(state.done).length;checkBadges()
  <label class="btn small ghost" style="cursor:pointer">استيراد<input type="file" id="importFile" accept=".json,application/json" hidden></label>
  <button class="btn small" id="resetBtn" style="background:var(--bad)">تصفير التقدم</button></p></section>
  <nav class="dash-small" aria-label="روابط الموقع"><a href="#/about">عن الموقع</a><a href="#/privacy">الخصوصية</a><a href="#/credits">المصادر والتراخيص</a></nav>`;
- $('#exportBtn').onclick=()=>{const blob=new Blob([JSON.stringify(state,null,2)],{type:'application/json'});
+ $('#exportBtn').onclick=()=>{const blob=new Blob([JSON.stringify(
+  {mfExport:1,state,pron:pronStats(),gameBest:store.get('gameBest',{})},null,2)],
+  {type:'application/json'});
   const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='mf-progress.json';
   document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000)};
  $('#importFile').onchange=e=>{const f=e.target.files[0];e.target.value='';if(!f)return;
   if(f.size>2*1024*1024){toast('الملف كبير أوي — ملف تقدم MF أصغر من كده بكتير');return}
   f.text().then(t=>{let parsed;
    try{parsed=JSON.parse(t)}catch(err){toast('الملف مش صالح (مش JSON)');return}
-   if(!parsed||typeof parsed!=='object'||Array.isArray(parsed)||
-      !['xp','done','tests','srs','streak'].some(k=>k in parsed)){
+   /* current exports wrap state+pron+gameBest; older raw-state
+      exports still import (round-14) */
+   const wrapped=parsed&&typeof parsed==='object'&&!Array.isArray(parsed)
+    &&parsed.state&&typeof parsed.state==='object';
+   const rawState=wrapped?parsed.state:parsed;
+   if(!rawState||typeof rawState!=='object'||Array.isArray(rawState)||
+      !['xp','done','tests','srs','streak'].some(k=>k in rawState)){
     toast('ده مش ملف تقدم MF');return}
-   const clean=cleanState(parsed);
+   const clean=cleanState(rawState);
    const summary=`وحدات مكتملة: ${Object.keys(clean.done).length} · بطاقات مراجعة: ${Object.keys(clean.srs).length} · XP: ${clean.xp}`;
    if(!confirm('استيراد التقدم ده هيستبدل تقدمك الحالي على الجهاز ده.\n'+summary+'\nمتأكد؟'))return;
-   clean.resetAt=Date.now();state=clean;['mf.pron','mf.gameBest','mf.srsDone','mf.srsDoneDay'].forEach(k=>{try{localStorage.removeItem(k)}catch(e){}});save();toast('تم استيراد التقدم');viewDashboard()}).catch(()=>toast('مقدرناش نقرأ الملف'))};
+   clean.resetAt=Date.now();state=clean;
+   ['mf.pron','mf.gameBest','mf.srsDone','mf.srsDoneDay'].forEach(k=>{try{localStorage.removeItem(k)}catch(e){}});
+   if(wrapped){if(parsed.pron&&typeof parsed.pron==='object')store.set('pron',parsed.pron);
+    if(parsed.gameBest&&typeof parsed.gameBest==='object'&&!Array.isArray(parsed.gameBest))
+     store.set('gameBest',Object.fromEntries(Object.entries(parsed.gameBest)
+      .filter(([k,v])=>/^[\w-]{1,30}$/.test(k)&&Number.isFinite(+v))
+      .map(([k,v])=>[k,Math.min(1000,Math.max(0,Math.round(+v)))])))}
+   save();toast('تم استيراد التقدم');viewDashboard()}).catch(()=>toast('مقدرناش نقرأ الملف'))};
  $('#resetBtn').onclick=()=>{if(confirm('متأكد؟ هيتمسح كل تقدمك.')){state=cleanState({resetAt:Date.now()});['mf.pron','mf.gameBest','mf.srsDone','mf.srsDoneDay'].forEach(k=>{try{localStorage.removeItem(k)}catch(e){}});save();viewDashboard()}}}
 
 /* Study plan generated from current level + target + minutes/day (CEFR hours). */

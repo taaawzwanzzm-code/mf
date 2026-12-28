@@ -107,11 +107,33 @@ function boot(){
   }).catch(function(e){bootP=null;throw e});
   return bootP;
 }
+/* Round-14: sync ONLY progress keys (whitelist). The old "every mf.*
+   key" sweep uploaded device-local flags (mf.freeDictBuild…) and,
+   worse, resurrected deleted mf.pron/mf.gameBest from the remote copy
+   after a reset/import, because remote-only keys were merged back. */
+var SYNC_KEYS=['mf.state','mf.pron','mf.gameBest','mf.srsDone','mf.srsDoneDay'];
 function localProgress(){
-  var out={},skip={'mf.theme':1,'mf.sitelang':1,'mf.explain':1,'mf.muted':1,'mf.srsDir':1,'mf.reloadedFor':1,'mf.signedIn':1,'mf.displayName':1,'mf.authRedirect':1,'mf.lastSyncAt':1,'mf.lastUid':1,'mf.syncToastShown':1,'mf.isDev':1,'mf.bio':1};
-  try{for(var i=0;i<localStorage.length;i++){var k=localStorage.key(i);
-    if(k&&k.indexOf('mf.')===0&&!skip[k]&&k.indexOf('mf.customPhoto.')!==0)out[k]=localStorage.getItem(k)}}catch(e){}
+  var out={};
+  try{SYNC_KEYS.forEach(function(k){var v=localStorage.getItem(k);
+    if(v!=null)out[k]=v})}catch(e){}
   return out;
+}
+function mergePron(rStr,lStr){
+  try{var r=JSON.parse(rStr||'{}'),l=JSON.parse(lStr||'{}');
+    var n=function(o,k,h){var v=o&&+o[k];return Number.isFinite(v)?Math.min(h,Math.max(0,Math.round(v))):0};
+    var ra=n(r,'attempts',1e6),la=n(l,'attempts',1e6),w=la>=ra?l:r;
+    return JSON.stringify({attempts:Math.max(ra,la),best:Math.max(n(r,'best',100),n(l,'best',100)),
+      sum:Math.max(n(r,'sum',1e8),n(l,'sum',1e8)),last:n(w,'last',100)});
+  }catch(e){return lStr||rStr}
+}
+function mergeGameBest(rStr,lStr){
+  try{var o={};
+    [JSON.parse(rStr||'{}'),JSON.parse(lStr||'{}')].forEach(function(src){
+      if(src&&typeof src==='object'&&!Array.isArray(src))Object.keys(src).forEach(function(k){
+        var v=+src[k];if(/^[\w-]{1,30}$/.test(k)&&Number.isFinite(v))
+          o[k]=Math.max(o[k]||0,Math.min(1000,Math.max(0,Math.round(v))))})});
+    return JSON.stringify(o);
+  }catch(e){return lStr||rStr}
 }
 function mergeState(remoteStr,localStr){
   /* Progress must never be lost either way: union completed units /
@@ -143,6 +165,8 @@ function mergeState(remoteStr,localStr){
     m.lastDay=sp[0];m.streak=sp[1];
     var gp=dayPair(r.gameXpDay,r.gameXpToday,l.gameXpDay,l.gameXpToday,60);
     m.gameXpDay=gp[0];m.gameXpToday=gp[1];
+    var pp=dayPair(r.pronXpDay,r.pronXpToday,l.pronXpDay,l.pronXpToday,30);
+    m.pronXpDay=pp[0];m.pronXpToday=pp[1];
     m.done=maxMap(r.done,l.done);
     m.tests=maxMap(r.tests,l.tests);
     m.srs=Object.assign({},r.srs||{});
@@ -174,21 +198,46 @@ function syncProgress(){
   var ref=authMod.fs.doc(authMod.db,'mf_users',user.uid);
   return authMod.fs.getDoc(ref).then(function(snap){
     var data=(snap.exists()&&snap.data())||{};
-    var remote=data.progress||{}, local=localProgress();
-    var merged=Object.assign({},remote,local);
-    ['mf.theme','mf.sitelang','mf.explain','mf.muted','mf.srsDir'].forEach(function(k){delete merged[k]});
-    if(remote['mf.state']||local['mf.state'])
-      merged['mf.state']=mergeState(remote['mf.state'],local['mf.state']);
+    var remoteAll=data.progress||{}, local=localProgress();
+    var remote={};SYNC_KEYS.forEach(function(k){
+      if(typeof remoteAll[k]==='string')remote[k]=remoteAll[k]});
+    var resetAt=function(str){try{return +JSON.parse(str||'{}').resetAt||0}catch(e){return 0}};
+    var lReset=resetAt(local['mf.state']),rReset=resetAt(remote['mf.state']);
+    var merged;
+    if(lReset>rReset)merged=Object.assign({},local);       /* reset/import wins whole */
+    else if(rReset>lReset)merged=Object.assign({},remote); /* other device reset wins */
+    else{
+      merged=Object.assign({},remote,local);
+      if(remote['mf.state']||local['mf.state'])
+        merged['mf.state']=mergeState(remote['mf.state'],local['mf.state']);
+      if(remote['mf.pron']||local['mf.pron'])
+        merged['mf.pron']=mergePron(remote['mf.pron'],local['mf.pron']);
+      if(remote['mf.gameBest']||local['mf.gameBest'])
+        merged['mf.gameBest']=mergeGameBest(remote['mf.gameBest'],local['mf.gameBest']);
+      /* srsDone+day are a pair (JSON strings compare lexicographically):
+         later day wins whole, same day takes the max count */
+      var rDay=remote['mf.srsDoneDay']||'',lDay=local['mf.srsDoneDay']||'';
+      if(rDay>lDay){merged['mf.srsDoneDay']=rDay;merged['mf.srsDone']=remote['mf.srsDone']}
+      else if(rDay&&rDay===lDay)
+        merged['mf.srsDone']=String(Math.max(parseInt(remote['mf.srsDone'])||0,
+          parseInt(local['mf.srsDone'])||0))
+    }
+    Object.keys(merged).forEach(function(k){if(merged[k]==null)delete merged[k]});
     var stateBefore=null;try{stateBefore=localStorage.getItem('mf.state')}catch(e){}
-    Object.keys(merged).forEach(function(k){try{if(localStorage.getItem(k)!==merged[k])localStorage.setItem(k,merged[k])}catch(e){}});
+    SYNC_KEYS.forEach(function(k){try{
+      if(merged[k]==null){if(rReset>lReset)localStorage.removeItem(k)}
+      else if(localStorage.getItem(k)!==merged[k])localStorage.setItem(k,merged[k]);
+    }catch(e){}});
     flag('mf.lastSyncAt',String(Date.now()));
     /* Stage 95: pulled progress must show now, not after reload, and
        must not be clobbered by stale in-memory state on next save. */
     try{if(merged['mf.state']&&merged['mf.state']!==stateBefore)
       window.dispatchEvent(new CustomEvent('mf:state-synced'))}catch(e){}
-    if(JSON.stringify(merged)===JSON.stringify(remote))return null; /* nothing new to save */
+    if(JSON.stringify(merged)===JSON.stringify(remote)&&Object.keys(remoteAll).length===Object.keys(remote).length)return null; /* nothing new to save */
+    /* no merge:true — a merged write would keep deleted progress
+       keys (mf.pron after reset) alive inside the remote map */
     return authMod.fs.setDoc(ref,{name:user.displayName||'',email:user.email||'',
-      photo:currentPhoto(),progress:merged,updatedAt:Date.now()},{merge:true});
+      photo:currentPhoto(),progress:merged,updatedAt:Date.now()});
   }).then(function(){if(!getFlag('mf.syncToastShown')){flag('mf.syncToastShown','1');toast('تقدمك اتحفظ في حسابك')}})
     .catch(function(){})
     .finally(function(){syncing=false;if(syncQueued){syncQueued=false;syncProgress()}});
@@ -369,7 +418,7 @@ function openModal(){
   var m=$('#loginModal');if(!m||!m.hidden)return;
   lastFocus=document.activeElement;
   m.hidden=false;document.body.classList.add('modal-open');
-  var b=$('#googleBtn');if(b)b.focus();
+  var b=$('#googleBtn');if(b&&!b.hidden)b.focus();else{var g=$('#gisBtn');if(g)g.setAttribute('tabindex','-1'),g.focus()}
   if(configured()){boot().catch(function(){});loadGIS().catch(function(){})}
 }
 function closeModal(){
@@ -448,7 +497,7 @@ function updateProfileFields(name,bio){
 }
 function updateName(name){return updateProfileFields(name,publicProfile?publicProfile.bio:'')}
 function updatePhoto(dataUrl){
-  if(!dataUrl||dataUrl.length>180000)return Promise.reject(new Error('photo-size'));
+  if(!dataUrl||dataUrl.length>180000||!/^data:image\/(jpeg|png|webp);base64,/.test(dataUrl))return Promise.reject(new Error('photo-size'));
   if(!publicProfile)publicProfile={name:(user&&user.displayName)||'',verified:isDev(user)};
   publicProfile.photo=dataUrl;
   if(user)cachePhoto(user.uid,dataUrl);
@@ -465,9 +514,16 @@ function requestVerification(){
   return boot().then(function(){
     if(!user)throw new Error('signed-out');
     if(isVerified(user))return 'verified';
-    return authMod.fs.setDoc(authMod.fs.doc(authMod.db,'mf_verify_requests',user.uid),
-      {uid:user.uid,name:user.displayName||'',photo:currentPhoto(),status:'pending',createdAt:Date.now()},{merge:true})
-      .then(function(){verifyStatus='pending';toast('طلب التوثيق اتبعت');return 'pending'});
+    if(verifyStatus==='pending')return 'pending';
+    return authMod.fs.getDoc(authMod.fs.doc(authMod.db,'mf_verify_requests',user.uid))
+     .then(function(snap){
+       if(snap.exists()){var st=snap.data().status;
+         if(st==='approved'){verifyStatus=null;return 'verified'}
+         if(st==='pending'){verifyStatus='pending';return 'pending'}}
+       return authMod.fs.setDoc(authMod.fs.doc(authMod.db,'mf_verify_requests',user.uid),
+        {uid:user.uid,name:user.displayName||'',photo:currentPhoto(),status:'pending',createdAt:Date.now()},{merge:true})
+        .then(function(){verifyStatus='pending';toast('طلب التوثيق اتبعت');return 'pending'});
+     });
   });
 }
 function listVerifyRequests(){
@@ -696,7 +752,13 @@ function blockUser(otherUid,requestId){
   return boot().then(function(){
     var u=requireUser();
     var ref=authMod.fs.doc(authMod.db,'mf_blocks',u.uid+'_'+otherUid);
-    return authMod.fs.setDoc(ref,{blockerUid:u.uid,blockedUid:otherUid,createdAt:Date.now()})
+    /* re-blocking: the block doc may already exist and rules deny
+       update, so check first (a missing doc may read-deny = absent) */
+    return authMod.fs.getDoc(ref).catch(function(){return null})
+      .then(function(snap){
+        if(snap&&snap.exists())return null;
+        return authMod.fs.setDoc(ref,{blockerUid:u.uid,blockedUid:otherUid,createdAt:Date.now()});
+      })
       .then(function(){
         if(requestId)return authMod.fs.setDoc(contactRef(requestId),
           {status:'blocked',updatedAt:Date.now(),decidedAt:Date.now()},{merge:true});
