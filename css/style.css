@@ -1259,7 +1259,7 @@ summary:active{filter:brightness(.96)}
    reveal. Concepts only — no third-party code/assets copied. All motion is
    transform/opacity/clip-path, reduced-motion safe, zero new downloads. */
 
-/* Theme flip (Stage 223, 1.8s): ready circular-reveal pattern, GPU-light.
+/* Theme flip (Stage 224, 0.8s): ready circular-reveal pattern, GPU-light.
    Small solid layers scaled by transform only; theme swaps hidden
    under the disc. No gradients, no universal transition freeze. */
 .theme-disc,.theme-ring{position:fixed;left:0;top:0;width:160px;height:160px;
@@ -1276,7 +1276,7 @@ html.theme-fx-dark .phero-img,html.theme-fx-light .phero-img{animation-play-stat
    classes start the morph at click, data-theme keeps the end state. */
 #themeBtn{position:relative;overflow:hidden}
 #themeBtn .icon{position:absolute;inset:0;margin:auto;
-  transition:transform 1.1s cubic-bezier(.22,1,.36,1),opacity .65s var(--ease)}
+  transition:transform .55s cubic-bezier(.22,1,.36,1),opacity .35s var(--ease)}
 #themeBtn .icon-moon{transform:rotate(0) scale(1);opacity:1}
 #themeBtn .icon-sun{display:block;transform:rotate(120deg) scale(.3);opacity:0}
 [data-theme=dark] #themeBtn .icon-moon,html.theme-fx-dark #themeBtn .icon-moon{display:block;transform:rotate(-120deg) scale(.3);opacity:0}
