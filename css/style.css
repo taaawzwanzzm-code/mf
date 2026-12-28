@@ -2394,7 +2394,7 @@ main{min-height:60vh}
 /* Stage 228: gentle PWA install prompt (ready app-install banner pattern) */
 .install-prompt{position:fixed;z-index:80;inset-inline:0;bottom:calc(14px + env(safe-area-inset-bottom));
  width:min(620px,calc(100% - 24px));margin-inline:auto;display:flex;align-items:center;gap:.85rem;
- padding:.85rem .95rem .85rem 3.35rem;background:color-mix(in srgb,var(--surface) 97%,transparent);
+ padding-block:.85rem;padding-inline:.95rem 3.35rem;background:color-mix(in srgb,var(--surface) 97%,transparent);
  color:var(--ink);border:1px solid color-mix(in srgb,var(--gold-bright) 34%,var(--line));
  border-radius:20px;box-shadow:var(--shadow-lift);opacity:0;transform:translateY(18px) scale(.985);
  pointer-events:none;transition:opacity .38s var(--ease),transform .38s var(--ease)}
@@ -2414,7 +2414,7 @@ main{min-height:60vh}
  display:grid;place-items:center;border:0;border-radius:11px;background:transparent;color:var(--muted)}
 .install-close:hover{background:var(--surface-2);color:var(--ink)}
 .install-close .icon{width:18px;height:18px;vertical-align:0}
-@media(max-width:560px){.install-prompt{align-items:flex-start;gap:.7rem;padding:.8rem .8rem .8rem 3.2rem}
+@media(max-width:560px){.install-prompt{align-items:flex-start;gap:.7rem;padding-block:.8rem;padding-inline:.8rem 3.2rem}
  .install-logo{width:46px;height:46px}.install-copy strong{font-size:.98rem}
  .install-copy span{font-size:.88rem}.install-actions{align-self:center}
  .install-go{padding:.5rem .75rem;font-size:.92rem}}
