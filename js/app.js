@@ -1,5 +1,5 @@
 'use strict';
-const MF_BUILD=230;
+const MF_BUILD=231;
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const LEVELS=['A1','A2','B1','B2','C1','C2'];
@@ -4799,6 +4799,59 @@ const backBtnEl=$('#backBtn');if(backBtnEl)backBtnEl.onclick=goBack;
  addEventListener('scroll',onScroll,{passive:true});onScroll()}
 window.addEventListener('hashchange',()=>{_userTouched=false;_userEngaged=false;router()});
 router();
+
+/* Stage 228: gentle PWA install prompt. Phone/tablet: stays on screen
+   until installed (or snoozed with "not now"). Windows/Mac/laptop:
+   appears briefly and disappears by itself after 10 seconds. */
+let _installEvent=null,_installEl=null,_installTimer=0,_installShown=false;
+const _installStandalone=()=>matchMedia('(display-mode: standalone)').matches||matchMedia('(display-mode: fullscreen)').matches||matchMedia('(display-mode: minimal-ui)').matches||navigator.standalone===true;
+const _installTouchDevice=()=>matchMedia('(pointer: coarse)').matches||((navigator.maxTouchPoints||0)>0&&Math.min(screen.width||innerWidth,innerHeight)<=1180);
+function _installMarkDone(){try{localStorage.setItem('mf.installPromptDone','1');localStorage.removeItem('mf.installPromptSnooze')}catch(e){}}
+function _installHide(snoozeDays){if(_installEl)_installEl.classList.remove('show');clearTimeout(_installTimer);
+ if(snoozeDays){try{localStorage.setItem('mf.installPromptSnooze',String(Date.now()+snoozeDays*864e5))}catch(e){}}
+ setTimeout(()=>{if(_installEl){_installEl.remove();_installEl=null}},450)}
+function _installCanShow(){try{
+  if(localStorage.getItem('mf.installPromptDone')==='1')return false;
+  if(+localStorage.getItem('mf.installPromptSnooze')>Date.now())return false}catch(e){}
+ if(_installStandalone()){_installMarkDone();return false}
+ return true}
+function _installShow(){if(_installShown||_installEl||!_installCanShow())return;
+ if(document.hidden||examLock||($('#loginModal')&&!$('#loginModal').hidden)){setTimeout(_installShow,2500);return}
+ _installShown=true;
+ const touch=_installTouchDevice(),ios=/iPad|iPhone|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&(navigator.maxTouchPoints||0)>1);
+ const el=document.createElement('aside');el.className='install-prompt';el.id='installPrompt';
+ el.setAttribute('role','complementary');el.setAttribute('aria-label','تثبيت MF على الشاشة');
+ el.innerHTML=`<img class="install-logo" src="assets/logo-mf-book-sm.png?v=${MF_BUILD}" alt="MF" width="54" height="61">
+  <div class="install-copy"><strong>ثبّت MF على شاشتك</strong>
+  <span>افتحه بسرعة زي التطبيق، وكمّل مذاكرتك من نفس المكان.</span>
+  <small class="install-help" hidden></small></div>
+  <div class="install-actions">
+   <button type="button" class="btn gold install-go">ثبّت التطبيق</button>
+   <button type="button" class="install-later">مش دلوقتي</button>
+  </div>
+  <button type="button" class="install-close" aria-label="إغلاق تنبيه التثبيت"><svg class="icon" aria-hidden="true"><use href="#i-close"/></svg></button>`;
+ document.body.appendChild(el);_installEl=el;
+ requestAnimationFrame(()=>requestAnimationFrame(()=>el.classList.add('show')));
+ applySiteLang();
+ const help=el.querySelector('.install-help'),go=el.querySelector('.install-go');
+ const snooze=()=>_installHide(7);
+ el.querySelector('.install-close').onclick=snooze;
+ el.querySelector('.install-later').onclick=snooze;
+ go.onclick=async()=>{if(_installEvent){const ev=_installEvent;_installEvent=null;go.disabled=true;
+    try{ev.prompt();const choice=await ev.userChoice;
+     if(choice&&choice.outcome==='accepted'){_installMarkDone();_installHide(0);toast('تمام، MF بيتم تثبيته على شاشتك')}
+     else{go.disabled=false;_installHide(7)}}
+    catch(e){go.disabled=false;help.hidden=false;help.textContent='افتح قائمة المتصفح واختار «تثبيت التطبيق» أو «إضافة إلى الشاشة الرئيسية».';applySiteLang()}
+    return}
+   help.hidden=false;
+   help.textContent=ios?'من Safari: دوس زر المشاركة، وبعدين «إضافة إلى الشاشة الرئيسية».':'افتح قائمة المتصفح واختار «تثبيت التطبيق» أو «إضافة إلى الشاشة الرئيسية».';
+   applySiteLang()};
+ if(!touch)_installTimer=setTimeout(()=>_installHide(7),10000)}
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();_installEvent=e;setTimeout(_installShow,900)});
+addEventListener('appinstalled',()=>{_installMarkDone();_installHide(0);toast('تمام، MF اتثبت على شاشتك')});
+if(navigator.getInstalledRelatedApps)navigator.getInstalledRelatedApps().then(apps=>{if(apps&&apps.length){_installMarkDone();_installHide(0)}}).catch(()=>{});
+setTimeout(_installShow,1800);
+
 /* Stage 53: idle preload capped to ~155KB small files (see idlePreload);
    data loads on demand per route. SW registers after load, off the
    critical path, so first paint/interaction are never competing with it. */
