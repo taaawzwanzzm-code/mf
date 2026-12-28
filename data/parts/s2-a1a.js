@@ -99,7 +99,7 @@ reading:{fr:"Karim est étudiant à l'université. Son professeur est une femme 
 writing:{prompt:"اكتب 5 جمل تعرّف فيهم 3 أشخاص حواليك (جار، زميل، مدرس...) وتقول حاجة عن شكلهم أو جسمهم، واستخدم le/la/un/une صح.",model:"Mon voisin s'appelle Omar et il est très gentil. Sa femme est professeur dans une école. J'ai un collègue drôle au bureau. Le patron est sérieux, mais il aide les étudiants. Ma sœur a les yeux verts et les mains fines."},
 exercises:[
 {q:"إيه معنى «le voisin»؟",options:["الزميل","الجار","المدير","الطالب"],answer:1,why:"voisin يعني جار، وجارته voisine."},
-{q:"إزاي تقول «دي مدرّسة» بالفرنساوي؟",options:["C'est un professeur.","C'est une professeur.","C'est la professeurs."],answer:1,why:"professeur بتتقال للست كمان، والأداة une بتوضح إنها ست."},
+{q:"إزاي تقول «دي مدرّسة» بالفرنساوي؟",options:["C'est un professeur.","C'est une professeure.","C'est la professeurs."],answer:1,why:"للمؤنث بنقول une professeure، والأداة une بتوضح إنها ست."},
 {q:"كمّل: ___ yeux de ma mère sont noirs.",options:["Le","La","Les"],answer:2,why:"yeux جمع، فالأداة les."},
 {q:"«la jambe» مذكر ولا مؤنث؟",options:["مذكر","مؤنث"],answer:1,why:"بنقول la jambe، فهي مؤنث."},
 {q:"في الحوار، الست اللي معاها الطفل بتشتغل إيه؟",options:["مدرّسة","مش مذكور، جوزها هو المدرس","مديرة"],answer:1,why:"الحوار قال إن جوزها هو المدرس، وشغلها هي مش مذكور."},

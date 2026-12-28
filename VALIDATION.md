@@ -1280,3 +1280,67 @@ Stage 111: data file cap 1750->1900KB for audio-map.js (18,121 entries, lazy-loa
   vocab/curricula — 0 page errors, 0 overflow; deep-vocab steps
   opened and new examples/gender chips verified rendered; dictionary
   shows 11408. No commit/build bump (parent decides).
+
+## Round 28 — exercises/skills/EN-meanings/phonetics/certificates (2026-12-28)
+- Exercises: automated pass over 2,577 lesson-bank items (72 units:
+  bespoke 12–15/unit, grammar quiz, deep exercises, reading-comp,
+  practice31 drills, gram75, found35) + 32,400 simulated generated
+  exam items (listening doc/order/TF-justify, reading doc/TF-justify/
+  sentence-matching). 0 empty prompts, 0 duplicate options, 0 invalid
+  answer indices, 0 missing explanations; 1,310 fill-blank (10
+  multi-blank, all solvable), 144 typed-input (accept list + why on
+  all), 72 listening (audio word = answer on all), gender/meaning
+  questions cross-checked against vocab tables (synonyms only).
+  No true ordering/matching lesson type exists; ordering = first/last
+  sentence listening, matching = sentence completion (unique tails,
+  reconstructable) + memory game. FIXED: 2 deep exercises duplicated
+  the same unit's bespoke item verbatim (B1-3 subjonctif, B1-6 futur
+  antérieur) — replaced with new variants; A1-3 answer now
+  «une professeure»; latent generated-lesson gender question was
+  unsolvable for A1-6/7/8 (no gendered vocab) — now skipped there
+  (all 72 units currently use bespoke sets). Leftover: correct option
+  is the unique longest in 47.2% of MC (length cue; options are
+  shuffled, distractor rewrite is a content round of its own).
+- Skills per lesson: all 72 units have core dialogue (8 lines),
+  reading (57–119 words avg by level) + Arabic, writing prompt+model,
+  deep dialogue (10 lines, listening + dictation steps), deep reading
+  (124–255 words) + Arabic, RC questions, phrases, tasks84 production
+  (216 tasks, all prompts+models, model word counts in range).
+  Objective/explain/writing/reading/dialogue/deep texts are 72/72
+  unique — no template filler. Instructions clear Egyptian Arabic.
+  Fusha sample (15 strings): meaning preserved overall; FIXED lexicon
+  gaps (من غير ما→دون أن, تبص على→تنظر إلى, دوس تحقق→اضغط تحقق,
+  بالظبط→بالضبط, ودنك→أذنك, +7). Known Fusha limits remain
+  (عايز person ambiguity, تاني again/other). EN sample: UI/lesson
+  list translate (headless verified, LTR), but effective
+  objective/explain/writing-prompt/grammar-when/form texts (360
+  strings, ~100k chars, parts overrides) are NOT in en.js — EN mode
+  shows fragment MT there. Honest leftover: batch-translate by level
+  in coming rounds; base-template versions in dict do not cover them.
+- EN meanings: 305 pronoun-start core+deep vocab meanings fixed via
+  appended overrides in data/en.js (263 hand-written incl. egregious/
+  profane MT: déconner, banaliser, le tiers, la cantine, le meurtre,
+  tenir à quelqu'un…; 42 safe auto infinitive transforms, sample-50
+  verified, 2 auto bugs caught: dies→die, second-verb agreement).
+  Pronoun-start vocab meanings 305→1 (force est de constater, correct
+  as-is). Keys are vocab meanings only; UI strings untouched.
+- Phonetics: SOUNDS examples/IPA/liaison/nasal sets verified correct;
+  ill now «غالبًا ي» (ville/mille exception), /y/ tip now rounded-lips
+  articulation. Alphabet FIXED misleading letter names: G ژه vs J جي,
+  P پيه (voiceless, was same as B), Q كو مضمومة (was /ku/), V فيه.
+  Pronunciation sound tips checked accurate for Arabic speakers.
+- Certificates headless (390px, seeded B1 87% dated 2026-11-15):
+  level page shows saved cert, PNG download works (1600×1131,
+  184,558 bytes), canvas visually verified name/level/score and
+  ORIGINAL date kept on re-download (15 novembre 2026), share text
+  French with no URL, internal/non-official disclaimer on cert.
+  Saved-certs list is in signed-in profile; guests re-download from
+  the level page.
+- Stamps: en.js, found35-a, deep-b1 -> ?v=197 (changed lazy files);
+  parts/s2-a1a rides MF_BUILD. Tests: minify-js.sh; node --check
+  app/app.min + changed data; budgets OK (app.min 363.3/368,
+  auth.min 29.5/30, css 121.8/126, precache 594.1/610, 19,847 files,
+  no new files); headless Chrome 390px home/level B1/profile/lesson
+  B1-3+B1-6+A1-3+A1-1(EN)/foundation A1/sounds — 0 JS errors
+  (3 external tunnel failures, sandbox has no network), 0 overflow.
+  No commit/build bump (parent decides).

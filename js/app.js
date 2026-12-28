@@ -1,5 +1,5 @@
 'use strict';
-const MF_BUILD=196;
+const MF_BUILD=197;
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const LEVELS=['A1','A2','B1','B2','C1','C2'];
@@ -183,6 +183,9 @@ let toastT;function toast(m){const t=$('#toast');t.textContent=m;t.classList.add
    dialectal turns of phrase may remain. */
 let explainMode=store.get('explain','eg')==='fusha'?'fusha':'eg';
 const FUSHA_PHRASES=[
+['من غير ما','دون أن'],['تبص على','تنظر إلى'],['هتتسجل','ستُسجَّل'],['يرجعلك','يعود إليك'],
+['دوس تحقق','اضغط تحقق'],['بالظبط','بالضبط'],['براحتك','على مهلك'],['بطّئه','أبطئه'],
+['ودنك','أذنك'],['قريته','قرأته'],['وانت','وأنت'],['فطارك','فطورك'],
 ['من حيث وقفت','من حيث توقفت'],['على قد مستواك','بما يناسب مستواك'],['على قد','بقدر'],
 ['خد بالك','انتبه'],['خلي بالك','انتبه'],['خليك','كن'],['ما تنساش','لا تنسَ'],['متنساش','لا تنسَ'],
 ['ما تقفش','لا تتوقف'],['متقفش','لا تتوقف'],['ما تخافش','لا تخف'],['متخافش','لا تخف'],
@@ -323,7 +326,7 @@ function ensureEnDict(){
  if(_enLoading)return _enLoading;
  _enLoading=new Promise(res=>{
   const sc=document.createElement('script');
-  sc.src='data/en.js?v=196';sc.async=true;
+  sc.src='data/en.js?v=197';sc.async=true;
   let done=false;const fin=ok=>{if(done)return;done=true;
    if(!ok)_enLoading=null;res(ok)};
   sc.onload=()=>{_enDict=window.MF_EN||{};fin(true)};
@@ -510,8 +513,8 @@ let muted=store.get('muted',false)===true;
 /* Stage 22: heavy data (deep vocab, culture, reading-comp, extra phrases,
    audio map ≈1.9MB) loads after first paint / on demand, not upfront.
    The service worker still precaches it in the background for offline. */
-const MF_LAZY={audio:'data/audio-map.js?v=180',extra:'data/extra.js?v=129',culture:'data/culture.js?v=196',rc:'data/reading-comp.js?v=129',
- libA:'data/library-a.js?v=196',libX:'data/library-extra.js?v=129',slang:'data/slang.js?v=129',libB:'data/library-b.js?v=129',libC:'data/library-c.js?v=129',lib31a:'data/library31-a.js?v=129',lib31b:'data/library31-b.js?v=129',lib51:'data/library51.js?v=129',lib73:'data/library73.js?v=129',practice:'data/practice31.js?v=165',foundA:'data/found35-a.js?v=196',foundB:'data/found35-b.js?v=129',foundC:'data/found35-c.js?v=196',deepA1:'data/deep-a1.js?v=196',deepA2:'data/deep-a2.js?v=196',deepB1:'data/deep-b1.js?v=196',deepB2:'data/deep-b2.js?v=196',deepC1:'data/deep-c1.js?v=196',deepC2:'data/deep-c2.js?v=196',freedict:'data/free-dict.js?v=129',gram75:'data/gram75.js?v=129',exam78:'data/exam78.js?v=196',tasks84:'data/tasks84.js?v=196',hours110:'data/hours110.js?v=129',lib110:'data/library110.js?v=129',curricula:'data/curricula114.js?v=196'};
+const MF_LAZY={audio:'data/audio-map.js?v=180',extra:'data/extra.js?v=129',culture:'data/culture.js?v=197',rc:'data/reading-comp.js?v=129',
+ libA:'data/library-a.js?v=197',libX:'data/library-extra.js?v=129',slang:'data/slang.js?v=129',libB:'data/library-b.js?v=129',libC:'data/library-c.js?v=129',lib31a:'data/library31-a.js?v=129',lib31b:'data/library31-b.js?v=129',lib51:'data/library51.js?v=129',lib73:'data/library73.js?v=129',practice:'data/practice31.js?v=165',foundA:'data/found35-a.js?v=197',foundB:'data/found35-b.js?v=129',foundC:'data/found35-c.js?v=197',deepA1:'data/deep-a1.js?v=197',deepA2:'data/deep-a2.js?v=197',deepB1:'data/deep-b1.js?v=197',deepB2:'data/deep-b2.js?v=197',deepC1:'data/deep-c1.js?v=197',deepC2:'data/deep-c2.js?v=197',freedict:'data/free-dict.js?v=129',gram75:'data/gram75.js?v=129',exam78:'data/exam78.js?v=197',tasks84:'data/tasks84.js?v=197',hours110:'data/hours110.js?v=129',lib110:'data/library110.js?v=129',curricula:'data/curricula114.js?v=197'};
 const _lazyDone={},_lazyLoaded={};
 /* Stage 53 load safeguards: every dynamic script gets a 20s timeout and
    one retry; failure resolves false (never hangs, never loops) and the
@@ -874,8 +877,8 @@ function generatedLessonExercises(lv,u){const v=u.vocab,ex=[];
  const lw=v[2],lopts=optsFor(lw.fr,v.map(x=>x.fr));
  mk('اسمع واختر الكلمة اللي سمعتها:',lopts,lopts.indexOf(lw.fr),`الكلمة هي ${lw.fr} ومعناها ${lw.ar}.`,{audio:lw.audio,audioText:lw.base});
  (u.grammar.quiz||[]).slice(0,2).forEach(q=>mk(`<span class="fr" lang="fr">${esc(q.q)}</span>`,q.o,q.a,q.why));
- const gw=v.find(w=>w.gender==='مذكر'||w.gender==='مؤنث')||v[0];
- mk(`كلمة <span class="fr" lang="fr">${esc(gw.base)}</span> مذكر ولا مؤنث؟`,['مذكر','مؤنث'],gw.gender==='مؤنث'?1:0,`الصواب: ${gw.fr} (${gw.gender}).`);
+ const gw=v.find(w=>w.gender==='مذكر'||w.gender==='مؤنث');
+ if(gw)mk(`كلمة <span class="fr" lang="fr">${esc(gw.base)}</span> مذكر ولا مؤنث؟`,['مذكر','مؤنث'],gw.gender==='مؤنث'?1:0,`الصواب: ${gw.fr} (${gw.gender}).`);
  ex.push({type:'input',q:`اكتب بالفرنساوي كلمة معناها «${esc(v[5].ar)}» (من غير أداة التعريف):`,accept:[v[5].base,v[5].fr],why:`الإجابة: ${v[5].fr}.`});
  const dw=v[7],dopts=optsFor(dw.ar,v.map(x=>x.ar));
  mk(`في الحوار والقراءة، كلمة <span class="fr" lang="fr">${esc(dw.base)}</span> معناها إيه؟`,dopts,dopts.indexOf(dw.ar),`معناها «${dw.ar}».`);
@@ -2227,7 +2230,7 @@ const PRON_SOUND_TIPS={'/ɑ̃/':'صوت أنفي an/en — من المناخير
  '/ɔ̃/':'صوت أنفي on — شفايف مدوّرة والصوت من المناخير',
  '/ɛ̃/':'صوت أنفي in/ain — خفيف ومن المناخير',
  '/œ̃/':'صوت أنفي un — من المناخير بشفايف مدوّرة',
- '/y/':'حرف u الضيق — ضيّق شفايفك وقول «ي»',
+ '/y/':'حرف u الضيق — ضم شفايفك زي «و» وقول «إي»',
  '/u/':'صوت ou — «و» واضحة بشفايف مدوّرة',
  '/wɛ̃/':'صوت oin — «وا» أنفية',
  
@@ -2790,7 +2793,7 @@ const SOUNDS=[
   ['Les amis arrivent.','الأصحاب جايين. (les‿amis)'],['Nous avons un examen.','عندنا امتحان. (nous‿avons)'],
   ['Vous êtes en retard.','إنتو متأخرين. (vous‿êtes)'],['Un petit enfant joue.','طفل صغير بيلعب. (petit‿enfant)'],
   ['Ils ont deux enfants.','عندهم طفلين. (deux‿enfants)'],['Mon ami habite ici.','صاحبي ساكن هنا. (mon‿ami)']]],
- ['الحروف الصامتة والإملاء','آخر حرف غالبًا صامت، وتركيبات ثابتة: eau=«و»، ou=«و»، oi=«وا»، gn=«ني»، ill=«ي»، ch=«ش»، qu=«ك».',[
+ ['الحروف الصامتة والإملاء','آخر حرف غالبًا صامت، وتركيبات ثابتة: eau=«و»، ou=«و»، oi=«وا»، gn=«ني»، ill غالبًا «ي»، ch=«ش»، qu=«ك».',[
   ['Le petit chat est trop gros.','القط الصغير تخين قوي.'],['Beaucoup de gens parlent français.','ناس كتير بتتكلم فرنساوي.'],
   ['La fille travaille à la montagne.','البنت بتشتغل في الجبل.'],['Pourquoi tu pars ce soir ?','ليه مسافر الليلة؟'],
   ['Qui cherche trouve.','اللي يدور يلاقي.'],['Chaque chose a son temps.','كل حاجة ليها وقتها.']]],
