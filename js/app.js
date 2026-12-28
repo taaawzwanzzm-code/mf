@@ -1,5 +1,5 @@
 'use strict';
-const MF_BUILD=197;
+const MF_BUILD=198;
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const LEVELS=['A1','A2','B1','B2','C1','C2'];
@@ -200,8 +200,8 @@ const FUSHA_PHRASES=[
 ['بالهنا والشفا','بالهناء والشفاء'],['صباح الخير','صباح الخير'],['أهلًا بيك','أهلًا بك'],
 ['أهلا بيك','أهلًا بك'],['أهلًا بيكم','أهلًا بكم'],['شكرًا جدًا','شكرًا جزيلًا'],
 ['تمام جدًا','حسنًا جدًا'],['قريب جدًا','قريب جدًا'],['لسه محتاجة','ما تزال تحتاج'],
-['لسه ما','لم'],['لسه','ما يزال'],['عشان كده','لذلك'],['عشان','لأن'],['علشان','لأن'],
-['إزاي','كيف'],['ازاي','كيف'],['إيه','ما'],['ايه','ما'],['ليه','لماذا'],['فين','أين'],
+['لسه ما','لم'],['لسه','ما يزال'],['عشان كده','لذلك'],['عشان','لكي'],['علشان','لكي'],
+['إزاي','كيف'],['ازاي','كيف'],['إيه','ماذا'],['ايه','ماذا'],['ليه','لماذا'],['فين','أين'],
 ['امتى','متى'],['إمتى','متى'],['دلوقتي','الآن'],['دلوقت','الآن'],['كده','هكذا'],
 ['أوي','جدًا'],['اوي','جدًا'],['خالص','تمامًا'],['كمان','أيضًا'],['برضه','أيضًا'],['برده','أيضًا'],
 ['عايز','تريد'],['عاوز','تريد'],['عايزة','تريد'],['عايزين','تريدون'],['عايزك','أريدك'],
@@ -210,8 +210,8 @@ const FUSHA_PHRASES=[
 ['فيه','فيه'],['عنده','لديه'],['عندك','لديك'],['معاك','معك'],['معاه','معه'],['معاها','معها'],
 ['ليك','لك'],['ليه هو','له'],['عليك','عليك'],['منك','منك'],['بيك','بك'],
 ['ده','هذا'],['دي','هذه'],['دول','هؤلاء'],['اللي','الذي'],['اللى','الذي'],
-['كده كده','على أي حال'],['يعني','أي'],['طيب','حسنًا'],['ماشي','حسنًا'],['تمام','حسنًا'],
-['بس','فقط'],['مش','ليس'],['مو','ليس'],['لأ','لا'],['أيوه','نعم'],['ايوه','نعم'],
+['كده كده','على أي حال'],['يعني','يعني'],['طيب','حسنًا'],['ماشي','حسنًا'],['تمام','حسنًا'],
+['بس','لكن'],['مش','ليس'],['مو','ليس'],['لأ','لا'],['أيوه','نعم'],['ايوه','نعم'],
 ['أهلا','أهلًا'],['مرحبا','مرحبًا'],['يلا','هيا'],['يالا','هيا'],['بسرعة','بسرعة'],
 ['شوية','قليلًا'],['حبة','قليلًا'],['كتير','كثيرًا'],['قليل','قليلًا'],['كبير','كبير'],
 ['صغير','صغير'],['حلو','جميل'],['وحش','سيئ'],['كويس','جيد'],['كويّس','جيد'],
@@ -275,19 +275,42 @@ const FUSHA_PHRASES=[
 ['واحدة واحدة','واحدةً واحدةً'],['خطوة خطوة','خطوةً خطوةً'],['يوم يوم','يومًا بعد يوم'],
 ['كل يوم','كل يوم'],['كل أسبوع','كل أسبوع'],['كل شهر','كل شهر'],
 ['من دلوقتي','من الآن'],['لحد دلوقتي','حتى الآن'],['قبل كده','قبل ذلك'],['بعد كده','بعد ذلك'],
-['مع كده','مع ذلك'],['غير كده','غير ذلك'],['زي كده','مثل ذلك'],['كده تمام','هكذا حسنًا']];
+['مع كده','مع ذلك'],['غير كده','غير ذلك'],['زي كده','مثل ذلك'],['كده تمام','هكذا حسنًا'],
+/* Round 29: frequent leftovers from A1/C1 lesson-page sample. */
+['مش بس','ليس فقط'],['إيه اللي','ما الذي'],['ايه اللي','ما الذي'],['إيه معنى','ما معنى'],['إيه هو','ما هو'],['إيه هي','ما هي'],
+['احنا','نحن'],['إنت','أنت'],['انت','أنت'],['انتوا','أنتم'],['جعان','جائع'],['تعبان','متعب'],['زعلان','حزين'],['تخين','سمين'],
+['شغال','يعمل'],['بيشتغل','يعمل'],['بتشتغل','تعمل'],['بيشتغلوا','يعملون'],['أوض','غرف'],['أوضها','غرفها'],['حاجاتك','أغراضك'],
+['لحاجات','لأشياء'],['الفرنساوي','الفرنسية'],['الفرنساويين','الفرنسيين'],['بنقولها','نقولها'],['بنقول','نقول'],['بنستخدم','نستخدم'],
+['بنحط','نضع'],['بنزود','نضيف'],['بناخد','نأخذ'],['بنعمل','نفعل'],['بنتكلم','نتحدث'],['بنتعلم','نتعلم'],['بنروح','نذهب'],
+['بنيجي','نأتي'],['بنحب','نحب'],['بياخد','يأخذ'],['بتاخد','تأخذ'],['بتفضل','تظل'],['بيفضل','يظل'],['بتيجي','تأتي'],
+['بتحب','تحب'],['بتصحى','تستيقظ'],['بيصحى','يستيقظ'],['بيغيّر','يغيّر'],['بتغيّر','تغيّر'],['بتقلب','تتحول'],['بيقلب','يتحول'],
+['ليها','لها'],['ليهم','لهم'],['بتستخدمه','تستخدمه'],['بيستخدمه','يستخدمه'],['بتوصف','تصف'],['بيوصف','يصف'],['توصف','تصف'],
+['بتقول','تقول'],['بيقول','يقول'],['بيبقوا','يصبحون'],['بتروح','تذهب'],['بتدرس','تدرس'],['بيدرس','يدرس'],['بتتفق','تتفق'],
+['بيتفق','يتفق'],['بتتحول','تتحول'],['بيتحول','يتحول'],['بيحمي','يحمي'],['بيفرض','يفرض'],['بتنقل','تنقل'],['بينقل','ينقل'],
+['بيخنق','يخنق'],['بيتراجع','يتراجع'],['بتظهر','تظهر'],['بيظهر','يظهر'],['بتتكتب','تُكتب'],['بتتغير','تتغير'],['بيتغير','يتغير'],
+['ممكن','يمكن'],['تيجي','تأتي'],['ييجي','يأتي'],['لما','عندما'],['ساكتة','صامتة'],['ساكت','صامت'],['بتتلزق','تلتصق'],
+['التاني','الثاني'],['التانية','الثانية'],['الضهر','الظهر'],['كام','كم'],['مين اللي','من الذي'],['مين','من'],['بتشرب','تشرب'],
+['بيلبس','يلبس'],['قاعد','جالس'],
+['غلط','خطأ'],['ونص','ونصف'],
+
+
+['بيوصل','يصل'],['بيرجع','يعود'],
+['تتكلم','تتحدث'],['يتكلم','يتحدث'],['نتكلم','نتحدث'],['أتكلم','أتحدث'],['لما يعني','عندما يعني'],['عشان حرف','لأن بعده حرف'],['هي بس','هي فقط'],['بس في','فقط في']];
 /* Stage 92 perf: regexes precompiled once + conversion cache. The old
    code rebuilt ~330 RegExps per Arabic text node, and the observer
    below re-ran on its own edits — entry froze in Fusha mode. */
+/* Round 29: optional و/ف clitic prefix — ومش/وكمان/وإيه never
+   converted before because the clitic blocked the word boundary;
+   boundary is Arabic letters only, so ؟/، no longer block either. */
 const FUSHA_SORTED=[...FUSHA_PHRASES].sort((a,b)=>b[0].length-a[0].length)
- .map(([eg,fu])=>[eg,fu,new RegExp('(?<![\u0600-\u06FF])'+eg.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+'(?![\u0600-\u06FF])','g')]);
+ .map(([eg,fu])=>[eg,fu,new RegExp('(?<![\u0621-\u065F\u066E-\u06D3])([وف])?'+eg.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+'(?![\u0621-\u065F\u066E-\u06D3])','g')]);
 const _fushaCache=new Map();
 function fushaConvert(s){
  if(!/[\u0600-\u06FF]/.test(s))return s;
  const hit=_fushaCache.get(s);if(hit!==undefined)return hit;
  let out=s;
  for(const [eg,fu,re] of FUSHA_SORTED){
-  if(out.includes(eg))out=out.replace(re,fu);
+  if(out.includes(eg))out=out.replace(re,(m,pre)=>(pre||'')+fu);
  }
  if(_fushaCache.size>3000)_fushaCache.clear();
  _fushaCache.set(s,out);return out}
@@ -326,7 +349,7 @@ function ensureEnDict(){
  if(_enLoading)return _enLoading;
  _enLoading=new Promise(res=>{
   const sc=document.createElement('script');
-  sc.src='data/en.js?v=197';sc.async=true;
+  sc.src='data/en.js?v=198';sc.async=true;
   let done=false;const fin=ok=>{if(done)return;done=true;
    if(!ok)_enLoading=null;res(ok)};
   sc.onload=()=>{_enDict=window.MF_EN||{};fin(true)};
@@ -513,8 +536,8 @@ let muted=store.get('muted',false)===true;
 /* Stage 22: heavy data (deep vocab, culture, reading-comp, extra phrases,
    audio map ≈1.9MB) loads after first paint / on demand, not upfront.
    The service worker still precaches it in the background for offline. */
-const MF_LAZY={audio:'data/audio-map.js?v=180',extra:'data/extra.js?v=129',culture:'data/culture.js?v=197',rc:'data/reading-comp.js?v=129',
- libA:'data/library-a.js?v=197',libX:'data/library-extra.js?v=129',slang:'data/slang.js?v=129',libB:'data/library-b.js?v=129',libC:'data/library-c.js?v=129',lib31a:'data/library31-a.js?v=129',lib31b:'data/library31-b.js?v=129',lib51:'data/library51.js?v=129',lib73:'data/library73.js?v=129',practice:'data/practice31.js?v=165',foundA:'data/found35-a.js?v=197',foundB:'data/found35-b.js?v=129',foundC:'data/found35-c.js?v=197',deepA1:'data/deep-a1.js?v=197',deepA2:'data/deep-a2.js?v=197',deepB1:'data/deep-b1.js?v=197',deepB2:'data/deep-b2.js?v=197',deepC1:'data/deep-c1.js?v=197',deepC2:'data/deep-c2.js?v=197',freedict:'data/free-dict.js?v=129',gram75:'data/gram75.js?v=129',exam78:'data/exam78.js?v=197',tasks84:'data/tasks84.js?v=197',hours110:'data/hours110.js?v=129',lib110:'data/library110.js?v=129',curricula:'data/curricula114.js?v=197'};
+const MF_LAZY={audio:'data/audio-map.js?v=180',extra:'data/extra.js?v=129',culture:'data/culture.js?v=198',rc:'data/reading-comp.js?v=129',
+ libA:'data/library-a.js?v=198',libX:'data/library-extra.js?v=129',slang:'data/slang.js?v=129',libB:'data/library-b.js?v=129',libC:'data/library-c.js?v=129',lib31a:'data/library31-a.js?v=129',lib31b:'data/library31-b.js?v=129',lib51:'data/library51.js?v=129',lib73:'data/library73.js?v=129',practice:'data/practice31.js?v=165',foundA:'data/found35-a.js?v=198',foundB:'data/found35-b.js?v=129',foundC:'data/found35-c.js?v=198',deepA1:'data/deep-a1.js?v=198',deepA2:'data/deep-a2.js?v=198',deepB1:'data/deep-b1.js?v=198',deepB2:'data/deep-b2.js?v=198',deepC1:'data/deep-c1.js?v=198',deepC2:'data/deep-c2.js?v=198',freedict:'data/free-dict.js?v=129',gram75:'data/gram75.js?v=129',exam78:'data/exam78.js?v=198',tasks84:'data/tasks84.js?v=198',hours110:'data/hours110.js?v=129',lib110:'data/library110.js?v=129',curricula:'data/curricula114.js?v=198'};
 const _lazyDone={},_lazyLoaded={};
 /* Stage 53 load safeguards: every dynamic script gets a 20s timeout and
    one retry; failure resolves false (never hangs, never loops) and the
@@ -748,6 +771,10 @@ function syncSettingsControls(themeArg){
   o.classList.toggle('on',on);o.setAttribute('aria-pressed',String(on));
   const c=o.querySelector('.settings-opt-check');if(c)c.innerHTML=on?icon('check'):''});
  segSync('[data-theme-opt]',theme);segSync('[data-sound-opt]',muted?'off':'on');
+ /* Disclosure rows: the visible value follows the chosen option. */
+ $$('.settings-row').forEach(row=>{const on=row.querySelector('.settings-opt.on'),
+  lab=row.querySelector('.settings-current-label');
+  if(on&&lab)lab.textContent=on.querySelector('span').textContent});
  const ti=$('[data-settings-icon="theme"]');if(ti)ti.innerHTML=icon(theme==='dark'?'moon':'sun');
  const si=$('[data-settings-icon="sound"]');if(si)si.innerHTML=icon(muted?'volx':'volume')}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-theme-opt]');if(!b)return;
@@ -755,6 +782,22 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-theme-opt]
 document.addEventListener('click',e=>{const b=e.target.closest('[data-sound-opt]');if(!b)return;
  muted=b.dataset.soundOpt==='off';store.set('muted',muted);syncSettingsControls();
  toast(muted?'أصوات التنبيه مقفولة':'أصوات التنبيه شغالة')});
+/* Settings disclosure rows (ready iOS/Android pattern): tap the
+   chosen value + small chevron to reveal the other choice; picking
+   one collapses the row back to just the chosen value. */
+document.addEventListener('click',e=>{
+ const tg=e.target.closest('[data-settings-toggle]');
+ if(tg){const opts=tg.nextElementSibling,open=opts&&!opts.hidden;
+  $$('.settings-opts').forEach(o=>{o.hidden=true});
+  $$('[data-settings-toggle]').forEach(b=>b.setAttribute('aria-expanded','false'));
+  if(opts&&!open){opts.hidden=false;tg.setAttribute('aria-expanded','true')}return}
+ const opt=e.target.closest('.settings-opts .settings-opt');
+ if(opt){const row=opt.closest('.settings-row'),opts=opt.closest('.settings-opts');
+  if(opts)opts.hidden=true;
+  const tg2=row&&row.querySelector('[data-settings-toggle]');
+  if(tg2)tg2.setAttribute('aria-expanded','false');
+  const lab=row&&row.querySelector('.settings-current-label');
+  if(lab)lab.textContent=opt.querySelector('span').textContent}});
 /* Stage 151: side drawer deleted entirely — the gear opens the
    full settings page; no slide-in panel anywhere. */
 syncTop();
@@ -772,12 +815,19 @@ const sample=(a,n,ex)=>{const out=[],used=new Set();let g=0;
   if(!used.has(i)){used.add(i);if(a[i]!==ex)out.push(a[i])}}
  return out.length<n?[...out,...shuffle(a.filter(x=>x!==ex&&!out.includes(x)))].slice(0,n):out};
 /* Stage 93: distractors deduped by displayed word; questions sampled
-   without replacement (used-set) in exams/sections. */
+   without replacement (used-set) in exams/sections.
+   Round 29: length cue — the correct option was the unique longest
+   far too often, so from a random candidate set we prefer distractors
+   whose length is close to the answer's (jitter keeps it from always
+   picking the very closest / making the answer the shortest). */
 const optsFor=(correct,pool,n=3)=>{const out=[correct];
- if(pool.length){const seen=new Set([correct]);let guard=0;
-  while(out.length<=n&&guard++<pool.length*4+40){
-   const v=pool[Math.random()*pool.length|0];
-   if(seen.has(v))continue;seen.add(v);out.push(v)}
+ if(pool.length){const seen=new Set([correct]),cand=[];
+  const tries=pool.length<=24?pool.length:24;
+  for(let i=0;i<tries;i++){const v=pool.length<=24?pool[i]:pool[Math.random()*pool.length|0];
+   if(seen.has(v))continue;seen.add(v);cand.push(v)}
+  const cl=String(correct).length;
+  cand.map(v=>[Math.abs(String(v).length-cl)+Math.random()*(8+cl*2),v])
+   .sort((a,b)=>a[0]-b[0]).slice(0,n).forEach(x=>out.push(x[1]));
   if(out.length<=n)for(const v of pool){if(out.length>n)break;
    if(!seen.has(v)){seen.add(v);out.push(v)}}}
  for(let i=out.length-1;i>0;i--){const j=Math.random()*(i+1)|0;
@@ -1336,7 +1386,7 @@ function readingExercise(lv,used){const u=used?pickUnused(D[lv].units,used,x=>x.
    data/exam78.js, lazy-loaded only on exam routes so first paint stays
    light. Fallbacks keep exams working if that file ever fails to load. */
 const DOC_LINES={A1:4,A2:5,B1:6,B2:6,C1:8,C2:8};
-window.MF78={D,deepUnit,sample,shuffle,esc,icon,DOC_LINES,
+window.MF78={D,deepUnit,sample,shuffle,optsFor,esc,icon,DOC_LINES,
  listeningExercise,readingExercise,onRouteCleanup,beep,toast};
 const listeningDocExercises=(lv,docs)=>window.MF78F
  ?MF78F.listeningDocExercises(lv,docs)
@@ -1717,7 +1767,7 @@ function conjugationExercise(lv){const verbs=Object.keys(VERBS);
   const others=[...new Set(sample(verbs.filter(x=>x!==v&&VERBS[x][tense]),6)
    .map(x=>VERBS[x][tense][i]).concat(forms[(i+2)%forms.length]))].filter(x=>x!==forms[i]);
   if(others.length<3)continue;
-  const opts=shuffle([forms[i],...others.slice(0,3)]);
+  const opts=optsFor(forms[i],others);
   const person=tense==='imperatif'?['tu','nous','vous'][i]:PERSONS[i];
   return{q:`صرف <span class="fr" lang="fr">${v}</span> (${VERB_BASE[v].ar}) في ${TENSES[tense][0]} مع <span class="fr" lang="fr">${person}</span>:`,
    options:opts,answer:opts.indexOf(forms[i]),why:`الصواب: ${forms[i]}.`,lv,skill:'grammar'}}
@@ -1838,25 +1888,33 @@ function allPhrases(){if(_allPhrases)return _allPhrases;const out=[];
   (C.notes||[]).forEach(p=>out.push({fr:p[1],ar:p[0],ex:'',exAr:p[2],lv,unit:0,kind:'ثقافة فرانكفونية'}));
   ((window.MF_SLANG||{})[lv]||[]).forEach(x=>out.push({fr:x.fr,ar:x.ar,ex:x.ex,exAr:x.exAr,reg:x.reg,lv,unit:0,kind:'عامية وسجلات'}))});
  return _allPhrases=out}
-function dictIndex(){const words=allWords(),phrases=allPhrases();
- const key=words.length+'/'+phrases.length;
+function dictIndex(){const words=allWords(),phrases=allPhrases(),en=enDict();
+ const key=words.length+'/'+phrases.length+(en?'/en':'');
  if(_dictIndex&&_dictKey===key)return _dictIndex;
  const prep=(o,kind)=>({...o,kind:kind||o.kind,
-  _fr:foldFr(o.fr),_base:foldFr(o.base||o.fr),_ar:foldAr(o.ar),_exAr:foldAr(o.exAr||''),_ex:foldFr(o.ex||'')});
+  _fr:foldFr(o.fr),_base:foldFr(o.base||o.fr),_ar:foldAr(o.ar),_exAr:foldAr(o.exAr||''),_ex:foldFr(o.ex||''),
+  _en:en?foldFr(en[o.ar]||'').replace(/\.$/,''):''}); /* round29: English meanings searchable */
  _dictIndex={words:words.map(w=>prep(w,'كلمة')),phrases:phrases.map(p=>prep(p))};
  _dictKey=key;return _dictIndex}
 function dictSearch(q,lv){const fq=foldQ(q);const{words,phrases}=dictIndex();
  const score=o=>{if(!fq)return 1;
   if(o._base===fq||o._fr===fq)return 100;
-  if(o._ar===fq)return 95;
+  if(o._ar===fq||o._ar==='ال'+fq)return 95;
+  if(o._en&&(o._en===fq||o._en==='the '+fq||o._en==='a '+fq))return 94;
   if(o._base.startsWith(fq)||o._fr.startsWith(fq))return 80;
+  if(o._ar.startsWith(fq+' ')||o._ar.includes(' '+fq+' ')||o._ar.endsWith(' '+fq))return 78;
+  if(o._en&&o._en.startsWith(fq+' '))return 76;
   if(o._ar.includes(fq))return 70;
+  if(o._en&&(o._en.includes(' '+fq+' ')||o._en.endsWith(' '+fq)))return 65;
   if(o._fr.includes(fq)||o._base.includes(fq))return 60;
   if(o._exAr.includes(fq))return 40;
   if(o._ex.includes(fq))return 30;
   return 0};
- const run=list=>list.filter(o=>(!lv||o.lv===lv)).map(o=>[score(o),o])
-  .filter(x=>x[0]>0).sort((a,b)=>b[0]-a[0]||a[1].fr.length-b[1].fr.length).map(x=>x[1]);
+ const run=list=>{const seen=new Set();
+  return list.filter(o=>(!lv||o.lv===lv)).map(o=>[score(o),o])
+  .filter(x=>x[0]>0).sort((a,b)=>b[0]-a[0]||a[1].fr.length-b[1].fr.length).map(x=>x[1])
+  .filter(o=>{if(!fq)return true;const k=o.fr+'|'+o.ar;
+   if(seen.has(k))return false;seen.add(k);return true})}; /* round29: no dup results */
  return{words:run(words),phrases:fq?run(phrases):[]}}
 
 function viewVocab(){main.innerHTML=`<h2 class="title">${icon('book','section-icon')} المفردات والقاموس</h2>
@@ -2153,7 +2211,7 @@ function viewConjugation(){const verbs=Object.keys(VERBS);let tense='present';
   const i=Math.floor(Math.random()*forms.length);
   const others=[...new Set(sample(Object.keys(VERBS).filter(x=>x!==v&&VERBS[x][tense]),6)
    .map(x=>VERBS[x][tense][i]).concat(forms[(i+2)%forms.length]))].filter(x=>x!==forms[i]);
-  const opts=shuffle([forms[i],...others.slice(0,3)]);
+  const opts=optsFor(forms[i],others);
   const ex=[{q:`صرف <span class="fr" lang="fr">${v}</span> (${VERB_BASE[v].ar}) في ${TENSES[tense][0]} مع <span class="fr" lang="fr">${persons[i]}</span>:`,options:opts,answer:opts.indexOf(forms[i]),why:`الصواب: ${forms[i]}.`}];
   $('#conjQuiz').innerHTML=ex.map(exerciseHTML).join('');
   wireExercises($('#conjQuiz'),ex,(c)=>{if(c)addPracticeXP(5,'للتصريف');
@@ -3487,34 +3545,38 @@ function viewMessages(selectedId){
 function viewSettings(){
  const en=siteLang==='en',t=(ar,enT)=>en?enT:ar;
  const dark=document.documentElement.dataset.theme==='dark';
- const seg=(attr,val,opts)=>`<div class="settings-opts" role="group">${opts.map(o=>`<button type="button" ${attr}="${o[0]}" aria-pressed="${String(val===o[0])}" class="settings-opt${val===o[0]?' on':''}"><span>${o[1]}</span><span class="settings-opt-check" aria-hidden="true">${val===o[0]?icon('check'):''}</span></button>`).join('')}</div>`;
+ /* Ready pattern (iOS/Android grouped settings): the row shows only
+    the chosen value with a small chevron; tapping it expands the
+    other choice underneath. Nothing else is visible until then. */
+ const seg=(attr,val,opts)=>{const cur=opts.find(o=>o[0]===val)||opts[0];
+  return `<button type="button" class="settings-current" data-settings-toggle aria-expanded="false"><span class="settings-current-label">${cur[1]}</span><svg class="settings-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button><div class="settings-opts" role="group" hidden>${opts.map(o=>`<button type="button" ${attr}="${o[0]}" aria-pressed="${String(val===o[0])}" class="settings-opt${val===o[0]?' on':''}"><span>${o[1]}</span><span class="settings-opt-check" aria-hidden="true">${val===o[0]?icon('check'):''}</span></button>`).join('')}</div>`};
  main.innerHTML=`<section class="settings-page" ${en?'dir="ltr" lang="en"':''}>
   <h1 class="title settings-title"><span class="settings-title-icon">${icon('gear')}</span>${t('الإعدادات','Settings')}</h1>
   <div class="settings-group">
    <div class="settings-row"><span class="settings-row-icon">${icon('globe')}</span>
     <div class="settings-row-text"><strong>${t('لغة الموقع','Site language')}</strong>
-    <span>${t('الموقع كله وشرح الفرنساوي: عربي أو English','The whole site and French explanations: Arabic or English')}</span></div>
+    <span>${t('الموقع والشرح كله','Site and explanations')}</span></div>
     ${seg('data-sitelang',siteLang,[['ar','العربية'],['en','English']])}
    </div>
    <div class="settings-row"><span class="settings-row-icon">${icon('languages')}</span>
     <div class="settings-row-text"><strong>${t('لغة الشرح','Explanation language')}</strong>
-    <span>${t('شرح الفرنساوي بالعامية المصرية ولا بالفصحى لما لغة الموقع عربي','How French is explained when the site language is Arabic')}</span></div>
+    <span>${t('شرح الفرنساوي بالعربي','French explained in Arabic')}</span></div>
     ${seg('data-explain',explainMode,[['eg',t('عامية مصرية','Egyptian')],['fusha',t('فصحى','Fusha')]])}
    </div>
    <div class="settings-row"><span class="settings-row-icon" data-settings-icon="theme">${icon(dark?'moon':'sun')}</span>
     <div class="settings-row-text"><strong>${t('المظهر','Appearance')}</strong>
-    <span>${t('الوضع النهاري ولا الوضع الليلي','Light mode or dark mode')}</span></div>
+    <span>${t('نهاري ولا ليلي','Light or dark')}</span></div>
     ${seg('data-theme-opt',dark?'dark':'light',[['light',t('نهاري','Light')],['dark',t('ليلي','Dark')]])}
    </div>
    <div class="settings-row"><span class="settings-row-icon" data-settings-icon="sound">${icon(muted?'volx':'volume')}</span>
     <div class="settings-row-text"><strong>${t('أصوات التنبيه','Alert sounds')}</strong>
-    <span>${t('صوت الصح والغلط في التمارين','Right/wrong sounds in exercises')}</span></div>
+    <span>${t('صوت الصح والغلط','Right/wrong sounds')}</span></div>
     ${seg('data-sound-opt',muted?'off':'on',[['on',t('شغالة','On')],['off',t('مقفولة','Off')]])}
    </div>
   </div>
-  <h2 class="settings-subtitle">${t('عن المطوّر','About the developer')}</h2>
-  <a class="settings-group settings-dev settings-dev-card" id="settingsDev" href="#/developer" aria-label="${t('عن المطوّر — افتح ملف المطوّر','About the developer — open the developer profile')}">
-   <p class="muted" role="status">${t('بنحمّل المعلومات…','Loading…')}</p>
+  <a class="settings-group settings-dev-row" id="settingsDev" href="#/developer" aria-label="${t('عن المطوّر — افتح ملف المطوّر','About the developer — open the developer profile')}">
+   <span class="settings-row-text"><strong>${t('عن المطوّر','About the developer')}</strong></span>
+   <span class="settings-dev-chev" aria-hidden="true">${en?'›':'‹'}</span>
   </a>
   <div class="settings-socials">${devSocialsHTML()}</div>
   <p class="settings-credit" lang="en" dir="ltr">Developed by <strong>Mahmoud Essam Salah</strong></p>
@@ -3522,13 +3584,9 @@ function viewSettings(){
  const renderDev=p=>{
   const box=$('#settingsDev');if(!box||location.hash!=='#/settings')return;
   const name=(p&&p.name)||'محمود عصام صلاح',photo=(p&&p.photo)||'',bio=(p&&p.bio)||'';
-  box.innerHTML=`<div class="settings-dev-head">
-    <span class="tt-ava-wrap">${profileAvatarHTML(photo,name,'tt-ava')}<span class="dev-crown dev-crown-lg" title="${t('المطوّر','Developer')}" aria-label="${t('المطوّر','Developer')}">${DEV_CROWN}</span></span>
-    <div class="settings-dev-text"><strong class="settings-dev-name">${esc(name)}</strong>
-    ${devPillHTML()}
-    <p class="tt-bio">${esc(bio||t('مطوّر موقع MF لتعلم اللغة الفرنسية.','Developer of MF, the French-learning site.'))}</p></div>
-    <span class="settings-dev-chev" aria-hidden="true">${en?'›':'‹'}</span>
-   </div>`};
+  box.innerHTML=`${profileAvatarHTML(photo,name,'settings-dev-ava')}
+   <span class="settings-row-text"><strong>${t('عن المطوّر','About the developer')}</strong><span>${esc(name)}</span></span>
+   <span class="settings-dev-chev" aria-hidden="true">${en?'›':'‹'}</span>`};
  const loadDev=()=>{const A=window.MF_AUTH;
   if(!A||!A.developerProfile){renderDev(null);return}
   Promise.race([A.developerProfile(),
@@ -4073,6 +4131,8 @@ function viewSearch(){main.innerHTML=`<div class="narrow-page"><h2 class="title"
   const gs=[];for(const lv of LEVELS){
    (((window.MF_FOUND35||{})[lv]||{}).grammar||[]).forEach(g=>{if(foldFr(g.t).includes(fq)||foldAr(g.ta).includes(fq))gs.push({lv,t:g.t,ta:g.ta})});
    (((window.MF_GRAM75||{})[lv])||[]).forEach(g=>{if(foldFr(g.t).includes(fq)||foldAr(g.ta).includes(fq))gs.push({lv,t:g.t,ta:g.ta})})}
+  if(!words.length&&!phrases.length&&/[a-z]/i.test(q)&&!enDict())
+   ensureEnDict().then(ok=>{if(ok&&$('#siteQ')&&$('#siteQ').value.trim()===q)run()}); /* English query in AR mode */
   if(!words.length&&!phrases.length&&!libHits.length&&!us.length&&!gs.length){
    $('#searchOut').innerHTML=`<section class="empty-state"><span class="empty-icon">${icon('search')}</span><h3>مفيش نتائج عن «${esc(q)}»</h3><p class="muted">جرّب كلمة أقصر، أو من غير همزات، أو بالعربي بدل الفرنساوي (والعكس).</p></section>`;return}
   $('#searchOut').innerHTML=`<h3>كلمات (${words.length})</h3>${words.slice(0,30).map(w=>`<p><span class="fr" lang="fr"><strong>${esc(w.fr)}</strong></span> <span class="fr" lang="fr">${esc(w.ipa||'')}</span> — ${esc(w.ar)} <span class="pill">${w.lv}</span> <a href="#/lesson/${w.lv}/${w.unit}">وحدة ${w.unit}</a> ${speakBtn(w.base,w.audio)}</p>`).join('')||'<p class="muted">لا نتائج</p>'}
@@ -4080,6 +4140,13 @@ function viewSearch(){main.innerHTML=`<div class="narrow-page"><h2 class="title"
   ${libHits.length?`<h3>من المكتبة (${libHits.length})</h3>${libHits.map(h=>`<p><span class="pill">${h.lv}</span> <a href="${h.href}"><span class="fr" lang="fr"><strong>${esc(h.t)}</strong></span> — ${esc(h.ta)}</a></p>`).join('')}`:''}
   <h3>وحدات وقواعد (${us.length+gs.length})</h3>${us.map(({lv,u})=>`<p><a href="#/lesson/${lv}/${u.id}">${lv} · وحدة ${u.id}: ${esc(u.titleAr)}</a> — قاعدة <span class="fr" lang="fr">${esc(u.grammar.title)}</span></p>`).join('')}${gs.map(g=>`<p><a href="#/foundation/${g.lv}">${g.lv} · إكمال: ${esc(g.ta)}</a> — قاعدة <span class="fr" lang="fr">${esc(g.t)}</span></p>`).join('')}${us.length+gs.length?'':'<p class="muted">لا نتائج</p>'}`};
  let deb;$('#siteQ').oninput=()=>{clearTimeout(deb);deb=setTimeout(run,120)};
+ /* round29 keyboard: ArrowDown input->results, arrows move between result links */
+ $('#siteQ').addEventListener('keydown',e=>{if(e.key!=='ArrowDown')return;
+  const a=$('#searchOut a');if(a){e.preventDefault();a.focus()}});
+ $('#searchOut').addEventListener('keydown',e=>{
+  if(e.key!=='ArrowDown'&&e.key!=='ArrowUp')return;
+  const as=$$('#searchOut a'),i=as.indexOf(document.activeElement);if(i<0)return;
+  e.preventDefault();(as[i+(e.key==='ArrowDown'?1:-1)]||$('#siteQ')).focus()});
  $$('.search-examples [data-q]').forEach(b=>b.onclick=()=>{$('#siteQ').value=b.dataset.q;run();$('#siteQ').focus()});
  Promise.all(['foundA','foundB','foundC','gram75'].map(loadLazy)).then(()=>{if($('#siteQ')&&$('#siteQ').value.trim().length>=2)run()});
  if(!dictDataReady())ensureDictData().then(()=>{if($('#siteQ')&&$('#siteQ').value.trim().length>=2)run()})}
@@ -4333,10 +4400,10 @@ function viewFoundation(lv){lv=LEVELS.includes(lv)?lv:'A1';
 function currQuiz(u,count){
  const V=u.vocab,qs=[];
  for(let i=0;i<Math.min(6,V.length);i++){const v=V[(i*2)%V.length]&&V.length>10?V[i*2%V.length]:V[i%V.length];
-  qs.push({q:`ما معنى «${v[0]}»؟`,options:[v[1],V[(i*2+3)%V.length][1],V[(i*2+5)%V.length][1],V[(i*2+7)%V.length][1]],answer:0,why:`«${v[0]}» معناها ${v[1]}.`})}
+  const o=optsFor(v[1],V.map(x=>x[1]));qs.push({q:`ما معنى «${v[0]}»؟`,options:o,answer:o.indexOf(v[1]),why:`«${v[0]}» معناها ${v[1]}.`})}
  for(let i=0;i<2&&u.expr&&u.expr.length;i++){const v=u.expr[i%u.expr.length],E=u.expr.length;
-  qs.push({q:`ما معنى «${v[0]}»؟`,options:[v[1],u.expr[(i+1)%E][1],u.expr[(i+2)%E][1],u.expr[(i+3)%E][1]],answer:0,why:`معناها: ${v[1]}`})}
- u.dialogue.slice(0,2).forEach((d,i)=>qs.push({q:`ترجم: «${d[0]}»`,options:[d[1],...u.dialogue.filter((x,j)=>j!==i).map(x=>x[1]),u.grammar[3]],answer:0,why:`الترجمة: ${d[1]}`}));
+  const o=optsFor(v[1],u.expr.map(x=>x[1]));qs.push({q:`ما معنى «${v[0]}»؟`,options:o,answer:o.indexOf(v[1]),why:`معناها: ${v[1]}`})}
+ u.dialogue.slice(0,2).forEach((d,i)=>{const o=optsFor(d[1],[...u.dialogue.filter((x,j)=>j!==i).map(x=>x[1]),u.grammar[3]]);qs.push({q:`ترجم: «${d[0]}»`,options:o,answer:o.indexOf(d[1]),why:`الترجمة: ${d[1]}`})});
  qs.forEach(q=>{q.options=[...new Set(q.options)].slice(0,4);
   for(const f of['لا أعرف','مش متأكد','أراجع الدرس'])if(q.options.length<4&&!q.options.includes(f))q.options.push(f)});return qs.slice(0,count||10)}
 const currTerm=(u,gid)=>u.term||(gid==='a1'?2:(u.n<=2?1:2));

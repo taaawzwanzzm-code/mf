@@ -22,7 +22,7 @@ dialogue:[{fr:"— Salut Karim ! Tu te lèves à quelle heure ?",ar:"— أهل�
 reading:{fr:"Sara a vingt-deux ans et elle est étudiante. Elle se lève à six heures et demie et elle écoute la radio dans la cuisine. Le matin, elle lit ses cours et elle écrit ses devoirs. Le soir, elle cuisine avec sa mère, puis elle téléphone à son amie. Elle se couche à dix heures parce qu'elle est fatiguée.",ar:"سارة عندها اتنين وعشرين سنة وهي طالبة. بتصحى الساعة ستة ونص وبتسمع الراديو في المطبخ. الصبح بتقرأ دروسها وبتكتب واجباتها. بالليل بتطبخ مع مامتها، وبعدين بتتصل بصاحبتها. بتنام الساعة عشرة لأنها تعبانة."},
 writing:{prompt:"اكتب ٥ جمل عن يومك: بتصحى إمتى، بتسكن فين، بتشتغل أو بتدرس إيه، بتعمل إيه بالليل، وبتنام إمتى. استخدم être وavoir مرة على الأقل.",model:"Je m'appelle Omar et j'ai vingt ans. Je suis étudiant et j'habite au Caire. Je me lève à sept heures et j'écoute de la musique. Le soir, je cuisine et je lis un livre. Je me couche à onze heures."},
 exercises:[
-{q:"معنى «se coucher» إيه؟",options:["يصحى","ينام / يروح السرير","يجري"],answer:1,why:"se coucher يعني يروح ينام، وعكسها se lever يعني يصحى."},
+{q:"معنى «se coucher» إيه؟",options:["يصحى","ينام","يجري"],answer:1,why:"se coucher يعني يروح ينام، وعكسها se lever يعني يصحى."},
 {q:"إزاي تقول «أنا مستني الأتوبيس»؟",options:["J'attends le bus.","Je cours le bus.","Je ferme le bus."],answer:0,why:"attendre يعني يستنى: j'attends le bus."},
 {q:"كمّل: Elle ___ vingt ans et elle ___ étudiante.",options:["est / a","a / est","a / a"],answer:1,why:"السن مع avoir (elle a) والصفة/المهنة مع être (elle est étudiante)."},
 {q:"كمّل بالفعل الصح: Nous ___ dans un appartement à Alexandrie. (habiter)",options:["habitez","habitons","habitent"],answer:1,why:"مع nous النهاية -ons: nous habitons."},

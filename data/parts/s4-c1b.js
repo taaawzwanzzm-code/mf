@@ -275,7 +275,7 @@ window.MF_STAGE4=Object.assign(window.MF_STAGE4||{},{
     "options": [
      "هوس",
      "عقدة",
-     "خوف مرضي شديد",
+     "خوف مرضي",
      "كبت"
     ],
     "answer": 2,
@@ -611,7 +611,7 @@ window.MF_STAGE4=Object.assign(window.MF_STAGE4||{},{
     "q": "كلمة <span class=\"fr\" lang=\"fr\">souverain</span> في <span class=\"fr\" lang=\"fr\">un État souverain</span> معناها إيه؟",
     "options": [
      "ملك",
-     "سيادي/مستقل",
+     "سيادي",
      "قديم",
      "غني"
     ],
@@ -1274,7 +1274,7 @@ window.MF_STAGE4=Object.assign(window.MF_STAGE4||{},{
     "q": "ما معنى <span class=\"fr\" lang=\"fr\">avant-gardiste</span>؟",
     "options": [
      "محافظ",
-     "طليعي سابق لعصره",
+     "طليعي",
      "مقلّد",
      "متردد"
     ],
@@ -1318,7 +1318,7 @@ window.MF_STAGE4=Object.assign(window.MF_STAGE4||{},{
     "q": "كلمة <span class=\"fr\" lang=\"fr\">ingénieux</span> معناها إيه؟",
     "options": [
      "مهندس",
-     "بارع/عبقري في الحلول",
+     "بارع في الحلول",
      "ساذج",
      "مكلف"
     ],
@@ -1340,7 +1340,7 @@ window.MF_STAGE4=Object.assign(window.MF_STAGE4||{},{
     "q": "ما معنى <span class=\"fr\" lang=\"fr\">le renouveau</span>؟",
     "options": [
      "التكرار",
-     "الانبعاث/التجديد",
+     "التجديد",
      "البراءة",
      "النموذج"
     ],
@@ -1577,7 +1577,7 @@ window.MF_STAGE4=Object.assign(window.MF_STAGE4||{},{
     "q": "ما معنى <span class=\"fr\" lang=\"fr\">réticent</span>؟",
     "options": [
      "خجول جدًا",
-     "متحفظ/متردد في القبول",
+     "متحفظ",
      "غاضب",
      "متحمس"
     ],
@@ -1654,7 +1654,7 @@ window.MF_STAGE4=Object.assign(window.MF_STAGE4||{},{
     "q": "ما معنى <span class=\"fr\" lang=\"fr\">fastidieux</span>؟",
     "options": [
      "سريع",
-     "ممل ومُجهد بالتفاصيل",
+     "ممل بالتفاصيل",
      "دقيق",
      "عميق"
     ],
@@ -1687,7 +1687,7 @@ window.MF_STAGE4=Object.assign(window.MF_STAGE4||{},{
     "q": "ما معنى <span class=\"fr\" lang=\"fr\">un levier</span> مجازيًا؟",
     "options": [
      "عائق",
-     "وسيلة تأثير قوية",
+     "وسيلة تأثير",
      "جدل",
      "فحص"
     ],
@@ -2012,7 +2012,7 @@ window.MF_STAGE4=Object.assign(window.MF_STAGE4||{},{
     "q": "ما معنى <span class=\"fr\" lang=\"fr\">une falaise</span>؟",
     "options": [
      "كهف",
-     "جرف صخري على البحر",
+     "جرف صخري",
      "خليج",
      "مستنقع"
     ],

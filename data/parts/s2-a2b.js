@@ -178,7 +178,7 @@ model:'Dimanche dernier, je me promenais dans le parc avec mon frère. Il faisai
 exercises:[
 {q:'Il ___ beau quand nous avons décidé de sortir.',options:['faisait','fera','fait demain'],answer:0,why:'خلفية ووصف: il faisait beau.'},
 {q:'Soudain, la pluie ___ et nous avons couru.',options:['commençait toujours','a commencé','commence'],answer:1,why:'soudain + حدث: la pluie a commencé.'},
-{q:'« Les déchets » يعني:',options:['التلوث','المخلفات والزبالة','المناخ'],answer:1,why:'les déchets هي المخلفات/الزبالة.'},
+{q:'« Les déchets » يعني:',options:['التلوث','المخلفات','المناخ'],answer:1,why:'les déchets هي المخلفات/الزبالة.'},
 {q:'Pendant que je ___ , mon ami a téléphoné.',options:['dormais','ai dormi une fois','dormirai'],answer:0,why:'pendant que + خلفية مستمرة: je dormais.'},
 {q:'« Recycler » يعني:',options:['يحمي','يعيد تدوير','يلوّث'],answer:1,why:'recycler يعني يعيد تدوير.'},
 {q:'Choisis la phrase correcte :',options:['Il neigeait quand nous sommes arrivés au village.','Il a neigé toujours quand nous arrivons.','Il neige quand nous sommes arrivés hier toujours.'],answer:0,why:'خلفية imparfait وحدث passé composé.'},
@@ -251,7 +251,7 @@ exercises:[
 {q:'Vous ___ contents de recevoir la lettre.',options:['serez','serai','êtes hier'],answer:0,why:'être في المستقبل مع vous: vous serez.'},
 {q:'« Expédier un colis » معناها:',options:['استلام طرد','شحن/إرسال طرد','فتح طرد'],answer:1,why:'expédier يعني يبعت/يشحن.'},
 {q:'Ils ___ le courrier demain matin.',options:['apporteront','apportons','apportera'],answer:0,why:'ils + futur: ils apporteront.'},
-{q:'« Une pièce d’identité » ممكن تكون:',options:['طابع بريد','بطاقة شخصية أو باسبور','ظرف'],answer:1,why:'هي أي مستند إثبات شخصية.'},
+{q:'« Une pièce d’identité » ممكن تكون:',options:['طابع بريد','بطاقة أو باسبور','ظرف'],answer:1,why:'هي أي مستند إثبات شخصية.'},
 {type:'input',q:'اكتب الفعل في المستقبل: « Demain, j’ (envoyer) ___ le colis. » اكتب الفعل بس.',accept:['enverrai'],why:'envoyer شاذ في المستقبل: j’enverrai.'},
 {type:'input',q:'كمّل: « La semaine prochaine, nous (être) ___ en vacances. » اكتب الفعل بس.',accept:['serons'],why:'être في المستقبل مع nous: nous serons.'},
 {q:'اسمع واختر الكلمة اللي سمعتها:',options:['le colis','le courrier','le guichet','le tampon'],answer:0,why:'الكلمة اللي سمعتها هي le colis (الطرد).',audioBase:'colis'}

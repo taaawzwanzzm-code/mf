@@ -529,7 +529,7 @@ window.MF_STAGE4=Object.assign(window.MF_STAGE4||{},{
     "q": "ما معنى <span class=\"fr\" lang=\"fr\">le patrimoine immatériel</span>؟",
     "options": [
      "المباني الأثرية",
-     "التراث غير المادي كالحكايات والأغاني",
+     "التراث غير المادي",
      "الأراضي الزراعية",
      "المخطوطات فقط"
     ],
@@ -1607,7 +1607,7 @@ window.MF_STAGE4=Object.assign(window.MF_STAGE4||{},{
     "q": "<span class=\"fr\" lang=\"fr\">abstrus</span> بتتقال على إيه؟",
     "options": [
      "وجه جميل",
-     "فكرة أو أسلوب غامض صعب الفهم",
+     "فكرة غامضة",
      "صديق وفي",
      "اكتشاف سعيد"
     ],
@@ -1992,7 +1992,7 @@ window.MF_STAGE4=Object.assign(window.MF_STAGE4||{},{
     "q": "<span class=\"fr\" lang=\"fr\">ne...nullement</span> معناها:",
     "options": [
      "قليلًا",
-     "إطلاقًا / أبدًا بأسلوب رصين",
+     "إطلاقًا",
      "أحيانًا",
      "فقط"
     ],

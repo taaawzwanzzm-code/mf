@@ -164,7 +164,7 @@ exercises:[
 {q:'<span class="fr" lang="fr">C’est ___ traitement pour la grippe.</span>',options:['le meilleur','plus bon','meilleur que hier'],answer:0,why:'تفضيل: le meilleur traitement، من غير plus.'},
 {q:'كلمة <span class="fr" lang="fr">grippe</span> مذكر ولا مؤنث؟',options:['مذكر','مؤنث'],answer:1,why:'بنقول la grippe، فهي مؤنث.'},
 {q:'في الحوار، الدكتور نصح المريض بإيه؟',options:['يروح الشغل بكرة','يرتاح يومين','يسافر','يلعب رياضة'],answer:1,why:'قال: reposez-vous deux jours.'},
-{q:'حسب القراءة، حرارة عمر كانت كام تقريبًا؟',options:['٣٧ درجة','٣٨ درجة','تقريبًا ٣٩ درجة','٤٠ درجة'],answer:2,why:'النص بيقول: presque 39 degrés.'},
+{q:'حسب القراءة، حرارة عمر كانت كام تقريبًا؟',options:['٣٧ درجة','٣٨ درجة','٣٩ درجة','٤٠ درجة'],answer:2,why:'النص بيقول: presque 39 degrés.'},
 {q:'أي جملة صح؟',options:['Il est plus grand de moi.','Il est plus grand que moi.','Il est le plus grand que moi.'],answer:1,why:'المقارنة بين اتنين: plus grand que.'},
 {q:'<span class="fr" lang="fr">Avec mon allergie, j’___ sans arrêt.</span> — فعل معناه «أعطس»:',options:['tousse','éternue','repose','soigne'],answer:1,why:'éternuer يعني يعطس: j’éternue.'},
 {type:'input',q:'اكتب بالفرنساوي كلمة معناها «العلاج» (من غير أداة التعريف):',accept:['traitement','le traitement'],why:'الإجابة: le traitement /tʁɛt.mɑ̃/.'},

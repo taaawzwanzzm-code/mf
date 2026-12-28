@@ -978,7 +978,7 @@ window.MF_STAGE3=Object.assign(window.MF_STAGE3||{},{
     "q": "ما معنى <span class=\"fr\" lang=\"fr\">automatiser</span>؟",
     "options": [
      "يبرمج",
-     "يأتمت / يجعل آليًا",
+     "يأتمت",
      "يستنسخ",
      "يراقب"
     ],
@@ -1307,7 +1307,7 @@ window.MF_STAGE3=Object.assign(window.MF_STAGE3||{},{
     "q": "ما معنى <span class=\"fr\" lang=\"fr\">nuancer</span>؟",
     "options": [
      "يبالغ",
-     "ينوّع الحكم ويخفف إطلاقه",
+     "يخفف الحكم",
      "ينفي تمامًا",
      "يكرر"
     ],
