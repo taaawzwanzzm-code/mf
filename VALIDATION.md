@@ -1824,3 +1824,25 @@ Stage 111: data file cap 1750->1900KB for audio-map.js (18,121 entries, lazy-loa
   en2 stamp ?v=206 ready for build 206). Concurrent parent edits
   to landing pages/boot scripts were present in the tree during
   the round and were not touched.
+
+## Stage 206 / build 208 — external report (MF.pdf) fixes
+- Font: removed CSP-blocked inline onload preload swap in index.html;
+  Google Fonts is a normal stylesheet link. CSP style-src now also
+  allows https://accounts.google.com/gsi/style (Google button).
+- English: long sentences translate only via full-sentence entries
+  (fragment word-by-word disabled over 7 Arabic words); full-sentence
+  overrides added for home/privacy/dashboard/lesson list in en2.js.
+- Audio: the 576 "unused" dialogue clips were dynamically referenced
+  (72 units x 8 lines), not unused. Packed into 6 level sprites
+  (audio/sprite/dialogue-*.mp3) with exact offsets; originals backed
+  up outside the site (mf-site-backups/dialogue-576-2026-12-28.tar.gz).
+  Site file count drops by 570, away from the 20,000 CF cap.
+- Age safeguard: chat/video request, approval, sending and calls now
+  require an explicit 18+ or guardian-consent declaration.
+- Video: network-failure fallback message (try Wi-Fi/other network
+  or text chat) on failure/timeout and in the call box.
+- Graduates: admin approval gated by a manual-review checkbox with a
+  warning that level/% are device-reported, not server-verified.
+- localhost: still in Firebase Authorized domains (default). Remove
+  it in Firebase Console > Authentication > Settings after local dev
+  is done — console-only action, cannot be done from the repo.

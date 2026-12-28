@@ -1,5 +1,5 @@
 'use strict';
-const MF_BUILD=207;
+const MF_BUILD=208;
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const LEVELS=['A1','A2','B1','B2','C1','C2'];
@@ -299,7 +299,10 @@ function enTranslateText(raw){
       else ct+=c}
     if(cChanged&&!/[\u0600-\u06FF]/.test(ct))out=ct.replace(/\s{2,}/g,' ').trim();
     else if(cChanged)key=ct}
-  if(out===null){
+  if(out===null&&key.split(/\s+/).filter(w=>/[\u0600-\u06FF]/.test(w)).length<=7){
+  /* Report fix: never word-by-word a long sentence — full-sentence
+     dictionary entries only; untranslated long text stays Arabic
+     instead of broken English ("You can. Use. MF completely Don."). */
   let t=key,changed=false;
   for(const k of _enKeys){
     if(!t.includes(k))continue;
@@ -521,6 +524,15 @@ const normAudioKey=t=>String(t??'').toLowerCase().replace(/[\u2019\u2018`]/g,"'"
  .replace(/[«»"\u201c\u201d]/g,'').replace(/\s+/g,' ').replace(/\s+([.,!?;:])/g,'$1')
  .trim().replace(/[.!?…]+$/,'').trim();
 let _audioNorm=null;
+/* Report fix: 576 base-dialogue clips packed into 6 level sprites
+   (audio/sprite/dialogue-*.mp3, 0.35s gap after each line) to free
+   Cloudflare file slots; originals backed up outside the site.
+   Durations below are the exact clip lengths in unit/line order. */
+const DIALOGUE_DUR={A1:[2.064,4.807,1.332,2.194,1.620,3.187,3.605,3.239,2.392,2.764,1.742,1.916,3.228,3.925,2.706,2.973,1.638,3.182,1.464,2.265,1.824,2.427,1.963,2.834,2.450,2.868,1.173,2.950,2.648,4.238,2.567,2.671,2.021,2.892,1.765,2.230,1.905,3.089,3.112,2.961,2.311,1.475,1.255,3.124,2.091,2.195,1.464,2.532,2.694,2.985,3.240,2.091,3.089,3.519,2.868,4.238,3.077,2.868,2.404,3.716,2.009,3.321,2.625,4.738,1.696,3.646,2.195,3.228,2.404,3.112,2.427,3.402,2.973,2.892,2.961,2.834,3.704,3.820,2.706,4.494,3.368,3.135,2.648,1.847,2.392,3.112,3.170,3.937,2.880,2.102,1.324,3.008,1.510,3.112,1.591,4.064],A2:[3.112,3.170,3.101,3.855,3.368,3.379,2.892,5.272,3.043,1.835,3.252,2.648,2.613,4.053,2.392,3.356,2.601,4.935,2.241,2.810,2.056,4.134,1.835,4.517,3.368,4.285,4.389,3.356,1.824,3.344,2.543,3.948,3.948,3.646,4.389,4.424,2.056,4.796,1.615,4.157,2.218,4.192,2.114,3.008,2.207,4.877,3.519,4.308,3.066,5.330,2.752,5.817,1.928,7.930,1.498,4.749,3.553,5.841,2.439,7.303,5.655,7.060,2.195,5.550,3.240,4.622,3.530,4.958,3.693,5.597,3.275,5.121,3.774,5.098,2.137,6.398,3.124,4.540,3.437,5.109,2.810,4.238,5.539,5.678,3.484,5.585,3.565,5.295,3.333,4.970,4.587,4.262,3.751,5.376,4.401,5.132],B1:[2.973,4.807,3.588,2.567,3.356,5.957,3.832,3.240,1.893,3.379,2.706,3.530,3.623,3.681,3.611,4.366,3.495,3.495,2.601,4.041,2.625,3.507,2.590,4.424,3.670,3.553,3.495,4.157,2.114,3.739,4.935,4.865,2.857,3.414,2.764,3.553,2.195,3.507,3.263,3.983,2.950,2.102,2.752,4.807,1.765,3.728,4.076,5.829,3.124,2.845,3.542,4.029,3.391,4.552,3.913,5.086,2.276,2.741,2.845,4.494,3.019,7.245,2.985,3.995,2.694,3.971,4.006,4.505,3.588,4.262,3.971,6.235,2.787,3.820,1.777,4.819,2.961,4.842,3.310,4.540,2.985,4.494,2.125,3.124,3.194,5.527,2.160,3.368,3.182,4.308,4.180,2.787,3.019,4.401,3.693,3.530],B2:[2.567,4.494,4.250,4.563,4.087,4.807,3.333,5.632,3.495,3.252,3.820,4.029,3.704,4.424,3.368,3.646,2.903,5.074,2.950,3.484,5.121,3.786,4.796,4.610,2.358,4.540,1.916,3.948,3.356,4.099,3.530,4.413,3.054,3.728,3.379,4.772,3.913,4.157,3.495,4.413,2.358,4.656,2.474,4.529,4.262,4.436,3.658,5.759,3.728,5.829,4.285,4.587,4.923,3.588,5.167,4.633,4.122,4.482,3.658,3.240,3.844,3.031,3.693,4.645,4.784,5.399,3.449,4.842,3.902,4.436,4.378,5.214,3.008,4.714,5.434,4.645,3.855,5.005,3.832,4.842,4.610,4.656,3.646,5.399,4.122,7.745,4.912,5.260,4.656,4.552,3.971,5.864,4.343,4.622,4.877,4.726],C1:[2.764,4.691,3.101,3.762,3.310,3.960,3.170,4.947,4.494,5.701,3.344,3.983,2.880,2.509,4.622,4.099,3.623,3.774,2.892,4.668,3.135,4.192,2.021,4.320,3.019,4.552,2.706,4.343,3.588,4.587,3.135,3.310,3.600,4.320,4.389,4.865,4.134,3.635,2.961,3.925,4.180,4.447,3.948,4.482,3.971,3.402,3.693,4.134,3.356,5.748,4.424,4.738,4.923,4.854,4.912,3.159,3.437,5.469,4.738,4.563,4.563,4.900,5.179,4.238,4.424,6.328,4.053,6.409,5.539,4.970,4.018,4.900,2.950,5.214,3.275,6.305,4.262,5.040,2.973,4.854,3.855,4.366,5.005,4.540,3.461,4.738,4.343,5.005,2.892,5.574,3.507,4.656,3.147,6.398,4.575,5.783],C2:[4.575,5.179,3.925,4.656,4.146,4.865,4.146,3.635,5.632,6.317,3.925,5.086,2.729,3.879,3.391,3.205,4.529,5.225,3.542,3.728,3.135,4.343,3.693,4.192,4.064,4.796,3.263,4.111,3.077,6.804,3.426,3.333,4.540,4.413,4.064,4.204,3.542,3.774,3.646,5.028,3.194,4.285,3.890,4.180,3.275,4.413,3.855,5.759,3.855,4.680,3.832,4.389,4.424,5.167,3.611,4.296,3.077,4.726,3.693,3.310,3.519,3.797,4.053,5.225,4.099,4.436,3.519,4.703,4.401,4.401,3.820,5.074,3.797,3.971,3.402,4.180,3.728,4.505,4.401,6.305,4.819,3.786,4.563,3.960,3.879,5.225,3.159,5.063,2.996,3.855,3.670,3.983,3.693,4.238,4.320,4.877]};
+function dialogueAudio(lv,unit,line){
+ const ds=DIALOGUE_DUR[lv]||[],idx=(unit-1)*8+(line-1);let st=0;
+ for(let i=0;i<idx;i++)st+=ds[i]+.35;
+ return 'sprite:audio/sprite/dialogue-'+lv.toLowerCase()+'.mp3#'+st.toFixed(3)+'-'+(st+(ds[idx]||0)).toFixed(3)}
 function resolveAudio(text,audioFile){
  if(audioFile)return audioFile;
  const map=window.MF_AUDIO_MAP||{};
@@ -1080,7 +1092,7 @@ function viewLesson(lv,id,stepId){const L=D[lv],u=L?.units.find(x=>x.id===+id);i
    <button class="btn small ghost" id="listenSlow">${icon('gauge')} ببطء</button>
    <button class="btn small ghost" id="listenStop">${icon('stop')} إيقاف</button></p>
    <div class="dialogue">
-   ${u.dialogue.map((d,i)=>`<div class="bubble ${i%2?'alt':''}"><span class="fr" lang="fr">${esc(d.fr)}</span> ${speakBtn(d.fr,'audio/dialogue/'+lv.toLowerCase()+'-'+u.id+'-'+(i+1)+'.mp3')}<br><span class="muted">${esc(d.ar)}</span></div>`).join('')}
+   ${u.dialogue.map((d,i)=>`<div class="bubble ${i%2?'alt':''}"><span class="fr" lang="fr">${esc(d.fr)}</span> ${speakBtn(d.fr,dialogueAudio(lv,u.id,i+1))}<br><span class="muted">${esc(d.ar)}</span></div>`).join('')}
    </div>
    <div class="speak-box"><h3>${icon('mic','section-icon')} تحدث</h3>
    <p>قول الجملة دي بصوت عالي وسجّل نفسك وقارنها بالأصل:</p>
@@ -1224,16 +1236,14 @@ function viewLesson(lv,id,stepId){const L=D[lv],u=L?.units.find(x=>x.id===+id);i
  onRouteCleanup(stopDialogue);
  const playAll=slow=>{stopAudio();const token=++playToken;let i=0;
   const next=()=>{if(token!==playToken||i>=u.dialogue.length)return;
-   const line=u.dialogue[i],file='audio/dialogue/'+lv.toLowerCase()+'-'+u.id+'-'+(i+1)+'.mp3';i++;
-   const a=mkAudio(file);curAudio=a;curCtl=null;curSlow=!!slow;
-   a.playbackRate=slow?.65:1;try{a.preservesPitch=true}catch(e){}
+   const line=u.dialogue[i],file=dialogueAudio(lv,u.id,i+1);i++;
+   curCtl=null;curSlow=!!slow;
    let advanced=false;
    const advance=()=>{if(advanced||token!==playToken)return;advanced=true;
-    if(curAudio===a)curAudio=null;setTimeout(next,350)};
+    curAudio=null;setTimeout(next,350)};
    const ttsFallback=()=>{if(advanced||token!==playToken)return;advanced=true;
-    if(curAudio===a)curAudio=null;speakTTS(line.fr,slow);setTimeout(next,slow?4200:3000)};
-   a.onended=advance;a.onerror=ttsFallback;
-   a.play().catch(ttsFallback)};
+    curAudio=null;speakTTS(line.fr,slow);setTimeout(next,slow?4200:3000)};
+   playFile(file,slow,advance,ttsFallback)};
   next()};
  const la=$('#listenAll');if(la)la.onclick=()=>playAll(false);const lsl=$('#listenSlow');if(lsl)lsl.onclick=()=>playAll(true);
  const ls=$('#listenStop');if(ls)ls.onclick=stopDialogue;
@@ -2213,7 +2223,7 @@ function pronSentences(lv){
    return deep.dialogue.map(d=>({fr:d[1],ar:d[2],unit:`وحدة ${u.id} — ${u.titleAr}`,audio:''}));
   return (u.dialogue||[]).map((d,i)=>({fr:d.fr,ar:d.ar,
   unit:`وحدة ${u.id} — ${u.titleAr}`,
-  audio:'audio/dialogue/'+lv.toLowerCase()+'-'+u.id+'-'+(i+1)+'.mp3'}))})}
+  audio:dialogueAudio(lv,u.id,i+1)}))})}
 /* Stage 56: honest pronunciation scoring. The % is how much of the target
    sentence the browser's French speech recognizer understood, aligned
    word-by-word (exact=1, near-miss partial credit by edit distance,
@@ -2502,7 +2512,7 @@ function lessonPronItems(lv,u){
  if(deepP&&deepP.dialogue&&deepP.dialogue.length&&!(lv==='A1'&&u.id===1))
   deepP.dialogue.slice(0,6).forEach(d=>items.push({fr:d[1],ar:d[2],kind:'من حوار الدرس',audio:''}));
  else (u.dialogue||[]).forEach((d,i)=>items.push({fr:d.fr,ar:d.ar,kind:'من حوار الدرس',
-  audio:'audio/dialogue/'+lv.toLowerCase()+'-'+u.id+'-'+(i+1)+'.mp3'}));
+  audio:dialogueAudio(lv,u.id,i+1)}));
  (u.grammar?.examples||[]).forEach(e=>items.push({fr:e.t,ar:e.ar,kind:'من أمثلة القاعدة',audio:''}));
  (u.vocab||[]).slice(0,6).forEach(w=>items.push({fr:w.ex,ar:w.exAr,kind:'كلمة الدرس: '+w.fr,audio:''}));
  const seen=new Set();
@@ -3016,13 +3026,20 @@ function viewProfile(){
       <small>${esc(r.level)} · ${r.pct}٪ · UID: <bdi dir="ltr">${adminProfileLink(r.uid)}</bdi>${r.updatedAt?' · '+adminDate(r.updatedAt):''}<br>
       النبذة: ${esc(r.bio||'من غير نبذة')}<br>
       التواصل: ${contactHTML(r.contact)}<br>
-      يقبل محادثة: ${r.acceptChat===false?'لا':'أيوه'} · يقبل فيديو: ${r.acceptVideo===false?'لا':'أيوه'}${r.tip?'<br>نصيحة للطلاب: '+esc(r.tip):''}</small></span>
+      يقبل محادثة: ${r.acceptChat===false?'لا':'أيوه'} · يقبل فيديو: ${r.acceptVideo===false?'لا':'أيوه'}${r.tip?'<br>نصيحة للطلاب: '+esc(r.tip):''}<br>
+      <strong>تنبيه:</strong> المستوى والنسبة جايين من جهاز المستخدم ومش متوثقين من الخادم — راجع ملفه بنفسك قبل الموافقة.</small>
+      <label class="grad-consent"><input type="checkbox" class="tt-reviewed" data-uid="${esc(r.uid)}"> راجعت ملفه بنفسي واتأكدت قبل الموافقة</label></span>
      <span class="tt-request-actions">
-      <button type="button" class="btn gold tt-approve" data-uid="${esc(r.uid)}">وافق كمرشد</button>
+      <button type="button" class="btn gold tt-approve" data-uid="${esc(r.uid)}" disabled title="علّم على مراجعة الملف الأول">وافق كمرشد</button>
       <button type="button" class="btn ghost tt-reject" data-uid="${esc(r.uid)}" data-name="${esc(r.name)}">إلغاء الطلب</button>
      </span></div>`).join('')
     :'<p class="muted">مافيش طلبات خريجين مستنية.</p>');
+   box.querySelectorAll('.tt-reviewed').forEach(cb=>cb.onchange=()=>{
+    const btn=box.querySelector('.tt-approve[data-uid="'+cb.dataset.uid+'"]');
+    if(btn)btn.disabled=!cb.checked});
    box.querySelectorAll('.tt-approve').forEach(btn=>btn.onclick=()=>{
+    const cb=box.querySelector('.tt-reviewed[data-uid="'+btn.dataset.uid+'"]');
+    if(!cb||!cb.checked){toast('راجع ملف الخريج بنفسك وعلّم على المراجعة الأول');return}
     btn.disabled=true;btn.textContent='بيتوافق…';
     A.approveGraduate(btn.dataset.uid).then(()=>router())
      .catch(()=>{btn.disabled=false;btn.textContent='وافق كمرشد';toast('الموافقة ما تمتش، جرب تاني')})});
@@ -3163,6 +3180,15 @@ function contactUnread(c,uid){
     the conversation stayed unread forever. Rules now bound it too. */
  return c.status==='approved'&&!!c.lastMessageBy&&c.lastMessageBy!==uid
   &&Math.min(c.lastMessageAt||0,Date.now()+300000)>((c.readBy||{})[uid]||0)}
+/* Report fix (age safeguard): chat/video contact needs an explicit
+   18+ or guardian-consent declaration, stored on this device and
+   re-asked for pre-existing approved conversations. */
+function ageConsentOK(){return store.get('ageConsent',false)===true}
+function ensureAgeConsent(){
+ if(ageConsentOK())return true;
+ const ok=confirm('التواصل بالمحادثة أو الفيديو متاح فقط لو عمرك 18 سنة أو أكثر، أو معاك موافقة ولي أمرك.\n\nبالضغط على «موافق» أنت بتقر إن الشرط ده متحقق. لو مش متحقق، اضغط «إلغاء» وكمّل تعلمك في الدروس عادي.');
+ if(ok)store.set('ageConsent',true);
+ return ok}
 function viewGraduates(){
  main.innerHTML=`<h2 class="title">${icon('grad','section-icon')} خريجو MF</h2>
  <p class="muted">مرشدون موثّقون وصلوا لمستوى B2 أو أعلى على MF ووافقت الإدارة على ظهورهم هنا. ابعت طلب محادثة أو مكالمة فيديو، والخريج يوافق أو يرفض قبل ما أي تواصل يبدأ. دي مستويات داخلية في محاكاة MF، مش شهادات DELF/DALF رسمية.</p>
@@ -3202,11 +3228,14 @@ function viewGraduates(){
      <p class="muted">الطلب هيوصل للخريج، ومافيش ${type==='video'?'مكالمة':'رسائل'} هتبدأ إلا لو وافق. اكتب تعريف قصير وسؤالك.</p>
      <label class="grad-contact-label" for="contactIntro">رسالة التعريف</label>
      <textarea id="contactIntro" class="grad-tip" rows="3" maxlength="500" placeholder="أهلًا، أنا بتعلم فرنساوي وعايز أسألك عن…"></textarea>
+     <label class="grad-consent"><input type="checkbox" id="contactAgeConsent" ${ageConsentOK()?'checked':''}> عمري 18 سنة أو أكثر، أو معايا موافقة ولي أمري على التواصل بالمحادثة/الفيديو</label>
      <p class="cert-actions"><button type="button" class="btn gold" id="contactSend">${icon('send')} ابعت الطلب</button>
      <button type="button" class="btn ghost" id="contactCancel">إلغاء</button></p>`;
     panel.scrollIntoView({behavior:'smooth',block:'center'});
     $('#contactCancel').onclick=()=>{panel.hidden=true;panel.innerHTML=''};
     $('#contactSend').onclick=async()=>{
+     if(!$('#contactAgeConsent').checked){toast('لازم تأكد إن عمرك 18+ أو معاك موافقة ولي أمرك الأول');$('#contactAgeConsent').focus();return}
+     store.set('ageConsent',true);
      const send=$('#contactSend');send.disabled=true;send.textContent='بيتبعت…';
      try{
       const existing=await new Promise((resolve,reject)=>{
@@ -3306,7 +3335,7 @@ function viewMessages(selectedId){
    const st=$('#callStatus');if(!st||!pc||gen!==callGen)return;
    if(pc.connectionState==='connected'){callState='connected';st.textContent='المكالمة شغالة'}
    else if(['failed','disconnected'].includes(pc.connectionState))
-    st.textContent='الاتصال ضعف أو قطع. جرّب تقفل وتفتح المكالمة تاني.'};
+    st.textContent='الاتصال ضعف أو قطع — بعض شبكات الموبايل بتمنع مكالمات الفيديو المباشرة. جرّب واي فاي أو شبكة تانية، أو كمّلوا بالمحادثة الكتابية.'};
  }
  async function getMedia(gen){
   if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia)
@@ -3319,6 +3348,7 @@ function viewMessages(selectedId){
   const lv=$('#localVideo');if(lv)lv.srcObject=localStream;
  }
  async function startCall(){
+  if(!ensureAgeConsent()){toast('مكالمة الفيديو محتاجة تأكيد السن أو موافقة ولي الأمر');return}
   if(callState!=='idle')return;
   if(!selected||selected.status!=='approved'||selected.type!=='video')return;
   const btn=$('#callStart');if(btn){btn.disabled=true;btn.textContent='بنجهّز الكاميرا…'}
@@ -3335,9 +3365,10 @@ function viewMessages(selectedId){
    const ringSession=sessionId;setTimeout(()=>{if(callState==='calling'&&sessionId===ringSession&&gen===callGen){
     cleanupCall(true);toast('مافيش رد على المكالمة')}},45000);
   }catch(e){if(gen!==callGen||(e&&e.message==='left'))return;
-   cleanupCall(false);toast(e&&e.name==='NotAllowedError'?'لازم تسمح بالكاميرا والميكروفون للمكالمة':'المكالمة ما بدأتش، جرب تاني')}
+   cleanupCall(false);toast(e&&e.name==='NotAllowedError'?'لازم تسمح بالكاميرا والميكروفون للمكالمة':'المكالمة ما بدأتش — ممكن شبكتك بتمنع الفيديو المباشر. جرّب واي فاي أو شبكة تانية، أو استخدموا المحادثة الكتابية')}
  }
  async function joinCall(){
+  if(!ensureAgeConsent()){toast('مكالمة الفيديو محتاجة تأكيد السن أو موافقة ولي الأمر');return}
   if(callState!=='idle'&&callState!=='calling')return;
   if(!incoming||!selected)return;
   const btn=$('#callJoin');if(btn){btn.disabled=true;btn.textContent='بنوصل…'}
@@ -3355,7 +3386,7 @@ function viewMessages(selectedId){
    incoming=null;const b=$('#incomingCall');if(b)b.hidden=true;
    const st=$('#callStatus');if(st)st.textContent='بنوصل المكالمة…';
    const joinSession=sessionId;setTimeout(()=>{if(callState==='joining'&&sessionId===joinSession&&gen===callGen){
-    cleanupCall(true);toast('المكالمة ما اتوصلتش، جرب تاني')}},45000);
+    cleanupCall(true);toast('المكالمة ما اتوصلتش — ممكن شبكتك بتمنع الفيديو المباشر. جرّب واي فاي أو شبكة تانية، أو استخدموا المحادثة الكتابية')}},45000);
   }catch(e){if(gen!==callGen||(e&&e.message==='left'))return;
    cleanupCall(false);toast(e&&e.name==='NotAllowedError'?'لازم تسمح بالكاميرا والميكروفون للمكالمة':'المكالمة ما اتوصلتش، جرب تاني')}
  }
@@ -3423,7 +3454,7 @@ function viewMessages(selectedId){
       <video id="remoteVideo" autoplay playsinline aria-label="فيديو الطرف التاني"></video>
       <video id="localVideo" autoplay muted playsinline aria-label="فيديوك"></video>
      </div>
-     <p class="call-status" id="callStatus" role="status">مكالمة الفيديو موافق عليها. ابدأ لما تكون جاهز، والطرف التاني يوافق من نفس المحادثة.</p>
+     <p class="call-status" id="callStatus" role="status">مكالمة الفيديو موافق عليها. ابدأ لما تكون جاهز، والطرف التاني يوافق من نفس المحادثة. لو المكالمة ما اتوصلتش على شبكة موبايل، جرّب واي فاي أو شبكة تانية أو كمّلوا كتابة — بعض الشبكات بتمنع الفيديو المباشر.</p>
      <div class="incoming-call" id="incomingCall" hidden>
       <strong>${icon('video')} مكالمة فيديو واردة</strong>
       <span><button type="button" class="btn gold" id="callJoin">رد على المكالمة</button>
@@ -3442,6 +3473,7 @@ function viewMessages(selectedId){
      <button type="submit" class="btn gold" aria-label="ابعت">${icon('send')}</button>
     </form>`:''}`;
   const decide=(id,status)=>{const b=$(id);if(b)b.onclick=()=>{
+   if(status==='approved'&&!ensureAgeConsent()){toast('الموافقة على التواصل محتاجة تأكيد السن أو موافقة ولي الأمر');return}
    b.disabled=true;A.decideContact(c.id,status).catch(()=>{b.disabled=false;
     toast('القرار ما اتحفظش. اتأكد إن قواعد Firestore الجديدة منشورة')})}};
   decide('#contactApprove','approved');decide('#contactReject','rejected');
@@ -3466,6 +3498,7 @@ function viewMessages(selectedId){
    if(input)input.addEventListener('keydown',e=>{
     if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();composer.requestSubmit()}});
    composer.onsubmit=e=>{e.preventDefault();
+    if(!ensureAgeConsent()){toast('إرسال الرسائل محتاج تأكيد السن أو موافقة ولي الأمر');return}
     const text=input.value.trim();if(!text)return;
     input.value='';A.sendMessage(c.id,text).catch(()=>{
      if(!input.value)input.value=text; /* don't clobber a newer draft */
