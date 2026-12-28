@@ -1024,3 +1024,68 @@ Stage 111: data file cap 1750->1900KB for audio-map.js (18,121 entries, lazy-loa
   0 horizontal overflow) plus the offline/import/state/storage/
   chat/update suites above, all 0 errors. No build bump/commit in
   this round (parent decides).
+
+## Round 25 — visual/design audit, screenshots all surfaces (2026-12-28)
+- Method: headless Chrome (local server), 29 surfaces (home, level
+  A1/C2, lesson menu + vocab/grammar/exercises sections, curricula
+  track/grade/unit, library shelf/text, pronunciation sentence+free,
+  profile, settings, graduates, exam, exams, dashboard, dictionary,
+  search, games, grammar, conjugation, placement, plan, review) x
+  360/390/768/1280px x light+dark = 232 viewport screenshots in
+  /tmp/r25/shots/ (not repo), each with a programmatic audit:
+  horizontal overflow, elements beyond viewport, clipped text, tap
+  targets <40px, contrast (direct-text, color-mix aware), font-size
+  census, broken images, bidi direction, interactive overlap, page
+  errors. Plus 10 extra surfaces at 390 (lesson C2, culture, sounds,
+  foundation, practice, test, about, developer, levels, messages),
+  motion checks and full-page 390 shots. Result before fixes: 0
+  horizontal overflow, 0 beyond-viewport, 0 clipped, 0 broken images,
+  0 bidi violations, 0 page errors in all 232 combos; type hierarchy
+  sane (h1 21-27px mobile, body 16.5px, min text 10.9px brand small
+  print only). Dark mode readable on every surface, no light-only
+  cards. Motion: theme disc/ring reveal completes with no overflow,
+  reduced-motion emulation gives instant flip (no disc), 0s
+  transitions and visible reveals; button :active scale present with
+  reduced-motion opt-out. No drawer exists (stage 151, gear opens
+  settings).
+- Clear defects found and fixed (CSS only, appended round-25 block in
+  css/style.css, minified; no identity change, no new clutter):
+  (1) lesson title squeezed into a narrow 3-line column beside its
+  pills on phones (flex row anonymous text item) — pills now wrap
+  under a full-width title; (2) vocab/dictionary audio label+control
+  pairs were ungrouped flex items, so the second label sat on row 1
+  while its control wrapped to row 2 (all widths) — grid pairs now
+  keep each label with its control; (3) curricula grade/unit eyebrow
+  reused the navy-hero gold #f3c96b on the light page (1.45:1) — now
+  the theme gold token off-hero; (4) contrast: status-pill "ابدأ من
+  هنا" 4.23:1 in light darkened, dashboard reset button white on
+  dark-theme --bad #f87171 (2.77:1) now #991b1b in dark; (5) tap
+  targets: header theme/gear 38px -> 44px (360 header still fits, 0
+  overflow), inline links measured 20-27px (dictionary lesson links,
+  plan roadmap/routine links, dashboard level + placement links,
+  lesson plan link, level unit title links, muted-paragraph links)
+  now >=40px; (6) level meta icon centered against the multi-line
+  first item floated mid-paragraph — aligned to first line;
+  (7) conjugation tense buttons centered as label+pill units;
+  (8) tabular numbers on stats/percent/exam bar/lesson progress.
+- Re-verified after fixes (SW unregistered first — it served the old
+  CSS): fixed surfaces re-screenshotted light+dark at 390
+  (/tmp/r25/shots/fixed-*.png), contrast flags cleared on
+  curricula/level/dashboard (remaining home/library flags are white
+  text over hero photos, visually verified), small-tap counts 0 on
+  home/lesson/dictionary/curricula/level/dashboard/conjugation,
+  390px smoke of 23 routes: 0 page errors, 0 overflow.
+- Leftovers (not defects / not changed): stretched-card link overlaps
+  its card buttons geometrically on curricula/levels (buttons remain
+  the top layer, standard pattern); exam intro is a long text wall
+  (content, redesign would risk identity); settings options stack
+  full-width by design; pronunciation dialogue dash sits at the line
+  end in RTL (cosmetic); full-page screenshots blank the
+  content-visibility sections (capture artifact, viewport shots
+  fine); login modal could not be opened headless (auth CDN
+  unreachable in sandbox) — profile/graduates signed-out states were
+  screenshotted instead.
+- Budgets: css min 121.8/126 KB, app.min unchanged 362.8/368 KB,
+  precache 593.6/610 KB, 19,846 files, no new files, no JS/data
+  change so no stamp bump. No build bump/commit in this round
+  (parent decides).

@@ -2276,3 +2276,36 @@ html[dir="ltr"] .lr-chev{transform:scaleX(-1)}
 /* Stage 166 a11y: dark pron green + LTR back arrow */
 html[data-theme=dark] .pron-sound.is-ok{color:#4ade80;border-color:#4ade8066;background:#4ade8014}
 html[dir="ltr"] #backBtn .icon{transform:scaleX(-1)}
+
+/* Round 25 visual audit fixes (screenshots 360/390/768/1280, light+dark) */
+/* Lesson title: pills squeezed the title into a narrow 3-line column on
+   phones (flex row, anonymous text item) — let pills wrap under it. */
+main>h1.title{flex-wrap:wrap;row-gap:.45rem}
+/* Vocab audio: label/control pairs were ungrouped flex items, so the
+   second label could sit on row 1 while its control wrapped to row 2
+   (dictionary cards, all widths). Grid keeps each pair on its own row. */
+.vocab-audio{display:grid;grid-template-columns:auto max-content;
+  justify-content:start;align-items:center;column-gap:.6rem;row-gap:.45rem}
+/* Level meta: icon centered against a multi-line first item floated
+   mid-paragraph; align to the first line like the single-line rows. */
+.lc-meta li{align-items:flex-start}
+.lc-meta .icon{margin-top:.3rem}
+/* Curricula eyebrow reused the navy-hero gold (#f3c96b, 1.45:1) on the
+   light page background; use the theme gold token off-hero. */
+main>section.block>.lib-hero-eyebrow,.curr-lesson>.lib-hero-eyebrow{color:var(--gold)}
+/* Contrast: status pill gold on tint was 4.23:1 in light; reset button
+   white on dark-theme --bad (#f87171) was 2.77:1. */
+html:not([data-theme=dark]) .status-pill.is-next{color:#92400e}
+[data-theme=dark] #resetBtn{background:#991b1b!important}
+/* Tap targets: header icon buttons were 38px; several inline links
+   measured 20-27px tall. */
+.topbar #themeBtn,.topbar .settings-gear-btn{width:44px;height:44px;min-width:44px;min-height:44px}
+.roadmap a,.vocab-card .muted a,.level-progress-row a,main>a[href^="#/level"]{
+  display:inline-flex;align-items:center;min-height:40px}
+/* Conjugation tense switch: center label + level pill as one unit. */
+.verb-switch button{display:flex;align-items:center;justify-content:center;
+  gap:.35rem;flex-wrap:wrap;text-align:center}
+/* Numbers that update/compare stay tabular. */
+.stat,.lc-pct,.exam-bar,.lesson-progress{font-variant-numeric:tabular-nums}
+.unit-body .h3like a,main p.muted a{display:inline-flex;align-items:center;min-height:40px}
+.score-list a{display:inline-flex;align-items:center;min-height:40px}
