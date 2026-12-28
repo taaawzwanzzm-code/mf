@@ -83,7 +83,7 @@ h1{font-size:2.2rem}
 h2.title,.title{font-size:1.5rem;letter-spacing:-.01em;margin-bottom:1rem}
 h2.big-title,.big-title{font-size:1.75rem;margin-bottom:1.3rem}
 h3{font-size:1.12rem}
-.card h3,.tool h3,.feat h3{font-size:1.1rem}
+.card h3,.tool h3{font-size:1.1rem}
 small{font-size:.86rem}
 @media(max-width:640px){
   body{font-size:16px}
@@ -154,7 +154,6 @@ h3 .tool-icon .icon{width:18px;height:18px}
 #themeBtn .icon-sun{display:none}
 [data-theme=dark] #themeBtn .icon-sun{display:block}
 [data-theme=dark] #themeBtn .icon-moon{display:none}
-
 
 /* Back button (inner pages) */
 .backbar{width:100%;max-width:var(--wrap);margin:0 auto;padding:.95rem clamp(1rem,3vw,2rem) 0}
@@ -236,31 +235,14 @@ a.card{color:var(--ink);display:block;transition:transform .2s var(--ease),box-s
 .phero-brand{color:#f3c96b;font-weight:900;letter-spacing:.02em;text-shadow:0 2px 18px rgba(243,201,107,.35)}
 .phero-sub{font-size:1.05rem;line-height:1.85;color:#e8edf8;margin:0 0 1.35rem;max-width:580px}
 .hero-cta{display:flex;flex-wrap:wrap;gap:.65rem}
-.split{display:grid;grid-template-columns:1fr 1fr;margin:2.4rem 0;background:var(--surface);
-  border:1px solid var(--line);border-radius:20px;overflow:hidden;box-shadow:var(--shadow)}
-.split.solo{grid-template-columns:1fr}
-.split img{width:100%;height:100%;min-height:360px;object-fit:cover;display:block}
-.split-in{padding:clamp(1.5rem,3.5vw,2.6rem);align-self:center;min-width:0}
-.split-in p{color:var(--muted);line-height:1.85}
-.tools,.feat-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(250px,100%),1fr));gap:1.1rem}
+
+.tools{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(250px,100%),1fr));gap:1.1rem}
 .tool{display:block;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);
   padding:1.3rem;color:var(--ink);box-shadow:var(--shadow);min-width:0;overflow-wrap:break-word;
   transition:transform .2s var(--ease),box-shadow .2s,border-color .2s}
 a.tool:hover{text-decoration:none;border-color:var(--gold-bright)}
 @media(hover:hover){.tool:hover{transform:translateY(-3px);box-shadow:var(--shadow-lift)}}
 .tool p{color:var(--muted);line-height:1.8;margin-bottom:.8rem}
-.feat{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);
-  overflow:hidden;box-shadow:var(--shadow);min-width:0}
-.feat img{width:100%;height:180px;object-fit:cover;display:block;transition:transform .55s var(--ease)}
-@media(hover:hover){.feat:hover img{transform:scale(1.035)}}
-.feat-in{padding:1.15rem 1.25rem 1.3rem}
-.feat p{color:var(--muted);line-height:1.8;margin-bottom:.75rem}
-.cta-band{text-align:center;color:#fff;border-radius:22px;margin:2.4rem 0 .6rem;
-  padding:clamp(2rem,5vw,3.2rem) 1.4rem;
-  background:linear-gradient(135deg,var(--navy),#173a7d)}
-.cta-band h2{font-size:1.75rem;line-height:1.45;margin:0 0 .7rem}
-.cta-band p{color:#d7e1f5;margin:0 auto 1.4rem;max-width:560px}
-@media(max-width:640px){.cta-band h2{font-size:1.45rem}}
 
 /* ---------- Inner pages: lesson / vocab / grammar / dialogue ---------- */
 table{width:100%;border-collapse:separate;border-spacing:0;background:var(--surface);
@@ -380,8 +362,8 @@ details[open] summary{margin-bottom:.5rem}
 @media(max-width:900px){
   .nav{display:none}
   .top-actions{margin-inline-start:auto}
-  .split{grid-template-columns:1fr}
-  .split img{min-height:230px;max-height:300px}
+  
+  
     .phero{min-height:min(52vh,460px);border-radius:20px}
 }
 @media(max-width:640px){
@@ -517,13 +499,7 @@ body,.fr,[lang=fr],th,td,p,span{word-break:normal}
 .unit-status{font-size:.92rem;color:var(--muted)}
 .unit-step.is-next .unit-status{color:var(--gold)}
 /* Lesson: map chips + numbered, separated steps */
-.lesson-map{display:flex;flex-wrap:wrap;gap:.45rem;margin:0 0 1.4rem}
-.lesson-map-btn{display:inline-flex;align-items:center;gap:.45rem;min-height:44px;
-  padding:.4rem .85rem;border:1.5px solid var(--line);border-radius:999px;
-  background:var(--surface);color:var(--ink);font-weight:700;font-size:.9rem}
-.lesson-map-btn b{display:grid;place-items:center;width:24px;height:24px;border-radius:50%;
-  background:var(--navy);color:#f3c96b;font-size:.82rem;flex:none}
-.lesson-map-btn:hover{border-color:var(--gold-bright)}
+
 .lesson-step{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);
   padding:clamp(1.1rem,3vw,1.6rem);box-shadow:var(--shadow);scroll-margin-top:calc(var(--header-h) + 18px)}
 section.block.lesson-step{margin:1.4rem 0}
@@ -575,9 +551,7 @@ ul.grammar-form li{margin:.25rem 0}
 .score-list li:last-child{border-bottom:0}
 .score-list strong{color:var(--gold);white-space:nowrap}
 /* Split reversed (image on the other side, desktop) */
-.split.rev img{order:2}
-.split.rev .split-in{order:1}
-@media(max-width:900px){.split.rev img{order:0}.split.rev .split-in{order:1}}
+
 /* Tables: scroll inside their box, never the page */
 .table-wrap{overflow-x:auto;max-width:100%;-webkit-overflow-scrolling:touch;border-radius:14px}
 .table-wrap table{min-width:360px}
@@ -606,7 +580,7 @@ ul.grammar-form li{margin:.25rem 0}
 .btn.small{min-height:44px}
 .ac-btn{min-height:44px;padding:.45rem .7rem}
 .ac-play{padding-inline:.85rem}
-.menu-small a{min-height:44px;display:inline-flex;align-items:center}
+
 .footer nav a,.dash-small a{min-height:44px;display:inline-flex;align-items:center}
 .text-link{min-height:44px}
 details summary{min-height:44px}
@@ -690,17 +664,16 @@ label.btn{min-height:44px}
 h1.title{font-size:1.5rem;letter-spacing:-.01em;margin-bottom:1rem}
 @media(max-width:640px){h1.title{font-size:1.32rem}}
 /* Long pages (lesson/vocab): skip off-screen rendering work */
-.vocab-card,.exercise,.grammar-acc,.tool,.feat,.unit-step{content-visibility:auto;contain-intrinsic-size:auto 180px}
+.vocab-card,.exercise,.grammar-acc,.tool,.unit-step{content-visibility:auto;contain-intrinsic-size:auto 180px}
 .exercise{contain-intrinsic-size:auto 220px}
 /* Contrast: gold fills carry dark text; gold button gradient darkened for white text */
 .audio-ctl.playing .ac-play{color:#1a1200}
 .btn.gold{background:linear-gradient(135deg,#b45309,#92400e)}
 /* Touch targets: audio + small menu links ≥40px */
 .ac-btn{min-height:40px}
-.menu-small a{min-height:40px;display:inline-flex;align-items:center}
+
 /* Images keep aspect (no layout shift) */
-.feat img{aspect-ratio:10/7;object-fit:cover;width:100%}
-.split img{aspect-ratio:3/2}
+
 .phero-img{aspect-ratio:3/2}
 /* Visible focus on summary/accordion + range-like controls */
 summary:focus-visible{outline:3px solid var(--gold);outline-offset:2px;border-radius:8px}
@@ -719,7 +692,7 @@ h2.h3like{font-size:1.12rem}
    ============================================================ */
 .level-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(330px,100%),1fr));
   gap:1.15rem;margin:1.2rem 0}
-.split.solo .split-in{padding-bottom:.3rem}
+
 .home-levels{padding:0 clamp(1rem,3.5vw,2.6rem);margin-top:.6rem}
 .level-card{position:relative;display:flex;flex-direction:column;gap:.85rem;min-width:0;
   background:var(--surface);border:1px solid var(--line);border-radius:20px;
@@ -895,10 +868,7 @@ h2.h3like{font-size:1.12rem}
 .lib-home-in{padding:clamp(1.5rem,3.5vw,2.6rem);align-self:center}
 .lib-home-in h2{font-size:1.55rem;margin:0 0 .6rem;line-height:1.45}
 .lib-home-in p{color:#dbe4f5;line-height:1.85;margin:0 0 1.1rem}
-.lib-home-chips{display:flex;flex-wrap:wrap;gap:.5rem;margin:0 0 1.3rem}
-.lib-home-chips a{display:inline-flex;align-items:center;gap:.4rem;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.28);color:#fff;text-decoration:none;font-weight:700;border-radius:999px;padding:.42rem .95rem;min-height:42px}
-.lib-home-chips a:hover{background:rgba(255,255,255,.22)}
-.lib-home-chips .icon{width:17px;height:17px;color:#f3c96b}
+
 @media(max-width:820px){.lib-home{grid-template-columns:1fr}.lib-home img{min-height:220px;max-height:280px}
  .lib-hero h1{font-size:1.65rem}.lib-cover{width:88px;min-height:132px}
  .lib-level-hero{flex-direction:column}.lib-shelf-count{display:none}}
@@ -940,7 +910,7 @@ main:focus,main:focus-visible{outline:none}
 .step-num{background:var(--navy)}
 .face{background:var(--navy)}
 .face.back{background:#92400e}
-.cta-band{background:var(--navy)}
+
 .level-hero{background:var(--navy)}
 .level-hero::after{display:none}
 .verb-switch button[aria-pressed="true"]{background:var(--navy)}
@@ -959,14 +929,7 @@ main:focus,main:focus-visible{outline:none}
 .roadmap li>b{width:34px;height:34px;font-size:.92rem;border:3px solid var(--surface);
   position:relative;z-index:1;margin-top:0}
 /* Lesson map: sticky horizontal chip bar instead of 16-chip wall */
-.lesson-map{position:sticky;top:calc(var(--header-h) + 6px);z-index:15;flex-wrap:nowrap;
-  overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;
-  margin:0 -0.25rem 1.2rem;padding:.45rem .25rem;
-  background:color-mix(in srgb,var(--bg) 92%,transparent);
-  -webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
-.lesson-map::-webkit-scrollbar{display:none}
-.lesson-map-btn{flex:none;min-height:42px;font-size:.87rem;padding:.35rem .75rem;background:var(--surface)}
-.lesson-map-btn b{width:22px;height:22px;font-size:.78rem}
+
 /* Page titles: one consistent head pattern */
 main>h1.title{margin-bottom:1.15rem}
 main>h1.title{display:flex;align-items:center;gap:.7rem}
@@ -989,7 +952,7 @@ main>h1.title{display:flex;align-items:center;gap:.7rem}
 .footer nav{display:grid;gap:.15rem}
 .footer nav a{min-height:36px;font-size:.88rem}
 /* Cards/tools: one radius + border rhythm */
-.card,.tool,.feat,.vocab-card,.exercise,.lesson-step,.unit-step{border-radius:16px}
+.card,.tool,.vocab-card,.exercise,.lesson-step,.unit-step{border-radius:16px}
 section.block,.block{margin:2rem 0}
 @media(max-width:640px){
   .topbar .brand-mark{width:46px;height:44px}
@@ -1065,11 +1028,7 @@ section.block,.block{margin:2rem 0}
 .footer .footer-col{display:flex;flex-direction:row;flex-wrap:wrap;justify-content:center;gap:.2rem 1.3rem}
 
 /* Stage 33: explanation dialect toggle */
-.explain-toggle{display:flex;align-items:center;gap:.45rem;padding:.7rem 1rem .2rem;flex-wrap:wrap}
-.explain-label{font-weight:700;font-size:.92rem;margin-inline-end:.2rem}
-.explain-toggle button{border:1.5px solid var(--border,#d8d5cc);background:var(--surface,#fff);color:inherit;
- border-radius:999px;padding:.42rem .95rem;font:inherit;font-weight:700;cursor:pointer;min-height:40px}
-.explain-toggle button[aria-pressed="true"]{background:#0b3478;border-color:#0b3478;color:#fff}
+
 .feedback.ok{background:#e7f6ec;border:1px solid #9fd3ae}
 
 /* Stage 34: DELF/DALF exam security lock */
@@ -1190,20 +1149,20 @@ main .block>.title.big-title::after{content:"";position:absolute;inset-inline-st
   .tools.bento-grid{grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-flow:dense}
   .tools.bento-grid .tool:nth-child(1){grid-column:span 2}
   .tools.bento-grid .tool:nth-child(7){grid-column:span 2}
-  .feat-bento{grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-flow:dense}
-  .feat-bento .feat:nth-child(1){grid-column:span 2}
-  .feat-bento .feat:nth-child(1) img{height:230px}
-  .feat-bento .feat:nth-child(4){grid-column:span 2}
-  .feat-bento .feat:nth-child(4) img{height:230px}
+  
+  
+  
+  
+  
 }
 @media(min-width:641px) and (max-width:900px){
-  .tools.bento-grid,.feat-bento{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .tools.bento-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
-.tool,.feat{position:relative}
+.tool{position:relative}
 .tool::after{content:"";position:absolute;inset-inline:1.3rem;bottom:0;height:3px;border-radius:99px 99px 0 0;
   background:linear-gradient(90deg,var(--blue),var(--gold-bright,#d97706));opacity:0;transition:opacity .2s var(--ease)}
 .tool:hover::after,.tool:focus-visible::after{opacity:1}
-.tool:focus-visible,.feat a:focus-visible,.level-card:focus-visible{outline:3px solid var(--gold,#b45309);outline-offset:3px}
+.tool:focus-visible,.level-card:focus-visible{outline:3px solid var(--gold,#b45309);outline-offset:3px}
 
 /* Metric cards (dashboard/plan): value first, label quiet, icon tile */
 .grid.c4>.card,.grid.c3>.card{border-top:3px solid color-mix(in srgb,var(--blue) 42%,var(--line))}
@@ -1223,8 +1182,6 @@ input[type="search"]:focus,input[type="text"]:focus,textarea:focus,select:focus{
   border-color:var(--blue);box-shadow:0 0 0 4px color-mix(in srgb,var(--blue) 14%,transparent);outline:none}
 
 /* Scroll-edge fade on the sticky lesson chip bar */
-.lesson-map{mask-image:linear-gradient(90deg,transparent,#000 18px,#000 calc(100% - 18px),transparent);
-  -webkit-mask-image:linear-gradient(90deg,transparent,#000 18px,#000 calc(100% - 18px),transparent)}
 
 /* Skeleton loading (lazy route data) */
 .skeleton-page{max-width:980px;margin:1rem auto}
@@ -1248,7 +1205,7 @@ input[type="search"]:focus,input[type="text"]:focus,textarea:focus,select:focus{
 
 /* ===== Stage 41: instant entry, no hang ===== */
 main{min-height:72vh}
-.block,.split,.lib-home,.cta-band,.feat-grid,.level-grid{content-visibility:auto;contain-intrinsic-size:auto 480px}
+.block,.lib-home,.level-grid{content-visibility:auto;contain-intrinsic-size:auto 480px}
 .phero{content-visibility:visible}
 /* footer stays out of first paint until the app has rendered (no jump) */
 body:not(.app-ready) .footer{visibility:hidden}
@@ -1262,15 +1219,15 @@ a,button,summary,[role="button"],input,select,textarea,label{
 button,a.btn,.opt,.chip,.nav a,.level-card,.tool,.lib-book,.social-btn{
   -webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
 :focus:not(:focus-visible){outline:none}
-.btn,.icon-btn,.back-btn,.ac-btn,.opt,.chip,.social-btn,.nav a,.footer nav a,.breadcrumbs a,.text-link,summary,.level-card,.tool,.feat a,.lib-book,.unit-step,.explain-toggle button{
+.btn,.icon-btn,.back-btn,.ac-btn,.opt,.chip,.social-btn,.nav a,.footer nav a,.breadcrumbs a,.text-link,summary,.level-card,.tool,.lib-book,.unit-step{
   transition:transform .14s var(--ease),background-color .14s var(--ease),
     border-color .14s var(--ease),box-shadow .14s var(--ease),filter .14s var(--ease)}
-.btn:active:not(:disabled),.icon-btn:active,.back-btn:active,.social-btn:active,.explain-toggle button:active{transform:scale(.97);filter:brightness(.94)}
+.btn:active:not(:disabled),.icon-btn:active,.back-btn:active,.social-btn:active{transform:scale(.97);filter:brightness(.94)}
 .ac-btn:active,.chip:active{transform:scale(.96);filter:brightness(.95)}
 .opt:active{transform:scale(.99);background:color-mix(in srgb,var(--blue) 10%,var(--surface))}
 .nav a:active:active,.footer nav a:active,.breadcrumbs a:active{
   background:var(--surface-2);text-decoration:none}
-.level-card:active,.tool:active,.feat a:active,.lib-book:active,.unit-step:active{
+.level-card:active,.tool:active,.lib-book:active,.unit-step:active{
   transform:scale(.99);filter:brightness(.98)}
 summary:active{filter:brightness(.96)}
 @media(hover:none){
@@ -1280,7 +1237,7 @@ summary:active{filter:brightness(.96)}
     background:color-mix(in srgb,var(--blue) 9%,var(--surface))}
 }
 @media(prefers-reduced-motion:reduce){
-  .btn:active,.icon-btn:active,.back-btn:active,.social-btn:active,.ac-btn:active,.chip:active,.opt:active,.level-card:active,.tool:active,.feat a:active,.lib-book:active,.unit-step:active{transform:none}
+  .btn:active,.icon-btn:active,.back-btn:active,.social-btn:active,.ac-btn:active,.chip:active,.opt:active,.level-card:active,.tool:active,.lib-book:active,.unit-step:active{transform:none}
 }
 
 /* ===== Stage 43: expensive-feel polish (ready patterns, licence-checked) =====
@@ -1419,7 +1376,7 @@ details[open] summary::after{transform:rotate(225deg)}
 .table-wrap{max-height:min(70vh,640px);overflow:auto;border:1px solid var(--line);box-shadow:var(--shadow)}
 .table-wrap table{border:0;box-shadow:none;border-radius:0}
 .table-wrap thead th{position:sticky;top:0;z-index:2;background:var(--surface-2)}
-.card,.tool,.feat{border-color:color-mix(in srgb,var(--line) 82%,var(--navy) 6%)}
+.card,.tool{border-color:color-mix(in srgb,var(--line) 82%,var(--navy) 6%)}
 @media(hover:hover) and (pointer:fine){
   .card{transition:box-shadow .25s var(--ease),border-color .25s var(--ease)}
   a.card:hover,.tool:hover{border-color:color-mix(in srgb,var(--gold-bright) 45%,var(--line))}}
@@ -1558,8 +1515,7 @@ a,button{-webkit-tap-highlight-color:transparent}
 .tt-bio{max-width:30rem;margin:.8rem auto 0;line-height:1.9;white-space:pre-line;overflow-wrap:anywhere}
 .profile-form textarea{width:100%;box-sizing:border-box;resize:vertical;min-height:88px}
 .profile-save-row{margin:1rem 0 0;text-align:center}
-.menu-dev{margin-top:.6rem;padding-top:.6rem;border-top:1px solid var(--line);text-align:center}
-.menu-dev a{display:inline-flex;align-items:center;gap:.4rem;font-size:.92rem;font-weight:700;color:var(--muted);padding:.45rem .8rem}
+
 .dev-socials{display:flex;gap:.55rem;justify-content:center;flex-wrap:wrap;margin:1.2rem 0 0}
 .tt-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:.6rem;max-width:26rem;margin:1rem auto 0}
 .tt-stats>div{display:grid;gap:.1rem;padding:.7rem .3rem}
@@ -1633,8 +1589,7 @@ a,button{-webkit-tap-highlight-color:transparent}
   gap:.45rem;max-width:760px}
 .filter-pills .btn,.filter-pills button{justify-content:center;text-align:center;width:100%}
 /* Lesson step map: wrap like chips, no sideways-scrolling strip */
-.lesson-map{flex-wrap:wrap;overflow:visible;mask-image:none;-webkit-mask-image:none}
-.lesson-map-btn{flex:0 1 auto}
+
 /* Conjugation table fits the phone, no inner sideways scroll */
 .table-wrap{overflow-x:visible}
 .table-wrap table{min-width:0;width:100%}
@@ -1687,13 +1642,7 @@ a,button{-webkit-tap-highlight-color:transparent}
 }
 /* Stage 76c: lesson contents as accordion (namethatui) — content first,
    no sideways strip, no 17-chip wall before the lesson */
-.lesson-toc{margin:0 0 1.2rem;border:1.5px solid var(--line);border-radius:14px;background:var(--surface)}
-.lesson-toc>summary{min-height:48px;display:flex;align-items:center;gap:.55rem;padding:.6rem 1rem;
-  font-weight:800;cursor:pointer;list-style:none}
-.lesson-toc>summary::-webkit-details-marker{display:none}
-.lesson-toc>summary .icon{color:var(--gold)}
-.lesson-toc[open]>summary{border-bottom:1px solid var(--line)}
-.lesson-toc .lesson-map{position:static;padding:.8rem 1rem;margin:0}
+
 @media(max-width:560px){.conj-table td{padding-inline:.2rem}.conj-table .ac-btn{padding-inline:.34rem}}
 
 /* Stage 83 final QA: every interactive target >=44px tall (audio
@@ -1701,15 +1650,14 @@ a,button{-webkit-tap-highlight-color:transparent}
    and nav, search example chips, small menu links, exam fullscreen
    label). Earlier stage rules had drifted to 36-40px. */
 .audio-ctl .ac-btn,.conj-table .ac-btn,.pron-audio .ac-slow{min-height:44px}
-.pron-levels button,.pron-nav .btn,.search-examples .chip,.menu-small a{min-height:44px}
+.pron-levels button,.pron-nav .btn,.search-examples .chip{min-height:44px}
 .exam-fs{min-height:44px;align-items:center}
-.login-btn,.explain-toggle button,.lesson-map-btn{min-height:44px}
+.login-btn{min-height:44px}
 
 /* Stage 84: production-challenge answer boxes (French LTR, Arabic notes
    still readable via bidi) */
 .t84-box{direction:auto;text-align:start;resize:vertical;min-height:52px}
 #step-tasks84 details summary{min-height:44px;display:flex;align-items:center;cursor:pointer}
-
 
 /* ============================================================
    Stage 85 — professional header (ready pattern: education
@@ -1790,7 +1738,6 @@ body.scrolled .topbar{box-shadow:0 6px 24px rgba(11,30,75,.10)}
   .topbar .login-btn{padding:.48rem .8rem}
   .top-actions{gap:.25rem}
 }
-
 
 /* Stage 87 — developer distinction (ready role-badge pattern:
    gold crown pill beside the name + crown seal on the avatar,
@@ -2010,10 +1957,8 @@ html:not([data-theme=dark]) .opt:hover{border-color:var(--gold-bright);backgroun
 .grad-home-main{flex:1;min-width:0}.grad-home-main h2{margin:0;font-size:1.3rem}
 .grad-home-main p{margin:.15rem 0 0;line-height:1.6;color:rgb(255 255 255/.88)}
 .grad-home .lib-hero-eyebrow{color:var(--gold-bright,#d4a017);font-weight:900}
-.grad-home-chips{display:flex;flex-wrap:wrap;gap:.45rem;margin-top:.7rem}
-.grad-home-chips span{display:inline-flex;align-items:center;gap:.35rem;padding:.32rem .7rem;
- border:1px solid rgb(255 255 255/.28);border-radius:999px;font-size:.88rem;font-weight:800}
-.grad-home-chips .icon{width:1rem;height:1rem}.grad-home-cta{flex:none;white-space:nowrap}
+
+.grad-home-cta{flex:none;white-space:nowrap}
 .contact-request{margin:1rem 0;padding:1rem 1.1rem;border-inline-start:5px solid var(--gold-bright,#d4a017)}
 .msg-shell{display:grid;grid-template-columns:minmax(16rem,21rem) minmax(0,1fr);gap:1rem;align-items:start}
 .msg-list,.msg-detail{padding:0;overflow:hidden}
@@ -2080,14 +2025,8 @@ html:not([data-theme=dark]) .opt:hover{border-color:var(--gold-bright);backgroun
 }
 
 /* Stage 142: footer branches grouped, important links only */
-.footer-groups{display:flex;flex-wrap:wrap;justify-content:center;gap:.6rem 3rem;text-align:start}
-.footer-group{display:grid;gap:.05rem;align-content:start}
-.footer-group h2{margin:0 0 .25rem;font-size:.82rem;font-weight:900;color:var(--ink)}
-.footer-group a{min-height:30px;display:flex;align-items:center}
-@media(max-width:480px){.footer-groups{gap:.6rem 2rem}}
 
 /* Stage 145: original minimal footer */
-.footer-groups,.footer-group{display:none!important}
 
 /* Stage 147: fluid welcome + library sizing (same design, clamp scale).
    Phone: noticeably smaller hero/library. Laptop: larger. Sizes grow
@@ -2144,13 +2083,9 @@ html:not([data-theme=dark]) .opt:hover{border-color:var(--gold-bright);backgroun
 .settings-page .seg button{border:0;background:none;color:var(--muted);font:inherit;font-weight:800;
  padding:.45rem .95rem;border-radius:999px;cursor:pointer;min-height:40px;transition:background .18s,color .18s}
 .settings-page .seg button.on{background:var(--navy);color:#fff;box-shadow:0 4px 12px rgb(11 52 120/.25)}
-.settings-subtitle{font-size:1.05rem;margin:0 .2rem .6rem}
-.settings-dev{padding:1.2rem 1.1rem;text-align:center}
-.settings-dev-head{display:flex;flex-direction:column;align-items:center;gap:.4rem}
+
 .settings-dev-name{font-size:1.25rem}
-.settings-dev .tt-bio{margin:.3rem 0 0;color:var(--muted);line-height:1.8}
-.settings-dev .dev-socials{justify-content:center;margin-top:1rem}
-.settings-dev-link{margin:.9rem 0 0}
+
 .settings-credit{text-align:center;color:var(--muted);font-size:.92rem;margin:0 0 1rem}
 
 /* Stage 149 — settings gear replaces the three-line menu button
@@ -2196,11 +2131,7 @@ html[dir="ltr"] .vocab-ar,html[dir="ltr"] .vocab-exar{text-align:left}
 .topbar .login-btn{min-height:38px;padding:.42rem 1rem;font-size:.92rem}
 /* Settings: عن المطوّر whole card opens the developer profile;
    social logos + English credit at the very bottom. */
-a.settings-dev-card{display:block;color:var(--ink);text-decoration:none;
- transition:border-color .18s,box-shadow .18s}
-a.settings-dev-card:hover{border-color:var(--gold-bright);text-decoration:none;
- box-shadow:var(--shadow-lift)}
-.settings-dev-card .settings-dev-head{position:relative}
+
 .settings-dev-chev{position:absolute;inset-inline-end:.2rem;top:50%;
  transform:translateY(-50%);color:var(--muted);font-size:1.6rem;line-height:1}
 .settings-socials{display:flex;justify-content:center;margin:.2rem 0 .9rem}
@@ -2376,8 +2307,7 @@ html:not([data-theme=dark]) .status-pill.is-next{color:#92400e}
 .lh-desc{font-size:1rem;line-height:1.75;margin:.75rem 0 .3rem}
 .tool{padding:1.05rem}
 .tool p{line-height:1.7;margin-bottom:.6rem}
-.feat-in{padding:1rem 1.1rem 1.1rem}
-.feat p{line-height:1.7}
+
 .btn.gold{background:#b45309}
 .btn:hover{box-shadow:none}
 .btn.gold:hover{box-shadow:none}

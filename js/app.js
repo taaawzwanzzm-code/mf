@@ -1,5 +1,5 @@
 'use strict';
-const MF_BUILD=199;
+const MF_BUILD=200;
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const LEVELS=['A1','A2','B1','B2','C1','C2'];
@@ -243,7 +243,7 @@ function ensureEnDict(){
  if(_enLoading)return _enLoading;
  _enLoading=new Promise(res=>{
   const sc=document.createElement('script');
-  sc.src='data/en.js?v=199';sc.async=true;
+  sc.src='data/en.js?v=200';sc.async=true;
   let done=false;const fin=ok=>{if(done)return;done=true;
    if(!ok)_enLoading=null;res(ok)};
   sc.onload=()=>{_enDict=window.MF_EN||{};fin(true)};
@@ -430,8 +430,8 @@ let muted=store.get('muted',false)===true;
 /* Stage 22: heavy data (deep vocab, culture, reading-comp, extra phrases,
    audio map ≈1.9MB) loads after first paint / on demand, not upfront.
    The service worker still precaches it in the background for offline. */
-const MF_LAZY={audio:'data/audio-map.js?v=180',extra:'data/extra.js?v=199',culture:'data/culture.js?v=199',rc:'data/reading-comp.js?v=129',
- libA:'data/library-a.js?v=199',libX:'data/library-extra.js?v=129',slang:'data/slang.js?v=129',libB:'data/library-b.js?v=129',libC:'data/library-c.js?v=129',lib31a:'data/library31-a.js?v=129',lib31b:'data/library31-b.js?v=129',lib51:'data/library51.js?v=129',lib73:'data/library73.js?v=129',practice:'data/practice31.js?v=165',foundA:'data/found35-a.js?v=199',foundB:'data/found35-b.js?v=129',foundC:'data/found35-c.js?v=199',deepA1:'data/deep-a1.js?v=199',deepA2:'data/deep-a2.js?v=199',deepB1:'data/deep-b1.js?v=199',deepB2:'data/deep-b2.js?v=199',deepC1:'data/deep-c1.js?v=199',deepC2:'data/deep-c2.js?v=199',freedict:'data/free-dict.js?v=129',gram75:'data/gram75.js?v=129',exam78:'data/exam78.js?v=199',tasks84:'data/tasks84.js?v=199',hours110:'data/hours110.js?v=129',lib110:'data/library110.js?v=129',curricula:'data/curricula114.js?v=199'};
+const MF_LAZY={audio:'data/audio-map.js?v=180',extra:'data/extra.js?v=200',culture:'data/culture.js?v=200',rc:'data/reading-comp.js?v=129',
+ libA:'data/library-a.js?v=200',libX:'data/library-extra.js?v=129',slang:'data/slang.js?v=129',libB:'data/library-b.js?v=129',libC:'data/library-c.js?v=129',lib31a:'data/library31-a.js?v=129',lib31b:'data/library31-b.js?v=129',lib51:'data/library51.js?v=129',lib73:'data/library73.js?v=129',practice:'data/practice31.js?v=165',foundA:'data/found35-a.js?v=200',foundB:'data/found35-b.js?v=129',foundC:'data/found35-c.js?v=200',deepA1:'data/deep-a1.js?v=200',deepA2:'data/deep-a2.js?v=200',deepB1:'data/deep-b1.js?v=200',deepB2:'data/deep-b2.js?v=200',deepC1:'data/deep-c1.js?v=200',deepC2:'data/deep-c2.js?v=200',freedict:'data/free-dict.js?v=129',gram75:'data/gram75.js?v=129',exam78:'data/exam78.js?v=200',tasks84:'data/tasks84.js?v=200',hours110:'data/hours110.js?v=129',lib110:'data/library110.js?v=129',curricula:'data/curricula114.js?v=200'};
 const _lazyDone={},_lazyLoaded={};
 /* Stage 53 load safeguards: every dynamic script gets a 20s timeout and
    one retry; failure resolves false (never hangs, never loops) and the
@@ -1075,7 +1075,7 @@ function viewLesson(lv,id){const L=D[lv],u=L?.units.find(x=>x.id===+id);if(!u)re
   if(deep.dialogue&&deep.dialogue.length)steps.push(['حوار موقف كامل','message','step-deep-dialogue',
    `<p class="muted">موقف حقيقي كامل — اسمع كل سطر وكرره، وبعدين مثّل الحوار بصوت عالي لوحدك.</p><div class="dialogue">
    ${deep.dialogue.map((d,i)=>`<div class="bubble ${i%2?'alt':''}"><span class="fr" lang="fr">${esc(d[1])}</span> ${speakBtn(d[1])}<br><span class="muted">${esc(d[2])}</span></div>`).join('')}</div>
-   ${`<p class="muted">نفس الموقف فيديو كرتون متحرك بالترجمة:</p><figure class="video-card lesson-video"><video controls preload="none" playsinline aria-label="فيديو حوار وحدة ${u.id}: ${esc(u.titleAr||'')} بالترجمة" src="videos/${lv.toLowerCase()}-${u.id}.mp4?v=129"></video></figure>`}`]);
+   ${`<p class="muted">نفس الموقف فيديو كرتون متحرك بالترجمة:</p><figure class="video-card lesson-video"><video controls preload="none" playsinline aria-label="فيديو حوار وحدة ${u.id}: ${esc(u.titleAr||'')} بالترجمة" poster="assets/photos/${['croissant','cafe','study','library','library','croissant','eiffel','hero-paris','hero-paris','study','study','eiffel'][u.id-1]}-sm.webp" src="videos/${lv.toLowerCase()}-${u.id}.mp4?v=129"></video></figure>`}`]);
   if(deep.dialogue&&deep.dialogue.length>=6)steps.push(['تدريب استماع','volume','step-listening',
    `<p class="muted">اسمع الجملة من غير ما تقرأها، واختار معناها الصح. ده تدريب ودنك على الفرنساوي الحقيقي — عيد الصوت وبطّئه لو احتجت.</p><div id="listenBox"></div><div id="listenResult"></div>`]);
   if(deep.reading)steps.push(['قراءة موسّعة','book','step-deep-reading',
@@ -4149,7 +4149,7 @@ function viewLibrary(lv,kind,idx){mergeLibraryExtra();
   const mine=state.placement||'A1';
   main.innerHTML=`
   <section class="lib-hero">
-   <img src="assets/photos/library.webp" srcset="assets/photos/library-sm.webp 800w, assets/photos/library.webp 1600w" sizes="100vw" alt="مكتبة كبيرة مليانة كتب" width="1600" height="938" fetchpriority="high" decoding="async">
+   <img src="assets/photos/library.webp" srcset="assets/photos/library-480.webp 480w, assets/photos/library-sm.webp 800w, assets/photos/library.webp 1600w" sizes="100vw" alt="مكتبة كبيرة مليانة كتب" width="1600" height="938" fetchpriority="high" decoding="async">
    <div class="lib-hero-shade"></div>
    <div class="lib-hero-in"><p class="lib-hero-eyebrow">${icon('book')} مكتبة MF</p>
     <h1>مكتبة فرنسية كاملة،<br>مرتبة على مستواك</h1>

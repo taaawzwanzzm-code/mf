@@ -1484,3 +1484,67 @@ Stage 111: data file cap 1750->1900KB for audio-map.js (18,121 entries, lazy-loa
   390px EN lessons B2/C1/C2 + EG home + Fusha A1-2 + search,
   360px settings AR/EN/Fusha/dark — 0 page errors, 0 overflow.
   No commit/build bump (parent decides).
+
+## Round 31 — EN grammar A1–B1 / CSS headroom / videos / audio / images (2026-12-28)
+- EN grammar section: extracted all 577 effective unit grammar
+  strings (examples/mistakes/quiz why, base+parts overrides).
+  Before: exact EN keys A1 9/97, A2 0/96, B1 0/96, B2 1/96,
+  C1 0/96, C2 0/96. Hand-translated the 280 missing A1+A2+B1
+  strings + 4 grammar-reference quiz notes (found35/gram75 A1/B1)
+  as exact-key overrides in data/en.js (stamp ?v=200); fixed 9
+  existing MT values in place (Arab->Arabic, "With je end - e by
+  B", التركيب "Installation"->"Structure", فعلا être وavoir
+  "Indeed"->"The verbs…", common-mistakes heading). After:
+  A1 97/97, A2 96/96, B1 96/96 exact, 0 Arabic chars in EN
+  grammar sections A1-2/B1-12 headless. Remaining: B2–C2 unit
+  grammar 287 strings (95+96+96) + 4 reference quiz notes
+  (B2 x3, C1 x1); EN elsewhere still partly MT (e.g. breadcrumb
+  fragments). en.js: 12 dead entries overridden by the round-30
+  search chunk dropped (405 B); verified vs git HEAD 0 keys
+  removed, 283 added, 9 changed. en.js 5,299.2/5,300 KB —
+  only ~0.8 KB headroom: B2–C2 batch will need dead-key
+  reclamation or a split, not a silent cap raise.
+- CSS headroom: selector-usage scan over app/auth/index/data
+  (488 classes; cov-stories/conversations/readings kept — they
+  are generated as cov-${kind}). Removed 93 dead rules/trims
+  (lesson-map/toc, feat/cta-band/split, explain-toggle,
+  menu-dev/small, footer-groups, settings-dev card/subtitle,
+  grad/lib-home-chips): css min 125.6 -> 119.2/126 KB
+  (-6.6 KB, target <=123 met), precache 589.1 -> 582.9/610.
+  Screenshots home/grammar/level/library/settings unchanged.
+- Videos: all 72 present, h264 960x540 + AAC, 26.8–46.9 s
+  (avg 37.9), 1.10–1.91 MB (avg 1.50, total 107.8 MB),
+  285–376 kbps, moov before mdat (faststart) on all.
+  preload="none", no autoplay anywhere; headless lesson video
+  played (readyState 4, t=1.46 s). Subtitles are burned-in
+  (FR karaoke + Arabic, frame-checked a1-1/c1-5); there is no
+  <track>/subtitle stream — adding 72 .vtt files was not done
+  (no-new-files rule); dialogue text sits beside the video.
+  FIXED: lesson dialogue video had no poster (navy box) — now
+  uses the same photo rotation as the level-page grid (12/12
+  posters there). Posters are generic photos, not first frames.
+- Audio sample: 300 clips (30 deep-vocab sprite clips/level
+  A1–C2 + 60 exam sprites + 60 plain sentence mp3s),
+  ffmpeg volumedetect: mean volume avg ≈ -16 dB every group
+  (quietest clip -19.3 dB), no silent/very-quiet clips;
+  silencedetect (-45 dB) on 60: max silence 0.34 s. 19 clips
+  peak at -0.1..0.0 dB; astats on the three 0.0 dB clips:
+  Flat_factor 0, Peak_count 2 (mp3 decode overshoot to
+  +0.03..+0.60 dB, no flat clipping) — no regeneration, levels
+  are uniformly normalised.
+- Images: hero responsive (mobile 640w 42 KB preload, 800/1600w
+  srcset), home library lazy + 480/800/1600w, study 480/800/
+  1600w, meaningful alts, avatar alt="" decorative beside name.
+  FIXED: library landing hero lacked the 480w candidate —
+  added library-480.webp (29 KB) to its srcset. No CSS
+  background images; big logo (129 KB) loads only for the
+  certificate canvas.
+- Stamps: en.js -> ?v=200 (changed lazy file only); app/css
+  ride MF_BUILD (parent bump). Tests: minify-js.sh,
+  minify-css.py, node --check app/app.min/en, budgets OK
+  (app.min 354.7/368, auth.min 29.5/30, css 119.2/126,
+  precache 582.9/610, 19,847 files, no new files); headless
+  Chrome 390px AR home/level/library/settings + EN A1-2/B1-12
+  grammar + lesson video — 0 page errors (only sandbox-blocked
+  Google Fonts/Firebase loads), 0 overflow. No commit/build
+  bump (parent decides).
