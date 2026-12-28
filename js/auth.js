@@ -558,7 +558,9 @@ function listGraduateRequests(){
     return authMod.fs.getDocs(q).then(function(snap){
       var out=[];snap.forEach(function(d){var v=d.data()||{};
         out.push({uid:d.id,name:v.name||'طالب MF',photo:v.photo||'',level:v.level||'',
-          pct:Math.round(+v.pct||0),bio:v.bio||'',contact:v.contact||'',tip:v.tip||''})});
+          pct:Math.round(+v.pct||0),bio:v.bio||'',contact:v.contact||'',tip:v.tip||'',
+          acceptChat:v.acceptChat!==false,acceptVideo:v.acceptVideo!==false,
+          updatedAt:v.updatedAt||0})});
       return out});
   });
 }

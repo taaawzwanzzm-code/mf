@@ -1,5 +1,5 @@
 'use strict';
-const MF_BUILD=174;
+const MF_BUILD=175;
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const LEVELS=['A1','A2','B1','B2','C1','C2'];
@@ -50,10 +50,20 @@ function cleanState(v){const o=(v&&typeof v==='object'&&!Array.isArray(v))?v:{};
  return{xp:Math.round(num(o.xp,0,1000000)),done:scores,tests,gates,certificates,srs,
  streak:Math.round(num(o.streak,0,3650)),lastDay:dateOk(o.lastDay)?o.lastDay:'',
  badges:Array.isArray(o.badges)?o.badges.filter(x=>badges.includes(x)):[],
- plan:obj(o.plan).days?{days:Math.round(num(o.plan.days,1,3650)),perWeek:Math.round(num(o.plan.perWeek,0,72)),start:dateOk(o.plan.start)?o.plan.start:'',
-   level:LEVELS.includes(o.plan.level)?o.plan.level:'',target:LEVELS.includes(o.plan.target)?o.plan.target:'',
-   minutes:Math.round(num(o.plan.minutes,0,600)),daysPerWeek:Math.round(num(o.plan.daysPerWeek,0,7)),
-   finish:dateOk(o.plan.finish)?o.plan.finish:''}:null,
+ plan:(obj(o.plan).days||LEVELS.includes(obj(o.plan).level))?(()=>{const pl=obj(o.plan),
+   lv=LEVELS.includes(pl.level)?pl.level:'',tg=LEVELS.includes(pl.target)?pl.target:lv;
+   return{days:Math.round(num(pl.days,0,3650)),
+   /* perWeek is fractional (e.g. 0.4 units/week) — never round it up */
+   perWeek:Math.round(num(pl.perWeek,0,72)*1000)/1000,
+   start:dateOk(pl.start)?pl.start:'',level:lv,
+   /* target can never sit below the current level */
+   target:lv&&LEVELS.indexOf(tg)<LEVELS.indexOf(lv)?lv:tg,
+   minutes:Math.round(num(pl.minutes,0,600)),daysPerWeek:Math.round(num(pl.daysPerWeek,0,7)),
+   /* units already done when the plan was created; null on legacy
+      plans saved before this field existed (pace falls back) */
+   baselineDone:typeof pl.baselineDone==='number'&&Number.isFinite(pl.baselineDone)
+    ?Math.round(num(pl.baselineDone,0,72)):null,
+   finish:dateOk(pl.finish)?pl.finish:''}})():null,
  placement:typeof o.placement==='string'&&LEVELS.includes(o.placement)?o.placement:'',
  writing:Object.fromEntries(Object.entries(obj(o.writing)).slice(0,300)
   .filter(([k,v])=>/^[\w-]{1,40}$/.test(k)&&v&&typeof v==='object')
@@ -2586,6 +2596,15 @@ function viewSounds(){main.innerHTML=`<h2 class="title">${icon('headphones','sec
    owner-private and never written to the public document. */
 const DEV_CROWN=`<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M3 8.5 7.2 12 12 5l4.8 7L21 8.5 19.4 18H4.6L3 8.5Zm1.8 11h14.4v2H4.8v-2Z"/></svg>`;
 function devPillHTML(){return `<span class="dev-pill" title="مطوّر MF" aria-label="مطوّر MF">${DEV_CROWN}<span>المطوّر</span></span>`}
+/* Admin moderation queues: show the full record the decision needs
+   (dates, uids, links), not just a name. Missing/invalid dates show
+   as — instead of pretending the request arrived now. */
+const adminDate=v=>{const t=typeof v==='number'?v
+  :(v&&typeof v.toDate==='function'?v.toDate().getTime():Date.parse(v));
+ return Number.isFinite(t)&&t>0?new Date(t).toLocaleString('ar-EG'):'—'};
+const adminProfileLink=(uid,label)=>uid
+ ?`<a href="#/u/${esc(uid)}">${esc(label||uid)}</a>`:'—';
+const adminMetaStyle='flex:1;min-width:min(16rem,100%);overflow-wrap:anywhere';
 function profileAvatarHTML(photo,name,cls){
  return photo?`<img class="${cls}" src="${esc(photo)}" alt="" referrerpolicy="no-referrer">`
   :`<span class="${cls} profile-ava-empty" aria-hidden="true">${esc((name||'؟').trim().charAt(0))}</span>`}
@@ -2687,7 +2706,9 @@ function viewProfile(){
    const box=$('#adminVerify');if(!box)return;
    box.innerHTML='<h3 class="title">طلبات التوثيق</h3>'+(list.length?list.map(r=>
     `<div class="tt-request">${profileAvatarHTML(r.photo,r.name,'tt-request-ava')}
-     <strong>${esc(r.name||'طالب MF')}</strong>
+     <span style="${adminMetaStyle}"><strong>${esc(r.name||'طالب MF')}</strong><br>
+      <small>تاريخ الطلب: ${adminDate(r.createdAt)}<br>
+      UID: <bdi dir="ltr">${adminProfileLink(r.uid)}</bdi></small></span>
      <span class="tt-request-actions">
       <button type="button" class="btn gold tt-approve" data-uid="${esc(r.uid)}">وافق ووثّق</button>
       <button type="button" class="btn ghost tt-reject" data-uid="${esc(r.uid)}" data-name="${esc(r.name||'طالب MF')}">إلغاء الطلب</button>
@@ -2707,9 +2728,18 @@ function viewProfile(){
  if(dev&&A.listGraduateRequests){
   A.listGraduateRequests().then(list=>{
    const box=$('#adminGrads');if(!box)return;
+   const contactHTML=c=>{c=String(c||'').trim();if(!c)return 'من غير رابط تواصل';
+    /* only the https hosts publishGraduate accepts become links */
+    return /^https:\/\/(wa\.me|api\.whatsapp\.com|www\.instagram\.com|instagram\.com|t\.me|www\.tiktok\.com)\//.test(c)
+     ?`<a href="${esc(c)}" target="_blank" rel="noopener"><bdi dir="ltr">${esc(c)}</bdi></a>`
+     :`<bdi dir="ltr">${esc(c)}</bdi>`};
    box.innerHTML='<h3 class="title">طلبات خريجو MF</h3>'+(list.length?list.map(r=>
     `<div class="tt-request">${profileAvatarHTML(r.photo,r.name,'tt-request-ava')}
-     <span><strong>${esc(r.name)}</strong><br><small>${esc(r.level)} · ${r.pct}٪${r.tip?' · '+esc(r.tip):''}</small></span>
+     <span style="${adminMetaStyle}"><strong>${esc(r.name)}</strong><br>
+      <small>${esc(r.level)} · ${r.pct}٪ · UID: <bdi dir="ltr">${adminProfileLink(r.uid)}</bdi>${r.updatedAt?' · '+adminDate(r.updatedAt):''}<br>
+      النبذة: ${esc(r.bio||'من غير نبذة')}<br>
+      التواصل: ${contactHTML(r.contact)}<br>
+      يقبل محادثة: ${r.acceptChat===false?'لا':'أيوه'} · يقبل فيديو: ${r.acceptVideo===false?'لا':'أيوه'}${r.tip?'<br>نصيحة للطلاب: '+esc(r.tip):''}</small></span>
      <span class="tt-request-actions">
       <button type="button" class="btn gold tt-approve" data-uid="${esc(r.uid)}">وافق كمرشد</button>
       <button type="button" class="btn ghost tt-reject" data-uid="${esc(r.uid)}" data-name="${esc(r.name)}">إلغاء الطلب</button>
@@ -2731,7 +2761,11 @@ function viewProfile(){
    const box=$('#adminReports');if(!box)return;
    const reasons={spam:'سبام',harassment:'مضايقة',inappropriate:'محتوى غير لائق',scam:'احتيال',other:'سبب آخر'};
    box.innerHTML='<h3 class="title">بلاغات المحادثات</h3>'+(list.length?list.map(r=>
-    `<div class="tt-request"><span><strong>${esc(reasons[r.reason]||r.reason)}</strong><br><small>${esc(r.details||'من غير تفاصيل')} · ${new Date(r.createdAt||Date.now()).toLocaleString('ar-EG')}</small></span>
+    `<div class="tt-request"><span style="${adminMetaStyle}"><strong>${esc(reasons[r.reason]||r.reason)}</strong><br>
+      <small>${esc(r.details||'من غير تفاصيل')} · ${adminDate(r.createdAt)}<br>
+      المُبلِّغ: <bdi dir="ltr">${adminProfileLink(r.reporterUid)}</bdi><br>
+      المُبلَّغ عنه: <bdi dir="ltr">${adminProfileLink(r.reportedUid)}</bdi><br>
+      رقم الطلب (requestId): <bdi dir="ltr">${esc(r.requestId||'—')}</bdi></small></span>
      <span class="tt-request-actions"><button type="button" class="btn gold tt-resolve" data-id="${esc(r.id)}">تمت المراجعة</button></span></div>`).join('')
     :'<p class="muted">مافيش بلاغات مستنية.</p>');
    box.querySelectorAll('.tt-resolve').forEach(btn=>btn.onclick=()=>{
@@ -3404,10 +3438,18 @@ function viewDashboard(){const done=Object.keys(state.done).length;checkBadges()
  <p>${Object.values(state.writing).filter(w=>w.text&&w.text.trim()).length} نص كتابة محفوظ على جهازك (في دروس الوحدات وامتحانات المستويات)، بيرجعلك لما تفتح نفس الدرس.
  ${state.plan&&state.plan.level?(()=>{const pl=buildPlan(state.plan.level,state.plan.target||state.plan.level,state.plan.minutes||60,state.plan.daysPerWeek||6);
   const elapsed=state.plan.start?Math.max(0,Math.floor((Date.now()-new Date(state.plan.start+'T00:00:00'))/864e5)):null;
-  const expected=elapsed!=null&&state.plan.perWeek?Math.min(pl.units,Math.floor(elapsed/7*state.plan.perWeek)):null;
-  const pace=expected==null?'':pl.doneUnits>=expected?` وانت ماشي على الخطة (خلّصت ${pl.doneUnits} وحدة، والمتوقع لحد دلوقتي ${expected}).`
-   :` وانت متأخر شوية عن الخطة (خلّصت ${pl.doneUnits} وحدة، والمتوقع لحد دلوقتي ${expected}) — زوّد دقايقك أو عدّل الخطة.`;
-  return `خطتك الحالية: من ${state.plan.level} لحد ${state.plan.target} بـ${state.plan.minutes} دقيقة يوميًا، فاضل ${pl.remainingUnits} وحدة والوصول المتوقع ${pl.finish}.${pace}`})()
+  /* pace counts from the baseline done at plan creation, so units
+     finished before the plan existed do not mask falling behind;
+     legacy plans without a baseline keep the old from-zero count */
+  const baseline=typeof state.plan.baselineDone==='number'
+   ?Math.min(state.plan.baselineDone,pl.units):0;
+  const expected=elapsed!=null&&state.plan.perWeek
+   ?Math.min(pl.units,baseline+Math.floor(elapsed/7*state.plan.perWeek)):null;
+  const sincePlan=Math.max(0,pl.doneUnits-baseline);
+  const pace=expected==null?'':pl.doneUnits>=expected
+   ?` وانت ماشي على الخطة (خلّصت ${sincePlan} وحدة من بداية الخطة، والمتوقع لحد دلوقتي ${Math.max(0,expected-baseline)}).`
+   :` وانت متأخر شوية عن الخطة (خلّصت ${sincePlan} وحدة من بداية الخطة، والمتوقع لحد دلوقتي ${Math.max(0,expected-baseline)}) — زوّد دقايقك أو عدّل الخطة.`;
+  return `خطتك الحالية: من ${pl.level} لحد ${pl.target} بـ${state.plan.minutes} دقيقة يوميًا، فاضل ${pl.remainingUnits} وحدة والوصول المتوقع ${pl.finish}.${pace}`})()
  :'لسه ما عملتش خطة دراسة على قد وقتك.'}</p>
  <p><a class="btn small" href="#/plan">${state.plan&&state.plan.level?'عدّل خطتي':'اعمل خطة دراسة'}</a></p></section>
  ${(()=>{const testVals=Object.values(state.tests);
@@ -3463,16 +3505,28 @@ function viewDashboard(){const done=Object.keys(state.done).length;checkBadges()
 /* Study plan generated from current level + target + minutes/day (CEFR hours). */
 const LEVEL_HOURS_NUM={A1:100,A2:150,B1:150,B2:200,C1:200,C2:300}; /* per-level hours; cumulative 100/250/400/600/800/1100 (CECRL spec) */
 function buildPlan(level,target,minutes,daysPerWeek){
- const li=LEVELS.indexOf(level),ti=Math.max(li,LEVELS.indexOf(target));
+ const li=Math.max(0,LEVELS.indexOf(level));
+ /* target below the current level clamps up to it, everywhere */
+ const ti=Math.max(li,LEVELS.indexOf(target));
  const levels=LEVELS.slice(li,ti+1);
  const totalHours=levels.reduce((sum,l)=>sum+LEVEL_HOURS_NUM[l],0);
  const units=levels.length*12;
  /* Stage 82: plan from REMAINING work — units already done in the range
-    shrink hours/weeks/finish instead of restarting the clock. */
- const doneUnits=levels.reduce((n,lv)=>n+(D[lv]?.units||[])
-  .filter(u=>state.done[lv+'-'+u.id]!=null).length,0);
+    shrink hours/weeks/finish instead of restarting the clock.
+    Remaining hours are summed PER LEVEL: a C2 unit (~25h) is not an
+    A1 unit (~8.3h), so scaling total hours by remaining/total units
+    over- or under-counts depending on which levels are already done. */
+ const levelBreakdown=levels.map(lv=>{
+  const doneInLevel=Array.from({length:12},(_,i)=>i+1)
+   .filter(id=>state.done[lv+'-'+id]!=null).length;
+  const remainingInLevel=12-doneInLevel;
+  return{lv,doneUnits:doneInLevel,remainingUnits:remainingInLevel,
+   hours:Math.round(LEVEL_HOURS_NUM[lv]*remainingInLevel/12*10)/10}});
+ const doneUnits=levelBreakdown.reduce((n,x)=>n+x.doneUnits,0);
  const remainingUnits=Math.max(0,units-doneUnits);
- const hours=Math.ceil(totalHours*remainingUnits/units);
+ /* total from the exact per-level sum (breakdown hours are display-rounded) */
+ const hours=remainingUnits?Math.max(1,Math.ceil(levelBreakdown
+  .reduce((sum,x)=>sum+LEVEL_HOURS_NUM[x.lv]*x.remainingUnits/12,0))):0;
  const perWeekHours=Math.max(.25,minutes*daysPerWeek/60);
  const weeks=remainingUnits?Math.max(1,Math.ceil(hours/perWeekHours)):0;
  const finish=new Date();finish.setDate(finish.getDate()+weeks*7);
@@ -3484,13 +3538,18 @@ function buildPlan(level,target,minutes,daysPerWeek){
  raw.map((v,i)=>[v-base[i],i]).sort((a,b)=>b[0]-a[0])
   .forEach(([,i])=>{if(left>0){base[i]++;left--}});
  const split=parts.map(([label],i)=>[label,base[i]]);
- return{levels,hours,totalHours,weeks,units,doneUnits,remainingUnits,
+ return{levels,level:levels[0],target:levels[levels.length-1],
+  hours,totalHours,levelBreakdown,weeks,units,doneUnits,remainingUnits,
   finish:fmtDay(finish),
-  unitsPerWeek:weeks?Math.round(remainingUnits/weeks*10)/10:0,split}}
+  /* fractional on purpose (0.4/week is a real pace); 3 decimals so a
+     very slow plan does not collapse to 0 */
+  unitsPerWeek:weeks?Math.round(remainingUnits/weeks*1000)/1000:0,split}}
 function viewPlan(){
  const cur=state.plan||{};
  const startLevel=cur.level||state.placement||'A1';
- const targetLevel=cur.target||'B2';
+ /* a saved/legacy target below the current level clamps up to it */
+ const targetLevel=LEVELS[Math.max(LEVELS.indexOf(startLevel),
+  LEVELS.indexOf(cur.target||'B2'))];
  main.innerHTML=`<h2 class="title">${icon('calendar','section-icon')} خطة الدراسة</h2><div class="card narrow-card">
  <p>قولنا مستواك الحالي وعايز توصل لإيه ووقتك اليومي، وهنعملك خطة واقعية على ساعات CEFR الحقيقية لكل مستوى — مش وعود فاضية.</p>
  <form id="planForm" class="plan-form">
@@ -3508,19 +3567,31 @@ function viewPlan(){
  <div id="planOut" style="margin-top:1rem"></div></div><div id="hours110"></div>`;
  const render=(level,target,minutes,daysPerWeek,saveIt)=>{
   const plan=buildPlan(level,target,minutes,daysPerWeek);
-  if(saveIt){const firstPlan=!state.plan;state.plan={days:plan.weeks*7,perWeek:Math.ceil(plan.unitsPerWeek),start:today(),
-    level,target,minutes,daysPerWeek,finish:plan.finish};save();if(firstPlan)addXP(5,'لعمل خطة دراسة')}
+  /* heading, form and saved plan all use the clamped target */
+  const clamped=plan.target!==target;level=plan.level;target=plan.target;
+  const targetSel=$('#planTarget');if(targetSel&&targetSel.value!==target)targetSel.value=target;
+  if(saveIt){const firstPlan=!state.plan;
+   state.plan={days:plan.weeks*7,
+    /* fractional pace stored as-is — Math.ceil turned 0.4/week into 1 */
+    perWeek:plan.unitsPerWeek,start:today(),
+    level,target,minutes,daysPerWeek,finish:plan.finish,
+    /* baseline: units done BEFORE this plan, so dashboard pace only
+       counts progress made since the plan was created */
+    baselineDone:plan.doneUnits};
+   save();if(firstPlan)addXP(5,'لعمل خطة دراسة')}
   const nxt=nextUnit();
   $('#planOut').innerHTML=`<div class="plan-result">
    <h3>خطتك من ${level} لحد ${target}</h3>
+   ${clamped?`<p class="muted">الهدف اللي اخترته أقل من مستواك الحالي، فعدّلناه لـ${target} — الهدف لازم يكون مستواك الحالي أو أعلى.</p>`:''}
    <div class="grid c3">
     <div class="card"><div class="stat">${plan.hours}</div>ساعة دراسة فاضلة تقريبًا (CEFR)</div>
     <div class="card"><div class="stat">${plan.weeks} أسبوع</div>بـ${minutes} دقيقة × ${daysPerWeek} أيام/أسبوع</div>
     <div class="card"><div class="stat">${plan.finish}</div>تاريخ الوصول المتوقع</div>
    </div>
    ${plan.remainingUnits?`<p><strong>${plan.remainingUnits} وحدة فاضلة</strong> من ${plan.units} في ${plan.levels.join(' ← ')}${plan.doneUnits?` (خلّصت ${plan.doneUnits} منهم، والخطة محسوبة على اللي فاضل بس)`:''}، يعني حوالي
-   <strong>${plan.unitsPerWeek>=1?plan.unitsPerWeek+' وحدة في الأسبوع':'وحدة كل '+Math.round(1/Math.max(plan.unitsPerWeek,.1))+' أسابيع تقريبًا (الوحدة موسّعة وبتتذاكر على أيام)'}</strong>،
-   وامتحان مستوى في نهاية كل مستوى قبل ما تطلع للي بعده.</p>`
+   <strong>${plan.unitsPerWeek>=.5?(Math.round(plan.unitsPerWeek*100)/100)+' وحدة في الأسبوع':'وحدة كل '+Math.round(1/Math.max(plan.unitsPerWeek,.001))+' أسابيع تقريبًا (الوحدة موسّعة وبتتذاكر على أيام)'}</strong>،
+   وامتحان مستوى في نهاية كل مستوى قبل ما تطلع للي بعده.</p>
+   <ul class="score-list">${plan.levelBreakdown.map(x=>`<li><span>${x.lv}: ${x.remainingUnits} وحدة فاضلة${x.doneUnits?' (خلّصت '+x.doneUnits+' من 12)':''}</span><strong>حوالي ${x.hours} ساعة</strong></li>`).join('')}</ul>`
    :'<p><strong>خلّصت كل وحدات الخطة دي!</strong> اختر هدف أعلى أو حافظ على مستواك بالمراجعة والامتحانات.</p>'}
    <h2 class="h3like">يومك الدراسي (${minutes} دقيقة) يتقسم كده</h2>
    <ul class="score-list">${plan.split.map(([label,m])=>`<li><span>${label}</span><strong>${m} دقيقة</strong></li>`).join('')}</ul>
