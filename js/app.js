@@ -1,5 +1,5 @@
 'use strict';
-const MF_BUILD=210;
+const MF_BUILD=211;
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const LEVELS=['A1','A2','B1','B2','C1','C2'];
@@ -466,7 +466,7 @@ let muted=store.get('muted',false)===true;
    audio map ≈1.9MB) loads after first paint / on demand, not upfront.
    The service worker still precaches it in the background for offline. */
 const MF_LAZY={en2:'data/en2.js',audio:'data/audio-map.js',extra:'data/extra.js',culture:'data/culture.js',rc:'data/reading-comp.js',
- libA:'data/library-a.js',libX:'data/library-extra.js',slang:'data/slang.js',libB:'data/library-b.js',libC:'data/library-c.js',lib31a:'data/library31-a.js',lib31b:'data/library31-b.js',lib51:'data/library51.js',lib73:'data/library73.js',practice:'data/practice31.js',foundA:'data/found35-a.js',foundB:'data/found35-b.js',foundC:'data/found35-c.js',deepA1:'data/deep-a1.js',deepA2:'data/deep-a2.js',deepB1:'data/deep-b1.js',deepB2:'data/deep-b2.js',deepC1:'data/deep-c1.js',deepC2:'data/deep-c2.js',freedict:'data/free-dict.js',gram75:'data/gram75.js',exam78:'data/exam78.js',tasks84:'data/tasks84.js',hours110:'data/hours110.js',lib110:'data/library110.js',curricula:'data/curricula114.js'};
+ libA:'data/library-a.js',libX:'data/library-extra.js',slang:'data/slang.js',libB:'data/library-b.js',libC:'data/library-c.js',lib31a:'data/library31-a.js',lib31b:'data/library31-b.js',lib51:'data/library51.js',lib73:'data/library73.js',practice:'data/practice31.js',foundA:'data/found35-a.js',foundB:'data/found35-b.js',foundC:'data/found35-c.js',deepA1:'data/deep-a1.js',deepA2:'data/deep-a2.js',deepB1:'data/deep-b1.js',deepB2:'data/deep-b2.js',deepC1:'data/deep-c1.js',deepC2:'data/deep-c2.js',freedict:'data/free-dict.js',gram75:'data/gram75.js',exam78:'data/exam78.js',tasks84:'data/tasks84.js',hours110:'data/hours110.js',lib110:'data/library110.js',curricula:'data/curricula114.js',conv209:'data/conv209.js'};
 const _lazyDone={},_lazyLoaded={};
 /* Stage 53 load safeguards: every dynamic script gets a 20s timeout and
    one retry; failure resolves false (never hangs, never loops) and the
@@ -1023,7 +1023,7 @@ function extraSectionHTML(lv,u){
 
 /* ===== Stage 19: writing practice saved locally + self-check checklist ===== */
 const WRITING_CHECKS=['استخدمت 5 كلمات على الأقل من الوحدة','راجعت الاتفاق (مذكر/مؤنث وجمع)','راجعت تصريف الأفعال مع كل فاعل','استخدمت روابط بين الجمل (et, mais, parce que…)','كل جملة بتبدأ بحرف كبير وبتنتهي بنقطة','قرأت اللي كتبته بصوت عالي وصلحت اللي وقفت عنده'];
-function wireWritingBox(key,taSel,countSel,savedSel,checksSel,items){
+function wireWritingBox(key,taSel,countSel,savedSel,checksSel,items,opts){
  const ta=$(taSel);if(!ta)return;
  const saved=state.writing[key]||{text:'',checks:[]};
  if(ta.value!==saved.text&&saved.text)ta.value=saved.text;
@@ -1035,6 +1035,20 @@ function wireWritingBox(key,taSel,countSel,savedSel,checksSel,items){
    xpDone:!!(state.writing[key]?.xpDone||saved.xpDone),
    updated:new Date().toISOString()};save();
   const el=$(savedSel);if(el)el.textContent='محفوظ على جهازك ✓'};
+ if(opts&&opts.correct&&!ta.dataset.corrWired){ta.dataset.corrWired='1';
+  const wrap=document.createElement('div');wrap.className='write-correct';
+  wrap.innerHTML='<p><button type="button" class="btn small gold">صحّح كتابتي</button> <span class="muted">تصحيح آلي مساعد لأشهر الأخطاء — مش مدرس ومش درجة رسمية.</span></p><div class="write-correct-out" role="status"></div>';
+  ta.insertAdjacentElement('afterend',wrap);
+  wrap.querySelector('button').onclick=async()=>{
+   if(!window.MF209)await loadLazy('conv209');
+   const out=wrap.querySelector('.write-correct-out');
+   if(!window.MF209){out.innerHTML='<div class="tip-box">المصحح ما اتحمّلش — اتأكد من النت وجرب تاني.</div>';return}
+   const r=MF209.analyzeWriting(ta.value);
+   out.innerHTML=`<div class="tip-box"><strong>تقدير تدريبي: ${r.score}/100</strong> · ${r.stats.words} كلمة · ${r.stats.sentences} جملة · ${r.stats.connectors} رابط
+   ${r.issues.length?'<ul>'+r.issues.map(i=>`<li>${i.type==='fix'?'✏️':i.type==='warn'?'⚠️':'💡'} ${esc(i.msg)}</li>`).join('')+'</ul>':'<p>مافيش أخطاء واضحة من اللي بنراجعها — راجع المعنى والاتفاق بنفسك برضه.</p>'}
+   ${r.fixed!==ta.value?'<p><button type="button" class="btn small" data-apply-fix>طبّق التصحيحات الآمنة</button></p><p class="fr" lang="fr">'+esc(r.fixed)+'</p>':''}</div>`;
+   const ap=out.querySelector('[data-apply-fix]');
+   if(ap)ap.onclick=()=>{ta.value=r.fixed;ta.dispatchEvent(new Event('input',{bubbles:true}));toast('اتطبقت التصحيحات الآمنة — راجعها قبل ما تكمل')}}}
  let debounce;ta.addEventListener('input',()=>{count();
   const el=$(savedSel);if(el)el.textContent='بيتحفظ…';
   clearTimeout(debounce);debounce=setTimeout(persist,500)});
@@ -1054,6 +1068,14 @@ function wireWritingBox(key,taSel,countSel,savedSel,checksSel,items){
    state.writing[key]=cur;save();score();
    if(cur.checks.every(Boolean)&&!cur.xpDone&&ta.value.trim().split(/\s+/).filter(w=>/[\p{L}\p{N}]/u.test(w)).length>=5){cur.xpDone=true;save();addXP(10,'لإكمال تقييم الكتابة الذاتي')}});
   score()}}
+/* Stage 209 bridge to lazy data/conv209.js (writing correction +
+   conversation training) — keeps app.min within budget. */
+window.MF209H={esc,icon,speakBtn,toast,addXP,shuffle,$,getMain:()=>main};
+function viewConversation(id){
+ if(window.MF209)return MF209.viewConversation(id);
+ main.innerHTML=SKEL('بنجهّز تدريب المحادثة…');
+ loadLazy('conv209').then(ok=>{if(!location.hash.startsWith('#/conversation'))return;
+  if(ok&&window.MF209)MF209.viewConversation(id);else main.innerHTML=LOAD_FAIL})}
 /* Stage 84: production challenge (216 tasks) logic lives in lazy
    data/tasks84.js (MF84F), like exam78, to keep app.min in budget. */
 window.MF84={esc,icon,speakBtn,save,addXP,toast,$$,getState:()=>state};
@@ -1248,7 +1270,7 @@ function viewLesson(lv,id,stepId){const L=D[lv],u=L?.units.find(x=>x.id===+id);i
  const la=$('#listenAll');if(la)la.onclick=()=>playAll(false);const lsl=$('#listenSlow');if(lsl)lsl.onclick=()=>playAll(true);
  const ls=$('#listenStop');if(ls)ls.onclick=stopDialogue;
  wireLessonPron(lv,u);
- wireWritingBox(lv+'-'+u.id,'#writeBox','#wordCount','#writeSaved','#writeChecks',WRITING_CHECKS);
+ wireWritingBox(lv+'-'+u.id,'#writeBox','#wordCount','#writeSaved','#writeChecks',WRITING_CHECKS,{correct:true});
  wireTasks84(lv,u);
  let lessonXpDone=false;
  const wireLessonEx=()=>wireExercises($('#exBox'),lessonExercises(lv,u),(c,t)=>{const pct=Math.round(c/t*100);
@@ -1553,7 +1575,7 @@ function certificateHTML(lv,pct){
  const cert=(state.certificates||{})[lv]||{};
  return `<div class="cert-box" data-cert="${lv}">
   <h3>${icon('trophy','section-icon')} شهادة إتمام مستوى ${lv}</h3>
-  <p class="muted">شهادة إتمام داخلية من MF بنتيجتك في محاكاة امتحان المستوى — <strong>مش شهادة DELF/DALF رسمية ومش معتمدة من أي جهة خارجية</strong>.</p>
+  <p class="muted">شهادة إتمام داخلية من MF بنتيجتك في محاكاة امتحان المستوى — <strong>مش شهادة DELF/DALF رسمية ومش معتمدة من أي جهة خارجية</strong>، والتصحيح بيحصل على جهازك فهي مش إثبات رسمي للمستوى قدام أي جهة.</p>
   <label class="cert-name-label" for="certName-${lv}">الاسم اللي يظهر على الشهادة</label>
   <input id="certName-${lv}" class="cert-name" type="text" maxlength="60" autocomplete="name"
    value="${esc(cert.name||certificateName())}" placeholder="اكتب اسمك">
@@ -4660,7 +4682,7 @@ function router(){
     placement:viewPlacement,test:()=>viewTest(a,b),exam:()=>viewExam(a),vocab:viewVocab,
     grammar:viewGrammar,conjugation:viewConjugation,pronunciation:()=>viewPronunciation(a),sounds:viewSounds,
     review:viewReview,games:viewGames,dashboard:viewDashboard,plan:viewPlan,search:viewSearch,
-    culture:()=>viewCulture(a),practice:()=>viewPractice(a),foundation:()=>viewFoundation(a),exams:()=>viewExams(a,b),library:()=>viewLibrary(a,b,parts[3]),curricula:()=>viewCurricula(a,b),profile:viewProfile,graduates:viewGraduates,messages:()=>viewMessages(a),u:()=>viewPublicProfile(a),developer:viewDeveloper,settings:viewSettings,about:viewAbout,privacy:viewPrivacy,credits:viewCredits}[page]||view404)();
+    conversation:()=>viewConversation(a),culture:()=>viewCulture(a),practice:()=>viewPractice(a),foundation:()=>viewFoundation(a),exams:()=>viewExams(a,b),library:()=>viewLibrary(a,b,parts[3]),curricula:()=>viewCurricula(a,b),profile:viewProfile,graduates:viewGraduates,messages:()=>viewMessages(a),u:()=>viewPublicProfile(a),developer:viewDeveloper,settings:viewSettings,about:viewAbout,privacy:viewPrivacy,credits:viewCredits}[page]||view404)();
   if(!main.innerHTML.trim())throw new Error('empty view: '+page);
  }catch(err){
   console.error('MF router error',err);
@@ -4671,7 +4693,7 @@ function router(){
    [...h.attributes].forEach(at=>h1.setAttribute(at.name,at.value));h1.innerHTML=h.innerHTML;h.replaceWith(h1)}}
  if(page!=='home'&&!main.querySelector('h2'))main.querySelectorAll('h3').forEach(h=>{const n=document.createElement('h2');
    [...h.attributes].forEach(at=>n.setAttribute(at.name,at.value));n.classList.add('h3like');n.innerHTML=h.innerHTML;h.replaceWith(n)});
- const need=page==='curricula'?['curricula']:page==='lesson'&&LEVELS.includes(a)?['extra','rc','tasks84','deep'+a]:page==='culture'?['culture','slang']:page==='library'?['libA','libB','libC','libX','lib31a','lib31b','lib51','lib73','lib110']:page==='practice'?['practice']:page==='plan'?['hours110']:page==='foundation'?[{A1:'foundA',A2:'foundA',B1:'foundB',B2:'foundB',C1:'foundC',C2:'foundC'}[a]||'foundA','gram75']:page==='grammar'?['foundA','foundB','foundC','gram75']:page==='placement'?LEVELS.map(l=>'deep'+l):(page==='exam'||page==='exams')&&LEVELS.includes(a)?['deep'+a,'rc','exam78']:[];
+ const need=page==='curricula'?['curricula']:page==='lesson'&&LEVELS.includes(a)?['extra','rc','tasks84','conv209','deep'+a]:page==='culture'?['culture','slang']:page==='library'?['libA','libB','libC','libX','lib31a','lib31b','lib51','lib73','lib110']:page==='practice'?['practice']:page==='plan'?['hours110']:page==='foundation'?[{A1:'foundA',A2:'foundA',B1:'foundB',B2:'foundB',C1:'foundC',C2:'foundC'}[a]||'foundA','gram75']:page==='grammar'?['foundA','foundB','foundC','gram75']:page==='placement'?LEVELS.map(l=>'deep'+l):(page==='exam'||page==='exams')&&LEVELS.includes(a)?['deep'+a,'rc','exam78']:[];
  if(need.length&&need.some(n=>!lazyReady(n))){const hash=location.hash;
   Promise.all(need.map(loadLazy)).then(oks=>{if(location.hash!==hash||examLock)return;if(_userEngaged&&page!=='lesson')return;
    if(oks.every(Boolean)){_preserveScroll=scrollY;router()}
@@ -4922,7 +4944,8 @@ function viewHome(){const done=Object.keys(state.done).length;const due=dueCards
       ['#/review','المراجعة الذكية','بطاقات قبل ما تنسى.','refresh'],
       ['#/conjugation','مدرب التصريف','30 فعلًا في 11 زمنًا بصوت مسجل.','repeat'],
       ['#/search','بحث وقاموس','دور على أي كلمة واسمعها.','search'],
-      ['#/games','ألعاب مفردات','ذاكرة وإملاء وتحدي سرعة.','game']]
+      ['#/games','ألعاب مفردات','ذاكرة وإملاء وتحدي سرعة.','game'],
+      ['#/conversation','تدريب المحادثة','مواقف حقيقية خطوة بخطوة.','message']]
      .map(t=>`<a class="tool reveal" href="${t[0]}"><span class="tool-icon">${icon(t[3])}</span><h3>${t[1]}</h3><p>${t[2]}</p><span class="text-link">افتح ←</span></a>`).join('')}
   </div></section>
 `;

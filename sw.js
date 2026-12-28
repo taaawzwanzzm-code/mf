@@ -6,7 +6,7 @@ const MEDIA='mf-media-v2'; /* audio/video/images survive version bumps */
    longer waits on the network for CSS/JS/data it already has. HTML
    stays network-first (fresh updates) but with a 2.5s timeout falling
    back to cache, so a slow network can never freeze entry. */
-const CORE=['./','index.html','css/style.min.css?v=210','js/app.min.js?v=210','data/meta.js?v=210','assets/logo-mf-book-sm.png?v=210','assets/photos/hero-eiffel-mobile.webp','app-manifest.webmanifest','version.json'];
+const CORE=['./','index.html','css/style.min.css?v=211','js/app.min.js?v=211','data/meta.js?v=211','assets/logo-mf-book-sm.png?v=211','assets/photos/hero-eiffel-mobile.webp','app-manifest.webmanifest','version.json'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(CACHE)
  .then(c=>Promise.allSettled(CORE.map(u=>c.add(u))))
  .then(()=>self.skipWaiting()))});

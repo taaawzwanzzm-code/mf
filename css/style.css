@@ -2386,3 +2386,7 @@ html:not([data-theme=dark]) .status-pill.is-next{color:#92400e}
 .seo-landing{display:none}
 html[data-route="inner"] .footer{display:none}
 main{min-height:60vh}
+/* Stage 209: writing correction + conversation */
+.write-correct{margin:.6rem 0}.write-correct-out ul{margin:.4rem 0;padding-inline-start:1.2rem}
+.conv-opt{width:100%;text-align:start;white-space:normal}
+#convFree{padding:.6rem;border:1px solid var(--line,#ccc);border-radius:.6rem;margin-bottom:.5rem}
