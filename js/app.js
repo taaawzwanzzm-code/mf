@@ -1,5 +1,5 @@
 'use strict';
-const MF_BUILD=190;
+const MF_BUILD=191;
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const LEVELS=['A1','A2','B1','B2','C1','C2'];
@@ -15,7 +15,7 @@ B1:{cumHours:'400',cumWords:3000,topics:'التجارب والمشاريع وا�
 B2:{cumHours:'600',cumWords:5000,topics:'المناظرة والمقالات والاقتصاد والتكنولوجيا والثقافة والرسائل الرسمية وعرض رأي بحجج',grammar:'subjonctif présent وpassé · conditionnel passé · si + plus-que-parfait · الضمائر الموصولة المركبة lequel وauquel وduquel · الكلام المنقول في الماضي وتوافق الأزمنة · futur antérieur · infinitif passé · التحويل للمصادر nominalisation · روابط المعارضة والتنازل · التوكيد ce qui / ce que · السببية faire + infinitif · الأفعال وحروف جرها · au cas où وsi seulement · التراكيب غير الشخصية il s\u2019agit de'},
 C1:{cumHours:'800',cumWords:8000,topics:'نصوص أكاديمية ومهنية طويلة ومحاضرات وتلخيص وتركيب synthèse ومقال حجاجي ومستويات الأسلوب',grammar:'كل ما سبق بدقة · التعرف على passé simple · ne explétif · حالات subjonctif المتقدمة · اتفاق اسم المفعول في الحالات الصعبة · تنويع تركيب الجملة · الروابط المتقدمة quoique وnéanmoins وor وdès lors · الجملة الحالية participiale · avoir beau وà force de وfaute de · التحفظ il se peut que/soi-disant · القلب بعد peut-être/à peine/ainsi'},
 C2:{cumHours:'1000–1200',cumWords:10000,topics:'الأدب والصحافة المتخصصة والتعبيرات الاصطلاحية والسخرية والتلميح واللهجات الفرنكوفونية وإعادة الصياغة والإقناع بدقة عالية',grammar:'التمكن الكامل · passé antérieur والأزمنة الأدبية · subjonctif imparfait للفهم · الفروق الأسلوبية الدقيقة · الأزمنة النادرة passé surcomposé · لغة القانون attendu que/nonobstant · الصور البلاغية litote/hyperbole/chiasme · الأفعال الناقصة ci-gît/ouï dire'}};
-const LEVEL_HOURS=Object.fromEntries(LEVELS.map(lv=>[lv,`حوالي <bdi dir="ltr">${LEVEL_SPEC[lv].cumHours}</bdi> ساعة تراكمية من الصفر (CECRL) · هدف الكلمات التراكمي <bdi dir="ltr">${LEVEL_SPEC[lv].cumWords.toLocaleString('en-US')}</bdi> كلمة · كلمات الموقع لحد المستوى ده <bdi dir="ltr">${[1050,2130,3112,5071,8660,10843][LEVELS.indexOf(lv)]}</bdi> كلمة فريدة بصوتها، والباقي بيتبني من المكتبة والقراءة والممارسة`]));
+const LEVEL_HOURS=Object.fromEntries(LEVELS.map(lv=>[lv,`حوالي <bdi dir="ltr">${LEVEL_SPEC[lv].cumHours}</bdi> ساعة تراكمية من الصفر (تقدير شائع) · هدف الكلمات التراكمي <bdi dir="ltr">${LEVEL_SPEC[lv].cumWords.toLocaleString('en-US')}</bdi> كلمة · كلمات الموقع لحد المستوى ده <bdi dir="ltr">${[1050,2130,3112,5071,8660,10843][LEVELS.indexOf(lv)]}</bdi> كلمة فريدة بصوتها، والباقي بيتبني من المكتبة والقراءة والممارسة`]));
 const deepUnit=(lv,id)=>((window.MF_DEEP||{})[lv]||{})[id]||null;
 /* Stage 94: gender backfill for l'/les nouns (article hides gender) +
    head-noun gender for phrases; verified vs site le/la cross-refs and
@@ -301,16 +301,13 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-explain]')
    original Arabic everywhere. French text, user writing, chat
    messages and profile names/bios are never translated. */
 let siteLang=store.get('sitelang','ar')==='en'?'en':'ar';
-const UI_EN={'اختبار المستوى':'Placement test','المراجعة الذكية':'Smart review','التصريف':'Conjugation','مدرب التصريف':'Conjugation trainer','النطق':'Pronunciation','ألعاب':'Games','الألعاب':'Games','لوحتي':'My dashboard','المفردات والقاموس':'Vocabulary & dictionary','خطة الدراسة':'Study plan','لوحة التقدم':'Progress dashboard','البحث':'Search','تعبيرات وثقافة':'Expressions & culture','مكتبة MF: قصص ومحادثات وقراءة':'MF Library: stories & reading','تدريب مكثف لكل مستوى':'Intensive practice','امتحانات الأقسام لكل مستوى':'Section exams','محادثاتي':'My messages','مناهج المدرسة في مصر':'Egypt school curricula','عن الموقع':'About','المصادر والتراخيص':'Sources & licences','عن المطوّر':'About the developer','الإعدادات':'Settings','لتعلم اللغة الفرنسية':'Learn French','عن MF':'About MF','رجوع':'Back','الرئيسية':'Home','جمع':'plural','الكلمة':'Word','الجملة':'Sentence','اسمعها':'Listen','المثال':'Example','نعم':'Yes','لا':'No','النتيجة':'Score','إغلاق':'Close','حفظ':'Save','إلغاء':'Cancel','حذف':'Delete','تعديل':'Edit','تسجيل الدخول':'Sign in','تسجيل الخروج':'Sign out','الملف الشخصي':'Profile','مرحبًا بك':'Welcome','مرحبًا بك في':'Welcome to','لغة الموقع':'Site language','لغة الشرح':'Explanation language','عامية مصرية':'Egyptian dialect','فصحى':'Fusha','العربية':'Arabic','المطوّر':'Developer','موثّق':'Verified','شهاداتك':'Your certificates','تدريب مكثف':'Intensive practice','أساسيات المستوى':'Level foundations','إكمال المستوى':'Completing the level','اختبار الوحدة':'Unit test','لوحة تقدمي':'My progress','صفحة المطوّر':'Developer page','بنحمّل المعلومات…':'Loading…','بنفتح المحادثة…':'Opening the conversation…'};
-Object.assign(UI_EN,{'فحص':'Check','المذكر والمؤنث والجمع':'masculine, feminine and plurals','مستقل':'separate','لكل قسم':'for each section','بأسئلة':'with questions','جديدة':'new','كل مرة':'every time','من بنك':'from the bank','الإعدادات — MF':'Settings — MF','لوحة تقدمي — MF':'My progress — MF','البحث — MF':'Search — MF','مدرب التصريف — MF':'Conjugation trainer — MF','تدريب النطق — MF':'Pronunciation practice — MF','المفردات والقاموس — MF':'Vocabulary & dictionary — MF','المستويات A1–C2 — MF':'Levels A1–C2 — MF','MF — تعلّم الفرنسية من الصفر إلى C2':'MF — Learn French from zero to C2','مكتبة MF — قصص ومحادثات وقراءة':'MF Library — stories & reading','مناهج الفرنساوي في مصر — MF':'Egypt school curricula — MF','امتحانات الأقسام — MF':'Section exams — MF','اختبار تحديد المستوى — MF':'Placement test — MF','تخطَّ إلى المحتوى':'Skip to content','المفردات':'Vocabulary','قواعد':'grammar','القواعد':'Grammar','تمارين':'exercises','استماع':'listening','قراءة':'reading','كتابة':'writing','محادثة':'speaking','نطق':'pronunciation','كلمة':'word','كلمات':'words','وحدة':'unit','الوحدة':'the unit','مستوى':'level','المستوى':'the level','درس':'lesson','الدرس':'the lesson','امتحان':'exam','اختبار':'test','سؤال':'question','أسئلة':'questions','إجابة':'answer','هدف':'goal','خطة':'plan','مراجعة':'review','المراجعة':'Review','ترم':'term','الترم':'the term','الأول':'first','الثاني':'second','تراكمي':'cumulative','التراكمي':'cumulative','بصوتها':'with audio','في':'in','من':'from','إلى':'to','على':'on','كل':'every','بعد':'after','قبل':'before','مع':'with','عن':'about','لحد':'up to','عشان':'so that','لما':'when','لو':'if','مش':'not','لسه':'still','كده':'like this','دلوقتي':'now','النهارده':'today','بكرة':'tomorrow','أسبوع':'week','يوم':'day','دقيقة':'minute','ساعة':'hour','ساعات':'hours','شهر':'month','سنة':'year','طالب':'student','طلاب':'students','مدرسة':'school','صف':'grade','منهج':'curriculum','مناهج':'curricula','قصة':'story','قصص':'stories','نص':'text','نصوص':'texts','حوار':'dialogue','جملة':'sentence','حرف':'letter','صوت':'sound','معنى':'meaning','ترجمة':'translation','شرح':'explanation','مثال':'example','أمثلة':'examples','قاعدة':'rule','فعل':'verb','أفعال':'verbs','صفة':'adjective','ضمير':'pronoun','زمن':'tense','نهاية':'ending','نهايات':'endings','صح':'correct','غلط':'wrong','نتيجة':'score','تقدم':'progress','تقدمك':'your progress','حساب':'account','دخول':'sign-in','مجاني':'free','بالكامل':'completely','فرنساوي':'French','الفرنساوي':'French','فرنسية':'French','عربي':'Arabic','العربي':'Arabic','بالعربي':'in Arabic','مصري':'Egyptian','مصر':'Egypt','أساسيات':'basics','الأساسيات':'the basics','إضافية':'extra','موسّعة':'expanded','شامل':'comprehensive','كامل':'complete','كاملة':'complete','جديد':'new','أول':'first','آخر':'last','التالي':'next','السابق':'previous','ابدأ':'Start','كمّل':'Continue','افتح':'Open','ادخل':'Enter','شوف':'See','جرّب':'Try','اسمع':'Listen','اقرأ':'Read','اكتب':'Write','قول':'Say','خد':'Take','حط':'Put','سيب':'Leave','استنى':'Wait','ركّز':'Focus','دقائق':'minutes','ثواني':'seconds','مرة':'time','مرات':'times','نقطة':'point','نقاط':'points','شارة':'badge','شهادة':'certificate','خريج':'graduate','خريجون':'graduates','مرشد':'mentor','محادثات':'conversations','رسالة':'message','طلب':'request','موافقة':'approval','حظر':'block','بلاغ':'report','إعدادات':'settings','لغة':'language','اللغة':'the language','موقع':'site','الموقع':'the site','صفحة':'page','قائمة':'menu','رابط':'link','ملف':'file','صورة':'photo','اسم':'name','بريد':'email','كلمة سر':'password'});
-Object.assign(UI_EN,{'قائمة الدرس':'Lesson menu','أقسام الدرس':'Lesson sections','خلصت، اللي بعده':'Done — next section','خلصت الدرس، ارجع للقائمة':'Lesson done — back to menu','خلصته':'Done','ادخل القسم':'Open section','خلصت':'Done','قسم':'sections','اختار قسم وادخله، وخلّصه وبعدين روح للي بعده':'Pick a section, finish it, then move to the next one','خلصت أقسام الدرس كلها، أحسنت!':'You finished every lesson section — well done!'});
-/* Round-12: en.js machine translation garbles school terms
-   (الترم = "trampoline/tumor"); UI_EN is consulted before the dict,
-   so these overrides win in exact, chunk and fragment matching. */
-Object.assign(UI_EN,{'الترم الأول':'the first term','الترم الثاني':'the second term','ترم أول':'first term','ترم تاني':'second term','ترمين':'two terms','وحدتي':'the two units','وحدتا الترم':'the two units of the term','وحدتان':'2 units','وحدات':'units','20 سؤال من وحدتي الترم':'20 questions from the two units of the term','امتحان الترم الأول':'first-term exam','امتحان الترم الثاني':'second-term exam','الترم الأول: مفيش فرنساوي رسميًا':'First term: no official French','4 دروس':'4 lessons','ترم تاني فقط':'second term only','كلمات الوحدة':'unit words','حوار الوحدة':'unit dialogue','تدريبات الوحدة':'unit exercises','أهداف الوحدة':'unit objectives','مهمة كتابة':'writing task','امتحان الترم الثاني ←':'second-term exam','امتحان الترم الأول ←':'first-term exam','الترم الثاني ←':'the second term','الترم الثاني:':'the second term:','الترم الأول:':'the first term:'});
-/* Round-21: dynamic template fragments the dictionary missed
-   (exam progress, dashboard, games XP, pronunciation nav). */
-Object.assign(UI_EN,{'اللي قبلها':'Previous','اللي بعدها':'Next','جاوبت':'Answered','فاضل':'remaining','مكتملة':'completed','بطاقات':'cards','مستحقة':'due','تحضير':'Preparation','موضوع':'topic','تقدير':'estimate','متوسط':'average','نتائجك':'your results','مراحل متقدمة':'advanced stages','والأيام الستة الجاية':'and the next six days','بالنسبة المئوية':'as a percentage','فيها':'in it','امتحانات':'exams','محاكاة':'mock exam','مفردات وقواعد واستماع وقراءة وفهم':'vocabulary, grammar, listening and reading','روتين أسبوعي ثابت':'A fixed weekly routine','جلسة':'session','بوقت محدد':'at a set time','ومهارة':'and a skill','ورابط':'and a link','محسوبة':'calculated','ناقص':'short of','الحد الأدنى الرسمي':'the official minimum','كلام':'speaking','عبارات تفتح بيها كلامك':'Phrases to open with','على نمط':'in the style of','كلها':'all','وكلمة كلمة':'word by word','جملة موقف':'situation sentences','امتحان الشفهي':'Speaking exam','امتحان الكتابة':'Writing exam'});
+const UI_EN={'»؟':'” mean?','لا':'No','في':'in','من':'from','كل':'every','مع':'with','عن':'about','لو':'if','مش':'not','صف':'grade','نص':'text','صح':'correct','خد':'Take','حط':'Put'};
+/* Round-22: UI_EN overrides moved into data/en.js (Object.assign at
+   its end) — enTranslateText only runs once that dictionary has
+   loaded, so keeping 298 entries here cost ~9KB of app.min for no
+   behaviour. Only <3-char keys stay: the fragment matcher includes
+   dictionary keys of length>=3 only, so short keys must live here. */
+
 let _enDict=null,_enLoading=null,_enKeys=null;
 const _enCache=new Map();
 function enDict(){return _enDict||window.MF_EN||null}
@@ -319,7 +316,7 @@ function ensureEnDict(){
  if(_enLoading)return _enLoading;
  _enLoading=new Promise(res=>{
   const sc=document.createElement('script');
-  sc.src='data/en.js?v=182';sc.async=true;
+  sc.src='data/en.js?v=191';sc.async=true;
   let done=false;const fin=ok=>{if(done)return;done=true;
    if(!ok)_enLoading=null;res(ok)};
   sc.onload=()=>{_enDict=window.MF_EN||{};fin(true)};
@@ -507,7 +504,7 @@ let muted=store.get('muted',false)===true;
    audio map ≈1.9MB) loads after first paint / on demand, not upfront.
    The service worker still precaches it in the background for offline. */
 const MF_LAZY={audio:'data/audio-map.js?v=180',extra:'data/extra.js?v=129',culture:'data/culture.js?v=129',rc:'data/reading-comp.js?v=129',
- libA:'data/library-a.js?v=129',libX:'data/library-extra.js?v=129',slang:'data/slang.js?v=129',libB:'data/library-b.js?v=129',libC:'data/library-c.js?v=129',lib31a:'data/library31-a.js?v=129',lib31b:'data/library31-b.js?v=129',lib51:'data/library51.js?v=129',lib73:'data/library73.js?v=129',practice:'data/practice31.js?v=165',foundA:'data/found35-a.js?v=129',foundB:'data/found35-b.js?v=129',foundC:'data/found35-c.js?v=129',deepA1:'data/deep-a1.js?v=129',deepA2:'data/deep-a2.js?v=129',deepB1:'data/deep-b1.js?v=134',deepB2:'data/deep-b2.js?v=129',deepC1:'data/deep-c1.js?v=165',deepC2:'data/deep-c2.js?v=129',freedict:'data/free-dict.js?v=129',gram75:'data/gram75.js?v=129',exam78:'data/exam78.js?v=190',tasks84:'data/tasks84.js?v=165',hours110:'data/hours110.js?v=129',lib110:'data/library110.js?v=129',curricula:'data/curricula114.js?v=181'};
+ libA:'data/library-a.js?v=129',libX:'data/library-extra.js?v=129',slang:'data/slang.js?v=129',libB:'data/library-b.js?v=129',libC:'data/library-c.js?v=129',lib31a:'data/library31-a.js?v=129',lib31b:'data/library31-b.js?v=129',lib51:'data/library51.js?v=129',lib73:'data/library73.js?v=129',practice:'data/practice31.js?v=165',foundA:'data/found35-a.js?v=129',foundB:'data/found35-b.js?v=129',foundC:'data/found35-c.js?v=129',deepA1:'data/deep-a1.js?v=129',deepA2:'data/deep-a2.js?v=129',deepB1:'data/deep-b1.js?v=134',deepB2:'data/deep-b2.js?v=129',deepC1:'data/deep-c1.js?v=165',deepC2:'data/deep-c2.js?v=129',freedict:'data/free-dict.js?v=129',gram75:'data/gram75.js?v=129',exam78:'data/exam78.js?v=191',tasks84:'data/tasks84.js?v=191',hours110:'data/hours110.js?v=129',lib110:'data/library110.js?v=129',curricula:'data/curricula114.js?v=191'};
 const _lazyDone={},_lazyLoaded={};
 /* Stage 53 load safeguards: every dynamic script gets a 20s timeout and
    one retry; failure resolves false (never hangs, never loops) and the
@@ -959,7 +956,7 @@ function viewLevel(lv){const L=D[lv];if(!L)return view404();
  <div class="card roadmap-card"><h3>طريقك في المستوى ده</h3>
  <p>امشِ على الوحدات <strong>بالترتيب من 1 لحد 12</strong>، ومتدخلش وحدة جديدة قبل ما تخلّص تمارين واختبار اللي قبلها — كل وحدة بتستخدم كلمات وقواعد اللي قبلها.
  ${first?`نقطة بدايتك دلوقتي: <strong>وحدة ${first.id} — ${esc(first.titleAr)}</strong>.`:'خلّصت وحدات المستوى كله، اعمل امتحان المستوى تحت.'}</p>
- <p class="muted">مدة المستوى الواقعية (إطار CECRL الأوروبي والمجلد المصاحب 2020): <strong>${LEVEL_HOURS[lv]}</strong> — امشِ وحدة وحدة ومتستعجلش، المستوى الحقيقي بيتبني بالتكرار والمراجعة.</p>
+ <p class="muted">مدة المستوى الواقعية (تقديرات مدارس اللغة الفرنسية؛ إطار CECRL بيوصف «أقدر أعمل إيه» ومش بيحدد ساعات): <strong>${LEVEL_HOURS[lv]}</strong> — امشِ وحدة وحدة ومتستعجلش، المستوى الحقيقي بيتبني بالتكرار والمراجعة.</p>
  <p><strong>موضوعات المستوى:</strong> ${LEVEL_SPEC[lv].topics}.</p>
  <p><strong>قواعد المستوى:</strong> ${LEVEL_SPEC[lv].grammar}.</p>
  <p class="muted">كل وحدة فيها: هدف «أقدر أعمل كذا»، مفردات، قاعدة، نطق، استماع، قراءة، محادثة، كتابة، تمارين بتصحيح، تحدي إنتاج (3 مهام: كتابة موجهة وتحويل جملة وتحدث)، ومراجعة بالتكرار المتباعد. وفي نهاية المستوى امتحان على نمط ${lv[0]==='C'?'DALF':'DELF'} للمهارات الأربع — <strong>بوابة الانتقال في MF: 70% على الأقل</strong> قبل ما نرشّح لك المستوى اللي بعده.</p>
@@ -1020,7 +1017,7 @@ function wireWritingBox(key,taSel,countSel,savedSel,checksSel,items){
  const ta=$(taSel);if(!ta)return;
  const saved=state.writing[key]||{text:'',checks:[]};
  if(ta.value!==saved.text&&saved.text)ta.value=saved.text;
- const count=()=>{const n=ta.value.trim()?ta.value.trim().split(/\s+/).filter(Boolean).length:0;
+ const count=()=>{const n=ta.value.trim()?ta.value.trim().split(/\s+/).filter(w=>/[\p{L}\p{N}]/u.test(w)).length:0;
   const el=$(countSel);if(el)el.textContent=n+' كلمة'};
  const persist=()=>{state.writing[key]={text:ta.value.slice(0,8000),
    checks:(state.writing[key]?.checks||saved.checks||[]),
@@ -1045,7 +1042,7 @@ function wireWritingBox(key,taSel,countSel,savedSel,checksSel,items){
    cur.checks=items.map((_,i)=>!!box.querySelector(`input[data-check="${i}"]`).checked);
    cur.text=ta.value.slice(0,8000);cur.updated=new Date().toISOString();
    state.writing[key]=cur;save();score();
-   if(cur.checks.every(Boolean)&&!cur.xpDone&&ta.value.trim().split(/\s+/).filter(Boolean).length>=5){cur.xpDone=true;save();addXP(10,'لإكمال تقييم الكتابة الذاتي')}});
+   if(cur.checks.every(Boolean)&&!cur.xpDone&&ta.value.trim().split(/\s+/).filter(w=>/[\p{L}\p{N}]/u.test(w)).length>=5){cur.xpDone=true;save();addXP(10,'لإكمال تقييم الكتابة الذاتي')}});
   score()}}
 /* Stage 84: production challenge (216 tasks) logic lives in lazy
    data/tasks84.js (MF84F), like exam78, to keep app.min in budget. */
@@ -1598,11 +1595,11 @@ function viewExam(lv){if(!D[lv])return view404();
  const minutes={A1:25,A2:30,B1:35,B2:45,C1:50,C2:50}[lv];
  const examName=lv[0]==='C'?'DALF':'DELF';
  main.innerHTML=`<div class="card"><h2 class="title">${icon('grad','section-icon')} امتحان نهاية مستوى ${lv}</h2>
- <p>محاكاة على نمط ${examName}: <strong>${ex.length} سؤال</strong> في أربع مهارات — مفردات وقواعد،
+ <p>محاكاة على نمط ${examName}: <strong>${ex.length} سؤال محسوب</strong> في مفردات وقواعد واستماع وقراءة — مفردات وقواعد،
  واستماع على <strong>وثيقتين كاملتين</strong> (${DOC_LINES[lv]} جمل بصوتين، كل وثيقة تتسمع <strong>مرتين بس</strong> زي الحقيقي، و3 أسئلة عليها: تفاصيل وترتيب وصح/غلط مع التبرير)،
  وقراءة على <strong>نصين طوال</strong> بأسئلة فهم وصح/غلط مع التبرير وتوصيل —
- وبعدها إنتاج كتابي بعدد كلمات ${examName} الرسمي وشفهي بمؤقت تحضير، بتقييم ذاتي. الوقت: <strong>${minutes} دقيقة</strong>، ولما يخلص الامتحان هيتسلم لوحده.
- مافيش تصحيح فوري أثناء الامتحان — هتعرف الصح والغلط بعد التسليم بس، وتقدر تغيّر إجابتك قبل ما تسلّم. النجاح في المحاكاة من 50% في المجموع، وبشرط ما تنزلش عن 5/25 (20%) في أي مهارة، زي الامتحان الحقيقي. <strong>وبوابة الانتقال في MF أعلى: 70% على الأقل</strong> عشان نرشّح لك المستوى اللي بعده.</p>
+ وبعدها إنتاج كتابي بعدد كلمات ${examName} الرسمي وشفهي بمؤقت تحضير، بتقييم ذاتي ومش داخلين في النسبة. الوقت: <strong>${minutes} دقيقة</strong>، ولما يخلص الامتحان هيتسلم لوحده.
+ مافيش تصحيح فوري أثناء الامتحان — هتعرف الصح والغلط بعد التسليم بس، وتقدر تغيّر إجابتك قبل ما تسلّم. النجاح في المحاكاة من 50% في المجموع، وبشرط ما تنزلش عن 20% في أي قسم محسوب، على نفس مبدأ الامتحان الحقيقي (50/100 وحد أدنى لكل قسم). <strong>وبوابة الانتقال في MF أعلى: 70% على الأقل</strong> عشان نرشّح لك المستوى اللي بعده.</p>
  <div class="skill-chips">${['vocab','grammar','listening','reading','writing','speaking'].map(k=>`<span class="pill">${icon(SKILLS[k][1])} ${SKILLS[k][0]}</span>`).join('')}</div>
  <div class="exam-security">${icon('shield','section-icon')}<div><strong>قواعد محاولة الامتحان — اقرا قبل ما تبدأ:</strong>
  <ul><li>أول ما الامتحان يبدأ، ما تخرجش منه وما تبدّلش التبويب أو التطبيق وما تقفلش الصفحة.</li>
@@ -1644,8 +1641,8 @@ function viewExam(lv){if(!D[lv])return view404();
     const op=bank?sample(bank.oral,1)[0]:null;
     $('#qResult').innerHTML=`<div class="card"><div class="celebrate" style="text-align:center">${icon(pass?'trophy':'heart')}</div>
     <h3 style="text-align:center">${pass?'ناجح في محاكاة MF!':'لسه ما نجحتش في المحاكاة'} — ${c}/${t} (${pct}%)</h3>
-    <h4>نتيجتك في كل مهارة (من 25 زي ${examName})</h4>${skillBarsHTML(scores)}
-    ${weak.length?`<p class="feedback no">مهارة نزلت عن 5/25: ${weak.map(([k])=>SKILLS[k][0]).join('، ')} — في الامتحان الحقيقي ده معناه رسوب حتى لو المجموع عالي. ركّز عليها وارجع.</p>`:''}
+    <h4>نتيجتك في كل قسم محسوب (مقارنة تقريبية بـ25 زي ${examName}؛ الكتابة والشفهي تقييم ذاتي بره النسبة)</h4>${skillBarsHTML(scores)}
+    ${weak.length?`<p class="feedback no">قسم محسوب نزل عن 20%: ${weak.map(([k])=>SKILLS[k][0]).join('، ')} — في الامتحان الحقيقي ده معناه رسوب حتى لو المجموع عالي. ركّز عليها وارجع.</p>`:''}
     ${pct<50?`<p class="muted">المجموع أقل من 50% — راجع وحدات ${lv} بالترتيب وحاول تاني.</p>`:''}
     ${gate?`<p class="feedback ok">عدّيت بوابة الانتقال (70% على الأقل)${nextLv?` — جاهز تطلع لمستوى ${nextLv}`:' — ده أعلى مستوى، كمّل قراءة وممارسة'}.</p>`
       :pass?`<p class="feedback">نجحت في المحاكاة، بس لسه ما عدّيتش بوابة الانتقال 70% — راجع أضعف مهاراتك وأعد الامتحان قبل ما تطلع للمستوى اللي بعده.</p>`:''}
@@ -3922,7 +3919,7 @@ function viewPlan(){
  const targetLevel=LEVELS[Math.max(LEVELS.indexOf(startLevel),
   LEVELS.indexOf(cur.target||'B2'))];
  main.innerHTML=`<h2 class="title">${icon('calendar','section-icon')} خطة الدراسة</h2><div class="card narrow-card">
- <p>قولنا مستواك الحالي وعايز توصل لإيه ووقتك اليومي، وهنعملك خطة واقعية على ساعات CEFR الحقيقية لكل مستوى — مش وعود فاضية.</p>
+ <p>قولنا مستواك الحالي وعايز توصل لإيه ووقتك اليومي، وهنعملك خطة واقعية على تقديرات الساعات الشائعة لمستويات CEFR — مش وعود فاضية.</p>
  <form id="planForm" class="plan-form">
   <label>مستواك الحالي
    <select id="planLevel" aria-label="مستواك الحالي">${LEVELS.map(l=>`<option ${l===startLevel?'selected':''}>${l}</option>`).join('')}</select></label>
@@ -3962,7 +3959,7 @@ function viewPlan(){
    <h3>خطتك من ${level} لحد ${target}</h3>
    ${clamped?`<p class="muted">الهدف اللي اخترته أقل من مستواك الحالي، فعدّلناه لـ${target} — الهدف لازم يكون مستواك الحالي أو أعلى.</p>`:''}
    <div class="grid c3">
-    <div class="card"><div class="stat">${plan.hours}</div>ساعة دراسة فاضلة تقريبًا (CEFR)</div>
+    <div class="card"><div class="stat">${plan.hours}</div>ساعة دراسة فاضلة تقريبًا (تقدير)</div>
     <div class="card"><div class="stat">${plan.weeks} أسبوع</div>بـ${minutes} دقيقة × ${daysPerWeek} أيام/أسبوع</div>
     <div class="card"><div class="stat">${plan.finish}</div>تاريخ الوصول المتوقع</div>
    </div>
@@ -4295,7 +4292,7 @@ function currQuiz(u,count){
  u.dialogue.slice(0,2).forEach((d,i)=>qs.push({q:`ترجم: «${d[0]}»`,options:[d[1],...u.dialogue.filter((x,j)=>j!==i).map(x=>x[1]),u.grammar[3]],answer:0,why:`الترجمة: ${d[1]}`}));
  qs.forEach(q=>{q.options=[...new Set(q.options)].slice(0,4);
   for(const f of['لا أعرف','مش متأكد','أراجع الدرس'])if(q.options.length<4&&!q.options.includes(f))q.options.push(f)});return qs.slice(0,count||10)}
-const currTerm=(u,gid)=>gid==='a1'?2:(u.n<=2?1:2);
+const currTerm=(u,gid)=>u.term||(gid==='a1'?2:(u.n<=2?1:2));
 const MF_CURR_NOTE=g=>window.MF_CURR_NOTES?.[g]||'';
 
 const currTermName=t=>t===1?'الترم الأول':'الترم الثاني';
@@ -4317,15 +4314,15 @@ function currDetails(label,items){return `<details class="lc-units"><summary>${i
 function currTrackCardHTML(track){const m=CURR_TRACK_META[track];
  return currCard([m[1],m[0],'مناهج',track,m[2],
   `منهج ${esc(track)} من أول صف لآخر صف، وحدات مرتبة ترم ترم بشرح وصوت وتدريبات وامتحانات.`,
-  [['layers','3 صفوف بالترتيب'],['calendar','ترم أول وترم تاني لكل صف'],['book','4 وحدات في الصف · كلمات وقواعد وحوار بصوتها']],
+  [['layers','3 صفوف بالترتيب'],['calendar','وحدات مرتبة بترتيب المنهج الرسمي'],['book','4 وحدات في الصف · كلمات وقواعد وحوار بصوتها']],
   3,'ثلاثة صفوف بالترتيب',
   '',
   `<details class="curr-choose"><summary class="btn gold curr-enter">${icon(m[0])} ادخل واختار صفك</summary><div style="display:grid;gap:.5rem;margin-top:.6rem">${m[3].map((g,i)=>`<a class="btn ghost" style="justify-content:flex-start" href="#/curricula/${g[0]}"><b style="display:grid;place-items:center;width:26px;height:26px;border-radius:50%;color:#fff;background:linear-gradient(145deg,color-mix(in srgb,var(--c) 75%,#fff),var(--c))">${i+1}</b>${esc(g[1])}</a>`).join('')}</div></details>`])}
 function currGradeCardHTML(g){const m=CURR_TRACK_META[g.track],vocab=g.units.reduce((sum,u)=>sum+u.vocab.length,0),
  t1=g.units.filter(u=>currTerm(u,g.id)===1),t2=g.units.filter(u=>currTerm(u,g.id)===2);
  return currCard([m[1],m[0],g.track,g.name,m[2],
-  `${t1.length?'الترم الأول: '+t1.map(u=>esc(u.ar)).join('، ')+'. ':'الترم الأول: مفيش فرنساوي رسميًا — بيبدأ الترم الثاني. '}الترم الثاني: ${t2.map(u=>esc(u.ar)).join('، ')}.`,
-  [['layers',t1.length?'4 وحدات بالترتيب · ترمين':'4 وحدات بالترتيب · ترم تاني فقط'],['book',vocab+' كلمة بصوتها في الصف'],['trophy',t1.length?'امتحان لكل ترم وامتحان صف كامل':'امتحان الترم الثاني وامتحان صف كامل']],
+  `${t1.length?'الترم الأول: '+t1.map(u=>esc(u.ar)).join('، ')+'. ':'الترم الأول: مفيش فرنساوي رسميًا — بيبدأ الترم الثاني. '}${t2.length?'الترم الثاني: '+t2.map(u=>esc(u.ar)).join('، ')+'.':'الترم الثاني: كتابه الرسمي لسه مش مغطى هنا.'}`,
+  [['layers',t1.length&&t2.length?'4 وحدات بالترتيب · ترمين':t1.length?'4 وحدات بالترتيب · ترم أول فقط':'4 وحدات بالترتيب · ترم تاني فقط'],['book',vocab+' كلمة بصوتها في الصف'],['trophy',t1.length&&t2.length?'امتحان لكل ترم وامتحان صف كامل':t1.length?'امتحان الترم الأول وامتحان صف كامل':'امتحان الترم الثاني وامتحان صف كامل']],
   4,'أربع وحدات بالترتيب',
   currDetails('وحدات الصف بالترتيب',g.units.map(u=>`<li><a href="#/curricula/${g.id}/${u.n}">الوحدة ${u.n}: ${esc(u.ar)} — ${currTermName(currTerm(u,g.id))}</a></li>`).join('')),
   `<a class="btn gold" href="#/curricula/${g.id}">افتح منهجك</a><a class="btn ghost" href="#/curricula/${g.id}/exam">امتحان الصف</a>`])}
@@ -4363,7 +4360,9 @@ function viewCurricula(gid,unit){
    <h3>${icon('pen','section-icon')} مهمة كتابة</h3>
    <div class="card"><p>${esc(u.writing||'')}</p><textarea class="ex-input curr-writing" id="currWrite" rows="4" maxlength="8000" aria-label="إجابتك بالفرنساوي" placeholder="اكتب إجابتك بالفرنساوي هنا، واستخدم كلمات الوحدة والقاعدة"></textarea><p class="muted">راجع كتابتك بنفسك: استخدمت كلمات الوحدة؟ طبّقت القاعدة؟ <span id="currWriteSaved">كتابتك بتتحفظ على جهازك وترجعلك لما تفتح الوحدة تاني</span></p></div>
    <p class="lib-prevnext">${+unit>1?`<a class="btn ghost" href="#/curricula/${gid}/${+unit-1}">→ الوحدة اللي قبلها</a>`:`<a class="btn ghost" href="#/curricula/${gid}">وحدات الصف</a>`}
-   ${+unit===2&&gid!=='a1'?`<a class="btn gold" href="#/curricula/${gid}/exam1">امتحان الترم الأول ←</a><a class="btn ghost" href="#/curricula/${gid}/3">الترم الثاني ←</a>`:+unit<grade.units.length?`<a class="btn gold" href="#/curricula/${gid}/${+unit+1}">الوحدة اللي بعدها ←</a>`:`<a class="btn gold" href="#/curricula/${gid}/exam2">امتحان الترم الثاني ←</a><a class="btn ghost" href="#/curricula/${gid}/exam">امتحان الصف الكامل</a>`}</p></section>`;
+   ${(()=>{const nx=grade.units[+unit],tm=currTerm(u,gid),lastOfTerm=!nx||currTerm(nx,gid)!==tm;
+     return lastOfTerm?`<a class="btn gold" href="#/curricula/${gid}/exam${tm}">امتحان ${currTermName(tm)} ←</a>`+(nx?`<a class="btn ghost" href="#/curricula/${gid}/${+unit+1}">الترم الثاني ←</a>`:`<a class="btn ghost" href="#/curricula/${gid}/exam">امتحان الصف الكامل</a>`)
+     :`<a class="btn gold" href="#/curricula/${gid}/${+unit+1}">الوحدة اللي بعدها ←</a>`})()}</p></section>`;
   const box=$('#currQuiz');if(box)wireExercises(box,quiz,(c,t)=>{box.insertAdjacentHTML('beforeend',`<div class="card"><strong>نتيجتك في تدريبات الوحدة: ${c}/${t} (${Math.round(c/t*100)}%)</strong></div>`);if(c/t>=.5)addPracticeXP(15,'لتدريبات منهج '+grade.name)});
   /* round-18: curricula writing was the only writing box that lost
      the student's text on navigation — save it like lesson writing */
@@ -4379,7 +4378,7 @@ function viewCurricula(gid,unit){
   main.innerHTML=`<section class="block">
    <p class="lib-hero-eyebrow">${icon(m[0])} مناهج مصر — ${esc(grade.track)}</p>
    <h2 class="title big-title">${esc(grade.name)}</h2>
-   <p class="muted">${gid==='a1'?'رسميًا في البكالوريا الأزهرية 2026/2027: الفرنساوي (اللغة التانية) في الترم الثاني فقط وخارج المجموع، فكل وحداتك هنا في الترم الثاني، والترم الأول مفيهوش فرنساوي.':'منهجك متقسم ترمين، ولكل ترم وحداته وامتحانه.'}</p>${MF_CURR_NOTE(gid)?`<div class="card"><strong>رسميًا:</strong> ${esc(MF_CURR_NOTE(gid))}</div>`:''}
+   <p class="muted">${gid==='a1'?'رسميًا في البكالوريا الأزهرية 2026/2027: الفرنساوي (اللغة التانية) في الترم الثاني فقط وخارج المجموع، فكل وحداتك هنا في الترم الثاني، والترم الأول مفيهوش فرنساوي.':grade.units.every(u=>currTerm(u,gid)===1)?'وحدات MF هنا بتغطي كتاب الترم الأول الرسمي، وكتاب الترم الثاني لسه مش مغطى — التفاصيل في ملحوظة «رسميًا» تحت.':'منهجك متقسم ترمين، ولكل ترم وحداته وامتحانه.'}</p>${MF_CURR_NOTE(gid)?`<div class="card"><strong>رسميًا:</strong> ${esc(MF_CURR_NOTE(gid))}</div>`:''}
    ${[1,2].map(t=>{const tu=grade.units.filter(u=>currTerm(u,gid)===t);return `<h3 class="title">${icon('calendar','section-icon')} ${currTermName(t)}</h3><div class="level-grid curr-grid">${tu.map(u=>currCard([m[1],'book','وحدة '+u.n,u.ar,u.fr,
      'كلمات وقاعدة وحوار وقراءة وتدريبات وكتابة بترتيب الدرس المدرسي.',
      [['book',u.vocab.length+' كلمة بصوتها'],['blocks',esc(u.grammar[0])],['target','تدريبات بتصحيح فوري']],
@@ -4387,14 +4386,14 @@ function viewCurricula(gid,unit){
    ${tu.length?currCard(['#b45309','trophy','امتحان',currTermName(t),tu.length===2?'20 سؤال من وحدتي الترم':'20 سؤال من '+tu.length+' وحدات الترم',
      'امتحان وحدات '+currTermName(t)+' بتصحيح وشرح فوري.',
      [['target','20 سؤال'],['check','تصحيح وشرح فوري']],tu.length,tu.length===2?'وحدتا الترم':tu.length+' وحدات الترم','',
-     `<a class="btn gold" href="#/curricula/${gid}/exam${t}">ابدأ الامتحان</a>`,tu.length===2?'وحدتان':tu.length+' وحدات']):'<div class="card"><strong>الترم الأول: مفيش فرنساوي رسميًا</strong><p class="muted">في البكالوريا الأزهرية 2026/2027 اللغة التانية بتتدرس في الترم الثاني فقط، فابدأ من وحدات الترم الثاني تحت.</p></div>'}</div>`}).join('')}
+     `<a class="btn gold" href="#/curricula/${gid}/exam${t}">ابدأ الامتحان</a>`,tu.length===2?'وحدتان':tu.length+' وحدات']):t===1?'<div class="card"><strong>الترم الأول: مفيش فرنساوي رسميًا</strong><p class="muted">في البكالوريا الأزهرية 2026/2027 اللغة التانية بتتدرس في الترم الثاني فقط، فابدأ من وحدات الترم الثاني تحت.</p></div>':'<div class="card"><strong>الترم الثاني: كتابه الرسمي لسه مش مغطى هنا</strong><p class="muted">وحدات MF في الصف ده بتغطي كتاب الترم الأول الرسمي بس، فخلّصها وامتحنها، وكتاب الترم الثاني هيتضاف لما يبقى متاح.</p></div>'}</div>`}).join('')}
    <p class="lib-prevnext"><a class="btn gold" href="#/curricula/${gid}/exam">امتحان الصف الكامل ←</a></p></section>`;animateIn();return}
  const tracks=[...new Set(data.map(g=>g.track))];
  main.innerHTML=`<section class="lib-home reveal">
    <img src="assets/photos/study.webp" srcset="assets/photos/study-480.webp 480w, assets/photos/study-sm.webp 800w, assets/photos/study.webp 1600w" sizes="(max-width:820px) 100vw, 55vw" alt="طالب يذاكر" width="1600" height="1202" fetchpriority="high" decoding="async">
    <div class="lib-home-in"><p class="lib-hero-eyebrow">${icon('school')} قسم المناهج</p>
    <h2>موضوعات منهج الفرنساوي في مدرستك، مشروحة هنا</h2>
-   <p>ابتدائي وإعدادي لغات وثانوي عام وأزهري، ترمين وامتحان لكل ترم. وحدات MF شرح أصلي، وكل صف وضعه الرسمي 2026/2027.</p></div></section>
+   <p>ابتدائي وإعدادي لغات وثانوي عام وأزهري، وحدات مرتبة بترتيب المنهج وامتحان لكل ترم مغطى. وحدات MF شرح أصلي، وكل صف وضعه الرسمي 2026/2027.</p></div></section>
   ${tracks.map(t=>`<section class="block cv"><h2 class="title">${icon(CURR_TRACK_META[t][0],'section-icon')} ${esc(t)}</h2>
    <div class="level-grid curr-grid">${data.filter(g=>g.track===t).map(currGradeCardHTML).join('')}</div></section>`).join('')}`;
  animateIn()}

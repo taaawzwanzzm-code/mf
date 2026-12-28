@@ -735,3 +735,70 @@ Stage 111: data file cap 1750->1900KB for audio-map.js (18,121 entries, lazy-loa
   pass (C1 vocab section 20 exercises, dictation check flow, all
   four games start, dictionary «قهوة»→le café first, 0 errors).
   No build bump/commit in this round (parent decides).
+
+- Round-22 audit (after build 190, uncommitted): headroom reclaimed —
+  298 of 311 UI_EN entries moved from js/app.js into data/en.js
+  (Object.assign at its end, same values; enTranslateText only runs
+  after that dictionary loads, so behaviour is unchanged — proven by
+  a 4,061-string corpus comparison old vs new: 0 strings with more
+  Arabic after, 126 improved to full English). Only 14 short keys
+  (<3 chars, excluded from dictionary fragment matching) stay in
+  app.js. app.min 376,783 -> 368,571 bytes (359.9/368 KB, ~8.1 KB
+  headroom; precache 603.0 -> 595.0/610 KB). English fragments:
+  ~340 long-sentence/chunk translations added to en.js (plan,
+  privacy, level intros + all 6 grammar specs, exam hub/intro,
+  curricula summaries/unit lines/exam intros/notes, exam78 writing
+  + oral prompts, word-target and timer strings); en.js stamp
+  ?v=182 -> ?v=191. EN crawl routes with Arabic fragments 18/47 ->
+  2/47, both the intentional developer name/initial. Curricula
+  accuracy vs official books (ministry/Azhar notes + web check):
+  m1 ministry book is 6 first-term modules and s1 Club @dos 1 plus
+  is 4 first-term units, but MF labelled units 3-4 "second term" —
+  now all four MF units are term 1 in data (currTerm reads u.term),
+  grade/track/home wording and empty-term card say the second-term
+  book is not covered yet, unit nav generalised, m1/s1 exam2 routes
+  now 404 honestly instead of testing first-term units as term 2;
+  s2 Clé d'avenir is 6 units (3+3) and MF covers 4 — note now names
+  the missing free-time and seasons units; s3 matches its 4 units;
+  a1 term-2-only matches; p4-p6/m2/m3/a2/a3 have no official topic
+  list in repo notes, progression sampled plausible, not verified
+  against a book. s1 grammar/vocab are original around the official
+  unit titles, not the book's lesson contents — disclosed in its
+  note, full alignment left for a content round. curricula stamp
+  ?v=181 -> ?v=191. CEFR/DELF credibility (France Éducation
+  international + Council of Europe): lesson objectives sampled
+  A1-C2 align with can-do progression; hours wording corrected —
+  CECRL defines can-do, not hours, so 100-1200h now labelled common
+  French-school estimates everywhere. Oral speaking times fixed to
+  official (B1 12 -> 15, B2 18 -> 20, C1/C2 25 -> 30 min; A1 10/5
+  and A2 10/7 already inside official ranges); C2 writing floor
+  650 -> 700 words (official minimum) with prompts reworded; word
+  target no longer calls the MF training cap an official maximum;
+  level-exam intro/results now state writing/speaking are
+  self-assessed and outside the percentage, and the pass rule is
+  "same principle as the real exam (50/100 + per-section minimum)"
+  instead of claiming the MF 4-section split is the official one
+  (C2 officially 2x50). Simulation disclaimer unchanged. exam78
+  stamp ?v=190 -> ?v=191. Writing checker sampled A1/B1/C1/C2
+  (too short, punctuation-only, off-topic, copy-of-model, own
+  text): word counters no longer count punctuation-only tokens
+  ("Bonjour ! Je vais bien ." = 4 words, "! ? . ," = 0), targets
+  correct per level, off-topic text is not detected (self-check
+  checklist only, stated in UI — no fake grade), and the lesson
+  production challenge now refuses a near-copy (>85% model-word
+  overlap) of the guided-writing/speaking model instead of paying
+  XP for it; transformation task exempt (one correct answer).
+  tasks84 stamp ?v=165 -> ?v=191. External checks retried honestly:
+  PageSpeed Insights API still 429 quota-exceeded
+  (RESOURCE_EXHAUSTED, project_number:583797351490) and W3C Nu
+  validator returns its "System intrusion" status page / 307 — no
+  PSI/W3C numbers claimed. Verified: node --check (app + minified
+  + en/exam78/tasks84/curricula data), budgets OK (app.min
+  359.9/368 KB, auth.min 29.4/30 KB, precache 595.0/610 KB, en.js
+  within 5300 KB cap, 19,846 files), headless Chrome 390px full
+  Arabic crawl 389 routes + 1,154 lesson sections (0 page errors,
+  0 overflow, 0 bad routes; only sandbox ERR_TUNNEL for external
+  fonts/Firebase), EN crawl 47 routes 0 errors, curricula
+  m1/s1/s2/a1 grade + unit + term-exam routes and writing/t84
+  interactions checked live. No build bump/commit in this round
+  (parent decides; lazy stamps already at ?v=191 for next build).

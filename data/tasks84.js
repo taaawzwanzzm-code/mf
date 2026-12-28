@@ -24,7 +24,7 @@ function wire(lv,u){
  const state=B.getState(),boxes=$$('.t84-box');if(!boxes.length)return;
  boxes.forEach(ta=>{const k=ta.dataset.t84,key=lv+'-'+u.id+'-t84-'+k;
   const saved=state.writing[key]||{text:''};if(saved.text)ta.value=saved.text;
-  const count=()=>{const n=ta.value.trim()?ta.value.trim().split(/\s+/).filter(Boolean).length:0;
+  const count=()=>{const n=ta.value.trim()?ta.value.trim().split(/\s+/).filter(w=>/[\p{L}\p{N}]/u.test(w)).length:0;
    const el=document.querySelector(`[data-t84-count="${k}"]`);if(el)el.textContent=n+' كلمة'};
   let deb;ta.addEventListener('input',()=>{count();
    const el=document.querySelector(`[data-t84-saved="${k}"]`);if(el)el.textContent='بيتحفظ…';
@@ -38,7 +38,12 @@ function wire(lv,u){
   if(state.writing[doneKey]&&state.writing[doneKey].text==='done'){
    btn.disabled=true;btn.textContent='تحدي الإنتاج مكتمل ✓';
    if(r)r.innerHTML='<div class="card" style="text-align:center"><h3>أحسنت! خلّصت تحدي إنتاج الوحدة دي</h3><p class="muted">ارجع قارن إجاباتك بالنموذج بعد كام يوم، وعدّلها بنفسك — دي أقوى طريقة تثبيت.</p></div>'}};
- btn.onclick=()=>{const filled=boxes.filter(b=>b.value.trim().split(/\s+/).filter(Boolean).length>=3).length;
+ btn.onclick=()=>{const norm=s=>s.toLowerCase().replace(/[^\p{L}\p{N} ]/gu,' ').split(/\s+/).filter(Boolean);
+  const tasks=((window.MF_TASKS84||{})[lv]||[])[u.id-1]||[];
+  const copied=boxes.some((b,k)=>{if(k===1)return false;const mine=new Set(norm(b.value)),model=norm(tasks[k*2+1]||'');
+   return mine.size>=8&&model.length>=8&&model.filter(w=>mine.has(w)).length/model.length>.85});
+  if(copied){toast('إجابتك نسخة من النموذج — اكتبها بكلماتك إنت عشان التحدي يتحسب');return}
+  const filled=boxes.filter(b=>norm(b.value).length>=3).length;
   if(filled<3){toast('اكتب إجابة حقيقية في المهام التلاتة الأول (3 كلمات على الأقل في كل واحدة)');return}
   state.writing[doneKey]={text:'done',updated:new Date().toISOString()};save();
   addXP(15,'لتحدي إنتاج الوحدة');mark()};
