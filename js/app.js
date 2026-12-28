@@ -1,5 +1,5 @@
 'use strict';
-const MF_BUILD=184;
+const MF_BUILD=185;
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const LEVELS=['A1','A2','B1','B2','C1','C2'];
@@ -930,7 +930,7 @@ function viewLevel(lv){const L=D[lv];if(!L)return view404();
  </div></section>
  <section class="block"><h3 class="title">${icon('play','section-icon')} فيديوهات حوارات ومواقف — مستوى ${lv}</h3>
  <p class="muted">اسمع الموقف واقرأ الترجمة تحت كل جملة، وبعدين عيده وكرر بصوت عالي. فيديوهات كرتون متحركة بمونتاج سينمائي: لقطات قريبة على اللي بيتكلم ورد فعل اللي بيسمع، الشخصيات بتمثّل بإيديها وتعبيرات وشها وهي بتتكلم بصوتين، وكل كلمة فرنساوي بتتلوّن وهي بتتقال مع ترجمتها بالعربي، ومن غير موسيقى خالص.</p>
- <div class="video-grid">${[1,2,3,4,5,6,7,8,9,10,11,12].map(n=>{const uu=L.units[n-1];return `<figure class="video-card"><video controls preload="none" playsinline aria-label="فيديو حوار فرنسي بالترجمة" poster="assets/photos/${['croissant','cafe','study','library','library','croissant','eiffel','hero-paris','hero-paris','study','study','eiffel'][n-1]}-sm.webp" src="videos/${lv.toLowerCase()}-${n}.mp4?v=129"></video><figcaption>وحدة ${n}: ${esc(uu.titleAr)}</figcaption></figure>`}).join('')}</div></section>
+ <div class="video-grid">${[1,2,3,4,5,6,7,8,9,10,11,12].map(n=>{const uu=L.units[n-1];return `<figure class="video-card"><video controls preload="none" playsinline aria-label="فيديو حوار وحدة ${n}: ${esc(uu.titleAr)} بالترجمة" poster="assets/photos/${['croissant','cafe','study','library','library','croissant','eiffel','hero-paris','hero-paris','study','study','eiffel'][n-1]}-sm.webp" src="videos/${lv.toLowerCase()}-${n}.mp4?v=129"></video><figcaption>وحدة ${n}: ${esc(uu.titleAr)}</figcaption></figure>`}).join('')}</div></section>
  <section class="block"><h3 class="title">${icon('globe','section-icon')} تعبيرات وثقافة — مستوى ${lv}</h3>
  <p class="muted">32 تعبيرًا اصطلاحيًا و16 تعبير عامية وسجلات كلام و8 ملاحظات ثقافية عن فرنسا والعالم الناطق بالفرنساوي، كلها بصوتها المسجل وعلى قد مستواك.</p>
  <p><a class="btn" href="#/culture/${lv}">افتح تعبيرات وثقافة ${lv}</a></p></section>`;
@@ -1048,7 +1048,7 @@ function viewLesson(lv,id){const L=D[lv],u=L?.units.find(x=>x.id===+id);if(!u)re
   if(deep.dialogue&&deep.dialogue.length)steps.push(['حوار موقف كامل','message','step-deep-dialogue',
    `<p class="muted">موقف حقيقي كامل — اسمع كل سطر وكرره، وبعدين مثّل الحوار بصوت عالي لوحدك.</p><div class="dialogue">
    ${deep.dialogue.map((d,i)=>`<div class="bubble ${i%2?'alt':''}"><span class="fr" lang="fr">${esc(d[1])}</span> ${speakBtn(d[1])}<br><span class="muted">${esc(d[2])}</span></div>`).join('')}</div>
-   ${`<p class="muted">نفس الموقف فيديو كرتون متحرك بالترجمة:</p><figure class="video-card lesson-video"><video controls preload="none" playsinline aria-label="فيديو حوار فرنسي بالترجمة" src="videos/${lv.toLowerCase()}-${u.id}.mp4?v=129"></video></figure>`}`]);
+   ${`<p class="muted">نفس الموقف فيديو كرتون متحرك بالترجمة:</p><figure class="video-card lesson-video"><video controls preload="none" playsinline aria-label="فيديو حوار وحدة ${u.id}: ${esc(u.titleAr||'')} بالترجمة" src="videos/${lv.toLowerCase()}-${u.id}.mp4?v=129"></video></figure>`}`]);
   if(deep.dialogue&&deep.dialogue.length>=6)steps.push(['تدريب استماع','volume','step-listening',
    `<p class="muted">اسمع الجملة من غير ما تقرأها، واختار معناها الصح. ده تدريب ودنك على الفرنساوي الحقيقي — عيد الصوت وبطّئه لو احتجت.</p><div id="listenBox"></div><div id="listenResult"></div>`]);
   if(deep.reading)steps.push(['قراءة موسّعة','book','step-deep-reading',
@@ -3041,7 +3041,7 @@ function viewGraduates(){
      <p><span class="mentor-pill">${icon('grad')} مرشد MF</span></p>
      ${g.tip?`<blockquote class="grad-tip-box"><strong>نصيحة مثبتة:</strong> ${esc(g.tip)}</blockquote>`:''}
      ${g.bio?`<p class="muted grad-bio">${esc(g.bio)}</p>`:''}
-     ${g.contact&&/^https:\/\/(wa\.me|www\.instagram\.com|instagram\.com|t\.me|www\.tiktok\.com|tiktok\.com)\//.test(g.contact)?`<p><a class="btn ghost" href="${esc(g.contact)}" target="_blank" rel="noopener noreferrer">رابط تواصل الخريج</a></p>`:''}
+     ${g.contact&&/^https:\/\/(wa\.me|www\.instagram\.com|instagram\.com|t\.me|www\.tiktok\.com)\//.test(g.contact)?`<p><a class="btn ghost" href="${esc(g.contact)}" target="_blank" rel="noopener noreferrer">رابط تواصل الخريج</a></p>`:''}
      <p class="cert-actions"><a class="btn ghost" href="#/u/${esc(g.uid)}">ملفه</a>
      ${me&&me.uid===g.uid?'<span class="pill">ده أنت</span>':`
      <button type="button" class="btn gold grad-ask" data-type="chat" data-uid="${esc(g.uid)}" ${g.acceptChat===false?'disabled title="الخريج مش بيقبل محادثات دلوقتي"':''}>${icon('message')} اطلب محادثة</button>
@@ -3227,7 +3227,7 @@ function viewMessages(selectedId){
      <option value="spam">سبام</option><option value="harassment">مضايقة</option>
      <option value="inappropriate">محتوى غير لائق</option><option value="scam">احتيال</option>
      <option value="other">سبب آخر</option></select></label>
-    <textarea id="reportDetails" rows="2" maxlength="1000" placeholder="تفاصيل تساعد الإدارة (اختياري)"></textarea>
+    <textarea id="reportDetails" rows="2" maxlength="1000" aria-label="تفاصيل البلاغ (اختياري)" placeholder="تفاصيل تساعد الإدارة (اختياري)"></textarea>
     <p class="cert-actions"><button type="submit" class="btn gold">ابعت البلاغ للإدارة</button>
     <button type="button" class="btn ghost" id="reportCancel">إلغاء</button></p>
    </form>

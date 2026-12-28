@@ -391,7 +391,7 @@ function render(){
         +(dev?devCrownHTML():'')+'</a>';
     }else if(getFlag('mf.signedIn')==='1'){ /* Stage 135: signed-in placeholder even without cached photo (other device) — never flash login button */
       var cdev=getFlag('mf.isDev')==='1';
-      el.innerHTML='<a class="user-chip'+(cdev?' dev-chip':'')+'" href="#/profile" aria-label="الملف الشخصي'+(cdev?' — المطوّر':'')+'">'+(cachedPhoto()?'<img src="'+esc(cachedPhoto())+'" alt="" width="34" height="34">':'<span class="user-ava" aria-hidden="true">'+esc(initials(getFlag('mf.displayName')))+'</span>')+(cdev?devCrownHTML():'')+'</a>';
+      el.innerHTML='<a class="user-chip'+(cdev?' dev-chip':'')+'" href="#/profile" aria-label="الملف الشخصي'+(cdev?' — المطوّر':'')+'">'+(cachedPhoto()?'<img src="'+esc(cachedPhoto())+'" alt="" width="34" height="34" referrerpolicy="no-referrer">':'<span class="user-ava" aria-hidden="true">'+esc(initials(getFlag('mf.displayName')))+'</span>')+(cdev?devCrownHTML():'')+'</a>';
     }else{
       el.innerHTML='<button type="button" class="login-btn">تسجيل الدخول</button>';
       el.querySelector('.login-btn').addEventListener('click',openModal);
