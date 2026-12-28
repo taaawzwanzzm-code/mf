@@ -17,6 +17,12 @@ service cloud.firestore {
     function isOwner(uid) {
       return request.auth != null && request.auth.uid == uid;
     }
+    // Round-17: client stamps (Date.now()) may skew a little, never
+    // far-future — a future lastMessageAt made a conversation unread
+    // forever, and a future signal replayed as a phantom call.
+    function notFuture(t) {
+      return t is number && t <= request.time.toMillis() + 300000;
+    }
     function publicOk() {
       return request.resource.data.keys()
           .hasOnly(['name', 'photo', 'bio', 'verified', 'developer'])
@@ -46,8 +52,20 @@ service cloud.firestore {
         && request.resource.data.get('photo', '') is string
         && request.resource.data.get('photo', '').size() <= 500000
         && request.resource.data.get('progress', {}) is map
-        && request.resource.data.get('progress', {}).size() <= 10
-        && request.resource.data.get('updatedAt', 0) is number;
+        && request.resource.data.get('progress', {}).keys().hasOnly(
+             ['mf.state', 'mf.pron', 'mf.gameBest', 'mf.srsDone',
+              'mf.srsDoneDay'])
+        && request.resource.data.get('progress', {}).get('mf.state', '') is string
+        && request.resource.data.get('progress', {}).get('mf.state', '').size() <= 900000
+        && request.resource.data.get('progress', {}).get('mf.pron', '') is string
+        && request.resource.data.get('progress', {}).get('mf.pron', '').size() <= 10000
+        && request.resource.data.get('progress', {}).get('mf.gameBest', '') is string
+        && request.resource.data.get('progress', {}).get('mf.gameBest', '').size() <= 10000
+        && request.resource.data.get('progress', {}).get('mf.srsDone', '') is string
+        && request.resource.data.get('progress', {}).get('mf.srsDone', '').size() <= 100
+        && request.resource.data.get('progress', {}).get('mf.srsDoneDay', '') is string
+        && request.resource.data.get('progress', {}).get('mf.srsDoneDay', '').size() <= 100
+        && notFuture(request.resource.data.get('updatedAt', 0));
       allow delete: if isOwner(uid) || isAdmin();
     }
     match /mf_public/{uid} {
@@ -67,19 +85,29 @@ service cloud.firestore {
     }
     match /mf_verify_requests/{uid} {
       allow read: if isAdmin() || isOwner(uid);
-      allow create, update: if request.resource.data.keys()
-          .hasOnly(['uid', 'name', 'photo', 'status', 'createdAt', 'approvedAt'])
-        && request.resource.data.get('name', '') is string
-        && request.resource.data.get('name', '').size() <= 200
-        && request.resource.data.get('photo', '') is string
-        && request.resource.data.get('photo', '').size() <= 500000
-        && request.resource.data.get('status', '') is string
-        && request.resource.data.get('createdAt', 0) is number
-        && request.resource.data.get('approvedAt', 0) is number
-        && (isAdmin()
-            || (isOwner(uid)
-                && request.resource.data.get('uid', '') == uid
-                && request.resource.data.get('status', '') == 'pending'));
+      function verifyOk() {
+        return request.resource.data.keys()
+            .hasOnly(['uid', 'name', 'photo', 'status', 'createdAt', 'approvedAt'])
+          && request.resource.data.get('name', '') is string
+          && request.resource.data.get('name', '').size() <= 200
+          && request.resource.data.get('photo', '') is string
+          && request.resource.data.get('photo', '').size() <= 500000
+          && request.resource.data.get('status', '') is string
+          && notFuture(request.resource.data.get('createdAt', 0))
+          && notFuture(request.resource.data.get('approvedAt', 0));
+      }
+      allow create: if verifyOk() && (isAdmin()
+        || (isOwner(uid)
+            && request.resource.data.get('uid', '') == uid
+            && request.resource.data.get('status', '') == 'pending'));
+      // Round-17: owner may refresh a still-pending request only —
+      // an approved request cannot be flipped back to pending
+      // (rejection deletes the doc, so re-requesting still works).
+      allow update: if verifyOk() && (isAdmin()
+        || (isOwner(uid)
+            && resource.data.get('status', '') == 'pending'
+            && request.resource.data.get('uid', '') == uid
+            && request.resource.data.get('status', '') == 'pending'));
       allow delete: if isAdmin() || isOwner(uid);
     }
     // Stage 138/139: MF graduates — verified B2+ users request listing
@@ -105,6 +133,8 @@ service cloud.firestore {
         && request.resource.data.get('bio', '').size() <= 300
         && request.resource.data.get('tip', '') is string
         && request.resource.data.get('tip', '').size() <= 300
+        && notFuture(request.resource.data.get('updatedAt', 0))
+        && notFuture(request.resource.data.get('approvedAt', 0))
         && request.resource.data.get('acceptChat', true) is bool
         && request.resource.data.get('acceptVideo', true) is bool
         && request.resource.data.get('contact', '') is string
@@ -154,14 +184,21 @@ service cloud.firestore {
         && request.resource.data.get('requesterPhoto', '').size() <= 200000
         && request.resource.data.get('graduatePhoto', '') is string
         && request.resource.data.get('graduatePhoto', '').size() <= 200000
-        && request.resource.data.createdAt is number
-        && request.resource.data.updatedAt is number
-        && request.resource.data.get('lastMessageAt', 0) is number
+        && notFuture(request.resource.data.createdAt)
+        && notFuture(request.resource.data.updatedAt)
+        && notFuture(request.resource.data.get('decidedAt', 0))
+        && notFuture(request.resource.data.get('lastMessageAt', 0))
         && request.resource.data.get('lastMessageBy', '') is string
         && request.resource.data.get('lastMessageText', '') is string
         && request.resource.data.get('lastMessageText', '').size() <= 120
         && request.resource.data.get('readBy', {}) is map
-        && request.resource.data.get('readBy', {}).size() <= 2;
+        && request.resource.data.get('readBy', {}).keys().hasOnly(
+             [request.resource.data.requesterUid,
+              request.resource.data.graduateUid])
+        && notFuture(request.resource.data.get('readBy', {})
+             .get(request.resource.data.requesterUid, 0))
+        && notFuture(request.resource.data.get('readBy', {})
+             .get(request.resource.data.graduateUid, 0));
     }
     function contactCoreSame() {
       return request.resource.data.requesterUid == resource.data.requesterUid
@@ -183,6 +220,9 @@ service cloud.firestore {
         && request.resource.data.requesterUid == request.auth.uid
         && request.resource.data.graduateUid != request.auth.uid
         && request.resource.data.status == 'pending'
+        && request.resource.data.get('lastMessageAt', 0) == 0
+        && request.resource.data.get('lastMessageBy', '') == ''
+        && request.resource.data.get('readBy', {}).size() == 0
         && gradDoc(request.resource.data.graduateUid).status == 'approved'
         && gradDoc(request.resource.data.graduateUid).consent == true
         && (request.resource.data.type == 'chat'
@@ -191,18 +231,21 @@ service cloud.firestore {
         && !blockedEither(request.resource.data.requesterUid,
                            request.resource.data.graduateUid);
       allow update: if contactOk() && contactCoreSame() && (isAdmin()
+        // Round-17: a status transition may touch ONLY the decision
+        // fields — before, it could also rewrite inbox metadata
+        // (fake last-message preview / read stamps) in the same write.
         || (request.auth != null
-            && resource.data.status == 'pending'
-            && request.auth.uid == resource.data.graduateUid
-            && request.resource.data.status in ['approved', 'rejected'])
-        || (request.auth != null
-            && request.auth.uid == resource.data.requesterUid
-            && resource.data.status in ['pending', 'approved']
-            && request.resource.data.status == 'cancelled')
-        || (request.auth != null
-            && request.auth.uid in resource.data.participants
-            && resource.data.status in ['pending', 'approved']
-            && request.resource.data.status in ['blocked', 'ended'])
+            && request.resource.data.diff(resource.data).affectedKeys()
+                 .hasOnly(['status', 'updatedAt', 'decidedAt'])
+            && ((resource.data.status == 'pending'
+                 && request.auth.uid == resource.data.graduateUid
+                 && request.resource.data.status in ['approved', 'rejected'])
+                || (request.auth.uid == resource.data.requesterUid
+                    && resource.data.status in ['pending', 'approved']
+                    && request.resource.data.status == 'cancelled')
+                || (request.auth.uid in resource.data.participants
+                    && resource.data.status in ['pending', 'approved']
+                    && request.resource.data.status in ['blocked', 'ended'])))
         // Round-15 inbox metadata: a participant may stamp
         // last-message/read markers on an approved conversation
         // without changing its status; the stamp must name them.
@@ -216,7 +259,18 @@ service cloud.firestore {
                   == request.auth.uid)
             && request.resource.data.diff(resource.data).affectedKeys()
                 .hasOnly(['lastMessageAt', 'lastMessageBy',
-                          'lastMessageText', 'readBy', 'updatedAt'])));
+                          'lastMessageText', 'readBy', 'updatedAt'])
+            // Round-17: only MY read stamp may move, and only forward;
+            // lastMessageAt cannot go backwards either.
+            && request.resource.data.get('readBy', {})
+                 .diff(resource.data.get('readBy', {})).affectedKeys()
+                 .hasOnly([request.auth.uid])
+            && request.resource.data.get('readBy', {})
+                 .get(request.auth.uid, 0)
+               >= resource.data.get('readBy', {})
+                 .get(request.auth.uid, 0)
+            && request.resource.data.get('lastMessageAt', 0)
+               >= resource.data.get('lastMessageAt', 0)));
       allow delete: if isAdmin();
 
       match /messages/{messageId} {
@@ -229,7 +283,7 @@ service cloud.firestore {
           && request.resource.data.text is string
           && request.resource.data.text.size() >= 1
           && request.resource.data.text.size() <= 1000
-          && request.resource.data.createdAt is number
+          && notFuture(request.resource.data.createdAt)
           && get(/databases/$(database)/documents/mf_contact_requests/$(requestId)).data.status == 'approved'
           && request.auth.uid in get(/databases/$(database)/documents/mf_contact_requests/$(requestId)).data.participants
           && !blockedEither(
@@ -250,7 +304,7 @@ service cloud.firestore {
           && request.resource.data.kind in ['offer', 'answer', 'ice', 'end']
           && request.resource.data.payload is string
           && request.resource.data.payload.size() <= 30000
-          && request.resource.data.createdAt is number
+          && notFuture(request.resource.data.createdAt)
           && get(/databases/$(database)/documents/mf_contact_requests/$(requestId)).data.status == 'approved'
           && get(/databases/$(database)/documents/mf_contact_requests/$(requestId)).data.type == 'video'
           && request.auth.uid in get(/databases/$(database)/documents/mf_contact_requests/$(requestId)).data.participants
@@ -271,7 +325,7 @@ service cloud.firestore {
         && request.resource.data.blockedUid is string
         && request.resource.data.blockedUid != request.auth.uid
         && blockId == request.resource.data.blockerUid + '_' + request.resource.data.blockedUid
-        && request.resource.data.createdAt is number;
+        && notFuture(request.resource.data.createdAt);
       allow update: if false;
       allow delete: if isAdmin()
         || (request.auth != null && request.auth.uid == resource.data.blockerUid);
@@ -291,7 +345,7 @@ service cloud.firestore {
         && request.resource.data.get('details', '') is string
         && request.resource.data.get('details', '').size() <= 1000
         && request.resource.data.status == 'pending'
-        && request.resource.data.createdAt is number
+        && notFuture(request.resource.data.createdAt)
         && request.auth.uid in get(/databases/$(database)/documents/mf_contact_requests/$(request.resource.data.requestId)).data.participants
         && request.resource.data.reportedUid in get(/databases/$(database)/documents/mf_contact_requests/$(request.resource.data.requestId)).data.participants;
       allow update: if isAdmin()

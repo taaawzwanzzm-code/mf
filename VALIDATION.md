@@ -484,3 +484,32 @@ Stage 111: data file cap 1750->1900KB for audio-map.js (18,121 entries, lazy-loa
   mf_verify_requests) must be published in Firebase console — until
   then unread stamps fail silently (messages still send) and account
   deletion aborts untouched with a plain message.
+
+- Round-17 audit (after build 185, uncommitted): Firestore rules
+  hardening — all client timestamps bounded to <= server time +5min
+  (a far-future lastMessageAt made a conversation unread forever; a
+  future signal replayed as a phantom call), contact status
+  transitions may touch only status/updatedAt/decidedAt (before they
+  could rewrite inbox metadata in the same write), inbox stamps may
+  move only the writer's own readBy key and only forward, new
+  contacts cannot be created with pre-stamped inbox metadata,
+  readBy keys limited to the two participants, an approved verify
+  request cannot be flipped back to pending by its owner, and
+  mf_users.progress is whitelisted to the 5 sync keys with string
+  size caps. Client defense-in-depth for un-published/legacy docs:
+  unread + inbox ordering cap future stamps, future signals are
+  ignored, header avatar uses the same photo allowlist as profile
+  avatars, breadcrumb hash segments are escaped, the exercise
+  registry is capped at 2000 entries (long-session leak), and the
+  memory game pairs cards by index not French text (homonyms).
+  **Updated firestore.rules must be published in the Firebase
+  console**; until then the client caps still prevent the unread/
+  phantom-call symptoms. Note: a pre-existing poisoned doc with a
+  far-future stamp would fail contactOk on any update (incl. block)
+  until an admin repairs it. Verified: node --check (app/auth +
+  minified), budgets OK (app.min 365.1/368 KB, auth.min 28.9/30 KB,
+  precache 600.1/610 KB), headless Chrome 390px home/levels/lesson/
+  games/review/dashboard/search/graduates/messages/profile +
+  crafted-hash route: 0 page errors (4 sandbox ERR_TUNNEL external
+  resources), no horizontal overflow, memory game pairs to 6/6.
+  No build bump/commit in this round (parent decides).

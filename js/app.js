@@ -1,5 +1,5 @@
 'use strict';
-const MF_BUILD=185;
+const MF_BUILD=186;
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const LEVELS=['A1','A2','B1','B2','C1','C2'];
@@ -728,7 +728,13 @@ const SKILLS={vocab:['مفردات','book'],grammar:['قواعد','blocks'],list
 /* Stage 95: option order + listening transcript/audio live in JS-side
    registries, never in DOM attributes (data-j/data-doc/data-speak). */
 const _exReg=new Map();let _exSeq=0;
-const _reg=v=>{const id=++_exSeq;_exReg.set(id,v);return id};
+const _reg=v=>{const id=++_exSeq;_exReg.set(id,v);
+ /* Round-17: cap the registry — a long session re-rendering lessons/
+    games accumulated entries forever. 2000 is far above any single
+    view's exercises, so evicting the oldest can never break the DOM
+    on screen. */
+ if(_exReg.size>2000)_exReg.delete(_exReg.keys().next().value);
+ return id};
 function exerciseHTML(ex,i){const order=ex.options?shuffle(ex.options.map((o,j)=>j)):null;
  return `<div class="exercise" data-ex="${i}"${order?` data-optid="${_reg(order)}"`:''}>${ex.skill&&SKILLS[ex.skill]?`<p class="skill-tag">${icon(SKILLS[ex.skill][1])} ${SKILLS[ex.skill][0]}${ex.lv?' · '+ex.lv:''}</p>`:''}
  ${ex.passage?`<div class="passage fr" lang="fr">${esc(ex.passage)}</div>`:''}
@@ -3018,8 +3024,11 @@ function contactStatusAr(c,uid){
    request counts too. Legacy contacts without stamps are read. */
 function contactUnread(c,uid){
  if(c.status==='pending'&&c.graduateUid===uid)return true;
+ /* Round-17: cap a (poisoned/legacy) future lastMessageAt — with a
+    far-future stamp the read marker (now) could never catch up and
+    the conversation stayed unread forever. Rules now bound it too. */
  return c.status==='approved'&&!!c.lastMessageBy&&c.lastMessageBy!==uid
-  &&(c.lastMessageAt||0)>((c.readBy||{})[uid]||0)}
+  &&Math.min(c.lastMessageAt||0,Date.now()+300000)>((c.readBy||{})[uid]||0)}
 function viewGraduates(){
  main.innerHTML=`<h2 class="title">${icon('grad','section-icon')} خريجو MF</h2>
  <p class="muted">مرشدون موثّقون وصلوا لمستوى B2 أو أعلى على MF ووافقت الإدارة على ظهورهم هنا. ابعت طلب محادثة أو مكالمة فيديو، والخريج يوافق أو يرفض قبل ما أي تواصل يبدأ. دي مستويات داخلية في محاكاة MF، مش شهادات DELF/DALF رسمية.</p>
@@ -3188,7 +3197,7 @@ function viewMessages(selectedId){
   }catch(e){cleanupCall(false);toast(e&&e.name==='NotAllowedError'?'لازم تسمح بالكاميرا والميكروفون للمكالمة':'المكالمة ما اتوصلتش، جرب تاني')}
  }
  async function onSignal(sig){
-  if(!selected||sig.createdAt<Date.now()-10*60*1000)return;
+  if(!selected||sig.createdAt<Date.now()-10*60*1000||sig.createdAt>Date.now()+5*60*1000)return; /* future-dated signal = phantom call on every visit */
   if(sig.kind==='offer'&&callState==='calling'&&!endedSessions.has(sig.sessionId)&&sig.sessionId!==sessionId){
    if(u.uid<sig.senderUid){cleanupCall(false);incoming=sig;joinCall()}return}
   if(sig.kind==='offer'&&callState==='idle'&&!endedSessions.has(sig.sessionId)){
@@ -3578,7 +3587,7 @@ function viewGames(){let level=state.placement||'A1';
  <button class="btn gold" id="speedBtn">ابدأ التحدي</button><div id="speedBox"></div></div>`;
  const pool=()=>allWords().filter(w=>w.lv===level);
  const startMemory=()=>{const words=sample(pool(),6);
-  const cards=shuffle(words.flatMap(w=>[{t:w.fr,k:w.fr},{t:w.ar,k:w.fr}]));
+  const cards=shuffle(words.flatMap((w,wi)=>[{t:w.fr,k:wi},{t:w.ar,k:wi}])); /* pair by index: homonyms share fr */
   $('#memScore').textContent='0';
   $('#memGrid').innerHTML=cards.map((c,i)=>`<button class="opt mem-cell" data-k="${esc(c.k)}" data-i="${i}">؟</button>`).join('');
   let open=[],score=0,lock=false;
@@ -3587,7 +3596,7 @@ function viewGames(){let level=state.placement||'A1';
    if(open.length===2){const[a,b]=open;open=[];
     if(a.dataset.k===b.dataset.k){a.disabled=b.disabled=true;a.classList.add('right');b.classList.add('right');
      score++;$('#memScore').textContent=score;beep(true);
-     const w=words.find(x=>x.fr===a.dataset.k);if(w)speak(w.base,false,w.audio);
+     const w=words[+a.dataset.k];if(w)speak(w.base,false,w.audio);
      if(score===6)addGameXP(30,'للفوز في لعبة الذاكرة','كسبت لعبة الذاكرة!')}
     else{lock=true;beep(false);setTimeout(()=>{a.textContent=b.textContent='؟';lock=false},800)}}})};
  startMemory();
@@ -4327,7 +4336,7 @@ function renderBreadcrumbs(parts){const el=$('#breadcrumbs');if(!el)return;const
  else if(page==='library'&&a)crumbs.push(['المكتبة','#/library'],['رف '+a,'']);
  else if((page==='foundation'||page==='practice'||page==='exams')&&a)crumbs.push(['المستويات','#/levels'],['مستوى '+a,'#/level/'+a],[names[page],'']);
  else if(names[page])crumbs.push([names[page],'']);
- el.innerHTML=crumbs.map((c,i)=>i<crumbs.length-1&&c[1]?`<a href="${c[1]}">${c[0]}</a><span aria-hidden="true">‹</span>`:`<span aria-current="page">${c[0]}</span>`).join('')}
+ el.innerHTML=crumbs.map((c,i)=>i<crumbs.length-1&&c[1]?`<a href="${esc(c[1])}">${esc(c[0])}</a><span aria-hidden="true">‹</span>`:`<span aria-current="page">${esc(c[0])}</span>`).join('')}
 /* Stage 95: after a sync merge, refresh in-memory state + re-render
    (never mid-exam: state refresh only, exam DOM untouched). */
 addEventListener('mf:state-synced',()=>{state=cleanState(store.get('state',DEFSTATE));

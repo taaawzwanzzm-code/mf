@@ -25,11 +25,17 @@ function badgeHTML(u){return isVerified(u)?' <span class="verified-badge" title=
    flashes or falls back to the Google photo while Firestore loads. */
 function cachedPhoto(uid){try{return localStorage.getItem('mf.customPhoto.'+(uid||getFlag('mf.lastUid')||''))||''}catch(e){return ''}}
 function cachePhoto(uid,photo){try{if(uid&&photo&&photo.indexOf('data:')===0){localStorage.setItem('mf.customPhoto.'+uid,photo);flag('mf.lastUid',uid)}}catch(e){}}
+function safePhoto(p){
+  /* Round-17: same allowlist as app.js profileAvatarHTML — the header
+     avatar must not load an arbitrary URL from a public doc. */
+  return (typeof p==='string'&&(/^(data:image\/(jpeg|png|webp|gif);base64,)/.test(p)
+    ||/^https:\/\/[a-z0-9-]+\.googleusercontent\.com\//.test(p)))?p:'';
+}
 function currentPhoto(){
-  var c=cachedPhoto(user&&user.uid);
+  var c=safePhoto(cachedPhoto(user&&user.uid));
   if(c)return c;
-  if(publicProfile&&publicProfile.photo)return publicProfile.photo;
-  return (user&&user.photoURL)||'';
+  if(publicProfile&&publicProfile.photo)return safePhoto(publicProfile.photo);
+  return safePhoto((user&&user.photoURL)||'');
 }
 function publicRef(uid){return authMod.fs.doc(authMod.db,'mf_public',uid)}
 function loadPublicProfile(){
@@ -391,7 +397,7 @@ function render(){
         +(dev?devCrownHTML():'')+'</a>';
     }else if(getFlag('mf.signedIn')==='1'){ /* Stage 135: signed-in placeholder even without cached photo (other device) — never flash login button */
       var cdev=getFlag('mf.isDev')==='1';
-      el.innerHTML='<a class="user-chip'+(cdev?' dev-chip':'')+'" href="#/profile" aria-label="الملف الشخصي'+(cdev?' — المطوّر':'')+'">'+(cachedPhoto()?'<img src="'+esc(cachedPhoto())+'" alt="" width="34" height="34" referrerpolicy="no-referrer">':'<span class="user-ava" aria-hidden="true">'+esc(initials(getFlag('mf.displayName')))+'</span>')+(cdev?devCrownHTML():'')+'</a>';
+      el.innerHTML='<a class="user-chip'+(cdev?' dev-chip':'')+'" href="#/profile" aria-label="الملف الشخصي'+(cdev?' — المطوّر':'')+'">'+(safePhoto(cachedPhoto())?'<img src="'+esc(safePhoto(cachedPhoto()))+'" alt="" width="34" height="34" referrerpolicy="no-referrer">':'<span class="user-ava" aria-hidden="true">'+esc(initials(getFlag('mf.displayName')))+'</span>')+(cdev?devCrownHTML():'')+'</a>';
     }else{
       el.innerHTML='<button type="button" class="login-btn">تسجيل الدخول</button>';
       el.querySelector('.login-btn').addEventListener('click',openModal);
@@ -693,9 +699,9 @@ function watchContacts(cb,errCb){
       /* Round-15: order by last ACTIVITY — a new message bumps the
          conversation (sendMessage stamps lastMessageAt), not only
          request decisions. */
-      out.sort(function(a,b){
-        return (Math.max(b.lastMessageAt||0,b.updatedAt||0,b.createdAt||0)
-               -Math.max(a.lastMessageAt||0,a.updatedAt||0,a.createdAt||0))});
+      var cap=Date.now()+300000,act=function(c){return Math.min(cap,
+        Math.max(c.lastMessageAt||0,c.updatedAt||0,c.createdAt||0))};
+      out.sort(function(a,b){return act(b)-act(a)});
       if(cb)cb(out);
     },function(e){if(errCb)errCb(e)});
   }).catch(function(e){if(errCb)errCb(e)});
