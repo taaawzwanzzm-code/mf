@@ -1,5 +1,5 @@
 'use strict';
-const MF_BUILD=168;
+const MF_BUILD=169;
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const LEVELS=['A1','A2','B1','B2','C1','C2'];
@@ -224,7 +224,7 @@ function ensureEnDict(){
  if(_enLoading)return _enLoading;
  _enLoading=new Promise(res=>{
   const sc=document.createElement('script');
-  sc.src='data/en.js?v='+MF_BUILD;sc.async=true;
+  sc.src='data/en.js?v=166';sc.async=true;
   sc.onload=()=>{_enDict=window.MF_EN||{};res(true)};
   sc.onerror=()=>{_enLoading=null;res(false)};
   document.head.appendChild(sc)});
@@ -577,6 +577,7 @@ let _themeFx=null;
 function setTheme(t,srcEl){const root=document.documentElement;
  const dark=t==='dark';
  store.set('theme',t);
+ {const tc=document.querySelector('meta[name="theme-color"]');if(tc)tc.setAttribute('content',dark?'#0b1226':'#f7f6f2')}
  const tb=srcEl||$('#themeBtn');
  const hb=$('#themeBtn');
  hb.setAttribute('aria-pressed',String(dark));

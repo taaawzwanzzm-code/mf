@@ -1024,7 +1024,7 @@ section.block,.block{margin:2rem 0}
 .vocab-card{border-inline-start:4px solid var(--blue)}
 .extra-phrase{border-inline-start:4px solid var(--gold-bright,#d97706)}
 .exercise{border-top:3px solid color-mix(in srgb,var(--blue) 55%,var(--line))}
-.btn.gold{background:linear-gradient(145deg,#d97706,#b45309);box-shadow:0 8px 18px rgba(180,83,9,.26),inset 0 1px 0 rgba(255,255,255,.35)}
+.btn.gold{background:linear-gradient(145deg,#b45309,#92400e);box-shadow:0 8px 18px rgba(180,83,9,.26),inset 0 1px 0 rgba(255,255,255,.35)}
 .btn.gold:hover{background:linear-gradient(145deg,#b45309,#92400e)}
 /* Eiffel hero: tower visible on phone too */
 .phero-img{object-position:68% 50%}
@@ -1890,7 +1890,7 @@ body.scrolled .topbar{box-shadow:0 6px 24px rgba(11,30,75,.10)}
 
 /* Stage 114 curricula */
 .curr-vocab{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(175px,100%),1fr));gap:.7rem;margin:1rem 0}
-.curr-word{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:.8rem;display:flex;flex-direction:column;gap:.35rem;min-width:0;overflow:hidden}
+.curr-word{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:.8rem;display:flex;flex-direction:column;gap:.35rem;min-width:0;overflow:hidden}
 .curr-word strong{font-size:1.05rem}.curr-word span{color:var(--muted)}
 .curr-lesson h3{margin-top:1.6rem}
 .curr-word .audio-ctl{display:flex;width:100%;max-width:100%;box-sizing:border-box;justify-content:space-between}
@@ -2268,3 +2268,7 @@ html[dir="ltr"] .lr-chev{transform:scaleX(-1)}
  .lesson-row{gap:.65rem;padding:.6rem .75rem}
  .lesson-step-nav .btn{flex:1;justify-content:center;text-align:center}}
 @media(prefers-reduced-motion:reduce){.lesson-row,.lp-bar i{transition:none}}
+
+/* Stage 166 a11y: dark pron green + LTR back arrow */
+html[data-theme=dark] .pron-sound.is-ok{color:#4ade80;border-color:#4ade8066;background:#4ade8014}
+html[dir="ltr"] #backBtn .icon{transform:scaleX(-1)}
