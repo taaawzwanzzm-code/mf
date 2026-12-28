@@ -1,5 +1,5 @@
 'use strict';
-const MF_BUILD=224;
+const MF_BUILD=225;
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const LEVELS=['A1','A2','B1','B2','C1','C2'];
@@ -649,24 +649,24 @@ function syncTop(){const dark=document.documentElement.dataset.theme==='dark';
  tb.setAttribute('aria-pressed',String(dark));
  tb.setAttribute('aria-label',dark?'تفعيل الوضع النهاري':'تفعيل الوضع الليلي');
  decorateNav()}
-/* Stage 221 theme flip: ready circular-reveal pattern, pre-warmed.
-   The two compositor layers are created and rasterised during idle
-   time, then reused forever — first click no longer pays gradient
-   raster + layer promotion. Page transitions are frozen while the
-   disc grows, so hundreds of background transitions cannot fight
-   the motion. Transform/opacity only, ~430ms total. */
+/* Stage 222 theme flip: ready circular-reveal pattern, GPU-light.
+   Solid pre-warmed layers, transform/opacity only. The theme itself
+   swaps only after the disc fully covers the screen, so the heavy
+   full-page repaint happens hidden underneath and cannot stall the
+   visible motion. No universal transition freeze (that invalidated
+   every element on tap). Total ~1.45s: clearly noticeable, smooth. */
 let _themeFx=null,_themeLayers=null;
 function themeLayers(){if(_themeLayers)return _themeLayers;
  const mk=cls=>{const el=document.createElement('div');el.className=cls;
   el.setAttribute('aria-hidden','true');document.body.appendChild(el);return el};
- _themeLayers={ring:mk('theme-ring'),disc:mk('theme-disc to-dark')};
+ _themeLayers=[mk('theme-ring ring-b'),mk('theme-ring ring-a'),mk('theme-disc to-dark')];
  return _themeLayers}
 function warmThemeFx(){if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
- const{ring,disc}=themeLayers();
- /* Force first raster/promotion now, invisibly, not on first tap. */
- [ring,disc].forEach(el=>{el.style.opacity='0.001';el.style.transform='scale(.02)'});
- requestAnimationFrame(()=>requestAnimationFrame(()=>{
-  [ring,disc].forEach(el=>{el.style.opacity='';el.style.transform=''})}))}
+ themeLayers().forEach(el=>{
+  const a=el.animate([{transform:'scale(.04)',opacity:.001},
+   {transform:'scale(.10)',opacity:.001}],
+   {duration:240,easing:'linear',fill:'forwards'});
+  a.onfinish=()=>a.cancel()})}
 function setTheme(t,srcEl){const root=document.documentElement;
  const dark=t==='dark';
  store.set('theme',t);
@@ -675,36 +675,44 @@ function setTheme(t,srcEl){const root=document.documentElement;
  const hb=$('#themeBtn');
  hb.setAttribute('aria-pressed',String(dark));
  hb.setAttribute('aria-label',dark?'تفعيل الوضع النهاري':'تفعيل الوضع الليلي');
- syncSettingsControls(t);
  if(_themeFx)_themeFx.finish();
  if(matchMedia('(prefers-reduced-motion: reduce)').matches||!document.body.animate){
-  root.dataset.theme=t;return}
+  root.dataset.theme=t;syncSettingsControls(t);return}
  const r=tb.getBoundingClientRect(),x=r.left+r.width/2,y=r.top+r.height/2;
- const d=Math.ceil(Math.hypot(Math.max(x,innerWidth-x),Math.max(y,innerHeight-y))*2)+8;
- const S=256,sc=d/S,{ring,disc}=themeLayers();
+ const d=Math.ceil(Math.hypot(Math.max(x,innerWidth-x),Math.max(y,innerHeight-y))*2)+16;
+ const S=160,sc=d/S,layers=themeLayers(),disc=layers[2];
  disc.className='theme-disc '+(dark?'to-dark':'to-light');
- [ring,disc].forEach(el=>{el.getAnimations().forEach(a=>a.cancel());
-  el.style.left=(x-S/2)+'px';el.style.top=(y-S/2)+'px';el.style.opacity='1'});
- root.classList.add('theme-switching',dark?'theme-fx-dark':'theme-fx-light');
+ layers.forEach(el=>{el.getAnimations().forEach(a=>a.cancel());
+  el.style.left=(x-S/2)+'px';el.style.top=(y-S/2)+'px'});
+ root.classList.add(dark?'theme-fx-dark':'theme-fx-light');
  const fx={target:t,done:false};
- const cleanup=()=>{[ring,disc].forEach(el=>{el.getAnimations().forEach(a=>a.cancel());
+ const cleanup=()=>{layers.forEach(el=>{el.getAnimations().forEach(a=>a.cancel());
    el.style.opacity='0'});
-  root.classList.remove('theme-switching','theme-fx-dark','theme-fx-light');
+  root.classList.remove('theme-fx-dark','theme-fx-light');
   if(_themeFx===fx)_themeFx=null};
  fx.finish=()=>{if(fx.done)return;fx.done=true;root.dataset.theme=t;cleanup()};
  _themeFx=fx;
- ring.animate([{transform:'scale(.03)',opacity:.9},
-   {transform:`scale(${sc*1.04})`,opacity:0}],
-  {duration:430,delay:35,easing:'cubic-bezier(.22,1,.36,1)',fill:'forwards'});
- const grow=disc.animate([{transform:'scale(.03)'},
-   {transform:`scale(${sc*.62})`,offset:.55},{transform:`scale(${sc*1.02})`}],
-  {duration:320,easing:'cubic-bezier(.65,0,.25,1)',fill:'forwards'});
- setTimeout(()=>{if(!fx.done)root.dataset.theme=t},165);
- grow.onfinish=()=>{if(fx.done)return;root.dataset.theme=t;
-  const fade=disc.animate([{opacity:1},{opacity:0}],
-   {duration:130,easing:'ease-out',fill:'forwards'});
-  fade.onfinish=()=>{if(!fx.done){fx.done=true;cleanup()}}};
- setTimeout(()=>fx.finish(),650)}
+ /* Two gold ripples trailing the disc: the noticeable motion. */
+ layers[1].animate([{transform:'scale(.05)',opacity:.95},
+   {transform:`scale(${sc*1.03})`,opacity:0}],
+  {duration:1180,delay:70,easing:'cubic-bezier(.22,1,.36,1)',fill:'forwards'});
+ layers[0].animate([{transform:'scale(.05)',opacity:.55},
+   {transform:`scale(${sc*1.10})`,opacity:0}],
+  {duration:1420,delay:190,easing:'cubic-bezier(.22,1,.36,1)',fill:'forwards'});
+ const grow=disc.animate([{transform:'scale(.05)',opacity:1},
+   {transform:`scale(${sc*.42})`,opacity:1,offset:.38},
+   {transform:`scale(${sc})`,opacity:1}],
+  {duration:1040,easing:'cubic-bezier(.65,0,.25,1)',fill:'forwards'});
+ /* Settings sync after motion has started, never before first frame. */
+ requestAnimationFrame(()=>syncSettingsControls(t));
+ grow.onfinish=()=>{if(fx.done)return;
+  root.dataset.theme=t;
+  requestAnimationFrame(()=>requestAnimationFrame(()=>{
+   if(fx.done)return;
+   const fade=disc.animate([{opacity:1},{opacity:0}],
+    {duration:380,easing:'ease-out',fill:'forwards'});
+   fade.onfinish=()=>{if(!fx.done){fx.done=true;cleanup()}}}))};
+ setTimeout(()=>fx.finish(),1900)}
 $('#themeBtn').onclick=e=>{const cur=_themeFx?_themeFx.target:document.documentElement.dataset.theme;
  setTheme(cur==='dark'?'light':'dark',e.currentTarget)};
 /* Settings row icons + segmented checks must follow state wherever it
