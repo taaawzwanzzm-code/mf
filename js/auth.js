@@ -101,6 +101,9 @@ function boot(){
          inherit/merge the previous user's local progress. */
       if(u){var prevUid=getFlag('mf.lastUid');
         if(prevUid&&prevUid!==u.uid){
+          /* round-26: also drop the previous account's cached photo
+             (signOut already did; a direct switch did not) */
+          flag('mf.customPhoto.'+prevUid,null);
           ['mf.state','mf.pron','mf.gameBest','mf.srsDir','mf.srsDone','mf.srsDoneDay','mf.bio'].forEach(k=>{flag(k,null)});
           try{window.dispatchEvent(new CustomEvent('mf:state-synced'))}catch(e){}
         }

@@ -1,0 +1,16 @@
+# Round-26 security audit: repo had no .gitignore — keep secrets and
+# local tooling state out of git (Firebase web config in
+# js/auth-config.js is a public project identifier, not a secret).
+.env
+.env.*
+*.pem
+*.key
+*.p12
+*.keystore
+*.jks
+credentials*.json
+service-account*.json
+*-firebase-adminsdk-*.json
+.wrangler/
+node_modules/
+.DS_Store

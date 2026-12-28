@@ -1,5 +1,6 @@
 rules_version = '2';
-// MF Stage 95. Publish in Firebase console > Firestore > Rules.
+// MF Stage 95 (+ round-26 photo allowlist/status enums/report
+// immutability). Publish in Firebase console > Firestore > Rules.
 // mf_users/{uid}: private progress + email, owner only, field whitelist.
 // mf_public/{uid}: name + photo + bio + verified/developer ONLY (never
 //   email), public read. Owner may edit name/photo/bio but cannot
@@ -23,12 +24,20 @@ service cloud.firestore {
     function notFuture(t) {
       return t is number && t <= request.time.toMillis() + 300000;
     }
+    // Round-26: photo fields may hold ONLY what the client renders
+    // (own data: image or Google-hosted avatar) — before, any string
+    // up to the size cap could be stored (arbitrary URL / scheme in a
+    // public doc; rendering already allowlisted, storage now does too).
+    function photoOk(p) {
+      return p is string
+        && p.matches('(data:image/(jpeg|png|webp|gif);base64,[A-Za-z0-9+/=]+|https://[a-z0-9-]+[.]googleusercontent[.]com/.*)?');
+    }
     function publicOk() {
       return request.resource.data.keys()
           .hasOnly(['name', 'photo', 'bio', 'verified', 'developer'])
         && request.resource.data.get('name', '') is string
         && request.resource.data.get('name', '').size() <= 100
-        && request.resource.data.get('photo', '') is string
+        && photoOk(request.resource.data.get('photo', ''))
         && request.resource.data.get('photo', '').size() <= 200000
         && request.resource.data.get('bio', '') is string
         && request.resource.data.get('bio', '').size() <= 300
@@ -49,7 +58,7 @@ service cloud.firestore {
         && request.resource.data.get('name', '').size() <= 200
         && request.resource.data.get('email', '') is string
         && request.resource.data.get('email', '').size() <= 254
-        && request.resource.data.get('photo', '') is string
+        && photoOk(request.resource.data.get('photo', ''))
         && request.resource.data.get('photo', '').size() <= 500000
         && request.resource.data.get('progress', {}) is map
         && request.resource.data.get('progress', {}).keys().hasOnly(
@@ -90,9 +99,9 @@ service cloud.firestore {
             .hasOnly(['uid', 'name', 'photo', 'status', 'createdAt', 'approvedAt'])
           && request.resource.data.get('name', '') is string
           && request.resource.data.get('name', '').size() <= 200
-          && request.resource.data.get('photo', '') is string
+          && photoOk(request.resource.data.get('photo', ''))
           && request.resource.data.get('photo', '').size() <= 500000
-          && request.resource.data.get('status', '') is string
+          && request.resource.data.get('status', '') in ['pending', 'approved', 'rejected']
           && notFuture(request.resource.data.get('createdAt', 0))
           && notFuture(request.resource.data.get('approvedAt', 0));
       }
@@ -127,8 +136,9 @@ service cloud.firestore {
         && request.resource.data.pct <= 100
         && request.resource.data.get('name', '') is string
         && request.resource.data.get('name', '').size() <= 100
-        && request.resource.data.get('photo', '') is string
+        && photoOk(request.resource.data.get('photo', ''))
         && request.resource.data.get('photo', '').size() <= 200000
+        && request.resource.data.get('status', '') in ['pending', 'approved', 'rejected']
         && request.resource.data.get('bio', '') is string
         && request.resource.data.get('bio', '').size() <= 300
         && request.resource.data.get('tip', '') is string
@@ -180,9 +190,9 @@ service cloud.firestore {
         && request.resource.data.get('requesterName', '').size() <= 100
         && request.resource.data.get('graduateName', '') is string
         && request.resource.data.get('graduateName', '').size() <= 100
-        && request.resource.data.get('requesterPhoto', '') is string
+        && photoOk(request.resource.data.get('requesterPhoto', ''))
         && request.resource.data.get('requesterPhoto', '').size() <= 200000
-        && request.resource.data.get('graduatePhoto', '') is string
+        && photoOk(request.resource.data.get('graduatePhoto', ''))
         && request.resource.data.get('graduatePhoto', '').size() <= 200000
         && notFuture(request.resource.data.createdAt)
         && notFuture(request.resource.data.updatedAt)
@@ -355,11 +365,16 @@ service cloud.firestore {
         && notFuture(request.resource.data.createdAt)
         && request.auth.uid in get(/databases/$(database)/documents/mf_contact_requests/$(request.resource.data.requestId)).data.participants
         && request.resource.data.reportedUid in get(/databases/$(database)/documents/mf_contact_requests/$(request.resource.data.requestId)).data.participants;
+      // Round-26: resolving a report may touch ONLY status/resolvedAt
+      // (before, an admin write could rewrite reporter/reason/details).
       allow update: if isAdmin()
         && request.resource.data.keys().hasOnly([
              'reporterUid', 'reportedUid', 'requestId', 'reason',
              'details', 'status', 'createdAt', 'resolvedAt'])
-        && request.resource.data.status in ['pending', 'resolved'];
+        && request.resource.data.status in ['pending', 'resolved']
+        && request.resource.data.diff(resource.data).affectedKeys()
+             .hasOnly(['status', 'resolvedAt'])
+        && notFuture(request.resource.data.get('resolvedAt', 0));
       allow delete: if isAdmin();
     }
     match /{document=**} {

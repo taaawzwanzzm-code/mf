@@ -1089,3 +1089,112 @@ Stage 111: data file cap 1750->1900KB for audio-map.js (18,121 entries, lazy-loa
   precache 593.6/610 KB, 19,846 files, no new files, no JS/data
   change so no stamp bump. No build bump/commit in this round
   (parent decides).
+
+## Round 26 — security/privacy audit (2026-12-28)
+- Repo secret scan (git grep over js/html/md/json/py/sh/rules/xml/txt
+  + full-history filename scan): only hit is the Firebase web apiKey
+  in js/auth-config.js (public project identifier by design, access
+  gated by Auth + Firestore rules) and the public OAuth client id.
+  No tokens/passwords/private keys/.env ever committed. Personal data:
+  developer name/socials/WhatsApp are the intended public footer info;
+  the developer login email is hard-coded in js/auth.js (DEV_EMAIL)
+  and firestore.rules (isAdmin) — visible to anyone reading source.
+  Leftover: swap email -> Firebase UID in both places (needs the UID
+  from Firebase console > Authentication; transition is safe because
+  old rules check the token email, new client would check uid).
+  FIXED: repo had no .gitignore at all — added one (.env*, *.pem/key/
+  p12/keystore, credentials/service-account json, .wrangler/,
+  node_modules/). +1 file (19,847/20,000).
+- Headers live (curl -I): HTML 200 max-age=0 must-revalidate; HSTS
+  1y includeSubDomains, nosniff, Referrer-Policy
+  strict-origin-when-cross-origin, X-Frame-Options SAMEORIGIN,
+  Permissions-Policy camera/mic self + geo/payment off, CSP
+  Report-Only (unchanged, per instruction). data/js stamped files
+  immutable 1y, audio 30d, sw.js no-cache, 404 no-store — all as
+  _headers intends. FIXED in _headers: Permissions-Policy now also
+  usb/bluetooth/serial/hid/midi/display-capture/xr-spatial-tracking
+  off; X-Permitted-Cross-Domain-Policies: none. COOP deliberately
+  NOT added (same-origin would sever the Google sign-in popup opener
+  channel; same-origin-allow-popups needs a real-phone login test
+  first — noted in _headers). CF default ACAO:* on static files is
+  fine (public content, no credentials).
+- Firestore rules full re-read (all 8 collections + catch-all deny):
+  owner/admin/verified/developer/graduate logic sound — no
+  self-verify, self-developer or self-graduate (owner writes pin
+  verified/developer to existing values; graduate create/update
+  forces status pending + verified public doc; admin approval is the
+  only path to approved). Chat participant-only reads/writes,
+  approved-status gate for messages/signals, block checks both ways
+  on create/message/signal, contact transitions restricted to
+  decision fields with role checks, inbox stamps participant-only
+  with own-read-stamp/forward-only rules, report create requires
+  both uids be participants of the named request, notFuture bounds
+  (+5min) on all client timestamps, field whitelists + type/size
+  caps everywhere. FIXED (NEEDS CONSOLE PUBLISH — parent/mo):
+  (1) photoOk() allowlist — every photo field (mf_public, mf_users,
+  mf_verify_requests, mf_graduates, contact requester/graduate)
+  now accepts only '' / data:image/(jpeg|png|webp|gif);base64,… /
+  https://*.googleusercontent.com/… (was: any string to size cap;
+  rendering already allowlisted, storage now matches; client only
+  ever writes conforming values, so no breakage before/after
+  publish); (2) status enums on mf_verify_requests and
+  mf_graduates (pending/approved/rejected — was any string);
+  (3) mf_reports admin update may touch ONLY status/resolvedAt
+  with resolvedAt notFuture (was: admin write could rewrite
+  reporter/reason/details). Regex unit-checked locally (accepts
+  canvas data: + lh3 googleusercontent, rejects javascript:,
+  evil.com, data:text/html, svg data:, lookalike host); braces
+  balanced. No rules emulator in sandbox — syntax is conservative
+  (same constructs already in file).
+- Client XSS re-scan: esc() covers name/bio/tip/intro/message text/
+  lastMessageText/contact link/uid in every innerHTML template
+  (profile, public profile, graduates, admin lists, messages);
+  avatar allowlist identical in app.js profileAvatarHTML and
+  auth.js safePhoto (data:image or googleusercontent only,
+  referrerpolicy=no-referrer) — no tracking-pixel/javascript:/
+  data:text/html path; graduate contact links host-allowlisted in
+  both render sites + rules; all target=_blank carry rel=noopener
+  (noreferrer on graduate contact); no eval/new Function/
+  document.write; hash params never decodeURIComponent'd and never
+  reach location.href/assign (no open redirect; uid/request-id
+  hash segments cannot contain '/' by construction); certificate
+  name esc()'d in the input value, canvas fillText only, share
+  text excludes the name, filename fixed. SW caches same-origin
+  GET only, /__/auth/ excluded, cross-origin (Firestore) untouched.
+- Privacy: email exists only in owner-only mf_users doc + the
+  DEV_EMAIL check above; never in mf_public/graduates/contact/
+  reports, never rendered. No analytics/tracking code (no
+  gtag/GTM/hotjar/clarity/plausible/sentry/measurementId).
+  Third-party requests inventory: Google Fonts (css2 + gstatic
+  font files, disclosed), Firebase SDK from gstatic + Auth/
+  Firestore googleapis (only after sign-in intent / account
+  surfaces), GIS accounts.google.com (login modal only), Google
+  STUN for WebRTC video (media peer-to-peer, no TURN relay),
+  speech recognition to Google in Chrome (disclosed), social
+  links click-only. FIXED dishonest privacy wording: page claimed
+  name/photo "مش بنشاركهم مع حد" while mf_public is world-readable
+  — now says progress is private, name/photo/bio are public on the
+  profile, email never shown; "مفيش تتبع" narrowed to "مفيش
+  إعلانات ولا أدوات تتبع من MF" (fonts/hosting are third-party).
+  Account-deletion wording already matched deleteAccount()
+  (public/verify/graduate/private docs + Auth user deleted;
+  messages stay with the other participant, disclosed).
+- Auth flows: signOut clears customPhoto/signedIn/displayName/
+  isDev/bio (progress stays local by design for guest continuity;
+  mf.lastUid kept only as partition marker). Account switch clears
+  state/pron/gameBest/srsDir/srsDone(+day)/bio before sync;
+  FIXED: direct switch (no sign-out) now also drops the previous
+  account's cached photo. Mid-flight account-switch guards present
+  in loadPublicProfile/syncProgress. Admin UI gated on real
+  isDev(authUser) (not the mf.isDev localStorage flag, which
+  nothing reads for gating) and every admin action re-checks
+  isDev client-side AND isAdmin() in rules — no client-only check.
+- Tests: minify-js.sh run; node --check app/auth + minified OK;
+  budgets OK (app.min 362.9/368 KB, auth.min 29.5/30, css
+  121.8/126, precache 593.7/610, 19,847 files). Headless 390px
+  smoke (CDP Fetch-intercepted local files, sandbox has no
+  network): home/privacy/profile/graduates/levels/developer/
+  u/messages/settings/about — 0 page errors, 0 overflow, new
+  privacy wording rendered. No data change, no stamp bump.
+  No commit/build bump (parent decides). Rules changes above need
+  Firebase console publish to take effect.
