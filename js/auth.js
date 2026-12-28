@@ -88,7 +88,7 @@ function boot(){
          inherit/merge the previous user's local progress. */
       if(u){var prevUid=getFlag('mf.lastUid');
         if(prevUid&&prevUid!==u.uid){
-          ['mf.state','mf.pron','mf.gameBest','mf.srsDir','mf.srsDone','mf.srsDoneDay'].forEach(function(k){flag(k,null)});
+          ['mf.state','mf.pron','mf.gameBest','mf.srsDir','mf.srsDone','mf.srsDoneDay','mf.bio'].forEach(function(k){flag(k,null)});
           try{window.dispatchEvent(new CustomEvent('mf:state-synced'))}catch(e){}
         }
         flag('mf.lastUid',u.uid);
