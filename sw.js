@@ -1,4 +1,4 @@
-const CACHE='mf-v183-stage180';
+const CACHE='mf-v184-stage181';
 const ASSETS='mf-assets-v1'; /* Stage 135: ?v= stamped files immutable — survive build bumps, no cold start each build */
 const MEDIA='mf-media-v2'; /* audio/video/images survive version bumps */
 /* Stage 92 perf: precache ONLY the minimal shell. Version-stamped
@@ -6,7 +6,7 @@ const MEDIA='mf-media-v2'; /* audio/video/images survive version bumps */
    longer waits on the network for CSS/JS/data it already has. HTML
    stays network-first (fresh updates) but with a 2.5s timeout falling
    back to cache, so a slow network can never freeze entry. */
-const CORE=['./','index.html','css/style.min.css?v=183','js/app.min.js?v=183','data/meta.js?v=183','assets/logo-mf-book-sm.png?v=183','assets/photos/hero-eiffel-mobile.webp','app-manifest.webmanifest','version.json','404.html'];
+const CORE=['./','index.html','css/style.min.css?v=184','js/app.min.js?v=184','data/meta.js?v=184','assets/logo-mf-book-sm.png?v=184','assets/photos/hero-eiffel-mobile.webp','app-manifest.webmanifest','version.json','404.html'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(CACHE)
  .then(c=>Promise.allSettled(CORE.map(u=>c.add(u))))
  .then(()=>self.skipWaiting()))});

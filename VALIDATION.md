@@ -471,3 +471,16 @@ Stage 111: data file cap 1750->1900KB for audio-map.js (18,121 entries, lazy-loa
 - Stage 139: graduates are verified-only + admin-approved mentors (pending request, mentor badge, pinned tip; normal users contact/ask only). Caps: css 111→112 KB, app.min.js 305→307 KB, auth.min.js 19→20 KB. Updated mf_graduates rules in firestore.rules must be published in Firebase console.
 
 - Stage 140: in-site graduate chat + WebRTC video (request → graduate approval → messages/signaling; block/report + admin report review) and a distinct graduates band on the homepage after curricula. Caps: css 112→117 KB, app.min.js 307→326 KB, auth.min.js 20→24 KB, SW precache 560→563 KB (gzip ~23/101/7.5 KB). Firestore rules for mf_contact_requests (+messages/signals), mf_blocks, mf_reports and graduate acceptChat/acceptVideo must be published in Firebase console before live use. Video uses free Google STUN only (no TURN), so some restrictive networks may fail to connect.
+
+- Round-15 audit (after build 183, uncommitted): SRS daily caps (40 XP,
+  20 new cards/day; started reviews never held), study-plan finish
+  anchored to the saved plan date, contacts ordered by last message
+  with unread markers/preview, and account deletion in profile
+  (reauth → delete public/verify/graduate/progress docs → delete Auth
+  user; sent messages stay with the other participant, stated in UI).
+  Caps: js/auth.min.js 27→30 KB (lazy-loaded auth only; app/css/precache
+  caps unchanged and passing). Updated firestore.rules (contact
+  last-message/read metadata update; owner delete for mf_public and
+  mf_verify_requests) must be published in Firebase console — until
+  then unread stamps fail silently (messages still send) and account
+  deletion aborts untouched with a plain message.

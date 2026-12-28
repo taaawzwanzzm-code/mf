@@ -23,7 +23,7 @@ CAPS = {  # path: max bytes
     "index.html": 45 * KB,
     "css/style.min.css": 126 * KB,  # build 177: 120.6 KB (gzip ~24 KB)
     "js/app.min.js": 368 * KB,  # build 177: 353.6 KB (gzip ~112 KB)
-    "js/auth.min.js": 27 * KB,  # build 177: 25.2 KB (gzip ~8 KB)
+    "js/auth.min.js": 30 * KB,  # round-15: 28.7 KB (lazy-loaded, not precached)
     "data/meta.js": 25 * KB,
     "sw.js": 8 * KB,
 }

@@ -2031,6 +2031,9 @@ html:not([data-theme=dark]) .opt:hover{border-color:var(--gold-bright);backgroun
 .msg-item-main small{color:var(--muted);display:flex;align-items:center;gap:.3rem}
 .msg-item-main .icon{width:.95rem;height:.95rem}
 .msg-dot{width:.65rem;height:.65rem;flex:none;border-radius:50%;background:var(--gold-bright,#d4a017)}
+.msg-item.unread{background:color-mix(in srgb,var(--gold-bright,#d4a017) 10%,transparent)}
+.msg-item.unread .msg-item-main strong{font-weight:900}
+.msg-item-main .msg-preview{color:var(--muted)}
 .msg-empty{display:grid;justify-items:center;gap:.6rem;padding:2rem 1rem;text-align:center;color:var(--muted)}
 .msg-empty .icon{width:2.4rem;height:2.4rem;color:var(--gold-bright,#d4a017)}
 .msg-head{display:flex;align-items:center;gap:.7rem;padding:.8rem 1rem;border-bottom:1px solid var(--line)}
@@ -2039,6 +2042,7 @@ html:not([data-theme=dark]) .opt:hover{border-color:var(--gold-bright);backgroun
 .msg-head-actions{display:flex;gap:.4rem;flex-wrap:wrap}
 .msg-head-actions .icon{width:1rem;height:1rem}
 .btn.danger{color:var(--bad)}
+.danger-zone{border:1px solid color-mix(in srgb,var(--bad) 45%,transparent)}
 .msg-intro,.msg-decide{margin:1rem;padding:.85rem 1rem;border-radius:.8rem;
  background:var(--surface-2,var(--surface));border-inline-start:4px solid var(--gold-bright,#d4a017);line-height:1.8}
 .msg-report{display:grid;gap:.6rem;margin:1rem;padding:1rem;border:1px solid var(--line);border-radius:.8rem}

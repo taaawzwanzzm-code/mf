@@ -1,5 +1,5 @@
 'use strict';
-const MF_BUILD=183;
+const MF_BUILD=184;
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const LEVELS=['A1','A2','B1','B2','C1','C2'];
@@ -35,7 +35,13 @@ const store={get(k,d){try{const v=localStorage.getItem('mf.'+k);return v?JSON.pa
    Ledger lives in state so it syncs and resets/imports with progress. */
 const GAME_XP_DAILY_CAP=60;
 const PRON_XP_DAILY_CAP=30; /* round-14: same sentence repeated must not farm XP */
-const DEFSTATE={xp:0,done:{},tests:{},gates:{},certificates:{},srs:{},streak:0,lastDay:'',gameXpDay:'',gameXpToday:0,pronXpDay:'',pronXpToday:0,badges:[],plan:null,placement:'',writing:{},lessonDone:{},resetAt:0};
+/* Round-15 SRS caps: review XP capped like games/pronunciation (40 =
+   20 well-known cards; a lesson pays 50), and at most 20 brand-new
+   cards are introduced per day — finishing several units used to dump
+   hundreds of new cards due today. Started/overdue reviews are never
+   held back, and reviewing itself stays unlimited past the XP cap. */
+const SRS_XP_DAILY_CAP=40,SRS_NEW_DAILY_CAP=20;
+const DEFSTATE={xp:0,done:{},tests:{},gates:{},certificates:{},srs:{},streak:0,lastDay:'',gameXpDay:'',gameXpToday:0,pronXpDay:'',pronXpToday:0,srsXpDay:'',srsXpToday:0,srsNewDay:'',srsNewToday:0,badges:[],plan:null,placement:'',writing:{},lessonDone:{},resetAt:0};
 function cleanState(v){const o=(v&&typeof v==='object'&&!Array.isArray(v))?v:{};
  const obj=x=>(x&&typeof x==='object'&&!Array.isArray(x))?x:{};
  const num=(x,lo,hi)=>Number.isFinite(+x)?Math.min(hi,Math.max(lo,+x)):lo;
@@ -59,6 +65,10 @@ function cleanState(v){const o=(v&&typeof v==='object'&&!Array.isArray(v))?v:{};
  gameXpToday:dateOk(o.gameXpDay)?Math.round(num(o.gameXpToday,0,GAME_XP_DAILY_CAP)):0,
  pronXpDay:dateOk(o.pronXpDay)?o.pronXpDay:'',
  pronXpToday:dateOk(o.pronXpDay)?Math.round(num(o.pronXpToday,0,PRON_XP_DAILY_CAP)):0,
+ srsXpDay:dateOk(o.srsXpDay)?o.srsXpDay:'',
+ srsXpToday:dateOk(o.srsXpDay)?Math.round(num(o.srsXpToday,0,SRS_XP_DAILY_CAP)):0,
+ srsNewDay:dateOk(o.srsNewDay)?o.srsNewDay:'',
+ srsNewToday:dateOk(o.srsNewDay)?Math.round(num(o.srsNewToday,0,SRS_NEW_DAILY_CAP)):0,
  badges:Array.isArray(o.badges)?o.badges.filter(x=>badges.includes(x)):[],
  plan:(obj(o.plan).days||LEVELS.includes(obj(o.plan).level))?(()=>{const pl=obj(o.plan),
    lv=LEVELS.includes(pl.level)?pl.level:'',tg=LEVELS.includes(pl.target)?pl.target:lv;
@@ -121,6 +131,16 @@ function addPronXP(n,why){n=Math.max(0,Math.round(n||0));if(!n)return 0;
  state.pronXpDay=today();state.pronXpToday=used+award;save();
  if(award>0)addXP(award,why+(award<n?' — وصلت لحد XP النطق النهاردة ('+PRON_XP_DAILY_CAP+')':''));
  else{touchStreak();save();toast('وصلت لحد XP النطق النهاردة ('+PRON_XP_DAILY_CAP+') — كمّل تدريب، وXP النطق يرجع بكرة')}
+ return award}
+const srsXpUsedToday=()=>state.srsXpDay===today()
+ ?Math.min(SRS_XP_DAILY_CAP,Math.max(0,state.srsXpToday||0)):0;
+const srsNewUsedToday=()=>state.srsNewDay===today()
+ ?Math.min(SRS_NEW_DAILY_CAP,Math.max(0,state.srsNewToday||0)):0;
+function addSrsXP(n,why){n=Math.max(0,Math.round(n||0));if(!n)return 0;
+ const used=srsXpUsedToday(),award=Math.min(n,SRS_XP_DAILY_CAP-used);
+ state.srsXpDay=today();state.srsXpToday=used+award;save();
+ if(award>0)addXP(award,why+(award<n?' — وصلت لحد XP المراجعة النهاردة ('+SRS_XP_DAILY_CAP+')':''));
+ else{touchStreak();save();toast('وصلت لحد XP المراجعة النهاردة ('+SRS_XP_DAILY_CAP+') — كمّل مراجعة، وXP المراجعة يرجع بكرة')}
  return award}
 /* Stage 93: best score is kept; XP full on first pass, small on repeats. */
 const bestTest=(k,pct)=>{const prev=state.tests[k];if(prev==null||pct>prev)state.tests[k]=pct;return prev};
@@ -2781,6 +2801,11 @@ function viewProfile(){
    <p class="profile-actions"><button type="button" class="btn ghost profile-signout" id="profileSignOut">تسجيل الخروج</button></p>
   </section>
   ${dev?`<section class="card tt-edit dev-links-card" aria-label="روابط المطوّر">${devSocialsHTML()}</section>`:''}
+  ${dev?'':`<section class="card tt-edit danger-zone">
+   <h3 class="title">حذف الحساب</h3>
+   <p class="muted">حذف حسابك نهائي ومش بيتراجع: هيتمسح ملفك العام وتقدمك المتزامن وظهورك في «خريجو MF» وطلب التوثيق، وتقدمك المحفوظ على الجهاز ده. الرسائل اللي بعتها قبل كده هتفضل ظاهرة عند الطرف التاني — دي نسخته ومش بتتمسح بحذف حسابك. لو عايز تحتفظ بتقدمك، صدّره الأول من <a href="#/dashboard">لوحة التقدم</a>.</p>
+   <p class="profile-actions"><button type="button" class="btn ghost danger" id="deleteAccount">حذف حسابي نهائيًا</button></p>
+  </section>`}
  </div>`;
  const form=$('#profileForm');
  const bioBox=$('#profileBio'),bioCount=$('#bioCount');
@@ -2889,6 +2914,19 @@ function viewProfile(){
    if(box)box.innerHTML='<h3 class="title">بلاغات المحادثات</h3><p class="muted">البلاغات ما اتحمّلتش. اتأكد إن قواعد Firestore الجديدة منشورة.</p>'})}
  const so=$('#profileSignOut');
  if(so)so.onclick=()=>{A.signOut();setTimeout(()=>{if(location.hash==='#/profile')router()},600)};
+ const del=$('#deleteAccount');
+ if(del)del.onclick=()=>{
+  if(!A.deleteAccount){toast('حذف الحساب بيتم تجهيزه دلوقتي، جرب كمان شوية');return}
+  if(!confirm('متأكد إنك عايز تحذف حسابك نهائيًا؟ تقدمك وملفك هيتمسحوا ومش هيترجعوا.'))return;
+  if(prompt('اكتب كلمة «حذف» للتأكيد النهائي:')!=='حذف'){toast('اتلغى حذف الحساب');return}
+  del.disabled=true;del.textContent='بنحذف حسابك… هيطلب منك تأكيد حساب Google';
+  A.deleteAccount().then(()=>{location.hash='#/home';router()})
+   .catch(e=>{del.disabled=false;del.textContent='حذف حسابي نهائيًا';
+    toast(e&&(e.code==='auth/popup-closed-by-user'||e.code==='auth/cancelled-popup-request')
+     ?'اتلغى حذف الحساب'
+     :e&&e.code==='permission-denied'
+     ?'الحذف ما تمش — قواعد الحذف لسه ما اتنشرتش على الخادم، وحسابك زي ما هو'
+     :'الحذف ما تمش، وحسابك زي ما هو. جرب تاني')})};
  wireCertificate(main);wireGraduateOptIn(A,bio);
 }
 function devSocialsHTML(){return `<div class="dev-socials" role="group" aria-label="روابط المطوّر">
@@ -2975,6 +3013,13 @@ function contactStatusAr(c,uid){
  if(c.status==='pending')return c.graduateUid===uid?'طلب جديد مستني موافقتك':'مستني موافقة الخريج';
  return{approved:c.type==='video'?'مكالمة فيديو موافق عليها':'محادثة مفتوحة',
   rejected:'الطلب اترفض',cancelled:'الطلب اتلغى',blocked:'محادثة محظورة',ended:'المحادثة انتهت'}[c.status]||c.status}
+/* Round-15 unread: a conversation is unread when the other side's
+   last message is newer than my read stamp; an incoming pending
+   request counts too. Legacy contacts without stamps are read. */
+function contactUnread(c,uid){
+ if(c.status==='pending'&&c.graduateUid===uid)return true;
+ return c.status==='approved'&&!!c.lastMessageBy&&c.lastMessageBy!==uid
+  &&(c.lastMessageAt||0)>((c.readBy||{})[uid]||0)}
 function viewGraduates(){
  main.innerHTML=`<h2 class="title">${icon('grad','section-icon')} خريجو MF</h2>
  <p class="muted">مرشدون موثّقون وصلوا لمستوى B2 أو أعلى على MF ووافقت الإدارة على ظهورهم هنا. ابعت طلب محادثة أو مكالمة فيديو، والخريج يوافق أو يرفض قبل ما أي تواصل يبدأ. دي مستويات داخلية في محاكاة MF، مش شهادات DELF/DALF رسمية.</p>
@@ -3048,7 +3093,7 @@ function viewMessages(selectedId){
  <p class="muted">طلبات خريجو MF والمحادثات الموافق عليها. أي محادثة أو مكالمة بتبدأ بموافقة الخريج، وتقدر تحظر أو تبلّغ في أي وقت.</p>
  <div class="msg-shell${selectedId?' has-detail':''}">
   <aside class="msg-list card" aria-label="قائمة المحادثات">
-   <div class="msg-list-head"><strong>الطلبات والمحادثات</strong><a class="btn small ghost" href="#/graduates">خريجو MF</a></div>
+   <div class="msg-list-head"><strong id="msgListHead">الطلبات والمحادثات</strong><a class="btn small ghost" href="#/graduates">خريجو MF</a></div>
    <div id="msgList" role="status"><p class="muted">بنحمّل…</p></div>
   </aside>
   <section class="msg-detail card" id="msgDetail" aria-label="المحادثة">
@@ -3072,12 +3117,23 @@ function viewMessages(selectedId){
  function renderList(){
   const el=listEl();if(!el)return;
   if(!contacts.length){el.innerHTML=`<div class="msg-empty">${icon('users')}<p>لسه مافيش طلبات. شوف خريجو MF وابعت طلب محادثة أو فيديو.</p><a class="btn gold" href="#/graduates">شوف الخريجين</a></div>`;return}
-  el.innerHTML=contacts.map(c=>{const o=contactOther(c,u.uid);
-   return `<a class="msg-item${selected&&selected.id===c.id?' active':''}" href="#/messages/${esc(c.id)}">
+  /* Round-15 order: requests waiting on me first, then unread, then
+     the rest by last activity (watchContacts already sorts by it). */
+  const rank=c=>(c.status==='pending'&&c.graduateUid===u.uid)?0
+   :contactUnread(c,u.uid)?1:2;
+  const ordered=[...contacts].sort((a,b)=>rank(a)-rank(b));
+  const unreadN=contacts.filter(c=>contactUnread(c,u.uid)).length;
+  const head=$('#msgListHead');
+  if(head)head.textContent='الطلبات والمحادثات'+(unreadN?` (${unreadN} غير مقروءة)`:'');
+  el.innerHTML=ordered.map(c=>{const o=contactOther(c,u.uid);
+   const unread=contactUnread(c,u.uid);
+   const preview=c.status==='approved'&&c.lastMessageText
+    ?`<small class="msg-preview">${c.lastMessageBy===u.uid?'أنت: ':''}${esc(c.lastMessageText)}</small>`:'';
+   return `<a class="msg-item${selected&&selected.id===c.id?' active':''}${unread?' unread':''}" href="#/messages/${esc(c.id)}" ${unread?'aria-label="'+esc(o.name)+' — غير مقروءة"':''}>
     ${profileAvatarHTML(o.photo,o.name,'msg-ava')}
     <span class="msg-item-main"><strong>${esc(o.name)}</strong>
-    <small>${icon(c.type==='video'?'video':'message')} ${esc(contactStatusAr(c,u.uid))}</small></span>
-    ${c.status==='pending'&&c.graduateUid===u.uid?'<span class="msg-dot" aria-label="طلب جديد"></span>':''}
+    <small>${icon(c.type==='video'?'video':'message')} ${esc(contactStatusAr(c,u.uid))}${c.lastMessageAt?' · '+esc(fmtTime(c.lastMessageAt)):''}</small>${preview}</span>
+    ${unread?'<span class="msg-dot" aria-label="غير مقروءة"></span>':''}
    </a>`}).join('');
  }
  async function setupPeer(){
@@ -3271,6 +3327,8 @@ function viewMessages(selectedId){
   selected=selectedId?contacts.find(c=>c.id===selectedId)||null
    :contacts.find(c=>c.status==='pending'&&c.graduateUid===u.uid)||contacts[0]||null;
   renderList();
+  if(selected&&selected.status==='approved'&&contactUnread(selected,u.uid)
+     &&A.markContactRead)A.markContactRead(selected.id);
   const sig=selected?selected.id+'|'+selected.status+'|'+selected.type
    :selectedId?'missing:'+selectedId:'none';
   if(sig!==detailSig){detailSig=sig;cleanupCall(false);
@@ -3406,7 +3464,16 @@ function srsForecast(days=7){const out=[];
  for(let i=0;i<days;i++){const d=addDaysLocal(i);
   out.push({day:d,n:Object.values(state.srs).filter(c=>i===0?c.due<=d:c.due===d).length})}
  return out}
-function viewReview(){const due=dueCards();const total=Object.keys(state.srs).length;
+/* Round-15: today's actionable queue — started cards first (oldest
+   due first), then brand-new cards up to today's remaining new-card
+   allowance; the rest are held for tomorrow instead of flooding. */
+function srsTodayQueue(){const all=dueCards();
+ const started=all.filter(c=>c.reps),fresh=all.filter(c=>!c.reps);
+ const allowance=Math.max(0,SRS_NEW_DAILY_CAP-srsNewUsedToday());
+ return{due:[...started,...fresh.slice(0,allowance)],
+  heldNew:Math.max(0,fresh.length-allowance),newToday:fresh.length}}
+function viewReview(){const{heldNew}=srsTodayQueue();const due=srsTodayQueue().due;
+ const total=Object.keys(state.srs).length;
  const forecast=srsForecast(7);
  const leeches=leechCards(),overdue=Object.values(state.srs).filter(c=>c.due<today()).length;
  const next30=Object.values(state.srs).filter(c=>c.due<=addDaysLocal(30)).length;
@@ -3426,7 +3493,7 @@ function viewReview(){const due=dueCards();const total=Object.keys(state.srs).le
  <button class="btn gold" id="seedSrs">ضيف كلمات أول وحدة</button></div>`;
   $('#seedSrs').onclick=async e=>{e.target.disabled=true;e.target.textContent='بنجهّز الكلمات…';if(!await loadCore('A1')){toast('ما قدرناش نحمّل الكلمات — جرّب تاني');e.target.disabled=false;return}D.A1.units[0].vocab.forEach(w=>{if(!state.srs['A1-1-'+w.fr])state.srs['A1-1-'+w.fr]={fr:w.fr,ar:w.ar,ipa:w.ipa,audio:w.audio,due:today(),step:0}});save();viewReview()};return}
  if(!due.length&&!srsRequeue().length){main.innerHTML=`<div class="card" style="text-align:center"><div class="celebrate">${icon('trophy')}</div>
- <h2>خلصت مراجعة النهاردة!</h2><p>عندك ${total} بطاقة في المجموع. ارجع بكرة.</p>
+ <h2>خلصت مراجعة النهاردة!</h2><p>عندك ${total} بطاقة في المجموع.${heldNew?` فاضل ${heldNew} بطاقة جديدة محفوظة لبكرة — بنقدّم ${SRS_NEW_DAILY_CAP} بطاقة جديدة بس في اليوم عشان ما تتراكمش عليك المراجعات.`:' ارجع بكرة.'}</p>
  <a class="btn" href="#/levels">كمّل دروس جديدة</a></div>${forecastHTML}`;wireLeech();return}
  const dirRaw=store.get('srsDir','fr');
  const dirPref=['fr','ar','mix'].includes(dirRaw)?dirRaw:'fr';
@@ -3447,7 +3514,7 @@ function viewReview(){const due=dueCards();const total=Object.keys(state.srs).le
   <button type="button" data-dir="ar" aria-pressed="${dirPref==='ar'}">عربي ← فرنساوي</button>
   <button type="button" data-dir="mix" aria-pressed="${dirPref==='mix'}">مخلوط (يبدّل كل بطاقة)</button>
  </div>
- <p class="muted">بطاقة ${doneToday+1} من ${sessionTotal} النهاردة · ${due.length+rq.length} مستحقة دلوقتي${!due.length&&rq.length?' (بطاقات نسيتها ورجعتلك في نفس الجلسة)':''}</p>
+ <p class="muted">بطاقة ${doneToday+1} من ${sessionTotal} النهاردة · ${due.length+rq.length} مستحقة دلوقتي${!due.length&&rq.length?' (بطاقات نسيتها ورجعتلك في نفس الجلسة)':''} · XP المراجعة النهاردة ${srsXpUsedToday()}/${SRS_XP_DAILY_CAP}${heldNew?` · ${heldNew} بطاقة جديدة محفوظة لبكرة (حد البطاقات الجديدة ${SRS_NEW_DAILY_CAP} في اليوم)`:''}</p>
  <p><span class="progress" role="progressbar" aria-label="تقدم جلسة المراجعة" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${Math.round(doneToday/Math.max(1,sessionTotal)*100)}" style="display:block"><i style="width:${Math.round(doneToday/Math.max(1,sessionTotal)*100)}%"></i></span></p>
  <div class="flash" id="flash" role="button" tabindex="0" aria-label="بطاقة مراجعة — دوس أو اضغط مسافة أو Enter عشان تقلبها"><div class="flash-inner">
  <div class="face"><div>${front}</div></div>
@@ -3469,6 +3536,7 @@ function viewReview(){const due=dueCards();const total=Object.keys(state.srs).le
  let graded=false;
  const grade=g=>{if(!flipped||graded)return;graded=true;
   const c=state.srs[card._k]||card;const days=[0,1,3,7,14,30,60];
+  if(!c.reps){const nu=srsNewUsedToday();state.srsNewDay=today();state.srsNewToday=nu+1}
   c.reps=(c.reps||0)+1;if(g===0)c.lapses=(c.lapses||0)+1;
   c.step=g===0?0:Math.min(c.step+g,days.length-1);
   c.due=g===0?addDaysLocal(1):addDaysLocal(days[c.step]);
@@ -3476,7 +3544,7 @@ function viewReview(){const due=dueCards();const total=Object.keys(state.srs).le
   if(g===0)_srsRequeue.push(card._k); /* back later this session */
   save();
   store.set('srsDoneDay',today());store.set('srsDone',doneToday+1);
-  if(g===2)addXP(2,'للمراجعة');viewReview()};
+  if(g===2)addSrsXP(2,'للمراجعة');viewReview()};
  $$('[data-grade]').forEach(b=>b.onclick=e=>{e.stopPropagation();grade(+b.dataset.grade)});
  if(window._mfReviewKey)document.removeEventListener('keydown',window._mfReviewKey);
  const keyHandler=e=>{if(location.hash!=='#/review'){document.removeEventListener('keydown',keyHandler);return}
@@ -3564,7 +3632,7 @@ function viewDashboard(){const done=Object.keys(state.done).length;
  const _badgesBefore=(state.badges||[]).join(',');checkBadges();
  if((state.badges||[]).join(',')!==_badgesBefore)save(); /* persist earned badges */
  const badgeNames={first:'أول وحدة',ten:'10 وحدات',half:'نص الطريق',all:'C2 كامل',xp500:'500 XP',xp2000:'2000 XP',streak7:'أسبوع متواصل'};
- const nxt=nextUnit(),due=dueCards().length;
+ const nxt=nextUnit(),due=srsTodayQueue().due.length;
  const scoreRows=[];
  if(state.tests.placement!=null)scoreRows.push(['اختبار تحديد المستوى'+(state.placement?` — المقترح ${state.placement}`:''),state.tests.placement,'#/placement']);
  LEVELS.forEach(lv=>{if(state.tests['exam-'+lv]!=null)scoreRows.push([`امتحان نهاية مستوى ${lv}`,state.tests['exam-'+lv],'#/exam/'+lv])});
@@ -3603,7 +3671,7 @@ function viewDashboard(){const done=Object.keys(state.done).length;
  ${doneRows?`<h3>الوحدات المكتملة</h3><ul class="score-list">${doneRows}</ul>`:''}</section>
  <section class="block"><h3>${icon('pen','section-icon')} كتاباتي المحفوظة وخطة الدراسة</h3>
  <p>${Object.values(state.writing).filter(w=>w.text&&w.text.trim()).length} نص كتابة محفوظ على جهازك (في دروس الوحدات وامتحانات المستويات)، بيرجعلك لما تفتح نفس الدرس.
- ${state.plan&&state.plan.level?(()=>{const pl=buildPlan(state.plan.level,state.plan.target||state.plan.level,state.plan.minutes||60,state.plan.daysPerWeek||6);
+ ${state.plan&&state.plan.level?(()=>{const pl=buildPlan(state.plan.level,state.plan.target||state.plan.level,state.plan.minutes||60,state.plan.daysPerWeek||6,planAnchorFinish(state.plan));
   const elapsed=state.plan.start?Math.max(0,Math.floor((Date.now()-new Date(state.plan.start+'T00:00:00'))/864e5)):null;
   /* pace counts from the baseline done at plan creation, so units
      finished before the plan existed do not mask falling behind;
@@ -3685,7 +3753,21 @@ function viewDashboard(){const done=Object.keys(state.done).length;
 
 /* Study plan generated from current level + target + minutes/day (CEFR hours). */
 const LEVEL_HOURS_NUM={A1:100,A2:150,B1:150,B2:200,C1:200,C2:300}; /* per-level hours; cumulative 100/250/400/600/800/1100 (CECRL spec) */
-function buildPlan(level,target,minutes,daysPerWeek){
+/* Round-15 finish anchor: a saved plan's finish date is fixed when
+   the plan is created. Recomputing today+weeks on every render made
+   the date slide forward daily for anyone who paused. With an anchor,
+   the shown finish is the earlier of the anchored date and a fresh
+   projection from remaining work — getting ahead pulls it earlier,
+   pausing never pushes the promised date later (pace text reports
+   falling behind instead). Once the anchored date has passed, the
+   fresh projection takes over — an expected arrival in the past
+   would be a lie. */
+function planAnchorFinish(pl){if(!pl)return '';
+ if(typeof pl.finish==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(pl.finish))return pl.finish;
+ if(typeof pl.start==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(pl.start)&&pl.days>0){
+  const d=new Date(pl.start+'T00:00:00');d.setDate(d.getDate()+pl.days);return fmtDay(d)}
+ return ''}
+function buildPlan(level,target,minutes,daysPerWeek,anchorFinish){
  const li=Math.max(0,LEVELS.indexOf(level));
  /* target below the current level clamps up to it, everywhere */
  const ti=Math.max(li,LEVELS.indexOf(target));
@@ -3711,6 +3793,10 @@ function buildPlan(level,target,minutes,daysPerWeek){
  const perWeekHours=Math.max(.25,minutes*daysPerWeek/60);
  const weeks=remainingUnits?Math.max(1,Math.ceil(hours/perWeekHours)):0;
  const finish=new Date();finish.setDate(finish.getDate()+weeks*7);
+ if(remainingUnits&&typeof anchorFinish==='string'
+    &&/^\d{4}-\d{2}-\d{2}$/.test(anchorFinish)
+    &&anchorFinish>=today()&&anchorFinish<fmtDay(finish)){
+  const a=new Date(anchorFinish+'T00:00:00');finish.setTime(a.getTime())}
  /* daily split sums to exactly `minutes` (largest-remainder rounding) */
  const parts=[['درس جديد (مفردات + قاعدة + حوار)',.45],['مراجعة ذكية',.2],
   ['استماع ونطق',.2],['كتابة وتمارين',.15]];
@@ -3747,7 +3833,14 @@ function viewPlan(){
  <p class="muted">مش عارف مستواك؟ اعمل <a href="#/placement">اختبار تحديد المستوى</a> الأول وارجع.</p>
  <div id="planOut" style="margin-top:1rem"></div></div><div id="hours110"></div>`;
  const render=(level,target,minutes,daysPerWeek,saveIt)=>{
-  const plan=buildPlan(level,target,minutes,daysPerWeek);
+  /* saved plan shown as-is keeps its anchored finish; submitting the
+     form creates a new plan with a fresh finish from today */
+  const anchor=!saveIt&&state.plan&&state.plan.level===level
+   &&(state.plan.target||state.plan.level)===target
+   &&(state.plan.minutes||60)===minutes
+   &&(state.plan.daysPerWeek||6)===daysPerWeek
+   ?planAnchorFinish(state.plan):'';
+  const plan=buildPlan(level,target,minutes,daysPerWeek,anchor);
   /* heading, form and saved plan all use the clamped target */
   const clamped=plan.target!==target;level=plan.level;target=plan.target;
   const targetSel=$('#planTarget');if(targetSel&&targetSel.value!==target)targetSel.value=target;
@@ -3853,7 +3946,7 @@ function viewPrivacy(){main.innerHTML=`<div class="card narrow-card"><h2 class="
  <li>تسجيل الدخول بحساب Google اختياري: لو سجّلت، تقدمك واسمك وصورتك اللي تختارها بيتحفظوا في حسابك عشان تكمل من أي جهاز، ومش بنشاركهم مع حد.</li>
  <li>تدريب النطق بيستخدم خدمة التعرف على الكلام في متصفحك (في كروم الصوت بيتبعت لخوادم Google عشان يتحول لنص) — MF نفسه مش بيحفظ أي تسجيل صوتي.</li>
 <li>لو استخدمت خريجو MF: اسمك وصورتك وبايو وطلبات المحادثة والرسائل والبلاغات بتتحفظ في حسابك على Firebase عشان التواصل يشتغل، ومكالمة الفيديو نفسها مباشرة بينك وبين الطرف التاني ومش بتتسجل.</li>
- <li>تقدر تصدّر تقدمك أو تمسحه في أي وقت من <a href="#/dashboard">لوحة التقدم</a>.</li>
+ <li>تقدر تصدّر تقدمك أو تمسحه في أي وقت من <a href="#/dashboard">لوحة التقدم</a>، وتقدر تحذف حسابك نهائيًا من ملفك الشخصي — بيتمسح ملفك العام وتقدمك المتزامن، والرسائل اللي بعتها بتفضل عند الطرف التاني.</li>
  <li>الخطوط بتتحمل من Google Fonts عند توفر الإنترنت، والموقع يشتغل من غيرها.</li></ul></div>`}
 function viewCredits(){main.innerHTML=`<div class="card narrow-card credits-card"><h2 class="title">المصادر والتراخيص</h2>
  <table class="credits-table"><thead><tr><th>العنصر</th><th>المصدر</th><th>الترخيص</th></tr></thead><tbody>

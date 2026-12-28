@@ -48,7 +48,8 @@ service cloud.firestore {
                 == resource.data.get('verified', false)
             && request.resource.data.get('developer', false)
                 == resource.data.get('developer', false)));
-      allow delete: if isAdmin();
+      // Round-15: owner may delete own public doc (account deletion)
+      allow delete: if isAdmin() || isOwner(uid);
     }
     match /mf_verify_requests/{uid} {
       allow read: if isAdmin() || isOwner(uid);
@@ -58,7 +59,7 @@ service cloud.firestore {
             || (isOwner(uid)
                 && request.resource.data.get('uid', '') == uid
                 && request.resource.data.get('status', '') == 'pending'));
-      allow delete: if isAdmin();
+      allow delete: if isAdmin() || isOwner(uid);
     }
     // Stage 138/139: MF graduates — verified B2+ users request listing
     // (explicit consent, graduate-chosen contact link, pinned tip);
@@ -112,7 +113,8 @@ service cloud.firestore {
       return request.resource.data.keys().hasOnly([
           'requesterUid', 'graduateUid', 'participants', 'type', 'status',
           'intro', 'requesterName', 'requesterPhoto', 'graduateName',
-          'graduatePhoto', 'createdAt', 'updatedAt', 'decidedAt'])
+          'graduatePhoto', 'createdAt', 'updatedAt', 'decidedAt',
+          'lastMessageAt', 'lastMessageBy', 'lastMessageText', 'readBy'])
         && request.resource.data.requesterUid is string
         && request.resource.data.graduateUid is string
         && request.resource.data.participants is list
@@ -132,7 +134,13 @@ service cloud.firestore {
         && request.resource.data.get('graduatePhoto', '') is string
         && request.resource.data.get('graduatePhoto', '').size() <= 200000
         && request.resource.data.createdAt is number
-        && request.resource.data.updatedAt is number;
+        && request.resource.data.updatedAt is number
+        && request.resource.data.get('lastMessageAt', 0) is number
+        && request.resource.data.get('lastMessageBy', '') is string
+        && request.resource.data.get('lastMessageText', '') is string
+        && request.resource.data.get('lastMessageText', '').size() <= 120
+        && request.resource.data.get('readBy', {}) is map
+        && request.resource.data.get('readBy', {}).size() <= 2;
     }
     function contactCoreSame() {
       return request.resource.data.requesterUid == resource.data.requesterUid
@@ -173,7 +181,21 @@ service cloud.firestore {
         || (request.auth != null
             && request.auth.uid in resource.data.participants
             && resource.data.status in ['pending', 'approved']
-            && request.resource.data.status in ['blocked', 'ended']));
+            && request.resource.data.status in ['blocked', 'ended'])
+        // Round-15 inbox metadata: a participant may stamp
+        // last-message/read markers on an approved conversation
+        // without changing its status; the stamp must name them.
+        || (request.auth != null
+            && request.auth.uid in resource.data.participants
+            && resource.data.status == 'approved'
+            && request.resource.data.status == resource.data.status
+            && (request.resource.data.get('lastMessageBy', '')
+                  == resource.data.get('lastMessageBy', '')
+                || request.resource.data.get('lastMessageBy', '')
+                  == request.auth.uid)
+            && request.resource.data.diff(resource.data).affectedKeys()
+                .hasOnly(['lastMessageAt', 'lastMessageBy',
+                          'lastMessageText', 'readBy', 'updatedAt'])));
       allow delete: if isAdmin();
 
       match /messages/{messageId} {

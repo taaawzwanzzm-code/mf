@@ -167,6 +167,10 @@ function mergeState(remoteStr,localStr){
     m.gameXpDay=gp[0];m.gameXpToday=gp[1];
     var pp=dayPair(r.pronXpDay,r.pronXpToday,l.pronXpDay,l.pronXpToday,30);
     m.pronXpDay=pp[0];m.pronXpToday=pp[1];
+    var xp2=dayPair(r.srsXpDay,r.srsXpToday,l.srsXpDay,l.srsXpToday,40);
+    m.srsXpDay=xp2[0];m.srsXpToday=xp2[1];
+    var nw=dayPair(r.srsNewDay,r.srsNewToday,l.srsNewDay,l.srsNewToday,20);
+    m.srsNewDay=nw[0];m.srsNewToday=nw[1];
     m.done=maxMap(r.done,l.done);
     m.tests=maxMap(r.tests,l.tests);
     m.srs=Object.assign({},r.srs||{});
@@ -192,7 +196,7 @@ function mergeState(remoteStr,localStr){
 }
 var syncQueued=false;
 function syncProgress(){
-  if(!user||!authMod)return Promise.resolve();
+  if(!user||!authMod||deletingAccount)return Promise.resolve();
   if(syncing){syncQueued=true;return Promise.resolve()}
   syncing=true;
   var ref=authMod.fs.doc(authMod.db,'mf_users',user.uid);
@@ -329,10 +333,10 @@ function signIn(){
     }else authError(e);
   }).finally(function(){if(btn){btn.disabled=false;btn.classList.remove('loading')}});
 }
-var syncTimer=null;
+var syncTimer=null,deletingAccount=false;
 function queueSync(){
   /* Stage 95: debounced upload on save while signed in. */
-  if(!user||!authMod)return;
+  if(!user||!authMod||deletingAccount)return;
   clearTimeout(syncTimer);
   syncTimer=setTimeout(function(){syncTimer=null;syncProgress()},2500);
 }
@@ -686,7 +690,12 @@ function watchContacts(cb,errCb){
       authMod.fs.where('participants','array-contains',user.uid),authMod.fs.limit(100));
     unsub=authMod.fs.onSnapshot(q,function(snap){
       var out=[];snap.forEach(function(d){out.push(Object.assign({id:d.id},d.data()))});
-      out.sort(function(a,b){return (b.updatedAt||0)-(a.updatedAt||0)});
+      /* Round-15: order by last ACTIVITY — a new message bumps the
+         conversation (sendMessage stamps lastMessageAt), not only
+         request decisions. */
+      out.sort(function(a,b){
+        return (Math.max(b.lastMessageAt||0,b.updatedAt||0,b.createdAt||0)
+               -Math.max(a.lastMessageAt||0,a.updatedAt||0,a.createdAt||0))});
       if(cb)cb(out);
     },function(e){if(errCb)errCb(e)});
   }).catch(function(e){if(errCb)errCb(e)});
@@ -718,9 +727,28 @@ function sendMessage(id,text){
   return boot().then(function(){
     var u=requireUser();text=String(text||'').trim().slice(0,1000);
     if(!text)throw new Error('empty');
+    var now=Date.now();
     return authMod.fs.addDoc(authMod.fs.collection(authMod.db,'mf_contact_requests',id,'messages'),
-      {senderUid:u.uid,text:text,createdAt:Date.now()});
+      {senderUid:u.uid,text:text,createdAt:now}).then(function(ref){
+      /* Round-15 inbox metadata: last-message stamp/preview drives
+         list order + unread. Best-effort — if the updated Firestore
+         rules are not published yet this write is denied, and the
+         message itself must still count as sent. */
+      var readBy={};readBy[u.uid]=now;
+      return authMod.fs.setDoc(contactRef(id),
+        {lastMessageAt:now,lastMessageBy:u.uid,
+         lastMessageText:text.slice(0,120),updatedAt:now,readBy:readBy},
+        {merge:true}).catch(function(){}).then(function(){return ref});
+    });
   });
+}
+function markContactRead(id){
+  return boot().then(function(){
+    var u=requireUser();var readBy={};readBy[u.uid]=Date.now();
+    /* best-effort like sendMessage's stamp (rules may lag deploy) */
+    return authMod.fs.setDoc(contactRef(id),{readBy:readBy},{merge:true})
+      .catch(function(){});
+  }).catch(function(){});
 }
 function sendSignal(id,sessionId,kind,payload){
   return boot().then(function(){
@@ -793,6 +821,48 @@ function resolveReport(id){
       .then(function(){toast('البلاغ اتقفل');return true});
   });
 }
+/* Round-15 account deletion. Order matters: reauthenticate first
+   (Firebase requires a recent login for deleteUser, and picking a
+   different Google account fails as user-mismatch), then delete the
+   Firestore docs that need the newest rules (mf_public,
+   mf_verify_requests) FIRST — if those rules are not published yet
+   the delete is denied and we abort with the account untouched —
+   then graduate listing + private progress, and the Auth user last.
+   Contact requests/messages/reports are shared records: deleting
+   them would erase the other participant's copy, so they stay (the
+   profile UI says so plainly before confirming). */
+function deleteAccount(){
+  if(!authMod||!user)return boot().then(function(){
+    if(!user)throw new Error('signed-out');return deleteAccount()});
+  var u=user,uid=u.uid,m=authMod;
+  deletingAccount=true;
+  if(syncTimer){clearTimeout(syncTimer);syncTimer=null}
+  var provider=new m.a.GoogleAuthProvider();
+  provider.setCustomParameters({prompt:'select_account'});
+  /* popup synchronously inside the tap, like signIn (Safari) */
+  var reauth;
+  try{reauth=m.a.reauthenticateWithPopup(u,provider)}
+  catch(e){deletingAccount=false;return Promise.reject(e)}
+  return reauth.then(function(){
+    if(!user||user.uid!==uid)throw new Error('user-mismatch');
+    var fs=m.fs,db=m.db;
+    return fs.deleteDoc(fs.doc(db,'mf_public',uid))
+      .then(function(){return fs.deleteDoc(fs.doc(db,'mf_verify_requests',uid))})
+      .then(function(){return fs.deleteDoc(gradRef(uid))})
+      .then(function(){return fs.deleteDoc(fs.doc(db,'mf_users',uid))})
+      .then(function(){return m.a.deleteUser(u)});
+  }).then(function(){
+    ['mf.state','mf.pron','mf.gameBest','mf.srsDir','mf.srsDone',
+     'mf.srsDoneDay','mf.bio','mf.signedIn','mf.displayName','mf.isDev',
+     'mf.lastUid','mf.customPhoto.'+uid,'mf.syncToastShown','mf.lastSyncAt']
+      .forEach(function(k){flag(k,null)});
+    publicProfile=null;verifyStatus=null;graduateProfile=null;user=null;
+    deletingAccount=false;_renderSig='';render();
+    try{window.dispatchEvent(new CustomEvent('mf:state-synced'))}catch(e){}
+    toast('اتحذف حسابك وبياناتك من MF');
+    return true;
+  }).catch(function(e){deletingAccount=false;throw e});
+}
 function fetchDeveloperProfile(){
   return boot().then(function(){
     var q=authMod.fs.query(authMod.fs.collection(authMod.db,'mf_public'),
@@ -819,6 +889,7 @@ window.MF_AUTH={open:openModal,close:closeModal,queueSync:queueSync,user:functio
   requestVerification:requestVerification,verifyStatus:function(){return verifyStatus},
   refreshVerify:loadVerifyStatus,listVerifyRequests:listVerifyRequests,
   approveVerification:approveVerification,rejectVerification:rejectVerification,
-  publicProfile:fetchPublicProfile,publishGraduate:publishGraduate,unpublishGraduate:unpublishGraduate,myGraduate:myGraduate,listGraduates:listGraduates,listGraduateRequests:listGraduateRequests,approveGraduate:approveGraduate,rejectGraduate:rejectGraduate,isMentor:isMentor,requestContact:requestContact,watchContacts:watchContacts,decideContact:decideContact,watchMessages:watchMessages,sendMessage:sendMessage,sendSignal:sendSignal,watchSignals:watchSignals,blockUser:blockUser,reportUser:reportUser,listReports:listReports,resolveReport:resolveReport,
+  publicProfile:fetchPublicProfile,publishGraduate:publishGraduate,unpublishGraduate:unpublishGraduate,myGraduate:myGraduate,listGraduates:listGraduates,listGraduateRequests:listGraduateRequests,approveGraduate:approveGraduate,rejectGraduate:rejectGraduate,isMentor:isMentor,requestContact:requestContact,watchContacts:watchContacts,decideContact:decideContact,watchMessages:watchMessages,sendMessage:sendMessage,markContactRead:markContactRead,sendSignal:sendSignal,watchSignals:watchSignals,blockUser:blockUser,reportUser:reportUser,listReports:listReports,resolveReport:resolveReport,
+  deleteAccount:deleteAccount,
   ready:function(){return boot()}};
 })();
