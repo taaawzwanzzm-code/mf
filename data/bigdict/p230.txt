@@ -1,0 +1,2930 @@
+pen gun			Arme à feu en forme de stylo.
+pen guns			Pluriel de pen gun.
+Pen Tranch			Village du pays de Galles situé dans le comté de Torfaen.
+Pen y Fan			Sommet le plus élevé du sud du pays de Galles.
+pén-			Indique une idée de presque complétude.
+pen-bas			Long gourdin au bout recourbé que portaient les paysans bretons.
+Pen-bont-rhyd-y-beddau			Village du pays de Galles situé dans le Ceredigion.
+Pen-Bron			Presqu’île sableuse de la commune de La Turballe (Loire-Atlantique).
+Pen-cae			Village du pays de Galles situé dans le .
+Pen-dre			Hameau du pays de Galles situé dans le Ceredigion.
+Pen-how			.
+Pen-llwyn			Hameau du Pays de Galles situé dans l’autorité unitaire de Ceredigion.
+Pen-rhiw			Hameau du pays de Galles situé dans le Ceredigion.
+Pen-Rhiw-Newydd			Hameau du pays de Galles situé dans le Ceredigion.
+pen-testeur			Personne chargée de tester la sécurité d’un système d’information.
+pen-testeurs			Pluriel de pen-testeur.
+pen-testeuse			Personne chargée de tester la sécurité d’un système d’information.
+pen-testeuses			Pluriel de pen-testeuse.
+Pen-Tiern			Chef suprême des gaulois, roi.
+Pen-Tierns			Pluriel de Pen-Tiern.
+pen-ty			Variante de penn-ty.
+Pen-y-Bont-Fawr			Village du pays de Galles situé dans le .
+Pen-y-cae			Village du pays de Galles situé dans le comté de Powys.
+Pen-y-cae-mawr			Hameau du pays de Galles situé dans le Monmouthshire.
+Pen-y-clawdd			Village du Pays de Galles situé dans l’autorité unitaire de Monmouthsh
+Pen-y-coedcae			Village voisin de , situé dans le Rhondda Cynon Taf.
+Pen-y-fai			Village du pays de Galles situé dans l’autorité unitaire de Bridgend.
+Pen-y-ffordd			Hameau du pays de Galles situé dans le Flintshire.
+Pen-y-garn			Village du pays de Galles situé dans le Ceredigion.
+Pen-y-groes			Village du pays de Galles situé dans le Carmarthenshire.
+Pen-y-lan			Hameau du pays de Galles situé dans le Ceredigion.
+Peñacaballera			Commune d’Espagne située dans la province de Salamanque, en Castille-e
+Peñacerrada			Commune du Pays basque espagnol située dans la province d’Alava.
+Penacova			Municipalité portugaise située dans le district de Coimbra.
+Penafiel			Municipalité portugaise située dans le district de Porto.
+Peñafiel			Commune d’Espagne, située dans la province de Valladolid et la Communa
+Peñaflor			Commune d’Espagne, située dans la province de Séville et la Communauté
+Peñaflor de Hornija			Commune d’Espagne, située dans la province de Valladolid et la Communa
+Penagos			Commune d’Espagne, située dans la province et Communauté autonome des 
+Penàguila			Commune d’Espagne, située dans la province d’Alicante et la Communauté
+penaille		noun	an assembly of monks	/pə.naj/
+penaillerie		N	Les moines
+penailleries			Pluriel de penaillerie.
+penailles	penaille	noun	an assembly of monks	/pə.naj/
+penaillon		N	Haillons.
+penaillons			Pluriel de penaillon.
+pénal		adj	crime; penal, criminal	/pe.nal/
+Peñalba			Commune d’Espagne, située dans la province de Huesca et la Communauté 
+Peñalba de Ávila			Commune d’Espagne, située dans la province d’Ávila et la Communauté au
+pénale	pénal	adj	crime; penal, criminal	/pe.nal/
+pénalement		adv	penally
+Peñalén			Commune d’Espagne, située dans la province de Guadalajara et la Commun
+pénales	pénal	adj	crime; penal, criminal	/pe.nal/
+pénalisa	pénaliser	verb	to penalize	/pe.na.li.ze/
+pénalisable			Punissable.
+pénalisables			Pluriel de pénalisable.
+pénalisai	pénaliser	verb	to penalize	/pe.na.li.ze/
+pénalisaient	pénaliser	verb	to penalize	/pe.na.li.ze/
+pénalisais	pénaliser	verb	to penalize	/pe.na.li.ze/
+pénalisait	pénaliser	verb	to penalize	/pe.na.li.ze/
+pénalisâmes	pénaliser	verb	to penalize	/pe.na.li.ze/
+pénalisant	pénaliser	verb	to penalize	/pe.na.li.ze/
+pénalisante	pénalisant	adj	penalizing
+pénalisantes	pénalisant	adj	penalizing
+pénalisants	pénalisant	adj	penalizing
+pénalisas	pénaliser	verb	to penalize	/pe.na.li.ze/
+pénalisasse	pénaliser	verb	to penalize	/pe.na.li.ze/
+pénalisassent	pénaliser	verb	to penalize	/pe.na.li.ze/
+pénalisasses	pénaliser	verb	to penalize	/pe.na.li.ze/
+pénalisassiez	pénaliser	verb	to penalize	/pe.na.li.ze/
+pénalisassions	pénaliser	verb	to penalize	/pe.na.li.ze/
+pénalisât	pénaliser	verb	to penalize	/pe.na.li.ze/
+pénalisâtes	pénaliser	verb	to penalize	/pe.na.li.ze/
+pénalisation		noun	penalty	/pe.na.li.za.sjɔ̃/
+pénalisations	pénalisation	noun	penalty	/pe.na.li.za.sjɔ̃/
+pénalise	pénaliser	verb	to penalize	/pe.na.li.ze/
+pénalisé	pénaliser	verb	to penalize	/pe.na.li.ze/
+pénalisée	pénalisé	verb	past participle of pénaliser
+pénalisées	pénalisé	verb	past participle of pénaliser
+pénalisent	pénaliser	verb	to penalize	/pe.na.li.ze/
+pénaliser		verb	to penalize	/pe.na.li.ze/
+pénalisera	pénaliser	verb	to penalize	/pe.na.li.ze/
+pénaliserai	pénaliser	verb	to penalize	/pe.na.li.ze/
+pénaliseraient	pénaliser	verb	to penalize	/pe.na.li.ze/
+pénaliserais	pénaliser	verb	to penalize	/pe.na.li.ze/
+pénaliserait	pénaliser	verb	to penalize	/pe.na.li.ze/
+pénaliseras	pénaliser	verb	to penalize	/pe.na.li.ze/
+pénalisèrent	pénaliser	verb	to penalize	/pe.na.li.ze/
+pénaliserez	pénaliser	verb	to penalize	/pe.na.li.ze/
+pénaliseriez	pénaliser	verb	to penalize	/pe.na.li.ze/
+pénaliserions	pénaliser	verb	to penalize	/pe.na.li.ze/
+pénaliserons	pénaliser	verb	to penalize	/pe.na.li.ze/
+pénaliseront	pénaliser	verb	to penalize	/pe.na.li.ze/
+pénalises	pénaliser	verb	to penalize	/pe.na.li.ze/
+pénalisés	pénalisé	verb	past participle of pénaliser
+pénalisez	pénaliser	verb	to penalize	/pe.na.li.ze/
+pénalisiez	pénaliser	verb	to penalize	/pe.na.li.ze/
+pénalisions	pénaliser	verb	to penalize	/pe.na.li.ze/
+pénalisons	pénaliser	verb	to penalize	/pe.na.li.ze/
+pénaliste		noun	criminal lawyer
+pénalistes	pénaliste	noun	criminal lawyer
+pénalité		noun	penalty (punishment)	/pe.na.li.te/
+pénalités	pénalité	noun	penalty (punishment)	/pe.na.li.te/
+pénalités de retard			Pénalité que doit verser le fournisseur en cas de retard de livraison.
+Penallt			Village du pays de Galles situé dans le Monmouthshire.
+Penallta			Mine de charbon du pays de Galles située près de .
+Penally			Village du pays de Galles situé dans le Pembrokeshire.
+Peñalsordo			Commune d’Espagne, située dans la province de Badajoz et la Communauté
+penalties	penalty	noun	penalty, penalty kick	/pe.nal.ti/
+pénalties	pénalty	noun	post-1990 spelling of penalty	/pe.nal.ti/
+pénaltouche			Pénalité que l’on tape au pied dans le but de trouver une touche.
+pénaltouches			Pluriel de pénaltouche.
+penalty		noun	penalty, penalty kick	/pe.nal.ti/
+pénalty	penalty	noun	penalty, penalty kick	/pe.nal.ti/
+pénalty sans gardien			Dans une course hippique, cheval dont on est absolument certain qu'il 
+penaltys	penalty	noun	penalty, penalty kick	/pe.nal.ti/
+pénaltys	pénalty	noun	post-1990 spelling of penalty	/pe.nal.ti/
+pénaltys sans gardien			Pluriel de pénalty sans gardien.
+Penalva do Castelo			Municipalité portugaise située dans le district de Viseu.
+Peñalver			Commune d’Espagne, située dans la province de Guadalajara et la Commun
+Penamacor			Municipalité portugaise située dans le district de Castelo Branco.
+Peñamellera Alta			Commune d’Espagne, située dans la province et Communauté autonome des 
+Peñamellera Baja			Commune d’Espagne, située dans la province et Communauté autonome des 
+penan benalui			Langue de la famille austronésienne parlée par des Penans sur l’île de
+Penang			État de Malaisie.
+Penango			Commune d’Italie de la province d’Asti dans la région du Piémont.
+penannulaire			Qui forme un cercle ouvert ; en forme de Ω.
+pénannulaire			.
+penannulaires			Pluriel de penannulaire.
+pénannulaires			Pluriel de pénannulaire.
+Peñaparda			Commune d’Espagne située dans la province de Salamanque, en Castille-e
+Peñaranda de Bracamonte			Commune d’Espagne située dans la province de Salamanque, en Castille-e
+Peñaranda de Duero			Commune d’Espagne, située dans la province de Burgos et la Communauté 
+Peñarandilla			Commune d’Espagne située dans la province de Salamanque, en Castille-e
+penard		N	Vieillard libertin et rusé.
+pénard	peinard	adj	tranquil, carefree, cushy
+pénarde	pénard	adj	alternative form of peinard
+pénardement		adv	alternative form of peinardement	/pe.naʁ.də.mɑ̃/
+pénardes	pénard	adj	alternative form of peinard
+penards			Pluriel de penard.
+pénards	pénard	adj	alternative form of peinard
+Peñarroya de Tastavins			Commune d’Espagne, située dans la province de Teruel et la Communauté 
+Peñarroya-Pueblonuevo			Commune d’Espagne, située dans la province de Cordoue et la Communauté
+Peñarrubia			Commune d’Espagne située en Cantabrie.
+Penarth			Ville du pays de Galles situé dans le Vale of Glamorgan.
+Peñas de San Pedro			Commune d’Espagne, située dans la province d’Albacete et la Communauté
+Peñascosa			Commune d’Espagne, située dans la province d’Albacete et la Communauté
+pénates		noun	household gods, penates	/pe.nat/
+penau			Ne se rencontre que dans l’expression faire penau : Larguer la serre-b
+Penaud			Nom de famille.
+penaud		adj	sheepish, shamefaced	/pə.no/
+penaude	penaud	adj	sheepish, shamefaced	/pə.no/
+penaudement		adv	sheepishly
+penaudes	penaud	adj	sheepish, shamefaced	/pə.no/
+penauds	penaud	adj	sheepish, shamefaced	/pə.no/
+Peñausende			Commune d’Espagne, située dans la province de Zamora et la Communauté 
+pénaux	pénal	adj	crime; penal, criminal	/pe.nal/
+pénave		verb	to talk, to chit-chat	/pe.nav/
+pénaver	pénave	verb	to talk, to chit-chat	/pe.nav/
+Penbontrhydyfoethau			Hameau du pays de Galles situé dans le Ceredigion.
+Penboyr			Hameau du pays de Galles situé dans le Carmarthenshire.
+Penbryn			Village du pays de Galles situé dans le Ceredigion.
+Pencader			Village du pays de Galles situé dans le Carmarthenshire.
+Pencaer			Communauté du pays de Galles situé dans le Pembrokeshire.
+Pencaitland			Village d’Écosse situé dans l’East Lothian.
+pencak			Art martial originaire d’Indonésie.
+pencak-silat			Art martial originaire d’Indonésie, combinant les techniques du pencak
+Pencarreg			Village du pays de Galles situé dans le Carmarthenshire.
+pencatite			Hydromagnésite.
+Pence			Nom de famille.
+pence		flex-nom	Pluriel de penny.
+pencha	pencher	verb	to tilt, tip up	/pɑ̃.ʃe/
+penchai	pencher	verb	to tilt, tip up	/pɑ̃.ʃe/
+penchaient	pencher	verb	to tilt, tip up	/pɑ̃.ʃe/
+penchais	pencher	verb	to tilt, tip up	/pɑ̃.ʃe/
+penchait	pencher	verb	to tilt, tip up	/pɑ̃.ʃe/
+penchâmes	pencher	verb	to tilt, tip up	/pɑ̃.ʃe/
+penchans			Pluriel de penchant.
+penchant		noun	penchant
+penchante		flex-adj	Féminin singulier de penchant.
+penchantes			Féminin pluriel de penchant.
+penchants	penchant	noun	penchant
+Penchard			Nom de famille.
+penchard		NP	Commune française, située dans le département de la Seine-et-Marne.
+Penchardais			Habitant de Penchard, commune française située dans le département de 
+penchardais		N	Habitant de Penchard, commune française située dans le département de 
+Penchardaise			Habitante de Penchard, commune française située dans le département de
+penchardaise		N	Habitante de Penchard, commune française située dans le département de
+Penchardaises			Pluriel de Penchardaise.
+penchardaises		flex-nom	Pluriel de Penchardaise.
+penchas	pencher	verb	to tilt, tip up	/pɑ̃.ʃe/
+penchasse	pencher	verb	to tilt, tip up	/pɑ̃.ʃe/
+penchassent	pencher	verb	to tilt, tip up	/pɑ̃.ʃe/
+penchasses	pencher	verb	to tilt, tip up	/pɑ̃.ʃe/
+penchassiez	pencher	verb	to tilt, tip up	/pɑ̃.ʃe/
+penchassions	pencher	verb	to tilt, tip up	/pɑ̃.ʃe/
+penchât	pencher	verb	to tilt, tip up	/pɑ̃.ʃe/
+penchâtes	pencher	verb	to tilt, tip up	/pɑ̃.ʃe/
+penche	pencher	verb	to tilt, tip up	/pɑ̃.ʃe/
+penché	pencher	verb	to tilt, tip up	/pɑ̃.ʃe/
+penchée	penché	verb	past participle of pencher
+penchées	penché	verb	past participle of pencher
+penchement		N	Action de pencher, attitude d'un corps qui penche.
+penchements			Pluriel de penchement.
+penchent	pencher	verb	to tilt, tip up	/pɑ̃.ʃe/
+pencher		verb	to tilt, tip up	/pɑ̃.ʃe/
+penchera	pencher	verb	to tilt, tip up	/pɑ̃.ʃe/
+pencherai	pencher	verb	to tilt, tip up	/pɑ̃.ʃe/
+pencheraient	pencher	verb	to tilt, tip up	/pɑ̃.ʃe/
+pencherais	pencher	verb	to tilt, tip up	/pɑ̃.ʃe/
+pencherait	pencher	verb	to tilt, tip up	/pɑ̃.ʃe/
+pencheras	pencher	verb	to tilt, tip up	/pɑ̃.ʃe/
+penchèrent	pencher	verb	to tilt, tip up	/pɑ̃.ʃe/
+pencherez	pencher	verb	to tilt, tip up	/pɑ̃.ʃe/
+pencheriez	pencher	verb	to tilt, tip up	/pɑ̃.ʃe/
+pencherions	pencher	verb	to tilt, tip up	/pɑ̃.ʃe/
+pencherons	pencher	verb	to tilt, tip up	/pɑ̃.ʃe/
+pencheront	pencher	verb	to tilt, tip up	/pɑ̃.ʃe/
+penches	pencher	verb	to tilt, tip up	/pɑ̃.ʃe/
+penchés	penché	verb	past participle of pencher
+penchet		N	Nom, dans l'Oise, du coquelicot.
+penchez	pencher	verb	to tilt, tip up	/pɑ̃.ʃe/
+penchiez	pencher	verb	to tilt, tip up	/pɑ̃.ʃe/
+penchions	pencher	verb	to tilt, tip up	/pɑ̃.ʃe/
+penchons	pencher	verb	to tilt, tip up	/pɑ̃.ʃe/
+penchot		N	Nom, dans l'Oise, du coquelicot.
+Penchotin			Habitant de Boisse-Penchot, commune française située dans le départeme
+penchotin		N	Habitant de Boisse-Penchot, commune française située dans le départeme
+Penchotine			Habitante de Boisse-Penchot, commune française située dans le départem
+penchotine		N	Habitante de Boisse-Penchot, commune française située dans le départem
+Penchotines			Pluriel de Penchotine.
+penchotines		flex-nom	Pluriel de Penchotine.
+Penchotins			Pluriel de Penchotin.
+penchotins		flex-nom	Pluriel de Penchotin.
+Penclawdd			Village du Pays de Galles situé dans l’autorité unitaire de Swansea.
+Pencoed			Ville du pays de Galles situé dans l’autorité unitaire de Bridgend.
+pençoir		N	Sorte de sinet usité autrefois dans les livres d'église.
+pençoirs			Pluriel de pençoir.
+Pencombe with Grendon Warren			Paroisse civile d’Angleterre située dans le district de Herefordshire.
+penconazol			Substance phytosanitaire, de formule brute , à usage de fongicide syst
+penconazole			Substance phytosanitaire, de formule brute , à usage de fongicide syst
+Pencoyd			Paroisse civile d’Angleterre située dans le district de Herefordshire.
+Pencran			Commune française, située dans le département du Finistère.
+pencran		NP	Commune française, située dans le département du Finistère.
+Pencranais			Habitant de Pencran, commune française située dans le département du F
+pencranais		N	Habitant de Pencran, commune française située dans le département du F
+Pencranaise			Habitante de Pencran, commune française située dans le département du 
+pencranaise		N	Habitante de Pencran, commune française située dans le département du 
+Pencranaises			Pluriel de Pencranaise.
+pencranaises		flex-nom	Pluriel de Pencranaise.
+pencycuron			Substance phytosanitaire, de formule brute , à usage de fongicide syst
+pend		verb	third-person singular present indicative of pendre	/pɑ̃/
+pendable		adj	that merits hanging
+pendables	pendable	adj	that merits hanging
+pendage		noun	(angle of) dip	/pɑ̃.daʒ/
+pendages	pendage	noun	(angle of) dip	/pɑ̃.daʒ/
+pendaient	pendre	verb	to hang	/pɑ̃dʁ/
+pendaille		N	Canaille digne d'être pendue.
+pendailles			Pluriel de pendaille.
+pendais	pendre	verb	to hang	/pɑ̃dʁ/
+pendaison		noun	hanging (of something or someone)	/pɑ̃.dɛ.zɔ̃/
+pendaison de crémaillère		noun	housewarming	/pɑ̃.dɛ.zɔ̃ də kʁe.ma.jɛʁ/
+pendaisons	pendaison	noun	hanging (of something or someone)	/pɑ̃.dɛ.zɔ̃/
+pendaisons de crémaillère	pendaison de crémaillère	noun	housewarming	/pɑ̃.dɛ.zɔ̃ də kʁe.ma.jɛʁ/
+pendait	pendre	verb	to hang	/pɑ̃dʁ/
+pendans			Ancien pluriel de pendant.
+pendant		verb	present participle of pendre	/pɑ̃.dɑ̃/
+pendant ce temps		LocAdv	En même temps (période) mais dans un autre lieu.
+pendant de cou			Pendentif, parure qui pend au cou.
+pendant qu’			Pendant que.
+pendant qu’on y est			Expression utilisée pour signifier que, puisqu’on a décidé de faire un
+pendant que		conj	while, whilst, as	/pɑ̃.dɑ̃ kə/
+pendant-guerre			Période de temps durant une guerre.
+pendante	pendant	adj	hanging	/pɑ̃.dɑ̃/
+pendantes	pendant	adj	hanging	/pɑ̃.dɑ̃/
+pendants	pendant	adj	hanging	/pɑ̃.dɑ̃/
+pendants de cou			Pluriel de pendant de cou.
+Pendanx		name	a surname from Occitan
+pendard		noun	gallows bird, rascal, one who deserves to hang	/pɑ̃.daʁ/
+pendarde	pendard	noun	gallows bird, rascal, one who deserves to hang	/pɑ̃.daʁ/
+pendardeau		N	Petit pendard.
+pendardeaux			Pluriel de pendardeau.
+pendardelle			Petite pendarde.
+pendardelles			Pluriel de pendardelle.
+pendarderie		N	Conduite, action de pendard.
+pendarderies			Pluriel de pendarderie.
+pendardes	pendarde	noun	female equivalent of pendard	/pɑ̃.daʁd/
+pendardise			Conduite, action de pendard.
+pendardises			Pluriel de pendardise.
+pendards	pendard	noun	gallows bird, rascal, one who deserves to hang	/pɑ̃.daʁ/
+Pendariès			Nom de famille.
+Pendé			Commune française du département de la Somme.
+pende	pendre	verb	to hang	/pɑ̃dʁ/
+Pendélé		name	a surname from Occitan
+Pendeli		name	Pendeli: a surname
+pendeloche			Sexe de l’homme.
+pendeloches			Pluriel de pendeloche.
+pendeloqua			Troisième personne du singulier du passé simple du verbe pendeloquer.
+pendeloquai			Première personne du singulier du passé simple du verbe pendeloquer.
+pendeloquaient			Troisième personne du pluriel de l’indicatif imparfait du verbe pendel
+pendeloquais			Première personne du singulier de l’indicatif imparfait du verbe pende
+pendeloquait			Troisième personne du singulier de l’indicatif imparfait du verbe pend
+pendeloquâmes			Première personne du pluriel du passé simple du verbe pendeloquer.
+pendeloquant			Participe présent du verbe pendeloquer.
+pendeloquas			Deuxième personne du singulier du passé simple du verbe pendeloquer.
+pendeloquasse			Première personne du singulier de l’imparfait du subjonctif du verbe p
+pendeloquassent			Troisième personne du pluriel de l’imparfait du subjonctif du verbe pe
+pendeloquasses			Deuxième personne du singulier de l’imparfait du subjonctif du verbe p
+pendeloquassiez			Deuxième personne du pluriel de l’imparfait du subjonctif du verbe pen
+pendeloquassions			Première personne du pluriel de l’imparfait du subjonctif du verbe pen
+pendeloquât			Troisième personne du singulier de l’imparfait du subjonctif du verbe 
+pendeloquâtes			Deuxième personne du pluriel du passé simple du verbe pendeloquer.
+pendeloque		noun	pendant	/pɑ̃d.lɔk/
+pendeloqué			Participe passé masculin singulier du verbe pendeloquer.
+pendeloquent			Troisième personne du pluriel de l’indicatif présent du verbe pendeloq
+pendeloquer			Pendre comme une pendeloque.
+pendeloquera			Troisième personne du singulier du futur du verbe pendeloquer.
+pendeloquerai			Première personne du singulier du futur du verbe pendeloquer.
+pendeloqueraient			Troisième personne du pluriel du conditionnel présent du verbe pendelo
+pendeloquerais			Première personne du singulier du conditionnel présent du verbe pendel
+pendeloquerait			Troisième personne du singulier du conditionnel présent du verbe pende
+pendeloqueras			Deuxième personne du singulier du futur du verbe pendeloquer.
+pendeloquèrent			Troisième personne du pluriel du passé simple du verbe pendeloquer.
+pendeloquerez			Deuxième personne du pluriel du futur du verbe pendeloquer.
+pendeloqueriez			Deuxième personne du pluriel du conditionnel présent du verbe pendeloq
+pendeloquerions			Première personne du pluriel du conditionnel présent du verbe pendeloq
+pendeloquerons			Première personne du pluriel du futur du verbe pendeloquer.
+pendeloqueront			Troisième personne du pluriel du futur du verbe pendeloquer.
+pendeloques	pendeloque	noun	pendant	/pɑ̃d.lɔk/
+pendeloquez			Deuxième personne du pluriel de l’indicatif présent du verbe pendeloqu
+pendeloquiez			Deuxième personne du pluriel de l’indicatif imparfait du verbe pendelo
+pendeloquions			Première personne du pluriel de l’indicatif imparfait du verbe pendelo
+pendeloquons			Première personne du pluriel de l’indicatif présent du verbe pendeloqu
+pendement			Pendaison.
+pendements			Pluriel de pendement.
+pendent	pendre	verb	to hang	/pɑ̃dʁ/
+pendentif		noun	pendant	/pɑ̃.dɑ̃.tif/
+pendentifs	pendentif	noun	pendant	/pɑ̃.dɑ̃.tif/
+pendentive			À l’intersection des pendentifs, des sections triangulaires d’une voût
+penderie		noun	wardrobe	/pɑ̃.dʁi/
+penderies	penderie	noun	wardrobe	/pɑ̃.dʁi/
+Penderry			Communauté du pays de Galles situé dans l’autorité unitaire de Swansea
+Penderyn			Village du pays de Galles situé dans le Rhondda Cynon Taf.
+pendes	pendre	verb	to hang	/pɑ̃dʁ/
+pendeur		N	Bout de corde qui tient une poulie.
+pendeurs			Pluriel de pendeur.
+pendeuse			Celle qui pend.
+pendeuses			Pluriel de pendeuse.
+pendez	pendre	verb	to hang	/pɑ̃dʁ/
+pendiez	pendre	verb	to hang	/pɑ̃dʁ/
+pendilla	pendiller	verb	to dangle	/pɑ̃.di.je/
+pendillai	pendiller	verb	to dangle	/pɑ̃.di.je/
+pendillaient	pendiller	verb	to dangle	/pɑ̃.di.je/
+pendillais	pendiller	verb	to dangle	/pɑ̃.di.je/
+pendillait	pendiller	verb	to dangle	/pɑ̃.di.je/
+pendillâmes	pendiller	verb	to dangle	/pɑ̃.di.je/
+pendillant		verb	present participle of pendiller
+pendillard		N	Espèce de raisin noir de l'Aisne.
+pendillards			Pluriel de pendillard.
+pendillas	pendiller	verb	to dangle	/pɑ̃.di.je/
+pendillasse	pendiller	verb	to dangle	/pɑ̃.di.je/
+pendillassent	pendiller	verb	to dangle	/pɑ̃.di.je/
+pendillasses	pendiller	verb	to dangle	/pɑ̃.di.je/
+pendillassiez	pendiller	verb	to dangle	/pɑ̃.di.je/
+pendillassions	pendiller	verb	to dangle	/pɑ̃.di.je/
+pendillât	pendiller	verb	to dangle	/pɑ̃.di.je/
+pendillâtes	pendiller	verb	to dangle	/pɑ̃.di.je/
+pendille		verb	inflection of pendiller:
+pendillé		verb	past participle of pendiller
+pendillée	pendillé	verb	past participle of pendiller
+pendillées	pendillé	verb	past participle of pendiller
+pendillent		verb	third-person plural present indicative/subjunctive of pendiller
+pendiller		verb	to dangle	/pɑ̃.di.je/
+pendillera	pendiller	verb	to dangle	/pɑ̃.di.je/
+pendillerai	pendiller	verb	to dangle	/pɑ̃.di.je/
+pendilleraient	pendiller	verb	to dangle	/pɑ̃.di.je/
+pendillerais	pendiller	verb	to dangle	/pɑ̃.di.je/
+pendillerait	pendiller	verb	to dangle	/pɑ̃.di.je/
+pendilleras	pendiller	verb	to dangle	/pɑ̃.di.je/
+pendillèrent	pendiller	verb	to dangle	/pɑ̃.di.je/
+pendillerez	pendiller	verb	to dangle	/pɑ̃.di.je/
+pendilleriez	pendiller	verb	to dangle	/pɑ̃.di.je/
+pendillerions	pendiller	verb	to dangle	/pɑ̃.di.je/
+pendillerons	pendiller	verb	to dangle	/pɑ̃.di.je/
+pendilleront	pendiller	verb	to dangle	/pɑ̃.di.je/
+pendilles		verb	second-person singular present indicative/subjunctive of pendiller
+pendillés	pendillé	verb	past participle of pendiller
+pendillez		verb	inflection of pendiller:
+pendilliez	pendiller	verb	to dangle	/pɑ̃.di.je/
+pendillions	pendiller	verb	to dangle	/pɑ̃.di.je/
+pendillon			Verge, dite aussi fourchette, rivée avec la tige de l'échappement, pou
+pendillons		verb	inflection of pendiller:
+pendilloque	pendeloque	noun	pendant	/pɑ̃d.lɔk/
+pendîmes	pendre	verb	to hang	/pɑ̃dʁ/
+pendiméthaline			Substance phytosanitaire, de formule brute , à usage d'herbicide de no
+Pendine			Village du pays de Galles situé dans le Carmarthenshire.
+pendions	pendre	verb	to hang	/pɑ̃dʁ/
+pendirent	pendre	verb	to hang	/pɑ̃dʁ/
+pendis	pendre	verb	to hang	/pɑ̃dʁ/
+pendisse	pendre	verb	to hang	/pɑ̃dʁ/
+pendissent	pendre	verb	to hang	/pɑ̃dʁ/
+pendisses	pendre	verb	to hang	/pɑ̃dʁ/
+pendissiez	pendre	verb	to hang	/pɑ̃dʁ/
+pendissions	pendre	verb	to hang	/pɑ̃dʁ/
+pendit	pendre	verb	to hang	/pɑ̃dʁ/
+pendît	pendre	verb	to hang	/pɑ̃dʁ/
+pendîtes	pendre	verb	to hang	/pɑ̃dʁ/
+Pendjab		name	Punjab (a geographical region in South Asia, politically divided betwe	/pɛn.dʒab/
+Pendjabi		noun	Punjabi (male or of unspecified gender)	/pɛn.dʒa.bi/
+pendjabi		adj	Punjabi	/pɛn.dʒa.bi/
+Pendjabie	Pendjabi	noun	Punjabi (male or of unspecified gender)	/pɛn.dʒa.bi/
+pendjabie	pendjabi	adj	Punjabi	/pɛn.dʒa.bi/
+Pendjabies	Pendjabie	noun	female equivalent of Pendjabi	/pɛn.dʒa.bi/
+pendjabies	pendjabi	adj	Punjabi	/pɛn.dʒa.bi/
+Pendjabis	Pendjabi	noun	Punjabi (male or of unspecified gender)	/pɛn.dʒa.bi/
+pendjabis	pendjabi	adj	Punjabi	/pɛn.dʒa.bi/
+pendjabisa			Troisième personne du singulier du passé simple de pendjabiser.
+pendjabisai			Première personne du singulier du passé simple de pendjabiser.
+pendjabisaient			Troisième personne du pluriel de l’indicatif imparfait de pendjabiser.
+pendjabisais			Première personne du singulier de l’indicatif imparfait de pendjabiser
+pendjabisait			Troisième personne du singulier de l’indicatif imparfait de pendjabise
+pendjabisâmes			Première personne du pluriel du passé simple de pendjabiser.
+pendjabisant			Participe présent de pendjabiser.
+pendjabisas			Deuxième personne du singulier du passé simple de pendjabiser.
+pendjabisasse			Première personne du singulier de l’imparfait du subjonctif de pendjab
+pendjabisassent			Troisième personne du pluriel de l’imparfait du subjonctif de pendjabi
+pendjabisasses			Deuxième personne du singulier de l’imparfait du subjonctif de pendjab
+pendjabisassiez			Deuxième personne du pluriel de l’imparfait du subjonctif de pendjabis
+pendjabisassions			Première personne du pluriel de l’imparfait du subjonctif de pendjabis
+pendjabisât			Troisième personne du singulier de l’imparfait du subjonctif de pendja
+pendjabisâtes			Deuxième personne du pluriel du passé simple de pendjabiser.
+pendjabise			Première personne du singulier de l’indicatif présent de pendjabiser.
+pendjabisé			Participe passé masculin singulier de pendjabiser.
+pendjabisée			Participe passé féminin singulier de pendjabiser.
+pendjabisées			Participe passé féminin pluriel de pendjabiser.
+pendjabisent			Troisième personne du pluriel de l’indicatif présent de pendjabiser.
+pendjabiser			Donner un caractère pendjabi à.
+pendjabisera			Troisième personne du singulier du futur de pendjabiser.
+pendjabiserai			Première personne du singulier du futur de pendjabiser.
+pendjabiseraient			Troisième personne du pluriel du conditionnel présent de pendjabiser.
+pendjabiserais			Première personne du singulier du conditionnel présent de pendjabiser.
+pendjabiserait			Troisième personne du singulier du conditionnel présent de pendjabiser
+pendjabiseras			Deuxième personne du singulier du futur de pendjabiser.
+pendjabisèrent			Troisième personne du pluriel du passé simple de pendjabiser.
+pendjabiserez			Deuxième personne du pluriel du futur de pendjabiser.
+pendjabiseriez			Deuxième personne du pluriel du conditionnel présent de pendjabiser.
+pendjabiserions			Première personne du pluriel du conditionnel présent de pendjabiser.
+pendjabiserons			Première personne du pluriel du futur de pendjabiser.
+pendjabiseront			Troisième personne du pluriel du futur de pendjabiser.
+pendjabises			Deuxième personne du singulier de l’indicatif présent de pendjabiser.
+pendjabisés			Participe passé masculin pluriel de pendjabiser.
+pendjabisez			Deuxième personne du pluriel de l’indicatif présent de pendjabiser.
+pendjabisiez			Deuxième personne du pluriel de l’indicatif imparfait de pendjabiser.
+pendjabisions			Première personne du pluriel de l’indicatif imparfait de pendjabiser.
+pendjabisons			Première personne du pluriel de l’indicatif présent de pendjabiser.
+Pendjikent			Ville du Tadjikistan.
+Pendle			District et borough d’Angleterre situé dans le comté du Lancastre.
+Pendleton			Paroisse civile d’Angleterre située dans le district de Ribble Valley.
+Pendock			Paroisse civile d’Angleterre située dans le district de Malvern Hills.
+pendoir		N	Corde ou crochet servant à suspendre la viande.
+pendoirs			Pluriel de pendoir.
+pendons	pendre	verb	to hang	/pɑ̃dʁ/
+pendouilla	pendouiller	verb	to dangle	/pɑ̃.du.je/
+pendouillai	pendouiller	verb	to dangle	/pɑ̃.du.je/
+pendouillaient	pendouiller	verb	to dangle	/pɑ̃.du.je/
+pendouillais	pendouiller	verb	to dangle	/pɑ̃.du.je/
+pendouillait	pendouiller	verb	to dangle	/pɑ̃.du.je/
+pendouillâmes	pendouiller	verb	to dangle	/pɑ̃.du.je/
+pendouillant	pendouiller	verb	to dangle	/pɑ̃.du.je/
+pendouillas	pendouiller	verb	to dangle	/pɑ̃.du.je/
+pendouillasse	pendouiller	verb	to dangle	/pɑ̃.du.je/
+pendouillassent	pendouiller	verb	to dangle	/pɑ̃.du.je/
+pendouillasses	pendouiller	verb	to dangle	/pɑ̃.du.je/
+pendouillassiez	pendouiller	verb	to dangle	/pɑ̃.du.je/
+pendouillassions	pendouiller	verb	to dangle	/pɑ̃.du.je/
+pendouillât	pendouiller	verb	to dangle	/pɑ̃.du.je/
+pendouillâtes	pendouiller	verb	to dangle	/pɑ̃.du.je/
+pendouille	pendouiller	verb	to dangle	/pɑ̃.du.je/
+pendouillé	pendouiller	verb	to dangle	/pɑ̃.du.je/
+pendouillée	pendouillé	verb	past participle of pendouiller
+pendouillées	pendouillé	verb	past participle of pendouiller
+pendouillent	pendouiller	verb	to dangle	/pɑ̃.du.je/
+pendouiller		verb	to dangle	/pɑ̃.du.je/
+pendouillera	pendouiller	verb	to dangle	/pɑ̃.du.je/
+pendouillerai	pendouiller	verb	to dangle	/pɑ̃.du.je/
+pendouilleraient	pendouiller	verb	to dangle	/pɑ̃.du.je/
+pendouillerais	pendouiller	verb	to dangle	/pɑ̃.du.je/
+pendouillerait	pendouiller	verb	to dangle	/pɑ̃.du.je/
+pendouilleras	pendouiller	verb	to dangle	/pɑ̃.du.je/
+pendouillèrent	pendouiller	verb	to dangle	/pɑ̃.du.je/
+pendouillerez	pendouiller	verb	to dangle	/pɑ̃.du.je/
+pendouilleriez	pendouiller	verb	to dangle	/pɑ̃.du.je/
+pendouillerions	pendouiller	verb	to dangle	/pɑ̃.du.je/
+pendouillerons	pendouiller	verb	to dangle	/pɑ̃.du.je/
+pendouilleront	pendouiller	verb	to dangle	/pɑ̃.du.je/
+pendouilles	pendouiller	verb	to dangle	/pɑ̃.du.je/
+pendouillés	pendouillé	verb	past participle of pendouiller
+pendouillez	pendouiller	verb	to dangle	/pɑ̃.du.je/
+pendouilliez	pendouiller	verb	to dangle	/pɑ̃.du.je/
+pendouillions	pendouiller	verb	to dangle	/pɑ̃.du.je/
+pendouillons	pendouiller	verb	to dangle	/pɑ̃.du.je/
+Pendoylan			Village du pays de Galles situé dans le Vale of Glamorgan.
+pendra	pendre	verb	to hang	/pɑ̃dʁ/
+Pendragon			Nom de rois mythique de Bretagnes, en particulier et .
+pendragon			Titre celtique signifiant « chef dragon » ou « tête dragon » porté par
+pendrai	pendre	verb	to hang	/pɑ̃dʁ/
+pendraient	pendre	verb	to hang	/pɑ̃dʁ/
+pendrais	pendre	verb	to hang	/pɑ̃dʁ/
+pendrait	pendre	verb	to hang	/pɑ̃dʁ/
+pendras	pendre	verb	to hang	/pɑ̃dʁ/
+pendre		verb	to hang	/pɑ̃dʁ/
+pendre à l'oreille		LocV	Risquer d'arriver, de survenir de façon imminente, subite.
+pendre à l’oreille			Risquer d’arriver, de survenir de façon imminente, subite.
+pendre au bout du nez			Risquer fort d’arriver.
+pendre au nez		verb	to loom over, to be around the corner waiting for (to be likely to hap	/pɑ̃.dʁ‿o ne/
+pendre au nez comme un sifflet de deux sous			Variante imagée de pendre au nez.
+pendre haut et court		verb	to hang, to execute by hanging	/pɑ̃dʁ o e kuʁ/
+pendre la crémaillère		verb	to have a housewarming party	/pɑ̃.dʁə la kʁe.ma.jɛʁ/
+pendre la crémallière		phrase	misspelling of pendre la crémaillère
+pendrez	pendre	verb	to hang	/pɑ̃dʁ/
+pendriez	pendre	verb	to hang	/pɑ̃dʁ/
+pendrillon			Tenture suspendue qui couvre une surface verticale, qui ferme le fond 
+pendrillons			Pluriel de pendrillon.
+pendrions	pendre	verb	to hang	/pɑ̃dʁ/
+pendrons	pendre	verb	to hang	/pɑ̃dʁ/
+pendront	pendre	verb	to hang	/pɑ̃dʁ/
+pends	pendre	verb	to hang	/pɑ̃dʁ/
+pendu	pendre	verb	to hang	/pɑ̃dʁ/
+pendu glacé			Réverbère.
+pendue	pendu	verb	past participle of pendre	/pɑ̃.dy/
+pendues	pendu	verb	past participle of pendre	/pɑ̃.dy/
+pendula		flex-verb	Troisième personne du singulier du passé simple du verbe penduler.
+pendulage			Action de penduler.
+pendulages			Pluriel de pendulage.
+pendulai		flex-verb	Première personne du singulier du passé simple du verbe penduler.
+pendulaient		flex-verb	Troisième personne du pluriel de l'indicatif imparfait du verbe pendul
+pendulaire		adj	pendular
+pendulaires	pendulaire	adj	pendular
+pendulais		flex-verb	Première personne du singulier de l'indicatif imparfait du verbe pendu
+pendulait		flex-verb	Du verbe penduler.
+pendulâmes		flex-verb	Première personne du pluriel du passé simple du verbe penduler.
+pendulant		flex-verb	Participe présent du verbe penduler.
+pendularisa			Troisième personne du singulier du passé simple de pendulariser.
+pendularisai			Première personne du singulier du passé simple de pendulariser.
+pendularisaient			Troisième personne du pluriel de l’indicatif imparfait de pendulariser
+pendularisais			Première personne du singulier de l’indicatif imparfait de pendularise
+pendularisait			Troisième personne du singulier de l’indicatif imparfait de pendularis
+pendularisâmes			Première personne du pluriel du passé simple de pendulariser.
+pendularisant			Participe présent de pendulariser.
+pendularisas			Deuxième personne du singulier du passé simple de pendulariser.
+pendularisasse			Première personne du singulier de l’imparfait du subjonctif de pendula
+pendularisassent			Troisième personne du pluriel de l’imparfait du subjonctif de pendular
+pendularisasses			Deuxième personne du singulier de l’imparfait du subjonctif de pendula
+pendularisassiez			Deuxième personne du pluriel de l’imparfait du subjonctif de pendulari
+pendularisassions			Première personne du pluriel de l’imparfait du subjonctif de pendulari
+pendularisât			Troisième personne du singulier de l’imparfait du subjonctif de pendul
+pendularisâtes			Deuxième personne du pluriel du passé simple de pendulariser.
+pendularise			Première personne du singulier de l’indicatif présent de pendulariser.
+pendularisé			Participe passé masculin singulier de pendulariser.
+pendularisée			Participe passé féminin singulier de pendulariser.
+pendularisées			Participe passé féminin pluriel de pendulariser.
+pendularisent			Troisième personne du pluriel de l’indicatif présent de pendulariser.
+pendulariser			Donner un caractère pendulaire à.
+pendularisera			Troisième personne du singulier du futur de pendulariser.
+pendulariserai			Première personne du singulier du futur de pendulariser.
+pendulariseraient			Troisième personne du pluriel du conditionnel présent de pendulariser.
+pendulariserais			Première personne du singulier du conditionnel présent de pendulariser
+pendulariserait			Troisième personne du singulier du conditionnel présent de pendularise
+pendulariseras			Deuxième personne du singulier du futur de pendulariser.
+pendularisèrent			Troisième personne du pluriel du passé simple de pendulariser.
+pendulariserez			Deuxième personne du pluriel du futur de pendulariser.
+pendulariseriez			Deuxième personne du pluriel du conditionnel présent de pendulariser.
+pendulariserions			Première personne du pluriel du conditionnel présent de pendulariser.
+pendulariserons			Première personne du pluriel du futur de pendulariser.
+pendulariseront			Troisième personne du pluriel du futur de pendulariser.
+pendularises			Deuxième personne du singulier de l’indicatif présent de pendulariser.
+pendularisés			Participe passé masculin pluriel de pendulariser.
+pendularisez			Deuxième personne du pluriel de l’indicatif présent de pendulariser.
+pendularisiez			Deuxième personne du pluriel de l’indicatif imparfait de pendulariser.
+pendularisions			Première personne du pluriel de l’indicatif imparfait de pendulariser.
+pendularisons			Première personne du pluriel de l’indicatif présent de pendulariser.
+pendulas		flex-verb	Deuxième personne du singulier du passé simple du verbe penduler.
+pendulasse		flex-verb	Première personne du singulier de l'imparfait du subjonctif du verbe p
+pendulassent		flex-verb	Troisième personne du pluriel de l'imparfait du subjonctif du verbe pe
+pendulasses		flex-verb	Deuxième personne du singulier de l'imparfait du subjonctif du verbe p
+pendulassiez		flex-verb	Deuxième personne du pluriel de l'imparfait du subjonctif du verbe pen
+pendulassions		flex-verb	Première personne du pluriel de l'imparfait du subjonctif du verbe pen
+pendulât		flex-verb	Troisième personne du singulier de l'imparfait du subjonctif du verbe 
+pendulâtes		flex-verb	Deuxième personne du pluriel du passé simple du verbe penduler.
+pendule		noun	pendulum	/pɑ̃.dyl/
+pendulé		flex-verb	Participe passé masculin singulier du verbe penduler.
+pendule à coucou			Pendule murale comportant un mécanisme faisant apparaître, à chaque he
+pendule compensateur			Pendule composé de plusieurs tiges métalliques, disposées de telle faç
+pendule cycloïdal		LocN	Pendule dont les oscillations sont rendues isochrones par l'arc de cyc
+pendule de Foucault			Expérience effectuée avec un pendule mettant en évidence la rotation d
+pendule de Newton			Dispositif se composant de cinq billes et au mouvement ondulant conçu 
+pendule de Watt			Double pendule symétrique, une pièce coulissante placé sur l'axe de ro
+pendule-baromètre			Pendule faisant aussi office de baromètre.
+pendulent		flex-verb	Troisième personne du pluriel de l'indicatif présent du verbe penduler
+penduler		V	Alpinisme Progresser grâce à un mouvement pendulaire, en étant accroch
+pendulera		flex-verb	Troisième personne du singulier du futur du verbe penduler.
+pendulerai		flex-verb	Première personne du singulier du futur du verbe penduler.
+penduleraient		flex-verb	Troisième personne du pluriel du conditionnel présent du verbe pendule
+pendulerais		flex-verb	Première personne du singulier du conditionnel présent du verbe pendul
+pendulerait		flex-verb	Troisième personne du singulier du conditionnel présent du verbe pendu
+penduleras		flex-verb	Deuxième personne du singulier du futur du verbe penduler.
+pendulèrent		flex-verb	Troisième personne du pluriel du passé simple du verbe penduler.
+pendulerez		flex-verb	Deuxième personne du pluriel du futur du verbe penduler.
+pendulerie			Branche de l’horlogerie spécialisée dans la fabrication et la restaura
+penduleries			Pluriel de pendulerie.
+penduleriez		flex-verb	Deuxième personne du pluriel du conditionnel présent du verbe penduler
+pendulerions		flex-verb	Première personne du pluriel du conditionnel présent du verbe penduler
+pendulerons		flex-verb	Première personne du pluriel du futur du verbe penduler.
+penduleront		flex-verb	Troisième personne du pluriel du futur du verbe penduler.
+pendules	pendule	noun	pendulum	/pɑ̃.dyl/
+pendules à coucou			Pluriel de pendule à coucou.
+pendules de Foucault			Pluriel de pendule de Foucault.
+pendules de Newton			Pluriel de pendule de Newton.
+pendules de Watt			Pluriel de pendule de Watt.
+pendules-baromètres			Pluriel de pendule-baromètre.
+pendulette		noun	small clock
+pendulettes	pendulette	noun	small clock
+pendulez		flex-verb	Deuxième personne du pluriel de l'indicatif présent du verbe penduler.
+pendulier		N	Anciennement, horloger qui ne s'adonne qu'à faire des pendules
+pendulière			Horlogère qui fait des pendules.
+pendulières			Pluriel de pendulière.
+penduliers			Pluriel de pendulier.
+penduliez		flex-verb	Deuxième personne du pluriel de l'indicatif imparfait du verbe pendule
+penduliflore			Qui a des fleurs pendantes.
+penduliflores			Pluriel de penduliflore.
+pendulifolié		Adj	Qui a des feuilles pendantes.
+penduline		noun
+pendulines	penduline	noun
+pendulions		flex-verb	Première personne du pluriel de l'indicatif imparfait du verbe pendule
+penduliste		N	Celui qui fait des bottes pour les pendules et les montres.
+pendulistes			Pluriel de penduliste.
+pendulons		flex-verb	Première personne du pluriel de l'indicatif présent du verbe penduler.
+pendus	pendu	verb	past participle of pendre	/pɑ̃.dy/
+pendus glacés			Pluriel de pendu glacé.
+pendzu			Participe passé masculin singulier de pendre.
+Pene			Nom de famille.
+pène			.
+pêne		noun	bolt, deadbolt	/pɛn/
+péneau		N	Marine État de l'ancre pendue au bossoir et prête à le quitter pour de
+péneaux			Pluriel de péneau.
+pénectomie		noun	penectomy	/pe.nɛk.tɔ.mi/
+pénectomies	pénectomie	noun	penectomy	/pe.nɛk.tɔ.mi/
+Penedono			Municipalité portugaise située dans le district de Viseu.
+Pénée			Fleuve de Thessalie, en Grèce.
+pénée		N	Genre de l'ordre des décapodes macroures, crustacés, du latin Penaeus,
+pénéen		Adj	Relatif à la dernière période de l'ère primaire.
+pénéenne			Féminin singulier de pénéen.
+pénéennes			Féminin pluriel de pénéen.
+pénéens		N	Tribu de crustacés dont les pénées sont le type.
+pénées			Pluriel de pénée.
+Penegoes			Village du pays de Galles situé dans le comté de Powys.
+pénéicole			Qui est relatif à l’élevage des crevettes.
+pénéicoles			Pluriel de pénéicole.
+pénéiculture			Élevage de la crevette impériale (Penaeus japonicus).
+pénéicultures			Pluriel de pénéiculture.
+penekini			Maillot de bain pour homme couvrant le pénis et les testicules, laissa
+penekinis			Pluriel de penekini.
+Penela			Municipalité portugaise située dans le district de Coimbra.
+pénelle		N	Sur le canal de Lunel, grande barque chargée de fumier.
+Penelles			Commune d’Espagne, située dans la province de Lérida et la Communauté 
+pénelles			Pluriel de pénelle.
+pénélopa			Troisième personne du singulier du passé simple de pénéloper.
+pénélopage			Action de défaire une partie du travail de broderie précédemment effec
+pénélopages			Pluriel de pénélopage.
+pénélopai			Première personne du singulier du passé simple de pénéloper.
+pénélopaient			Troisième personne du pluriel de l’indicatif imparfait de pénéloper.
+pénélopais			Première personne du singulier de l’indicatif imparfait de pénéloper.
+pénélopait			Troisième personne du singulier de l’indicatif imparfait de pénéloper.
+pénélopâmes			Première personne du pluriel du passé simple de pénéloper.
+pénélopant			Participe présent de pénéloper.
+pénélopas			Deuxième personne du singulier du passé simple de pénéloper.
+pénélopasse			Première personne du singulier de l’imparfait du subjonctif de pénélop
+pénélopassent			Troisième personne du pluriel de l’imparfait du subjonctif de pénélope
+pénélopasses			Deuxième personne du singulier de l’imparfait du subjonctif de pénélop
+pénélopassiez			Deuxième personne du pluriel de l’imparfait du subjonctif de pénéloper
+pénélopassions			Première personne du pluriel de l’imparfait du subjonctif de pénéloper
+pénélopât			Troisième personne du singulier de l’imparfait du subjonctif de pénélo
+pénélopâtes			Deuxième personne du pluriel du passé simple de pénéloper.
+Penelope			Genre d’oiseaux de la famille des Cracidés.
+Pénélope		name	Penelope (wife of Odysseus)	/pe.ne.lɔp/
+pénélope		NP	Personnage de la mythologie grecque, épouse d'Ulysse dont elle a un fi
+pénélopé			Participe passé masculin singulier de pénéloper.
+pénélope à poitrine rousse			Espèce d’oiseau gallinacé du bassin de l’Amazone au Brésil.
+pénélope de Goudot			Espèce d’oiseau gallinacé des forêts de montagne en Bolivie, Colombie,
+pénélope pajuil			Espèce d’oiseau gallinacé des forêts humides des collines et montagnes
+pénélope panachée		LocN	Oiseau du centre de l'Amérique.
+pénélope péoa			Espèce de cracidé vivant en Amérique du Sud (de nom scientifique Penel
+pénélopée			Participe passé féminin singulier de pénéloper.
+pénélopées			Participe passé féminin pluriel de pénéloper.
+Penelopegate		name	the Fillon affair, a political scandal involving improper employment o
+Pénélopegate	Penelopegate	name	the Fillon affair, a political scandal involving improper employment o
+pénélopent			Troisième personne du pluriel de l’indicatif présent de pénéloper.
+pénéloper			Défaire une partie d’un travail de broderie précédemment effectué, à l
+pénélopera			Troisième personne du singulier du futur de pénéloper.
+pénéloperai			Première personne du singulier du futur de pénéloper.
+pénéloperaient			Troisième personne du pluriel du conditionnel présent de pénéloper.
+pénéloperais			Première personne du singulier du conditionnel présent de pénéloper.
+pénéloperait			Troisième personne du singulier du conditionnel présent de pénéloper.
+pénéloperas			Deuxième personne du singulier du futur de pénéloper.
+pénélopèrent			Troisième personne du pluriel du passé simple de pénéloper.
+pénéloperez			Deuxième personne du pluriel du futur de pénéloper.
+pénéloperiez			Deuxième personne du pluriel du conditionnel présent de pénéloper.
+pénéloperions			Première personne du pluriel du conditionnel présent de pénéloper.
+pénéloperons			Première personne du pluriel du futur de pénéloper.
+pénéloperont			Troisième personne du pluriel du futur de pénéloper.
+pénélopes			Pluriel de pénélope.
+pénélopés			Participe passé masculin pluriel de pénéloper.
+pénélopes à poitrine rousse			Pluriel de pénélope à poitrine rousse.
+pénélopes de Goudot			Pluriel de pénélope de Goudot.
+pénélopes pajuils			Pluriel de pénélope pajuil.
+pénélopes panachées			Pluriel de pénélope panachée.
+pénélopes péoas			Pluriel de pénélope péoa.
+pénélopez			Deuxième personne du pluriel de l’indicatif présent de pénéloper.
+pénélopiez			Deuxième personne du pluriel de l’indicatif imparfait de pénéloper.
+pénélopions			Première personne du pluriel de l’indicatif imparfait de pénéloper.
+pénélopons			Première personne du pluriel de l’indicatif présent de pénéloper.
+Penelot			Nom de famille français.
+pénem			Classe d'antibiotiques de la famille des bêta-lactamines.
+pénems			Pluriel de pénem.
+pénéplaine		noun	peneplain	/pe.ne.plɛn/
+pénéplaines	pénéplaine	noun	peneplain	/pe.ne.plɛn/
+pénéplana			Troisième personne du singulier du passé simple du verbe pénéplaner.
+pénéplanai			Première personne du singulier du passé simple du verbe pénéplaner.
+pénéplanaient			Troisième personne du pluriel de l’indicatif imparfait du verbe pénépl
+pénéplanais			Première personne du singulier de l’indicatif imparfait du verbe pénép
+pénéplanait			Troisième personne du singulier de l’indicatif imparfait du verbe péné
+pénéplanâmes			Première personne du pluriel du passé simple du verbe pénéplaner.
+pénéplanant			Participe présent du verbe pénéplaner.
+pénéplanas			Deuxième personne du singulier du passé simple du verbe pénéplaner.
+pénéplanasse			Première personne du singulier de l’imparfait du subjonctif du verbe p
+pénéplanassent			Troisième personne du pluriel de l’imparfait du subjonctif du verbe pé
+pénéplanasses			Deuxième personne du singulier de l’imparfait du subjonctif du verbe p
+pénéplanassiez			Deuxième personne du pluriel de l’imparfait du subjonctif du verbe pén
+pénéplanassions			Première personne du pluriel de l’imparfait du subjonctif du verbe pén
+pénéplanât			Troisième personne du singulier de l’imparfait du subjonctif du verbe 
+pénéplanâtes			Deuxième personne du pluriel du passé simple du verbe pénéplaner.
+pénéplanation			Formation d'une pénéplaine.
+pénéplanations			Pluriel de pénéplanation.
+pénéplane			Première personne du singulier de l’indicatif présent du verbe pénépla
+pénéplané			Participe passé masculin singulier du verbe pénéplaner.
+pénéplanée			Participe passé féminin singulier du verbe pénéplaner.
+pénéplanées			Participe passé féminin pluriel du verbe pénéplaner.
+pénéplanent			Troisième personne du pluriel de l’indicatif présent du verbe pénéplan
+pénéplaner			Transformer en pénéplaine.
+pénéplanera			Troisième personne du singulier du futur du verbe pénéplaner.
+pénéplanerai			Première personne du singulier du futur du verbe pénéplaner.
+pénéplaneraient			Troisième personne du pluriel du conditionnel présent du verbe pénépla
+pénéplanerais			Première personne du singulier du conditionnel présent du verbe pénépl
+pénéplanerait			Troisième personne du singulier du conditionnel présent du verbe pénép
+pénéplaneras			Deuxième personne du singulier du futur du verbe pénéplaner.
+pénéplanèrent			Troisième personne du pluriel du passé simple du verbe pénéplaner.
+pénéplanerez			Deuxième personne du pluriel du futur du verbe pénéplaner.
+pénéplaneriez			Deuxième personne du pluriel du conditionnel présent du verbe pénéplan
+pénéplanerions			Première personne du pluriel du conditionnel présent du verbe pénéplan
+pénéplanerons			Première personne du pluriel du futur du verbe pénéplaner.
+pénéplaneront			Troisième personne du pluriel du futur du verbe pénéplaner.
+pénéplanes			Deuxième personne du singulier de l’indicatif présent du verbe pénépla
+pénéplanés			Participe passé masculin pluriel du verbe pénéplaner.
+pénéplanez			Deuxième personne du pluriel de l’indicatif présent du verbe pénéplane
+pénéplaniez			Deuxième personne du pluriel de l’indicatif imparfait du verbe pénépla
+pénéplanions			Première personne du pluriel de l’indicatif imparfait du verbe pénépla
+pénéplanons			Première personne du pluriel de l’indicatif présent du verbe pénéplane
+pénéquet			Petite sieste.
+pénéquets			Pluriel de pénéquet.
+pènes			Pluriel de pène.
+pênes	pêne	noun	bolt, deadbolt	/pɛn/
+Pénestin			Commune française, située dans le département du Morbihan.
+pénestin		NP	Commune française, située dans le département du Morbihan.
+Pénestinois			Habitant de Pénestin, commune française située dans le département du 
+pénestinois		N	Habitant de Pénestin, commune française située dans le département du 
+Pénestinoise			Habitante de Pénestin, commune française située dans le département du
+pénestinoise		N	Habitante de Pénestin, commune française située dans le département du
+Pénestinoises			Pluriel de Pénestinoise.
+pénestinoises		flex-nom	Pluriel de Pénestinoise.
+Pénétangois			Habitant de Penetanguishene, ville de l’Ontario.
+pénétra	pénétrer	verb	to enter, to get in (to)	/pe.ne.tʁe/
+pénétrabilité		noun	penetrability
+pénétrabilités	pénétrabilité	noun	penetrability
+pénétrable		adj	penetrable	/pe.ne.tʁabl/
+pénétrables	pénétrable	adj	penetrable	/pe.ne.tʁabl/
+pénétrai	pénétrer	verb	to enter, to get in (to)	/pe.ne.tʁe/
+pénétraient	pénétrer	verb	to enter, to get in (to)	/pe.ne.tʁe/
+pénétrais	pénétrer	verb	to enter, to get in (to)	/pe.ne.tʁe/
+pénétrait	pénétrer	verb	to enter, to get in (to)	/pe.ne.tʁe/
+pénétrâmes	pénétrer	verb	to enter, to get in (to)	/pe.ne.tʁe/
+pénétramment		adv	penetratingly	/pe.ne.tʁa.mɑ̃/
+pénétrance			Espace de pénétration d’un objet.
+pénétrances			Pluriel de pénétrance.
+pénétrans			Masculin pluriel de pénétrant.
+pénétrant	pénétrer	verb	to enter, to get in (to)	/pe.ne.tʁe/
+pénétrante	pénétrant	adj	penetrant, penetrating	/pe.ne.tʁɑ̃/
+pénétrantes	pénétrant	adj	penetrant, penetrating	/pe.ne.tʁɑ̃/
+pénétrants	pénétrant	adj	penetrant, penetrating	/pe.ne.tʁɑ̃/
+pénétras	pénétrer	verb	to enter, to get in (to)	/pe.ne.tʁe/
+pénétrasse	pénétrer	verb	to enter, to get in (to)	/pe.ne.tʁe/
+pénétrassent	pénétrer	verb	to enter, to get in (to)	/pe.ne.tʁe/
+pénétrasses	pénétrer	verb	to enter, to get in (to)	/pe.ne.tʁe/
+pénétrassiez	pénétrer	verb	to enter, to get in (to)	/pe.ne.tʁe/
+pénétrassions	pénétrer	verb	to enter, to get in (to)	/pe.ne.tʁe/
+pénétrât	pénétrer	verb	to enter, to get in (to)	/pe.ne.tʁe/
+pénétrâtes	pénétrer	verb	to enter, to get in (to)	/pe.ne.tʁe/
+pénétrateur		N	Astronautique Fragment de sonde interplanétaire destiné à se planter s
+pénétrateurs		flex-nom	Pluriel de pénétrateur.
+pénétratif		adj	penetrative
+pénétratifs	pénétratif	adj	penetrative
+pénétration		noun	penetration	/pe.ne.tʁa.sjɔ̃/
+pénétrations	pénétration	noun	penetration	/pe.ne.tʁa.sjɔ̃/
+pénétrative	pénétratif	adj	penetrative
+pénétrativement		adv	penetratively	/pe.ne.tʁa.tiv.mɑ̃/
+pénétratives	pénétratif	adj	penetrative
+pénétratrice			Féminin singulier de pénétrateur.
+pénétratrices			Féminin pluriel de pénétrateur.
+pénètre	pénétrer	verb	to enter, to get in (to)	/pe.ne.tʁe/
+pénétré	pénétrer	verb	to enter, to get in (to)	/pe.ne.tʁe/
+pénétrée	pénétré	verb	past participle of pénétrer
+pénétrées	pénétré	verb	past participle of pénétrer
+pénètrent	pénétrer	verb	to enter, to get in (to)	/pe.ne.tʁe/
+pénétrer		verb	to enter, to get in (to)	/pe.ne.tʁe/
+pénètrera	pénétrer	verb	to enter, to get in (to)	/pe.ne.tʁe/
+pénétrera	pénétrer	verb	to enter, to get in (to)	/pe.ne.tʁe/
+pénètrerai	pénétrer	verb	to enter, to get in (to)	/pe.ne.tʁe/
+pénétrerai	pénétrer	verb	to enter, to get in (to)	/pe.ne.tʁe/
+pénètreraient	pénétrer	verb	to enter, to get in (to)	/pe.ne.tʁe/
+pénétreraient	pénétrer	verb	to enter, to get in (to)	/pe.ne.tʁe/
+pénètrerais	pénétrer	verb	to enter, to get in (to)	/pe.ne.tʁe/
+pénétrerais	pénétrer	verb	to enter, to get in (to)	/pe.ne.tʁe/
+pénètrerait	pénétrer	verb	to enter, to get in (to)	/pe.ne.tʁe/
+pénétrerait	pénétrer	verb	to enter, to get in (to)	/pe.ne.tʁe/
+pénètreras	pénétrer	verb	to enter, to get in (to)	/pe.ne.tʁe/
+pénétreras	pénétrer	verb	to enter, to get in (to)	/pe.ne.tʁe/
+pénétrèrent	pénétrer	verb	to enter, to get in (to)	/pe.ne.tʁe/
+pénètrerez	pénétrer	verb	to enter, to get in (to)	/pe.ne.tʁe/
+pénétrerez	pénétrer	verb	to enter, to get in (to)	/pe.ne.tʁe/
+pénètreriez	pénétrer	verb	to enter, to get in (to)	/pe.ne.tʁe/
+pénétreriez	pénétrer	verb	to enter, to get in (to)	/pe.ne.tʁe/
+pénètrerions	pénétrer	verb	to enter, to get in (to)	/pe.ne.tʁe/
+pénétrerions	pénétrer	verb	to enter, to get in (to)	/pe.ne.tʁe/
+pénètrerons	pénétrer	verb	to enter, to get in (to)	/pe.ne.tʁe/
+pénétrerons	pénétrer	verb	to enter, to get in (to)	/pe.ne.tʁe/
+pénètreront	pénétrer	verb	to enter, to get in (to)	/pe.ne.tʁe/
+pénétreront	pénétrer	verb	to enter, to get in (to)	/pe.ne.tʁe/
+pénètres	pénétrer	verb	to enter, to get in (to)	/pe.ne.tʁe/
+pénétrés	pénétré	verb	past participle of pénétrer
+pénétrez	pénétrer	verb	to enter, to get in (to)	/pe.ne.tʁe/
+pénétriez	pénétrer	verb	to enter, to get in (to)	/pe.ne.tʁe/
+pénétrions	pénétrer	verb	to enter, to get in (to)	/pe.ne.tʁe/
+pénétromètre		noun	penetrometer
+pénétromètres	pénétromètre	noun	penetrometer
+pénétrons	pénétrer	verb	to enter, to get in (to)	/pe.ne.tʁe/
+Penfeld			Fleuve côtier français du Finistère, qui arrose Brest.
+penfieldite			Sesqui-chlorure de plomb hydraté.
+Peng			Nom de famille.
+peng’im			Système de romanisation du teochew.
+Pengam			Village du pays de Galles situé dans le comté de Caerphilly.
+Penge			Nom de famille anglais.
+pengö			Ancienne monnaie hongroise de 1927 à 1946.
+pengös			Pluriel de pengö.
+Penguilais			Habitant de Penguily, commune française située dans le département des
+penguilais		N	Habitant de Penguily, commune française située dans le département des
+Penguilaise			Habitante de Penguily, commune française située dans le département de
+penguilaise		N	Habitante de Penguily, commune française située dans le département de
+Penguilaises			Pluriel de Penguilaise.
+penguilaises		flex-nom	Pluriel de Penguilaise.
+Penguily			Commune française, située dans le département des Côtes-d’Armor.
+penguily		NP	Commune française, située dans le département des Côtes-d'Armor.
+Penguin			Maison d’édition britannique.
+Penha		name	Penha (a municipality of Santa Catarina, Brazil)
+Penhaligon’s			Marque britannique de parfum créée en 1870.
+Penhars			Village et ancienne commune française, située dans le département du F
+Penhoët			Nom de famille.
+Penhow			Village du pays de Galles situé dans l’autorité unitaire de Newport.
+Penhurst			Paroisse civile d’Angleterre située dans le district de Rother.
+Péni			Ville de la province de Houet de la région des Hauts-Bassins au Burkin
+pénial		adj	penial	/pe.njal/
+péniale	pénial	adj	penial	/pe.njal/
+péniales	pénial	adj	penial	/pe.njal/
+péniaphobie		N	Peur de la pauvreté.
+péniaphobies			Pluriel de péniaphobie.
+péniaux	pénial	adj	penial	/pe.njal/
+pénibilisa			Troisième personne du singulier du passé simple de pénibiliser.
+pénibilisai			Première personne du singulier du passé simple de pénibiliser.
+pénibilisaient			Troisième personne du pluriel de l’imparfait de l’indicatif de pénibil
+pénibilisais			Première personne du singulier de l’imparfait de l’indicatif de pénibi
+pénibilisait			Troisième personne du singulier de l’imparfait de l’indicatif de pénib
+pénibilisâmes			Première personne du pluriel du passé simple de pénibiliser.
+pénibilisant			Participe présent de pénibiliser.
+pénibilisas			Deuxième personne du singulier du passé simple de pénibiliser.
+pénibilisasse			Première personne du singulier de l’imparfait du subjonctif de pénibil
+pénibilisassent			Troisième personne du pluriel de l’imparfait du subjonctif de pénibili
+pénibilisasses			Deuxième personne du singulier de l’imparfait du subjonctif de pénibil
+pénibilisassiez			Deuxième personne du pluriel de l’imparfait du subjonctif de pénibilis
+pénibilisassions			Première personne du pluriel de l’imparfait du subjonctif de pénibilis
+pénibilisât			Troisième personne du singulier de l’imparfait du subjonctif de pénibi
+pénibilisâtes			Deuxième personne du pluriel du passé simple de pénibiliser.
+pénibilise			Première personne du singulier du présent de l’indicatif de pénibilise
+pénibilisé			Participe passé masculin singulier de pénibiliser.
+pénibilisée			Participe passé féminin singulier de pénibiliser.
+pénibilisées			Participe passé féminin pluriel de pénibiliser.
+pénibilisent			Troisième personne du pluriel du présent de l’indicatif de pénibiliser
+pénibiliser			Donner un caractère pénible à (quelque chose).
+pénibilisera			Troisième personne du singulier du futur de pénibiliser.
+pénibiliserai			Première personne du singulier du futur de pénibiliser.
+pénibiliseraient			Troisième personne du pluriel du conditionnel présent de pénibiliser.
+pénibiliserais			Première personne du singulier du conditionnel présent de pénibiliser.
+pénibiliserait			Troisième personne du singulier du conditionnel présent de pénibiliser
+pénibiliseras			Deuxième personne du singulier du futur de pénibiliser.
+pénibilisèrent			Troisième personne du pluriel du passé simple de pénibiliser.
+pénibiliserez			Deuxième personne du pluriel du futur de pénibiliser.
+pénibiliseriez			Deuxième personne du pluriel du conditionnel présent de pénibiliser.
+pénibiliserions			Première personne du pluriel du conditionnel présent de pénibiliser.
+pénibiliserons			Première personne du pluriel du futur de pénibiliser.
+pénibiliseront			Troisième personne du pluriel du futur de pénibiliser.
+pénibilises			Deuxième personne du singulier du présent de l’indicatif de pénibilise
+pénibilisés			Participe passé masculin pluriel de pénibiliser.
+pénibilisez			Deuxième personne du pluriel du présent de l’indicatif de pénibiliser.
+pénibilisiez			Deuxième personne du pluriel de l’imparfait de l’indicatif de pénibili
+pénibilisions			Première personne du pluriel de l’imparfait de l’indicatif de pénibili
+pénibilisons			Première personne du pluriel du présent de l’indicatif de pénibiliser.
+pénibilité		noun	hardness, strenuousness, severity	/pe.ni.bi.li.te/
+pénibilités	pénibilité	noun	hardness, strenuousness, severity	/pe.ni.bi.li.te/
+pénible		adj	painful, hard, displeasing	/pe.nibl/
+péniblement		adv	horribly; awfully	/pe.ni.blə.mɑ̃/
+pénibles	pénible	adj	painful, hard, displeasing	/pe.nibl/
+Pénicaud			Nom de famille
+pénichard			Personne habitant dans une péniche.
+pénichards			Pluriel de pénichard.
+Peniche			Municipalité portugaise située dans le district de Leiria.
+péniche		noun	barge; pinnace	/pe.niʃ/
+péniche Freycinet			Péniche dont la taille est inférieure à 38,5 m de long sur 5,05 m de l
+péniches	péniche	noun	barge; pinnace	/pe.niʃ/
+péniches Freycinet			Pluriel de péniche Freycinet.
+pénichette			Petite péniche aménagée pour le tourisme fluvial.
+pénichettes			Pluriel de pénichette.
+pénicilines G			Pluriel de pénicilline G.
+pénicillamine		noun	penicillamine
+pénicillamines	pénicillamine	noun	penicillamine
+pénicillé		adj	penicillate	/pe.ni.si.le/
+pénicillée	pénicillé	adj	penicillate	/pe.ni.si.le/
+pénicillées	pénicillé	adj	penicillate	/pe.ni.si.le/
+pénicillés	pénicillé	adj	penicillate	/pe.ni.si.le/
+pénicilliforme			Qui a la forme d’un pinceau.
+pénicilliformes			Pluriel de pénicilliforme.
+pénicillinase		noun	penicillinase
+pénicillinases	pénicillinase	noun	penicillinase
+pénicilline		noun	penicillin	/pe.ni.si.lin/
+pénicilline A			Aminopénicilline.
+pénicilline G			Antibiotique de la classe des bêtalactamines, utilisable uniquement pa
+pénicilline M			Famille d’antibiotiques bactéricides ayant la particularité de ne pas 
+pénicilline retard			Antibiotique se résorbant lentement dans l’organisme.
+pénicilline V			Antibiotique de la classe des bêtalactamines, son spectre antibactérie
+pénicillines	pénicilline	noun	penicillin	/pe.ni.si.lin/
+pénicillines A			Pluriel de pénicilline A.
+pénicillines M			Pluriel de pénicilline M.
+pénicillino-résistance			Caractéristique de certains organismes à être résistant à l’action de 
+pénicillino-résistances			Pluriel de pénicillino-résistance.
+pénicillino-sensibilité			Caractéristique de certains organismes à être sensible à l’action de l
+pénicillino-sensibilités			Pluriel de pénicillino-sensibilité.
+pénicillium		noun	penicillium
+pénicilliums	pénicillium	noun	penicillium
+Penicuik			Ville d’Écosse située dans le Midlothian.
+Pénicullien			Habitant de Petit-Noir, commune française située dans le département d
+pénicullien		N	Habitant de Petit-Noir, commune française située dans le département d
+Pénicullienne			Habitante de Petit-Noir, commune française située dans le département 
+pénicullienne		N	Habitante de Petit-Noir, commune française située dans le département 
+Péniculliennes			Pluriel de Pénicullienne.
+péniculliennes		flex-nom	Pluriel de Pénicullienne.
+Péniculliens			Pluriel de Pénicullien.
+péniculliens		flex-nom	Pluriel de Pénicullien.
+pénide			Alphénic.
+pénidébarphilie		N	collection des péniches de débarquement.
+pénidébarphilies			Pluriel de pénidébarphilie.
+pénides			Pluriel de pénide.
+pénié			Pourvu d’un pénis.
+péniée			Féminin singulier de pénié.
+péniées			Féminin pluriel de pénié.
+Peniel			Village du pays de Galles situé dans le Carmarthenshire.
+pénien		adj	penile	/pe.njɛ̃/
+pénienne	pénien	adj	penile	/pe.njɛ̃/
+péniennes	pénien	adj	penile	/pe.njɛ̃/
+péniens	pénien	adj	penile	/pe.njɛ̃/
+péniés			Masculin pluriel de pénié.
+péniforme		adj	peniform	/pe.ni.fɔʁm/
+péniformes	péniforme	adj	peniform	/pe.ni.fɔʁm/
+Penig			Ville et commune d’Allemagne, située dans la Saxe.
+pénil		noun	mons veneris	/pe.nil/
+penille			Lisières de laine ou de coton qui entrent dans la confection des catal
+penilles			Pluriel de penille.
+pénils	pénil	noun	mons veneris	/pe.nil/
+Penin			Commune française, située dans le département du Pas-de-Calais.
+Pénin		name	a surname from Occitan
+penin		NP	Commune française, située dans le département du Pas-de-Calais.
+pening out
+Peninois			Habitant de Penin, commune française située dans le département du Pas
+peninois		N	Habitant de Penin, commune française située dans le département du Pas
+Peninoise			Habitante de Penin, commune française située dans le département du Pa
+peninoise		N	Habitante de Penin, commune française située dans le département du Pa
+Peninoises			Pluriel de Peninoise.
+peninoises		flex-nom	Pluriel de Peninoise.
+Péninou		name	a surname from Occitan
+péninsulaire		adj	peninsular	/pe.nɛ̃.sy.lɛʁ/
+péninsulaires	péninsulaire	adj	peninsular	/pe.nɛ̃.sy.lɛʁ/
+péninsularisa			Troisième personne du singulier du passé simple de péninsulariser.
+péninsularisai			Première personne du singulier du passé simple de péninsulariser.
+péninsularisaient			Troisième personne du pluriel de l’indicatif imparfait de péninsularis
+péninsularisais			Première personne du singulier de l’indicatif imparfait de péninsulari
+péninsularisait			Troisième personne du singulier de l’indicatif imparfait de péninsular
+péninsularisâmes			Première personne du pluriel du passé simple de péninsulariser.
+péninsularisant			Participe présent de péninsulariser.
+péninsularisas			Deuxième personne du singulier du passé simple de péninsulariser.
+péninsularisasse			Première personne du singulier de l’imparfait du subjonctif de péninsu
+péninsularisassent			Troisième personne du pluriel de l’imparfait du subjonctif de péninsul
+péninsularisasses			Deuxième personne du singulier de l’imparfait du subjonctif de péninsu
+péninsularisassiez			Deuxième personne du pluriel de l’imparfait du subjonctif de péninsula
+péninsularisassions			Première personne du pluriel de l’imparfait du subjonctif de péninsula
+péninsularisât			Troisième personne du singulier de l’imparfait du subjonctif de pénins
+péninsularisâtes			Deuxième personne du pluriel du passé simple de péninsulariser.
+péninsularise			Première personne du singulier de l’indicatif présent de péninsularise
+péninsularisé			Participe passé masculin singulier de péninsulariser.
+péninsularisée			Participe passé féminin singulier de péninsulariser.
+péninsularisées			Participe passé féminin pluriel de péninsulariser.
+péninsularisent			Troisième personne du pluriel de l’indicatif présent de péninsulariser
+péninsulariser			Donner un caractère péninsulaire à.
+péninsularisera			Troisième personne du singulier du futur de péninsulariser.
+péninsulariserai			Première personne du singulier du futur de péninsulariser.
+péninsulariseraient			Troisième personne du pluriel du conditionnel présent de péninsularise
+péninsulariserais			Première personne du singulier du conditionnel présent de péninsularis
+péninsulariserait			Troisième personne du singulier du conditionnel présent de péninsulari
+péninsulariseras			Deuxième personne du singulier du futur de péninsulariser.
+péninsularisèrent			Troisième personne du pluriel du passé simple de péninsulariser.
+péninsulariserez			Deuxième personne du pluriel du futur de péninsulariser.
+péninsulariseriez			Deuxième personne du pluriel du conditionnel présent de péninsulariser
+péninsulariserions			Première personne du pluriel du conditionnel présent de péninsulariser
+péninsulariserons			Première personne du pluriel du futur de péninsulariser.
+péninsulariseront			Troisième personne du pluriel du futur de péninsulariser.
+péninsularises			Deuxième personne du singulier de l’indicatif présent de péninsularise
+péninsularisés			Participe passé masculin pluriel de péninsulariser.
+péninsularisez			Deuxième personne du pluriel de l’indicatif présent de péninsulariser.
+péninsularisiez			Deuxième personne du pluriel de l’indicatif imparfait de péninsularise
+péninsularisions			Première personne du pluriel de l’indicatif imparfait de péninsularise
+péninsularisons			Première personne du pluriel de l’indicatif présent de péninsulariser.
+Péninsule			Péninsule Ibérique.
+péninsule		noun	peninsula	/pe.nɛ̃.syl/
+péninsule Antonio Varas			Péninsule d'environ 100 km de long située en face de la ville de au Ch
+péninsule Arabique			Vaste péninsule d’Asie entre la mer Rouge et le golfe Persique, compre
+péninsule arabique			Vaste péninsule d’Asie entre la mer Rouge et le golfe Persique, compre
+péninsule Coréenne			Péninsule en Asie de l’Est entre la mer Jaune et la mer du Japon, où s
+péninsule coréenne			.
+péninsule d’Ungava			Péninsule située à l'extrême nord du Québec, dans le territoire du Nun
+péninsule de Brunswick			Située à l’extrémité sud de l’Amérique, cette grande péninsule de 6200
+péninsule de Kinbourn			Péninsule au sud de l’Ukraine sur la mer Noire.
+Péninsule de Setúbal			Sous-région du Portugal.
+péninsule du Labrador			Péninsule de l’est du Canada.
+péninsule du Québec-Labrador			.
+péninsule Ibérienne			.
+péninsule Ibérique			Vaste péninsule au sud de l’Europe, composée principalement de l’Espag
+péninsule ibérique		name	Iberian Peninsula	/pe.nɛ̃.sy.l‿i.be.ʁik/
+péninsule italique			Péninsule formant la partie continentale de l’Italie.
+péninsule Muñoz Gamero			Située au sud du Chili cette péninsule est elle même découpée en plusi
+péninsules	péninsule	noun	peninsula	/pe.nɛ̃.syl/
+Peninver			Village d’Écosse situé dans le district d’Argyll and Bute.
+péniplastie			Opération visant à augmenter la circonférence du pénis tout en l'allon
+péniplasties			Pluriel de péniplastie.
+pénis		noun	penis	/pe.nis/
+pénis de chair			Pénis qui, lors d’une érection, change très peu de taille.
+pénis de mer			Nom vernaculaire de Urechis unicinctus espèce de ver annélide échiurie
+pénis de sang			Pénis qui, lors d’une érection, change significativement de taille en 
+pénis de Titan			Nom vernaculaire de Amorphophallus titanum, plante herbacé de la famil
+Penisa’r Waun			Village du pays de Galles situé dans l’autorité unitaire de Gwynedd.
+Peníscola			Commune d’Espagne, située dans la province de Castellón et la Communau
+Peñíscola			Commune d’Espagne, située dans la province de Castellón et la Communau
+péniscopie		noun	peniscopy	/pe.nis.kɔ.pi/
+péniscopies	péniscopie	noun	peniscopy	/pe.nis.kɔ.pi/
+pénisplication			Mansplaining.
+pénisplications			Pluriel de pénisplication.
+pénispliqua	pénispliquer	verb	mansplain	/pe.nis.pli.ke/
+pénispliquai	pénispliquer	verb	mansplain	/pe.nis.pli.ke/
+pénispliquaient	pénispliquer	verb	mansplain	/pe.nis.pli.ke/
+pénispliquais	pénispliquer	verb	mansplain	/pe.nis.pli.ke/
+pénispliquait	pénispliquer	verb	mansplain	/pe.nis.pli.ke/
+pénispliquâmes	pénispliquer	verb	mansplain	/pe.nis.pli.ke/
+pénispliquant	pénispliquer	verb	mansplain	/pe.nis.pli.ke/
+pénispliquas	pénispliquer	verb	mansplain	/pe.nis.pli.ke/
+pénispliquasse	pénispliquer	verb	mansplain	/pe.nis.pli.ke/
+pénispliquassent	pénispliquer	verb	mansplain	/pe.nis.pli.ke/
+pénispliquasses	pénispliquer	verb	mansplain	/pe.nis.pli.ke/
+pénispliquassiez	pénispliquer	verb	mansplain	/pe.nis.pli.ke/
+pénispliquassions	pénispliquer	verb	mansplain	/pe.nis.pli.ke/
+pénispliquât	pénispliquer	verb	mansplain	/pe.nis.pli.ke/
+pénispliquâtes	pénispliquer	verb	mansplain	/pe.nis.pli.ke/
+pénisplique	pénispliquer	verb	mansplain	/pe.nis.pli.ke/
+pénispliqué	pénispliquer	verb	mansplain	/pe.nis.pli.ke/
+pénispliquée			Participe passé féminin singulier de pénispliquer.
+pénispliquées			Participe passé féminin pluriel de pénispliquer.
+pénispliquent	pénispliquer	verb	mansplain	/pe.nis.pli.ke/
+pénispliquer		verb	mansplain	/pe.nis.pli.ke/
+pénispliquera	pénispliquer	verb	mansplain	/pe.nis.pli.ke/
+pénispliquerai	pénispliquer	verb	mansplain	/pe.nis.pli.ke/
+pénispliqueraient	pénispliquer	verb	mansplain	/pe.nis.pli.ke/
+pénispliquerais	pénispliquer	verb	mansplain	/pe.nis.pli.ke/
+pénispliquerait	pénispliquer	verb	mansplain	/pe.nis.pli.ke/
+pénispliqueras	pénispliquer	verb	mansplain	/pe.nis.pli.ke/
+pénispliquèrent	pénispliquer	verb	mansplain	/pe.nis.pli.ke/
+pénispliquerez	pénispliquer	verb	mansplain	/pe.nis.pli.ke/
+pénispliqueriez	pénispliquer	verb	mansplain	/pe.nis.pli.ke/
+pénispliquerions	pénispliquer	verb	mansplain	/pe.nis.pli.ke/
+pénispliquerons	pénispliquer	verb	mansplain	/pe.nis.pli.ke/
+pénispliqueront	pénispliquer	verb	mansplain	/pe.nis.pli.ke/
+pénispliques	pénispliquer	verb	mansplain	/pe.nis.pli.ke/
+pénispliqués			Participe passé masculin pluriel de pénispliquer.
+pénispliquez	pénispliquer	verb	mansplain	/pe.nis.pli.ke/
+pénispliquiez	pénispliquer	verb	mansplain	/pe.nis.pli.ke/
+pénispliquions	pénispliquer	verb	mansplain	/pe.nis.pli.ke/
+pénispliquons	pénispliquer	verb	mansplain	/pe.nis.pli.ke/
+Penissn			Nom de famille.
+Penistone			Ville d’Angleterre située dans le district de Barnsley.
+pénitence		noun	penance	/pe.ni.tɑ̃s/
+pénitencerie		N	Charge, fonction, dignité de pénitencier.
+pénitenceries			Pluriel de pénitencerie.
+pénitences	pénitence	noun	penance	/pe.ni.tɑ̃s/
+pénitenciaire			Graphie alternative fautive de pénitentiaire.
+pénitenciaires			Pluriel de pénitenciaire.
+pénitencier		noun	penitentiary, prison	/pe.ni.tɑ̃.sje/
+pénitencier militaire		LocN	Prison où sont enfermés les militaires condamnés à la réclusion.
+pénitencière			Féminin singulier de pénitencier.
+pénitencières			Féminin pluriel de pénitencier.
+pénitenciers	pénitencier	noun	penitentiary, prison	/pe.ni.tɑ̃.sje/
+pénitens			Pluriel de pénitent.
+pénitent		adj	penitent
+pénitente	pénitent	adj	penitent
+pénitentes	pénitent	adj	penitent
+pénitentiaire		adj	penitentiary	/pe.ni.tɑ̃.sjɛʁ/
+pénitentiaires	pénitentiaire	adj	penitentiary	/pe.ni.tɑ̃.sjɛʁ/
+pénitentiarisa			Troisième personne du singulier du passé simple de pénitentiariser.
+pénitentiarisai			Première personne du singulier du passé simple de pénitentiariser.
+pénitentiarisaient			Troisième personne du pluriel de l’indicatif imparfait de pénitentiari
+pénitentiarisais			Première personne du singulier de l’indicatif imparfait de pénitentiar
+pénitentiarisait			Troisième personne du singulier de l’indicatif imparfait de pénitentia
+pénitentiarisâmes			Première personne du pluriel du passé simple de pénitentiariser.
+pénitentiarisant			Participe présent de pénitentiariser.
+pénitentiarisas			Deuxième personne du singulier du passé simple de pénitentiariser.
+pénitentiarisasse			Première personne du singulier de l’imparfait du subjonctif de péniten
+pénitentiarisassent			Troisième personne du pluriel de l’imparfait du subjonctif de pénitent
+pénitentiarisasses			Deuxième personne du singulier de l’imparfait du subjonctif de péniten
+pénitentiarisassiez			Deuxième personne du pluriel de l’imparfait du subjonctif de pénitenti
+pénitentiarisassions			Première personne du pluriel de l’imparfait du subjonctif de pénitenti
+pénitentiarisât			Troisième personne du singulier de l’imparfait du subjonctif de pénite
+pénitentiarisâtes			Deuxième personne du pluriel du passé simple de pénitentiariser.
+pénitentiarise			Première personne du singulier de l’indicatif présent de pénitentiaris
+pénitentiarisé			Participe passé masculin singulier de pénitentiariser.
+pénitentiarisée			Participe passé féminin singulier de pénitentiariser.
+pénitentiarisées			Participe passé féminin pluriel de pénitentiariser.
+pénitentiarisent			Troisième personne du pluriel de l’indicatif présent de pénitentiarise
+pénitentiariser			Donner un caractère pénitentiaire à.
+pénitentiarisera			Troisième personne du singulier du futur de pénitentiariser.
+pénitentiariserai			Première personne du singulier du futur de pénitentiariser.
+pénitentiariseraient			Troisième personne du pluriel du conditionnel présent de pénitentiaris
+pénitentiariserais			Première personne du singulier du conditionnel présent de pénitentiari
+pénitentiariserait			Troisième personne du singulier du conditionnel présent de pénitentiar
+pénitentiariseras			Deuxième personne du singulier du futur de pénitentiariser.
+pénitentiarisèrent			Troisième personne du pluriel du passé simple de pénitentiariser.
+pénitentiariserez			Deuxième personne du pluriel du futur de pénitentiariser.
+pénitentiariseriez			Deuxième personne du pluriel du conditionnel présent de pénitentiarise
+pénitentiariserions			Première personne du pluriel du conditionnel présent de pénitentiarise
+pénitentiariserons			Première personne du pluriel du futur de pénitentiariser.
+pénitentiariseront			Troisième personne du pluriel du futur de pénitentiariser.
+pénitentiarises			Deuxième personne du singulier de l’indicatif présent de pénitentiaris
+pénitentiarisés			Participe passé masculin pluriel de pénitentiariser.
+pénitentiarisez			Deuxième personne du pluriel de l’indicatif présent de pénitentiariser
+pénitentiarisiez			Deuxième personne du pluriel de l’indicatif imparfait de pénitentiaris
+pénitentiarisions			Première personne du pluriel de l’indicatif imparfait de pénitentiaris
+pénitentiarisons			Première personne du pluriel de l’indicatif présent de pénitentiariser
+pénitentiaux		Adj	Qui appartient à la pénitence.
+pénitentiel		adj	penitential
+pénitentielle	pénitentiel	adj	penitential
+pénitentielles	pénitentiel	adj	penitential
+pénitentiels	pénitentiel	adj	penitential
+pénitentier			Variante orthographique considérée fautive de pénitencier.
+pénitentière			Faute d’orthographe courante pour pénitentiaire.
+pénitents	pénitent	adj	penitent
+pénitis			Inflammation de l'ensemble des tissus de la verge, avec ou sans suppur
+Pénivauxois			Habitant de Vaux-le-Pénil, commune française située dans le départemen
+pénivauxois		N	Habitant de Vaux-le-Pénil, commune française située dans le départemen
+Pénivauxoise			Habitante de Vaux-le-Pénil, commune française située dans le départeme
+pénivauxoise		N	Habitante de Vaux-le-Pénil, commune française située dans le départeme
+Pénivauxoises			Pluriel de Pénivauxoise.
+pénivauxoises		flex-nom	Pluriel de Pénivauxoise.
+Penjab			.
+penjabi		N	.
+penjing			Art chinois consistant à faire pousser des arbres et des plantes dans 
+Penketh			Paroisse civile d’Angleterre située dans le district de Warrington.
+Penkin			Nom de famille anglophone.
+Penkow			Commune d’Allemagne, située dans le Mecklembourg-Poméranie-Occidentale
+Penkridge			Paroisse civile d’Angleterre située dans le district de South Stafford
+Penkun			Ville et commune d’Allemagne, située dans le Mecklembourg-Poméranie-Oc
+penkyamp		N	Système de translittération pour écrire le cantonais avec l'alphabet l
+Penley			Village du pays de Galles situé dans l’autorité unitaire de Wrexham.
+Penllech			Village du pays de Galles situé dans l’autorité unitaire de Gwynedd.
+Penllergaer			Village du pays de Galles situé dans l’autorité unitaire de Swansea.
+Penllwyn			Village du Pays de Galles situé dans l’autorité unitaire de Caerphilly
+Penllyn			Village du pays de Galles situé dans le Vale of Glamorgan.
+Penly			Village et ancienne commune française, située dans le département de l
+penly		NP	Commune française, située dans le département de la Seine-Maritime.
+Penlyais			Habitant de Penly, commune française située dans le département de la 
+penlyais		N	Habitant de Penly, commune française située dans le département de la 
+Penlyaise			Habitante de Penly, commune française située dans le département de la
+penlyaise		N	Habitante de Penly, commune française située dans le département de la
+Penlyaises			Pluriel de Penlyaise.
+penlyaises		flex-nom	Pluriel de Penlyaise.
+Penmachno			Village du pays de Galles situé dans l’autorité unitaire de Conwy.
+Penmaenmawr			Ville du pays de Galles situé dans le comté de Conwy.
+Penmaenpool			Hameau du pays de Galles situé dans l’autorité unitaire de Gwynedd.
+Penmain			Village du pays de Galles situé dans le comté de Caerphilly.
+Penmarc’h			Variante de Penmarch, la commune française, située dans le département
+Penmarch			Commune française, située dans le département du Finistère.
+penmarch		NP	Commune française, située dans le département du Finistère.
+Penmarchais			Habitant de Penmarch, commune française située dans le département du 
+penmarchais		N	Habitant de Penmarch, commune française située dans le département du 
+Penmarchaise			Habitante de Penmarch, commune française située dans le département du
+penmarchaise		N	Habitante de Penmarch, commune française située dans le département du
+Penmarchaises			Pluriel de Penmarchaise.
+penmarchaises		flex-nom	Pluriel de Penmarchaise.
+Penmark			Village du pays de Galles situé dans le Vale of Glamorgan.
+Penmon			Village du pays de Galles situé dans l’île d’Anglesey.
+Penmorfa			Village du pays de Galles situé dans le Ceredigion.
+Penmynydd			Village du pays de Galles situé dans l’île d’Anglesey.
+Penn			Paroisse civile d’Angleterre située dans le district de Chiltern.
+Penn Sardin			Surnom donné aux habitants de Douarnenez (Finistère).
+penn-baz			Long bâton traditionnel breton, généralement en bois de houx ou de chê
+penn-soner			Compositeur et chef d’orchestre d’un ensemble de musique bretonne.
+penn-soners			Pluriel de penn-soner.
+penn-ty		N	Fermier breton qui payait son fermage en corvées.
+Penna in Teverina			Commune d’Italie de la province de Terni dans la région d’Ombrie.
+Penna San Giovanni			Commune d’Italie de la province de Macerata dans la région des Marches
+Penna Sant’Andrea			Commune d’Italie de la province de Teramo dans la région des Abruzzes.
+Pennabilli			Commune d’Italie de la province de Rimini dans la région d’Émilie-Roma
+pennache		N	Bouquet de plumes qu'on porte sur le chapeau, sur une coiffe, sur la t
+pennaches			Pluriel de pennache.
+Pennadomo			Commune d’Italie de la province de Chieti dans la région des Abruzzes.
+pennage		noun	feathery covering; plumage	/pɛ.naʒ/
+pennages	pennage	noun	feathery covering; plumage	/pɛ.naʒ/
+Pennais			Habitant de Labastide-de-Penne, commune française située dans le dépar
+pennais		N	Habitant de Labastide-de-Penne, commune française située dans le dépar
+Pennaise			Habitante de Labastide-de-Penne, commune française située dans le dépa
+pennaise		N	Habitante de Labastide-de-Penne, commune française située dans le dépa
+Pennaises			Pluriel de Pennaise.
+pennaises		flex-nom	Pluriel de Pennaise.
+Pennal			Village du pays de Galles situé dans le comté de Gwynedd.
+Pennan			Village d’Écosse situé dans l’Aberdeenshire.
+Pennanec’h			Nom de famille.
+Pennant			Village du pays de Galles situé dans le Ceredigion.
+Pennapiedimonte			Commune d’Italie de la province de Chieti dans la région des Abruzzes.
+Pennard			Village du pays de Galles situé dans l’autorité unitaire de Swansea.
+pennard		N	Canard à longue queue.
+pennards			Pluriel de pennard.
+pennati-			Penné, en forme de plume.
+pennatifide			Dont le limbe est penné et divisé.
+pennatifides			Pluriel de pennatifide.
+pennatilobé			Dont le limbe est penné et lobé.
+pennatilobée			Féminin singulier de pennatilobé.
+pennatilobées			Féminin pluriel de pennatilobé.
+pennatilobés			Masculin pluriel de pennatilobé.
+pennatipartite			Dont le limbe est penné et séparé.
+pennatiséqué		adj	pinnatisect
+pennatiséquée	pennatiséqué	adj	pinnatisect
+pennatiséquées	pennatiséqué	adj	pinnatisect
+pennatiséqués	pennatiséqué	adj	pinnatisect
+pennatule		N	Genre de polypiers libres de l'ordre des nageurs, dans lequel on disti
+pennatules			Pluriel de pennatule.
+pennatuliens		N	Famille de polypes, nus, fixés à un grand axe calcaire ou corné qui le
+Pennautier			Commune française, située dans le département de l’Aude.
+pennautier		NP	Commune française, située dans le département de l'Aude.
+Pennautierois			Habitant de Pennautier, commune française située dans le département d
+pennautierois		N	Habitant de Pennautier, commune française située dans le département d
+Pennautieroise			Habitante de Pennautier, commune française située dans le département 
+pennautieroise		N	Habitante de Pennautier, commune française située dans le département 
+Pennautieroises			Pluriel de Pennautieroise.
+pennautieroises		flex-nom	Pluriel de Pennautieroise.
+Pennavien			Habitant de Laplume, commune française située dans le département du L
+pennavien		N	Habitant de Laplume, commune française située dans le département du L
+Pennavienne			Habitante de Laplume, commune française située dans le département du 
+pennavienne		N	Habitante de Laplume, commune française située dans le département du 
+Pennaviennes			Pluriel de Pennavienne.
+pennaviennes		flex-nom	Pluriel de Pennavienne.
+Pennaviens			Pluriel de Pennavien.
+pennaviens		flex-nom	Pluriel de Pennavien.
+Penne			Nom de famille.
+penne		noun	large feather	/pɛn/
+penné		adj	pinnate	/pɛ.ne/
+Penne-d’Agenais			Commune française, située dans le département du Lot-et-Garonne.
+penne-d'agenais		NP	Commune française, située dans le département du Lot-et-Garonne.
+Pennec			Nom de famille.
+Pennedepiais			Habitant de Pennedepie, commune française située dans le département d
+pennedepiais		N	Habitant de Pennedepie, commune française située dans le département d
+Pennedepiaise			Habitante de Pennedepie, commune française située dans le département 
+pennedepiaise		N	Habitante de Pennedepie, commune française située dans le département 
+Pennedepiaises			Pluriel de Pennedepiaise.
+pennedepiaises		flex-nom	Pluriel de Pennedepiaise.
+Pennedepie			Commune française, située dans le département du Calvados.
+pennedepie		NP	Commune française, située dans le département du Calvados.
+pennée	penné	adj	pinnate	/pɛ.ne/
+pennées	penné	adj	pinnate	/pɛ.ne/
+Pennel			Nom de famille.
+Pennequin			Nom de famille.
+pennes	penne	noun	large feather	/pɛn/
+pennés	penné	adj	pinnate	/pɛ.ne/
+Pennes-le-Sec			Commune française, située dans le département de la Drôme.
+pennes-le-sec		NP	Commune française, située dans le département de la Drôme.
+Pennesières			Commune française du département de la Haute-Saône.
+Pennewitz			Commune d’Allemagne, située dans la Thuringe.
+pennicorne			Qui a des antennes pennées ou plumeuses.
+pennicornes			Pluriel de pennicorne.
+pennies		flex-nom	Pluriel de penny.
+penniforme		adj	penniform
+penniformes	penniforme	adj	penniform
+pennigéminé		Adj	Se dit d'une feuille décomposée, dont chacun des deux pétioles seconda
+Pennigsehl			Commune d’Allemagne, située dans la Basse-Saxe.
+pennine		noun	penninite (A double silicate of aluminium and magnesium)
+penninerve			Se dit des feuilles dont le pétiole se prolonge en une nervure moyenne
+penninerves			Pluriel de penninerve.
+Pennines			.
+pennines	pennine	noun	penninite (A double silicate of aluminium and magnesium)
+Penningsveer			Hameau des Pays-Bas situé dans la commune de Haarlemmerliede en Spaarn
+Pennington			Paroisse civile d’Angleterre située dans le district de South Lakeland
+pennipatte			Genre de demoiselles dont plusieurs espèces sont également appelées ag
+pennipatte blanchâtre			Espèce de demoiselle présente dans la moitié sud de la France.
+pennipatte bleuâtre			Espèce de demoiselle présente en Eurasie de la France à la Sibérie.
+pennipatte orangé			Espèce de demoiselle présente en France et dans la péninsule ibérique.
+pennipattes			Pluriel de pennipatte.
+pennipattes blanchâtres			Pluriel de pennipatte blanchâtre.
+pennipattes bleuâtres			Pluriel de pennipatte bleuâtre.
+pennipattes orangés			Pluriel de pennipatte orangé.
+Pennois			Habitant de La Penne, commune française située dans le département des
+pennois		N	Habitant de La Penne, commune française située dans le département des
+Pennoise			Habitante de La Penne, commune française située dans le département de
+pennoise		N	Habitante de La Penne, commune française située dans le département de
+Pennoises			Pluriel de Pennoise.
+pennoises		flex-nom	Pluriel de Pennoise.
+Pennol			Habitant de Penne, commune française située dans le département du Tar
+pennol		N	Habitant de Penne, commune française située dans le département du Tar
+Pennolle			Habitante de Penne, commune française située dans le département du Ta
+pennolle		N	Habitante de Penne, commune française située dans le département du Ta
+Pennolles			Pluriel de Pennolle.
+pennolles		flex-nom	Pluriel de Pennolle.
+Pennols			Pluriel de Pennol.
+pennols		flex-nom	Pluriel de Pennol.
+pennon		noun	pennon (triangular flag)	/pɛ.nɔ̃/
+pennonage		noun	the right to use a particular pennon
+pennonages	pennonage	noun	the right to use a particular pennon
+pennonceau			Pennon de taille plus réduite.
+pennonceaux			Pluriel de pennonceau.
+pennons	pennon	noun	pennon (triangular flag)	/pɛ.nɔ̃/
+pennsilfaanisch			Langue (ou dialecte) du haut-allemand parlée par les Amish dans certai
+Pennsylvanie		name	Pennsylvania (a state of the United States)	/pɛn.sil.va.ni/
+pennsylvanie		NP	État du côte de l'est, un des treize fondateurs des cinquante États-Un
+Pennsylvanien			Habitant de la Pennsylvanie ou qui en est originaire.
+pennsylvanien			Relatif à la Pennsylvanie.
+Pennsylvanienne			Habitante de la Pennsylvanie ou qui en est originaire.
+pennsylvanienne			Féminin singulier de pennsylvanien.
+Pennsylvaniennes			Pluriel de Pennsylvanienne.
+pennsylvaniennes			Féminin pluriel de pennsylvanien.
+Pennsylvaniens			Pluriel de Pennsylvanien.
+pennsylvaniens			Masculin pluriel de pennsylvanien.
+pennule		N	Petite plume à tige très courte.
+pennules			Pluriel de pennule.
+penny		noun	penny	/pɛ.ni/
+Pennyghael			Village d’Écosse situé dans le district d’Argyll and Bute.
+pennys	penny	noun	penny	/pɛ.ni/
+péno		noun	penalty	/pe.no/
+pénoche			Tir au but accordé à titre de réparation après une faute commise dans 
+pénoches			Pluriel de pénoche.
+Penol			Commune française, située dans le département de l’Isère.
+penol		NP	Commune française, située dans le département de l'Isère.
+pénologie		noun	penology
+pénologies	pénologie	noun	penology
+pénologique			Relatif à la pénologie.
+pénologiques			Pluriel de pénologique.
+Penolois			Habitant de Penol, commune française située dans le département de l’I
+penolois		N	Habitant de Penol, commune française située dans le département de l'I
+Penoloise			Habitante de Penol, commune française située dans le département de l’
+penoloise		N	Habitante de Penol, commune française située dans le département de l'
+Penoloises			Pluriel de Penoloise.
+penoloises		flex-nom	Pluriel de Penoloise.
+pénombral			De la nature de la pénombre.
+pénombrale			Féminin singulier de pénombral.
+pénombrales			Féminin pluriel de pénombral.
+pénombraux			Masculin pluriel de pénombral.
+penombre			Ancienne orthographe de pénombre.
+pénombre		noun	penumbra	/pe.nɔ̃bʁ/
+pénombré		Adj	Orné d'une pénombre.
+pénombrée			Féminin singulier de pénombré.
+pénombrées			Féminin pluriel de pénombré.
+penombres			Pluriel de penombre.
+pénombres	pénombre	noun	penumbra	/pe.nɔ̃bʁ/
+pénombrés			Masculin pluriel de pénombré.
+pénombreux		Adj	Qui appartient à la pénombre.
+penon		N	Girouette faite de petites plumes montées sur des morceaux de liège tr
+penons			Pluriel de .
+pénoplastie			Opération d’agrandissement du pénis ou de reconstruction partielle.
+pénoplastie d’allongement			Opération de chirurgie ayant pour but l’allongement du pénis (environ 
+pénoplasties			Pluriel de pénoplastie.
+pénoplasties d’allongement			Pluriel de pénoplastie d’allongement.
+pénos	péno	noun	penalty	/pe.no/
+Penot			Habitant du Puy-Notre-Dame, commune française située dans le départeme
+penot		N	Habitant du Puy-Notre-Dame, commune française située dans le départeme
+Penote			Habitante du Puy-Notre-Dame, commune française située dans le départem
+penote		N	Habitante du Puy-Notre-Dame, commune française située dans le départem
+Penotes			Pluriel de Penote.
+penotes		flex-nom	Pluriel de Penote.
+Penots			Pluriel de Penot.
+penots		flex-nom	Pluriel de Penot.
+Pénougué		name	a surname from Occitan
+Pénouilh		name	a surname from Occitan
+penouille			Épi de maïs.
+penouilles			Pluriel de penouille.
+pénoxaline			Substance phytosanitaire, de formule chimique , à usage d'herbicide de
+Penparc			Village du pays de Galles situé dans le Ceredigion.
+Penparcau			Village du pays de Galles situé dans le Ceredigion.
+Penpedairheol			Village du pays de Galles situé dans le comté de Caerphilly.
+Penpergwm			Village du pays de Galles situé dans le Monmouthshire.
+Penpont			Village d’Écosse situé dans le district de Dumfries and Galloway.
+Penrhiwceiber			Village du pays de Galles situé dans le Rhondda Cynon Taf.
+Penrhiwfer			Village du pays de Galles situé dans le Rhondda Cynon Taf.
+Penrhiwpal			Village du pays de Galles situé dans le Ceredigion.
+Penrhos			Village du pays de Galles situé dans le comté de Gwynedd.
+Penrhyn Bay			Ville du pays de Galles situé dans l’autorité unitaire de Conwy.
+Penrhyn-coch			Village du pays de Galles situé dans le Ceredigion.
+Penrhyndeudraeth			Ville du pays de Galles située dans le comté de Gwynedd.
+Penrhys			Village du pays de Galles situé dans le Rhondda Cynon Taf.
+Penrice			Hameau du pays de Galles situé dans l’autorité unitaire de Swansea.
+Penrith			Ville d’Angleterre située dans le district de Eden.
+Penrose			Nom de famille.
+Penryn			Ville d’Angleterre située dans le district de Cornouailles.
+Pensa			Ville de la province de Sanmatenga de la région du Centre-Nord au Burk
+pensa	penser	verb	to think, reflect, concentrate one's mind on something	/pɑ̃.se/
+pensable		adj	thinkable; considerable (worthy of being considered)	/pɑ̃.sabl/
+pensables	pensable	adj	thinkable; considerable (worthy of being considered)	/pɑ̃.sabl/
+pensacre		N	Nom vulgaire de l'oenanthe crocata, plante vénéneuse de la famille des
+pensacres			Pluriel de pensacre.
+pensai	penser	verb	to think, reflect, concentrate one's mind on something	/pɑ̃.se/
+pensaient	penser	verb	to think, reflect, concentrate one's mind on something	/pɑ̃.se/
+pensailla			Troisième personne du singulier du passé simple de pensailler.
+pensaillai			Première personne du singulier du passé simple de pensailler.
+pensaillaient			Troisième personne du pluriel de l’imparfait de l’indicatif de pensail
+pensaillais			Première personne du singulier de l’imparfait de l’indicatif de pensai
+pensaillait			Troisième personne du singulier de l’imparfait de l’indicatif de pensa
+pensaillâmes			Première personne du pluriel du passé simple de pensailler.
+pensaillant			Participe présent de pensailler.
+pensaillas			Deuxième personne du singulier du passé simple de pensailler.
+pensaillasse			Première personne du singulier de l’imparfait du subjonctif de pensail
+pensaillassent			Troisième personne du pluriel de l’imparfait du subjonctif de pensaill
+pensaillasses			Deuxième personne du singulier de l’imparfait du subjonctif de pensail
+pensaillassiez			Deuxième personne du pluriel de l’imparfait du subjonctif de pensaille
+pensaillassions			Première personne du pluriel de l’imparfait du subjonctif de pensaille
+pensaillât			Troisième personne du singulier de l’imparfait du subjonctif de pensai
+pensaillâtes			Deuxième personne du pluriel du passé simple de pensailler.
+pensaille			Première personne du singulier du présent de l’indicatif de pensailler
+pensaillé			Participe passé masculin singulier de pensailler.
+pensaillent			Troisième personne du pluriel du présent de l’indicatif de pensailler.
+pensailler			Penser un peu, sans effort soutenu ni objectif fixe.
+pensaillera			Troisième personne du singulier du futur de pensailler.
+pensaillerai			Première personne du singulier du futur de pensailler.
+pensailleraient			Troisième personne du pluriel du conditionnel présent de pensailler.
+pensaillerais			Première personne du singulier du conditionnel présent de pensailler.
+pensaillerait			Troisième personne du singulier du conditionnel présent de pensailler.
+pensailleras			Deuxième personne du singulier du futur de pensailler.
+pensaillèrent			Troisième personne du pluriel du passé simple de pensailler.
+pensaillerez			Deuxième personne du pluriel du futur de pensailler.
+pensailleriez			Deuxième personne du pluriel du conditionnel présent de pensailler.
+pensaillerions			Première personne du pluriel du conditionnel présent de pensailler.
+pensaillerons			Première personne du pluriel du futur de pensailler.
+pensailleront			Troisième personne du pluriel du futur de pensailler.
+pensailles			Deuxième personne du singulier du présent de l’indicatif de pensailler
+pensaillez			Deuxième personne du pluriel du présent de l’indicatif de pensailler.
+pensailliez			Deuxième personne du pluriel de l’imparfait de l’indicatif de pensaill
+pensaillions			Première personne du pluriel de l’imparfait de l’indicatif de pensaill
+pensaillons			Première personne du pluriel du présent de l’indicatif de pensailler.
+pensais	penser	verb	to think, reflect, concentrate one's mind on something	/pɑ̃.se/
+pensait	penser	verb	to think, reflect, concentrate one's mind on something	/pɑ̃.se/
+pensâmes	penser	verb	to think, reflect, concentrate one's mind on something	/pɑ̃.se/
+pensant	penser	verb	to think, reflect, concentrate one's mind on something	/pɑ̃.se/
+pensante	pensant	adj	thinking	/pɑ̃.sɑ̃/
+pensantes	pensant	adj	thinking	/pɑ̃.sɑ̃/
+pensants	pensant	adj	thinking	/pɑ̃.sɑ̃/
+pensarde			Cerveau, tête, pensée, mémoire.
+Pensarn			Village du pays de Galles situé dans l’autorité unitaire de Conwy.
+pensas	penser	verb	to think, reflect, concentrate one's mind on something	/pɑ̃.se/
+pensasse	penser	verb	to think, reflect, concentrate one's mind on something	/pɑ̃.se/
+pensassent	penser	verb	to think, reflect, concentrate one's mind on something	/pɑ̃.se/
+pensasses	penser	verb	to think, reflect, concentrate one's mind on something	/pɑ̃.se/
+pensassiez	penser	verb	to think, reflect, concentrate one's mind on something	/pɑ̃.se/
+pensassions	penser	verb	to think, reflect, concentrate one's mind on something	/pɑ̃.se/
+pensât	penser	verb	to think, reflect, concentrate one's mind on something	/pɑ̃.se/
+pensâtes	penser	verb	to think, reflect, concentrate one's mind on something	/pɑ̃.se/
+Pensax			Paroisse civile d’Angleterre située dans le district de Malvern Hills.
+pensco			Élève qui loge dans son établissement d’enseignement.
+penscos			Pluriel de pensco.
+pense	penser	verb	to think, reflect, concentrate one's mind on something	/pɑ̃.se/
+pensè	pensé	verb	inflection of penser:	/pɑ̃.se/
+pensé	penser	verb	to think, reflect, concentrate one's mind on something	/pɑ̃.se/
+pense-bête		noun	reminder	/pɑ̃s.bɛt/
+pense-bêtes	pense-bête	noun	reminder	/pɑ̃s.bɛt/
+pensè-je		LocV	Forme interrogative Je pense.
+pensé-je		LocV	Forme interrogative Je pense.
+pense-petit			Celui ou celle qui a des idées étroites et manque d'ambition.
+pense-petits			Pluriel de pense-petit.
+Pensée			Prénom féminin.
+pensée	pensé	verb	past participle of penser	/pɑ̃.se/
+pensée complexe			Approche épistémologique et transdisciplinaire développée par Edgar Mo
+pensée de groupe			Phénomène par lequel les membres d’un groupe, en quête d’harmonie et d
+pensée de Mao Zedong			Idéologie communiste telle que professée par ou ses adeptes.
+pensée de Xi Jinping			Idéologie qui suit les idées et pensées du dirigeant chinois .
+pensée décoloniale			Courant critique issu des épistémologies du Sud, qui remet en question
+pensée des champs			Espèce de pensée sauvage, plante herbacée à feuilles oblongues aux sti
+pensée désidérative			Le fait de .
+pensée en arborescence			Façon de réfléchir qui fait naître d’une idée plusieurs autres idées.
+pensée latérale		noun	lateral thinking	/pɑ̃.se la.te.ʁal/
+pensée magique		noun	magical thinking (the attribution of causal or synchronistic relations	/pɑ̃.se ma.ʒik/
+pensée positive		noun	positive thinking (focusing on thoughts of success, as a strategy for 	/pɑ̃.se po.zi.tiv/
+pensée sauvage			Synonyme de pensée des champs (espèce de plantes).
+pensée unique		noun	mainstream ideological conformism	/pɑ̃.se y.nik/
+penséepol			Police de la pensée.
+pensées	pensé	verb	past participle of penser	/pɑ̃.se/
+pensées de groupe			Pluriel de pensée de groupe.
+pensées de Mao Zedong			Pluriel de pensée de Mao Zedong.
+pensées de Xi Jinping			Pluriel de pensée de Xi Jinping.
+pensées décoloniales			Pluriel de pensée décoloniale.
+pensées des champs			Pluriel de pensée des champs.
+pensées désidératives			Pluriel de pensée désidérative.
+pensées magiques			Pluriel de pensée magique.
+pensées positives	pensée positive	noun	positive thinking (focusing on thoughts of success, as a strategy for 	/pɑ̃.se po.zi.tiv/
+pensées sauvages			Pluriel de pensée sauvage.
+Penselwood			Paroisse civile d’Angleterre située dans le district de South Somerset
+pensement			Pensée, action de penser.
+pensements			Pluriel de pensement.
+pensent	penser	verb	to think, reflect, concentrate one's mind on something	/pɑ̃.se/
+penser		verb	to think, reflect, concentrate one's mind on something	/pɑ̃.se/
+penser à mal		verb	to mean harm, to mean to hurt someone	/pɑ̃.se a mal/
+penser avec sa bite		verb	to think with one's little head, to think with one's cock, to think wi	/pɑ̃.se a.vɛk sa bit/
+penser avec sa queue		LocV	Ne penser qu'au sexe, en parlant d'un homme.
+penser bien			Avoir, notamment en matière de religion et de politique, des opinions 
+penser du mal		verb	to think ill of, to think badly of, to hold a bad opinion of	/pɑ̃.se dy mal/
+penser en dehors de la boîte			Penser différemment, de façon non conventionnelle ou selon une perspec
+penser mal			Avoir des opinions contraires à celles du locuteur et de son milieu, n
+penser tout haut			Faire connaître avec franchise, sans détour, sans réserve, ce qu’on a 
+pensera	penser	verb	to think, reflect, concentrate one's mind on something	/pɑ̃.se/
+penserai	penser	verb	to think, reflect, concentrate one's mind on something	/pɑ̃.se/
+penseraient	penser	verb	to think, reflect, concentrate one's mind on something	/pɑ̃.se/
+penserais	penser	verb	to think, reflect, concentrate one's mind on something	/pɑ̃.se/
+penserait	penser	verb	to think, reflect, concentrate one's mind on something	/pɑ̃.se/
+penseras	penser	verb	to think, reflect, concentrate one's mind on something	/pɑ̃.se/
+pensèrent	penser	verb	to think, reflect, concentrate one's mind on something	/pɑ̃.se/
+penserez	penser	verb	to think, reflect, concentrate one's mind on something	/pɑ̃.se/
+penseriez	penser	verb	to think, reflect, concentrate one's mind on something	/pɑ̃.se/
+penserions	penser	verb	to think, reflect, concentrate one's mind on something	/pɑ̃.se/
+penserons	penser	verb	to think, reflect, concentrate one's mind on something	/pɑ̃.se/
+penseront	penser	verb	to think, reflect, concentrate one's mind on something	/pɑ̃.se/
+pensers			Pluriel de penser.
+penses	penser	verb	to think, reflect, concentrate one's mind on something	/pɑ̃.se/
+pensés	pensé	verb	past participle of penser	/pɑ̃.se/
+penses-tu			Formule de dénégation, niant ce qui vient d’être énoncé ; valeur excla
+penseur		noun	thinker	/pɑ̃.sœʁ/
+penseurs	penseur	noun	thinker	/pɑ̃.sœʁ/
+penseuse		flex-nom	Féminin singulier de penseur.
+penseuses		flex-nom	Féminin pluriel de penseur.
+Penseyres			Nom de famille.
+pensez	penser	verb	to think, reflect, concentrate one's mind on something	/pɑ̃.se/
+pensez donc			Expression destinée à atténuer ou accentuer un fait selon la prononcia
+pensez voir			Allons donc.
+pensez-vous			Formule de dénégation, niant ce qui vient d’être énoncé ; valeur excla
+Penshurst			Paroisse civile d’Angleterre située dans le district de Sevenoaks.
+pensiez	penser	verb	to think, reflect, concentrate one's mind on something	/pɑ̃.se/
+pensif		adj	pensive, thoughtful	/pɑ̃.sif/
+pensifs	pensif	adj	pensive, thoughtful	/pɑ̃.sif/
+pensilfaanisch		N	Langue (ou dialecte) du haut-allemand parlée par les Amish dans certai
+pension		noun	a pension, regularly received payment	/pɑ̃.sjɔ̃/
+pension alimentaire		noun	maintenance allowance, child support	/pɑ̃.sjɔ̃ a.li.mɑ̃.tɛʁ/
+pension complète		noun	full board, American plan	/pɑ̃.sjɔ̃ kɔ̃.plɛt/
+pension de famille			Pension qui propose le gîte et le couvert, pour un prix modique.
+pension de réversion			Indemnité versée aux veuves ou aux veufs après la mort de leur conjoin
+pension marron			Maison de retraite clandestine.
+pensionna	pensionner	verb	to pension	/pɑ̃.sjɔ.ne/
+pensionnai	pensionner	verb	to pension	/pɑ̃.sjɔ.ne/
+pensionnaient	pensionner	verb	to pension	/pɑ̃.sjɔ.ne/
+pensionnaire		noun	boarder; lodger	/pɑ̃.sjɔ.nɛʁ/
+pensionnaires	pensionnaire	noun	boarder; lodger	/pɑ̃.sjɔ.nɛʁ/
+pensionnais	pensionner	verb	to pension	/pɑ̃.sjɔ.ne/
+pensionnait	pensionner	verb	to pension	/pɑ̃.sjɔ.ne/
+pensionnâmes	pensionner	verb	to pension	/pɑ̃.sjɔ.ne/
+pensionnant	pensionner	verb	to pension	/pɑ̃.sjɔ.ne/
+pensionnas	pensionner	verb	to pension	/pɑ̃.sjɔ.ne/
+pensionnasse	pensionner	verb	to pension	/pɑ̃.sjɔ.ne/
+pensionnassent	pensionner	verb	to pension	/pɑ̃.sjɔ.ne/
+pensionnasses	pensionner	verb	to pension	/pɑ̃.sjɔ.ne/
+pensionnassiez	pensionner	verb	to pension	/pɑ̃.sjɔ.ne/
+pensionnassions	pensionner	verb	to pension	/pɑ̃.sjɔ.ne/
+pensionnat		noun	boarding school	/pɑ̃.sjɔ.na/
+pensionnât	pensionner	verb	to pension	/pɑ̃.sjɔ.ne/
+pensionnâtes	pensionner	verb	to pension	/pɑ̃.sjɔ.ne/
+pensionnats	pensionnat	noun	boarding school	/pɑ̃.sjɔ.na/
+pensionne	pensionner	verb	to pension	/pɑ̃.sjɔ.ne/
+pensionné		verb	past participle of pensionner	/pɑ̃.sjɔ.ne/
+pensionnée	pensionné	verb	past participle of pensionner	/pɑ̃.sjɔ.ne/
+pensionnées	pensionné	verb	past participle of pensionner	/pɑ̃.sjɔ.ne/
+pensionnent	pensionner	verb	to pension	/pɑ̃.sjɔ.ne/
+pensionner		verb	to pension	/pɑ̃.sjɔ.ne/
+pensionnera	pensionner	verb	to pension	/pɑ̃.sjɔ.ne/
+pensionnerai	pensionner	verb	to pension	/pɑ̃.sjɔ.ne/
+pensionneraient	pensionner	verb	to pension	/pɑ̃.sjɔ.ne/
+pensionnerais	pensionner	verb	to pension	/pɑ̃.sjɔ.ne/
+pensionnerait	pensionner	verb	to pension	/pɑ̃.sjɔ.ne/
+pensionneras	pensionner	verb	to pension	/pɑ̃.sjɔ.ne/
+pensionnèrent	pensionner	verb	to pension	/pɑ̃.sjɔ.ne/
+pensionnerez	pensionner	verb	to pension	/pɑ̃.sjɔ.ne/
+pensionneriez	pensionner	verb	to pension	/pɑ̃.sjɔ.ne/
+pensionnerions	pensionner	verb	to pension	/pɑ̃.sjɔ.ne/
+pensionnerons	pensionner	verb	to pension	/pɑ̃.sjɔ.ne/
+pensionneront	pensionner	verb	to pension	/pɑ̃.sjɔ.ne/
+pensionnes	pensionner	verb	to pension	/pɑ̃.sjɔ.ne/
+pensionnés	pensionné	verb	past participle of pensionner	/pɑ̃.sjɔ.ne/
+pensionnez	pensionner	verb	to pension	/pɑ̃.sjɔ.ne/
+pensionniez	pensionner	verb	to pension	/pɑ̃.sjɔ.ne/
+pensionnions	pensionner	verb	to pension	/pɑ̃.sjɔ.ne/
+pensionnons	pensionner	verb	to pension	/pɑ̃.sjɔ.ne/
+pensions	pension	noun	a pension, regularly received payment	/pɑ̃.sjɔ̃/
+pensions alimentaires	pension alimentaire	noun	maintenance allowance, child support	/pɑ̃.sjɔ̃ a.li.mɑ̃.tɛʁ/
+pensions complètes	pension complète	noun	full board, American plan	/pɑ̃.sjɔ̃ kɔ̃.plɛt/
+pensions de famille			Pluriel de pension de famille.
+pensions de réversion			Pluriel de pension de réversion.
+pensions marrons			Pluriel de pension marron.
+pensive		adj	feminine singular of pensif
+pensivement		adv	pensively, thoughtfully
+pensives	pensif	adj	pensive, thoughtful	/pɑ̃.sif/
+pensivité		N	Caractère pensif.
+pensivités			Pluriel de pensivité.
+pensoir			Endroit où on se réfugie pour réfléchir, pour penser.
+pensoirs			Pluriel de pensoir.
+pensois			Ancienne forme de pensais, deuxième personne du singulier de l’indicat
+Pensol			Commune française du département de la Haute-Vienne.
+pensons	penser	verb	to think, reflect, concentrate one's mind on something	/pɑ̃.se/
+pensota			Troisième personne du singulier du passé simple de pensoter.
+pensotai			Première personne du singulier du passé simple de pensoter.
+pensotaient			Troisième personne du pluriel de l’indicatif imparfait de pensoter.
+pensotais			Première personne du singulier de l’indicatif imparfait de pensoter.
+pensotait			Troisième personne du singulier de l’indicatif imparfait de pensoter.
+pensotâmes			Première personne du pluriel du passé simple de pensoter.
+pensotant			Participe présent de pensoter.
+pensotas			Deuxième personne du singulier du passé simple de pensoter.
+pensotasse			Première personne du singulier de l’imparfait du subjonctif de pensote
+pensotassent			Troisième personne du pluriel de l’imparfait du subjonctif de pensoter
+pensotasses			Deuxième personne du singulier de l’imparfait du subjonctif de pensote
+pensotassiez			Deuxième personne du pluriel de l’imparfait du subjonctif de pensoter.
+pensotassions			Première personne du pluriel de l’imparfait du subjonctif de pensoter.
+pensotât			Troisième personne du singulier de l’imparfait du subjonctif de pensot
+pensotâtes			Deuxième personne du pluriel du passé simple de pensoter.
+pensote			Première personne du singulier de l’indicatif présent de pensoter.
+pensoté			Participe passé masculin singulier de pensoter.
+pensotée			Participe passé féminin singulier de pensoter.
+pensotées			Participe passé féminin pluriel de pensoter.
+pensotent			Troisième personne du pluriel de l’indicatif présent de pensoter.
+pensoter			Penser plus ou moins.
+pensotera			Troisième personne du singulier du futur de pensoter.
+pensoterai			Première personne du singulier du futur de pensoter.
+pensoteraient			Troisième personne du pluriel du conditionnel présent de pensoter.
+pensoterais			Première personne du singulier du conditionnel présent de pensoter.
+pensoterait			Troisième personne du singulier du conditionnel présent de pensoter.
+pensoteras			Deuxième personne du singulier du futur de pensoter.
+pensotèrent			Troisième personne du pluriel du passé simple de pensoter.
+pensoterez			Deuxième personne du pluriel du futur de pensoter.
+pensoteriez			Deuxième personne du pluriel du conditionnel présent de pensoter.
+pensoterions			Première personne du pluriel du conditionnel présent de pensoter.
+pensoterons			Première personne du pluriel du futur de pensoter.
+pensoteront			Troisième personne du pluriel du futur de pensoter.
+pensotes			Deuxième personne du singulier de l’indicatif présent de pensoter.
+pensotés			Participe passé masculin pluriel de pensoter.
+pensotez			Deuxième personne du pluriel de l’indicatif présent de pensoter.
+pensotiez			Deuxième personne du pluriel de l’indicatif imparfait de pensoter.
+pensotions			Première personne du pluriel de l’indicatif imparfait de pensoter.
+pensotons			Première personne du pluriel de l’indicatif présent de pensoter.
+pensotta		flex-verb	Troisième personne du singulier du passé simple du verbe pensotter.
+pensottai		flex-verb	Première personne du singulier du passé simple du verbe pensotter.
+pensottaient		flex-verb	Troisième personne du pluriel de l'indicatif imparfait du verbe pensot
+pensottais		flex-verb	Première personne du singulier de l'indicatif imparfait du verbe penso
+pensottait		flex-verb	Troisième personne du singulier de l'indicatif imparfait du verbe pens
+pensottâmes		flex-verb	Première personne du pluriel du passé simple du verbe pensotter.
+pensottant		flex-verb	Participe présent du verbe pensotter.
+pensottas		flex-verb	Deuxième personne du singulier du passé simple du verbe pensotter.
+pensottasse		flex-verb	Première personne du singulier de l'imparfait du subjonctif du verbe p
+pensottassent		flex-verb	Troisième personne du pluriel de l'imparfait du subjonctif du verbe pe
+pensottasses		flex-verb	Deuxième personne du singulier de l'imparfait du subjonctif du verbe p
+pensottassiez		flex-verb	Deuxième personne du pluriel de l'imparfait du subjonctif du verbe pen
+pensottassions		flex-verb	Première personne du pluriel de l'imparfait du subjonctif du verbe pen
+pensottât		flex-verb	Troisième personne du singulier de l'imparfait du subjonctif du verbe 
+pensottâtes		flex-verb	Deuxième personne du pluriel du passé simple du verbe pensotter.
+pensotte		flex-verb	Première personne du singulier de l'indicatif présent du verbe pensott
+pensotté		flex-verb	Participe passé masculin singulier du verbe pensotter.
+pensottée			Participe passé féminin singulier de pensotter.
+pensottées			Participe passé féminin pluriel de pensotter.
+pensottent		flex-verb	Troisième personne du pluriel de l'indicatif présent du verbe pensotte
+pensotter		V	Penser chétivement.
+pensottera		flex-verb	Troisième personne du singulier du futur du verbe pensotter.
+pensotterai		flex-verb	Première personne du singulier du futur du verbe pensotter.
+pensotteraient		flex-verb	Troisième personne du pluriel du conditionnel présent du verbe pensott
+pensotterais		flex-verb	Première personne du singulier du conditionnel présent du verbe pensot
+pensotterait		flex-verb	Troisième personne du singulier du conditionnel présent du verbe penso
+pensotteras		flex-verb	Deuxième personne du singulier du futur du verbe pensotter.
+pensottèrent		flex-verb	Troisième personne du pluriel du passé simple du verbe pensotter.
+pensotterez		flex-verb	Deuxième personne du pluriel du futur du verbe pensotter.
+pensotteriez		flex-verb	Deuxième personne du pluriel du conditionnel présent du verbe pensotte
+pensotterions		flex-verb	Première personne du pluriel du conditionnel présent du verbe pensotte
+pensotterons		flex-verb	Première personne du pluriel du futur du verbe pensotter.
+pensotteront		flex-verb	Troisième personne du pluriel du futur du verbe pensotter.
+pensottes		flex-verb	Deuxième personne du singulier de l'indicatif présent du verbe pensott
+pensottés			Participe passé masculin pluriel de pensotter.
+pensottez		flex-verb	Deuxième personne du pluriel de l'indicatif présent du verbe pensotter
+pensottiez		flex-verb	Deuxième personne du pluriel de l'indicatif imparfait du verbe pensott
+pensottions		flex-verb	Première personne du pluriel de l'indicatif imparfait du verbe pensott
+pensottons		flex-verb	Première personne du pluriel de l'indicatif présent du verbe pensotter
+penstemon			Plante de la famille des Scrofulariacées, elle comprend de nombreuses 
+penstémon			Plante herbacée (souvent vivace) du genre Penstemon (Plantaginacées), 
+penstemons			Pluriel de penstemon.
+penstémons			Pluriel de penstémon.
+Penstrowed			Village du Pays de Galles situé dans le comté de Powys.
+pensum		noun	pensum (at school); lines (UK)	/pɛ̃.sɔm/
+pensums	pensum	noun	pensum (at school); lines (UK)	/pɛ̃.sɔm/
+pent-		prefix	pent-: alternative form of penta- used before a vowel	/pɛ̃t/
+penta rhei			Tout coule, tout passe.
+penta-		prefix	penta-	/pɛ̃.ta/
+Penta-Acquatella			Commune française du département de la Haute-Corse.
+penta-cœur			Qui comporte cinq cœurs.
+penta-cœurs			Pluriel de penta-cœur.
+penta-continental			Qui appartient à cinq continents.
+penta-continentale			Féminin singulier de penta-continental.
+penta-continentales			Féminin pluriel de penta-continental.
+penta-continentaux			Masculin pluriel de penta-continental.
+penta-core			Variante de penta-cœur.
+penta-cores			Pluriel de penta-core.
+Penta-di-Casinca			Commune française, située dans le département de la Haute-Corse.
+penta-di-casinca		NP	Commune française, située dans le département de la Haute-Corse.
+pentacène		noun	pentacene	/pɛ̃.ta.sɛn/
+pentacènes	pentacène	noun	pentacene	/pɛ̃.ta.sɛn/
+pentacératops			Grand dinosaure herbivore.
+pentachloré			Qualifie un composé organique qui porte cinq atomes de chlore.
+pentachloronitrobenzène			Substance phytosanitaire, de formule chimique , à usage de fongicide c
+pentachlorure		noun	pentachloride	/pɛ̃.ta.klɔ.ʁyʁ/
+pentachlorures	pentachlorure	noun	pentachloride	/pɛ̃.ta.klɔ.ʁyʁ/
+pentachlorxylon			Corps quaternaire, l'un des produits qu'on obtient en faisant agir l'a
+pentachlorxylons			Pluriel de pentachlorxylon.
+pentachore			Objet à quatre dimensions analogue à un tétraèdre, construit à partir 
+pentachores			Pluriel de pentachore.
+pentacle		noun	pentacle	/pɛ̃.takl/
+pentacles	pentacle	noun	pentacle	/pɛ̃.takl/
+pentacontaèdre			Polyèdre ayant cinquante faces.
+pentacontaèdres			Pluriel de pentacontaèdre.
+pentacontane		N	Hydrocarbure saturé de la famille des paraffines, aux nombreux isomère
+pentacontanes			Pluriel de pentacontane.
+pentacoque			Composé de cinq coques.
+pentacoques			Pluriel de pentacoque.
+pentacorde		noun	pentachord (instrument)	/pɛ̃.ta.kɔʁd/
+pentacordes	pentacorde	noun	pentachord (instrument)	/pɛ̃.ta.kɔʁd/
+pentacorne			Startup évaluée à plus de 50 milliard de dollars et qui est financée p
+pentacornes			Pluriel de pentacorne.
+pentacosane		N	Hydrocarbure saturé de la famille des paraffines, aux nombreux isomère
+pentacosanes			Pluriel de pentacosane.
+pentacosanoïque			…
+pentacosanoïques			Pluriel de pentacosanoïque.
+pentacosiomédimne			Citoyen athénien dont les revenus agricoles sont au moins égaux à 500 
+pentacosiomédimnes			Pluriel de pentacosiomédimne.
+pentacrostiche		N	Vers disposés de telle sorte qu'on y trouve cinq fois le nom qui fait 
+pentacrostiches			Pluriel de pentacrostiche.
+pentacyclique			Caractérise une fleur dont les pièces florales sont disposées sur cinq
+pentacycliques			Pluriel de pentacyclique.
+pentacycloanammoxique			…
+pentacycloanammoxiques			Pluriel de pentacycloanammoxique.
+pentadactyle		adj	pentadactyl	/pɛ̃.ta.dak.til/
+pentadactyles	pentadactyle	adj	pentadactyl	/pɛ̃.ta.dak.til/
+pentadactylie			Fait de posséder cinq doigts ou orteils aux extrémités des membres.
+pentadactylies			Pluriel de pentadactylie.
+pentade			Groupe de cinq unités, quinte.
+pentadécagone		noun	pentadecagon	/pɛ̃.ta.de.ka.ɡɔn/
+pentadécagones	pentadécagone	noun	pentadecagon	/pɛ̃.ta.de.ka.ɡɔn/
+pentadécane		noun	pentadecane	/pɛ̃.ta.de.kan/
+pentadécanes	pentadécane	noun	pentadecane	/pɛ̃.ta.de.kan/
+pentadécanoïque		adj	pentadecanoic	/pɛ̃.ta.de.ka.nɔ.ik/
+pentadécanoïques	pentadécanoïque	adj	pentadecanoic	/pɛ̃.ta.de.ka.nɔ.ik/
+pentadécyle			…
+pentadécyles			Pluriel de pentadécyle.
+pentadécylique		adj	pentadecylic	/pɛ̃.ta.de.si.lik/
+pentadécyliques	pentadécylique	adj	pentadecylic	/pɛ̃.ta.de.si.lik/
+pentadelphe		Adj	Se dit des étamines réunies en cinq paquets.
+pentadelphes			Pluriel de pentadelphe.
+pentades			Pluriel de pentade.
+pentadiamant			Variété allotropique théorique du carbone plus dur que le diamant.
+pentadiamants			Pluriel de pentadiamant.
+pentadiène			Hydrocarbure de formule C5H8 dont il existe plusieurs isomères.
+pentadiènes			Pluriel de pentadiène.
+pentadimensionnel			Relatif à cinq dimensions.
+pentadimensionnelle			Féminin singulier de pentadimensionnel.
+pentadimensionnelles			Féminin pluriel de pentadimensionnel.
+pentadimensionnels			Masculin pluriel de pentadimensionnel.
+pentadrachme		N	Antiquité Monnaie grecque, qui était d'argent et qui valait cinq drach
+pentadrachmes			Pluriel de pentadrachme.
+pentadyname		Adj	Se dit d'une plante qui a dix étamines, dont cinq plus longues que les
+pentaèdre		noun	pentahedron	/pɛ̃.ta.ɛdʁ/
+pentaèdres	pentaèdre	noun	pentahedron	/pɛ̃.ta.ɛdʁ/
+pentaène		noun	pentaene	/pɛ̃.ta.ɛn/
+pentaènes	pentaène	noun	pentaene	/pɛ̃.ta.ɛn/
+pentaérythritol		noun	pentaerythritol	/pɛ̃.ta.e.ʁi.tʁi.tɔl/
+pentafluorure		noun	pentafluoride	/pɛ̃.ta.fly.ɔ.ʁyʁ/
+pentafluorure de chlore			Composé chimique de formule , gazeux dans des conditions normales de t
+pentafluorures	pentafluorure	noun	pentafluoride	/pɛ̃.ta.fly.ɔ.ʁyʁ/
+pentaglotte		Adj	Philologie Qui est écrit en cinq langues.
+pentaglottes			Pluriel de pentaglotte.
+pentagonal		adj	pentagonal	/pɛ̃.ta.ɡɔ.nal/
+pentagonale	pentagonal	adj	pentagonal	/pɛ̃.ta.ɡɔ.nal/
+pentagonales	pentagonal	adj	pentagonal	/pɛ̃.ta.ɡɔ.nal/
+pentagonalité			Caractéristique intrinsèque d'un pentagone ou des objets pentagonaux.
+pentagonalités			Pluriel de pentagonalité.
+pentagonaux	pentagonal	adj	pentagonal	/pɛ̃.ta.ɡɔ.nal/
+Pentagone		name	Pentagon (the headquarters of the United States of America's Departmen	/pɛ̃.ta.ɡɔn/
+pentagone		noun	pentagon (a polygon with five sides and five angles)	/pɛ̃.ta.ɡɔn/
+pentagones	pentagone	noun	pentagon (a polygon with five sides and five angles)	/pɛ̃.ta.ɡɔn/
+pentagonisa			Troisième personne du singulier du passé simple de pentagoniser.
+pentagonisai			Première personne du singulier du passé simple de pentagoniser.
+pentagonisaient			Troisième personne du pluriel de l’indicatif imparfait de pentagoniser
+pentagonisais			Première personne du singulier de l’indicatif imparfait de pentagonise
+pentagonisait			Troisième personne du singulier de l’indicatif imparfait de pentagonis
+pentagonisâmes			Première personne du pluriel du passé simple de pentagoniser.
+pentagonisant			Participe présent de pentagoniser.
+pentagonisas			Deuxième personne du singulier du passé simple de pentagoniser.
+pentagonisasse			Première personne du singulier de l’imparfait du subjonctif de pentago
+pentagonisassent			Troisième personne du pluriel de l’imparfait du subjonctif de pentagon
+pentagonisasses			Deuxième personne du singulier de l’imparfait du subjonctif de pentago
+pentagonisassiez			Deuxième personne du pluriel de l’imparfait du subjonctif de pentagoni
+pentagonisassions			Première personne du pluriel de l’imparfait du subjonctif de pentagoni
+pentagonisât			Troisième personne du singulier de l’imparfait du subjonctif de pentag
+pentagonisâtes			Deuxième personne du pluriel du passé simple de pentagoniser.
+pentagonise			Première personne du singulier de l’indicatif présent de pentagoniser.
+pentagonisé			Participe passé masculin singulier de pentagoniser.
+pentagonisée			Participe passé féminin singulier de pentagoniser.
+pentagonisées			Participe passé féminin pluriel de pentagoniser.
+pentagonisent			Troisième personne du pluriel de l’indicatif présent de pentagoniser.
+pentagoniser			Donner une forme de pentagone à.
+pentagonisera			Troisième personne du singulier du futur de pentagoniser.
+pentagoniserai			Première personne du singulier du futur de pentagoniser.
+pentagoniseraient			Troisième personne du pluriel du conditionnel présent de pentagoniser.
+pentagoniserais			Première personne du singulier du conditionnel présent de pentagoniser
+pentagoniserait			Troisième personne du singulier du conditionnel présent de pentagonise
+pentagoniseras			Deuxième personne du singulier du futur de pentagoniser.
+pentagonisèrent			Troisième personne du pluriel du passé simple de pentagoniser.
+pentagoniserez			Deuxième personne du pluriel du futur de pentagoniser.
+pentagoniseriez			Deuxième personne du pluriel du conditionnel présent de pentagoniser.
+pentagoniserions			Première personne du pluriel du conditionnel présent de pentagoniser.
+pentagoniserons			Première personne du pluriel du futur de pentagoniser.
+pentagoniseront			Troisième personne du pluriel du futur de pentagoniser.
+pentagonises			Deuxième personne du singulier de l’indicatif présent de pentagoniser.
+pentagonisés			Participe passé masculin pluriel de pentagoniser.
+pentagonisez			Deuxième personne du pluriel de l’indicatif présent de pentagoniser.
+pentagonisiez			Deuxième personne du pluriel de l’indicatif imparfait de pentagoniser.
+pentagonisions			Première personne du pluriel de l’indicatif imparfait de pentagoniser.
+pentagonisons			Première personne du pluriel de l’indicatif présent de pentagoniser.
+pentagramme		noun	pentagram	/pɛ̃.ta.ɡʁam/
+pentagrammes		noun	plural of pentagramme
+pentagrammique			Qui est un pentagramme, qui est relatif à un pentagramme.
+pentagrammiques			Pluriel de pentagrammique.
+pentagyne		Adj	Qui a cinq pistils.
+pentagynie		N	Dans le système de Linné, nom de cinq ordres qui comprennent les plant
+pentagynies			Pluriel de pentagynie.
+pentagynique		Adj	Qui appartient à la pentagynie.
+pentagyniques			Pluriel de pentagynique.
+pentahydrate			Composé qui contient 5 molécules d'eau de constitution.
+pentahydraté		adj	pentahydrated	/pɛ̃.ta.i.dʁa.te/
+pentahydratée	pentahydraté	adj	pentahydrated	/pɛ̃.ta.i.dʁa.te/
+pentahydratées	pentahydraté	adj	pentahydrated	/pɛ̃.ta.i.dʁa.te/
+pentahydrates			Pluriel de pentahydrate.
+pentahydratés	pentahydraté	adj	pentahydrated	/pɛ̃.ta.i.dʁa.te/
+pentaïeul			Père, mère du quadrisaïeul ou de la quadrisaïeule.
+pentaïeuls			Pluriel de pentaïeul.
+pentaïeux			Pluriel de pentaïeul.
+pental			Sorte d'anesthésique.
+pentalingue			Quintilingue.
+pentalingues			Pluriel de pentalingue.
+pentalobe			Qualifie un tournevis à cinq branches arrondies.
+pentalobes			Pluriel de pentalobe.
+pentalogie			Séance théâtrale composée de cinq pièces dramatiques liées entre elles
+pentalogies			Pluriel de pentalogie.
+pentalpha			Pentagramme composé de cinq alphas superposés à différents angles de r
+pentalphas			Pluriel de pentalpha.
+pentals			Pluriel de pental.
+pentamère		noun	pentamer	/pɛ̃.ta.mɛʁ/
+pentamères	pentamère	noun	pentamer	/pɛ̃.ta.mɛʁ/
+pentamérisa	pentamériser	verb	to pentamerize	/pɛ̃.ta.me.ʁi.ze/
+pentamérisai	pentamériser	verb	to pentamerize	/pɛ̃.ta.me.ʁi.ze/
+pentamérisaient	pentamériser	verb	to pentamerize	/pɛ̃.ta.me.ʁi.ze/
+pentamérisais	pentamériser	verb	to pentamerize	/pɛ̃.ta.me.ʁi.ze/
+pentamérisait	pentamériser	verb	to pentamerize	/pɛ̃.ta.me.ʁi.ze/
+pentamérisâmes	pentamériser	verb	to pentamerize	/pɛ̃.ta.me.ʁi.ze/
+pentamérisant		verb	present participle of pentamériser
+pentamérisas	pentamériser	verb	to pentamerize	/pɛ̃.ta.me.ʁi.ze/
+pentamérisasse	pentamériser	verb	to pentamerize	/pɛ̃.ta.me.ʁi.ze/
+pentamérisassent	pentamériser	verb	to pentamerize	/pɛ̃.ta.me.ʁi.ze/
+pentamérisasses	pentamériser	verb	to pentamerize	/pɛ̃.ta.me.ʁi.ze/
+pentamérisassiez	pentamériser	verb	to pentamerize	/pɛ̃.ta.me.ʁi.ze/
+pentamérisassions	pentamériser	verb	to pentamerize	/pɛ̃.ta.me.ʁi.ze/
+pentamérisât	pentamériser	verb	to pentamerize	/pɛ̃.ta.me.ʁi.ze/
+pentamérisâtes	pentamériser	verb	to pentamerize	/pɛ̃.ta.me.ʁi.ze/
+pentamérise	pentamériser	verb	to pentamerize	/pɛ̃.ta.me.ʁi.ze/
+pentamérisé		verb	past participle of pentamériser
+pentamérisée	pentamérisé	verb	past participle of pentamériser
+pentamérisées	pentamérisé	verb	past participle of pentamériser
+pentamérisent	pentamériser	verb	to pentamerize	/pɛ̃.ta.me.ʁi.ze/
+pentamériser		verb	to pentamerize	/pɛ̃.ta.me.ʁi.ze/
+pentamérisera	pentamériser	verb	to pentamerize	/pɛ̃.ta.me.ʁi.ze/
+pentamériserai	pentamériser	verb	to pentamerize	/pɛ̃.ta.me.ʁi.ze/
+pentamériseraient	pentamériser	verb	to pentamerize	/pɛ̃.ta.me.ʁi.ze/
+pentamériserais	pentamériser	verb	to pentamerize	/pɛ̃.ta.me.ʁi.ze/
+pentamériserait	pentamériser	verb	to pentamerize	/pɛ̃.ta.me.ʁi.ze/
+pentamériseras	pentamériser	verb	to pentamerize	/pɛ̃.ta.me.ʁi.ze/
+pentamérisèrent	pentamériser	verb	to pentamerize	/pɛ̃.ta.me.ʁi.ze/
+pentamériserez	pentamériser	verb	to pentamerize	/pɛ̃.ta.me.ʁi.ze/
+pentamériseriez	pentamériser	verb	to pentamerize	/pɛ̃.ta.me.ʁi.ze/
+pentamériserions	pentamériser	verb	to pentamerize	/pɛ̃.ta.me.ʁi.ze/
+pentamériserons	pentamériser	verb	to pentamerize	/pɛ̃.ta.me.ʁi.ze/
+pentamériseront	pentamériser	verb	to pentamerize	/pɛ̃.ta.me.ʁi.ze/
+pentamérises	pentamériser	verb	to pentamerize	/pɛ̃.ta.me.ʁi.ze/
+pentamérisés	pentamérisé	verb	past participle of pentamériser
+pentamérisez	pentamériser	verb	to pentamerize	/pɛ̃.ta.me.ʁi.ze/
+pentamérisiez	pentamériser	verb	to pentamerize	/pɛ̃.ta.me.ʁi.ze/
+pentamérisions	pentamériser	verb	to pentamerize	/pɛ̃.ta.me.ʁi.ze/
+pentamérisons	pentamériser	verb	to pentamerize	/pɛ̃.ta.me.ʁi.ze/
+pentamestre			Espace de cinq mois consécutifs.
+pentamestres			Pluriel de pentamestre.
+pentamestriel			Qui se produit une fois tous les cinq mois.
+pentamestrielle			Féminin singulier de pentamestriel.
+pentamestrielles			Féminin pluriel de pentamestriel.
+pentamestriels			Masculin pluriel de pentamestriel.
+pentaméthylène		noun	pentamethylene	/pɛ̃.ta.me.ti.lɛn/
+pentamètre		noun	pentameter	/pɛ̃.ta.mɛtʁ/
+pentamètres	pentamètre	noun	pentameter	/pɛ̃.ta.mɛtʁ/
+pentamoteur			Équipé de cinq moteurs.
+pentamoteurs			Pluriel de pentamoteur.
+pentamotrice			Féminin singulier de pentamoteur.
+pentamotrices			Féminin pluriel de pentamoteur.
+pentanamine			Synonyme de pentylamine.
+pentandre		Adj	Qui a cinq étamines.
+pentandres			Pluriel de pentandre.
+pentandrie		N	Classe du système de Linné, qui renferme les plantes dont la fleur a c
+pentandries			Pluriel de pentandrie.
+pentandrique			Qui appartient à la pentandrie.
+pentandriques			Pluriel de pentandrique.
+pentane		noun	pentane	/pɛ̃.tan/
+pentanes	pentane	noun	pentane	/pɛ̃.tan/
+pentanochlore			Substance phytosanitaire, de formule chimique , à usage d'herbicide de
+pentanoïque		adj	pentanoic	/pɛ̃.ta.nɔ.ik/
+pentanoïques	pentanoïque	adj	pentanoic	/pɛ̃.ta.nɔ.ik/
+pentanol			Alcool amylique.
+pentanols			Pluriel de pentanol.
+pentanôme			Polynôme composé de cinq monômes.
+pentanômes			Pluriel de pentanôme.
+pentaoxyde		noun	pentoxide	/pɛ̃.ta.ɔk.sid/
+pentaoxyde d’azote			Synonyme de .
+pentaoxyde de diazote			Composé chimique très oxydant, instable et dangereux, de formule ; c’e
+pentaoxydes	pentaoxyde	noun	pentoxide	/pɛ̃.ta.ɔk.sid/
+pentapétale		adj	pentapetalous	/pɛ̃.ta.pe.tal/
+pentapétales	pentapétale	adj	pentapetalous	/pɛ̃.ta.pe.tal/
+pentaphone			Groupe de cinq notes de musique, de cinq sons.
+pentaphones			Pluriel de pentaphone.
+pentaphonique			Composé de cinq sons.
+pentaphoniques			Pluriel de pentaphonique.
+pentaphylle		adj	pentaphyllous	/pɛ̃.ta.fil/
+pentaphylles	pentaphylle	adj	pentaphyllous	/pɛ̃.ta.fil/
+pentaploïde			Qui possède 5 jeux complets de chromosomes (5n).
+pentaploïdes			Pluriel de pentaploïde.
+pentaploïdie			Fait d’être pentaploïde.
+pentaploïdies			Pluriel de pentaploïdie.
+pentapode			Créature qui possède cinq pattes.
+pentapodes			Pluriel de pentapode.
+pentapodie		noun	pentapody	/pɛ̃.ta.pɔ.di/
+pentapodies	pentapodie	noun	pentapody	/pɛ̃.ta.pɔ.di/
+pentapole		noun	pentapolis	/pɛ̃.ta.pɔl/
+pentapoles	pentapole	noun	pentapolis	/pɛ̃.ta.pɔl/
+pentapotent			Se dit d'un nombre multipotent à la puissance cinq.
+pentapotents			Pluriel de pentapotent.
+pentaptote		Adj	Grammaire Se dit des noms qui ont cinq terminaisons différentes dans l
+pentaptotes			Pluriel de pentaptote.
+pentaquark		noun	pentaquark	/pɛ̃.ta.kwaʁk/
+pentaquarks	pentaquark	noun	pentaquark	/pɛ̃.ta.kwaʁk/
+pentaradié			Qui est composé de cinq rayons.
+pentaradiée			Féminin singulier de pentaradié.
+pentaradiées			Féminin pluriel de pentaradié.
+pentaradiés			Masculin pluriel de pentaradié.
+pentarchat		N	Dignité de pentarque; durée de ses fonctions.
+pentarchats			Pluriel de pentarchat.
+pentarchie		noun	pentarchy	/pɛ̃.taʁ.ʃi/
+pentarchies	pentarchie	noun	pentarchy	/pɛ̃.taʁ.ʃi/
+pentarchique		adj	pentarchic	/pɛ̃.taʁ.ʃik/
+pentarchiques	pentarchique	adj	pentarchic	/pɛ̃.taʁ.ʃik/
+Pentaron			Habitant de Villard-Reymond, commune française située dans le départem
+pentaron		N	Habitant de Villard-Reymond, commune française située dans le départem
+Pentarone			Habitante de Villard-Reymond, commune française située dans le départe
+pentarone		N	Habitante de Villard-Reymond, commune française située dans le départe
+Pentarones			Pluriel de Pentarone.
+pentarones		flex-nom	Pluriel de Pentarone.
+Pentarons			Pluriel de Pentaron.
+pentarons		flex-nom	Pluriel de Pentaron.
+pentarque		N	Membre d'une pentarchie.
+pentarques			Pluriel de pentarque.
+pentasaccharide			Oligosaccharide composé par cinq saccharides.
+pentasaccharides			Pluriel de pentasaccharide.
+pentasépale		Adj	Qui est composé de cinq sépales.
+pentasépales			Pluriel de pentasépale.
+pentasomie			Anomalie génétique caractérisée par la présence d'un chromosome en cin
+pentasomies			Pluriel de pentasomie.
+pentasperme		adj	pentaspermous	/pɛ̃.ta.spɛʁm/
+pentaspermes	pentasperme	adj	pentaspermous	/pɛ̃.ta.spɛʁm/
+pentastique			Qui est disposé sur cinq rangs, cinq lignes.
+pentastiques			Pluriel de pentastique.
+pentastome		Adj	Qui a cinq bouches ou cinq ouvertures.
+pentastomes			Pluriel de pentastome.
+pentastyle		adj	pentastyle	/pɛ̃.tas.til/
+pentastyles	pentastyle	adj	pentastyle	/pɛ̃.tas.til/
+pentasulfure		noun	pentasulfide	/pɛ̃.ta.zyl.fyʁ/
+pentasulfure d’antimoine			Composé chimique inorganique de formule brute .
+pentasulfures	pentasulfure	noun	pentasulfide	/pɛ̃.ta.zyl.fyʁ/
+pentasyllabe			Composé de cinq syllabes.
+pentasyllabes			Pluriel de pentasyllabe.
+pentasyllabique			Composé de cinq syllabes.
+pentasyllabiques			Pluriel de pentasyllabique.
+Pentateuque			Ensemble des cinq premiers livres de la Bible (Genèse, Exode, Lévitiqu
+pentateuque		N	Division des maladies externes en cinq classes (plaies, ulcères, tumeu
+pentateuques		flex-nom	Forme plurielle de pentateuque.
+pentathionique		adj	pentathionic	/pɛ̃.ta.tjɔ.nik/
+pentathioniques	pentathionique	adj	pentathionic	/pɛ̃.ta.tjɔ.nik/
+pentathle		N	Antiquité Nom collectif qui désigne la réunion de cinq espèces de jeux
+pentathles			Pluriel de pentathle.
+pentathlon		noun	pentathlon (discipline made up of five events)	/pɛ̃.tat.lɔ̃/
+pentathlon des neiges		noun	snow pentathlon (a five-leg five-sport race involving vélo (“bicycling	/pɛ̃.tat.lɔ̃ de nɛʒ/
+pentathlon moderne			Épreuve sportive constituée de cinq disciplines : l’escrime, la natati
+pentathlonien			Participant à un pentathlon.
+pentathlonienne			Participante à un pentathlon antique.
+pentathloniennes			Pluriel de pentathlonienne.
+pentathloniens			Pluriel de pentathlonien.
+pentathlons	pentathlon	noun	pentathlon (discipline made up of five events)	/pɛ̃.tat.lɔ̃/
+pentathlons des neiges	pentathlon des neiges	noun	snow pentathlon (a five-leg five-sport race involving vélo (“bicycling	/pɛ̃.tat.lɔ̃ de nɛʒ/
+pentathlons modernes			Pluriel de pentathlon moderne.
+pentation			Opération consistant à un empilement de tétrations.
+pentations			Pluriel de pentation.
+pentatome		noun	pentatomid	/pɛ̃.ta.tɔm/
+pentatomes	pentatome	noun	pentatomid	/pɛ̃.ta.tɔm/
+pentatomicité			Qualité d’un atome pentatomique.
+pentatomicités			Pluriel de pentatomicité.
+pentatomique		adj	pentatomic	/pɛ̃.ta.tɔ.mik/
+pentatomiques	pentatomique	adj	pentatomic	/pɛ̃.ta.tɔ.mik/
+pentatonique		adj	pentatonic	/pɛ̃.ta.tɔ.nik/
+pentatoniquement			De manière .
+pentatoniques	pentatonique	adj	pentatonic	/pɛ̃.ta.tɔ.nik/
+pentatriacontanoïque		adj	pentatriacontanoic	/pɛ̃.ta.tʁi.ja.kɔ̃.ta.nɔ.ik/
+pentatriacontanoïques	pentatriacontanoïque	adj	pentatriacontanoic	/pɛ̃.ta.tʁi.ja.kɔ̃.ta.nɔ.ik/
+pentavalent		adj	pentavalent	/pɛ̃.ta.va.lɑ̃/
+pentavalente	pentavalent	adj	pentavalent	/pɛ̃.ta.va.lɑ̃/
+pentavalentement		adv	pentavalently	/pɛ̃.ta.va.lɑ̃t.mɑ̃/
+pentavalentes	pentavalent	adj	pentavalent	/pɛ̃.ta.va.lɑ̃/
+pentavalents	pentavalent	adj	pentavalent	/pɛ̃.ta.va.lɑ̃/
+pentazole		N	Azole de formule chimique brute HN5.
+pente		noun	slope	/pɑ̃t/
+pente d’eau			Dispositif permettant à un bateau de franchir un important dénivelé, g
+pente de la vague			Face avant de la vague, sur laquelle un aquaplanchiste évolue.
+pente glissante		noun	slippery slope	/pɑ̃t ɡli.sɑ̃t/
+pente savonneuse		noun	slippery slope	/pɑ̃t sa.vɔ.nøz/
+pentécontarchie		noun	pentecontarchy	/pɛ̃.te.kɔ̃.taʁ.ʃi/
+pentécontarchies	pentécontarchie	noun	pentecontarchy	/pɛ̃.te.kɔ̃.taʁ.ʃi/
+pentécontarque		noun	pentecontarch (the commander of a platoon of fifty men)	/pɛ̃.te.kɔ̃.taʁk/
+pentécontarques	pentécontarque	noun	pentecontarch (the commander of a platoon of fifty men)	/pɛ̃.te.kɔ̃.taʁk/
+pentécontère		N	Bateau de guerre à cinquante rameurs.
+pentécontères			Pluriel de pentécontère.
+pentécontore			Variante de pentécontère.
+pentécontores			Pluriel de pentécontore.
+pentécostaire			Relatif à la Pentecôte.
+pentécostaires			Pluriel de pentécostaire.
+Pentecôte		name	Pentecost, Whitsunday (Whit Sunday, Whitsun)	/pɑ̃t.kot/
+pentecôte		N	Fête chrétienne célébrée le cinquantième jour après Pâques, en mémoire
+Pentecôtes			Pluriel de Pentecôte.
+pentecôtes			Pluriel de pentecôte.
+pentecôtisme		noun	Pentecostalism (a Protestant evangelical Christian religious movement)	/pɑ̃t.ko.tism/
+pentecôtismes	pentecôtisme	noun	Pentecostalism (a Protestant evangelical Christian religious movement)	/pɑ̃t.ko.tism/
+pentecôtiste		adj	Pentecostal	/pɑ̃t.ko.tist/
+pentecôtistes	pentecôtiste	adj	Pentecostal	/pɑ̃t.ko.tist/
+Pentecôtois			Habitant de Rivière-Pentecôte, ancienne municipalité québécoise, désor
+pentédécagone		noun	pentadecagon	/pɛ̃.te.de.ka.ɡɔn/
+pentédécagones	pentédécagone	noun	pentadecagon	/pɛ̃.te.de.ka.ɡɔn/
+pentélique		adj	Pentelic	/pɛ̃.te.lik/
+pentéliques	pentélique	adj	Pentelic	/pɛ̃.te.lik/
+pentenne		N	Pêche Sorte de nasse ou de filet qui termine les bourdigues, et qui em
+pentennes			Pluriel de pentenne.
+pentère			Quinquérème.
+pentères			Pluriel de pentère.
+pentes	pente	noun	slope	/pɑ̃t/
+pentes d’eau			Pluriel de pente d’eau.
+Pentes de la Croix-Rousse			Quartier de Lyon situé entre les Terreaux et la Croix-Rousse.
+pentes de la Croix-Rousse			Quartier de Lyon situé entre les Terreaux et la Croix-Rousse.
+pentes de vagues			Pluriel de pente de la vague.
+pentes glissantes	pente glissante	noun	slippery slope	/pɑ̃t ɡli.sɑ̃t/
+pentes savonneuses	pente savonneuse	noun	slippery slope	/pɑ̃t sa.vɔ.nøz/
+pentest			Test d’intrusion.
+pentesta			Troisième personne du singulier du passé simple de pentester.
+pentestai			Première personne du singulier du passé simple de pentester.
+pentestaient			Troisième personne du pluriel de l’imparfait de l’indicatif de pentest
+pentestais			Première personne du singulier de l’imparfait de l’indicatif de pentes
+pentestait			Troisième personne du singulier de l’imparfait de l’indicatif de pente
+pentestâmes			Première personne du pluriel du passé simple de pentester.
+pentestant			Participe présent de pentester.
+pentestas			Deuxième personne du singulier du passé simple de pentester.
+pentestasse			Première personne du singulier de l’imparfait du subjonctif de pentest
+pentestassent			Troisième personne du pluriel de l’imparfait du subjonctif de penteste
+pentestasses			Deuxième personne du singulier de l’imparfait du subjonctif de pentest
+pentestassiez			Deuxième personne du pluriel de l’imparfait du subjonctif de pentester
+pentestassions			Première personne du pluriel de l’imparfait du subjonctif de pentester
+pentestât			Troisième personne du singulier de l’imparfait du subjonctif de pentes
+pentestâtes			Deuxième personne du pluriel du passé simple de pentester.
+penteste			Première personne du singulier du présent de l’indicatif de pentester.
+pentesté			Participe passé masculin singulier de pentester.
+pentestée			Participe passé féminin singulier de pentester.
+pentestées			Participe passé féminin pluriel de pentester.
+pentestent			Troisième personne du pluriel du présent de l’indicatif de pentester.
+pentester			Personne chargée de tester la sécurité d’un système d’information.
+pentestera			Troisième personne du singulier du futur de pentester.
+pentesterai			Première personne du singulier du futur de pentester.
+pentesteraient			Troisième personne du pluriel du conditionnel présent de pentester.
+pentesterais			Première personne du singulier du conditionnel présent de pentester.
+pentesterait			Troisième personne du singulier du conditionnel présent de pentester.
+pentesteras			Deuxième personne du singulier du futur de pentester.
+pentestèrent			Troisième personne du pluriel du passé simple de pentester.
+pentesterez			Deuxième personne du pluriel du futur de pentester.
+pentesteriez			Deuxième personne du pluriel du conditionnel présent de pentester.
+pentesterions			Première personne du pluriel du conditionnel présent de pentester.
+pentesterons			Première personne du pluriel du futur de pentester.
+pentesteront			Troisième personne du pluriel du futur de pentester.
+pentesters			Pluriel de pentester.
+pentestes			Deuxième personne du singulier du présent de l’indicatif de pentester.
+pentestés			Participe passé masculin pluriel de pentester.
+pentesteur			.
+pentesteurs			Pluriel de pentesteur.
+pentestez			Deuxième personne du pluriel du présent de l’indicatif de pentester.
+pentestiez			Deuxième personne du pluriel de l’imparfait de l’indicatif de penteste
+pentestions			Première personne du pluriel de l’imparfait de l’indicatif de penteste
+pentestons			Première personne du pluriel du présent de l’indicatif de pentester.
+pentests			Pluriel de pentest.
+pentétéride		noun	penteteris	/pɛ̃.te.te.ʁid/
+pentétérides	pentétéride	noun	penteteris	/pɛ̃.te.te.ʁid/
+pentétérique		adj	penteteric	/pɛ̃.te.te.ʁik/
+pentétériques	pentétérique	adj	penteteric	/pɛ̃.te.te.ʁik/
+Pentewan			village de la côte sud des Cornouailles au Royaume-Uni, situé à l’embo
+Pentewan Valley			Paroisse civile d’Angleterre située en Cornouailles.
+Penthalaz			Commune du canton de Vaud en Suisse.
+Penthaz			Commune du canton de Vaud en Suisse.
+penthémimère			Composé de deux pieds et demi.
+penthémimères			Pluriel de penthémimère.
+penthéraphobie			Aversion pour les belles-mères.
+penthéraphobies			Pluriel de penthéraphobie.
+Penthéréaz			Commune du canton de Vaud en Suisse.
+penthière		N	Secteur géographique attribué à un service douanier dans lequel celui-
+penthières			Pluriel de penthière.
+Penthièvre			Pays traditionnel de la Bretagne, situé à l’est et au sud de Saint-Bri
+penthiobarbital		adj	alternative spelling of penthotal	/pɛ̃.tjɔ.baʁ.bi.tal/
+penthiobarbitale	penthiobarbital	adj	alternative spelling of penthotal	/pɛ̃.tjɔ.baʁ.bi.tal/
+penthiobarbitales	penthiobarbital	adj	alternative spelling of penthotal	/pɛ̃.tjɔ.baʁ.bi.tal/
+penthiobarbitals			Pluriel de penthiobarbital.
+penthiobarbitaux	penthiobarbital	adj	alternative spelling of penthotal	/pɛ̃.tjɔ.baʁ.bi.tal/
+penthode		noun	alternative spelling of pentode	/pɛ̃.tɔd/
+penthodes	penthode	noun	alternative spelling of pentode	/pɛ̃.tɔd/
+Penthotal			Nom commercial du thiopental sodique.
+penthotal		N	Sérum de vérité.
+penthouse
+penthouses			Pluriel de penthouse.
+penthrite			Puissant explosif avec un facteur de puissance de 1,66.
+penthrites			Pluriel de penthrite.
+pentière			Variante de pantière.
+pentières			Pluriel de pentière.
+pentiern			Chef suprême des gaulois, roi.
+pentierns			Pluriel de pentiern.
+pentification			Fait d’augmenter sa pente en parlant d’une courbe.
+pentifications			Pluriel de pentification.
+Pentir			Communauté du Pays de Galles située dans le comté de Gwynedd.
+Pentium			Microprocesseur d’architecture x86, introduit par , en 1993.
+Pentiums			Pluriel de Pentium.
+pentlandite			Sulfure de fer et de nickel de formule .
+pentlandites			Pluriel de pentlandite.
+Pentling			Commune d’Allemagne, située en Bavière.
+Pentlow			Village d’Angleterre situé dans le district de Braintree.
+Pentney			Paroisse civile d’Angleterre située dans le district de King’s Lynn an
+pentobarbital			Barbiturique utilisé comme anesthésique, comme somnifère, ou pour l’eu
+pentobarbitals			Pluriel de pentobarbital.
+pentode		noun	pentode	/pɛ̃.tɔd/
+pentode à vide			Tube électronique possédant cinq électrodes
+pentodes	pentode	noun	pentode	/pɛ̃.tɔd/
+pentodes à vide			Pluriel de pentode à vide.
+pentol			Glycol, (polyalcool) possédant cinq groupements hydroxyles.
+Pentolais			Habitant de Penta-di-Casinca, commune française située dans le départe
+pentolais		N	Habitant de Penta-di-Casinca, commune française située dans le départe
+Pentolaise			Habitante de Penta-di-Casinca, commune française située dans le départ
+pentolaise		N	Habitante de Penta-di-Casinca, commune française située dans le départ
+Pentolaises			Pluriel de Pentolaise.
+pentolaises		flex-nom	Pluriel de Pentolaise.
+pentols			Pluriel de pentol.
+Penton Grafton			Paroisse civile d’Angleterre située dans le district de Test Valley.
+Penton Mewsey			Paroisse civile d’Angleterre située dans le district de Test Valley.
+Pentone			Commune d’Italie de la province de Catanzaro dans la région de Calabre
+Pentonville			Prison située dans la banlieue de Londres.
+pentose		noun	pentose	/pɛ̃.toz/
+pentoses	pentose	noun	pentose	/pɛ̃.toz/
+Pentothal			Nom commercial du thiopental sodique.
+pentoufle			.
+pentoufles			Pluriel de pentoufle.
+pentoxyde		noun	pentoxide	/pɛ̃.tɔk.sid/
+pentoxyde d’azote			Synonyme de .
+pentoxyde de diazote			Synonyme de .
+pentoxydes	pentoxyde	noun	pentoxide	/pɛ̃.tɔk.sid/
+Pentraeth			Village du pays de Galles situé dans l’île d’Anglesey.
+Pentre			Village du Pays de Galles situé dans l’autorité unitaire de Ceredigion
+Pentre Berw			Village du pays de Galles situé dans l’île d’Anglesey.
+Pentre Bont			Village du pays de Galles situé dans le Ceredigion.
+Pentre Broughton			Village du pays de Galles situé dans l’autorité unitaire de Wrexham.
+Pentre Bychan			Hameau du pays de Galles situé dans l’autorité unitaire de Wrexham.
+Pentre Gwynfryn			Village du pays de Galles situé dans le comté de Gwynedd.
+Pentre Halkyn			Village du pays de Galles situé dans le Flintshire.
+Pentre-bach			Village du pays de Galles situé dans le Ceredigion.
+Pentre-gat			Village du pays de Galles situé dans le Ceredigion.
+Pentre-rhew			Hameau du pays de Galles situé dans le Ceredigion.
+Pentrebach			Village du pays de Galles situé dans l’autorité unitaire de Merthyr Ty
+Pentrecelyn			Village du pays de Galles situé dans le Denbighshire.
+Pentrecwrt			Village du pays de Galles situé dans le Carmarthenshire.
+Pentrefelin			Hameau du Pays de Galles situé dans le Ceredigion.
+Pentrefoelas			Village du pays de Galles situé dans l’autorité unitaire de Conwy.
+Pentrellwyn			Village du pays de Galles situé dans le Ceredigion.
+Pentrich			Paroisse civile d’Angleterre située dans le district de Amber Valley.
+Pentridge			Paroisse civile d’Angleterre située dans le district de East Dorset.
+pentrite			Type d'explosif, aussi connu sous les noms de tétranitrate de pentaéry
+pentrites			Pluriel de pentrite.
+pentsée			Touffe de cheveux, que les Chinois gardent sur le dessus de la tête.
+pentsées			Pluriel de pentsée.
+pentu		adj	sloping, slopy
+pentue	pentu	adj	sloping, slopy
+pentues	pentu	adj	sloping, slopy
+pentueuse			Féminin singulier de pentueux.
+pentueuses			Féminin pluriel de pentueux.
+pentueux			Qui présente une forte inclinaison, pentu.
+penture		N	Bande de fer clouée ou rivée transversalement sur une porte ou une fen
+pentures		flex-nom	Pluriel de penture.
+pentus	pentu	adj	sloping, slopy
+Pentwyn			District de dans le pays de Galles.
+Pentwynmawr			Village du pays de Galles situé dans l’autorité unitaire de Caerphilly
+penty			Variante de penn-ty.
+pentylamine			Une amine de formule .
+pentyle			Alkyle à 5 atomes de carbone : radical ou groupe .
+pentyles			Pluriel de pentyle.
+Pentyrch			Communauté du pays de Galles situé dans le comté de Cardiff.
+Pentz			Nom de famille.
+pénule		N	Vêtement rond, fermé de toute part, sauf une ouverture pour passer la 
+pénules			Pluriel de pénule.
+pénultième		adj	penultimate, next-to-last	/pe.nyl.tjɛm/
+pénultièmes	pénultième	adj	penultimate, next-to-last	/pe.nyl.tjɛm/
+pénultimité			Caractère de ce qui est pénultième, avant-dernier.
+pénultimités			Pluriel de pénultimité.
+pénurie		noun	dearth, lack, shortage; penury
+pénurie d’eau			Situation dans laquelle les ressources en eau disponibles sont insuffi
+pénurie de crédit			Situation dans laquelle les banques, sans concertation, raréfient l’of
+pénuries	pénurie	noun	dearth, lack, shortage; penury
+pénuries d’eau			Pluriel de pénurie d’eau.
+pénuries de crédit			Pluriel de pénurie de crédit.
+pénurique			Qui est en état de pénurie, de manque.
+pénuriques			Pluriel de pénurique.
+Penuwch			Village du pays de Galles situé dans le Ceredigion.
+Penvénan			Commune française, située dans le département des Côtes-d’Armor.
+penvénan		NP	Commune française, située dans le département des Côtes-d'Armor.
+Penvénanais			Habitant de Penvénan, commune française située dans le département des
+penvénanais		N	Habitant de Penvénan, commune française située dans le département des
+Penvénanaise			Habitante de Penvénan, commune française située dans le département de
+penvénanaise		N	Habitante de Penvénan, commune française située dans le département de
+Penvénanaises			Pluriel de Penvénanaise.
+penvénanaises		flex-nom	Pluriel de Penvénanaise.
+Penverne			Nom de famille.
+penwithite			Ancien nom de la néotocite.
+Penwortham			Ville d’Angleterre située dans le district de South Ribble.
+Penwyllt			Hameau du pays de Galles situé dans le comté de Powys.
+Penybont			Village du pays de Galles situé dans le Ceredigion.
+Penybryn			Village du pays de Galles situé dans l’autorité unitaire de Caerphilly
+Penycaerau			Hameau du pays de Galles situé dans la communauté d’.
+Penydarren			Communauté du pays de Galles située dans l’autorité unitaire de Merthy
+Penyfan			Village du pays de Galles situé dans l’autorité unitaire de Caerphilly
+Penyffordd			Village du pays de Galles situé dans le Flintshire.
+Penygraig			Village du pays de Galles situé dans le Carmarthenshire.
+Penygraigwen			Village du pays de Galles situé dans le Rhondda Cynon Taf.
+Penygroes			Village du pays de Galles situé dans le comté de Gwynedd.
+Penylan			Communauté du pays de Galles situé dans l’autorité unitaire de Cardiff
+Penymynydd			Village du pays de Galles situé dans le Flintshire.
+Penyrheol			Village du pays de Galles situé dans l’autorité unitaire de Caerphilly
+Penyrheol, Trecenydd and Energlyn			Communauté du Pays de Galles situé dans l’autorité unitaire de Caerphi
+Penywaun			Village du pays de Galles situé dans le Rhondda Cynon Taf.
+Penza			Affluent de la .
+Penzance			Ville d’Angleterre située dans le district de Cornouailles.
+Penzberg			Ville et commune d’Allemagne, située en Bavière.
+Penzé			Lieu-dit dépendant de la commune française de Taulé, située dans le dé
+Penzin			Commune d’Allemagne, située dans le Mecklembourg-Poméranie-Occidentale
+Penzing			Commune d’Allemagne, située en Bavière.
+Penzlin			Ville et commune d’Allemagne, située dans le Mecklembourg-Poméranie-Oc
+peon			.
+péon		noun	an agricultural labourer in Mexico	/pe.ɔ̃/
+péonage		N	Se dit, au Mexique, d'une sorte d'esclavage imposé aux indigènes, et q
+Péone			Commune française, située dans le département des Alpes-Maritimes.
+péone	péon	noun	an agricultural labourer in Mexico	/pe.ɔ̃/
+peones			Pluriel de .
+péones	péone	noun	female equivalent of péon
+Péonie		name	Paeonia (the land of the Paeonians, a people inhabiting between the la	/pe.ɔ.ni/
+Péonien		noun	Paeonian (person)	/pe.ɔ.njɛ̃/
+péonien		adj	Paeonian	/pe.ɔ.njɛ̃/
+Péonienne	Péonien	noun	Paeonian (person)	/pe.ɔ.njɛ̃/
+péonienne	péonien	adj	Paeonian	/pe.ɔ.njɛ̃/
+Péoniennes			Pluriel de Péonienne.
+péoniennes	péonien	adj	Paeonian	/pe.ɔ.njɛ̃/
+Péoniens	Péonien	noun	Paeonian (person)	/pe.ɔ.njɛ̃/
+péoniens	péonien	adj	Paeonian	/pe.ɔ.njɛ̃/
+péons	péon	noun	an agricultural labourer in Mexico	/pe.ɔ̃/
+people		noun	a celebrity, celebrities, famous person(s)	/pi.pɔl/
+people-isa			Troisième personne du singulier du passé simple de people-iser.
+people-isai			Première personne du singulier du passé simple de people-iser.
+people-isaient			Troisième personne du pluriel de l’imparfait de l’indicatif de people-
+people-isais			Première personne du singulier de l’imparfait de l’indicatif de people
+people-isait			Troisième personne du singulier de l’imparfait de l’indicatif de peopl
+people-isâmes			Première personne du pluriel du passé simple de people-iser.
+people-isant			Participe présent de people-iser.
+people-isas			Deuxième personne du singulier du passé simple de people-iser.
+people-isasse			Première personne du singulier de l’imparfait du subjonctif de people-
+people-isassent			Troisième personne du pluriel de l’imparfait du subjonctif de people-i
+people-isasses			Deuxième personne du singulier de l’imparfait du subjonctif de people-
+people-isassiez			Deuxième personne du pluriel de l’imparfait du subjonctif de people-is
+people-isassions			Première personne du pluriel de l’imparfait du subjonctif de people-is
+people-isât			Troisième personne du singulier de l’imparfait du subjonctif de people
+people-isâtes			Deuxième personne du pluriel du passé simple de people-iser.
+people-ise			Première personne du singulier du présent de l’indicatif de people-ise
+people-isé			Participe passé masculin singulier de people-iser.
+people-isée			Participe passé féminin singulier de people-iser.
+people-isées			Participe passé féminin pluriel de people-iser.
+people-isent			Troisième personne du pluriel du présent de l’indicatif de people-iser
+people-iser			Donner un caractère people à.
+people-isera			Troisième personne du singulier du futur de people-iser.
+people-iserai			Première personne du singulier du futur de people-iser.
+people-iseraient			Troisième personne du pluriel du conditionnel présent de people-iser.
+people-iserais			Première personne du singulier du conditionnel présent de people-iser.
+people-iserait			Troisième personne du singulier du conditionnel présent de people-iser
+people-iseras			Deuxième personne du singulier du futur de people-iser.
+people-isèrent			Troisième personne du pluriel du passé simple de people-iser.
+people-iserez			Deuxième personne du pluriel du futur de people-iser.
+people-iseriez			Deuxième personne du pluriel du conditionnel présent de people-iser.
+people-iserions			Première personne du pluriel du conditionnel présent de people-iser.
+people-iserons			Première personne du pluriel du futur de people-iser.
+people-iseront			Troisième personne du pluriel du futur de people-iser.
+people-ises			Deuxième personne du singulier du présent de l’indicatif de people-ise
+people-isés			Participe passé masculin pluriel de people-iser.
+people-isez			Deuxième personne du pluriel du présent de l’indicatif de people-iser.
+people-isiez			Deuxième personne du pluriel de l’imparfait de l’indicatif de people-i
+people-isions			Première personne du pluriel de l’imparfait de l’indicatif de people-i
+people-isons			Première personne du pluriel du présent de l’indicatif de people-iser.
+peoplelisa		flex-verb	Troisième personne du singulier du passé simple du verbe peopleliser.
+peoplelisai		flex-verb	Première personne du singulier du passé simple du verbe peopleliser.
+peoplelisaient		flex-verb	Troisième personne du pluriel de l'indicatif imparfait du verbe people
+peoplelisais		flex-verb	Première personne du singulier de l'indicatif imparfait du verbe peopl
+peoplelisait		flex-verb	Troisième personne du singulier de l'indicatif imparfait du verbe peop
+peoplelisâmes		flex-verb	Première personne du pluriel du passé simple du verbe peopleliser.
+peoplelisant		flex-verb	Participe présent du verbe peopleliser.
+peoplelisas		flex-verb	Deuxième personne du singulier du passé simple du verbe peopleliser.
+peoplelisasse		flex-verb	Première personne du singulier de l'imparfait du subjonctif du verbe p
+peoplelisassent		flex-verb	Troisième personne du pluriel de l'imparfait du subjonctif du verbe pe
+peoplelisasses		flex-verb	Deuxième personne du singulier de l'imparfait du subjonctif du verbe p
+peoplelisassiez		flex-verb	Deuxième personne du pluriel de l'imparfait du subjonctif du verbe peo
+peoplelisassions		flex-verb	Première personne du pluriel de l'imparfait du subjonctif du verbe peo
+peoplelisât		flex-verb	Troisième personne du singulier de l'imparfait du subjonctif du verbe 
+peoplelisâtes		flex-verb	Deuxième personne du pluriel du passé simple du verbe peopleliser.
+peoplelise		flex-verb	Première personne du singulier de l'indicatif présent du verbe peoplel
+peoplelisé		flex-verb	Participe passé masculin singulier du verbe peopleliser.
+peoplelisée		flex-verb	Participe passé féminin singulier du verbe peopleliser.
+peoplelisées		flex-verb	Participe passé féminin pluriel du verbe peopleliser.
+peoplelisent		flex-verb	Troisième personne du pluriel de l'indicatif présent du verbe peopleli
+peopleliser		V	Rendre people.
+peoplelisera		flex-verb	Troisième personne du singulier du futur du verbe peopleliser.
+peopleliserai		flex-verb	Première personne du singulier du futur du verbe peopleliser.
+peopleliseraient		flex-verb	Troisième personne du pluriel du conditionnel présent du verbe peoplel
+peopleliserais		flex-verb	Première personne du singulier du conditionnel présent du verbe people
+peopleliserait		flex-verb	Troisième personne du singulier du conditionnel présent du verbe peopl
+peopleliseras		flex-verb	Deuxième personne du singulier du futur du verbe peopleliser.
+peoplelisèrent		flex-verb	Troisième personne du pluriel du passé simple du verbe peopleliser.
+peopleliserez		flex-verb	Deuxième personne du pluriel du futur du verbe peopleliser.
+peopleliseriez		flex-verb	Deuxième personne du pluriel du conditionnel présent du verbe peopleli
+peopleliserions		flex-verb	Première personne du pluriel du conditionnel présent du verbe peopleli
+peopleliserons		flex-verb	Première personne du pluriel du futur du verbe peopleliser.
+peopleliseront		flex-verb	Troisième personne du pluriel du futur du verbe peopleliser.
+peoplelises		flex-verb	Deuxième personne du singulier de l'indicatif présent du verbe peoplel
+peoplelisés		flex-verb	Participe passé masculin pluriel du verbe peopleliser.
+peoplelisez		flex-verb	Deuxième personne du pluriel de l'indicatif présent du verbe peoplelis
+peoplelisiez		flex-verb	Deuxième personne du pluriel de l'indicatif imparfait du verbe peoplel
+peoplelisions		flex-verb	Première personne du pluriel de l'indicatif imparfait du verbe peoplel
+peoplelisons		flex-verb	Première personne du pluriel de l'indicatif présent du verbe peoplelis
+peoples	people	noun	a celebrity, celebrities, famous person(s)	/pi.pɔl/
+Peopleton			Paroisse civile d’Angleterre située dans le district de Wychavon.
+peoplisa		flex-verb	Troisième personne du singulier du passé simple du verbe peopliser.
+peoplisai		flex-verb	Première personne du singulier du passé simple du verbe peopliser.
+peoplisaient		flex-verb	Troisième personne du pluriel de l'indicatif imparfait du verbe peopli
+peoplisais		flex-verb	Première personne du singulier de l'indicatif imparfait du verbe peopl
+peoplisait		flex-verb	Troisième personne du singulier de l'indicatif imparfait du verbe peop
+peoplisâmes		flex-verb	Première personne du pluriel du passé simple du verbe peopliser.
+peoplisant		flex-verb	Participe présent du verbe peopliser.
+peoplisas		flex-verb	Deuxième personne du singulier du passé simple du verbe peopliser.
+peoplisasse		flex-verb	Première personne du singulier de l'imparfait du subjonctif du verbe p
+peoplisassent		flex-verb	Troisième personne du pluriel de l'imparfait du subjonctif du verbe pe
+peoplisasses		flex-verb	Deuxième personne du singulier de l'imparfait du subjonctif du verbe p
+peoplisassiez		flex-verb	Deuxième personne du pluriel de l'imparfait du subjonctif du verbe peo
+peoplisassions		flex-verb	Première personne du pluriel de l'imparfait du subjonctif du verbe peo
+peoplisât		flex-verb	Troisième personne du singulier de l'imparfait du subjonctif du verbe 
+peoplisâtes		flex-verb	Deuxième personne du pluriel du passé simple du verbe peopliser.
+peoplisation			.
+peoplisations			Pluriel de peoplisation.
+peoplise		flex-verb	Première personne du singulier de l'indicatif présent du verbe peoplis
+peoplisé		flex-verb	Participe passé masculin singulier du verbe peopliser.
+peoplisée		flex-verb	Participe passé féminin singulier du verbe peopliser.
+peoplisées		flex-verb	Participe passé féminin pluriel du verbe peopliser.
+peoplisent		flex-verb	Troisième personne du pluriel de l'indicatif présent du verbe peoplise
+peopliser		V	Rendre people.
+peoplisera		flex-verb	Troisième personne du singulier du futur du verbe peopliser.
+peopliserai		flex-verb	Première personne du singulier du futur du verbe peopliser.
+peopliseraient		flex-verb	Troisième personne du pluriel du conditionnel présent du verbe peoplis
+peopliserais		flex-verb	Première personne du singulier du conditionnel présent du verbe peopli
+peopliserait		flex-verb	Troisième personne du singulier du conditionnel présent du verbe peopl
+peopliseras		flex-verb	Deuxième personne du singulier du futur du verbe peopliser.
+peoplisèrent		flex-verb	Troisième personne du pluriel du passé simple du verbe peopliser.
+peopliserez		flex-verb	Deuxième personne du pluriel du futur du verbe peopliser.
+peopliseriez		flex-verb	Deuxième personne du pluriel du conditionnel présent du verbe peoplise
+peopliserions		flex-verb	Première personne du pluriel du conditionnel présent du verbe peoplise
+peopliserons		flex-verb	Première personne du pluriel du futur du verbe peopliser.
+peopliseront		flex-verb	Troisième personne du pluriel du futur du verbe peopliser.
+peoplises		flex-verb	Deuxième personne du singulier de l'indicatif présent du verbe peoplis
+peoplisés		flex-verb	Participe passé masculin pluriel du verbe peopliser.
+peoplisez		flex-verb	Deuxième personne du pluriel de l'indicatif présent du verbe peopliser
+peoplisiez		flex-verb	Deuxième personne du pluriel de l'indicatif imparfait du verbe peoplis
+peoplisions		flex-verb	Première personne du pluriel de l'indicatif imparfait du verbe peoplis
+peoplisons		flex-verb	Première personne du pluriel de l'indicatif présent du verbe peopliser
+peoplitique			Médiatisation de la vie privée d’une personnalité extérieure au show b
+peoplitiques			Pluriel de peoplitique.
+peopolisa		flex-verb	Troisième personne du singulier du passé simple du verbe peopoliser.
+peopolisai		flex-verb	Première personne du singulier du passé simple du verbe peopoliser.
+peopolisaient		flex-verb	Troisième personne du pluriel de l'indicatif imparfait du verbe peopol
+peopolisais		flex-verb	Première personne du singulier de l'indicatif imparfait du verbe peopo
+peopolisait		flex-verb	Troisième personne du singulier de l'indicatif imparfait du verbe peop
+peopolisâmes		flex-verb	Première personne du pluriel du passé simple du verbe peopoliser.
+peopolisant		flex-verb	Participe présent du verbe peopoliser.
+peopolisas		flex-verb	Deuxième personne du singulier du passé simple du verbe peopoliser.
+peopolisasse		flex-verb	Première personne du singulier de l'imparfait du subjonctif du verbe p
+peopolisassent		flex-verb	Troisième personne du pluriel de l'imparfait du subjonctif du verbe pe
+peopolisasses		flex-verb	Deuxième personne du singulier de l'imparfait du subjonctif du verbe p
+peopolisassiez		flex-verb	Deuxième personne du pluriel de l'imparfait du subjonctif du verbe peo
+peopolisassions		flex-verb	Première personne du pluriel de l'imparfait du subjonctif du verbe peo
+peopolisât		flex-verb	Troisième personne du singulier de l'imparfait du subjonctif du verbe 
+peopolisâtes		flex-verb	Deuxième personne du pluriel du passé simple du verbe peopoliser.
+peopolisation			.
+peopolisations			Pluriel de peopolisation.
+peopolise		flex-verb	Première personne du singulier de l'indicatif présent du verbe peopoli
+peopolisé		flex-verb	Participe passé masculin singulier du verbe peopoliser.
+peopolisée		flex-verb	Participe passé féminin singulier du verbe peopoliser.
+peopolisées		flex-verb	Participe passé féminin pluriel du verbe peopoliser.
+peopolisent		flex-verb	Troisième personne du pluriel de l'indicatif présent du verbe peopolis
+peopoliser		V	Rendre people.
+peopolisera		flex-verb	Troisième personne du singulier du futur du verbe peopoliser.
+peopoliserai		flex-verb	Première personne du singulier du futur du verbe peopoliser.
+peopoliseraient		flex-verb	Troisième personne du pluriel du conditionnel présent du verbe peopoli
+peopoliserais		flex-verb	Première personne du singulier du conditionnel présent du verbe peopol
+peopoliserait		flex-verb	Troisième personne du singulier du conditionnel présent du verbe peopo
+peopoliseras		flex-verb	Deuxième personne du singulier du futur du verbe peopoliser.
+peopolisèrent		flex-verb	Troisième personne du pluriel du passé simple du verbe peopoliser.
+peopoliserez		flex-verb	Deuxième personne du pluriel du futur du verbe peopoliser.
+peopoliseriez		flex-verb	Deuxième personne du pluriel du conditionnel présent du verbe peopolis
+peopoliserions		flex-verb	Première personne du pluriel du conditionnel présent du verbe peopolis
+peopoliserons		flex-verb	Première personne du pluriel du futur du verbe peopoliser.
+peopoliseront		flex-verb	Troisième personne du pluriel du futur du verbe peopoliser.
+peopolises		flex-verb	Deuxième personne du singulier de l'indicatif présent du verbe peopoli
+peopolisés		flex-verb	Participe passé masculin pluriel du verbe peopoliser.
+peopolisez		flex-verb	Deuxième personne du pluriel de l'indicatif présent du verbe peopolise
+peopolisiez		flex-verb	Deuxième personne du pluriel de l'indicatif imparfait du verbe peopoli
+peopolisions		flex-verb	Première personne du pluriel de l'indicatif imparfait du verbe peopoli
+peopolisons		flex-verb	Première personne du pluriel de l'indicatif présent du verbe peopolise
+péot			Longue mèche de cheveux descendant sur le côté de la tête.
+péote			Variante de péotte.
+péotes			Pluriel de péote.
+péots			Pluriel de péot.
+péotte		N	Sorte de grande barque en usage sur la mer Adriatique.
+péottes		flex-nom	Féminin pluriel de péotte.
+Peover Inferior			Paroisse civile d’Angleterre située dans le district de Cheshire East.
+Peover Superior			Paroisse civile d’Angleterre située dans le district de Cheshire East.
+pep
+péparer les voies			Mettre en place les conditions favorables à l’accomplissement d’un pro
+pépasme			État mûr de la maladie où la matière morbifique a déjà perdu sa crudit
+pépasmes			Pluriel de pépasme.
+pépastique			Se disait des remèdes qui sont propres à mûrir les humeurs, et des méd
+pépastiques			Pluriel de pépastique.
+Pepe			Nom de famille.
+Pépé			Nom de famille.
+pépé		noun	grandpa	/pe.pe/
+pépée		noun	bird, chick (young lady)
+Pépéen			Habitant de Notre-Dame-du-Pé, commune française située dans le départe
+pépéen		N	Habitant de Notre-Dame-du-Pé, commune française située dans le départe
+Pépéenne			Habitante de Notre-Dame-du-Pé, commune française située dans le départ
+pépéenne		N	Habitante de Notre-Dame-du-Pé, commune française située dans le départ
+Pépéennes			Pluriel de Pépéenne.
+pépéennes		flex-nom	Pluriel de Pépéenne.
+Pépéens			Pluriel de Pépéen.
+pépéens		flex-nom	Pluriel de Pépéen.
+pépées	pépée	noun	bird, chick (young lady)
+pépeine			Tristesse, peine, détresse morale.
+pépeines			Pluriel de pépeine.
+pepene			Pastèque, melon d’eau.
+pepenes			Pluriel de pepene.
+Peper Harow			Paroisse civile d’Angleterre située dans le district de Waverley.
+pépère		noun	affectionate name for a male, such as honey, sweetie, baby (etc.)	/pe.pɛʁ/
+pépèrement			De façon pépère, tranquillement, en prenant son temps.
+pépères	pépère	noun	affectionate name for a male, such as honey, sweetie, baby (etc.)	/pe.pɛʁ/
+Peperga			Village des Pays-Bas situé dans la commune de Weststellingwerf.
+pèperin			.
+péperin		N	Pierre volcanique employée dans les édifices anciens et modernes de Ro
+pépérin			.
+pépérine		N	Synonyme de péperin.
+pépérines			Pluriel de pépérine.
+pèperins			Pluriel de pèperin.
+péperins			Pluriel de péperin.
+pépérins			Pluriel de pépérin.
+pépérisa			Troisième personne du singulier du passé simple de pépériser.
+pépérisai			Première personne du singulier du passé simple de pépériser.
+pépérisaient			Troisième personne du pluriel de l’imparfait de l’indicatif de pépéris
+pépérisais			Première personne du singulier de l’imparfait de l’indicatif de pépéri
+pépérisait			Troisième personne du singulier de l’imparfait de l’indicatif de pépér
+pépérisâmes			Première personne du pluriel du passé simple de pépériser.
+pépérisant			Participe présent de pépériser.
+pépérisas			Deuxième personne du singulier du passé simple de pépériser.
+pépérisasse			Première personne du singulier de l’imparfait du subjonctif de pépéris
+pépérisassent			Troisième personne du pluriel de l’imparfait du subjonctif de pépérise
+pépérisasses			Deuxième personne du singulier de l’imparfait du subjonctif de pépéris
+pépérisassiez			Deuxième personne du pluriel de l’imparfait du subjonctif de pépériser
+pépérisassions			Première personne du pluriel de l’imparfait du subjonctif de pépériser
+pépérisât			Troisième personne du singulier de l’imparfait du subjonctif de pépéri
+pépérisâtes			Deuxième personne du pluriel du passé simple de pépériser.
+pépérise			Première personne du singulier du présent de l’indicatif de pépériser.
+pépérisé			Participe passé masculin singulier de pépériser.
+pépérisée			Participe passé féminin singulier de pépériser.
+pépérisées			Participe passé féminin pluriel de pépériser.
+pépérisent			Troisième personne du pluriel du présent de l’indicatif de pépériser.
+pépériser			Se conduire comme un pépère.
+pépérisera			Troisième personne du singulier du futur de pépériser.
+pépériserai			Première personne du singulier du futur de pépériser.
+pépériseraient			Troisième personne du pluriel du conditionnel présent de pépériser.
+pépériserais			Première personne du singulier du conditionnel présent de pépériser.
+pépériserait			Troisième personne du singulier du conditionnel présent de pépériser.
+pépériseras			Deuxième personne du singulier du futur de pépériser.
+pépérisèrent			Troisième personne du pluriel du passé simple de pépériser.
+pépériserez			Deuxième personne du pluriel du futur de pépériser.
+pépériseriez			Deuxième personne du pluriel du conditionnel présent de pépériser.
+pépériserions			Première personne du pluriel du conditionnel présent de pépériser.
+pépériserons			Première personne du pluriel du futur de pépériser.
+pépériseront			Troisième personne du pluriel du futur de pépériser.
+pépérises			Deuxième personne du singulier du présent de l’indicatif de pépériser.
+pépérisés			Participe passé masculin pluriel de pépériser.
+pépérisez			Deuxième personne du pluriel du présent de l’indicatif de pépériser.
+pépérisiez			Deuxième personne du pluriel de l’imparfait de l’indicatif de pépérise
+pépérisions			Première personne du pluriel de l’imparfait de l’indicatif de pépérise
+pépérisons			Première personne du pluriel du présent de l’indicatif de pépériser.
+pépérite		N	Roche ou pâte tufeuse et rouge.
+pépérites			Pluriel de pépérite.
+pépéromia			Genre de plantes (Peperomia) de la famille des Pipéracées qui comprend
+pépéromias			Pluriel de pépéromia.
+Peperstraete			Nom de famille.
+pépés	pépé	noun	grandpa	/pe.pe/
+pépète			, dans l'expression avoir la pépète : Peur.
+pépètes
+pépette			Jeune fille.
+pépettes
+pépia	pépier	verb	to chirp (make a short sound of a bird)
+pépiage			Action de pépier.
+pépiages			Pluriel de pépiage.
+pépiai	pépier	verb	to chirp (make a short sound of a bird)
+pépiaient	pépier	verb	to chirp (make a short sound of a bird)
+pépiais	pépier	verb	to chirp (make a short sound of a bird)
+pépiait		verb	third-person singular imperfect indicative of pépier
+pépiâmes	pépier	verb	to chirp (make a short sound of a bird)
+pépiant	pépier	verb	to chirp (make a short sound of a bird)
+pépias	pépier	verb	to chirp (make a short sound of a bird)
+pépiasse	pépier	verb	to chirp (make a short sound of a bird)
+pépiassent	pépier	verb	to chirp (make a short sound of a bird)
+pépiasses	pépier	verb	to chirp (make a short sound of a bird)
+pépiassiez	pépier	verb	to chirp (make a short sound of a bird)
+pépiassions	pépier	verb	to chirp (make a short sound of a bird)
+pépiât	pépier	verb	to chirp (make a short sound of a bird)
+pépiâtes	pépier	verb	to chirp (make a short sound of a bird)
+pépiderme			Couche périphérique de la peau.
+pépidermes			Pluriel de pépiderme.
+pépie	pépier	verb	to chirp (make a short sound of a bird)
+pépié	pépier	verb	to chirp (make a short sound of a bird)
+pépiée	pépié	verb	past participle of pépier
+pépiées	pépié	verb	past participle of pépier
+pépiement		noun	chirp, tweet (bird sound)
+pépiements	pépiement	noun	chirp, tweet (bird sound)
+pépient	pépier	verb	to chirp (make a short sound of a bird)
+pépier		verb	to chirp (make a short sound of a bird)
+pépiera	pépier	verb	to chirp (make a short sound of a bird)
+pépierai	pépier	verb	to chirp (make a short sound of a bird)
+pépieraient	pépier	verb	to chirp (make a short sound of a bird)
+pépierais	pépier	verb	to chirp (make a short sound of a bird)
+pépierait	pépier	verb	to chirp (make a short sound of a bird)
+pépieras	pépier	verb	to chirp (make a short sound of a bird)
+pépièrent	pépier	verb	to chirp (make a short sound of a bird)
+pépierez	pépier	verb	to chirp (make a short sound of a bird)
+pépieriez	pépier	verb	to chirp (make a short sound of a bird)
+pépierions	pépier	verb	to chirp (make a short sound of a bird)
+pépierons	pépier	verb	to chirp (make a short sound of a bird)
+pépieront	pépier	verb	to chirp (make a short sound of a bird)
+pépies	pépier	verb	to chirp (make a short sound of a bird)
+pépiés	pépié	verb	past participle of pépier
+Pépieux			Commune française, située dans le département de l’Aude.
+pépieux		NP	Commune française, située dans le département de l'Aude.
+Pépieuxois			Habitant de Pépieux, commune française située dans le département de l
+pépieuxois		N	Habitant de Pépieux, commune française située dans le département de l
+Pépieuxoise			Habitante de Pépieux, commune française située dans le département de 
+pépieuxoise		N	Habitante de Pépieux, commune française située dans le département de 
+Pépieuxoises			Pluriel de Pépieuxoise.
+pépieuxoises		flex-nom	Pluriel de Pépieuxoise.
+pépiez	pépier	verb	to chirp (make a short sound of a bird)
+pépiiez	pépier	verb	to chirp (make a short sound of a bird)
+pépiions	pépier	verb	to chirp (make a short sound of a bird)
+Pepin			Habitant de Pepinster, en Belgique.
+Pépin		name	Pepin: a surname from Germanic	/pe.pɛ̃/
+pepin			Relatif à Pepinster en Belgique.
+pépin		noun	pip (the seed from fruit)	/pe.pɛ̃/
+Pepine			Habitante de Pepinster en Belgique.
+pépine		noun	backhoe, backhoe loader, loader excavator	/pe.pin/
+Pepines			Pluriel de Pepine.
+pépines	pépine	noun	backhoe, backhoe loader, loader excavator	/pe.pin/
+pépinette			Sorte de pâte à base d’avoine ou de semoule de blé dur, et d’œufs, en 
+pépinettes			Pluriel de pépinette.
+Pepingen			Commune de la province du Brabant flamand de la région flamande de Bel
+Pépinides			Membres d'une dynastie de la noblesse franque d'Austrasie.
+pepiniere			Graphie ancienne de pépinière.
+pépinière		noun	nursery (for trees)	/pe.pi.njɛʁ/
+pepinieres			Pluriel de pepiniere.
+pépinières	pépinière	noun	nursery (for trees)	/pe.pi.njɛʁ/
+pépiniériste		noun	nurseryman (or woman)
+pépiniéristes	pépiniériste	noun	nurseryman (or woman)
+Pepino			Commune d’Espagne, située dans la province de Tolède et la Communauté 
+pepino			Pépino. (Forme francisé du mot espagnol, avec un accent aigu sur le e.
+pépino			Nom usuel de Solanum muricatum, plante herbacée pérenne, de la famille
+pépinologue			Personne qui étudie les pépins des fruits.
+pépinologues			Pluriel de pépinologue.
+pepinos			Pluriel de pepino.
+pépinos			Pluriel de pépino.
+Pepins			Pluriel de Pepin.
+pépins	pépin	noun	pip (the seed from fruit)	/pe.pɛ̃/
+Pepinster			Commune de la province de Liège de la région wallonne de Belgique.
+pépions	pépier	verb	to chirp (make a short sound of a bird)
+pépiste			Partisan du .
+pépistes			Pluriel de .
+pépite		noun	nugget	/pe.pit/
+pépites	pépite	noun	nugget	/pe.pit/
+Pepitois			Habitant de Poincy, commune française située dans le département de la
+pepitois		N	Habitant de Poincy, commune française située dans le département de la
+Pepitoise			Habitante de Poincy, commune française située dans le département de l
+pepitoise		N	Habitante de Poincy, commune française située dans le département de l
+Pepitoises			Pluriel de Pepitoise.
+pepitoises		flex-nom	Pluriel de Pepitoise.
+péplolite			Synonyme de pinite, pour une pseudomorphose après iolite décrite sur d
+péplolites			Pluriel de péplolite.
+péplome		N	Film de fiction de reconstitution historique dont l'action se situe da
+péplomes		flex-nom	Pluriel de péplome.
+péplon			, .
+péplons			Pluriel de péplon.
+peplos			Tunique féminine de style dorien.
+péplos		noun	the envelope of a virus
+peplum			Variante orthographique de péplum.
+péplum		noun	peplum (all senses)	/pe.plɔm/
+peplums			Pluriel de peplum.
+péplums	péplum	noun	peplum (all senses)	/pe.plɔm/
+pépoaza			Oiseau du genre ', passereau sud-américain de la famille des tyrannidé
+pépoazas			Pluriel de pépoaza.
+pépom			Administrer une fellation ; gamahucher un pénis.
+pepon			Pompe, chaussure.
+pépon			Fruit propre aux cucurbitacées.
+péponide		noun	pepo
+péponides	péponide	noun	pepo
+péponite			trémolite en masses bacillaire dans un calcaire grenu près de Schwarze
+péponites			Pluriel de péponite.
+pepons			Pluriel de pepon.
+pépons			Pluriel de pépon.
+péposaca			Synonyme de nette demi-deuil (canard, anatidé).
+Pépouey		name	a surname from Occitan
+pépouze			Pépère ; tranquille ; peinard ; confortable.
+pépouzes			Pluriel de pépouze.
+Peppange			Section de la commune de Roeser au Luxembourg.
+Pepper			Nom de famille.
+peppermint		noun	peppermint (various sweets containing extract of the peppermint herb)
+peppermints	peppermint	noun	peppermint (various sweets containing extract of the peppermint herb)
+pepperoni		noun	pepperoni (sausage)	/pe.pe.ʁɔ.ni/
+pepperonis	pepperoni	noun	pepperoni (sausage)	/pe.pe.ʁɔ.ni/
+PEPS			FIFO.
+peps		noun	pep (energy and enthusiasm)	/pɛps/
+Pepsi			Boisson gazeuse, née en 1903 aux États-Unis et commercialisée par la s
+pepsi			.
+Pepsi-Cola			Ancien nom commercial de la marque Pepsi, boisson gazeuse, née en 1903
+PepsiCo			Multinationale américaine spécialisée dans le secteur des boissons et 
+pepsine		noun	pepsin
+pepsines	pepsine	noun	pepsin
+pepsinogène		noun	pepsinogen
+pepsinogènes	pepsinogène	noun	pepsinogen
+Pepsis			Pluriel de Pepsi.
+pepsis			Pluriel de pepsi.
+peptidase			Enzyme qui lyse un peptide.
+peptidases			Pluriel de peptidase.
+peptide		noun	peptide	/pɛp.tid/
+peptide signal		LocN	Génétique moléculaire Segment de 15 à 30 acides aminés présent à la pa
+peptidergique			En lien avec les peptides.
+peptidergiques			Pluriel de peptidergique.
+peptides	peptide	noun	peptide	/pɛp.tid/
+peptides signaux			Pluriel de peptide signal.
+peptidique		adj	peptidic
+peptidiques	peptidique	adj	peptidic
+peptidoglycane		noun	peptidoglycan
+peptidoglycanes	peptidoglycane	noun	peptidoglycan
+peptique		adj	peptic
+peptiques	peptique	adj	peptic
+peptisa			Troisième personne du singulier du passé simple de peptiser.
+peptisai			Première personne du singulier du passé simple de peptiser.
+peptisaient			Troisième personne du pluriel de l’imparfait de l’indicatif de peptise
+peptisais			Première personne du singulier de l’imparfait de l’indicatif de peptis
+peptisait			Troisième personne du singulier de l’imparfait de l’indicatif de pepti
+peptisâmes			Première personne du pluriel du passé simple de peptiser.
+peptisant		noun	dispersant
+peptisants	peptisant	noun	dispersant
+peptisas			Deuxième personne du singulier du passé simple de peptiser.
+peptisasse			Première personne du singulier de l’imparfait du subjonctif de peptise
+peptisassent			Troisième personne du pluriel de l’imparfait du subjonctif de peptiser
+peptisasses			Deuxième personne du singulier de l’imparfait du subjonctif de peptise
+peptisassiez			Deuxième personne du pluriel de l’imparfait du subjonctif de peptiser.
+peptisassions			Première personne du pluriel de l’imparfait du subjonctif de peptiser.
+peptisât			Troisième personne du singulier de l’imparfait du subjonctif de peptis
+peptisâtes			Deuxième personne du pluriel du passé simple de peptiser.
+peptisation		noun	peptization, dispersion
+peptisations	peptisation	noun	peptization, dispersion
+peptise			Première personne du singulier du présent de l’indicatif de peptiser.
+peptisé			Participe passé masculin singulier de peptiser.
+peptisée			Participe passé féminin singulier de peptiser.
+peptisées			Participe passé féminin pluriel de peptiser.
+peptisent			Troisième personne du pluriel du présent de l’indicatif de peptiser.
+peptiser			Réaliser une dispersion stable de particules colloïdales dans l'eau.
+peptisera			Troisième personne du singulier du futur de peptiser.
+peptiserai			Première personne du singulier du futur de peptiser.
+peptiseraient			Troisième personne du pluriel du conditionnel présent de peptiser.
+peptiserais			Première personne du singulier du conditionnel présent de peptiser.
+peptiserait			Troisième personne du singulier du conditionnel présent de peptiser.
+peptiseras			Deuxième personne du singulier du futur de peptiser.
+peptisèrent			Troisième personne du pluriel du passé simple de peptiser.
+peptiserez			Deuxième personne du pluriel du futur de peptiser.
+peptiseriez			Deuxième personne du pluriel du conditionnel présent de peptiser.
+peptiserions			Première personne du pluriel du conditionnel présent de peptiser.
+peptiserons			Première personne du pluriel du futur de peptiser.
+peptiseront			Troisième personne du pluriel du futur de peptiser.
+peptises			Deuxième personne du singulier du présent de l’indicatif de peptiser.
+peptisés			Participe passé masculin pluriel de peptiser.
+peptisez			Deuxième personne du pluriel du présent de l’indicatif de peptiser.
+peptisiez			Deuxième personne du pluriel de l’imparfait de l’indicatif de peptiser
+peptisions			Première personne du pluriel de l’imparfait de l’indicatif de peptiser
+peptisons			Première personne du pluriel du présent de l’indicatif de peptiser.
+pepto-fer			Substance pharmaceutique à base de peptone, mise sur le marché vers 18
+pepto-fers			Pluriel de pepto-fer.
+peptone		noun	peptone
+peptones	peptone	noun	peptone
+peptonifia			Troisième personne du singulier du passé simple de peptonifier.
+peptonifiai			Première personne du singulier du passé simple de peptonifier.
+peptonifiaient			Troisième personne du pluriel de l’indicatif imparfait de peptonifier.
+peptonifiais			Première personne du singulier de l’indicatif imparfait de peptonifier
+peptonifiait			Troisième personne du singulier de l’indicatif imparfait de peptonifie
+peptonifiâmes			Première personne du pluriel du passé simple de peptonifier.
+peptonifiant			Participe présent de peptonifier.
+peptonifias			Deuxième personne du singulier du passé simple de peptonifier.
+peptonifiasse			Première personne du singulier de l’imparfait du subjonctif de peptoni
+peptonifiassent			Troisième personne du pluriel de l’imparfait du subjonctif de peptonif
+peptonifiasses			Deuxième personne du singulier de l’imparfait du subjonctif de peptoni
+peptonifiassiez			Deuxième personne du pluriel de l’imparfait du subjonctif de peptonifi
+peptonifiassions			Première personne du pluriel de l’imparfait du subjonctif de peptonifi
+peptonifiât			Troisième personne du singulier de l’imparfait du subjonctif de pepton
+peptonifiâtes			Deuxième personne du pluriel du passé simple de peptonifier.
+peptonification			Transformation des protéines en peptone.
+peptonifications			Pluriel de peptonification.
+peptonifie			Première personne du singulier de l’indicatif présent de peptonifier.
+peptonifié			Participe passé masculin singulier de peptonifier.
+peptonifiée			Participe passé féminin singulier de peptonifier.
+peptonifiées			Participe passé féminin pluriel de peptonifier.
+peptonifient			Troisième personne du pluriel de l’indicatif présent de peptonifier.
+peptonifier			Transformer des protéines en peptone.
+peptonifiera			Troisième personne du singulier du futur de peptonifier.
+peptonifierai			Première personne du singulier du futur de peptonifier.
+peptonifieraient			Troisième personne du pluriel du conditionnel présent de peptonifier.
+peptonifierais			Première personne du singulier du conditionnel présent de peptonifier.
+peptonifierait			Troisième personne du singulier du conditionnel présent de peptonifier
+peptonifieras			Deuxième personne du singulier du futur de peptonifier.
+peptonifièrent			Troisième personne du pluriel du passé simple de peptonifier.
+peptonifierez			Deuxième personne du pluriel du futur de peptonifier.
+peptonifieriez			Deuxième personne du pluriel du conditionnel présent de peptonifier.
+peptonifierions			Première personne du pluriel du conditionnel présent de peptonifier.
+peptonifierons			Première personne du pluriel du futur de peptonifier.
+peptonifieront			Troisième personne du pluriel du futur de peptonifier.
+peptonifies			Deuxième personne du singulier de l’indicatif présent de peptonifier.
+peptonifiés			Participe passé masculin pluriel de peptonifier.
+peptonifiez			Deuxième personne du pluriel de l’indicatif présent de peptonifier.
+peptonifiiez			Deuxième personne du pluriel de l’indicatif imparfait de peptonifier.
+peptonifiions			Première personne du pluriel de l’indicatif imparfait de peptonifier.
+peptonifions			Première personne du pluriel de l’indicatif présent de peptonifier.
+peptonisa		flex-verb	Troisième personne du singulier du passé simple du verbe peptoniser.
+peptonisai		flex-verb	Première personne du singulier du passé simple du verbe peptoniser.
+peptonisaient		flex-verb	Troisième personne du pluriel de l'indicatif imparfait du verbe pepton
+peptonisais		flex-verb	Première personne du singulier de l'indicatif imparfait du verbe pepto
+peptonisait		flex-verb	Troisième personne du singulier de l'indicatif imparfait du verbe pept
+peptonisâmes		flex-verb	Première personne du pluriel du passé simple du verbe peptoniser.
+peptonisant		flex-verb	Participe présent du verbe peptoniser.
+peptonisas		flex-verb	Deuxième personne du singulier du passé simple du verbe peptoniser.
+peptonisasse		flex-verb	Première personne du singulier de l'imparfait du subjonctif du verbe p
+peptonisassent		flex-verb	Troisième personne du pluriel de l'imparfait du subjonctif du verbe pe
+peptonisasses		flex-verb	Deuxième personne du singulier de l'imparfait du subjonctif du verbe p
+peptonisassiez		flex-verb	Deuxième personne du pluriel de l'imparfait du subjonctif du verbe pep
+peptonisassions		flex-verb	Première personne du pluriel de l'imparfait du subjonctif du verbe pep
+peptonisât		flex-verb	Troisième personne du singulier de l'imparfait du subjonctif du verbe 
+peptonisâtes		flex-verb	Deuxième personne du pluriel du passé simple du verbe peptoniser.
+peptonisation			Synonyme de peptonification.
+peptonisations			Pluriel de peptonisation.
+peptonise		flex-verb	Première personne du singulier de l'indicatif présent du verbe peptoni
+peptonisé		flex-verb	Participe passé masculin singulier du verbe peptoniser.
+peptonisée		flex-verb	Participe passé féminin singulier du verbe peptoniser.
+peptonisées		flex-verb	Participe passé féminin pluriel du verbe peptoniser.
+peptonisent		flex-verb	Troisième personne du pluriel de l'indicatif présent du verbe peptonis
+peptoniser		V	Transformer (des protéines) en peptones.
+peptonisera		flex-verb	Troisième personne du singulier du futur du verbe peptoniser.
+peptoniserai		flex-verb	Première personne du singulier du futur du verbe peptoniser.
+peptoniseraient		flex-verb	Troisième personne du pluriel du conditionnel présent du verbe peptoni
+peptoniserais		flex-verb	Première personne du singulier du conditionnel présent du verbe pepton
+peptoniserait		flex-verb	Troisième personne du singulier du conditionnel présent du verbe pepto
+peptoniseras		flex-verb	Deuxième personne du singulier du futur du verbe peptoniser.
+peptonisèrent		flex-verb	Troisième personne du pluriel du passé simple du verbe peptoniser.
+peptoniserez		flex-verb	Deuxième personne du pluriel du futur du verbe peptoniser.
+peptoniseriez		flex-verb	Deuxième personne du pluriel du conditionnel présent du verbe peptonis
+peptoniserions		flex-verb	Première personne du pluriel du conditionnel présent du verbe peptonis
+peptoniserons		flex-verb	Première personne du pluriel du futur du verbe peptoniser.
+peptoniseront		flex-verb	Troisième personne du pluriel du futur du verbe peptoniser.
+peptonises		flex-verb	Deuxième personne du singulier de l'indicatif présent du verbe peptoni
+peptonisés		flex-verb	Participe passé masculin pluriel du verbe peptoniser.
+peptonisez		flex-verb	Deuxième personne du pluriel de l'indicatif présent du verbe peptonise
+peptonisiez		flex-verb	Deuxième personne du pluriel de l'indicatif imparfait du verbe peptoni
+peptonisions		flex-verb	Première personne du pluriel de l'indicatif imparfait du verbe peptoni
+peptonisons		flex-verb	Première personne du pluriel de l'indicatif présent du verbe peptonise
+Pepy			Nom de famille.
+Peque			Commune d’Espagne, située dans la province de Zamora et la Communauté 
+pêque			Claque, baffe.
+pèquenaud		Adj	variante ortho de péquenaud.
+péquenaud		noun	country bumpkin, yokel, hick	/pɛk.no/
+péquenaude	péquenaud	noun	country bumpkin, yokel, hick	/pɛk.no/
+péquenaudes	péquenaude	noun	female equivalent of péquenaud
+pèquenauds			Masculin pluriel de pèquenaud.
+péquenauds	péquenaud	noun	country bumpkin, yokel, hick	/pɛk.no/
+pèquenot		Adj	variante ortho de péquenaud.
+péquenot		N	Variante orthographique de péquenaud.
+péquenote			Féminin singulier de péquenot.
+péquenotes			Féminin pluriel de péquenot.
+pèquenots			Pluriel de l’adjectif pèquenot.
+péquenots		flex-nom	Masculin pluriel de péquenot.
+pêques			Pluriel de pêque.
+péquet		N	Mauvais  alcool de distillation.
+péquets			Pluriel de péquet.
+Péquin			Nom de famille.
+péquin		noun	civvy	/pe.kɛ̃/
+péquins	péquin	noun	civvy	/pe.kɛ̃/
+péquisme		N	Souvent  Doctrine péquiste.
+péquismes			Pluriel de péquisme.
+Péquistan			Québec tel que conçu ou visé par le Parti québécois.
+péquiste		noun	a member or supporter of the Parti Québécois	/pe.kist/
+péquisterie			Coterie.
+péquisteries			Pluriel de péquisterie.
+péquistes	péquiste	noun	a member or supporter of the Parti Québécois	/pe.kist/
+péquistisa			Troisième personne du singulier du passé simple de péquistiser.
+péquistisai			Première personne du singulier du passé simple de péquistiser.
+péquistisaient			Troisième personne du pluriel de l’indicatif imparfait de péquistiser.
+péquistisais			Première personne du singulier de l’indicatif imparfait de péquistiser
+péquistisait			Troisième personne du singulier de l’indicatif imparfait de péquistise
+péquistisâmes			Première personne du pluriel du passé simple de péquistiser.
+péquistisant			Participe présent de péquistiser.
+péquistisas			Deuxième personne du singulier du passé simple de péquistiser.
+péquistisasse			Première personne du singulier de l’imparfait du subjonctif de péquist
+péquistisassent			Troisième personne du pluriel de l’imparfait du subjonctif de péquisti
+péquistisasses			Deuxième personne du singulier de l’imparfait du subjonctif de péquist
+péquistisassiez			Deuxième personne du pluriel de l’imparfait du subjonctif de péquistis
+péquistisassions			Première personne du pluriel de l’imparfait du subjonctif de péquistis
+péquistisât			Troisième personne du singulier de l’imparfait du subjonctif de péquis
+péquistisâtes			Deuxième personne du pluriel du passé simple de péquistiser.
+péquistise			Première personne du singulier de l’indicatif présent de péquistiser.
+péquistisé			Participe passé masculin singulier de péquistiser.
+péquistisée			Participe passé féminin singulier de péquistiser.
+péquistisées			Participe passé féminin pluriel de péquistiser.
+péquistisent			Troisième personne du pluriel de l’indicatif présent de péquistiser.
+péquistiser			Donner un caractère péquiste à.
+péquistisera			Troisième personne du singulier du futur de péquistiser.
+péquistiserai			Première personne du singulier du futur de péquistiser.
+péquistiseraient			Troisième personne du pluriel du conditionnel présent de péquistiser.
+péquistiserais			Première personne du singulier du conditionnel présent de péquistiser.
+péquistiserait			Troisième personne du singulier du conditionnel présent de péquistiser
+péquistiseras			Deuxième personne du singulier du futur de péquistiser.
+péquistisèrent			Troisième personne du pluriel du passé simple de péquistiser.
+péquistiserez			Deuxième personne du pluriel du futur de péquistiser.
+péquistiseriez			Deuxième personne du pluriel du conditionnel présent de péquistiser.
+péquistiserions			Première personne du pluriel du conditionnel présent de péquistiser.
+péquistiserons			Première personne du pluriel du futur de péquistiser.
+péquistiseront			Troisième personne du pluriel du futur de péquistiser.
+péquistises			Deuxième personne du singulier de l’indicatif présent de péquistiser.
+péquistisés			Participe passé masculin pluriel de péquistiser.
+péquistisez			Deuxième personne du pluriel de l’indicatif présent de péquistiser.
+péquistisiez			Deuxième personne du pluriel de l’indicatif imparfait de péquistiser.
+péquistisions			Première personne du pluriel de l’indicatif imparfait de péquistiser.
+péquistisons			Première personne du pluriel de l’indicatif présent de péquistiser.
+péquois			Un des noms vernaculaires du corb (poisson).

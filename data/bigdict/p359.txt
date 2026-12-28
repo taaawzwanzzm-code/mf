@@ -1,0 +1,2281 @@
+Ven-Zelderheide			Village des Pays-Bas situé dans la commune de Gennep.
+ven.			Abréviation de vendredi.
+vena		flex-verb	Troisième personne du singulier du passé simple du verbe vener.
+Venables			Village et ancienne commune française, située dans le département de l
+venables		NP	Commune française, située dans le département de l'Eure.
+Venablois			Habitant de Venables, commune française située dans le département de 
+venablois		N	Habitant de Venables, commune française située dans le département de 
+Venabloise			Habitante de Venables, commune française située dans le département de
+venabloise		N	Habitante de Venables, commune française située dans le département de
+Venabloises			Pluriel de Venabloise.
+venabloises		flex-nom	Pluriel de Venabloise.
+Venacais			Habitant de Venaco, commune française située dans le département de la
+venacais		N	Habitant de Venaco, commune française située dans le département de la
+Venacaise			Habitante de Venaco, commune française située dans le département de l
+venacaise		N	Habitante de Venaco, commune française située dans le département de l
+Venacaises			Pluriel de Venacaise.
+venacaises		flex-nom	Pluriel de Venacaise.
+Venaco			Commune française, située dans le département de la Haute-Corse.
+venaco		NP	Commune française, située dans le département de la Haute-Corse.
+Venafro			Commune d’Italie de la province d’Isernia dans la région du Molise.
+venai		flex-verb	Première personne du singulier du passé simple du verbe vener.
+venaient	venir	verb	to come (to move from one place to another that is nearer the speaker)	/və.niʁ/
+venais	venir	verb	to come (to move from one place to another that is nearer the speaker)	/və.niʁ/
+venaison		noun	venison (meat)	/və.nɛ.zɔ̃/
+venaisons	venaison	noun	venison (meat)	/və.nɛ.zɔ̃/
+venaissin		adj	of, from or relating to territories of the Papal States in Southern Fr	/və.nɛ.sɛ̃/
+venaissine	venaissin	adj	of, from or relating to territories of the Papal States in Southern Fr	/və.nɛ.sɛ̃/
+venaissines	venaissin	adj	of, from or relating to territories of the Papal States in Southern Fr	/və.nɛ.sɛ̃/
+venaissins	venaissin	adj	of, from or relating to territories of the Papal States in Southern Fr	/və.nɛ.sɛ̃/
+venait	venir	verb	to come (to move from one place to another that is nearer the speaker)	/və.niʁ/
+vénal		adj	sale	/ve.nal/
+vénale	vénal	adj	sale	/ve.nal/
+vénalement		adv	venally	/ve.nal.mɑ̃/
+vénales	vénal	adj	sale	/ve.nal/
+vénalisa			Troisième personne du singulier du passé simple de vénaliser.
+vénalisai			Première personne du singulier du passé simple de vénaliser.
+vénalisaient			Troisième personne du pluriel de l’indicatif imparfait de vénaliser.
+vénalisais			Première personne du singulier de l’indicatif imparfait de vénaliser.
+vénalisait			Troisième personne du singulier de l’indicatif imparfait de vénaliser.
+vénalisâmes			Première personne du pluriel du passé simple de vénaliser.
+vénalisant			Participe présent de vénaliser.
+vénalisas			Deuxième personne du singulier du passé simple de vénaliser.
+vénalisasse			Première personne du singulier de l’imparfait du subjonctif de vénalis
+vénalisassent			Troisième personne du pluriel de l’imparfait du subjonctif de vénalise
+vénalisasses			Deuxième personne du singulier de l’imparfait du subjonctif de vénalis
+vénalisassiez			Deuxième personne du pluriel de l’imparfait du subjonctif de vénaliser
+vénalisassions			Première personne du pluriel de l’imparfait du subjonctif de vénaliser
+vénalisât			Troisième personne du singulier de l’imparfait du subjonctif de vénali
+vénalisâtes			Deuxième personne du pluriel du passé simple de vénaliser.
+vénalise			Première personne du singulier de l’indicatif présent de vénaliser.
+vénalisé			Participe passé masculin singulier de vénaliser.
+vénalisée			Participe passé féminin singulier de vénaliser.
+vénalisées			Participe passé féminin pluriel de vénaliser.
+vénalisent			Troisième personne du pluriel de l’indicatif présent de vénaliser.
+vénaliser			Donner un caractère vénal à.
+vénalisera			Troisième personne du singulier du futur de vénaliser.
+vénaliserai			Première personne du singulier du futur de vénaliser.
+vénaliseraient			Troisième personne du pluriel du conditionnel présent de vénaliser.
+vénaliserais			Première personne du singulier du conditionnel présent de vénaliser.
+vénaliserait			Troisième personne du singulier du conditionnel présent de vénaliser.
+vénaliseras			Deuxième personne du singulier du futur de vénaliser.
+vénalisèrent			Troisième personne du pluriel du passé simple de vénaliser.
+vénaliserez			Deuxième personne du pluriel du futur de vénaliser.
+vénaliseriez			Deuxième personne du pluriel du conditionnel présent de vénaliser.
+vénaliserions			Première personne du pluriel du conditionnel présent de vénaliser.
+vénaliserons			Première personne du pluriel du futur de vénaliser.
+vénaliseront			Troisième personne du pluriel du futur de vénaliser.
+vénalises			Deuxième personne du singulier de l’indicatif présent de vénaliser.
+vénalisés			Participe passé masculin pluriel de vénaliser.
+vénalisez			Deuxième personne du pluriel de l’indicatif présent de vénaliser.
+vénalisiez			Deuxième personne du pluriel de l’indicatif imparfait de vénaliser.
+vénalisions			Première personne du pluriel de l’indicatif imparfait de vénaliser.
+vénalisme			Système d'interrelation basé sur la vénalité.
+vénalismes			Pluriel de vénalisme.
+vénalisons			Première personne du pluriel de l’indicatif présent de vénaliser.
+vénalité		noun	venality	/ve.na.li.te/
+vénalités	vénalité	noun	venality	/ve.na.li.te/
+venâmes		flex-verb	Première personne du pluriel du passé simple du verbe vener.
+Venance			Nom de famille.
+venance			.
+venances			Pluriel de venance.
+Venansaltais			Habitant de Venansault, commune française située dans le département d
+venansaltais		N	Habitant de Venansault, commune française située dans le département d
+Venansaltaise			Habitante de Venansault, commune française située dans le département 
+venansaltaise		N	Habitante de Venansault, commune française située dans le département 
+Venansaltaises			Pluriel de Venansaltaise.
+venansaltaises		flex-nom	Pluriel de Venansaltaise.
+Venansault			Commune française, située dans le département de la Vendée.
+venansault		NP	Commune française, située dans le département de la Vendée.
+Venanson			Commune française, située dans le département des Alpes-Maritimes.
+venanson		NP	Commune française, située dans le département des Alpes-Maritimes.
+Venansonnois			Habitant de Venanson, commune française située dans le département des
+venansonnois		N	Habitant de Venanson, commune française située dans le département des
+Venansonnoise			Habitante de Venanson, commune française située dans le département de
+venansonnoise		N	Habitante de Venanson, commune française située dans le département de
+Venansonnoises			Pluriel de Venansonnoise.
+venansonnoises		flex-nom	Pluriel de Venansonnoise.
+Venant			Nom de famille.
+venant	venir	verb	to come (to move from one place to another that is nearer the speaker)	/və.niʁ/
+venante	venant	adj	coming	/və.nɑ̃/
+venantes	venant	adj	coming	/və.nɑ̃/
+venants	venant	adj	coming	/və.nɑ̃/
+Venarey			Ancien nom de la commune française Venarey-les-Laumes.
+Venarey-les-Laumes			Commune du département de la Côte-d’Or, en France.
+venarey-les-laumes		NP	Commune française, située dans le département de la Côte-d'Or.
+Venaria Reale			Commune d’Italie de la ville métropolitaine de Turin dans la région du
+Venarotta			Commune d’Italie de la province d’Ascoli Piceno dans la région des Mar
+Venarsal			Ancienne commune française, située dans le département de la Corrèze i
+Venas			Commune française du département de l’Allier.
+venas		flex-verb	Deuxième personne du singulier du passé simple du verbe vener.
+Venasca			Commune d’Italie de la province de Coni dans la région du Piémont.
+Venasquais			Habitant de Venasque, commune française située dans le département du 
+venasquais		N	Habitant de Venasque, commune française située dans le département du 
+Venasquaise			Habitante de Venasque, commune française située dans le département du
+venasquaise		N	Habitante de Venasque, commune française située dans le département du
+Venasquaises			Pluriel de Venasquaise.
+venasquaises		flex-nom	Pluriel de Venasquaise.
+Venasque		name	a commune of Vaucluse department, France	/və.nask/
+venasque		NP	Commune française, située dans le département du Vaucluse.
+venasse		flex-verb	Première personne du singulier de l'imparfait du subjonctif du verbe v
+venassent		flex-verb	Troisième personne du pluriel de l'imparfait du subjonctif du verbe ve
+venasses		flex-verb	Deuxième personne du singulier de l'imparfait du subjonctif du verbe v
+venassiez		flex-verb	Deuxième personne du pluriel de l'imparfait du subjonctif du verbe ven
+venassions		flex-verb	Première personne du pluriel de l'imparfait du subjonctif du verbe ven
+venât		flex-verb	Troisième personne du singulier de l'imparfait du subjonctif du verbe 
+venâtes		flex-verb	Deuxième personne du pluriel du passé simple du verbe vener.
+venatio			Combat entre ou contre des animaux sauvages dans les jeux du cirque.
+venationes			Combats entre ou contre un ou des animaux sauvages dans les jeux du ci
+venator		noun	gladiator specialized in wild animal hunts	/və.na.tɔʁ/
+venatores	venator	noun	gladiator specialized in wild animal hunts	/və.na.tɔʁ/
+Vénaux			Commune d’Italie de la ville métropolitaine de Turin dans la région du
+vénaux	vénal	adj	sale	/ve.nal/
+Venayot			Habitant de Commelle-Vernay, commune française située dans le départem
+venayot		N	Habitant de Commelle-Vernay, commune française située dans le départem
+Venayots			Pluriel de Venayot.
+venayots		flex-nom	Pluriel de Venayot.
+Venayotte			Habitante de Commelle-Vernay, commune française située dans le départe
+venayotte		N	Habitante de Commelle-Vernay, commune française située dans le départe
+Venayottes			Pluriel de Venayotte.
+venayottes		flex-nom	Pluriel de Venayotte.
+Venayre			Nom de famille.
+Vence		name	Vence (a commune of Alpes-Maritimes department, Provence-Alpes-Côte d'	/vɑ̃s/
+vence		NP	Commune française, située dans le département des Alpes-Maritimes.
+Venceslas			Prénom masculin.
+Vencillón			Commune d’Espagne, située dans la province de Huesca et la Communauté 
+Vencimont			Section de la commune de Gedinne en Belgique.
+Vençois			Habitant de Vence, commune française située dans le département des Al
+vençois		N	Habitant de Vence, commune française située dans le département des Al
+Vençoise			Habitante de Vence, commune française située dans le département des A
+vençoise		N	Habitante de Vence, commune française située dans le département des A
+Vençoises			Pluriel de Vençoise.
+vençoises		flex-nom	Pluriel de Vençoise.
+Vencorère			Hameau de .
+vend		verb	third-person singular present indicative of vendre	/vɑ̃/
+Venda			Ancien bantoustan de l’ancienne province du Transvaal d’Afrique du Sud
+venda		NP	Ancien bantoustan d'Afrique du Sud.
+vendable		adj	sellable; saleable	/vɑ̃.dabl/
+vendables	vendable	adj	sellable; saleable	/vɑ̃.dabl/
+vendage		N	Action de vendre.
+vendaient	vendre	verb	to sell	/vɑ̃dʁ/
+vendais	vendre	verb	to sell	/vɑ̃dʁ/
+vendait	vendre	verb	to sell	/vɑ̃dʁ/
+vendange		noun	vintage (yield of grapes for wine-making)	/vɑ̃.dɑ̃ʒ/
+vendangé	vendanger	verb	to vintage
+vendangea	vendanger	verb	to vintage
+vendangeable			Qui peut être vendangé.
+vendangeables			Pluriel de vendangeable.
+vendangeai	vendanger	verb	to vintage
+vendangeaient	vendanger	verb	to vintage
+vendangeais	vendanger	verb	to vintage
+vendangeait	vendanger	verb	to vintage
+vendangeâmes	vendanger	verb	to vintage
+vendangeant	vendanger	verb	to vintage
+vendangeas	vendanger	verb	to vintage
+vendangeasse	vendanger	verb	to vintage
+vendangeassent	vendanger	verb	to vintage
+vendangeasses	vendanger	verb	to vintage
+vendangeassiez	vendanger	verb	to vintage
+vendangeassions	vendanger	verb	to vintage
+vendangeât	vendanger	verb	to vintage
+vendangeâtes	vendanger	verb	to vintage
+vendangée	vendangé	verb	past participle of vendanger
+vendangées	vendangé	verb	past participle of vendanger
+vendangent	vendanger	verb	to vintage
+vendangeoir		N	Lieu où l'on apporte la vendange.
+vendangeoire		N	Hotte pour porter la vendange.
+vendangeoires			Pluriel de vendangeoire.
+vendangeoirs			Pluriel de vendangeoir.
+vendangeon			Un des noms vulgaires de l'acarien parasite occasionnel des mammifères
+vendangeons	vendanger	verb	to vintage
+vendanger		verb	to vintage
+vendangera	vendanger	verb	to vintage
+vendangerai	vendanger	verb	to vintage
+vendangeraient	vendanger	verb	to vintage
+vendangerais	vendanger	verb	to vintage
+vendangerait	vendanger	verb	to vintage
+vendangeras	vendanger	verb	to vintage
+vendangèrent	vendanger	verb	to vintage
+vendangerez	vendanger	verb	to vintage
+vendangeriez	vendanger	verb	to vintage
+vendangerions	vendanger	verb	to vintage
+vendangeron		N	Nom du lepte automnal (rouget) dans certains pays, à cause de son appa
+vendangerons	vendanger	verb	to vintage
+vendangeront	vendanger	verb	to vintage
+vendangerot		N	Panier en osier, à deux compartiments, autrefois utilisé pour faire le
+vendangerots		flex-nom	Pluriel de vendangerot.
+vendanges	vendange	noun	vintage (yield of grapes for wine-making)	/vɑ̃.dɑ̃ʒ/
+vendangés	vendangé	verb	past participle of vendanger
+vendangette		N	Grive.
+vendangeur		noun	vintager (grape picker/harvester)	/vɑ̃.dɑ̃.ʒœʁ/
+vendangeurs	vendangeur	noun	vintager (grape picker/harvester)	/vɑ̃.dɑ̃.ʒœʁ/
+vendangeuse	vendangeur	noun	vintager (grape picker/harvester)	/vɑ̃.dɑ̃.ʒœʁ/
+vendangeuses	vendangeuse	noun	female equivalent of vendangeur
+vendangez	vendanger	verb	to vintage
+vendangiez	vendanger	verb	to vintage
+vendangions	vendanger	verb	to vintage
+vendant	vendre	verb	to sell	/vɑ̃dʁ/
+vendapolam		N	Nom de mouchoirs d'Inde
+vendapolams			Pluriel de vendapolam.
+Vendargues			Commune située dans le département de l’Hérault, en France.
+vendargues		NP	Commune française, située dans le département de l'Hérault.
+Vendarguois			Habitant de Vendargues, commune française située dans le département d
+vendarguois		N	Habitant de Vendargues, commune française située dans le département d
+Vendarguoise			Habitante de Vendargues, commune française située dans le département 
+vendarguoise		N	Habitante de Vendargues, commune française située dans le département 
+Vendarguoises			Pluriel de Vendarguoise.
+vendarguoises		flex-nom	Pluriel de Vendarguoise.
+vendas			Pluriel de venda.
+Vendas Novas			Municipalité portugaise située dans le district d'Évora.
+Vendat			Commune française, située dans le département de l’Allier.
+vendat		NP	Commune française, située dans le département de l'Allier.
+Vendatois			Habitant de Vendat, commune française située dans le département de l’
+vendatois		N	Habitant de Vendat, commune française située dans le département de l'
+Vendatoise			Habitante de Vendat, commune française située dans le département de l
+vendatoise		N	Habitante de Vendat, commune française située dans le département de l
+Vendatoises			Pluriel de Vendatoise.
+vendatoises		flex-nom	Pluriel de Vendatoise.
+Vendays			Ancien nom de la commune française Vendays-Montalivet.
+Vendays-Montalivet			Commune française, située dans le département de la Gironde.
+vendays-montalivet		NP	Commune française, située dans le département de la Gironde.
+Vendaysin			Habitant de Vendays-Montalivet, commune française située dans le dépar
+vendaysin		N	Habitant de Vendays-Montalivet, commune française située dans le dépar
+Vendaysine			Habitante de Vendays-Montalivet, commune française située dans le dépa
+vendaysine		N	Habitante de Vendays-Montalivet, commune française située dans le dépa
+Vendaysines			Pluriel de Vendaysine.
+vendaysines		flex-nom	Pluriel de Vendaysine.
+Vendaysins			Pluriel de Vendaysin.
+vendaysins		flex-nom	Pluriel de Vendaysin.
+vende	vendre	verb	to sell	/vɑ̃dʁ/
+vendéanisa			Troisième personne du singulier du passé simple de vendéaniser.
+vendéanisai			Première personne du singulier du passé simple de vendéaniser.
+vendéanisaient			Troisième personne du pluriel de l’indicatif imparfait de vendéaniser.
+vendéanisais			Première personne du singulier de l’indicatif imparfait de vendéaniser
+vendéanisait			Troisième personne du singulier de l’indicatif imparfait de vendéanise
+vendéanisâmes			Première personne du pluriel du passé simple de vendéaniser.
+vendéanisant			Participe présent de vendéaniser.
+vendéanisas			Deuxième personne du singulier du passé simple de vendéaniser.
+vendéanisasse			Première personne du singulier de l’imparfait du subjonctif de vendéan
+vendéanisassent			Troisième personne du pluriel de l’imparfait du subjonctif de vendéani
+vendéanisasses			Deuxième personne du singulier de l’imparfait du subjonctif de vendéan
+vendéanisassiez			Deuxième personne du pluriel de l’imparfait du subjonctif de vendéanis
+vendéanisassions			Première personne du pluriel de l’imparfait du subjonctif de vendéanis
+vendéanisât			Troisième personne du singulier de l’imparfait du subjonctif de vendéa
+vendéanisâtes			Deuxième personne du pluriel du passé simple de vendéaniser.
+vendéanise			Première personne du singulier de l’indicatif présent de vendéaniser.
+vendéanisé			Participe passé masculin singulier de vendéaniser.
+vendéanisée			Participe passé féminin singulier de vendéaniser.
+vendéanisées			Participe passé féminin pluriel de vendéaniser.
+vendéanisent			Troisième personne du pluriel de l’indicatif présent de vendéaniser.
+vendéaniser			Donner un caractère vendéen à.
+vendéanisera			Troisième personne du singulier du futur de vendéaniser.
+vendéaniserai			Première personne du singulier du futur de vendéaniser.
+vendéaniseraient			Troisième personne du pluriel du conditionnel présent de vendéaniser.
+vendéaniserais			Première personne du singulier du conditionnel présent de vendéaniser.
+vendéaniserait			Troisième personne du singulier du conditionnel présent de vendéaniser
+vendéaniseras			Deuxième personne du singulier du futur de vendéaniser.
+vendéanisèrent			Troisième personne du pluriel du passé simple de vendéaniser.
+vendéaniserez			Deuxième personne du pluriel du futur de vendéaniser.
+vendéaniseriez			Deuxième personne du pluriel du conditionnel présent de vendéaniser.
+vendéaniserions			Première personne du pluriel du conditionnel présent de vendéaniser.
+vendéaniserons			Première personne du pluriel du futur de vendéaniser.
+vendéaniseront			Troisième personne du pluriel du futur de vendéaniser.
+vendéanises			Deuxième personne du singulier de l’indicatif présent de vendéaniser.
+vendéanisés			Participe passé masculin pluriel de vendéaniser.
+vendéanisez			Deuxième personne du pluriel de l’indicatif présent de vendéaniser.
+vendéanisiez			Deuxième personne du pluriel de l’indicatif imparfait de vendéaniser.
+vendéanisions			Première personne du pluriel de l’indicatif imparfait de vendéaniser.
+vendéanisons			Première personne du pluriel de l’indicatif présent de vendéaniser.
+vendéanité			Caractère de ce qui est vendéen
+vendéanités			Pluriel de vendéanité.
+Vendée		name	Vendée (a department of Pays de la Loire, France)	/vɑ̃.de/
+vendée		NP	département français de la région administrative des Pays de la Loire.
+Vendée militaire			Territoire de l’insurrection contre-révolutionnaire menée contre la Co
+Vendéen		noun	resident or native of Vendée	/vɑ̃.de.ɛ̃/
+vendéen		adj	Vendean	/vɑ̃.de.ɛ̃/
+Vendéenne	Vendéen	noun	resident or native of Vendée	/vɑ̃.de.ɛ̃/
+vendéenne	vendéen	adj	Vendean	/vɑ̃.de.ɛ̃/
+Vendéennes			Pluriel de Vendéenne.
+vendéennes	vendéen	adj	Vendean	/vɑ̃.de.ɛ̃/
+vendéennite			Substance proche de l'élatérite.
+Vendéens	Vendéen	noun	resident or native of Vendée	/vɑ̃.de.ɛ̃/
+vendéens	vendéen	adj	Vendean	/vɑ̃.de.ɛ̃/
+Vendegeois			Habitant de Vendegies-au-Bois, commune française située dans le départ
+vendegeois		N	Habitant de Vendegies-au-Bois, commune française située dans le départ
+Vendegeoise			Habitante de Vendegies-au-Bois, commune française située dans le dépar
+vendegeoise		N	Habitante de Vendegies-au-Bois, commune française située dans le dépar
+Vendegeoises			Pluriel de Vendegeoise.
+vendegeoises		flex-nom	Pluriel de Vendegeoise.
+Vendegies-au-Bois			Commune française, située dans le département du Nord.
+vendegies-au-bois		NP	Commune française, située dans le département du Nord.
+Vendegies-sur-Ecaillon			Mauvaise orthographe de Vendegies-sur-Écaillon
+Vendegies-sur-Écaillon			Commune française, située dans le département du Nord.
+vendegies-sur-ecaillon		NP	Graphie souvent utilisée pour  Vendegies-sur-Écaillon, la graphie norm
+vendegies-sur-écaillon		NP	Commune française, située dans le département du Nord.
+Vendel			Ancienne commune française du département d’Ille-et-Vilaine intégrée à
+vendel		NP	Commune française, située dans le département de l'Ille-et-Vilaine.
+Vendelais			Habitant de Vendel, commune française située dans le département de l’
+vendelais		N	Habitant de Vendel, commune française située dans le département de l'
+Vendelaise			Habitante de Vendel, commune française située dans le département de l
+vendelaise		N	Habitante de Vendel, commune française située dans le département de l
+Vendelaises			Pluriel de Vendelaise.
+vendelaises		flex-nom	Pluriel de Vendelaise.
+vendelin			Petite nacelle effilée dont se servent les pontonniers.
+vendelins			Pluriel de vendelin.
+Vendelles			Commune française, située dans le département de l’Aisne.
+vendelles		NP	Commune française, située dans le département de l'Aisne.
+Vendellois			Habitant de Vendelles, commune française située dans le département de
+vendellois		N	Habitant de Vendelles, commune française située dans le département de
+Vendelloise			Habitante de Vendelles, commune française située dans le département d
+vendelloise		N	Habitante de Vendelles, commune française située dans le département d
+Vendelloises			Pluriel de Vendelloise.
+vendelloises		flex-nom	Pluriel de Vendelloise.
+vendémiaire		noun	Vendémiaire (the first month of the French Republican Calendar)	/vɑ̃.de.mjɛʁ/
+vendémiaires	vendémiaire	noun	Vendémiaire (the first month of the French Republican Calendar)	/vɑ̃.de.mjɛʁ/
+Vendémian			Commune française, située dans le département de l’Hérault.
+vendémian		NP	Commune française, située dans le département de l'Hérault.
+Vendémianais			Habitant de Vendémian, commune française située dans le département de
+vendémianais		N	Habitant de Vendémian, commune française située dans le département de
+Vendémianaise			Habitante de Vendémian, commune française située dans le département d
+vendémianaise		N	Habitante de Vendémian, commune française située dans le département d
+Vendémianaises			Pluriel de Vendémianaise.
+vendémianaises		flex-nom	Pluriel de Vendémianaise.
+Vendémies			Village et ancienne commune française, située dans le département de l
+vendémiologie			Étude de la période des vendanges au cours des siècles.
+vendémiologies			Pluriel de vendémiologie.
+vendémiologique			Relatif à la vendémiologie.
+vendémiologiques			Pluriel de vendémiologique.
+Venden			Ancien nom de .
+Vendenesse-lès-Charolles			Commune française, située dans le département de Saône-et-Loire.
+vendenesse-lès-charolles		NP	Commune française, située dans le département de la Saône-et-Loire.
+Vendenesse-sur-Arroux			Commune française, située dans le département de Saône-et-Loire.
+vendenesse-sur-arroux		NP	Commune française, située dans le département de la Saône-et-Loire.
+Vendenessois			Habitant de Vendenesse-lès-Charolles, commune française située dans le
+vendenessois		N	Habitant de Vendenesse-lès-Charolles, commune française située dans le
+Vendenessoise			Habitante de Vendenesse-lès-Charolles, commune française située dans l
+vendenessoise		N	Habitante de Vendenesse-lès-Charolles, commune française située dans l
+Vendenessoises			Pluriel de Vendenessoise.
+vendenessoises		flex-nom	Pluriel de Vendenessoise.
+Vendenheim			Commune française, située dans le département du Bas-Rhin.
+vendenheim		NP	Commune française, située dans le département du Bas-Rhin.
+vendent	vendre	verb	to sell	/vɑ̃dʁ/
+venderesse	vendeur	noun	salesman	/vɑ̃.dœʁ/
+venderesses	venderesse	noun	vendress, female seller	/vɑ̃.d(ə).ʁɛs/
+Vendersheim			Commune d’Allemagne, située dans la Rhénanie-Palatinat.
+Vendes			Commune française, située dans le département du Calvados.
+vendes	vendre	verb	to sell	/vɑ̃dʁ/
+vendetta		noun	blood feud, vendetta	/vɑ̃.dɛ.ta/
+vendetta judiciaire			Poursuite judiciaire perçue comme motivée par la vengeance personnelle
+vendettas	vendetta	noun	blood feud, vendetta	/vɑ̃.dɛ.ta/
+vendettas judiciaires			Pluriel de vendetta judiciaire.
+vendette	vendetta	noun	blood feud, vendetta	/vɑ̃.dɛ.ta/
+vendettes			Pluriel de vendette.
+Vendeuil			Commune française, située dans le département de l’Aisne.
+vendeuil		NP	Commune française, située dans le département de l'Aisne.
+Vendeuil-Caply			Commune française du département de l’Oise.
+Vendeuillois			Habitant de Vendeuil, commune française située dans le département de 
+vendeuillois		N	Habitant de Vendeuil, commune française située dans le département de 
+Vendeuilloise			Habitante de Vendeuil, commune française située dans le département de
+vendeuilloise		N	Habitante de Vendeuil, commune française située dans le département de
+Vendeuilloises			Pluriel de Vendeuilloise.
+vendeuilloises		flex-nom	Pluriel de Vendeuilloise.
+vendeur		adj	sellable; able to sell a lot	/vɑ̃.dœʁ/
+vendeur d'orviétan		N	Charlatan.
+vendeur d’orviétan			Charlatan.
+vendeur de rue		noun	hawker (selling goods to passers-by)
+vendeur de sommeil		noun	synonym of marchand de sommeil	/vɑ̃.dœʁ də sɔ.mɛj/
+vendeur en ligne			Vendeur sur la toile.
+vendeur négociateur		LocN	Finances Personne qui vend à des clients des instruments qu'elle, ou s
+vendeurs	vendeur	adj	sellable; able to sell a lot	/vɑ̃.dœʁ/
+vendeurs d’orviétan			Pluriel de vendeur d’orviétan.
+vendeurs de rue	vendeur de rue	noun	hawker (selling goods to passers-by)
+vendeurs de sommeil	vendeur de sommeil	noun	synonym of marchand de sommeil	/vɑ̃.dœʁ də sɔ.mɛj/
+vendeurs en ligne			Pluriel de vendeur en ligne.
+vendeurs négociateurs			Pluriel de vendeur négociateur.
+vendeuse	vendeur	adj	sellable; able to sell a lot	/vɑ̃.dœʁ/
+vendeuse en ligne			Vendeuse sur la toile.
+vendeuse-étalagiste			Celle qui, dans une boutique, un magasin, est à la fois chargée de la 
+vendeuses	vendeur	adj	sellable; able to sell a lot	/vɑ̃.dœʁ/
+vendeuses en ligne			Pluriel de vendeuse en ligne.
+vendeuses-étalagistes			Pluriel de vendeuse-étalagiste.
+Vendeuvrais			Habitant de Vendeuvre-du-Poitou, commune de la Vienne.
+vendeuvrais		N	Habitant de Vendeuvre-du-Poitou, commune française située dans le dépa
+Vendeuvraise			Habitante de Vendeuvre-du-Poitou, commune française située dans le dép
+vendeuvraise		N	Habitante de Vendeuvre-du-Poitou, commune française située dans le dép
+Vendeuvraises			Pluriel de Vendeuvraise.
+vendeuvraises		flex-nom	Pluriel de Vendeuvraise.
+Vendeuvre			Commune française, située dans le département du Calvados.
+vendeuvre		NP	Commune française, située dans le département du Calvados.
+Vendeuvre-du-Poitou			Village et ancienne commune française, située dans le département de l
+vendeuvre-du-poitou		NP	Commune française, située dans le département de la Vienne.
+Vendeuvre-sur-Barse			Commune française, située dans le département de l’Aube.
+vendeuvre-sur-barse		NP	Commune française, située dans le département de l'Aube.
+Vendeuvrien			Habitant de Vendeuvre, commune du Calvados.
+vendeuvrien		N	Habitant de Vendeuvre, commune française située dans le département du
+Vendeuvrienne			Habitante de Vendeuvre, commune française située dans le département d
+vendeuvrienne		N	Habitante de Vendeuvre, commune française située dans le département d
+Vendeuvriennes			Pluriel de Vendeuvrienne.
+vendeuvriennes		flex-nom	Pluriel de Vendeuvrienne.
+Vendeuvriens			Pluriel de Vendeuvrien.
+vendeuvriens		flex-nom	Pluriel de Vendeuvrien.
+Vendeuvrois			Habitant de Vendeuvre-sur-Barse, commune de l’Aube.
+vendeuvrois		N	Habitant de Vendeuvre-sur-Barse, commune française située dans le dépa
+Vendeuvroise			Habitante de Vendeuvre-sur-Barse, commune française située dans le dép
+vendeuvroise		N	Habitante de Vendeuvre-sur-Barse, commune française située dans le dép
+Vendeuvroises			Pluriel de Vendeuvroise.
+vendeuvroises		flex-nom	Pluriel de Vendeuvroise.
+Vendeville			Commune française, située dans le département du Nord.
+vendeville		NP	Commune française, située dans le département du Nord.
+Vendevillois			Habitant de Vendeville, commune française située dans le département d
+vendevillois		N	Habitant de Vendeville, commune française située dans le département d
+Vendevilloise			Habitante de Vendeville, commune française située dans le département 
+vendevilloise		N	Habitante de Vendeville, commune française située dans le département 
+Vendevilloises			Pluriel de Vendevilloise.
+vendevilloises		flex-nom	Pluriel de Vendevilloise.
+vendez	vendre	verb	to sell	/vɑ̃dʁ/
+Vendhuile			Commune française, située dans le département de l’Aisne.
+vendhuile		NP	Commune française, située dans le département de l'Aisne.
+vendication		N	Revendication
+vendications			Pluriel de vendication.
+Vendidad			Recueil de textes faisant partie de l’.
+Vendières			Commune française du département de l’Aisne.
+vendiez	vendre	verb	to sell	/vɑ̃dʁ/
+vendîmes	vendre	verb	to sell	/vɑ̃dʁ/
+Vendin-le-Vieil			Commune française, située dans le département du Pas-de-Calais.
+vendin-le-vieil		NP	Commune française, située dans le département du Pas-de-Calais.
+Vendin-lès-Béthune			Commune française, située dans le département du Pas-de-Calais.
+vendin-lès-béthune		NP	Commune française, située dans le département du Pas-de-Calais.
+Vendine			Commune française, située dans le département de la Haute-Garonne.
+vendine		NP	Commune française, située dans le département de la Haute-Garonne.
+Vendinois			Habitant de Vendin-le-Vieil, commune française située dans le départem
+vendinois		N	Habitant de Vendin-le-Vieil, commune française située dans le départem
+Vendinoise			Habitante de Vendin-le-Vieil, commune française située dans le départe
+vendinoise		N	Habitante de Vendin-le-Vieil, commune française située dans le départe
+Vendinoises			Pluriel de Vendinoise.
+vendinoises		flex-nom	Pluriel de Vendinoise.
+vendions	vendre	verb	to sell	/vɑ̃dʁ/
+vendiqua		flex-verb	Troisième personne du singulier du passé simple du verbe vendiquer.
+vendiquai		flex-verb	Première personne du singulier du passé simple du verbe vendiquer.
+vendiquaient		flex-verb	Troisième personne du pluriel de l'indicatif imparfait du verbe vendiq
+vendiquais		flex-verb	Première personne du singulier de l'indicatif imparfait du verbe vendi
+vendiquait		flex-verb	Troisième personne du singulier de l'indicatif imparfait du verbe vend
+vendiquâmes		flex-verb	Première personne du pluriel du passé simple du verbe vendiquer.
+vendiquant		flex-verb	Participe présent du verbe vendiquer.
+vendiquas		flex-verb	Deuxième personne du singulier du passé simple du verbe vendiquer.
+vendiquasse		flex-verb	Première personne du singulier de l'imparfait du subjonctif du verbe v
+vendiquassent		flex-verb	Troisième personne du pluriel de l'imparfait du subjonctif du verbe ve
+vendiquasses		flex-verb	Deuxième personne du singulier de l'imparfait du subjonctif du verbe v
+vendiquassiez		flex-verb	Deuxième personne du pluriel de l'imparfait du subjonctif du verbe ven
+vendiquassions		flex-verb	Première personne du pluriel de l'imparfait du subjonctif du verbe ven
+vendiquât		flex-verb	Troisième personne du singulier de l'imparfait du subjonctif du verbe 
+vendiquâtes		flex-verb	Deuxième personne du pluriel du passé simple du verbe vendiquer.
+vendique		flex-verb	Première personne du singulier de l'indicatif présent du verbe vendiqu
+vendiqué		flex-verb	Participe passé masculin singulier du verbe vendiquer.
+vendiquée		flex-verb	Participe passé féminin singulier du verbe vendiquer.
+vendiquées		flex-verb	Participe passé féminin pluriel du verbe vendiquer.
+vendiquent		flex-verb	Troisième personne du pluriel de l'indicatif présent du verbe vendique
+vendiquer		V	Revendiquer.
+vendiquera		flex-verb	Troisième personne du singulier du futur du verbe vendiquer.
+vendiquerai		flex-verb	Première personne du singulier du futur du verbe vendiquer.
+vendiqueraient		flex-verb	Troisième personne du pluriel du conditionnel présent du verbe vendiqu
+vendiquerais		flex-verb	Première personne du singulier du conditionnel présent du verbe vendiq
+vendiquerait		flex-verb	Troisième personne du singulier du conditionnel présent du verbe vendi
+vendiqueras		flex-verb	Deuxième personne du singulier du futur du verbe vendiquer.
+vendiquèrent		flex-verb	Troisième personne du pluriel du passé simple du verbe vendiquer.
+vendiquerez		flex-verb	Deuxième personne du pluriel du futur du verbe vendiquer.
+vendiqueriez		flex-verb	Deuxième personne du pluriel du conditionnel présent du verbe vendique
+vendiquerions		flex-verb	Première personne du pluriel du conditionnel présent du verbe vendique
+vendiquerons		flex-verb	Première personne du pluriel du futur du verbe vendiquer.
+vendiqueront		flex-verb	Troisième personne du pluriel du futur du verbe vendiquer.
+vendiques		flex-verb	Deuxième personne du singulier de l'indicatif présent du verbe vendiqu
+vendiqués		flex-verb	Participe passé masculin pluriel du verbe vendiquer.
+vendiquez		flex-verb	Deuxième personne du pluriel de l'indicatif présent du verbe vendiquer
+vendiquiez		flex-verb	Deuxième personne du pluriel de l'indicatif imparfait du verbe vendiqu
+vendiquions		flex-verb	Première personne du pluriel de l'indicatif imparfait du verbe vendiqu
+vendiquons		flex-verb	Première personne du pluriel de l'indicatif présent du verbe vendiquer
+vendirent	vendre	verb	to sell	/vɑ̃dʁ/
+vendis	vendre	verb	to sell	/vɑ̃dʁ/
+vendisse	vendre	verb	to sell	/vɑ̃dʁ/
+vendissent	vendre	verb	to sell	/vɑ̃dʁ/
+vendisses	vendre	verb	to sell	/vɑ̃dʁ/
+vendissiez	vendre	verb	to sell	/vɑ̃dʁ/
+vendissions	vendre	verb	to sell	/vɑ̃dʁ/
+vendit	vendre	verb	to sell	/vɑ̃dʁ/
+vendît	vendre	verb	to sell	/vɑ̃dʁ/
+vendîtes	vendre	verb	to sell	/vɑ̃dʁ/
+vendition		N	Vente.
+venditions			Pluriel de vendition.
+venditrice			Vendeuse. Le mot se retrouve dans des actes notariés notamment pendant
+venditrices			Pluriel de venditrice.
+Vendlincourt			Commune du canton du Jura en Suisse.
+Vendœuvres			Commune française, située dans le département de l’Indre.
+vendœuvres		NP	Commune française, située dans le département de l'Indre.
+Vendœuvrois			Habitant de Vendœuvres, commune française située dans le département d
+vendœuvrois		N	Habitant de Vendœuvres, commune française située dans le département d
+Vendœuvroise			Habitante de Vendœuvres, commune française située dans le département 
+vendœuvroise		N	Habitante de Vendœuvres, commune française située dans le département 
+Vendœuvroises			Pluriel de Vendœuvroise.
+vendœuvroises		flex-nom	Pluriel de Vendœuvroise.
+Vendoire			Commune française du département de la Dordogne.
+Vendois			Habitant de Vendes, commune française située dans le département du Ca
+vendois		N	Habitant de Vendes, commune française située dans le département du Ca
+Vendoise			Habitante de Vendes, commune française située dans le département du C
+vendoise		N	Habitante de Vendes, commune française située dans le département du C
+Vendoises			Pluriel de Vendoise.
+vendoises		flex-nom	Pluriel de Vendoise.
+Vendolésien			Habitant de Vendhuile, commune française située dans le département de
+vendolésien		N	Habitant de Vendhuile, commune française située dans le département de
+Vendolésienne			Habitante de Vendhuile, commune française située dans le département d
+vendolésienne		N	Habitante de Vendhuile, commune française située dans le département d
+Vendolésiennes			Pluriel de Vendolésienne.
+vendolésiennes		flex-nom	Pluriel de Vendolésienne.
+Vendolésiens			Pluriel de Vendolésien.
+vendolésiens		flex-nom	Pluriel de Vendolésien.
+Vendôme		name	Vendôme (a town and commune of Loir-et-Cher department, Centre-Val de 	/vɑ̃.dom/
+vendôme		NP	Commune de France, chef-lieu d'arrondissement départemental, dans le d
+vendômes			Pluriel de vendôme.
+Vendômien			Habitant de Vendôme, commune française située dans le département du L
+Vendômiens			Pluriel de Vendômien.
+vendômisa			Troisième personne du singulier du passé simple de vendômiser.
+vendômisai			Première personne du singulier du passé simple de vendômiser.
+vendômisaient			Troisième personne du pluriel de l’indicatif imparfait de vendômiser.
+vendômisais			Première personne du singulier de l’indicatif imparfait de vendômiser.
+vendômisait			Troisième personne du singulier de l’indicatif imparfait de vendômiser
+vendômisâmes			Première personne du pluriel du passé simple de vendômiser.
+vendômisant			Participe présent de vendômiser.
+vendômisas			Deuxième personne du singulier du passé simple de vendômiser.
+vendômisasse			Première personne du singulier de l’imparfait du subjonctif de vendômi
+vendômisassent			Troisième personne du pluriel de l’imparfait du subjonctif de vendômis
+vendômisasses			Deuxième personne du singulier de l’imparfait du subjonctif de vendômi
+vendômisassiez			Deuxième personne du pluriel de l’imparfait du subjonctif de vendômise
+vendômisassions			Première personne du pluriel de l’imparfait du subjonctif de vendômise
+vendômisât			Troisième personne du singulier de l’imparfait du subjonctif de vendôm
+vendômisâtes			Deuxième personne du pluriel du passé simple de vendômiser.
+vendômise			Première personne du singulier de l’indicatif présent de vendômiser.
+vendômisé			Participe passé masculin singulier de vendômiser.
+vendômisée			Participe passé féminin singulier de vendômiser.
+vendômisées			Participe passé féminin pluriel de vendômiser.
+vendômisent			Troisième personne du pluriel de l’indicatif présent de vendômiser.
+vendômiser			Adapter à la place Vendôme, à Paris.
+vendômisera			Troisième personne du singulier du futur de vendômiser.
+vendômiserai			Première personne du singulier du futur de vendômiser.
+vendômiseraient			Troisième personne du pluriel du conditionnel présent de vendômiser.
+vendômiserais			Première personne du singulier du conditionnel présent de vendômiser.
+vendômiserait			Troisième personne du singulier du conditionnel présent de vendômiser.
+vendômiseras			Deuxième personne du singulier du futur de vendômiser.
+vendômisèrent			Troisième personne du pluriel du passé simple de vendômiser.
+vendômiserez			Deuxième personne du pluriel du futur de vendômiser.
+vendômiseriez			Deuxième personne du pluriel du conditionnel présent de vendômiser.
+vendômiserions			Première personne du pluriel du conditionnel présent de vendômiser.
+vendômiserons			Première personne du pluriel du futur de vendômiser.
+vendômiseront			Troisième personne du pluriel du futur de vendômiser.
+vendômises			Deuxième personne du singulier de l’indicatif présent de vendômiser.
+vendômisés			Participe passé masculin pluriel de vendômiser.
+vendômisez			Deuxième personne du pluriel de l’indicatif présent de vendômiser.
+vendômisiez			Deuxième personne du pluriel de l’indicatif imparfait de vendômiser.
+vendômisions			Première personne du pluriel de l’indicatif imparfait de vendômiser.
+vendômisons			Première personne du pluriel de l’indicatif présent de vendômiser.
+Vendômois		noun	resident or native of Vendôme
+vendômois		adj	of Vendôme
+Vendômoise	Vendômois	noun	resident or native of Vendôme
+vendômoise	vendômois	adj	of Vendôme
+Vendômoises	Vendômoise	noun	female equivalent of Vendômois
+vendômoises	vendômois	adj	of Vendôme
+Vendone			Commune d’Italie de la province de Savone dans la région de Ligurie.
+vendons	vendre	verb	to sell	/vɑ̃dʁ/
+vendra	vendre	verb	to sell	/vɑ̃dʁ/
+vendrai	vendre	verb	to sell	/vɑ̃dʁ/
+vendraient	vendre	verb	to sell	/vɑ̃dʁ/
+vendrais	vendre	verb	to sell	/vɑ̃dʁ/
+vendrait	vendre	verb	to sell	/vɑ̃dʁ/
+Vendrangeois			Habitant de Vendranges, commune française située dans le département d
+vendrangeois		N	Habitant de Vendranges, commune française située dans le département d
+Vendrangeoise			Habitante de Vendranges, commune française située dans le département 
+vendrangeoise		N	Habitante de Vendranges, commune française située dans le département 
+Vendrangeoises			Pluriel de Vendrangeoise.
+vendrangeoises		flex-nom	Pluriel de Vendrangeoise.
+Vendranges			Commune française, située dans le département de la Loire.
+vendranges		NP	Commune française, située dans le département de la Loire.
+vendras	vendre	verb	to sell	/vɑ̃dʁ/
+vendre		verb	to sell	/vɑ̃dʁ/
+vendre à non-prix			Vendre à perte, vendre quelque-chose à un prix nettement inférieur de 
+vendre chat en poche			Vendre une chose sans l’avoir montrée.
+vendre chèrement sa vie			Se défendre avec acharnement face à une ou plusieurs personnes qui che
+vendre de la glace à un esquimau			Être très doué pour la vente, avoir une grande force de persuasion.
+vendre du piment			Se prostituer, se livrer à la prostitution.
+vendre du rêve		verb	to sell hope, to peddle snake oil, to be a purveyor of dreams	/vɑ̃.dʁə dy ʁɛv/
+vendre en esclavage			Réduire en esclavage en vendant comme esclave.
+vendre la mèche		verb	to spill the beans, let the cat out of the bag	/vɑ̃.dʁə la mɛʃ/
+vendre la peau de l'ours		LocV	Disposer d'une chose avant de la posséder.
+vendre la peau de l’ours			Disposer d’une chose (lorsqu’on ne la possède pas encore).
+vendre père et mère		verb	to sell one's own grandmother (used to say that one is ready to do any	/vɑ̃.dʁə pɛ.ʁ‿e mɛʁ/
+vendre sa salade		LocV	Essayer de convaincre.
+vendre sa vie			Variante de vendre sa peau : défendre chèrement sa vie et faire périr 
+vendre ses salades			Variante de vendre sa salade, avec une nuance supplémentaire de menson
+vendre son âme au diable		verb	to sell one's soul to the devil	/vɑ̃.dʁə sɔ̃.n‿am o djabl/
+vendre son corps		verb	to sell one's body	/vɑ̃.dʁə sɔ̃ kɔʁ/
+Vendredi			Personnage du roman ' de .
+vendredi		noun	Friday	/vɑ̃.dʁə.di/
+Vendredi fou			Vendredi qui suit le quatrième jeudi de novembre, date de l’Action de 
+vendredi fou		noun	Black Friday (shopping day in November)
+vendredi noir		noun	Black Friday	/vɑ̃.dʁə.di nwaʁ/
+Vendredi Saint			.
+Vendredi saint			.
+vendredi saint		name	Good Friday	/vɑ̃.dʁə.di sɛ̃/
+vendredi treize		LocN	vendredi tombant le  treizième jour d'un mois.
+Vendredi-Saint			.
+Vendredi-saint			.
+vendredi-saint			.
+Vendredi-Saints			Pluriel de Vendredi-Saint.
+vendredîmes			Première personne du pluriel du passé simple de vendredire.
+vendredira			Troisième personne du singulier de l’indicatif futur de vendredire.
+vendredirai			Première personne du singulier de l’indicatif futur de vendredire.
+vendrediraient			Troisième personne du pluriel du conditionnel présent de vendredire.
+vendredirais			Première personne du singulier du conditionnel présent de vendredire.
+vendredirait			Troisième personne du singulier du conditionnel présent de vendredire.
+vendrediras			Deuxième personne du singulier de l’indicatif futur de vendredire.
+vendredire			Manifester joyeusement et pacifiquement.
+vendredirent			Troisième personne du pluriel du passé simple de vendredire.
+vendredirez			Deuxième personne du pluriel de l’indicatif futur de vendredire.
+vendrediriez			Deuxième personne du pluriel du conditionnel présent de vendredire.
+vendredirions			Première personne du pluriel du conditionnel présent de vendredire.
+vendredirons			Première personne du pluriel de l’indicatif futur de vendredire.
+vendrediront			Troisième personne du pluriel de l’indicatif futur de vendredire.
+vendredis	vendredi	noun	Friday	/vɑ̃.dʁə.di/
+vendredis fous	vendredi fou	noun	Black Friday (shopping day in November)
+vendredis noirs	vendredi noir	noun	Black Friday	/vɑ̃.dʁə.di nwaʁ/
+Vendredis Saints			Pluriel de Vendredi Saint.
+Vendredis saints			Pluriel de Vendredi saint.
+vendredis saints			Pluriel de vendredi saint.
+vendredis treize			Pluriel de vendredi treize.
+Vendredis-saints			Pluriel de Vendredi-saint.
+vendredis-saints			Pluriel de vendredi-saint.
+vendredisaient			Troisième personne du pluriel de l’indicatif imparfait de vendredire.
+vendredisais			Première personne du singulier de l’indicatif imparfait de vendredire.
+vendredisait			Troisième personne du singulier de l’indicatif imparfait de vendredire
+vendredisant			Participe présent de vendredire.
+vendredise			Première personne du singulier du subjonctif présent de vendredire.
+vendredisent			Troisième personne du pluriel de l’indicatif présent de vendredire.
+vendredises			Deuxième personne du singulier du subjonctif présent de vendredire.
+vendredisez			Deuxième personne du pluriel de l’indicatif présent de vendredire.
+vendredisiez			Deuxième personne du pluriel de l’indicatif imparfait de vendredire.
+vendredisions			Première personne du pluriel de l’indicatif imparfait de vendredire.
+vendredisons			Première personne du pluriel de l’indicatif présent de vendredire.
+vendredisse			Première personne du singulier du subjonctif imparfait de vendredire.
+vendredissent			Troisième personne du pluriel du subjonctif imparfait de vendredire.
+vendredisses			Deuxième personne du singulier du subjonctif imparfait de vendredire.
+vendredissiez			Deuxième personne du pluriel du subjonctif imparfait de vendredire.
+vendredissions			Première personne du pluriel du subjonctif imparfait de vendredire.
+vendredit			Troisième personne du singulier de l’indicatif présent de vendredire.
+vendredît			Troisième personne du singulier du subjonctif imparfait de vendredire.
+vendredite		N	Baisse de productivité et de motivation observée chez de nombreux sala
+vendredites			Pluriel de vendredite.
+vendredîtes			Deuxième personne du pluriel du passé simple de vendredire.
+vendredy			Vendredi.
+vendredys			Pluriel de vendredy.
+Vendrennais			Habitant de Vendrennes, commune française située dans le département d
+vendrennais		N	Habitant de Vendrennes, commune française située dans le département d
+Vendrennaise			Habitante de Vendrennes, commune française située dans le département 
+vendrennaise		N	Habitante de Vendrennes, commune française située dans le département 
+Vendrennaises			Pluriel de Vendrennaise.
+vendrennaises		flex-nom	Pluriel de Vendrennaise.
+Vendrennes			Commune française, située dans le département de la Vendée.
+vendrennes		NP	Commune française, située dans le département de la Vendée.
+Vendres			Commune française, située dans le département de l’Hérault.
+vendres		NP	Commune française, située dans le département de l'Hérault.
+Vendresse			Commune française, située dans le département des Ardennes.
+vendresse		NP	Commune française, située dans le département des Ardennes.
+Vendresse-Beaulne			Commune française, située dans le département de l’Aisne.
+vendresse-beaulne		NP	Commune française, située dans le département de l'Aisne.
+Vendresse-et-Troyon			Ancienne commune française du département de l’Aisne qui devint Vendre
+Vendressois			Habitant de Vendresse, commune française située dans le département de
+vendressois		N	Habitant de Vendresse, commune française située dans le département de
+Vendressoise			Habitante de Vendresse, commune française située dans le département d
+vendressoise		N	Habitante de Vendresse, commune française située dans le département d
+Vendressoises			Pluriel de Vendressoise.
+vendressoises		flex-nom	Pluriel de Vendressoise.
+Vendrest			Commune française, située dans le département de Seine-et-Marne.
+vendrest		NP	Commune française, située dans le département de la Seine-et-Marne.
+Vendrestois			Habitant de Vendrest, commune française située dans le département de 
+vendrestois		N	Habitant de Vendrest, commune française située dans le département de 
+Vendrestoise			Habitante de Vendrest, commune française située dans le département de
+vendrestoise		N	Habitante de Vendrest, commune française située dans le département de
+Vendrestoises			Pluriel de Vendrestoise.
+vendrestoises		flex-nom	Pluriel de Vendrestoise.
+vendrez	vendre	verb	to sell	/vɑ̃dʁ/
+vendriez	vendre	verb	to sell	/vɑ̃dʁ/
+vendrions	vendre	verb	to sell	/vɑ̃dʁ/
+Vendrogno			Commune d’Italie de la province de Lecco dans la région de la Lombardi
+Vendrois			Habitant de Vendres, commune française située dans le département de l
+vendrois		N	Habitant de Vendres, commune française située dans le département de l
+Vendroise			Habitante de Vendres, commune française située dans le département de 
+vendroise		N	Habitante de Vendres, commune française située dans le département de 
+Vendroises			Pluriel de Vendroise.
+vendroises		flex-nom	Pluriel de Vendroise.
+Vendrôme			Nom de famille.
+vendrons	vendre	verb	to sell	/vɑ̃dʁ/
+vendront	vendre	verb	to sell	/vɑ̃dʁ/
+Vendroux			Nom de famille.
+vends	vendre	verb	to sell	/vɑ̃dʁ/
+vendu	vendre	verb	to sell	/vɑ̃dʁ/
+vendu !	vendu	intj	it's a deal! deal!	/vɑ̃.dy/
+vendue		verb	feminine singular of vendu
+vendues		verb	feminine plural of vendu
+vendus	vendu	verb	past participle of vendre	/vɑ̃.dy/
+vené		flex-verb	Participe passé masculin singulier du verbe vener.
+vène		N	Arbre du Sahel, de la famille des Fabacées.
+Venebrugge			Hameau des Pays-Bas situé dans la commune de Hardenberg.
+Veneburen			Hameau des Pays-Bas situé dans la commune de Ooststellingwerf.
+venée		flex-verb	Participe passé féminin singulier du verbe vener.
+venées		flex-verb	Participe passé féminin pluriel du verbe vener.
+Veneffles			Village et ancienne commune française, située dans le département d’Il
+vénéfice		N	Empoisonnement criminel dans lequel on prétend qu'il y a eu du sortilè
+vénéfique		Adj	Qui forme le venin.
+vénéfiques			Pluriel de vénéfique.
+Venegono Inferiore			Commune d’Italie de la province de Varèse dans la région de la Lombard
+Venegono Superiore			Commune d’Italie de la province de Varèse dans la région de la Lombard
+Vénéjan			Commune française, située dans le département du Gard.
+vénéjan		NP	Commune française, située dans le département du Gard.
+Vénéjanois			Habitant de Vénéjan, commune française située dans le département du G
+vénéjanois		N	Habitant de Vénéjan, commune française située dans le département du G
+Vénéjanoise			Habitante de Vénéjan, commune française située dans le département du 
+vénéjanoise		N	Habitante de Vénéjan, commune française située dans le département du 
+Vénéjanoises			Pluriel de Vénéjanoise.
+vénéjanoises		flex-nom	Pluriel de Vénéjanoise.
+Venekoten			Hameau des Pays-Bas situé dans la commune de Ooststellingwerf.
+venelle		noun	alley	/və.nɛl/
+Venelles			Commune française, située dans le département des Bouches-du-Rhône.
+venelles	venelle	noun	alley	/və.nɛl/
+Venellois			Habitant de Venelles, commune française située dans le département des
+venellois		N	Habitant de Venelles, commune française située dans le département des
+Venelloise			Habitante de Venelles, commune française située dans le département de
+venelloise		N	Habitante de Venelles, commune française située dans le département de
+Venelloises			Pluriel de Venelloise.
+venelloises		flex-nom	Pluriel de Venelloise.
+vénéneuse	vénéneux	adj	venomous (for plants, mushrooms)	/ve.ne.nø/
+vénéneusement			De façon vénéneuse, remplie de venin.
+vénéneuses	vénéneux	adj	venomous (for plants, mushrooms)	/ve.ne.nø/
+vénéneux		adj	venomous (for plants, mushrooms)	/ve.ne.nø/
+vénénifère		adj	veneniferous
+vénénifères	vénénifère	adj	veneniferous
+vénénifique		Adj	Qui fait le venin.
+vénénifiques			Pluriel de vénénifique.
+vénénipare		Adj	Qui fait le venin.
+vénénosité		N	Qualité de ce qui est vénéneux.
+vénénosités			Pluriel de vénénosité.
+vènent		flex-verb	Troisième personne du pluriel de l'indicatif présent du verbe vener.
+vener		V	Chasser à courre.
+véner			.
+vénèr		Adj	Énervé, en colère.
+vènera		flex-verb	Troisième personne du singulier du futur du verbe vener.
+vénéra	vénérer	verb	to worship, venerate, revere	/ve.ne.ʁe/
+vénérabilisa			Troisième personne du singulier du passé simple de vénérabiliser.
+vénérabilisai			Première personne du singulier du passé simple de vénérabiliser.
+vénérabilisaient			Troisième personne du pluriel de l’indicatif imparfait de vénérabilise
+vénérabilisais			Première personne du singulier de l’indicatif imparfait de vénérabilis
+vénérabilisait			Troisième personne du singulier de l’indicatif imparfait de vénérabili
+vénérabilisâmes			Première personne du pluriel du passé simple de vénérabiliser.
+vénérabilisant			Participe présent de vénérabiliser.
+vénérabilisas			Deuxième personne du singulier du passé simple de vénérabiliser.
+vénérabilisasse			Première personne du singulier de l’imparfait du subjonctif de vénérab
+vénérabilisassent			Troisième personne du pluriel de l’imparfait du subjonctif de vénérabi
+vénérabilisasses			Deuxième personne du singulier de l’imparfait du subjonctif de vénérab
+vénérabilisassiez			Deuxième personne du pluriel de l’imparfait du subjonctif de vénérabil
+vénérabilisassions			Première personne du pluriel de l’imparfait du subjonctif de vénérabil
+vénérabilisât			Troisième personne du singulier de l’imparfait du subjonctif de vénéra
+vénérabilisâtes			Deuxième personne du pluriel du passé simple de vénérabiliser.
+vénérabilise			Première personne du singulier de l’indicatif présent de vénérabiliser
+vénérabilisé			Participe passé masculin singulier de vénérabiliser.
+vénérabilisée			Participe passé féminin singulier de vénérabiliser.
+vénérabilisées			Participe passé féminin pluriel de vénérabiliser.
+vénérabilisent			Troisième personne du pluriel de l’indicatif présent de vénérabiliser.
+vénérabiliser			Donner un caractère vénérable à.
+vénérabilisera			Troisième personne du singulier du futur de vénérabiliser.
+vénérabiliserai			Première personne du singulier du futur de vénérabiliser.
+vénérabiliseraient			Troisième personne du pluriel du conditionnel présent de vénérabiliser
+vénérabiliserais			Première personne du singulier du conditionnel présent de vénérabilise
+vénérabiliserait			Troisième personne du singulier du conditionnel présent de vénérabilis
+vénérabiliseras			Deuxième personne du singulier du futur de vénérabiliser.
+vénérabilisèrent			Troisième personne du pluriel du passé simple de vénérabiliser.
+vénérabiliserez			Deuxième personne du pluriel du futur de vénérabiliser.
+vénérabiliseriez			Deuxième personne du pluriel du conditionnel présent de vénérabiliser.
+vénérabiliserions			Première personne du pluriel du conditionnel présent de vénérabiliser.
+vénérabiliserons			Première personne du pluriel du futur de vénérabiliser.
+vénérabiliseront			Troisième personne du pluriel du futur de vénérabiliser.
+vénérabilises			Deuxième personne du singulier de l’indicatif présent de vénérabiliser
+vénérabilisés			Participe passé masculin pluriel de vénérabiliser.
+vénérabilisez			Deuxième personne du pluriel de l’indicatif présent de vénérabiliser.
+vénérabilisiez			Deuxième personne du pluriel de l’indicatif imparfait de vénérabiliser
+vénérabilisions			Première personne du pluriel de l’indicatif imparfait de vénérabiliser
+vénérabilisons			Première personne du pluriel de l’indicatif présent de vénérabiliser.
+vénérabilité			Qualité de ce qui est vénérable.
+vénérabilités			Pluriel de vénérabilité.
+vénérable		adj	venerable	/ve.ne.ʁabl/
+vénérablement		adv	venerably
+vénérables	vénérable	adj	venerable	/ve.ne.ʁabl/
+vènerai		flex-verb	Première personne du singulier du futur du verbe vener.
+vénérai	vénérer	verb	to worship, venerate, revere	/ve.ne.ʁe/
+vèneraient		flex-verb	Troisième personne du pluriel du conditionnel présent du verbe vener.
+vénéraient	vénérer	verb	to worship, venerate, revere	/ve.ne.ʁe/
+vènerais		flex-verb	Première personne du singulier du conditionnel présent du verbe vener.
+vénérais	vénérer	verb	to worship, venerate, revere	/ve.ne.ʁe/
+vènerait		flex-verb	Troisième personne du singulier du conditionnel présent du verbe vener
+vénérait	vénérer	verb	to worship, venerate, revere	/ve.ne.ʁe/
+vénéralat			Fonction ou dignité de vénérable.
+vénéralats			Pluriel de vénéralat.
+vénérâmes	vénérer	verb	to worship, venerate, revere	/ve.ne.ʁe/
+Vénérand			Prénom masculin.
+vénérand		NP	Commune française, située dans le département de la Charente-Maritime.
+Vénérandais			Habitant de Vénérand, commune française située dans le département de 
+vénérandais		N	Habitant de Vénérand, commune française située dans le département de 
+Vénérandaise			Habitante de Vénérand, commune française située dans le département de
+vénérandaise		N	Habitante de Vénérand, commune française située dans le département de
+Vénérandaises			Pluriel de Vénérandaise.
+vénérandaises		flex-nom	Pluriel de Vénérandaise.
+Vénérande			Prénom féminin.
+vénérant	vénérer	verb	to worship, venerate, revere	/ve.ne.ʁe/
+vénérante	vénérant	adj	venerating	/ve.ne.ʁɑ̃/
+vénérantes	vénérant	adj	venerating	/ve.ne.ʁɑ̃/
+vénérants	vénérant	adj	venerating	/ve.ne.ʁɑ̃/
+vèneras		flex-verb	Deuxième personne du singulier du futur du verbe vener.
+vénéras	vénérer	verb	to worship, venerate, revere	/ve.ne.ʁe/
+vénérasse	vénérer	verb	to worship, venerate, revere	/ve.ne.ʁe/
+vénérassent	vénérer	verb	to worship, venerate, revere	/ve.ne.ʁe/
+vénérasses	vénérer	verb	to worship, venerate, revere	/ve.ne.ʁe/
+vénérassiez	vénérer	verb	to worship, venerate, revere	/ve.ne.ʁe/
+vénérassions	vénérer	verb	to worship, venerate, revere	/ve.ne.ʁe/
+vénérât	vénérer	verb	to worship, venerate, revere	/ve.ne.ʁe/
+vénérâtes	vénérer	verb	to worship, venerate, revere	/ve.ne.ʁe/
+vénérateur		N	Celui qui vénère.
+vénérateurs		flex-nom	Masculin pluriel de vénérateur.
+vénération		noun	veneration
+vénérations	vénération	noun	veneration
+vénératrice		flex-nom	Féminin singulier de vénérateur.
+vénératrices		flex-nom	Féminin pluriel de vénérateur.
+Venère			Commune française, située dans le département de la Haute-Saône.
+vénere			Féminin singulier de véner.
+vénère	vénérer	verb	to worship, venerate, revere	/ve.ne.ʁe/
+vénéré	vénérer	verb	to worship, venerate, revere	/ve.ne.ʁe/
+vénérée	vénéré	verb	past participle of vénérer
+vénérées	vénéré	verb	past participle of vénérer
+venèrent		flex-verb	Troisième personne du pluriel du passé simple du verbe vener.
+vénèrent	vénérer	verb	to worship, venerate, revere	/ve.ne.ʁe/
+vénéréologie		noun	venereology
+vénéréologies	vénéréologie	noun	venereology
+vénéréologique		Adj	Relatif à la vénéréologie.
+vénéréologiques		flex-adj	Pluriel de vénéréologique.
+vénéréologiste			Synonyme de vénérologue.
+vénéréologue			Variante de vénérologue.
+vénéréologues			Pluriel de vénéréologue.
+vénérer		verb	to worship, venerate, revere	/ve.ne.ʁe/
+vénèrera	vénérer	verb	to worship, venerate, revere	/ve.ne.ʁe/
+vénérera	vénérer	verb	to worship, venerate, revere	/ve.ne.ʁe/
+vénèrerai	vénérer	verb	to worship, venerate, revere	/ve.ne.ʁe/
+vénérerai	vénérer	verb	to worship, venerate, revere	/ve.ne.ʁe/
+vénèreraient	vénérer	verb	to worship, venerate, revere	/ve.ne.ʁe/
+vénéreraient	vénérer	verb	to worship, venerate, revere	/ve.ne.ʁe/
+vénèrerais	vénérer	verb	to worship, venerate, revere	/ve.ne.ʁe/
+vénérerais	vénérer	verb	to worship, venerate, revere	/ve.ne.ʁe/
+vénèrerait	vénérer	verb	to worship, venerate, revere	/ve.ne.ʁe/
+vénérerait	vénérer	verb	to worship, venerate, revere	/ve.ne.ʁe/
+vénèreras	vénérer	verb	to worship, venerate, revere	/ve.ne.ʁe/
+vénéreras	vénérer	verb	to worship, venerate, revere	/ve.ne.ʁe/
+vénérèrent	vénérer	verb	to worship, venerate, revere	/ve.ne.ʁe/
+vénèrerez	vénérer	verb	to worship, venerate, revere	/ve.ne.ʁe/
+vénérerez	vénérer	verb	to worship, venerate, revere	/ve.ne.ʁe/
+vénèreriez	vénérer	verb	to worship, venerate, revere	/ve.ne.ʁe/
+vénéreriez	vénérer	verb	to worship, venerate, revere	/ve.ne.ʁe/
+vénèrerions	vénérer	verb	to worship, venerate, revere	/ve.ne.ʁe/
+vénérerions	vénérer	verb	to worship, venerate, revere	/ve.ne.ʁe/
+vénèrerons	vénérer	verb	to worship, venerate, revere	/ve.ne.ʁe/
+vénérerons	vénérer	verb	to worship, venerate, revere	/ve.ne.ʁe/
+vénèreront	vénérer	verb	to worship, venerate, revere	/ve.ne.ʁe/
+vénéreront	vénérer	verb	to worship, venerate, revere	/ve.ne.ʁe/
+véneres			Féminin pluriel de véner.
+vénères	vénérer	verb	to worship, venerate, revere	/ve.ne.ʁe/
+vénérés	vénéré	verb	past participle of vénérer
+véneresse			.
+véneresses			Pluriel de véneresse.
+venereum		N	Antiquité Local consacré dans les maisons à Vénus.
+vènerez		flex-verb	Deuxième personne du pluriel du futur du verbe vener.
+vénérez	vénérer	verb	to worship, venerate, revere	/ve.ne.ʁe/
+Vénériard			Habitant de Vénérieu, commune française située dans le département de 
+vénériard		N	Habitant de Vénérieu, commune française située dans le département de 
+Vénériarde			Habitante de Vénérieu, commune française située dans le département de
+vénériarde		N	Habitante de Vénérieu, commune française située dans le département de
+Vénériardes			Pluriel de Vénériarde.
+vénériardes		flex-nom	Pluriel de Vénériarde.
+Vénériards			Pluriel de Vénériard.
+vénériards		flex-nom	Pluriel de Vénériard.
+vénéricole			Relatif à la vénériculture, l’élevage des palourdes.
+vénéricoles			Pluriel de vénéricole.
+vénériculteur			Personne qui élève des palourdes.
+vénériculteurs			Pluriel de vénériculteur.
+vénéricultrice			Personne qui élève des palourdes.
+vénéricultrices			Pluriel de vénéricultrice.
+vénériculture			Élevage des palourdes.
+vénéricultures			Pluriel de vénériculture.
+vènerie		noun	post-1990 spelling of vénerie
+vénerie		noun	venery	/vɛn.ʁi/
+vénérien		adj	venereal	/ve.ne.ʁjɛ̃/
+vénérienne	vénérien	adj	venereal	/ve.ne.ʁjɛ̃/
+vénériennement			Par le biais d’un acte vénérien, d’une relation sexuelle.
+vénériennes	vénérien	adj	venereal	/ve.ne.ʁjɛ̃/
+vénériens	vénérien	adj	venereal	/ve.ne.ʁjɛ̃/
+vèneries	vènerie	noun	post-1990 spelling of vénerie
+véneries	vénerie	noun	venery	/vɛn.ʁi/
+Vénérieu			Commune française, située dans le département de l’Isère.
+vénérieu		NP	Commune française, située dans le département de l'Isère.
+vèneriez		flex-verb	Deuxième personne du pluriel du conditionnel présent du verbe vener.
+vénériez	vénérer	verb	to worship, venerate, revere	/ve.ne.ʁe/
+Venerina			Prénom féminin d’origine italienne.
+vènerions		flex-verb	Première personne du pluriel du conditionnel présent du verbe vener.
+vénérions	vénérer	verb	to worship, venerate, revere	/ve.ne.ʁe/
+vénéro-			Relatif aux maladies et infections sexuellement transmissible.
+Vénérollais			Habitant de Vénérolles, commune française située dans le département d
+vénérollais		N	Habitant de Vénérolles, commune française située dans le département d
+Vénérollaise			Habitante de Vénérolles, commune française située dans le département 
+vénérollaise		N	Habitante de Vénérolles, commune française située dans le département 
+Vénérollaises			Pluriel de Vénérollaise.
+vénérollaises		flex-nom	Pluriel de Vénérollaise.
+Vénérolles			Commune française, située dans le département de l’Aisne.
+vénérolles		NP	Commune française, située dans le département de l'Aisne.
+vénérologie		noun	venerology
+vénérologies	vénérologie	noun	venerology
+vénérologique		Adj	Relatif à la vénérologie.
+vénérologiques		flex-adj	Pluriel de vénérologique.
+vénérologiste			Synonyme de vénérologue.
+vénérologistes			Pluriel de vénérologiste.
+vénérologue			Spécialiste de la vénérologie, des maladies vénériennes et infections 
+vénérologues			Pluriel de vénérologue.
+vènerons		flex-verb	Première personne du pluriel du futur du verbe vener.
+vénérons	vénérer	verb	to worship, venerate, revere	/ve.ne.ʁe/
+vèneront		flex-verb	Troisième personne du pluriel du futur du verbe vener.
+Venerque			Commune française, située dans le département de la Haute-Garonne.
+venerque		NP	Commune française, située dans le département de la Haute-Garonne.
+Venerquois			Habitant de Venerque, commune française située dans le département de 
+venerquois		N	Habitant de Venerque, commune française située dans le département de 
+Venerquoise			Habitante de Venerque, commune française située dans le département de
+venerquoise		N	Habitante de Venerque, commune française située dans le département de
+Venerquoises			Pluriel de Venerquoise.
+venerquoises		flex-nom	Pluriel de Venerquoise.
+véners			Masculin pluriel de véner.
+Vénès			Commune française, située dans le département du Tarn.
+venés		flex-verb	Participe passé masculin pluriel du verbe vener.
+vènes		flex-verb	Deuxième personne du singulier de l'indicatif présent du verbe vener.
+vénès		NP	Commune française, située dans le département du Tarn.
+Venesmes			Commune française, située dans le département du Cher.
+venesmes		NP	Commune française, située dans le département du Cher.
+Venesmois			Habitant de Venesmes, commune française située dans le département du 
+venesmois		N	Habitant de Venesmes, commune française située dans le département du 
+Venesmoise			Habitante de Venesmes, commune française située dans le département du
+venesmoise		N	Habitante de Venesmes, commune française située dans le département du
+Venesmoises			Pluriel de Venesmoise.
+venesmoises		flex-nom	Pluriel de Venesmoise.
+Vénessien			Habitant de Vénès, commune française située dans le département du Tar
+vénessien		N	Habitant de Vénès, commune française située dans le département du Tar
+Vénessienne			Habitante de Vénès, commune française située dans le département du Ta
+vénessienne		N	Habitante de Vénès, commune française située dans le département du Ta
+Vénessiennes			Pluriel de Vénessienne.
+vénessiennes		flex-nom	Pluriel de Vénessienne.
+Vénessiens			Pluriel de Vénessien.
+vénessiens		flex-nom	Pluriel de Vénessien.
+Vénestanville			Commune française du département de la Seine-Maritime.
+venet		N	Filet pour les bas parcs
+Vénète			.
+vénète		adj	Venetic	/ve.nɛt/
+Vénètes			Peuple gaulois, occupant le territoire de l’actuel Morbihan.
+vénètes	vénète	adj	Venetic	/ve.nɛt/
+Venetico			Commune d’Italie de la ville métropolitaine de Messine dans la région 
+Vénétie		name	Veneto (an administrative region of northern Italy, roughly correspond	/ve.ne.si/
+vénétie		NP	Région du nord-est de l'Italie, dont la capitale est Venise.
+vénétisa			Troisième personne du singulier du passé simple de vénétiser.
+vénétisai			Première personne du singulier du passé simple de vénétiser.
+vénétisaient			Troisième personne du pluriel de l’indicatif imparfait de vénétiser.
+vénétisais			Première personne du singulier de l’indicatif imparfait de vénétiser.
+vénétisait			Troisième personne du singulier de l’indicatif imparfait de vénétiser.
+vénétisâmes			Première personne du pluriel du passé simple de vénétiser.
+vénétisant			Participe présent de vénétiser.
+vénétisas			Deuxième personne du singulier du passé simple de vénétiser.
+vénétisasse			Première personne du singulier de l’imparfait du subjonctif de vénétis
+vénétisassent			Troisième personne du pluriel de l’imparfait du subjonctif de vénétise
+vénétisasses			Deuxième personne du singulier de l’imparfait du subjonctif de vénétis
+vénétisassiez			Deuxième personne du pluriel de l’imparfait du subjonctif de vénétiser
+vénétisassions			Première personne du pluriel de l’imparfait du subjonctif de vénétiser
+vénétisât			Troisième personne du singulier de l’imparfait du subjonctif de vénéti
+vénétisâtes			Deuxième personne du pluriel du passé simple de vénétiser.
+vénétise			Première personne du singulier de l’indicatif présent de vénétiser.
+vénétisé			Participe passé masculin singulier de vénétiser.
+vénétisée			Participe passé féminin singulier de vénétiser.
+vénétisées			Participe passé féminin pluriel de vénétiser.
+vénétisent			Troisième personne du pluriel de l’indicatif présent de vénétiser.
+vénétiser			Donner un caractère vénète à.
+vénétisera			Troisième personne du singulier du futur de vénétiser.
+vénétiserai			Première personne du singulier du futur de vénétiser.
+vénétiseraient			Troisième personne du pluriel du conditionnel présent de vénétiser.
+vénétiserais			Première personne du singulier du conditionnel présent de vénétiser.
+vénétiserait			Troisième personne du singulier du conditionnel présent de vénétiser.
+vénétiseras			Deuxième personne du singulier du futur de vénétiser.
+vénétisèrent			Troisième personne du pluriel du passé simple de vénétiser.
+vénétiserez			Deuxième personne du pluriel du futur de vénétiser.
+vénétiseriez			Deuxième personne du pluriel du conditionnel présent de vénétiser.
+vénétiserions			Première personne du pluriel du conditionnel présent de vénétiser.
+vénétiserons			Première personne du pluriel du futur de vénétiser.
+vénétiseront			Troisième personne du pluriel du futur de vénétiser.
+vénétises			Deuxième personne du singulier de l’indicatif présent de vénétiser.
+vénétisés			Participe passé masculin pluriel de vénétiser.
+vénétisez			Deuxième personne du pluriel de l’indicatif présent de vénétiser.
+vénétisiez			Deuxième personne du pluriel de l’indicatif imparfait de vénétiser.
+vénétisions			Première personne du pluriel de l’indicatif imparfait de vénétiser.
+vénétisons			Première personne du pluriel de l’indicatif présent de vénétiser.
+Vénétitay			Nom de famille.
+vénétocratie			Terme utilisé pour désigner la période de l’histoire de la Grèce duran
+vénétophone			De langue vénitienne.
+vénétophones			Pluriel de vénétophone.
+venets			Pluriel de venet.
+Venette			Commune française, située dans le département de l’Oise.
+venette		N	Peur, inquiétude, alarme.
+venettes			Pluriel de venette.
+Venettien			Habitant de Venette, commune française située dans le département de l
+venettien		N	Habitant de Venette, commune française située dans le département de l
+Venettienne			Habitante de Venette, commune française située dans le département de 
+venettienne		N	Habitante de Venette, commune française située dans le département de 
+Venettiennes			Pluriel de Venettienne.
+venettiennes		flex-nom	Pluriel de Venettienne.
+Venettiens			Pluriel de Venettien.
+venettiens		flex-nom	Pluriel de Venettien.
+veneur		noun	hunter, huntsman (with hounds)	/və.nœʁ/
+veneurs	veneur	noun	hunter, huntsman (with hounds)	/və.nœʁ/
+veneuse			Celle qui est chargée de faire chasser les chiens courants.
+veneuses			Pluriel de veneuse.
+Veneusien			Habitant de Veneux-les-Sablons, commune française située dans le dépar
+veneusien		N	Habitant de Veneux-les-Sablons, commune française située dans le dépar
+Veneusienne			Habitante de Veneux-les-Sablons, commune française située dans le dépa
+veneusienne		N	Habitante de Veneux-les-Sablons, commune française située dans le dépa
+Veneusiennes			Pluriel de Veneusienne.
+veneusiennes		flex-nom	Pluriel de Veneusienne.
+Veneusiens			Pluriel de Veneusien.
+veneusiens		flex-nom	Pluriel de Veneusien.
+Veneux-Les Sablons			.
+Veneux-les-Sablons			Ancienne commune française, située dans le département de Seine-et-Mar
+veneux-les-sablons		NP	Commune française, située dans le département de la Seine-et-Marne.
+Veney			Commune française du département de Meurthe-et-Moselle.
+venez	venir	verb	to come (to move from one place to another that is nearer the speaker)	/və.niʁ/
+venez-y-voir		N	Chose de rien, de peu de valeur.
+Vénézolan			Habitant ou originaire du Venezuela.
+vénézolan		adj	Venezuelan
+vénézolane	vénézolan	adj	Venezuelan
+vénézolanes	vénézolan	adj	Venezuelan
+vénézolans	vénézolan	adj	Venezuelan
+Venezuela		name	Venezuela (a country in South America)	/ve.ne.zɥe.la/
+Vénézuéla	Venezuela	name	Venezuela (a country in South America)	/ve.ne.zɥe.la/
+venezuela		NP	Pays d'Amérique latine, situé au nord du continent sud-américain, déli
+vénézuéla		NP	orthographe alternative de Venezuela.
+Vénézuélien		noun	Venezuelan (person)
+vénézuélien		adj	Venezuelan	/ve.ne.zɥe.ljɛ̃/
+Vénézuélienne	Vénézuélien	noun	Venezuelan (person)
+vénézuélienne	vénézuélien	adj	Venezuelan	/ve.ne.zɥe.ljɛ̃/
+Vénézuéliennes	Vénézuélienne	noun	female equivalent of Vénézuélien
+vénézuéliennes	vénézuélien	adj	Venezuelan	/ve.ne.zɥe.ljɛ̃/
+Vénézuéliens	Vénézuélien	noun	Venezuelan (person)
+vénézuéliens	vénézuélien	adj	Venezuelan	/ve.ne.zɥe.ljɛ̃/
+vénézuélo-			Préfixe des mots en rapport avec le Venezuela.
+venge	venger	verb	to avenge, to take revenge (upon)	/vɑ̃.ʒe/
+vengé	venger	verb	to avenge, to take revenge (upon)	/vɑ̃.ʒe/
+vengea	venger	verb	to avenge, to take revenge (upon)	/vɑ̃.ʒe/
+vengeai	venger	verb	to avenge, to take revenge (upon)	/vɑ̃.ʒe/
+vengeaient	venger	verb	to avenge, to take revenge (upon)	/vɑ̃.ʒe/
+vengeais	venger	verb	to avenge, to take revenge (upon)	/vɑ̃.ʒe/
+vengeait	venger	verb	to avenge, to take revenge (upon)	/vɑ̃.ʒe/
+vengeâmes	venger	verb	to avenge, to take revenge (upon)	/vɑ̃.ʒe/
+vengeance		noun	revenge, vengeance	/vɑ̃.ʒɑ̃s/
+vengeance de Staline			Surnom de la berce géante (espèce de plantes).
+vengeances	vengeance	noun	revenge, vengeance	/vɑ̃.ʒɑ̃s/
+vengeancieux			Vindicatif, qui veut se venger.
+vengeant	venger	verb	to avenge, to take revenge (upon)	/vɑ̃.ʒe/
+vengeas	venger	verb	to avenge, to take revenge (upon)	/vɑ̃.ʒe/
+vengeasse	venger	verb	to avenge, to take revenge (upon)	/vɑ̃.ʒe/
+vengeassent	venger	verb	to avenge, to take revenge (upon)	/vɑ̃.ʒe/
+vengeasses	venger	verb	to avenge, to take revenge (upon)	/vɑ̃.ʒe/
+vengeassiez	venger	verb	to avenge, to take revenge (upon)	/vɑ̃.ʒe/
+vengeassions	venger	verb	to avenge, to take revenge (upon)	/vɑ̃.ʒe/
+vengeât	venger	verb	to avenge, to take revenge (upon)	/vɑ̃.ʒe/
+vengeâtes	venger	verb	to avenge, to take revenge (upon)	/vɑ̃.ʒe/
+vengeatif			Vindicatif, qui veut se venger.
+vengée	vengé	verb	past participle of venger
+vengées	vengé	verb	past participle of venger
+vengent	venger	verb	to avenge, to take revenge (upon)	/vɑ̃.ʒe/
+Vengeons			Village et ancienne commune française, située dans le département de l
+vengeons	venger	verb	to avenge, to take revenge (upon)	/vɑ̃.ʒe/
+venger		verb	to avenge, to take revenge (upon)	/vɑ̃.ʒe/
+vengera	venger	verb	to avenge, to take revenge (upon)	/vɑ̃.ʒe/
+vengerai	venger	verb	to avenge, to take revenge (upon)	/vɑ̃.ʒe/
+vengeraient	venger	verb	to avenge, to take revenge (upon)	/vɑ̃.ʒe/
+vengerais	venger	verb	to avenge, to take revenge (upon)	/vɑ̃.ʒe/
+vengerait	venger	verb	to avenge, to take revenge (upon)	/vɑ̃.ʒe/
+vengeras	venger	verb	to avenge, to take revenge (upon)	/vɑ̃.ʒe/
+vengèrent	venger	verb	to avenge, to take revenge (upon)	/vɑ̃.ʒe/
+vengeresse	vengeur	adj	vengeful	/vɑ̃.ʒœʁ/
+vengeresses	vengeur	adj	vengeful	/vɑ̃.ʒœʁ/
+vengerez	venger	verb	to avenge, to take revenge (upon)	/vɑ̃.ʒe/
+vengeriez	venger	verb	to avenge, to take revenge (upon)	/vɑ̃.ʒe/
+vengerions	venger	verb	to avenge, to take revenge (upon)	/vɑ̃.ʒe/
+vengeron			Variante de vangeron (gardon).
+vengerons	venger	verb	to avenge, to take revenge (upon)	/vɑ̃.ʒe/
+vengeront	venger	verb	to avenge, to take revenge (upon)	/vɑ̃.ʒe/
+venges	venger	verb	to avenge, to take revenge (upon)	/vɑ̃.ʒe/
+vengés	vengé	verb	past participle of venger
+vengeur		adj	vengeful	/vɑ̃.ʒœʁ/
+vengeurs	vengeur	adj	vengeful	/vɑ̃.ʒœʁ/
+vengeuse			Celle qui venge, qui punit.
+vengeuses			Pluriel de vengeuse.
+vengez	venger	verb	to avenge, to take revenge (upon)	/vɑ̃.ʒe/
+vengiez	venger	verb	to avenge, to take revenge (upon)	/vɑ̃.ʒe/
+vengions	venger	verb	to avenge, to take revenge (upon)	/vɑ̃.ʒe/
+Venhorst			Village des Pays-Bas situé dans la commune de Boekel.
+Venhuizen			Ville des Pays-Bas située dans la commune de Drechterland.
+Veni Creator			Chant liturgique de l’Église catholique romaine.
+veni sancte spiritus			Premières paroles d’un chant religieux en latin, signifiant Viens Espr
+veni, vidi, vici		loc-interj	Je suis venu, j'ai vu, j'ai vaincu.
+Venialbo			Commune d’Espagne, située dans la province de Zamora et la Communauté 
+vénialisa			Troisième personne du singulier du passé simple de vénialiser.
+vénialisai			Première personne du singulier du passé simple de vénialiser.
+vénialisaient			Troisième personne du pluriel de l’indicatif imparfait de vénialiser.
+vénialisais			Première personne du singulier de l’indicatif imparfait de vénialiser.
+vénialisait			Troisième personne du singulier de l’indicatif imparfait de vénialiser
+vénialisâmes			Première personne du pluriel du passé simple de vénialiser.
+vénialisant			Participe présent de vénialiser.
+vénialisas			Deuxième personne du singulier du passé simple de vénialiser.
+vénialisasse			Première personne du singulier de l’imparfait du subjonctif de véniali
+vénialisassent			Troisième personne du pluriel de l’imparfait du subjonctif de vénialis
+vénialisasses			Deuxième personne du singulier de l’imparfait du subjonctif de véniali
+vénialisassiez			Deuxième personne du pluriel de l’imparfait du subjonctif de vénialise
+vénialisassions			Première personne du pluriel de l’imparfait du subjonctif de vénialise
+vénialisât			Troisième personne du singulier de l’imparfait du subjonctif de vénial
+vénialisâtes			Deuxième personne du pluriel du passé simple de vénialiser.
+vénialise			Première personne du singulier de l’indicatif présent de vénialiser.
+vénialisé			Participe passé masculin singulier de vénialiser.
+vénialisée			Participe passé féminin singulier de vénialiser.
+vénialisées			Participe passé féminin pluriel de vénialiser.
+vénialisent			Troisième personne du pluriel de l’indicatif présent de vénialiser.
+vénialiser			Donner un caractère véniel à.
+vénialisera			Troisième personne du singulier du futur de vénialiser.
+vénialiserai			Première personne du singulier du futur de vénialiser.
+vénialiseraient			Troisième personne du pluriel du conditionnel présent de vénialiser.
+vénialiserais			Première personne du singulier du conditionnel présent de vénialiser.
+vénialiserait			Troisième personne du singulier du conditionnel présent de vénialiser.
+vénialiseras			Deuxième personne du singulier du futur de vénialiser.
+vénialisèrent			Troisième personne du pluriel du passé simple de vénialiser.
+vénialiserez			Deuxième personne du pluriel du futur de vénialiser.
+vénialiseriez			Deuxième personne du pluriel du conditionnel présent de vénialiser.
+vénialiserions			Première personne du pluriel du conditionnel présent de vénialiser.
+vénialiserons			Première personne du pluriel du futur de vénialiser.
+vénialiseront			Troisième personne du pluriel du futur de vénialiser.
+vénialises			Deuxième personne du singulier de l’indicatif présent de vénialiser.
+vénialisés			Participe passé masculin pluriel de vénialiser.
+vénialisez			Deuxième personne du pluriel de l’indicatif présent de vénialiser.
+vénialisiez			Deuxième personne du pluriel de l’indicatif imparfait de vénialiser.
+vénialisions			Première personne du pluriel de l’indicatif imparfait de vénialiser.
+vénialisons			Première personne du pluriel de l’indicatif présent de vénialiser.
+Veniano			Commune d’Italie de la province de Côme dans la région de la Lombardie
+veniat		N	Juridiction ecclésiastique Ordre donné par le juge supérieur à un juge
+véniat		N	Variante orthographique de veniat.
+veniats			Pluriel de veniat.
+véniel		adj	Veniel, pardonable.	/ve.njɛl/
+vénielle	véniel	adj	Veniel, pardonable.	/ve.njɛl/
+véniellement		adv	venially
+vénielles	véniel	adj	Veniel, pardonable.	/ve.njɛl/
+véniels	véniel	adj	Veniel, pardonable.	/ve.njɛl/
+Véniers			Village et ancienne commune française, située dans le département de l
+veniez	venir	verb	to come (to move from one place to another that is nearer the speaker)	/və.niʁ/
+venimé		Adj	Blessé par un serpent venimeux.
+venimée			Féminin singulier de venimé.
+venimées			Féminin pluriel de venimé.
+venimés			Masculin pluriel de venimé.
+venimeuse	venimeux	adj	poisonous, venomous (for animals)	/və.ni.mø/
+venimeusement		adv	venomously, poisonously
+venimeuses	venimeux	adj	poisonous, venomous (for animals)	/və.ni.mø/
+venimeux		adj	poisonous, venomous (for animals)	/və.ni.mø/
+venimosité		noun	venomousness
+venimosités	venimosité	noun	venomousness
+venin		noun	venom (poison)	/və.nɛ̃/
+venins	venin	noun	venom (poison)	/və.nɛ̃/
+venions	venir	verb	to come (to move from one place to another that is nearer the speaker)	/və.niʁ/
+venir		verb	to come (to move from one place to another that is nearer the speaker)	/və.niʁ/
+venir à bout		verb	to overcome, to manage to finish	/və.ni.ʁ‿a bu/
+venir à Canossa	aller à Canossa	verb	to go to Canossa; make amends, to mend one's ways, to eat humble pie, 	/a.le a ka.nɔ.sa/
+venir à l'esprit		verb	to spring to mind, to come to mind, to cross someone's mind	/və.niʁ a l‿ɛs.pʁi/
+venir à l’esprit			Jaillir spontanément sans qu’elle ait été donnée, ni qu’on ne l’ait ch
+venir à l'oreille de quelqu'un		LocV	Arriver à la connaissance de quelqu'un.
+venir à l’oreille de quelqu’un			Arriver à la connaissance de quelqu’un.
+venir à la rencontre		LocV	Rejoindre quelqu'un qui, de son côté, fait le déplacement pour venir v
+venir à résipiscence			Venir à la reconnaissance de la faute avec retour au bien.
+venir au fait			En venir au fait, en venir à l’essentiel, au principal, à l’intéressan
+venir au monde		verb	to be born	/və.ni.ʁ‿o mɔ̃d/
+venir au renaud			Se mettre en colère, s’énerver.
+venir au secours de			Aider quelqu’un.
+venir aux nouvelles		verb	to find out what's going on, to come see what's happening, to come get	/və.ni.ʁ‿o nu.vɛl/
+venir aux oreilles			Entendre parler ; ouïr dire.
+venir avec		verb	to come along, come with, join
+venir de		verb	to come from, to be from, to originate from	/və.niʁ də/
+venir de son pied			Venir à pied en quelque endroit.
+venir dire des grâces			Aller remercier son bienfaiteur.
+venir dire grâce			Aller remercier son bienfaiteur.
+venir dire grâces			Aller remercier son bienfaiteur.
+venir du cœur		verb	to come straight from the heart, to be heartfelt	/və.niʁ dy kœʁ/
+venir du froid			Se joindre à un groupe, sortir de la marginalité.
+venir en âge		verb	to come of age, (specifically) to turn twenty-one years of age	/və.niʁ ɑ̃.n‿aʒ/
+venir en aide		verb	to come to someone's aid	/və.niʁ ɑ̃.n‿ɛd/
+venir sur la table			Être objet de discussion.
+venir sur le tapis			Discussion précédant l’introduction du sujet.
+Venise		name	Venice (the capital city of Veneto, Italy)	/və.niz/
+venise		NP	Ville du nord de l'Italie, capitale de la région de Vénétie.
+Venise d’Asie			Surnom de Suzhou, en Chine.
+Venise de la Baltique			Saint-Pétersbourg.
+venise de la baltique		LocN	Saint-Pétersbourg.
+Venise du Nord			La ville de Bruges, en Belgique.
+venise du nord		N	La ville de Bruges, en Belgique.
+Venise verte			Nom donné au Marais poitevin.
+Venise-en-Québec			Municipalité canadienne du Québec située dans la MRC du Haut-Richelieu
+Veniséen			Habitant de Venisey, commune française située dans le département de l
+veniséen		N	Habitant de Venisey, commune française située dans le département de l
+Veniséenne			Habitante de Venisey, commune française située dans le département de 
+veniséenne		N	Habitante de Venisey, commune française située dans le département de 
+Veniséennes			Pluriel de Veniséenne.
+veniséennes		flex-nom	Pluriel de Veniséenne.
+Veniséens			Pluriel de Veniséen.
+veniséens		flex-nom	Pluriel de Veniséen.
+Venisey			Commune française, située dans le département de la Haute-Saône.
+venisey		NP	Commune française, située dans le département de la Haute-Saône.
+Vénisien			Habitant de Venise-en-Québec, municipalité québécoise.
+Vénisiens			Pluriel de Vénisien.
+Vénissian			Habitant de Vénissieux, commune française située dans le département d
+vénissian		N	Habitant de Vénissieux, commune française située dans le département d
+Vénissiane			Habitante de Vénissieux, commune française située dans le département 
+vénissiane		N	Habitante de Vénissieux, commune française située dans le département 
+Vénissianes			Pluriel de Vénissiane.
+vénissianes		flex-nom	Pluriel de Vénissiane.
+Vénissians			Pluriel de Vénissian.
+vénissians		flex-nom	Pluriel de Vénissian.
+Vénissieux			Commune française située dans la métropole de Lyon.
+vénissieux		NP	Commune française, située dans le département du Rhône.
+vénitianisa			Troisième personne du singulier du passé simple de vénitianiser.
+vénitianisai			Première personne du singulier du passé simple de vénitianiser.
+vénitianisaient			Troisième personne du pluriel de l’indicatif imparfait de vénitianiser
+vénitianisais			Première personne du singulier de l’indicatif imparfait de vénitianise
+vénitianisait			Troisième personne du singulier de l’indicatif imparfait de vénitianis
+vénitianisâmes			Première personne du pluriel du passé simple de vénitianiser.
+vénitianisant			Participe présent de vénitianiser.
+vénitianisas			Deuxième personne du singulier du passé simple de vénitianiser.
+vénitianisasse			Première personne du singulier de l’imparfait du subjonctif de vénitia
+vénitianisassent			Troisième personne du pluriel de l’imparfait du subjonctif de vénitian
+vénitianisasses			Deuxième personne du singulier de l’imparfait du subjonctif de vénitia
+vénitianisassiez			Deuxième personne du pluriel de l’imparfait du subjonctif de vénitiani
+vénitianisassions			Première personne du pluriel de l’imparfait du subjonctif de vénitiani
+vénitianisât			Troisième personne du singulier de l’imparfait du subjonctif de véniti
+vénitianisâtes			Deuxième personne du pluriel du passé simple de vénitianiser.
+vénitianise			Première personne du singulier de l’indicatif présent de vénitianiser.
+vénitianisé			Participe passé masculin singulier de vénitianiser.
+vénitianisée			Participe passé féminin singulier de vénitianiser.
+vénitianisées			Participe passé féminin pluriel de vénitianiser.
+vénitianisent			Troisième personne du pluriel de l’indicatif présent de vénitianiser.
+vénitianiser			Donner un caractère vénitien à.
+vénitianisera			Troisième personne du singulier du futur de vénitianiser.
+vénitianiserai			Première personne du singulier du futur de vénitianiser.
+vénitianiseraient			Troisième personne du pluriel du conditionnel présent de vénitianiser.
+vénitianiserais			Première personne du singulier du conditionnel présent de vénitianiser
+vénitianiserait			Troisième personne du singulier du conditionnel présent de vénitianise
+vénitianiseras			Deuxième personne du singulier du futur de vénitianiser.
+vénitianisèrent			Troisième personne du pluriel du passé simple de vénitianiser.
+vénitianiserez			Deuxième personne du pluriel du futur de vénitianiser.
+vénitianiseriez			Deuxième personne du pluriel du conditionnel présent de vénitianiser.
+vénitianiserions			Première personne du pluriel du conditionnel présent de vénitianiser.
+vénitianiserons			Première personne du pluriel du futur de vénitianiser.
+vénitianiseront			Troisième personne du pluriel du futur de vénitianiser.
+vénitianises			Deuxième personne du singulier de l’indicatif présent de vénitianiser.
+vénitianisés			Participe passé masculin pluriel de vénitianiser.
+vénitianisez			Deuxième personne du pluriel de l’indicatif présent de vénitianiser.
+vénitianisiez			Deuxième personne du pluriel de l’indicatif imparfait de vénitianiser.
+vénitianisions			Première personne du pluriel de l’indicatif imparfait de vénitianiser.
+vénitianisons			Première personne du pluriel de l’indicatif présent de vénitianiser.
+Vénitien		noun	Venetian (native or inhabitant of the city of Venice in the Veneto reg	/ve.ni.sjɛ̃/
+vénitien		adj	Venetian (of, from or relating to the city of Venice in the Veneto reg	/ve.ni.sjɛ̃/
+Vénitienne	Vénitien	noun	Venetian (native or inhabitant of the city of Venice in the Veneto reg	/ve.ni.sjɛ̃/
+vénitienne	vénitien	adj	Venetian (of, from or relating to the city of Venice in the Veneto reg	/ve.ni.sjɛ̃/
+Vénitiennes	Vénitienne	noun	female equivalent of Vénitien; female Venetian (female native or inhab
+vénitiennes	vénitien	adj	Venetian (of, from or relating to the city of Venice in the Veneto reg	/ve.ni.sjɛ̃/
+Vénitiens	Vénitien	noun	Venetian (native or inhabitant of the city of Venice in the Veneto reg	/ve.ni.sjɛ̃/
+vénitiens	vénitien	adj	Venetian (of, from or relating to the city of Venice in the Veneto reg	/ve.ni.sjɛ̃/
+Venizel			Commune française, située dans le département de l’Aisne.
+venizel		NP	Commune française, située dans le département de l'Aisne.
+vénizéliste			Qui concerne l’homme politique grec Elefthérios Venizélos ou son coura
+vénizélistes			Pluriel du nom commun vénizéliste.
+Venizellois			Habitant de Venizel, commune française située dans le département de l
+venizellois		N	Habitant de Venizel, commune française située dans le département de l
+Venizelloise			Habitante de Venizel, commune française située dans le département de 
+venizelloise		N	Habitante de Venizel, commune française située dans le département de 
+Venizelloises			Pluriel de Venizelloise.
+venizelloises		flex-nom	Pluriel de Venizelloise.
+Vénizien			Habitant de Venise, commune française située dans le département du Do
+vénizien		N	Habitant de Venise, commune française située dans le département du Do
+Vénizienne			Habitante de Venise, commune française située dans le département du D
+vénizienne		N	Habitante de Venise, commune française située dans le département du D
+Véniziennes			Pluriel de Vénizienne.
+véniziennes		flex-nom	Pluriel de Vénizienne.
+Véniziens			Pluriel de Vénizien.
+véniziens		flex-nom	Pluriel de Vénizien.
+Venizy			Commune française, située dans le département de l’Yonne.
+venizy		NP	Commune française, située dans le département de l'Yonne.
+venlafaxine			Antidépresseur utilisé dans le traitement de la dépression nerveuse sé
+Venlo			Commune et ville des Pays-Bas située dans la province du Limbourg.
+Vennanais			Habitant de Vennans, commune française située dans le département du D
+vennanais		N	Habitant de Vennans, commune française située dans le département du D
+Vennanaise			Habitante de Vennans, commune française située dans le département du 
+vennanaise		N	Habitante de Vennans, commune française située dans le département du 
+Vennanaises			Pluriel de Vennanaise.
+vennanaises		flex-nom	Pluriel de Vennanaise.
+Vennans			Commune française, située dans le département du Doubs.
+vennans		NP	Commune française, située dans le département du Doubs.
+Vennecy			Commune française du département du Loiret.
+Venner			Nom de famille.
+Vennes			Commune française, située dans le département du Doubs.
+vennes		NP	Commune française, située dans le département du Doubs.
+Vennezey			Commune française du département de Meurthe-et-Moselle.
+Vennicienne			Habitante de Vennecy, commune française située dans le département du 
+Venniciennes			Pluriel de Vennicienne.
+Venningen			Commune d’Allemagne, située dans la Rhénanie-Palatinat.
+vennootschapsrecht		N	Droit des sociétés.
+venoient			Ancienne forme de la troisième personne du pluriel de l’indicatif impa
+Venoir			Hameau de .
+venoit			Ancienne forme de venait, troisième personne du singulier de l’indicat
+Venoix			Village et ancienne commune française, située dans le département du C
+vénomique			Science de l’étude des venins.
+vénomiques			Pluriel de vénomique.
+Venon			Commune française, située dans le département de l’Eure.
+venon		NP	Commune française, située dans le département de l'Isère.
+Venonais			Habitant de Venon, commune française située dans le département de l’I
+venonais		N	Habitant de Venon, commune française située dans le département de l'I
+Venonaise			Habitante de Venon, commune française située dans le département de l’
+venonaise		N	Habitante de Venon, commune française située dans le département de l'
+Venonaises			Pluriel de Venonaise.
+venonaises		flex-nom	Pluriel de Venonaise.
+venons	venir	verb	to come (to move from one place to another that is nearer the speaker)	/və.niʁ/
+Vénosc			Village et ancienne commune française du département de l’Isère intégr
+vénosc		NP	Commune française, située dans le département de l'Isère.
+Venose			Commune d’Italie de la province de Potenza dans la région de Basilicat
+Venosquain			Habitant de Vénosc, commune française située dans le département de l’
+venosquain		N	Habitant de Vénosc, commune française située dans le département de l'
+Venosquaine			Habitante de Vénosc, commune française située dans le département de l
+venosquaine		N	Habitante de Vénosc, commune française située dans le département de l
+Venosquaines			Pluriel de Venosquaine.
+venosquaines		flex-nom	Pluriel de Venosquaine.
+Venosquains			Pluriel de Venosquain.
+venosquains		flex-nom	Pluriel de Venosquain.
+Venouse			Commune française, située dans le département de l’Yonne.
+venouse		NP	Commune française, située dans le département de l'Yonne.
+Venousien			Habitant de Venouse, commune française située dans le département de l
+venousien		N	Habitant de Venouse, commune française située dans le département de l
+Venousienne			Habitante de Venouse, commune française située dans le département de 
+venousienne		N	Habitante de Venouse, commune française située dans le département de 
+Venousiennes			Pluriel de Venousienne.
+venousiennes		flex-nom	Pluriel de Venousienne.
+Venousiens			Pluriel de Venousien.
+venousiens		flex-nom	Pluriel de Venousien.
+Venoy			Commune française du département de l’Yonne.
+Vénoz			Hameau de .
+Venray			Commune et ville des Pays-Bas située dans la province du Limbourg.
+Vens			Hameau de .
+Vens-Haut			Ruisseau français affluent du Barthonnet.
+Vensac			Commune française, située dans le département de la Gironde.
+vensac		NP	Commune française, située dans le département de la Gironde.
+Vensacais			Habitant de Vensac, commune française située dans le département de la
+vensacais		N	Habitant de Vensac, commune française située dans le département de la
+Vensacaise			Habitante de Vensac, commune française située dans le département de l
+vensacaise		N	Habitante de Vensac, commune française située dans le département de l
+Vensacaises			Pluriel de Vensacaise.
+vensacaises		flex-nom	Pluriel de Vensacaise.
+Vensat			Commune française, située dans le département du Puy-de-Dôme.
+vensat		NP	Commune française, située dans le département du Puy-de-Dôme.
+Vensatois			Habitant de Vensat, commune française située dans le département du Pu
+vensatois		N	Habitant de Vensat, commune française située dans le département du Pu
+Vensatoise			Habitante de Vensat, commune française située dans le département du P
+vensatoise		N	Habitante de Vensat, commune française située dans le département du P
+Vensatoises			Pluriel de Vensatoise.
+vensatoises		flex-nom	Pluriel de Vensatoise.
+vensterenveloppe		N	Enveloppe à fenêtre
+vensterenveloppes			Pluriel de vensterenveloppe.
+vent		noun	wind	/vɑ̃/
+vent à décorner les boeufs			Mauvaise orthographe de vent à décorner les bœufs.
+vent à décorner les bœufs		LocN	Vent qui souffle très fort.
+vent à décorner les cocus			Vent qui souffle très fort.
+vent à écorner les bœufs		LocN	ou  Variante de vent à décorner les bœufs.
+vent arrière		noun	tailwind, following wind	/vɑ̃ a.ʁjɛʁ/
+vent contraire			Vent opposé à la route que l’on veut faire.
+vent contre-alizé		LocN	Courant supérieur opposé au vent alizé.
+vent coulis		LocN	Léger courant d'air.
+vent d’aval			Vent venant du large vers la côte.
+vent de bout			Allure qui correspond à un vent qui souffle face au bateau ; vent dire
+vent de folie			État de folie collective.
+vent de fronde			Mouvement de contestation et de révolte.
+vent de mer			Vent qui vient de la mer vers les terres. Il souffle le plus souvent p
+vent de panique			État d’affolement collectif.
+vent de révolte			Indignation généralisée qui peut mener à une révolte. souvent utilisé 
+vent de Santa Ana			Vent chaud et sec qui se produit souvent en Californie du Sud durant l
+vent de terre			Vent qui vient des terres vers la mer. Il souffle le plus souvent la n
+vent de traverse			Vent d’ouest, annonciateur de gelées et de pluie.
+vent debout		adj	strongly opposed	/vɑ̃ d(ə).bu/
+vent debout contre			En forte opposition contre.
+vent devant			Se dit d’un navire qui reçoit le vent sur ses voiles, en le prenant de
+vent dominant		noun	prevailing wind	/vɑ̃ dɔ.mi.nɑ̃/
+vent électrique			Déplacement d’air engendré par un arc électrique, un flux d’étincelle.
+vent en poupe			Avoir un vent provenant de l'arrière du navire ou de l'avion, dans le 
+vent fait			Vent qui ne varie plus et qui paraît devoir durer.
+vent forcé			Vent violent et plus fort qu’il ne faut.
+vent frais			Vent médiocrement fort et bon pour faire route.
+vent grand frais			Vent de force 7 sur l’échelle de Beaufort (50 à 61 km/h).
+vent interstellaire		noun	solar wind	/vɑ̃ ɛ̃.tɛʁ.stɛ.lɛʁ/
+vent latéral			Vent venant du côté du véhicule.
+vent levatice			Vent soulevé par enchantement par un tempestaire.
+vent polaire			Flux permanent de plasma s’échappant des régions polaires de la magnét
+vent solaire		noun	solar wind	/vɑ̃ sɔ.lɛʁ/
+vent stellaire		noun	stellar wind	/vɑ̃ stɛ.lɛʁ/
+vent travers		noun	beam reach	/vɑ̃ tʁa.vɛʁ/
+Venta			Fleuve de Lituanie et de Lettonie qui prend sa source près de Kuršėnai
+venta		verb	third-person singular past historic of venter	/vɑ̃.ta/
+Venta de Baños			Commune d’Espagne, située dans la province de Palencia et la Communaut
+Venta del Moro			Commune d’Espagne, située dans la province de Valence et la Communauté
+Ventabren			Commune française, située dans le département des Bouches-du-Rhône.
+ventabren		NP	Commune française, située dans le département des Bouches-du-Rhône.
+Ventabrennais			Habitant de Ventabren, commune française située dans le département de
+ventabrennais		N	Habitant de Ventabren, commune française située dans le département de
+Ventabrennaise			Habitante de Ventabren, commune française située dans le département d
+ventabrennaise		N	Habitante de Ventabren, commune française située dans le département d
+Ventabrennaises			Pluriel de Ventabrennaise.
+ventabrennaises		flex-nom	Pluriel de Ventabrennaise.
+Ventadour			Lieu-dit de la commune française de Moustier-Ventadour, en Corrèze.
+ventage		N	Rural Séparation des grains et des corps étrangers au moyen du vent.
+ventages			Pluriel de ventage.
+ventail		noun	post-1990 spelling of vantail	/vɑ̃.taj/
+ventaille		noun	alternative spelling of ventail
+ventailles	ventaille	noun	alternative spelling of ventail
+Ventais			Habitant de Treize-Vents, commune française située dans le département
+ventais		N	Habitant de Treize-Vents, commune française située dans le département
+Ventaise			Habitante de Treize-Vents, commune française située dans le départemen
+ventaise		N	Habitante de Treize-Vents, commune française située dans le départemen
+Ventaises			Pluriel de Ventaise.
+ventaises		flex-nom	Pluriel de Ventaise.
+ventaison		N	Rural Maladie du froment, causée par la violence des vents.
+ventait	venter	verb	to be windy, to blow	/vɑ̃.te/
+Ventalló			Commune d’Espagne, située dans la province de Gérone et la Communauté 
+Ventalon en Cévennes			Commune française, située dans le département de la Lozère.
+ventant	venter	verb	to be windy, to blow	/vɑ̃.te/
+ventaras			Vent violent, rafales.
+ventas		flex-verb	Du verbe venter.
+Ventas de Huelma			Commune d’Espagne, située dans la province de Grenade et la Communauté
+ventât	venter	verb	to be windy, to blow	/vɑ̃.te/
+ventaux	ventail	noun	post-1990 spelling of vantail	/vɑ̃.taj/
+Ventavon			Commune française, située dans le département des Hautes-Alpes.
+ventavon		NP	Commune française, située dans le département des Hautes-Alpes.
+Ventavonnais			Habitant de Ventavon, commune française située dans le département des
+ventavonnais		N	Habitant de Ventavon, commune française située dans le département des
+Ventavonnaise			Habitante de Ventavon, commune française située dans le département de
+ventavonnaise		N	Habitante de Ventavon, commune française située dans le département de
+Ventavonnaises			Pluriel de Ventavonnaise.
+ventavonnaises		flex-nom	Pluriel de Ventavonnaise.
+vente		noun	sale	/vɑ̃t/
+venté	venter	verb	to be windy, to blow	/vɑ̃.te/
+vente à découvert			Vente d'un actif que l'on ne détient pas le jour où cette vente est né
+vente à distance			Technique de vente qui permet au consommateur, en dehors des lieux hab
+vente à domicile			Modalité de vente individuelle où le vendeur procède à un démarchage c
+vente à l'évènement		LocN	Économie et gestion d'entreprise Technique de promotion des ventes rep
+vente à l’évènement			Technique de promotion des ventes reposant sur l'exploitation d'évènem
+vente à la bougie			Forme particulière d’adjudication qui consiste à enchérir tant que deu
+vente à la chandelle			Forme particulière d’adjudication qui consiste à enchérir tant que deu
+vente à la découpe			Vente par appartement, vente en copropriété d’un immeuble initialement
+vente à la folle enchère			Revente de marchandises déjà adjugées à une personne, déclarée ensuite
+vente abusive			Vente de produits financiers ou d’assurances, effectuée dans des condi
+vente agressive		LocN	Économie et gestion d'entreprise Technique de vente dont l'argument pr
+vente aux enchères		noun	auction (public event where goods or property are sold to the highest 	/vɑ̃.t‿o.z‿ɑ̃.ʃɛʁ/
+vente croisée		LocN	Économie et gestion d'entreprise Technique commerciale qui consiste, p
+vente de charité			Vente ayant pour objet de recueillir des fonds destinés à des œuvres c
+vente de garage		noun	garage sale	/vɑ̃t də ɡa.ʁaʒ/
+vente directe		LocN	Économie et gestion d'entreprise Technique de vente fondée sur la merc
+vente en ligne			Commerce sur internet.
+vente en réseau par cooptation		LocN	Économie et gestion d'entreprise Formule de vente reposant sur la cons
+vente en réunion			Modalité de vente à domicile où le vendeur organise des réunions de ve
+vente flash			Vente promotionnelle (dans une grande surface, sur Internet) dont les 
+vente forcée			Livraison non demandée d'un produit dont le fournisseur demande le pai
+vente in situ			Vente publique de biens mobiliers sur les lieux mêmes où résident les 
+vente par correspondance			Type de vente où l'acheteur et le vendeur ne se rencontrent pas physiq
+vente personnalisée		LocN	Économie et gestion d'entreprise Technique de vente faisant appel à de
+vente poussée			Méthode de vente par laquelle le vendeur incite le client à dépasser l
+vente privée			Mode de vente au consommateur caractérisé par une durée limitée, des p
+vente pyramidale		noun	pyramid scheme	/vɑ̃t pi.ʁa.mi.dal/
+vente record			Best-seller
+vente surprise			Vente d’une collection capsule qui n’est annoncée qu’à la dernière min
+venteau			Variante de ventail (battant de porte ou de fenêtre).
+venteaux		N	Métallurgie Ouvertures par lesquelles l'air s'introduit dans les souff
+ventée	venté	verb	past participle of venter
+ventées	venté	verb	past participle of venter
+Ventefarine		name	a lieu-dit in Ariège and Aude departments, Occitania, France
+Ventelay			Commune française du département de la Marne.
+ventelet			Vent léger.
+ventelets			Pluriel de ventelet.
+ventelle			Ouverture pratiquée dans la ventellerie.
+ventellerie		N	Ponts et chaussées Ouvrage de bois ou de maçonnerie, destiné à souteni
+ventelleries			Pluriel de ventellerie.
+ventelles			Pluriel de ventelle.
+Ventenac			Commune française, située dans le département de l’Ariège.
+ventenac		NP	Commune française, située dans le département de l'Ariège.
+Ventenac-Cabardès			Commune française, située dans le département de l’Aude.
+ventenac-cabardès		NP	Commune française, située dans le département de l'Aude.
+Ventenac-d’Aude			Ancien nom de la commune française Ventenac-en-Minervois.
+Ventenac-en-Minervois			Commune française, située dans le département de l’Aude.
+ventenac-en-minervois		NP	Commune française, située dans le département de l'Aude.
+Ventenacais			Habitant de Ventenac-Cabardès, commune française située dans le départ
+ventenacais		N	Habitant de Ventenac-Cabardès, commune française située dans le départ
+Ventenacaise			Habitante de Ventenac-Cabardès, commune française située dans le dépar
+ventenacaise		N	Habitante de Ventenac-Cabardès, commune française située dans le dépar
+Ventenacaises			Pluriel de Ventenacaise.
+ventenacaises		flex-nom	Pluriel de Ventenacaise.
+Ventenacois			Habitant de Ventenac, commune française située dans le département de 
+ventenacois		N	Habitant de Ventenac, commune française située dans le département de 
+Ventenacoise			Habitante de Ventenac, commune française située dans le département de
+ventenacoise		N	Habitante de Ventenac, commune française située dans le département de
+Ventenacoises			Pluriel de Ventenacoise.
+ventenacoises		flex-nom	Pluriel de Ventenacoise.
+Venter			Nom de famille.
+venter		verb	to be windy, to blow	/vɑ̃.te/
+venter à décorner les bœufs		verb	to be extremely windy	/vɑ̃.te a de.kɔʁ.ne le bø/
+venter à écorner les bœufs		verb	alternative form of venter à décorner les bœufs	/vɑ̃.te a e.kɔʁ.ne le bø/
+ventera	venter	verb	to be windy, to blow	/vɑ̃.te/
+venterait	venter	verb	to be windy, to blow	/vɑ̃.te/
+Venterol			Commune française, située dans le département des Alpes-de-Haute-Prove
+venterol		NP	Commune française, située dans le département des Alpes-de-Haute-Prove
+Venterolais			Habitant de Venterol, commune française située dans le département des
+venterolais		N	Habitant de Venterol, commune française située dans le département des
+Venterolaise			Habitante de Venterol, commune française située dans le département de
+venterolaise		N	Habitante de Venterol, commune française située dans le département de
+Venterolaises			Pluriel de Venterolaise.
+venterolaises		flex-nom	Pluriel de Venterolaise.
+venterolles		N	Nom d'un droit que l'acheteur devait, dans les ventes d'héritages cens
+ventes	vente	noun	sale	/vɑ̃t/
+ventés	venté	verb	past participle of venter
+ventes à découvert			Pluriel de vente à découvert.
+ventes à distance			Pluriel de vente à distance.
+ventes à domicile			Pluriel de vente à domicile.
+ventes à l’évènement			Pluriel de vente à l’évènement.
+ventes à la bougie			Pluriel de vente à la bougie.
+ventes à la chandelle			Pluriel de vente à la chandelle.
+ventes à la folle enchère			Pluriel de vente à la folle enchère.
+ventes abusives			Pluriel de vente abusive.
+ventes agressives			Pluriel de vente agressive.
+ventes aux enchères	vente aux enchères	noun	auction (public event where goods or property are sold to the highest 	/vɑ̃.t‿o.z‿ɑ̃.ʃɛʁ/
+ventes croisées			Pluriel de vente croisée.
+ventes de charité			Pluriel de vente de charité.
+ventes de garage	vente de garage	noun	garage sale	/vɑ̃t də ɡa.ʁaʒ/
+ventes directes			Pluriel de vente directe.
+ventes en ligne			Pluriel de vente en ligne.
+ventes en réseau par cooptation			Pluriel de vente en réseau par cooptation.
+ventes en réunion			Pluriel de vente en réunion.
+ventes flash			Pluriel de vente flash.
+ventes forcées			Pluriel de vente forcée.
+ventes in situ			Pluriel de vente in situ.
+ventes personnalisées			Pluriel de vente personnalisée.
+ventes poussées			Pluriel de vente poussée.
+ventes privées			Pluriel de vente privée.
+ventes pyramidales	vente pyramidale	noun	pyramid scheme	/vɑ̃t pi.ʁa.mi.dal/
+ventes records			Pluriel de vente record.
+ventes surprises			Pluriel de vente surprise.
+Ventes-Saint-Rémy			Commune française du département de la Seine-Maritime.
+Venteugeois			Habitant de Venteuges, commune française située dans le département de
+venteugeois		N	Habitant de Venteuges, commune française située dans le département de
+Venteugeoise			Habitante de Venteuges, commune française située dans le département d
+venteugeoise		N	Habitante de Venteuges, commune française située dans le département d
+Venteugeoises			Pluriel de Venteugeoise.
+venteugeoises		flex-nom	Pluriel de Venteugeoise.
+Venteuges			Commune française, située dans le département de la Haute-Loire.
+venteuges		NP	Commune française, située dans le département de la Haute-Loire.
+Venteuil			Commune française, située dans le département de la Marne.
+venteuil		NP	Commune française, située dans le département de la Marne.
+Venteuillat			Habitant de Venteuil, commune française située dans le département de 
+venteuillat		N	Habitant de Venteuil, commune française située dans le département de 
+Venteuillate			Habitante de Venteuil, commune française située dans le département de
+venteuillate		N	Habitante de Venteuil, commune française située dans le département de
+Venteuillates			Pluriel de Venteuillate.
+venteuillates		flex-nom	Pluriel de Venteuillate.
+Venteuillats			Pluriel de Venteuillat.
+venteuillats		flex-nom	Pluriel de Venteuillat.
+venteuse	venteux	adj	windy (charactized by strong winds)	/vɑ̃.tø/
+venteuses	venteux	adj	windy (charactized by strong winds)	/vɑ̃.tø/
+venteux		adj	windy (charactized by strong winds)	/vɑ̃.tø/
+Venthon			Commune française, située dans le département de la Savoie.
+venthon		NP	Commune française, située dans le département de la Savoie.
+Venthonais			Habitant de Venthon, commune française située dans le département de l
+venthonais		N	Habitant de Venthon, commune française située dans le département de l
+Venthonaise			Habitante de Venthon, commune française située dans le département de 
+venthonaise		N	Habitante de Venthon, commune française située dans le département de 
+Venthonaises			Pluriel de Venthonaise.
+venthonaises		flex-nom	Pluriel de Venthonaise.
+Venthône			Ancienne commune du canton du Valais en Suisse, fusionnée avec Miège e
+Venticano			Commune d’Italie de la province d’Avellino dans la région de Campanie.
+ventier		N	Marchand de bois qui achète une forêt sur pied, et la fait exploiter s
+ventiers			Pluriel de ventier.
+ventifact			Roche dont la forme résulte de l’action mécanique du sable (phénomène 
+ventifacts			Pluriel de ventifact.
+ventila		verb	third-person singular past historic of ventiler
+ventilable			Qui peut être ventilé.
+ventilables			Pluriel de ventilable.
+ventilai		verb	first-person singular past historic of ventiler
+ventilaient	ventiler	verb	to ventilate	/vɑ̃.ti.le/
+ventilais	ventiler	verb	to ventilate	/vɑ̃.ti.le/
+ventilait	ventiler	verb	to ventilate	/vɑ̃.ti.le/
+ventilâmes	ventiler	verb	to ventilate	/vɑ̃.ti.le/
+ventilant	ventiler	verb	to ventilate	/vɑ̃.ti.le/
+ventilas		verb	second-person singular past historic of ventiler
+ventilasse		verb	first-person singular imperfect subjunctive of ventiler
+ventilassent	ventiler	verb	to ventilate	/vɑ̃.ti.le/
+ventilasses	ventiler	verb	to ventilate	/vɑ̃.ti.le/
+ventilassiez	ventiler	verb	to ventilate	/vɑ̃.ti.le/
+ventilassions	ventiler	verb	to ventilate	/vɑ̃.ti.le/
+ventilât	ventiler	verb	to ventilate	/vɑ̃.ti.le/
+ventilâtes	ventiler	verb	to ventilate	/vɑ̃.ti.le/
+ventilateur		noun	ventilator, fan	/vɑ̃.ti.la.tœʁ/
+ventilateurs	ventilateur	noun	ventilator, fan	/vɑ̃.ti.la.tœʁ/
+ventilation		noun	ventilation: replacement of stale or noxious air with fresh	/vɑ̃.ti.la.sjɔ̃/
+ventilations	ventilation	noun	ventilation: replacement of stale or noxious air with fresh	/vɑ̃.ti.la.sjɔ̃/
+ventilatoire		adj	breathing
+ventilatoires	ventilatoire	adj	breathing
+ventilatrice			Féminin singulier de ventilateur.
+ventilatrices			Féminin pluriel de ventilateur.
+ventile		verb	inflection of ventiler:
+ventilé		verb	past participle of ventiler
+ventilée	ventilé	verb	past participle of ventiler
+ventilées	ventilé	verb	past participle of ventiler
+ventilent	ventiler	verb	to ventilate	/vɑ̃.ti.le/
+ventiler		verb	to ventilate	/vɑ̃.ti.le/
+ventilera	ventiler	verb	to ventilate	/vɑ̃.ti.le/
+ventilerai		verb	first-person singular future of ventiler
+ventileraient	ventiler	verb	to ventilate	/vɑ̃.ti.le/
+ventilerais	ventiler	verb	to ventilate	/vɑ̃.ti.le/
+ventilerait	ventiler	verb	to ventilate	/vɑ̃.ti.le/
+ventileras	ventiler	verb	to ventilate	/vɑ̃.ti.le/
+ventilèrent	ventiler	verb	to ventilate	/vɑ̃.ti.le/
+ventilerez	ventiler	verb	to ventilate	/vɑ̃.ti.le/
+ventileriez	ventiler	verb	to ventilate	/vɑ̃.ti.le/
+ventilerions	ventiler	verb	to ventilate	/vɑ̃.ti.le/
+ventilerons	ventiler	verb	to ventilate	/vɑ̃.ti.le/
+ventileront	ventiler	verb	to ventilate	/vɑ̃.ti.le/
+ventiles		verb	second-person singular present indicative/subjunctive of ventiler
+ventilés	ventilé	verb	past participle of ventiler
+ventileuse			Abeille ayant pour rôle de produire de l'air en battant des ailes.
+ventileuses			Pluriel de ventileuse.
+ventilez	ventiler	verb	to ventilate	/vɑ̃.ti.le/
+ventiliez	ventiler	verb	to ventilate	/vɑ̃.ti.le/
+ventilions	ventiler	verb	to ventilate	/vɑ̃.ti.le/
+ventilique			Qui concerne les techniques de la ventilation.
+ventiliques			Pluriel de ventilique.
+ventillon		N	En métallurgie, soupapes qui ferment les venteaux.
+ventillons			Pluriel de ventillon.
+ventilo		noun	fan (machine used for circulating air)
+ventilons	ventiler	verb	to ventilate	/vɑ̃.ti.le/
+ventilos	ventilo	noun	fan (machine used for circulating air)
+Ventimiglia di Sicilia			Commune d’Italie de la ville métropolitaine de Palerme dans la région 
+ventirad			Matériel informatique combinant un ventilateur et un radiateur, utilis
+ventirads			Pluriel de ventirad.
+ventis		N	Arbre arraché
+Ventiserais			Habitant de Ventiseri, commune française située dans le département de
+ventiserais		N	Habitant de Ventiseri, commune française située dans le département de
+Ventiseraise			Habitante de Ventiseri, commune française située dans le département d
+ventiseraise		N	Habitante de Ventiseri, commune française située dans le département d
+Ventiseraises			Pluriel de Ventiseraise.
+ventiseraises		flex-nom	Pluriel de Ventiseraise.
+Ventiseri			Commune française, située dans le département de la Haute-Corse.
+ventiseri		NP	Commune française, située dans le département de la Haute-Corse.
+Ventnor			Ville d’Angleterre située dans le district de île de Wight.
+ventoir			Machine permettant de séparer le grain des autres résidus lors du vann
+ventoirs			Pluriel de ventoir.
+Ventois			Habitant des Grandes-Ventes, commune française située dans le départem
+ventois		N	Habitant des Grandes-Ventes, commune française située dans le départem
+Ventoise			Habitante des Grandes-Ventes, commune française située dans le départe
+ventoise		N	Habitante des Grandes-Ventes, commune française située dans le départe
+Ventoises			Pluriel de Ventoise.
+ventoises		flex-nom	Pluriel de Ventoise.
+ventolier		Adj	Fauconnerie  Qui résiste bien au vent.
+ventolière			Féminin singulier de ventolier.
+ventolières			Féminin pluriel de ventolier.
+ventoliers			Masculin pluriel de ventolier.
+ventoline			(Par antonomase) Bronchodilatateur d’action rapide et brève utilisé da
+ventonge			Tempête de neige.
+ventonges			Pluriel de ventonge.
+Ventos			Nom de famille.
+Ventosa			Commune d’Espagne, située dans la province et Communauté autonome de L
+Ventosa de la Cuesta			Commune d’Espagne, située dans la province de Valladolid et la Communa
+Ventosa del Río Almar			Commune d’Espagne située dans la province de Salamanque, en Castille-e
+ventôse		noun	Ventôse (the sixth month of the French Republican Calendar)	/vɑ̃.toz/
+ventôses	ventôse	noun	Ventôse (the sixth month of the French Republican Calendar)	/vɑ̃.toz/
+Ventosilla y Tejadilla			Commune d’Espagne située dans la province de Ségovie, en Castille-et-L
+ventosité			Flatuosité.
+ventosités			Pluriel de ventosité.
+Ventotene			Commune d’Italie de la province de Latina dans la région du Latium.
+ventousa	ventouser	verb	apply ventouses to a sickness	/vɑ̃.tu.ze/
+ventousage		N	Application de ventouses.
+ventousages			Pluriel de ventousage.
+ventousai	ventouser	verb	apply ventouses to a sickness	/vɑ̃.tu.ze/
+ventousaient	ventouser	verb	apply ventouses to a sickness	/vɑ̃.tu.ze/
+ventousais	ventouser	verb	apply ventouses to a sickness	/vɑ̃.tu.ze/
+ventousait	ventouser	verb	apply ventouses to a sickness	/vɑ̃.tu.ze/
+ventousâmes	ventouser	verb	apply ventouses to a sickness	/vɑ̃.tu.ze/
+ventousant	ventouser	verb	apply ventouses to a sickness	/vɑ̃.tu.ze/
+ventousas	ventouser	verb	apply ventouses to a sickness	/vɑ̃.tu.ze/
+ventousasse	ventouser	verb	apply ventouses to a sickness	/vɑ̃.tu.ze/
+ventousassent	ventouser	verb	apply ventouses to a sickness	/vɑ̃.tu.ze/
+ventousasses	ventouser	verb	apply ventouses to a sickness	/vɑ̃.tu.ze/
+ventousassiez	ventouser	verb	apply ventouses to a sickness	/vɑ̃.tu.ze/
+ventousassions	ventouser	verb	apply ventouses to a sickness	/vɑ̃.tu.ze/
+ventousât	ventouser	verb	apply ventouses to a sickness	/vɑ̃.tu.ze/
+ventousâtes	ventouser	verb	apply ventouses to a sickness	/vɑ̃.tu.ze/
+ventousation		N	Action de ventouser.
+Ventouse			Commune française, située dans le département de la Charente.
+ventouse		noun	plunger	/vɑ̃.tuz/
+ventousé	ventouser	verb	apply ventouses to a sickness	/vɑ̃.tu.ze/
+ventouse électromagnétique			Dispositif électromagnétique utilisé pour condamner une porte ou bien 
+ventouse magnétique			Synonyme de ventouse électromagnétique.
+ventousée		flex-verb	Du verbe ventouser.
+ventousées		flex-verb	Participe passé féminin pluriel du verbe ventouser.
+ventousent	ventouser	verb	apply ventouses to a sickness	/vɑ̃.tu.ze/
+ventouser		verb	apply ventouses to a sickness	/vɑ̃.tu.ze/
+ventousera	ventouser	verb	apply ventouses to a sickness	/vɑ̃.tu.ze/
+ventouserai	ventouser	verb	apply ventouses to a sickness	/vɑ̃.tu.ze/
+ventouseraient	ventouser	verb	apply ventouses to a sickness	/vɑ̃.tu.ze/
+ventouserais	ventouser	verb	apply ventouses to a sickness	/vɑ̃.tu.ze/
+ventouserait	ventouser	verb	apply ventouses to a sickness	/vɑ̃.tu.ze/
+ventouseras	ventouser	verb	apply ventouses to a sickness	/vɑ̃.tu.ze/
+ventousèrent	ventouser	verb	apply ventouses to a sickness	/vɑ̃.tu.ze/
+ventouserez	ventouser	verb	apply ventouses to a sickness	/vɑ̃.tu.ze/
+ventouseriez	ventouser	verb	apply ventouses to a sickness	/vɑ̃.tu.ze/
+ventouserions	ventouser	verb	apply ventouses to a sickness	/vɑ̃.tu.ze/
+ventouserons	ventouser	verb	apply ventouses to a sickness	/vɑ̃.tu.ze/
+ventouseront	ventouser	verb	apply ventouses to a sickness	/vɑ̃.tu.ze/
+ventouses	ventouse	noun	plunger	/vɑ̃.tuz/
+ventousés		flex-verb	Participe passé masculin pluriel du verbe ventouser.
+ventouses électromagnétiques			Pluriel de ventouse électromagnétique.
+ventouses magnétiques			Pluriel de ventouse magnétique.
+ventouseur		N	Infirmier, infirmière qui pose des ventouses.
+ventouseurs			Pluriel de ventouseur.
+ventouseuse		flex-nom	Féminin de ventouseur.
+ventouseuses			Pluriel de ventouseuse.
+ventousez	ventouser	verb	apply ventouses to a sickness	/vɑ̃.tu.ze/
+Ventousien			Habitant de Ventouse, commune française située dans le département de 
+ventousien		N	Habitant de Ventouse, commune française située dans le département de 
+Ventousienne			Habitante de Ventouse, commune française située dans le département de
+ventousienne		N	Habitante de Ventouse, commune française située dans le département de
+Ventousiennes			Pluriel de Ventousienne.
+ventousiennes		flex-nom	Pluriel de Ventousienne.
+Ventousiens			Pluriel de Ventousien.
+ventousiens		flex-nom	Pluriel de Ventousien.
+ventousiez	ventouser	verb	apply ventouses to a sickness	/vɑ̃.tu.ze/
+ventousions	ventouser	verb	apply ventouses to a sickness	/vɑ̃.tu.ze/
+ventousons	ventouser	verb	apply ventouses to a sickness	/vɑ̃.tu.ze/
+ventousothérapie			Utilisation médicale des ventouses, sèches ou scarifiées. ( les ventou
+Ventoux		name	a mountain in Vaucluse department, Provence-Alpes-Côte d'Azur region, 	/vɑ̃.tu/
+ventra			Troisième personne du singulier du passé simple de ventrer.
+Ventrachoux			Vendéen, Vendéenne.
+ventrachoux
+ventrai			Première personne du singulier du passé simple de ventrer.
+ventraient			Troisième personne du pluriel de l’indicatif imparfait de ventrer.
+ventrailles			Entrailles, viscères.
+ventrais			Première personne du singulier de l’indicatif imparfait de ventrer.
+ventrait			Troisième personne du singulier de l’indicatif imparfait de ventrer.
+ventral		adj	ventral	/vɑ̃.tʁal/
+ventrale	ventral	adj	ventral	/vɑ̃.tʁal/
+ventrales	ventral	adj	ventral	/vɑ̃.tʁal/
+ventralisa			Troisième personne du singulier du passé simple de ventraliser.
+ventralisai			Première personne du singulier du passé simple de ventraliser.
+ventralisaient			Troisième personne du pluriel de l’indicatif imparfait de ventraliser.
+ventralisais			Première personne du singulier de l’indicatif imparfait de ventraliser
+ventralisait			Troisième personne du singulier de l’indicatif imparfait de ventralise
+ventralisâmes			Première personne du pluriel du passé simple de ventraliser.
+ventralisant			Participe présent de ventraliser.
+ventralisas			Deuxième personne du singulier du passé simple de ventraliser.
+ventralisasse			Première personne du singulier de l’imparfait du subjonctif de ventral
+ventralisassent			Troisième personne du pluriel de l’imparfait du subjonctif de ventrali
+ventralisasses			Deuxième personne du singulier de l’imparfait du subjonctif de ventral
+ventralisassiez			Deuxième personne du pluriel de l’imparfait du subjonctif de ventralis
+ventralisassions			Première personne du pluriel de l’imparfait du subjonctif de ventralis
+ventralisât			Troisième personne du singulier de l’imparfait du subjonctif de ventra
+ventralisâtes			Deuxième personne du pluriel du passé simple de ventraliser.
+ventralise			Première personne du singulier de l’indicatif présent de ventraliser.
+ventralisé			Participe passé masculin singulier de ventraliser.
+ventralisée			Participe passé féminin singulier de ventraliser.
+ventralisées			Participe passé féminin pluriel de ventraliser.
+ventralisent			Troisième personne du pluriel de l’indicatif présent de ventraliser.
+ventraliser			Donner un caractère ventral à.
+ventralisera			Troisième personne du singulier du futur de ventraliser.
+ventraliserai			Première personne du singulier du futur de ventraliser.
+ventraliseraient			Troisième personne du pluriel du conditionnel présent de ventraliser.
+ventraliserais			Première personne du singulier du conditionnel présent de ventraliser.
+ventraliserait			Troisième personne du singulier du conditionnel présent de ventraliser
+ventraliseras			Deuxième personne du singulier du futur de ventraliser.
+ventralisèrent			Troisième personne du pluriel du passé simple de ventraliser.
+ventraliserez			Deuxième personne du pluriel du futur de ventraliser.
+ventraliseriez			Deuxième personne du pluriel du conditionnel présent de ventraliser.
+ventraliserions			Première personne du pluriel du conditionnel présent de ventraliser.
+ventraliserons			Première personne du pluriel du futur de ventraliser.
+ventraliseront			Troisième personne du pluriel du futur de ventraliser.
+ventralises			Deuxième personne du singulier de l’indicatif présent de ventraliser.
+ventralisés			Participe passé masculin pluriel de ventraliser.
+ventralisez			Deuxième personne du pluriel de l’indicatif présent de ventraliser.
+ventralisiez			Deuxième personne du pluriel de l’indicatif imparfait de ventraliser.
+ventralisions			Première personne du pluriel de l’indicatif imparfait de ventraliser.
+ventralisons			Première personne du pluriel de l’indicatif présent de ventraliser.
+ventrâmes			Première personne du pluriel du passé simple de ventrer.
+ventrant			Participe présent de ventrer.
+ventras			Deuxième personne du singulier du passé simple de ventrer.
+ventrasse			Première personne du singulier de l’imparfait du subjonctif de ventrer
+ventrassent			Troisième personne du pluriel de l’imparfait du subjonctif de ventrer.
+ventrasses			Deuxième personne du singulier de l’imparfait du subjonctif de ventrer
+ventrassiez			Deuxième personne du pluriel de l’imparfait du subjonctif de ventrer.
+ventrassions			Première personne du pluriel de l’imparfait du subjonctif de ventrer.
+ventrât			Troisième personne du singulier de l’imparfait du subjonctif de ventre
+ventrâtes			Deuxième personne du pluriel du passé simple de ventrer.
+ventraux	ventral	adj	ventral	/vɑ̃.tʁal/
+ventre		noun	belly	/vɑ̃tʁ/
+ventré			Participe passé masculin singulier de ventrer.
+ventre à choux		LocN	Vendéen.
+ventre à louer			Par réduction métonymique, mère porteuse.
+ventre à pattes		noun	walking stomach, stomach on legs (person who is hungry all the time)	/vɑ̃.tʁ‿a pat/
+ventre à terre		adv	at full tilt, at full pelt	/vɑ̃tʁ a tɛʁ/
+ventre à ventre			Face à face, de façon très rapprochée.
+ventre affamé n’a pas d’oreilles			On n’écoute rien quand on a faim, quand on a besoin de quelque chose.
+ventre affamé n'a point d'oreilles		proverb	words are wasted on a starving man; a hungry man is an angry man (you 	/vɑ̃tʁ a.fa.me n‿a pwɛ̃ d‿ɔ.ʁɛj/
+ventre affamé n’a point d’oreilles			On n’écoute rien quand on a faim, quand on a besoin de quelque chose.
+ventre de biche			Blanc roussâtre, faisant partie du champ chromatique orange.
+ventre mou		noun	weakness, weak spot, soft underbelly	/vɑ̃.tʁə mu/
+ventre plein, nègre content			Il suffit d'un bon repas pour satisfaire un homme noir.
+ventre sur pattes		noun	walking stomach, stomach on legs (person who is hungry all the time)	/vɑ̃.tʁə syʁ pat/
+ventre-à-terre			Qui s’avance en tenant son corps proche du sol.
+ventre-dieu			Variante de ventrebleu.
+ventre-madame		N	Organes génitaux de la femme.
+ventre-saint-gris		interj	Sorte de juron familier de Henri IV.
+ventrebleu		interj	Juron familier.
+ventrèche		N	lard maigre
+ventrèches			Pluriel de ventrèche.
+ventredieu			Exclamation utilisée pour exprimer la surprise, l’admiration ou l’indi
+ventrée		noun	heavy meal; blowout
+ventrées	ventrée	noun	heavy meal; blowout
+ventrent			Troisième personne du pluriel de l’indicatif présent de ventrer.
+ventrer			Bider (faire un bide).
+ventrera			Troisième personne du singulier du futur de ventrer.
+ventrerai			Première personne du singulier du futur de ventrer.
+ventreraient			Troisième personne du pluriel du conditionnel présent de ventrer.
+ventrerais			Première personne du singulier du conditionnel présent de ventrer.
+ventrerait			Troisième personne du singulier du conditionnel présent de ventrer.
+ventreras			Deuxième personne du singulier du futur de ventrer.
+ventrèrent			Troisième personne du pluriel du passé simple de ventrer.
+ventrerez			Deuxième personne du pluriel du futur de ventrer.
+ventreriez			Deuxième personne du pluriel du conditionnel présent de ventrer.
+ventrerions			Première personne du pluriel du conditionnel présent de ventrer.
+ventrerons			Première personne du pluriel du futur de ventrer.
+ventreront			Troisième personne du pluriel du futur de ventrer.
+ventres	ventre	noun	belly	/vɑ̃tʁ/
+ventres à choux			Pluriel de ventre à choux.
+ventres à pattes	ventre à pattes	noun	walking stomach, stomach on legs (person who is hungry all the time)	/vɑ̃.tʁ‿a pat/
+ventres mous	ventre mou	noun	weakness, weak spot, soft underbelly	/vɑ̃.tʁə mu/
+ventres sur pattes	ventre sur pattes	noun	walking stomach, stomach on legs (person who is hungry all the time)	/vɑ̃.tʁə syʁ pat/
+ventres-dieux			Pluriel de ventre-dieu.
+ventrez			Deuxième personne du pluriel de l’indicatif présent de ventrer.
+ventricole		N	Gourmand, goinfre.
+ventricoles			Pluriel de ventricole.
+ventriculaire		adj	ventricular	/vɑ̃.tʁi.ky.lɛʁ/
+ventriculaires	ventriculaire	adj	ventricular	/vɑ̃.tʁi.ky.lɛʁ/
+ventricularisa			Troisième personne du singulier du passé simple de ventriculariser.
+ventricularisai			Première personne du singulier du passé simple de ventriculariser.
+ventricularisaient			Troisième personne du pluriel de l’indicatif imparfait de ventriculari
+ventricularisais			Première personne du singulier de l’indicatif imparfait de ventricular
+ventricularisait			Troisième personne du singulier de l’indicatif imparfait de ventricula
+ventricularisâmes			Première personne du pluriel du passé simple de ventriculariser.
+ventricularisant			Participe présent de ventriculariser.
+ventricularisas			Deuxième personne du singulier du passé simple de ventriculariser.
+ventricularisasse			Première personne du singulier de l’imparfait du subjonctif de ventric
+ventricularisassent			Troisième personne du pluriel de l’imparfait du subjonctif de ventricu
+ventricularisasses			Deuxième personne du singulier de l’imparfait du subjonctif de ventric
+ventricularisassiez			Deuxième personne du pluriel de l’imparfait du subjonctif de ventricul
+ventricularisassions			Première personne du pluriel de l’imparfait du subjonctif de ventricul
+ventricularisât			Troisième personne du singulier de l’imparfait du subjonctif de ventri
+ventricularisâtes			Deuxième personne du pluriel du passé simple de ventriculariser.
+ventricularise			Première personne du singulier de l’indicatif présent de ventricularis
+ventricularisé			Participe passé masculin singulier de ventriculariser.
+ventricularisée			Participe passé féminin singulier de ventriculariser.
+ventricularisées			Participe passé féminin pluriel de ventriculariser.
+ventricularisent			Troisième personne du pluriel de l’indicatif présent de ventricularise
+ventriculariser			Donner un caractère ventriculaire à.
+ventricularisera			Troisième personne du singulier du futur de ventriculariser.
+ventriculariserai			Première personne du singulier du futur de ventriculariser.
+ventriculariseraient			Troisième personne du pluriel du conditionnel présent de ventricularis
+ventriculariserais			Première personne du singulier du conditionnel présent de ventriculari
+ventriculariserait			Troisième personne du singulier du conditionnel présent de ventricular
+ventriculariseras			Deuxième personne du singulier du futur de ventriculariser.
+ventricularisèrent			Troisième personne du pluriel du passé simple de ventriculariser.
+ventriculariserez			Deuxième personne du pluriel du futur de ventriculariser.
+ventriculariseriez			Deuxième personne du pluriel du conditionnel présent de ventricularise
+ventriculariserions			Première personne du pluriel du conditionnel présent de ventricularise
+ventriculariserons			Première personne du pluriel du futur de ventriculariser.
+ventriculariseront			Troisième personne du pluriel du futur de ventriculariser.
+ventricularises			Deuxième personne du singulier de l’indicatif présent de ventricularis
+ventricularisés			Participe passé masculin pluriel de ventriculariser.
+ventricularisez			Deuxième personne du pluriel de l’indicatif présent de ventriculariser
+ventricularisiez			Deuxième personne du pluriel de l’indicatif imparfait de ventricularis
+ventricularisions			Première personne du pluriel de l’indicatif imparfait de ventricularis
+ventricularisons			Première personne du pluriel de l’indicatif présent de ventriculariser
+ventricule		noun	ventricle
+ventricule cérébral			Une des cavités du système ventriculaire situées à l'intérieur du cerv
+ventricule latéral			Le ventricule (ou cavité) droit ou gauche du cerveau.
+ventricules	ventricule	noun	ventricle
+ventricules latéraux			Pluriel de ventricule latéral.
+ventriculo-cordectomie			Exérèse du ventricule et de la corde vocale gauches ou droits.
+ventriculo-cordectomies			Pluriel de ventriculo-cordectomie.
+ventriculogramme		noun	ventriculogram
+ventriculogrammes	ventriculogramme	noun	ventriculogram
+ventriculographie		noun	ventriculography
+ventriculographies	ventriculographie	noun	ventriculography
+ventriculostomie		N	Opération de dérivation des ventricules du cerveau.
+ventriculostomies		flex-nom	Pluriel de ventriculostomie.
+ventrier		adj	abdominal
+ventrière	ventrier	adj	abdominal
+ventrières	ventrier	adj	abdominal
+ventriers	ventrier	adj	abdominal
+ventriez			Deuxième personne du pluriel de l’indicatif imparfait de ventrer.
+ventriglisse			Discipline populaire aux États-Unis et en Australie qui consiste à s’é
+ventriglisses			Pluriel de ventriglisse.
+ventriloqua			Troisième personne du singulier du passé simple de ventriloquer.
+ventriloquai			Première personne du singulier du passé simple de ventriloquer.
+ventriloquaient			Troisième personne du pluriel de l’imparfait de l’indicatif de ventril
+ventriloquais			Première personne du singulier de l’imparfait de l’indicatif de ventri
+ventriloquait			Troisième personne du singulier de l’imparfait de l’indicatif de ventr
+ventriloquâmes			Première personne du pluriel du passé simple de ventriloquer.
+ventriloquant			Participe présent de ventriloquer.
+ventriloquas			Deuxième personne du singulier du passé simple de ventriloquer.
+ventriloquasse			Première personne du singulier de l’imparfait du subjonctif de ventril
+ventriloquassent			Troisième personne du pluriel de l’imparfait du subjonctif de ventrilo
+ventriloquasses			Deuxième personne du singulier de l’imparfait du subjonctif de ventril
+ventriloquassiez			Deuxième personne du pluriel de l’imparfait du subjonctif de ventriloq
+ventriloquassions			Première personne du pluriel de l’imparfait du subjonctif de ventriloq
+ventriloquât			Troisième personne du singulier de l’imparfait du subjonctif de ventri
+ventriloquâtes			Deuxième personne du pluriel du passé simple de ventriloquer.
+ventriloque		noun	ventriloquist	/vɑ̃.tʁi.lɔk/
+ventriloqué			Participe passé masculin singulier de ventriloquer.
+ventriloquée			Participe passé féminin singulier de ventriloquer.
+ventriloquées			Participe passé féminin pluriel de ventriloquer.
+ventriloquent			Troisième personne du pluriel du présent de l’indicatif de ventriloque
+ventriloquer			Exprimer à travers la ventriloquie.
+ventriloquera			Troisième personne du singulier du futur de ventriloquer.
+ventriloquerai			Première personne du singulier du futur de ventriloquer.
+ventriloqueraient			Troisième personne du pluriel du conditionnel présent de ventriloquer.
+ventriloquerais			Première personne du singulier du conditionnel présent de ventriloquer
+ventriloquerait			Troisième personne du singulier du conditionnel présent de ventriloque
+ventriloqueras			Deuxième personne du singulier du futur de ventriloquer.
+ventriloquèrent			Troisième personne du pluriel du passé simple de ventriloquer.
+ventriloquerez			Deuxième personne du pluriel du futur de ventriloquer.
+ventriloqueriez			Deuxième personne du pluriel du conditionnel présent de ventriloquer.
+ventriloquerions			Première personne du pluriel du conditionnel présent de ventriloquer.
+ventriloquerons			Première personne du pluriel du futur de ventriloquer.
+ventriloqueront			Troisième personne du pluriel du futur de ventriloquer.
+ventriloques	ventriloque	noun	ventriloquist	/vɑ̃.tʁi.lɔk/
+ventriloqués			Participe passé masculin pluriel de ventriloquer.
+ventriloquez			Deuxième personne du pluriel du présent de l’indicatif de ventriloquer
+ventriloquie		noun	ventriloquism
+ventriloquies	ventriloquie	noun	ventriloquism
+ventriloquiez			Deuxième personne du pluriel de l’imparfait de l’indicatif de ventrilo
+ventriloquions			Première personne du pluriel de l’imparfait de l’indicatif de ventrilo
+ventriloquisa			Troisième personne du singulier du passé simple de ventriloquiser.
+ventriloquisai			Première personne du singulier du passé simple de ventriloquiser.
+ventriloquisaient			Troisième personne du pluriel de l’indicatif imparfait de ventriloquis
+ventriloquisais			Première personne du singulier de l’indicatif imparfait de ventriloqui
+ventriloquisait			Troisième personne du singulier de l’indicatif imparfait de ventriloqu
+ventriloquisâmes			Première personne du pluriel du passé simple de ventriloquiser.
+ventriloquisant			Participe présent de ventriloquiser.
+ventriloquisas			Deuxième personne du singulier du passé simple de ventriloquiser.
+ventriloquisasse			Première personne du singulier de l’imparfait du subjonctif de ventril
+ventriloquisassent			Troisième personne du pluriel de l’imparfait du subjonctif de ventrilo
+ventriloquisasses			Deuxième personne du singulier de l’imparfait du subjonctif de ventril
+ventriloquisassiez			Deuxième personne du pluriel de l’imparfait du subjonctif de ventriloq
+ventriloquisassions			Première personne du pluriel de l’imparfait du subjonctif de ventriloq
+ventriloquisât			Troisième personne du singulier de l’imparfait du subjonctif de ventri
+ventriloquisâtes			Deuxième personne du pluriel du passé simple de ventriloquiser.
+ventriloquise			Première personne du singulier de l’indicatif présent de ventriloquise
+ventriloquisé			Participe passé masculin singulier de ventriloquiser.
+ventriloquisée			Participe passé féminin singulier de ventriloquiser.
+ventriloquisées			Participe passé féminin pluriel de ventriloquiser.
+ventriloquisent			Troisième personne du pluriel de l’indicatif présent de ventriloquiser
+ventriloquiser			Donner un caractère ventriloque à.
+ventriloquisera			Troisième personne du singulier du futur de ventriloquiser.
+ventriloquiserai			Première personne du singulier du futur de ventriloquiser.
+ventriloquiseraient			Troisième personne du pluriel du conditionnel présent de ventriloquise
+ventriloquiserais			Première personne du singulier du conditionnel présent de ventriloquis
+ventriloquiserait			Troisième personne du singulier du conditionnel présent de ventriloqui
+ventriloquiseras			Deuxième personne du singulier du futur de ventriloquiser.
+ventriloquisèrent			Troisième personne du pluriel du passé simple de ventriloquiser.
+ventriloquiserez			Deuxième personne du pluriel du futur de ventriloquiser.
+ventriloquiseriez			Deuxième personne du pluriel du conditionnel présent de ventriloquiser
+ventriloquiserions			Première personne du pluriel du conditionnel présent de ventriloquiser
+ventriloquiserons			Première personne du pluriel du futur de ventriloquiser.
+ventriloquiseront			Troisième personne du pluriel du futur de ventriloquiser.
+ventriloquises			Deuxième personne du singulier de l’indicatif présent de ventriloquise
+ventriloquisés			Participe passé masculin pluriel de ventriloquiser.
+ventriloquisez			Deuxième personne du pluriel de l’indicatif présent de ventriloquiser.
+ventriloquisiez			Deuxième personne du pluriel de l’indicatif imparfait de ventriloquise
+ventriloquisions			Première personne du pluriel de l’indicatif imparfait de ventriloquise
+ventriloquisme			Action que fait le ventriloque.
+ventriloquismes			Pluriel de ventriloquisme.
+ventriloquisons			Première personne du pluriel de l’indicatif présent de ventriloquiser.
+ventriloquons			Première personne du pluriel du présent de l’indicatif de ventriloquer
+ventrions			Première personne du pluriel de l’indicatif imparfait de ventrer.
+ventripota			Troisième personne du singulier du passé simple de ventripoter.
+ventripotai			Première personne du singulier du passé simple de ventripoter.
+ventripotaient			Troisième personne du pluriel de l’indicatif imparfait de ventripoter.
+ventripotais			Première personne du singulier de l’indicatif imparfait de ventripoter
+ventripotait			Troisième personne du singulier de l’indicatif imparfait de ventripote
+ventripotâmes			Première personne du pluriel du passé simple de ventripoter.
+ventripotant			Participe présent de ventripoter.
+ventripotas			Deuxième personne du singulier du passé simple de ventripoter.
+ventripotasse			Première personne du singulier de l’imparfait du subjonctif de ventrip
+ventripotassent			Troisième personne du pluriel de l’imparfait du subjonctif de ventripo
+ventripotasses			Deuxième personne du singulier de l’imparfait du subjonctif de ventrip
+ventripotassiez			Deuxième personne du pluriel de l’imparfait du subjonctif de ventripot
+ventripotassions			Première personne du pluriel de l’imparfait du subjonctif de ventripot
+ventripotât			Troisième personne du singulier de l’imparfait du subjonctif de ventri
+ventripotâtes			Deuxième personne du pluriel du passé simple de ventripoter.
+ventripote			Première personne du singulier de l’indicatif présent de ventripoter.
+ventripoté			Participe passé masculin singulier de ventripoter.
+ventripotée			Participe passé féminin singulier de ventripoter.
+ventripotées			Participe passé féminin pluriel de ventripoter.
+ventripotent		adj	having a big belly, ventripotent
+ventripotente	ventripotent	adj	having a big belly, ventripotent
+ventripotentes	ventripotent	adj	having a big belly, ventripotent
+ventripotents	ventripotent	adj	having a big belly, ventripotent
+ventripoter			Exhiber son ventre.
+ventripotera			Troisième personne du singulier du futur de ventripoter.
+ventripoterai			Première personne du singulier du futur de ventripoter.
+ventripoteraient			Troisième personne du pluriel du conditionnel présent de ventripoter.
+ventripoterais			Première personne du singulier du conditionnel présent de ventripoter.
+ventripoterait			Troisième personne du singulier du conditionnel présent de ventripoter
+ventripoteras			Deuxième personne du singulier du futur de ventripoter.
+ventripotèrent			Troisième personne du pluriel du passé simple de ventripoter.
+ventripoterez			Deuxième personne du pluriel du futur de ventripoter.
+ventripoteriez			Deuxième personne du pluriel du conditionnel présent de ventripoter.
+ventripoterions			Première personne du pluriel du conditionnel présent de ventripoter.
+ventripoterons			Première personne du pluriel du futur de ventripoter.
+ventripoteront			Troisième personne du pluriel du futur de ventripoter.
+ventripotes			Deuxième personne du singulier de l’indicatif présent de ventripoter.
+ventripotés			Participe passé masculin pluriel de ventripoter.
+ventripotez			Deuxième personne du pluriel de l’indicatif présent de ventripoter.
+ventripotiez			Deuxième personne du pluriel de l’indicatif imparfait de ventripoter.
+ventripotions			Première personne du pluriel de l’indicatif imparfait de ventripoter.
+ventripotons			Première personne du pluriel de l’indicatif présent de ventripoter.
+ventro-ventral		adj	ventroventral	/vɑ̃.tʁo.vɑ̃.tʁal/
+ventro-ventrale	ventro-ventral	adj	ventroventral	/vɑ̃.tʁo.vɑ̃.tʁal/
+ventro-ventrales	ventro-ventral	adj	ventroventral	/vɑ̃.tʁo.vɑ̃.tʁal/
+ventro-ventraux	ventro-ventral	adj	ventroventral	/vɑ̃.tʁo.vɑ̃.tʁal/
+ventrobasal			Qui se situe vers la région ventrale et vers la base d’une structure.
+ventrobasale			Féminin singulier de ventrobasal.
+ventrobasales			Féminin pluriel de ventrobasal.
+ventrobasaux			Masculin pluriel de ventrobasal.
+ventrofixation		noun	ventrofixation
+ventrofixations	ventrofixation	noun	ventrofixation
+ventrolatéral		adj	ventrolateral
+ventrolatérale	ventrolatéral	adj	ventrolateral
+ventrolatérales	ventrolatéral	adj	ventrolateral
+ventrolatéraux	ventrolatéral	adj	ventrolateral
+ventromédian		adj	ventromedian
+ventromédiane	ventromédian	adj	ventromedian
+ventromédianes	ventromédian	adj	ventromedian
+ventromédians	ventromédian	adj	ventromedian
+Ventron			Commune française, située dans le département des Vosges.
+ventron		NP	Commune française, située dans le département des Vosges.
+ventrons			Première personne du pluriel de l’indicatif présent de ventrer.
+Ventrosa			Commune d’Espagne, située dans la province et Communauté autonome de L
+ventrouilla		flex-verb	Troisième personne du singulier du passé simple du verbe ventrouiller.
+ventrouillai		flex-verb	Première personne du singulier du passé simple du verbe ventrouiller.
+ventrouillaient		flex-verb	Troisième personne du pluriel de l'indicatif imparfait du verbe ventro
+ventrouillais		flex-verb	Première personne du singulier de l'indicatif imparfait du verbe ventr
+ventrouillait		flex-verb	Troisième personne du singulier de l'indicatif imparfait du verbe vent
+ventrouillâmes		flex-verb	Première personne du pluriel du passé simple du verbe ventrouiller.
+ventrouillant		flex-verb	Participe présent du verbe ventrouiller.
+ventrouillas		flex-verb	Deuxième personne du singulier du passé simple du verbe ventrouiller.
+ventrouillasse		flex-verb	Première personne du singulier de l'imparfait du subjonctif du verbe v
+ventrouillassent		flex-verb	Troisième personne du pluriel de l'imparfait du subjonctif du verbe ve
+ventrouillasses		flex-verb	Deuxième personne du singulier de l'imparfait du subjonctif du verbe v
+ventrouillassiez		flex-verb	Deuxième personne du pluriel de l'imparfait du subjonctif du verbe ven
+ventrouillassions		flex-verb	Première personne du pluriel de l'imparfait du subjonctif du verbe ven
+ventrouillât		flex-verb	Troisième personne du singulier de l'imparfait du subjonctif du verbe 
+ventrouillâtes		flex-verb	Deuxième personne du pluriel du passé simple du verbe ventrouiller.
+ventrouille		flex-verb	Première personne du singulier de l'indicatif présent du verbe ventrou
+ventrouillé		flex-verb	Participe passé masculin singulier du verbe ventrouiller.
+ventrouillée		flex-verb	Participe passé féminin singulier du verbe ventrouiller.
+ventrouillées		flex-verb	Participe passé féminin pluriel du verbe ventrouiller.
+ventrouillent		flex-verb	Troisième personne du pluriel de l'indicatif présent du verbe ventroui
+ventrouiller		V	Se vautrer, en parlant des animaux.
+ventrouillera		flex-verb	Troisième personne du singulier du futur du verbe ventrouiller.
+ventrouillerai		flex-verb	Première personne du singulier du futur du verbe ventrouiller.
+ventrouilleraient		flex-verb	Troisième personne du pluriel du conditionnel présent du verbe ventrou
+ventrouillerais		flex-verb	Première personne du singulier du conditionnel présent du verbe ventro
+ventrouillerait		flex-verb	Troisième personne du singulier du conditionnel présent du verbe ventr
+ventrouilleras		flex-verb	Deuxième personne du singulier du futur du verbe ventrouiller.
+ventrouillèrent		flex-verb	Troisième personne du pluriel du passé simple du verbe ventrouiller.
+ventrouillerez		flex-verb	Deuxième personne du pluriel du futur du verbe ventrouiller.
+ventrouilleriez		flex-verb	Deuxième personne du pluriel du conditionnel présent du verbe ventroui
+ventrouillerions		flex-verb	Première personne du pluriel du conditionnel présent du verbe ventroui
+ventrouillerons		flex-verb	Première personne du pluriel du futur du verbe ventrouiller.
+ventrouilleront		flex-verb	Troisième personne du pluriel du futur du verbe ventrouiller.
+ventrouilles		flex-verb	Deuxième personne du singulier de l'indicatif présent du verbe ventrou
+ventrouillés		flex-verb	Participe passé masculin pluriel du verbe ventrouiller.
+ventrouillez		flex-verb	Deuxième personne du pluriel de l'indicatif présent du verbe ventrouil
+ventrouilliez		flex-verb	Deuxième personne du pluriel de l'indicatif imparfait du verbe ventrou
+ventrouillions		flex-verb	Première personne du pluriel de l'indicatif imparfait du verbe ventrou
+ventrouillons		flex-verb	Première personne du pluriel de l'indicatif présent du verbe ventrouil
+ventru		adj	potbellied, paunchy	/vɑ̃.tʁy/
+ventrue	ventru	adj	potbellied, paunchy	/vɑ̃.tʁy/
+ventrues	ventru	adj	potbellied, paunchy	/vɑ̃.tʁy/
+ventrus	ventru	adj	potbellied, paunchy	/vɑ̃.tʁy/
+vents	vent	noun	wind	/vɑ̃/
+vents arrière	vent arrière	noun	tailwind, following wind	/vɑ̃ a.ʁjɛʁ/
+vents arrières			Pluriel de vent arrière.
+vents contraires			Pluriel de vent contraire.
+vents contre-alizés			Pluriel de vent contre-alizé.
+vents coulis			Pluriel de vent coulis.
+vents de folie			Pluriel de vent de folie.
+vents de fronde			Pluriel de vent de fronde.
+vents de mer			Pluriel de vent de mer.
+vents de panique			Pluriel de vent de panique.
+vents de Santa Ana			Pluriel de vent de Santa Ana.
+vents de terre			Pluriel de vent de terre.
+vents de traverse			Pluriel de vent de traverse.
+vents dominants	vent dominant	noun	prevailing wind	/vɑ̃ dɔ.mi.nɑ̃/
+vents en poupe			Pluriel de vent en poupe.
+vents étésiens		LocN	Vents du nord qui soufflent dans la Méditerranée chaque année après le
+vents faits			Pluriel de vent fait.
+vents forcés			Pluriel de vent forcé.
+vents frais			Pluriel de vent frais.
+vents grands frais			Pluriel de vent grand frais.
+vents interstellaires	vent interstellaire	noun	solar wind	/vɑ̃ ɛ̃.tɛʁ.stɛ.lɛʁ/
+vents latéraux			Pluriel de vent latéral.
+vents polaires			Pluriel de vent polaire.
+vents solaires	vent solaire	noun	solar wind	/vɑ̃ sɔ.lɛʁ/
+vents stellaires	vent stellaire	noun	stellar wind	/vɑ̃ stɛ.lɛʁ/
+Ventschow			Commune d’Allemagne, située dans le Mecklembourg-Poméranie-Occidentale
+Ventspils			Ville de Lettonie.
+Ventura		name	a French surname from Italian	/vɑ̃.ty.ʁa/
+Venturada			Commune d’Espagne, située dans la province et Communauté autonome de M
+Venture			Nom de famille provençal.
+ventureño			Langue amérindienne de la famille des langues chumash parlée aux États
+ventureños			Pluriel de ventureño.
+Venturi			Nom de famille.
+venturi			Rétrécissement d'un tube engendrant une augmentation de la vitesse d'é
+venturibuis		N	tube de Venturi
+venturicidine			Groupe de plusieurs composés antifongiques et antibiotiques (de la cla
+venturicidines			Pluriel de venturicidine.
+venturine			Guitare de petite taille avec quatre cordes.
+venturines			Pluriel de venturine.
+Venturini			Nom de famille.
+venturis			Pluriel de venturi.
+venturisa		flex-verb	Troisième personne du singulier du passé simple du verbe venturiser.
+venturisai		flex-verb	Première personne du singulier du passé simple du verbe venturiser.
+venturisaient		flex-verb	Troisième personne du pluriel de l'indicatif imparfait du verbe ventur
+venturisais		flex-verb	Première personne du singulier de l'indicatif imparfait du verbe ventu
+venturisait		flex-verb	Troisième personne du singulier de l'indicatif imparfait du verbe vent
+venturisâmes		flex-verb	Première personne du pluriel du passé simple du verbe venturiser.
+venturisant		flex-verb	Participe présent du verbe venturiser.
+venturisas		flex-verb	Deuxième personne du singulier du passé simple du verbe venturiser.
+venturisasse		flex-verb	Première personne du singulier de l'imparfait du subjonctif du verbe v
+venturisassent		flex-verb	Troisième personne du pluriel de l'imparfait du subjonctif du verbe ve
+venturisasses		flex-verb	Deuxième personne du singulier de l'imparfait du subjonctif du verbe v
+venturisassiez		flex-verb	Deuxième personne du pluriel de l'imparfait du subjonctif du verbe ven
+venturisassions		flex-verb	Première personne du pluriel de l'imparfait du subjonctif du verbe ven
+venturisât		flex-verb	Troisième personne du singulier de l'imparfait du subjonctif du verbe 
+venturisâtes		flex-verb	Deuxième personne du pluriel du passé simple du verbe venturiser.
+venturise		flex-verb	Première personne du singulier de l'indicatif présent du verbe venturi
+venturisé		flex-verb	Participe passé masculin singulier du verbe venturiser.
+venturisée		flex-verb	Participe passé féminin singulier du verbe venturiser.
+venturisées		flex-verb	Participe passé féminin pluriel du verbe venturiser.
+venturisent		flex-verb	Troisième personne du pluriel de l'indicatif présent du verbe venturis
+venturiser		V	Prendre les allures d'un certain Venture de Villeneuve, aventurier qui
+venturisera		flex-verb	Troisième personne du singulier du futur du verbe venturiser.
+venturiserai		flex-verb	Première personne du singulier du futur du verbe venturiser.
+venturiseraient		flex-verb	Troisième personne du pluriel du conditionnel présent du verbe venturi
+venturiserais		flex-verb	Première personne du singulier du conditionnel présent du verbe ventur
+venturiserait		flex-verb	Troisième personne du singulier du conditionnel présent du verbe ventu
+venturiseras		flex-verb	Deuxième personne du singulier du futur du verbe venturiser.
+venturisèrent		flex-verb	Troisième personne du pluriel du passé simple du verbe venturiser.
+venturiserez		flex-verb	Deuxième personne du pluriel du futur du verbe venturiser.
+venturiseriez		flex-verb	Deuxième personne du pluriel du conditionnel présent du verbe venturis
+venturiserions		flex-verb	Première personne du pluriel du conditionnel présent du verbe venturis
+venturiserons		flex-verb	Première personne du pluriel du futur du verbe venturiser.
+venturiseront		flex-verb	Troisième personne du pluriel du futur du verbe venturiser.
+venturises		flex-verb	Deuxième personne du singulier de l'indicatif présent du verbe venturi
+venturisés		flex-verb	Participe passé masculin pluriel du verbe venturiser.
+venturisez		flex-verb	Deuxième personne du pluriel de l'indicatif présent du verbe venturise
+venturisiez		flex-verb	Deuxième personne du pluriel de l'indicatif imparfait du verbe venturi
+venturisions		flex-verb	Première personne du pluriel de l'indicatif imparfait du verbe venturi
+venturisons		flex-verb	Première personne du pluriel de l'indicatif présent du verbe venturise
+venturon			Petit oiseau passereau, voisin des pinsons.
+venturon montagnard			Espèce de petit oiseau passereau de montagne du sud de l’Europe, voisi
+venturons			Pluriel de venturon.
+venturons montagnards			Pluriel de venturon montagnard.
+ventwegs			Pluriel de ventweg.
+venu	venir	verb	to come (to move from one place to another that is nearer the speaker)	/və.niʁ/
+venue		noun	coming, arrival	/və.ny/
+venue au monde		noun	coming into the world, birth	/və.ny o mɔ̃d/
+venues	venue	noun	coming, arrival	/və.ny/
+venues au monde	venue au monde	noun	coming into the world, birth	/və.ny o mɔ̃d/
+Vénus		name	Venus (Roman goddess)	/ve.nys/
+venus		verb	masculine plural of venu
+vénus		NP	Déesse romaine de l'amour et de la beauté, équivalente à la grecque Ap
+vénus à verrue			Synonyme de praire commune (espèce d’animaux).
+Vénus callipyge			Représentation artistique de la déesse Vénus, caractérisée par de bell
+Vénus flexueuse			Synonyme de gourgandine.
+Vénus flexueuses			Pluriel de Vénus flexueuse.
+vénus galinette			Synonyme de vénus poule (espèce de mollusque).
+vénus gallinette			Synonyme de vénus poule (espèce de mollusque).
+vénus poule			Espèce de vénus à coquille épaisse, à deux valves égales, presque tria
+vénus verruqueuse			Synonyme de praire commune (espèce de mollusque).
+Venus verticordia			Une des formes vénérées de la déesse Vénus
+Vénusien			Habitant imaginaire de la planète Vénus.
+vénusien		adj	of Venus; Venusian	/ve.ny.zjɛ̃/
+Vénusienne			Habitante de la planète Vénus.
+vénusienne	vénusien	adj	of Venus; Venusian	/ve.ny.zjɛ̃/
+Vénusiennes			Pluriel de Vénusienne.
+vénusiennes	vénusien	adj	of Venus; Venusian	/ve.ny.zjɛ̃/
+Vénusiens			Pluriel de Vénusien.
+vénusiens	vénusien	adj	of Venus; Venusian	/ve.ny.zjɛ̃/
+Vénuste			Prénom masculin français
+vénuste		adj	venust; handsome or elegant
+vénusté		N	terme littéraire désignant une beauté gracieuse et élégante.
+vénustes	vénuste	adj	venust; handsome or elegant
+vénustés			Pluriel de vénusté.
+Vénustien			prénom masculin français
+Venweg			Hameau des Pays-Bas situé dans la commune de Alphen-Chaam.
+Veny			Nom de famille.
+Venzolasca			Commune française, située dans le département de la Haute-Corse.
+venzolasca		NP	Commune française, située dans le département de la Haute-Corse.
+Venzolascais			Habitant de Venzolasca, commune française située dans le département d
+venzolascais		N	Habitant de Venzolasca, commune française située dans le département d
+Venzolascaise			Habitante de Venzolasca, commune française située dans le département 
+venzolascaise		N	Habitante de Venzolasca, commune française située dans le département 
+Venzolascaises			Pluriel de Venzolascaise.
+venzolascaises		flex-nom	Pluriel de Venzolascaise.
+Venzone			Commune d’Italie de l’organisme régional de décentralisation d’Udine d
+VEO			Violence éducative ordinaire.
+vépéciste		noun	mail-order company; person/firm selling remotely	/ve.pe.sist/
+vépécistes	vépéciste	noun	mail-order company; person/firm selling remotely	/ve.pe.sist/
+vépéenne			VPN.
+vépéennes			Pluriel de vépéenne.
+vêpre		noun	the evening	/vɛpʁ/
+vêprée		noun	the end of the afternoon; evening	/vɛ.pʁe/
+vêprées	vêprée	noun	the end of the afternoon; evening	/vɛ.pʁe/
+vêpres	vêpre	noun	the evening	/vɛpʁ/
+Vêpres siciliennes			Lutte d'émancipation du peuple sicilien contre son oppression par les 
+Vepse			Membre d’un peuple finno-ougrien qui parlent le , langue appartenant à
+vepse		noun	Veps (Finno-Ugric language)	/vɛps/
+Vepses			Peuple finno-ougrien qui parlent le vepse.
+vepses			Pluriel de vepse.

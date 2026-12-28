@@ -1,0 +1,2707 @@
+PS		name	initialism of Parti Socialiste, a socialist political party active in 	/pe.ɛs/
+Ps			Symbole de la pétaseconde, unité de mesure de temps du Système interna
+ps		NP	Parti socialiste.
+PS-E			Polystyrène expansé.
+Ps.			Psaume.
+PSA		name	PSA: initialism of Peugeot S.A.
+psallette		N	Lieu où l'on exerce des enfants de chœur.
+psallettes			Pluriel de psallette.
+psalliote			Champignon basidiomycète du genre Agaricus, appartenant à la famille d
+psalliote auguste			Synonyme d’agaric auguste (espèce de champignons).
+psalliote champêtre			Synonyme d’agaric champêtre (espèce de champignons).
+psalliote des bois			Synonyme d’agaric des bois (espèce de champignons).
+psalliote des forêts			Synonyme de agaric des forêts (espèce de champignons).
+psalliote des jachères			Synonyme d’agaric des jachères (espèce de champignons).
+psalliote jaunissante			Synonyme d’agaric jaunissant (espèce de champignons).
+psalliotes		flex-nom	Féminin pluriel de psalliote.
+psalliotes augustes			Pluriel de psalliote auguste.
+psalliotes champêtres			Pluriel de psalliote champêtre.
+psalliotes des bois			Pluriel de psalliote des bois.
+psalliotes des forêts			Pluriel de psalliote des forêts.
+psalliotes des jachères			Pluriel de psalliote des jachères.
+psalliotes jaunissantes			Pluriel de psalliote jaunissante.
+psalmélodicon			Type de serpent avec 27 clés.
+psalmélodicons			Pluriel de psalmélodicon.
+psalmique		adj	psalmic	/psal.mik/
+psalmiques	psalmique	adj	psalmic	/psal.mik/
+psalmiste		noun	psalmist
+psalmistes	psalmiste	noun	psalmist
+psalmodia	psalmodier	verb	to chant, intone (especially a psalm)	/psal.mɔ.dje/
+psalmodiai	psalmodier	verb	to chant, intone (especially a psalm)	/psal.mɔ.dje/
+psalmodiaient	psalmodier	verb	to chant, intone (especially a psalm)	/psal.mɔ.dje/
+psalmodiais	psalmodier	verb	to chant, intone (especially a psalm)	/psal.mɔ.dje/
+psalmodiait	psalmodier	verb	to chant, intone (especially a psalm)	/psal.mɔ.dje/
+psalmodiâmes	psalmodier	verb	to chant, intone (especially a psalm)	/psal.mɔ.dje/
+psalmodiant		verb	present participle of psalmodier
+psalmodiante			Féminin singulier de psalmodiant.
+psalmodiantes			Féminin pluriel de psalmodiant.
+psalmodiants			Masculin pluriel de psalmodiant.
+psalmodias	psalmodier	verb	to chant, intone (especially a psalm)	/psal.mɔ.dje/
+psalmodiasse	psalmodier	verb	to chant, intone (especially a psalm)	/psal.mɔ.dje/
+psalmodiassent	psalmodier	verb	to chant, intone (especially a psalm)	/psal.mɔ.dje/
+psalmodiasses	psalmodier	verb	to chant, intone (especially a psalm)	/psal.mɔ.dje/
+psalmodiassiez	psalmodier	verb	to chant, intone (especially a psalm)	/psal.mɔ.dje/
+psalmodiassions	psalmodier	verb	to chant, intone (especially a psalm)	/psal.mɔ.dje/
+psalmodiât	psalmodier	verb	to chant, intone (especially a psalm)	/psal.mɔ.dje/
+psalmodiâtes	psalmodier	verb	to chant, intone (especially a psalm)	/psal.mɔ.dje/
+psalmodie	psalmodier	verb	to chant, intone (especially a psalm)	/psal.mɔ.dje/
+psalmodié	psalmodier	verb	to chant, intone (especially a psalm)	/psal.mɔ.dje/
+psalmodiée	psalmodié	verb	past participle of psalmodier
+psalmodiées	psalmodié	verb	past participle of psalmodier
+psalmodiement		N	Action de psalmodier.
+psalmodiements			Pluriel de psalmodiement.
+psalmodient	psalmodier	verb	to chant, intone (especially a psalm)	/psal.mɔ.dje/
+psalmodier		verb	to chant, intone (especially a psalm)	/psal.mɔ.dje/
+psalmodiera	psalmodier	verb	to chant, intone (especially a psalm)	/psal.mɔ.dje/
+psalmodierai	psalmodier	verb	to chant, intone (especially a psalm)	/psal.mɔ.dje/
+psalmodieraient	psalmodier	verb	to chant, intone (especially a psalm)	/psal.mɔ.dje/
+psalmodierais	psalmodier	verb	to chant, intone (especially a psalm)	/psal.mɔ.dje/
+psalmodierait	psalmodier	verb	to chant, intone (especially a psalm)	/psal.mɔ.dje/
+psalmodieras	psalmodier	verb	to chant, intone (especially a psalm)	/psal.mɔ.dje/
+psalmodièrent	psalmodier	verb	to chant, intone (especially a psalm)	/psal.mɔ.dje/
+psalmodierez	psalmodier	verb	to chant, intone (especially a psalm)	/psal.mɔ.dje/
+psalmodieriez	psalmodier	verb	to chant, intone (especially a psalm)	/psal.mɔ.dje/
+psalmodierions	psalmodier	verb	to chant, intone (especially a psalm)	/psal.mɔ.dje/
+psalmodierons	psalmodier	verb	to chant, intone (especially a psalm)	/psal.mɔ.dje/
+psalmodieront	psalmodier	verb	to chant, intone (especially a psalm)	/psal.mɔ.dje/
+psalmodies	psalmodier	verb	to chant, intone (especially a psalm)	/psal.mɔ.dje/
+psalmodiés	psalmodié	verb	past participle of psalmodier
+psalmodieur			Personne qui psalmodie.
+psalmodieurs			Pluriel de psalmodieur.
+psalmodiez	psalmodier	verb	to chant, intone (especially a psalm)	/psal.mɔ.dje/
+psalmodiiez	psalmodier	verb	to chant, intone (especially a psalm)	/psal.mɔ.dje/
+psalmodiions	psalmodier	verb	to chant, intone (especially a psalm)	/psal.mɔ.dje/
+psalmodions	psalmodier	verb	to chant, intone (especially a psalm)	/psal.mɔ.dje/
+psalmodique		adj	psalmodic
+psalmodiques	psalmodique	adj	psalmodic
+psalmographe			Psalmiste.
+psalmographes			Pluriel de psalmographe.
+psalmographie			Collection de psaumes.
+psalmographies			Pluriel de psalmographie.
+psaloïde		adj	psalloid
+psaloïdes	psaloïde	adj	psalloid
+psaltérion		noun	psaltery	/psal.te.ʁjɔ̃/
+psaltérions	psaltérion	noun	psaltery	/psal.te.ʁjɔ̃/
+psaltique			Système de notation musicale byzantin.
+psaltiques			Pluriel de psaltique.
+Psamathée			Une des cinquante Néréides (nymphes marines, filles de Nérée et de Dor
+psamathée		NP	Une des cinquante Néréides (nymphes marines de la mythologie grecque, 
+psamide			Nymphe des plages de sable en bord de mer, dans la mythologie grecque.
+psamides			Pluriel de psamide.
+psamma des sables			Oyat.
+psammas des sables			Pluriel de psamma des sables.
+psammite			Roche sédimentaire détritique, riche en quartz et en muscovite.
+psammites			Pluriel de psammite.
+psammivore		Adj	Qui se nourrit des matières organiques présentes dans le sable.
+psammivores			Pluriel de psammivore.
+psammobionte			Organisme vivant dans les sables littoraux ou continentaux.
+psammobiontes			Pluriel de psammobionte.
+psammodrome			Genre de lézards qui peuvent courir vite sur le sable.
+psammofaune			Ensemble de la faune vivant dans les milieux sableux.
+psammofaunes			Pluriel de psammofaune.
+psammogène			Qui s'engendre dans le sable.
+psammogènes			Pluriel de psammogène.
+psammophile		Adj	Relatif aux organismes vivant sur ou dans des substrats sableux.
+psammophiles		flex-adj	Pluriel de psammophile.
+psammophis			Couleuvre de Montpellier.
+psammophorie			…
+psammophories			Pluriel de psammophorie.
+psammostée			Agglutination de sable représentant la forme des os.
+psammostées			Pluriel de psammostée.
+Psara			Île de Grèce.
+psares			Sturnidés.
+Psariote			Habitant(e) de l’île de Psara.
+psariote			Relatif à l’île de Psara ou à ses habitants les Psariotes
+Psariotes			Pluriel de Psariote.
+psariotes			Pluriel de psariote.
+psartek	bsartek	adv	well done	/psaʁ.tɛk/
+Psathoura			Île de Grèce.
+psathyrelle			Genre de champignons à lames adhérentes, non déliquescentes, au pied s
+psathyrelle aquatique			Champignon rare non comestible vivant dans les montagnes de l’Oregon, 
+psathyrelle conique			Espèce de champignons à lames adhérentes, au chapeau conique, et au pi
+psathyrelle de Candolle			Espèce de champignons à lames, au chapeau en cloche puis aplani, à mar
+psathyrelle de De Candolle			Synonyme de psathyrelle de Candolle (espèce de champignons).
+psathyrelle hydrophile			Espèce de champignons à lames adhérentes, au chapeau hygrophane brun r
+psathyrelle pleureuse			Synonyme de psathyrelle veloutée (espèce de champignons).
+psathyrelle veloutée			Espèce de champignons à lames adnées foncées, au chapeau convexe puis 
+psathyrelles			Pluriel de psathyrelle.
+psathyrelles aquatiques			Pluriel de psathyrelle aquatique.
+psathyrelles coniques			Pluriel de psathyrelle conique.
+psathyrelles de Candolle			Pluriel de psathyrelle de Candolle.
+psathyrelles de De Candolle			Pluriel de psathyrelle de De Candolle.
+psathyrelles hydrophiles			Pluriel de psathyrelle hydrophile.
+psathyrelles pleureuses			Pluriel de psathyrelle pleureuse.
+psathyrelles veloutées			Pluriel de psathyrelle veloutée.
+psaturose		N	Minéral, synonyme de stephanite.
+psaturoses			Pluriel de psaturose.
+psatyrien			Sectaire du siècle.
+psatyriens		N	Nom donné, dans le VIe siècle, à une secte d'ariens.
+psaume		noun	psalm (all senses)	/psom/
+Psaumes		name	Psalms	/psom/
+psaumes	psaume	noun	psalm (all senses)	/psom/
+psautier		noun	psalter	/pso.tje/
+psautiers	psautier	noun	psalter	/pso.tje/
+PSC		name	abbreviation of Pointe-Saint-Charles
+PSC1			Unité d’enseignement ayant pour objectif de faire acquérir à toute per
+pschent		noun	pschent
+pschents	pschent	noun	pschent
+pschitt		intj	hiss	/pʃit/
+pschitt-pschitt			Pulvérisateur, bombe aérosol, ou son contenu (eau de toilette) par mét
+pschitta			Troisième personne du singulier du passé simple de pschitter.
+pschittai			Première personne du singulier du passé simple de pschitter.
+pschittaient			Troisième personne du pluriel de l’imparfait de l’indicatif de pschitt
+pschittais			Première personne du singulier de l’imparfait de l’indicatif de pschit
+pschittait			Troisième personne du singulier de l’imparfait de l’indicatif de pschi
+pschittâmes			Première personne du pluriel du passé simple de pschitter.
+pschittant			Participe présent de pschitter.
+pschittas			Deuxième personne du singulier du passé simple de pschitter.
+pschittasse			Première personne du singulier de l’imparfait du subjonctif de pschitt
+pschittassent			Troisième personne du pluriel de l’imparfait du subjonctif de pschitte
+pschittasses			Deuxième personne du singulier de l’imparfait du subjonctif de pschitt
+pschittassiez			Deuxième personne du pluriel de l’imparfait du subjonctif de pschitter
+pschittassions			Première personne du pluriel de l’imparfait du subjonctif de pschitter
+pschittât			Troisième personne du singulier de l’imparfait du subjonctif de pschit
+pschittâtes			Deuxième personne du pluriel du passé simple de pschitter.
+pschitte			Première personne du singulier du présent de l’indicatif de pschitter.
+pschitté			Participe passé masculin singulier de pschitter.
+pschittée			Participe passé féminin singulier de pschitter.
+pschittées			Participe passé féminin pluriel de pschitter.
+pschittent			Troisième personne du pluriel du présent de l’indicatif de pschitter.
+pschitter			Arroser, etc., avec un pschitt (vaporisateur…)
+pschittera			Troisième personne du singulier du futur de pschitter.
+pschitterai			Première personne du singulier du futur de pschitter.
+pschitteraient			Troisième personne du pluriel du conditionnel présent de pschitter.
+pschitterais			Première personne du singulier du conditionnel présent de pschitter.
+pschitterait			Troisième personne du singulier du conditionnel présent de pschitter.
+pschitteras			Deuxième personne du singulier du futur de pschitter.
+pschittèrent			Troisième personne du pluriel du passé simple de pschitter.
+pschitterez			Deuxième personne du pluriel du futur de pschitter.
+pschitteriez			Deuxième personne du pluriel du conditionnel présent de pschitter.
+pschitterions			Première personne du pluriel du conditionnel présent de pschitter.
+pschitterons			Première personne du pluriel du futur de pschitter.
+pschitteront			Troisième personne du pluriel du futur de pschitter.
+pschittes			Deuxième personne du singulier du présent de l’indicatif de pschitter.
+pschittés			Participe passé masculin pluriel de pschitter.
+pschittez			Deuxième personne du pluriel du présent de l’indicatif de pschitter.
+pschittiez			Deuxième personne du pluriel de l’imparfait de l’indicatif de pschitte
+pschittions			Première personne du pluriel de l’imparfait de l’indicatif de pschitte
+pschittons			Première personne du pluriel du présent de l’indicatif de pschitter.
+pschuta		flex-verb	Troisième personne du singulier du passé simple du verbe pschuter.
+pschutai		flex-verb	Première personne du singulier du passé simple du verbe pschuter.
+pschutaient		flex-verb	Troisième personne du pluriel de l'indicatif imparfait du verbe pschut
+pschutais		flex-verb	Première personne du singulier de l'indicatif imparfait du verbe pschu
+pschutait		flex-verb	Troisième personne du singulier de l'indicatif imparfait du verbe psch
+pschutâmes		flex-verb	Première personne du pluriel du passé simple du verbe pschuter.
+pschutant		flex-verb	Participe présent du verbe pschuter.
+pschutas		flex-verb	Deuxième personne du singulier du passé simple du verbe pschuter.
+pschutasse		flex-verb	Première personne du singulier de l'imparfait du subjonctif du verbe p
+pschutassent		flex-verb	Troisième personne du pluriel de l'imparfait du subjonctif du verbe ps
+pschutasses		flex-verb	Deuxième personne du singulier de l'imparfait du subjonctif du verbe p
+pschutassiez		flex-verb	Deuxième personne du pluriel de l'imparfait du subjonctif du verbe psc
+pschutassions		flex-verb	Première personne du pluriel de l'imparfait du subjonctif du verbe psc
+pschutât		flex-verb	Troisième personne du singulier de l'imparfait du subjonctif du verbe 
+pschutâtes		flex-verb	Deuxième personne du pluriel du passé simple du verbe pschuter.
+pschute		flex-verb	Première personne du singulier de l'indicatif présent du verbe pschute
+pschuté		flex-verb	Participe passé masculin singulier du verbe pschuter.
+pschutent		flex-verb	Troisième personne du pluriel de l'indicatif présent du verbe pschuter
+pschuter		V	Langage lycéen Remettre son bateau retourné à l'endroit (sans le quitt
+pschutera		flex-verb	Troisième personne du singulier du futur du verbe pschuter.
+pschuterai		flex-verb	Première personne du singulier du futur du verbe pschuter.
+pschuteraient		flex-verb	Troisième personne du pluriel du conditionnel présent du verbe pschute
+pschuterais		flex-verb	Première personne du singulier du conditionnel présent du verbe pschut
+pschuterait		flex-verb	Troisième personne du singulier du conditionnel présent du verbe pschu
+pschuteras		flex-verb	Deuxième personne du singulier du futur du verbe pschuter.
+pschutèrent		flex-verb	Troisième personne du pluriel du passé simple du verbe pschuter.
+pschuterez		flex-verb	Deuxième personne du pluriel du futur du verbe pschuter.
+pschuteriez		flex-verb	Deuxième personne du pluriel du conditionnel présent du verbe pschuter
+pschuterions		flex-verb	Première personne du pluriel du conditionnel présent du verbe pschuter
+pschuterons		flex-verb	Première personne du pluriel du futur du verbe pschuter.
+pschuteront		flex-verb	Troisième personne du pluriel du futur du verbe pschuter.
+pschutes		flex-verb	Deuxième personne du singulier de l'indicatif présent du verbe pschute
+pschutez		flex-verb	Deuxième personne du pluriel de l'indicatif présent du verbe pschuter.
+pschutiez		flex-verb	Deuxième personne du pluriel de l'indicatif imparfait du verbe pschute
+pschutions		flex-verb	Première personne du pluriel de l'indicatif imparfait du verbe pschute
+pschutons		flex-verb	Première personne du pluriel de l'indicatif présent du verbe pschuter.
+pschutt			À la mode, ce qui est à la mode.
+pschutteuse			Personne à la mode, qui fait partie du pschutt, de la haute société.
+pschutteuses			Féminin pluriel de pschutteux.
+pschutteux			Relatif au pschutt.
+PSDC			Politique de sécurité et de défense commune.
+PSE			Palestine (norme alpha-3).
+psé		N	Tékumel  Unité de mesure de poids, valant 750 grammes.
+pseaume			.
+pseaumes			Pluriel de pseaume.
+pseautier		noun	alternative spelling of psautier
+pseautiers	pseautier	noun	alternative spelling of psautier
+psellion			Anneau, bracelet.
+psellions			Pluriel de psellion.
+psellisme		noun	stuttering; dysphemia	/psɛ.lism/
+psellismes	psellisme	noun	stuttering; dysphemia	/psɛ.lism/
+PSEM			Placement sous surveillance électronique mobile, mesure de restriction
+pséphite			Sorte de roche à texture grenue.
+pséphites			Pluriel de pséphite.
+pséphocratie			Démocratie représentative
+pséphocraties			Pluriel de pséphocratie.
+pséphographe			Appareil censé mesurer l’opinion des gens lors d’un vote.
+pséphographes			Pluriel de pséphographe.
+pséphologie		noun	psephology
+pséphophorie			Action qui consiste à voter ou à réaliser des calculs à l'aide de peti
+pséphophories			Pluriel de pséphophorie.
+Pserimos			Île de Grèce.
+pseud-	pseudo-	prefix	pseudo-	/psø.do/
+pseudalcyons		N	Famille d'éponges, comprenant celles dont la substance est presque cal
+pseudanthium			Type spécial d’inflorescence dans lequel un groupe de fleurs (en l’occ
+pseudanthiums			Pluriel de pseudanthium.
+pseudarthrose		noun	pseudarthrosis	/psø.daʁ.tʁɔ/
+pseudarthroses	pseudarthrose	noun	pseudarthrosis	/psø.daʁ.tʁɔ/
+pseudencéphale		noun	A severely deformed person whose encephalon is replaced by a vascular 
+pseudencéphales	pseudencéphale	noun	A severely deformed person whose encephalon is replaced by a vascular 
+pseudencéphalie		N	État des monstres pseudencéphales.
+pseudencéphalies			Pluriel de pseudencéphalie.
+pseudépigraphe		adj	pseudepigraphal	/psø.de.pi.ɡʁaf/
+pseudépigraphes	pseudépigraphe	adj	pseudepigraphal	/psø.de.pi.ɡʁaf/
+pseudépigraphie			Procédé qui consiste à signer faussement un écrit d'un nom connu pour 
+pseudépigraphique		Adj	Qui porte une fausse épigraphe, un faux titre, un faux nom d'auteur.
+pseudépigraphiques			Pluriel de pseudépigraphique.
+pseudérythrine			Produit obtenu de l’orseille, et qu’on nomme aussi éther érythrique.
+pseudérythrines			Pluriel de pseudérythrine.
+pseudesthésie		noun	pseudesthesia
+pseudesthésies	pseudesthésie	noun	pseudesthesia
+pseudisodomon			Appareil (agencement) de pierre dans lequel celles-ci sont montées en 
+pseudisodomons			Pluriel de pseudisodomon.
+pseudo		noun	a nickname, handle or pseudonym	/psø.do/
+pseudo califat			Variante orthographique de pseudo-califat.
+pseudo califats			Pluriel de pseudo califat.
+pseudo rubis		LocN	Synonymie du XVIIe siècle pour le quartz rose. Cette terminologies est
+pseudo terminal			Couple de pseudo-périphériques communiquant sans hardware : un émulate
+pseudo-		prefix	pseudo-	/psø.do/
+pseudo-affection			Quelque chose qui ressemble à une maladie, une affection, mais n'en es
+pseudo-affections			Pluriel de pseudo-affection.
+pseudo-agate		N	Variété du jaspe-agate.
+pseudo-agates			Pluriel de pseudo-agate.
+pseudo-albâtre		N	Espèce de chaux sulfatée.
+pseudo-alcool		N	Alcool qui a toutes les propriétés des alcools, mais à un degré très a
+pseudo-alcools			Pluriel de pseudo-alcool.
+pseudo-alternatif			Qui se présente comme une alternative à quelque chose alors que cela n
+pseudo-alternatifs			Masculin pluriel de pseudo-alternatif.
+pseudo-alternative			Féminin singulier de pseudo-alternatif.
+pseudo-alternatives			Féminin pluriel de pseudo-alternatif.
+pseudo-améthyste		N	Spath fluor violet.
+pseudo-améthystes			Pluriel de pseudo-améthyste.
+pseudo-anneau			Ensemble muni d’une addition et d’une multiplication qui vérifient les
+pseudo-anneaux			Pluriel de pseudo-anneau.
+pseudo-apatite			carbonate-apatite.
+pseudo-apatites			Pluriel de pseudo-apatite.
+pseudo-arbre			Pseudo-forêt connectée.
+pseudo-arbres			Pluriel de pseudo-arbre.
+pseudo-archaïque			Qui semble archaïque alors qu’il n’en est rien ; faussement archaïque.
+pseudo-archaïques			Pluriel de pseudo-archaïque.
+pseudo-archéologie			Ensemble de pratiques paraissant archéologiques, mais qui ne respecten
+pseudo-archéologies			Pluriel de pseudo-archéologie.
+pseudo-archéologue			Personne qui se prétend archéologue, mais n’en possède pas les compéte
+pseudo-archéologues			Pluriel de pseudo-archéologue.
+pseudo-arille			Synonyme d'arillode.
+pseudo-arilles			Pluriel de pseudo-arille.
+pseudo-asbeste		N	Asbeste ligniforme et asbeste dur.
+pseudo-asymétrie			Propriété d'un atome lié à au moins deux groupes asymétriques identiqu
+pseudo-asymétries			Pluriel de pseudo-asymétrie.
+pseudo-asymétrique			Qui fait preuve de pseudo-asymétrie.
+pseudo-asymétriques			Pluriel de pseudo-asymétrique.
+pseudo-atlantique			Qualifie les plantes qui ont des exigences climatiques semblables à ce
+pseudo-atlantiques			Pluriel de pseudo-atlantique.
+pseudo-basalte		N	Roche argileuse.
+pseudo-basaltes			Pluriel de pseudo-basalte.
+pseudo-béryl		N	Quartz hyalin verdâtre.
+pseudo-béryls			Pluriel de pseudo-béryl.
+pseudo-bulbaire		adj	pseudobulbar
+pseudo-bulbaires	pseudo-bulbaire	adj	pseudobulbar
+pseudo-bulbe			Structure centrale d’une galaxie ressemblant à un bulbe galactique mai
+pseudo-bulbes			Pluriel de pseudo-bulbe.
+pseudo-califat			Autorité qui se prétend califat mais n’en est pas vraiment un.
+pseudo-califats			Pluriel de pseudo-califat.
+pseudo-carré			Quadrilatère dont les diagonales sont de même longueur et orthogonales
+pseudo-carrés			Pluriel de pseudo-carré.
+pseudo-catholique		Adj	Qui a un faux caractère de catholicisme.
+pseudo-catholiques			Pluriel de pseudo-catholique.
+pseudo-chaleur			Sensation d'un changement de température dans la bouche.
+pseudo-chaleurs			Pluriel de pseudo-chaleur.
+pseudo-classe			Mot-clé CSS qui s'ajoute à un sélecteur pour indiquer un état particul
+pseudo-classes			Pluriel de pseudo-classe.
+pseudo-cobalt		N	Nickel arsenical.
+pseudo-cobalts			Pluriel de pseudo-cobalt.
+pseudo-coda	pseudo-coder	verb	to describe using pseudocode	/psø.do.kɔ.de/
+pseudo-codai	pseudo-coder	verb	to describe using pseudocode	/psø.do.kɔ.de/
+pseudo-codaient	pseudo-coder	verb	to describe using pseudocode	/psø.do.kɔ.de/
+pseudo-codais	pseudo-coder	verb	to describe using pseudocode	/psø.do.kɔ.de/
+pseudo-codait	pseudo-coder	verb	to describe using pseudocode	/psø.do.kɔ.de/
+pseudo-codâmes	pseudo-coder	verb	to describe using pseudocode	/psø.do.kɔ.de/
+pseudo-codant	pseudo-coder	verb	to describe using pseudocode	/psø.do.kɔ.de/
+pseudo-codas	pseudo-coder	verb	to describe using pseudocode	/psø.do.kɔ.de/
+pseudo-codasse	pseudo-coder	verb	to describe using pseudocode	/psø.do.kɔ.de/
+pseudo-codassent	pseudo-coder	verb	to describe using pseudocode	/psø.do.kɔ.de/
+pseudo-codasses	pseudo-coder	verb	to describe using pseudocode	/psø.do.kɔ.de/
+pseudo-codassiez	pseudo-coder	verb	to describe using pseudocode	/psø.do.kɔ.de/
+pseudo-codassions	pseudo-coder	verb	to describe using pseudocode	/psø.do.kɔ.de/
+pseudo-codât	pseudo-coder	verb	to describe using pseudocode	/psø.do.kɔ.de/
+pseudo-codâtes	pseudo-coder	verb	to describe using pseudocode	/psø.do.kɔ.de/
+pseudo-code		noun	pseudocode	/psø.do.kɔd/
+pseudo-codé	pseudo-coder	verb	to describe using pseudocode	/psø.do.kɔ.de/
+pseudo-codée			Participe passé féminin singulier de pseudo-coder.
+pseudo-codées			Participe passé féminin pluriel de pseudo-coder.
+pseudo-codent	pseudo-coder	verb	to describe using pseudocode	/psø.do.kɔ.de/
+pseudo-coder		verb	to describe using pseudocode	/psø.do.kɔ.de/
+pseudo-codera	pseudo-coder	verb	to describe using pseudocode	/psø.do.kɔ.de/
+pseudo-coderai	pseudo-coder	verb	to describe using pseudocode	/psø.do.kɔ.de/
+pseudo-coderaient	pseudo-coder	verb	to describe using pseudocode	/psø.do.kɔ.de/
+pseudo-coderais	pseudo-coder	verb	to describe using pseudocode	/psø.do.kɔ.de/
+pseudo-coderait	pseudo-coder	verb	to describe using pseudocode	/psø.do.kɔ.de/
+pseudo-coderas	pseudo-coder	verb	to describe using pseudocode	/psø.do.kɔ.de/
+pseudo-codèrent	pseudo-coder	verb	to describe using pseudocode	/psø.do.kɔ.de/
+pseudo-coderez	pseudo-coder	verb	to describe using pseudocode	/psø.do.kɔ.de/
+pseudo-coderiez	pseudo-coder	verb	to describe using pseudocode	/psø.do.kɔ.de/
+pseudo-coderions	pseudo-coder	verb	to describe using pseudocode	/psø.do.kɔ.de/
+pseudo-coderons	pseudo-coder	verb	to describe using pseudocode	/psø.do.kɔ.de/
+pseudo-coderont	pseudo-coder	verb	to describe using pseudocode	/psø.do.kɔ.de/
+pseudo-codes	pseudo-code	noun	pseudocode	/psø.do.kɔd/
+pseudo-codés			Participe passé masculin pluriel de pseudo-coder.
+pseudo-codez	pseudo-coder	verb	to describe using pseudocode	/psø.do.kɔ.de/
+pseudo-codiez	pseudo-coder	verb	to describe using pseudocode	/psø.do.kɔ.de/
+pseudo-codions	pseudo-coder	verb	to describe using pseudocode	/psø.do.kɔ.de/
+pseudo-codons	pseudo-coder	verb	to describe using pseudocode	/psø.do.kɔ.de/
+pseudo-colonne		noun	pseudocolumn
+pseudo-colonnes	pseudo-colonne	noun	pseudocolumn
+pseudo-commentaire			Expression assimilable à un commentaire.
+pseudo-commentaires			Pluriel de pseudo-commentaire.
+pseudo-constance			Constance approximative.
+pseudo-constances			Pluriel de pseudo-constance.
+pseudo-continental			Qui semble erronément continental.
+pseudo-continentale			Féminin singulier de pseudo-continental.
+pseudo-continentales			Féminin pluriel de pseudo-continental.
+pseudo-continentaux			Masculin pluriel de pseudo-continental.
+pseudo-continu		Adj	Qui prend le caractère des fièvres continues, en parlant des fièvres i
+pseudo-continue			Féminin singulier de pseudo-continu.
+pseudo-continues			Féminin pluriel de pseudo-continu.
+pseudo-continuité		N	Caractère des fièvres pseudo-continues.
+pseudo-continus			Masculin pluriel de pseudo-continu.
+pseudo-cotylédon		N	Synonyme de proembryon.
+pseudo-cotylédons			Pluriel de pseudo-cotylédon.
+pseudo-cristal		N	Forme cristalline appartenant à un autre minéral que celui qui l'offre
+pseudo-cristallin			Quasiment cristallin.
+pseudo-cristaux			Pluriel de pseudo-cristal.
+pseudo-débat			Débat qui n’en est pas vraiment un.
+pseudo-débats			Pluriel de pseudo-débat.
+pseudo-démocratie			Régime politique qui se prétend une démocratie mais n’en est pas vraim
+pseudo-démocraties			Pluriel de pseudo-démocratie.
+pseudo-distance			Variante de pseudodistance.
+pseudo-distances			Pluriel de pseudo-distance.
+pseudo-domaine			Suffixe qui était ajouté à un message de courrier électronique provena
+pseudo-domaines			Pluriel de pseudo-domaine.
+pseudo-élément			Mot-clé CSS qui s'ajoute à un sélecteur pour indiquer un objet relativ
+pseudo-éléments			Pluriel de pseudo-élément.
+pseudo-émeraude		N	Quartz hyalin vert.
+pseudo-émeraudes			Pluriel de pseudo-émeraude.
+pseudo-emprunt			Mot formé d’au moins un morphème d’une autre langue mais qui n’existe 
+pseudo-emprunts			Pluriel de pseudo-emprunt.
+pseudo-état			Intermédiaire entre deux états dans une machine à états.
+pseudo-états			Pluriel de pseudo-état.
+pseudo-féministe			Qui se présente comme féministe alors que ce ne l’est pas ; faussement
+pseudo-féministes			Pluriel de pseudo-féministe.
+pseudo-folie			Folie qui n’en est pas vraiment une.
+pseudo-folies			Pluriel de pseudo-folie.
+pseudo-forêt			Graphe dont aucun nœud ne possède deux voisins ou plus.
+pseudo-forêts			Pluriel de pseudo-forêt.
+pseudo-froideur			Froideur qui n’est qu’apparente.
+pseudo-froideurs			Pluriel de pseudo-froideur.
+pseudo-fruit			Faux-fruit
+pseudo-fruits			Pluriel de pseudo-fruit.
+pseudo-galène		LocN	Minéral synonyme de sphalérite.
+pseudo-galènes			Pluriel de pseudo-galène.
+pseudo-gauche			Ensemble des partis, personnes et organisations politiques se réclaman
+pseudo-gauches			Pluriel de pseudo-gauche.
+pseudo-graine			…
+pseudo-graines			Pluriel de pseudo-graine.
+pseudo-grec			Restaurant grec qui ne mérite pas ce nom.
+pseudo-grecs			Pluriel de pseudo-grec.
+pseudo-grenat		N	Quartz hyalin orangé.
+pseudo-grenats			Pluriel de pseudo-grenat.
+pseudo-hermaphrodisme			Cas d'hermaphrodisme où un individu possède des organes génitaux d'un 
+pseudo-hermaphrodismes			Pluriel de pseudo-hermaphrodisme.
+pseudo-histoire			Démarche ou croyance faussement historique qui ne respecte pas les mét
+pseudo-histoires			Pluriel de pseudo-histoire.
+pseudo-historique			En rapport avec la pseudo-histoire.
+pseudo-historiques			Pluriel de pseudo-historique.
+pseudo-individualisation			Processus par lequel un produit, notamment culturel, standardisé est d
+pseudo-instruction		noun	pseudoinstruction
+pseudo-instructions	pseudo-instruction	noun	pseudoinstruction
+pseudo-intégrateur			Filtre actif intégrateur, constitué majoritairement d'amplificateurs o
+pseudo-intégrateurs			Pluriel de pseudo-intégrateur.
+pseudo-inverse			En algèbre linéaire, généralisation de la notion d’inverse d’une appli
+pseudo-inverses			Pluriel de pseudo-inverse.
+pseudo-iris		N	Glaïeul jaune.
+pseudo-isodomon			.
+pseudo-jardinier			Personne qui se prétend jardinier sans l’être réellement.
+pseudo-jardiniers			Pluriel de pseudo-jardinier.
+pseudo-loi			Principe ou impression scientifique qui n'a jamais pu être complètemen
+pseudo-malachite		N	Cuivre phosphaté.
+pseudo-malachites			Pluriel de pseudo-malachite.
+pseudo-martyr		N	Martyr pour une mauvaise cause.
+pseudo-martyre			Femme pseudo-martyr.
+pseudo-martyres			Pluriel de pseudo-martyre.
+pseudo-martyrs			Pluriel de pseudo-martyr.
+pseudo-médecin		N	Médicastre, charlatan.
+pseudo-médecine			Autre orthographe de pseudomédecine.
+pseudo-médecines			Pluriel de pseudo-médecine.
+pseudo-médecins			Pluriel de pseudo-médecin.
+pseudo-membraneuse			Féminin singulier de pseudo-membraneux.
+pseudo-membraneuses			Féminin pluriel de pseudo-membraneux.
+pseudo-membraneux		Adj	Qui a rapport aux fausses membranes.
+pseudo-observateur			Observateur fictif ou personne qui se prétend simple observateur.
+pseudo-observateurs			Pluriel de pseudo-observateur.
+pseudo-panspermie			Théorie selon laquelle des molécules organiques complexes (d’origine a
+pseudo-panspermies			Pluriel de pseudo-panspermie.
+pseudo-pénis			Structure organique animale qui ressemble à un pénis bien que dérivant
+pseudo-périphérique			Entrée du système de fichier qui agit comme un périphérique mais qui n
+pseudo-périphériques			Pluriel de pseudo-périphérique.
+pseudo-périptère		N	Édifice auquel manquent quelques-unes des conditions du périptère.
+pseudo-périptères			Pluriel de pseudo-périptère.
+pseudo-peste aviaire			Synonyme de maladie de Newcastle.
+pseudo-pestes aviaires			Pluriel de pseudo-peste aviaire.
+pseudo-pleurésie		N	Nom donné quelquefois à la pleurodynie.
+pseudo-pleurésies			Pluriel de pseudo-pleurésie.
+pseudo-prêtre			Personne se faisant passer pour prêtre.
+pseudo-prêtres			Pluriel de pseudo-prêtre.
+pseudo-prophète		N	Faux prophète.
+pseudo-prophètes			Pluriel de pseudo-prophète.
+pseudo-pseudonyme			Nom d’auteur à l’apparence de pseudonyme mais qui indique le vrai réel
+pseudo-pseudonymes			Pluriel de pseudo-pseudonyme.
+pseudo-quadrillage			Carroyage très peu différent d’un quadrillage, généralement imprimé en
+pseudo-quadrillages			Pluriel de pseudo-quadrillage.
+pseudo-rationaliste			Qui fait preuve de pseudo-rationalisme.
+pseudo-rationalistes			Pluriel de pseudo-rationaliste.
+pseudo-rectangulaire			Pas tout à fait rectangulaire, mais qui s’en approche.
+pseudo-rectangulaires			Pluriel de pseudo-rectangulaire.
+pseudo-relationnel			Qui possède quelques caractéristiques d'une base de données relationne
+pseudo-relationnelle			Féminin singulier de pseudo-relationnel.
+pseudo-relationnelles			Féminin pluriel de pseudo-relationnel.
+pseudo-relationnels			Masculin pluriel de pseudo-relationnel.
+pseudo-réseau			Ensemble d'éléments qui se comportent comme étant en réseau.
+pseudo-réseaux			Pluriel de pseudo-réseau.
+pseudo-révolution			…
+pseudo-révolutions			Pluriel de pseudo-révolution.
+pseudo-rune			Symbole imitant une rune mais ne pouvant pas être lu comme tel.
+pseudo-runes			Pluriel de pseudo-rune.
+pseudo-saphir		N	Quartz bleu.
+pseudo-saphirs			Pluriel de pseudo-saphir.
+pseudo-savant			Synonyme de .
+pseudo-savante			Féminin singulier de pseudo-savant.
+pseudo-savantes			Féminin pluriel de pseudo-savant.
+pseudo-savants			Masculin pluriel de pseudo-savant.
+pseudo-science		noun	pseudoscience	/psø.do.sjɑ̃s/
+pseudo-sciences	pseudo-science	noun	pseudoscience	/psø.do.sjɑ̃s/
+pseudo-scientifique			Personne exerçant de la pseudo-science.
+pseudo-scientifiques			Pluriel de pseudo-scientifique.
+pseudo-squelette			Squelette qui n’en est pas réellement un.
+pseudo-squelettes			Pluriel de pseudo-squelette.
+pseudo-star			Personne qui est présentée comme une star, ou qui se présente comme un
+pseudo-stars			Pluriel de pseudo-star.
+pseudo-témoignage			Témoignage qui ne reflète en réalité pas la vérité.
+pseudo-témoignages			Pluriel de pseudo-témoignage.
+pseudo-terminal			Variante de pseudo terminal.
+pseudo-terroriste			Personne qui se prétend terroriste sans pour autant avoir des intentio
+pseudo-terroristes			Pluriel de pseudo-terroriste.
+pseudo-topaze		N	Quartz d'un jaune plus ou moins enfumé ou doré.
+pseudo-topazes			Pluriel de pseudo-topaze.
+pseudo-touriste			Personne qui se fait passer pour un touriste sans un être un.
+pseudo-touristes			Pluriel de pseudo-touriste.
+pseudo-tuberculose		N	variante ortho de pseudotuberculose.
+pseudo-tuberculoses			Pluriel de pseudo-tuberculose.
+pseudo-type			Type de données qui ne peut être utilisé qu'à certains endroits, par e
+pseudo-types			Pluriel de pseudo-type.
+pseudo-universitaire			Démarche ou étude prétendument universitaire mais qui ne respecte pas 
+pseudo-universitaires			Pluriel de pseudo-universitaire.
+pseudo-URL			Hyperlien qui déclenche une fonction JavaScript.
+pseudo-volcanique		Adj	Qui a été altéré par l'action de feux souterrains accidentels.
+pseudo-volcaniques			Pluriel de pseudo-volcanique.
+pseudoarchéologie			Ensemble de pratiques paraissant archéologiques, mais qui ne respecten
+pseudoarchéologies			Pluriel de pseudoarchéologie.
+pseudoblepsie		N	Nom sous lequel on comprend les diverses perversions du sens de la vue
+pseudoblepsies			Pluriel de pseudoblepsie.
+pseudobrookite			Espèce minérale formée d’oxydes de fer et de titane, de formule (Fe, F
+pseudobrookites			Pluriel de pseudobrookite.
+pseudobulbe		noun	pseudobulb
+pseudobulbes	pseudobulbe	noun	pseudobulb
+pseudocalifat			Variante orthographique de pseudo-califat.
+pseudocalifats			Pluriel de pseudocalifat.
+pseudocampylite		N	Minéral synonyme de pyromorphite.
+pseudocampylites			Pluriel de pseudocampylite.
+pseudocarpe		N	Nom donné au cône globuleux et bacciforme du genévrier.
+pseudocarpes			Pluriel de pseudocarpe.
+pseudocarpien		Adj	Se dit d'un fruit masqué par d'autres parties qui semblent le constitu
+pseudocarpienne			Féminin singulier de pseudocarpien.
+pseudocarpiennes			Féminin pluriel de pseudocarpien.
+pseudocarpiens			Masculin pluriel de pseudocarpien.
+pseudocarré			Quadrilatère dont les diagonales sont de même longueur et orthogonales
+pseudocarrés			Pluriel de pseudocarré.
+pseudocélomate			Synonyme de aschelminthe.
+pseudocide			Simulation de sa propre mort.
+pseudocides			Pluriel de pseudocide.
+pseudoclimatique			Faussement climatique.
+pseudoclimatiques			Pluriel de pseudoclimatique.
+pseudocoda	pseudocoder	verb	alternative form of pseudo-coder	/psø.do.kɔ.de/
+pseudocodai	pseudocoder	verb	alternative form of pseudo-coder	/psø.do.kɔ.de/
+pseudocodaient	pseudocoder	verb	alternative form of pseudo-coder	/psø.do.kɔ.de/
+pseudocodais	pseudocoder	verb	alternative form of pseudo-coder	/psø.do.kɔ.de/
+pseudocodait	pseudocoder	verb	alternative form of pseudo-coder	/psø.do.kɔ.de/
+pseudocodâmes	pseudocoder	verb	alternative form of pseudo-coder	/psø.do.kɔ.de/
+pseudocodant	pseudocoder	verb	alternative form of pseudo-coder	/psø.do.kɔ.de/
+pseudocodas	pseudocoder	verb	alternative form of pseudo-coder	/psø.do.kɔ.de/
+pseudocodasse	pseudocoder	verb	alternative form of pseudo-coder	/psø.do.kɔ.de/
+pseudocodassent	pseudocoder	verb	alternative form of pseudo-coder	/psø.do.kɔ.de/
+pseudocodasses	pseudocoder	verb	alternative form of pseudo-coder	/psø.do.kɔ.de/
+pseudocodassiez	pseudocoder	verb	alternative form of pseudo-coder	/psø.do.kɔ.de/
+pseudocodassions	pseudocoder	verb	alternative form of pseudo-coder	/psø.do.kɔ.de/
+pseudocodât	pseudocoder	verb	alternative form of pseudo-coder	/psø.do.kɔ.de/
+pseudocodâtes	pseudocoder	verb	alternative form of pseudo-coder	/psø.do.kɔ.de/
+pseudocode		noun	alternative form of pseudo-code	/psø.do.kɔd/
+pseudocodé	pseudocoder	verb	alternative form of pseudo-coder	/psø.do.kɔ.de/
+pseudocodée			Participe passé féminin singulier de pseudocoder.
+pseudocodées			Participe passé féminin pluriel de pseudocoder.
+pseudocodent	pseudocoder	verb	alternative form of pseudo-coder	/psø.do.kɔ.de/
+pseudocoder	pseudo-coder	verb	to describe using pseudocode	/psø.do.kɔ.de/
+pseudocodera	pseudocoder	verb	alternative form of pseudo-coder	/psø.do.kɔ.de/
+pseudocoderai	pseudocoder	verb	alternative form of pseudo-coder	/psø.do.kɔ.de/
+pseudocoderaient	pseudocoder	verb	alternative form of pseudo-coder	/psø.do.kɔ.de/
+pseudocoderais	pseudocoder	verb	alternative form of pseudo-coder	/psø.do.kɔ.de/
+pseudocoderait	pseudocoder	verb	alternative form of pseudo-coder	/psø.do.kɔ.de/
+pseudocoderas	pseudocoder	verb	alternative form of pseudo-coder	/psø.do.kɔ.de/
+pseudocodèrent	pseudocoder	verb	alternative form of pseudo-coder	/psø.do.kɔ.de/
+pseudocoderez	pseudocoder	verb	alternative form of pseudo-coder	/psø.do.kɔ.de/
+pseudocoderiez	pseudocoder	verb	alternative form of pseudo-coder	/psø.do.kɔ.de/
+pseudocoderions	pseudocoder	verb	alternative form of pseudo-coder	/psø.do.kɔ.de/
+pseudocoderons	pseudocoder	verb	alternative form of pseudo-coder	/psø.do.kɔ.de/
+pseudocoderont	pseudocoder	verb	alternative form of pseudo-coder	/psø.do.kɔ.de/
+pseudocodes	pseudocode	noun	alternative form of pseudo-code	/psø.do.kɔd/
+pseudocodés			Participe passé masculin pluriel de pseudocoder.
+pseudocodez	pseudocoder	verb	alternative form of pseudo-coder	/psø.do.kɔ.de/
+pseudocodiez	pseudocoder	verb	alternative form of pseudo-coder	/psø.do.kɔ.de/
+pseudocodions	pseudocoder	verb	alternative form of pseudo-coder	/psø.do.kɔ.de/
+pseudocodons	pseudocoder	verb	alternative form of pseudo-coder	/psø.do.kɔ.de/
+pseudocoelomate			Synonyme de aschelminthe.
+pseudocône			Indique que dans une ommatidie, le cône cristallin est un liquide géla
+pseudocônes			Pluriel de pseudocône.
+pseudoconique			En moyenne conique.
+pseudoconiques			Pluriel de pseudoconique.
+pseudocopulation			Simulacre de l'accouplement où le mâle n'insémine pas directement la f
+pseudocopulations			Pluriel de pseudocopulation.
+pseudocratère		noun	pseudocrater	/psœ.do.kʁa.tɛʁ/
+pseudocratères	pseudocratère	noun	pseudocrater	/psœ.do.kʁa.tɛʁ/
+pseudocubique			Presque cubique.
+pseudocubiques			Pluriel de pseudocubique.
+pseudocycle			Sous-graphe dont chaque sommet possède un degré pair en son sein.
+pseudocycles			Pluriel de pseudocycle.
+pseudocyesis			Affection qui présente tous les symptômes de la grossesse à l’exceptio
+pseudocyphelle			Perforation naturelle non cortiquée du cortex supérieur ou inférieur d
+pseudocyphelles			Pluriel de pseudocyphelle.
+pseudodémocratie			Régime politique qui se prétend une démocratie mais n’en est pas vraim
+pseudodémocraties			Pluriel de pseudodémocratie.
+pseudodistance		N	Localisation Distance entre un émetteur et un récepteur évaluée par co
+pseudodistances			Pluriel de pseudodistance.
+pseudoéphédrine		noun	pseudoephedrine
+pseudoéphédrines	pseudoéphédrine	noun	pseudoephedrine
+pseudogame		adj	pseudogamic
+pseudogames	pseudogame	adj	pseudogamic
+pseudogamie		noun	pseudogamy
+pseudogamies	pseudogamie	noun	pseudogamy
+pseudogaylussite		N	Minéral, synonyme de glendonite.
+pseudogaylussites			Pluriel de pseudogaylussite.
+pseudogène			Gène inactif au sein d'un génome : gène silencieux.
+pseudogènes			Pluriel de .
+pseudogestation			Chez les mammifères, état physique dans lequel tous les signes et symp
+pseudogestations			Pluriel de pseudogestation.
+pseudogley			Sol ou partie du sol temporairement engorgé par une nappe d’eau superf
+pseudogleys			Pluriel de pseudogley.
+pseudohalogène		noun	pseudohalogen
+pseudohalogènes	pseudohalogène	noun	pseudohalogen
+pseudohalogénure		noun	pseudohalide
+pseudohalogénures	pseudohalogénure	noun	pseudohalide
+pseudohémophilie			Maladie comparable à l'hémophilie.
+pseudohémophilies			Pluriel de pseudohémophilie.
+pseudohistoire			Démarche ou croyance faussement historique qui ne respecte pas les mét
+pseudohistoires			Pluriel de pseudohistoire.
+pseudohistorique			En rapport avec la pseudohistoire.
+pseudohistoriques			Pluriel de pseudohistorique.
+pseudointégrateur			Variante orthographique de pseudo-intégrateur.
+pseudointégrateurs			Pluriel de pseudointégrateur.
+pseudolocalisation			Méthode utilisée pour tester l’internationalisation d’un logiciel.
+pseudomalachite			Phosphate de cuivre hydraté, de couleur verte, parfois bleue, et dont 
+pseudomalachites			Pluriel de pseudomalachite.
+pseudomédecine			Fausse médecine, généralement basée sur des croyances et non sur des f
+pseudomédecines			Pluriel de pseudomédecine.
+pseudomembrane		noun	pseudomembrane
+pseudomembranes	pseudomembrane	noun	pseudomembrane
+pseudomisa		flex-verb	Troisième personne du singulier du passé simple du verbe pseudomiser.
+pseudomisai		flex-verb	Première personne du singulier du passé simple du verbe pseudomiser.
+pseudomisaient		flex-verb	Troisième personne du pluriel de l'indicatif imparfait du verbe pseudo
+pseudomisais		flex-verb	Première personne du singulier de l'indicatif imparfait du verbe pseud
+pseudomisait		flex-verb	Troisième personne du singulier de l'indicatif imparfait du verbe pseu
+pseudomisâmes		flex-verb	Première personne du pluriel du passé simple du verbe pseudomiser.
+pseudomisant		flex-verb	Participe présent du verbe pseudomiser.
+pseudomisas		flex-verb	Deuxième personne du singulier du passé simple du verbe pseudomiser.
+pseudomisasse		flex-verb	Première personne du singulier de l'imparfait du subjonctif du verbe p
+pseudomisassent		flex-verb	Troisième personne du pluriel de l'imparfait du subjonctif du verbe ps
+pseudomisasses		flex-verb	Deuxième personne du singulier de l'imparfait du subjonctif du verbe p
+pseudomisassiez		flex-verb	Deuxième personne du pluriel de l'imparfait du subjonctif du verbe pse
+pseudomisassions		flex-verb	Première personne du pluriel de l'imparfait du subjonctif du verbe pse
+pseudomisât		flex-verb	Troisième personne du singulier de l'imparfait du subjonctif du verbe 
+pseudomisâtes		flex-verb	Deuxième personne du pluriel du passé simple du verbe pseudomiser.
+pseudomise		flex-verb	Première personne du singulier de l'indicatif présent du verbe pseudom
+pseudomisé		flex-verb	Participe passé masculin singulier du verbe pseudomiser.
+pseudomisée		flex-verb	Participe passé féminin singulier du verbe pseudomiser.
+pseudomisées		flex-verb	Participe passé féminin pluriel du verbe pseudomiser.
+pseudomisent		flex-verb	Troisième personne du pluriel de l'indicatif présent du verbe pseudomi
+pseudomiser		V	Langage de l'Internet Donner un pseudonyme, un pseudo.
+pseudomisera		flex-verb	Troisième personne du singulier du futur du verbe pseudomiser.
+pseudomiserai		flex-verb	Première personne du singulier du futur du verbe pseudomiser.
+pseudomiseraient		flex-verb	Troisième personne du pluriel du conditionnel présent du verbe pseudom
+pseudomiserais		flex-verb	Première personne du singulier du conditionnel présent du verbe pseudo
+pseudomiserait		flex-verb	Troisième personne du singulier du conditionnel présent du verbe pseud
+pseudomiseras		flex-verb	Deuxième personne du singulier du futur du verbe pseudomiser.
+pseudomisèrent		flex-verb	Troisième personne du pluriel du passé simple du verbe pseudomiser.
+pseudomiserez		flex-verb	Deuxième personne du pluriel du futur du verbe pseudomiser.
+pseudomiseriez		flex-verb	Deuxième personne du pluriel du conditionnel présent du verbe pseudomi
+pseudomiserions		flex-verb	Première personne du pluriel du conditionnel présent du verbe pseudomi
+pseudomiserons		flex-verb	Première personne du pluriel du futur du verbe pseudomiser.
+pseudomiseront		flex-verb	Troisième personne du pluriel du futur du verbe pseudomiser.
+pseudomises		flex-verb	Deuxième personne du singulier de l'indicatif présent du verbe pseudom
+pseudomisés		flex-verb	Participe passé masculin pluriel du verbe pseudomiser.
+pseudomisez		flex-verb	Deuxième personne du pluriel de l'indicatif présent du verbe pseudomis
+pseudomisiez		flex-verb	Deuxième personne du pluriel de l'indicatif imparfait du verbe pseudom
+pseudomisions		flex-verb	Première personne du pluriel de l'indicatif imparfait du verbe pseudom
+pseudomisons		flex-verb	Première personne du pluriel de l'indicatif présent du verbe pseudomis
+pseudomonas			Genre de bactéries aérobies.
+pseudomorphe			Qui a pris une forme cristalline propre à un autre minéral.
+pseudomorphes			Pluriel de pseudomorphe.
+pseudomorphique		Adj	Qui a rapport au pseudomorphisme.
+pseudomorphiques			Pluriel de pseudomorphique.
+pseudomorphisa			Troisième personne du singulier du passé simple de pseudomorphiser.
+pseudomorphisai			Première personne du singulier du passé simple de pseudomorphiser.
+pseudomorphisaient			Troisième personne du pluriel de l’indicatif imparfait de pseudomorphi
+pseudomorphisais			Première personne du singulier de l’indicatif imparfait de pseudomorph
+pseudomorphisait			Troisième personne du singulier de l’indicatif imparfait de pseudomorp
+pseudomorphisâmes			Première personne du pluriel du passé simple de pseudomorphiser.
+pseudomorphisant			Participe présent de pseudomorphiser.
+pseudomorphisas			Deuxième personne du singulier du passé simple de pseudomorphiser.
+pseudomorphisasse			Première personne du singulier de l’imparfait du subjonctif de pseudom
+pseudomorphisassent			Troisième personne du pluriel de l’imparfait du subjonctif de pseudomo
+pseudomorphisasses			Deuxième personne du singulier de l’imparfait du subjonctif de pseudom
+pseudomorphisassiez			Deuxième personne du pluriel de l’imparfait du subjonctif de pseudomor
+pseudomorphisassions			Première personne du pluriel de l’imparfait du subjonctif de pseudomor
+pseudomorphisât			Troisième personne du singulier de l’imparfait du subjonctif de pseudo
+pseudomorphisâtes			Deuxième personne du pluriel du passé simple de pseudomorphiser.
+pseudomorphise			Première personne du singulier de l’indicatif présent de pseudomorphis
+pseudomorphisé			Participe passé masculin singulier de pseudomorphiser.
+pseudomorphisée			Participe passé féminin singulier de pseudomorphiser.
+pseudomorphisées			Participe passé féminin pluriel de pseudomorphiser.
+pseudomorphisent			Troisième personne du pluriel de l’indicatif présent de pseudomorphise
+pseudomorphiser			Donner un caractère pseudomorphe à.
+pseudomorphisera			Troisième personne du singulier du futur de pseudomorphiser.
+pseudomorphiserai			Première personne du singulier du futur de pseudomorphiser.
+pseudomorphiseraient			Troisième personne du pluriel du conditionnel présent de pseudomorphis
+pseudomorphiserais			Première personne du singulier du conditionnel présent de pseudomorphi
+pseudomorphiserait			Troisième personne du singulier du conditionnel présent de pseudomorph
+pseudomorphiseras			Deuxième personne du singulier du futur de pseudomorphiser.
+pseudomorphisèrent			Troisième personne du pluriel du passé simple de pseudomorphiser.
+pseudomorphiserez			Deuxième personne du pluriel du futur de pseudomorphiser.
+pseudomorphiseriez			Deuxième personne du pluriel du conditionnel présent de pseudomorphise
+pseudomorphiserions			Première personne du pluriel du conditionnel présent de pseudomorphise
+pseudomorphiserons			Première personne du pluriel du futur de pseudomorphiser.
+pseudomorphiseront			Troisième personne du pluriel du futur de pseudomorphiser.
+pseudomorphises			Deuxième personne du singulier de l’indicatif présent de pseudomorphis
+pseudomorphisés			Participe passé masculin pluriel de pseudomorphiser.
+pseudomorphisez			Deuxième personne du pluriel de l’indicatif présent de pseudomorphiser
+pseudomorphisiez			Deuxième personne du pluriel de l’indicatif imparfait de pseudomorphis
+pseudomorphisions			Première personne du pluriel de l’indicatif imparfait de pseudomorphis
+pseudomorphisme		N	Cristallographie Substitution d'une substance à une autre, avec conser
+pseudomorphismes			Pluriel de pseudomorphisme.
+pseudomorphisons			Première personne du pluriel de l’indicatif présent de pseudomorphiser
+pseudomorphose			Substitution d'un minéral à un autre, dont il épouse la forme extérieu
+pseudomorphosé		Adj	En cas de pseudomorphisme, le minéral remplacé est dit pseudomorphosé.
+pseudomorphoses			Pluriel de pseudomorphose.
+pseudomot			Mot inventé, qui ne fait pas partie d’une langue, mais qui est prononç
+pseudomots			Pluriel de pseudomot.
+pseudomythe			Mythe, pure invention.
+pseudomythes			Pluriel de pseudomythe.
+pseudonéphéline		N	Cristaux en prisme à six faces du terrain volcanique des environs de R
+pseudonéphélines			Pluriel de pseudonéphéline.
+pseudonymat			État d’un auteur dont on ne connait que le pseudonyme, c’est-à-dire le
+pseudonymats			Pluriel de pseudonymat.
+pseudonyme		adj	pseudonymous (who uses a pseudonym)	/psø.dɔ.nim/
+pseudonymement		adv	pseudonymously	/psœ.dɔ.nim.mɑ̃/
+pseudonymes	pseudonyme	adj	pseudonymous (who uses a pseudonym)	/psø.dɔ.nim/
+pseudonymie		noun	pseudonymy, pseudonymity, pseudonymousness	/psø.dɔ.ni.mi/
+pseudonymies			Pluriel de pseudonymie.
+pseudonymisa	pseudonymiser	verb	to pseudonymize	/psø.dɔ.ni.mi.ze/
+pseudonymisai	pseudonymiser	verb	to pseudonymize	/psø.dɔ.ni.mi.ze/
+pseudonymisaient	pseudonymiser	verb	to pseudonymize	/psø.dɔ.ni.mi.ze/
+pseudonymisais	pseudonymiser	verb	to pseudonymize	/psø.dɔ.ni.mi.ze/
+pseudonymisait	pseudonymiser	verb	to pseudonymize	/psø.dɔ.ni.mi.ze/
+pseudonymisâmes	pseudonymiser	verb	to pseudonymize	/psø.dɔ.ni.mi.ze/
+pseudonymisant	pseudonymiser	verb	to pseudonymize	/psø.dɔ.ni.mi.ze/
+pseudonymisas	pseudonymiser	verb	to pseudonymize	/psø.dɔ.ni.mi.ze/
+pseudonymisasse	pseudonymiser	verb	to pseudonymize	/psø.dɔ.ni.mi.ze/
+pseudonymisassent	pseudonymiser	verb	to pseudonymize	/psø.dɔ.ni.mi.ze/
+pseudonymisasses	pseudonymiser	verb	to pseudonymize	/psø.dɔ.ni.mi.ze/
+pseudonymisassiez	pseudonymiser	verb	to pseudonymize	/psø.dɔ.ni.mi.ze/
+pseudonymisassions	pseudonymiser	verb	to pseudonymize	/psø.dɔ.ni.mi.ze/
+pseudonymisât	pseudonymiser	verb	to pseudonymize	/psø.dɔ.ni.mi.ze/
+pseudonymisâtes	pseudonymiser	verb	to pseudonymize	/psø.dɔ.ni.mi.ze/
+pseudonymisation		noun	pseudonymization	/psœ.dɔ.ni.mi.za.sjɔ̃/
+pseudonymisations	pseudonymisation	noun	pseudonymization	/psœ.dɔ.ni.mi.za.sjɔ̃/
+pseudonymise		verb	inflection of pseudonymiser:
+pseudonymisé	pseudonymiser	verb	to pseudonymize	/psø.dɔ.ni.mi.ze/
+pseudonymisée	pseudonymisé	verb	past participle of pseudonymiser
+pseudonymisées	pseudonymisé	verb	past participle of pseudonymiser
+pseudonymisent	pseudonymiser	verb	to pseudonymize	/psø.dɔ.ni.mi.ze/
+pseudonymiser		verb	to pseudonymize	/psø.dɔ.ni.mi.ze/
+pseudonymisera	pseudonymiser	verb	to pseudonymize	/psø.dɔ.ni.mi.ze/
+pseudonymiserai	pseudonymiser	verb	to pseudonymize	/psø.dɔ.ni.mi.ze/
+pseudonymiseraient	pseudonymiser	verb	to pseudonymize	/psø.dɔ.ni.mi.ze/
+pseudonymiserais	pseudonymiser	verb	to pseudonymize	/psø.dɔ.ni.mi.ze/
+pseudonymiserait	pseudonymiser	verb	to pseudonymize	/psø.dɔ.ni.mi.ze/
+pseudonymiseras	pseudonymiser	verb	to pseudonymize	/psø.dɔ.ni.mi.ze/
+pseudonymisèrent	pseudonymiser	verb	to pseudonymize	/psø.dɔ.ni.mi.ze/
+pseudonymiserez	pseudonymiser	verb	to pseudonymize	/psø.dɔ.ni.mi.ze/
+pseudonymiseriez	pseudonymiser	verb	to pseudonymize	/psø.dɔ.ni.mi.ze/
+pseudonymiserions	pseudonymiser	verb	to pseudonymize	/psø.dɔ.ni.mi.ze/
+pseudonymiserons	pseudonymiser	verb	to pseudonymize	/psø.dɔ.ni.mi.ze/
+pseudonymiseront	pseudonymiser	verb	to pseudonymize	/psø.dɔ.ni.mi.ze/
+pseudonymises		verb	second-person singular present indicative/subjunctive of pseudonymiser
+pseudonymisés	pseudonymisé	verb	past participle of pseudonymiser
+pseudonymisez	pseudonymiser	verb	to pseudonymize	/psø.dɔ.ni.mi.ze/
+pseudonymisiez	pseudonymiser	verb	to pseudonymize	/psø.dɔ.ni.mi.ze/
+pseudonymisions	pseudonymiser	verb	to pseudonymize	/psø.dɔ.ni.mi.ze/
+pseudonymisons	pseudonymiser	verb	to pseudonymize	/psø.dɔ.ni.mi.ze/
+pseudopalaïte			Synonyme d’hureaulite.
+pseudopalaïtes			Pluriel de pseudopalaïte.
+pseudopape			Antipape.
+pseudopapes			Pluriel de pseudopape.
+pseudoparasite		noun	pseudoparasite
+pseudoparasites	pseudoparasite	noun	pseudoparasite
+pseudoparasitisme		noun	pseudoparasitism	/psø.do.pa.ʁa.zi.tism/
+pseudoparasitismes	pseudoparasitisme	noun	pseudoparasitism	/psø.do.pa.ʁa.zi.tism/
+pseudopénis		noun	pseudopenis	/psœ.dɔ.pe.nis/
+pseudoplasme		N	Pathologie Produit morbide de production nouvelle, et dont les élément
+pseudoplasmes			Pluriel de pseudoplasme.
+pseudoplastique			Fortement visqueux, à la limite d'être plastique.
+pseudoplastiques			Pluriel de pseudoplastique.
+pseudopléon			Formation des fragments flottants de la végétation macroscopique fixée
+pseudopléons			Pluriel de pseudopléon.
+pseudopode		noun	pseudopod	/psø.dɔ.pɔd/
+pseudopodes	pseudopode	noun	pseudopod	/psø.dɔ.pɔd/
+pseudopole			Zone urbaine sans conception d’ensemble, située aux abords d’une agglo
+pseudopoles			Pluriel de pseudopole.
+pseudopsie			Hallucination du sens de la vue.
+pseudopsies			Pluriel de pseudopsie.
+pseudoquadratique			Presque carré.
+pseudoquadratiques			Pluriel de pseudoquadratique.
+pseudorectangulaire			Pas tout à fait rectangulaire, mais qui s’en approche.
+pseudorectangulaires			Pluriel de pseudorectangulaire.
+pseudorexie		N	Faux appétit.
+pseudorexies			Pluriel de pseudorexie.
+pseudorhumatisme		noun	pseudorhumatism
+pseudorhumatismes	pseudorhumatisme	noun	pseudorhumatism
+pseudorque			Synonyme de fausse orque.
+pseudorques			Pluriel de pseudorque.
+pseudos	pseudo	noun	a nickname, handle or pseudonym	/psø.do/
+pseudoscalaire		noun	pseudoscalar	/psø.dos.ka.lɛʁ/
+pseudoscalaires	pseudoscalaire	noun	pseudoscalar	/psø.dos.ka.lɛʁ/
+pseudoscience	pseudo-science	noun	pseudoscience	/psø.do.sjɑ̃s/
+pseudosciences			Pluriel de pseudoscience.
+pseudoscientifique			Relatif à une ou plusieurs pseudosciences.
+pseudoscientifiquement			…
+pseudoscientifiques			Pluriel de pseudoscientifique.
+pseudoscope		N	Sorte de stéoroscope inventé par Wheatstone, qui change, pour l'œil, u
+pseudoscopes			Pluriel de pseudoscope.
+pseudoscorpion			Arachnide ressemblant à un scorpion sans queue.
+pseudoscorpions			Pluriel de pseudoscorpion.
+pseudoscript			Script qui convertit du pseudo-code en JavaScript.
+pseudoscripts			Pluriel de pseudoscript.
+pseudosperme		Adj	Se dit des graines appelées improprement nues, parce que le péricarpe 
+pseudospermes			Pluriel de pseudosperme.
+pseudosphère			Surface dont la courbure de Gauss est constante et négative.
+pseudosphères			Pluriel de pseudosphère.
+pseudothérapeute			Personne qui prétend soigner mais ne possède pas les connaissances suf
+pseudothérapeutes			Pluriel de pseudothérapeute.
+pseudotisa		flex-verb	Troisième personne du singulier du passé simple du verbe pseudotiser.
+pseudotisai		flex-verb	Première personne du singulier du passé simple du verbe pseudotiser.
+pseudotisaient		flex-verb	Troisième personne du pluriel de l'indicatif imparfait du verbe pseudo
+pseudotisais		flex-verb	Première personne du singulier de l'indicatif imparfait du verbe pseud
+pseudotisait		flex-verb	Troisième personne du singulier de l'indicatif imparfait du verbe pseu
+pseudotisâmes		flex-verb	Première personne du pluriel du passé simple du verbe pseudotiser.
+pseudotisant		flex-verb	Participe présent du verbe pseudotiser.
+pseudotisas		flex-verb	Deuxième personne du singulier du passé simple du verbe pseudotiser.
+pseudotisasse		flex-verb	Première personne du singulier de l'imparfait du subjonctif du verbe p
+pseudotisassent		flex-verb	Troisième personne du pluriel de l'imparfait du subjonctif du verbe ps
+pseudotisasses		flex-verb	Deuxième personne du singulier de l'imparfait du subjonctif du verbe p
+pseudotisassiez		flex-verb	Deuxième personne du pluriel de l'imparfait du subjonctif du verbe pse
+pseudotisassions		flex-verb	Première personne du pluriel de l'imparfait du subjonctif du verbe pse
+pseudotisât		flex-verb	Troisième personne du singulier de l'imparfait du subjonctif du verbe 
+pseudotisâtes		flex-verb	Deuxième personne du pluriel du passé simple du verbe pseudotiser.
+pseudotise		flex-verb	Première personne du singulier de l'indicatif présent du verbe pseudot
+pseudotisé		flex-verb	Participe passé masculin singulier du verbe pseudotiser.
+pseudotisée		flex-verb	Participe passé féminin singulier du verbe pseudotiser.
+pseudotisées		flex-verb	Participe passé féminin pluriel du verbe pseudotiser.
+pseudotisent		flex-verb	Troisième personne du pluriel de l'indicatif présent du verbe pseudoti
+pseudotiser		V	Langage de l'Internet Donner un pseudonyme, un pseudo.
+pseudotisera		flex-verb	Troisième personne du singulier du futur du verbe pseudotiser.
+pseudotiserai		flex-verb	Première personne du singulier du futur du verbe pseudotiser.
+pseudotiseraient		flex-verb	Troisième personne du pluriel du conditionnel présent du verbe pseudot
+pseudotiserais		flex-verb	Première personne du singulier du conditionnel présent du verbe pseudo
+pseudotiserait		flex-verb	Troisième personne du singulier du conditionnel présent du verbe pseud
+pseudotiseras		flex-verb	Deuxième personne du singulier du futur du verbe pseudotiser.
+pseudotisèrent		flex-verb	Troisième personne du pluriel du passé simple du verbe pseudotiser.
+pseudotiserez		flex-verb	Deuxième personne du pluriel du futur du verbe pseudotiser.
+pseudotiseriez		flex-verb	Deuxième personne du pluriel du conditionnel présent du verbe pseudoti
+pseudotiserions		flex-verb	Première personne du pluriel du conditionnel présent du verbe pseudoti
+pseudotiserons		flex-verb	Première personne du pluriel du futur du verbe pseudotiser.
+pseudotiseront		flex-verb	Troisième personne du pluriel du futur du verbe pseudotiser.
+pseudotises		flex-verb	Deuxième personne du singulier de l'indicatif présent du verbe pseudot
+pseudotisés		flex-verb	Participe passé masculin pluriel du verbe pseudotiser.
+pseudotisez		flex-verb	Deuxième personne du pluriel de l'indicatif présent du verbe pseudotis
+pseudotisiez		flex-verb	Deuxième personne du pluriel de l'indicatif imparfait du verbe pseudot
+pseudotisions		flex-verb	Première personne du pluriel de l'indicatif imparfait du verbe pseudot
+pseudotisons		flex-verb	Première personne du pluriel de l'indicatif présent du verbe pseudotis
+pseudotropine			Nom usuel du β-tropanol.
+pseudotuberculose		noun	pseudotuberculosis
+pseudotuberculose ovine			Synonyme de lymphadénite caséeuse.
+pseudotuberculoses	pseudotuberculose	noun	pseudotuberculosis
+pseudotumeur		noun	pseudotumour
+pseudotumeurs	pseudotumeur	noun	pseudotumour
+pseudotyphoméningite des porchers			Maladie infectieuse, zoonose transmise principalement par les porcs et
+pseudouridimycine		noun	pseudouridimycin
+pseudovecteur			En physique, un pseudovecteur ou vecteur axial est un vecteur de dimen
+pseudovecteurs			Pluriel de pseudovecteur.
+pseudoviridés			Famille de virus à ARN proche des rétroviridés et infectant des champi
+pseudovirus			Entité biologique présentant des caractéristiques similaires à celles 
+pseudozoïsite			Variété de zoïsite différant de l’espèce par ce propriétés optiques.
+pseudozoïsites			Pluriel de pseudozoïsite.
+pseudozoonose			Maladie animale, microbienne ou parasitaire, dont l’homme et l’animal 
+pseudozoonoses			Pluriel de pseudozoonose.
+PSF			Piste en sable fibré.
+PSG		name	PSG: initialism of Paris Saint-Germain Football Club, a French footbal	/pe.ɛs.ʒe/
+PSH			.
+pshitta			Troisième personne du singulier du passé simple de pshitter.
+pshittai			Première personne du singulier du passé simple de pshitter.
+pshittaient			Troisième personne du pluriel de l’imparfait de l’indicatif de pshitte
+pshittais			Première personne du singulier de l’imparfait de l’indicatif de pshitt
+pshittait			Troisième personne du singulier de l’imparfait de l’indicatif de pshit
+pshittâmes			Première personne du pluriel du passé simple de pshitter.
+pshittant			Participe présent de pshitter.
+pshittas			Deuxième personne du singulier du passé simple de pshitter.
+pshittasse			Première personne du singulier de l’imparfait du subjonctif de pshitte
+pshittassent			Troisième personne du pluriel de l’imparfait du subjonctif de pshitter
+pshittasses			Deuxième personne du singulier de l’imparfait du subjonctif de pshitte
+pshittassiez			Deuxième personne du pluriel de l’imparfait du subjonctif de pshitter.
+pshittassions			Première personne du pluriel de l’imparfait du subjonctif de pshitter.
+pshittât			Troisième personne du singulier de l’imparfait du subjonctif de pshitt
+pshittâtes			Deuxième personne du pluriel du passé simple de pshitter.
+pshitte			Première personne du singulier du présent de l’indicatif de pshitter.
+pshitté			Participe passé masculin singulier de pshitter.
+pshittée			Participe passé féminin singulier de pshitter.
+pshittées			Participe passé féminin pluriel de pshitter.
+pshittent			Troisième personne du pluriel du présent de l’indicatif de pshitter.
+pshitter			Arroser, etc., avec un pschitt (vaporisateur…)
+pshittera			Troisième personne du singulier du futur de pshitter.
+pshitterai			Première personne du singulier du futur de pshitter.
+pshitteraient			Troisième personne du pluriel du conditionnel présent de pshitter.
+pshitterais			Première personne du singulier du conditionnel présent de pshitter.
+pshitterait			Troisième personne du singulier du conditionnel présent de pshitter.
+pshitteras			Deuxième personne du singulier du futur de pshitter.
+pshittèrent			Troisième personne du pluriel du passé simple de pshitter.
+pshitterez			Deuxième personne du pluriel du futur de pshitter.
+pshitteriez			Deuxième personne du pluriel du conditionnel présent de pshitter.
+pshitterions			Première personne du pluriel du conditionnel présent de pshitter.
+pshitterons			Première personne du pluriel du futur de pshitter.
+pshitteront			Troisième personne du pluriel du futur de pshitter.
+pshittes			Deuxième personne du singulier du présent de l’indicatif de pshitter.
+pshittés			Participe passé masculin pluriel de pshitter.
+pshittez			Deuxième personne du pluriel du présent de l’indicatif de pshitter.
+pshittiez			Deuxième personne du pluriel de l’imparfait de l’indicatif de pshitter
+pshittions			Première personne du pluriel de l’imparfait de l’indicatif de pshitter
+pshittons			Première personne du pluriel du présent de l’indicatif de pshitter.
+PSI			Deuxième année de classe préparatoire offrant un enseignement renforcé
+psi		noun	psi (Greek letter)	/psi/
+psiadie		noun	Psiadia	/psja.di/
+psiadie à feuilles de buglosse		noun	Psiadia anchusifolia (Poir.) Cordem.	/psja.di a fœj də by.ɡlɔs/
+psiadie rétuse		noun	Psiadia retusa (Lam.) DC.	/psja.di ʁe.tyz/
+psiadies	psiadie	noun	Psiadia	/psja.di/
+psiadies à feuilles de buglosse	psiadie à feuilles de buglosse	noun	Psiadia anchusifolia (Poir.) Cordem.	/psja.di a fœj də by.ɡlɔs/
+psiadies rétuses	psiadie rétuse	noun	Psiadia retusa (Lam.) DC.	/psja.di ʁe.tyz/
+psichophage			Qui se nourrit de débris ou de miettes de nature végétale ou animale.
+psichophages			Pluriel de psichophage.
+psicobloc			Forme d’escalade en solo qui consiste à grimper au-dessus de l’eau.
+psicose			Hexose cétonique rare dans la nature, on en trouve dans le fruit du ca
+psilète			Fantassin dépourvu de bouclier et d’armure.
+psilètes			Pluriel de psilète.
+psilo		N	Champignon hallucinogène.
+psilocine			Substance hallucinogène extraite de divers champignons du genre Psiloc
+psilocines			Pluriel de psilocine.
+psilocybe		noun	psilocybe
+psilocybe en fer de lance			Synonyme de psilocybe lancéolé (espèce de champignons).
+psilocybe lancéolé			Espèce de petits champignons à lames adnées, noirâtres à maturité, au 
+psilocybes	psilocybe	noun	psilocybe
+psilocybes lancéolés			Pluriel de psilocybe lancéolé.
+psilocybine		noun	psilocybin
+psilocybines			Pluriel de psilocybine.
+psilomélane		N	Sorte d'oxyde de manganèse naturel.
+psilomélanes			Pluriel de psilomélane.
+psilope			Genre de petites mouches, dont une espèce européenne est redoutée pour
+psilopes			Pluriel de psilope.
+psilophyte			Embranchement de plantes vasculaires existant depuis l'ère Primaire (P
+psilophytes			Pluriel de psilophyte.
+psilopode		Adj	Qui a les jambes nues.
+psilos			Pluriel de psilo.
+psilose		noun	the disappearance of aspiration at the onset of a word	/psi.loz/
+psiloses	psilose	noun	the disappearance of aspiration at the onset of a word	/psi.loz/
+psilotacées			Famille de plantes vasculaires herbacées sans racines, généralement ép
+psilure			Espèce de graminée du pourtour méditerranéen, poussant dans les lieux 
+psilures			Pluriel de psilure.
+psionique			Relatif au pouvoir psychique surnaturel, comme la télépathie et la tél
+psioniques			Pluriel de psionique.
+Psira			Île de Grèce.
+psis			Pluriel de psi.
+psit			Onomatopée utilisée pour appeler l'attention de quelqu'un.
+psithurisme			Chuchotement du vent qui passe dans les feuilles des arbres.
+psithurismes			Pluriel de psithurisme.
+psitt		intj	psst!
+psitt!	psitt	intj	psst!
+psittac-			Préfixe utilisé dans les mots ayant un rapport avec le perroquet.
+psittacidé		noun	psittacid
+psittacidés	psittacidé	noun	psittacid
+psittacien			Nom donné autrefois aux oiseaux appartenant au genre perroquet.
+psittaciens		N	Les oiseaux appartenant au genre perroquet.
+psittaciforme			Tout oiseau de l'ordre des psittaciformes, ordre d'oiseaux néognathes 
+psittaciformes			Grand ordre d'oiseaux néognathes arboricoles, frugivores et granivores
+psittacin			Qui a rapport au perroquet, à la perruche.
+psittacine			Féminin singulier de psittacin.
+psittacines			Féminin pluriel de psittacin.
+psittacins			Pluriel de psittacin.
+psittacisa			Troisième personne du singulier du passé simple de psittaciser.
+psittacisai			Première personne du singulier du passé simple de psittaciser.
+psittacisaient			Troisième personne du pluriel de l’indicatif imparfait de psittaciser.
+psittacisais			Première personne du singulier de l’indicatif imparfait de psittaciser
+psittacisait			Troisième personne du singulier de l’indicatif imparfait de psittacise
+psittacisâmes			Première personne du pluriel du passé simple de psittaciser.
+psittacisant			Participe présent de psittaciser.
+psittacisas			Deuxième personne du singulier du passé simple de psittaciser.
+psittacisasse			Première personne du singulier de l’imparfait du subjonctif de psittac
+psittacisassent			Troisième personne du pluriel de l’imparfait du subjonctif de psittaci
+psittacisasses			Deuxième personne du singulier de l’imparfait du subjonctif de psittac
+psittacisassiez			Deuxième personne du pluriel de l’imparfait du subjonctif de psittacis
+psittacisassions			Première personne du pluriel de l’imparfait du subjonctif de psittacis
+psittacisât			Troisième personne du singulier de l’imparfait du subjonctif de psitta
+psittacisâtes			Deuxième personne du pluriel du passé simple de psittaciser.
+psittacise			Première personne du singulier de l’indicatif présent de psittaciser.
+psittacisé			Participe passé masculin singulier de psittaciser.
+psittacisent			Troisième personne du pluriel de l’indicatif présent de psittaciser.
+psittaciser			Parler comme un perroquet, en répétant sans bien comprendre.
+psittacisera			Troisième personne du singulier du futur de psittaciser.
+psittaciserai			Première personne du singulier du futur de psittaciser.
+psittaciseraient			Troisième personne du pluriel du conditionnel présent de psittaciser.
+psittaciserais			Première personne du singulier du conditionnel présent de psittaciser.
+psittaciserait			Troisième personne du singulier du conditionnel présent de psittaciser
+psittaciseras			Deuxième personne du singulier du futur de psittaciser.
+psittacisèrent			Troisième personne du pluriel du passé simple de psittaciser.
+psittaciserez			Deuxième personne du pluriel du futur de psittaciser.
+psittaciseriez			Deuxième personne du pluriel du conditionnel présent de psittaciser.
+psittaciserions			Première personne du pluriel du conditionnel présent de psittaciser.
+psittaciserons			Première personne du pluriel du futur de psittaciser.
+psittaciseront			Troisième personne du pluriel du futur de psittaciser.
+psittacises			Deuxième personne du singulier de l’indicatif présent de psittaciser.
+psittacisez			Deuxième personne du pluriel de l’indicatif présent de psittaciser.
+psittacisiez			Deuxième personne du pluriel de l’indicatif imparfait de psittaciser.
+psittacisions			Première personne du pluriel de l’indicatif imparfait de psittaciser.
+psittacisme		noun	psittacism
+psittacismes	psittacisme	noun	psittacism
+psittacisons			Première personne du pluriel de l’indicatif présent de psittaciser.
+psittaciste			Qui fait usage de psittacisme ; qui a le psittacisme comme caractérist
+psittacologie			Branche de l’ornithologie consacrée à l’étude des perroquets.
+psittacologies			Pluriel de psittacologie.
+psittacose		noun	psittacosis
+psittacoses	psittacose	noun	psittacosis
+psittacule		N	Genre d'oiseaux comprenant des perruches à queue courte.
+psittacule à poitrine orange			Perruche de petite taille, du genre Cyclopsitta, au plumage vert avec 
+psittacule d’Edwards			Perruche de petite taille, du genre Psittaculirostris, au plumage vert
+psittacule de Desmarest			Perruche de taille modeste, du genre Psittaculirostris, au plumage ver
+psittacule de Salvadori			Perruche de petite taille, du genre Psittaculirostris, vivant dans les
+psittacule double-œil			Perruche de petite taille, du genre Cyclopsitta, au plumage vert, avec
+psittacule lunulé			Perruche de petite taille, du genre Bolbopsittacus, au plumage vert, a
+psittacules			Pluriel de psittacule.
+psittacules à poitrine orange			Pluriel de psittacule à poitrine orange.
+psittacules d’Edwards			Pluriel de psittacule d’Edwards.
+psittacules de Desmarest			Pluriel de psittacule de Desmarest.
+psittacules de Salvadori			Pluriel de psittacule de Salvadori.
+psittacules double-œil			Pluriel de psittacule double-œil.
+psittacules lunulés			Pluriel de psittacule lunulé.
+psittaculidé			Tout oiseau de la famille des psittaculidés, qui regroupe 46 genres et
+psittaculidés			Famille d'oiseaux néognathes arboricoles et granivores de l'ordre des 
+psittaque		N	Nom moderne du genre perroquet (zygodactyles).
+psittaques			Pluriel de psittaque.
+psittirostre			Nom vernaculaire de plusieurs espèces d’oiseaux fringillidés d’Hawaï, 
+psittirostre à gros bec			Espèce de passereau endémique de la forêt de Kona à Hawaï, identifiée 
+psittirostre de Laysan			Espèce de passereau omnivore endémique de l’atoll de Laysan, qui prése
+psittirostre de Maui			Espèce de passereau insectivore endémique (et menacé) des forêts de mo
+psittirostre palila			Espèce de passereau endémique des flancs du volcan Mauna Kea à Hawaï, 
+psittirostre psittacin			Espèce de passereau endémique des îles d’Hawaï, l’un des plus grands p
+psittirostres			Pluriel de psittirostre.
+psittirostres à gros bec			Pluriel de psittirostre à gros bec.
+psittirostres de Laysan			Pluriel de psittirostre de Laysan.
+psittirostres de Maui			Pluriel de psittirostre de Maui.
+psittirostres palila			Pluriel de psittirostre palila.
+psittirostres palilas			Pluriel de psittirostre palila.
+psittirostres psittacins			Pluriel de psittirostre psittacin.
+psittrichas			Perroquet dont le nom complet est : psittrichas de Pesquet.
+psittrichas de Pesquet			Perroquet des forêts de Nouvelle-Guinée, de grande taille, au plumage 
+psittrichasiidé			Tout oiseau de la famille des psittrichasiidés, qui sont des psittacif
+psittrichasiidés			Famille d'oiseaux néognathes arboricoles et frugivores de grande taill
+psk		conj	abbreviation of parce que
+Pskov			Ville russe située à la confluence de la Pskova et de la Velikaïa
+PSL			Université Paris sciences et lettres, une université française pluridi
+PSLA			Prêt conventionné qui peut être consenti à des opérateurs (organismes 
+PSNS			Parti politique nationaliste actif en Syrie et au Liban.
+psoa			Genre de coléoptères européens au corps bleu ou vert, aux élytres d’un
+psoas		N	Muscle qui s'insère sur les vertèbres lombaires et le petit trochanter
+psocoptère			Membre d’un ordre d’insectes, ptérygotes, néoptères, paranéoptères, re
+psocoptères			Pluriel de psocoptère.
+psodyme			Qui a, à partir de la région lombaire, deux corps distincts supérieure
+psodymes			Pluriel de psodyme.
+psoïte			Lombalgie.
+psoïtes			Pluriel de psoïte.
+psophie			Genre d'échassiers.
+psophies			Pluriel de psophie.
+psophiidé			Tout oiseau de la famille des psophiidés, famille d’oiseaux néognathes
+psophiidés			Famille d’oiseaux néognathes échassiers terrestres de l'ordre des grui
+psophomètre		noun	psophometer
+psophomètres	psophomètre	noun	psophometer
+psophométrie		noun	psophometry
+psophométries	psophométrie	noun	psophometry
+psophométrique		adj	psophometric
+psophométriques	psophométrique	adj	psophometric
+psoque			Synonyme de psocoptère.
+psoques			Pluriel de psoque.
+psora		N	Différentes maladies de la peau, caractérisées par des vésicules et de
+psoralée		noun	scurfpea (of the genus Psoralea)
+psoralée bitumeuse			Variante de psoralée bitumineuse (Bituminaria bituminosa).
+psoralée bitumineuse			Plante vivace de la famille des fabacées, fréquente en Méditerranée, d
+psoralées	psoralée	noun	scurfpea (of the genus Psoralea)
+psoralées bitumineuses			Pluriel de psoralée bitumineuse.
+psoralène		noun	psoralen
+psoralènes	psoralène	noun	psoralen
+psoralier		noun	tumbleweed (of the genus Psoralea)
+psoralier bitumineux			Synonyme de psoralée bitumineuse.
+psoraliers	psoralier	noun	tumbleweed (of the genus Psoralea)
+psoraliers bitumineux			Pluriel de psoralier bitumineux.
+psore			.
+psorentérie			Éruption de petits boutons qu'on rencontre dans l'intestin de la plupa
+psorentéries			Pluriel de psorentérie.
+psores			Pluriel de psore.
+psoriasique		adj	psoriasic
+psoriasiques	psoriasique	adj	psoriasic
+psoriasis		N	Inflammation chronique, non contagieuse de la peau.
+psoriforme			Qui a l'apparence de la gale.
+psoriformes			Pluriel de psoriforme.
+psorique		adj	psoric, psoriatic
+psoriques	psorique	adj	psoric, psoriatic
+psorophthalmie			Inflammation du bord libre des paupières.
+psorophthalmies			Pluriel de psorophthalmie.
+psoroptique		adj	psoroptic
+psoroptiques	psoroptique	adj	psoroptic
+psorospermie			Infection par des corpuscules microscopiques, microbiens que l’on renc
+psorospermies			Pluriel de psorospermie.
+psorospermique			Relatif à la psorospermie.
+psorospermiques			Pluriel de psorospermique.
+PSP			Plongée sportive en piscine.
+PSR			, .
+pssit			Mot que l’on prononce en sifflant et que l’on redouble la plupart du t
+psst			Bruit ou sifflement émis pour interpeller quelqu'un ou appeler un anim
+PST			Aliment issu de l’ de graines de soja, utilisé en cuisine végétarienne
+Pst			Mesure du papillotement (flicker, en anglais).
+pst
+PSU			Parti socialiste unifié (ancien parti politique français).
+PSUC			Ancien parti politique marxiste catalan.
+PSV			Format des données dans lequel les valeurs en texte sont séparées par 
+psy		adj	clipping of psychologique (“psychological”)	/psi/
+psy ops			Psychologue spécialisé dans la manipulation de l'opinion.
+psych folk			Forme de musique psychédélique fusion du rock psychédélique et de la m
+psych-			devant une voyelle.
+psychadélique			Variante de psychédélique.
+psychadéliques			Pluriel de psychadélique.
+psychagogie		N	Cérémonie religieuse qui avait pour but d'apaiser les âmes des morts, 
+psychagogies			Pluriel de psychagogie.
+psychagogique		adj	psychagogic	/psi.ka.ɡɔ.ʒik/
+psychagogiques	psychagogique	adj	psychagogic	/psi.ka.ɡɔ.ʒik/
+psychagogue		noun	necromancer	/psi.ka.ɡɔɡ/
+psychagogues	psychagogue	noun	necromancer	/psi.ka.ɡɔɡ/
+psychalgie			Douleur psychologique.
+psychalgies			Pluriel de psychalgie.
+psychanalysa	psychanalyser	verb	to psychoanalyze	/psi.ka.na.li.ze/
+psychanalysai	psychanalyser	verb	to psychoanalyze	/psi.ka.na.li.ze/
+psychanalysaient	psychanalyser	verb	to psychoanalyze	/psi.ka.na.li.ze/
+psychanalysais	psychanalyser	verb	to psychoanalyze	/psi.ka.na.li.ze/
+psychanalysait	psychanalyser	verb	to psychoanalyze	/psi.ka.na.li.ze/
+psychanalysâmes	psychanalyser	verb	to psychoanalyze	/psi.ka.na.li.ze/
+psychanalysant		verb	present participle of psychanalyser
+psychanalysas	psychanalyser	verb	to psychoanalyze	/psi.ka.na.li.ze/
+psychanalysasse	psychanalyser	verb	to psychoanalyze	/psi.ka.na.li.ze/
+psychanalysassent	psychanalyser	verb	to psychoanalyze	/psi.ka.na.li.ze/
+psychanalysasses	psychanalyser	verb	to psychoanalyze	/psi.ka.na.li.ze/
+psychanalysassiez	psychanalyser	verb	to psychoanalyze	/psi.ka.na.li.ze/
+psychanalysassions	psychanalyser	verb	to psychoanalyze	/psi.ka.na.li.ze/
+psychanalysât	psychanalyser	verb	to psychoanalyze	/psi.ka.na.li.ze/
+psychanalysâtes	psychanalyser	verb	to psychoanalyze	/psi.ka.na.li.ze/
+psychanalysateur			Qui porte à psychanalyser.
+psychanalysateurs			Masculin pluriel de psychanalysateur.
+psychanalysatrice			Féminin singulier de psychanalysateur.
+psychanalysatrices			Féminin pluriel de psychanalysateur.
+psychanalyse		noun	psychoanalysis (family of psychological theories)	/psi.ka.na.liz/
+psychanalysé		verb	past participle of psychanalyser
+psychanalyse hors cure			Psychanalyse qui se démarque de la méthode classique.
+psychanalysée	psychanalysé	verb	past participle of psychanalyser
+psychanalysées	psychanalysé	verb	past participle of psychanalyser
+psychanalysent	psychanalyser	verb	to psychoanalyze	/psi.ka.na.li.ze/
+psychanalyser		verb	to psychoanalyze	/psi.ka.na.li.ze/
+psychanalysera	psychanalyser	verb	to psychoanalyze	/psi.ka.na.li.ze/
+psychanalyserai	psychanalyser	verb	to psychoanalyze	/psi.ka.na.li.ze/
+psychanalyseraient	psychanalyser	verb	to psychoanalyze	/psi.ka.na.li.ze/
+psychanalyserais	psychanalyser	verb	to psychoanalyze	/psi.ka.na.li.ze/
+psychanalyserait	psychanalyser	verb	to psychoanalyze	/psi.ka.na.li.ze/
+psychanalyseras	psychanalyser	verb	to psychoanalyze	/psi.ka.na.li.ze/
+psychanalysèrent	psychanalyser	verb	to psychoanalyze	/psi.ka.na.li.ze/
+psychanalyserez	psychanalyser	verb	to psychoanalyze	/psi.ka.na.li.ze/
+psychanalyseriez	psychanalyser	verb	to psychoanalyze	/psi.ka.na.li.ze/
+psychanalyserions	psychanalyser	verb	to psychoanalyze	/psi.ka.na.li.ze/
+psychanalyserons	psychanalyser	verb	to psychoanalyze	/psi.ka.na.li.ze/
+psychanalyseront	psychanalyser	verb	to psychoanalyze	/psi.ka.na.li.ze/
+psychanalyses	psychanalyser	verb	to psychoanalyze	/psi.ka.na.li.ze/
+psychanalysés	psychanalysé	verb	past participle of psychanalyser
+psychanalysez	psychanalyser	verb	to psychoanalyze	/psi.ka.na.li.ze/
+psychanalysiez	psychanalyser	verb	to psychoanalyze	/psi.ka.na.li.ze/
+psychanalysions	psychanalyser	verb	to psychoanalyze	/psi.ka.na.li.ze/
+psychanalysme			Concept critique de la psychanalyse.
+psychanalysmes			Pluriel de psychanalysme.
+psychanalysons	psychanalyser	verb	to psychoanalyze	/psi.ka.na.li.ze/
+psychanalyste		noun	psychoanalyst	/psi.ka.na.list/
+psychanalystes	psychanalyste	noun	psychoanalyst	/psi.ka.na.list/
+psychanalytique		adj	psychoanalysis; psychoanalytical	/psi.ka.na.li.tik/
+psychanalytiquement			De manière psychanalytique.
+psychanalytiques	psychanalytique	adj	psychoanalysis; psychoanalytical	/psi.ka.na.li.tik/
+psychasthénie		N	Faiblesse mentale, état mental morbide.
+psychasthénies			Pluriel de psychasthénie.
+psychasthénique			Qui est atteint de la pathologie d'une névrose, caractérisée par un ma
+psychasthéniques			Pluriel de psychasthénique.
+Psyché		name	Psyche	/psi.ke/
+psychè		N	Variante de psyché.
+psyché		noun	psyche (mind, soul, spirit)	/psi.ʃe/
+psychédélique		adj	psychedelic (of, containing or generating hallucinations, etc.)	/psi.ke.de.lik/
+psychédéliquement		adv	psychedelically	/psi.ke.de.lik.mɑ̃/
+psychédéliques	psychédélique	adj	psychedelic (of, containing or generating hallucinations, etc.)	/psi.ke.de.lik/
+psychédélisa			Troisième personne du singulier du passé simple de psychédéliser.
+psychédélisai			Première personne du singulier du passé simple de psychédéliser.
+psychédélisaient			Troisième personne du pluriel de l’indicatif imparfait de psychédélise
+psychédélisais			Première personne du singulier de l’indicatif imparfait de psychédélis
+psychédélisait			Troisième personne du singulier de l’indicatif imparfait de psychédéli
+psychédélisâmes			Première personne du pluriel du passé simple de psychédéliser.
+psychédélisant			Participe présent de psychédéliser.
+psychédélisas			Deuxième personne du singulier du passé simple de psychédéliser.
+psychédélisasse			Première personne du singulier de l’imparfait du subjonctif de psychéd
+psychédélisassent			Troisième personne du pluriel de l’imparfait du subjonctif de psychédé
+psychédélisasses			Deuxième personne du singulier de l’imparfait du subjonctif de psychéd
+psychédélisassiez			Deuxième personne du pluriel de l’imparfait du subjonctif de psychédél
+psychédélisassions			Première personne du pluriel de l’imparfait du subjonctif de psychédél
+psychédélisât			Troisième personne du singulier de l’imparfait du subjonctif de psyché
+psychédélisâtes			Deuxième personne du pluriel du passé simple de psychédéliser.
+psychédélise			Première personne du singulier de l’indicatif présent de psychédéliser
+psychédélisé			Participe passé masculin singulier de psychédéliser.
+psychédélisée			Participe passé féminin singulier de psychédéliser.
+psychédélisées			Participe passé féminin pluriel de psychédéliser.
+psychédélisent			Troisième personne du pluriel de l’indicatif présent de psychédéliser.
+psychédéliser			Donner un caractère psychédélique.
+psychédélisera			Troisième personne du singulier du futur de psychédéliser.
+psychédéliserai			Première personne du singulier du futur de psychédéliser.
+psychédéliseraient			Troisième personne du pluriel du conditionnel présent de psychédéliser
+psychédéliserais			Première personne du singulier du conditionnel présent de psychédélise
+psychédéliserait			Troisième personne du singulier du conditionnel présent de psychédélis
+psychédéliseras			Deuxième personne du singulier du futur de psychédéliser.
+psychédélisèrent			Troisième personne du pluriel du passé simple de psychédéliser.
+psychédéliserez			Deuxième personne du pluriel du futur de psychédéliser.
+psychédéliseriez			Deuxième personne du pluriel du conditionnel présent de psychédéliser.
+psychédéliserions			Première personne du pluriel du conditionnel présent de psychédéliser.
+psychédéliserons			Première personne du pluriel du futur de psychédéliser.
+psychédéliseront			Troisième personne du pluriel du futur de psychédéliser.
+psychédélises			Deuxième personne du singulier de l’indicatif présent de psychédéliser
+psychédélisés			Participe passé masculin pluriel de psychédéliser.
+psychédélisez			Deuxième personne du pluriel de l’indicatif présent de psychédéliser.
+psychédélisiez			Deuxième personne du pluriel de l’indicatif imparfait de psychédéliser
+psychédélisions			Première personne du pluriel de l’indicatif imparfait de psychédéliser
+psychédélisme		noun	psychedelia	/psi.ke.de.lism/
+psychédélismes	psychédélisme	noun	psychedelia	/psi.ke.de.lism/
+psychédélisons			Première personne du pluriel de l’indicatif présent de psychédéliser.
+psychédélissime			psychédélique au plus haut degré.
+psychédélissimes			Pluriel de psychédélissime.
+psychès			Pluriel de psychè.
+psychés	psyché	noun	psyche (mind, soul, spirit)	/psi.ʃe/
+psychiatre		noun	psychiatrist	/psi.kjatʁ/
+psychiatres	psychiatre	noun	psychiatrist	/psi.kjatʁ/
+psychiatrie		noun	psychiatry	/psi.kja.tʁi/
+psychiatries	psychiatrie	noun	psychiatry	/psi.kja.tʁi/
+psychiatrique		adj	psychiatric	/psi.kja.tʁik/
+psychiatriquement			D’une manière psychiatrique.
+psychiatriques	psychiatrique	adj	psychiatric	/psi.kja.tʁik/
+psychiatrisa	psychiatriser	verb	to psychiatrize	/psi.kja.tʁi.ze/
+psychiatrisai	psychiatriser	verb	to psychiatrize	/psi.kja.tʁi.ze/
+psychiatrisaient	psychiatriser	verb	to psychiatrize	/psi.kja.tʁi.ze/
+psychiatrisais	psychiatriser	verb	to psychiatrize	/psi.kja.tʁi.ze/
+psychiatrisait	psychiatriser	verb	to psychiatrize	/psi.kja.tʁi.ze/
+psychiatrisâmes	psychiatriser	verb	to psychiatrize	/psi.kja.tʁi.ze/
+psychiatrisant		verb	present participle of psychiatriser
+psychiatrisas	psychiatriser	verb	to psychiatrize	/psi.kja.tʁi.ze/
+psychiatrisasse	psychiatriser	verb	to psychiatrize	/psi.kja.tʁi.ze/
+psychiatrisassent	psychiatriser	verb	to psychiatrize	/psi.kja.tʁi.ze/
+psychiatrisasses	psychiatriser	verb	to psychiatrize	/psi.kja.tʁi.ze/
+psychiatrisassiez	psychiatriser	verb	to psychiatrize	/psi.kja.tʁi.ze/
+psychiatrisassions	psychiatriser	verb	to psychiatrize	/psi.kja.tʁi.ze/
+psychiatrisât	psychiatriser	verb	to psychiatrize	/psi.kja.tʁi.ze/
+psychiatrisâtes	psychiatriser	verb	to psychiatrize	/psi.kja.tʁi.ze/
+psychiatrisation		noun	psychiatrization	/psi.kja.tʁi.za.sjɔ̃/
+psychiatrisations	psychiatrisation	noun	psychiatrization	/psi.kja.tʁi.za.sjɔ̃/
+psychiatrise		verb	inflection of psychiatriser:
+psychiatrisé		verb	past participle of psychiatriser	/psi.kja.tʁi.ze/
+psychiatrisée	psychiatrisé	verb	past participle of psychiatriser	/psi.kja.tʁi.ze/
+psychiatrisées	psychiatrisé	verb	past participle of psychiatriser	/psi.kja.tʁi.ze/
+psychiatrisent	psychiatriser	verb	to psychiatrize	/psi.kja.tʁi.ze/
+psychiatriser		verb	to psychiatrize	/psi.kja.tʁi.ze/
+psychiatrisera	psychiatriser	verb	to psychiatrize	/psi.kja.tʁi.ze/
+psychiatriserai	psychiatriser	verb	to psychiatrize	/psi.kja.tʁi.ze/
+psychiatriseraient	psychiatriser	verb	to psychiatrize	/psi.kja.tʁi.ze/
+psychiatriserais	psychiatriser	verb	to psychiatrize	/psi.kja.tʁi.ze/
+psychiatriserait	psychiatriser	verb	to psychiatrize	/psi.kja.tʁi.ze/
+psychiatriseras	psychiatriser	verb	to psychiatrize	/psi.kja.tʁi.ze/
+psychiatrisèrent	psychiatriser	verb	to psychiatrize	/psi.kja.tʁi.ze/
+psychiatriserez	psychiatriser	verb	to psychiatrize	/psi.kja.tʁi.ze/
+psychiatriseriez	psychiatriser	verb	to psychiatrize	/psi.kja.tʁi.ze/
+psychiatriserions	psychiatriser	verb	to psychiatrize	/psi.kja.tʁi.ze/
+psychiatriserons	psychiatriser	verb	to psychiatrize	/psi.kja.tʁi.ze/
+psychiatriseront	psychiatriser	verb	to psychiatrize	/psi.kja.tʁi.ze/
+psychiatrises	psychiatriser	verb	to psychiatrize	/psi.kja.tʁi.ze/
+psychiatrisés	psychiatrisé	verb	past participle of psychiatriser	/psi.kja.tʁi.ze/
+psychiatrisez	psychiatriser	verb	to psychiatrize	/psi.kja.tʁi.ze/
+psychiatrisiez	psychiatriser	verb	to psychiatrize	/psi.kja.tʁi.ze/
+psychiatrisions	psychiatriser	verb	to psychiatrize	/psi.kja.tʁi.ze/
+psychiatrisons	psychiatriser	verb	to psychiatrize	/psi.kja.tʁi.ze/
+psychide			Lépidoptère diurne de la famille des ', communément appelé psyché.
+psychides			Pluriel de psychide.
+psychique		adj	psychic	/psi.ʃik/
+psychiquement		adv	psychically	/psi.ʃik.mɑ̃/
+psychiques	psychique	adj	psychic	/psi.ʃik/
+psychisa			Troisième personne du singulier du passé simple de psychiser.
+psychisai			Première personne du singulier du passé simple de psychiser.
+psychisaient			Troisième personne du pluriel de l’indicatif imparfait de psychiser.
+psychisais			Première personne du singulier de l’indicatif imparfait de psychiser.
+psychisait			Troisième personne du singulier de l’indicatif imparfait de psychiser.
+psychisâmes			Première personne du pluriel du passé simple de psychiser.
+psychisant			Participe présent de psychiser.
+psychisas			Deuxième personne du singulier du passé simple de psychiser.
+psychisasse			Première personne du singulier de l’imparfait du subjonctif de psychis
+psychisassent			Troisième personne du pluriel de l’imparfait du subjonctif de psychise
+psychisasses			Deuxième personne du singulier de l’imparfait du subjonctif de psychis
+psychisassiez			Deuxième personne du pluriel de l’imparfait du subjonctif de psychiser
+psychisassions			Première personne du pluriel de l’imparfait du subjonctif de psychiser
+psychisât			Troisième personne du singulier de l’imparfait du subjonctif de psychi
+psychisâtes			Deuxième personne du pluriel du passé simple de psychiser.
+psychise			Première personne du singulier de l’indicatif présent de psychiser.
+psychisé			Participe passé masculin singulier de psychiser.
+psychisée			Participe passé féminin singulier de psychiser.
+psychisées			Participe passé féminin pluriel de psychiser.
+psychisent			Troisième personne du pluriel de l’indicatif présent de psychiser.
+psychiser			Donner un caractère psychique à.
+psychisera			Troisième personne du singulier du futur de psychiser.
+psychiserai			Première personne du singulier du futur de psychiser.
+psychiseraient			Troisième personne du pluriel du conditionnel présent de psychiser.
+psychiserais			Première personne du singulier du conditionnel présent de psychiser.
+psychiserait			Troisième personne du singulier du conditionnel présent de psychiser.
+psychiseras			Deuxième personne du singulier du futur de psychiser.
+psychisèrent			Troisième personne du pluriel du passé simple de psychiser.
+psychiserez			Deuxième personne du pluriel du futur de psychiser.
+psychiseriez			Deuxième personne du pluriel du conditionnel présent de psychiser.
+psychiserions			Première personne du pluriel du conditionnel présent de psychiser.
+psychiserons			Première personne du pluriel du futur de psychiser.
+psychiseront			Troisième personne du pluriel du futur de psychiser.
+psychises			Deuxième personne du singulier de l’indicatif présent de psychiser.
+psychisés			Participe passé masculin pluriel de psychiser.
+psychisez			Deuxième personne du pluriel de l’indicatif présent de psychiser.
+psychisiez			Deuxième personne du pluriel de l’indicatif imparfait de psychiser.
+psychisions			Première personne du pluriel de l’indicatif imparfait de psychiser.
+psychisme		noun	psyche, globality of mind	/psi.ʃism/
+psychismes	psychisme	noun	psyche, globality of mind	/psi.ʃism/
+psychisons			Première personne du pluriel de l’indicatif présent de psychiser.
+psycho		N	Personne réformée (pour le service militaire) pour des raisons psychol
+psycho pop
+psycho-		prefix	psycho-	/psi.ko/
+psycho-analeptique	psychoanaleptique	adj	psychoanaleptic	/psi.kɔ.a.na.lɛp.tik/
+psycho-analeptiques	psycho-analeptique	adj	alternative spelling of psychoanaleptique	/psi.kɔ.a.na.lɛp.tik/
+psycho-corporel			Qui concerne à la fois l’esprit et le corps.
+psycho-corporelle			Féminin singulier de psycho-corporel.
+psycho-corporelles			Féminin pluriel de psycho-corporel.
+psycho-corporels			Masculin pluriel de psycho-corporel.
+psycho-émotionnel			Qui concerne le psychisme et les émotions.
+psycho-émotionnelle			Féminin singulier de psycho-émotionnel.
+psycho-émotionnelles			Féminin pluriel de psycho-émotionnel.
+psycho-émotionnels			Masculin pluriel de psycho-émotionnel.
+psycho-généalogie			Recherche et étude des événements qui se transmettent inconsciemment d
+psycho-généalogies			Pluriel de psycho-généalogie.
+psycho-morphologie			Variante de morphopsychologie.
+psycho-morphologies			Pluriel de psycho-morphologie.
+psycho-oncologue			Psychiatre ou psychologue spécialisé dans le traitement des patients a
+psycho-oncologues			Pluriel de psycho-oncologue.
+psycho-pathologique			Variante orthographique de psychopathologique.
+psycho-pathologiques			Pluriel de psycho-pathologique.
+psycho-physiologie	psychophysiologie	noun	psychophysiology	/psi.kɔ.fi.zjɔ.lɔ.ʒi/
+psycho-physiologique	psychophysiologique	adj	psychophysiological	/psi.kɔ.fi.zjɔ.lɔ.ʒik/
+psycho-physiologiques			Pluriel de psycho-physiologique.
+psycho-physique		N	Étude et spécialement mesure des relations qui existent entre les phén
+psycho-physiques			Pluriel de psycho-physique.
+psycho-pop			Ensemble des concepts de psychologie exposés dans les médias, basés su
+psycho-sexologue			Sexologue utilisant la psychologie pour aider leurs clients.
+psycho-sexologues			Pluriel de psycho-sexologue.
+psycho-sexuel			Relatif aux aspects psychique et sexuel.
+psycho-sexuelle			Féminin singulier de psycho-sexuel.
+psycho-sexuelles			Féminin pluriel de psycho-sexuel.
+psycho-sexuels			Masculin pluriel de psycho-sexuel.
+psycho-social			Variante de psychosocial.
+psycho-sociale			Féminin singulier de psycho-social.
+psycho-sociales			Féminin pluriel de psycho-social.
+psycho-socialisa			Troisième personne du singulier du passé simple de psycho-socialiser.
+psycho-socialisai			Première personne du singulier du passé simple de psycho-socialiser.
+psycho-socialisaient			Troisième personne du pluriel de l’indicatif imparfait de psycho-socia
+psycho-socialisais			Première personne du singulier de l’indicatif imparfait de psycho-soci
+psycho-socialisait			Troisième personne du singulier de l’indicatif imparfait de psycho-soc
+psycho-socialisâmes			Première personne du pluriel du passé simple de psycho-socialiser.
+psycho-socialisant			Participe présent de psycho-socialiser.
+psycho-socialisas			Deuxième personne du singulier du passé simple de psycho-socialiser.
+psycho-socialisasse			Première personne du singulier de l’imparfait du subjonctif de psycho-
+psycho-socialisassent			Troisième personne du pluriel de l’imparfait du subjonctif de psycho-s
+psycho-socialisasses			Deuxième personne du singulier de l’imparfait du subjonctif de psycho-
+psycho-socialisassiez			Deuxième personne du pluriel de l’imparfait du subjonctif de psycho-so
+psycho-socialisassions			Première personne du pluriel de l’imparfait du subjonctif de psycho-so
+psycho-socialisât			Troisième personne du singulier de l’imparfait du subjonctif de psycho
+psycho-socialisâtes			Deuxième personne du pluriel du passé simple de psycho-socialiser.
+psycho-socialise			Première personne du singulier de l’indicatif présent de psycho-social
+psycho-socialisé			Participe passé masculin singulier de psycho-socialiser.
+psycho-socialisée			Participe passé féminin singulier de psycho-socialiser.
+psycho-socialisées			Participe passé féminin pluriel de psycho-socialiser.
+psycho-socialisent			Troisième personne du pluriel de l’indicatif présent de psycho-sociali
+psycho-socialiser			Donner un caractère psycho-social à.
+psycho-socialisera			Troisième personne du singulier du futur de psycho-socialiser.
+psycho-socialiserai			Première personne du singulier du futur de psycho-socialiser.
+psycho-socialiseraient			Troisième personne du pluriel du conditionnel présent de psycho-social
+psycho-socialiserais			Première personne du singulier du conditionnel présent de psycho-socia
+psycho-socialiserait			Troisième personne du singulier du conditionnel présent de psycho-soci
+psycho-socialiseras			Deuxième personne du singulier du futur de psycho-socialiser.
+psycho-socialisèrent			Troisième personne du pluriel du passé simple de psycho-socialiser.
+psycho-socialiserez			Deuxième personne du pluriel du futur de psycho-socialiser.
+psycho-socialiseriez			Deuxième personne du pluriel du conditionnel présent de psycho-sociali
+psycho-socialiserions			Première personne du pluriel du conditionnel présent de psycho-sociali
+psycho-socialiserons			Première personne du pluriel du futur de psycho-socialiser.
+psycho-socialiseront			Troisième personne du pluriel du futur de psycho-socialiser.
+psycho-socialises			Deuxième personne du singulier de l’indicatif présent de psycho-social
+psycho-socialisés			Participe passé masculin pluriel de psycho-socialiser.
+psycho-socialisez			Deuxième personne du pluriel de l’indicatif présent de psycho-socialis
+psycho-socialisiez			Deuxième personne du pluriel de l’indicatif imparfait de psycho-social
+psycho-socialisions			Première personne du pluriel de l’indicatif imparfait de psycho-social
+psycho-socialisons			Première personne du pluriel de l’indicatif présent de psycho-socialis
+psycho-sociaux			Masculin pluriel de psycho-social.
+psycho-trauma			Trauma qui touche le psychisme.
+psycho-traumas			Pluriel de psycho-trauma.
+psycho-traumatisme			Dommage d’ordre psychologique résultant d’un événement dramatique subi
+psycho-traumatismes			Pluriel de psycho-traumatisme.
+psychoacousticien			Spécialiste de la psychoacoustique.
+psychoacousticienne			Spécialiste de la psychoacoustique.
+psychoacousticiennes			Pluriel de psychoacousticienne.
+psychoacousticiens			Pluriel de psychoacousticien.
+psychoacoustique			Branche de la psychophysique qui relie les sensations auditives perçue
+psychoacoustiques			Pluriel de psychoacoustique.
+psychoactif		adj	psychoactive	/psi.kɔ.ak.tif/
+psychoactifs	psychoactif	adj	psychoactive	/psi.kɔ.ak.tif/
+psychoactive		adj	feminine singular of psychoactif
+psychoactives	psychoactif	adj	psychoactive	/psi.kɔ.ak.tif/
+psychoaffectif		adj	psychoaffective	/psi.kɔ.a.fɛk.tif/
+psychoaffectifs	psychoaffectif	adj	psychoaffective	/psi.kɔ.a.fɛk.tif/
+psychoaffective	psychoaffectif	adj	psychoaffective	/psi.kɔ.a.fɛk.tif/
+psychoaffectives	psychoaffectif	adj	psychoaffective	/psi.kɔ.a.fɛk.tif/
+psychoanaleptique		adj	psychoanaleptic	/psi.kɔ.a.na.lɛp.tik/
+psychoanaleptiques	psychoanaleptique	adj	psychoanaleptic	/psi.kɔ.a.na.lɛp.tik/
+psychobilly			Genre musical de la fin des années 1970 hybride entre le rockabilly et
+psychobiologie		noun	psychobiology	/psi.kɔ.bjɔ.lɔ.ʒi/
+psychobiologies	psychobiologie	noun	psychobiology	/psi.kɔ.bjɔ.lɔ.ʒi/
+psychoboxe			Thérapie qui aide les victimes à réactiver leurs défenses psychiques.
+psychoboxes			Pluriel de psychoboxe.
+psychochimie			Expérimentation des effets des substances sur le psychisme.
+psychochimies			Pluriel de psychochimie.
+psychochirurgie		noun	psychosurgery	/psi.kɔ.ʃi.ʁyʁ.ʒi/
+psychochirurgies	psychochirurgie	noun	psychosurgery	/psi.kɔ.ʃi.ʁyʁ.ʒi/
+psychocorporel			Qui concerne à la fois l’esprit et le corps.
+psychocorporelle			Féminin singulier de psychocorporel.
+psychocorporelles			Féminin pluriel de psychocorporel.
+psychocorporels			Masculin pluriel de psychocorporel.
+psychocriminologie			Science de l’étude de l'aspect psychologique du comportement criminel.
+psychocriminologies			Pluriel de psychocriminologie.
+psychocriminologique			Relatif à la psychocriminologie, qui concerne la psychocriminologie.
+psychocriminologiques			Pluriel de psychocriminologique.
+psychocriminologue			Spécialiste de la psychocriminologie, psychologue qui étudie et traite
+psychocriminologues			Pluriel de psychocriminologue.
+psychocritique		noun	psychocriticism	/psi.kɔ.kʁi.tik/
+psychocritiques	psychocritique	noun	psychocriticism	/psi.kɔ.kʁi.tik/
+psychodentaire		Adj	.
+psychodiaire			Ancien terme de biologie qui désignait une classe d'êtres vivants inte
+psychodiaires			Pluriel de psychodiaire.
+psychodidés			Famille de Diptères Nématocères comprenant des petits moucherons (1 à 
+psychodramatique		adj	psychodramatic	/psi.kɔ.dʁa.ma.tik/
+psychodramatiques	psychodramatique	adj	psychodramatic	/psi.kɔ.dʁa.ma.tik/
+psychodramatisa			Troisième personne du singulier du passé simple de psychodramatiser.
+psychodramatisai			Première personne du singulier du passé simple de psychodramatiser.
+psychodramatisaient			Troisième personne du pluriel de l’indicatif imparfait de psychodramat
+psychodramatisais			Première personne du singulier de l’indicatif imparfait de psychodrama
+psychodramatisait			Troisième personne du singulier de l’indicatif imparfait de psychodram
+psychodramatisâmes			Première personne du pluriel du passé simple de psychodramatiser.
+psychodramatisant			Participe présent de psychodramatiser.
+psychodramatisas			Deuxième personne du singulier du passé simple de psychodramatiser.
+psychodramatisasse			Première personne du singulier de l’imparfait du subjonctif de psychod
+psychodramatisassent			Troisième personne du pluriel de l’imparfait du subjonctif de psychodr
+psychodramatisasses			Deuxième personne du singulier de l’imparfait du subjonctif de psychod
+psychodramatisassiez			Deuxième personne du pluriel de l’imparfait du subjonctif de psychodra
+psychodramatisassions			Première personne du pluriel de l’imparfait du subjonctif de psychodra
+psychodramatisât			Troisième personne du singulier de l’imparfait du subjonctif de psycho
+psychodramatisâtes			Deuxième personne du pluriel du passé simple de psychodramatiser.
+psychodramatise			Première personne du singulier de l’indicatif présent de psychodramati
+psychodramatisé			Participe passé masculin singulier de psychodramatiser.
+psychodramatisée			Participe passé féminin singulier de psychodramatiser.
+psychodramatisées			Participe passé féminin pluriel de psychodramatiser.
+psychodramatisent			Troisième personne du pluriel de l’indicatif présent de psychodramatis
+psychodramatiser			Donner un caractère psychodramatique à.
+psychodramatisera			Troisième personne du singulier du futur de psychodramatiser.
+psychodramatiserai			Première personne du singulier du futur de psychodramatiser.
+psychodramatiseraient			Troisième personne du pluriel du conditionnel présent de psychodramati
+psychodramatiserais			Première personne du singulier du conditionnel présent de psychodramat
+psychodramatiserait			Troisième personne du singulier du conditionnel présent de psychodrama
+psychodramatiseras			Deuxième personne du singulier du futur de psychodramatiser.
+psychodramatisèrent			Troisième personne du pluriel du passé simple de psychodramatiser.
+psychodramatiserez			Deuxième personne du pluriel du futur de psychodramatiser.
+psychodramatiseriez			Deuxième personne du pluriel du conditionnel présent de psychodramatis
+psychodramatiserions			Première personne du pluriel du conditionnel présent de psychodramatis
+psychodramatiserons			Première personne du pluriel du futur de psychodramatiser.
+psychodramatiseront			Troisième personne du pluriel du futur de psychodramatiser.
+psychodramatises			Deuxième personne du singulier de l’indicatif présent de psychodramati
+psychodramatisés			Participe passé masculin pluriel de psychodramatiser.
+psychodramatisez			Deuxième personne du pluriel de l’indicatif présent de psychodramatise
+psychodramatisiez			Deuxième personne du pluriel de l’indicatif imparfait de psychodramati
+psychodramatisions			Première personne du pluriel de l’indicatif imparfait de psychodramati
+psychodramatisons			Première personne du pluriel de l’indicatif présent de psychodramatise
+psychodrame		noun	psychodrama	/psi.kɔ.dʁam/
+psychodrames	psychodrame	noun	psychodrama	/psi.kɔ.dʁam/
+psychoduc			Sorte de conduit qui relie le tombeau au temple dans certains vestiges
+psychoducs			Pluriel de psychoduc.
+psychodynamique			Relatif à l’étude du psychisme, généralement en utilisant plusieurs mé
+psychodynamiques			Pluriel de psychodynamique.
+psychodynamisa			Troisième personne du singulier du passé simple de psychodynamiser.
+psychodynamisai			Première personne du singulier du passé simple de psychodynamiser.
+psychodynamisaient			Troisième personne du pluriel de l’indicatif imparfait de psychodynami
+psychodynamisais			Première personne du singulier de l’indicatif imparfait de psychodynam
+psychodynamisait			Troisième personne du singulier de l’indicatif imparfait de psychodyna
+psychodynamisâmes			Première personne du pluriel du passé simple de psychodynamiser.
+psychodynamisant			Participe présent de psychodynamiser.
+psychodynamisas			Deuxième personne du singulier du passé simple de psychodynamiser.
+psychodynamisasse			Première personne du singulier de l’imparfait du subjonctif de psychod
+psychodynamisassent			Troisième personne du pluriel de l’imparfait du subjonctif de psychody
+psychodynamisasses			Deuxième personne du singulier de l’imparfait du subjonctif de psychod
+psychodynamisassiez			Deuxième personne du pluriel de l’imparfait du subjonctif de psychodyn
+psychodynamisassions			Première personne du pluriel de l’imparfait du subjonctif de psychodyn
+psychodynamisât			Troisième personne du singulier de l’imparfait du subjonctif de psycho
+psychodynamisâtes			Deuxième personne du pluriel du passé simple de psychodynamiser.
+psychodynamise			Première personne du singulier de l’indicatif présent de psychodynamis
+psychodynamisé			Participe passé masculin singulier de psychodynamiser.
+psychodynamisée			Participe passé féminin singulier de psychodynamiser.
+psychodynamisées			Participe passé féminin pluriel de psychodynamiser.
+psychodynamisent			Troisième personne du pluriel de l’indicatif présent de psychodynamise
+psychodynamiser			Donner un caractère psychodynamique à.
+psychodynamisera			Troisième personne du singulier du futur de psychodynamiser.
+psychodynamiserai			Première personne du singulier du futur de psychodynamiser.
+psychodynamiseraient			Troisième personne du pluriel du conditionnel présent de psychodynamis
+psychodynamiserais			Première personne du singulier du conditionnel présent de psychodynami
+psychodynamiserait			Troisième personne du singulier du conditionnel présent de psychodynam
+psychodynamiseras			Deuxième personne du singulier du futur de psychodynamiser.
+psychodynamisèrent			Troisième personne du pluriel du passé simple de psychodynamiser.
+psychodynamiserez			Deuxième personne du pluriel du futur de psychodynamiser.
+psychodynamiseriez			Deuxième personne du pluriel du conditionnel présent de psychodynamise
+psychodynamiserions			Première personne du pluriel du conditionnel présent de psychodynamise
+psychodynamiserons			Première personne du pluriel du futur de psychodynamiser.
+psychodynamiseront			Troisième personne du pluriel du futur de psychodynamiser.
+psychodynamises			Deuxième personne du singulier de l’indicatif présent de psychodynamis
+psychodynamisés			Participe passé masculin pluriel de psychodynamiser.
+psychodynamisez			Deuxième personne du pluriel de l’indicatif présent de psychodynamiser
+psychodynamisiez			Deuxième personne du pluriel de l’indicatif imparfait de psychodynamis
+psychodynamisions			Première personne du pluriel de l’indicatif imparfait de psychodynamis
+psychodynamisons			Première personne du pluriel de l’indicatif présent de psychodynamiser
+psychodysleptique		adj	psychodysleptic	/psi.kɔ.di.slɛp.tik/
+psychodysleptiques	psychodysleptique	adj	psychodysleptic	/psi.kɔ.di.slɛp.tik/
+psychoéducateur			Psychopédagogue.
+psychoéducateurs			Pluriel de psychoéducateur.
+psychoéducation			Psychopédagogie, art du
+psychoéducations			Pluriel de psychoéducation.
+psychoéducatrice			Psychopédagogue.
+psychoéducatrices			Pluriel de psychoéducatrice.
+psychoéduqua			Troisième personne du singulier du passé simple de psychoéduquer.
+psychoéduquai			Première personne du singulier du passé simple de psychoéduquer.
+psychoéduquaient			Troisième personne du pluriel de l’indicatif imparfait de psychoéduque
+psychoéduquais			Première personne du singulier de l’indicatif imparfait de psychoéduqu
+psychoéduquait			Troisième personne du singulier de l’indicatif imparfait de psychoéduq
+psychoéduquâmes			Première personne du pluriel du passé simple de psychoéduquer.
+psychoéduquant			Participe présent de psychoéduquer.
+psychoéduquas			Deuxième personne du singulier du passé simple de psychoéduquer.
+psychoéduquasse			Première personne du singulier de l’imparfait du subjonctif de psychoé
+psychoéduquassent			Troisième personne du pluriel de l’imparfait du subjonctif de psychoéd
+psychoéduquasses			Deuxième personne du singulier de l’imparfait du subjonctif de psychoé
+psychoéduquassiez			Deuxième personne du pluriel de l’imparfait du subjonctif de psychoédu
+psychoéduquassions			Première personne du pluriel de l’imparfait du subjonctif de psychoédu
+psychoéduquât			Troisième personne du singulier de l’imparfait du subjonctif de psycho
+psychoéduquâtes			Deuxième personne du pluriel du passé simple de psychoéduquer.
+psychoéduque			Première personne du singulier de l’indicatif présent de psychoéduquer
+psychoéduqué			Participe passé masculin singulier de psychoéduquer.
+psychoéduquée			Participe passé féminin singulier de psychoéduquer.
+psychoéduquées			Participe passé féminin pluriel de psychoéduquer.
+psychoéduquent			Troisième personne du pluriel de l’indicatif présent de psychoéduquer.
+psychoéduquer			Éduquer du point de vue des questions relevant de la psychologie ou de
+psychoéduquera			Troisième personne du singulier du futur de psychoéduquer.
+psychoéduquerai			Première personne du singulier du futur de psychoéduquer.
+psychoéduqueraient			Troisième personne du pluriel du conditionnel présent de psychoéduquer
+psychoéduquerais			Première personne du singulier du conditionnel présent de psychoéduque
+psychoéduquerait			Troisième personne du singulier du conditionnel présent de psychoéduqu
+psychoéduqueras			Deuxième personne du singulier du futur de psychoéduquer.
+psychoéduquèrent			Troisième personne du pluriel du passé simple de psychoéduquer.
+psychoéduquerez			Deuxième personne du pluriel du futur de psychoéduquer.
+psychoéduqueriez			Deuxième personne du pluriel du conditionnel présent de psychoéduquer.
+psychoéduquerions			Première personne du pluriel du conditionnel présent de psychoéduquer.
+psychoéduquerons			Première personne du pluriel du futur de psychoéduquer.
+psychoéduqueront			Troisième personne du pluriel du futur de psychoéduquer.
+psychoéduques			Deuxième personne du singulier de l’indicatif présent de psychoéduquer
+psychoéduqués			Participe passé masculin pluriel de psychoéduquer.
+psychoéduquez			Deuxième personne du pluriel de l’indicatif présent de psychoéduquer.
+psychoéduquiez			Deuxième personne du pluriel de l’indicatif imparfait de psychoéduquer
+psychoéduquions			Première personne du pluriel de l’indicatif imparfait de psychoéduquer
+psychoéduquons			Première personne du pluriel de l’indicatif présent de psychoéduquer.
+psychoémotionnel			Qui concerne le psychisme et les émotions.
+psychoémotionnelle			Féminin singulier de psychoémotionnel.
+psychoémotionnelles			Féminin pluriel de psychoémotionnel.
+psychoémotionnels			Masculin pluriel de psychoémotionnel.
+psychogène
+psychogénéalogie			Recherche et étude des événements qui se transmettent inconsciemment d
+psychogénéalogies			Pluriel de psychogénéalogie.
+psychogénéalogiste			Spécialiste de la psychogénéalogie.
+psychogénéalogistes			Pluriel de psychogénéalogiste.
+psychogènes
+psychogenèse		noun	psychogenesis	/psi.kɔʒ.nɛz/
+psychogenèses	psychogenèse	noun	psychogenesis	/psi.kɔʒ.nɛz/
+psychogénéticien			Spécialiste en psychogénétique.
+psychogénéticiens			Pluriel de psychogénéticien.
+psychogénétique		adj	psychogenetic	/psi.kɔ.ʒe.ne.tik/
+psychogénétiques	psychogénétique	adj	psychogenetic	/psi.kɔ.ʒe.ne.tik/
+psychogériatrie		noun	psychogeriatrics	/psi.kɔ.ʒe.ʁja.tʁi/
+psychogériatries	psychogériatrie	noun	psychogeriatrics	/psi.kɔ.ʒe.ʁja.tʁi/
+psychographie			Description psychologique dʼune personne.
+psychographies			Pluriel de psychographie.
+psychographique			Qui se rapporte à la psychographie.
+psychographiques			Pluriel de psychographique.
+psychohistoire		noun	psychohistory	/psi.ko.is.twaʁ/
+psychohistoires	psychohistoire	noun	psychohistory	/psi.ko.is.twaʁ/
+psychohistorien			(Sciences) Historien étudiant les motivations psychologiques des événe
+psychohistorienne			Historienne étudiant l’histoire au prisme des motivations psychologiqu
+psychohistoriennes			Pluriel de psychohistorienne.
+psychohistoriens			Pluriel de psychohistorien.
+psychokinèse		noun	psychokinesis	/psi.kɔ.ki.nɛz/
+psychokinèses	psychokinèse	noun	psychokinesis	/psi.kɔ.ki.nɛz/
+psychokinésie		noun	psychokinesis	/psi.kɔ.ki.ne.zi/
+psychokinésies	psychokinésie	noun	psychokinesis	/psi.kɔ.ki.ne.zi/
+psycholeptique		adj	psycholeptic	/psi.kɔ.lɛp.tik/
+psycholeptiques	psycholeptique	adj	psycholeptic	/psi.kɔ.lɛp.tik/
+psycholinguiste		noun	psycholinguist	/psi.kɔ.lɛ̃.ɡɥist/
+psycholinguistes	psycholinguiste	noun	psycholinguist	/psi.kɔ.lɛ̃.ɡɥist/
+psycholinguistique		adj	psycholinguistic	/psi.kɔ.lɛ̃.ɡɥis.tik/
+psycholinguistiques	psycholinguistique	adj	psycholinguistic	/psi.kɔ.lɛ̃.ɡɥis.tik/
+psychologicisa			Troisième personne du singulier du passé simple de psychologiciser.
+psychologicisai			Première personne du singulier du passé simple de psychologiciser.
+psychologicisaient			Troisième personne du pluriel de l’indicatif imparfait de psychologici
+psychologicisais			Première personne du singulier de l’indicatif imparfait de psychologic
+psychologicisait			Troisième personne du singulier de l’indicatif imparfait de psychologi
+psychologicisâmes			Première personne du pluriel du passé simple de psychologiciser.
+psychologicisant			Participe présent de psychologiciser.
+psychologicisas			Deuxième personne du singulier du passé simple de psychologiciser.
+psychologicisasse			Première personne du singulier de l’imparfait du subjonctif de psychol
+psychologicisassent			Troisième personne du pluriel de l’imparfait du subjonctif de psycholo
+psychologicisasses			Deuxième personne du singulier de l’imparfait du subjonctif de psychol
+psychologicisassiez			Deuxième personne du pluriel de l’imparfait du subjonctif de psycholog
+psychologicisassions			Première personne du pluriel de l’imparfait du subjonctif de psycholog
+psychologicisât			Troisième personne du singulier de l’imparfait du subjonctif de psycho
+psychologicisâtes			Deuxième personne du pluriel du passé simple de psychologiciser.
+psychologicise			Première personne du singulier de l’indicatif présent de psychologicis
+psychologicisé			Participe passé masculin singulier de psychologiciser.
+psychologicisée			Participe passé féminin singulier de psychologiciser.
+psychologicisées			Participe passé féminin pluriel de psychologiciser.
+psychologicisent			Troisième personne du pluriel de l’indicatif présent de psychologicise
+psychologiciser			Considérer d’un point de vue purement psychologique.
+psychologicisera			Troisième personne du singulier du futur de psychologiciser.
+psychologiciserai			Première personne du singulier du futur de psychologiciser.
+psychologiciseraient			Troisième personne du pluriel du conditionnel présent de psychologicis
+psychologiciserais			Première personne du singulier du conditionnel présent de psychologici
+psychologiciserait			Troisième personne du singulier du conditionnel présent de psychologic
+psychologiciseras			Deuxième personne du singulier du futur de psychologiciser.
+psychologicisèrent			Troisième personne du pluriel du passé simple de psychologiciser.
+psychologiciserez			Deuxième personne du pluriel du futur de psychologiciser.
+psychologiciseriez			Deuxième personne du pluriel du conditionnel présent de psychologicise
+psychologiciserions			Première personne du pluriel du conditionnel présent de psychologicise
+psychologiciserons			Première personne du pluriel du futur de psychologiciser.
+psychologiciseront			Troisième personne du pluriel du futur de psychologiciser.
+psychologicises			Deuxième personne du singulier de l’indicatif présent de psychologicis
+psychologicisés			Participe passé masculin pluriel de psychologiciser.
+psychologicisez			Deuxième personne du pluriel de l’indicatif présent de psychologiciser
+psychologicisiez			Deuxième personne du pluriel de l’indicatif imparfait de psychologicis
+psychologicisions			Première personne du pluriel de l’indicatif imparfait de psychologicis
+psychologicisons			Première personne du pluriel de l’indicatif présent de psychologiciser
+psychologie		noun	psychology	/psi.kɔ.lɔ.ʒi/
+psychologie cognitive			Étude de la mémoire, du langage, de l’intelligence, du raisonnement, d
+psychologie de comptoir			Analyse psychologique basée sur des stéréotypes, des jugements hâtifs.
+psychologie du développement		noun	developmental psychology	/psi.kɔ.lɔ.ʒi dy de.vlɔp.mɑ̃/
+psychologie évolutionniste			Discipline située au carrefour de la biologie, de la psychologie, de l
+psychologie génétique			Branche de la psychologie qui étudie le développement cognitif, psycho
+psychologie inversée		noun	reverse psychology	/psi.kɔ.lɔ.ʒi ɛ̃.vɛʁ.se/
+psychologie populaire			Ensemble des concepts de psychologie exposés dans les médias, basés su
+psychologie sociale			Discipline qui étudie l'influence des processus cognitifs et sociaux s
+psychologies		flex-nom	Féminin pluriel de psychologie.
+psychologies cognitives			Pluriel de psychologie cognitive.
+psychologies de comptoir			Pluriel de psychologie de comptoir.
+psychologies génétiques			Pluriel de psychologie génétique.
+psychologies inversées			Pluriel de psychologie inversée.
+psychologique		adj	psychological	/psi.kɔ.lɔ.ʒik/
+psychologiquement		adv	psychologically	/psi.kɔ.lɔ.ʒik.mɑ̃/
+psychologiques	psychologique	adj	psychological	/psi.kɔ.lɔ.ʒik/
+psychologisa	psychologiser	verb	psychologize	/psi.kɔ.lɔ.ʒi.ze/
+psychologisai	psychologiser	verb	psychologize	/psi.kɔ.lɔ.ʒi.ze/
+psychologisaient	psychologiser	verb	psychologize	/psi.kɔ.lɔ.ʒi.ze/
+psychologisais	psychologiser	verb	psychologize	/psi.kɔ.lɔ.ʒi.ze/
+psychologisait	psychologiser	verb	psychologize	/psi.kɔ.lɔ.ʒi.ze/
+psychologisâmes	psychologiser	verb	psychologize	/psi.kɔ.lɔ.ʒi.ze/
+psychologisant	psychologiser	verb	psychologize	/psi.kɔ.lɔ.ʒi.ze/
+psychologisante			Féminin singulier de psychologisant.
+psychologisantes			Féminin pluriel de psychologisant.
+psychologisants			Masculin pluriel de psychologisant.
+psychologisas	psychologiser	verb	psychologize	/psi.kɔ.lɔ.ʒi.ze/
+psychologisasse	psychologiser	verb	psychologize	/psi.kɔ.lɔ.ʒi.ze/
+psychologisassent	psychologiser	verb	psychologize	/psi.kɔ.lɔ.ʒi.ze/
+psychologisasses	psychologiser	verb	psychologize	/psi.kɔ.lɔ.ʒi.ze/
+psychologisassiez	psychologiser	verb	psychologize	/psi.kɔ.lɔ.ʒi.ze/
+psychologisassions	psychologiser	verb	psychologize	/psi.kɔ.lɔ.ʒi.ze/
+psychologisât	psychologiser	verb	psychologize	/psi.kɔ.lɔ.ʒi.ze/
+psychologisâtes	psychologiser	verb	psychologize	/psi.kɔ.lɔ.ʒi.ze/
+psychologisation			Fait de considérer d’un point de vue purement psychologique.
+psychologisations			Pluriel de psychologisation.
+psychologise	psychologiser	verb	psychologize	/psi.kɔ.lɔ.ʒi.ze/
+psychologisé	psychologiser	verb	psychologize	/psi.kɔ.lɔ.ʒi.ze/
+psychologisée	psychologisé	verb	past participle of psychologiser
+psychologisées	psychologisé	verb	past participle of psychologiser
+psychologisent	psychologiser	verb	psychologize	/psi.kɔ.lɔ.ʒi.ze/
+psychologiser		verb	psychologize	/psi.kɔ.lɔ.ʒi.ze/
+psychologisera	psychologiser	verb	psychologize	/psi.kɔ.lɔ.ʒi.ze/
+psychologiserai	psychologiser	verb	psychologize	/psi.kɔ.lɔ.ʒi.ze/
+psychologiseraient	psychologiser	verb	psychologize	/psi.kɔ.lɔ.ʒi.ze/
+psychologiserais	psychologiser	verb	psychologize	/psi.kɔ.lɔ.ʒi.ze/
+psychologiserait	psychologiser	verb	psychologize	/psi.kɔ.lɔ.ʒi.ze/
+psychologiseras	psychologiser	verb	psychologize	/psi.kɔ.lɔ.ʒi.ze/
+psychologisèrent	psychologiser	verb	psychologize	/psi.kɔ.lɔ.ʒi.ze/
+psychologiserez	psychologiser	verb	psychologize	/psi.kɔ.lɔ.ʒi.ze/
+psychologiseriez	psychologiser	verb	psychologize	/psi.kɔ.lɔ.ʒi.ze/
+psychologiserions	psychologiser	verb	psychologize	/psi.kɔ.lɔ.ʒi.ze/
+psychologiserons	psychologiser	verb	psychologize	/psi.kɔ.lɔ.ʒi.ze/
+psychologiseront	psychologiser	verb	psychologize	/psi.kɔ.lɔ.ʒi.ze/
+psychologises	psychologiser	verb	psychologize	/psi.kɔ.lɔ.ʒi.ze/
+psychologisés	psychologisé	verb	past participle of psychologiser
+psychologisez	psychologiser	verb	psychologize	/psi.kɔ.lɔ.ʒi.ze/
+psychologisiez	psychologiser	verb	psychologize	/psi.kɔ.lɔ.ʒi.ze/
+psychologisions	psychologiser	verb	psychologize	/psi.kɔ.lɔ.ʒi.ze/
+psychologisme		noun	psychologism	/psi.kɔ.lɔ.ʒism/
+psychologismes	psychologisme	noun	psychologism	/psi.kɔ.lɔ.ʒism/
+psychologisons	psychologiser	verb	psychologize	/psi.kɔ.lɔ.ʒi.ze/
+psychologiste	psychologue	noun	psychologist	/psi.kɔ.lɔɡ/
+psychologistes	psychologiste	noun	psychologist	/psi.kɔ.lɔ.ʒist/
+psychologua			Troisième personne du singulier du passé simple de psychologuer.
+psychologuai			Première personne du singulier du passé simple de psychologuer.
+psychologuaient			Troisième personne du pluriel de l’indicatif imparfait de psychologuer
+psychologuais			Première personne du singulier de l’indicatif imparfait de psychologue
+psychologuait			Troisième personne du singulier de l’indicatif imparfait de psychologu
+psychologuâmes			Première personne du pluriel du passé simple de psychologuer.
+psychologuant			Participe présent de psychologuer.
+psychologuas			Deuxième personne du singulier du passé simple de psychologuer.
+psychologuasse			Première personne du singulier de l’imparfait du subjonctif de psychol
+psychologuassent			Troisième personne du pluriel de l’imparfait du subjonctif de psycholo
+psychologuasses			Deuxième personne du singulier de l’imparfait du subjonctif de psychol
+psychologuassiez			Deuxième personne du pluriel de l’imparfait du subjonctif de psycholog
+psychologuassions			Première personne du pluriel de l’imparfait du subjonctif de psycholog
+psychologuât			Troisième personne du singulier de l’imparfait du subjonctif de psycho
+psychologuâtes			Deuxième personne du pluriel du passé simple de psychologuer.
+psychologue		noun	psychologist	/psi.kɔ.lɔɡ/
+psychologué			Participe passé masculin singulier de psychologuer.
+psychologue-psychothérapeute			Psychologue diplômé et forme en psychothérapie.
+psychologuée			Participe passé féminin singulier de psychologuer.
+psychologuées			Participe passé féminin pluriel de psychologuer.
+psychologuent			Troisième personne du pluriel de l’indicatif présent de psychologuer.
+psychologuer			Faire de la psychologie.
+psychologuera			Troisième personne du singulier du futur de psychologuer.
+psychologuerai			Première personne du singulier du futur de psychologuer.
+psychologueraient			Troisième personne du pluriel du conditionnel présent de psychologuer.
+psychologuerais			Première personne du singulier du conditionnel présent de psychologuer
+psychologuerait			Troisième personne du singulier du conditionnel présent de psychologue
+psychologueras			Deuxième personne du singulier du futur de psychologuer.
+psychologuèrent			Troisième personne du pluriel du passé simple de psychologuer.
+psychologuerez			Deuxième personne du pluriel du futur de psychologuer.
+psychologueriez			Deuxième personne du pluriel du conditionnel présent de psychologuer.
+psychologuerions			Première personne du pluriel du conditionnel présent de psychologuer.
+psychologuerons			Première personne du pluriel du futur de psychologuer.
+psychologueront			Troisième personne du pluriel du futur de psychologuer.
+psychologues	psychologue	noun	psychologist	/psi.kɔ.lɔɡ/
+psychologués			Participe passé masculin pluriel de psychologuer.
+psychologues-psychothérapeutes			Pluriel de psychologue-psychothérapeute.
+psychologuez			Deuxième personne du pluriel de l’indicatif présent de psychologuer.
+psychologuiez			Deuxième personne du pluriel de l’indicatif imparfait de psychologuer.
+psychologuions			Première personne du pluriel de l’indicatif imparfait de psychologuer.
+psychologuons			Première personne du pluriel de l’indicatif présent de psychologuer.
+psycholor		N	Matériau ornemental vivant et télépathe, changeant de couleur en fonct
+psychomachie		N	Lutte d'âmes qui s'opposent ; rivalité d'esprits incompatibles.
+psychomachies			Pluriel de psychomachie.
+psychomagnétique		N	Discipline utilisant le magnétisme pour soulager ou guérir les trouble
+psychomagnétiques			Pluriel de psychomagnétique.
+psychomancie		N	Divination par l'évocation des ombres.
+psychomancien		N	Antiquité Celui, celle qui pratique la psychomancie.
+psychomanciens			Pluriel de psychomancien.
+psychomancies			Pluriel de psychomancie.
+psychomécanique			Fonctionnement de la pensée intervenant dans la création de la langue.
+psychomécaniques			Pluriel de psychomécanique.
+psychomètre			Sorte d’appareil qui mesurerait le psychisme.
+psychomètres			Pluriel de psychomètre.
+psychométricien			Spécialiste en psychométrie.
+psychométriciens			Pluriel de psychométricien.
+psychométrie		noun	psychometry	/psi.kɔ.me.tʁi/
+psychométries	psychométrie	noun	psychometry	/psi.kɔ.me.tʁi/
+psychométrique		adj	psychometric	/psi.kɔ.me.tʁik/
+psychométriques	psychométrique	adj	psychometric	/psi.kɔ.me.tʁik/
+psychométrisa			Troisième personne du singulier du passé simple de psychométriser.
+psychométrisai			Première personne du singulier du passé simple de psychométriser.
+psychométrisaient			Troisième personne du pluriel de l’indicatif imparfait de psychométris
+psychométrisais			Première personne du singulier de l’indicatif imparfait de psychométri
+psychométrisait			Troisième personne du singulier de l’indicatif imparfait de psychométr
+psychométrisâmes			Première personne du pluriel du passé simple de psychométriser.
+psychométrisant			Participe présent de psychométriser.
+psychométrisas			Deuxième personne du singulier du passé simple de psychométriser.
+psychométrisasse			Première personne du singulier de l’imparfait du subjonctif de psychom
+psychométrisassent			Troisième personne du pluriel de l’imparfait du subjonctif de psychomé
+psychométrisasses			Deuxième personne du singulier de l’imparfait du subjonctif de psychom
+psychométrisassiez			Deuxième personne du pluriel de l’imparfait du subjonctif de psychomét
+psychométrisassions			Première personne du pluriel de l’imparfait du subjonctif de psychomét
+psychométrisât			Troisième personne du singulier de l’imparfait du subjonctif de psycho
+psychométrisâtes			Deuxième personne du pluriel du passé simple de psychométriser.
+psychométrise			Première personne du singulier de l’indicatif présent de psychométrise
+psychométrisé			Participe passé masculin singulier de psychométriser.
+psychométrisée			Participe passé féminin singulier de psychométriser.
+psychométrisées			Participe passé féminin pluriel de psychométriser.
+psychométrisent			Troisième personne du pluriel de l’indicatif présent de psychométriser
+psychométriser			Analyser d’un point de vue psychométrique.
+psychométrisera			Troisième personne du singulier du futur de psychométriser.
+psychométriserai			Première personne du singulier du futur de psychométriser.
+psychométriseraient			Troisième personne du pluriel du conditionnel présent de psychométrise
+psychométriserais			Première personne du singulier du conditionnel présent de psychométris
+psychométriserait			Troisième personne du singulier du conditionnel présent de psychométri
+psychométriseras			Deuxième personne du singulier du futur de psychométriser.
+psychométrisèrent			Troisième personne du pluriel du passé simple de psychométriser.
+psychométriserez			Deuxième personne du pluriel du futur de psychométriser.
+psychométriseriez			Deuxième personne du pluriel du conditionnel présent de psychométriser
+psychométriserions			Première personne du pluriel du conditionnel présent de psychométriser
+psychométriserons			Première personne du pluriel du futur de psychométriser.
+psychométriseront			Troisième personne du pluriel du futur de psychométriser.
+psychométrises			Deuxième personne du singulier de l’indicatif présent de psychométrise
+psychométrisés			Participe passé masculin pluriel de psychométriser.
+psychométrisez			Deuxième personne du pluriel de l’indicatif présent de psychométriser.
+psychométrisiez			Deuxième personne du pluriel de l’indicatif imparfait de psychométrise
+psychométrisions			Première personne du pluriel de l’indicatif imparfait de psychométrise
+psychométrisons			Première personne du pluriel de l’indicatif présent de psychométriser.
+psychomimétique		Adj	Qui imite la psychose.
+psychomoteur		adj	psychomotor	/psi.kɔ.mɔ.tœʁ/
+psychomoteurs	psychomoteur	adj	psychomotor	/psi.kɔ.mɔ.tœʁ/
+psychomotrice	psychomoteur	adj	psychomotor	/psi.kɔ.mɔ.tœʁ/
+psychomotrices	psychomoteur	adj	psychomotor	/psi.kɔ.mɔ.tœʁ/
+psychomotricien		noun	psychomotrician	/psi.kɔ.mɔ.tʁi.sjɛ̃/
+psychomotricienne	psychomotricien	noun	psychomotrician	/psi.kɔ.mɔ.tʁi.sjɛ̃/
+psychomotriciennes	psychomotricienne	noun	female equivalent of psychomotricien
+psychomotriciens	psychomotricien	noun	psychomotrician	/psi.kɔ.mɔ.tʁi.sjɛ̃/
+psychomotricité		noun	psychomotricity	/psi.kɔ.mɔ.tʁi.si.te/
+psychomotricités	psychomotricité	noun	psychomotricity	/psi.kɔ.mɔ.tʁi.si.te/
+psychonaute		noun	psychonaut	/psi.kɔ.not/
+psychonautes	psychonaute	noun	psychonaut	/psi.kɔ.not/
+psychonautique			Relatif au .
+psychonautiques			Pluriel de psychonautique.
+psychonautisme			Exploration de la avec des substances psychotropes.
+psychonautismes			Pluriel de psychonautisme.
+psychoneurologue			Docteur en médecine spécialisé dans les rapports entre neurologie et p
+psychoneurologues			Pluriel de psychoneurologue.
+psychonévrose		noun	psychoneurosis	/psi.kɔ.ne.vʁoz/
+psychonévroses	psychonévrose	noun	psychoneurosis	/psi.kɔ.ne.vʁoz/
+psychopannychie			Théorie selon laquelle l'âme des morts, sommeille dans leur corps, jus
+psychopannychies			Pluriel de psychopannychie.
+psychopathe		noun	psychopath	/psi.kɔ.pat/
+psychopathes	psychopathe	noun	psychopath	/psi.kɔ.pat/
+psychopathie		noun	psychopathy	/psi.kɔ.pa.ti/
+psychopathies	psychopathie	noun	psychopathy	/psi.kɔ.pa.ti/
+psychopathique		adj	psychopathic	/psi.kɔ.pa.tik/
+psychopathiques	psychopathique	adj	psychopathic	/psi.kɔ.pa.tik/
+psychopathisa			Troisième personne du singulier du passé simple de psychopathiser.
+psychopathisai			Première personne du singulier du passé simple de psychopathiser.
+psychopathisaient			Troisième personne du pluriel de l’indicatif imparfait de psychopathis
+psychopathisais			Première personne du singulier de l’indicatif imparfait de psychopathi
+psychopathisait			Troisième personne du singulier de l’indicatif imparfait de psychopath
+psychopathisâmes			Première personne du pluriel du passé simple de psychopathiser.
+psychopathisant			Participe présent de psychopathiser.
+psychopathisas			Deuxième personne du singulier du passé simple de psychopathiser.
+psychopathisasse			Première personne du singulier de l’imparfait du subjonctif de psychop
+psychopathisassent			Troisième personne du pluriel de l’imparfait du subjonctif de psychopa
+psychopathisasses			Deuxième personne du singulier de l’imparfait du subjonctif de psychop
+psychopathisassiez			Deuxième personne du pluriel de l’imparfait du subjonctif de psychopat
+psychopathisassions			Première personne du pluriel de l’imparfait du subjonctif de psychopat
+psychopathisât			Troisième personne du singulier de l’imparfait du subjonctif de psycho
+psychopathisâtes			Deuxième personne du pluriel du passé simple de psychopathiser.
+psychopathise			Première personne du singulier de l’indicatif présent de psychopathise
+psychopathisé			Participe passé masculin singulier de psychopathiser.
+psychopathisée			Participe passé féminin singulier de psychopathiser.
+psychopathisées			Participe passé féminin pluriel de psychopathiser.
+psychopathisent			Troisième personne du pluriel de l’indicatif présent de psychopathiser
+psychopathiser			Donner un caractère psychopathique à.
+psychopathisera			Troisième personne du singulier du futur de psychopathiser.
+psychopathiserai			Première personne du singulier du futur de psychopathiser.
+psychopathiseraient			Troisième personne du pluriel du conditionnel présent de psychopathise
+psychopathiserais			Première personne du singulier du conditionnel présent de psychopathis
+psychopathiserait			Troisième personne du singulier du conditionnel présent de psychopathi
+psychopathiseras			Deuxième personne du singulier du futur de psychopathiser.
+psychopathisèrent			Troisième personne du pluriel du passé simple de psychopathiser.
+psychopathiserez			Deuxième personne du pluriel du futur de psychopathiser.
+psychopathiseriez			Deuxième personne du pluriel du conditionnel présent de psychopathiser
+psychopathiserions			Première personne du pluriel du conditionnel présent de psychopathiser
+psychopathiserons			Première personne du pluriel du futur de psychopathiser.
+psychopathiseront			Troisième personne du pluriel du futur de psychopathiser.
+psychopathises			Deuxième personne du singulier de l’indicatif présent de psychopathise
+psychopathisés			Participe passé masculin pluriel de psychopathiser.
+psychopathisez			Deuxième personne du pluriel de l’indicatif présent de psychopathiser.
+psychopathisiez			Deuxième personne du pluriel de l’indicatif imparfait de psychopathise
+psychopathisions			Première personne du pluriel de l’indicatif imparfait de psychopathise
+psychopathisons			Première personne du pluriel de l’indicatif présent de psychopathiser.
+psychopathologie		noun	psychopathology	/psi.kɔ.pa.tɔ.lɔ.ʒi/
+psychopathologies		noun	plural of psychopathologie
+psychopathologique		adj	psychopathological	/psi.kɔ.pa.tɔ.lɔ.ʒik/
+psychopathologiques	psychopathologique	adj	psychopathological	/psi.kɔ.pa.tɔ.lɔ.ʒik/
+psychopathologisa			Troisième personne du singulier du passé simple de psychopathologiser.
+psychopathologisai			Première personne du singulier du passé simple de psychopathologiser.
+psychopathologisaient			Troisième personne du pluriel de l’indicatif imparfait de psychopathol
+psychopathologisais			Première personne du singulier de l’indicatif imparfait de psychopatho
+psychopathologisait			Troisième personne du singulier de l’indicatif imparfait de psychopath
+psychopathologisâmes			Première personne du pluriel du passé simple de psychopathologiser.
+psychopathologisant			Participe présent de psychopathologiser.
+psychopathologisas			Deuxième personne du singulier du passé simple de psychopathologiser.
+psychopathologisasse			Première personne du singulier de l’imparfait du subjonctif de psychop
+psychopathologisassent			Troisième personne du pluriel de l’imparfait du subjonctif de psychopa
+psychopathologisasses			Deuxième personne du singulier de l’imparfait du subjonctif de psychop
+psychopathologisassiez			Deuxième personne du pluriel de l’imparfait du subjonctif de psychopat
+psychopathologisassions			Première personne du pluriel de l’imparfait du subjonctif de psychopat
+psychopathologisât			Troisième personne du singulier de l’imparfait du subjonctif de psycho
+psychopathologisâtes			Deuxième personne du pluriel du passé simple de psychopathologiser.
+psychopathologise			Première personne du singulier de l’indicatif présent de psychopatholo
+psychopathologisé			Participe passé masculin singulier de psychopathologiser.
+psychopathologisée			Participe passé féminin singulier de psychopathologiser.
+psychopathologisées			Participe passé féminin pluriel de psychopathologiser.
+psychopathologisent			Troisième personne du pluriel de l’indicatif présent de psychopatholog
+psychopathologiser			Donner un caractère psychopathologique à quelqu'un ou quelque chose.
+psychopathologisera			Troisième personne du singulier du futur de psychopathologiser.
+psychopathologiserai			Première personne du singulier du futur de psychopathologiser.
+psychopathologiseraient			Troisième personne du pluriel du conditionnel présent de psychopatholo
+psychopathologiserais			Première personne du singulier du conditionnel présent de psychopathol
+psychopathologiserait			Troisième personne du singulier du conditionnel présent de psychopatho
+psychopathologiseras			Deuxième personne du singulier du futur de psychopathologiser.
+psychopathologisèrent			Troisième personne du pluriel du passé simple de psychopathologiser.
+psychopathologiserez			Deuxième personne du pluriel du futur de psychopathologiser.
+psychopathologiseriez			Deuxième personne du pluriel du conditionnel présent de psychopatholog
+psychopathologiserions			Première personne du pluriel du conditionnel présent de psychopatholog
+psychopathologiserons			Première personne du pluriel du futur de psychopathologiser.
+psychopathologiseront			Troisième personne du pluriel du futur de psychopathologiser.
+psychopathologises			Deuxième personne du singulier de l’indicatif présent de psychopatholo
+psychopathologisés			Participe passé masculin pluriel de psychopathologiser.
+psychopathologisez			Deuxième personne du pluriel de l’indicatif présent de psychopathologi
+psychopathologisiez			Deuxième personne du pluriel de l’indicatif imparfait de psychopatholo
+psychopathologisions			Première personne du pluriel de l’indicatif imparfait de psychopatholo
+psychopathologisons			Première personne du pluriel de l’indicatif présent de psychopathologi
+psychopéda			Psychopédagogie.
+psychopédagogie		noun	psychopedagogy (educational psychology)	/psi.kɔ.pe.da.ɡɔ.ʒi/
+psychopédagogies	psychopédagogie	noun	psychopedagogy (educational psychology)	/psi.kɔ.pe.da.ɡɔ.ʒi/
+psychopédagogique		adj	psychopedagogic	/psi.kɔ.pe.da.ɡɔ.ʒik/
+psychopédagogiques	psychopédagogique	adj	psychopedagogic	/psi.kɔ.pe.da.ɡɔ.ʒik/
+psychopédagogue			Personne et .
+psychopédagogues			Pluriel de psychopédagogue.
+psychopharmacologie		noun	psychopharmacology	/psi.kɔ.faʁ.ma.kɔ.lɔ.ʒi/
+psychopharmacologies	psychopharmacologie	noun	psychopharmacology	/psi.kɔ.faʁ.ma.kɔ.lɔ.ʒi/
+psychopharmacologique		adj	psychopharmacological	/psi.kɔ.faʁ.ma.kɔ.lɔ.ʒik/
+psychopharmacologiques	psychopharmacologique	adj	psychopharmacological	/psi.kɔ.faʁ.ma.kɔ.lɔ.ʒik/
+psychopharmacologue			Professionnel de santé ou professionnelle de santé spécialisé(e) en ps
+psychopharmacologues			Pluriel de psychopharmacologue.
+psychopharmacothérapeutique			En lien avec la psychopharmacothérapie.
+psychopharmacothérapeutiques			Pluriel de psychopharmacothérapeutique.
+psychopharmacothérapie			Traitement de troubles psychiatriques à l’aide de médicaments.
+psychopharmacothérapies			Pluriel de psychopharmacothérapie.
+psychophile		adj	Pollinated by butterflies
+psychophiles	psychophile	adj	Pollinated by butterflies
+psychophobe			Relatif à la psychophobie.
+psychophobes			Pluriel de psychophobe.
+psychophobie			Forme de et d’ à l’encontre d’un trouble ou d’une condition mentale qu
+psychophobies			Pluriel de psychophobie.
+psychophysicien		noun	psychophysician	/psi.kɔ.fi.zi.sjɛ̃/
+psychophysicienne	psychophysicien	noun	psychophysician	/psi.kɔ.fi.zi.sjɛ̃/
+psychophysiciennes			Pluriel de psychophysicienne.
+psychophysiciens	psychophysicien	noun	psychophysician	/psi.kɔ.fi.zi.sjɛ̃/
+psychophysiologie		noun	psychophysiology	/psi.kɔ.fi.zjɔ.lɔ.ʒi/
+psychophysiologies			Pluriel de psychophysiologie.
+psychophysiologique		adj	psychophysiological	/psi.kɔ.fi.zjɔ.lɔ.ʒik/
+psychophysiologiques	psychophysiologique	adj	psychophysiological	/psi.kɔ.fi.zjɔ.lɔ.ʒik/
+psychophysiologiste		noun	psychopsychologist	/psi.kɔ.fi.zjɔ.lɔ.ʒist/
+psychophysiologistes	psychophysiologiste	noun	psychopsychologist	/psi.kɔ.fi.zjɔ.lɔ.ʒist/
+psychophysique		adj	psychophysical	/psi.kɔ.fi.zik/
+psychophysiques	psychophysique	adj	psychophysical	/psi.kɔ.fi.zik/
+psychoplasticité		noun	psychoplasticity	/psi.kɔ.plas.ti.si.te/
+psychoplasticités	psychoplasticité	noun	psychoplasticity	/psi.kɔ.plas.ti.si.te/
+psychoplastogène			Substance produisant des effets rapides et durables sur la structure e
+psychoplastogènes			Pluriel de psychoplastogène.
+psychopolitique		noun	psychopolitics	/psi.kɔ.pɔ.li.tik/
+psychopolitiques	psychopolitique	noun	psychopolitics	/psi.kɔ.pɔ.li.tik/
+psychopompe		noun	psychopomp	/psi.kɔ.pɔ̃p/
+psychopompes	psychopompe	noun	psychopomp	/psi.kɔ.pɔ̃p/
+psychopop			Discours prenant généralement la forme de livres ou d'articles de revu
+psychopraticien			Celui qui est professionnel de la psychothérapie.
+psychopraticienne			Celle qui est professionnelle de la psychothérapie.
+psychopraticiennes			Pluriel de psychopraticienne.
+psychopraticiens			Pluriel de psychopraticien.
+psychoprophylactique		adj	psychoprophylactic	/psi.kɔ.pʁɔ.fi.lak.tik/
+psychoprophylactiques	psychoprophylactique	adj	psychoprophylactic	/psi.kɔ.pʁɔ.fi.lak.tik/
+psychorigide		adj	psychorigid	/psi.kɔ.ʁi.ʒid/
+psychorigides	psychorigide	adj	psychorigid	/psi.kɔ.ʁi.ʒid/
+psychorigidifia			Troisième personne du singulier du passé simple de psychorigidifier.
+psychorigidifiai			Première personne du singulier du passé simple de psychorigidifier.
+psychorigidifiaient			Troisième personne du pluriel de l’indicatif imparfait de psychorigidi
+psychorigidifiais			Première personne du singulier de l’indicatif imparfait de psychorigid
+psychorigidifiait			Troisième personne du singulier de l’indicatif imparfait de psychorigi
+psychorigidifiâmes			Première personne du pluriel du passé simple de psychorigidifier.
+psychorigidifiant			Participe présent de psychorigidifier.
+psychorigidifias			Deuxième personne du singulier du passé simple de psychorigidifier.
+psychorigidifiasse			Première personne du singulier de l’imparfait du subjonctif de psychor
+psychorigidifiassent			Troisième personne du pluriel de l’imparfait du subjonctif de psychori
+psychorigidifiasses			Deuxième personne du singulier de l’imparfait du subjonctif de psychor
+psychorigidifiassiez			Deuxième personne du pluriel de l’imparfait du subjonctif de psychorig
+psychorigidifiassions			Première personne du pluriel de l’imparfait du subjonctif de psychorig
+psychorigidifiât			Troisième personne du singulier de l’imparfait du subjonctif de psycho
+psychorigidifiâtes			Deuxième personne du pluriel du passé simple de psychorigidifier.
+psychorigidifie			Première personne du singulier de l’indicatif présent de psychorigidif
+psychorigidifié			Participe passé masculin singulier de psychorigidifier.
+psychorigidifiée			Participe passé féminin singulier de psychorigidifier.
+psychorigidifiées			Participe passé féminin pluriel de psychorigidifier.
+psychorigidifient			Troisième personne du pluriel de l’indicatif présent de psychorigidifi
+psychorigidifier			Donner un caractère psychorigide à.
+psychorigidifiera			Troisième personne du singulier du futur de psychorigidifier.
+psychorigidifierai			Première personne du singulier du futur de psychorigidifier.
+psychorigidifieraient			Troisième personne du pluriel du conditionnel présent de psychorigidif
+psychorigidifierais			Première personne du singulier du conditionnel présent de psychorigidi
+psychorigidifierait			Troisième personne du singulier du conditionnel présent de psychorigid
+psychorigidifieras			Deuxième personne du singulier du futur de psychorigidifier.
+psychorigidifièrent			Troisième personne du pluriel du passé simple de psychorigidifier.
+psychorigidifierez			Deuxième personne du pluriel du futur de psychorigidifier.
+psychorigidifieriez			Deuxième personne du pluriel du conditionnel présent de psychorigidifi
+psychorigidifierions			Première personne du pluriel du conditionnel présent de psychorigidifi
+psychorigidifierons			Première personne du pluriel du futur de psychorigidifier.
+psychorigidifieront			Troisième personne du pluriel du futur de psychorigidifier.
+psychorigidifies			Deuxième personne du singulier de l’indicatif présent de psychorigidif
+psychorigidifiés			Participe passé masculin pluriel de psychorigidifier.
+psychorigidifiez			Deuxième personne du pluriel de l’indicatif présent de psychorigidifie
+psychorigidifiiez			Deuxième personne du pluriel de l’indicatif imparfait de psychorigidif
+psychorigidifiions			Première personne du pluriel de l’indicatif imparfait de psychorigidif
+psychorigidifions			Première personne du pluriel de l’indicatif présent de psychorigidifie
+psychorigidité		noun	psychorigidity	/psi.kɔ.ʁi.ʒi.di.te/
+psychorigidités	psychorigidité	noun	psychorigidity	/psi.kɔ.ʁi.ʒi.di.te/
+psychos			Pluriel de psycho.
+psychose		noun	psychosis	/psi.koz/
+psychose maniaco-dépressive			Ancien nom de trouble bipolaire.
+psychose maniacodépressive			Ancien nom de trouble bipolaire.
+psychosensoriel		adj	psychosensorial	/psi.kɔ.sɑ̃.sɔ.ʁjɛl/
+psychosensorielle	psychosensoriel	adj	psychosensorial	/psi.kɔ.sɑ̃.sɔ.ʁjɛl/
+psychosensorielles	psychosensoriel	adj	psychosensorial	/psi.kɔ.sɑ̃.sɔ.ʁjɛl/
+psychosensoriels	psychosensoriel	adj	psychosensorial	/psi.kɔ.sɑ̃.sɔ.ʁjɛl/
+psychosensorimoteur			Qui fait croire par illusion à des malades mentaux qu'ils sont en cont
+psychosensorimoteurs			Pluriel de psychosensorimoteur.
+psychoses	psychose	noun	psychosis	/psi.koz/
+psychoses maniaco-dépressives			Pluriel de psychose maniaco-dépressive.
+psychoses maniacodépressives			Pluriel de psychose maniacodépressive.
+psychosexologue			Sexologue utilisant la psychologie pour aider leurs clients.
+psychosexologues			Pluriel de psychosexologue.
+psychosexuel			Relatif aux aspects psychique et sexuel.
+psychosexuelle			Féminin singulier de psychosexuel.
+psychosexuelles			Féminin pluriel de psychosexuel.
+psychosexuels			Masculin pluriel de psychosexuel.
+psychosocial		adj	psychosocial	/psi.kɔ.sɔ.sjal/
+psychosociale	psychosocial	adj	psychosocial	/psi.kɔ.sɔ.sjal/
+psychosociales	psychosocial	adj	psychosocial	/psi.kɔ.sɔ.sjal/
+psychosocialisa			Troisième personne du singulier du passé simple de psychosocialiser.
+psychosocialisai			Première personne du singulier du passé simple de psychosocialiser.
+psychosocialisaient			Troisième personne du pluriel de l’indicatif imparfait de psychosocial
+psychosocialisais			Première personne du singulier de l’indicatif imparfait de psychosocia
+psychosocialisait			Troisième personne du singulier de l’indicatif imparfait de psychosoci
+psychosocialisâmes			Première personne du pluriel du passé simple de psychosocialiser.
+psychosocialisant			Participe présent de psychosocialiser.
+psychosocialisas			Deuxième personne du singulier du passé simple de psychosocialiser.
+psychosocialisasse			Première personne du singulier de l’imparfait du subjonctif de psychos
+psychosocialisassent			Troisième personne du pluriel de l’imparfait du subjonctif de psychoso
+psychosocialisasses			Deuxième personne du singulier de l’imparfait du subjonctif de psychos
+psychosocialisassiez			Deuxième personne du pluriel de l’imparfait du subjonctif de psychosoc
+psychosocialisassions			Première personne du pluriel de l’imparfait du subjonctif de psychosoc
+psychosocialisât			Troisième personne du singulier de l’imparfait du subjonctif de psycho
+psychosocialisâtes			Deuxième personne du pluriel du passé simple de psychosocialiser.
+psychosocialise			Première personne du singulier de l’indicatif présent de psychosociali
+psychosocialisé			Participe passé masculin singulier de psychosocialiser.
+psychosocialisée			Participe passé féminin singulier de psychosocialiser.
+psychosocialisées			Participe passé féminin pluriel de psychosocialiser.
+psychosocialisent			Troisième personne du pluriel de l’indicatif présent de psychosocialis
+psychosocialiser			Donner un caractère psychosocial à.
+psychosocialisera			Troisième personne du singulier du futur de psychosocialiser.
+psychosocialiserai			Première personne du singulier du futur de psychosocialiser.
+psychosocialiseraient			Troisième personne du pluriel du conditionnel présent de psychosociali
+psychosocialiserais			Première personne du singulier du conditionnel présent de psychosocial
+psychosocialiserait			Troisième personne du singulier du conditionnel présent de psychosocia
+psychosocialiseras			Deuxième personne du singulier du futur de psychosocialiser.
+psychosocialisèrent			Troisième personne du pluriel du passé simple de psychosocialiser.
+psychosocialiserez			Deuxième personne du pluriel du futur de psychosocialiser.
+psychosocialiseriez			Deuxième personne du pluriel du conditionnel présent de psychosocialis
+psychosocialiserions			Première personne du pluriel du conditionnel présent de psychosocialis
+psychosocialiserons			Première personne du pluriel du futur de psychosocialiser.
+psychosocialiseront			Troisième personne du pluriel du futur de psychosocialiser.
+psychosocialises			Deuxième personne du singulier de l’indicatif présent de psychosociali
+psychosocialisés			Participe passé masculin pluriel de psychosocialiser.
+psychosocialisez			Deuxième personne du pluriel de l’indicatif présent de psychosocialise
+psychosocialisiez			Deuxième personne du pluriel de l’indicatif imparfait de psychosociali
+psychosocialisions			Première personne du pluriel de l’indicatif imparfait de psychosociali
+psychosocialisons			Première personne du pluriel de l’indicatif présent de psychosocialise
+psychosociaux	psychosocial	adj	psychosocial	/psi.kɔ.sɔ.sjal/
+psychosociologie			Psychologie sociale.
+psychosociologies			Pluriel de psychosociologie.
+psychosociologique			Relatif à la psychosociologie.
+psychosociologiques			Pluriel de psychosociologique.
+psychosociologisa			Troisième personne du singulier du passé simple de psychosociologiser.
+psychosociologisai			Première personne du singulier du passé simple de psychosociologiser.
+psychosociologisaient			Troisième personne du pluriel de l’indicatif imparfait de psychosociol
+psychosociologisais			Première personne du singulier de l’indicatif imparfait de psychosocio
+psychosociologisait			Troisième personne du singulier de l’indicatif imparfait de psychosoci
+psychosociologisâmes			Première personne du pluriel du passé simple de psychosociologiser.
+psychosociologisant			Participe présent de psychosociologiser.
+psychosociologisas			Deuxième personne du singulier du passé simple de psychosociologiser.
+psychosociologisasse			Première personne du singulier de l’imparfait du subjonctif de psychos
+psychosociologisassent			Troisième personne du pluriel de l’imparfait du subjonctif de psychoso
+psychosociologisasses			Deuxième personne du singulier de l’imparfait du subjonctif de psychos
+psychosociologisassiez			Deuxième personne du pluriel de l’imparfait du subjonctif de psychosoc
+psychosociologisassions			Première personne du pluriel de l’imparfait du subjonctif de psychosoc
+psychosociologisât			Troisième personne du singulier de l’imparfait du subjonctif de psycho
+psychosociologisâtes			Deuxième personne du pluriel du passé simple de psychosociologiser.
+psychosociologise			Première personne du singulier de l’indicatif présent de psychosociolo
+psychosociologisé			Participe passé masculin singulier de psychosociologiser.
+psychosociologisée			Participe passé féminin singulier de psychosociologiser.
+psychosociologisées			Participe passé féminin pluriel de psychosociologiser.
+psychosociologisent			Troisième personne du pluriel de l’indicatif présent de psychosociolog
+psychosociologiser			Donner un caractère psychosociologique à.
+psychosociologisera			Troisième personne du singulier du futur de psychosociologiser.
+psychosociologiserai			Première personne du singulier du futur de psychosociologiser.
+psychosociologiseraient			Troisième personne du pluriel du conditionnel présent de psychosociolo
+psychosociologiserais			Première personne du singulier du conditionnel présent de psychosociol
+psychosociologiserait			Troisième personne du singulier du conditionnel présent de psychosocio
+psychosociologiseras			Deuxième personne du singulier du futur de psychosociologiser.
+psychosociologisèrent			Troisième personne du pluriel du passé simple de psychosociologiser.
+psychosociologiserez			Deuxième personne du pluriel du futur de psychosociologiser.
+psychosociologiseriez			Deuxième personne du pluriel du conditionnel présent de psychosociolog
+psychosociologiserions			Première personne du pluriel du conditionnel présent de psychosociolog
+psychosociologiserons			Première personne du pluriel du futur de psychosociologiser.
+psychosociologiseront			Troisième personne du pluriel du futur de psychosociologiser.
+psychosociologises			Deuxième personne du singulier de l’indicatif présent de psychosociolo
+psychosociologisés			Participe passé masculin pluriel de psychosociologiser.
+psychosociologisez			Deuxième personne du pluriel de l’indicatif présent de psychosociologi
+psychosociologisiez			Deuxième personne du pluriel de l’indicatif imparfait de psychosociolo
+psychosociologisions			Première personne du pluriel de l’indicatif imparfait de psychosociolo
+psychosociologisons			Première personne du pluriel de l’indicatif présent de psychosociologi
+psychosociologue		noun	psychosociologist	/psi.kɔ.sɔ.sjɔ.lɔɡ/
+psychosociologues	psychosociologue	noun	psychosociologist	/psi.kɔ.sɔ.sjɔ.lɔɡ/
+psychosomaticien			Spécialiste de psychosomatique.
+psychosomaticiens			Pluriel de psychosomaticien.
+psychosomatique		adj	psychosomatic (of physical effects with mental causes)	/psi.kɔ.sɔ.ma.tik/
+psychosomatiques	psychosomatique	adj	psychosomatic (of physical effects with mental causes)	/psi.kɔ.sɔ.ma.tik/
+psychosomatisa		flex-verb	Troisième personne du singulier du passé simple du verbe psychosomatis
+psychosomatisai		flex-verb	Première personne du singulier du passé simple du verbe psychosomatise
+psychosomatisaient		flex-verb	Troisième personne du pluriel de l'indicatif imparfait du verbe psycho
+psychosomatisais		flex-verb	Première personne du singulier de l'indicatif imparfait du verbe psych
+psychosomatisait		flex-verb	Troisième personne du singulier de l'indicatif imparfait du verbe psyc
+psychosomatisâmes		flex-verb	Première personne du pluriel du passé simple du verbe psychosomatiser.
+psychosomatisant		flex-verb	Participe présent du verbe psychosomatiser.
+psychosomatisas		flex-verb	Deuxième personne du singulier du passé simple du verbe psychosomatise
+psychosomatisasse		flex-verb	Première personne du singulier de l'imparfait du subjonctif du verbe p
+psychosomatisassent		flex-verb	Troisième personne du pluriel de l'imparfait du subjonctif du verbe ps
+psychosomatisasses		flex-verb	Deuxième personne du singulier de l'imparfait du subjonctif du verbe p
+psychosomatisassiez		flex-verb	Deuxième personne du pluriel de l'imparfait du subjonctif du verbe psy
+psychosomatisassions		flex-verb	Première personne du pluriel de l'imparfait du subjonctif du verbe psy
+psychosomatisât		flex-verb	Troisième personne du singulier de l'imparfait du subjonctif du verbe 
+psychosomatisâtes		flex-verb	Deuxième personne du pluriel du passé simple du verbe psychosomatiser.
+psychosomatise		flex-verb	Première personne du singulier de l'indicatif présent du verbe psychos
+psychosomatisé		flex-verb	Participe passé masculin singulier du verbe psychosomatiser.
+psychosomatisée			Participe passé féminin singulier de psychosomatiser.
+psychosomatisées			Participe passé féminin pluriel de psychosomatiser.
+psychosomatisent		flex-verb	Troisième personne du pluriel de l'indicatif présent du verbe psychoso
+psychosomatiser		V	Avoir des troubles physiques causés par des problèmes psychologiques.
+psychosomatisera		flex-verb	Troisième personne du singulier du futur du verbe psychosomatiser.
+psychosomatiserai		flex-verb	Première personne du singulier du futur du verbe psychosomatiser.
+psychosomatiseraient		flex-verb	Troisième personne du pluriel du conditionnel présent du verbe psychos
+psychosomatiserais		flex-verb	Première personne du singulier du conditionnel présent du verbe psycho
+psychosomatiserait		flex-verb	Troisième personne du singulier du conditionnel présent du verbe psych
+psychosomatiseras		flex-verb	Deuxième personne du singulier du futur du verbe psychosomatiser.
+psychosomatisèrent		flex-verb	Troisième personne du pluriel du passé simple du verbe psychosomatiser
+psychosomatiserez		flex-verb	Deuxième personne du pluriel du futur du verbe psychosomatiser.
+psychosomatiseriez		flex-verb	Deuxième personne du pluriel du conditionnel présent du verbe psychoso
+psychosomatiserions		flex-verb	Première personne du pluriel du conditionnel présent du verbe psychoso
+psychosomatiserons		flex-verb	Première personne du pluriel du futur du verbe psychosomatiser.
+psychosomatiseront		flex-verb	Troisième personne du pluriel du futur du verbe psychosomatiser.
+psychosomatises		flex-verb	Deuxième personne du singulier de l'indicatif présent du verbe psychos
+psychosomatisés			Participe passé masculin pluriel de psychosomatiser.
+psychosomatisez		flex-verb	Deuxième personne du pluriel de l'indicatif présent du verbe psychosom
+psychosomatisiez		flex-verb	Deuxième personne du pluriel de l'indicatif imparfait du verbe psychos
+psychosomatisions		flex-verb	Première personne du pluriel de l'indicatif imparfait du verbe psychos
+psychosomatisons		flex-verb	Première personne du pluriel de l'indicatif présent du verbe psychosom
+psychosouple			Qui, mentalement, fait preuve de souplesse, d’autocritique, de fantais
+psychosouples			Pluriel de psychosouple.
+psychostasie		N	Jugement divin d'un défunt dans les religions.
+psychostasies			Pluriel de psychostasie.
+psychostimulant			Qui stimule le fonctionnement du cerveau.
+psychostimulante			Féminin singulier de psychostimulant.
+psychostimulantes			Féminin pluriel de psychostimulant.
+psychostimulants			Masculin pluriel de psychostimulant.
+psychosynthèse		noun	psychosynthesis	/psi.kɔ.sɛ̃.tɛz/
+psychosynthèses	psychosynthèse	noun	psychosynthesis	/psi.kɔ.sɛ̃.tɛz/
+psychosynthétique			Relatif à la psychosynthèse.
+psychosynthétiques			Pluriel de psychosynthétique.
+psychota		flex-verb	Troisième personne du singulier du passé simple du verbe psychoter.
+psychotai		flex-verb	Première personne du singulier du passé simple du verbe psychoter.
+psychotaient		flex-verb	Troisième personne du pluriel de l'indicatif imparfait du verbe psycho
+psychotais		flex-verb	Première personne du singulier de l'indicatif imparfait du verbe psych
+psychotait		flex-verb	Troisième personne du singulier de l'indicatif imparfait du verbe psyc
+psychotâmes		flex-verb	Première personne du pluriel du passé simple du verbe psychoter.
+psychotant		flex-verb	Participe présent du verbe psychoter.
+psychotas		flex-verb	Deuxième personne du singulier du passé simple du verbe psychoter.
+psychotasse		flex-verb	Première personne du singulier de l'imparfait du subjonctif du verbe p
+psychotassent		flex-verb	Troisième personne du pluriel de l'imparfait du subjonctif du verbe ps
+psychotasses		flex-verb	Deuxième personne du singulier de l'imparfait du subjonctif du verbe p
+psychotassiez		flex-verb	Deuxième personne du pluriel de l'imparfait du subjonctif du verbe psy
+psychotassions		flex-verb	Première personne du pluriel de l'imparfait du subjonctif du verbe psy
+psychotât		flex-verb	Troisième personne du singulier de l'imparfait du subjonctif du verbe 
+psychotâtes		flex-verb	Deuxième personne du pluriel du passé simple du verbe psychoter.
+psychote		flex-verb	Première personne du singulier de l'indicatif présent du verbe psychot
+psychoté		flex-verb	Participe passé masculin singulier du verbe psychoter.
+psychotechnicien		noun	psychotechnician	/psi.kɔ.tɛk.ni.sjɛ̃/
+psychotechnicienne	psychotechnicien	noun	psychotechnician	/psi.kɔ.tɛk.ni.sjɛ̃/
+psychotechniciennes	psychotechnicienne	noun	psychotechnician	/psi.kɔ.tɛk.ni.sjɛn/
+psychotechniciens	psychotechnicien	noun	psychotechnician	/psi.kɔ.tɛk.ni.sjɛ̃/
+psychotechnique		adj	psychotechnic	/psi.kɔ.tɛk.nik/
+psychotechniques	psychotechnique	adj	psychotechnic	/psi.kɔ.tɛk.nik/
+psychotent		flex-verb	Troisième personne du pluriel de l'indicatif présent du verbe psychote
+psychoter		verb	to be paranoid; to overreact
+psychotera		flex-verb	Troisième personne du singulier du futur du verbe psychoter.
+psychoterai		flex-verb	Première personne du singulier du futur du verbe psychoter.
+psychoteraient		flex-verb	Troisième personne du pluriel du conditionnel présent du verbe psychot
+psychoterais		flex-verb	Première personne du singulier du conditionnel présent du verbe psycho
+psychoterait		flex-verb	Troisième personne du singulier du conditionnel présent du verbe psych
+psychoteras		flex-verb	Deuxième personne du singulier du futur du verbe psychoter.
+psychotèrent		flex-verb	Troisième personne du pluriel du passé simple du verbe psychoter.
+psychoterez		flex-verb	Deuxième personne du pluriel du futur du verbe psychoter.
+psychoteriez		flex-verb	Deuxième personne du pluriel du conditionnel présent du verbe psychote
+psychoterions		flex-verb	Première personne du pluriel du conditionnel présent du verbe psychote
+psychoterons		flex-verb	Première personne du pluriel du futur du verbe psychoter.
+psychoteront		flex-verb	Troisième personne du pluriel du futur du verbe psychoter.
+psychoterreur			Harcèlement moral.
+psychoterreurs			Pluriel de psychoterreur.
+psychotes		flex-verb	Deuxième personne du singulier de l'indicatif présent du verbe psychot
+psychotest			Test psychologique effectué lors d’un entretien d’embauche.
+psychotests			Pluriel de psychotest.
+psychotez		flex-verb	Deuxième personne du pluriel de l'indicatif présent du verbe psychoter
+psychothérapeute		noun	psychotherapist	/psi.kɔ.te.ʁa.pøt/
+psychothérapeutes	psychothérapeute	noun	psychotherapist	/psi.kɔ.te.ʁa.pøt/
+psychothérapeutique			Relatif à la psychothérapie.
+psychothérapeutiques			Pluriel de psychothérapeutique.
+psychothérapie		noun	psychotherapy	/psi.kɔ.te.ʁa.pi/
+psychothérapies	psychothérapie	noun	psychotherapy	/psi.kɔ.te.ʁa.pi/
+psychothérapique			Relatif à la psychothérapie.
+psychothérapiques			Pluriel de psychothérapique.
+psychotiez		flex-verb	Deuxième personne du pluriel de l'indicatif imparfait du verbe psychot
+psychotions		flex-verb	Première personne du pluriel de l'indicatif imparfait du verbe psychot
+psychotique		adj	psychotic	/psi.kɔ.tik/
+psychotiques	psychotique	adj	psychotic	/psi.kɔ.tik/
+psychotisa			Troisième personne du singulier du passé simple du verbe psychotiser.
+psychotisai			Première personne du singulier du passé simple du verbe psychotiser.
+psychotisaient			Troisième personne du pluriel de l’indicatif imparfait du verbe psycho
+psychotisais			Première personne du singulier de l’indicatif imparfait du verbe psych
+psychotisait			Troisième personne du singulier de l’indicatif imparfait du verbe psyc
+psychotisâmes			Première personne du pluriel du passé simple du verbe psychotiser.
+psychotisant			Participe présent du verbe psychotiser.
+psychotisas			Deuxième personne du singulier du passé simple du verbe psychotiser.
+psychotisasse			Première personne du singulier de l’imparfait du subjonctif du verbe p
+psychotisassent			Troisième personne du pluriel de l’imparfait du subjonctif du verbe ps
+psychotisasses			Deuxième personne du singulier de l’imparfait du subjonctif du verbe p
+psychotisassiez			Deuxième personne du pluriel de l’imparfait du subjonctif du verbe psy
+psychotisassions			Première personne du pluriel de l’imparfait du subjonctif du verbe psy
+psychotisât			Troisième personne du singulier de l’imparfait du subjonctif du verbe 
+psychotisâtes			Deuxième personne du pluriel du passé simple du verbe psychotiser.
+psychotise			Première personne du singulier de l’indicatif présent du verbe psychot
+psychotisé			Participe passé masculin singulier du verbe psychotiser.
+psychotisée			Participe passé féminin singulier du verbe psychotiser.
+psychotisées			Participe passé féminin pluriel du verbe psychotiser.
+psychotisent			Troisième personne du pluriel de l’indicatif présent du verbe psychoti
+psychotiser			Rendre psychotique.
+psychotisera			Troisième personne du singulier du futur du verbe psychotiser.
+psychotiserai			Première personne du singulier du futur du verbe psychotiser.
+psychotiseraient			Troisième personne du pluriel du conditionnel présent du verbe psychot
+psychotiserais			Première personne du singulier du conditionnel présent du verbe psycho
+psychotiserait			Troisième personne du singulier du conditionnel présent du verbe psych
+psychotiseras			Deuxième personne du singulier du futur du verbe psychotiser.
+psychotisèrent			Troisième personne du pluriel du passé simple du verbe psychotiser.
+psychotiserez			Deuxième personne du pluriel du futur du verbe psychotiser.
+psychotiseriez			Deuxième personne du pluriel du conditionnel présent du verbe psychoti
+psychotiserions			Première personne du pluriel du conditionnel présent du verbe psychoti
+psychotiserons			Première personne du pluriel du futur du verbe psychotiser.
+psychotiseront			Troisième personne du pluriel du futur du verbe psychotiser.
+psychotises			Deuxième personne du singulier de l’indicatif présent du verbe psychot
+psychotisés			Participe passé masculin pluriel du verbe psychotiser.
+psychotisez			Deuxième personne du pluriel de l’indicatif présent du verbe psychotis
+psychotisiez			Deuxième personne du pluriel de l’indicatif imparfait du verbe psychot
+psychotisions			Première personne du pluriel de l’indicatif imparfait du verbe psychot
+psychotisons			Première personne du pluriel de l’indicatif présent du verbe psychotis
+psychotons		flex-verb	Première personne du pluriel de l'indicatif présent du verbe psychoter
+psychotrauma			Trauma qui touche le psychisme.
+psychotraumas			Pluriel de psychotrauma.
+psychotraumatique			Relatif à un psychotraumatisme.
+psychotraumatiques			Pluriel de psychotraumatique.
+psychotraumatisé			Atteint d’un ou de psychotraumatismes.
+psychotraumatisée			Féminin singulier de psychotraumatisé.
+psychotraumatisées			Féminin pluriel de psychotraumatisé.
+psychotraumatisés			Masculin pluriel de psychotraumatisé.
+psychotraumatisme			Dommage d'ordre psychologique résultant d'un événement dramatique subi
+psychotraumatismes			Pluriel de psychotraumatisme.
+psychotraumatologie			Étude des troubles psychiques engendrés par les traumatismes physiques
+psychotraumatologies			Pluriel de psychotraumatologie.
+psychotraumatologique			Relatif à la psychotraumatologie.
+psychotraumatologiques			Pluriel de psychotraumatologique.
+psychotraumatologue			Médecin psychiatre spécialiste en psychotraumatologie.
+psychotraumatologues			Pluriel de psychotraumatologue.
+psychotrope		adj	psychotropic	/psi.kɔ.tʁɔp/
+psychotropes	psychotrope	adj	psychotropic	/psi.kɔ.tʁɔp/
+psychotropisa			Troisième personne du singulier du passé simple de psychotropiser.
+psychotropisai			Première personne du singulier du passé simple de psychotropiser.
+psychotropisaient			Troisième personne du pluriel de l’indicatif imparfait de psychotropis
+psychotropisais			Première personne du singulier de l’indicatif imparfait de psychotropi
+psychotropisait			Troisième personne du singulier de l’indicatif imparfait de psychotrop
+psychotropisâmes			Première personne du pluriel du passé simple de psychotropiser.
+psychotropisant			Participe présent de psychotropiser.
+psychotropisas			Deuxième personne du singulier du passé simple de psychotropiser.
+psychotropisasse			Première personne du singulier de l’imparfait du subjonctif de psychot
+psychotropisassent			Troisième personne du pluriel de l’imparfait du subjonctif de psychotr
+psychotropisasses			Deuxième personne du singulier de l’imparfait du subjonctif de psychot
+psychotropisassiez			Deuxième personne du pluriel de l’imparfait du subjonctif de psychotro
+psychotropisassions			Première personne du pluriel de l’imparfait du subjonctif de psychotro
+psychotropisât			Troisième personne du singulier de l’imparfait du subjonctif de psycho
+psychotropisâtes			Deuxième personne du pluriel du passé simple de psychotropiser.
+psychotropise			Première personne du singulier de l’indicatif présent de psychotropise
+psychotropisé			Participe passé masculin singulier de psychotropiser.
+psychotropisée			Participe passé féminin singulier de psychotropiser.
+psychotropisées			Participe passé féminin pluriel de psychotropiser.
+psychotropisent			Troisième personne du pluriel de l’indicatif présent de psychotropiser
+psychotropiser			Traiter aux psychotropes.
+psychotropisera			Troisième personne du singulier du futur de psychotropiser.
+psychotropiserai			Première personne du singulier du futur de psychotropiser.
+psychotropiseraient			Troisième personne du pluriel du conditionnel présent de psychotropise
+psychotropiserais			Première personne du singulier du conditionnel présent de psychotropis
+psychotropiserait			Troisième personne du singulier du conditionnel présent de psychotropi
+psychotropiseras			Deuxième personne du singulier du futur de psychotropiser.
+psychotropisèrent			Troisième personne du pluriel du passé simple de psychotropiser.
+psychotropiserez			Deuxième personne du pluriel du futur de psychotropiser.
+psychotropiseriez			Deuxième personne du pluriel du conditionnel présent de psychotropiser
+psychotropiserions			Première personne du pluriel du conditionnel présent de psychotropiser
+psychotropiserons			Première personne du pluriel du futur de psychotropiser.
+psychotropiseront			Troisième personne du pluriel du futur de psychotropiser.
+psychotropises			Deuxième personne du singulier de l’indicatif présent de psychotropise
+psychotropisés			Participe passé masculin pluriel de psychotropiser.
+psychotropisez			Deuxième personne du pluriel de l’indicatif présent de psychotropiser.
+psychotropisiez			Deuxième personne du pluriel de l’indicatif imparfait de psychotropise
+psychotropisions			Première personne du pluriel de l’indicatif imparfait de psychotropise
+psychotropisons			Première personne du pluriel de l’indicatif présent de psychotropiser.
+psychoverbiage			Pratique prétendant être de la psychologie.
+psychoverbiages			Pluriel de psychoverbiage.
+psychro-		prefix	psychro-
+psychrolabile			Qualifie une dormance levée par le froid.
+psychrolabiles			Pluriel de psychrolabile.
+psychromètre		N	Instrument de mesure composé de deux thermomètres, l'un sec et l'autre
+psychromètres			Pluriel de psychromètre.
+psychrométrie		N	Domaine scientifique concernant la détermination des caractéristiques 
+psychrométrique		Adj	Qui a rapport à la psychrométrie.
+psychrométriques			Pluriel de psychrométrique.
+psychronose			Maladie causée par l’action du froid.
+psychronoses			Pluriel de psychronose.
+psychrophile		adj	psychrophilous	/psi.kʁɔ.fil/
+psychrophiles	psychrophile	adj	psychrophilous	/psi.kʁɔ.fil/
+psychrophore			Appareil constitué de tiges métalliques refroidies par la circulation 
+psychrophores			Pluriel de psychrophore.
+psychroplanète			Planète dont la température à la surface se situe entre -50°C et 0°C.
+psychroplanètes			Pluriel de psychroplanète.
+psychrotrophe		Adj	Qualifie des organismes vivants qui peut se développer à de basses tem
+psychrotrophes			Pluriel de psychrotrophe.
+PsyEN			Psychologue de l’Éducation nationale.
+psykk			psychanalyste ; variante orthographique de psyKK.
+psykks			Pluriel de psykk.
+psylle		noun	during Roman times, a member of a tribe from Libya who were said to ch	/psil/
+psylles	psylle	noun	during Roman times, a member of a tribe from Libya who were said to ch	/psil/
+psyllium			Nom de divers plantains (Plantago spp.).
+psyllium blond			Nom usuel de Plantago ovata, plante de la famille des Plantaginaceae d
+psyllium brun			Nom usuel de Plantago afra L. variété de plantain, plante annuelle de 
+psyllium de Provence			Autre nom de psyllium brun.
+psylliums			Pluriel de psyllium.
+psylliums blonds			Pluriel de psyllium blond.
+psylliums bruns			Pluriel de psyllium brun.
+psyprog			Sous-genre musical de la trance psychédélique ayant émergé au milieu d
+PsyReg			Registre suisse des professionnels reconnus en psychologie.
+psys	psy	noun	clipping of psychiatre (“psychiatrist”); shrink	/psi/
+psytrance			Musique électronique caractérisée par un rythme soutenu et des mélodie
+psytrance progressive			Sous-genre musical de la trance psychédélique ayant émergé au milieu d
+Psyttalia			Île inhabitée du golfe Saronique située entre le port du Pirée et la p
+Pszczyna			Ville de appartenant à la voïvodie de Silésie dans le sud de la Pologn
+PT			Symbole du pétatesla, unité de mesure d’induction magnétique du Systèm
+Pt			Symbole chimique du platine.
+pt			Code ISO 639-1 (alpha-2) du portugais.
+pt1	putain	noun	whore, hooker	/py.tɛ̃/
+PTAC			Poids total qu’un véhicule (avec son chargement, le conducteur et les 
+Ptah			Démiurge de Memphis, dieu des artisans et des architectes, dans la myt
+ptah		NP	Démiurge de Memphis, dieu des artisans et des architectes, dans la myt
+ptarmigan		N	Un des noms du lagopède.
+ptarmigans			Pluriel de ptarmigan.
+ptarmique		N	Plante dont les feuilles et les fleurs ont été employées comme sternut
+ptarmiques			Pluriel de ptarmique.
+ptarmomancie			Divination par les éternuements, considérés autrefois dans la Grèce an
+ptarmomancies			Pluriel de ptarmomancie.
+ptarmoscopie		noun	ptarmoscopy	/ptaʁ.mɔs.kɔ.pi/
+ptarmoscopies	ptarmoscopie	noun	ptarmoscopy	/ptaʁ.mɔs.kɔ.pi/
+PTC			Liquide pour cigarette électronique contenant 90% de THC.
+PTDR	ptdr	intj	initialism of pété de rire (literally “exploded from laughter”), appro
+ptdr		intj	initialism of pété de rire (literally “exploded from laughter”), appro
+Pte			Présidente (titre).
+pte			Abréviation de porte dans les toponymes ou noms d’institution.
+ptélée			Plante dicotylédone, de la famille des Rutacées, ayant pour type la pt
+ptélées			Pluriel de ptélée.
+pténorophobie		N	Peur anormale des chatouillis faits avec des plumes.
+ptér-			(devant une voyelle). Sert à former les mots en rapport avec les ailes
+ptéranodon			Genre de ptérosaure du Crétacé.
+ptéranodons			Pluriel de ptéranodon.
+ptère			Partie ascendante de la grande aile du sphénoïde, comprise entre le fr
+ptérergate			Chez les fourmis, ouvrière qui est de forme normale, notamment au nive
+ptérergates			Pluriel de ptérergate.
+ptères			Pluriel de ptère.
+ptéridaie			Peuplement de fougères aigles.
+ptéridaies			Pluriel de ptéridaie.
+ptéride		N	Plante de la famille des fougères.
+ptérides			Pluriel de ptéride.
+ptéridie		N	Fruit entouré d'une aile membraneuse. On dit aussi samare.
+ptéridies		flex-nom	Pluriel de ptéridie.
+ptéridine		noun	pteridine
+ptéridines	ptéridine	noun	pteridine
+ptéridisme			Intoxication des animaux herbivores par la fougère aigle (Pteridium aq
+ptéridismes			Pluriel de ptéridisme.
+ptérido-			Préfixe exprimant l’idée d'une relation avec les fougères.
+ptéridographe		noun	pteridologist
+ptéridographes	ptéridographe	noun	pteridologist
+ptéridologie			Discipline qui étudie les ptéridophytes.
+ptéridologique			Relatif à la ptéridologie.
+ptéridologiques			Pluriel de ptéridologique.
+ptéridophore			Espèce de passereau, paradisier de Nouvelle-Guinée, dont les mâles por
+ptéridophores			Pluriel de ptéridophore.
+ptéridophyte		noun	pteridophyte	/pte.ʁi.dɔ.fit/
+ptéridophytes	ptéridophyte	noun	pteridophyte	/pte.ʁi.dɔ.fit/
+ptéridospermée		noun	pteridosperm
+ptéridospermées	ptéridospermée	noun	pteridosperm
+ptérigyne			Appendice membraneux des graines.
+ptérigynes			Pluriel de ptérigyne.
+ptérine		noun	pterin
+ptérines	ptérine	noun	pterin
+ptérinique		adj	pterinic
+ptériniques	ptérinique	adj	pterinic
+ptérion			Point singulier de la paroi du crâne, correspondant au sommet de la pt
+ptérions			Pluriel de ptérion.
+ptérique			Relatif à la ptère.
+ptériques			Pluriel de ptérique.
+ptéro-		prefix	ptero-	/pte.ʁo/
+ptéro-dactyle	ptérodactyle	noun	pterodactyl (extinct flying reptile)	/pte.ʁɔ.dak.til/
+ptérobranche		adj	pterobranch
+ptérobranches	ptérobranche	adj	pterobranch
+ptérocarpe			Qui a des fruits ailés.
+ptérocarpes			Pluriel de ptérocarpe.
+ptérocarpine			Colorant rouge extrait du santal rouge.
+ptérocarye			Juglandacée aux fleurs vertes en forme de chatons unisexués qui appara
+ptérocaryer			Arbre de la famille des juglandacées, originaire d'Asie, et d'un genre
+ptérocaryes			Pluriel de ptérocarye.
+ptérochorie			Type particulier d’anémochorie où les graines ont une structure ailée,
+ptérochories			Pluriel de ptérochorie.
+ptérochroze			Nom donné à des espèces de sauterelles de l’Amérique tropicale, que le
+ptérochrozes			Pluriel de ptérochroze.
+ptéroclidé			Tout oiseau de la famille des ptéroclidés, qui regroupe les gangas et 
+ptéroclidés			Famille d'oiseaux néognathes terrestres regroupant 16 espèces répartie
+ptéroclididé			Synonyme non-normalisé de ptéroclidé.
+ptéroclididés			Synonyme non-normalisé de ptéroclidés.
+ptéroclidiforme			Synonyme non-normalisé de ptérocliforme.
+ptéroclidiformes			Synonyme non-normalisé de ptérocliformes (cf. étymologie).
+ptérocliforme			Oiseau de l’ordre des ptérocliformes, qui regroupe les gangas (14 espè
+ptérocliformes			Ordre d'oiseaux néognathes terrestres regroupant 16 espèces réparties 
+ptérodactyle		noun	pterodactyl (extinct flying reptile)	/pte.ʁɔ.dak.til/
+ptérodactyles	ptérodactyle	noun	pterodactyl (extinct flying reptile)	/pte.ʁɔ.dak.til/
+ptérois zèbre		noun	zebra turkeyfish, zebra lionfish (Dendrochirus zebra)	/pte.ʁwa zɛbʁ/
+ptérois zèbres	ptérois zèbre	noun	zebra turkeyfish, zebra lionfish (Dendrochirus zebra)	/pte.ʁwa zɛbʁ/
+ptérome		N	Ensemble des plumes tectrices internes des ailes des oiseaux.
+ptéromes			Pluriel de ptérome.
+ptéromys			Genre d’.
+ptérope			Chiroptère du genre '.
+ptéropège			Point d’attache des ailes des insectes.
+ptéropèges			Pluriel de ptéropège.
+ptéropes			Pluriel de ptérope.
+ptérophile			Personne qui ressent un intérêt, voire collectionne les plumes.
+ptérophiles			Pluriel de ptérophile.
+ptérophilie			Pratique consistant à collectionner les plumes d’oiseau.
+ptérophore		N	Antiquité égyptienne Nom donné à certains prêtres égyptiens à cause de
+ptérophore blanc			Espèce de papillon nocturne aux ailes plumeuses, commun en France, don
+ptérophore commun			Espèce de papillon nocturne européen, dont la chenille se développe su
+ptérophore du tussilage			Espèce de papillon nocturne d’Eurasie, dont les chenilles se développe
+ptérophore rhododactyle			Espèce de papillon nocturne de l’hémisphère nord, dont les chenilles s
+ptérophores			Pluriel de ptérophore.
+ptérophores blancs			Pluriel de ptérophore blanc.
+ptérophores communs			Pluriel de ptérophore commun.
+ptérophores du tussilage			Pluriel de ptérophore du tussilage.
+ptérophores rhododactyles			Pluriel de ptérophore rhododactyle.
+ptéropode			Qui a des nageoires pour organes locomoteurs.
+ptéropodes			Pluriel de ptéropode.
+ptéropodidé			Chauve-souris appartenant à une famille caractérisée par une tête rapp
+ptéropodidés			Pluriel de ptéropodidé.
+ptérosaure		noun	pterosaur	/pte.ʁɔ.sɔʁ/
+ptérosaures	ptérosaure	noun	pterosaur	/pte.ʁɔ.sɔʁ/
+ptérosaurien		noun	pterosaurian	/pte.ʁɔ.sɔ.ʁjɛ̃/
+ptérosauriens	ptérosaurien	noun	pterosaurian	/pte.ʁɔ.sɔ.ʁjɛ̃/
+ptérosperme		Adj	Qui a des fruits ailés.
+ptérostyle		Adj	Qui a le style élargi en forme d'aile.
+ptérostyles			Pluriel de ptérostyle.
+ptérothèque		N	Partie de la chrysalide qui protége les ailes de l'insecte.
+ptérothèque de Nîmes			Synonyme de crépis saint.
+ptérothèques			Pluriel de ptérothèque.
+ptérothèques de Nîmes			Pluriel de ptérothèque de Nîmes.
+ptéryge			Lanière de cuir ou de métal formant une armure de jupe à franges, dans
+ptéryges			Pluriel de ptéryge.
+ptérygine			Appendice membraneux des graines.
+ptérygines			Pluriel de ptérygine.
+ptérygion			Invasion cornéenne issue de la conjonctive limbique.
+ptérygions			Pluriel de ptérygion.
+ptérygo-			Préfixe indiquant un lien avec les ailes.
+ptérygo-épineuse			Féminin singulier de ptérygo-épineux.
+ptérygo-épineuses			Féminin pluriel de ptérygo-épineux.
+ptérygo-épineux			En lien avec le processus ptérygoïde.
+ptérygo-mandibulaire			En lien avec l’apophyse ptérygoïde et la mandibule.
+ptérygo-mandibulaires			Pluriel de ptérygo-mandibulaire.
+ptérygo-maxillaire			En lien avec l’apophyse ptérygoïde et l’os maxillaire.
+ptérygo-maxillaires			Pluriel de ptérygo-maxillaire.
+ptérygo-méningé			Qui est en lien avec la région ptérygoïdienne et les méninges.
+ptérygo-méningée			Féminin singulier de ptérygo-méningé.
+ptérygo-méningées			Féminin pluriel de ptérygo-méningé.
+ptérygo-méningés			Masculin pluriel de ptérygo-méningé.
+ptérygo-palatin			En lien avec l’apophyse ptérygoïde et le palais.
+ptérygo-palatine			Féminin singulier de ptérygo-palatin.
+ptérygo-palatines			Féminin pluriel de ptérygo-palatin.
+ptérygo-palatins			Masculin pluriel de ptérygo-palatin.
+ptérygo-pharyngien		Adj	Qui a rapport à l'apophyse ptérygoïde et au pharynx.
+ptérygo-pharyngienne			Féminin singulier de ptérygo-pharyngien.
+ptérygo-pharyngiennes			Féminin pluriel de ptérygo-pharyngien.
+ptérygo-pharyngiens			Masculin pluriel de ptérygo-pharyngien.
+ptérygode			Pièce placée à la base des ailes supérieures des papillons.
+ptérygodes			Pluriel de ptérygode.
+ptérygogène			Insecte ailé au stade imago.
+Ptérygogènes			Sous-classe des insectes regroupant tous les insectes ailés ou ceux qu
+ptérygogènes			Pluriel de ptérygogène.
+ptérygographie			Traité ou description des plumes.
+ptérygographies			Pluriel de ptérygographie.
+ptérygoïde		adj	pterygoid
+ptérygoïdes	ptérygoïde	adj	pterygoid
+ptérygoïdien		adj	pterygoid	/pte.ʁi.ɡɔ.i.djɛ̃/
+ptérygoïdienne	ptérygoïdien	adj	pterygoid	/pte.ʁi.ɡɔ.i.djɛ̃/
+ptérygoïdiennes	ptérygoïdien	adj	pterygoid	/pte.ʁi.ɡɔ.i.djɛ̃/
+ptérygoïdiens	ptérygoïdien	adj	pterygoid	/pte.ʁi.ɡɔ.i.djɛ̃/
+ptérygoméningé			Qui est en lien avec la région ptérygoïdienne et les méninges.
+ptérygoméningée			Féminin singulier de ptérygoméningé.
+ptérygoméningées			Féminin pluriel de ptérygoméningé.
+ptérygoméningés			Masculin pluriel de ptérygoméningé.
+ptérygopalatin			Qui a rapport à l’apophyse ptérygoïde et au palais.
+ptérygopalatine			Féminin singulier de ptérygopalatin.
+ptérygopalatines			Féminin pluriel de ptérygopalatin.
+ptérygopalatins			Masculin pluriel de ptérygopalatin.
+ptérygophore			Élément squelettique sur lequel s’insère les rayons des nageoires.
+ptérygophores			Pluriel de ptérygophore.
+ptérygopode			Organe servant à la transmission du sperme jusqu'au cloaque des femell
+ptérygopodes			Pluriel de ptérygopode.
+ptérygopolymorphisme			Présence de plusieurs formes d’ailes dans une seule espèce.
+ptérygopolymorphismes			Pluriel de ptérygopolymorphisme.
+ptérygote		noun	pterygote
+Ptérygotes			Sous-classe d'insectes ailés opposés aux Aptérygotes et qui sont norma
+ptérygotes	ptérygote	noun	pterygote
+ptéryle			Surface de la peau des oiseaux où sont implantées les plumes.
+ptéryles			Pluriel de ptéryle.
+ptérylie			Ptéryle.
+ptérylies			Pluriel de ptérylie.
+PTES			Nom d’un organisme britannique pour la protection des espèces en dange
+ptes			Pluriel de p.
+ptet			.
+ptêt			.
+PTFE			, commercialement appelé .
+PTH			Parathormone.
+PTI			Ensemble de dispositions pour protéger une personne travaillant seule,
+ptil-		prefix	ptilo- (downy)
+ptiline		noun	ptilinum
+ptilines	ptiline	noun	ptilinum
+ptilocerque		noun	pen-tailed treeshrew
+ptilocerques	ptilocerque	noun	pen-tailed treeshrew
+ptilochronologie			Science qui a pour objet l’étude des taux de croissance des plumes com
+ptilochronologies			Pluriel de ptilochronologie.
+ptilope			Genre comprenant plus de 50 espèces de petits columbiformes frugivores
+ptilopes			Pluriel de ptilope.
+ptilose			Chute des cils par irritation chronique du bord libre des paupières.
+ptiloses			Pluriel de ptilose.
+ptine			Nom donné à de nombreuses espèces de coléoptères de très petite taille
+ptine australien			Espèce de coléoptère de très petite taille, originaire d’Australasie e
+ptine bigarré			Synonyme de ptine voleur.
+ptine bombé			Espèce de coléoptère de très petite taille, qui redoute la lumière et 
+ptine doré			Espèce de coléoptère de très petite taille, vivant dans les lieux humi
+ptine luisant			Espèce de coléoptère de très petite taille, vivant à l’intérieur des n
+ptine velu			Espèce de coléoptère de très petite taille, proche du ptine voleur et 
+ptine vêtu			Synonyme de ptine australien.
+ptine voleur			Espèce de coléoptère de très petite taille, vivant à l’intérieur des m
+ptines			Pluriel de ptine.
+ptines australiens			Pluriel de ptine australien.
+ptines bigarrés			Pluriel de ptine bigarré.
+ptines bombés			Pluriel de ptine bombé.
+ptines dorés			Pluriel de ptine doré.
+ptines luisants			Pluriel de ptine luisant.
+ptines velus			Pluriel de ptine velu.
+ptines vêtus			Pluriel de ptine vêtu.
+ptines voleurs			Pluriel de ptine voleur.
+ptisane			Nom, chez les Grecs, de l’orge pilée, avec laquelle on faisait une déc
+ptisanes			Pluriel de ptisane.
+ptizamis			.
+PTN			putain.
+ptn	putain	noun	whore, hooker	/py.tɛ̃/
+Ptolémaïde			Nom de femme antique signifiant « fille de Ptolémée ».
+Ptolémaïdes			Pluriel de Ptolémaïde.
+ptolémaïque		adj	Ptolemaic (of or pertaining to the Ptolemy dynasty of pharaohs)	/ptɔ.le.ma.ik/
+ptolémaïques	ptolémaïque	adj	Ptolemaic (of or pertaining to the Ptolemy dynasty of pharaohs)	/ptɔ.le.ma.ik/
+Ptolémaïs		name	Ptolemais	/ptɔ.le.ma.is/
+ptolémaïsa			Troisième personne du singulier du passé simple de ptolémaïser.
+ptolémaïsai			Première personne du singulier du passé simple de ptolémaïser.
+ptolémaïsaient			Troisième personne du pluriel de l’indicatif imparfait de ptolémaïser.
+ptolémaïsais			Première personne du singulier de l’indicatif imparfait de ptolémaïser
+ptolémaïsait			Troisième personne du singulier de l’indicatif imparfait de ptolémaïse
+ptolémaïsâmes			Première personne du pluriel du passé simple de ptolémaïser.
+ptolémaïsant			Participe présent de ptolémaïser.
+ptolémaïsas			Deuxième personne du singulier du passé simple de ptolémaïser.
+ptolémaïsasse			Première personne du singulier de l’imparfait du subjonctif de ptoléma
+ptolémaïsassent			Troisième personne du pluriel de l’imparfait du subjonctif de ptolémaï
+ptolémaïsasses			Deuxième personne du singulier de l’imparfait du subjonctif de ptoléma
+ptolémaïsassiez			Deuxième personne du pluriel de l’imparfait du subjonctif de ptolémaïs
+ptolémaïsassions			Première personne du pluriel de l’imparfait du subjonctif de ptolémaïs
+ptolémaïsât			Troisième personne du singulier de l’imparfait du subjonctif de ptolém
+ptolémaïsâtes			Deuxième personne du pluriel du passé simple de ptolémaïser.
+ptolémaïse			Première personne du singulier de l’indicatif présent de ptolémaïser.
+ptolémaïsé			Participe passé masculin singulier de ptolémaïser.
+ptolémaïsée			Participe passé féminin singulier de ptolémaïser.
+ptolémaïsées			Participe passé féminin pluriel de ptolémaïser.
+ptolémaïsent			Troisième personne du pluriel de l’indicatif présent de ptolémaïser.
+ptolémaïser			Donner un caractère ptolémaïque à.
+ptolémaïsera			Troisième personne du singulier du futur de ptolémaïser.
+ptolémaïserai			Première personne du singulier du futur de ptolémaïser.
+ptolémaïseraient			Troisième personne du pluriel du conditionnel présent de ptolémaïser.
+ptolémaïserais			Première personne du singulier du conditionnel présent de ptolémaïser.
+ptolémaïserait			Troisième personne du singulier du conditionnel présent de ptolémaïser
+ptolémaïseras			Deuxième personne du singulier du futur de ptolémaïser.
+ptolémaïsèrent			Troisième personne du pluriel du passé simple de ptolémaïser.
+ptolémaïserez			Deuxième personne du pluriel du futur de ptolémaïser.
+ptolémaïseriez			Deuxième personne du pluriel du conditionnel présent de ptolémaïser.
+ptolémaïserions			Première personne du pluriel du conditionnel présent de ptolémaïser.
+ptolémaïserons			Première personne du pluriel du futur de ptolémaïser.
+ptolémaïseront			Troisième personne du pluriel du futur de ptolémaïser.
+ptolémaïses			Deuxième personne du singulier de l’indicatif présent de ptolémaïser.
+ptolémaïsés			Participe passé masculin pluriel de ptolémaïser.
+ptolémaïsez			Deuxième personne du pluriel de l’indicatif présent de ptolémaïser.
+ptolémaïsiez			Deuxième personne du pluriel de l’indicatif imparfait de ptolémaïser.
+ptolémaïsions			Première personne du pluriel de l’indicatif imparfait de ptolémaïser.
+ptolémaïsons			Première personne du pluriel de l’indicatif présent de ptolémaïser.
+ptolémaïte		N	Sectateur d'un certain Ptolémée, l'un des chefs des gnostiques. Dans l
+ptolémaïtes			Pluriel de ptolémaïte.
+Ptolémée		name	a male given name of historical usage, equivalent to English Ptolemy	/ptɔ.le.me/
+ptoléméen		adj	Ptolemaean	/ptɔ.le.me.ɛ̃/
+ptoléméenne	ptoléméen	adj	Ptolemaean	/ptɔ.le.me.ɛ̃/
+ptoléméennes	ptoléméen	adj	Ptolemaean	/ptɔ.le.me.ɛ̃/
+ptoléméens	ptoléméen	adj	Ptolemaean	/ptɔ.le.me.ɛ̃/
+Ptolémées	Ptolémée	noun	Ptolemy, Ptolemaean (member of the Ptolemaic or Ptolemaean dynasty)	/ptɔ.le.me/
+PTOM			Pays et territoire d’outre-mer.
+ptomaine		N	Chimie organique Alcaloïde provenant de la décomposition des matières 
+ptomaïne		noun	ptomaine	/ptɔ.ma.in/
+ptomaïnes	ptomaïne	noun	ptomaine	/ptɔ.ma.in/
+ptose			.
+ptôse		noun	ptosis	/ptoz/
+ptoses			Pluriel de ptose.
+ptôses	ptôse	noun	ptosis	/ptoz/
+ptosis			Chute de la paupière supérieure, recouvrant partiellement ou entièreme
+PTP		name	initialism of Partenariat transpacifique (“Trans-Pacific Partnership”)	/pe.te.pe/
+PTPGP			.
+PTR			Enregistrement DNS indiquant à quel nom d'hôte correspond une adresse 
+PTRA			Poids total qu’un véhicule (avec son chargement, le conducteur et les 
+pts			Pluriel de {{lien|p|fr}}.
+PTSD			Trouble de stress post-traumatique (TSPT), selon la terminologie angla
+PTSI			Première année de classe préparatoire offrant un enseignement équilibr
+PTT			Ancienne administration proposant des services de poste, télégraphe et
+ptt		NP	Ancienne administration proposant les services de postes, télégrammes 
+ptui			Marque le dégoût par un crachat.
+ptyalagogue			Sialogogue.
+ptyalagogues			Pluriel de ptyalagogue.
+ptyaline		noun	ptyalin
+ptyalines	ptyaline	noun	ptyalin
+ptyalisme		noun	ptyalism	/ptja.lism/
+ptyalismes	ptyalisme	noun	ptyalism	/ptja.lism/
+ptyalogène			Sialogène.
+ptyalogènes			Pluriel de ptyalogène.
+ptychographie			Technique de microscopie sans lentille exploitant des figures de diffr
+ptychographies			Pluriel de ptychographie.
+Ptyx			Toponyme imaginaire.
+ptyx		N	.
+ptyxie			État dans lequel se trouvent les pétales ou les feuilles roulées, plié
+PTZ			Prêt à taux zéro.

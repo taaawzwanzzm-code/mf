@@ -1,0 +1,2588 @@
+aula		N	Salle d'entrée, grand vestibule d'une maison, cour intérieure, atrium.
+aula magna		N	Nom donné au grand hall ou au grand amphithéâtre que certaines univers
+aulacode		noun	cane rat, grasscutter	/o.la.kɔd/
+aulacodes	aulacode	noun	cane rat, grasscutter	/o.la.kɔd/
+aulacodiculture			Élevage du grand aulacode (Thryonomys swinderianus aussi appelé agouti
+aulacodicultures			Pluriel de aulacodiculture.
+aulagne			Noisette.
+aulagnes			Pluriel de aulagne.
+Aulagnon			Nom de famille.
+Aulaines			Village et ancienne commune française, située dans le département de l
+Aulan			Commune française, située dans le département de la Drôme.
+aulan		NP	Commune française, située dans le département de la Drôme.
+Aulannais			Habitant d’Aulan, commune française située dans le département de la D
+aulannais		N	Habitant d'Aulan, commune française située dans le département de la D
+Aulannaise			Habitante d’Aulan, commune française située dans le département de la 
+aulannaise		N	Habitante d'Aulan, commune française située dans le département de la 
+Aulannaises			Pluriel de Aulannaise.
+aulannaises		flex-nom	Pluriel de Aulannaise.
+aularque			Archichambellan, maire du palais, chef de la cour.
+aularques			Pluriel de aularque.
+Aulas			Commune française, située dans le département du Gard.
+aulas		NP	Commune française, située dans le département du Gard.
+Aulasien			Habitant d’Aulas, commune française située dans le département du Gard
+aulasien		N	Habitant d'Aulas, commune française située dans le département du Gard
+Aulasienne			Habitante d’Aulas, commune française située dans le département du Gar
+aulasienne		N	Habitante d'Aulas, commune française située dans le département du Gar
+Aulasiennes			Pluriel de Aulasienne.
+aulasiennes		flex-nom	Pluriel de Aulasienne.
+Aulasiens			Pluriel de Aulasien.
+aulasiens		flex-nom	Pluriel de Aulasien.
+Aulayen			Habitant de Sainte-Eulalie-en-Royans, commune française située dans le
+aulayen		N	Habitant de Sainte-Eulalie-en-Royans, commune française située dans le
+Aulayenne			Habitante de Sainte-Eulalie-en-Royans, commune française située dans l
+aulayenne		N	Habitante de Sainte-Eulalie-en-Royans, commune française située dans l
+Aulayennes			Pluriel de Aulayenne.
+aulayennes		flex-nom	Pluriel de Aulayenne.
+Aulayens			Pluriel de Aulayen.
+aulayens		flex-nom	Pluriel de Aulayen.
+Auldgirth			Village d’Écosse situé dans le district de Dumfries and Galloway.
+Auldhame			Village d’Écosse situé dans le district de East Lothian.
+Auldhouse			Village d’Écosse situé dans le district de South Lanarkshire.
+aule			Pluriel de .
+Auleben			Commune d’Allemagne, située dans la Thuringe.
+aulédique		N	Antiquité grecque Jeu de la flûte avec chant, art d'en jouer.
+aulédiques			Pluriel de aulétique.
+Aulendorf			Ville d’Allemagne, située dans le Bade-Wurtemberg.
+aulerque éburovice			Relatif au peuple gaulois des Aulerques Éburovices.
+Aulerques			Confédération de peuples gaulois, établis entre la rive gauche de la S
+Aulerques Cénomans			Peuple gaulois, établi dans l’actuel département de la Sarthe.
+Aulerques Diablintes			Peuple gaulois, établi dans le centre et le nord de l’actuel départeme
+Aulerques Éburovices			Peuple de la Gaule celtique.
+aulerques éburovices			Pluriel de .
+Aulesti			Commune du Pays basque espagnol située dans la province de Biscaye.
+aulète		N	Antiquité grecque Joueur de flûte.
+aulètes			Pluriel de aulète.
+aulétique		N	Antiquité grecque Jeu de la flûte sans chant, art d'en jouer.
+aulétiques			Pluriel de aulétique.
+aulètride		N	Joueuse de flûte.
+aulétride		noun	auletris	/o.le.tʁid/
+aulètrides			Pluriel de aulètride.
+aulétrides	aulétride	noun	auletris	/o.le.tʁid/
+Auletta			Commune d’Italie de la province de Salerne dans la région de Campanie.
+Aulhat			Ancien nom de la commune française Aulhat-Saint-Privat.
+Aulhat-Flat			Commune française, située dans le département du Puy-de-Dôme.
+Aulhat-Saint-Privat			Ancienne commune française, située dans le département du Puy-de-Dôme 
+aulhat-saint-privat		NP	Commune française, située dans le département du Puy-de-Dôme.
+Aulhatois			Habitant d’Aulhat-Saint-Privat, commune française située dans le dépar
+aulhatois		N	Habitant d'Aulhat-Saint-Privat, commune française située dans le dépar
+Aulhatoise			Habitante d’Aulhat-Saint-Privat, commune française située dans le dépa
+aulhatoise		N	Habitante d'Aulhat-Saint-Privat, commune française située dans le dépa
+Aulhatoises			Pluriel de Aulhatoise.
+aulhatoises		flex-nom	Pluriel de Aulhatoise.
+Auliard			Nom de famille.
+Aulide			.
+aulique		adj	aulic	/o.lik/
+auliques	aulique	adj	aulic	/o.lik/
+Aulis			Ancien port de Béotie.
+aulitride		N	Antiquité grecque Courtisan qui jouait de la flûte dans les repas.
+aulitrides			Pluriel de aulitride.
+Aull			Commune d’Allemagne, située dans la Rhénanie-Palatinat.
+Aulla			Commune d’Italie de la province de Massa-Carrara dans la région de Tos
+Aullène			Commune française du département de la Corse-du-Sud.
+aulnage			Aulnaie
+aulnages			Pluriel de aulnage.
+aulnaie		N	Lieu planté d'aulnes.
+aulnaie-frênaie			Forêt comportant essentiellement des aulnes et des frênes, qui se déve
+aulnaies			Pluriel de aulnaie.
+aulnaies-frênaies			Pluriel de aulnaie-frênaie.
+Aulnat			Commune française, située dans le département du Puy-de-Dôme.
+aulnat		NP	Commune française, située dans le département du Puy-de-Dôme.
+Aulnatois			Habitant d’Aulnat, commune française située dans le département du Puy
+aulnatois		N	Habitant d'Aulnat, commune française située dans le département du Puy
+Aulnatoise			Habitante d’Aulnat, commune française située dans le département du Pu
+aulnatoise		N	Habitante d'Aulnat, commune française située dans le département du Pu
+Aulnatoises			Pluriel de Aulnatoise.
+aulnatoises		flex-nom	Pluriel de Aulnatoise.
+Aulnay		name	Aulnay (a small village and commune of Aube department, Grand Est, Fra	/o.nɛ/
+aulnay		NP	Commune française, située dans le département de l'Aube.
+Aulnay-aux-Planches			Village et ancienne commune française, située dans le département de l
+Aulnay-l’Aître			Commune française du département de la Marne.
+Aulnay-la-Rivière			Commune française, située dans le département du Loiret.
+aulnay-la-rivière		NP	Commune française, située dans le département du Loiret.
+Aulnay-sous-Bois		name	a commune of Seine-Saint-Denis department, Île-de-France, France	/o.nɛ.su.bwa/
+aulnay-sous-bois		NP	Commune de France, située dans l'arrondissement départemental du  Rain
+Aulnay-sur-Iton			Commune française, située dans le département de l’Eure.
+aulnay-sur-iton		NP	Commune française, située dans le département de l'Eure.
+Aulnay-sur-Marne			Commune française, située dans le département de la Marne.
+aulnay-sur-marne		NP	Commune française, située dans le département de la Marne.
+Aulnay-sur-Mauldre			Commune française, située dans le département des Yvelines.
+aulnay-sur-mauldre		NP	Commune française, située dans le département des Yvelines.
+Aulnaysien			Habitant d’Aulnay, commune française située dans le département de l’A
+aulnaysien		N	Habitant d'Aulnay, commune française située dans le département de l'A
+Aulnaysienne			Habitante d’Aulnay, commune française située dans le département de l’
+aulnaysienne		N	Habitante d'Aulnay, commune française située dans le département de l'
+Aulnaysiennes			Pluriel de Aulnaysienne.
+aulnaysiennes		flex-nom	Pluriel de Aulnaysienne.
+Aulnaysiens			Pluriel de Aulnaysien.
+aulnaysiens		flex-nom	Pluriel de Aulnaysien.
+aulne		noun	alder	/on/
+aulne blanc			Espèce d’aulne (Alnus incana), présente naturellement le long des cour
+aulne de Corse			Espèce d’aulne (Alnus cordata), arbre caduc de taille moyenne de la fa
+aulne des Andes			Nom usuel de Alnus acuminata, arbre de la famille des Betulaceae (Bétu
+aulne glutineux		noun	black alder, European alder (Alnus glutinosa)	/on ɡly.ti.nø/
+aulne noir		noun	black alder, European alder (Alnus glutinosa)	/on nwaʁ/
+aulne poisseux		noun	black alder, European alder (Alnus glutinosa)	/on pwa.sø/
+aulne vert			Espèce d’aulne (Alnus alnobetula (Ehrh.) K.Koch), arbuste ou petit arb
+aulnée			.
+aulnées			Pluriel de aulnée.
+aulnes	aulne	noun	alder	/on/
+aulnes blancs			Pluriel de aulne blanc.
+aulnes de Corse			Pluriel de aulne de Corse.
+aulnes des Andes			Pluriel de aulne des Andes.
+aulnes glutineux	aulne glutineux	noun	black alder, European alder (Alnus glutinosa)	/on ɡly.ti.nø/
+aulnes noirs	aulne noir	noun	black alder, European alder (Alnus glutinosa)	/on nwaʁ/
+aulnes poisseux	aulne poisseux	noun	black alder, European alder (Alnus glutinosa)	/on pwa.sø/
+aulnes verts			Pluriel de aulne vert.
+Aulnésien			Habitant d’Aulnoy-lez-Valenciennes, commune française située dans le d
+aulnésien		N	Habitant d'Aulnoy-lez-Valenciennes, commune française située dans le d
+Aulnésienne			Habitante d’Aulnoy-lez-Valenciennes, commune française située dans le 
+aulnésienne		N	Habitante d'Aulnoy-lez-Valenciennes, commune française située dans le 
+Aulnésiennes			Pluriel de Aulnésienne.
+aulnésiennes		flex-nom	Pluriel de Aulnésienne.
+Aulnésiens			Pluriel de Aulnésien.
+aulnésiens		flex-nom	Pluriel de Aulnésien.
+aulnette			Jeune plantation d'aulnes.
+aulnettes			Pluriel de aulnette.
+Aulnizeux			Village et ancienne commune française, située dans le département de l
+Aulnois			Habitant d’Anould, commune française située dans le département des Vo
+aulnois		N	Habitant d'Anould, commune française située dans le département des Vo
+Aulnois-en-Perthois			Commune française, située dans le département de la Meuse.
+aulnois-en-perthois		NP	Commune française, située dans le département de la Meuse.
+Aulnois-sous-Laon			Commune française, située dans le département de l’Aisne.
+aulnois-sous-laon		NP	Commune française, située dans le département de l'Aisne.
+Aulnois-sous-Vertuzey			Village et ancienne commune française, située dans le département de l
+Aulnois-sur-Seille			Commune française du département de la Moselle.
+Aulnoise			Habitante d’Anould, commune française située dans le département des V
+aulnoise		N	Habitante d'Anould, commune française située dans le département des V
+Aulnoises			Pluriel de Aulnoise.
+aulnoises		flex-nom	Pluriel de Aulnoise.
+Aulnoisien			Habitant d’Aulnois-sous-Laon, commune française située dans le départe
+aulnoisien		N	Habitant d'Aulnois-sous-Laon, commune française située dans le départe
+Aulnoisienne			Habitante d’Aulnois-sous-Laon, commune française située dans le départ
+aulnoisienne		N	Habitante d'Aulnois-sous-Laon, commune française située dans le départ
+Aulnoisiennes			Pluriel de Aulnoisienne.
+aulnoisiennes		flex-nom	Pluriel de Aulnoisienne.
+Aulnoisiens			Pluriel de Aulnoisien.
+aulnoisiens		flex-nom	Pluriel de Aulnoisien.
+Aulnoy			Commune française, située dans le département de Seine-et-Marne.
+aulnoy		NP	Commune française, située dans le département de la Seine-et-Marne.
+Aulnoy-lez-Valenciennes			Commune française, située dans le département du Nord.
+aulnoy-lez-valenciennes		NP	Commune française, située dans le département du Nord.
+Aulnoy-sur-Aube			Commune française, située dans le département de la Haute-Marne.
+aulnoy-sur-aube		NP	Commune française, située dans le département de la Haute-Marne.
+Aulnoye-Aymeries			Commune française, située dans le département du Nord.
+aulnoye-aymeries		NP	Commune française, située dans le département du Nord.
+Aulnoyen			Habitant d’Aulnoy-sur-Aube, commune française située dans le départeme
+aulnoyen		N	Habitant d'Aulnoy-sur-Aube, commune française située dans le départeme
+Aulnoyenne			Habitante d’Aulnoy-sur-Aube, commune française située dans le départem
+aulnoyenne		N	Habitante d'Aulnoy-sur-Aube, commune française située dans le départem
+Aulnoyennes			Pluriel de Aulnoyenne.
+aulnoyennes		flex-nom	Pluriel de Aulnoyenne.
+Aulnoyens			Pluriel de Aulnoyen.
+aulnoyens		flex-nom	Pluriel de Aulnoyen.
+aulofa			Troisième personne du singulier du passé simple du verbe aulofer.
+aulofai			Première personne du singulier du passé simple du verbe aulofer.
+aulofaient			Troisième personne du pluriel de l’indicatif imparfait du verbe aulofe
+aulofais			Première personne du singulier de l’indicatif imparfait du verbe aulof
+aulofait			Troisième personne du singulier de l’indicatif imparfait du verbe aulo
+aulofâmes			Première personne du pluriel du passé simple du verbe aulofer.
+aulofant			Participe présent du verbe aulofer.
+aulofas			Deuxième personne du singulier du passé simple du verbe aulofer.
+aulofasse			Première personne du singulier de l’imparfait du subjonctif du verbe a
+aulofassent			Troisième personne du pluriel de l’imparfait du subjonctif du verbe au
+aulofasses			Deuxième personne du singulier de l’imparfait du subjonctif du verbe a
+aulofassiez			Deuxième personne du pluriel de l’imparfait du subjonctif du verbe aul
+aulofassions			Première personne du pluriel de l’imparfait du subjonctif du verbe aul
+aulofât			Troisième personne du singulier de l’imparfait du subjonctif du verbe 
+aulofâtes			Deuxième personne du pluriel du passé simple du verbe aulofer.
+aulofe			Première personne du singulier de l’indicatif présent du verbe aulofer
+aulofé			Participe passé masculin singulier du verbe aulofer.
+aulofée		N	Variante de auloffée.
+aulofées			Pluriel de aulofée.
+aulofent			Troisième personne du pluriel de l’indicatif présent du verbe aulofer.
+aulofer			.
+aulofera			Troisième personne du singulier du futur du verbe aulofer.
+auloferai			Première personne du singulier du futur du verbe aulofer.
+auloferaient			Troisième personne du pluriel du conditionnel présent du verbe aulofer
+auloferais			Première personne du singulier du conditionnel présent du verbe aulofe
+auloferait			Troisième personne du singulier du conditionnel présent du verbe aulof
+auloferas			Deuxième personne du singulier du futur du verbe aulofer.
+aulofèrent			Troisième personne du pluriel du passé simple du verbe aulofer.
+auloferez			Deuxième personne du pluriel du futur du verbe aulofer.
+auloferiez			Deuxième personne du pluriel du conditionnel présent du verbe aulofer.
+auloferions			Première personne du pluriel du conditionnel présent du verbe aulofer.
+auloferons			Première personne du pluriel du futur du verbe aulofer.
+auloferont			Troisième personne du pluriel du futur du verbe aulofer.
+aulofes			Deuxième personne du singulier de l’indicatif présent du verbe aulofer
+aulofez			Deuxième personne du pluriel de l’indicatif présent du verbe aulofer.
+auloffa			Troisième personne du singulier du passé simple du verbe auloffer.
+auloffai			Première personne du singulier du passé simple du verbe auloffer.
+auloffaient			Troisième personne du pluriel de l’indicatif imparfait du verbe auloff
+auloffais			Première personne du singulier de l’indicatif imparfait du verbe aulof
+auloffait			Troisième personne du singulier de l’indicatif imparfait du verbe aulo
+auloffâmes			Première personne du pluriel du passé simple du verbe auloffer.
+auloffant			Participe présent du verbe auloffer.
+auloffas			Deuxième personne du singulier du passé simple du verbe auloffer.
+auloffasse			Première personne du singulier de l’imparfait du subjonctif du verbe a
+auloffassent			Troisième personne du pluriel de l’imparfait du subjonctif du verbe au
+auloffasses			Deuxième personne du singulier de l’imparfait du subjonctif du verbe a
+auloffassiez			Deuxième personne du pluriel de l’imparfait du subjonctif du verbe aul
+auloffassions			Première personne du pluriel de l’imparfait du subjonctif du verbe aul
+auloffât			Troisième personne du singulier de l’imparfait du subjonctif du verbe 
+auloffâtes			Deuxième personne du pluriel du passé simple du verbe auloffer.
+auloffe			Première personne du singulier de l’indicatif présent du verbe auloffe
+auloffé			Participe passé masculin singulier du verbe auloffer.
+auloffée		N	Action de venir au lof.
+auloffées			Pluriel de auloffée.
+auloffent			Troisième personne du pluriel de l’indicatif présent du verbe auloffer
+auloffer			Variante de lofer.
+auloffera			Troisième personne du singulier du futur du verbe auloffer.
+aulofferai			Première personne du singulier du futur du verbe auloffer.
+aulofferaient			Troisième personne du pluriel du conditionnel présent du verbe auloffe
+aulofferais			Première personne du singulier du conditionnel présent du verbe auloff
+aulofferait			Troisième personne du singulier du conditionnel présent du verbe aulof
+aulofferas			Deuxième personne du singulier du futur du verbe auloffer.
+auloffèrent			Troisième personne du pluriel du passé simple du verbe auloffer.
+aulofferez			Deuxième personne du pluriel du futur du verbe auloffer.
+aulofferiez			Deuxième personne du pluriel du conditionnel présent du verbe auloffer
+aulofferions			Première personne du pluriel du conditionnel présent du verbe auloffer
+aulofferons			Première personne du pluriel du futur du verbe auloffer.
+aulofferont			Troisième personne du pluriel du futur du verbe auloffer.
+auloffes			Deuxième personne du singulier de l’indicatif présent du verbe auloffe
+auloffez			Deuxième personne du pluriel de l’indicatif présent du verbe auloffer.
+auloffiez			Deuxième personne du pluriel de l’indicatif imparfait du verbe auloffe
+auloffions			Première personne du pluriel de l’indicatif imparfait du verbe auloffe
+auloffons			Première personne du pluriel de l’indicatif présent du verbe auloffer.
+aulofiez			Deuxième personne du pluriel de l’indicatif imparfait du verbe aulofer
+aulofions			Première personne du pluriel de l’indicatif imparfait du verbe aulofer
+aulofons			Première personne du pluriel de l’indicatif présent du verbe aulofer.
+auloi			Pluriel de aulos.
+auloï			Pluriel de aulos.
+auloï-jumeaux			Couple d'aulos utilisé comme un seul instrument.
+Aulon			Commune française, située dans le département de la Creuse.
+aulon		NP	Commune française, située dans le département de la Haute-Garonne.
+Aulonais			Habitant d’Aulon, commune française située dans le département de la H
+aulonais		N	Habitant d'Aulon, commune française située dans le département de la H
+Aulonaise			Habitante d’Aulon, commune française située dans le département de la 
+aulonaise		N	Habitante d'Aulon, commune française située dans le département de la 
+Aulonaises			Pluriel de Aulonaise.
+aulonaises		flex-nom	Pluriel de Aulonaise.
+aulophobie		N	Phobie des flûtes.
+aulophobies			Pluriel de aulophobie.
+Aulos			Commune française, située dans le département de l’Ariège intégrée à l
+aulos		NP	Commune française, située dans le département de l'Ariège.
+Aulos-Sinsat			Commune française, située dans le département de l’Ariège.
+Aulosois			Habitant d’Aulos, commune française située dans le département de l’Ar
+aulosois		N	Habitant d'Aulos, commune française située dans le département de l'Ar
+Aulosoise			Habitante d’Aulos, commune française située dans le département de l’A
+aulosoise		N	Habitante d'Aulos, commune française située dans le département de l'A
+Aulosoises			Pluriel de Aulosoise.
+aulosoises		flex-nom	Pluriel de Aulosoise.
+aulostomidé			Membre d’une famille de poissons osseux, qui ont une longue bouche fai
+aulostomidés			Pluriel de aulostomidé.
+Aulotte			Nom de famille.
+Auloue		name	a left tributary of the Baïse, Occitania, France
+Ault			Commune française, située dans le département de la Somme.
+ault		NP	Commune française, située dans le département de la Somme.
+Ault Hucknall			Paroisse civile d’Angleterre située dans le district de Bolsover.
+Aultois			Habitant d’Ault, commune française située dans le département de la So
+aultois		N	Habitant d'Ault, commune française située dans le département de la So
+Aultoise			Habitante d’Ault, commune française située dans le département de la S
+aultoise		N	Habitante d'Ault, commune française située dans le département de la S
+Aultoises			Pluriel de Aultoise.
+aultoises		flex-nom	Pluriel de Aultoise.
+aulus			Chose insignifiante.
+Aulus-les-Bains			Commune française, située dans le département de l’Ariège.
+aulus-les-bains		NP	Commune française, située dans le département de l'Ariège.
+Aulusien			Habitant d’Aulus-les-Bains, commune française située dans le départeme
+aulusien		N	Habitant d'Aulus-les-Bains, commune française située dans le départeme
+Aulusienne			Habitante d’Aulus-les-Bains, commune française située dans le départem
+aulusienne		N	Habitante d'Aulus-les-Bains, commune française située dans le départem
+Aulusiennes			Pluriel de Aulusienne.
+aulusiennes		flex-nom	Pluriel de Aulusienne.
+Aulusiens			Pluriel de Aulusien.
+aulusiens		flex-nom	Pluriel de Aulusien.
+aulx	ail	noun	garlic	/aj/
+aulx des ours	ail des ours	noun	ramsons (Allium ursinum L.)	/aj de.z‿uʁs/
+aulx noirs			Pluriel de ail noir.
+Aulx-lès-Cromary			Commune française du département de la Haute-Saône.
+aum		N	Autre orthographe de Om̐.
+Auma			Ville et commune d’Allemagne, située dans la Thuringe.
+Aumagnais			Habitant d’Aumagne, commune française située dans le département de la
+aumagnais		N	Habitant d'Aumagne, commune française située dans le département de la
+Aumagnaise			Habitante d’Aumagne, commune française située dans le département de l
+aumagnaise		N	Habitante d'Aumagne, commune française située dans le département de l
+Aumagnaises			Pluriel de Aumagnaise.
+aumagnaises		flex-nom	Pluriel de Aumagnaise.
+Aumagne			Commune française, située dans le département de la Charente-Maritime.
+aumagne		NP	Commune française, située dans le département de la Charente-Maritime.
+aumaillade		N	Filet en tramail pour les seiches et les barbues.
+aumaillades			Pluriel de aumaillade.
+aumaille		noun	livestock, cattle	/o.maj/
+Aumaillerie			Lieu-dit de la commune de La Selle-en-Luitré près de Fougères (Ille-et
+aumailles	aumaille	noun	livestock, cattle	/o.maj/
+Aumaitre			Nom de famille.
+Aumale			Commune française, située dans le département de la Seine-Maritime.
+aumale		NP	Commune française, située dans le département de la Seine-Maritime.
+aumales			Pluriel de aumale.
+Aumalois			Habitant d’Aumale, commune française située dans le département de la 
+aumalois		N	Habitant d'Aumale, commune française située dans le département de la 
+Aumaloise			Habitante d’Aumale, commune française située dans le département de la
+aumaloise		N	Habitante d'Aumale, commune française située dans le département de la
+Aumaloises			Pluriel de Aumaloise.
+aumaloises		flex-nom	Pluriel de Aumaloise.
+Auman			Nom de famille.
+aumant			À l’avenir.
+Aumarie			Ancien nom français d’Almérie.
+Aumâtre			Commune française, située dans le département de la Somme.
+aumâtre		NP	Commune française, située dans le département de la Somme.
+Aumatrois			Habitant d’Aumâtre, commune française située dans le département de la
+aumatrois		N	Habitant d'Aumâtre, commune française située dans le département de la
+Aumatroise			Habitante d’Aumâtre, commune française située dans le département de l
+aumatroise		N	Habitante d'Aumâtre, commune française située dans le département de l
+Aumatroises			Pluriel de Aumatroise.
+aumatroises		flex-nom	Pluriel de Aumatroise.
+Aume			Rivière du sud-ouest de la France, affluent droit de la Charente.
+aumée		N	Grande maille du tramail du hallier
+aumées		N	Les mailles des filets quand elles sont triples.
+Aumelais			Habitant d’Aumelas, commune française située dans le département de l’
+aumelais		N	Habitant d'Aumelas, commune française située dans le département de l'
+Aumelaise			Habitante d’Aumelas, commune française située dans le département de l
+aumelaise		N	Habitante d'Aumelas, commune française située dans le département de l
+Aumelaises			Pluriel de Aumelaise.
+aumelaises		flex-nom	Pluriel de Aumelaise.
+Aumelas			Commune française, située dans le département de l’Hérault.
+aumelas		NP	Commune française, située dans le département de l'Hérault.
+Auménancourt			Commune française du département de la Marne.
+Auménancourt-le-Petit			Village et ancienne commune française, située dans le département de l
+Aumérine			Prénom féminin français.
+Aumerval			Commune française, située dans le département du Pas-de-Calais.
+aumerval		NP	Commune française, située dans le département du Pas-de-Calais.
+Aumervalois			Habitant d’Aumerval, commune française située dans le département du P
+aumervalois		N	Habitant d'Aumerval, commune française située dans le département du P
+Aumervaloise			Habitante d’Aumerval, commune française située dans le département du 
+aumervaloise		N	Habitante d'Aumerval, commune française située dans le département du 
+Aumervaloises			Pluriel de Aumervaloise.
+aumervaloises		flex-nom	Pluriel de Aumervaloise.
+Aumes			Commune française, située dans le département de l’Hérault.
+aumes		NP	Commune française, située dans le département de l'Hérault.
+Aumessas			Commune française, située dans le département du Gard.
+aumessas		NP	Commune française, située dans le département du Gard.
+Aumessois			Habitant d’Aumessas, commune du Gard.
+aumessois		N	Habitant d'Aumessas, commune française située dans le département du G
+Aumessoise			Habitante d’Aumessas, commune française située dans le département du 
+aumessoise		N	Habitante d'Aumessas, commune française située dans le département du 
+Aumessoises			Pluriel de Aumessoise.
+aumessoises		flex-nom	Pluriel de Aumessoise.
+Aumetz			Commune française, située dans le département de la Moselle.
+aumetz		NP	Commune française, située dans le département de la Moselle.
+Aumevillais			Habitant d’Aumeville-Lestre, commune française située dans le départem
+aumevillais		N	Habitant d'Aumeville-Lestre, commune française située dans le départem
+Aumevillaise			Habitante d’Aumeville-Lestre, commune française située dans le départe
+aumevillaise		N	Habitante d'Aumeville-Lestre, commune française située dans le départe
+Aumevillaises			Pluriel de Aumevillaise.
+aumevillaises		flex-nom	Pluriel de Aumevillaise.
+Aumeville-Lestre			Commune française, située dans le département de la Manche.
+aumeville-lestre		NP	Commune française, située dans le département de la Manche.
+Aumois			Habitant d’Aumes, commune française située dans le département de l’Hé
+aumois		N	Habitant d'Aumes, commune française située dans le département de l'Hé
+Aumoise			Habitante d’Aumes, commune française située dans le département de l’H
+aumoise		N	Habitante d'Aumes, commune française située dans le département de l'H
+Aumoises			Pluriel de Aumoise.
+aumoises		flex-nom	Pluriel de Aumoise.
+aumôna		flex-verb	Troisième personne du singulier du passé simple du verbe aumôner.
+aumônai		flex-verb	Première personne du singulier du passé simple du verbe aumôner.
+aumônaient		flex-verb	Troisième personne du pluriel de l'indicatif imparfait du verbe aumône
+Aumonais			Habitant d’Aumont-Aubrac, commune française située dans le département
+aumonais		N	Habitant d'Aumont-Aubrac, commune française située dans le département
+aumônais		flex-verb	Première personne du singulier de l'indicatif imparfait du verbe aumôn
+Aumonaise			Habitante d’Aumont-Aubrac, commune française située dans le départemen
+aumonaise		N	Habitante d'Aumont-Aubrac, commune française située dans le départemen
+Aumonaises			Pluriel de Aumonaise.
+aumonaises		flex-nom	Pluriel de Aumonaise.
+aumônait		flex-verb	Troisième personne du singulier de l'indicatif imparfait du verbe aumô
+aumônâmes		flex-verb	Première personne du pluriel du passé simple du verbe aumôner.
+aumônant		flex-verb	Participe présent du verbe aumôner.
+aumônas		flex-verb	Deuxième personne du singulier du passé simple du verbe aumôner.
+aumônasse		flex-verb	Première personne du singulier de l'imparfait du subjonctif du verbe a
+aumônassent		flex-verb	Troisième personne du pluriel de l'imparfait du subjonctif du verbe au
+aumônasses		flex-verb	Deuxième personne du singulier de l'imparfait du subjonctif du verbe a
+aumônassiez		flex-verb	Deuxième personne du pluriel de l'imparfait du subjonctif du verbe aum
+aumônassions		flex-verb	Première personne du pluriel de l'imparfait du subjonctif du verbe aum
+aumônât		flex-verb	Troisième personne du singulier de l'imparfait du subjonctif du verbe 
+aumônâtes		flex-verb	Deuxième personne du pluriel du passé simple du verbe aumôner.
+Aumond		name	a township municipality of La Vallée-de-la-Gatineau Regional County Mu	/o.mɔ̃/
+Aumondois			Habitant d’Aumond, municipalité de canton québécoise.
+aumône		noun	alms	/o.mon/
+aumôné		flex-verb	Du verbe  aumôner .
+aumônée		N	Pain donné aux pauvres.
+aumônées		flex-verb	Participe passé féminin pluriel du verbe aumôner.
+aumônent		flex-verb	Troisième personne du pluriel de l'indicatif présent du verbe aumôner.
+aumôner		V	Condamner en justice à payer une aumône.
+aumônera		flex-verb	Troisième personne du singulier du futur du verbe aumôner.
+aumônerai		flex-verb	Première personne du singulier du futur du verbe aumôner.
+aumôneraient		flex-verb	Troisième personne du pluriel du conditionnel présent du verbe aumôner
+aumônerais		flex-verb	Première personne du singulier du conditionnel présent du verbe aumône
+aumônerait		flex-verb	Troisième personne du singulier du conditionnel présent du verbe aumôn
+aumôneras		flex-verb	Deuxième personne du singulier du futur du verbe aumôner.
+aumônèrent		flex-verb	Troisième personne du pluriel du passé simple du verbe aumôner.
+aumônerez		flex-verb	Deuxième personne du pluriel du futur du verbe aumôner.
+aumônerie		noun	chaplaincy	/o.mon.ʁi/
+aumôneries	aumônerie	noun	chaplaincy	/o.mon.ʁi/
+aumôneriez		flex-verb	Deuxième personne du pluriel du conditionnel présent du verbe aumôner.
+aumônerions		flex-verb	Première personne du pluriel du conditionnel présent du verbe aumôner.
+aumônerons		flex-verb	Première personne du pluriel du futur du verbe aumôner.
+aumôneront		flex-verb	Troisième personne du pluriel du futur du verbe aumôner.
+aumônes	aumône	noun	alms	/o.mon/
+aumônés		flex-verb	Participe passé masculin pluriel du verbe aumôner.
+aumônez		flex-verb	Deuxième personne du pluriel de l'indicatif présent du verbe aumôner.
+Aumonier			Habitant d’Aumont, commune française située dans le département du Jur
+aumonier		N	Habitant d'Aumont, commune française située dans le département du Jur
+aumônier		noun	almoner	/o.mo.nje/
+Aumonière			Habitante d’Aumont, commune française située dans le département du Ju
+aumonière		N	Habitante d'Aumont, commune française située dans le département du Ju
+aumônière		adj	feminine singular of aumônier	/o.mo.njɛʁ/
+Aumonières			Pluriel de Aumonière.
+aumonières		flex-nom	Pluriel de Aumonière.
+aumônières	aumônière	noun	female equivalent of aumônier	/o.mo.njɛʁ/
+Aumoniers			Pluriel de Aumonier.
+aumoniers		flex-nom	Pluriel de Aumonier.
+aumôniers	aumônier	noun	almoner	/o.mo.nje/
+aumôniez		flex-verb	Deuxième personne du pluriel de l'indicatif imparfait du verbe aumôner
+aumônions		flex-verb	Première personne du pluriel de l'indicatif imparfait du verbe aumôner
+aumônons		flex-verb	Première personne du pluriel de l'indicatif présent du verbe aumôner.
+Aumont			Nom de famille français.
+aumont		NP	Commune française, située dans le département du Jura.
+Aumont-Aubrac			Village situé dans la commune de Peyre-en-Aubrac.
+aumont-aubrac		NP	Commune française, située dans le département de la Lozère.
+Aumont-en-Halatte			Commune située dans le département de l’Oise, en France.
+aumont-en-halatte		NP	Commune française, située dans le département de l'Oise.
+Aumontois			Habitant d’Aumont, commune française située dans le département de la 
+aumontois		N	Habitant d'Aumont, commune française située dans le département de la 
+Aumontoise			Habitante d’Aumont, commune française située dans le département de la
+aumontoise		N	Habitante d'Aumont, commune française située dans le département de la
+Aumontoises			Pluriel de Aumontoise.
+aumontoises		flex-nom	Pluriel de Aumontoise.
+Aumontzey			Ancienne commune française, située dans le département des Vosges inté
+aumontzey		NP	Commune française, située dans le département des Vosges.
+aums			Pluriel de aum.
+aumuce		N	Variante de aumusse.
+aumuces		flex-nom	Pluriel de aumuce.
+aumuche			Cabane en branchages utilisée par les chasseurs d'oiseaux.
+aumuches			Pluriel de aumuche.
+Aumühle			Commune d’Allemagne, située dans le Schleswig-Holstein.
+Aumur			Commune française, située dans le département du Jura.
+aumur		NP	Commune française, située dans le département du Jura.
+Aumurois			Habitant d’Aumur, commune française située dans le département du Jura
+aumurois		N	Habitant d'Aumur, commune française située dans le département du Jura
+Aumuroise			Habitante d’Aumur, commune française située dans le département du Jur
+aumuroise		N	Habitante d'Aumur, commune française située dans le département du Jur
+Aumuroises			Pluriel de Aumuroise.
+aumuroises		flex-nom	Pluriel de Aumuroise.
+aumusse		noun	almuce
+aumusses	aumusse	noun	almuce
+auna	auner	verb	to measure in ells	/o.ne/
+Aunac			Village et ancienne commune française, située dans le département de l
+aunac		NP	Commune française, située dans le département de la Charente.
+Aunac-sur-Charente			Commune française du département de la Charente.
+Aunacois			Habitant d’Aunac, commune française située dans le département de la C
+aunacois		N	Habitant d'Aunac, commune française située dans le département de la C
+Aunacoise			Habitante d’Aunac, commune française située dans le département de la 
+aunacoise		N	Habitante d'Aunac, commune française située dans le département de la 
+Aunacoises			Pluriel de Aunacoise.
+aunacoises		flex-nom	Pluriel de Aunacoise.
+aunage		N	Mesurage à l'aune
+aunages			Pluriel de aunage.
+aunai	auner	verb	to measure in ells	/o.ne/
+aunaie		N	Variante de aulnaie.
+aunaient	auner	verb	to measure in ells	/o.ne/
+aunaies			Pluriel de aunaie.
+Aunainville			Principale agglomération de la commune de La Chapelle-d’Aunainville en
+Aunais			Habitant d’Aunay-sur-Odon, commune française située dans le départemen
+aunais	auner	verb	to measure in ells	/o.ne/
+Aunaise			Habitante d’Aunay-sur-Odon, commune française située dans le départeme
+aunaise		N	Habitante d'Aunay-sur-Odon, commune française située dans le départeme
+Aunaises			Pluriel de Aunaise.
+aunaises		flex-nom	Pluriel de Aunaise.
+Aunaisien			Habitant d’Aunay-sous-Crécy, commune française située dans le départem
+aunaisien		N	Habitant d'Aunay-sous-Crécy, commune française située dans le départem
+Aunaisienne			Habitante d’Aunay-sous-Crécy, commune française située dans le départe
+aunaisienne		N	Habitante d'Aunay-sous-Crécy, commune française située dans le départe
+Aunaisiennes			Pluriel de Aunaisienne.
+aunaisiennes		flex-nom	Pluriel de Aunaisienne.
+Aunaisiens			Pluriel de Aunaisien.
+aunaisiens		flex-nom	Pluriel de Aunaisien.
+aunait	auner	verb	to measure in ells	/o.ne/
+aunâmes	auner	verb	to measure in ells	/o.ne/
+aunant	auner	verb	to measure in ells	/o.ne/
+aunas	auner	verb	to measure in ells	/o.ne/
+aunasse	auner	verb	to measure in ells	/o.ne/
+aunassent	auner	verb	to measure in ells	/o.ne/
+aunasses	auner	verb	to measure in ells	/o.ne/
+aunassiez	auner	verb	to measure in ells	/o.ne/
+aunassions	auner	verb	to measure in ells	/o.ne/
+Aunat			Commune française, située dans le département de l’Aude.
+aunat		NP	Commune française, située dans le département de l'Aude.
+aunât	auner	verb	to measure in ells	/o.ne/
+aunâtes	auner	verb	to measure in ells	/o.ne/
+Aunatois			Habitant d’Aunat, commune française située dans le département de l’Au
+aunatois		N	Habitant d'Aunat, commune française située dans le département de l'Au
+Aunatoise			Habitante d’Aunat, commune française située dans le département de l’A
+aunatoise		N	Habitante d'Aunat, commune française située dans le département de l'A
+Aunatoises			Pluriel de Aunatoise.
+aunatoises		flex-nom	Pluriel de Aunatoise.
+Aunay			Ancien nom de la commune française Aunay-en-Bazois.
+Aunay-en-Bazois			Commune française, située dans le département de la Nièvre.
+aunay-en-bazois		NP	Commune française, située dans le département de la Nièvre.
+Aunay-les-Bois			Commune française, située dans le département de l’Orne.
+aunay-les-bois		NP	Commune française, située dans le département de l'Orne.
+Aunay-sous-Auneau			Commune française, située dans le département d’Eure-et-Loir.
+aunay-sous-auneau		NP	Commune française, située dans le département de l'Eure-et-Loir.
+Aunay-sous-Crécy			Commune française, située dans le département d’Eure-et-Loir.
+aunay-sous-crécy		NP	Commune française, située dans le département de l'Eure-et-Loir.
+Aunay-sur-Odon			Village et ancienne commune française, située dans le département du C
+aunay-sur-odon		NP	Commune française, située dans le département du Calvados.
+Aunaysien			Habitant d’Aunay-en-Bazois, commune française située dans le départeme
+aunaysien		N	Habitant d'Aunay-en-Bazois, commune française située dans le départeme
+Aunaysienne			Habitante d’Aunay-en-Bazois, commune française située dans le départem
+aunaysienne		N	Habitante d'Aunay-en-Bazois, commune française située dans le départem
+Aunaysiennes			Pluriel de Aunaysienne.
+aunaysiennes		flex-nom	Pluriel de Aunaysienne.
+Aunaysiens			Pluriel de Aunaysien.
+aunaysiens		flex-nom	Pluriel de Aunaysien.
+aune		noun	ell	/on/
+auné		verb	past participle of auner	/o.ne/
+aune carrée
+aune cube
+Auneau			Ancienne commune française, située dans le département d’Eure-et-Loir 
+auneau		N	Arcure qu'on forme avec un sarment de vigne de l'année précédente pour
+Auneau-Bleury-Saint-Symphorien			Commune française, située dans le département d’Eure-et-Loir.
+auneaux			Pluriel de auneau.
+aunée	auné	verb	past participle of auner	/o.ne/
+aunée officinale			Synonyme de grande aunée (espèce de plantes).
+Aunéen			Habitant d’Augny, commune française située dans le département de la M
+aunéen		N	Habitant d'Augny, commune française située dans le département de la M
+Aunéenne			Habitante d’Augny, commune française située dans le département de la 
+aunéenne		N	Habitante d'Augny, commune française située dans le département de la 
+Aunéennes			Pluriel de Aunéenne.
+aunéennes		flex-nom	Pluriel de Aunéenne.
+Aunéens			Pluriel de Aunéen.
+aunéens		flex-nom	Pluriel de Aunéen.
+aunées	auné	verb	past participle of auner	/o.ne/
+aunées officinales			Pluriel de aunée officinale.
+aunent	auner	verb	to measure in ells	/o.ne/
+auner		verb	to measure in ells	/o.ne/
+aunera	auner	verb	to measure in ells	/o.ne/
+aunerai	auner	verb	to measure in ells	/o.ne/
+auneraient	auner	verb	to measure in ells	/o.ne/
+aunerais	auner	verb	to measure in ells	/o.ne/
+aunerait	auner	verb	to measure in ells	/o.ne/
+auneras	auner	verb	to measure in ells	/o.ne/
+aunèrent	auner	verb	to measure in ells	/o.ne/
+aunerez	auner	verb	to measure in ells	/o.ne/
+auneriez	auner	verb	to measure in ells	/o.ne/
+aunerions	auner	verb	to measure in ells	/o.ne/
+aunerons	auner	verb	to measure in ells	/o.ne/
+auneront	auner	verb	to measure in ells	/o.ne/
+aunes	aune	noun	ell	/on/
+aunés	auné	verb	past participle of auner	/o.ne/
+aunes carrées			Pluriel de aune carrée.
+aunes cubes			Pluriel de aune cube.
+Aunette			Affluent rive droite de la Nonette.
+aunette		N	Jeune plantation d'aunes.
+aunettes			Pluriel de aunette.
+Auneuil			Commune française, située dans le département de l’Oise.
+auneuil		NP	Commune française, située dans le département de l'Oise.
+Auneuillois			Habitant d’Auneuil, commune française située dans le département de l’
+auneuillois		N	Habitant d'Auneuil, commune française située dans le département de l'
+Auneuilloise			Habitante d’Auneuil, commune française située dans le département de l
+auneuilloise		N	Habitante d'Auneuil, commune française située dans le département de l
+Auneuilloises			Pluriel de Auneuilloise.
+auneuilloises		flex-nom	Pluriel de Auneuilloise.
+auneur		N	Officier préposé autrefois à l'inspection de l'aunage.
+auneurs			Pluriel de auneur.
+auneuse			Celle qui mesure à l’aune.
+auneuses			Pluriel de auneuse.
+aunez	auner	verb	to measure in ells	/o.ne/
+auniez	auner	verb	to measure in ells	/o.ne/
+aunions	auner	verb	to measure in ells	/o.ne/
+Aunis			Ancienne province française, qui s’étendait du Marais poitevin au nord
+aunis		NP	Ancienne province française, qui s'étendait du Marais poitevin au nord
+Aunisien			Personne habitant ou originaire de l’Aunis, ancienne province français
+aunisien			Relatif à l’Aunis.
+Aunisienne			Personne habitant ou originaire de l’Aunis, ancienne province français
+aunisienne			Féminin singulier de aunisien.
+Aunisiennes			Pluriel de Aunisienne.
+aunisiennes			Féminin pluriel de aunisien.
+Aunisiens			Pluriel de Aunisien.
+aunisiens			Masculin pluriel de aunisien.
+Aunjanue			Prénom féminin d’origine anglaise.
+Aunois			Habitant d’Aunay-les-Bois, commune française située dans le départemen
+aunois		N	Habitant d'Aunay-les-Bois, commune française située dans le départemen
+Aunoise			Habitante d’Aunay-les-Bois, commune française située dans le départeme
+aunoise		N	Habitante d'Aunay-les-Bois, commune française située dans le départeme
+Aunoises			Pluriel de Aunoise.
+aunoises		flex-nom	Pluriel de Aunoise.
+Auñón			Commune d’Espagne, située dans la province de Guadalajara et la Commun
+aunons	auner	verb	to measure in ells	/o.ne/
+Aunou-le-Faucon			Commune française, située dans le département de l’Orne.
+Aunou-sur-Orne			Commune française, située dans le département de l’Orne.
+aunou-sur-orne		NP	Commune française, située dans le département de l'Orne.
+Aunsby and Dembleby			Paroisse civile d’Angleterre située dans le district de North Kesteven
+aup			Code du makayam.
+Aupaluk		name	Aupaluk (a northern village in Kativik, Nord-du-Québec, Quebec, Canada	/a.u.pa.lyk/
+Aupalummiuq			Habitant d’Aupaluk, municipalité de village nordique québécoise.
+Aupalummiut			Pluriel de Aupalummiuq.
+auparavant		adv	beforehand, previously	/o.pa.ʁa.vɑ̃/
+Aupetit			Nom de famille.
+Auphélie			Prénom féminin.
+Auppegard			Commune française du département de la Seine-Maritime.
+auprès		adv	nearby	/o.pʁɛ/
+auprès de		prep	near to, by, close to	/o.pʁɛ də/
+Aups			Commune française, située dans le département du Var.
+aups		NP	Commune française, située dans le département du Var.
+Aupsois			Habitant d’Aups, commune française située dans le département du Var.
+aupsois		N	Habitant d'Aups, commune française située dans le département du Var.
+Aupsoise			Habitante d’Aups, commune française située dans le département du Var.
+aupsoise		N	Habitante d'Aups, commune française située dans le département du Var.
+Aupsoises			Pluriel de Aupsoise.
+aupsoises		flex-nom	Pluriel de Aupsoise.
+Auquainvillais			Habitant d’Auquainville, commune française située dans le département 
+auquainvillais		N	Habitant d'Auquainville, commune française située dans le département 
+Auquainvillaise			Habitante d’Auquainville, commune française située dans le département
+auquainvillaise		N	Habitante d'Auquainville, commune française située dans le département
+Auquainvillaises			Pluriel de Auquainvillaise.
+auquainvillaises		flex-nom	Pluriel de Auquainvillaise.
+Auquainville			Village et ancienne commune française, située dans le département du C
+auquainville		NP	Commune française, située dans le département du Calvados.
+auque			Objet ou chose indéfinie, indéterminée mais existante.
+auquel		pron	to which, at which, of which	/o.kɛl/
+auquel cas		adv	in which case; then	/o.kɛl ka/
+Auquemesnil			Village et ancienne commune française, située dans le département de l
+auqueton		N	Vêtement qui se mettait sous l'armure.
+auquetons			Pluriel de auqueton.
+aura	avoir	verb	to have; to own; to possess; to get	/a.vwaʁ/
+Aura an der Saale			Commune d’Allemagne, située en Bavière.
+Aura im Sinngrund			Commune d’Allemagne, située en Bavière.
+Aurach			Commune d’Allemagne, située en Bavière.
+Aurachtal			Commune d’Allemagne, située en Bavière.
+Auracois			Habitant de Saint-Georges-d’Aurac, commune française située dans le dé
+auracois			Relatif à Saint-Georges-d’Aurac, commune française située dans le dépa
+auracoise			Féminin singulier de auracois.
+auracoises			Féminin pluriel de auracois.
+Auradé			Commune française, située dans le département du Gers.
+auradé		NP	Commune française, située dans le département du Gers.
+Auradéen			Habitant d’Auradé, commune française située dans le département du Ger
+auradéen		N	Habitant d'Auradé, commune française située dans le département du Ger
+Auradéenne			Habitante d’Auradé, commune française située dans le département du Ge
+auradéenne		N	Habitante d'Auradé, commune française située dans le département du Ge
+Auradéennes			Pluriel de Auradéenne.
+auradéennes		flex-nom	Pluriel de Auradéenne.
+Auradéens			Pluriel de Auradéen.
+auradéens		flex-nom	Pluriel de Auradéen.
+Auradou			Nom de famille.
+auradou		NP	Commune française, située dans le département du Lot-et-Garonne.
+Auragnais			Habitant d’Auragne, commune française située dans le département de la
+auragnais		N	Habitant d'Auragne, commune française située dans le département de la
+Auragnaise			Habitante d’Auragne, commune française située dans le département de l
+auragnaise		N	Habitante d'Auragne, commune française située dans le département de l
+Auragnaises			Pluriel de Auragnaise.
+auragnaises		flex-nom	Pluriel de Auragnaise.
+Auragne			Commune française, située dans le département de la Haute-Garonne.
+auragne		NP	Commune française, située dans le département de la Haute-Garonne.
+aurai	avoir	verb	to have; to own; to possess; to get	/a.vwaʁ/
+auraient	avoir	verb	to have; to own; to possess; to get	/a.vwaʁ/
+aurais	avoir	verb	to have; to own; to possess; to get	/a.vwaʁ/
+aurait	avoir	verb	to have; to own; to possess; to get	/a.vwaʁ/
+aural		adj	sound; aural	/o.ʁal/
+aurale	aural	adj	sound; aural	/o.ʁal/
+aurales	aural	adj	sound; aural	/o.ʁal/
+auralisa			Troisième personne du singulier du passé simple de auraliser.
+auralisai			Première personne du singulier du passé simple de auraliser.
+auralisaient			Troisième personne du pluriel de l’indicatif imparfait de auraliser.
+auralisais			Première personne du singulier de l’indicatif imparfait de auraliser.
+auralisait			Troisième personne du singulier de l’indicatif imparfait de auraliser.
+auralisâmes			Première personne du pluriel du passé simple de auraliser.
+auralisant			Participe présent de auraliser.
+auralisas			Deuxième personne du singulier du passé simple de auraliser.
+auralisasse			Première personne du singulier de l’imparfait du subjonctif de auralis
+auralisassent			Troisième personne du pluriel de l’imparfait du subjonctif de auralise
+auralisasses			Deuxième personne du singulier de l’imparfait du subjonctif de auralis
+auralisassiez			Deuxième personne du pluriel de l’imparfait du subjonctif de auraliser
+auralisassions			Première personne du pluriel de l’imparfait du subjonctif de auraliser
+auralisât			Troisième personne du singulier de l’imparfait du subjonctif de aurali
+auralisâtes			Deuxième personne du pluriel du passé simple de auraliser.
+auralise			Première personne du singulier de l’indicatif présent de auraliser.
+auralisé			Participe passé masculin singulier de auraliser.
+auralisée			Participe passé féminin singulier de auraliser.
+auralisées			Participe passé féminin pluriel de auraliser.
+auralisent			Troisième personne du pluriel de l’indicatif présent de auraliser.
+auraliser			Recréer un environnement acoustique à partir de données mesurées ou si
+auralisera			Troisième personne du singulier du futur de auraliser.
+auraliserai			Première personne du singulier du futur de auraliser.
+auraliseraient			Troisième personne du pluriel du conditionnel présent de auraliser.
+auraliserais			Première personne du singulier du conditionnel présent de auraliser.
+auraliserait			Troisième personne du singulier du conditionnel présent de auraliser.
+auraliseras			Deuxième personne du singulier du futur de auraliser.
+auralisèrent			Troisième personne du pluriel du passé simple de auraliser.
+auraliserez			Deuxième personne du pluriel du futur de auraliser.
+auraliseriez			Deuxième personne du pluriel du conditionnel présent de auraliser.
+auraliserions			Première personne du pluriel du conditionnel présent de auraliser.
+auraliserons			Première personne du pluriel du futur de auraliser.
+auraliseront			Troisième personne du pluriel du futur de auraliser.
+auralises			Deuxième personne du singulier de l’indicatif présent de auraliser.
+auralisés			Participe passé masculin pluriel de auraliser.
+auralisez			Deuxième personne du pluriel de l’indicatif présent de auraliser.
+auralisiez			Deuxième personne du pluriel de l’indicatif imparfait de auraliser.
+auralisions			Première personne du pluriel de l’indicatif imparfait de auraliser.
+auralisons			Première personne du pluriel de l’indicatif présent de auraliser.
+auramine			Matière colorante jaune dérivé de la benzophénone.
+auramines			Pluriel de auramine.
+Aurangzeb			Nom de famille.
+Aurano			Commune d’Italie de la province de Verbano-Cusio-Ossola dans la région
+auranofine		noun	auranofin	/o.ʁa.nɔ.fin/
+aurantia			Matière colorante orange, anciennement utilisée en photographie et com
+aurantiacé		adj	aurantiaceous	/o.ʁɑ̃.tja.se/
+aurantiacée	aurantiacé	adj	aurantiaceous	/o.ʁɑ̃.tja.se/
+aurantiacées	aurantiacé	adj	aurantiaceous	/o.ʁɑ̃.tja.se/
+aurantiacés	aurantiacé	adj	aurantiaceous	/o.ʁɑ̃.tja.se/
+aurantias			Pluriel de aurantia.
+auraptène			Éther coumarinique mono-terpénique que l'on retrouve, entre autre, dan
+aurar	eyrir	noun	A subdivision of currency, equal to one hundredth of an Icelandic krón	/ɛj.ʁiʁ/
+auras	avoir	verb	to have; to own; to possess; to get	/a.vwaʁ/
+aurate		N	Sel dans lequel le péroxyde d'or joue le rôle d'acide (acide aurique) 
+aurates			Pluriel de aurate.
+Auratorien			Habitant d’Auradou, commune française située dans le département du Lo
+auratorien		N	Habitant d'Auradou, commune française située dans le département du Lo
+Auratorienne			Habitante d’Auradou, commune française située dans le département du L
+auratorienne		N	Habitante d'Auradou, commune française située dans le département du L
+Auratoriennes			Pluriel de Auratorienne.
+auratoriennes		flex-nom	Pluriel de Auratorienne.
+Auratoriens			Pluriel de Auratorien.
+auratoriens		flex-nom	Pluriel de Auratorien.
+auraux	aural	adj	sound; aural	/o.ʁal/
+Auray			Commune française, située dans le département du Morbihan.
+auray		N	Bloc de pierre, pièce de bois, mauvais canon, etc., pour amarrer.
+aurays			Pluriel de auray.
+Aure			Commune française, située dans le département des Ardennes.
+aure			Synonyme de filaria à feuilles étroites.
+aure et campan			Race à viande rustique d’ovins, originaires de France (Hautes-Pyrénées
+aure et saint-girons			Race mixte (viande et lait) rustique de taurins, originaire de France 
+Aure sur Mer			Commune française, située dans le département du Calvados.
+Aurec			Ancien nom de la commune française Aurec-sur-Loire.
+Aurec-sur-Loire			Commune située dans le département de la Haute-Loire, en France.
+aurec-sur-loire		NP	Commune française, située dans le département de la Haute-Loire.
+Aurecois			Habitant d’Aurec-sur-Loire, commune française située dans le départeme
+aurecois		N	Habitant d'Aurec-sur-Loire, commune française située dans le départeme
+Aurecoise			Habitante d’Aurec-sur-Loire, commune française située dans le départem
+aurecoise		N	Habitante d'Aurec-sur-Loire, commune française située dans le départem
+Aurecoises			Pluriel de Aurecoise.
+aurecoises		flex-nom	Pluriel de Aurecoise.
+Aureil			Commune française, située dans le département de la Haute-Vienne.
+aureil		NP	Commune française, située dans le département de la Haute-Vienne.
+Aureilhan			Commune française, située dans le département des Landes.
+aureilhan		NP	Commune française, située dans le département des Landes.
+Aureilhanais			Habitant d’Aureilhan, commune française située dans le département des
+aureilhanais		N	Habitant d'Aureilhan, commune française située dans le département des
+Aureilhanaise			Habitante d’Aureilhan, commune française située dans le département de
+aureilhanaise		N	Habitante d'Aureilhan, commune française située dans le département de
+Aureilhanaises			Pluriel de Aureilhanaise.
+aureilhanaises		flex-nom	Pluriel de Aureilhanaise.
+Aureille			Commune française, située dans le département des Bouches-du-Rhône.
+aureille		NP	Commune française, située dans le département des Bouches-du-Rhône.
+Aureillois			Habitant d’Aureille, commune française située dans le département des 
+aureillois		N	Habitant d'Aureille, commune française située dans le département des 
+Aureilloise			Habitante d’Aureille, commune française située dans le département des
+aureilloise		N	Habitante d'Aureille, commune française située dans le département des
+Aureilloises			Pluriel de Aureilloise.
+aureilloises		flex-nom	Pluriel de Aureilloise.
+aureillon		N	Partie du métier à tisser les étoffes de soie.
+aureillons			Pluriel de aureillon.
+Aurel			Prénom masculin français.
+aurel		NP	Commune française, située dans le département de la Drôme.
+Aurèle			Nom de famille.
+Auréle			Prénom masculin.
+Aureli			Prénom masculin.
+Aurélia		name	a female given name	/ɔ.ʁe.lja/
+Aurélian			Prénom masculin.
+Auréliane			Prénom féminin.
+Aurélianne			Prénom féminin.
+Aurélie		name	a female given name, equivalent to English Aurelia	/ɔ.ʁe.li/
+aurélie		N	type de grande méduse.
+Aurélie-Anne			Prénom féminin.
+Aurélie-Victoire			Prénom féminin.
+Aurélien		name	a male given name	/ɔ.ʁe.ljɛ̃/
+aurélien		N	Habitant d'Aurel, commune française située dans le département du Vauc
+Aurélienne			Habitante d’Aurel, commune française située dans le département du Vau
+aurélienne		N	Habitante d'Aurel, commune française située dans le département du Vau
+Auréliennes			Pluriel de Aurélienne.
+auréliennes		flex-nom	Pluriel de Aurélienne.
+Auréliens			Pluriel de Aurélien.
+auréliens		flex-nom	Pluriel de Aurélien.
+aurélière		N	Un des noms vulgaires du perce-oreille.
+aurélières			Pluriel de aurélière.
+aurélies		flex-nom	Féminin pluriel d aurélie.
+Auréline			Prénom féminin.
+Aurelio			Prénom masculin d’origine espagnole.
+Aurellacois			Habitant d’Aurelle-Verlac, commune française située dans le départemen
+aurellacois		N	Habitant d'Aurelle-Verlac, commune française située dans le départemen
+Aurellacoise			Habitante d’Aurelle-Verlac, commune française située dans le départeme
+aurellacoise		N	Habitante d'Aurelle-Verlac, commune française située dans le départeme
+Aurellacoises			Pluriel de Aurellacoise.
+aurellacoises		flex-nom	Pluriel de Aurellacoise.
+Aurelle			Localité aujourd'hui abandonnée du département de l'Aveyron, dont le t
+Aurelle-Verlac			Ancienne commune française, située dans le département de l’Aveyron in
+aurelle-verlac		NP	Commune française, située dans le département de l'Aveyron.
+Aurelois			Habitant d’Aurel, commune française située dans le département de la D
+aurelois		N	Habitant d'Aurel, commune française située dans le département de la D
+Aureloise			Habitante d’Aurel, commune française située dans le département de la 
+aureloise		N	Habitante d'Aurel, commune française située dans le département de la 
+Aureloises			Pluriel de Aureloise.
+aureloises		flex-nom	Pluriel de Aureloise.
+Aurélyne			Prénom féminin.
+Aurensan			Commune française, située dans le département du Gers.
+aurensan		NP	Commune française, située dans le département du Gers.
+Aurensannais			Habitant d’Aurensan, commune française située dans le département du G
+aurensannais		N	Habitant d'Aurensan, commune française située dans le département du G
+Aurensannaise			Habitante d’Aurensan, commune française située dans le département du 
+aurensannaise		N	Habitante d'Aurensan, commune française située dans le département du 
+Aurensannaises			Pluriel de Aurensannaise.
+aurensannaises		flex-nom	Pluriel de Aurensannaise.
+auréola		verb	third-person singular past historic of auréoler
+auréolable			Que l’on peut auréoler, parer d’une auréole.
+auréolables			Pluriel de auréolable.
+auréolai	auréoler	verb	to surround with a halo	/o.ʁe.ɔ.le/
+auréolaient	auréoler	verb	to surround with a halo	/o.ʁe.ɔ.le/
+auréolaire			Qui imite une auréole.
+auréolaires			Pluriel de auréolaire.
+auréolais	auréoler	verb	to surround with a halo	/o.ʁe.ɔ.le/
+auréolait	auréoler	verb	to surround with a halo	/o.ʁe.ɔ.le/
+auréolâmes	auréoler	verb	to surround with a halo	/o.ʁe.ɔ.le/
+auréolant		verb	present participle of auréoler
+auréolas		verb	second-person singular past historic of auréoler
+auréolasse	auréoler	verb	to surround with a halo	/o.ʁe.ɔ.le/
+auréolassent	auréoler	verb	to surround with a halo	/o.ʁe.ɔ.le/
+auréolasses	auréoler	verb	to surround with a halo	/o.ʁe.ɔ.le/
+auréolassiez	auréoler	verb	to surround with a halo	/o.ʁe.ɔ.le/
+auréolassions	auréoler	verb	to surround with a halo	/o.ʁe.ɔ.le/
+auréolât	auréoler	verb	to surround with a halo	/o.ʁe.ɔ.le/
+auréolâtes	auréoler	verb	to surround with a halo	/o.ʁe.ɔ.le/
+Auréole			prénom féminin.
+auréole		noun	halo (all senses)	/o.ʁe.ɔl/
+auréolé		adj	basking in the glory	/o.ʁe.ɔ.le/
+auréolée	auréolé	adj	basking in the glory	/o.ʁe.ɔ.le/
+auréolées	auréolé	adj	basking in the glory	/o.ʁe.ɔ.le/
+auréolent	auréoler	verb	to surround with a halo	/o.ʁe.ɔ.le/
+auréoler		verb	to surround with a halo	/o.ʁe.ɔ.le/
+auréolera	auréoler	verb	to surround with a halo	/o.ʁe.ɔ.le/
+auréolerai	auréoler	verb	to surround with a halo	/o.ʁe.ɔ.le/
+auréoleraient	auréoler	verb	to surround with a halo	/o.ʁe.ɔ.le/
+auréolerais	auréoler	verb	to surround with a halo	/o.ʁe.ɔ.le/
+auréolerait	auréoler	verb	to surround with a halo	/o.ʁe.ɔ.le/
+auréoleras	auréoler	verb	to surround with a halo	/o.ʁe.ɔ.le/
+auréolèrent	auréoler	verb	to surround with a halo	/o.ʁe.ɔ.le/
+auréolerez	auréoler	verb	to surround with a halo	/o.ʁe.ɔ.le/
+auréoleriez	auréoler	verb	to surround with a halo	/o.ʁe.ɔ.le/
+auréolerions	auréoler	verb	to surround with a halo	/o.ʁe.ɔ.le/
+auréolerons	auréoler	verb	to surround with a halo	/o.ʁe.ɔ.le/
+auréoleront	auréoler	verb	to surround with a halo	/o.ʁe.ɔ.le/
+auréoles	auréole	noun	halo (all senses)	/o.ʁe.ɔl/
+auréolés	auréolé	adj	basking in the glory	/o.ʁe.ɔ.le/
+auréolez	auréoler	verb	to surround with a halo	/o.ʁe.ɔ.le/
+auréoliez	auréoler	verb	to surround with a halo	/o.ʁe.ɔ.le/
+auréolin			D’un jaune à reflets dorés.
+auréoline			Nom donné commercialement au jaune de cobalt, utilisé en peinture ou, 
+auréolines			Féminin pluriel de auréolin.
+auréolins			Masculin pluriel de auréolin.
+auréolions	auréoler	verb	to surround with a halo	/o.ʁe.ɔ.le/
+auréoliser			Parer d’une auréole.
+auréolons	auréoler	verb	to surround with a halo	/o.ʁe.ɔ.le/
+auréomycine		noun	aureomycin, chlortetracycline	/o.ʁe.ɔ.mi.sin/
+auréomycines	auréomycine	noun	aureomycin, chlortetracycline	/o.ʁe.ɔ.mi.sin/
+Aurès			Chaine de montagne en Algérie.
+aures			Pluriel de aure.
+Aurétois			Habitant d’Aureil, commune française située dans le département de la 
+aurétois		N	Habitant d'Aureil, commune française située dans le département de la 
+Aurétoise			Habitante d’Aureil, commune française située dans le département de la
+aurétoise		N	Habitante d'Aureil, commune française située dans le département de la
+Aurétoises			Pluriel de Aurétoise.
+aurétoises		flex-nom	Pluriel de Aurétoise.
+aureus			Monnaie romaine d’or.
+aureuse	aureux	adj	aurous	/o.ʁø/
+aureuses	aureux	adj	aurous	/o.ʁø/
+aureux		adj	aurous	/o.ʁø/
+Aureville			Commune française, située dans le département de la Haute-Garonne.
+aureville		NP	Commune française, située dans le département de la Haute-Garonne.
+aurevillien			Relatif à .
+Aurevillois			Habitant d’Aureville, commune française située dans le département de 
+aurevillois		N	Habitant d'Aureville, commune française située dans le département de 
+Aurevilloise			Habitante d’Aureville, commune française située dans le département de
+aurevilloise		N	Habitante d'Aureville, commune française située dans le département de
+Aurevilloises			Pluriel de Aurevilloise.
+aurevilloises		flex-nom	Pluriel de Aurevilloise.
+aurevoir		N	Autre orthographe de au revoir (fait de dire au revoir).
+aurevoirisa			Troisième personne du singulier du passé simple de aurevoiriser.
+aurevoirisai			Première personne du singulier du passé simple de aurevoiriser.
+aurevoirisaient			Troisième personne du pluriel de l’indicatif imparfait de aurevoiriser
+aurevoirisais			Première personne du singulier de l’indicatif imparfait de aurevoirise
+aurevoirisait			Troisième personne du singulier de l’indicatif imparfait de aurevoiris
+aurevoirisâmes			Première personne du pluriel du passé simple de aurevoiriser.
+aurevoirisant			Participe présent de aurevoiriser.
+aurevoirisas			Deuxième personne du singulier du passé simple de aurevoiriser.
+aurevoirisasse			Première personne du singulier de l’imparfait du subjonctif de aurevoi
+aurevoirisassent			Troisième personne du pluriel de l’imparfait du subjonctif de aurevoir
+aurevoirisasses			Deuxième personne du singulier de l’imparfait du subjonctif de aurevoi
+aurevoirisassiez			Deuxième personne du pluriel de l’imparfait du subjonctif de aurevoiri
+aurevoirisassions			Première personne du pluriel de l’imparfait du subjonctif de aurevoiri
+aurevoirisât			Troisième personne du singulier de l’imparfait du subjonctif de aurevo
+aurevoirisâtes			Deuxième personne du pluriel du passé simple de aurevoiriser.
+aurevoirise			Première personne du singulier de l’indicatif présent de aurevoiriser.
+aurevoirisé			Participe passé masculin singulier de aurevoiriser.
+aurevoirisée			Participe passé féminin singulier de aurevoiriser.
+aurevoirisées			Participe passé féminin pluriel de aurevoiriser.
+aurevoirisent			Troisième personne du pluriel de l’indicatif présent de aurevoiriser.
+aurevoiriser			Dire au revoir.
+aurevoirisera			Troisième personne du singulier du futur de aurevoiriser.
+aurevoiriserai			Première personne du singulier du futur de aurevoiriser.
+aurevoiriseraient			Troisième personne du pluriel du conditionnel présent de aurevoiriser.
+aurevoiriserais			Première personne du singulier du conditionnel présent de aurevoiriser
+aurevoiriserait			Troisième personne du singulier du conditionnel présent de aurevoirise
+aurevoiriseras			Deuxième personne du singulier du futur de aurevoiriser.
+aurevoirisèrent			Troisième personne du pluriel du passé simple de aurevoiriser.
+aurevoiriserez			Deuxième personne du pluriel du futur de aurevoiriser.
+aurevoiriseriez			Deuxième personne du pluriel du conditionnel présent de aurevoiriser.
+aurevoiriserions			Première personne du pluriel du conditionnel présent de aurevoiriser.
+aurevoiriserons			Première personne du pluriel du futur de aurevoiriser.
+aurevoiriseront			Troisième personne du pluriel du futur de aurevoiriser.
+aurevoirises			Deuxième personne du singulier de l’indicatif présent de aurevoiriser.
+aurevoirisés			Participe passé masculin pluriel de aurevoiriser.
+aurevoirisez			Deuxième personne du pluriel de l’indicatif présent de aurevoiriser.
+aurevoirisiez			Deuxième personne du pluriel de l’indicatif imparfait de aurevoiriser.
+aurevoirisions			Première personne du pluriel de l’indicatif imparfait de aurevoiriser.
+aurevoirisons			Première personne du pluriel de l’indicatif présent de aurevoiriser.
+aurevoirs			Pluriel de aurevoir.
+aurez	avoir	verb	to have; to own; to possess; to get	/a.vwaʁ/
+Aurhalpin			Habitant de la région Auvergne-Rhône-Alpes.
+aurhalpin			Qui concerne la région Auvergne-Rhône-Alpes, ses habitants.
+aurhalpine			Féminin singulier de aurhalpin.
+aurhalpines			Féminin pluriel de aurhalpin.
+Aurhalpins			Pluriel de Aurhalpin.
+aurhalpins			Masculin pluriel de aurhalpin.
+auri sacra fames			Cupidité ; envie de richesses ; besoin de s’enrichir.
+Auriac			Commune française, située dans le département de l’Aude.
+auriac		NP	Commune française, située dans le département de l'Aude.
+Auriac-de-Bourzac			Village situé dans le département de la Dordogne, intégré dans la comm
+Auriac-du-Périgord			Commune du département de la Dordogne, en France.
+Auriac-l’Eglise			Variante par contrainte typographique de Auriac-l’Église.
+Auriac-l’Église			Commune du département du Cantal, en France.
+Auriac-Lagast			Commune située dans le département de l’Aveyron, en France.
+auriac-lagast		NP	Commune française, située dans le département de l'Aveyron.
+Auriac-sur-Dropt			Commune située dans le département du Lot-et-Garonne, en France.
+auriac-sur-dropt		NP	Commune française, située dans le département du Lot-et-Garonne.
+Auriac-sur-Vendinelle			Commune située dans le département de la Haute-Garonne, en France.
+auriac-sur-vendinelle		NP	Commune française, située dans le département de la Haute-Garonne.
+Auriacais			Habitant d’Auriac-sur-Dropt, commune française du Lot-et-Garonne.
+auriacais		N	Habitant d'Auriac-sur-Dropt, commune française située dans le départem
+Auriacaise			Habitante d’Auriac-sur-Dropt, commune française située dans le départe
+auriacaise		N	Habitante d'Auriac-sur-Dropt, commune française située dans le départe
+Auriacaises			Pluriel de Auriacaise.
+auriacaises		flex-nom	Pluriel de Auriacaise.
+Auriacois			Habitant d’Auriac, commune française de l’Aude.
+auriacois		N	Habitant d'Auriac, commune française située dans le département de l'A
+Auriacoise			Habitante d’Auriac, commune française située dans le département de l’
+auriacoise		N	Habitante d'Auriac, commune française située dans le département de l'
+Auriacoises			Pluriel de Auriacoise.
+auriacoises		flex-nom	Pluriel de Auriacoise.
+Auriacombe			Nom de famille.
+Auriane		name	a female given name	/o.ʁjan/
+Auriat			Commune française, située dans le département de la Creuse.
+auriat		NP	Commune française, située dans le département de la Creuse.
+Auriate			Habitante d’Auriat, commune française située dans le département de la
+auriate		N	Habitante d'Auriat, commune française située dans le département de la
+Auriates			Pluriel de Auriate.
+auriates		flex-nom	Pluriel de Auriate.
+Auriats			Pluriel de Auriat.
+auriats		flex-nom	Pluriel de Auriat.
+Auriavatois			Habitant d’Auriébat, commune française située dans le département des 
+auriavatois		N	Habitant d'Auriébat, commune française située dans le département des 
+Auriavatoise			Habitante d’Auriébat, commune française située dans le département des
+auriavatoise		N	Habitante d'Auriébat, commune française située dans le département des
+Auriavatoises			Pluriel de Auriavatoise.
+auriavatoises		flex-nom	Pluriel de Auriavatoise.
+Auribail			Commune française, située dans le département de la Haute-Garonne.
+auribail		NP	Commune française, située dans le département de la Haute-Garonne.
+Auribaillais			Habitant d’Auribail, commune française située dans le département de l
+auribaillais		N	Habitant d'Auribail, commune française située dans le département de l
+Auribaillaise			Habitante d’Auribail, commune française située dans le département de 
+auribaillaise		N	Habitante d'Auribail, commune française située dans le département de 
+Auribaillaises			Pluriel de Auribaillaise.
+auribaillaises		flex-nom	Pluriel de Auribaillaise.
+auribarbe		Adj	Qui a une barbe dorée.
+Auribeau			Commune française, située dans le département du Vaucluse.
+auribeau		NP	Commune française, située dans le département du Vaucluse.
+Auribeau-sur-Siagne			Commune française, située dans le département des Alpes-Maritimes.
+auribeau-sur-siagne		NP	Commune française, située dans le département des Alpes-Maritimes.
+Auribellien			Habitant d’Auribeau, commune française située dans le département du V
+auribellien		N	Habitant d'Auribeau, commune française située dans le département du V
+Auribellienne			Habitante d’Auribeau, commune française située dans le département du 
+auribellienne		N	Habitante d'Auribeau, commune française située dans le département du 
+Auribelliennes			Pluriel de Auribellienne.
+auribelliennes		flex-nom	Pluriel de Auribellienne.
+Auribelliens			Pluriel de Auribellien.
+auribelliens		flex-nom	Pluriel de Auribellien.
+Auribélois			Habitant d’Auribeau-sur-Siagne, commune française située dans le dépar
+auribélois		N	Habitant d'Auribeau-sur-Siagne, commune française située dans le dépar
+Auribéloise			Habitante d’Auribeau-sur-Siagne, commune française située dans le dépa
+auribéloise		N	Habitante d'Auribeau-sur-Siagne, commune française située dans le dépa
+Auribéloises			Pluriel de Auribéloise.
+auribéloises		flex-nom	Pluriel de Auribéloise.
+auricalcite		N	Minéral synonyme d'aurichalcite.
+auricalcites			Pluriel de auricalcite.
+Auricanie			Variante de Araucanie, éphémère royaume du Chili.
+Aurice			Commune française, située dans le département des Landes.
+aurice		NP	Commune française, située dans le département des Landes.
+Aurich			Ville, commune et arrondissement d’Allemagne, située dans la Basse-Sax
+aurichalcite		N	Minéral qui est un carbonate anhydre de cuivre et de zinc.
+aurichalcites			Pluriel de aurichalcite.
+aurichalque	orichalque	noun	orichalcum	/ɔ.ʁi.kalk/
+aurichalques			Pluriel de aurichalque.
+aurico-ammonique
+aurico-ammoniques			Pluriel de aurico-ammonique.
+aurico-barytique
+aurico-barytiques			Pluriel de aurico-barytique.
+aurico-cadmique
+aurico-cadmiques			Pluriel de aurico-cadmique.
+aurico-cobaltique
+aurico-cobaltiques			Pluriel de aurico-cobaltique.
+aurico-lithique
+aurico-lithiques			Pluriel de aurico-lithique.
+aurico-magnésique
+aurico-magnésiques			Pluriel de aurico-magnésique.
+aurico-manganique
+aurico-manganiques			Pluriel de aurico-manganique.
+aurico-niccolique
+aurico-niccoliques			Pluriel de aurico-niccolique.
+aurico-potassique
+aurico-potassiques			Pluriel de aurico-potassique.
+aurico-sodique
+aurico-sodiques			Pluriel de aurico-sodique.
+aurico-strontique
+aurico-strontiques			Pluriel de aurico-strontique.
+aurico-zincique
+aurico-zinciques			Pluriel de aurico-zincique.
+Auriçois			Habitant d’Aurice, commune française située dans le département des La
+auriçois		N	Habitant d'Aurice, commune française située dans le département des La
+Auriçoise			Habitante d’Aurice, commune française située dans le département des L
+auriçoise		N	Habitante d'Aurice, commune française située dans le département des L
+Auriçoises			Pluriel de Auriçoise.
+auriçoises		flex-nom	Pluriel de Auriçoise.
+auricolle			Qui a le cou d'un jaune doré.
+auricolles			Pluriel de auricolle.
+Auricoste			Nom de famille.
+auriculaire		noun	little finger (outermost and smallest finger of the hand), auricular	/o.ʁi.ky.lɛʁ/
+auriculaires	auriculaire	noun	little finger (outermost and smallest finger of the hand), auricular	/o.ʁi.ky.lɛʁ/
+auricularisa			Troisième personne du singulier du passé simple de auriculariser.
+auricularisai			Première personne du singulier du passé simple de auriculariser.
+auricularisaient			Troisième personne du pluriel de l’indicatif imparfait de auricularise
+auricularisais			Première personne du singulier de l’indicatif imparfait de auricularis
+auricularisait			Troisième personne du singulier de l’indicatif imparfait de auriculari
+auricularisâmes			Première personne du pluriel du passé simple de auriculariser.
+auricularisant			Participe présent de auriculariser.
+auricularisas			Deuxième personne du singulier du passé simple de auriculariser.
+auricularisasse			Première personne du singulier de l’imparfait du subjonctif de auricul
+auricularisassent			Troisième personne du pluriel de l’imparfait du subjonctif de auricula
+auricularisasses			Deuxième personne du singulier de l’imparfait du subjonctif de auricul
+auricularisassiez			Deuxième personne du pluriel de l’imparfait du subjonctif de auricular
+auricularisassions			Première personne du pluriel de l’imparfait du subjonctif de auricular
+auricularisât			Troisième personne du singulier de l’imparfait du subjonctif de auricu
+auricularisâtes			Deuxième personne du pluriel du passé simple de auriculariser.
+auricularise			Première personne du singulier de l’indicatif présent de auriculariser
+auricularisé			Participe passé masculin singulier de auriculariser.
+auricularisée			Participe passé féminin singulier de auriculariser.
+auricularisées			Participe passé féminin pluriel de auriculariser.
+auricularisent			Troisième personne du pluriel de l’indicatif présent de auriculariser.
+auriculariser			Donner un caractère auriculaire à.
+auricularisera			Troisième personne du singulier du futur de auriculariser.
+auriculariserai			Première personne du singulier du futur de auriculariser.
+auriculariseraient			Troisième personne du pluriel du conditionnel présent de auriculariser
+auriculariserais			Première personne du singulier du conditionnel présent de auricularise
+auriculariserait			Troisième personne du singulier du conditionnel présent de auricularis
+auriculariseras			Deuxième personne du singulier du futur de auriculariser.
+auricularisèrent			Troisième personne du pluriel du passé simple de auriculariser.
+auriculariserez			Deuxième personne du pluriel du futur de auriculariser.
+auriculariseriez			Deuxième personne du pluriel du conditionnel présent de auriculariser.
+auriculariserions			Première personne du pluriel du conditionnel présent de auriculariser.
+auriculariserons			Première personne du pluriel du futur de auriculariser.
+auriculariseront			Troisième personne du pluriel du futur de auriculariser.
+auricularises			Deuxième personne du singulier de l’indicatif présent de auriculariser
+auricularisés			Participe passé masculin pluriel de auriculariser.
+auricularisez			Deuxième personne du pluriel de l’indicatif présent de auriculariser.
+auricularisiez			Deuxième personne du pluriel de l’indicatif imparfait de auriculariser
+auricularisions			Première personne du pluriel de l’indicatif imparfait de auriculariser
+auricularisons			Première personne du pluriel de l’indicatif présent de auriculariser.
+auricule		noun	auricula	/o.ʁi.kyl/
+auriculé		Adj	Qui est muni d'auricules ou d'oreillettes.
+auriculée			Féminin singulier de auriculé.
+auriculées			Féminin pluriel de auriculé.
+auricules	auricule	noun	auricula	/o.ʁi.kyl/
+auriculés			Masculin pluriel de auriculé.
+auriculiforme		adj	auriculiform	/o.ʁi.ky.li.fɔʁm/
+auriculiformes	auriculiforme	adj	auriculiform	/o.ʁi.ky.li.fɔʁm/
+auriculiste			Personne qui étudie, et soigne les problèmes de surdité.
+auriculistes			Pluriel de auriculiste.
+auriculo-ventriculaire			Variante orthographique de auriculoventriculaire.
+auriculo-ventriculaires			Pluriel de auriculo-ventriculaire.
+auriculomédecine			Médecine basée sur les points d’acupuncture de l’oreille.
+auriculothérapeute			Médecin qui pratique une médecine non-conventionnelle qui repose sur l
+auriculothérapeutes			Pluriel de auriculothérapeute.
+auriculothérapie			Traitement par les oreilles, pratique de médecine non-conventionnelle.
+auriculothérapies			Pluriel de auriculothérapie.
+auriculoventriculaire		adj	atrioventricular	/o.ʁi.ky.lɔ.vɑ̃.tʁi.ky.lɛʁ/
+auriculoventriculaires	auriculoventriculaire	adj	atrioventricular	/o.ʁi.ky.lɔ.vɑ̃.tʁi.ky.lɛʁ/
+auride			Corps qui renferme l’or.
+Auriébat			Commune française, située dans le département des Hautes-Pyrénées.
+auriébat		NP	Commune française, située dans le département des Hautes-Pyrénées.
+Aurienchon			Habitant d’Auris, commune française située dans le département de l’Is
+aurienchon		N	Habitant d'Auris, commune française située dans le département de l'Is
+Aurienchonne			Habitante d’Auris, commune française située dans le département de l’I
+aurienchonne		N	Habitante d'Auris, commune française située dans le département de l'I
+Aurienchonnes			Pluriel de Aurienchonne.
+aurienchonnes		flex-nom	Pluriel de Aurienchonne.
+Aurienchons			Pluriel de Aurienchon.
+aurienchons		flex-nom	Pluriel de Aurienchon.
+aurière			Variante de orière.
+Aurières			Commune française, située dans le département du Puy-de-Dôme.
+aurières		NP	Commune française, située dans le département du Puy-de-Dôme.
+Aurièrois			Habitant d’Aurières, commune française située dans le département du P
+aurièrois		N	Habitant d'Aurières, commune française située dans le département du P
+Aurièroise			Habitante d’Aurières, commune française située dans le département du 
+aurièroise		N	Habitante d'Aurières, commune française située dans le département du 
+Aurièroises			Pluriel de Aurièroise.
+aurièroises		flex-nom	Pluriel de Aurièroise.
+auriez	avoir	verb	to have; to own; to possess; to get	/a.vwaʁ/
+aurifère		adj	auriferous, aurous (gold-bearing)	/o.ʁi.fɛʁ/
+aurifères	aurifère	adj	auriferous, aurous (gold-bearing)	/o.ʁi.fɛʁ/
+aurifia	aurifier	verb	to fill (a tooth cavity) with gold	/o.ʁi.fje/
+aurifiai	aurifier	verb	to fill (a tooth cavity) with gold	/o.ʁi.fje/
+aurifiaient	aurifier	verb	to fill (a tooth cavity) with gold	/o.ʁi.fje/
+aurifiais	aurifier	verb	to fill (a tooth cavity) with gold	/o.ʁi.fje/
+aurifiait	aurifier	verb	to fill (a tooth cavity) with gold	/o.ʁi.fje/
+aurifiâmes	aurifier	verb	to fill (a tooth cavity) with gold	/o.ʁi.fje/
+aurifiant		verb	present participle of aurifier
+aurifias	aurifier	verb	to fill (a tooth cavity) with gold	/o.ʁi.fje/
+aurifiasse	aurifier	verb	to fill (a tooth cavity) with gold	/o.ʁi.fje/
+aurifiassent	aurifier	verb	to fill (a tooth cavity) with gold	/o.ʁi.fje/
+aurifiasses	aurifier	verb	to fill (a tooth cavity) with gold	/o.ʁi.fje/
+aurifiassiez	aurifier	verb	to fill (a tooth cavity) with gold	/o.ʁi.fje/
+aurifiassions	aurifier	verb	to fill (a tooth cavity) with gold	/o.ʁi.fje/
+aurifiât	aurifier	verb	to fill (a tooth cavity) with gold	/o.ʁi.fje/
+aurifiâtes	aurifier	verb	to fill (a tooth cavity) with gold	/o.ʁi.fje/
+aurification		noun	aurification	/o.ʁi.fi.ka.sjɔ̃/
+aurifications	aurification	noun	aurification	/o.ʁi.fi.ka.sjɔ̃/
+aurifie		verb	inflection of aurifier:
+aurifié		verb	past participle of aurifier
+aurifiée	aurifié	verb	past participle of aurifier
+aurifiées	aurifié	verb	past participle of aurifier
+aurifient	aurifier	verb	to fill (a tooth cavity) with gold	/o.ʁi.fje/
+aurifier		verb	to fill (a tooth cavity) with gold	/o.ʁi.fje/
+aurifiera	aurifier	verb	to fill (a tooth cavity) with gold	/o.ʁi.fje/
+aurifierai	aurifier	verb	to fill (a tooth cavity) with gold	/o.ʁi.fje/
+aurifieraient	aurifier	verb	to fill (a tooth cavity) with gold	/o.ʁi.fje/
+aurifierais	aurifier	verb	to fill (a tooth cavity) with gold	/o.ʁi.fje/
+aurifierait	aurifier	verb	to fill (a tooth cavity) with gold	/o.ʁi.fje/
+aurifieras	aurifier	verb	to fill (a tooth cavity) with gold	/o.ʁi.fje/
+aurifièrent	aurifier	verb	to fill (a tooth cavity) with gold	/o.ʁi.fje/
+aurifierez	aurifier	verb	to fill (a tooth cavity) with gold	/o.ʁi.fje/
+aurifieriez	aurifier	verb	to fill (a tooth cavity) with gold	/o.ʁi.fje/
+aurifierions	aurifier	verb	to fill (a tooth cavity) with gold	/o.ʁi.fje/
+aurifierons	aurifier	verb	to fill (a tooth cavity) with gold	/o.ʁi.fje/
+aurifieront	aurifier	verb	to fill (a tooth cavity) with gold	/o.ʁi.fje/
+aurifies		verb	second-person singular present indicative/subjunctive of aurifier
+aurifiés	aurifié	verb	past participle of aurifier
+aurifiez	aurifier	verb	to fill (a tooth cavity) with gold	/o.ʁi.fje/
+aurifiiez	aurifier	verb	to fill (a tooth cavity) with gold	/o.ʁi.fje/
+aurifiions	aurifier	verb	to fill (a tooth cavity) with gold	/o.ʁi.fje/
+aurifions	aurifier	verb	to fill (a tooth cavity) with gold	/o.ʁi.fje/
+aurifique		adj	aurific	/o.ʁi.fik/
+aurifiques	aurifique	adj	aurific	/o.ʁi.fik/
+auriforme		adj	auriform	/o.ʁi.fɔʁm/
+auriformes	auriforme	adj	auriform	/o.ʁi.fɔʁm/
+Aurigastois			Habitant d’Auriac-Lagast, commune française située dans le département
+aurigastois		N	Habitant d'Auriac-Lagast, commune française située dans le département
+Aurigastoise			Habitante d’Auriac-Lagast, commune française située dans le départemen
+aurigastoise		N	Habitante d'Auriac-Lagast, commune française située dans le départemen
+Aurigastoises			Pluriel de Aurigastoise.
+aurigastoises		flex-nom	Pluriel de Aurigastoise.
+aurige		noun	charioteer	/o.ʁiʒ/
+auriges		noun	plural of aurige
+Aurignac		name	Aurignac (a village in Haute-Garonne department, France)	/ɔ.ʁi.ɲak/
+aurignac		NP	Commune française, située dans le département de la Haute-Garonne.
+Aurignacien			Habitant d’Aurignac, commune française située dans le département de l
+aurignacien		adj	Aurignacian	/o.ʁi.ɲa.sjɛ̃/
+Aurignacienne			Habitante d’Aurignac, commune française située dans le département de 
+aurignacienne	aurignacien	adj	Aurignacian	/o.ʁi.ɲa.sjɛ̃/
+Aurignaciennes			Pluriel de Aurignacienne.
+aurignaciennes	aurignacien	adj	Aurignacian	/o.ʁi.ɲa.sjɛ̃/
+Aurignaciens			Pluriel de Aurignacien.
+aurignaciens	aurignacien	adj	Aurignacian	/o.ʁi.ɲa.sjɛ̃/
+Aurignais			Habitant d’Aurigny, petite île anglo-normande.
+Aurigny		name	Alderney	/ɔ.ʁi.ɲi/
+Aurigo			Commune d’Italie de la province d’Imperia dans la région de Ligurie.
+Aurika			Prénom féminin.
+aurilage		N	Droit prélevé par le domaine sur la fabrication des matières d'or et d
+aurilages			Pluriel de aurilage.
+Aurillac		name	Aurillac	/o.ʁi.jak/
+aurillac		NP	Commune de France, chef-lieu du département du Cantal, dans la région 
+Aurillac-1			Canton français, situé dans le département du Cantal<ref></ref>.
+Aurillac-2			Canton français, situé dans le département du Cantal<ref></ref>.
+Aurillac-3			Canton français, situé dans le département du Cantal<ref></ref>.
+aurillacien			Relatif à la commune d'Aurillac.
+Aurillacois			Habitant d’Aurillac, commune française située dans le département du C
+aurillacois		N	Habitant d'Aurillac, commune française située dans le département du C
+Aurillacoise			Habitante d’Aurillac, commune française située dans le département du 
+aurillacoise		N	Habitante d'Aurillac, commune française située dans le département du 
+Aurillacoises			Pluriel de Aurillacoise.
+aurillacoises		flex-nom	Pluriel de Aurillacoise.
+aurillage		N	Impôt de l'Ancien Régime, sur l'élevage des abeilles
+aurillages			Pluriel de aurillage.
+Aurillaquois			Habitant ou originaire d’Aurillac, commune française située dans le dé
+aurillaquois			Relatif à Aurillac, commune française située dans le département du Ca
+Aurillaquoise			Habitante ou originaire d’Aurillac, commune française située dans le d
+aurillaquoise			Féminin singulier de aurillaquois.
+Aurillaquoises			Pluriel de Aurillaquoise.
+aurillaquoises			Féminin pluriel de aurillaquois.
+aurillard			.
+aurillards			Pluriel de aurillard.
+aurillerie		N	Impôt de l'Ancien Régime, sur l'élevage des abeilles
+aurilleries			Pluriel de aurillerie.
+Aurimont			Commune française, située dans le département du Gers.
+aurimont		NP	Commune française, située dans le département du Gers.
+Aurimontois			Habitant d’Aurimont, commune française située dans le département du G
+aurimontois		N	Habitant d'Aurimont, commune française située dans le département du G
+Aurimontoise			Habitante d’Aurimont, commune française située dans le département du 
+aurimontoise		N	Habitante d'Aurimont, commune française située dans le département du 
+Aurimontoises			Pluriel de Aurimontoise.
+aurimontoises		flex-nom	Pluriel de Aurimontoise.
+Aurin			Commune française, située dans le département de la Haute-Garonne.
+aurin		NP	Commune française, située dans le département de la Haute-Garonne.
+Aurincéen			Habitant d’Origny-en-Thiérache, commune française située dans le dépar
+aurincéen		N	Habitant d'Origny-en-Thiérache, commune française située dans le dépar
+Aurincéenne			Habitante d’Origny-en-Thiérache, commune française située dans le dépa
+aurincéenne		N	Habitante d'Origny-en-Thiérache, commune française située dans le dépa
+Aurincéennes			Pluriel de Aurincéenne.
+aurincéennes		flex-nom	Pluriel de Aurincéenne.
+Aurincéens			Pluriel de Aurincéen.
+aurincéens		flex-nom	Pluriel de Aurincéen.
+aurine			Colorant rouge orangé, dérivé du triphénylméthane, utilisé principalem
+aurines			Pluriel de aurine.
+Aurinia			Genre botanique de la famille des Brassicaceae, qui compte 12 espèces 
+Aurinois			Habitant d’Aurin, commune française située dans le département de la H
+aurinois		N	Habitant d'Aurin, commune française située dans le département de la H
+Aurinoise			Habitante d’Aurin, commune française située dans le département de la 
+aurinoise		N	Habitante d'Aurin, commune française située dans le département de la 
+Aurinoises			Pluriel de Aurinoise.
+aurinoises		flex-nom	Pluriel de Aurinoise.
+aurins			Pluriel de aurin.
+Auriol		name	a surname	/o.ʁjɔl/
+auriol		N	Nom vulgaire du loriot commun.
+Auriolais			Habitant d’Auriol, commune française située dans le département des Bo
+auriolais		N	Habitant d'Auriol, commune française située dans le département des Bo
+Auriolaise			Habitante d’Auriol, commune française située dans le département des B
+auriolaise		N	Habitante d'Auriol, commune française située dans le département des B
+Auriolaises			Pluriel de Auriolaise.
+auriolaises		flex-nom	Pluriel de Auriolaise.
+auriole			Centaurée jaune.
+aurioles			Pluriel de auriole.
+Auriolles			Commune française, située dans le département de la Gironde.
+auriolles		NP	Commune française, située dans le département de la Gironde.
+Auriollois			Habitant d’Auriolles, commune française située dans le département de 
+auriollois		N	Habitant d'Auriolles, commune française située dans le département de 
+Auriolloise			Habitante d’Auriolles, commune française située dans le département de
+auriolloise		N	Habitante d'Auriolles, commune française située dans le département de
+Auriolloises			Pluriel de Auriolloise.
+auriolloises		flex-nom	Pluriel de Auriolloise.
+auriols			Pluriel de auriol.
+aurion			Synonyme de maquereau commun (poisson).
+Aurionais			Habitant d’Aurions-Idernes, commune française située dans le départeme
+aurionais		N	Habitant d'Aurions-Idernes, commune française située dans le départeme
+Aurionaise			Habitante d’Aurions-Idernes, commune française située dans le départem
+aurionaise		N	Habitante d'Aurions-Idernes, commune française située dans le départem
+Aurionaises			Pluriel de Aurionaise.
+aurionaises		flex-nom	Pluriel de Aurionaise.
+aurions	avoir	verb	to have; to own; to possess; to get	/a.vwaʁ/
+Aurions-Idernes			Commune française, située dans le département des Pyrénées-Atlantiques
+aurions-idernes		NP	Commune française, située dans le département des Pyrénées-Atlantiques
+auripeau		N	Mince feuille de cuivre battu ou laminé.
+auripeaux			Pluriel de auripeau.
+auripenne		adj	golden-winged	/o.ʁi.pɛn/
+auripennes	auripenne	adj	golden-winged	/o.ʁi.pɛn/
+auriphrygiate			Brodée et recouverte d’un drap d’or, en parlant d’une mitre.
+auriphrygiates			Pluriel de auriphrygiate.
+aurique		adj	auric	/o.ʁik/
+auriques	aurique	adj	auric	/o.ʁik/
+Auris			Commune française, située dans le département de l’Isère.
+auris		NP	Commune française, située dans le département de l'Isère.
+auriscalpe		N	Cure-oreille.
+auriscalpes			Pluriel de auriscalpe.
+auriscope			Appareil destiné à l'examen de la trompe d'Eustache, permettant au bru
+auriscopes			Pluriel de auriscope.
+aurislage		N	Impôt de l'Ancien Régime, sur l'élevage des abeilles
+aurislages			Pluriel de aurislage.
+aurisse			Vent qui souffle en très fortes bourrasques avant un orage.
+aurisses			Pluriel de aurisse.
+Auriste			Partisan des méthodes de dressage de cheval d’Antoine-Henri-Philippe-L
+auriste		N	Médecin qui soigne les affections d'oreille.
+Auristes			Pluriel de Auriste.
+auristes			Pluriel de auriste.
+Auritz			Commune du Pays basque espagnol située en Navarre.
+auriventre		Adj	Qui a le ventre doré.
+auriverde		adj	Brazilian	/o.ʁi.vɛʁ.de/
+auriverdes			Pluriel de auriverde.
+auroch	aurochs	noun	aurochs	/ɔ.ʁɔk/
+aurochs		noun	aurochs	/ɔ.ʁɔk/
+aurochs de Heck			Race de bovins domestiques originaires d’Allemagne, issus d'une sélect
+aurochs reconstitué			Synonyme d’aurochs de Heck (race de bovins).
+auroferrifère			Se dit d’un minerai qui contient de manière inconstante, accidentelle,
+auroferrifères			Pluriel de auroferrifère.
+auroient		verb	alternative form of auraient
+Aurois			Habitant d’Arreau, commune française située dans le département des Ha
+aurois		N	Habitant d'Arreau, commune française située dans le département des Ha
+Auroise			Habitante d’Arreau, commune française située dans le département des H
+auroise		N	Habitante d'Arreau, commune française située dans le département des H
+Auroises			Pluriel de Auroise.
+auroises		flex-nom	Pluriel de Auroise.
+auroit		verb	third-person singular conditional of avoir
+Auronais			Habitant d’Aurons, commune française située dans le département des Bo
+auronais		N	Habitant d'Aurons, commune française située dans le département des Bo
+Auronaise			Habitante d’Aurons, commune française située dans le département des B
+auronaise		N	Habitante d'Aurons, commune française située dans le département des B
+Auronaises			Pluriel de Auronaise.
+auronaises		flex-nom	Pluriel de Auronaise.
+aurone		noun	southernwood	/ɔ.ʁɔn/
+aurone femelle			Synonyme de santoline petit cyprès.
+aurone sauvage			Synonyme de armoise champêtre (espèce de plantes).
+aurones	aurone	noun	southernwood	/ɔ.ʁɔn/
+aurones sauvages			Pluriel de aurone sauvage.
+Aurons			Commune française, située dans le département des Bouches-du-Rhône.
+aurons	avoir	verb	to have; to own; to possess; to get	/a.vwaʁ/
+auront	avoir	verb	to have; to own; to possess; to get	/a.vwaʁ/
+Auronzo di Cadore			Commune d’Italie de la province de Belluno dans la région de Vénétie.
+aurophile		adj	aurophilic	/o.ʁɔ.fil/
+aurophiles	aurophile	adj	aurophilic	/o.ʁɔ.fil/
+aurophilique		adj	aurophilic	/o.ʁɔ.fi.lik/
+aurophiliques	aurophilique	adj	aurophilic	/o.ʁɔ.fi.lik/
+auropoudre			Porpézite se présentant sous forme de grains polyédriques, découvert d
+Aurora			Ville du Ceará, au Brésil.
+auroral		Adj	Qui appartient à l'aurore.
+aurorale			Féminin singulier de auroral.
+aurorales			Féminin pluriel de auroral.
+auroraux			Masculin pluriel de auroral.
+Aurore		name	a female given name, equivalent to English Aurora	/o.ʁɔʁ/
+aurore		noun	aurora	/o.ʁɔʁ/
+auroré			Qui a la couleur de l’aurore.
+aurore australe		N	Phénomène lumineux qui paraît quelquefois la nuit dans le ciel du côté
+aurore boréale		noun	northern lights, aurora borealis (the aurora of the northern hemispher	/o.ʁɔʁ bɔ.ʁe.al/
+aurore de Barbarie			Synonyme d’aurore de Provence.
+aurore de Provence			Insecte lépidoptère (papillon) de la famille des Pieridae, jaune et no
+aurore polaire		noun	polar lights; aurora	/ɔ.ʁɔʁ pɔ.lɛʁ/
+aurores	aurore	noun	aurora	/o.ʁɔʁ/
+aurores australes			Pluriel de aurore australe.
+aurores boréales	aurore boréale	noun	northern lights, aurora borealis (the aurora of the northern hemispher	/o.ʁɔʁ bɔ.ʁe.al/
+aurores de Barbarie			Pluriel d’aurore de Barbarie.
+aurores de Provence			Pluriel d’aurore de Provence.
+aurores polaires	aurore polaire	noun	polar lights; aurora	/ɔ.ʁɔʁ pɔ.lɛʁ/
+Auros			Commune française, située dans le département de la Gironde.
+auros		NP	Commune française, située dans le département de la Gironde.
+Aurossais			Habitant d’Auros, commune française située dans le département de la G
+aurossais		N	Habitant d'Auros, commune française située dans le département de la G
+Aurossaise			Habitante d’Auros, commune française située dans le département de la 
+aurossaise		N	Habitante d'Auros, commune française située dans le département de la 
+Aurossaises			Pluriel de Aurossaise.
+aurossaises		flex-nom	Pluriel de Aurossaise.
+aurotellurite		N	Minéral, synonyme de sylvanite.
+aurotellurites			Pluriel de aurotellurite.
+Aurouër			Commune française, située dans le département de l’Allier.
+aurouër		NP	Commune française, située dans le département de l'Allier.
+Aurouërois			Habitant d’Aurouër, commune française située dans le département de l’
+aurouërois		N	Habitant d'Aurouër, commune française située dans le département de l'
+Aurouëroise			Habitante d’Aurouër, commune française située dans le département de l
+aurouëroise		N	Habitante d'Aurouër, commune française située dans le département de l
+Aurouëroises			Pluriel de Aurouëroise.
+aurouëroises		flex-nom	Pluriel de Aurouëroise.
+Aurouet			Nom de famille.
+Aurousien			Habitant d’Auroux, commune française située dans le département de la 
+aurousien		N	Habitant d'Auroux, commune française située dans le département de la 
+Aurousienne			Habitante d’Auroux, commune française située dans le département de la
+aurousienne		N	Habitante d'Auroux, commune française située dans le département de la
+Aurousiennes			Pluriel de Aurousienne.
+aurousiennes		flex-nom	Pluriel de Aurousienne.
+Aurousiens			Pluriel de Aurousien.
+aurousiens		flex-nom	Pluriel de Aurousien.
+Auroux			Nom de famille.
+auroux		NP	Commune française, située dans le département de la Lozère.
+Aurovilien			Lié à Auroville, ville du sud-indien fondée en 1968 pour créer une com
+Aurseulles			Commune française, située dans le département du Calvados.
+aurum-musivum		N	Composition d'étain et de soufre qui servait à fortifier les appareils
+aurunce			Relatif aux Aurunces.
+Aurunces			Ancien peuple de la péninsule italique.
+aurure		noun	auride	/o.ʁyʁ/
+aurures	aurure	noun	auride	/o.ʁyʁ/
+Aus.			Abréviation de Decimus Magnus Ausonius (Ausone), nom d’un poète latin.
+Ausacker			Commune d’Allemagne, située dans le Schleswig-Holstein.
+Auschwitz			Nom allemand de la ville polonaise d’Oświęcim, conservé en français po
+Auschwitz-Birkenau			Camp d’extermination et de concentration nazi près de la ville polonai
+auschwitzien			Relatif au camp de concentration et d’extermination nazi d’Auschwitz e
+auschwitzienne			Féminin singulier de auschwitzien.
+auschwitziennes			Féminin pluriel de auschwitzien.
+auschwitziens			Masculin pluriel de auschwitzien.
+Auscitain			Habitant ou natif de la commune d’Auch, dans le département du Gers, e
+auscitain		adj	of Auch
+Auscitaine			Habitante d’Auch, commune française située dans le département du Gers
+auscitaine	auscitain	adj	of Auch
+Auscitaines			Pluriel de Auscitaine.
+auscitaines	auscitain	adj	of Auch
+Auscitains			Pluriel de Auscitain.
+auscitains	auscitain	adj	of Auch
+ausculta		verb	third-person singular past historic of ausculter
+auscultai		verb	first-person singular past historic of ausculter
+auscultaient	ausculter	verb	to perform auscultation	/os.kyl.te/
+auscultais	ausculter	verb	to perform auscultation	/os.kyl.te/
+auscultait	ausculter	verb	to perform auscultation	/os.kyl.te/
+auscultâmes	ausculter	verb	to perform auscultation	/os.kyl.te/
+auscultant	ausculter	verb	to perform auscultation	/os.kyl.te/
+auscultas		verb	second-person singular past historic of ausculter
+auscultasse		verb	first-person singular imperfect subjunctive of ausculter	/os.kyl.tas/
+auscultassent	ausculter	verb	to perform auscultation	/os.kyl.te/
+auscultasses	ausculter	verb	to perform auscultation	/os.kyl.te/
+auscultassiez	ausculter	verb	to perform auscultation	/os.kyl.te/
+auscultassions	ausculter	verb	to perform auscultation	/os.kyl.te/
+auscultât	ausculter	verb	to perform auscultation	/os.kyl.te/
+auscultâtes	ausculter	verb	to perform auscultation	/os.kyl.te/
+auscultateur		adj	auscultatory	/os.kyl.ta.tœʁ/
+auscultateurs	auscultateur	adj	auscultatory	/os.kyl.ta.tœʁ/
+auscultation		noun	auscultation	/os.kyl.ta.sjɔ̃/
+auscultations	auscultation	noun	auscultation	/os.kyl.ta.sjɔ̃/
+auscultatoire		adj	auscultatory
+auscultatoires	auscultatoire	adj	auscultatory
+auscultatrice	auscultateur	adj	auscultatory	/os.kyl.ta.tœʁ/
+auscultatrices	auscultateur	adj	auscultatory	/os.kyl.ta.tœʁ/
+ausculte		verb	inflection of ausculter:
+ausculté		verb	past participle of ausculter
+auscultée	ausculté	verb	past participle of ausculter
+auscultées	ausculté	verb	past participle of ausculter
+auscultent	ausculter	verb	to perform auscultation	/os.kyl.te/
+ausculter		verb	to perform auscultation	/os.kyl.te/
+auscultera	ausculter	verb	to perform auscultation	/os.kyl.te/
+ausculterai		verb	first-person singular simple future of ausculter
+ausculteraient	ausculter	verb	to perform auscultation	/os.kyl.te/
+ausculterais	ausculter	verb	to perform auscultation	/os.kyl.te/
+ausculterait	ausculter	verb	to perform auscultation	/os.kyl.te/
+ausculteras	ausculter	verb	to perform auscultation	/os.kyl.te/
+auscultèrent	ausculter	verb	to perform auscultation	/os.kyl.te/
+ausculterez	ausculter	verb	to perform auscultation	/os.kyl.te/
+ausculteriez	ausculter	verb	to perform auscultation	/os.kyl.te/
+ausculterions	ausculter	verb	to perform auscultation	/os.kyl.te/
+ausculterons	ausculter	verb	to perform auscultation	/os.kyl.te/
+ausculteront	ausculter	verb	to perform auscultation	/os.kyl.te/
+auscultes		verb	second-person singular present indicative/subjunctive of ausculter
+auscultés	ausculté	verb	past participle of ausculter
+auscultez	ausculter	verb	to perform auscultation	/os.kyl.te/
+auscultiez	ausculter	verb	to perform auscultation	/os.kyl.te/
+auscultions	ausculter	verb	to perform auscultation	/os.kyl.te/
+auscultons	ausculter	verb	to perform auscultation	/os.kyl.te/
+Ausejo			Commune d’Espagne, située dans la province et Communauté autonome de L
+Ausejo de la Sierra			Commune d’Espagne, située dans la province de Soria et la Communauté a
+ausénium		N	Autre orthographe d'ausonium.
+ausétan			Relatif aux Ausétans, ancien peuple du nord-est de la péninsule Ibériq
+Ausétans			Ancien peuple du nord-est de la péninsule Ibérique.
+Auskerry			Île située dans les Orcades en Écosse.
+Ausleben			Commune d’Allemagne, située dans la Saxe-Anhalt.
+Ausone		name	Ausonius (Roman poet)
+Ausonia			Astéroïde découvert par , en 1861 depuis l’Observatoire astronomique d
+Ausonie			Territoire des Ausones, synonyme poétique de la Campanie.
+ausonien			Relatif à l'Ausonie, au Ausones.
+ausonienne			Féminin singulier de ausonien.
+ausoniennes			Féminin pluriel de ausonien.
+ausoniens			Masculin pluriel de ausonien.
+ausonium		N	Élément chimique qu'Enrico Fermi et ses collaborateurs crurent synthét
+auspice		noun	omen; auspices	/os.pis/
+auspices	auspice	noun	omen; auspices	/os.pis/
+auspicieuse	auspicieux	adj	auspicious
+auspicieuses	auspicieux	adj	auspicious
+auspicieux		adj	auspicious
+auspicine		N	Art des auspices
+auspicines			Pluriel de auspicine.
+Aussac			Commune française, située dans le département du Tarn.
+aussac		NP	Commune française, située dans le département du Tarn.
+Aussac-Vadalle			Commune française du département de la Charente.
+Aussacois			Habitant d’Aussac, commune française située dans le département du Tar
+aussacois		N	Habitant d'Aussac, commune française située dans le département du Tar
+Aussacoise			Habitante d’Aussac, commune française située dans le département du Ta
+aussacoise		N	Habitante d'Aussac, commune française située dans le département du Ta
+Aussacoises			Pluriel de Aussacoise.
+aussacoises		flex-nom	Pluriel de Aussacoise.
+Aussaguel			Nom de famille.
+aussantien			Relatif à , économiste, musicien et homme politique québécois.
+Aussaresses			Nom de famille.
+Aussatois			Habitant d’Aux-Aussat, commune française située dans le département du
+aussatois		N	Habitant d'Aux-Aussat, commune française située dans le département du
+Aussatoise			Habitante d’Aux-Aussat, commune française située dans le département d
+aussatoise		N	Habitante d'Aux-Aussat, commune française située dans le département d
+Aussatoises			Pluriel de Aussatoise.
+aussatoises		flex-nom	Pluriel de Aussatoise.
+Aussee			Ancien nom de Bad Aussee, commune autrichienne de Styrie.
+Ausseing		name	a village in Haute-Garonne department, Occitania, France
+ausseing		NP	Commune française, située dans le département de la Haute-Garonne.
+Ausseinois			Habitant d’Ausseing, commune française située dans le département de l
+ausseinois		N	Habitant d'Ausseing, commune française située dans le département de l
+Ausseinoise			Habitante d’Ausseing, commune française située dans le département de 
+ausseinoise		N	Habitante d'Ausseing, commune française située dans le département de 
+Ausseinoises			Pluriel de Ausseinoise.
+ausseinoises		flex-nom	Pluriel de Ausseinoise.
+Aussel			Nom de famille.
+Ausserberg			Commune du canton du Valais en Suisse.
+Aussevielle			Commune française, située dans le département des Pyrénées-Atlantiques
+aussevielle		NP	Commune française, située dans le département des Pyrénées-Atlantiques
+Ausseviellois			Habitant d’Aussevielle, commune française située dans le département d
+ausseviellois		N	Habitant d'Aussevielle, commune française située dans le département d
+Aussevielloise			Habitante d’Aussevielle, commune française située dans le département 
+aussevielloise		N	Habitante d'Aussevielle, commune française située dans le département 
+Aussevielloises			Pluriel de Aussevielloise.
+aussevielloises		flex-nom	Pluriel de Aussevielloise.
+aussi		adv	too, also, as well	/o.si/
+aussi bien		LocAdv	De la même façon
+aussi bien que mon cul			Très mal ; d’une manière inefficace, voire ridicule, calamiteuse.
+aussi clair qu’il fait jour			De façon évidente, manifeste.
+aussi noir que dans le cul d’un four			Très obscur, privé de lumière.
+aussi non	ou sinon	conj	otherwise, (or) else	/u.si.nɔ̃/
+aussi peu que
+aussi sec		adv	at once, right away	/o.si sɛk/
+aussi-tost			.
+aussi-tôt	aussitôt	adv	immediately	/o.si.to/
+aussi-tôt que		LocAdv	Graphie ancienne de aussitôt que.
+aussie			Australien.
+aussière		noun	hawser	/o.sjɛʁ/
+aussières	aussière	noun	hawser	/o.sjɛʁ/
+aussies			Pluriel de aussie.
+Aussillon			Commune française, située dans le département du Tarn.
+aussillon		NP	Commune française, située dans le département du Tarn.
+Aussillonnais			Habitant d’Aussillon, commune française située dans le département du 
+aussillonnais		N	Habitant d'Aussillon, commune française située dans le département du 
+Aussillonnaise			Habitante d’Aussillon, commune française située dans le département du
+aussillonnaise		N	Habitante d'Aussillon, commune française située dans le département du
+Aussillonnaises			Pluriel de Aussillonnaise.
+aussillonnaises		flex-nom	Pluriel de Aussillonnaise.
+aussitost	aussitôt	adv	immediately	/o.si.to/
+aussitôt		adv	immediately	/o.si.to/
+aussitôt dit, aussitôt fait		phrase	no sooner said than done	/o.si.to di | o.si.to fɛ/
+aussitôt que		conj	once, as soon as	/o.si.to kə/
+aussitôt que possible			Le plus tôt qu’il sera possible.
+aussitte		adv	also, too	/o.sit/
+Aussois			Commune française, située dans le département de la Savoie.
+aussois		NP	Commune française, située dans le département de la Savoie.
+Ausson			Commune française, située dans le département de la Haute-Garonne.
+ausson		NP	Commune française, située dans le département de la Haute-Garonne.
+Aussonce			Commune française, située dans le département des Ardennes.
+aussonce		NP	Commune française, située dans le département des Ardennes.
+Aussonnais			Habitant d’Ausson, commune de la Haute-Garonne.
+aussonnais		N	Habitant d'Ausson, commune française située dans le département de la 
+Aussonnaise			Habitante d’Ausson, commune française située dans le département de la
+aussonnaise		N	Habitante d'Ausson, commune française située dans le département de la
+Aussonnaises			Pluriel de Aussonnaise.
+aussonnaises		flex-nom	Pluriel de Aussonnaise.
+Aussonne			Commune française, située dans le département de la Haute-Garonne.
+aussonne		NP	Commune française, située dans le département de la Haute-Garonne.
+Aussos			Commune française, située dans le département du Gers.
+aussos		NP	Commune française, située dans le département du Gers.
+Aussosois			Habitant d’Aussos, commune française située dans le département du Ger
+aussosois		N	Habitant d'Aussos, commune française située dans le département du Ger
+Aussosoise			Habitante d’Aussos, commune française située dans le département du Ge
+aussosoise		N	Habitante d'Aussos, commune française située dans le département du Ge
+Aussosoises			Pluriel de Aussosoise.
+aussosoises		flex-nom	Pluriel de Aussosoise.
+Aussoyen			Habitant d’Aussois, commune française située dans le département de la
+aussoyen		N	Habitant d'Aussois, commune française située dans le département de la
+Aussoyenne			Habitante d’Aussois, commune française située dans le département de l
+aussoyenne		N	Habitante d'Aussois, commune française située dans le département de l
+Aussoyennes			Pluriel de Aussoyenne.
+aussoyennes		flex-nom	Pluriel de Aussoyenne.
+Aussoyens			Pluriel de Aussoyen.
+aussoyens		flex-nom	Pluriel de Aussoyen.
+Aussurucq			Commune française, située dans le département des Pyrénées-Atlantiques
+Aust			Paroisse civile d’Angleterre située dans le district de South Gloucest
+austenien		adj	nonstandard form of austénien
+austénien		adj	Austenian	/os.te.njɛ̃/
+austenienne		adj	feminine singular of austenien
+austénienne	austénien	adj	Austenian	/os.te.njɛ̃/
+austeniennes		adj	feminine plural of austenien
+austéniennes	austénien	adj	Austenian	/os.te.njɛ̃/
+austeniens		adj	masculine plural of austenien
+austéniens	austénien	adj	Austenian	/os.te.njɛ̃/
+austénite		noun	austenite	/os.te.nit/
+austénites	austénite	noun	austenite	/os.te.nit/
+austénitique		adj	austenitic	/os.te.ni.tik/
+austénitiques	austénitique	adj	austenitic	/os.te.ni.tik/
+austénitisa			Troisième personne du singulier du passé simple de austénitiser.
+austénitisai			Première personne du singulier du passé simple de austénitiser.
+austénitisaient			Troisième personne du pluriel de l’indicatif imparfait de austénitiser
+austénitisais			Première personne du singulier de l’indicatif imparfait de austénitise
+austénitisait			Troisième personne du singulier de l’indicatif imparfait de austénitis
+austénitisâmes			Première personne du pluriel du passé simple de austénitiser.
+austénitisant			Participe présent de austénitiser.
+austénitisas			Deuxième personne du singulier du passé simple de austénitiser.
+austénitisasse			Première personne du singulier de l’imparfait du subjonctif de austéni
+austénitisassent			Troisième personne du pluriel de l’imparfait du subjonctif de austénit
+austénitisasses			Deuxième personne du singulier de l’imparfait du subjonctif de austéni
+austénitisassiez			Deuxième personne du pluriel de l’imparfait du subjonctif de austéniti
+austénitisassions			Première personne du pluriel de l’imparfait du subjonctif de austéniti
+austénitisât			Troisième personne du singulier de l’imparfait du subjonctif de austén
+austénitisâtes			Deuxième personne du pluriel du passé simple de austénitiser.
+austénitise			Première personne du singulier de l’indicatif présent de austénitiser.
+austénitisé			Participe passé masculin singulier de austénitiser.
+austénitisée			Participe passé féminin singulier de austénitiser.
+austénitisées			Participe passé féminin pluriel de austénitiser.
+austénitisent			Troisième personne du pluriel de l’indicatif présent de austénitiser.
+austénitiser			Donner un caractère austénitique à.
+austénitisera			Troisième personne du singulier du futur de austénitiser.
+austénitiserai			Première personne du singulier du futur de austénitiser.
+austénitiseraient			Troisième personne du pluriel du conditionnel présent de austénitiser.
+austénitiserais			Première personne du singulier du conditionnel présent de austénitiser
+austénitiserait			Troisième personne du singulier du conditionnel présent de austénitise
+austénitiseras			Deuxième personne du singulier du futur de austénitiser.
+austénitisèrent			Troisième personne du pluriel du passé simple de austénitiser.
+austénitiserez			Deuxième personne du pluriel du futur de austénitiser.
+austénitiseriez			Deuxième personne du pluriel du conditionnel présent de austénitiser.
+austénitiserions			Première personne du pluriel du conditionnel présent de austénitiser.
+austénitiserons			Première personne du pluriel du futur de austénitiser.
+austénitiseront			Troisième personne du pluriel du futur de austénitiser.
+austénitises			Deuxième personne du singulier de l’indicatif présent de austénitiser.
+austénitisés			Participe passé masculin pluriel de austénitiser.
+austénitisez			Deuxième personne du pluriel de l’indicatif présent de austénitiser.
+austénitisiez			Deuxième personne du pluriel de l’indicatif imparfait de austénitiser.
+austénitisions			Première personne du pluriel de l’indicatif imparfait de austénitiser.
+austénitisons			Première personne du pluriel de l’indicatif présent de austénitiser.
+auster			Nom que les Latins donnaient au vent du midi.
+austère		adj	austere	/ɔs.tɛːʁ/
+austèrement		adv	austerely	/ɔs.tɛʁ.mɑ̃/
+austères	austère	adj	austere	/ɔs.tɛːʁ/
+Austerfield			Village d’Angleterre situé dans le district de Doncaster.
+austérisa			Troisième personne du singulier du passé simple de austériser.
+austérisai			Première personne du singulier du passé simple de austériser.
+austérisaient			Troisième personne du pluriel de l’indicatif imparfait de austériser.
+austérisais			Première personne du singulier de l’indicatif imparfait de austériser.
+austérisait			Troisième personne du singulier de l’indicatif imparfait de austériser
+austérisâmes			Première personne du pluriel du passé simple de austériser.
+austérisant			Participe présent de austériser.
+austérisas			Deuxième personne du singulier du passé simple de austériser.
+austérisasse			Première personne du singulier de l’imparfait du subjonctif de austéri
+austérisassent			Troisième personne du pluriel de l’imparfait du subjonctif de austéris
+austérisasses			Deuxième personne du singulier de l’imparfait du subjonctif de austéri
+austérisassiez			Deuxième personne du pluriel de l’imparfait du subjonctif de austérise
+austérisassions			Première personne du pluriel de l’imparfait du subjonctif de austérise
+austérisât			Troisième personne du singulier de l’imparfait du subjonctif de austér
+austérisâtes			Deuxième personne du pluriel du passé simple de austériser.
+austérise			Première personne du singulier de l’indicatif présent de austériser.
+austérisé			Participe passé masculin singulier de austériser.
+austérisée			Participe passé féminin singulier de austériser.
+austérisées			Participe passé féminin pluriel de austériser.
+austérisent			Troisième personne du pluriel de l’indicatif présent de austériser.
+austériser			Donner un caractère austère à.
+austérisera			Troisième personne du singulier du futur de austériser.
+austériserai			Première personne du singulier du futur de austériser.
+austériseraient			Troisième personne du pluriel du conditionnel présent de austériser.
+austériserais			Première personne du singulier du conditionnel présent de austériser.
+austériserait			Troisième personne du singulier du conditionnel présent de austériser.
+austériseras			Deuxième personne du singulier du futur de austériser.
+austérisèrent			Troisième personne du pluriel du passé simple de austériser.
+austériserez			Deuxième personne du pluriel du futur de austériser.
+austériseriez			Deuxième personne du pluriel du conditionnel présent de austériser.
+austériserions			Première personne du pluriel du conditionnel présent de austériser.
+austériserons			Première personne du pluriel du futur de austériser.
+austériseront			Troisième personne du pluriel du futur de austériser.
+austérises			Deuxième personne du singulier de l’indicatif présent de austériser.
+austérisés			Participe passé masculin pluriel de austériser.
+austérisez			Deuxième personne du pluriel de l’indicatif présent de austériser.
+austérisiez			Deuxième personne du pluriel de l’indicatif imparfait de austériser.
+austérisions			Première personne du pluriel de l’indicatif imparfait de austériser.
+austérisme			Système d'austérité, incessante action d'austérité.
+austérismes			Pluriel de austérisme.
+austérisons			Première personne du pluriel de l’indicatif présent de austériser.
+austéritaire		adj	austerity
+austéritaires	austéritaire	adj	austerity
+austérité		noun	austerity, severity, rigidity	/ɔs.te.ʁi.te/
+austérité républicaine			Doctrine politique développée au Mexique visant à réduire les dépenses
+austérité sanitaire			Réduction des budgets, des services ou des remboursements dans le doma
+austérités	austérité	noun	austerity, severity, rigidity	/ɔs.te.ʁi.te/
+austérités sanitaires			Pluriel de austérité sanitaire.
+Austerlitz			Commune de Moravie.
+austerlitz		NP	Ville de Moravie.
+austers			Pluriel de auster.
+Austerson			Paroisse civile d’Angleterre située dans le district de Cheshire East.
+Austhorpe			Paroisse civile d’Angleterre située dans le district de Leeds.
+Austin			Municipalité canadienne du Québec située dans la MRC de Memphrémagog.
+austinien		adj	Austinian
+austinienne	austinien	adj	Austinian
+austiniennes	austinien	adj	Austinian
+austiniens	austinien	adj	Austinian
+Austis			Commune d’Italie de la province de Nuoro dans la région de Sardaigne.
+austismes infantiles			Pluriel de autisme infantile.
+austral		adj	austral	/os.tʁal/
+Australasie		name	Australasia (a continental region in Oceania, consisting of Australia,	/os.tʁa.la.zi/
+australasie		NP	Partie de l'Océanie qui comprend l'Australie, l'archipel de la Nouvell
+australasien			Relatif à l’Australasie.
+australasienne			Féminin singulier de australasien.
+australasiennes			Féminin pluriel de australasien.
+australasiens			Masculin pluriel de australasien.
+australe	austral	adj	austral	/os.tʁal/
+australes	austral	adj	austral	/os.tʁal/
+australian cattle dog			Synonyme de bouvier australien (race de chien).
+australian kelpie			Race de chien de berger sélectionné en Australie à partir de chiens be
+australian shepherd			Synonyme de berger australien (race de chien).
+australian terrier			Synonyme de terrier australien (race de chien).
+australianisa		flex-verb	Troisième personne du singulier du passé simple du verbe australianise
+australianisai		flex-verb	Première personne du singulier du passé simple du verbe australianiser
+australianisaient		flex-verb	Troisième personne du pluriel de l'indicatif imparfait du verbe austra
+australianisais		flex-verb	Première personne du singulier de l'indicatif imparfait du verbe austr
+australianisait		flex-verb	Troisième personne du singulier de l'indicatif imparfait du verbe aust
+australianisâmes		flex-verb	Première personne du pluriel du passé simple du verbe australianiser.
+australianisant		flex-verb	Participe présent du verbe australianiser.
+australianisas		flex-verb	Deuxième personne du singulier du passé simple du verbe australianiser
+australianisasse		flex-verb	Première personne du singulier de l'imparfait du subjonctif du verbe a
+australianisassent		flex-verb	Troisième personne du pluriel de l'imparfait du subjonctif du verbe au
+australianisasses		flex-verb	Deuxième personne du singulier de l'imparfait du subjonctif du verbe a
+australianisassiez		flex-verb	Deuxième personne du pluriel de l'imparfait du subjonctif du verbe aus
+australianisassions		flex-verb	Première personne du pluriel de l'imparfait du subjonctif du verbe aus
+australianisât		flex-verb	Troisième personne du singulier de l'imparfait du subjonctif du verbe 
+australianisâtes		flex-verb	Deuxième personne du pluriel du passé simple du verbe australianiser.
+australianisation			Action visant à donner un caractère australien à.
+australianisations			Pluriel de australianisation.
+australianise		flex-verb	Première personne du singulier de l'indicatif présent du verbe austral
+australianisé		flex-verb	Participe passé masculin singulier du verbe australianiser.
+australianisée		flex-verb	Participe passé féminin singulier du verbe australianiser.
+australianisées		flex-verb	Participe passé féminin pluriel du verbe australianiser.
+australianisent		flex-verb	Troisième personne du pluriel de l'indicatif présent du verbe australi
+australianiser		V	Faire devenir plus australien.
+australianisera		flex-verb	Troisième personne du singulier du futur du verbe australianiser.
+australianiserai		flex-verb	Première personne du singulier du futur du verbe australianiser.
+australianiseraient		flex-verb	Troisième personne du pluriel du conditionnel présent du verbe austral
+australianiserais		flex-verb	Première personne du singulier du conditionnel présent du verbe austra
+australianiserait		flex-verb	Troisième personne du singulier du conditionnel présent du verbe austr
+australianiseras		flex-verb	Deuxième personne du singulier du futur du verbe australianiser.
+australianisèrent		flex-verb	Troisième personne du pluriel du passé simple du verbe australianiser.
+australianiserez		flex-verb	Deuxième personne du pluriel du futur du verbe australianiser.
+australianiseriez		flex-verb	Deuxième personne du pluriel du conditionnel présent du verbe australi
+australianiserions		flex-verb	Première personne du pluriel du conditionnel présent du verbe australi
+australianiserons		flex-verb	Première personne du pluriel du futur du verbe australianiser.
+australianiseront		flex-verb	Troisième personne du pluriel du futur du verbe australianiser.
+australianises		flex-verb	Deuxième personne du singulier de l'indicatif présent du verbe austral
+australianisés		flex-verb	Participe passé masculin pluriel du verbe australianiser.
+australianisez		flex-verb	Deuxième personne du pluriel de l'indicatif présent du verbe australia
+australianisiez		flex-verb	Deuxième personne du pluriel de l'indicatif imparfait du verbe austral
+australianisions		flex-verb	Première personne du pluriel de l'indicatif imparfait du verbe austral
+australianisons		flex-verb	Première personne du pluriel de l'indicatif présent du verbe australia
+Australie		name	Australia (a country consisting of a main island, the island of Tasman	/os.tʁa.li/
+australie		NP	Immense île (île-continent) au sud-ouest de l'océan Pacifique et à l'e
+Australie-Méridionale			État d’Australie situé au centre de la partie méridionale du pays, bor
+Australie-Occidentale		name	Western Australia (a state of Australia, occupying the western third o	/os.tʁa.li.ɔk.si.dɑ̃.tal/
+australie-occidentale		NP	État d'Australie, couvrant environ le tiers ouest du pays.
+Australien		noun	Australian (native or inhabitant of Australia) (usually male)
+australien		adj	of Australia; Australian	/os.tʁa.ljɛ̃/
+Australienne	Australien	noun	Australian (native or inhabitant of Australia) (usually male)
+australienne	australien	adj	of Australia; Australian	/os.tʁa.ljɛ̃/
+Australiennes	Australienne	noun	female equivalent of Australien	/os.tʁa.ljɛn/
+australiennes	australien	adj	of Australia; Australian	/os.tʁa.ljɛ̃/
+Australiens	Australien	noun	Australian (native or inhabitant of Australia) (usually male)
+australiens	australien	adj	of Australia; Australian	/os.tʁa.ljɛ̃/
+australisa			Troisième personne du singulier du passé simple du verbe australiser.
+australisai			Première personne du singulier du passé simple du verbe australiser.
+australisaient			Troisième personne du pluriel de l’indicatif imparfait du verbe austra
+australisais			Première personne du singulier de l’indicatif imparfait du verbe austr
+australisait			Troisième personne du singulier de l’indicatif imparfait du verbe aust
+australisâmes			Première personne du pluriel du passé simple du verbe australiser.
+australisant			Participe présent du verbe australiser.
+australisas			Deuxième personne du singulier du passé simple du verbe australiser.
+australisasse			Première personne du singulier de l’imparfait du subjonctif du verbe a
+australisassent			Troisième personne du pluriel de l’imparfait du subjonctif du verbe au
+australisasses			Deuxième personne du singulier de l’imparfait du subjonctif du verbe a
+australisassiez			Deuxième personne du pluriel de l’imparfait du subjonctif du verbe aus
+australisassions			Première personne du pluriel de l’imparfait du subjonctif du verbe aus
+australisât			Troisième personne du singulier de l’imparfait du subjonctif du verbe 
+australisâtes			Deuxième personne du pluriel du passé simple du verbe australiser.
+australisation			Action visant à donner un caractère austral à.
+australisations			Pluriel de australisation.
+australise			Première personne du singulier de l’indicatif présent du verbe austral
+australisé			Participe passé masculin singulier du verbe australiser.
+australisée			Participe passé féminin singulier du verbe australiser.
+australisées			Participe passé féminin pluriel du verbe australiser.
+australisent			Troisième personne du pluriel de l’indicatif présent du verbe australi
+australiser			Donner un caractère australien à.
+australisera			Troisième personne du singulier du futur du verbe australiser.
+australiserai			Première personne du singulier du futur du verbe australiser.
+australiseraient			Troisième personne du pluriel du conditionnel présent du verbe austral
+australiserais			Première personne du singulier du conditionnel présent du verbe austra
+australiserait			Troisième personne du singulier du conditionnel présent du verbe austr
+australiseras			Deuxième personne du singulier du futur du verbe australiser.
+australisèrent			Troisième personne du pluriel du passé simple du verbe australiser.
+australiserez			Deuxième personne du pluriel du futur du verbe australiser.
+australiseriez			Deuxième personne du pluriel du conditionnel présent du verbe australi
+australiserions			Première personne du pluriel du conditionnel présent du verbe australi
+australiserons			Première personne du pluriel du futur du verbe australiser.
+australiseront			Troisième personne du pluriel du futur du verbe australiser.
+australises			Deuxième personne du singulier de l’indicatif présent du verbe austral
+australisés			Participe passé masculin pluriel du verbe australiser.
+australisez			Deuxième personne du pluriel de l’indicatif présent du verbe australis
+australisiez			Deuxième personne du pluriel de l’indicatif imparfait du verbe austral
+australisions			Première personne du pluriel de l’indicatif imparfait du verbe austral
+australisons			Première personne du pluriel de l’indicatif présent du verbe australis
+australite		N	Sable grisâtre de l'Australie.
+australites			Pluriel de australite.
+australo-			Préfixe des mots en rapport avec l'Australie.
+australo-américain			À la fois australien et américain.
+australo-américaine			Féminin singulier de australo-américain.
+australo-américaines			Féminin pluriel de australo-américain.
+australo-américains			Masculin pluriel de australo-américain.
+australo-britannique			À la fois australien et britannique.
+australo-britanniques			Pluriel de australo-britannique.
+australobébé			Bébé d'australopithèque.
+australobébés			Pluriel de australobébé.
+australobritannique			À la fois australien et britannique.
+australobritanniques			Pluriel de australobritannique.
+australoide		noun	Australoid
+australoïde			Ensemble de populations humaines dispersées et diverses d’Asie et d’Oc
+australoides	australoide	noun	Australoid
+australoïdes			Pluriel de australoïde.
+australopithèque		noun	Australopithecus	/os.tʁa.lɔ.pi.tɛk/
+australopithèques	australopithèque	noun	Australopithecus	/os.tʁa.lɔ.pi.tɛk/
+australorp			Race de poules, originaires d’Australie, de taille moyenne, à plumes n
+australs		flex-nom	Pluriel de austral.
+Austrasie			Royaume franc qui s'étendait du nord-est de la France actuelle, les ba
+Austrasien			Habitant de l’ ou natif de ce royaume.
+austrasien			Relatif à l'Austrasie et à ses habitants.
+austrasienne			Féminin singulier de austrasien.
+austrasiennes			Féminin pluriel de austrasien.
+Austrasiens			Pluriel de Austrasien.
+austrasiens			Masculin pluriel de austrasien.
+austraux	austral	adj	austral	/os.tʁal/
+Austreberthais			Habitant de Sainte-Austreberthe, commune française située dans le dépa
+austreberthais		N	Habitant de Sainte-Austreberthe, commune française située dans le dépa
+Austreberthaise			Habitante de Sainte-Austreberthe, commune française située dans le dép
+austreberthaise		N	Habitante de Sainte-Austreberthe, commune française située dans le dép
+Austreberthaises			Pluriel de Austreberthaise.
+austreberthaises		flex-nom	Pluriel de Austreberthaise.
+Austrégélisien			Habitant de Saint-Outrille, commune française située dans le départeme
+austrégélisien		N	Habitant de Saint-Outrille, commune française située dans le départeme
+Austrégélisienne			Habitante de Saint-Outrille, commune française située dans le départem
+austrégélisienne		N	Habitante de Saint-Outrille, commune française située dans le départem
+Austrégélisiennes			Pluriel de Austrégélisienne.
+austrégélisiennes		flex-nom	Pluriel de Austrégélisienne.
+Austrégélisiens			Pluriel de Austrégélisien.
+austrégélisiens		flex-nom	Pluriel de Austrégélisien.
+Austrégésilien			Habitant de Saint-Aoustrille, commune française située dans le départe
+austrégésilien		N	Habitant de Saint-Aoustrille, commune française située dans le départe
+Austrégésilienne			Habitante de Saint-Aoustrille, commune française située dans le départ
+austrégésilienne		N	Habitante de Saint-Aoustrille, commune française située dans le départ
+Austrégésiliennes			Pluriel de Austrégésilienne.
+austrégésiliennes		flex-nom	Pluriel de Austrégésilienne.
+Austrégésiliens			Pluriel de Austrégésilien.
+austrégésiliens		flex-nom	Pluriel de Austrégésilien.
+Austrey			Paroisse civile d’Angleterre située dans le district de North Warwicks
+Austria-la-Romaine		name	synonym of Saint-Lizier	/os.tʁi.ja.la.ʁɔ.mɛn/
+austrin			Du Midi.
+austrine			Féminin singulier de austrin.
+austrines			Féminin pluriel de austrin.
+austrins			Masculin pluriel de austrin.
+austrique			Relatif à un groupe de langues utilisées en Asie du Sud-Est, dans le P
+austriques			Pluriel de austrique.
+austro-			Préfixe des mots en rapport avec l'Autriche.
+austro-allemand			Relatif à l’Autriche et à l’Allemagne.
+austro-allemande			Féminin de austro-allemand.
+austro-allemandes			Pluriel de austro-allemande.
+austro-allemands			Pluriel de austro-allemand.
+austro-asiatique		Adj	Qualifie un groupe de langues essentiellement parlées en Asie du Sud-E
+austro-asiatiques			Pluriel de austro-asiatique.
+Austro-Hongrois			Habitant de l’Autriche-Hongrie, ancien pays d’Europe (1867–1918).
+austro-hongrois		adj	Austro-Hungarian	/os.tʁo.ɔ̃.ɡʁwa/
+Austro-Hongroise			Habitante de l’Autriche-Hongrie, ancien pays d’Europe (1867–1918).
+austro-hongroise	austro-hongrois	adj	Austro-Hungarian	/os.tʁo.ɔ̃.ɡʁwa/
+Austro-Hongroises			Pluriel de Austro-Hongroise.
+austro-hongroises	austro-hongrois	adj	Austro-Hungarian	/os.tʁo.ɔ̃.ɡʁwa/
+austro-occidental			Relatif au sud-ouest.
+austro-occidentale			Féminin singulier de austro-occidental.
+austro-occidentales			Féminin pluriel de austro-occidental.
+austro-occidentaux			Masculin pluriel de austro-occidental.
+austro-oriental			Relatif au sud-est.
+austro-orientale			Féminin singulier de austro-oriental.
+austro-orientales			Féminin pluriel de austro-oriental.
+austro-orientaux			Masculin pluriel de austro-oriental.
+austroasiatique		adj	Austroasiatic	/os.tʁɔ.a.zja.tik/
+austroasiatiques	austroasiatique	adj	Austroasiatic	/os.tʁɔ.a.zja.tik/
+austrofascisme		noun	Austrofascism	/os.tʁo.fa.sism/
+austrofascismes	austrofascisme	noun	Austrofascism	/os.tʁo.fa.sism/
+austrofasciste		adj	Austrofascist
+austrofascistes	austrofasciste	adj	Austrofascist
+austromarxisme		noun	Austromarxism	/os.tʁo.maʁk.sism/
+austromarxismes	austromarxisme	noun	Austromarxism	/os.tʁo.maʁk.sism/
+austromarxiste		adj	Austromarxist
+austromarxistes	austromarxiste	adj	Austromarxist
+Austronésie		name	Austronesia
+austronésien		adj	Austronesian	/os.tʁɔ.ne.zjɛ̃/
+austronésienne	austronésien	adj	Austronesian	/os.tʁɔ.ne.zjɛ̃/
+austronésiennes	austronésien	adj	Austronesian	/os.tʁɔ.ne.zjɛ̃/
+austronésiens	austronésien	adj	Austronesian	/os.tʁɔ.ne.zjɛ̃/
+austrophile			Qui aime l’Autriche, sa culture, son histoire ou son peuple.
+austrophiles			Pluriel de austrophile.
+austrophilie			Attrait pour l’Autriche et tout ce qui s’y rattache.
+austrophilies			Pluriel de austrophilie.
+austrophobie			Aversion pour le peuple autrichien et tout ce qui s’y rattache.
+austrophobies			Pluriel de austrophobie.
+Austropop			Musique pop issu d’Autriche depuis la fin des années 1960.
+austroslavisme			Orientation politique des Slaves de l’Empire Austro-Hongrois unissant 
+austroslavismes			Pluriel de austroslavisme.
+Austruy			Nom de famille.
+Austwick			Paroisse civile d’Angleterre située dans le district de Craven.
+ausweis
+Auswil			Commune du canton de Berne en Suisse.
+AUT			Autriche (norme alpha-3).
+aut’			Variante de autre.
+Autafond			Commune du canton de Fribourg en Suisse.
+Autainville			Commune française du département du Loir-et-Cher.
+autaire		noun	A non-binary writer.	/o.tɛʁ/
+autaire gender-neutral	autaire	noun	A non-binary writer.	/o.tɛʁ/
+autaires	autaire	noun	A non-binary writer.	/o.tɛʁ/
+autamba		N	Espèce de léopard de Madagascar. (Cortambert, Cours de géogr. 10e éd. 
+autambas			Pluriel de autamba.
+autan		noun	Either of two winds that blow in parts of southern France	/o.tɑ̃/
+autan blanc			Vent sec qui peut souffler plusieurs jours jusqu'à une semaine contrai
+autan noir			Vent chargé d'humidité qui souffle sur une courte période (un à deux j
+autans	autan	noun	Either of two winds that blow in parts of southern France	/o.tɑ̃/
+autant		adv	so much	/o.tɑ̃/
+autant de têtes, autant d’opinions			Autant de personnes, autant de manières de voir différentes.
+autant dire		phrase	in other words	/o.tɑ̃ diʁ/
+autant en emporte le vent		phrase	these are empty promises; these are idle threats	/o.tɑ̃ ɑ̃.n‿ɑ̃.pɔʁ.t(ə) lə vɑ̃/
+autant pisser dans un violon		phrase	said when something completely fails despite one's efforts	/o.tɑ̃ pi.se dɑ̃ œ̃ vjɔ.lɔ̃/
+autant pour moi		intj	my bad, my mistake, silly me, I stand corrected	/o.tɑ̃ puʁ mwa/
+autant qu’on sache			Pour ce qu'on en sait. — Cette locution amoindrit l’affirmation qui lu
+autant qu’un curé peut en bénir			Beaucoup ; en grande quantité.
+autant que		conj	as much as, as far as	/o.tɑ̃ kə/
+autant que faire se peut		adv	insofar as possible, if possible, if at all possible	/o.tɑ̃ k(ə) fɛʁ sə pø/
+autant que je sache			Pour ce que j’en sais. — Cette locution amoindrit l’affirmation qui lu
+autant que je suis concerné			À mon avis.
+autant que pas un			Autant qu’un autre.
+autant que possible		adv	as much as possible	/o.tɑ̃ k(ə) pɔ.sibl/
+autant que sur la main			Se dit pour exprimer qu’une chose n’existe pas, manque tout à fait. L’
+autant vaut			; .
+autapomorphie			En taxonomie, caractère nouveau trouvé chez un taxon et permettant de 
+autapomorphies			Pluriel de autapomorphie.
+autarchie		noun	autarchy	/o.taʁ.ʃi/
+autarchies		noun	plural of autarchie
+autarchique		adj	autarchic	/o.taʁ.ʃik/
+autarchiques	autarchique	adj	autarchic	/o.taʁ.ʃik/
+autarchisme			Philosophie politique rejetant toute forme de gouvernement et prônant 
+autarchismes			Pluriel de autarchisme.
+autarcie		noun	autarky, self-sufficiency	/o.taʁ.si/
+autarcies	autarcie	noun	autarky, self-sufficiency	/o.taʁ.si/
+autarcique		adj	autarkic	/o.taʁ.sik/
+autarciques	autarcique	adj	autarkic	/o.taʁ.sik/
+autarcisa			Troisième personne du singulier du passé simple de autarciser.
+autarcisai			Première personne du singulier du passé simple de autarciser.
+autarcisaient			Troisième personne du pluriel de l’indicatif imparfait de autarciser.
+autarcisais			Première personne du singulier de l’indicatif imparfait de autarciser.
+autarcisait			Troisième personne du singulier de l’indicatif imparfait de autarciser
+autarcisâmes			Première personne du pluriel du passé simple de autarciser.
+autarcisant			Participe présent de autarciser.
+autarcisas			Deuxième personne du singulier du passé simple de autarciser.
+autarcisasse			Première personne du singulier de l’imparfait du subjonctif de autarci
+autarcisassent			Troisième personne du pluriel de l’imparfait du subjonctif de autarcis
+autarcisasses			Deuxième personne du singulier de l’imparfait du subjonctif de autarci
+autarcisassiez			Deuxième personne du pluriel de l’imparfait du subjonctif de autarcise
+autarcisassions			Première personne du pluriel de l’imparfait du subjonctif de autarcise
+autarcisât			Troisième personne du singulier de l’imparfait du subjonctif de autarc
+autarcisâtes			Deuxième personne du pluriel du passé simple de autarciser.
+autarcise			Première personne du singulier de l’indicatif présent de autarciser.
+autarcisé			Participe passé masculin singulier de autarciser.
+autarcisée			Participe passé féminin singulier de autarciser.
+autarcisées			Participe passé féminin pluriel de autarciser.
+autarcisent			Troisième personne du pluriel de l’indicatif présent de autarciser.
+autarciser			Donner un caractère autarcique à.
+autarcisera			Troisième personne du singulier du futur de autarciser.
+autarciserai			Première personne du singulier du futur de autarciser.
+autarciseraient			Troisième personne du pluriel du conditionnel présent de autarciser.
+autarciserais			Première personne du singulier du conditionnel présent de autarciser.
+autarciserait			Troisième personne du singulier du conditionnel présent de autarciser.
+autarciseras			Deuxième personne du singulier du futur de autarciser.
+autarcisèrent			Troisième personne du pluriel du passé simple de autarciser.
+autarciserez			Deuxième personne du pluriel du futur de autarciser.
+autarciseriez			Deuxième personne du pluriel du conditionnel présent de autarciser.
+autarciserions			Première personne du pluriel du conditionnel présent de autarciser.
+autarciserons			Première personne du pluriel du futur de autarciser.
+autarciseront			Troisième personne du pluriel du futur de autarciser.
+autarcises			Deuxième personne du singulier de l’indicatif présent de autarciser.
+autarcisés			Participe passé masculin pluriel de autarciser.
+autarcisez			Deuxième personne du pluriel de l’indicatif présent de autarciser.
+autarcisiez			Deuxième personne du pluriel de l’indicatif imparfait de autarciser.
+autarcisions			Première personne du pluriel de l’indicatif imparfait de autarciser.
+autarcisons			Première personne du pluriel de l’indicatif présent de autarciser.
+Autechalien			Habitant d’Autechaux-Roide, commune française située dans le départeme
+autechalien		N	Habitant d'Autechaux-Roide, commune française située dans le départeme
+Autechalienne			Habitante d’Autechaux-Roide, commune française située dans le départem
+autechalienne		N	Habitante d'Autechaux-Roide, commune française située dans le départem
+Autechaliennes			Pluriel de Autechalienne.
+autechaliennes		flex-nom	Pluriel de Autechalienne.
+Autechaliens			Pluriel de Autechalien.
+autechaliens		flex-nom	Pluriel de Autechalien.
+Autechaux			Commune française du département du Doubs.
+Autechaux-Roide			Commune française, située dans le département du Doubs.
+autechaux-roide		NP	Commune française, située dans le département du Doubs.
+autécologie		noun	autecology	/o.te.kɔ.lɔ.ʒi/
+autécologies	autécologie	noun	autecology	/o.te.kɔ.lɔ.ʒi/
+Autel			Constellation du ciel austral, bordée par le Scorpion, la Règle, le Tr
+autel		noun	altar (in a church)	/ɔ.tɛl/
+Autelbas			Section de la commune d’Arlon en Belgique.
+Autelbassois			Habitant d’Autelbas en Belgique.
+autelbassois			Relatif à Autelbas en Belgique.
+Autelbassoise			Habitante d’Autelbas en Belgique.
+Autelbassoises			Pluriel de Autelbassoise.
+Autelois			Habitant des Autels, commune française située dans le département de l
+autelois		N	Habitant des Autels, commune française située dans le département de l
+Auteloise			Habitante des Autels, commune française située dans le département de 
+auteloise		N	Habitante des Autels, commune française située dans le département de 
+Auteloises			Pluriel de Auteloise.
+auteloises		flex-nom	Pluriel de Auteloise.
+autels	autel	noun	altar (in a church)	/ɔ.tɛl/
+autels de Cypris			Vulve, organes génitaux féminins.
+Auterivain			Habitant d’Auterive, commune française de la Haute-Garonne.
+auterivain		N	Habitant d'Auterive, commune française située dans le département de l
+Auterivaine			Habitante d’Auterive, commune française située dans le département de 
+auterivaine		N	Habitante d'Auterive, commune française située dans le département de 
+Auterivaines			Pluriel de Auterivaine.
+auterivaines		flex-nom	Pluriel de Auterivaine.
+Auterivains			Pluriel de Auterivain.
+auterivains		flex-nom	Pluriel de Auterivain.
+Auterivais			Habitant d’Auterive, commune française du Tarn-et-Garonne.
+auterivais		N	Habitant d'Auterive, commune française située dans le département du T
+Auterivaise			Habitante d’Auterive, commune française située dans le département du 
+auterivaise		N	Habitante d'Auterive, commune française située dans le département du 
+Auterivaises			Pluriel de Auterivaise.
+auterivaises		flex-nom	Pluriel de Auterivaise.
+Auterive			Commune française, située dans le département de la Haute-Garonne.
+auterive		NP	Commune française, située dans le département de la Haute-Garonne.
+Auterivois			Habitant d’Auterive, commune française du Gers.
+auterivois		N	Habitant d'Auterive, commune française située dans le département du G
+Auterivoise			Habitante d’Auterive, commune française située dans le département du 
+auterivoise		N	Habitante d'Auterive, commune française située dans le département du 
+Auterivoises			Pluriel de Auterivoise.
+auterivoises		flex-nom	Pluriel de Auterivoise.
+Auterrive			Commune française située dans le département des Pyrénées-Atlantiques.
+Autet			Commune française du département de la Haute-Saône.
+Auteuil		name	Auteuil (a neighbourhood of Paris, France)	/o.tœj/
+auteuil		NP	Commune française, située dans le département de l'Oise.
+Auteuillois		noun	a native or inhabitant of Auteuil (neighbourhood of Paris) (male or of	/o.tœj.wa/
+auteuillois		adj	Of or relating to Auteuil (neighbourhood of Paris).	/o.tœj.wa/
+Auteuilloise	Auteuillois	noun	a native or inhabitant of Auteuil (neighbourhood of Paris) (male or of	/o.tœj.wa/
+auteuilloise	auteuillois	adj	Of or relating to Auteuil (neighbourhood of Paris).	/o.tœj.wa/
+Auteuilloises	Auteuilloise	noun	female equivalent of Auteuillois	/o.tœj.waz/
+auteuilloises	auteuillois	adj	Of or relating to Auteuil (neighbourhood of Paris).	/o.tœj.wa/
+Auteuilois			Habitant d’Auteuil, commune française de l’Oise.
+auteuilois		N	Habitant d'Auteuil, commune française située dans le département de l'
+Auteuiloise			Habitante d’Auteuil, commune française située dans le département de l
+auteuiloise		N	Habitante d'Auteuil, commune française située dans le département de l
+Auteuiloises			Pluriel de Auteuiloise.
+auteuiloises		flex-nom	Pluriel de Auteuiloise.
+auteur		noun	author	/o.tœʁ/
+auteur de bande dessinée			Celui qui participe à la création et la réalisation d’une bande dessin
+auteur de ses jours			Périphrase pour dire géniteur.
+auteur dramatique			, de pièces de théâtre.
+auteur(e)			Personne, quel que soit son genre, qui écrit un ouvrage.
+auteur(e)s			Pluriel de auteur(e).
+auteur-acteur			Auteur (en général de théâtre) qui est aussi acteur.
+auteur-compositeur		noun	songwriter	/o.tœʁ.kɔ̃.po.zi.tœʁ/
+auteur-compositeur-interprète		noun	singer-songwriter	/o.tœʁ.kɔ̃.po.zi.tœ.ʁɛ̃.tɛʁ.pʁɛt/
+auteur-ice			Variante typographique dauteur·ice
+auteur-ices			Pluriel de auteur-ice.
+auteur.ice			Variante typographique de auteur·ice.
+auteur.ice.s			Pluriel de auteur.ice.
+auteur.ices			Pluriel de auteur.ice.
+auteure	auteur	noun	author	/o.tœʁ/
+auteure-compositrice			Auteure du texte et compositrice de la musique de chansons.
+auteures	auteure	noun	female equivalent of auteur	/o.tœʁ/
+auteures-compositrices			Pluriel de auteure-compositrice.
+auteuresse	auteur	noun	author	/o.tœʁ/
+auteuresses			Pluriel de auteuresse.
+auteurice			Personne non-binaire qui a rédigé un ouvrage de littérature, de scienc
+auteurices			Pluriel de auteurice.
+auteuricex			Cellui qui a rédigé un ouvrage de littérature, de science ou d’art.
+auteuricexs			Pluriel de auteuricex.
+auteurisa		flex-verb	Troisième personne du singulier du passé simple du verbe auteuriser.
+auteurisai		flex-verb	Première personne du singulier du passé simple du verbe auteuriser.
+auteurisaient		flex-verb	Troisième personne du pluriel de l'indicatif imparfait du verbe auteur
+auteurisais		flex-verb	Première personne du singulier de l'indicatif imparfait du verbe auteu
+auteurisait		flex-verb	Troisième personne du singulier de l'indicatif imparfait du verbe aute
+auteurisâmes		flex-verb	Première personne du pluriel du passé simple du verbe auteuriser.
+auteurisant		Adj	Qui essaie d'avoir l'air sérieux et de sembler poétique, particulièrem
+auteurisante			Féminin singulier de auteurisant.
+auteurisantes			Féminin pluriel de auteurisant.
+auteurisants			Pluriel de auteurisant.
+auteurisas		flex-verb	Deuxième personne du singulier du passé simple du verbe auteuriser.
+auteurisasse		flex-verb	Première personne du singulier de l'imparfait du subjonctif du verbe a
+auteurisassent		flex-verb	Troisième personne du pluriel de l'imparfait du subjonctif du verbe au
+auteurisasses		flex-verb	Deuxième personne du singulier de l'imparfait du subjonctif du verbe a
+auteurisassiez		flex-verb	Deuxième personne du pluriel de l'imparfait du subjonctif du verbe aut
+auteurisassions		flex-verb	Première personne du pluriel de l'imparfait du subjonctif du verbe aut
+auteurisât		flex-verb	Troisième personne du singulier de l'imparfait du subjonctif du verbe 
+auteurisâtes		flex-verb	Deuxième personne du pluriel du passé simple du verbe auteuriser.
+auteurise		flex-verb	Première personne du singulier de l'indicatif présent du verbe auteuri
+auteurisé		flex-verb	Participe passé masculin singulier du verbe auteuriser.
+auteurisée		flex-verb	Participe passé féminin singulier du verbe auteuriser.
+auteurisées		flex-verb	Participe passé féminin pluriel du verbe auteuriser.
+auteurisent		flex-verb	Troisième personne du pluriel de l'indicatif présent du verbe auteuris
+auteuriser		V	Faire de quelqu'un un auteur à part entière, le reconnaitre.
+auteurisera		flex-verb	Troisième personne du singulier du futur du verbe auteuriser.
+auteuriserai		flex-verb	Première personne du singulier du futur du verbe auteuriser.
+auteuriseraient		flex-verb	Troisième personne du pluriel du conditionnel présent du verbe auteuri
+auteuriserais		flex-verb	Première personne du singulier du conditionnel présent du verbe auteur
+auteuriserait		flex-verb	Troisième personne du singulier du conditionnel présent du verbe auteu
+auteuriseras		flex-verb	Deuxième personne du singulier du futur du verbe auteuriser.
+auteurisèrent		flex-verb	Troisième personne du pluriel du passé simple du verbe auteuriser.
+auteuriserez		flex-verb	Deuxième personne du pluriel du futur du verbe auteuriser.
+auteuriseriez		flex-verb	Deuxième personne du pluriel du conditionnel présent du verbe auteuris
+auteuriserions		flex-verb	Première personne du pluriel du conditionnel présent du verbe auteuris
+auteuriserons		flex-verb	Première personne du pluriel du futur du verbe auteuriser.
+auteuriseront		flex-verb	Troisième personne du pluriel du futur du verbe auteuriser.
+auteurises		flex-verb	Deuxième personne du singulier de l'indicatif présent du verbe auteuri
+auteurisés		flex-verb	Participe passé masculin pluriel du verbe auteuriser.
+auteurisez		flex-verb	Deuxième personne du pluriel de l'indicatif présent du verbe auteurise
+auteurisiez		flex-verb	Deuxième personne du pluriel de l'indicatif imparfait du verbe auteuri
+auteurisions		flex-verb	Première personne du pluriel de l'indicatif imparfait du verbe auteuri
+auteurisons		flex-verb	Première personne du pluriel de l'indicatif présent du verbe auteurise
+auteuriste			Critique de cinéma qui porte un intérêt à l'auteur du film plutôt qu'a
+auteuristes			Pluriel de auteuriste.
+auteurix			Personne, peu importe son identité de genre, qui rédige un ouvrage.
+auteurixs			Pluriel de auteurix.
+auteurs	auteur	noun	author	/o.tœʁ/
+auteurs de bande dessinée			Pluriel de auteur de bande dessinée.
+auteurs de ses jours			Pluriel de auteur de ses jours.
+auteurs dramatiques			Pluriel de auteur dramatique.
+auteurs-acteurs			Pluriel de auteur-acteur.
+auteurs-compositeurs	auteur-compositeur	noun	songwriter	/o.tœʁ.kɔ̃.po.zi.tœʁ/
+auteurs-compositeurs-interprètes	auteur-compositeur-interprète	noun	singer-songwriter	/o.tœʁ.kɔ̃.po.zi.tœ.ʁɛ̃.tɛʁ.pʁɛt/
+auteurxice			Personne qui rédige un ouvrage, peu importe son identité de genre.
+auteurxices			Pluriel de auteurxice.
+auteuse	auteur	noun	author	/o.tœʁ/
+auteuses	auteuse	noun	female equivalent of auteur	/o.tøz/
+Autevielle-Saint-Martin-Bideren			Commune française située dans le département des Pyrénées-Atlantiques.
+Authe			Commune française, située dans le département des Ardennes.
+authe		NP	Commune française, située dans le département des Ardennes.
+Authement		name	a surname
+authencité			Authenticité.
+authente		N	Plain-chant Synonyme de mode authentique.
+authentes			Pluriel de authente.
+authenticité		noun	authenticity	/ɔ.tɑ̃.ti.si.te/
+authenticités	authenticité	noun	authenticity	/ɔ.tɑ̃.ti.si.te/
+authentifia	authentifier	verb	to authenticate	/ɔ.tɑ̃.ti.fje/
+authentifiai	authentifier	verb	to authenticate	/ɔ.tɑ̃.ti.fje/
+authentifiaient	authentifier	verb	to authenticate	/ɔ.tɑ̃.ti.fje/
+authentifiais	authentifier	verb	to authenticate	/ɔ.tɑ̃.ti.fje/
+authentifiait	authentifier	verb	to authenticate	/ɔ.tɑ̃.ti.fje/
+authentifiâmes	authentifier	verb	to authenticate	/ɔ.tɑ̃.ti.fje/
+authentifiant	authentifier	verb	to authenticate	/ɔ.tɑ̃.ti.fje/
+authentifiants			Pluriel de authentifiant.
+authentifias	authentifier	verb	to authenticate	/ɔ.tɑ̃.ti.fje/
+authentifiasse	authentifier	verb	to authenticate	/ɔ.tɑ̃.ti.fje/
+authentifiassent	authentifier	verb	to authenticate	/ɔ.tɑ̃.ti.fje/
+authentifiasses	authentifier	verb	to authenticate	/ɔ.tɑ̃.ti.fje/
+authentifiassiez	authentifier	verb	to authenticate	/ɔ.tɑ̃.ti.fje/
+authentifiassions	authentifier	verb	to authenticate	/ɔ.tɑ̃.ti.fje/
+authentifiât	authentifier	verb	to authenticate	/ɔ.tɑ̃.ti.fje/
+authentifiâtes	authentifier	verb	to authenticate	/ɔ.tɑ̃.ti.fje/
+authentification		noun	authentication	/ɔ.tɑ̃.ti.fi.ka.sjɔ̃/
+authentifications	authentification	noun	authentication	/ɔ.tɑ̃.ti.fi.ka.sjɔ̃/
+authentifie	authentifier	verb	to authenticate	/ɔ.tɑ̃.ti.fje/
+authentifié	authentifier	verb	to authenticate	/ɔ.tɑ̃.ti.fje/
+authentifiée	authentifié	verb	past participle of authentifier
+authentifiées	authentifié	verb	past participle of authentifier
+authentifient	authentifier	verb	to authenticate	/ɔ.tɑ̃.ti.fje/
+authentifier		verb	to authenticate	/ɔ.tɑ̃.ti.fje/
+authentifiera	authentifier	verb	to authenticate	/ɔ.tɑ̃.ti.fje/
+authentifierai	authentifier	verb	to authenticate	/ɔ.tɑ̃.ti.fje/
+authentifieraient	authentifier	verb	to authenticate	/ɔ.tɑ̃.ti.fje/
+authentifierais	authentifier	verb	to authenticate	/ɔ.tɑ̃.ti.fje/
+authentifierait	authentifier	verb	to authenticate	/ɔ.tɑ̃.ti.fje/
+authentifieras	authentifier	verb	to authenticate	/ɔ.tɑ̃.ti.fje/
+authentifièrent	authentifier	verb	to authenticate	/ɔ.tɑ̃.ti.fje/
+authentifierez	authentifier	verb	to authenticate	/ɔ.tɑ̃.ti.fje/
+authentifieriez	authentifier	verb	to authenticate	/ɔ.tɑ̃.ti.fje/
+authentifierions	authentifier	verb	to authenticate	/ɔ.tɑ̃.ti.fje/
+authentifierons	authentifier	verb	to authenticate	/ɔ.tɑ̃.ti.fje/
+authentifieront	authentifier	verb	to authenticate	/ɔ.tɑ̃.ti.fje/
+authentifies	authentifier	verb	to authenticate	/ɔ.tɑ̃.ti.fje/
+authentifiés	authentifié	verb	past participle of authentifier
+authentifiez	authentifier	verb	to authenticate	/ɔ.tɑ̃.ti.fje/
+authentifiiez	authentifier	verb	to authenticate	/ɔ.tɑ̃.ti.fje/
+authentifiions	authentifier	verb	to authenticate	/ɔ.tɑ̃.ti.fje/
+authentifions	authentifier	verb	to authenticate	/ɔ.tɑ̃.ti.fje/
+authentiqua	authentiquer	verb	to authenticate	/ɔ.tɑ̃.ti.ke/
+authentiquai	authentiquer	verb	to authenticate	/ɔ.tɑ̃.ti.ke/
+authentiquaient	authentiquer	verb	to authenticate	/ɔ.tɑ̃.ti.ke/
+authentiquais	authentiquer	verb	to authenticate	/ɔ.tɑ̃.ti.ke/
+authentiquait	authentiquer	verb	to authenticate	/ɔ.tɑ̃.ti.ke/
+authentiquâmes	authentiquer	verb	to authenticate	/ɔ.tɑ̃.ti.ke/
+authentiquant	authentiquer	verb	to authenticate	/ɔ.tɑ̃.ti.ke/
+authentiquas	authentiquer	verb	to authenticate	/ɔ.tɑ̃.ti.ke/
+authentiquasse	authentiquer	verb	to authenticate	/ɔ.tɑ̃.ti.ke/
+authentiquassent	authentiquer	verb	to authenticate	/ɔ.tɑ̃.ti.ke/
+authentiquasses	authentiquer	verb	to authenticate	/ɔ.tɑ̃.ti.ke/
+authentiquassiez	authentiquer	verb	to authenticate	/ɔ.tɑ̃.ti.ke/
+authentiquassions	authentiquer	verb	to authenticate	/ɔ.tɑ̃.ti.ke/
+authentiquât	authentiquer	verb	to authenticate	/ɔ.tɑ̃.ti.ke/
+authentiquâtes	authentiquer	verb	to authenticate	/ɔ.tɑ̃.ti.ke/
+authentique		adj	authentic, real, genuine	/ɔ.tɑ̃.tik/
+authentiqué	authentiquer	verb	to authenticate	/ɔ.tɑ̃.ti.ke/
+authentiquée	authentiqué	verb	past participle of authentiquer
+authentiquées	authentiqué	verb	past participle of authentiquer
+authentiquement		adv	authentically	/ɔ.tɑ̃.tik.mɑ̃/
+authentiquent	authentiquer	verb	to authenticate	/ɔ.tɑ̃.ti.ke/
+authentiquer		verb	to authenticate	/ɔ.tɑ̃.ti.ke/
+authentiquera	authentiquer	verb	to authenticate	/ɔ.tɑ̃.ti.ke/
+authentiquerai	authentiquer	verb	to authenticate	/ɔ.tɑ̃.ti.ke/
+authentiqueraient	authentiquer	verb	to authenticate	/ɔ.tɑ̃.ti.ke/
+authentiquerais	authentiquer	verb	to authenticate	/ɔ.tɑ̃.ti.ke/
+authentiquerait	authentiquer	verb	to authenticate	/ɔ.tɑ̃.ti.ke/
+authentiqueras	authentiquer	verb	to authenticate	/ɔ.tɑ̃.ti.ke/
+authentiquèrent	authentiquer	verb	to authenticate	/ɔ.tɑ̃.ti.ke/
+authentiquerez	authentiquer	verb	to authenticate	/ɔ.tɑ̃.ti.ke/
+authentiqueriez	authentiquer	verb	to authenticate	/ɔ.tɑ̃.ti.ke/
+authentiquerions	authentiquer	verb	to authenticate	/ɔ.tɑ̃.ti.ke/
+authentiquerons	authentiquer	verb	to authenticate	/ɔ.tɑ̃.ti.ke/
+authentiqueront	authentiquer	verb	to authenticate	/ɔ.tɑ̃.ti.ke/
+authentiques	authentique	adj	authentic, real, genuine	/ɔ.tɑ̃.tik/
+authentiqués	authentiqué	verb	past participle of authentiquer
+authentiquez	authentiquer	verb	to authenticate	/ɔ.tɑ̃.ti.ke/
+authentiquiez	authentiquer	verb	to authenticate	/ɔ.tɑ̃.ti.ke/
+authentiquions	authentiquer	verb	to authenticate	/ɔ.tɑ̃.ti.ke/
+authentiquons	authentiquer	verb	to authenticate	/ɔ.tɑ̃.ti.ke/
+Autheuil			Village et ancienne commune française, située dans le département d’Eu
+autheuil		NP	Commune française, située dans le département de l'Eure-et-Loir.
+Autheuil-Authouillet			Commune française, située dans le département de l’Eure.
+autheuil-authouillet		NP	Commune française, située dans le département de l'Eure.
+Autheuil-en-Valois			Commune française du département de l’Oise.
+Autheuillois			Habitant d’Autheuil, commune française de l’Eure-et-Loir.
+autheuillois		N	Habitant d'Autheuil, commune française située dans le département de l
+Autheuilloise			Habitante d’Autheuil, commune française située dans le département de 
+autheuilloise		N	Habitante d'Autheuil, commune française située dans le département de 
+Autheuilloises			Pluriel de Autheuilloise.
+autheuilloises		flex-nom	Pluriel de Autheuilloise.
+autheur			.
+autheurs			Pluriel de autheur.
+Autheusien			Habitant d’Autheux, commune française de la Somme.
+autheusien		N	Habitant d'Autheux, commune française située dans le département de la
+Autheusienne			Habitante d’Autheux, commune française située dans le département de l
+autheusienne		N	Habitante d'Autheux, commune française située dans le département de l
+Autheusiennes			Pluriel de Autheusienne.
+autheusiennes		flex-nom	Pluriel de Autheusienne.
+Autheusiens			Pluriel de Autheusien.
+autheusiens		flex-nom	Pluriel de Autheusien.
+Autheux			Commune française, située dans le département de la Somme.
+autheux		NP	Commune française, située dans le département de la Somme.
+Authevernes			Commune française, située dans le département de l’Eure.
+authevernes		NP	Commune française, située dans le département de l'Eure.
+Authevernois			Habitant d’Authevernes, commune française de l’Eure.
+authevernois		N	Habitant d'Authevernes, commune française située dans le département d
+Authevernoise			Habitante d’Authevernes, commune française située dans le département 
+authevernoise		N	Habitante d'Authevernes, commune française située dans le département 
+Authevernoises			Pluriel de Authevernoise.
+authevernoises		flex-nom	Pluriel de Authevernoise.
+Authezat			Commune française du département du Puy-de-Dôme.
+Authie			Commune française, située dans le département du Calvados.
+authie		NP	Commune française, située dans le département du Calvados.
+Authier		name	a municipality of Abitibi-Ouest Regional County Municipality, Abitibi-	/o.tje/
+Authier-Nord		name	a municipality of Abitibi-Ouest Regional County Municipality, Abitibi-	/o.tje.nɔʁ/
+Authiernordois			Habitant d’Authier-Nord, municipalité québécoise.
+Authiérois			Habitant d’Authier, municipalité québécoise.
+Authieule			Commune française, située dans le département de la Somme.
+authieule		NP	Commune française, située dans le département de la Somme.
+Authieulois			Habitant d’Authieule, commune de la Somme.
+authieulois		N	Habitant d'Authieule, commune française située dans le département de 
+Authieuloise			Habitante d’Authieule, commune française située dans le département de
+authieuloise		N	Habitante d'Authieule, commune française située dans le département de
+Authieuloises			Pluriel de Authieuloise.
+authieuloises		flex-nom	Pluriel de Authieuloise.
+Authieux-Ratiéville			Commune française du département de la Seine-Maritime.
+authigène		adj	authigenic	/o.ti.ʒɛn/
+authigènes	authigène	adj	authigenic	/o.ti.ʒɛn/
+Authion			Rivière coulant dans les départements d’Indre-et-Loire et de Maine-et-
+Authiou			Commune française, située dans le département de la Nièvre.
+authiou		NP	Commune française, située dans le département de la Nièvre.
+Authiounois			Habitant d’Authiou, commune française située dans le département de la
+authiounois		N	Habitant d'Authiou, commune française située dans le département de la
+Authiounoise			Habitante d’Authiou, commune française située dans le département de l
+authiounoise		N	Habitante d'Authiou, commune française située dans le département de l
+Authiounoises			Pluriel de Authiounoise.
+authiounoises		flex-nom	Pluriel de Authiounoise.
+Authipontain			Habitant des Authieux-sur-le-Port-Saint-Ouen, commune française située
+authipontain		N	Habitant des Authieux-sur-le-Port-Saint-Ouen, commune française située
+Authipontaine			Habitante des Authieux-sur-le-Port-Saint-Ouen, commune française situé
+authipontaine		N	Habitante des Authieux-sur-le-Port-Saint-Ouen, commune française situé
+Authipontaines			Pluriel de Authipontaine.
+authipontaines		flex-nom	Pluriel de Authipontaine.
+Authipontains			Pluriel de Authipontain.
+authipontains		flex-nom	Pluriel de Authipontain.
+Authois			Habitant d’Authe, commune française située dans le département des Ard
+authois		N	Habitant d'Authe, commune française située dans le département des Ard
+Authoise			Habitante d’Authe, commune française située dans le département des Ar
+authoise		N	Habitante d'Authe, commune française située dans le département des Ar
+Authoises			Pluriel de Authoise.
+authoises		flex-nom	Pluriel de Authoise.
+Authoison			Commune française du département de la Haute-Saône.
+Authon			Commune française, située dans le département des Alpes-de-Haute-Prove
+authon		NP	Commune française, située dans le département des Alpes-de-Haute-Prove
+Authon-du-Perche			Commune située dans le département d’Eure-et-Loir, en France.
+authon-du-perche		NP	Commune française, située dans le département de l'Eure-et-Loir.
+Authon-Ebéon			Variante par contrainte typographique de Authon-Ébéon.
+Authon-Ébéon			Commune située dans le département de la Charente-Maritime, en France.
+authon-ebéon		NP	Commune française, située dans le département de la Charente-Maritime.
+Authon-la-Plaine			Commune située dans le département de l’Essonne, en France.
+authon-la-plaine		NP	Commune de France, située dans l'arrondissement départemental  d'Étamp
+Authonais			Habitant d’Authon, commune française de Loir-et-Cher.
+authonais		N	Habitant d'Authon, commune française située dans le département du Loi
+Authonaise			Habitante d’Authon, commune française située dans le département du Lo
+authonaise		N	Habitante d'Authon, commune française située dans le département du Lo
+Authonaises			Pluriel de Authonaise.
+authonaises		flex-nom	Pluriel de Authonaise.
+Authonien			Habitant d’Authou, commune française de l’Eure.
+authonien		N	Habitant d'Authou, commune française située dans le département de l'E
+Authonienne			Habitante d’Authou, commune française située dans le département de l’
+authonienne		N	Habitante d'Authou, commune française située dans le département de l'
+Authoniennes			Pluriel de Authonienne.
+authoniennes		flex-nom	Pluriel de Authonienne.
+Authoniens			Pluriel de Authonien.
+authoniens		flex-nom	Pluriel de Authonien.
+Authonier			Habitant d’Authon, commune française des Alpes-de-Haute-Provence.
+authonier		N	Habitant d'Authon, commune française située dans le département des Al
+Authonière			Habitante d’Authon, commune française située dans le département des A
+authonière		N	Habitante d'Authon, commune française située dans le département des A
+Authonières			Pluriel de Authonière.
+authonières		flex-nom	Pluriel de Authonière.
+Authoniers			Pluriel de Authonier.
+authoniers		flex-nom	Pluriel de Authonier.
+Authonnais			Habitant d’Authon-du-Perche, commune française de l’Eure-et-Loir.
+authonnais		N	Habitant d'Authon-du-Perche, commune française située dans le départem
+Authonnaise			Habitante d’Authon-du-Perche, commune française située dans le départe
+authonnaise		N	Habitante d'Authon-du-Perche, commune française située dans le départe
+Authonnaises			Pluriel de Authonnaise.
+authonnaises		flex-nom	Pluriel de Authonnaise.
+Authonnier			Habitant d’Authon-du-Perche, commune française de l’Eure-et-Loir.
+authonnier		N	Habitant d'Authon-du-Perche, commune française située dans le départem
+Authonnière			Habitante d’Authon-du-Perche, commune française située dans le départe
+authonnière		N	Habitante d'Authon-du-Perche, commune française située dans le départe
+Authonnières			Pluriel de Authonnière.
+authonnières		flex-nom	Pluriel de Authonnière.
+Authonniers			Pluriel de Authonnier.
+authonniers		flex-nom	Pluriel de Authonnier.
+Authonois			Habitant d’Authon, commune française de Loir-et-Cher.
+authonois		N	Habitant d'Authon, commune française située dans le département du Loi
+Authonoise			Habitante d’Authon, commune française située dans le département du Lo
+authonoise		N	Habitante d'Authon, commune française située dans le département du Lo
+Authonoises			Pluriel de Authonoise.
+authonoises		flex-nom	Pluriel de Authonoise.
+authoress	auteur	noun	author	/o.tœʁ/
+authoresse			.
+authoresses			Pluriel de .
+Authorpe			Paroisse civile d’Angleterre située dans le district de East Lindsey.
+Authou			Commune française, située dans le département de l’Eure.
+authou		NP	Commune française, située dans le département de l'Eure.
+Authouillet			Village et ancienne commune française, située dans le département de l
+Authoupontois			Habitant de Pont-Authou, commune française de l’Eure.
+authoupontois		N	Habitant de Pont-Authou, commune française située dans le département 
+Authoupontoise			Habitante de Pont-Authou, commune française située dans le département
+authoupontoise		N	Habitante de Pont-Authou, commune française située dans le département
+Authoupontoises			Pluriel de Authoupontoise.
+authoupontoises		flex-nom	Pluriel de Authoupontoise.
+authrice			.
+authrices			Pluriel d’authrice.
+Authuille			Commune française, située dans le département de la Somme.
+authuille		NP	Commune française, située dans le département de la Somme.
+Authuillois			Habitant d’Authuille, commune française située dans le département de 
+authuillois		N	Habitant d'Authuille, commune française située dans le département de 
+Authuilloise			Habitante d’Authuille, commune française située dans le département de
+authuilloise		N	Habitante d'Authuille, commune française située dans le département de
+Authuilloises			Pluriel de Authuilloise.
+authuilloises		flex-nom	Pluriel de Authuilloise.
+Authume			Commune française, située dans le département du Jura.
+authume		NP	Commune française, située dans le département du Jura.
+Authumes			Commune française, située dans le département de Saône-et-Loire.
+authumes		NP	Commune française, située dans le département de la Saône-et-Loire.
+Authumois			Habitant d’Authume, commune française située dans le département du Ju
+authumois		N	Habitant d'Authume, commune française située dans le département du Ju
+Authumoise			Habitante d’Authume, commune française située dans le département du J
+authumoise		N	Habitante d'Authume, commune française située dans le département du J
+Authumoises			Pluriel de Authumoise.
+authumoises		flex-nom	Pluriel de Authumoise.
+auti			Plante du genre Cordyline très présente en Polynésie.
+auticha			Troisième personne du singulier du passé simple du verbe auticher.
+autichai			Première personne du singulier du passé simple du verbe auticher.
+autichaient			Troisième personne du pluriel de l’indicatif imparfait du verbe autich
+autichais			Première personne du singulier de l’indicatif imparfait du verbe autic
+autichait			Troisième personne du singulier de l’indicatif imparfait du verbe auti
+autichâmes			Première personne du pluriel du passé simple du verbe auticher.
+Autichamp			Commune française, située dans le département de la Drôme.
+autichamp		NP	Commune française, située dans le département de la Drôme.
+Autichampais			Habitant d’Autichamp, commune française située dans le département de 
+autichampais		N	Habitant d'Autichamp, commune française située dans le département de 
+Autichampaise			Habitante d’Autichamp, commune française située dans le département de
+autichampaise		N	Habitante d'Autichamp, commune française située dans le département de
+Autichampaises			Pluriel de Autichampaise.
+autichampaises		flex-nom	Pluriel de Autichampaise.
+autichant			Participe présent du verbe auticher.
+autichas			Deuxième personne du singulier du passé simple du verbe auticher.
+autichasse			Première personne du singulier de l’imparfait du subjonctif du verbe a
+autichassent			Troisième personne du pluriel de l’imparfait du subjonctif du verbe au
+autichasses			Deuxième personne du singulier de l’imparfait du subjonctif du verbe a
+autichassiez			Deuxième personne du pluriel de l’imparfait du subjonctif du verbe aut
+autichassions			Première personne du pluriel de l’imparfait du subjonctif du verbe aut
+autichât			Troisième personne du singulier de l’imparfait du subjonctif du verbe 
+autichâtes			Deuxième personne du pluriel du passé simple du verbe auticher.
+autiche			Première personne du singulier de l’indicatif présent du verbe autiche
+autiché			Participe passé masculin singulier du verbe auticher.
+autichée			Participe passé féminin singulier du verbe auticher.
+autichées			Participe passé féminin pluriel du verbe auticher.
+autichent			Troisième personne du pluriel de l’indicatif présent du verbe auticher
+auticher			Exciter.
+autichera			Troisième personne du singulier du futur du verbe auticher.
+auticherai			Première personne du singulier du futur du verbe auticher.
+auticheraient			Troisième personne du pluriel du conditionnel présent du verbe autiche
+auticherais			Première personne du singulier du conditionnel présent du verbe autich
+auticherait			Troisième personne du singulier du conditionnel présent du verbe autic
+auticheras			Deuxième personne du singulier du futur de auticher.
+autichèrent			Troisième personne du pluriel du passé simple du verbe auticher.
+auticherez			Deuxième personne du pluriel du futur du verbe auticher.
+auticheriez			Deuxième personne du pluriel du conditionnel présent du verbe auticher
+auticherions			Première personne du pluriel du conditionnel présent du verbe auticher
+auticherons			Première personne du pluriel du futur du verbe auticher.
+auticheront			Troisième personne du pluriel du futur du verbe auticher.
+autiches			Deuxième personne du singulier de l’indicatif présent du verbe autiche
+autichés			Participe passé masculin pluriel du verbe auticher.
+autichez			Deuxième personne du pluriel de l’indicatif présent du verbe auticher.
+autichiez			Deuxième personne du pluriel de l’indicatif imparfait du verbe autiche
+autichions			Première personne du pluriel de l’indicatif imparfait du verbe autiche
+autichons			Première personne du pluriel de l’indicatif présent du verbe auticher.
+auticide			Meurtre d’une ou de plusieurs personnes autistes.
+auticides			Pluriel de auticide.
+Autie			Nom de famille.
+Autier			Nom de famille.
+Autieri			Nom de famille.
+autigenre			Dont l’identité de genre est liée à l’autisme de la personne.
+autigenres			Pluriel de autigenre.
+Autignac			Commune française, située dans le département de l’Hérault.
+autignac		NP	Commune française, située dans le département de l'Hérault.
+Autignacois			Habitant d’Autignac, commune française située dans le département de l
+autignacois		N	Habitant d'Autignac, commune française située dans le département de l
+Autignacoise			Habitante d’Autignac, commune française située dans le département de 
+autignacoise		N	Habitante d'Autignac, commune française située dans le département de 
+Autignacoises			Pluriel de Autignacoise.
+autignacoises		flex-nom	Pluriel de Autignacoise.
+Autignais			Habitant d’Autigny, commune française située dans le département de la
+autignais		N	Habitant d'Autigny, commune française située dans le département de la
+Autignaise			Habitante d’Autigny, commune française située dans le département de l
+autignaise		N	Habitante d'Autigny, commune française située dans le département de l
+Autignaises			Pluriel de Autignaise.
+autignaises		flex-nom	Pluriel de Autignaise.
+Autignois			Habitant d’Autigny-le-Grand, commune française située dans le départem
+autignois		N	Habitant d'Autigny-le-Grand, commune française située dans le départem
+Autignoise			Habitante d’Autigny-le-Grand, commune française située dans le départe
+autignoise		N	Habitante d'Autigny-le-Grand, commune française située dans le départe
+Autignoises			Pluriel de Autignoise.
+autignoises		flex-nom	Pluriel de Autignoise.
+Autigny			Commune française, située dans le département de la Seine-Maritime.
+autigny		NP	Commune française, située dans le département de la Seine-Maritime.
+Autigny-la-Tour			Commune française, située dans le département des Vosges.
+autigny-la-tour		NP	Commune française, située dans le département des Vosges.
+Autigny-le-Grand			Commune française, située dans le département de la Haute-Marne.
+autigny-le-grand		NP	Commune française, située dans le département de la Haute-Marne.
+Autigny-le-Petit			Commune française, située dans le département de la Haute-Marne.
+autigny-le-petit		NP	Commune française, située dans le département de la Haute-Marne.
+Autignyen			Habitant d’Autigny-le-Petit, commune française située dans le départem
+autignyen		N	Habitant d'Autigny-le-Petit, commune française située dans le départem
+Autignyenne			Habitante d’Autigny-le-Petit, commune française située dans le départe
+autignyenne		N	Habitante d'Autigny-le-Petit, commune française située dans le départe
+Autignyennes			Pluriel de Autignyenne.
+autignyennes		flex-nom	Pluriel de Autignyenne.
+Autignyens			Pluriel de Autignyen.
+autignyens		flex-nom	Pluriel de Autignyen.
+Autilla del Pino			Commune d’Espagne, située dans la province de Palencia et la Communaut
+Autillo de Campos			Commune d’Espagne, située dans la province de Palencia et la Communaut
+Autingues			Commune française, située dans le département du Pas-de-Calais.
+autingues		NP	Commune française, située dans le département du Pas-de-Calais.
+Autinguois			Habitant d’Autingues, commune française située dans le département du 
+autinguois		N	Habitant d'Autingues, commune française située dans le département du 
+Autinguoise			Habitante d’Autingues, commune française située dans le département du
+autinguoise		N	Habitante d'Autingues, commune française située dans le département du
+Autinguoises			Pluriel de Autinguoise.
+autinguoises		flex-nom	Pluriel de Autinguoise.
+Autinois			Habitant d’Auty, commune française située dans le département du Tarn-
+autinois		N	Habitant d'Auty, commune française située dans le département du Tarn-
+Autinoise			Habitante d’Auty, commune française située dans le département du Tarn
+autinoise		N	Habitante d'Auty, commune française située dans le département du Tarn
+Autinoises			Pluriel de Autinoise.
+autinoises		flex-nom	Pluriel de Autinoise.
+Autise			.
+autism-friendly			Conçu pour être accessible et adapté aux personnes autistes.
+autisme		noun	autism	/o.tism/
+autisme de Kanner			Synonyme d’.
+autisme infantile			, en général diagnostiqué dès l’enfance (d’où son nom), et qui compren
+autismes	autisme	noun	autism	/o.tism/
+autismes de Kanner			Pluriel de autisme de Kanner.
+autismophobie			Exclusion ou discrimination à l’encontre des personnes perçues ou conn
+autiste		adj	autistic	/o.tist/
+autiste savant			Personne autiste connue pour ses capacités intellectuelles, en particu
+autister			ou Se comporter à la manière d’une personne dans le spectre de l’autis
+autisterie			Comportement, propos, pensée, ou acte, typique d’une personne dans le 
+autisteries			Pluriel de autisterie
+autistes	autiste	adj	autistic	/o.tist/
+autistes savants			Pluriel de autiste savant.
+autistique		adj	autistic	/o.tis.tik/
+autistiquement			De manière autistique.
+autistiques	autistique	adj	autistic	/o.tis.tik/
+autistisa			Troisième personne du singulier du passé simple de autistiser.
+autistisai			Première personne du singulier du passé simple de autistiser.
+autistisaient			Troisième personne du pluriel de l’indicatif imparfait de autistiser.
+autistisais			Première personne du singulier de l’indicatif imparfait de autistiser.
+autistisait			Troisième personne du singulier de l’indicatif imparfait de autistiser
+autistisâmes			Première personne du pluriel du passé simple de autistiser.
+autistisant			Participe présent de autistiser.
+autistisas			Deuxième personne du singulier du passé simple de autistiser.
+autistisasse			Première personne du singulier de l’imparfait du subjonctif de autisti
+autistisassent			Troisième personne du pluriel de l’imparfait du subjonctif de autistis
+autistisasses			Deuxième personne du singulier de l’imparfait du subjonctif de autisti
+autistisassiez			Deuxième personne du pluriel de l’imparfait du subjonctif de autistise
+autistisassions			Première personne du pluriel de l’imparfait du subjonctif de autistise
+autistisât			Troisième personne du singulier de l’imparfait du subjonctif de autist
+autistisâtes			Deuxième personne du pluriel du passé simple de autistiser.
+autistise			Première personne du singulier de l’indicatif présent de autistiser.
+autistisé			Participe passé masculin singulier de autistiser.
+autistisée			Participe passé féminin singulier de autistiser.
+autistisées			Participe passé féminin pluriel de autistiser.
+autistisent			Troisième personne du pluriel de l’indicatif présent de autistiser.
+autistiser			Donner un caractère autistique à.
+autistisera			Troisième personne du singulier du futur de autistiser.
+autistiserai			Première personne du singulier du futur de autistiser.
+autistiseraient			Troisième personne du pluriel du conditionnel présent de autistiser.
+autistiserais			Première personne du singulier du conditionnel présent de autistiser.
+autistiserait			Troisième personne du singulier du conditionnel présent de autistiser.
+autistiseras			Deuxième personne du singulier du futur de autistiser.
+autistisèrent			Troisième personne du pluriel du passé simple de autistiser.
+autistiserez			Deuxième personne du pluriel du futur de autistiser.
+autistiseriez			Deuxième personne du pluriel du conditionnel présent de autistiser.
+autistiserions			Première personne du pluriel du conditionnel présent de autistiser.
+autistiserons			Première personne du pluriel du futur de autistiser.
+autistiseront			Troisième personne du pluriel du futur de autistiser.
+autistises			Deuxième personne du singulier de l’indicatif présent de autistiser.
+autistisés			Participe passé masculin pluriel de autistiser.
+autistisez			Deuxième personne du pluriel de l’indicatif présent de autistiser.
+autistisiez			Deuxième personne du pluriel de l’indicatif imparfait de autistiser.
+autistisions			Première personne du pluriel de l’indicatif imparfait de autistiser.
+autistisons			Première personne du pluriel de l’indicatif présent de autistiser.
+Autize			Affluent de la Sèvre niortaise qui prend sa source à Mazières-en-Gâtin
+Autize-Egray			Canton français, situé dans le département des Deux-Sèvres<ref></ref>.
+auto		noun	car	/o.to/
+auto-		prefix	auto- (regarding oneself)	/o.tɔ/

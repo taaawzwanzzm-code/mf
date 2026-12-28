@@ -1,0 +1,2665 @@
+Mono			Tribu du Grand Bassin en Californie.
+mono		adj	monophonic, monaural	/mɔ.no/
+mono-		prefix	mono- (having only one of something)	/mɔ.no/
+mono-alkyla		flex-verb	Troisième personne du singulier du passé simple du verbe mono-alkyler.
+mono-alkylai		flex-verb	Première personne du singulier du passé simple du verbe mono-alkyler.
+mono-alkylaient		flex-verb	Troisième personne du pluriel de l'indicatif imparfait du verbe mono-a
+mono-alkylais		flex-verb	Première personne du singulier de l'indicatif imparfait du verbe mono-
+mono-alkylait		flex-verb	Troisième personne du singulier de l'indicatif imparfait du verbe mono
+mono-alkylâmes		flex-verb	Première personne du pluriel du passé simple du verbe mono-alkyler.
+mono-alkylant		flex-verb	Participe présent du verbe mono-alkyler.
+mono-alkylas		flex-verb	Deuxième personne du singulier du passé simple du verbe mono-alkyler.
+mono-alkylasse		flex-verb	Première personne du singulier de l'imparfait du subjonctif du verbe m
+mono-alkylassent		flex-verb	Troisième personne du pluriel de l'imparfait du subjonctif du verbe mo
+mono-alkylasses		flex-verb	Deuxième personne du singulier de l'imparfait du subjonctif du verbe m
+mono-alkylassiez		flex-verb	Deuxième personne du pluriel de l'imparfait du subjonctif du verbe mon
+mono-alkylassions		flex-verb	Première personne du pluriel de l'imparfait du subjonctif du verbe mon
+mono-alkylât		flex-verb	Troisième personne du singulier de l'imparfait du subjonctif du verbe 
+mono-alkylâtes		flex-verb	Deuxième personne du pluriel du passé simple du verbe mono-alkyler.
+mono-alkyle		flex-verb	Première personne du singulier de l'indicatif présent du verbe mono-al
+mono-alkylé		flex-verb	Participe passé masculin singulier du verbe mono-alkyler.
+mono-alkylée		flex-verb	Participe passé féminin singulier du verbe mono-alkyler.
+mono-alkylées		flex-verb	Participe passé féminin pluriel du verbe mono-alkyler.
+mono-alkylent		flex-verb	Troisième personne du pluriel de l'indicatif présent du verbe mono-alk
+mono-alkyler		V	Provoquer l'apparition d'un groupement alkyle unique dans.
+mono-alkylera		flex-verb	Troisième personne du singulier du futur du verbe mono-alkyler.
+mono-alkylerai		flex-verb	Première personne du singulier du futur du verbe mono-alkyler.
+mono-alkyleraient		flex-verb	Troisième personne du pluriel du conditionnel présent du verbe mono-al
+mono-alkylerais		flex-verb	Première personne du singulier du conditionnel présent du verbe mono-a
+mono-alkylerait		flex-verb	Troisième personne du singulier du conditionnel présent du verbe mono-
+mono-alkyleras		flex-verb	Deuxième personne du singulier du futur du verbe mono-alkyler.
+mono-alkylèrent		flex-verb	Troisième personne du pluriel du passé simple du verbe mono-alkyler.
+mono-alkylerez		flex-verb	Deuxième personne du pluriel du futur du verbe mono-alkyler.
+mono-alkyleriez		flex-verb	Deuxième personne du pluriel du conditionnel présent du verbe mono-alk
+mono-alkylerions		flex-verb	Première personne du pluriel du conditionnel présent du verbe mono-alk
+mono-alkylerons		flex-verb	Première personne du pluriel du futur du verbe mono-alkyler.
+mono-alkyleront		flex-verb	Troisième personne du pluriel du futur du verbe mono-alkyler.
+mono-alkyles		flex-verb	Deuxième personne du singulier de l'indicatif présent du verbe mono-al
+mono-alkylés		flex-verb	Participe passé masculin pluriel du verbe mono-alkyler.
+mono-alkylez		flex-verb	Deuxième personne du pluriel de l'indicatif présent du verbe mono-alky
+mono-alkyliez		flex-verb	Deuxième personne du pluriel de l'indicatif imparfait du verbe mono-al
+mono-alkylions		flex-verb	Première personne du pluriel de l'indicatif imparfait du verbe mono-al
+mono-alkylons		flex-verb	Première personne du pluriel de l'indicatif présent du verbe mono-alky
+mono-attribut			Qui n’a qu’un seul attribut.
+mono-attributaire			Qui a un attributaire unique.
+mono-attributaires			Pluriel de mono-attributaire.
+mono-attributs			Pluriel de mono-attribut.
+mono-basket			Pratique sportive du basket-ball par des joueurs à monocycle.
+mono-causal			Variante orthographique de monocausal.
+mono-cellulaire			Variante orthographique de monocellulaire.
+mono-cellulaires			Pluriel de mono-cellulaire.
+mono-cépage	monocépage	noun	a monovarietal wine
+mono-cœur			Processeur à un seul cœur.
+mono-cœurs			Pluriel de mono-cœur.
+mono-diamètre			Qualifie un outil intervenant sur des éléments avec un diamètre fixé.
+mono-diamètres			Pluriel de mono-diamètre.
+mono-élevage			Ensemble des techniques et des pratiques de la production d’une seule 
+mono-élevages			Pluriel de mono-élevage.
+mono-épigyne		Adj	Qualifie une plante monocotylédone à étamines épigynes.
+mono-épigynes			Pluriel de mono-épigyne.
+mono-épigynie		N	Classe de la méthode de Jussieu qui comprend les plantes monocotylédon
+mono-épigynies			Pluriel de mono-épigynie.
+mono-hypogynie			Classe de plantes selon le système de , dont le type est l’avoine, le 
+mono-hypogynies			Pluriel de mono-hypogynie.
+mono-insaturé	monoinsaturé	adj	monounsaturated
+mono-insaturée			Féminin singulier de mono-insaturé.
+mono-insaturées			Féminin pluriel de mono-insaturé.
+mono-insaturés			Masculin pluriel de mono-insaturé.
+mono-métallisme			Système monétaire d’après lequel un seul métal, l’or ou l’argent, sert
+mono-métallismes			Pluriel de mono-métallisme.
+mono-métalliste			Relatif au monométallisme, à la circulation monétaire d’un seul étalon
+mono-métallistes			Pluriel de mono-métalliste.
+mono-monostatique			Se dit d’une forme comportant un unique point d’équilibre stable et un
+mono-monostatiques			Pluriel de mono-monostatique.
+mono-octet			Qui occupe un seul octet.
+mono-octets			Pluriel de mono-octet.
+mono-offre			Ensemble d'une seule offre.
+mono-offres			Pluriel de mono-offre.
+mono-orienté			Qui n’a qu’une orientation.
+mono-origine			D'une seule origine.
+mono-origines			Pluriel de mono-origine.
+mono-périgynie			Classe de plantes selon le système de , dont le type est l’iris.
+mono-périgynies			Pluriel de mono-périgynie.
+mono-plantation			.
+mono-plantations			Pluriel de mono-plantation.
+mono-puce			Qui n’a qu’une puce.
+mono-puces			Pluriel de mono-puce.
+mono-robot		Adj	Relatif à un seul robot.
+mono-schéma			Qui comprend un seul schéma.
+mono-schémas			Pluriel de mono-schéma.
+mono-spécifique			Qui ne comprend qu'une seule espèce.
+mono-spécifiques			Pluriel de mono-spécifique.
+mono.			Monophonie
+monoacide		noun	monoacid	/mɔ.nɔ.a.sid/
+monoacides	monoacide	noun	monoacid	/mɔ.nɔ.a.sid/
+monoactif			Dont l’un, et un seul, des membres du couple est actif.
+monoactifs			Masculin pluriel de monoactif.
+monoactive			Féminin singulier de monoactif.
+monoactives			Féminin pluriel de monoactif.
+monoactivité			Activité unique, économique dans un seul produit ou secteur d’activité
+monoactivités			Pluriel de monoactivité.
+monoacyla		verb	third-person singular past historic of monoacyler
+monoacylai		verb	first-person singular past historic of monoacyler
+monoacylaient		verb	third-person plural imperfect indicative of monoacyler
+monoacylais		verb	first/second-person singular imperfect indicative of monoacyler
+monoacylait		verb	third-person singular imperfect indicative of monoacyler
+monoacylâmes		verb	first-person plural past historic of monoacyler
+monoacylant		verb	present participle of monoacyler
+monoacylas		verb	second-person singular past historic of monoacyler
+monoacylasse		verb	first-person singular imperfect subjunctive of monoacyler
+monoacylassent	monoacyler	verb	to monoacylate
+monoacylasses		verb	second-person singular imperfect subjunctive of monoacyler
+monoacylassiez	monoacyler	verb	to monoacylate
+monoacylassions	monoacyler	verb	to monoacylate
+monoacylât	monoacyler	verb	to monoacylate
+monoacylâtes		verb	second-person plural past historic of monoacyler
+monoacyle		verb	inflection of monoacyler:
+monoacylé		verb	past participle of monoacyler
+monoacylée	monoacylé	verb	past participle of monoacyler
+monoacylées	monoacylé	verb	past participle of monoacyler
+monoacylent		verb	third-person plural present indicative/subjunctive of monoacyler
+monoacyler		verb	to monoacylate
+monoacylera		verb	third-person singular simple future of monoacyler
+monoacylerai		verb	first-person singular simple future of monoacyler
+monoacyleraient		verb	third-person plural conditional of monoacyler
+monoacylerais		verb	first/second-person singular conditional of monoacyler
+monoacylerait		verb	third-person singular conditional of monoacyler
+monoacyleras		verb	second-person singular simple future of monoacyler
+monoacylèrent		verb	third-person plural past historic of monoacyler
+monoacylerez		verb	second-person plural simple future of monoacyler
+monoacyleriez		verb	second-person plural conditional of monoacyler
+monoacylerions		verb	first-person plural conditional of monoacyler
+monoacylerons		verb	first-person plural simple future of monoacyler
+monoacyleront		verb	third-person plural simple future of monoacyler
+monoacyles		verb	second-person singular present indicative/subjunctive of monoacyler
+monoacylés	monoacylé	verb	past participle of monoacyler
+monoacylez		verb	inflection of monoacyler:
+monoacyliez		verb	inflection of monoacyler:
+monoacylions		verb	inflection of monoacyler:
+monoacylons		verb	inflection of monoacyler:
+monoalkyla	monoalkyler	verb	to monoalkylate
+monoalkylai	monoalkyler	verb	to monoalkylate
+monoalkylaient	monoalkyler	verb	to monoalkylate
+monoalkylais	monoalkyler	verb	to monoalkylate
+monoalkylait	monoalkyler	verb	to monoalkylate
+monoalkylâmes	monoalkyler	verb	to monoalkylate
+monoalkylant	monoalkyler	verb	to monoalkylate
+monoalkylas	monoalkyler	verb	to monoalkylate
+monoalkylasse	monoalkyler	verb	to monoalkylate
+monoalkylassent	monoalkyler	verb	to monoalkylate
+monoalkylasses	monoalkyler	verb	to monoalkylate
+monoalkylassiez	monoalkyler	verb	to monoalkylate
+monoalkylassions	monoalkyler	verb	to monoalkylate
+monoalkylât	monoalkyler	verb	to monoalkylate
+monoalkylâtes	monoalkyler	verb	to monoalkylate
+monoalkyle	monoalkyler	verb	to monoalkylate
+monoalkylé	monoalkyler	verb	to monoalkylate
+monoalkylée	monoalkylé	verb	past participle of monoalkyler
+monoalkylées	monoalkylé	verb	past participle of monoalkyler
+monoalkylent	monoalkyler	verb	to monoalkylate
+monoalkyler		verb	to monoalkylate
+monoalkylera	monoalkyler	verb	to monoalkylate
+monoalkylerai	monoalkyler	verb	to monoalkylate
+monoalkyleraient	monoalkyler	verb	to monoalkylate
+monoalkylerais	monoalkyler	verb	to monoalkylate
+monoalkylerait	monoalkyler	verb	to monoalkylate
+monoalkyleras	monoalkyler	verb	to monoalkylate
+monoalkylèrent	monoalkyler	verb	to monoalkylate
+monoalkylerez	monoalkyler	verb	to monoalkylate
+monoalkyleriez	monoalkyler	verb	to monoalkylate
+monoalkylerions	monoalkyler	verb	to monoalkylate
+monoalkylerons	monoalkyler	verb	to monoalkylate
+monoalkyleront	monoalkyler	verb	to monoalkylate
+monoalkyles	monoalkyler	verb	to monoalkylate
+monoalkylés	monoalkylé	verb	past participle of monoalkyler
+monoalkylez	monoalkyler	verb	to monoalkylate
+monoalkyliez	monoalkyler	verb	to monoalkylate
+monoalkylions	monoalkyler	verb	to monoalkylate
+monoalkylons	monoalkyler	verb	to monoalkylate
+monoallélisme			Désigne l’existence d’un seul paire allèles d’un gène.
+monoallélismes			Pluriel de monoallélisme.
+monoalternance
+monoalternances			Pluriel de monoalternance.
+monoamine		N	Substances constituées d'acides aminés, qui jouent le rôle de neurotra
+monoamine oxydase		noun	monoamine oxidase	/mɔ.nɔ.a.mi.n‿ɔk.si.daz/
+monoamines			Pluriel de monoamine.
+monoamines oxydases	monoamine oxydase	noun	monoamine oxidase	/mɔ.nɔ.a.mi.n‿ɔk.si.daz/
+monoamniotique			Qualifie une grossesse gémellaire à un seul amnios.
+monoamniotiques			Pluriel de monoamniotique.
+monoamour		noun	monoamory	/mɔ.no.a.muʁ/
+monoamoureuse	monoamoureux	adj	monoamorous	/mɔ.no.a.mu.ʁø/
+monoamoureuses	monoamoureux	adj	monoamorous	/mɔ.no.a.mu.ʁø/
+monoamoureux		adj	monoamorous	/mɔ.no.a.mu.ʁø/
+monoamours	monoamour	noun	monoamory	/mɔ.no.a.muʁ/
+monoandre			Qui a un seul mari.
+monoandres			Pluriel de monoandre.
+monoandrie		noun	monoandry
+monoandries	monoandrie	noun	monoandry
+monoaperturé		adj	Having a single aperture (germination pore)
+monoaperturée	monoaperturé	adj	Having a single aperture (germination pore)
+monoaperturées	monoaperturé	adj	Having a single aperture (germination pore)
+monoaperturés	monoaperturé	adj	Having a single aperture (germination pore)
+monoarthrite			Inflammation articulaire n'affectant qu'une seule articulation.
+monoarthrites			Pluriel de monoarthrite.
+monoaryler			Introduire un radical aryle unique dans une molécule.
+monoatomicité		noun	monatomicity
+monoatomicités	monoatomicité	noun	monatomicity
+monoatomique		adj	monatomic
+monoatomiques	monoatomique	adj	monatomic
+monoattributaire			Qui a un attributaire unique.
+monoattributaires			Pluriel de monoattributaire.
+monobactame			Bêta-lactame.
+monobancaire			Se dit d’un système économique qui ne possède qu’un seul organisme ban
+monobancaires			Pluriel de monobancaire.
+monobaphie			Monochromie.
+monobaphies			Pluriel de monobaphie.
+monobare		adj	monobaric	/mɔ.nɔ.baʁ/
+monobares	monobare	adj	monobaric	/mɔ.nɔ.baʁ/
+monobase			Base, composé chimique qui ne peut libérer qu’un ion OH-.
+monobases			Pluriel de monobase.
+monobasique		adj	monobasic
+monobasiques	monobasique	adj	monobasic
+monoblepsie		noun	monoblepsis
+monoblepsies	monoblepsie	noun	monoblepsis
+Monoblet		name	a commune of Gard department, France	/mɔ.nɔ.blɛ/
+monoblet		NP	Commune française, située dans le département du Gard.
+Monoblétois		noun	resident or native of Monoblet
+monoblétois		adj	of Monoblet
+Monoblétoise	Monoblétois	noun	resident or native of Monoblet
+monoblétoise	monoblétois	adj	of Monoblet
+Monoblétoises	Monoblétoise	noun	female equivalent of Monoblétois
+monoblétoises	monoblétois	adj	of Monoblet
+monobloc		noun	monobloc
+monoblocs	monobloc	noun	monobloc
+monoboard			Synonyme de monoski.
+monoboards			Pluriel de monoboard.
+monobob		noun	monobob
+monobobs	monobob	noun	monobob
+monobook		N	Sous-page dont dispose un utilisateur pour lui permettre de personnali
+monobooks			Pluriel de monobook.
+monobovin		adj	Powered by a single ox (or other cattle)
+monobovine	monobovin	adj	Powered by a single ox (or other cattle)
+monobovines	monobovin	adj	Powered by a single ox (or other cattle)
+monobovins	monobovin	adj	Powered by a single ox (or other cattle)
+monobrin			Se dit d’un fil constitué d’un seul brin.
+monobrins			Pluriel de monobrin.
+monobromé		adj	monobrominated
+monobromée	monobromé	adj	monobrominated
+monobromées	monobromé	adj	monobrominated
+monobromés	monobromé	adj	monobrominated
+monobromométhane		noun	methylbromide
+monobrosse			Machine électrique conçue pour l’entretien mécanisé des sols.
+monobrosses			Pluriel de monobrosse.
+monocâble			Qui n'a qu'un câble.
+monocâbles			Pluriel de monocâble.
+monocalcique		adj	monocalcium
+monocaméral		adj	unicameral	/mɔ.nɔ.ka.me.ʁal/
+monocamérale	monocaméral	adj	unicameral	/mɔ.nɔ.ka.me.ʁal/
+monocamérales	monocaméral	adj	unicameral	/mɔ.nɔ.ka.me.ʁal/
+monocaméralisme		noun	unicameralism	/mɔ.nɔ.ka.me.ʁa.lism/
+monocaméralismes	monocaméralisme	noun	unicameralism	/mɔ.nɔ.ka.me.ʁa.lism/
+monocaméraux	monocaméral	adj	unicameral	/mɔ.nɔ.ka.me.ʁal/
+monocamérisme		noun	synonym of monocaméralisme
+monocamérismes	monocamérisme	noun	synonym of monocaméralisme
+monocamériste			Qui a un parlement constitué d’une seule assemblée législative.
+monocaméristes			Pluriel de monocamériste.
+monocarboxylique		adj	monocarboxylic	/mɔ.nɔ.kaʁ.bɔk.si.lik/
+monocarboxyliques	monocarboxylique	adj	monocarboxylic	/mɔ.nɔ.kaʁ.bɔk.si.lik/
+monocarpe		adj	monocarpous
+monocarpellaire			Qui n'a qu'un carpelle.
+monocarpellaires			Pluriel de monocarpellaire.
+monocarpes	monocarpe	adj	monocarpous
+monocarpie			Spécificité des végétaux dont la floraison et la fructification les en
+monocarpien		Adj	Qui ne produit qu'une seule fois des fleurs, des fruits, comme les tig
+monocarpienne			Féminin singulier de monocarpien.
+monocarpiennes			Féminin pluriel de monocarpien.
+monocarpiens			Masculin pluriel de monocarpien.
+monocarpies			Pluriel de monocarpie.
+monocarpique		adj	monocarpic
+monocarpiques	monocarpique	adj	monocarpic
+monocaténaire		adj	single-stranded
+monocaténaires	monocaténaire	adj	single-stranded
+monocaule			Se dit d’un végétal qui ne possède qu’un seul tronc, une seule tige, u
+monocaules			Pluriel de monocaule.
+monocausal		adj	monocausal
+monocausale	monocausal	adj	monocausal
+monocausales	monocausal	adj	monocausal
+monocausals			masculin pluriel de monocausal.
+monocausaux	monocausal	adj	monocausal
+monocause		adj	monocausal
+monocauses	monocause	adj	monocausal
+monocellulaire		adj	unicellular
+monocellulaires	monocellulaire	adj	unicellular
+monocentré		adj	synonym of monocentrique
+monocentrée	monocentré	adj	synonym of monocentrique
+monocentrées	monocentré	adj	synonym of monocentrique
+monocentrés	monocentré	adj	synonym of monocentrique
+monocentrique		adj	monocentric
+monocentriques	monocentrique	adj	monocentric
+monocépage		noun	a monovarietal wine
+monocépages	monocépage	noun	a monovarietal wine
+monocéphale		adj	monocephalous
+monocéphales	monocéphale	adj	monocephalous
+monocéphalien		adj	monocephalic
+monocéphalienne	monocéphalien	adj	monocephalic
+monocéphaliennes	monocéphalien	adj	monocephalic
+monocéphaliens	monocéphalien	adj	monocephalic
+monocéphalique		adj	monocephalic
+monocéphaliques	monocéphalique	adj	monocephalic
+monocère		Adj	Histoire naturelle Qui n'a qu'une seule corne ou un seul prolongement 
+monocères			Pluriel de monocère.
+monocéros			Unicorne, narval.
+monochame			Coléoptère de la famille des cérambycidés de la sous-famille des lamia
+monochames			Pluriel de monochame.
+monocharge			Qui ne contient qu’une seule charge.
+monocharges			Pluriel de monocharge.
+monochire		N	Genre de l'ordre des malacoptérygiens subbrachiens, famille des poisso
+monochires			Pluriel de monochire.
+monochlamydé		adj	monochlamydeous	/mɔ.nɔ.kla.mi.de/
+monochlamydée	monochlamydé	adj	monochlamydeous	/mɔ.nɔ.kla.mi.de/
+monochlamydées	monochlamydé	adj	monochlamydeous	/mɔ.nɔ.kla.mi.de/
+Monochlamydés			Classe de plantes selon le système décrit dans lArrangement de , dont 
+monochlamydés	monochlamydé	adj	monochlamydeous	/mɔ.nɔ.kla.mi.de/
+monochloracétate de soude			Substance phytosanitaire, à usage d’herbicide de certaines graminées e
+monochloré		adj	monochlorinated	/mɔ.nɔ.klɔ.ʁe/
+monochlorée	monochloré	adj	monochlorinated	/mɔ.nɔ.klɔ.ʁe/
+monochlorées	monochloré	adj	monochlorinated	/mɔ.nɔ.klɔ.ʁe/
+monochlorés	monochloré	adj	monochlorinated	/mɔ.nɔ.klɔ.ʁe/
+monochlorure		noun	monochloride	/mɔ.nɔ.klɔ.ʁyʁ/
+monochlorures	monochlorure	noun	monochloride	/mɔ.nɔ.klɔ.ʁyʁ/
+monochorde	monocorde	noun	monochord	/mɔ.nɔ.kɔʁd/
+monochorial			Qualifie une grossesse gémellaire à un seul placenta.
+monochoriale			Féminin singulier de monochorial.
+monochoriales			Féminin pluriel de monochorial.
+monochoriaux			Masculin pluriel de monochorial.
+monochroïte			Monochrome.
+monochroïtes			Pluriel de monochroïte.
+monochromate			Achromate : personne qui ne perçoit qu’une couleur.
+monochromates			Pluriel de monochromate.
+monochromateur		noun	monochromator	/mɔ.nɔ.kʁɔ.ma.tœʁ/
+monochromateurs	monochromateur	noun	monochromator	/mɔ.nɔ.kʁɔ.ma.tœʁ/
+monochromaticité			Caractère de ce qui est monochromatique, d’une seule couleur.
+monochromaticités			Pluriel de monochromaticité.
+monochromatie			Affection où la personne ne perçoit qu’une couleur.
+monochromaties			Pluriel de monochromatie.
+monochromatique		adj	monochromatic	/mɔ.nɔ.kʁɔ.ma.tik/
+monochromatiquement			D’une façon monochromatique.
+monochromatiques	monochromatique	adj	monochromatic	/mɔ.nɔ.kʁɔ.ma.tik/
+monochromatisa	monochromatiser	verb	to monochromatize	/mɔ.nɔ.kʁɔ.ma.ti.ze/
+monochromatisai	monochromatiser	verb	to monochromatize	/mɔ.nɔ.kʁɔ.ma.ti.ze/
+monochromatisaient	monochromatiser	verb	to monochromatize	/mɔ.nɔ.kʁɔ.ma.ti.ze/
+monochromatisais	monochromatiser	verb	to monochromatize	/mɔ.nɔ.kʁɔ.ma.ti.ze/
+monochromatisait	monochromatiser	verb	to monochromatize	/mɔ.nɔ.kʁɔ.ma.ti.ze/
+monochromatisâmes	monochromatiser	verb	to monochromatize	/mɔ.nɔ.kʁɔ.ma.ti.ze/
+monochromatisant		verb	present participle of monochromatiser
+monochromatisas	monochromatiser	verb	to monochromatize	/mɔ.nɔ.kʁɔ.ma.ti.ze/
+monochromatisasse	monochromatiser	verb	to monochromatize	/mɔ.nɔ.kʁɔ.ma.ti.ze/
+monochromatisassent	monochromatiser	verb	to monochromatize	/mɔ.nɔ.kʁɔ.ma.ti.ze/
+monochromatisasses	monochromatiser	verb	to monochromatize	/mɔ.nɔ.kʁɔ.ma.ti.ze/
+monochromatisassiez	monochromatiser	verb	to monochromatize	/mɔ.nɔ.kʁɔ.ma.ti.ze/
+monochromatisassions	monochromatiser	verb	to monochromatize	/mɔ.nɔ.kʁɔ.ma.ti.ze/
+monochromatisât	monochromatiser	verb	to monochromatize	/mɔ.nɔ.kʁɔ.ma.ti.ze/
+monochromatisâtes	monochromatiser	verb	to monochromatize	/mɔ.nɔ.kʁɔ.ma.ti.ze/
+monochromatisation			Action de monochromatiser.
+monochromatisations			Pluriel de monochromatisation.
+monochromatise		verb	inflection of monochromatiser:
+monochromatisé		verb	past participle of monochromatiser
+monochromatisée	monochromatisé	verb	past participle of monochromatiser
+monochromatisées	monochromatisé	verb	past participle of monochromatiser
+monochromatisent	monochromatiser	verb	to monochromatize	/mɔ.nɔ.kʁɔ.ma.ti.ze/
+monochromatiser		verb	to monochromatize	/mɔ.nɔ.kʁɔ.ma.ti.ze/
+monochromatisera	monochromatiser	verb	to monochromatize	/mɔ.nɔ.kʁɔ.ma.ti.ze/
+monochromatiserai	monochromatiser	verb	to monochromatize	/mɔ.nɔ.kʁɔ.ma.ti.ze/
+monochromatiseraient	monochromatiser	verb	to monochromatize	/mɔ.nɔ.kʁɔ.ma.ti.ze/
+monochromatiserais	monochromatiser	verb	to monochromatize	/mɔ.nɔ.kʁɔ.ma.ti.ze/
+monochromatiserait	monochromatiser	verb	to monochromatize	/mɔ.nɔ.kʁɔ.ma.ti.ze/
+monochromatiseras	monochromatiser	verb	to monochromatize	/mɔ.nɔ.kʁɔ.ma.ti.ze/
+monochromatisèrent	monochromatiser	verb	to monochromatize	/mɔ.nɔ.kʁɔ.ma.ti.ze/
+monochromatiserez	monochromatiser	verb	to monochromatize	/mɔ.nɔ.kʁɔ.ma.ti.ze/
+monochromatiseriez	monochromatiser	verb	to monochromatize	/mɔ.nɔ.kʁɔ.ma.ti.ze/
+monochromatiserions	monochromatiser	verb	to monochromatize	/mɔ.nɔ.kʁɔ.ma.ti.ze/
+monochromatiserons	monochromatiser	verb	to monochromatize	/mɔ.nɔ.kʁɔ.ma.ti.ze/
+monochromatiseront	monochromatiser	verb	to monochromatize	/mɔ.nɔ.kʁɔ.ma.ti.ze/
+monochromatises		verb	second-person singular present indicative/subjunctive of monochromatis
+monochromatisés	monochromatisé	verb	past participle of monochromatiser
+monochromatisez	monochromatiser	verb	to monochromatize	/mɔ.nɔ.kʁɔ.ma.ti.ze/
+monochromatisiez	monochromatiser	verb	to monochromatize	/mɔ.nɔ.kʁɔ.ma.ti.ze/
+monochromatisions	monochromatiser	verb	to monochromatize	/mɔ.nɔ.kʁɔ.ma.ti.ze/
+monochromatisons	monochromatiser	verb	to monochromatize	/mɔ.nɔ.kʁɔ.ma.ti.ze/
+monochromatopsie		noun	synonym of achromatopsie	/mɔ.nɔ.kʁɔ.ma.tɔp.si/
+monochromatopsies	monochromatopsie	noun	synonym of achromatopsie	/mɔ.nɔ.kʁɔ.ma.tɔp.si/
+monochrome		adj	monochrome	/mɔ.nɔ.kʁom/
+monochromes	monochrome	adj	monochrome	/mɔ.nɔ.kʁom/
+monochromie		noun	monochromy	/mɔ.nɔ.kʁɔ.mi/
+monochromies	monochromie	noun	monochromy	/mɔ.nɔ.kʁɔ.mi/
+monochromisa			Troisième personne du singulier du passé simple de monochromiser.
+monochromisai			Première personne du singulier du passé simple de monochromiser.
+monochromisaient			Troisième personne du pluriel de l’indicatif imparfait de monochromise
+monochromisais			Première personne du singulier de l’indicatif imparfait de monochromis
+monochromisait			Troisième personne du singulier de l’indicatif imparfait de monochromi
+monochromisâmes			Première personne du pluriel du passé simple de monochromiser.
+monochromisant			Participe présent de monochromiser.
+monochromisas			Deuxième personne du singulier du passé simple de monochromiser.
+monochromisasse			Première personne du singulier de l’imparfait du subjonctif de monochr
+monochromisassent			Troisième personne du pluriel de l’imparfait du subjonctif de monochro
+monochromisasses			Deuxième personne du singulier de l’imparfait du subjonctif de monochr
+monochromisassiez			Deuxième personne du pluriel de l’imparfait du subjonctif de monochrom
+monochromisassions			Première personne du pluriel de l’imparfait du subjonctif de monochrom
+monochromisât			Troisième personne du singulier de l’imparfait du subjonctif de monoch
+monochromisâtes			Deuxième personne du pluriel du passé simple de monochromiser.
+monochromise			Première personne du singulier de l’indicatif présent de monochromiser
+monochromisé			Participe passé masculin singulier de monochromiser.
+monochromisée			Participe passé féminin singulier de monochromiser.
+monochromisées			Participe passé féminin pluriel de monochromiser.
+monochromisent			Troisième personne du pluriel de l’indicatif présent de monochromiser.
+monochromiser			Donner un caractère monochrome à.
+monochromisera			Troisième personne du singulier du futur de monochromiser.
+monochromiserai			Première personne du singulier du futur de monochromiser.
+monochromiseraient			Troisième personne du pluriel du conditionnel présent de monochromiser
+monochromiserais			Première personne du singulier du conditionnel présent de monochromise
+monochromiserait			Troisième personne du singulier du conditionnel présent de monochromis
+monochromiseras			Deuxième personne du singulier du futur de monochromiser.
+monochromisèrent			Troisième personne du pluriel du passé simple de monochromiser.
+monochromiserez			Deuxième personne du pluriel du futur de monochromiser.
+monochromiseriez			Deuxième personne du pluriel du conditionnel présent de monochromiser.
+monochromiserions			Première personne du pluriel du conditionnel présent de monochromiser.
+monochromiserons			Première personne du pluriel du futur de monochromiser.
+monochromiseront			Troisième personne du pluriel du futur de monochromiser.
+monochromises			Deuxième personne du singulier de l’indicatif présent de monochromiser
+monochromisés			Participe passé masculin pluriel de monochromiser.
+monochromisez			Deuxième personne du pluriel de l’indicatif présent de monochromiser.
+monochromisiez			Deuxième personne du pluriel de l’indicatif imparfait de monochromiser
+monochromisions			Première personne du pluriel de l’indicatif imparfait de monochromiser
+monochromisons			Première personne du pluriel de l’indicatif présent de monochromiser.
+monochronie			Absence de chevauchement, de simultanéité dans le déroulement de tâche
+monochronies			Pluriel de monochronie.
+monocinétique		adj	monokinetic
+monocinétiques	monocinétique	adj	monokinetic
+monocistronique		adj	monocistronic	/mɔ.nɔ.sis.tʁɔ.nik/
+monocistroniques	monocistronique	adj	monocistronic	/mɔ.nɔ.sis.tʁɔ.nik/
+monocla			Troisième personne du singulier du passé simple de monocler.
+monoclai			Première personne du singulier du passé simple de monocler.
+monoclaient			Troisième personne du pluriel de l’imparfait de l’indicatif de monocle
+monoclais			Première personne du singulier de l’imparfait de l’indicatif de monocl
+monoclait			Troisième personne du singulier de l’imparfait de l’indicatif de monoc
+monoclâmes			Première personne du pluriel du passé simple de monocler.
+monoclant			Participe présent de monocler.
+monoclas			Deuxième personne du singulier du passé simple de monocler.
+monoclasse			Première personne du singulier de l’imparfait du subjonctif de monocle
+monoclassent			Troisième personne du pluriel de l’imparfait du subjonctif de monocler
+monoclasses			Deuxième personne du singulier de l’imparfait du subjonctif de monocle
+monoclassiez			Deuxième personne du pluriel de l’imparfait du subjonctif de monocler.
+monoclassions			Première personne du pluriel de l’imparfait du subjonctif de monocler.
+monoclât			Troisième personne du singulier de l’imparfait du subjonctif de monocl
+monoclâtes			Deuxième personne du pluriel du passé simple de monocler.
+monocle		noun	monocle
+monoclé			Doté d'un monocle.
+monoclée			Participe passé féminin singulier de monocler.
+monoclées			Participe passé féminin pluriel de monocler.
+monoclent			Troisième personne du pluriel du présent de l’indicatif de monocler.
+monocler			Doter d'un monocle.
+monoclera			Troisième personne du singulier du futur de monocler.
+monoclerai			Première personne du singulier du futur de monocler.
+monocleraient			Troisième personne du pluriel du conditionnel présent de monocler.
+monoclerais			Première personne du singulier du conditionnel présent de monocler.
+monoclerait			Troisième personne du singulier du conditionnel présent de monocler.
+monocleras			Deuxième personne du singulier du futur de monocler.
+monoclèrent			Troisième personne du pluriel du passé simple de monocler.
+monoclerez			Deuxième personne du pluriel du futur de monocler.
+monocleriez			Deuxième personne du pluriel du conditionnel présent de monocler.
+monoclerions			Première personne du pluriel du conditionnel présent de monocler.
+monoclerons			Première personne du pluriel du futur de monocler.
+monocleront			Troisième personne du pluriel du futur de monocler.
+monocles	monocle	noun	monocle
+monoclés			Participe passé masculin pluriel de monocler.
+monoclez			Deuxième personne du pluriel du présent de l’indicatif de monocler.
+monocliez			Deuxième personne du pluriel de l’imparfait de l’indicatif de monocler
+monoclinal		adj	monoclinal
+monoclinale	monoclinal	adj	monoclinal
+monoclinales	monoclinal	adj	monoclinal
+monoclinaux	monoclinal	adj	monoclinal
+monocline		Adj	Qualifie une plante qui est pourvue des deux sexes dans une même fleur
+monoclines			Pluriel de monocline.
+monoclinique		adj	monoclinic (having three unequal axes)
+monocliniques	monoclinique	adj	monoclinic (having three unequal axes)
+monoclions			Première personne du pluriel de l’imparfait de l’indicatif de monocler
+monoclonal		adj	monoclonal	/mɔ.nɔ.klɔ.nal/
+monoclonale	monoclonal	adj	monoclonal	/mɔ.nɔ.klɔ.nal/
+monoclonales	monoclonal	adj	monoclonal	/mɔ.nɔ.klɔ.nal/
+monoclonaux	monoclonal	adj	monoclonal	/mɔ.nɔ.klɔ.nal/
+monoclons			Première personne du pluriel du présent de l’indicatif de monocler.
+monocœur			.
+monocœurs			Pluriel de monocœur.
+monocolore		adj	one-color, monocrome	/mɔ.nɔ.kɔ.lɔʁ/
+monocolores	monocolore	adj	one-color, monocrome	/mɔ.nɔ.kɔ.lɔʁ/
+monocolorisa			Troisième personne du singulier du passé simple de monocoloriser.
+monocolorisai			Première personne du singulier du passé simple de monocoloriser.
+monocolorisaient			Troisième personne du pluriel de l’indicatif imparfait de monocolorise
+monocolorisais			Première personne du singulier de l’indicatif imparfait de monocoloris
+monocolorisait			Troisième personne du singulier de l’indicatif imparfait de monocolori
+monocolorisâmes			Première personne du pluriel du passé simple de monocoloriser.
+monocolorisant			Participe présent de monocoloriser.
+monocolorisas			Deuxième personne du singulier du passé simple de monocoloriser.
+monocolorisasse			Première personne du singulier de l’imparfait du subjonctif de monocol
+monocolorisassent			Troisième personne du pluriel de l’imparfait du subjonctif de monocolo
+monocolorisasses			Deuxième personne du singulier de l’imparfait du subjonctif de monocol
+monocolorisassiez			Deuxième personne du pluriel de l’imparfait du subjonctif de monocolor
+monocolorisassions			Première personne du pluriel de l’imparfait du subjonctif de monocolor
+monocolorisât			Troisième personne du singulier de l’imparfait du subjonctif de monoco
+monocolorisâtes			Deuxième personne du pluriel du passé simple de monocoloriser.
+monocolorise			Première personne du singulier de l’indicatif présent de monocoloriser
+monocolorisé			Participe passé masculin singulier de monocoloriser.
+monocolorisée			Participe passé féminin singulier de monocoloriser.
+monocolorisées			Participe passé féminin pluriel de monocoloriser.
+monocolorisent			Troisième personne du pluriel de l’indicatif présent de monocoloriser.
+monocoloriser			Donner un caractère monocolore à.
+monocolorisera			Troisième personne du singulier du futur de monocoloriser.
+monocoloriserai			Première personne du singulier du futur de monocoloriser.
+monocoloriseraient			Troisième personne du pluriel du conditionnel présent de monocoloriser
+monocoloriserais			Première personne du singulier du conditionnel présent de monocolorise
+monocoloriserait			Troisième personne du singulier du conditionnel présent de monocoloris
+monocoloriseras			Deuxième personne du singulier du futur de monocoloriser.
+monocolorisèrent			Troisième personne du pluriel du passé simple de monocoloriser.
+monocoloriserez			Deuxième personne du pluriel du futur de monocoloriser.
+monocoloriseriez			Deuxième personne du pluriel du conditionnel présent de monocoloriser.
+monocoloriserions			Première personne du pluriel du conditionnel présent de monocoloriser.
+monocoloriserons			Première personne du pluriel du futur de monocoloriser.
+monocoloriseront			Troisième personne du pluriel du futur de monocoloriser.
+monocolorises			Deuxième personne du singulier de l’indicatif présent de monocoloriser
+monocolorisés			Participe passé masculin pluriel de monocoloriser.
+monocolorisez			Deuxième personne du pluriel de l’indicatif présent de monocoloriser.
+monocolorisiez			Deuxième personne du pluriel de l’indicatif imparfait de monocoloriser
+monocolorisions			Première personne du pluriel de l’indicatif imparfait de monocoloriser
+monocolorisons			Première personne du pluriel de l’indicatif présent de monocoloriser.
+monocompétence			Fait d'avoir une seule compétence.
+monocompétences			Pluriel de monocompétence.
+monoconque			Univalve.
+monoconques			Pluriel de monoconque.
+monocontinental			Qui appartient à un seul continent, qui ne forme qu’un continent.
+monocontinentale			Féminin singulier de monocontinental.
+monocontinentales			Féminin pluriel de monocontinental.
+monocontinentaux			Masculin pluriel de monocontinental.
+monocoque		noun	monocoque	/mɔ.nɔ.kɔk/
+monocoques	monocoque	noun	monocoque	/mɔ.nɔ.kɔk/
+monocorde		noun	monochord	/mɔ.nɔ.kɔʁd/
+monocordes	monocorde	noun	monochord	/mɔ.nɔ.kɔʁd/
+monocordie		N	Caractère monocorde d'une voix, d'un discours, etc.
+monocordies			Pluriel de monocordie.
+monocordisa			Troisième personne du singulier du passé simple de monocordiser.
+monocordisai			Première personne du singulier du passé simple de monocordiser.
+monocordisaient			Troisième personne du pluriel de l’indicatif imparfait de monocordiser
+monocordisais			Première personne du singulier de l’indicatif imparfait de monocordise
+monocordisait			Troisième personne du singulier de l’indicatif imparfait de monocordis
+monocordisâmes			Première personne du pluriel du passé simple de monocordiser.
+monocordisant			Participe présent de monocordiser.
+monocordisas			Deuxième personne du singulier du passé simple de monocordiser.
+monocordisasse			Première personne du singulier de l’imparfait du subjonctif de monocor
+monocordisassent			Troisième personne du pluriel de l’imparfait du subjonctif de monocord
+monocordisasses			Deuxième personne du singulier de l’imparfait du subjonctif de monocor
+monocordisassiez			Deuxième personne du pluriel de l’imparfait du subjonctif de monocordi
+monocordisassions			Première personne du pluriel de l’imparfait du subjonctif de monocordi
+monocordisât			Troisième personne du singulier de l’imparfait du subjonctif de monoco
+monocordisâtes			Deuxième personne du pluriel du passé simple de monocordiser.
+monocordise			Première personne du singulier de l’indicatif présent de monocordiser.
+monocordisé			Participe passé masculin singulier de monocordiser.
+monocordisée			Participe passé féminin singulier de monocordiser.
+monocordisées			Participe passé féminin pluriel de monocordiser.
+monocordisent			Troisième personne du pluriel de l’indicatif présent de monocordiser.
+monocordiser			Donner un caractère monocorde à.
+monocordisera			Troisième personne du singulier du futur de monocordiser.
+monocordiserai			Première personne du singulier du futur de monocordiser.
+monocordiseraient			Troisième personne du pluriel du conditionnel présent de monocordiser.
+monocordiserais			Première personne du singulier du conditionnel présent de monocordiser
+monocordiserait			Troisième personne du singulier du conditionnel présent de monocordise
+monocordiseras			Deuxième personne du singulier du futur de monocordiser.
+monocordisèrent			Troisième personne du pluriel du passé simple de monocordiser.
+monocordiserez			Deuxième personne du pluriel du futur de monocordiser.
+monocordiseriez			Deuxième personne du pluriel du conditionnel présent de monocordiser.
+monocordiserions			Première personne du pluriel du conditionnel présent de monocordiser.
+monocordiserons			Première personne du pluriel du futur de monocordiser.
+monocordiseront			Troisième personne du pluriel du futur de monocordiser.
+monocordises			Deuxième personne du singulier de l’indicatif présent de monocordiser.
+monocordisés			Participe passé masculin pluriel de monocordiser.
+monocordisez			Deuxième personne du pluriel de l’indicatif présent de monocordiser.
+monocordisiez			Deuxième personne du pluriel de l’indicatif imparfait de monocordiser.
+monocordisions			Première personne du pluriel de l’indicatif imparfait de monocordiser.
+monocordisons			Première personne du pluriel de l’indicatif présent de monocordiser.
+monocore			Variante de monocœur.
+monocores			Pluriel de monocore.
+monocorps		noun	people carrier, MPV (car having no recess between the main body and th	/mɔ.nɔ.kɔʁ/
+monocorpss		noun	plural of monocorps
+monocotylaire		Adj	Qui ne porte qu'une seule ventouse ou suçoir.
+monocotylaires			Pluriel de monocotylaire.
+monocotyle		Adj	Qui ne porte qu'une seule ventouse ou suçoir.
+monocotylédone		noun	monocotyledon
+monocotylédones	monocotylédone	noun	monocotyledon
+monocotylédonie			État d'une plante monocotylédone.
+monocotylédonies			Pluriel de monocotylédonie.
+monocotyles			Pluriel de monocotyle.
+monocouche		noun	monolayer
+monocouche composite		LocN	Chimie physique Monocouche formée de deux constituants ou plus.
+monocouche flottante		LocN	Chimie physique Monocouche formée à la surface d'un liquide dans leque
+monocouche organisée		LocN	Chimie physique Monocouche constituée d'entités conçues de manière à s
+monocouche recomposée		LocN	Chimie physique Monocouche composite dans laquelle l'association spéci
+monocouches	monocouche	noun	monolayer
+monocouches composites			Pluriel de monocouche composite.
+monocouches flottantes			Pluriel de monocouche flottante.
+monocouches organisées			Pluriel de monocouche organisée.
+monocouches recomposées			Pluriel de monocouche recomposée.
+monocouloir		adj	single-aisle (airliner)
+monocouloirs	monocouloir	adj	single-aisle (airliner)
+monocratie		noun	monocracy	/mɔ.nɔ.kʁa.si/
+monocraties	monocratie	noun	monocracy	/mɔ.nɔ.kʁa.si/
+monocristal		noun	monocrystal
+monocristallin		adj	monocristalline
+monocristalline		adj	feminine singular of monocristallin
+monocristallines	monocristallin	adj	monocristalline
+monocristallins	monocristallin	adj	monocristalline
+monocristaux	monocristal	noun	monocrystal
+monocrotophos			Substance phytosanitaire, de formule chimique , à usage d'insecticide 
+monoculaire		adj	monocular
+monoculaires	monoculaire	adj	monocular
+monocule			Personne borgne.
+monocules			Pluriel de monocule.
+monoculiste		noun	monoculist
+monoculistes	monoculiste	noun	monoculist
+monoculture		noun	monoculture (cultivation of a single crop at a time)	/mɔ.no.kyl.tyʁ/
+monoculturel			Relatif à la monoculture.
+monoculturelle			Féminin singulier de monoculturel.
+monoculturelles			Féminin pluriel de monoculturel.
+monoculturels			Masculin pluriel de monoculturel.
+monocultures	monoculture	noun	monoculture (cultivation of a single crop at a time)	/mɔ.no.kyl.tyʁ/
+monocycle		noun	unicycle (one-wheeled pedaled cycle)	/mɔ.nɔ.sikl/
+monocycle électrique			Gyroroue.
+monocycle gyroscopique			Roue électrique avec des cale-pieds.
+monocycle trial			Activité sportive consistant à effectuer un parcours d’obstacles avec 
+monocycles	monocycle	noun	unicycle (one-wheeled pedaled cycle)	/mɔ.nɔ.sikl/
+monocycles électriques			Pluriel de monocycle électrique.
+monocycles gyroscopiques			Pluriel de monocycle gyroscopique.
+monocyclique		adj	monocyclic
+monocycliques	monocyclique	adj	monocyclic
+monocycliste		noun	unicyclist
+monocyclistes	monocycliste	noun	unicyclist
+monocylindre		noun	a single-cylinder engine
+monocylindres	monocylindre	noun	a single-cylinder engine
+monocyte		noun	monocyte
+monocytes	monocyte	noun	monocyte
+monodactylaire			Qui se rapporte à un seul doigt, et plus précisément aux empreintes di
+monodactylaires			Pluriel de monodactylaire.
+monodactyle		adj	monodactylous
+monodactyles	monodactyle	adj	monodactylous
+monodelphe		adj	monodelphous
+monodelphes	monodelphe	adj	monodelphous
+monodenté		adj	monodentate
+monodentée	monodenté	adj	monodentate
+monodentées	monodenté	adj	monodentate
+monodentés	monodenté	adj	monodentate
+monodépartemental			Qui ne concerne qu’un seul département.
+monodépartementale			Féminin singulier de monodépartemental.
+monodépartementales			Féminin pluriel de monodépartemental.
+monodépartementaux			Masculin pluriel de monodépartemental.
+monodétente			Détente unique que possèdent certaines armes à double canon.
+monodétentes			Pluriel de monodétente.
+monodiamètre			Qualifie un objet constitué d’élément de même diamètre.
+monodiamètres			Pluriel de monodiamètre.
+monodie		noun	monody	/mɔ.nɔ.di/
+monodies	monodie	noun	monody	/mɔ.nɔ.di/
+monodiète			Régime à base d’un seul aliment.
+monodiètes			Pluriel de monodiète.
+monodimensionnel		adj	synonym of unidimensionnel
+monodimensionnelle	monodimensionnel	adj	synonym of unidimensionnel
+monodimensionnelles	monodimensionnel	adj	synonym of unidimensionnel
+monodimensionnels	monodimensionnel	adj	synonym of unidimensionnel
+monodique		adj	monodic	/mɔ.nɔ.dik/
+monodiques	monodique	adj	monodic	/mɔ.nɔ.dik/
+monodonte		noun	monodontid
+monodontes	monodonte	noun	monodontid
+monodose			Synonyme de unidose.
+monodoses			Pluriel de monodose.
+monodrome		adj	monodromic	/mɔ.nɔ.dʁɔm/
+monodromes	monodrome	adj	monodromic	/mɔ.nɔ.dʁɔm/
+monodyname		Adj	Qualifie une plante dont une des étamines est plus longue que les autr
+monodynames			Pluriel de monodyname.
+monoecie		noun	alternative form of monoécie
+monoécie		noun	monoecy
+monœcie		noun	alternative form of monoécie
+monoecies	monoecie	noun	alternative form of monoécie
+monoécies	monoécie	noun	monoecy
+monœcies	monœcie	noun	alternative form of monoécie
+monœcique		Adj	Qui appartient à la monoecie.
+monœciques			Pluriel de monœcique.
+monoélectif			Dans lequel seul le parlement est élu au suffrage universel direct, le
+monoélectifs			Masculin pluriel de monoélectif.
+monoélective			Féminin singulier de monoélectif.
+monoélectives			Féminin pluriel de monoélectif.
+monoélectronique		adj	monoelectronic
+monoélectroniques	monoélectronique	adj	monoelectronic
+monoélevage			Ensemble des techniques et des pratiques de la production d’une seule 
+monoélevages			Pluriel de monoélevage.
+monoergol		noun	monopropellant
+monoergols	monoergol	noun	monopropellant
+monoétage		adj	single-stage (of a rocket)	/mɔ.nɔ.e.taʒ/
+monoétages	monoétage	adj	single-stage (of a rocket)	/mɔ.nɔ.e.taʒ/
+monoethnique			Relatif à une seule etnie ; composé d’une seule ethnie.
+monoethniques			Masculin et féminin pluriels de monoethnique.
+monofeu			Qui dispose d’un seul feu.
+monofil			Qui n'a qu'un seul fil.
+monofils			Pluriel de monofil.
+monoflèche			Se dit d’un affût de canon comportant une seule flèche, offrant au can
+monoflèches			Pluriel de monoflèche.
+monofloral			Qui provient d’une seule essence de fleur.
+monoflorale			Féminin singulier de monofloral.
+monoflorales			Féminin pluriel de monofloral.
+monofloraux			Pluriel de monofloral.
+monofonctionnalisa			Troisième personne du singulier du passé simple de monofonctionnaliser
+monofonctionnalisai			Première personne du singulier du passé simple de monofonctionnaliser.
+monofonctionnalisaient			Troisième personne du pluriel de l’indicatif imparfait de monofonction
+monofonctionnalisais			Première personne du singulier de l’indicatif imparfait de monofonctio
+monofonctionnalisait			Troisième personne du singulier de l’indicatif imparfait de monofoncti
+monofonctionnalisâmes			Première personne du pluriel du passé simple de monofonctionnaliser.
+monofonctionnalisant			Participe présent de monofonctionnaliser.
+monofonctionnalisas			Deuxième personne du singulier du passé simple de monofonctionnaliser.
+monofonctionnalisasse			Première personne du singulier de l’imparfait du subjonctif de monofon
+monofonctionnalisassent			Troisième personne du pluriel de l’imparfait du subjonctif de monofonc
+monofonctionnalisasses			Deuxième personne du singulier de l’imparfait du subjonctif de monofon
+monofonctionnalisassiez			Deuxième personne du pluriel de l’imparfait du subjonctif de monofonct
+monofonctionnalisassions			Première personne du pluriel de l’imparfait du subjonctif de monofonct
+monofonctionnalisât			Troisième personne du singulier de l’imparfait du subjonctif de monofo
+monofonctionnalisâtes			Deuxième personne du pluriel du passé simple de monofonctionnaliser.
+monofonctionnalise			Première personne du singulier de l’indicatif présent de monofonctionn
+monofonctionnalisé			Participe passé masculin singulier de monofonctionnaliser.
+monofonctionnalisée			Participe passé féminin singulier de monofonctionnaliser.
+monofonctionnalisées			Participe passé féminin pluriel de monofonctionnaliser.
+monofonctionnalisent			Troisième personne du pluriel de l’indicatif présent de monofonctionna
+monofonctionnaliser			Donner un caractère monofonctionnel à.
+monofonctionnalisera			Troisième personne du singulier du futur de monofonctionnaliser.
+monofonctionnaliserai			Première personne du singulier du futur de monofonctionnaliser.
+monofonctionnaliseraient			Troisième personne du pluriel du conditionnel présent de monofonctionn
+monofonctionnaliserais			Première personne du singulier du conditionnel présent de monofonction
+monofonctionnaliserait			Troisième personne du singulier du conditionnel présent de monofonctio
+monofonctionnaliseras			Deuxième personne du singulier du futur de monofonctionnaliser.
+monofonctionnalisèrent			Troisième personne du pluriel du passé simple de monofonctionnaliser.
+monofonctionnaliserez			Deuxième personne du pluriel du futur de monofonctionnaliser.
+monofonctionnaliseriez			Deuxième personne du pluriel du conditionnel présent de monofonctionna
+monofonctionnaliserions			Première personne du pluriel du conditionnel présent de monofonctionna
+monofonctionnaliserons			Première personne du pluriel du futur de monofonctionnaliser.
+monofonctionnaliseront			Troisième personne du pluriel du futur de monofonctionnaliser.
+monofonctionnalises			Deuxième personne du singulier de l’indicatif présent de monofonctionn
+monofonctionnalisés			Participe passé masculin pluriel de monofonctionnaliser.
+monofonctionnalisez			Deuxième personne du pluriel de l’indicatif présent de monofonctionnal
+monofonctionnalisiez			Deuxième personne du pluriel de l’indicatif imparfait de monofonctionn
+monofonctionnalisions			Première personne du pluriel de l’indicatif imparfait de monofonctionn
+monofonctionnalisons			Première personne du pluriel de l’indicatif présent de monofonctionnal
+monofonctionnalité			Spécialisation d’usage d’un ensemble urbain.
+monofonctionnalités			Pluriel de monofonctionnalité.
+monofonctionnel		adj	monofunctional
+monofonctionnelle	monofonctionnel	adj	monofunctional
+monofonctionnelles	monofonctionnel	adj	monofunctional
+monofonctionnels	monofonctionnel	adj	monofunctional
+monoforme
+monoformes			Pluriel de monoforme.
+monofréquence			Qui concerne une seule fréquence.
+monofréquences			Pluriel de monofréquence.
+monogalon			Sous-officier sous contrat (par opposition au premier grade de sous-of
+monogalons			Pluriel de monogalon.
+monogame		adj	monogamous
+monogames	monogame	adj	monogamous
+monogamie		noun	monogamy	/mɔ.nɔ.ɡa.mi/
+monogamies	monogamie	noun	monogamy	/mɔ.nɔ.ɡa.mi/
+monogamique		adj	of monogamy; monogamic
+monogamiques	monogamique	adj	of monogamy; monogamic
+monogamisa			Troisième personne du singulier du passé simple de monogamiser.
+monogamisai			Première personne du singulier du passé simple de monogamiser.
+monogamisaient			Troisième personne du pluriel de l’indicatif imparfait de monogamiser.
+monogamisais			Première personne du singulier de l’indicatif imparfait de monogamiser
+monogamisait			Troisième personne du singulier de l’indicatif imparfait de monogamise
+monogamisâmes			Première personne du pluriel du passé simple de monogamiser.
+monogamisant			Participe présent de monogamiser.
+monogamisas			Deuxième personne du singulier du passé simple de monogamiser.
+monogamisasse			Première personne du singulier de l’imparfait du subjonctif de monogam
+monogamisassent			Troisième personne du pluriel de l’imparfait du subjonctif de monogami
+monogamisasses			Deuxième personne du singulier de l’imparfait du subjonctif de monogam
+monogamisassiez			Deuxième personne du pluriel de l’imparfait du subjonctif de monogamis
+monogamisassions			Première personne du pluriel de l’imparfait du subjonctif de monogamis
+monogamisât			Troisième personne du singulier de l’imparfait du subjonctif de monoga
+monogamisâtes			Deuxième personne du pluriel du passé simple de monogamiser.
+monogamise			Première personne du singulier de l’indicatif présent de monogamiser.
+monogamisé			Participe passé masculin singulier de monogamiser.
+monogamisée			Participe passé féminin singulier de monogamiser.
+monogamisées			Participe passé féminin pluriel de monogamiser.
+monogamisent			Troisième personne du pluriel de l’indicatif présent de monogamiser.
+monogamiser			Donner un caractère monogame à.
+monogamisera			Troisième personne du singulier du futur de monogamiser.
+monogamiserai			Première personne du singulier du futur de monogamiser.
+monogamiseraient			Troisième personne du pluriel du conditionnel présent de monogamiser.
+monogamiserais			Première personne du singulier du conditionnel présent de monogamiser.
+monogamiserait			Troisième personne du singulier du conditionnel présent de monogamiser
+monogamiseras			Deuxième personne du singulier du futur de monogamiser.
+monogamisèrent			Troisième personne du pluriel du passé simple de monogamiser.
+monogamiserez			Deuxième personne du pluriel du futur de monogamiser.
+monogamiseriez			Deuxième personne du pluriel du conditionnel présent de monogamiser.
+monogamiserions			Première personne du pluriel du conditionnel présent de monogamiser.
+monogamiserons			Première personne du pluriel du futur de monogamiser.
+monogamiseront			Troisième personne du pluriel du futur de monogamiser.
+monogamises			Deuxième personne du singulier de l’indicatif présent de monogamiser.
+monogamisés			Participe passé masculin pluriel de monogamiser.
+monogamisez			Deuxième personne du pluriel de l’indicatif présent de monogamiser.
+monogamisiez			Deuxième personne du pluriel de l’indicatif imparfait de monogamiser.
+monogamisions			Première personne du pluriel de l’indicatif imparfait de monogamiser.
+monogamisons			Première personne du pluriel de l’indicatif présent de monogamiser.
+monogant		noun	armbinder, monoglove	/mɔ.nɔ.ɡɑ̃/
+monogants	monogant	noun	armbinder, monoglove	/mɔ.nɔ.ɡɑ̃/
+monogastrique		adj	monogastric
+monogastriques	monogastrique	adj	monogastric
+monogène		adj	monogenous
+monogéné			Monophylétique.
+monogénérique		adj	monogeneric
+monogénériques	monogénérique	adj	monogeneric
+monogènes	monogène	adj	monogenous
+monogenèse		adj	monogenetic
+monogénèse		adj	alternative form of monogenèse
+monogenèses	monogenèse	adj	monogenetic
+monogénèses	monogénèse	adj	alternative form of monogenèse
+monogénétique		adj	monogenetic
+monogénétiques	monogénétique	adj	monogenetic
+monogénie		noun	monogenesis
+monogénies	monogénie	noun	monogenesis
+monogénique		adj	monogenic
+monogéniques	monogénique	adj	monogenic
+monogénisme		noun	monogenism
+monogénismes	monogénisme	noun	monogenism
+monogéniste		adj	monogenist
+monogénistes	monogéniste	adj	monogenist
+monogerme			Qualifie une semence de plante qui ne contient qu'une seule graine. — 
+monogermes			Pluriel de monogerme.
+monogliss			Ski-selle
+monoglycéride		noun	monoglyceride
+monoglycérides	monoglycéride	noun	monoglyceride
+monogomphe			Dont chaque mâchoire n’offre qu’une seule dent saillante, fixée à cett
+monogomphes			Pluriel de monogomphe.
+monograde		adj	monograde	/mɔ.nɔ.ɡʁad/
+monogrades	monograde	adj	monograde	/mɔ.nɔ.ɡʁad/
+monogramma			Troisième personne du singulier du passé simple de monogrammer.
+monogrammai			Première personne du singulier du passé simple de monogrammer.
+monogrammaient			Troisième personne du pluriel de l’indicatif imparfait de monogrammer.
+monogrammais			Première personne du singulier de l’indicatif imparfait de monogrammer
+monogrammait			Troisième personne du singulier de l’indicatif imparfait de monogramme
+monogrammâmes			Première personne du pluriel du passé simple de monogrammer.
+monogrammant			Participe présent de monogrammer.
+monogrammas			Deuxième personne du singulier du passé simple de monogrammer.
+monogrammasse			Première personne du singulier de l’imparfait du subjonctif de monogra
+monogrammassent			Troisième personne du pluriel de l’imparfait du subjonctif de monogram
+monogrammasses			Deuxième personne du singulier de l’imparfait du subjonctif de monogra
+monogrammassiez			Deuxième personne du pluriel de l’imparfait du subjonctif de monogramm
+monogrammassions			Première personne du pluriel de l’imparfait du subjonctif de monogramm
+monogrammât			Troisième personne du singulier de l’imparfait du subjonctif de monogr
+monogrammâtes			Deuxième personne du pluriel du passé simple de monogrammer.
+monogrammatique		adj	monogrammic, monogrammatic
+monogrammatiques	monogrammatique	adj	monogrammic, monogrammatic
+monogramme		noun	a monogram	/mɔ.nɔ.ɡʁam/
+monogrammé		adj	monogrammed (marked with a monogram)
+monogrammée	monogrammé	adj	monogrammed (marked with a monogram)
+monogrammées	monogrammé	adj	monogrammed (marked with a monogram)
+monogramment			Troisième personne du pluriel de l’indicatif présent de monogrammer.
+monogrammer			Marquer d’un monogramme.
+monogrammera			Troisième personne du singulier du futur de monogrammer.
+monogrammerai			Première personne du singulier du futur de monogrammer.
+monogrammeraient			Troisième personne du pluriel du conditionnel présent de monogrammer.
+monogrammerais			Première personne du singulier du conditionnel présent de monogrammer.
+monogrammerait			Troisième personne du singulier du conditionnel présent de monogrammer
+monogrammeras			Deuxième personne du singulier du futur de monogrammer.
+monogrammèrent			Troisième personne du pluriel du passé simple de monogrammer.
+monogrammerez			Deuxième personne du pluriel du futur de monogrammer.
+monogrammeriez			Deuxième personne du pluriel du conditionnel présent de monogrammer.
+monogrammerions			Première personne du pluriel du conditionnel présent de monogrammer.
+monogrammerons			Première personne du pluriel du futur de monogrammer.
+monogrammeront			Troisième personne du pluriel du futur de monogrammer.
+monogrammes	monogramme	noun	a monogram	/mɔ.nɔ.ɡʁam/
+monogrammés	monogrammé	adj	monogrammed (marked with a monogram)
+monogrammez			Deuxième personne du pluriel de l’indicatif présent de monogrammer.
+monogrammiez			Deuxième personne du pluriel de l’indicatif imparfait de monogrammer.
+monogrammions			Première personne du pluriel de l’indicatif imparfait de monogrammer.
+monogrammiste		noun	monogrammist
+monogrammistes	monogrammiste	noun	monogrammist
+monogrammons			Première personne du pluriel de l’indicatif présent de monogrammer.
+monographe			Qui ne traite que d'un seul objet.
+monographes			Pluriel de monographe.
+monographie		noun	monography
+monographies	monographie	noun	monography
+monographique		adj	monographic
+monographiques	monographique	adj	monographic
+monogyne		adj	monogyne
+monogynes	monogyne	adj	monogyne
+monogynie		noun	monogyny
+monogynies	monogynie	noun	monogyny
+monogynique			Relatif à la monogynie.
+monogyniques			Pluriel de monogynique.
+monohydrate		noun	monohydrate
+monohydraté		adj	monohydrated
+monohydratée	monohydraté	adj	monohydrated
+monohydratées	monohydraté	adj	monohydrated
+monohydrates	monohydrate	noun	monohydrate
+monohydratés	monohydraté	adj	monohydrated
+monohydrique		adj	monohydric
+monohydriques	monohydrique	adj	monohydric
+monohyle			Dont le corps est formé d'une seule masse homogène.
+monohyles			Pluriel de monohyle.
+monoï		noun	monoi (a Tahitian oil infused with flower petals)
+monoïdal			Propre aux monoïdes.
+monoïdale			Féminin singulier de monoïdal.
+monoïdales			Féminin pluriel de monoïdal.
+monoïdaux			Masculin pluriel de monoïdal.
+monoïde		noun	monoid
+monoïdéique		Adj	Relatif à une idée fixe.
+monoïdéiques			Pluriel de monoïdéique.
+monoïdéisme		noun	monotheism
+monoïdéismes	monoïdéisme	noun	monotheism
+monoïdes	monoïde	noun	monoid
+monoinsaturé		adj	monounsaturated
+monoinsaturée	monoinsaturé	adj	monounsaturated
+monoinsaturées	monoinsaturé	adj	monounsaturated
+monoinsaturés	monoinsaturé	adj	monounsaturated
+monoïque		adj	monoecious	/mɔ.nɔ.ik/
+monoïques	monoïque	adj	monoecious	/mɔ.nɔ.ik/
+monoïs	monoï	noun	monoi (a Tahitian oil infused with flower petals)
+monoisotopique		adj	monoisotopic
+monoisotopiques	monoisotopique	adj	monoisotopic
+monoïste			Partisan de la mono (bicyclette sans changement de vitesse), opposé au
+monoïstes			Pluriel de monoïste.
+monokini		N	Habillement Culotte de bain portée par les femmes, la poitrine pouvant
+monokinis		flex-nom	Pluriel de monokini.
+monolâtrie			Forme de polythéisme, avec l’adoration préférentielle ou exclusive d’u
+monolâtries			Pluriel de monolâtrie.
+monolâtrique			Relatif à la monolâtrie.
+monolâtriques			Pluriel de monolâtrique.
+monolectique			Qui butine un seul type de fleur.
+monolectiques			Pluriel de monolectique.
+monolectisme			Comportement, peu répandu, s’observant chez certaines espèces d’abeill
+monolectismes			Pluriel de monolectisme.
+monolignol			Composé phytochimique servant de source pour la biosynthèse de lignane
+monolignols			Pluriel de monolignol.
+monolingue		adj	monolingual	/mɔ.nɔ.lɛ̃ɡ/
+monolingues	monolingue	adj	monolingual	/mɔ.nɔ.lɛ̃ɡ/
+monolinguisa			Troisième personne du singulier du passé simple de monolinguiser.
+monolinguisai			Première personne du singulier du passé simple de monolinguiser.
+monolinguisaient			Troisième personne du pluriel de l’indicatif imparfait de monolinguise
+monolinguisais			Première personne du singulier de l’indicatif imparfait de monolinguis
+monolinguisait			Troisième personne du singulier de l’indicatif imparfait de monolingui
+monolinguisâmes			Première personne du pluriel du passé simple de monolinguiser.
+monolinguisant			Participe présent de monolinguiser.
+monolinguisas			Deuxième personne du singulier du passé simple de monolinguiser.
+monolinguisasse			Première personne du singulier de l’imparfait du subjonctif de monolin
+monolinguisassent			Troisième personne du pluriel de l’imparfait du subjonctif de monoling
+monolinguisasses			Deuxième personne du singulier de l’imparfait du subjonctif de monolin
+monolinguisassiez			Deuxième personne du pluriel de l’imparfait du subjonctif de monolingu
+monolinguisassions			Première personne du pluriel de l’imparfait du subjonctif de monolingu
+monolinguisât			Troisième personne du singulier de l’imparfait du subjonctif de monoli
+monolinguisâtes			Deuxième personne du pluriel du passé simple de monolinguiser.
+monolinguise			Première personne du singulier de l’indicatif présent de monolinguiser
+monolinguisé			Participe passé masculin singulier de monolinguiser.
+monolinguisée			Participe passé féminin singulier de monolinguiser.
+monolinguisées			Participe passé féminin pluriel de monolinguiser.
+monolinguisent			Troisième personne du pluriel de l’indicatif présent de monolinguiser.
+monolinguiser			Donner un caractère monolingue à.
+monolinguisera			Troisième personne du singulier du futur de monolinguiser.
+monolinguiserai			Première personne du singulier du futur de monolinguiser.
+monolinguiseraient			Troisième personne du pluriel du conditionnel présent de monolinguiser
+monolinguiserais			Première personne du singulier du conditionnel présent de monolinguise
+monolinguiserait			Troisième personne du singulier du conditionnel présent de monolinguis
+monolinguiseras			Deuxième personne du singulier du futur de monolinguiser.
+monolinguisèrent			Troisième personne du pluriel du passé simple de monolinguiser.
+monolinguiserez			Deuxième personne du pluriel du futur de monolinguiser.
+monolinguiseriez			Deuxième personne du pluriel du conditionnel présent de monolinguiser.
+monolinguiserions			Première personne du pluriel du conditionnel présent de monolinguiser.
+monolinguiserons			Première personne du pluriel du futur de monolinguiser.
+monolinguiseront			Troisième personne du pluriel du futur de monolinguiser.
+monolinguises			Deuxième personne du singulier de l’indicatif présent de monolinguiser
+monolinguisés			Participe passé masculin pluriel de monolinguiser.
+monolinguisez			Deuxième personne du pluriel de l’indicatif présent de monolinguiser.
+monolinguisiez			Deuxième personne du pluriel de l’indicatif imparfait de monolinguiser
+monolinguisions			Première personne du pluriel de l’indicatif imparfait de monolinguiser
+monolinguisme		noun	unilingualism, monolingualism, monoglottism	/mɔ.nɔ.lɛ̃.ɡɥism/
+monolinguismes	monolinguisme	noun	unilingualism, monolingualism, monoglottism	/mɔ.nɔ.lɛ̃.ɡɥism/
+monolinguisons			Première personne du pluriel de l’indicatif présent de monolinguiser.
+monolinuron			Substance phytosanitaire, de formule chimique , à usage d’herbicide de
+monolitère		adj	monoliteral
+monolitères	monolitère	adj	monoliteral
+monolithe		noun	monolith	/mɔ.nɔ.lit/
+monolithe applicatif			Application conçue et déployée comme un seul bloc où les fonctions son
+monolithes	monolithe	noun	monolith	/mɔ.nɔ.lit/
+monolithes applicatifs			Pluriel de monolithe applicatif.
+monolithique		adj	monolithic
+monolithiques	monolithique	adj	monolithic
+monolithisa			Troisième personne du singulier du passé simple de monolithiser.
+monolithisai			Première personne du singulier du passé simple de monolithiser.
+monolithisaient			Troisième personne du pluriel de l’indicatif imparfait de monolithiser
+monolithisais			Première personne du singulier de l’indicatif imparfait de monolithise
+monolithisait			Troisième personne du singulier de l’indicatif imparfait de monolithis
+monolithisâmes			Première personne du pluriel du passé simple de monolithiser.
+monolithisant			Participe présent de monolithiser.
+monolithisas			Deuxième personne du singulier du passé simple de monolithiser.
+monolithisasse			Première personne du singulier de l’imparfait du subjonctif de monolit
+monolithisassent			Troisième personne du pluriel de l’imparfait du subjonctif de monolith
+monolithisasses			Deuxième personne du singulier de l’imparfait du subjonctif de monolit
+monolithisassiez			Deuxième personne du pluriel de l’imparfait du subjonctif de monolithi
+monolithisassions			Première personne du pluriel de l’imparfait du subjonctif de monolithi
+monolithisât			Troisième personne du singulier de l’imparfait du subjonctif de monoli
+monolithisâtes			Deuxième personne du pluriel du passé simple de monolithiser.
+monolithise			Première personne du singulier de l’indicatif présent de monolithiser.
+monolithisé			Participe passé masculin singulier de monolithiser.
+monolithisée			Participe passé féminin singulier de monolithiser.
+monolithisées			Participe passé féminin pluriel de monolithiser.
+monolithisent			Troisième personne du pluriel de l’indicatif présent de monolithiser.
+monolithiser			Donner un caractère monolithique à.
+monolithisera			Troisième personne du singulier du futur de monolithiser.
+monolithiserai			Première personne du singulier du futur de monolithiser.
+monolithiseraient			Troisième personne du pluriel du conditionnel présent de monolithiser.
+monolithiserais			Première personne du singulier du conditionnel présent de monolithiser
+monolithiserait			Troisième personne du singulier du conditionnel présent de monolithise
+monolithiseras			Deuxième personne du singulier du futur de monolithiser.
+monolithisèrent			Troisième personne du pluriel du passé simple de monolithiser.
+monolithiserez			Deuxième personne du pluriel du futur de monolithiser.
+monolithiseriez			Deuxième personne du pluriel du conditionnel présent de monolithiser.
+monolithiserions			Première personne du pluriel du conditionnel présent de monolithiser.
+monolithiserons			Première personne du pluriel du futur de monolithiser.
+monolithiseront			Troisième personne du pluriel du futur de monolithiser.
+monolithises			Deuxième personne du singulier de l’indicatif présent de monolithiser.
+monolithisés			Participe passé masculin pluriel de monolithiser.
+monolithisez			Deuxième personne du pluriel de l’indicatif présent de monolithiser.
+monolithisiez			Deuxième personne du pluriel de l’indicatif imparfait de monolithiser.
+monolithisions			Première personne du pluriel de l’indicatif imparfait de monolithiser.
+monolithisme		noun	monolithism
+monolithismes	monolithisme	noun	monolithism
+monolithisons			Première personne du pluriel de l’indicatif présent de monolithiser.
+monolocataire			Qui n’a qu’un locataire.
+monolocataires			Pluriel de monolocataire.
+monologal			Relatif au monologue.
+monologique		adj	monologic, monological
+monologiques	monologique	adj	monologic, monological
+monologisa			Troisième personne du singulier du passé simple de monologiser.
+monologisai			Première personne du singulier du passé simple de monologiser.
+monologisaient			Troisième personne du pluriel de l’indicatif imparfait de monologiser.
+monologisais			Première personne du singulier de l’indicatif imparfait de monologiser
+monologisait			Troisième personne du singulier de l’indicatif imparfait de monologise
+monologisâmes			Première personne du pluriel du passé simple de monologiser.
+monologisant			Participe présent de monologiser.
+monologisas			Deuxième personne du singulier du passé simple de monologiser.
+monologisasse			Première personne du singulier de l’imparfait du subjonctif de monolog
+monologisassent			Troisième personne du pluriel de l’imparfait du subjonctif de monologi
+monologisasses			Deuxième personne du singulier de l’imparfait du subjonctif de monolog
+monologisassiez			Deuxième personne du pluriel de l’imparfait du subjonctif de monologis
+monologisassions			Première personne du pluriel de l’imparfait du subjonctif de monologis
+monologisât			Troisième personne du singulier de l’imparfait du subjonctif de monolo
+monologisâtes			Deuxième personne du pluriel du passé simple de monologiser.
+monologise			Première personne du singulier de l’indicatif présent de monologiser.
+monologisé			Participe passé masculin singulier de monologiser.
+monologisée			Participe passé féminin singulier de monologiser.
+monologisées			Participe passé féminin pluriel de monologiser.
+monologisent			Troisième personne du pluriel de l’indicatif présent de monologiser.
+monologiser			Donner un caractère de monologue à.
+monologisera			Troisième personne du singulier du futur de monologiser.
+monologiserai			Première personne du singulier du futur de monologiser.
+monologiseraient			Troisième personne du pluriel du conditionnel présent de monologiser.
+monologiserais			Première personne du singulier du conditionnel présent de monologiser.
+monologiserait			Troisième personne du singulier du conditionnel présent de monologiser
+monologiseras			Deuxième personne du singulier du futur de monologiser.
+monologisèrent			Troisième personne du pluriel du passé simple de monologiser.
+monologiserez			Deuxième personne du pluriel du futur de monologiser.
+monologiseriez			Deuxième personne du pluriel du conditionnel présent de monologiser.
+monologiserions			Première personne du pluriel du conditionnel présent de monologiser.
+monologiserons			Première personne du pluriel du futur de monologiser.
+monologiseront			Troisième personne du pluriel du futur de monologiser.
+monologises			Deuxième personne du singulier de l’indicatif présent de monologiser.
+monologisés			Participe passé masculin pluriel de monologiser.
+monologisez			Deuxième personne du pluriel de l’indicatif présent de monologiser.
+monologisiez			Deuxième personne du pluriel de l’indicatif imparfait de monologiser.
+monologisions			Première personne du pluriel de l’indicatif imparfait de monologiser.
+monologisons			Première personne du pluriel de l’indicatif présent de monologiser.
+monologiste			Se dit d’une prière à un seul mot (généralement le nom de Dieu).
+monologistes			Pluriel de monologiste.
+monologua	monologuer	verb	to soliloquize	/mɔ.nɔ.lɔ.ɡe/
+monologuai	monologuer	verb	to soliloquize	/mɔ.nɔ.lɔ.ɡe/
+monologuaient	monologuer	verb	to soliloquize	/mɔ.nɔ.lɔ.ɡe/
+monologuais	monologuer	verb	to soliloquize	/mɔ.nɔ.lɔ.ɡe/
+monologuait	monologuer	verb	to soliloquize	/mɔ.nɔ.lɔ.ɡe/
+monologuâmes	monologuer	verb	to soliloquize	/mɔ.nɔ.lɔ.ɡe/
+monologuant		verb	present participle of monologuer
+monologuas	monologuer	verb	to soliloquize	/mɔ.nɔ.lɔ.ɡe/
+monologuasse	monologuer	verb	to soliloquize	/mɔ.nɔ.lɔ.ɡe/
+monologuassent	monologuer	verb	to soliloquize	/mɔ.nɔ.lɔ.ɡe/
+monologuasses	monologuer	verb	to soliloquize	/mɔ.nɔ.lɔ.ɡe/
+monologuassiez	monologuer	verb	to soliloquize	/mɔ.nɔ.lɔ.ɡe/
+monologuassions	monologuer	verb	to soliloquize	/mɔ.nɔ.lɔ.ɡe/
+monologuât	monologuer	verb	to soliloquize	/mɔ.nɔ.lɔ.ɡe/
+monologuâtes	monologuer	verb	to soliloquize	/mɔ.nɔ.lɔ.ɡe/
+monologue		noun	monologue	/mɔ.nɔ.lɔɡ/
+monologué	monologuer	verb	to soliloquize	/mɔ.nɔ.lɔ.ɡe/
+monologue intérieur			Réflexions discursives que l'on se fait à soi-même, dans sa tête, en s
+monologuée	monologué	verb	past participle of monologuer
+monologuées	monologué	verb	past participle of monologuer
+monologuent	monologuer	verb	to soliloquize	/mɔ.nɔ.lɔ.ɡe/
+monologuer		verb	to soliloquize	/mɔ.nɔ.lɔ.ɡe/
+monologuera	monologuer	verb	to soliloquize	/mɔ.nɔ.lɔ.ɡe/
+monologuerai	monologuer	verb	to soliloquize	/mɔ.nɔ.lɔ.ɡe/
+monologueraient	monologuer	verb	to soliloquize	/mɔ.nɔ.lɔ.ɡe/
+monologuerais	monologuer	verb	to soliloquize	/mɔ.nɔ.lɔ.ɡe/
+monologuerait	monologuer	verb	to soliloquize	/mɔ.nɔ.lɔ.ɡe/
+monologueras	monologuer	verb	to soliloquize	/mɔ.nɔ.lɔ.ɡe/
+monologuèrent	monologuer	verb	to soliloquize	/mɔ.nɔ.lɔ.ɡe/
+monologuerez	monologuer	verb	to soliloquize	/mɔ.nɔ.lɔ.ɡe/
+monologueriez	monologuer	verb	to soliloquize	/mɔ.nɔ.lɔ.ɡe/
+monologuerions	monologuer	verb	to soliloquize	/mɔ.nɔ.lɔ.ɡe/
+monologuerons	monologuer	verb	to soliloquize	/mɔ.nɔ.lɔ.ɡe/
+monologueront	monologuer	verb	to soliloquize	/mɔ.nɔ.lɔ.ɡe/
+monologues	monologue	noun	monologue	/mɔ.nɔ.lɔɡ/
+monologués	monologué	verb	past participle of monologuer
+monologues intérieurs			Pluriel de monologue intérieur.
+monologueur		N	Celui qui fait un monologue, qui parle seul. Laissons-le parler, répon
+monologueurs			Pluriel de monologueur.
+monologuez	monologuer	verb	to soliloquize	/mɔ.nɔ.lɔ.ɡe/
+monologuiez	monologuer	verb	to soliloquize	/mɔ.nɔ.lɔ.ɡe/
+monologuions	monologuer	verb	to soliloquize	/mɔ.nɔ.lɔ.ɡe/
+monologuiste			Qui parle seul.
+monologuistes			Pluriel de monologuiste.
+monologuons	monologuer	verb	to soliloquize	/mɔ.nɔ.lɔ.ɡe/
+monolupine			Alcaloïde tératogène.
+monomachie			Combat d’homme à homme, duel.
+monomachies			Pluriel de monomachie.
+monomane		adj	monomaniacal
+monomanes	monomane	adj	monomaniacal
+monomaniaque		adj	monomaniacal	/mɔ.nɔ.ma.njak/
+monomaniaquement		adv	monomaniacally
+monomaniaques	monomaniaque	adj	monomaniacal	/mɔ.nɔ.ma.njak/
+monomaniaquisa			Troisième personne du singulier du passé simple de monomaniaquiser.
+monomaniaquisai			Première personne du singulier du passé simple de monomaniaquiser.
+monomaniaquisaient			Troisième personne du pluriel de l’indicatif imparfait de monomaniaqui
+monomaniaquisais			Première personne du singulier de l’indicatif imparfait de monomaniaqu
+monomaniaquisait			Troisième personne du singulier de l’indicatif imparfait de monomaniaq
+monomaniaquisâmes			Première personne du pluriel du passé simple de monomaniaquiser.
+monomaniaquisant			Participe présent de monomaniaquiser.
+monomaniaquisas			Deuxième personne du singulier du passé simple de monomaniaquiser.
+monomaniaquisasse			Première personne du singulier de l’imparfait du subjonctif de monoman
+monomaniaquisassent			Troisième personne du pluriel de l’imparfait du subjonctif de monomani
+monomaniaquisasses			Deuxième personne du singulier de l’imparfait du subjonctif de monoman
+monomaniaquisassiez			Deuxième personne du pluriel de l’imparfait du subjonctif de monomania
+monomaniaquisassions			Première personne du pluriel de l’imparfait du subjonctif de monomania
+monomaniaquisât			Troisième personne du singulier de l’imparfait du subjonctif de monoma
+monomaniaquisâtes			Deuxième personne du pluriel du passé simple de monomaniaquiser.
+monomaniaquise			Première personne du singulier de l’indicatif présent de monomaniaquis
+monomaniaquisé			Participe passé masculin singulier de monomaniaquiser.
+monomaniaquisée			Participe passé féminin singulier de monomaniaquiser.
+monomaniaquisées			Participe passé féminin pluriel de monomaniaquiser.
+monomaniaquisent			Troisième personne du pluriel de l’indicatif présent de monomaniaquise
+monomaniaquiser			Donner un caractère monomaniaque à.
+monomaniaquisera			Troisième personne du singulier du futur de monomaniaquiser.
+monomaniaquiserai			Première personne du singulier du futur de monomaniaquiser.
+monomaniaquiseraient			Troisième personne du pluriel du conditionnel présent de monomaniaquis
+monomaniaquiserais			Première personne du singulier du conditionnel présent de monomaniaqui
+monomaniaquiserait			Troisième personne du singulier du conditionnel présent de monomaniaqu
+monomaniaquiseras			Deuxième personne du singulier du futur de monomaniaquiser.
+monomaniaquisèrent			Troisième personne du pluriel du passé simple de monomaniaquiser.
+monomaniaquiserez			Deuxième personne du pluriel du futur de monomaniaquiser.
+monomaniaquiseriez			Deuxième personne du pluriel du conditionnel présent de monomaniaquise
+monomaniaquiserions			Première personne du pluriel du conditionnel présent de monomaniaquise
+monomaniaquiserons			Première personne du pluriel du futur de monomaniaquiser.
+monomaniaquiseront			Troisième personne du pluriel du futur de monomaniaquiser.
+monomaniaquises			Deuxième personne du singulier de l’indicatif présent de monomaniaquis
+monomaniaquisés			Participe passé masculin pluriel de monomaniaquiser.
+monomaniaquisez			Deuxième personne du pluriel de l’indicatif présent de monomaniaquiser
+monomaniaquisiez			Deuxième personne du pluriel de l’indicatif imparfait de monomaniaquis
+monomaniaquisions			Première personne du pluriel de l’indicatif imparfait de monomaniaquis
+monomaniaquisons			Première personne du pluriel de l’indicatif présent de monomaniaquiser
+monomanie		noun	monomania	/mɔ.nɔ.ma.ni/
+monomanies	monomanie	noun	monomania	/mɔ.nɔ.ma.ni/
+monomanisa			Troisième personne du singulier du passé simple de monomaniser.
+monomanisai			Première personne du singulier du passé simple de monomaniser.
+monomanisaient			Troisième personne du pluriel de l’indicatif imparfait de monomaniser.
+monomanisais			Première personne du singulier de l’indicatif imparfait de monomaniser
+monomanisait			Troisième personne du singulier de l’indicatif imparfait de monomanise
+monomanisâmes			Première personne du pluriel du passé simple de monomaniser.
+monomanisant			Participe présent de monomaniser.
+monomanisas			Deuxième personne du singulier du passé simple de monomaniser.
+monomanisasse			Première personne du singulier de l’imparfait du subjonctif de monoman
+monomanisassent			Troisième personne du pluriel de l’imparfait du subjonctif de monomani
+monomanisasses			Deuxième personne du singulier de l’imparfait du subjonctif de monoman
+monomanisassiez			Deuxième personne du pluriel de l’imparfait du subjonctif de monomanis
+monomanisassions			Première personne du pluriel de l’imparfait du subjonctif de monomanis
+monomanisât			Troisième personne du singulier de l’imparfait du subjonctif de monoma
+monomanisâtes			Deuxième personne du pluriel du passé simple de monomaniser.
+monomanise			Première personne du singulier de l’indicatif présent de monomaniser.
+monomanisé			Participe passé masculin singulier de monomaniser.
+monomanisée			Participe passé féminin singulier de monomaniser.
+monomanisées			Participe passé féminin pluriel de monomaniser.
+monomanisent			Troisième personne du pluriel de l’indicatif présent de monomaniser.
+monomaniser			Donner un caractère monomane à.
+monomanisera			Troisième personne du singulier du futur de monomaniser.
+monomaniserai			Première personne du singulier du futur de monomaniser.
+monomaniseraient			Troisième personne du pluriel du conditionnel présent de monomaniser.
+monomaniserais			Première personne du singulier du conditionnel présent de monomaniser.
+monomaniserait			Troisième personne du singulier du conditionnel présent de monomaniser
+monomaniseras			Deuxième personne du singulier du futur de monomaniser.
+monomanisèrent			Troisième personne du pluriel du passé simple de monomaniser.
+monomaniserez			Deuxième personne du pluriel du futur de monomaniser.
+monomaniseriez			Deuxième personne du pluriel du conditionnel présent de monomaniser.
+monomaniserions			Première personne du pluriel du conditionnel présent de monomaniser.
+monomaniserons			Première personne du pluriel du futur de monomaniser.
+monomaniseront			Troisième personne du pluriel du futur de monomaniser.
+monomanises			Deuxième personne du singulier de l’indicatif présent de monomaniser.
+monomanisés			Participe passé masculin pluriel de monomaniser.
+monomanisez			Deuxième personne du pluriel de l’indicatif présent de monomaniser.
+monomanisiez			Deuxième personne du pluriel de l’indicatif imparfait de monomaniser.
+monomanisions			Première personne du pluriel de l’indicatif imparfait de monomaniser.
+monomanisons			Première personne du pluriel de l’indicatif présent de monomaniser.
+Monomaque			Surnom donné à l’empereur byzantin (XI siècle).
+monomaque		noun	monomachist
+Monomaques			Pluriel de Monomaque.
+monomaques	monomaque	noun	monomachist
+monomariage			Union avec soi-même.
+monomariages			Pluriel de monomariage.
+monomât		adj	single-masted
+monomatière			Composé d’une seule matière.
+monomatières			Pluriel de monomatière.
+monomâts	monomât	adj	single-masted
+monôme		noun	monome, monomial	/mɔ.nom/
+monomère		noun	monomer	/mɔ.nɔ.mɛʁ/
+monomères	monomère	noun	monomer	/mɔ.nɔ.mɛʁ/
+monomérique		adj	monomeric
+monomériques	monomérique	adj	monomeric
+monomérisa	monomériser	verb	to monomerize
+monomérisai	monomériser	verb	to monomerize
+monomérisaient	monomériser	verb	to monomerize
+monomérisais	monomériser	verb	to monomerize
+monomérisait	monomériser	verb	to monomerize
+monomérisâmes	monomériser	verb	to monomerize
+monomérisant		verb	present participle of monomériser
+monomérisas	monomériser	verb	to monomerize
+monomérisasse	monomériser	verb	to monomerize
+monomérisassent	monomériser	verb	to monomerize
+monomérisasses	monomériser	verb	to monomerize
+monomérisassiez	monomériser	verb	to monomerize
+monomérisassions	monomériser	verb	to monomerize
+monomérisât	monomériser	verb	to monomerize
+monomérisâtes	monomériser	verb	to monomerize
+monomérise		verb	inflection of monomériser:
+monomérisé		verb	past participle of monomériser
+monomérisée	monomérisé	verb	past participle of monomériser
+monomérisées	monomérisé	verb	past participle of monomériser
+monomérisent	monomériser	verb	to monomerize
+monomériser		verb	to monomerize
+monomérisera	monomériser	verb	to monomerize
+monomériserai	monomériser	verb	to monomerize
+monomériseraient	monomériser	verb	to monomerize
+monomériserais	monomériser	verb	to monomerize
+monomériserait	monomériser	verb	to monomerize
+monomériseras	monomériser	verb	to monomerize
+monomérisèrent	monomériser	verb	to monomerize
+monomériserez	monomériser	verb	to monomerize
+monomériseriez	monomériser	verb	to monomerize
+monomériserions	monomériser	verb	to monomerize
+monomériserons	monomériser	verb	to monomerize
+monomériseront	monomériser	verb	to monomerize
+monomérises		verb	second-person singular present indicative/subjunctive of monomériser
+monomérisés	monomérisé	verb	past participle of monomériser
+monomérisez	monomériser	verb	to monomerize
+monomérisiez	monomériser	verb	to monomerize
+monomérisions	monomériser	verb	to monomerize
+monomérisons		verb	inflection of monomériser:
+monômes	monôme	noun	monome, monomial	/mɔ.nom/
+monométallique		adj	monometallic
+monométalliques	monométallique	adj	monometallic
+monométallisme		noun	monometallism
+monométallismes	monométallisme	noun	monometallism
+monométalliste		adj	monometallist
+monométallistes	monométalliste	adj	monometallist
+monométhylhydrazine			Composé chimique liquide dans des conditions normales de température e
+monométhylique		adj	monomethyl
+monométhyliques	monométhylique	adj	monomethyl
+monomètre		adj	monometric	/mɔ.nɔ.mɛtʁ/
+monomètres	monomètre	adj	monometric	/mɔ.nɔ.mɛtʁ/
+monométrique		adj	monometric
+monométriques	monométrique	adj	monometric
+monomodal			Qui a ou utilise un seul mode, par opposition à multimodal
+monomodale		adj	monomodular
+monomodales	monomodale	adj	monomodular
+monomodaux			Masculin pluriel de monomodal.
+monomode			Qualifie une fibre optique à un seul mode de propagation de l’onde.
+monomodes			Pluriel de monomode.
+monomoléculaire		adj	monomolecular
+monomoléculaires	monomoléculaire	adj	monomolecular
+Monomopata			Ancien empire ayant existé entre 1430 et 1760 et s’étendant dans le su
+monomoraïque		adj	alternative form of monomorique
+monomoraïques	monomoraïque	adj	alternative form of monomorique
+monomorique		adj	monomoraic	/mɔ.nɔ.mɔ.ʁik/
+monomoriques	monomorique	adj	monomoraic	/mɔ.nɔ.mɔ.ʁik/
+monomorphe		adj	monomorphic
+monomorphémique		adj	monomorphemic	/mɔ.nɔ.mɔʁ.fe.mik/
+monomorphémiques	monomorphémique	adj	monomorphemic	/mɔ.nɔ.mɔʁ.fe.mik/
+monomorphes	monomorphe	adj	monomorphic
+monomorphiser			Pour un compilateur, convertir une fonction polymorphe en une fonction
+monomorphisme		noun	monomorphism
+monomorphismes	monomorphisme	noun	monomorphism
+Monomotapa			L’un des noms de l’Empire du Grand Zimbabwe (ca. 1450–1629).
+monomoteur		adj	single-engined
+monomoteurs	monomoteur	adj	single-engined
+monomotrice	monomoteur	adj	single-engined
+monomotrices	monomoteur	adj	single-engined
+monomphalien		adj	monomphalic, omphalopagus
+monomphalienne	monomphalien	adj	monomphalic, omphalopagus
+monomphaliennes	monomphalien	adj	monomphalic, omphalopagus
+monomphaliens	monomphalien	adj	monomphalic, omphalopagus
+monomultiplié			Qui n’est équipé d’aucun système de changement de vitesse, en parlant 
+monomultipliée			Bicyclette monomultipliée, qui n’est équipée d’aucun changement de vit
+monomultipliées			Pluriel de monomultipliée.
+monomultipliés			Masculin pluriel de monomultiplié.
+monomyaire		adj	unimuscular
+monomyaires	monomyaire	adj	unimuscular
+monomythe		noun	monomyth
+monomythes	monomythe	noun	monomyth
+mononational		adj	mononational
+mononationale	mononational	adj	mononational
+mononationales	mononational	adj	mononational
+mononationaux	mononational	adj	mononational
+mononcle	matante	noun	aunt	/ma.tɑ̃t/
+mononcles	mononcle	noun	uncle	/mɔ.nɔ̃kl/
+mononclisa			Troisième personne du singulier du passé simple de mononcliser.
+mononclisai			Première personne du singulier du passé simple de mononcliser.
+mononclisaient			Troisième personne du pluriel de l’indicatif imparfait de mononcliser.
+mononclisais			Première personne du singulier de l’indicatif imparfait de mononcliser
+mononclisait			Troisième personne du singulier de l’indicatif imparfait de mononclise
+mononclisâmes			Première personne du pluriel du passé simple de mononcliser.
+mononclisant			Participe présent de mononcliser.
+mononclisas			Deuxième personne du singulier du passé simple de mononcliser.
+mononclisasse			Première personne du singulier de l’imparfait du subjonctif de mononcl
+mononclisassent			Troisième personne du pluriel de l’imparfait du subjonctif de mononcli
+mononclisasses			Deuxième personne du singulier de l’imparfait du subjonctif de mononcl
+mononclisassiez			Deuxième personne du pluriel de l’imparfait du subjonctif de mononclis
+mononclisassions			Première personne du pluriel de l’imparfait du subjonctif de mononclis
+mononclisât			Troisième personne du singulier de l’imparfait du subjonctif de mononc
+mononclisâtes			Deuxième personne du pluriel du passé simple de mononcliser.
+mononclise			Première personne du singulier de l’indicatif présent de mononcliser.
+mononclisé			Participe passé masculin singulier de mononcliser.
+mononclisée			Participe passé féminin singulier de mononcliser.
+mononclisées			Participe passé féminin pluriel de mononcliser.
+mononclisent			Troisième personne du pluriel de l’indicatif présent de mononcliser.
+mononcliser			Catégoriser un homme comme un mononcle.
+mononclisera			Troisième personne du singulier du futur de mononcliser.
+mononcliserai			Première personne du singulier du futur de mononcliser.
+mononcliseraient			Troisième personne du pluriel du conditionnel présent de mononcliser.
+mononcliserais			Première personne du singulier du conditionnel présent de mononcliser.
+mononcliserait			Troisième personne du singulier du conditionnel présent de mononcliser
+mononcliseras			Deuxième personne du singulier du futur de mononcliser.
+mononclisèrent			Troisième personne du pluriel du passé simple de mononcliser.
+mononcliserez			Deuxième personne du pluriel du futur de mononcliser.
+mononcliseriez			Deuxième personne du pluriel du conditionnel présent de mononcliser.
+mononcliserions			Première personne du pluriel du conditionnel présent de mononcliser.
+mononcliserons			Première personne du pluriel du futur de mononcliser.
+mononcliseront			Troisième personne du pluriel du futur de mononcliser.
+mononclises			Deuxième personne du singulier de l’indicatif présent de mononcliser.
+mononclisés			Participe passé masculin pluriel de mononcliser.
+mononclisez			Deuxième personne du pluriel de l’indicatif présent de mononcliser.
+mononclisiez			Deuxième personne du pluriel de l’indicatif imparfait de mononcliser.
+mononclisions			Première personne du pluriel de l’indicatif imparfait de mononcliser.
+mononclisons			Première personne du pluriel de l’indicatif présent de mononcliser.
+mononclitude			État du mononcle, caractérisé par exemple par le manque de goût, la ri
+mononclitudes			Pluriel de mononclitude.
+mononclophobie			Mépris des mononcles.
+mononégavirus			Virus de l’ordre des Mononegavirales.
+mononeure		Adj	Qui n'a qu'un seul système nerveux.
+mononeures			Pluriel de mononeure.
+Monong			Ville au Botswana.
+mononitra			Troisième personne du singulier du passé simple de mononitrer.
+mononitrai			Première personne du singulier du passé simple de mononitrer.
+mononitraient			Troisième personne du pluriel de l’imparfait de l’indicatif de mononit
+mononitrais			Première personne du singulier de l’imparfait de l’indicatif de mononi
+mononitrait			Troisième personne du singulier de l’imparfait de l’indicatif de monon
+mononitrâmes			Première personne du pluriel du passé simple de mononitrer.
+mononitrant			Participe présent de mononitrer.
+mononitras			Deuxième personne du singulier du passé simple de mononitrer.
+mononitrasse			Première personne du singulier de l’imparfait du subjonctif de mononit
+mononitrassent			Troisième personne du pluriel de l’imparfait du subjonctif de mononitr
+mononitrasses			Deuxième personne du singulier de l’imparfait du subjonctif de mononit
+mononitrassiez			Deuxième personne du pluriel de l’imparfait du subjonctif de mononitre
+mononitrassions			Première personne du pluriel de l’imparfait du subjonctif de mononitre
+mononitrât			Troisième personne du singulier de l’imparfait du subjonctif de mononi
+mononitrâtes			Deuxième personne du pluriel du passé simple de mononitrer.
+mononitre			Première personne du singulier du présent de l’indicatif de mononitrer
+mononitré			Participe passé masculin singulier de mononitrer.
+mononitrée			Participe passé féminin singulier de mononitrer.
+mononitrées			Participe passé féminin pluriel de mononitrer.
+mononitrent			Troisième personne du pluriel du présent de l’indicatif de mononitrer.
+mononitrer			Transformer un composé chimique pour y faire apparaître un groupement 
+mononitrera			Troisième personne du singulier du futur de mononitrer.
+mononitrerai			Première personne du singulier du futur de mononitrer.
+mononitreraient			Troisième personne du pluriel du conditionnel présent de mononitrer.
+mononitrerais			Première personne du singulier du conditionnel présent de mononitrer.
+mononitrerait			Troisième personne du singulier du conditionnel présent de mononitrer.
+mononitreras			Deuxième personne du singulier du futur de mononitrer.
+mononitrèrent			Troisième personne du pluriel du passé simple de mononitrer.
+mononitrerez			Deuxième personne du pluriel du futur de mononitrer.
+mononitreriez			Deuxième personne du pluriel du conditionnel présent de mononitrer.
+mononitrerions			Première personne du pluriel du conditionnel présent de mononitrer.
+mononitrerons			Première personne du pluriel du futur de mononitrer.
+mononitreront			Troisième personne du pluriel du futur de mononitrer.
+mononitres			Deuxième personne du singulier du présent de l’indicatif de mononitrer
+mononitrés			Participe passé masculin pluriel de mononitrer.
+mononitrez			Deuxième personne du pluriel du présent de l’indicatif de mononitrer.
+mononitriez			Deuxième personne du pluriel de l’imparfait de l’indicatif de mononitr
+mononitrions			Première personne du pluriel de l’imparfait de l’indicatif de mononitr
+mononitrons			Première personne du pluriel du présent de l’indicatif de mononitrer.
+Mononk			Nom d'une fête traditionnelle spécifique de Soignies en Belgique.
+mononormativité			Présumer que la relation monogame est la norme.<ref>https://www.lequot
+mononormativités			Pluriel de mononormativité.
+mononucléaire		adj	mononuclear
+mononucléaires	mononucléaire	adj	mononuclear
+mononucléé			Qualifie une cellule ne possédant qu'un noyau.
+mononucléée			Féminin singulier de mononucléé.
+mononucléées			Féminin pluriel de mononucléé.
+mononucléés			Masculin pluriel de mononucléé.
+mononucléidique		adj	mononuclidic	/mɔ.nɔ.ny.kle.i.dik/
+mononucléidiques	mononucléidique	adj	mononuclidic	/mɔ.nɔ.ny.kle.i.dik/
+mononucléose		noun	mononucleosis
+mononucléoses	mononucléose	noun	mononucleosis
+mononucléotide			Nucléotide simple, molécule ne comportant qu’un seul nucléotide.
+mononucléotides			Pluriel de mononucléotide.
+mononyme		adj	mononymous, mononymic
+mononymes	mononyme	adj	mononymous, mononymic
+monooxygénase		noun	monooxygenase
+monooxygénases	monooxygénase	noun	monooxygenase
+monop			Monoparental.
+monopalme		noun	monofin
+monopalmes	monopalme	noun	monofin
+monopalmitine			Ester formé par la combinaison d'une molécule de glycérine pour une mo
+monopalmitines			Pluriel de monopalmitine.
+Monopanglotte			Variante orthographique de monopanglotte.
+monopanglotte		N	Sorte de langue unique et universelle créée par un fou littéraire déno
+monoparental		adj	uniparental, monoparental, single-parent	/mɔ.nɔ.pa.ʁɑ̃.tal/
+monoparentale		adj	feminine singular of monoparental
+monoparentales	monoparental	adj	uniparental, monoparental, single-parent	/mɔ.nɔ.pa.ʁɑ̃.tal/
+monoparentalisa			Troisième personne du singulier du passé simple de monoparentaliser.
+monoparentalisai			Première personne du singulier du passé simple de monoparentaliser.
+monoparentalisaient			Troisième personne du pluriel de l’indicatif imparfait de monoparental
+monoparentalisais			Première personne du singulier de l’indicatif imparfait de monoparenta
+monoparentalisait			Troisième personne du singulier de l’indicatif imparfait de monoparent
+monoparentalisâmes			Première personne du pluriel du passé simple de monoparentaliser.
+monoparentalisant			Participe présent de monoparentaliser.
+monoparentalisas			Deuxième personne du singulier du passé simple de monoparentaliser.
+monoparentalisasse			Première personne du singulier de l’imparfait du subjonctif de monopar
+monoparentalisassent			Troisième personne du pluriel de l’imparfait du subjonctif de monopare
+monoparentalisasses			Deuxième personne du singulier de l’imparfait du subjonctif de monopar
+monoparentalisassiez			Deuxième personne du pluriel de l’imparfait du subjonctif de monoparen
+monoparentalisassions			Première personne du pluriel de l’imparfait du subjonctif de monoparen
+monoparentalisât			Troisième personne du singulier de l’imparfait du subjonctif de monopa
+monoparentalisâtes			Deuxième personne du pluriel du passé simple de monoparentaliser.
+monoparentalise			Première personne du singulier de l’indicatif présent de monoparentali
+monoparentalisé			Participe passé masculin singulier de monoparentaliser.
+monoparentalisée			Participe passé féminin singulier de monoparentaliser.
+monoparentalisées			Participe passé féminin pluriel de monoparentaliser.
+monoparentalisent			Troisième personne du pluriel de l’indicatif présent de monoparentalis
+monoparentaliser			Donner un caractère monoparental à.
+monoparentalisera			Troisième personne du singulier du futur de monoparentaliser.
+monoparentaliserai			Première personne du singulier du futur de monoparentaliser.
+monoparentaliseraient			Troisième personne du pluriel du conditionnel présent de monoparentali
+monoparentaliserais			Première personne du singulier du conditionnel présent de monoparental
+monoparentaliserait			Troisième personne du singulier du conditionnel présent de monoparenta
+monoparentaliseras			Deuxième personne du singulier du futur de monoparentaliser.
+monoparentalisèrent			Troisième personne du pluriel du passé simple de monoparentaliser.
+monoparentaliserez			Deuxième personne du pluriel du futur de monoparentaliser.
+monoparentaliseriez			Deuxième personne du pluriel du conditionnel présent de monoparentalis
+monoparentaliserions			Première personne du pluriel du conditionnel présent de monoparentalis
+monoparentaliserons			Première personne du pluriel du futur de monoparentaliser.
+monoparentaliseront			Troisième personne du pluriel du futur de monoparentaliser.
+monoparentalises			Deuxième personne du singulier de l’indicatif présent de monoparentali
+monoparentalisés			Participe passé masculin pluriel de monoparentaliser.
+monoparentalisez			Deuxième personne du pluriel de l’indicatif présent de monoparentalise
+monoparentalisiez			Deuxième personne du pluriel de l’indicatif imparfait de monoparentali
+monoparentalisions			Première personne du pluriel de l’indicatif imparfait de monoparentali
+monoparentalisons			Première personne du pluriel de l’indicatif présent de monoparentalise
+monoparentalité		noun	single parenthood
+monoparentalités	monoparentalité	noun	single parenthood
+monoparentaux	monoparental	adj	uniparental, monoparental, single-parent	/mɔ.nɔ.pa.ʁɑ̃.tal/
+monopartisme		noun	unipartyism, single-party system	/mɔ.nɔ.paʁ.tism/
+monopartismes	monopartisme	noun	unipartyism, single-party system	/mɔ.nɔ.paʁ.tism/
+monopède			Personne qui n'a qu'un seul pied.
+monopèdes			Pluriel de monopède.
+monopégie			Douleur de la tête qui n'occupe qu'une partie très circonscrite.
+monopégies			Pluriel de monopégie.
+monopérianthé		Adj	Dont les fleurs n'ont qu'une seule enveloppe.
+monopérianthée			Féminin singulier de monopérianthé.
+monopérianthées			Féminin pluriel de monopérianthé.
+monopérianthés			Masculin pluriel de monopérianthé.
+monopérigyne		Adj	Qualifie une plante monocotylédone dont les étamines sont insérées aut
+monopérigynes			Pluriel de monopérigyne.
+monopérigynie		N	Nom, dans la méthode de Jussieu, d'une classe qui comprend les plantes
+monopérigynies			Pluriel de monopérigynie.
+monopétale		adj	monopetalous
+Monopétales			Classe de plantes selon le système de , d'arbres ou d'arbustes, dont l
+monopétales	monopétale	adj	monopetalous
+monopétalie		noun	the state of being monopetalous
+monopétalies	monopétalie	noun	the state of being monopetalous
+monophage			Qui se nourrit uniquement d’un seul type d’aliment ou d’une seule espè
+monophages			Pluriel de monophage.
+monophane		noun	synonym of épistilbite
+monophanes	monophane	noun	synonym of épistilbite
+monophasé		adj	single-phase	/mɔ.nɔ.fa.ze/
+monophasée	monophasé	adj	single-phase	/mɔ.nɔ.fa.ze/
+monophasées	monophasé	adj	single-phase	/mɔ.nɔ.fa.ze/
+monophasés	monophasé	adj	single-phase	/mɔ.nɔ.fa.ze/
+monophasique		adj	monophasic
+monophasiques	monophasique	adj	monophasic
+monophobie		noun	monophobia
+monophobies	monophobie	noun	monophobia
+monophone		Adj	Qui n'a qu'un son.
+monophones			Pluriel de monophone.
+monophonie		noun	monophony	/mɔ.nɔ.fɔ.ni/
+monophonies	monophonie	noun	monophony	/mɔ.nɔ.fɔ.ni/
+monophonique		adj	monophonic, monaural
+monophoniques	monophonique	adj	monophonic, monaural
+monophonisa			Troisième personne du singulier du passé simple de monophoniser.
+monophonisai			Première personne du singulier du passé simple de monophoniser.
+monophonisaient			Troisième personne du pluriel de l’indicatif imparfait de monophoniser
+monophonisais			Première personne du singulier de l’indicatif imparfait de monophonise
+monophonisait			Troisième personne du singulier de l’indicatif imparfait de monophonis
+monophonisâmes			Première personne du pluriel du passé simple de monophoniser.
+monophonisant			Participe présent de monophoniser.
+monophonisas			Deuxième personne du singulier du passé simple de monophoniser.
+monophonisasse			Première personne du singulier de l’imparfait du subjonctif de monopho
+monophonisassent			Troisième personne du pluriel de l’imparfait du subjonctif de monophon
+monophonisasses			Deuxième personne du singulier de l’imparfait du subjonctif de monopho
+monophonisassiez			Deuxième personne du pluriel de l’imparfait du subjonctif de monophoni
+monophonisassions			Première personne du pluriel de l’imparfait du subjonctif de monophoni
+monophonisât			Troisième personne du singulier de l’imparfait du subjonctif de monoph
+monophonisâtes			Deuxième personne du pluriel du passé simple de monophoniser.
+monophonise			Première personne du singulier de l’indicatif présent de monophoniser.
+monophonisé			Participe passé masculin singulier de monophoniser.
+monophonisée			Participe passé féminin singulier de monophoniser.
+monophonisées			Participe passé féminin pluriel de monophoniser.
+monophonisent			Troisième personne du pluriel de l’indicatif présent de monophoniser.
+monophoniser			Donner un caractère monophonique à.
+monophonisera			Troisième personne du singulier du futur de monophoniser.
+monophoniserai			Première personne du singulier du futur de monophoniser.
+monophoniseraient			Troisième personne du pluriel du conditionnel présent de monophoniser.
+monophoniserais			Première personne du singulier du conditionnel présent de monophoniser
+monophoniserait			Troisième personne du singulier du conditionnel présent de monophonise
+monophoniseras			Deuxième personne du singulier du futur de monophoniser.
+monophonisèrent			Troisième personne du pluriel du passé simple de monophoniser.
+monophoniserez			Deuxième personne du pluriel du futur de monophoniser.
+monophoniseriez			Deuxième personne du pluriel du conditionnel présent de monophoniser.
+monophoniserions			Première personne du pluriel du conditionnel présent de monophoniser.
+monophoniserons			Première personne du pluriel du futur de monophoniser.
+monophoniseront			Troisième personne du pluriel du futur de monophoniser.
+monophonises			Deuxième personne du singulier de l’indicatif présent de monophoniser.
+monophonisés			Participe passé masculin pluriel de monophoniser.
+monophonisez			Deuxième personne du pluriel de l’indicatif présent de monophoniser.
+monophonisiez			Deuxième personne du pluriel de l’indicatif imparfait de monophoniser.
+monophonisions			Première personne du pluriel de l’indicatif imparfait de monophoniser.
+monophonisons			Première personne du pluriel de l’indicatif présent de monophoniser.
+monophosphate			Qui ne possède qu’un radical phosphate.
+monophosphates			Pluriel de monophosphate.
+monophosphoryla	monophosphoryler	verb	to monophosphorylate
+monophosphorylai		verb	first-person singular past historic of monophosphoryler
+monophosphorylaient		verb	third-person plural imperfect indicative of monophosphoryler
+monophosphorylais		verb	first/second-person singular imperfect indicative of monophosphoryler
+monophosphorylait		verb	third-person singular imperfect indicative of monophosphoryler
+monophosphorylâmes	monophosphoryler	verb	to monophosphorylate
+monophosphorylant		verb	present participle of monophosphoryler
+monophosphorylas		verb	second-person singular past historic of monophosphoryler
+monophosphorylasse	monophosphoryler	verb	to monophosphorylate
+monophosphorylassent	monophosphoryler	verb	to monophosphorylate
+monophosphorylasses	monophosphoryler	verb	to monophosphorylate
+monophosphorylassiez	monophosphoryler	verb	to monophosphorylate
+monophosphorylassions	monophosphoryler	verb	to monophosphorylate
+monophosphorylât	monophosphoryler	verb	to monophosphorylate
+monophosphorylâtes	monophosphoryler	verb	to monophosphorylate
+monophosphoryle		verb	inflection of monophosphoryler:
+monophosphorylé		verb	past participle of monophosphoryler
+monophosphorylée	monophosphorylé	verb	past participle of monophosphoryler
+monophosphorylées	monophosphorylé	verb	past participle of monophosphoryler
+monophosphorylent		verb	third-person plural present indicative/subjunctive of monophosphoryler
+monophosphoryler		verb	to monophosphorylate
+monophosphorylera	monophosphoryler	verb	to monophosphorylate
+monophosphorylerai	monophosphoryler	verb	to monophosphorylate
+monophosphoryleraient	monophosphoryler	verb	to monophosphorylate
+monophosphorylerais	monophosphoryler	verb	to monophosphorylate
+monophosphorylerait	monophosphoryler	verb	to monophosphorylate
+monophosphoryleras	monophosphoryler	verb	to monophosphorylate
+monophosphorylèrent	monophosphoryler	verb	to monophosphorylate
+monophosphorylerez	monophosphoryler	verb	to monophosphorylate
+monophosphoryleriez	monophosphoryler	verb	to monophosphorylate
+monophosphorylerions	monophosphoryler	verb	to monophosphorylate
+monophosphorylerons	monophosphoryler	verb	to monophosphorylate
+monophosphoryleront	monophosphoryler	verb	to monophosphorylate
+monophosphoryles		verb	second-person singular present indicative/subjunctive of monophosphory
+monophosphorylés	monophosphorylé	verb	past participle of monophosphoryler
+monophosphorylez		verb	inflection of monophosphoryler:
+monophosphoryliez		verb	inflection of monophosphoryler:
+monophosphorylions		verb	inflection of monophosphoryler:
+monophosphorylons		verb	inflection of monophosphoryler:
+monophotonique		adj	monophotonic
+monophotoniques	monophotonique	adj	monophotonic
+monophtalate			Phtalate monovalent.
+monophtalates			Pluriel de monophtalate.
+monophtalme		Adj	Qui n'a qu'un seul œil.
+monophtalmie		N	Fait de ne voir que d'un œil.
+monophtalmies			Pluriel de monophtalmie.
+monophthalme			Qui n’a qu’un seul œil.
+monophthalmes			Pluriel de monophthalme.
+monophthongaison			.
+monophthongaisons			Pluriel de monophthongaison.
+monophthongue	monophtongue	noun	monophthong	/mɔ.nɔf.tɔ̃ɡ/
+monophtongaison		noun	monophthongization	/mɔ.nɔf.tɔ̃.ɡɛ.zɔ̃/
+monophtongaisons	monophtongaison	noun	monophthongization	/mɔ.nɔf.tɔ̃.ɡɛ.zɔ̃/
+monophtongua		verb	third-person singular past historic of monophtonguer
+monophtonguai		verb	first-person singular past historic of monophtonguer
+monophtonguaient		verb	third-person plural imperfect indicative of monophtonguer
+monophtonguais		verb	first/second-person singular imperfect indicative of monophtonguer
+monophtonguait		verb	third-person singular imperfect indicative of monophtonguer
+monophtonguâmes		verb	first-person plural past historic of monophtonguer
+monophtonguant		verb	present participle of monophtonguer
+monophtonguas		verb	second-person singular past historic of monophtonguer
+monophtonguasse	monophtonguer	verb	to monophthongize
+monophtonguassent	monophtonguer	verb	to monophthongize
+monophtonguasses	monophtonguer	verb	to monophthongize
+monophtonguassiez	monophtonguer	verb	to monophthongize
+monophtonguassions	monophtonguer	verb	to monophthongize
+monophtonguât	monophtonguer	verb	to monophthongize
+monophtonguâtes		verb	second-person plural past historic of monophtonguer
+monophtongue		noun	monophthong	/mɔ.nɔf.tɔ̃ɡ/
+monophtongué		verb	past participle of monophtonguer
+monophtonguée	monophtongué	verb	past participle of monophtonguer
+monophtonguées	monophtongué	verb	past participle of monophtonguer
+monophtonguent		verb	third-person plural present indicative/subjunctive of monophtonguer
+monophtonguer		verb	to monophthongize
+monophtonguera		verb	third-person singular simple future of monophtonguer
+monophtonguerai		verb	first-person singular simple future of monophtonguer
+monophtongueraient	monophtonguer	verb	to monophthongize
+monophtonguerais		verb	first/second-person singular conditional of monophtonguer
+monophtonguerait		verb	third-person singular conditional of monophtonguer
+monophtongueras		verb	second-person singular simple future of monophtonguer
+monophtonguèrent		verb	third-person plural past historic of monophtonguer
+monophtonguerez		verb	second-person plural simple future of monophtonguer
+monophtongueriez	monophtonguer	verb	to monophthongize
+monophtonguerions		verb	first-person plural conditional of monophtonguer
+monophtonguerons		verb	first-person plural simple future of monophtonguer
+monophtongueront		verb	third-person plural simple future of monophtonguer
+monophtongues	monophtongue	noun	monophthong	/mɔ.nɔf.tɔ̃ɡ/
+monophtongués	monophtongué	verb	past participle of monophtonguer
+monophtonguez		verb	inflection of monophtonguer:
+monophtonguiez		verb	inflection of monophtonguer:
+monophtonguions		verb	inflection of monophtonguer:
+monophtonguons		verb	inflection of monophtonguer:
+monophyle			Ancienne orthographe de monophylle.
+monophylétique		adj	monophyletic
+monophylétiques	monophylétique	adj	monophyletic
+monophylie		noun	monophyly
+monophylies	monophylie	noun	monophyly
+monophylle		adj	monophyllous, unifoliate (having a single leaf)	/mɔ.nɔ.fil/
+monophylles	monophylle	adj	monophyllous, unifoliate (having a single leaf)	/mɔ.nɔ.fil/
+monophyllie		noun	monophylly
+monophyllies	monophyllie	noun	monophylly
+monophyodonte			Désigne un animal ayant une seule formation dentaire.
+monophyodontes			Pluriel de monophyodonte.
+monophysique		adj	monophysitic
+monophysiques	monophysique	adj	monophysitic
+monophysisme		noun	monophysitism
+monophysismes	monophysisme	noun	monophysitism
+monophysite		noun	monophysite
+monophysites	monophysite	noun	monophysite
+monophyte		adj	monophyte
+monophytes	monophyte	adj	monophyte
+monoplace		noun	single-seater (car, aircraft)
+monoplaces	monoplace	noun	single-seater (car, aircraft)
+monoplage			Enregistrement court, au plus de dix minutes et qui ne contient généra
+monoplages			Pluriel de monoplage.
+monoplan		noun	monoplane
+monoplans	monoplan	noun	monoplane
+monoplantation			Plantation constituée d’une seule espèce végétale ou d’un peuplement t
+monoplantations			Pluriel de monoplantation.
+monoplateau			Plateau unique, pour un vélo.
+monoplateaux			Pluriel de monoplateau.
+monoplégie		noun	monoplegia
+monoplégies	monoplégie	noun	monoplegia
+monoplégique			Relatif à la monoplégie.
+monoplégiques			Pluriel de monoplégique.
+monoploïde			Qui ne possède qu’un exemplaire de chaque chromosome. (en parlant géné
+monoploïdes			Pluriel de monoploïde.
+monoploïdie		noun	synonym of haploïdie
+monoploïdies	monoploïdie	noun	synonym of haploïdie
+monopodal			Sur un seul pied.
+monopodale			Féminin singulier de monopodal.
+monopodales			Féminin pluriel de monopodal.
+monopodaux			Masculin pluriel de monopodal.
+monopode			Qui n’a qu’un seul pied.
+monopodes			Pluriel de monopode.
+monopodial		adj	monopodial
+monopodiale	monopodial	adj	monopodial
+monopodiales	monopodial	adj	monopodial
+monopodiaux	monopodial	adj	monopodial
+monopodie		noun	monopody	/mɔ.nɔ.pɔ.di/
+monopodies	monopodie	noun	monopody	/mɔ.nɔ.pɔ.di/
+monopoint			Se dit de tout dispositif comportant un seul point.
+monopoints			Pluriel de monopoint.
+monopola	monopoler	verb	synonym of monopoliser
+monopolai	monopoler	verb	synonym of monopoliser
+monopolaient	monopoler	verb	synonym of monopoliser
+monopolaire			Relatif au monopole, à l’exclusivité.
+monopolaires			Pluriel de monopolaire.
+monopolais	monopoler	verb	synonym of monopoliser
+monopolait	monopoler	verb	synonym of monopoliser
+monopolâmes	monopoler	verb	synonym of monopoliser
+monopolant	monopoler	verb	synonym of monopoliser
+monopolarisa			Troisième personne du singulier du passé simple de monopolariser.
+monopolarisai			Première personne du singulier du passé simple de monopolariser.
+monopolarisaient			Troisième personne du pluriel de l’indicatif imparfait de monopolarise
+monopolarisais			Première personne du singulier de l’indicatif imparfait de monopolaris
+monopolarisait			Troisième personne du singulier de l’indicatif imparfait de monopolari
+monopolarisâmes			Première personne du pluriel du passé simple de monopolariser.
+monopolarisant			Participe présent de monopolariser.
+monopolarisas			Deuxième personne du singulier du passé simple de monopolariser.
+monopolarisasse			Première personne du singulier de l’imparfait du subjonctif de monopol
+monopolarisassent			Troisième personne du pluriel de l’imparfait du subjonctif de monopola
+monopolarisasses			Deuxième personne du singulier de l’imparfait du subjonctif de monopol
+monopolarisassiez			Deuxième personne du pluriel de l’imparfait du subjonctif de monopolar
+monopolarisassions			Première personne du pluriel de l’imparfait du subjonctif de monopolar
+monopolarisât			Troisième personne du singulier de l’imparfait du subjonctif de monopo
+monopolarisâtes			Deuxième personne du pluriel du passé simple de monopolariser.
+monopolarise			Première personne du singulier de l’indicatif présent de monopolariser
+monopolarisé			Participe passé masculin singulier de monopolariser.
+monopolarisée			Participe passé féminin singulier de monopolariser.
+monopolarisées			Participe passé féminin pluriel de monopolariser.
+monopolarisent			Troisième personne du pluriel de l’indicatif présent de monopolariser.
+monopolariser			Donner un caractère monopolaire à.
+monopolarisera			Troisième personne du singulier du futur de monopolariser.
+monopolariserai			Première personne du singulier du futur de monopolariser.
+monopolariseraient			Troisième personne du pluriel du conditionnel présent de monopolariser
+monopolariserais			Première personne du singulier du conditionnel présent de monopolarise
+monopolariserait			Troisième personne du singulier du conditionnel présent de monopolaris
+monopolariseras			Deuxième personne du singulier du futur de monopolariser.
+monopolarisèrent			Troisième personne du pluriel du passé simple de monopolariser.
+monopolariserez			Deuxième personne du pluriel du futur de monopolariser.
+monopolariseriez			Deuxième personne du pluriel du conditionnel présent de monopolariser.
+monopolariserions			Première personne du pluriel du conditionnel présent de monopolariser.
+monopolariserons			Première personne du pluriel du futur de monopolariser.
+monopolariseront			Troisième personne du pluriel du futur de monopolariser.
+monopolarises			Deuxième personne du singulier de l’indicatif présent de monopolariser
+monopolarisés			Participe passé masculin pluriel de monopolariser.
+monopolarisez			Deuxième personne du pluriel de l’indicatif présent de monopolariser.
+monopolarisiez			Deuxième personne du pluriel de l’indicatif imparfait de monopolariser
+monopolarisions			Première personne du pluriel de l’indicatif imparfait de monopolariser
+monopolarisons			Première personne du pluriel de l’indicatif présent de monopolariser.
+monopolas	monopoler	verb	synonym of monopoliser
+monopolasse	monopoler	verb	synonym of monopoliser
+monopolassent	monopoler	verb	synonym of monopoliser
+monopolasses	monopoler	verb	synonym of monopoliser
+monopolassiez	monopoler	verb	synonym of monopoliser
+monopolassions	monopoler	verb	synonym of monopoliser
+monopolât	monopoler	verb	synonym of monopoliser
+monopolâtes	monopoler	verb	synonym of monopoliser
+monopole		noun	monopoly	/mɔ.nɔ.pɔl/
+monopolé	monopoler	verb	synonym of monopoliser
+monopôle		noun	monopole	/mɔ.nɔ.pol/
+monopole de la violence			Monopole que l’État revendique et parvient à imposer, sur un territoir
+monopole de la violence légitime			Monopole que l’État revendique et parvient à imposer sur un territoire
+monopole de la violence physique légitime			Monopole que l’État revendique avec succès, sur un territoire donné, e
+monopôle magnétique			Particule hypothétique qui ne porterait qu’une seule charge magnétique
+monopole naturel			Marché sur lequel les économies d’échelle sont si élevées qu’un monopo
+monopolée	monopolé	verb	past participle of monopoler
+monopolées	monopolé	verb	past participle of monopoler
+monopolent	monopoler	verb	synonym of monopoliser
+monopoler		verb	synonym of monopoliser
+monopolera	monopoler	verb	synonym of monopoliser
+monopolerai	monopoler	verb	synonym of monopoliser
+monopoleraient	monopoler	verb	synonym of monopoliser
+monopolerais	monopoler	verb	synonym of monopoliser
+monopolerait	monopoler	verb	synonym of monopoliser
+monopoleras	monopoler	verb	synonym of monopoliser
+monopolèrent	monopoler	verb	synonym of monopoliser
+monopolerez	monopoler	verb	synonym of monopoliser
+monopoleriez	monopoler	verb	synonym of monopoliser
+monopolerions	monopoler	verb	synonym of monopoliser
+monopolerons	monopoler	verb	synonym of monopoliser
+monopoleront	monopoler	verb	synonym of monopoliser
+monopoles	monopole	noun	monopoly	/mɔ.nɔ.pɔl/
+monopolés	monopolé	verb	past participle of monopoler
+monopôles	monopôle	noun	monopole	/mɔ.nɔ.pol/
+monopoles de la violence			Pluriel de monopole de la violence.
+monopoles de la violence légitime			Pluriel de monopole de la violence légitime.
+monopoles de la violence physique légitime			Pluriel de monopole de la violence physique légitime.
+monopôles magnétiques			Pluriel de monopôle magnétique.
+monopoles naturels			Pluriel de monopole naturel.
+monopoleur		noun	monopoler, monopolist	/mɔ.nɔ.pɔ.lœʁ/
+monopoleurs	monopoleur	noun	monopoler, monopolist	/mɔ.nɔ.pɔ.lœʁ/
+monopoleuse	monopoleur	noun	monopoler, monopolist	/mɔ.nɔ.pɔ.lœʁ/
+monopoleuses	monopoleur	adj	monopolist	/mɔ.nɔ.pɔ.lœʁ/
+monopolez	monopoler	verb	synonym of monopoliser
+Monopoli			Commune d’Italie de la ville métropolitaine de Bari dans la région des
+monopoliez	monopoler	verb	synonym of monopoliser
+monopolions	monopoler	verb	synonym of monopoliser
+monopolisa	monopoliser	verb	to monopolize (have a monopoly)	/mɔ.nɔ.pɔ.li.ze/
+monopolisable			Qui peut faire l’objet d’un monopole.
+monopolisables			Pluriel de monopolisable.
+monopolisai	monopoliser	verb	to monopolize (have a monopoly)	/mɔ.nɔ.pɔ.li.ze/
+monopolisaient	monopoliser	verb	to monopolize (have a monopoly)	/mɔ.nɔ.pɔ.li.ze/
+monopolisais	monopoliser	verb	to monopolize (have a monopoly)	/mɔ.nɔ.pɔ.li.ze/
+monopolisait	monopoliser	verb	to monopolize (have a monopoly)	/mɔ.nɔ.pɔ.li.ze/
+monopolisâmes	monopoliser	verb	to monopolize (have a monopoly)	/mɔ.nɔ.pɔ.li.ze/
+monopolisant	monopoliser	verb	to monopolize (have a monopoly)	/mɔ.nɔ.pɔ.li.ze/
+monopolisante	monopolisant	adj	monopolizing
+monopolisantes	monopolisant	adj	monopolizing
+monopolisants	monopolisant	adj	monopolizing
+monopolisas	monopoliser	verb	to monopolize (have a monopoly)	/mɔ.nɔ.pɔ.li.ze/
+monopolisasse	monopoliser	verb	to monopolize (have a monopoly)	/mɔ.nɔ.pɔ.li.ze/
+monopolisassent	monopoliser	verb	to monopolize (have a monopoly)	/mɔ.nɔ.pɔ.li.ze/
+monopolisasses	monopoliser	verb	to monopolize (have a monopoly)	/mɔ.nɔ.pɔ.li.ze/
+monopolisassiez	monopoliser	verb	to monopolize (have a monopoly)	/mɔ.nɔ.pɔ.li.ze/
+monopolisassions	monopoliser	verb	to monopolize (have a monopoly)	/mɔ.nɔ.pɔ.li.ze/
+monopolisât	monopoliser	verb	to monopolize (have a monopoly)	/mɔ.nɔ.pɔ.li.ze/
+monopolisâtes	monopoliser	verb	to monopolize (have a monopoly)	/mɔ.nɔ.pɔ.li.ze/
+monopolisateur		noun	monopolist
+monopolisateurs	monopolisateur	noun	monopolist
+monopolisation		noun	monopolization
+monopolisations	monopolisation	noun	monopolization
+monopolisatrice	monopolisateur	noun	monopolist
+monopolisatrices	monopolisatrice	noun	female equivalent of monopolisateur
+monopolise		verb	inflection of monopoliser:
+monopolisé	monopoliser	verb	to monopolize (have a monopoly)	/mɔ.nɔ.pɔ.li.ze/
+monopolisée	monopolisé	verb	past participle of monopoliser
+monopolisées	monopolisé	verb	past participle of monopoliser
+monopolisent	monopoliser	verb	to monopolize (have a monopoly)	/mɔ.nɔ.pɔ.li.ze/
+monopoliser		verb	to monopolize (have a monopoly)	/mɔ.nɔ.pɔ.li.ze/
+monopolisera	monopoliser	verb	to monopolize (have a monopoly)	/mɔ.nɔ.pɔ.li.ze/
+monopoliserai	monopoliser	verb	to monopolize (have a monopoly)	/mɔ.nɔ.pɔ.li.ze/
+monopoliseraient	monopoliser	verb	to monopolize (have a monopoly)	/mɔ.nɔ.pɔ.li.ze/
+monopoliserais	monopoliser	verb	to monopolize (have a monopoly)	/mɔ.nɔ.pɔ.li.ze/
+monopoliserait	monopoliser	verb	to monopolize (have a monopoly)	/mɔ.nɔ.pɔ.li.ze/
+monopoliseras	monopoliser	verb	to monopolize (have a monopoly)	/mɔ.nɔ.pɔ.li.ze/
+monopolisèrent	monopoliser	verb	to monopolize (have a monopoly)	/mɔ.nɔ.pɔ.li.ze/
+monopoliserez	monopoliser	verb	to monopolize (have a monopoly)	/mɔ.nɔ.pɔ.li.ze/
+monopoliseriez	monopoliser	verb	to monopolize (have a monopoly)	/mɔ.nɔ.pɔ.li.ze/
+monopoliserions	monopoliser	verb	to monopolize (have a monopoly)	/mɔ.nɔ.pɔ.li.ze/
+monopoliserons	monopoliser	verb	to monopolize (have a monopoly)	/mɔ.nɔ.pɔ.li.ze/
+monopoliseront	monopoliser	verb	to monopolize (have a monopoly)	/mɔ.nɔ.pɔ.li.ze/
+monopolises		verb	second-person singular present indicative/subjunctive of monopoliser
+monopolisés	monopolisé	verb	past participle of monopoliser
+monopolisez	monopoliser	verb	to monopolize (have a monopoly)	/mɔ.nɔ.pɔ.li.ze/
+monopolisiez	monopoliser	verb	to monopolize (have a monopoly)	/mɔ.nɔ.pɔ.li.ze/
+monopolisions	monopoliser	verb	to monopolize (have a monopoly)	/mɔ.nɔ.pɔ.li.ze/
+monopolisons	monopoliser	verb	to monopolize (have a monopoly)	/mɔ.nɔ.pɔ.li.ze/
+monopoliste		noun	monopolist
+monopolistes	monopoliste	noun	monopolist
+monopolistique		adj	monopolistic
+monopolistiques	monopolistique	adj	monopolistic
+monopolons	monopoler	verb	synonym of monopoliser
+Monopoly			Jeu de société dans lequel les joueurs utilisent de l’argent (fictif) 
+monopoly
+monoposte		Adj	Qui est relatif à un seul poste, une seule machine, un seul ordinateur
+monopostes			Pluriel de monoposte.
+Monoprix			Chaîne de magasins implantée en France depuis 1932.
+monoprix
+monoprocesseur		noun	uniprocessor
+monoprocesseurs	monoprocesseur	noun	uniprocessor
+monoproduit			Qui ne vend qu’un produit, ou seul type de produit.
+monoprogramma			Troisième personne du singulier du passé simple de monoprogrammer.
+monoprogrammai			Première personne du singulier du passé simple de monoprogrammer.
+monoprogrammaient			Troisième personne du pluriel de l’imparfait de l’indicatif de monopro
+monoprogrammais			Première personne du singulier de l’imparfait de l’indicatif de monopr
+monoprogrammait			Troisième personne du singulier de l’imparfait de l’indicatif de monop
+monoprogrammâmes			Première personne du pluriel du passé simple de monoprogrammer.
+monoprogrammant			Participe présent de monoprogrammer.
+monoprogrammas			Deuxième personne du singulier du passé simple de monoprogrammer.
+monoprogrammasse			Première personne du singulier de l’imparfait du subjonctif de monopro
+monoprogrammassent			Troisième personne du pluriel de l’imparfait du subjonctif de monoprog
+monoprogrammasses			Deuxième personne du singulier de l’imparfait du subjonctif de monopro
+monoprogrammassiez			Deuxième personne du pluriel de l’imparfait du subjonctif de monoprogr
+monoprogrammassions			Première personne du pluriel de l’imparfait du subjonctif de monoprogr
+monoprogrammât			Troisième personne du singulier de l’imparfait du subjonctif de monopr
+monoprogrammâtes			Deuxième personne du pluriel du passé simple de monoprogrammer.
+monoprogrammation		noun	monoprogramming
+monoprogrammations	monoprogrammation	noun	monoprogramming
+monoprogramme			Première personne du singulier du présent de l’indicatif de monoprogra
+monoprogrammé			Participe passé masculin singulier de monoprogrammer.
+monoprogrammée			Participe passé féminin singulier de monoprogrammer.
+monoprogrammées			Participe passé féminin pluriel de monoprogrammer.
+monoprogramment			Troisième personne du pluriel du présent de l’indicatif de monoprogram
+monoprogrammer			Concevoir dans un contexte de monoprogrammation.
+monoprogrammera			Troisième personne du singulier du futur de monoprogrammer.
+monoprogrammerai			Première personne du singulier du futur de monoprogrammer.
+monoprogrammeraient			Troisième personne du pluriel du conditionnel présent de monoprogramme
+monoprogrammerais			Première personne du singulier du conditionnel présent de monoprogramm
+monoprogrammerait			Troisième personne du singulier du conditionnel présent de monoprogram
+monoprogrammeras			Deuxième personne du singulier du futur de monoprogrammer.
+monoprogrammèrent			Troisième personne du pluriel du passé simple de monoprogrammer.
+monoprogrammerez			Deuxième personne du pluriel du futur de monoprogrammer.
+monoprogrammeriez			Deuxième personne du pluriel du conditionnel présent de monoprogrammer
+monoprogrammerions			Première personne du pluriel du conditionnel présent de monoprogrammer
+monoprogrammerons			Première personne du pluriel du futur de monoprogrammer.
+monoprogrammeront			Troisième personne du pluriel du futur de monoprogrammer.
+monoprogrammes			Deuxième personne du singulier du présent de l’indicatif de monoprogra
+monoprogrammés			Participe passé masculin pluriel de monoprogrammer.
+monoprogrammez			Deuxième personne du pluriel du présent de l’indicatif de monoprogramm
+monoprogrammiez			Deuxième personne du pluriel de l’imparfait de l’indicatif de monoprog
+monoprogrammions			Première personne du pluriel de l’imparfait de l’indicatif de monoprog
+monoprogrammons			Première personne du pluriel du présent de l’indicatif de monoprogramm
+monoprotonique		adj	monoprotonic, monoprotic
+monoprotoniques	monoprotonique	adj	monoprotonic, monoprotic
+monopsie			Monstruosité qui consiste en la présence d’un seul œil.
+monopsies			Pluriel de monopsie.
+monopsone		noun	monopsony	/mɔ.nɔp.sɔn/
+monopsones	monopsone	noun	monopsony	/mɔ.nɔp.sɔn/
+monoptère		adj	monopteral
+monoptères	monoptère	adj	monopteral
+monoptérygien		Adj	Qui n'a qu'une seule nageoire.
+monoptérygienne			Féminin singulier de monoptérygien.
+monoptérygiennes			Féminin pluriel de monoptérygien.
+monoptérygiens			Masculin pluriel de monoptérygien.
+monoptote		N	Grammaire grecque ou latine Mot qui n'a qu'une seule finale pour tous 
+monoptotes			Pluriel de monoptote.
+monoptyque		noun	monoptych
+monoptyques	monoptyque	noun	monoptych
+monopyle			Qui ne possède qu'une seule porte d'accès.
+monopyles			Pluriel de monopyle.
+monopyrène			Qui ne renferme qu'un seul noyau.
+monopyrènes			Pluriel de monopyrène.
+monopyrrole			Synonyme de pyrrole, utilisé pour mettre en évidence son statut de mon
+monopyrroles			Pluriel de monopyrrole.
+monoracial			Relatif à un seul groupe racial ou ethnique ; qui n’est composé que de
+monoradiculé			Composé d’une seule racine.
+monoradiculée			Féminin singulier de monoradiculé.
+monoradiculées			Féminin pluriel de monoradiculé.
+monoradiculés			Masculin pluriel de monoradiculé.
+monorail		adj	monorail	/mɔ.no.ʁaj/
+monorails	monorail	adj	monorail	/mɔ.no.ʁaj/
+monorchide			Qui n'a qu'un testicule.
+monorchides			Pluriel de monorchide.
+monorchidie		N	État de celui qui est monorchide.
+monorchidies			Pluriel de monorchidie.
+monoréacteur			Équipé d’un seul réacteur.
+monoréacteurs			Pluriel de monoréacteur.
+monoréfringent		Adj	Qui ne fait éprouver que la réfraction simple.
+monoréfringente			Féminin singulier de monoréfringent.
+monoréfringentes			Féminin pluriel de monoréfringent.
+monoréfringents			Masculin pluriel de monoréfringent.
+monorème			Phrase qui ne se compose que d’un seul terme.
+monorèmes			Pluriel du nom monorème.
+monorepo			Mode de développement d'un programme sur un dépôt unique (par oppositi
+monorepos			Pluriel de monorepo.
+monorhème			.
+monorhèmes			Pluriel de monorhème.
+monorime		adj	monorhyme
+monorimes	monorime	adj	monorhyme
+monorobot		Adj	Variante de mono-robot .
+monorobots			Pluriel de monorobot.
+monoroue			Gyroroue.
+monoroues			Pluriel de monoroue.
+monos	mono	adj	monophonic, monaural	/mɔ.no/
+monosaccaride		noun	alternative form of monosaccharide
+monosaccarides	monosaccaride	noun	alternative form of monosaccharide
+monosaccharide		noun	monosaccharide
+monosaccharides	monosaccharide	noun	monosaccharide
+monosème		adj	monoseme	/mɔ.no.sɛm/
+monosèmes	monosème	adj	monoseme	/mɔ.no.sɛm/
+monosémie		noun	monosemy	/mɔ.no.ze.mi/
+monosémies	monosémie	noun	monosemy	/mɔ.no.ze.mi/
+monosémique		adj	monosemic
+monosémiques	monosémique	adj	monosemic
+monosémisa			Troisième personne du singulier du passé simple de monosémiser.
+monosémisai			Première personne du singulier du passé simple de monosémiser.
+monosémisaient			Troisième personne du pluriel de l’indicatif imparfait de monosémiser.
+monosémisais			Première personne du singulier de l’indicatif imparfait de monosémiser
+monosémisait			Troisième personne du singulier de l’indicatif imparfait de monosémise
+monosémisâmes			Première personne du pluriel du passé simple de monosémiser.
+monosémisant			Participe présent de monosémiser.
+monosémisas			Deuxième personne du singulier du passé simple de monosémiser.
+monosémisasse			Première personne du singulier de l’imparfait du subjonctif de monosém
+monosémisassent			Troisième personne du pluriel de l’imparfait du subjonctif de monosémi
+monosémisasses			Deuxième personne du singulier de l’imparfait du subjonctif de monosém
+monosémisassiez			Deuxième personne du pluriel de l’imparfait du subjonctif de monosémis
+monosémisassions			Première personne du pluriel de l’imparfait du subjonctif de monosémis
+monosémisât			Troisième personne du singulier de l’imparfait du subjonctif de monosé
+monosémisâtes			Deuxième personne du pluriel du passé simple de monosémiser.
+monosémise			Première personne du singulier de l’indicatif présent de monosémiser.
+monosémisé			Participe passé masculin singulier de monosémiser.
+monosémisée			Participe passé féminin singulier de monosémiser.
+monosémisées			Participe passé féminin pluriel de monosémiser.
+monosémisent			Troisième personne du pluriel de l’indicatif présent de monosémiser.
+monosémiser			Rendre monosémique.
+monosémisera			Troisième personne du singulier du futur de monosémiser.
+monosémiserai			Première personne du singulier du futur de monosémiser.
+monosémiseraient			Troisième personne du pluriel du conditionnel présent de monosémiser.
+monosémiserais			Première personne du singulier du conditionnel présent de monosémiser.
+monosémiserait			Troisième personne du singulier du conditionnel présent de monosémiser
+monosémiseras			Deuxième personne du singulier du futur de monosémiser.
+monosémisèrent			Troisième personne du pluriel du passé simple de monosémiser.
+monosémiserez			Deuxième personne du pluriel du futur de monosémiser.
+monosémiseriez			Deuxième personne du pluriel du conditionnel présent de monosémiser.
+monosémiserions			Première personne du pluriel du conditionnel présent de monosémiser.
+monosémiserons			Première personne du pluriel du futur de monosémiser.
+monosémiseront			Troisième personne du pluriel du futur de monosémiser.
+monosémises			Deuxième personne du singulier de l’indicatif présent de monosémiser.
+monosémisés			Participe passé masculin pluriel de monosémiser.
+monosémisez			Deuxième personne du pluriel de l’indicatif présent de monosémiser.
+monosémisiez			Deuxième personne du pluriel de l’indicatif imparfait de monosémiser.
+monosémisions			Première personne du pluriel de l’indicatif imparfait de monosémiser.
+monosémisons			Première personne du pluriel de l’indicatif présent de monosémiser.
+monosépale		adj	monosepalous
+monosépales	monosépale	adj	monosepalous
+monosexisme			Pensée qui considère que tout le monde est attiré sexuellement par un 
+monosexismes			Pluriel de monosexisme.
+monosexualité		noun	monosexuality
+monosexualités	monosexualité	noun	monosexuality
+monosexuel		adj	monosexual
+monosexuelle	monosexuel	adj	monosexual
+monosexuelles	monosexuel	adj	monosexual
+monosexuels	monosexuel	adj	monosexual
+monosiallitisation		N	Géomorphologie allitisation incomplète aboutissement à la formation d'
+monositie			Habitude de ne faire qu'un seul repas par jour.
+monosities			Pluriel de monositie.
+monoski		noun	monoski
+monoskis	monoski	noun	monoski
+monosoc			Qualifie un instrument aratoire muni d’un seul soc.
+monosocs			Pluriel de monosoc.
+monosodique		adj	monosodium	/mɔ.nɔ.zɔ.dik/
+monosodiques	monosodique	adj	monosodium	/mɔ.nɔ.zɔ.dik/
+monosomie		noun	monosomy	/mɔ.nɔ.sɔ.mi/
+monosomie 4p			Synonyme de syndrome de Wolf-Hirschhorn.
+monosomie p5			Synonyme de maladie du cri du chat.
+monosomien			D’un seul corps.
+monosomiens			Masculin pluriel de monosomien.
+monosomies		noun	plural of monosomie
+monosomique		adj	monosomic	/mɔ.nɔ.sɔ.mik/
+monosomiques	monosomique	adj	monosomic	/mɔ.nɔ.sɔ.mik/
+monosourcil		noun	unibrow, monobrow	/mɔ.no.suʁ.sil/
+monosourcils	monosourcil	noun	unibrow, monobrow	/mɔ.no.suʁ.sil/
+monospace		noun	minivan
+monospaces	monospace	noun	minivan
+monospécifique			Qui ne comprend qu’une seule espèce connue.
+monospécifiques			Pluriel de monospécifique.
+monospermatique		adj	monospermal
+monospermatiques	monospermatique	adj	monospermal
+monosperme		adj	monospermous	/mɔ.nɔ.spɛʁm/
+monospermes	monosperme	adj	monospermous	/mɔ.nɔ.spɛʁm/
+monospermie		noun	monospermy
+monospermies	monospermie	noun	monospermy
+monospermique		adj	synonym of monosperme (“monospermous”)	/mɔ.nɔ.spɛʁ.mik/
+monospermiques	monospermique	adj	synonym of monosperme (“monospermous”)	/mɔ.nɔ.spɛʁ.mik/
+monosplit			Qualifie un climatiseur avec un seul bloc intérieur et un extérieur.
+monosplits			Pluriel de monosplit.
+monosporé			Qui ne renferme qu'un seul corps reproducteur.
+monosporée			Féminin singulier de monosporé.
+monosporées			Féminin pluriel de monosporé.
+monosporés			Masculin pluriel de monosporé.
+monostable			Qualifie un système à deux états (l’un stable et l’autre instable), qu
+monostables			Pluriel de monostable.
+monostachyé		Adj	Dont les fleurs sont réunies en un seul épi.
+monostéarate
+monostéarates			Pluriel de monostéarate.
+monostigmatie			État d’une plante dont les fleurs ne renferment qu’un seul stigmate.
+monostigmaties			Pluriel de monostigmatie.
+monostique		noun	monostich
+monostiques	monostique	noun	monostich
+monostome		Adj	Qui n'a qu'une seule bouche ou ouverture.
+monostyle		adj	monostylous
+monostyles	monostyle	adj	monostylous
+monosubstitué		adj	monosubstituted
+monosubstitués	monosubstitué	adj	monosubstituted
+monosulfite		noun	monosulphite
+monosulfites	monosulfite	noun	monosulphite
+monosulfure		noun	monosulfide / monosulphide
+monosulfure de dipotassium			Composé chimique inorganique solide et incolore, de formule brute .
+monosulfure de potassium			Composé chimique inorganique solide et incolore, de formule brute .
+monosulfures	monosulfure	noun	monosulfide / monosulphide
+monosyllabe		noun	monosyllable	/mɔ.nɔ.si.lab/
+monosyllabes	monosyllabe	noun	monosyllable	/mɔ.nɔ.si.lab/
+monosyllabique		adj	monosyllabic	/mɔ.nɔ.si.la.bik/
+monosyllabiques	monosyllabique	adj	monosyllabic	/mɔ.nɔ.si.la.bik/
+monosyllabisa			Troisième personne du singulier du passé simple de monosyllabiser.
+monosyllabisai			Première personne du singulier du passé simple de monosyllabiser.
+monosyllabisaient			Troisième personne du pluriel de l’indicatif imparfait de monosyllabis
+monosyllabisais			Première personne du singulier de l’indicatif imparfait de monosyllabi
+monosyllabisait			Troisième personne du singulier de l’indicatif imparfait de monosyllab
+monosyllabisâmes			Première personne du pluriel du passé simple de monosyllabiser.
+monosyllabisant			Participe présent de monosyllabiser.
+monosyllabisas			Deuxième personne du singulier du passé simple de monosyllabiser.
+monosyllabisasse			Première personne du singulier de l’imparfait du subjonctif de monosyl
+monosyllabisassent			Troisième personne du pluriel de l’imparfait du subjonctif de monosyll
+monosyllabisasses			Deuxième personne du singulier de l’imparfait du subjonctif de monosyl
+monosyllabisassiez			Deuxième personne du pluriel de l’imparfait du subjonctif de monosylla
+monosyllabisassions			Première personne du pluriel de l’imparfait du subjonctif de monosylla
+monosyllabisât			Troisième personne du singulier de l’imparfait du subjonctif de monosy
+monosyllabisâtes			Deuxième personne du pluriel du passé simple de monosyllabiser.
+monosyllabise			Première personne du singulier de l’indicatif présent de monosyllabise
+monosyllabisé			Participe passé masculin singulier de monosyllabiser.
+monosyllabisée			Participe passé féminin singulier de monosyllabiser.
+monosyllabisées			Participe passé féminin pluriel de monosyllabiser.
+monosyllabisent			Troisième personne du pluriel de l’indicatif présent de monosyllabiser
+monosyllabiser			Donner un caractère monosyllabique à.
+monosyllabisera			Troisième personne du singulier du futur de monosyllabiser.
+monosyllabiserai			Première personne du singulier du futur de monosyllabiser.
+monosyllabiseraient			Troisième personne du pluriel du conditionnel présent de monosyllabise
+monosyllabiserais			Première personne du singulier du conditionnel présent de monosyllabis
+monosyllabiserait			Troisième personne du singulier du conditionnel présent de monosyllabi
+monosyllabiseras			Deuxième personne du singulier du futur de monosyllabiser.
+monosyllabisèrent			Troisième personne du pluriel du passé simple de monosyllabiser.
+monosyllabiserez			Deuxième personne du pluriel du futur de monosyllabiser.
+monosyllabiseriez			Deuxième personne du pluriel du conditionnel présent de monosyllabiser
+monosyllabiserions			Première personne du pluriel du conditionnel présent de monosyllabiser
+monosyllabiserons			Première personne du pluriel du futur de monosyllabiser.
+monosyllabiseront			Troisième personne du pluriel du futur de monosyllabiser.
+monosyllabises			Deuxième personne du singulier de l’indicatif présent de monosyllabise
+monosyllabisés			Participe passé masculin pluriel de monosyllabiser.
+monosyllabisez			Deuxième personne du pluriel de l’indicatif présent de monosyllabiser.
+monosyllabisiez			Deuxième personne du pluriel de l’indicatif imparfait de monosyllabise
+monosyllabisions			Première personne du pluriel de l’indicatif imparfait de monosyllabise
+monosyllabisme		noun	monosyllabism
+monosyllabismes	monosyllabisme	noun	monosyllabism
+monosyllabisons			Première personne du pluriel de l’indicatif présent de monosyllabiser.
+monosynaptique			Qui ne concerne qu’une seule synapse.
+monosynaptiques			Pluriel de monosynaptique.
+Monot			Nom de famille.
+monoterpène		noun	monoterpene
+monoterpènes	monoterpène	noun	monoterpene
+monoterpénique			Relative ou relatif aux monoterpènes.
+monoterpéniques			Pluriel de monoterpénique.
+monoterpénoïde			Nom désignant un monoterpène modifié par un substituant oxygéné (e.g. 
+monoterpénoïdes			Pluriel de monoterpénoïde.
+monothalame			Univalve et à une seule cavité.
+monothalamé		adj	monothalamous	/mɔ.nɔ.ta.la.me/
+monothalamée	monothalamé	adj	monothalamous	/mɔ.nɔ.ta.la.me/
+monothalamées	monothalamé	adj	monothalamous	/mɔ.nɔ.ta.la.me/
+monothalames			Pluriel de monothalame.
+monothalamés	monothalamé	adj	monothalamous	/mɔ.nɔ.ta.la.me/
+monothéique		adj	synonym of monothéiste
+monothéiques	monothéique	adj	synonym of monothéiste
+monothéisa			Troisième personne du singulier du passé simple de monothéiser.
+monothéisai			Première personne du singulier du passé simple de monothéiser.
+monothéisaient			Troisième personne du pluriel de l’indicatif imparfait de monothéiser.
+monothéisais			Première personne du singulier de l’indicatif imparfait de monothéiser
+monothéisait			Troisième personne du singulier de l’indicatif imparfait de monothéise
+monothéisâmes			Première personne du pluriel du passé simple de monothéiser.
+monothéisant			Participe présent de monothéiser.
+monothéisas			Deuxième personne du singulier du passé simple de monothéiser.
+monothéisasse			Première personne du singulier de l’imparfait du subjonctif de monothé
+monothéisassent			Troisième personne du pluriel de l’imparfait du subjonctif de monothéi
+monothéisasses			Deuxième personne du singulier de l’imparfait du subjonctif de monothé
+monothéisassiez			Deuxième personne du pluriel de l’imparfait du subjonctif de monothéis
+monothéisassions			Première personne du pluriel de l’imparfait du subjonctif de monothéis
+monothéisât			Troisième personne du singulier de l’imparfait du subjonctif de monoth
+monothéisâtes			Deuxième personne du pluriel du passé simple de monothéiser.
+monothéise			Première personne du singulier de l’indicatif présent de monothéiser.
+monothéisé			Participe passé masculin singulier de monothéiser.
+monothéisée			Participe passé féminin singulier de monothéiser.
+monothéisées			Participe passé féminin pluriel de monothéiser.
+monothéisent			Troisième personne du pluriel de l’indicatif présent de monothéiser.
+monothéiser			Donner un caractère monothéiste à.
+monothéisera			Troisième personne du singulier du futur de monothéiser.
+monothéiserai			Première personne du singulier du futur de monothéiser.
+monothéiseraient			Troisième personne du pluriel du conditionnel présent de monothéiser.
+monothéiserais			Première personne du singulier du conditionnel présent de monothéiser.
+monothéiserait			Troisième personne du singulier du conditionnel présent de monothéiser
+monothéiseras			Deuxième personne du singulier du futur de monothéiser.
+monothéisèrent			Troisième personne du pluriel du passé simple de monothéiser.
+monothéiserez			Deuxième personne du pluriel du futur de monothéiser.
+monothéiseriez			Deuxième personne du pluriel du conditionnel présent de monothéiser.
+monothéiserions			Première personne du pluriel du conditionnel présent de monothéiser.
+monothéiserons			Première personne du pluriel du futur de monothéiser.
+monothéiseront			Troisième personne du pluriel du futur de monothéiser.
+monothéises			Deuxième personne du singulier de l’indicatif présent de monothéiser.
+monothéisés			Participe passé masculin pluriel de monothéiser.
+monothéisez			Deuxième personne du pluriel de l’indicatif présent de monothéiser.
+monothéisiez			Deuxième personne du pluriel de l’indicatif imparfait de monothéiser.
+monothéisions			Première personne du pluriel de l’indicatif imparfait de monothéiser.
+monothéisme		noun	monotheism	/mɔ.nɔ.te.ism/
+monothéismes	monothéisme	noun	monotheism	/mɔ.nɔ.te.ism/
+monothéisons			Première personne du pluriel de l’indicatif présent de monothéiser.
+monothéiste		noun	monotheist
+monothéistes	monothéiste	noun	monotheist
+monothèle		adj	Having only one ovary	/mɔ.nɔ.tɛl/
+monothèles	monothèle	adj	Having only one ovary	/mɔ.nɔ.tɛl/
+monothélisme		noun	Monothelitism
+monothélismes			Pluriel de monothélisme.
+monothélite		adj	Monothelite
+monothélites	monothélite	adj	Monothelite
+monothélitisme		noun	Monothelitism
+monothématique			Qui n’a qu’un thème.
+monothématiques			Pluriel de monothématique.
+monothèque		adj	monothecous	/mɔ.nɔ.tɛk/
+monothèques	monothèque	adj	monothecous	/mɔ.nɔ.tɛk/
+monothérapie		noun	monotherapy
+monothérapies	monothérapie	noun	monotherapy
+monothionique		adj	monothionic
+monothioniques	monothionique	adj	monothionic
+monothread			Qui a un seul thread.
+monothreads			Pluriel de monothread.
+monothyre			Univalve.
+monothyres			Pluriel de monothyre.
+monotone		adj	monotone	/mɔ.nɔ.tɔn/
+monotonement		adv	monotonously
+monotones	monotone	adj	monotone	/mɔ.nɔ.tɔn/
+monotonie		noun	monotony
+monotonies	monotonie	noun	monotony
+monotonique		adj	monotonic	/mɔ.nɔ.tɔ.nik/
+monotoniques	monotonique	adj	monotonic	/mɔ.nɔ.tɔ.nik/
+monotonisa	monotoniser	verb	to monotonize	/mɔ.nɔ.tɔ.ni.ze/
+monotonisai	monotoniser	verb	to monotonize	/mɔ.nɔ.tɔ.ni.ze/
+monotonisaient	monotoniser	verb	to monotonize	/mɔ.nɔ.tɔ.ni.ze/
+monotonisais		verb	first/second-person singular imperfect indicative of monotoniser
+monotonisait	monotoniser	verb	to monotonize	/mɔ.nɔ.tɔ.ni.ze/
+monotonisâmes	monotoniser	verb	to monotonize	/mɔ.nɔ.tɔ.ni.ze/
+monotonisant		verb	present participle of monotoniser
+monotonisas	monotoniser	verb	to monotonize	/mɔ.nɔ.tɔ.ni.ze/
+monotonisasse	monotoniser	verb	to monotonize	/mɔ.nɔ.tɔ.ni.ze/
+monotonisassent	monotoniser	verb	to monotonize	/mɔ.nɔ.tɔ.ni.ze/
+monotonisasses	monotoniser	verb	to monotonize	/mɔ.nɔ.tɔ.ni.ze/
+monotonisassiez	monotoniser	verb	to monotonize	/mɔ.nɔ.tɔ.ni.ze/
+monotonisassions	monotoniser	verb	to monotonize	/mɔ.nɔ.tɔ.ni.ze/
+monotonisât	monotoniser	verb	to monotonize	/mɔ.nɔ.tɔ.ni.ze/
+monotonisâtes	monotoniser	verb	to monotonize	/mɔ.nɔ.tɔ.ni.ze/
+monotonise		verb	inflection of monotoniser:
+monotonisé		verb	past participle of monotoniser
+monotonisée	monotonisé	verb	past participle of monotoniser
+monotonisées	monotonisé	verb	past participle of monotoniser
+monotonisent		verb	third-person plural present indicative/subjunctive of monotoniser
+monotoniser		verb	to monotonize	/mɔ.nɔ.tɔ.ni.ze/
+monotonisera	monotoniser	verb	to monotonize	/mɔ.nɔ.tɔ.ni.ze/
+monotoniserai	monotoniser	verb	to monotonize	/mɔ.nɔ.tɔ.ni.ze/
+monotoniseraient	monotoniser	verb	to monotonize	/mɔ.nɔ.tɔ.ni.ze/
+monotoniserais	monotoniser	verb	to monotonize	/mɔ.nɔ.tɔ.ni.ze/
+monotoniserait	monotoniser	verb	to monotonize	/mɔ.nɔ.tɔ.ni.ze/
+monotoniseras	monotoniser	verb	to monotonize	/mɔ.nɔ.tɔ.ni.ze/
+monotonisèrent	monotoniser	verb	to monotonize	/mɔ.nɔ.tɔ.ni.ze/
+monotoniserez	monotoniser	verb	to monotonize	/mɔ.nɔ.tɔ.ni.ze/
+monotoniseriez	monotoniser	verb	to monotonize	/mɔ.nɔ.tɔ.ni.ze/
+monotoniserions	monotoniser	verb	to monotonize	/mɔ.nɔ.tɔ.ni.ze/
+monotoniserons	monotoniser	verb	to monotonize	/mɔ.nɔ.tɔ.ni.ze/
+monotoniseront	monotoniser	verb	to monotonize	/mɔ.nɔ.tɔ.ni.ze/
+monotonises		verb	second-person singular present indicative/subjunctive of monotoniser
+monotonisés	monotonisé	verb	past participle of monotoniser
+monotonisez		verb	inflection of monotoniser:
+monotonisiez	monotoniser	verb	to monotonize	/mɔ.nɔ.tɔ.ni.ze/
+monotonisions	monotoniser	verb	to monotonize	/mɔ.nɔ.tɔ.ni.ze/
+monotonisons		verb	inflection of monotoniser:
+monotope		adj	one-pot
+monotopes	monotope	adj	one-pot
+monotopique		adj	monotopic
+monotopiques	monotopique	adj	monotopic
+monotopisme		noun	monotopism
+monotopismes	monotopisme	noun	monotopism
+monotoque			Qui produit un seul petit par portée ou un seul œuf en une seule fois.
+monotoques			Pluriel de monotoque.
+monotrace		Adj	Dont les roues sont alignées et ne laissent qu'une trace.
+monotraces			Pluriel de monotrace.
+monotrème		noun	monotreme	/mɔ.nɔ.tʁɛm/
+monotrèmes	monotrème	noun	monotreme	/mɔ.nɔ.tʁɛm/
+monotriche			Qualifie la ciliature d’une cellule ne possédant qu’un seul flagelle.
+monotriches			Pluriel de monotriche.
+monotriglyphe			Qui ne comporte qu’un triglyphe.
+monotriglyphes			Pluriel de monotriglyphe.
+monotrope			Plante de la famille des éricacées.
+monotropées		N	Famille de plantes voisines des éridinées et semblables aux orobanches
+monotropes			Pluriel de monotrope.
+monotrou			Qui est composé d’un seul trou.
+monotrous			Pluriel de monotrou.
+monoturboprops			Abréviation de .
+monotype		noun	monotype (not machine)
+monotypes	monotype	noun	monotype (not machine)
+monotypie		noun	monotype (technique)
+monotypies	monotypie	noun	monotype (technique)
+monotypique		adj	monotypic
+monotypiques	monotypique	adj	monotypic
+monouque		noun	female genitals	/mɔ.nuk/
+monouques	monouque	noun	female genitals	/mɔ.nuk/
+monovalence		N	Bail commercial Caractère d'un local commercial constitué, pour ce der
+monovalences			Pluriel de monovalence.
+monovalent		adj	single-valued	/mɔ.nɔ.va.lɑ̃/
+monovalente	monovalent	adj	single-valued	/mɔ.nɔ.va.lɑ̃/
+monovalentes	monovalent	adj	single-valued	/mɔ.nɔ.va.lɑ̃/
+monovalents	monovalent	adj	single-valued	/mɔ.nɔ.va.lɑ̃/
+monovalué		adj	single-valued
+monovaluée	monovalué	adj	single-valued
+monovaluées	monovalué	adj	single-valued
+monovalués	monovalué	adj	single-valued
+Monóvar			Commune d’Espagne, située dans la province d’Alicante et la Communauté
+monovariable			Qui concerne une seule variable.
+monovariables			Pluriel de monovariable.
+Monòver			Commune d’Espagne, située dans la province d’Alicante et la Communauté
+monoville		noun	monotown
+monovilles	monoville	noun	monotown
+monovocalique		adj	univocalic
+monovocaliques	monovocalique	adj	univocalic
+monovocalisme		noun	univocalic
+monovocalismes	monovocalisme	noun	univocalic
+monovolume			Monospace.
+monovolumes			Pluriel de monovolume.
+monovulaire			Issu d’un même œuf, en parlant de jumeaux.
+monovulaires			Pluriel de monovulaire.
+monoxène			Caractérise un cycle parasitaire à un seul hôte.
+monoxènes			Pluriel de monoxène.
+monoxyde		noun	monoxide	/mɔ.nɔk.sid/
+monoxyde d’aluminium			Composé chimique de formule .
+monoxyde d’azote			(nom UICPA) Composé chimique gazeux dans des conditions normales de te
+monoxyde de carbone		noun	carbon monoxide (a colourless, odourless, flammable, highly toxic gas)	/mɔ.nɔk.sid də kaʁ.bɔn/
+monoxyde de diazote			Synonyme de .
+monoxyde de dihydrogène			(nom systématique) Composé chimique de formule , donc l’eau.
+monoxydes	monoxyde	noun	monoxide	/mɔ.nɔk.sid/
+monoxyle		adj	from being constructed from a single piece of lumber
+monoxyles	monoxyle	adj	from being constructed from a single piece of lumber
+monozigote		adj	monozygotic	/mɔ.no.zi.ɡɔt/
+monozigotes	monozigote	adj	monozygotic	/mɔ.no.zi.ɡɔt/
+monozoïcité		N	Caractère des animaux qui sont monozoïques.
+monozoïcités			Pluriel de monozoïcité.
+monozoïque		Adj	Histoire naturelle Qualifie les animaux dont les individus sont isolés
+monozoïques		Adj	Pluriel de monozoïque.
+monozygote		adj	monozygotic	/mɔ.no.zi.ɡɔt/
+monozygotes	monozygote	adj	monozygotic	/mɔ.no.zi.ɡɔt/
+monozygotie			État de jumeaux monozygotes.
+monozygoties			Pluriel de monozygotie.
+Monpardiac			Commune française du département du Gers.
+Monpardiacais			Habitant de Monpardiac, commune française située dans le département d
+monpardiacais			Relatif à Monpardiac, commune française située dans le département du 
+Monpardiacaise			Habitante de Monpardiac, commune française située dans le département 
+monpardiacaise			Féminin singulier de monpardiacais<ref></ref>.
+Monpardiacaises			Pluriel de Monpardiacaise<ref></ref>.
+monpardiacaises			Féminin pluriel de monpardiacais<ref></ref>.
+Monpazier			Commune française, située dans le département de la Dordogne.
+monpazier		NP	Commune française, située dans le département de la Dordogne.
+Monpaziérois			Habitant de Monpazier, commune française située dans le département de
+monpaziérois		N	Habitant de Monpazier, commune française située dans le département de
+Monpaziéroise			Habitante de Monpazier, commune française située dans le département d
+monpaziéroise		N	Habitante de Monpazier, commune française située dans le département d
+Monpaziéroises			Pluriel de Monpaziéroise.
+monpaziéroises		flex-nom	Pluriel de Monpaziéroise.
+monpei			Pantalon pour femme au Japon.
+Monpellier			.
+Monpezat			Commune française située dans le département des Pyrénées-Atlantiques.
+Monplaisanais			Habitant de Monplaisant, commune française située dans le département 
+monplaisanais		N	Habitant de Monplaisant, commune française située dans le département 
+Monplaisanaise			Habitante de Monplaisant, commune française située dans le département
+monplaisanaise		N	Habitante de Monplaisant, commune française située dans le département
+Monplaisanaises			Pluriel de Monplaisanaise.
+monplaisanaises		flex-nom	Pluriel de Monplaisanaise.
+Monplaisant			Commune française, située dans le département de la Dordogne.
+monplaisant		NP	Commune française, située dans le département de la Dordogne.
+Monplaisir			Quartier de la ville de Lyon situé dans le huitième arrondissement.
+Monplaisir La Plaine			Quartier dans le sud-est de la ville de Lyon, à la limite avec Bron.
+Monplaisir-la-Plaine			Quartier dans le sud-est de la ville de Lyon, à la limite avec Bron.
+Monprimblanc			Commune française, située dans le département de la Gironde.
+monprimblanc		NP	Commune française, située dans le département de la Gironde.
+Monprimblannais			Habitant de Monprimblanc, commune française située dans le département
+monprimblannais		N	Habitant de Monprimblanc, commune française située dans le département
+Monprimblannaise			Habitante de Monprimblanc, commune française située dans le départemen
+monprimblannaise		N	Habitante de Monprimblanc, commune française située dans le départemen
+Monprimblannaises			Pluriel de Monprimblannaise.
+monprimblannaises		flex-nom	Pluriel de Monprimblannaise.
+Monreal			Commune du Pays basque espagnol située en Navarre.
+Monréal		name	a surname
+Monreal de Ariza			Commune d’Espagne, située dans la province de Saragosse et la Communau
+Monreal del Campo			Commune d’Espagne, située dans la province de Teruel et la Communauté 
+Monreal del Llano			Commune d’Espagne, située dans la province de Cuenca et la Communauté 
+Monreale			Commune d’Italie de la ville métropolitaine de Palerme dans la région 
+Monreith			Village d’Écosse situé dans le district de Dumfries and Galloway.
+Monroe			Nom de famille.
+Monrovia			Capitale du Libéria.
+Monroy			Commune d’Espagne, située dans la province de Cáceres, en Estrémadure.
+Monroyo			Commune d’Espagne, située dans la province de Teruel et la Communauté 
+Monrupino			Commune d’Italie de l’organisme régional de décentralisation de Triest
+Mons		name	Mons	/mɔ̃s/
+Môns			Pluriel de Môn.
+mons		NP	Ville wallonne de Belgique, chef-lieu de la province de Hainaut, célèb
+môns			Masculin pluriel de môn.
+Mons-Boubert			Commune française, située dans le département de la Somme.
+mons-boubert		NP	Commune française, située dans le département de la Somme.
+Mons-Boubertois			Habitant de Mons-Boubert, commune française située dans le département
+mons-boubertois		N	Habitant de Mons-Boubert, commune française située dans le département
+Mons-Boubertoise			Habitante de Mons-Boubert, commune française située dans le départemen
+mons-boubertoise		N	Habitante de Mons-Boubert, commune française située dans le départemen
+Mons-Boubertoises			Pluriel de Mons-Boubertoise.
+mons-boubertoises		flex-nom	Pluriel de Mons-Boubertoise.
+Mons-en-Barœul			Commune française, située dans le département du Nord.
+mons-en-barœul		NP	Commune française, située dans le département du Nord.
+Mons-en-Laonnois			Commune française, située dans le département de l’Aisne.
+mons-en-laonnois		NP	Commune française, située dans le département de l'Aisne.
+Mons-en-Montois			Commune française, située dans le département de Seine-et-Marne.
+mons-en-montois		NP	Commune française, située dans le département de la Seine-et-Marne.
+Mons-en-Pévèle			Commune française, située dans le département du Nord.
+mons-en-pévèle		NP	Commune française, située dans le département du Nord.
+Mons-lez-Liège			Section de la commune de Flémalle en Belgique.
+Monsac			Commune française, située dans le département de la Dordogne.
+monsac		NP	Commune française, située dans le département de la Dordogne.
+Monsacois			Habitant de Monsac, commune française située dans le département de la
+monsacois		N	Habitant de Monsac, commune française située dans le département de la
+Monsacoise			Habitante de Monsac, commune française située dans le département de l
+monsacoise		N	Habitante de Monsac, commune française située dans le département de l
+Monsacoises			Pluriel de Monsacoise.
+monsacoises		flex-nom	Pluriel de Monsacoise.
+Monsagro			Commune d’Espagne située dans la province de Salamanque, en Castille-e
+Monsaguel			Commune française du département de la Dordogne.
+Monsalupe			Village d’Espagne situé dans la province d’Ávila, en Castille-et-León.
+Monsamabuorren			Hameau des Pays-Bas situé dans la commune de Littenseradiel.
+Monsampietro Morico			Commune d’Italie de la province de Fermo dans la région des Marches.
+Monsampolo del Tronto			Commune d’Italie de la province d’Ascoli Piceno dans la région des Mar
+Monsanglant		name	a surname	/mɔ̃.sɑ̃.ɡlɑ̃/
+Monsano			Commune d’Italie de la province d’Ancône dans la région des Marches.
+Monsavon			Marque de produits d’hygiène.
+Monsec			Village et ancienne commune française du département de la Dordogne in
+Monségur			Commune française, située dans le département de la Gironde.
+monségur		NP	Commune française, située dans le département de la Gironde.
+Monségurais			Habitant de Monségur, commune française située dans le département de 
+monségurais		N	Habitant de Monségur, commune française située dans le département de 
+Monséguraise			Habitante de Monségur, commune française située dans le département de
+monséguraise		N	Habitante de Monségur, commune française située dans le département de
+Monséguraises			Pluriel de Monséguraise.
+monséguraises		flex-nom	Pluriel de Monséguraise.
+Monségurois			Habitant de Monségur, commune française située dans le département des
+monségurois		N	Habitant de Monségur, commune française située dans le département des
+Monséguroise			Habitante de Monségur, commune française située dans le département de
+monséguroise		N	Habitante de Monségur, commune française située dans le département de
+Monséguroises			Pluriel de Monséguroise.
+monséguroises		flex-nom	Pluriel de Monséguroise.
+Monseigneur		noun	alternative letter-case form of monseigneur
+monseigneur		noun	monseigneur	/mɔ̃.sɛ.ɲœʁ/
+monseigneurisa	monseigneuriser	verb	to call one “my Lord”	/mɔ̃.sɛ.ɲœ.ʁi.ze/
+monseigneurisai	monseigneuriser	verb	to call one “my Lord”	/mɔ̃.sɛ.ɲœ.ʁi.ze/
+monseigneurisaient	monseigneuriser	verb	to call one “my Lord”	/mɔ̃.sɛ.ɲœ.ʁi.ze/
+monseigneurisais	monseigneuriser	verb	to call one “my Lord”	/mɔ̃.sɛ.ɲœ.ʁi.ze/
+monseigneurisait	monseigneuriser	verb	to call one “my Lord”	/mɔ̃.sɛ.ɲœ.ʁi.ze/
+monseigneurisâmes	monseigneuriser	verb	to call one “my Lord”	/mɔ̃.sɛ.ɲœ.ʁi.ze/
+monseigneurisant	monseigneuriser	verb	to call one “my Lord”	/mɔ̃.sɛ.ɲœ.ʁi.ze/
+monseigneurisas	monseigneuriser	verb	to call one “my Lord”	/mɔ̃.sɛ.ɲœ.ʁi.ze/
+monseigneurisasse	monseigneuriser	verb	to call one “my Lord”	/mɔ̃.sɛ.ɲœ.ʁi.ze/
+monseigneurisassent	monseigneuriser	verb	to call one “my Lord”	/mɔ̃.sɛ.ɲœ.ʁi.ze/
+monseigneurisasses	monseigneuriser	verb	to call one “my Lord”	/mɔ̃.sɛ.ɲœ.ʁi.ze/
+monseigneurisassiez	monseigneuriser	verb	to call one “my Lord”	/mɔ̃.sɛ.ɲœ.ʁi.ze/
+monseigneurisassions	monseigneuriser	verb	to call one “my Lord”	/mɔ̃.sɛ.ɲœ.ʁi.ze/
+monseigneurisât	monseigneuriser	verb	to call one “my Lord”	/mɔ̃.sɛ.ɲœ.ʁi.ze/
+monseigneurisâtes	monseigneuriser	verb	to call one “my Lord”	/mɔ̃.sɛ.ɲœ.ʁi.ze/
+monseigneurise	monseigneuriser	verb	to call one “my Lord”	/mɔ̃.sɛ.ɲœ.ʁi.ze/
+monseigneurisé	monseigneuriser	verb	to call one “my Lord”	/mɔ̃.sɛ.ɲœ.ʁi.ze/
+monseigneurisée	monseigneurisé	verb	past participle of monseigneuriser
+monseigneurisées	monseigneurisé	verb	past participle of monseigneuriser
+monseigneurisent	monseigneuriser	verb	to call one “my Lord”	/mɔ̃.sɛ.ɲœ.ʁi.ze/
+monseigneuriser		verb	to call one “my Lord”	/mɔ̃.sɛ.ɲœ.ʁi.ze/
+monseigneurisera	monseigneuriser	verb	to call one “my Lord”	/mɔ̃.sɛ.ɲœ.ʁi.ze/
+monseigneuriserai	monseigneuriser	verb	to call one “my Lord”	/mɔ̃.sɛ.ɲœ.ʁi.ze/
+monseigneuriseraient	monseigneuriser	verb	to call one “my Lord”	/mɔ̃.sɛ.ɲœ.ʁi.ze/
+monseigneuriserais	monseigneuriser	verb	to call one “my Lord”	/mɔ̃.sɛ.ɲœ.ʁi.ze/
+monseigneuriserait	monseigneuriser	verb	to call one “my Lord”	/mɔ̃.sɛ.ɲœ.ʁi.ze/
+monseigneuriseras	monseigneuriser	verb	to call one “my Lord”	/mɔ̃.sɛ.ɲœ.ʁi.ze/
+monseigneurisèrent	monseigneuriser	verb	to call one “my Lord”	/mɔ̃.sɛ.ɲœ.ʁi.ze/
+monseigneuriserez	monseigneuriser	verb	to call one “my Lord”	/mɔ̃.sɛ.ɲœ.ʁi.ze/
+monseigneuriseriez	monseigneuriser	verb	to call one “my Lord”	/mɔ̃.sɛ.ɲœ.ʁi.ze/
+monseigneuriserions	monseigneuriser	verb	to call one “my Lord”	/mɔ̃.sɛ.ɲœ.ʁi.ze/
+monseigneuriserons	monseigneuriser	verb	to call one “my Lord”	/mɔ̃.sɛ.ɲœ.ʁi.ze/
+monseigneuriseront	monseigneuriser	verb	to call one “my Lord”	/mɔ̃.sɛ.ɲœ.ʁi.ze/
+monseigneurises	monseigneuriser	verb	to call one “my Lord”	/mɔ̃.sɛ.ɲœ.ʁi.ze/
+monseigneurisés	monseigneurisé	verb	past participle of monseigneuriser
+monseigneurisez	monseigneuriser	verb	to call one “my Lord”	/mɔ̃.sɛ.ɲœ.ʁi.ze/
+monseigneurisiez	monseigneuriser	verb	to call one “my Lord”	/mɔ̃.sɛ.ɲœ.ʁi.ze/
+monseigneurisions	monseigneuriser	verb	to call one “my Lord”	/mɔ̃.sɛ.ɲœ.ʁi.ze/
+monseigneurisons	monseigneuriser	verb	to call one “my Lord”	/mɔ̃.sɛ.ɲœ.ʁi.ze/
+Monselice			Commune d’Italie de la province de Padoue dans la région de Vénétie.
+Monsellato			Nom de famille.
+Monsempron			Ancien nom de la commune française Monsempron-Libos.
+Monsempron-Libos			Commune française, située dans le département du Lot-et-Garonne.
+monsempron-libos		NP	Commune française, située dans le département du Lot-et-Garonne.
+Monsempronnais			Habitant de Monsempron-Libos, commune française située dans le départe
+monsempronnais		N	Habitant de Monsempron-Libos, commune française située dans le départe
+Monsempronnaise			Habitante de Monsempron-Libos, commune française située dans le départ
+monsempronnaise		N	Habitante de Monsempron-Libos, commune française située dans le départ
+Monsempronnaises			Pluriel de Monsempronnaise.
+monsempronnaises		flex-nom	Pluriel de Monsempronnaise.
+Monserie			Nom de famille.
+Monserrato			Commune d’Italie de la ville métropolitaine de Cagliari dans la région
+Monsheim			Commune d’Allemagne, située dans la Rhénanie-Palatinat.
+Mönsheim			Commune d’Allemagne, située dans le Bade-Wurtemberg.
+Monsieur		noun	alternative letter-case form of monsieur Used to show respect	/mə.sjø/
+monsieur		noun	mister, sir (a title or form of address for a man, used with or withou	/mə.sjø/
+monsieur de compagnie			Homme attaché au service d’une dame pour lui tenir compagnie.
+Monsieur de Paris			Le bourreau qui officiait naguère à Paris.
+Monsieur Durand		noun	Joe Bloggs (UK), John Doe (US)	/mə.sjø dy.ʁɑ̃/
+Monsieur est servi			Formule prononcée par un employé de maison pour annoncer que les convi
+monsieur et madame Tout-le-monde			.
+monsieur je-sais-tout		noun	know-it-all	/mə.sjø ʒ(ə).sɛ.tu/
+monsieur Loyal			Homme qui présente un spectacle, généralement un cirque.
+monsieur Muscle			Désigne un homme particulièrement musclé.
+Monsieur Paris-Roubaix			Surnom donné à .
+Monsieur Propre		noun	Mr. Clean	/mə.sjø pʁɔpʁ/
+monsieur Propre	Monsieur Propre	noun	Mr. Clean	/mə.sjø pʁɔpʁ/
+Monsieur Tout-le-Monde			Homme moyen ; simple quidam.
+monsieur Tout-le-monde			N’importe qui, une personne quelconque.
+Monsieur X			N’importe qui, un homme quelconque.
+monsieur-dame		LocN	Salutation ou désignation adressée ou relative à un couple hétérosexue
+monsieurs			, pluriel de monsieur.
+Monsieurs Propres	Monsieur Propre	noun	Mr. Clean	/mə.sjø pʁɔpʁ/
+Monsignor			Évêque italien, ou ecclésiastique italien occupant une charge apparemm
+monsignor
+Monsignore			Évêque italien, ou ecclésiastique italien occupant une charge apparemm
+monsignore
+Monsireigne			Commune française, située dans le département de la Vendée.
+monsireigne		NP	Commune française, située dans le département de la Vendée.
+Monsois			Habitant de Mons, commune française située dans le département de la C
+monsois		N	Habitant de Mons, commune française située dans le département de la C
+Monsoise			Habitante de Mons, commune française située dans le département de la 
+monsoise		N	Habitante de Mons, commune française située dans le département de la 
+Monsoises			Pluriel de Monsoise.
+monsoises		flex-nom	Pluriel de Monsoise.
+Monsols			Commune française, située dans le département du Rhône intégrée à la c
+monsols		NP	Commune française, située dans le département du Rhône.
+Monsoni			Rivière qui débouche dans la à .
+Monsourdi			Habitant de Monsols, commune française située dans le département du R
+monsourdi		N	Habitant de Monsols, commune française située dans le département du R
+Monsourdire			Habitante de Monsols, commune française située dans le département du 
+monsourdire		N	Habitante de Monsols, commune française située dans le département du 
+Monsourdires			Pluriel de Monsourdire.
+monsourdires		flex-nom	Pluriel de Monsourdire.
+Monsourdis			Pluriel de Monsourdi.
+monsourdis		flex-nom	Pluriel de Monsourdi.
+Monstab			Commune d’Allemagne, située dans la Thuringe.
+Monster			Village des Pays-Bas situé dans la commune de Westland.
+Monstera deliciosa			Faux philodendron.
+Monsteriolais			Habitant de Montreuil-sur-Loir, commune française située dans le dépar
+monsteriolais		N	Habitant de Montreuil-sur-Loir, commune française située dans le dépar
+Monsteriolaise			Habitante de Montreuil-sur-Loir, commune française située dans le dépa
+monsteriolaise		N	Habitante de Montreuil-sur-Loir, commune française située dans le dépa
+Monsteriolaises			Pluriel de Monsteriolaise.
+monsteriolaises		flex-nom	Pluriel de Monsteriolaise.
+Monsteroudiare			Habitant de Monsteroux-Milieu, commune française située dans le départ
+monsteroudiare		N	Habitant de Monsteroux-Milieu, commune française située dans le départ
+Monsteroudiares			Pluriel de Monsteroudiare.
+monsteroudiares		flex-nom	Pluriel de Monsteroudiare.
+Monsteroux-Milieu			Commune française, située dans le département de l’Isère.
+monsteroux-milieu		NP	Commune française, située dans le département de l'Isère.
+monstra			Troisième personne du singulier du passé simple de monstrer.
+monstrai			Première personne du singulier du passé simple de monstrer.
+monstraient			Troisième personne du pluriel de l’imparfait de l’indicatif de monstre
+monstrais			Première personne du singulier de l’imparfait de l’indicatif de monstr
+monstrait			Troisième personne du singulier de l’imparfait de l’indicatif de monst
+monstrâmes			Première personne du pluriel du passé simple de monstrer.
+monstrance		N	Pièce d'orfèvrerie religieuse dans laquelle des reliques sont conservé
+monstrances		flex-nom	Féminin pluriel de monstrance.
+monstrant			Participe présent de monstrer.
+monstras			Deuxième personne du singulier du passé simple de monstrer.
+monstrasse			Première personne du singulier de l’imparfait du subjonctif de monstre
+monstrassent			Troisième personne du pluriel de l’imparfait du subjonctif de monstrer
+monstrasses			Deuxième personne du singulier de l’imparfait du subjonctif de monstre
+monstrassiez			Deuxième personne du pluriel de l’imparfait du subjonctif de monstrer.
+monstrassions			Première personne du pluriel de l’imparfait du subjonctif de monstrer.
+monstrât			Troisième personne du singulier de l’imparfait du subjonctif de monstr
+monstrâtes			Deuxième personne du pluriel du passé simple de monstrer.
+monstration		N	Acte d'exposer, de montrer à la vue du public. Barbarisme inconnu des 
+monstrations			Pluriel de monstration.
+monstre		noun	monster	/mɔ̃stʁ/
+monstré			Participe passé du verbe monstrer.
+monstre de foire			Personne malformée que l’on exhibe comme une attraction.
+Monstre de la Caspienne			Surnom donné à un prototype d’avion à effet de sol soviétique des anné
+monstre de Tully			Animal bilatérien fossile à corps souple.
+monstre du loch Ness			Serpent légendaire qui habiterait le loch Ness.
+Monstre en Spaghetti Volant			(Pastafarisme) Dieu de la religion du pastafarisme.
+Monstre en spaghettis volant			Dieu de la religion du pastafarisme.
+monstre marin		noun	sea monster	/mɔ̃s.tʁə ma.ʁɛ̃/
+monstre sacré		noun	giant, celebrity (undisputed authority in a certain field)	/mɔ̃s.tʁə sa.kʁe/
+monstrée			Participe passé féminin singulier de monstrer.
+monstrées			Participe passé féminin pluriel de monstrer.
+monstrent			Troisième personne du pluriel du présent de l’indicatif de monstrer.
+monstrer			Ancienne orthographe de montrer.
+monstrera			Troisième personne du singulier du futur de monstrer.
+monstrerai			Première personne du singulier du futur de monstrer.
+monstreraient			Troisième personne du pluriel du conditionnel présent de monstrer.
+monstrerais			Première personne du singulier du conditionnel présent de monstrer.
+monstrerait			Troisième personne du singulier du conditionnel présent de monstrer.
+monstreras			Deuxième personne du singulier du futur de monstrer.
+monstrèrent			Troisième personne du pluriel du passé simple de monstrer.
+monstrerez			Deuxième personne du pluriel du futur de monstrer.
+monstreriez			Deuxième personne du pluriel du conditionnel présent de monstrer.
+monstrerions			Première personne du pluriel du conditionnel présent de monstrer.
+monstrerons			Première personne du pluriel du futur de monstrer.
+monstreront			Troisième personne du pluriel du futur de monstrer.
+monstres	monstre	noun	monster	/mɔ̃stʁ/
+monstrés			Participe passé masculin pluriel de monstrer.
+monstres de foire			Pluriel de monstre de foire.
+monstres de Tully			Pluriel de monstre de Tully.
+monstres marins	monstre marin	noun	sea monster	/mɔ̃s.tʁə ma.ʁɛ̃/
+monstres sacrés	monstre sacré	noun	giant, celebrity (undisputed authority in a certain field)	/mɔ̃s.tʁə sa.kʁe/
+monstresse			Personne disgracieuse ou difforme.
+monstresses			Pluriel de monstresse.
+Monstreusien			Habitant de Monstreux en Belgique.
+monstreusien			Relatif à Monstreux en Belgique.
+Monstreusienne			Habitante de Monstreux en Belgique.
+Monstreusiennes			Pluriel de Monstreusienne.
+Monstreusiens			Pluriel de Monstreusien.
+Monstreux			Section de la commune de Nivelles en Belgique.
+monstrez			Deuxième personne du pluriel du présent de l’indicatif de monstrer.
+monstrico			Petit monstre.
+monstricos			Pluriel de monstrico.
+monstriez			Deuxième personne du pluriel de l’imparfait de l’indicatif de monstrer
+monstrifia			Troisième personne du singulier du passé simple de monstrifier.
+monstrifiai			Première personne du singulier du passé simple de monstrifier.
+monstrifiaient			Troisième personne du pluriel de l’imparfait de l’indicatif de monstri
+monstrifiais			Première personne du singulier de l’imparfait de l’indicatif de monstr
+monstrifiait			Troisième personne du singulier de l’imparfait de l’indicatif de monst
+monstrifiâmes			Première personne du pluriel du passé simple de monstrifier.
+monstrifiant			Participe présent de monstrifier.
+monstrifias			Deuxième personne du singulier du passé simple de monstrifier.
+monstrifiasse			Première personne du singulier de l’imparfait du subjonctif de monstri
+monstrifiassent			Troisième personne du pluriel de l’imparfait du subjonctif de monstrif
+monstrifiasses			Deuxième personne du singulier de l’imparfait du subjonctif de monstri
+monstrifiassiez			Deuxième personne du pluriel de l’imparfait du subjonctif de monstrifi
+monstrifiassions			Première personne du pluriel de l’imparfait du subjonctif de monstrifi
+monstrifiât			Troisième personne du singulier de l’imparfait du subjonctif de monstr
+monstrifiâtes			Deuxième personne du pluriel du passé simple de monstrifier.
+monstrifie			Première personne du singulier du présent de l’indicatif de monstrifie
+monstrifié			Participe passé masculin singulier de monstrifier.
+monstrifiée			Participe passé féminin singulier de monstrifier.
+monstrifiées			Participe passé féminin pluriel de monstrifier.
+monstrifient			Troisième personne du pluriel du présent de l’indicatif de monstrifier
+monstrifier			Donner un caractère monstrueux à.
+monstrifiera			Troisième personne du singulier du futur de monstrifier.
+monstrifierai			Première personne du singulier du futur de monstrifier.
+monstrifieraient			Troisième personne du pluriel du conditionnel présent de monstrifier.
+monstrifierais			Première personne du singulier du conditionnel présent de monstrifier.
+monstrifierait			Troisième personne du singulier du conditionnel présent de monstrifier
+monstrifieras			Deuxième personne du singulier du futur de monstrifier.
+monstrifièrent			Troisième personne du pluriel du passé simple de monstrifier.
+monstrifierez			Deuxième personne du pluriel du futur de monstrifier.
+monstrifieriez			Deuxième personne du pluriel du conditionnel présent de monstrifier.
+monstrifierions			Première personne du pluriel du conditionnel présent de monstrifier.
+monstrifierons			Première personne du pluriel du futur de monstrifier.
+monstrifieront			Troisième personne du pluriel du futur de monstrifier.
+monstrifies			Deuxième personne du singulier du présent de l’indicatif de monstrifie
+monstrifiés			Participe passé masculin pluriel de monstrifier.
+monstrifiez			Deuxième personne du pluriel du présent de l’indicatif de monstrifier.
+monstrifiiez			Deuxième personne du pluriel de l’imparfait de l’indicatif de monstrif
+monstrifiions			Première personne du pluriel de l’imparfait de l’indicatif de monstrif
+monstrifions			Première personne du pluriel du présent de l’indicatif de monstrifier.
+monstrions			Première personne du pluriel de l’imparfait de l’indicatif de monstrer
+Monstrivalois			Habitant de Mons, commune française située dans le département de l’Hé
+monstrivalois		N	Habitant de Mons, commune française située dans le département de l'Hé
+Monstrivaloise			Habitante de Mons, commune française située dans le département de l’H
+monstrivaloise		N	Habitante de Mons, commune française située dans le département de l'H
+Monstrivaloises			Pluriel de Monstrivaloise.
+monstrivaloises		flex-nom	Pluriel de Monstrivaloise.
+monstrons			Première personne du pluriel du présent de l’indicatif de monstrer.
+monstrueuse	monstrueux	adj	monstrous	/mɔ̃s.tʁy.ø/
+monstrueusement		adv	monstrously
+monstrueuses	monstrueux	adj	monstrous	/mɔ̃s.tʁy.ø/
+monstrueux		adj	monstrous	/mɔ̃s.tʁy.ø/
+monstrueux de Carentan			Variété de poireaux de grande taille.
+monstrueux de Viroflay			Variété d’épinards.
+monstrueux de viroflay		LocN	Variété d'épinards.
+monstruosité		noun	monstrosity	/mɔ̃s.tʁy.o.zi.te/
+monstruosités	monstruosité	noun	monstrosity	/mɔ̃s.tʁy.o.zi.te/
+Monsummano Terme			Commune d’Italie de la province de Pistoia dans la région de Toscane.
+Monsures			Commune française, située dans le département de la Somme.
+monsures		NP	Commune française, située dans le département de la Somme.
+Monsurois			Habitant de Monsures, commune française située dans le département de 
+monsurois		N	Habitant de Monsures, commune française située dans le département de 
+Monsuroise			Habitante de Monsures, commune française située dans le département de
+monsuroise		N	Habitante de Monsures, commune française située dans le département de
+Monsuroises			Pluriel de Monsuroise.
+monsuroises		flex-nom	Pluriel de Monsuroise.
+Monswiller			Commune française, située dans le département du Bas-Rhin.
+monswiller		NP	Commune française, située dans le département du Bas-Rhin.
+Monswillérois			Habitant de Monswiller, commune française située dans le département d
+monswillérois		N	Habitant de Monswiller, commune française située dans le département d
+Monswilléroise			Habitante de Monswiller, commune française située dans le département 
+monswilléroise		N	Habitante de Monswiller, commune française située dans le département 
+Monswilléroises			Pluriel de Monswilléroise.
+monswilléroises		flex-nom	Pluriel de Monswilléroise.

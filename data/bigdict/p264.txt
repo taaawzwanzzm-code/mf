@@ -1,0 +1,1364 @@
+recéant			Vassal soumis à une obligation de résidence.
+recéants			Pluriel de recéant.
+recéda		flex-verb	Troisième personne du singulier du passé simple du verbe recéder.
+recédai		flex-verb	Première personne du singulier du passé simple du verbe recéder.
+recédaient		flex-verb	Troisième personne du pluriel de l'indicatif imparfait du verbe recéde
+recédais		flex-verb	Première personne du singulier de l'indicatif imparfait du verbe recéd
+recédait		flex-verb	Troisième personne du singulier de l'indicatif imparfait du verbe recé
+recédâmes		flex-verb	Première personne du pluriel du passé simple du verbe recéder.
+recédant		flex-verb	Participe présent du verbe recéder.
+recédas		flex-verb	Deuxième personne du singulier du passé simple du verbe recéder.
+recédasse		flex-verb	Première personne du singulier de l'imparfait du subjonctif du verbe r
+recédassent		flex-verb	Troisième personne du pluriel de l'imparfait du subjonctif du verbe re
+recédasses		flex-verb	Deuxième personne du singulier de l'imparfait du subjonctif du verbe r
+recédassiez		flex-verb	Deuxième personne du pluriel de l'imparfait du subjonctif du verbe rec
+recédassions		flex-verb	Première personne du pluriel de l'imparfait du subjonctif du verbe rec
+recédât		flex-verb	Troisième personne du singulier de l'imparfait du subjonctif du verbe 
+recédâtes		flex-verb	Deuxième personne du pluriel du passé simple du verbe recéder.
+recède		flex-verb	Première personne du singulier de l'indicatif présent du verbe recéder
+recédé		flex-verb	Participe passé masculin singulier du verbe recéder.
+recédée		flex-verb	Participe passé féminin singulier du verbe recéder.
+recédées		flex-verb	Participe passé féminin pluriel du verbe recéder.
+recèdent		flex-verb	Troisième personne du pluriel de l'indicatif présent du verbe recéder.
+recéder		V	Rendre à quelqu'un ce qu'il avait cédé auparavant.
+recèdera		flex-verb	Troisième personne du singulier du futur du verbe recéder.
+recédera		flex-verb	Troisième personne du singulier du futur du verbe recéder.
+recèderai		flex-verb	Première personne du singulier du futur du verbe recéder.
+recéderai		flex-verb	Première personne du singulier du futur du verbe recéder.
+recèderaient		flex-verb	Troisième personne du pluriel du conditionnel présent du verbe recéder
+recéderaient		flex-verb	Troisième personne du pluriel du conditionnel présent du verbe recéder
+recèderais		flex-verb	Première personne du singulier du conditionnel présent du verbe recéde
+recéderais		flex-verb	Première personne du singulier du conditionnel présent du verbe recéde
+recèderait		flex-verb	Troisième personne du singulier du conditionnel présent du verbe recéd
+recéderait		flex-verb	Troisième personne du singulier du conditionnel présent du verbe recéd
+recèderas		flex-verb	Deuxième personne du singulier du futur du verbe recéder.
+recéderas		flex-verb	Deuxième personne du singulier du futur du verbe recéder.
+recédèrent		flex-verb	Troisième personne du pluriel du passé simple du verbe recéder.
+recèderez		flex-verb	Deuxième personne du pluriel du futur du verbe recéder.
+recéderez		flex-verb	Deuxième personne du pluriel du futur du verbe recéder.
+recèderiez		flex-verb	Deuxième personne du pluriel du conditionnel présent du verbe recéder.
+recéderiez		flex-verb	Deuxième personne du pluriel du conditionnel présent du verbe recéder.
+recèderions		flex-verb	Première personne du pluriel du conditionnel présent du verbe recéder.
+recéderions		flex-verb	Première personne du pluriel du conditionnel présent du verbe recéder.
+recèderons		flex-verb	Première personne du pluriel du futur du verbe recéder.
+recéderons		flex-verb	Première personne du pluriel du futur du verbe recéder.
+recèderont		flex-verb	Troisième personne du pluriel du futur du verbe recéder.
+recéderont		flex-verb	Troisième personne du pluriel du futur du verbe recéder.
+recèdes		flex-verb	Deuxième personne du singulier de l'indicatif présent du verbe recéder
+recédés		flex-verb	Participe passé masculin pluriel du verbe recéder.
+recédez		flex-verb	Deuxième personne du pluriel de l'indicatif présent du verbe recéder.
+recédiez		flex-verb	Deuxième personne du pluriel de l'indicatif imparfait du verbe recéder
+recédions		flex-verb	Première personne du pluriel de l'indicatif imparfait du verbe recéder
+recédons		flex-verb	Première personne du pluriel de l'indicatif présent du verbe recéder.
+Recéen			Habitant de Recey-sur-Ource, commune française située dans le départem
+recéen		N	Habitant de Recey-sur-Ource, commune française située dans le départem
+Recéenne			Habitante de Recey-sur-Ource, commune française située dans le départe
+recéenne		N	Habitante de Recey-sur-Ource, commune française située dans le départe
+Recéennes			Pluriel de Recéenne.
+recéennes		flex-nom	Pluriel de Recéenne.
+Recéens			Pluriel de Recéen.
+recéens		flex-nom	Pluriel de Recéen.
+receignaient		flex-verb	Troisième personne du pluriel de l'imparfait du verbe receindre.
+receignais		flex-verb	Première personne du singulier de l'imparfait du verbe receindre.
+receignait		flex-verb	Troisième personne du singulier de l'imparfait du verbe receindre.
+receignant		flex-verb	Participe présent du verbe receindre.
+receigne		flex-verb	Première personne du singulier du présent du subjonctif du verbe recei
+receignent		flex-verb	Troisième personne du pluriel du présent de l'indicatif du verbe recei
+receignes		flex-verb	Deuxième personne du singulier du présent du subjonctif du verbe recei
+receignez		flex-verb	Deuxième personne du pluriel de l'indicatif présent du verbe receindre
+receigniez		flex-verb	Deuxième personne du pluriel de l'imparfait du verbe receindre.
+receignîmes		flex-verb	Première personne du pluriel du passé simple du verbe receindre.
+receignions		flex-verb	Première personne du pluriel de l'imparfait du verbe receindre.
+receignirent		flex-verb	Troisième personne du pluriel du passé simple du verbe receindre.
+receignis		flex-verb	Première personne du singulier du passé simple du verbe receindre.
+receignisse		flex-verb	Première personne du singulier de l'imparfait du subjonctif du verbe r
+receignissent		flex-verb	Troisième personne du pluriel de l'imparfait du subjonctif du verbe re
+receignisses		flex-verb	Deuxième personne du singulier de l'imparfait du subjonctif du verbe r
+receignissiez		flex-verb	Deuxième personne du pluriel de l'imparfait du subjonctif du verbe rec
+receignissions		flex-verb	Première personne du pluriel de l'imparfait du subjonctif du verbe rec
+receignit		flex-verb	Troisième personne du singulier du passé simple du verbe receindre.
+receignît		flex-verb	Troisième personne du singulier de l'imparfait du subjonctif du verbe 
+receignîtes		flex-verb	Deuxième personne du pluriel du passé simple du verbe receindre.
+receignons		flex-verb	Première personne du pluriel de l'indicatif présent du verbe receindre
+receindra		flex-verb	Troisième personne du singulier du futur du verbe receindre.
+receindrai		flex-verb	Première personne du singulier du futur du verbe receindre.
+receindraient		flex-verb	Troisième personne du pluriel du conditionnel du verbe receindre.
+receindrais		flex-verb	Première personne du singulier du conditionnel du verbe receindre.
+receindrait		flex-verb	Troisième personne du singulier du conditionnel du verbe receindre.
+receindras		flex-verb	Deuxième personne du singulier du futur du verbe receindre.
+receindre		V	Ceindre de nouveau (une écharpe, une ceinture...).
+receindrez		flex-verb	Deuxième personne du pluriel du futur du verbe receindre.
+receindriez		flex-verb	Deuxième personne du pluriel du conditionnel du verbe receindre.
+receindrions		flex-verb	Première personne du pluriel du conditionnel du verbe receindre.
+receindrons		flex-verb	Première personne du pluriel du futur du verbe receindre.
+receindront		flex-verb	Troisième personne du pluriel du futur du verbe receindre.
+receins		flex-verb	Première personne du singulier de l'indicatif présent du verbe receind
+receint		flex-verb	Participe passé masculin singulier du verbe receindre.
+receinte		flex-verb	Participe passé féminin singulier du verbe receindre.
+receintes		flex-verb	Participe passé féminin pluriel du verbe receindre.
+receints		flex-verb	Participe passé masculin pluriel du verbe receindre.
+receintura		flex-verb	Troisième personne du singulier du passé simple du verbe receinturer.
+receinturai		flex-verb	Première personne du singulier du passé simple du verbe receinturer.
+receinturaient		flex-verb	Troisième personne du pluriel de l'indicatif imparfait du verbe recein
+receinturais		flex-verb	Première personne du singulier de l'indicatif imparfait du verbe recei
+receinturait		flex-verb	Troisième personne du singulier de l'indicatif imparfait du verbe rece
+receinturâmes		flex-verb	Première personne du pluriel du passé simple du verbe receinturer.
+receinturant		flex-verb	Participe présent du verbe receinturer.
+receinturas		flex-verb	Deuxième personne du singulier du passé simple du verbe receinturer.
+receinturasse		flex-verb	Première personne du singulier de l'imparfait du subjonctif du verbe r
+receinturassent		flex-verb	Troisième personne du pluriel de l'imparfait du subjonctif du verbe re
+receinturasses		flex-verb	Deuxième personne du singulier de l'imparfait du subjonctif du verbe r
+receinturassiez		flex-verb	Deuxième personne du pluriel de l'imparfait du subjonctif du verbe rec
+receinturassions		flex-verb	Première personne du pluriel de l'imparfait du subjonctif du verbe rec
+receinturât		flex-verb	Troisième personne du singulier de l'imparfait du subjonctif du verbe 
+receinturâtes		flex-verb	Deuxième personne du pluriel du passé simple du verbe receinturer.
+receinture		flex-verb	Première personne du singulier de l'indicatif présent du verbe receint
+receinturé		flex-verb	Participe passé masculin singulier du verbe receinturer.
+receinturée		flex-verb	Participe passé féminin singulier du verbe receinturer.
+receinturées		flex-verb	Participe passé féminin pluriel du verbe receinturer.
+receinturent		flex-verb	Troisième personne du pluriel de l'indicatif présent du verbe receintu
+receinturer		V	Ceinturer à nouveau.
+receinturera		flex-verb	Troisième personne du singulier du futur du verbe receinturer.
+receinturerai		flex-verb	Première personne du singulier du futur du verbe receinturer.
+receintureraient		flex-verb	Troisième personne du pluriel du conditionnel présent du verbe receint
+receinturerais		flex-verb	Première personne du singulier du conditionnel présent du verbe recein
+receinturerait		flex-verb	Troisième personne du singulier du conditionnel présent du verbe recei
+receintureras		flex-verb	Deuxième personne du singulier du futur du verbe receinturer.
+receinturèrent		flex-verb	Troisième personne du pluriel du passé simple du verbe receinturer.
+receinturerez		flex-verb	Deuxième personne du pluriel du futur du verbe receinturer.
+receintureriez		flex-verb	Deuxième personne du pluriel du conditionnel présent du verbe receintu
+receinturerions		flex-verb	Première personne du pluriel du conditionnel présent du verbe receintu
+receinturerons		flex-verb	Première personne du pluriel du futur du verbe receinturer.
+receintureront		flex-verb	Troisième personne du pluriel du futur du verbe receinturer.
+receintures		flex-verb	Deuxième personne du singulier de l'indicatif présent du verbe receint
+receinturés		flex-verb	Participe passé masculin pluriel du verbe receinturer.
+receinturez		flex-verb	Deuxième personne du pluriel de l'indicatif présent du verbe receintur
+receinturiez		flex-verb	Deuxième personne du pluriel de l'indicatif imparfait du verbe receint
+receinturions		flex-verb	Première personne du pluriel de l'indicatif imparfait du verbe receint
+receinturons		flex-verb	Première personne du pluriel de l'indicatif présent du verbe receintur
+received pronunciation			Prononciation standard britannique de l'anglais.
+recel		noun	fencing, receiving of stolen goods	/ʁə.sɛl/
+recela	receler	verb	to conceal	/ʁə.s(ə).le/
+recéla	recéler	verb	alternative form of receler	/ʁə.se.le/
+recelai	receler	verb	to conceal	/ʁə.s(ə).le/
+recélai	recéler	verb	alternative form of receler	/ʁə.se.le/
+recelaient	receler	verb	to conceal	/ʁə.s(ə).le/
+recélaient	recéler	verb	alternative form of receler	/ʁə.se.le/
+recelais	receler	verb	to conceal	/ʁə.s(ə).le/
+recélais	recéler	verb	alternative form of receler	/ʁə.se.le/
+recelait	receler	verb	to conceal	/ʁə.s(ə).le/
+recélait	recéler	verb	alternative form of receler	/ʁə.se.le/
+recelâmes	receler	verb	to conceal	/ʁə.s(ə).le/
+recélâmes	recéler	verb	alternative form of receler	/ʁə.se.le/
+recelant		verb	present participle of receler
+recélant		verb	present participle of recéler
+recelas	receler	verb	to conceal	/ʁə.s(ə).le/
+recélas	recéler	verb	alternative form of receler	/ʁə.se.le/
+recelasse	receler	verb	to conceal	/ʁə.s(ə).le/
+recélasse	recéler	verb	alternative form of receler	/ʁə.se.le/
+recelassent	receler	verb	to conceal	/ʁə.s(ə).le/
+recélassent	recéler	verb	alternative form of receler	/ʁə.se.le/
+recelasses	receler	verb	to conceal	/ʁə.s(ə).le/
+recélasses	recéler	verb	alternative form of receler	/ʁə.se.le/
+recelassiez	receler	verb	to conceal	/ʁə.s(ə).le/
+recélassiez	recéler	verb	alternative form of receler	/ʁə.se.le/
+recelassions	receler	verb	to conceal	/ʁə.s(ə).le/
+recélassions	recéler	verb	alternative form of receler	/ʁə.se.le/
+recelât	receler	verb	to conceal	/ʁə.s(ə).le/
+recélât	recéler	verb	alternative form of receler	/ʁə.se.le/
+recelâtes	receler	verb	to conceal	/ʁə.s(ə).le/
+recélâtes	recéler	verb	alternative form of receler	/ʁə.se.le/
+recelé		verb	past participle of receler	/ʁə.s(ə).le/
+recèle		verb	inflection of receler:
+recélé		verb	past participle of recéler
+recélébra		flex-verb	Troisième personne du singulier du passé simple du verbe recélébrer.
+recélébrai		flex-verb	Première personne du singulier du passé simple du verbe recélébrer.
+recélébraient		flex-verb	Troisième personne du pluriel de l'indicatif imparfait du verbe recélé
+recélébrais		flex-verb	Première personne du singulier de l'indicatif imparfait du verbe recél
+recélébrait		flex-verb	Troisième personne du singulier de l'indicatif imparfait du verbe recé
+recélébrâmes		flex-verb	Première personne du pluriel du passé simple du verbe recélébrer.
+recélébrant		flex-verb	Participe présent du verbe recélébrer.
+recélébras		flex-verb	Deuxième personne du singulier du passé simple du verbe recélébrer.
+recélébrasse		flex-verb	Première personne du singulier de l'imparfait du subjonctif du verbe r
+recélébrassent		flex-verb	Troisième personne du pluriel de l'imparfait du subjonctif du verbe re
+recélébrasses		flex-verb	Deuxième personne du singulier de l'imparfait du subjonctif du verbe r
+recélébrassiez		flex-verb	Deuxième personne du pluriel de l'imparfait du subjonctif du verbe rec
+recélébrassions		flex-verb	Première personne du pluriel de l'imparfait du subjonctif du verbe rec
+recélébrât		flex-verb	Troisième personne du singulier de l'imparfait du subjonctif du verbe 
+recélébrâtes		flex-verb	Deuxième personne du pluriel du passé simple du verbe recélébrer.
+recélèbre		flex-verb	Première personne du singulier de l'indicatif présent du verbe recéléb
+recélébré		flex-verb	Participe passé masculin singulier du verbe recélébrer.
+recélébrée		flex-verb	Participe passé féminin singulier du verbe recélébrer.
+recélébrées		flex-verb	Participe passé féminin pluriel du verbe recélébrer.
+recélèbrent		flex-verb	Troisième personne du pluriel de l'indicatif présent du verbe recélébr
+recélébrer		V	Célébrer de nouveau.
+recélèbrera		flex-verb	Troisième personne du singulier du futur du verbe recélébrer.
+recélébrera		flex-verb	Troisième personne du singulier du futur du verbe recélébrer.
+recélèbrerai		flex-verb	Première personne du singulier du futur du verbe recélébrer.
+recélébrerai		flex-verb	Première personne du singulier du futur du verbe recélébrer.
+recélèbreraient		flex-verb	Troisième personne du pluriel du conditionnel présent du verbe recéléb
+recélébreraient		flex-verb	Troisième personne du pluriel du conditionnel présent du verbe recéléb
+recélèbrerais		flex-verb	Première personne du singulier du conditionnel présent du verbe recélé
+recélébrerais		flex-verb	Première personne du singulier du conditionnel présent du verbe recélé
+recélèbrerait		flex-verb	Troisième personne du singulier du conditionnel présent du verbe recél
+recélébrerait		flex-verb	Troisième personne du singulier du conditionnel présent du verbe recél
+recélèbreras		flex-verb	Deuxième personne du singulier du futur du verbe recélébrer.
+recélébreras		flex-verb	Deuxième personne du singulier du futur du verbe recélébrer.
+recélébrèrent		flex-verb	Troisième personne du pluriel du passé simple du verbe recélébrer.
+recélèbrerez		flex-verb	Deuxième personne du pluriel du futur du verbe recélébrer.
+recélébrerez		flex-verb	Deuxième personne du pluriel du futur du verbe recélébrer.
+recélèbreriez		flex-verb	Deuxième personne du pluriel du conditionnel présent du verbe recélébr
+recélébreriez		flex-verb	Deuxième personne du pluriel du conditionnel présent du verbe recélébr
+recélèbrerions		flex-verb	Première personne du pluriel du conditionnel présent du verbe recélébr
+recélébrerions		flex-verb	Première personne du pluriel du conditionnel présent du verbe recélébr
+recélèbrerons		flex-verb	Première personne du pluriel du futur du verbe recélébrer.
+recélébrerons		flex-verb	Première personne du pluriel du futur du verbe recélébrer.
+recélèbreront		flex-verb	Troisième personne du pluriel du futur du verbe recélébrer.
+recélébreront		flex-verb	Troisième personne du pluriel du futur du verbe recélébrer.
+recélèbres		flex-verb	Deuxième personne du singulier de l'indicatif présent du verbe recéléb
+recélébrés		flex-verb	Participe passé masculin pluriel du verbe recélébrer.
+recélébrez		flex-verb	Deuxième personne du pluriel de l'indicatif présent du verbe recélébre
+recélébriez		flex-verb	Deuxième personne du pluriel de l'indicatif imparfait du verbe recéléb
+recélébrions		flex-verb	Première personne du pluriel de l'indicatif imparfait du verbe recéléb
+recélébrons		flex-verb	Première personne du pluriel de l'indicatif présent du verbe recélébre
+recelée	recelé	verb	past participle of receler	/ʁə.s(ə).le/
+recélée	recélé	verb	past participle of recéler
+recelées	recelé	verb	past participle of receler	/ʁə.s(ə).le/
+recélées	recélé	verb	past participle of recéler
+recèlement		N	Action de receler.
+recèlements			Pluriel de recèlement.
+recèlent	receler	verb	to conceal	/ʁə.s(ə).le/
+receler		verb	to conceal	/ʁə.s(ə).le/
+recéler	receler	verb	to conceal	/ʁə.s(ə).le/
+recèlera	receler	verb	to conceal	/ʁə.s(ə).le/
+recélera	recéler	verb	alternative form of receler	/ʁə.se.le/
+recèlerai	receler	verb	to conceal	/ʁə.s(ə).le/
+recélerai	recéler	verb	alternative form of receler	/ʁə.se.le/
+recèleraient	receler	verb	to conceal	/ʁə.s(ə).le/
+recéleraient	recéler	verb	alternative form of receler	/ʁə.se.le/
+recèlerais	receler	verb	to conceal	/ʁə.s(ə).le/
+recélerais	recéler	verb	alternative form of receler	/ʁə.se.le/
+recèlerait	receler	verb	to conceal	/ʁə.s(ə).le/
+recélerait	recéler	verb	alternative form of receler	/ʁə.se.le/
+recèleras	receler	verb	to conceal	/ʁə.s(ə).le/
+recéleras	recéler	verb	alternative form of receler	/ʁə.se.le/
+recelèrent	receler	verb	to conceal	/ʁə.s(ə).le/
+recélèrent	recéler	verb	alternative form of receler	/ʁə.se.le/
+recèlerez	receler	verb	to conceal	/ʁə.s(ə).le/
+recélerez	recéler	verb	alternative form of receler	/ʁə.se.le/
+recèleriez	receler	verb	to conceal	/ʁə.s(ə).le/
+recéleriez	recéler	verb	alternative form of receler	/ʁə.se.le/
+recèlerions	receler	verb	to conceal	/ʁə.s(ə).le/
+recélerions	recéler	verb	alternative form of receler	/ʁə.se.le/
+recèlerons	receler	verb	to conceal	/ʁə.s(ə).le/
+recélerons	recéler	verb	alternative form of receler	/ʁə.se.le/
+recèleront	receler	verb	to conceal	/ʁə.s(ə).le/
+recéleront	recéler	verb	alternative form of receler	/ʁə.se.le/
+recelés	recelé	verb	past participle of receler	/ʁə.s(ə).le/
+recèles		verb	second-person singular present indicative/subjunctive of receler
+recélés	recélé	verb	past participle of recéler
+receleur		noun	fence, receiver (someone who hides or buys and sells stolen goods)	/ʁə.s(ə).lœʁ/
+recéleur	receleur	noun	fence, receiver (someone who hides or buys and sells stolen goods)	/ʁə.s(ə).lœʁ/
+receleurs	receleur	noun	fence, receiver (someone who hides or buys and sells stolen goods)	/ʁə.s(ə).lœʁ/
+recéleurs			Pluriel de recéleur.
+receleuse	receleur	noun	fence, receiver (someone who hides or buys and sells stolen goods)	/ʁə.s(ə).lœʁ/
+recéleuse			Celle qui recèle.
+receleuses	receleuse	noun	female equivalent of receleur	/ʁə.s(ə).løz/
+recéleuses			Pluriel de recéleuse.
+recelez	receler	verb	to conceal	/ʁə.s(ə).le/
+recélez	recéler	verb	alternative form of receler	/ʁə.se.le/
+receliez	receler	verb	to conceal	/ʁə.s(ə).le/
+recéliez	recéler	verb	alternative form of receler	/ʁə.se.le/
+recelions	receler	verb	to conceal	/ʁə.s(ə).le/
+recélions	recéler	verb	alternative form of receler	/ʁə.se.le/
+recelons		verb	inflection of receler:
+recélons	recéler	verb	alternative form of receler	/ʁə.se.le/
+recels	recel	noun	fencing, receiving of stolen goods	/ʁə.sɛl/
+receltisa			Troisième personne du singulier du passé simple de receltiser.
+receltisai			Première personne du singulier du passé simple de receltiser.
+receltisaient			Troisième personne du pluriel de l’imparfait de l’indicatif de recelti
+receltisais			Première personne du singulier de l’imparfait de l’indicatif de recelt
+receltisait			Troisième personne du singulier de l’imparfait de l’indicatif de recel
+receltisâmes			Première personne du pluriel du passé simple de receltiser.
+receltisant			Participe présent de receltiser.
+receltisas			Deuxième personne du singulier du passé simple de receltiser.
+receltisasse			Première personne du singulier de l’imparfait du subjonctif de recelti
+receltisassent			Troisième personne du pluriel de l’imparfait du subjonctif de receltis
+receltisasses			Deuxième personne du singulier de l’imparfait du subjonctif de recelti
+receltisassiez			Deuxième personne du pluriel de l’imparfait du subjonctif de receltise
+receltisassions			Première personne du pluriel de l’imparfait du subjonctif de receltise
+receltisât			Troisième personne du singulier de l’imparfait du subjonctif de recelt
+receltisâtes			Deuxième personne du pluriel du passé simple de receltiser.
+receltise			Première personne du singulier du présent de l’indicatif de receltiser
+receltisé			Participe passé masculin singulier de receltiser.
+receltisée			Participe passé féminin singulier de receltiser.
+receltisées			Participe passé féminin pluriel de receltiser.
+receltisent			Troisième personne du pluriel du présent de l’indicatif de receltiser.
+receltiser			Redonner un caractère celtique à.
+receltisera			Troisième personne du singulier du futur de receltiser.
+receltiserai			Première personne du singulier du futur de receltiser.
+receltiseraient			Troisième personne du pluriel du conditionnel présent de receltiser.
+receltiserais			Première personne du singulier du conditionnel présent de receltiser.
+receltiserait			Troisième personne du singulier du conditionnel présent de receltiser.
+receltiseras			Deuxième personne du singulier du futur de receltiser.
+receltisèrent			Troisième personne du pluriel du passé simple de receltiser.
+receltiserez			Deuxième personne du pluriel du futur de receltiser.
+receltiseriez			Deuxième personne du pluriel du conditionnel présent de receltiser.
+receltiserions			Première personne du pluriel du conditionnel présent de receltiser.
+receltiserons			Première personne du pluriel du futur de receltiser.
+receltiseront			Troisième personne du pluriel du futur de receltiser.
+receltises			Deuxième personne du singulier du présent de l’indicatif de receltiser
+receltisés			Participe passé masculin pluriel de receltiser.
+receltisez			Deuxième personne du pluriel du présent de l’indicatif de receltiser.
+receltisiez			Deuxième personne du pluriel de l’imparfait de l’indicatif de receltis
+receltisions			Première personne du pluriel de l’imparfait de l’indicatif de receltis
+receltisons			Première personne du pluriel du présent de l’indicatif de receltiser.
+recémenta		flex-verb	Troisième personne du singulier du passé simple du verbe recémenter.
+recémentai		flex-verb	Première personne du singulier du passé simple du verbe recémenter.
+recémentaient		flex-verb	Troisième personne du pluriel de l'indicatif imparfait du verbe recéme
+recémentais		flex-verb	Première personne du singulier de l'indicatif imparfait du verbe recém
+recémentait		flex-verb	Troisième personne du singulier de l'indicatif imparfait du verbe recé
+recémentâmes		flex-verb	Première personne du pluriel du passé simple du verbe recémenter.
+recémentant		flex-verb	Participe présent du verbe recémenter.
+recémentas		flex-verb	Deuxième personne du singulier du passé simple du verbe recémenter.
+recémentasse		flex-verb	Première personne du singulier de l'imparfait du subjonctif du verbe r
+recémentassent		flex-verb	Troisième personne du pluriel de l'imparfait du subjonctif du verbe re
+recémentasses		flex-verb	Deuxième personne du singulier de l'imparfait du subjonctif du verbe r
+recémentassiez		flex-verb	Deuxième personne du pluriel de l'imparfait du subjonctif du verbe rec
+recémentassions		flex-verb	Première personne du pluriel de l'imparfait du subjonctif du verbe rec
+recémentât		flex-verb	Troisième personne du singulier de l'imparfait du subjonctif du verbe 
+recémentâtes		flex-verb	Deuxième personne du pluriel du passé simple du verbe recémenter.
+recémente		flex-verb	Première personne du singulier de l'indicatif présent du verbe recémen
+recémenté		flex-verb	Participe passé masculin singulier du verbe recémenter.
+recémentée		flex-verb	Participe passé féminin singulier du verbe recémenter.
+recémentées		flex-verb	Participe passé féminin pluriel du verbe recémenter.
+recémentent		flex-verb	Troisième personne du pluriel de l'indicatif présent du verbe recément
+recémenter		V	Cémenter à nouveau.
+recémentera		flex-verb	Troisième personne du singulier du futur du verbe recémenter.
+recémenterai		flex-verb	Première personne du singulier du futur du verbe recémenter.
+recémenteraient		flex-verb	Troisième personne du pluriel du conditionnel présent du verbe recémen
+recémenterais		flex-verb	Première personne du singulier du conditionnel présent du verbe recéme
+recémenterait		flex-verb	Troisième personne du singulier du conditionnel présent du verbe recém
+recémenteras		flex-verb	Deuxième personne du singulier du futur du verbe recémenter.
+recémentèrent		flex-verb	Troisième personne du pluriel du passé simple du verbe recémenter.
+recémenterez		flex-verb	Deuxième personne du pluriel du futur du verbe recémenter.
+recémenteriez		flex-verb	Deuxième personne du pluriel du conditionnel présent du verbe recément
+recémenterions		flex-verb	Première personne du pluriel du conditionnel présent du verbe recément
+recémenterons		flex-verb	Première personne du pluriel du futur du verbe recémenter.
+recémenteront		flex-verb	Troisième personne du pluriel du futur du verbe recémenter.
+recémentes		flex-verb	Deuxième personne du singulier de l'indicatif présent du verbe recémen
+recémentés		flex-verb	Participe passé masculin pluriel du verbe recémenter.
+recémentez		flex-verb	Deuxième personne du pluriel de l'indicatif présent du verbe recémente
+recémentiez		flex-verb	Deuxième personne du pluriel de l'indicatif imparfait du verbe recémen
+recémentions		flex-verb	Première personne du pluriel de l'indicatif imparfait du verbe recémen
+recémentons		flex-verb	Première personne du pluriel de l'indicatif présent du verbe recémente
+récemment		adv	recently	/ʁe.sa.mɑ̃/
+récence		N	Caractère de ce qui est récent.
+recendra		flex-verb	Troisième personne du singulier du passé simple du verbe recendrer.
+recendrai		flex-verb	Première personne du singulier du passé simple du verbe recendrer.
+recendraient		flex-verb	Troisième personne du pluriel de l'indicatif imparfait du verbe recend
+recendrais		flex-verb	Première personne du singulier de l'indicatif imparfait du verbe recen
+recendrait		flex-verb	Troisième personne du singulier de l'indicatif imparfait du verbe rece
+recendrâmes		flex-verb	Première personne du pluriel du passé simple du verbe recendrer.
+recendrant		flex-verb	Participe présent du verbe recendrer.
+recendras		flex-verb	Deuxième personne du singulier du passé simple du verbe recendrer.
+recendrasse		flex-verb	Première personne du singulier de l'imparfait du subjonctif du verbe r
+recendrassent		flex-verb	Troisième personne du pluriel de l'imparfait du subjonctif du verbe re
+recendrasses		flex-verb	Deuxième personne du singulier de l'imparfait du subjonctif du verbe r
+recendrassiez		flex-verb	Deuxième personne du pluriel de l'imparfait du subjonctif du verbe rec
+recendrassions		flex-verb	Première personne du pluriel de l'imparfait du subjonctif du verbe rec
+recendrât		flex-verb	Troisième personne du singulier de l'imparfait du subjonctif du verbe 
+recendrâtes		flex-verb	Deuxième personne du pluriel du passé simple du verbe recendrer.
+recendre		flex-verb	Première personne du singulier de l'indicatif présent du verbe recendr
+recendré		flex-verb	Participe passé masculin singulier du verbe recendrer.
+recendrée		flex-verb	Participe passé féminin singulier du verbe recendrer.
+recendrées		flex-verb	Participe passé féminin pluriel du verbe recendrer.
+recendrent		flex-verb	Troisième personne du pluriel de l'indicatif présent du verbe recendre
+recendrer		V	Cendrer à nouveau.
+recendrera		flex-verb	Troisième personne du singulier du futur du verbe recendrer.
+recendrerai		flex-verb	Première personne du singulier du futur du verbe recendrer.
+recendreraient		flex-verb	Troisième personne du pluriel du conditionnel présent du verbe recendr
+recendrerais		flex-verb	Première personne du singulier du conditionnel présent du verbe recend
+recendrerait		flex-verb	Troisième personne du singulier du conditionnel présent du verbe recen
+recendreras		flex-verb	Deuxième personne du singulier du futur du verbe recendrer.
+recendrèrent		flex-verb	Troisième personne du pluriel du passé simple du verbe recendrer.
+recendrerez		flex-verb	Deuxième personne du pluriel du futur du verbe recendrer.
+recendreriez		flex-verb	Deuxième personne du pluriel du conditionnel présent du verbe recendre
+recendrerions		flex-verb	Première personne du pluriel du conditionnel présent du verbe recendre
+recendrerons		flex-verb	Première personne du pluriel du futur du verbe recendrer.
+recendreront		flex-verb	Troisième personne du pluriel du futur du verbe recendrer.
+recendres		flex-verb	Deuxième personne du singulier de l'indicatif présent du verbe recendr
+recendrés		flex-verb	Participe passé masculin pluriel du verbe recendrer.
+recendrez		flex-verb	Deuxième personne du pluriel de l'indicatif présent du verbe recendrer
+recendriez		flex-verb	Deuxième personne du pluriel de l'indicatif imparfait du verbe recendr
+recendrions		flex-verb	Première personne du pluriel de l'indicatif imparfait du verbe recendr
+recendrons		flex-verb	Première personne du pluriel de l'indicatif présent du verbe recendrer
+récens			Ancien masculin pluriel de récent.
+recensa	recenser	verb	to count
+recensai	recenser	verb	to count
+recensaient	recenser	verb	to count
+recensais	recenser	verb	to count
+recensait	recenser	verb	to count
+recensâmes	recenser	verb	to count
+recensant	recenser	verb	to count
+recensas	recenser	verb	to count
+recensasse	recenser	verb	to count
+recensassent	recenser	verb	to count
+recensasses	recenser	verb	to count
+recensassiez	recenser	verb	to count
+recensassions	recenser	verb	to count
+recensât	recenser	verb	to count
+recensâtes	recenser	verb	to count
+recense	recenser	verb	to count
+recensé	recenser	verb	to count
+recensée	recensé	verb	past participle of recenser	/ʁə.sɑ̃.se/
+recensées	recensé	verb	past participle of recenser	/ʁə.sɑ̃.se/
+recensement		noun	census (official count of members of a population).	/ʁə.sɑ̃s.mɑ̃/
+recensements	recensement	noun	census (official count of members of a population).	/ʁə.sɑ̃s.mɑ̃/
+recensent		verb	third-person plural present indicative/subjunctive of recenser	/ʁə.sɑ̃s/
+recenser		verb	to count
+recensera	recenser	verb	to count
+recenserai	recenser	verb	to count
+recenseraient	recenser	verb	to count
+recenserais	recenser	verb	to count
+recenserait	recenser	verb	to count
+recenseras	recenser	verb	to count
+recensèrent	recenser	verb	to count
+recenserez	recenser	verb	to count
+recenseriez	recenser	verb	to count
+recenserions	recenser	verb	to count
+recenserons	recenser	verb	to count
+recenseront	recenser	verb	to count
+recenses	recenser	verb	to count
+recensés	recensé	verb	past participle of recenser	/ʁə.sɑ̃.se/
+recenseur		noun	census taker, enumerator	/ʁə.sɑ̃.sœʁ/
+recenseurs	recenseur	noun	census taker, enumerator	/ʁə.sɑ̃.sœʁ/
+recenseuse	recenseur	noun	census taker, enumerator	/ʁə.sɑ̃.sœʁ/
+recenseuses	recenseuse	noun	female equivalent of recenseur	/ʁə.sɑ̃.søz/
+recensez	recenser	verb	to count
+recensiez	recenser	verb	to count
+recension		noun	critique, review
+récension			.
+recensions	recension	noun	critique, review
+récensions			Pluriel de récension.
+recensons	recenser	verb	to count
+recensura		flex-verb	Troisième personne du singulier du passé simple du verbe recensurer.
+recensurai		flex-verb	Première personne du singulier du passé simple du verbe recensurer.
+recensuraient		flex-verb	Troisième personne du pluriel de l'indicatif imparfait du verbe recens
+recensurais		flex-verb	Première personne du singulier de l'indicatif imparfait du verbe recen
+recensurait		flex-verb	Troisième personne du singulier de l'indicatif imparfait du verbe rece
+recensurâmes		flex-verb	Première personne du pluriel du passé simple du verbe recensurer.
+recensurant		flex-verb	Participe présent du verbe recensurer.
+recensuras		flex-verb	Deuxième personne du singulier du passé simple du verbe recensurer.
+recensurasse		flex-verb	Première personne du singulier de l'imparfait du subjonctif du verbe r
+recensurassent		flex-verb	Troisième personne du pluriel de l'imparfait du subjonctif du verbe re
+recensurasses		flex-verb	Deuxième personne du singulier de l'imparfait du subjonctif du verbe r
+recensurassiez		flex-verb	Deuxième personne du pluriel de l'imparfait du subjonctif du verbe rec
+recensurassions		flex-verb	Première personne du pluriel de l'imparfait du subjonctif du verbe rec
+recensurât		flex-verb	Troisième personne du singulier de l'imparfait du subjonctif du verbe 
+recensurâtes		flex-verb	Deuxième personne du pluriel du passé simple du verbe recensurer.
+recensure		flex-verb	Première personne du singulier de l'indicatif présent du verbe recensu
+recensuré		flex-verb	Participe passé masculin singulier du verbe recensurer.
+recensurée		flex-verb	Participe passé féminin singulier du verbe recensurer.
+recensurées		flex-verb	Participe passé féminin pluriel du verbe recensurer.
+recensurent		flex-verb	Troisième personne du pluriel de l'indicatif présent du verbe recensur
+recensurer		V	Censurer à nouveau.
+recensurera		flex-verb	Troisième personne du singulier du futur du verbe recensurer.
+recensurerai		flex-verb	Première personne du singulier du futur du verbe recensurer.
+recensureraient		flex-verb	Troisième personne du pluriel du conditionnel présent du verbe recensu
+recensurerais		flex-verb	Première personne du singulier du conditionnel présent du verbe recens
+recensurerait		flex-verb	Troisième personne du singulier du conditionnel présent du verbe recen
+recensureras		flex-verb	Deuxième personne du singulier du futur du verbe recensurer.
+recensurèrent		flex-verb	Troisième personne du pluriel du passé simple du verbe recensurer.
+recensurerez		flex-verb	Deuxième personne du pluriel du futur du verbe recensurer.
+recensureriez		flex-verb	Deuxième personne du pluriel du conditionnel présent du verbe recensur
+recensurerions		flex-verb	Première personne du pluriel du conditionnel présent du verbe recensur
+recensurerons		flex-verb	Première personne du pluriel du futur du verbe recensurer.
+recensureront		flex-verb	Troisième personne du pluriel du futur du verbe recensurer.
+recensures		flex-verb	Deuxième personne du singulier de l'indicatif présent du verbe recensu
+recensurés		flex-verb	Participe passé masculin pluriel du verbe recensurer.
+recensurez		flex-verb	Deuxième personne du pluriel de l'indicatif présent du verbe recensure
+recensuriez		flex-verb	Deuxième personne du pluriel de l'indicatif imparfait du verbe recensu
+recensurions		flex-verb	Première personne du pluriel de l'indicatif imparfait du verbe recensu
+recensurons		flex-verb	Première personne du pluriel de l'indicatif présent du verbe recensure
+récent		adj	recent	/ʁe.sɑ̃/
+récente	récent	adj	recent	/ʁe.sɑ̃/
+récentes	récent	adj	recent	/ʁe.sɑ̃/
+récentisme			Théorie qui affirme que la chronologie universellement admise des fait
+récentismes			Pluriel de récentisme.
+récentiste			Relatif au .
+récentistes			Pluriel de récentiste.
+recentra	recentrer	verb	to refocus
+recentrable			Qui peut être recentré.
+recentrables			Pluriel de recentrable.
+recentrage		noun	refocusing
+recentrages	recentrage	noun	refocusing
+recentrai	recentrer	verb	to refocus
+recentraient	recentrer	verb	to refocus
+recentrais	recentrer	verb	to refocus
+recentrait	recentrer	verb	to refocus
+recentralisa		flex-verb	Troisième personne du singulier du passé simple du verbe recentraliser
+recentralisai		flex-verb	Première personne du singulier du passé simple du verbe recentraliser.
+recentralisaient		flex-verb	Troisième personne du pluriel de l'indicatif imparfait du verbe recent
+recentralisais		flex-verb	Première personne du singulier de l'indicatif imparfait du verbe recen
+recentralisait		flex-verb	Troisième personne du singulier de l'indicatif imparfait du verbe rece
+recentralisâmes		flex-verb	Première personne du pluriel du passé simple du verbe recentraliser.
+recentralisant		flex-verb	Participe présent du verbe recentraliser.
+recentralisas		flex-verb	Deuxième personne du singulier du passé simple du verbe recentraliser.
+recentralisasse		flex-verb	Première personne du singulier de l'imparfait du subjonctif du verbe r
+recentralisassent		flex-verb	Troisième personne du pluriel de l'imparfait du subjonctif du verbe re
+recentralisasses		flex-verb	Deuxième personne du singulier de l'imparfait du subjonctif du verbe r
+recentralisassiez		flex-verb	Deuxième personne du pluriel de l'imparfait du subjonctif du verbe rec
+recentralisassions		flex-verb	Première personne du pluriel de l'imparfait du subjonctif du verbe rec
+recentralisât		flex-verb	Troisième personne du singulier de l'imparfait du subjonctif du verbe 
+recentralisâtes		flex-verb	Deuxième personne du pluriel du passé simple du verbe recentraliser.
+recentralisation			Recentrage.
+recentralisations			Pluriel de recentralisation.
+recentralise		flex-verb	Première personne du singulier de l'indicatif présent du verbe recentr
+recentralisé		flex-verb	Participe passé masculin singulier du verbe recentraliser.
+recentralisée		flex-verb	Participe passé féminin singulier du verbe recentraliser.
+recentralisées		flex-verb	Participe passé féminin pluriel du verbe recentraliser.
+recentralisent		flex-verb	Troisième personne du pluriel de l'indicatif présent du verbe recentra
+recentraliser		V	Centraliser à nouveau.
+recentralisera		flex-verb	Troisième personne du singulier du futur du verbe recentraliser.
+recentraliserai		flex-verb	Première personne du singulier du futur du verbe recentraliser.
+recentraliseraient		flex-verb	Troisième personne du pluriel du conditionnel présent du verbe recentr
+recentraliserais		flex-verb	Première personne du singulier du conditionnel présent du verbe recent
+recentraliserait		flex-verb	Troisième personne du singulier du conditionnel présent du verbe recen
+recentraliseras		flex-verb	Deuxième personne du singulier du futur du verbe recentraliser.
+recentralisèrent		flex-verb	Troisième personne du pluriel du passé simple du verbe recentraliser.
+recentraliserez		flex-verb	Deuxième personne du pluriel du futur du verbe recentraliser.
+recentraliseriez		flex-verb	Deuxième personne du pluriel du conditionnel présent du verbe recentra
+recentraliserions		flex-verb	Première personne du pluriel du conditionnel présent du verbe recentra
+recentraliserons		flex-verb	Première personne du pluriel du futur du verbe recentraliser.
+recentraliseront		flex-verb	Troisième personne du pluriel du futur du verbe recentraliser.
+recentralises		flex-verb	Deuxième personne du singulier de l'indicatif présent du verbe recentr
+recentralisés		flex-verb	Participe passé masculin pluriel du verbe recentraliser.
+recentralisez		flex-verb	Deuxième personne du pluriel de l'indicatif présent du verbe recentral
+recentralisiez		flex-verb	Deuxième personne du pluriel de l'indicatif imparfait du verbe recentr
+recentralisions		flex-verb	Première personne du pluriel de l'indicatif imparfait du verbe recentr
+recentralisons		flex-verb	Première personne du pluriel de l'indicatif présent du verbe recentral
+recentrâmes	recentrer	verb	to refocus
+recentrant	recentrer	verb	to refocus
+recentras	recentrer	verb	to refocus
+recentrasse	recentrer	verb	to refocus
+recentrassent	recentrer	verb	to refocus
+recentrasses	recentrer	verb	to refocus
+recentrassiez	recentrer	verb	to refocus
+recentrassions	recentrer	verb	to refocus
+recentrât	recentrer	verb	to refocus
+recentrâtes	recentrer	verb	to refocus
+recentre		verb	inflection of recentrer:
+recentré	recentrer	verb	to refocus
+recentrée	recentré	verb	past participle of recentrer
+recentrées	recentré	verb	past participle of recentrer
+recentrement			Action de recentrer, ramener vers le centre.
+recentrements			Pluriel de recentrement.
+recentrent	recentrer	verb	to refocus
+recentrer		verb	to refocus
+recentrer le débat		LocV	Revenir à l'essentiel d'un débat et laisser de côté les questions seco
+recentrera	recentrer	verb	to refocus
+recentrerai	recentrer	verb	to refocus
+recentreraient	recentrer	verb	to refocus
+recentrerais	recentrer	verb	to refocus
+recentrerait	recentrer	verb	to refocus
+recentreras	recentrer	verb	to refocus
+recentrèrent	recentrer	verb	to refocus
+recentrerez	recentrer	verb	to refocus
+recentreriez	recentrer	verb	to refocus
+recentrerions	recentrer	verb	to refocus
+recentrerons	recentrer	verb	to refocus
+recentreront	recentrer	verb	to refocus
+recentres		verb	second-person singular present indicative/subjunctive of recentrer
+recentrés	recentré	verb	past participle of recentrer
+recentrez	recentrer	verb	to refocus
+recentriez	recentrer	verb	to refocus
+recentrifuge		flex-verb	Première personne du singulier de l'indicatif présent du verbe recentr
+recentrifugé		flex-verb	Participe passé masculin singulier du verbe recentrifuger.
+recentrifugea		flex-verb	Troisième personne du singulier du passé simple du verbe recentrifuger
+recentrifugeai		flex-verb	Première personne du singulier du passé simple du verbe recentrifuger.
+recentrifugeaient		flex-verb	Troisième personne du pluriel de l'indicatif imparfait du verbe recent
+recentrifugeais		flex-verb	Première personne du singulier de l'indicatif imparfait du verbe recen
+recentrifugeait		flex-verb	Troisième personne du singulier de l'indicatif imparfait du verbe rece
+recentrifugeâmes		flex-verb	Première personne du pluriel du passé simple du verbe recentrifuger.
+recentrifugeant		flex-verb	Participe présent du verbe recentrifuger.
+recentrifugeas		flex-verb	Deuxième personne du singulier du passé simple du verbe recentrifuger.
+recentrifugeasse		flex-verb	Première personne du singulier de l'imparfait du subjonctif du verbe r
+recentrifugeassent		flex-verb	Troisième personne du pluriel de l'imparfait du subjonctif du verbe re
+recentrifugeasses		flex-verb	Deuxième personne du singulier de l'imparfait du subjonctif du verbe r
+recentrifugeassiez		flex-verb	Deuxième personne du pluriel de l'imparfait du subjonctif du verbe rec
+recentrifugeassions		flex-verb	Première personne du pluriel de l'imparfait du subjonctif du verbe rec
+recentrifugeât		flex-verb	Troisième personne du singulier de l'imparfait du subjonctif du verbe 
+recentrifugeâtes		flex-verb	Deuxième personne du pluriel du passé simple du verbe recentrifuger.
+recentrifugée		flex-verb	Participe passé féminin singulier du verbe recentrifuger.
+recentrifugées		flex-verb	Participe passé féminin pluriel du verbe recentrifuger.
+recentrifugent		flex-verb	Troisième personne du pluriel de l'indicatif présent du verbe recentri
+recentrifugeons		flex-verb	Première personne du pluriel de l'indicatif présent du verbe recentrif
+recentrifuger		V	Centrifuger à nouveau.
+recentrifugera		flex-verb	Troisième personne du singulier du futur du verbe recentrifuger.
+recentrifugerai		flex-verb	Première personne du singulier du futur du verbe recentrifuger.
+recentrifugeraient		flex-verb	Troisième personne du pluriel du conditionnel présent du verbe recentr
+recentrifugerais		flex-verb	Première personne du singulier du conditionnel présent du verbe recent
+recentrifugerait		flex-verb	Troisième personne du singulier du conditionnel présent du verbe recen
+recentrifugeras		flex-verb	Deuxième personne du singulier du futur du verbe recentrifuger.
+recentrifugèrent		flex-verb	Troisième personne du pluriel du passé simple du verbe recentrifuger.
+recentrifugerez		flex-verb	Deuxième personne du pluriel du futur du verbe recentrifuger.
+recentrifugeriez		flex-verb	Deuxième personne du pluriel du conditionnel présent du verbe recentri
+recentrifugerions		flex-verb	Première personne du pluriel du conditionnel présent du verbe recentri
+recentrifugerons		flex-verb	Première personne du pluriel du futur du verbe recentrifuger.
+recentrifugeront		flex-verb	Troisième personne du pluriel du futur du verbe recentrifuger.
+recentrifuges		flex-verb	Deuxième personne du singulier de l'indicatif présent du verbe recentr
+recentrifugés		flex-verb	Participe passé masculin pluriel du verbe recentrifuger.
+recentrifugez		flex-verb	Deuxième personne du pluriel de l'indicatif présent du verbe recentrif
+recentrifugiez		flex-verb	Deuxième personne du pluriel de l'indicatif imparfait du verbe recentr
+recentrifugions		flex-verb	Première personne du pluriel de l'indicatif imparfait du verbe recentr
+recentrions	recentrer	verb	to refocus
+recentrisa		flex-verb	Troisième personne du singulier du passé simple du verbe recentriser.
+recentrisai		flex-verb	Première personne du singulier du passé simple du verbe recentriser.
+recentrisaient		flex-verb	Troisième personne du pluriel de l'indicatif imparfait du verbe recent
+recentrisais		flex-verb	Première personne du singulier de l'indicatif imparfait du verbe recen
+recentrisait		flex-verb	Troisième personne du singulier de l'indicatif imparfait du verbe rece
+recentrisâmes		flex-verb	Première personne du pluriel du passé simple du verbe recentriser.
+recentrisant		flex-verb	Participe présent du verbe recentriser.
+recentrisas		flex-verb	Deuxième personne du singulier du passé simple du verbe recentriser.
+recentrisasse		flex-verb	Première personne du singulier de l'imparfait du subjonctif du verbe r
+recentrisassent		flex-verb	Troisième personne du pluriel de l'imparfait du subjonctif du verbe re
+recentrisasses		flex-verb	Deuxième personne du singulier de l'imparfait du subjonctif du verbe r
+recentrisassiez		flex-verb	Deuxième personne du pluriel de l'imparfait du subjonctif du verbe rec
+recentrisassions		flex-verb	Première personne du pluriel de l'imparfait du subjonctif du verbe rec
+recentrisât		flex-verb	Troisième personne du singulier de l'imparfait du subjonctif du verbe 
+recentrisâtes		flex-verb	Deuxième personne du pluriel du passé simple du verbe recentriser.
+recentrise		flex-verb	Première personne du singulier de l'indicatif présent du verbe recentr
+recentrisé		flex-verb	Participe passé masculin singulier du verbe recentriser.
+recentrisée		flex-verb	Participe passé féminin singulier du verbe recentriser.
+recentrisées		flex-verb	Participe passé féminin pluriel du verbe recentriser.
+recentrisent		flex-verb	Troisième personne du pluriel de l'indicatif présent du verbe recentri
+recentriser		V	Centriser à nouveau.
+recentrisera		flex-verb	Troisième personne du singulier du futur du verbe recentriser.
+recentriserai		flex-verb	Première personne du singulier du futur du verbe recentriser.
+recentriseraient		flex-verb	Troisième personne du pluriel du conditionnel présent du verbe recentr
+recentriserais		flex-verb	Première personne du singulier du conditionnel présent du verbe recent
+recentriserait		flex-verb	Troisième personne du singulier du conditionnel présent du verbe recen
+recentriseras		flex-verb	Deuxième personne du singulier du futur du verbe recentriser.
+recentrisèrent		flex-verb	Troisième personne du pluriel du passé simple du verbe recentriser.
+recentriserez		flex-verb	Deuxième personne du pluriel du futur du verbe recentriser.
+recentriseriez		flex-verb	Deuxième personne du pluriel du conditionnel présent du verbe recentri
+recentriserions		flex-verb	Première personne du pluriel du conditionnel présent du verbe recentri
+recentriserons		flex-verb	Première personne du pluriel du futur du verbe recentriser.
+recentriseront		flex-verb	Troisième personne du pluriel du futur du verbe recentriser.
+recentrises		flex-verb	Deuxième personne du singulier de l'indicatif présent du verbe recentr
+recentrisés		flex-verb	Participe passé masculin pluriel du verbe recentriser.
+recentrisez		flex-verb	Deuxième personne du pluriel de l'indicatif présent du verbe recentris
+recentrisiez		flex-verb	Deuxième personne du pluriel de l'indicatif imparfait du verbe recentr
+recentrisions		flex-verb	Première personne du pluriel de l'indicatif imparfait du verbe recentr
+recentrisons		flex-verb	Première personne du pluriel de l'indicatif présent du verbe recentris
+recentrons	recentrer	verb	to refocus
+récents	récent	adj	recent	/ʁe.sɑ̃/
+Recep			Prénom masculin.
+récep			Réception (bureau ou service).
+recepa		flex-verb	Troisième personne du singulier du passé simple du verbe receper.
+recépa		flex-verb	Troisième personne du singulier du passé simple du verbe recéper.
+recepage		N	Action de receper ou résultat de cette action.
+recépage
+recepages			Pluriel de recepage.
+recépages		flex-nom	Masculin pluriel de recépage.
+recepai		flex-verb	Première personne du singulier du passé simple du verbe receper.
+recépai		flex-verb	Première personne du singulier du passé simple du verbe recéper.
+recepaient		flex-verb	Troisième personne du pluriel de l'indicatif imparfait du verbe recepe
+recépaient		flex-verb	Troisième personne du pluriel de l'indicatif imparfait du verbe recépe
+recepais		flex-verb	Première personne du singulier de l'indicatif imparfait du verbe recep
+recépais		flex-verb	Première personne du singulier de l'indicatif imparfait du verbe recép
+recepait		flex-verb	Troisième personne du singulier de l'indicatif imparfait du verbe rece
+recépait		flex-verb	Troisième personne du singulier de l'indicatif imparfait du verbe recé
+recepâmes		flex-verb	Première personne du pluriel du passé simple du verbe receper.
+recépâmes		flex-verb	Première personne du pluriel du passé simple du verbe recéper.
+recepant		flex-verb	Participe présent du verbe receper.
+recépant		flex-verb	Participe présent du verbe recéper.
+recepas		flex-verb	Deuxième personne du singulier du passé simple du verbe receper.
+recépas		flex-verb	Deuxième personne du singulier du passé simple du verbe recéper.
+recepasse		flex-verb	Première personne du singulier de l'imparfait du subjonctif du verbe r
+recépasse		flex-verb	Première personne du singulier de l'imparfait du subjonctif du verbe r
+recepassent		flex-verb	Troisième personne du pluriel de l'imparfait du subjonctif du verbe re
+recépassent		flex-verb	Troisième personne du pluriel de l'imparfait du subjonctif du verbe re
+recepasses		flex-verb	Deuxième personne du singulier de l'imparfait du subjonctif du verbe r
+recépasses		flex-verb	Deuxième personne du singulier de l'imparfait du subjonctif du verbe r
+recepassiez		flex-verb	Deuxième personne du pluriel de l'imparfait du subjonctif du verbe rec
+recépassiez		flex-verb	Deuxième personne du pluriel de l'imparfait du subjonctif du verbe rec
+recepassions		flex-verb	Première personne du pluriel de l'imparfait du subjonctif du verbe rec
+recépassions		flex-verb	Première personne du pluriel de l'imparfait du subjonctif du verbe rec
+recepât		flex-verb	Troisième personne du singulier de l'imparfait du subjonctif du verbe 
+recépât		flex-verb	Troisième personne du singulier de l'imparfait du subjonctif du verbe 
+recepâtes		flex-verb	Deuxième personne du pluriel du passé simple du verbe receper.
+recépâtes		flex-verb	Deuxième personne du pluriel du passé simple du verbe recéper.
+recepé		flex-verb	Du verbe receper.
+recèpe		flex-verb	Première personne du singulier de l'indicatif présent du verbe receper
+recépé		flex-verb	Participe passé masculin singulier du verbe recéper.
+recepée		N	Partie d'un bois qu'on a recepée.
+recépée		flex-verb	Participe passé féminin singulier du verbe recéper.
+recepées		flex-verb	Participe passé féminin pluriel du verbe receper.
+recépées		flex-verb	Participe passé féminin pluriel du verbe recéper.
+recepement		N	Action de receper des pieux.
+recèpent		flex-verb	Troisième personne du pluriel de l'indicatif présent du verbe receper.
+receper		V	Couper au pied les ceps de vigne afin qu'ils poussent mieux.
+recéper		V	Variante du verbe receper.
+recèpera		flex-verb	Troisième personne du singulier du futur du verbe receper.
+recépera		flex-verb	Troisième personne du singulier du futur du verbe recéper.
+recèperai		flex-verb	Première personne du singulier du futur du verbe receper.
+recéperai		flex-verb	Première personne du singulier du futur du verbe recéper.
+recèperaient		flex-verb	Troisième personne du pluriel du conditionnel présent du verbe receper
+recéperaient		flex-verb	Troisième personne du pluriel du conditionnel présent du verbe recéper
+recèperais		flex-verb	Première personne du singulier du conditionnel présent du verbe recepe
+recéperais		flex-verb	Première personne du singulier du conditionnel présent du verbe recépe
+recèperait		flex-verb	Troisième personne du singulier du conditionnel présent du verbe recep
+recéperait		flex-verb	Troisième personne du singulier du conditionnel présent du verbe recép
+recèperas		flex-verb	Deuxième personne du singulier du futur du verbe receper.
+recéperas		flex-verb	Deuxième personne du singulier du futur du verbe recéper.
+recepèrent		flex-verb	Troisième personne du pluriel du passé simple du verbe receper.
+recépèrent		flex-verb	Troisième personne du pluriel du passé simple du verbe recéper.
+recèperez		flex-verb	Deuxième personne du pluriel du futur du verbe receper.
+recéperez		flex-verb	Deuxième personne du pluriel du futur du verbe recéper.
+recèperiez		flex-verb	Deuxième personne du pluriel du conditionnel présent du verbe receper.
+recéperiez		flex-verb	Deuxième personne du pluriel du conditionnel présent du verbe recéper.
+recèperions		flex-verb	Première personne du pluriel du conditionnel présent du verbe receper.
+recéperions		flex-verb	Première personne du pluriel du conditionnel présent du verbe recéper.
+recèperons		flex-verb	Première personne du pluriel du futur du verbe receper.
+recéperons		flex-verb	Première personne du pluriel du futur du verbe recéper.
+recèperont		flex-verb	Troisième personne du pluriel du futur du verbe receper.
+recéperont		flex-verb	Troisième personne du pluriel du futur du verbe recéper.
+recepés		flex-verb	Participe passé masculin pluriel du verbe receper.
+recèpes		flex-verb	Deuxième personne du singulier de l'indicatif présent du verbe receper
+recépés		flex-verb	Participe passé masculin pluriel du verbe recéper.
+recepez		flex-verb	Deuxième personne du pluriel de l'indicatif présent du verbe receper.
+recépez		flex-verb	Deuxième personne du pluriel de l'indicatif présent du verbe recéper.
+recéphalisa			Troisième personne du singulier du passé simple du verbe recéphaliser.
+recéphalisai			Première personne du singulier du passé simple du verbe recéphaliser.
+recéphalisaient			Troisième personne du pluriel de l’indicatif imparfait du verbe recéph
+recéphalisais			Première personne du singulier de l’indicatif imparfait du verbe recép
+recéphalisait			Troisième personne du singulier de l’indicatif imparfait du verbe recé
+recéphalisâmes			Première personne du pluriel du passé simple du verbe recéphaliser.
+recéphalisant			Participe présent du verbe recéphaliser.
+recéphalisas			Deuxième personne du singulier du passé simple du verbe recéphaliser.
+recéphalisasse			Première personne du singulier de l’imparfait du subjonctif du verbe r
+recéphalisassent			Troisième personne du pluriel de l’imparfait du subjonctif du verbe re
+recéphalisasses			Deuxième personne du singulier de l’imparfait du subjonctif du verbe r
+recéphalisassiez			Deuxième personne du pluriel de l’imparfait du subjonctif du verbe rec
+recéphalisassions			Première personne du pluriel de l’imparfait du subjonctif du verbe rec
+recéphalisât			Troisième personne du singulier de l’imparfait du subjonctif du verbe 
+recéphalisâtes			Deuxième personne du pluriel du passé simple du verbe recéphaliser.
+recéphalise			Première personne du singulier de l’indicatif présent du verbe recépha
+recéphalisé			Participe passé masculin singulier du verbe recéphaliser.
+recéphalisée			Participe passé féminin singulier du verbe recéphaliser.
+recéphalisées			Participe passé féminin pluriel du verbe recéphaliser.
+recéphalisent			Troisième personne du pluriel de l’indicatif présent du verbe recéphal
+recéphaliser			Céphaliser à nouveau.
+recéphalisera			Troisième personne du singulier du futur du verbe recéphaliser.
+recéphaliserai			Première personne du singulier du futur du verbe recéphaliser.
+recéphaliseraient			Troisième personne du pluriel du conditionnel présent du verbe recépha
+recéphaliserais			Première personne du singulier du conditionnel présent du verbe recéph
+recéphaliserait			Troisième personne du singulier du conditionnel présent du verbe recép
+recéphaliseras			Deuxième personne du singulier du futur du verbe recéphaliser.
+recéphalisèrent			Troisième personne du pluriel du passé simple du verbe recéphaliser.
+recéphaliserez			Deuxième personne du pluriel du futur du verbe recéphaliser.
+recéphaliseriez			Deuxième personne du pluriel du conditionnel présent du verbe recéphal
+recéphaliserions			Première personne du pluriel du conditionnel présent du verbe recéphal
+recéphaliserons			Première personne du pluriel du futur du verbe recéphaliser.
+recéphaliseront			Troisième personne du pluriel du futur du verbe recéphaliser.
+recéphalises			Deuxième personne du singulier de l’indicatif présent du verbe recépha
+recéphalisés			Participe passé masculin pluriel du verbe recéphaliser.
+recéphalisez			Deuxième personne du pluriel de l’indicatif présent du verbe recéphali
+recéphalisiez			Deuxième personne du pluriel de l’indicatif imparfait du verbe recépha
+recéphalisions			Première personne du pluriel de l’indicatif imparfait du verbe recépha
+recéphalisons			Première personne du pluriel de l’indicatif présent du verbe recéphali
+recepiez		flex-verb	Deuxième personne du pluriel de l'indicatif imparfait du verbe receper
+recépiez		flex-verb	Deuxième personne du pluriel de l'indicatif imparfait du verbe recéper
+recepions		flex-verb	Première personne du pluriel de l'indicatif imparfait du verbe receper
+recépions		flex-verb	Première personne du pluriel de l'indicatif imparfait du verbe recéper
+recepissé			.
+récépissé		noun	receipt	/ʁe.se.pi.se/
+recepissés			Pluriel de recepissé.
+récépissés	récépissé	noun	receipt	/ʁe.se.pi.se/
+recepons		flex-verb	Première personne du pluriel de l'indicatif présent du verbe receper.
+recépons		flex-verb	Première personne du pluriel de l'indicatif présent du verbe recéper.
+réceps			Pluriel de récep.
+réceptacle		noun	receptacle
+réceptacle floral		LocN	Ensemble constitué par l'extrémité plus ou moins élargie du pédoncule 
+réceptacles	réceptacle	noun	receptacle
+réceptaculaire		Adj	Qui est placé sur le réceptacle, qui a rapport au réceptacle.
+réceptaculaires			Pluriel de réceptaculaire.
+réceptaire			Recueil de recettes.
+réceptaires			Pluriel de réceptaire.
+récepteur		noun	receiver
+récepteur à bande latérale unique		LocN	Audiovisuel Récepteur capable de recevoir les émissions à bande latéra
+récepteur BLU			Récepteur à bande latérale unique.
+récepteur de fusion sélective			Récepteur transmembranaire de fusion sélective.
+récepteur de mort			Récepteur de mort cellulaire
+récepteur de mort cellulaire			Protéine transmembranaire ubiquitaire qui, grâce à son domaine extrace
+récepteur sensoriel			Structure interne permettant à l’organisme de réagir à des stimuli.
+récepteur transmembranaire			Récepteur traversant la membrane plasmique et comportant une partie ex
+récepteur transmembranaire de fusion sélective			Récepteur transmembranaire assurant la fusion d’une membrane donneuse 
+récepteurs	récepteur	noun	receiver
+récepteurs à bande latérale unique			Pluriel de récepteur à bande latérale unique.
+récepteurs BLU			Pluriel de récepteur BLU.
+récepteurs de fusion sélective			Pluriel de récepteur de fusion sélective.
+récepteurs de mort			Pluriel de récepteur de mort.
+récepteurs de mort cellulaire			Pluriel de récepteur de mort cellulaire.
+récepteurs sensoriels			Pluriel de récepteur sensoriel.
+récepteurs transmembranaires			Pluriel de récepteur transmembranaire.
+récepteurs transmembranaires de fusion sélective			Pluriel de récepteur transmembranaire de fusion sélective.
+réceptibilité		N	Qualité de ce qui peut être reçu.
+réceptibilités			Pluriel de réceptibilité.
+réceptible			Recevable, qui reçoit.
+réceptibles			Pluriel de réceptible.
+réceptice			Qualifie un acte juridique unilatéral qui ne produit ses effets qu’à s
+réceptices			Pluriel de réceptice.
+réceptif		adj	receptive
+réceptifs	réceptif	adj	receptive
+réception		noun	reception (action of receiving)	/ʁe.sɛp.sjɔ̃/
+réception provisoire			Ensemble des procédures et des opérations préalables à la mise en serv
+réception-cadeaux			Célébration où l’on emmène des cadeaux en l’honneur d’une future maman
+réceptionna	réceptionner	verb	to take delivery of	/ʁe.sɛp.sjɔ.ne/
+réceptionnai	réceptionner	verb	to take delivery of	/ʁe.sɛp.sjɔ.ne/
+réceptionnaient	réceptionner	verb	to take delivery of	/ʁe.sɛp.sjɔ.ne/
+réceptionnaire		noun	receiving (goods in) clerk
+réceptionnaires	réceptionnaire	noun	receiving (goods in) clerk
+réceptionnais	réceptionner	verb	to take delivery of	/ʁe.sɛp.sjɔ.ne/
+réceptionnait	réceptionner	verb	to take delivery of	/ʁe.sɛp.sjɔ.ne/
+réceptionnâmes	réceptionner	verb	to take delivery of	/ʁe.sɛp.sjɔ.ne/
+réceptionnant		verb	present participle of réceptionner
+réceptionnas	réceptionner	verb	to take delivery of	/ʁe.sɛp.sjɔ.ne/
+réceptionnasse	réceptionner	verb	to take delivery of	/ʁe.sɛp.sjɔ.ne/
+réceptionnassent	réceptionner	verb	to take delivery of	/ʁe.sɛp.sjɔ.ne/
+réceptionnasses	réceptionner	verb	to take delivery of	/ʁe.sɛp.sjɔ.ne/
+réceptionnassiez	réceptionner	verb	to take delivery of	/ʁe.sɛp.sjɔ.ne/
+réceptionnassions	réceptionner	verb	to take delivery of	/ʁe.sɛp.sjɔ.ne/
+réceptionnât	réceptionner	verb	to take delivery of	/ʁe.sɛp.sjɔ.ne/
+réceptionnâtes	réceptionner	verb	to take delivery of	/ʁe.sɛp.sjɔ.ne/
+réceptionne		verb	inflection of réceptionner:
+réceptionné		verb	past participle of réceptionner
+réceptionnée	réceptionné	verb	past participle of réceptionner
+réceptionnées	réceptionné	verb	past participle of réceptionner
+réceptionnent	réceptionner	verb	to take delivery of	/ʁe.sɛp.sjɔ.ne/
+réceptionner		verb	to take delivery of	/ʁe.sɛp.sjɔ.ne/
+réceptionnera	réceptionner	verb	to take delivery of	/ʁe.sɛp.sjɔ.ne/
+réceptionnerai	réceptionner	verb	to take delivery of	/ʁe.sɛp.sjɔ.ne/
+réceptionneraient	réceptionner	verb	to take delivery of	/ʁe.sɛp.sjɔ.ne/
+réceptionnerais	réceptionner	verb	to take delivery of	/ʁe.sɛp.sjɔ.ne/
+réceptionnerait	réceptionner	verb	to take delivery of	/ʁe.sɛp.sjɔ.ne/
+réceptionneras	réceptionner	verb	to take delivery of	/ʁe.sɛp.sjɔ.ne/
+réceptionnèrent	réceptionner	verb	to take delivery of	/ʁe.sɛp.sjɔ.ne/
+réceptionnerez	réceptionner	verb	to take delivery of	/ʁe.sɛp.sjɔ.ne/
+réceptionneriez	réceptionner	verb	to take delivery of	/ʁe.sɛp.sjɔ.ne/
+réceptionnerions	réceptionner	verb	to take delivery of	/ʁe.sɛp.sjɔ.ne/
+réceptionnerons	réceptionner	verb	to take delivery of	/ʁe.sɛp.sjɔ.ne/
+réceptionneront	réceptionner	verb	to take delivery of	/ʁe.sɛp.sjɔ.ne/
+réceptionnes	réceptionner	verb	to take delivery of	/ʁe.sɛp.sjɔ.ne/
+réceptionnés	réceptionné	verb	past participle of réceptionner
+réceptionneur-attaquant			Joueur de volley-ball spécialisé dans la réception et l’attaque.
+réceptionneurs-attaquants			Pluriel de réceptionneur-attaquant.
+réceptionnez	réceptionner	verb	to take delivery of	/ʁe.sɛp.sjɔ.ne/
+réceptionniez	réceptionner	verb	to take delivery of	/ʁe.sɛp.sjɔ.ne/
+réceptionnions	réceptionner	verb	to take delivery of	/ʁe.sɛp.sjɔ.ne/
+réceptionniste		noun	receptionist	/ʁe.sɛp.sjɔ.nist/
+réceptionnistes	réceptionniste	noun	receptionist	/ʁe.sɛp.sjɔ.nist/
+réceptionnons	réceptionner	verb	to take delivery of	/ʁe.sɛp.sjɔ.ne/
+réceptions	réception	noun	reception (action of receiving)	/ʁe.sɛp.sjɔ̃/
+réceptions provisoires			Pluriel de réception provisoire.
+réceptive	réceptif	adj	receptive
+réceptives	réceptif	adj	receptive
+réceptivité		noun	receptivity, receptiveness	/ʁe.sɛp.ti.vi.te/
+réceptivités	réceptivité	noun	receptivity, receptiveness	/ʁe.sɛp.ti.vi.te/
+réceptrice		flex-adj	Féminin singulier de récepteur.
+réceptrices		flex-adj	Féminin pluriel de récepteur.
+recéramisa			Troisième personne du singulier du passé simple du verbe recéramiser.
+recéramisai			Première personne du singulier du passé simple du verbe recéramiser.
+recéramisaient			Troisième personne du pluriel de l’indicatif imparfait du verbe recéra
+recéramisais			Première personne du singulier de l’indicatif imparfait du verbe recér
+recéramisait			Troisième personne du singulier de l’indicatif imparfait du verbe recé
+recéramisâmes			Première personne du pluriel du passé simple du verbe recéramiser.
+recéramisant			Participe présent du verbe recéramiser.
+recéramisas			Deuxième personne du singulier du passé simple du verbe recéramiser.
+recéramisasse			Première personne du singulier de l’imparfait du subjonctif du verbe r
+recéramisassent			Troisième personne du pluriel de l’imparfait du subjonctif du verbe re
+recéramisasses			Deuxième personne du singulier de l’imparfait du subjonctif du verbe r
+recéramisassiez			Deuxième personne du pluriel de l’imparfait du subjonctif du verbe rec
+recéramisassions			Première personne du pluriel de l’imparfait du subjonctif du verbe rec
+recéramisât			Troisième personne du singulier de l’imparfait du subjonctif du verbe 
+recéramisâtes			Deuxième personne du pluriel du passé simple du verbe recéramiser.
+recéramise			Première personne du singulier de l’indicatif présent du verbe recéram
+recéramisé			Participe passé masculin singulier du verbe recéramiser.
+recéramisée			Participe passé féminin singulier du verbe recéramiser.
+recéramisées			Participe passé féminin pluriel du verbe recéramiser.
+recéramisent			Troisième personne du pluriel de l’indicatif présent du verbe recérami
+recéramiser			Céramiser à nouveau.
+recéramisera			Troisième personne du singulier du futur du verbe recéramiser.
+recéramiserai			Première personne du singulier du futur du verbe recéramiser.
+recéramiseraient			Troisième personne du pluriel du conditionnel présent du verbe recéram
+recéramiserais			Première personne du singulier du conditionnel présent du verbe recéra
+recéramiserait			Troisième personne du singulier du conditionnel présent du verbe recér
+recéramiseras			Deuxième personne du singulier du futur du verbe recéramiser.
+recéramisèrent			Troisième personne du pluriel du passé simple du verbe recéramiser.
+recéramiserez			Deuxième personne du pluriel du futur du verbe recéramiser.
+recéramiseriez			Deuxième personne du pluriel du conditionnel présent du verbe recérami
+recéramiserions			Première personne du pluriel du conditionnel présent du verbe recérami
+recéramiserons			Première personne du pluriel du futur du verbe recéramiser.
+recéramiseront			Troisième personne du pluriel du futur du verbe recéramiser.
+recéramises			Deuxième personne du singulier de l’indicatif présent du verbe recéram
+recéramisés			Participe passé masculin pluriel du verbe recéramiser.
+recéramisez			Deuxième personne du pluriel de l’indicatif présent du verbe recéramis
+recéramisiez			Deuxième personne du pluriel de l’indicatif imparfait du verbe recéram
+recéramisions			Première personne du pluriel de l’indicatif imparfait du verbe recéram
+recéramisons			Première personne du pluriel de l’indicatif présent du verbe recéramis
+recercelé		Adj	Croix dont les bras se terminent en deux pointes recourbées en volute.
+recercelée		flex-adj	Féminin de recercelé.
+recercelées			Féminin pluriel de recercelé.
+recercelés			Masculin pluriel de recercelé.
+recercla		flex-verb	Troisième personne du singulier du passé simple du verbe recercler.
+recerclage		N	Action de recercler.
+recerclages			Pluriel de recerclage.
+recerclai		flex-verb	Première personne du singulier du passé simple du verbe recercler.
+recerclaient		flex-verb	Troisième personne du pluriel de l'indicatif imparfait du verbe recerc
+recerclais		flex-verb	Première personne du singulier de l'indicatif imparfait du verbe recer
+recerclait		flex-verb	Troisième personne du singulier de l'indicatif imparfait du verbe rece
+recerclâmes		flex-verb	Première personne du pluriel du passé simple du verbe recercler.
+recerclant		flex-verb	Participe présent du verbe recercler.
+recerclas		flex-verb	Deuxième personne du singulier du passé simple du verbe recercler.
+recerclasse		flex-verb	Première personne du singulier de l'imparfait du subjonctif du verbe r
+recerclassent		flex-verb	Troisième personne du pluriel de l'imparfait du subjonctif du verbe re
+recerclasses		flex-verb	Deuxième personne du singulier de l'imparfait du subjonctif du verbe r
+recerclassiez		flex-verb	Deuxième personne du pluriel de l'imparfait du subjonctif du verbe rec
+recerclassions		flex-verb	Première personne du pluriel de l'imparfait du subjonctif du verbe rec
+recerclât		flex-verb	Troisième personne du singulier de l'imparfait du subjonctif du verbe 
+recerclâtes		flex-verb	Deuxième personne du pluriel du passé simple du verbe recercler.
+recercle		flex-verb	Première personne du singulier de l'indicatif présent du verbe recercl
+recerclé		flex-verb	Du verbe recercler.
+recerclée		flex-verb	Participe passé féminin singulier du verbe recercler.
+recerclées		flex-verb	Participe passé féminin pluriel du verbe recercler.
+recerclent		flex-verb	Troisième personne du pluriel de l'indicatif présent du verbe recercle
+recercler		V	Mettre de nouveaux cercles
+recerclera		flex-verb	Troisième personne du singulier du futur du verbe recercler.
+recerclerai		flex-verb	Première personne du singulier du futur du verbe recercler.
+recercleraient		flex-verb	Troisième personne du pluriel du conditionnel présent du verbe recercl
+recerclerais		flex-verb	Première personne du singulier du conditionnel présent du verbe recerc
+recerclerait		flex-verb	Troisième personne du singulier du conditionnel présent du verbe recer
+recercleras		flex-verb	Deuxième personne du singulier du futur du verbe recercler.
+recerclèrent		flex-verb	Troisième personne du pluriel du passé simple du verbe recercler.
+recerclerez		flex-verb	Deuxième personne du pluriel du futur du verbe recercler.
+recercleriez		flex-verb	Deuxième personne du pluriel du conditionnel présent du verbe recercle
+recerclerions		flex-verb	Première personne du pluriel du conditionnel présent du verbe recercle
+recerclerons		flex-verb	Première personne du pluriel du futur du verbe recercler.
+recercleront		flex-verb	Troisième personne du pluriel du futur du verbe recercler.
+recercles		flex-verb	Deuxième personne du singulier de l'indicatif présent du verbe recercl
+recerclés		flex-verb	Participe passé masculin pluriel du verbe recercler.
+recerclez		flex-verb	Deuxième personne du pluriel de l'indicatif présent du verbe recercler
+recercliez		flex-verb	Deuxième personne du pluriel de l'indicatif imparfait du verbe recercl
+recerclions		flex-verb	Première personne du pluriel de l'indicatif imparfait du verbe recercl
+recerclons		flex-verb	Première personne du pluriel de l'indicatif présent du verbe recercler
+recerna		flex-verb	Troisième personne du singulier du passé simple du verbe recerner.
+recernai		flex-verb	Première personne du singulier du passé simple du verbe recerner.
+recernaient		flex-verb	Troisième personne du pluriel de l'indicatif imparfait du verbe recern
+recernais		flex-verb	Première personne du singulier de l'indicatif imparfait du verbe recer
+recernait		flex-verb	Troisième personne du singulier de l'indicatif imparfait du verbe rece
+recernâmes		flex-verb	Première personne du pluriel du passé simple du verbe recerner.
+recernant		flex-verb	Participe présent du verbe recerner.
+recernas		flex-verb	Deuxième personne du singulier du passé simple du verbe recerner.
+recernasse		flex-verb	Première personne du singulier de l'imparfait du subjonctif du verbe r
+recernassent		flex-verb	Troisième personne du pluriel de l'imparfait du subjonctif du verbe re
+recernasses		flex-verb	Deuxième personne du singulier de l'imparfait du subjonctif du verbe r
+recernassiez		flex-verb	Deuxième personne du pluriel de l'imparfait du subjonctif du verbe rec
+recernassions		flex-verb	Première personne du pluriel de l'imparfait du subjonctif du verbe rec
+recernât		flex-verb	Troisième personne du singulier de l'imparfait du subjonctif du verbe 
+recernâtes		flex-verb	Deuxième personne du pluriel du passé simple du verbe recerner.
+recerne		flex-verb	Première personne du singulier de l'indicatif présent du verbe recerne
+recerné		flex-verb	Participe passé masculin singulier du verbe recerner.
+recernée		flex-verb	Participe passé féminin singulier du verbe recerner.
+recernées		flex-verb	Participe passé féminin pluriel du verbe recerner.
+recernent		flex-verb	Troisième personne du pluriel de l'indicatif présent du verbe recerner
+recerner		V	Cerner à nouveau.
+recernera		flex-verb	Troisième personne du singulier du futur du verbe recerner.
+recernerai		flex-verb	Première personne du singulier du futur du verbe recerner.
+recerneraient		flex-verb	Troisième personne du pluriel du conditionnel présent du verbe recerne
+recernerais		flex-verb	Première personne du singulier du conditionnel présent du verbe recern
+recernerait		flex-verb	Troisième personne du singulier du conditionnel présent du verbe recer
+recerneras		flex-verb	Deuxième personne du singulier du futur du verbe recerner.
+recernèrent		flex-verb	Troisième personne du pluriel du passé simple du verbe recerner.
+recernerez		flex-verb	Deuxième personne du pluriel du futur du verbe recerner.
+recerneriez		flex-verb	Deuxième personne du pluriel du conditionnel présent du verbe recerner
+recernerions		flex-verb	Première personne du pluriel du conditionnel présent du verbe recerner
+recernerons		flex-verb	Première personne du pluriel du futur du verbe recerner.
+recerneront		flex-verb	Troisième personne du pluriel du futur du verbe recerner.
+recernes		flex-verb	Deuxième personne du singulier de l'indicatif présent du verbe recerne
+recernés		flex-verb	Participe passé masculin pluriel du verbe recerner.
+recernez		flex-verb	Deuxième personne du pluriel de l'indicatif présent du verbe recerner.
+recerniez		flex-verb	Deuxième personne du pluriel de l'indicatif imparfait du verbe recerne
+recernions		flex-verb	Première personne du pluriel de l'indicatif imparfait du verbe recerne
+recernons		flex-verb	Première personne du pluriel de l'indicatif présent du verbe recerner.
+recertifia		flex-verb	Troisième personne du singulier du passé simple du verbe recertifier.
+recertifiai		flex-verb	Première personne du singulier du passé simple du verbe recertifier.
+recertifiaient		flex-verb	Troisième personne du pluriel de l'indicatif imparfait du verbe recert
+recertifiais		flex-verb	Première personne du singulier de l'indicatif imparfait du verbe recer
+recertifiait		flex-verb	Troisième personne du singulier de l'indicatif imparfait du verbe rece
+recertifiâmes		flex-verb	Première personne du pluriel du passé simple du verbe recertifier.
+recertifiant		flex-verb	Participe présent du verbe recertifier.
+recertifias		flex-verb	Deuxième personne du singulier du passé simple du verbe recertifier.
+recertifiasse		flex-verb	Première personne du singulier de l'imparfait du subjonctif du verbe r
+recertifiassent		flex-verb	Troisième personne du pluriel de l'imparfait du subjonctif du verbe re
+recertifiasses		flex-verb	Deuxième personne du singulier de l'imparfait du subjonctif du verbe r
+recertifiassiez		flex-verb	Deuxième personne du pluriel de l'imparfait du subjonctif du verbe rec
+recertifiassions		flex-verb	Première personne du pluriel de l'imparfait du subjonctif du verbe rec
+recertifiât		flex-verb	Troisième personne du singulier de l'imparfait du subjonctif du verbe 
+recertifiâtes		flex-verb	Deuxième personne du pluriel du passé simple du verbe recertifier.
+recertifie		flex-verb	Première personne du singulier de l'indicatif présent du verbe recerti
+recertifié		flex-verb	Participe passé masculin singulier du verbe recertifier.
+recertifiée		flex-verb	Participe passé féminin singulier du verbe recertifier.
+recertifiées		flex-verb	Participe passé féminin pluriel du verbe recertifier.
+recertifient		flex-verb	Troisième personne du pluriel de l'indicatif présent du verbe recertif
+recertifier		V	Certifier à nouveau.
+recertifiera		flex-verb	Troisième personne du singulier du futur du verbe recertifier.
+recertifierai		flex-verb	Première personne du singulier du futur du verbe recertifier.
+recertifieraient		flex-verb	Troisième personne du pluriel du conditionnel présent du verbe recerti
+recertifierais		flex-verb	Première personne du singulier du conditionnel présent du verbe recert
+recertifierait		flex-verb	Troisième personne du singulier du conditionnel présent du verbe recer
+recertifieras		flex-verb	Deuxième personne du singulier du futur du verbe recertifier.
+recertifièrent		flex-verb	Troisième personne du pluriel du passé simple du verbe recertifier.
+recertifierez		flex-verb	Deuxième personne du pluriel du futur du verbe recertifier.
+recertifieriez		flex-verb	Deuxième personne du pluriel du conditionnel présent du verbe recertif
+recertifierions		flex-verb	Première personne du pluriel du conditionnel présent du verbe recertif
+recertifierons		flex-verb	Première personne du pluriel du futur du verbe recertifier.
+recertifieront		flex-verb	Troisième personne du pluriel du futur du verbe recertifier.
+recertifies		flex-verb	Deuxième personne du singulier de l'indicatif présent du verbe recerti
+recertifiés		flex-verb	Participe passé masculin pluriel du verbe recertifier.
+recertifiez		flex-verb	Deuxième personne du pluriel de l'indicatif présent du verbe recertifi
+recertifiiez		flex-verb	Deuxième personne du pluriel de l'indicatif imparfait du verbe recerti
+recertifiions		flex-verb	Première personne du pluriel de l'indicatif imparfait du verbe recerti
+recertifions		flex-verb	Première personne du pluriel de l'indicatif présent du verbe recertifi
+recérusa			Troisième personne du singulier du passé simple de recéruser.
+recérusai			Première personne du singulier du passé simple de recéruser.
+recérusaient			Troisième personne du pluriel de l’imparfait de l’indicatif de recérus
+recérusais			Première personne du singulier de l’imparfait de l’indicatif de recéru
+recérusait			Troisième personne du singulier de l’imparfait de l’indicatif de recér
+recérusâmes			Première personne du pluriel du passé simple de recéruser.
+recérusant			Participe présent de recéruser.
+recérusas			Deuxième personne du singulier du passé simple de recéruser.
+recérusasse			Première personne du singulier de l’imparfait du subjonctif de recérus
+recérusassent			Troisième personne du pluriel de l’imparfait du subjonctif de recéruse
+recérusasses			Deuxième personne du singulier de l’imparfait du subjonctif de recérus
+recérusassiez			Deuxième personne du pluriel de l’imparfait du subjonctif de recéruser
+recérusassions			Première personne du pluriel de l’imparfait du subjonctif de recéruser
+recérusât			Troisième personne du singulier de l’imparfait du subjonctif de recéru
+recérusâtes			Deuxième personne du pluriel du passé simple de recéruser.
+recéruse			Première personne du singulier du présent de l’indicatif de recéruser.
+recérusé			Participe passé masculin singulier de recéruser.
+recérusée			Participe passé féminin singulier de recéruser.
+recérusées			Participe passé féminin pluriel de recéruser.
+recérusent			Troisième personne du pluriel du présent de l’indicatif de recéruser.
+recéruser			Céruser à nouveau.
+recérusera			Troisième personne du singulier du futur de recéruser.
+recéruserai			Première personne du singulier du futur de recéruser.
+recéruseraient			Troisième personne du pluriel du conditionnel présent de recéruser.
+recéruserais			Première personne du singulier du conditionnel présent de recéruser.
+recéruserait			Troisième personne du singulier du conditionnel présent de recéruser.
+recéruseras			Deuxième personne du singulier du futur de recéruser.
+recérusèrent			Troisième personne du pluriel du passé simple de recéruser.
+recéruserez			Deuxième personne du pluriel du futur de recéruser.
+recéruseriez			Deuxième personne du pluriel du conditionnel présent de recéruser.
+recéruserions			Première personne du pluriel du conditionnel présent de recéruser.
+recéruserons			Première personne du pluriel du futur de recéruser.
+recéruseront			Troisième personne du pluriel du futur de recéruser.
+recéruses			Deuxième personne du singulier du présent de l’indicatif de recéruser.
+recérusés			Participe passé masculin pluriel de recéruser.
+recérusez			Deuxième personne du pluriel du présent de l’indicatif de recéruser.
+recérusiez			Deuxième personne du pluriel de l’imparfait de l’indicatif de recéruse
+recérusions			Première personne du pluriel de l’imparfait de l’indicatif de recéruse
+recérusons			Première personne du pluriel du présent de l’indicatif de recéruser.
+recervela			Troisième personne du singulier du passé simple de recerveler.
+recervelai			Première personne du singulier du passé simple de recerveler.
+recervelaient			Troisième personne du pluriel de l’indicatif imparfait de recerveler.
+recervelais			Première personne du singulier de l’indicatif imparfait de recerveler.
+recervelait			Troisième personne du singulier de l’indicatif imparfait de recerveler
+recervelâmes			Première personne du pluriel du passé simple de recerveler.
+recervelant			Participe présent de recerveler.
+recervelas			Deuxième personne du singulier du passé simple de recerveler.
+recervelasse			Première personne du singulier de l’imparfait du subjonctif de recerve
+recervelassent			Troisième personne du pluriel de l’imparfait du subjonctif de recervel
+recervelasses			Deuxième personne du singulier de l’imparfait du subjonctif de recerve
+recervelassiez			Deuxième personne du pluriel de l’imparfait du subjonctif de recervele
+recervelassions			Première personne du pluriel de l’imparfait du subjonctif de recervele
+recervelât			Troisième personne du singulier de l’imparfait du subjonctif de recerv
+recervelâtes			Deuxième personne du pluriel du passé simple de recerveler.
+recervelé			Participe passé masculin singulier de recerveler.
+recervèle			Première personne du singulier de l’indicatif présent de recerveler.
+recervelée			Participe passé féminin singulier de recerveler.
+recervelées			Participe passé féminin pluriel de recerveler.
+recervèlent			Troisième personne du pluriel de l’indicatif présent de recerveler.
+recerveler			Reconstituer le cerveau de (quelqu’un qui avait été décervelé).
+recervèlera			Troisième personne du singulier du futur de recerveler.
+recervèlerai			Première personne du singulier du futur de recerveler.
+recervèleraient			Troisième personne du pluriel du conditionnel présent de recerveler.
+recervèlerais			Première personne du singulier du conditionnel présent de recerveler.
+recervèlerait			Troisième personne du singulier du conditionnel présent de recerveler.
+recervèleras			Deuxième personne du singulier du futur de recerveler.
+recervelèrent			Troisième personne du pluriel du passé simple de recerveler.
+recervèlerez			Deuxième personne du pluriel du futur de recerveler.
+recervèleriez			Deuxième personne du pluriel du conditionnel présent de recerveler.
+recervèlerions			Première personne du pluriel du conditionnel présent de recerveler.
+recervèlerons			Première personne du pluriel du futur de recerveler.
+recervèleront			Troisième personne du pluriel du futur de recerveler.
+recervelés			Participe passé masculin pluriel de recerveler.
+recervèles			Deuxième personne du singulier de l’indicatif présent de recerveler.
+recervelez			Deuxième personne du pluriel de l’indicatif présent de recerveler.
+recerveliez			Deuxième personne du pluriel de l’indicatif imparfait de recerveler.
+recervelions			Première personne du pluriel de l’indicatif imparfait de recerveler.
+recervelle			Première personne du singulier de l’indicatif présent de recerveler.
+recervellent			Troisième personne du pluriel de l’indicatif présent de recerveler.
+recervellera			Troisième personne du singulier du futur de recerveler.
+recervellerai			Première personne du singulier du futur de recerveler.
+recervelleraient			Troisième personne du pluriel du conditionnel présent de recerveler.
+recervellerais			Première personne du singulier du conditionnel présent de recerveler.
+recervellerait			Troisième personne du singulier du conditionnel présent de recerveler.
+recervelleras			Deuxième personne du singulier du futur de recerveler.
+recervellerez			Deuxième personne du pluriel du futur de recerveler.
+recervelleriez			Deuxième personne du pluriel du conditionnel présent de recerveler.
+recervellerions			Première personne du pluriel du conditionnel présent de recerveler.
+recervellerons			Première personne du pluriel du futur de recerveler.
+recervelleront			Troisième personne du pluriel du futur de recerveler.
+recervelles			Deuxième personne du singulier de l’indicatif présent de recerveler.
+recervelons			Première personne du pluriel de l’indicatif présent de recerveler.
+recès		noun	recess	/ʁə.sɛ/
+recésarisa		flex-verb	Troisième personne du singulier du passé simple du verbe recésariser.
+recésarisai		flex-verb	Première personne du singulier du passé simple du verbe recésariser.
+recésarisaient		flex-verb	Troisième personne du pluriel de l'indicatif imparfait du verbe recésa
+recésarisais		flex-verb	Première personne du singulier de l'indicatif imparfait du verbe recés
+recésarisait		flex-verb	Troisième personne du singulier de l'indicatif imparfait du verbe recé
+recésarisâmes		flex-verb	Première personne du pluriel du passé simple du verbe recésariser.
+recésarisant		flex-verb	Participe présent du verbe recésariser.
+recésarisas		flex-verb	Deuxième personne du singulier du passé simple du verbe recésariser.
+recésarisasse		flex-verb	Première personne du singulier de l'imparfait du subjonctif du verbe r
+recésarisassent		flex-verb	Troisième personne du pluriel de l'imparfait du subjonctif du verbe re
+recésarisasses		flex-verb	Deuxième personne du singulier de l'imparfait du subjonctif du verbe r
+recésarisassiez		flex-verb	Deuxième personne du pluriel de l'imparfait du subjonctif du verbe rec
+recésarisassions		flex-verb	Première personne du pluriel de l'imparfait du subjonctif du verbe rec
+recésarisât		flex-verb	Troisième personne du singulier de l'imparfait du subjonctif du verbe 
+recésarisâtes		flex-verb	Deuxième personne du pluriel du passé simple du verbe recésariser.
+recésarise		flex-verb	Première personne du singulier de l'indicatif présent du verbe recésar
+recésarisé		flex-verb	Participe passé masculin singulier du verbe recésariser.
+recésarisée		flex-verb	Participe passé féminin singulier du verbe recésariser.
+recésarisées		flex-verb	Participe passé féminin pluriel du verbe recésariser.
+recésarisent		flex-verb	Troisième personne du pluriel de l'indicatif présent du verbe recésari
+recésariser		V	Césariser à nouveau.
+recésarisera		flex-verb	Troisième personne du singulier du futur du verbe recésariser.
+recésariserai		flex-verb	Première personne du singulier du futur du verbe recésariser.
+recésariseraient		flex-verb	Troisième personne du pluriel du conditionnel présent du verbe recésar
+recésariserais		flex-verb	Première personne du singulier du conditionnel présent du verbe recésa
+recésariserait		flex-verb	Troisième personne du singulier du conditionnel présent du verbe recés
+recésariseras		flex-verb	Deuxième personne du singulier du futur du verbe recésariser.
+recésarisèrent		flex-verb	Troisième personne du pluriel du passé simple du verbe recésariser.
+recésariserez		flex-verb	Deuxième personne du pluriel du futur du verbe recésariser.
+recésariseriez		flex-verb	Deuxième personne du pluriel du conditionnel présent du verbe recésari
+recésariserions		flex-verb	Première personne du pluriel du conditionnel présent du verbe recésari
+recésariserons		flex-verb	Première personne du pluriel du futur du verbe recésariser.
+recésariseront		flex-verb	Troisième personne du pluriel du futur du verbe recésariser.
+recésarises		flex-verb	Deuxième personne du singulier de l'indicatif présent du verbe recésar
+recésarisés		flex-verb	Participe passé masculin pluriel du verbe recésariser.
+recésarisez		flex-verb	Deuxième personne du pluriel de l'indicatif présent du verbe recésaris
+recésarisiez		flex-verb	Deuxième personne du pluriel de l'indicatif imparfait du verbe recésar
+recésarisions		flex-verb	Première personne du pluriel de l'indicatif imparfait du verbe recésar
+recésarisons		flex-verb	Première personne du pluriel de l'indicatif présent du verbe recésaris
+recessa	recesser	verb	to cease again	/ʁə.sɛ.se/
+recessai	recesser	verb	to cease again	/ʁə.sɛ.se/
+recessaient	recesser	verb	to cease again	/ʁə.sɛ.se/
+recessais	recesser	verb	to cease again	/ʁə.sɛ.se/
+recessait	recesser	verb	to cease again	/ʁə.sɛ.se/
+recessâmes	recesser	verb	to cease again	/ʁə.sɛ.se/
+recessant	recesser	verb	to cease again	/ʁə.sɛ.se/
+recessas	recesser	verb	to cease again	/ʁə.sɛ.se/
+recessasse	recesser	verb	to cease again	/ʁə.sɛ.se/
+recessassent	recesser	verb	to cease again	/ʁə.sɛ.se/
+recessasses	recesser	verb	to cease again	/ʁə.sɛ.se/
+recessassiez	recesser	verb	to cease again	/ʁə.sɛ.se/
+recessassions	recesser	verb	to cease again	/ʁə.sɛ.se/
+recessât	recesser	verb	to cease again	/ʁə.sɛ.se/
+recessâtes	recesser	verb	to cease again	/ʁə.sɛ.se/
+recesse	recesser	verb	to cease again	/ʁə.sɛ.se/
+recessé	recesser	verb	to cease again	/ʁə.sɛ.se/
+recessée		flex-verb	Participe passé féminin singulier du verbe recesser.
+recessées		flex-verb	Participe passé féminin pluriel du verbe recesser.
+recessent	recesser	verb	to cease again	/ʁə.sɛ.se/
+recesser		verb	to cease again	/ʁə.sɛ.se/
+recessera	recesser	verb	to cease again	/ʁə.sɛ.se/
+recesserai	recesser	verb	to cease again	/ʁə.sɛ.se/
+recesseraient	recesser	verb	to cease again	/ʁə.sɛ.se/
+recesserais	recesser	verb	to cease again	/ʁə.sɛ.se/
+recesserait	recesser	verb	to cease again	/ʁə.sɛ.se/
+recesseras	recesser	verb	to cease again	/ʁə.sɛ.se/
+recessèrent	recesser	verb	to cease again	/ʁə.sɛ.se/
+recesserez	recesser	verb	to cease again	/ʁə.sɛ.se/
+recesseriez	recesser	verb	to cease again	/ʁə.sɛ.se/
+recesserions	recesser	verb	to cease again	/ʁə.sɛ.se/
+recesserons	recesser	verb	to cease again	/ʁə.sɛ.se/
+recesseront	recesser	verb	to cease again	/ʁə.sɛ.se/
+recesses	recesser	verb	to cease again	/ʁə.sɛ.se/
+recessés		flex-verb	Participe passé masculin pluriel du verbe recesser.
+recessez	recesser	verb	to cease again	/ʁə.sɛ.se/
+recessiez	recesser	verb	to cease again	/ʁə.sɛ.se/
+récessif		adj	recessive	/ʁe.se.sif/
+récessifs	récessif	adj	recessive	/ʁe.se.sif/
+récession		noun	recession	/ʁe.sɛ.sjɔ̃/
+récession à double creux		LocN	Économie générale Récession caractérisée par une première chute du pro
+récession gingivale			Synonyme de récession parodontale.
+récession tissulaire marginale			Synonyme de récession parodontale.
+récessionista			Fashionista avec un petit budget, achetant des vêtements bon marché ou
+récessionistas			Pluriel de récessionista.
+recessions	recesser	verb	to cease again	/ʁə.sɛ.se/
+récessions	récession	noun	recession	/ʁe.sɛ.sjɔ̃/
+récessions à double creux			Pluriel de récession à double creux.
+récessions tissulaires marginales			Pluriel de récession tissulaire marginale.
+récessive	récessif	adj	recessive	/ʁe.se.sif/
+récessives	récessif	adj	recessive	/ʁe.se.sif/
+récessivité		N	Caractère d'un gène qui, présent, ne s'exprime pas.
+récessivités			Pluriel de récessivité.
+recessons	recesser	verb	to cease again	/ʁə.sɛ.se/
+récessus			Petite cavité ou dépression d’une structure anatomique.
+récessus épitympanique			Partie supérieure de la cavité tympanique contenant les osselets.
+récessus épitympaniques			Pluriel de récessus épitympanique.
+recésura			Troisième personne du singulier du passé simple de recésurer.
+recésurai			Première personne du singulier du passé simple de recésurer.
+recésuraient			Troisième personne du pluriel de l’imparfait de l’indicatif de recésur
+recésurais			Première personne du singulier de l’imparfait de l’indicatif de recésu
+recésurait			Troisième personne du singulier de l’imparfait de l’indicatif de recés
+recésurâmes			Première personne du pluriel du passé simple de recésurer.
+recésurant			Participe présent de recésurer.
+recésuras			Deuxième personne du singulier du passé simple de recésurer.
+recésurasse			Première personne du singulier de l’imparfait du subjonctif de recésur
+recésurassent			Troisième personne du pluriel de l’imparfait du subjonctif de recésure
+recésurasses			Deuxième personne du singulier de l’imparfait du subjonctif de recésur
+recésurassiez			Deuxième personne du pluriel de l’imparfait du subjonctif de recésurer
+recésurassions			Première personne du pluriel de l’imparfait du subjonctif de recésurer
+recésurât			Troisième personne du singulier de l’imparfait du subjonctif de recésu
+recésurâtes			Deuxième personne du pluriel du passé simple de recésurer.
+recésure			Première personne du singulier du présent de l’indicatif de recésurer.
+recésuré			Participe passé masculin singulier de recésurer.
+recésurée			Participe passé féminin singulier de recésurer.
+recésurées			Participe passé féminin pluriel de recésurer.
+recésurent			Troisième personne du pluriel du présent de l’indicatif de recésurer.
+recésurer			Césurer une nouvelle fois, en modifiant la coupure.
+recésurera			Troisième personne du singulier du futur de recésurer.
+recésurerai			Première personne du singulier du futur de recésurer.
+recésureraient			Troisième personne du pluriel du conditionnel présent de recésurer.
+recésurerais			Première personne du singulier du conditionnel présent de recésurer.
+recésurerait			Troisième personne du singulier du conditionnel présent de recésurer.
+recésureras			Deuxième personne du singulier du futur de recésurer.
+recésurèrent			Troisième personne du pluriel du passé simple de recésurer.
+recésurerez			Deuxième personne du pluriel du futur de recésurer.
+recésureriez			Deuxième personne du pluriel du conditionnel présent de recésurer.
+recésurerions			Première personne du pluriel du conditionnel présent de recésurer.
+recésurerons			Première personne du pluriel du futur de recésurer.
+recésureront			Troisième personne du pluriel du futur de recésurer.
+recésures			Deuxième personne du singulier du présent de l’indicatif de recésurer.
+recésurés			Participe passé masculin pluriel de recésurer.
+recésurez			Deuxième personne du pluriel du présent de l’indicatif de recésurer.
+recésuriez			Deuxième personne du pluriel de l’imparfait de l’indicatif de recésure
+recésurions			Première personne du pluriel de l’imparfait de l’indicatif de recésure
+recésurons			Première personne du pluriel du présent de l’indicatif de recésurer.
+recetta	recetter	verb	to do an acceptance test on	/ʁə.sɛ.te/
+recettage			Test d’acceptation d’un projet, recette.
+recettages			Pluriel de recettage.
+recettai	recetter	verb	to do an acceptance test on	/ʁə.sɛ.te/
+recettaient	recetter	verb	to do an acceptance test on	/ʁə.sɛ.te/
+recettais	recetter	verb	to do an acceptance test on	/ʁə.sɛ.te/
+recettait	recetter	verb	to do an acceptance test on	/ʁə.sɛ.te/
+recettâmes	recetter	verb	to do an acceptance test on	/ʁə.sɛ.te/
+recettant	recetter	verb	to do an acceptance test on	/ʁə.sɛ.te/
+recettas	recetter	verb	to do an acceptance test on	/ʁə.sɛ.te/
+recettasse	recetter	verb	to do an acceptance test on	/ʁə.sɛ.te/
+recettassent	recetter	verb	to do an acceptance test on	/ʁə.sɛ.te/
+recettasses	recetter	verb	to do an acceptance test on	/ʁə.sɛ.te/
+recettassiez	recetter	verb	to do an acceptance test on	/ʁə.sɛ.te/
+recettassions	recetter	verb	to do an acceptance test on	/ʁə.sɛ.te/
+recettât	recetter	verb	to do an acceptance test on	/ʁə.sɛ.te/
+recettâtes	recetter	verb	to do an acceptance test on	/ʁə.sɛ.te/
+recette		noun	recipe	/ʁə.sɛt/
+recetté	recetter	verb	to do an acceptance test on	/ʁə.sɛ.te/
+recette de grand-mère			Recette, astuce ou remède réalisé avec des ingrédients naturels ou des
+recette du succès			Ensemble de techniques qui fonctionne.
+recette marginale		LocN	Accroissement de la recette totale lorsque le volume de production est
+recette minceur			Recette diététique.
+recette miracle			Moyen par lequel il est possible de régler un problème complètement co
+recette publique			Singulier de recettes publiques.
+recette usine			Test réalisé chez le fournisseur d'un programme avant sa livraison.
+recettée			Participe passé féminin singulier de recetter.
+recettées			Participe passé féminin pluriel de recetter.
+recettent	recetter	verb	to do an acceptance test on	/ʁə.sɛ.te/
+recetter		verb	to do an acceptance test on	/ʁə.sɛ.te/
+recettera	recetter	verb	to do an acceptance test on	/ʁə.sɛ.te/
+recetterai	recetter	verb	to do an acceptance test on	/ʁə.sɛ.te/
+recetteraient	recetter	verb	to do an acceptance test on	/ʁə.sɛ.te/
+recetterais	recetter	verb	to do an acceptance test on	/ʁə.sɛ.te/
+recetterait	recetter	verb	to do an acceptance test on	/ʁə.sɛ.te/
+recetteras	recetter	verb	to do an acceptance test on	/ʁə.sɛ.te/
+recettèrent	recetter	verb	to do an acceptance test on	/ʁə.sɛ.te/
+recetterez	recetter	verb	to do an acceptance test on	/ʁə.sɛ.te/
+recetteriez	recetter	verb	to do an acceptance test on	/ʁə.sɛ.te/
+recetterions	recetter	verb	to do an acceptance test on	/ʁə.sɛ.te/
+recetterons	recetter	verb	to do an acceptance test on	/ʁə.sɛ.te/
+recetteront	recetter	verb	to do an acceptance test on	/ʁə.sɛ.te/
+recettes	recette	noun	recipe	/ʁə.sɛt/
+recettés			Participe passé masculin pluriel de recetter.
+recettes de grands-mères			Pluriel de recette de grand-mère.
+recettes du succès			Pluriel de recette du succès.
+recettes minceur			Pluriel de recette minceur.
+recettes miracle			Pluriel de recette miracle.
+recettes miracles			Pluriel de recette miracle.
+recettes publiques			Ressources perçues par les administrations publiques (État, collectivi
+recettes usines			Pluriel de recette usine.
+recettez	recetter	verb	to do an acceptance test on	/ʁə.sɛ.te/
+recettiez	recetter	verb	to do an acceptance test on	/ʁə.sɛ.te/
+recettions	recetter	verb	to do an acceptance test on	/ʁə.sɛ.te/
+Recetto			Commune d’Italie de la province de Novare dans la région du Piémont.
+recettons	recetter	verb	to do an acceptance test on	/ʁə.sɛ.te/
+receu			Orthographe ancienne de reçu.
+reçeu			, orthographe ancienne de reçu.
+recevabilité		noun	admissibility	/ʁə.s(ə).va.bi.li.te/
+recevabilités	recevabilité	noun	admissibility	/ʁə.s(ə).va.bi.li.te/
+recevable		adj	acceptable, admissible	/ʁə.s(ə).vabl/
+recevables	recevable	adj	acceptable, admissible	/ʁə.s(ə).vabl/
+recevaient	recevoir	verb	to receive	/ʁə.sə.vwaʁ/
+recevais	recevoir	verb	to receive	/ʁə.sə.vwaʁ/
+recevait	recevoir	verb	to receive	/ʁə.sə.vwaʁ/
+recevant	recevoir	verb	to receive	/ʁə.sə.vwaʁ/
+recevante			Féminin singulier de recevant.
+recevantes			Féminin pluriel de recevant.
+recevants			Masculin pluriel de recevant.
+receveur		noun	receiver, collector	/ʁə.s(ə).vœʁ/
+receveur des impôts			Personne qui perçoit les impôts.
+receveur des postes			Fonctionnaire qui administre un bureau de poste.
+receveur général			Fonctionnaire chargé de l'encaissement des recettes dans un départemen
+receveur particulier			Fonctionnaire chargé de l'encaissement des recettes dans un arrondisse
+receveur universel			Personne qui, étant du groupe sanguin AB rhésus positif (AB+), peut re
+receveurs	receveur	noun	receiver, collector	/ʁə.s(ə).vœʁ/
+receveurs des impôts			Pluriel de receveur des impôts.
+receveurs des postes			Pluriel de receveur des postes.
+receveurs universels			Pluriel de receveur universel.
+receveuse	receveur	noun	receiver, collector	/ʁə.s(ə).vœʁ/
+receveuses	receveuse	noun	female equivalent of receveur	/ʁə.s(ə).vøz/
+recevez	recevoir	verb	to receive	/ʁə.sə.vwaʁ/
+receviez	recevoir	verb	to receive	/ʁə.sə.vwaʁ/
+recevions	recevoir	verb	to receive	/ʁə.sə.vwaʁ/
+recevoir		verb	to receive	/ʁə.sə.vwaʁ/
+recevoir un coup de marteau			Devenir fou.
+recevoir une leçon			Être corrigé.
+recevons	recevoir	verb	to receive	/ʁə.sə.vwaʁ/
+recevra	recevoir	verb	to receive	/ʁə.sə.vwaʁ/
+recevrai	recevoir	verb	to receive	/ʁə.sə.vwaʁ/
+recevraient	recevoir	verb	to receive	/ʁə.sə.vwaʁ/
+recevrais	recevoir	verb	to receive	/ʁə.sə.vwaʁ/
+recevrait	recevoir	verb	to receive	/ʁə.sə.vwaʁ/
+recevras	recevoir	verb	to receive	/ʁə.sə.vwaʁ/
+recevrez	recevoir	verb	to receive	/ʁə.sə.vwaʁ/
+recevriez	recevoir	verb	to receive	/ʁə.sə.vwaʁ/
+recevrions	recevoir	verb	to receive	/ʁə.sə.vwaʁ/
+recevroit			Troisième personne du singulier du conditionnel de recevoir.
+recevrons	recevoir	verb	to receive	/ʁə.sə.vwaʁ/
+recevront	recevoir	verb	to receive	/ʁə.sə.vwaʁ/
+Recey-sur-Ource			Commune française, située dans le département de la Côte-d’Or.
+recey-sur-ource		NP	Commune française, située dans le département de la Côte-d'Or.
+recez			.
