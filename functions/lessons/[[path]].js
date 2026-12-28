@@ -112,7 +112,7 @@ function notFound() {
 <meta name="theme-color" content="#f7f6f2"><meta name="color-scheme" content="light dark">
 <link rel="icon" href="/mf-favicon.png" type="image/png">
 <style>${STYLE}</style>
-${themeScript("?v=239")}
+${themeScript("?v=240")}
 </head><body>
 <header><a href="/">MF — تعلم الفرنسية</a></header>
 <main><article class="card">

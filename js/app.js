@@ -1,5 +1,5 @@
 'use strict';
-const MF_BUILD=239;
+const MF_BUILD=240;
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 /* Arabic text with French verb endings (-er/-ir/-re): isolate LTR so
@@ -4835,8 +4835,7 @@ router();
    event, standalone launch, or an installed related app) it is marked
    done permanently and never shown again; there is no second
    "restore the icon" state. */
-let _installEvent=window.__mfInstallEvent||null,_installEl=null,_installTimer=0,_installShown=false,_installBusy=false,_installChecked=!navigator.getInstalledRelatedApps,_installInteracted=false;const _installLoadedAt=Date.now();
-addEventListener('pointerdown',()=>{_installInteracted=true},{passive:true});addEventListener('keydown',()=>{_installInteracted=true});addEventListener('scroll',()=>{if(scrollY>240)_installInteracted=true},{passive:true});
+let _installEvent=window.__mfInstallEvent||null,_installEl=null,_installTimer=0,_installShown=false,_installBusy=false,_installChecked=!navigator.getInstalledRelatedApps;
 const _installStandalone=()=>matchMedia('(display-mode: standalone)').matches||matchMedia('(display-mode: fullscreen)').matches||matchMedia('(display-mode: minimal-ui)').matches||navigator.standalone===true;
 const _installTouchDevice=()=>matchMedia('(pointer: coarse)').matches||((navigator.maxTouchPoints||0)>0&&Math.min(screen.width||innerWidth,innerHeight)<=1180);
 const _installIos=()=>/iPad|iPhone|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&(navigator.maxTouchPoints||0)>1);
@@ -4874,9 +4873,7 @@ function _installWaitEvent(ms){if(_installEvent)return Promise.resolve(_installE
   const t=setTimeout(done,ms);addEventListener('mf-install-ready',done)})}
 function _installShow(){if(_installShown||_installEl||!_installCanShow())return;
  if(document.hidden||examLock||($('#loginModal')&&!$('#loginModal').hidden)){setTimeout(_installShow,2500);return}
- /* Mobile/tablet: small prompt at the bottom, only after the user
-    has interacted with the site a little (tap/scroll/key + 6s). */
- if(_installTouchDevice()&&(!_installInteracted||Date.now()-_installLoadedAt<6000)){setTimeout(_installShow,2000);return}
+ /* Stage 240: big prompt at the TOP as before (user order). */
  _installShown=true;
  const touch=_installTouchDevice();
  const el=document.createElement('aside');el.className='install-prompt';el.id='installPrompt';

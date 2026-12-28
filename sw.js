@@ -1,4 +1,4 @@
-const CACHE='mf-v239';
+const CACHE='mf-v240';
 const ASSETS='mf-assets-v1'; /* Stage 135: ?v= stamped files immutable — survive build bumps, no cold start each build */
 const MEDIA='mf-media-v2'; /* audio/video/images survive version bumps */
 /* Stage 92 perf: precache ONLY the minimal shell. Version-stamped
@@ -6,7 +6,7 @@ const MEDIA='mf-media-v2'; /* audio/video/images survive version bumps */
    longer waits on the network for CSS/JS/data it already has. HTML
    stays network-first (fresh updates) but with a 2.5s timeout falling
    back to cache, so a slow network can never freeze entry. */
-const CORE=['./','index.html','css/style.min.css?v=239','js/app.min.js?v=239','data/meta.js?v=239','assets/logo-mf-book-sm.png?v=239','assets/photos/hero-eiffel-mobile.webp','app-manifest.webmanifest','version.json'];
+const CORE=['./','index.html','css/style.min.css?v=240','js/app.min.js?v=240','data/meta.js?v=240','assets/logo-mf-book-sm.png?v=240','assets/photos/hero-eiffel-mobile.webp','app-manifest.webmanifest','version.json'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(CACHE)
  .then(c=>Promise.allSettled(CORE.map(u=>Promise.race([c.add(u),
   new Promise((_,rej)=>setTimeout(()=>rej(new Error('slow')),4000))]))))
