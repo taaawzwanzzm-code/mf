@@ -1683,3 +1683,82 @@ Stage 111: data file cap 1750->1900KB for audio-map.js (18,121 entries, lazy-loa
   states, AR/EN smoke home/lesson/curricula/library — 0 page
   errors (only sandbox-blocked Firebase), 0 overflow.
   No commit/build bump (parent decides).
+
+## Round 34 — EN A2+B1 vocab examples via en2.js split / slow network / keyboard / print (2026-12-28)
+- Space first: en.js headroom was ~2.7 KB. The last no-digit
+  dead tier is nearly exhausted: 71 keys absent from the 71-file
+  source corpus (7.3 KB), instrumented translator over 45,407
+  corpus Arabic strings proved 55 live mixed second-lookup
+  intermediates (kept), 16 provably dead dropped (1.4 KB).
+  That cannot fit A2 (~22 KB), so the split was implemented:
+  new data/en2.js (42.7 KB, MF_LAZY en2 ?v=205, budget cap
+  160 KB in check-budgets.py; en.js stamp also ?v=205). en2
+  stores window.MF_EN2 and app.js merges it into MF_EN —
+  en.js assigns MF_EN wholesale, so writing there directly was
+  wiped when en2 landed first (caught headless, fixed). English
+  is ready only once en.js lands; en2 loads in parallel, its
+  failure is graceful (English works from en.js alone, examples
+  fall back to fragment MT, retry on later route after 30 s /
+  reload), Arabic fetches neither file, and both are SW
+  cache-first stamped assets (offline EN warm-cache verified).
+- EN content: hand-translated ALL 179 missing A2 + 180 B1 core
+  vocab example sentences (A2 180/180, B1 180/180 exact; A1
+  already 180/180) into en2.js, plus the new audio-loading
+  label; fixed the one existing A2 MT value in en.js
+  (PIN sentence). Corpus equivalence old vs new dictionary:
+  exactly 360 diffs = 359 new examples + PIN fix, 0
+  regressions. Remaining core examples: B2 176 + C1 179 +
+  C2 179 = 534 exact-missing (513 still partly Arabic after
+  fragment MT); they append to en2.js within its cap.
+  Headless EN A2-1/A2-12/B1-1/B1-12/A1-2 vocab sections:
+  15/15 examples English, 0 Arabic chars; en2-blocked EN
+  still LTR English and recovers after unblock+reload.
+- Slow network (CDP throttling, local uncompressed server so
+  pessimistic vs Cloudflare gzip): Slow 4G home hero ~2.2 s,
+  full content ~3.7 s, CLS 0; 3G home content ~13.5 s, CLS
+  0.0004. Lesson skeleton is honest (role=status, Arabic
+  loading text, verified with 4 s delayed core file, rows
+  after). FIXED: library landing showed fake 0 counts while
+  lazy files loaded — now an honest ellipsis until data lands
+  (blocked-library verified; failure toast unchanged). FIXED:
+  sentence audio first loads the audio map and the tap showed
+  nothing for seconds — the control now shows بيجهّز… /
+  aria-busy / .loading until playback starts (5 s delayed map
+  verified; word audio with a direct file plays <1 s on
+  Slow 4G and restores its label).
+- Keyboard-only (390 px headless, real Tab/Enter/Space/Escape):
+  skip link visible on focus and lands on main; visible gold
+  focus outline on every stop sampled; home/lesson/exam/
+  settings tab order sane, no hidden-section stops; lesson
+  row Enter + Space on an option answers with feedback;
+  settings row Enter opens, Tab enters options, Escape closes
+  and returns focus; login modal traps Tab and Escape returns
+  focus to the login button. FIXED: exam guard overlay claimed
+  aria-modal but Tab walked out to the exam behind and Escape
+  did nothing — now Tab is trapped, Escape takes the safe
+  stay/continue button, and closing restores focus to the
+  previously focused option. FIXED: keyboard Enter on a lesson
+  row / finish / menu button dropped focus to <body> (focused
+  button hidden) — focus now lands on the section heading /
+  menu progress (keyboard activation only, mouse untouched).
+- Print: dark theme printed near-white text on dropped
+  backgrounds (unreadable), reveal/cv sections could print
+  blank, and audio controls/video/hero photos wasted ink.
+  Print block now forces light tokens + white body (the
+  index.html critical-CSS dark body rule needed !important),
+  hides topbar/backbar/footer/buttons/audio/video/hero
+  images, un-hides reveal/cv content, and keeps cards
+  break-inside avoid. Verified print-emulated lesson +
+  library in light and dark: white bg, black text, no dark
+  sections; lesson PDF 1.17 MB -> 422 KB.
+- Tests: minify-js.sh, minify-css.py, node --check app/en/
+  en2, budgets OK (app.min 358.3/368, auth.min 29.5/30, css
+  121.7/126, precache 591.3/610; en.js 5,295.9/5,300 KB,
+  en2.js 41.8/160 KB; 19,849 files — en2 is the one new file
+  from this round, parent stage-202 added
+  functions/lessons/[[path]].js during the round); headless
+  Chrome 390 px AR/EN smoke home/lesson/library/settings/
+  exam/levels + EN split/blocked/offline + throttled
+  Slow 4G/3G + keyboard + print — 0 page errors, 0 overflow.
+  No commit/build bump (parent decides; en/en2 stamps are
+  ?v=205 ready for build 205).

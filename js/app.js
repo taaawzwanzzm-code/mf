@@ -1,5 +1,5 @@
 'use strict';
-const MF_BUILD=204;
+const MF_BUILD=205;
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const LEVELS=['A1','A2','B1','B2','C1','C2'];
@@ -236,19 +236,42 @@ const UI_EN={'»؟':'” mean?','لا':'No','في':'in','من':'from','كل':'ev
    dictionary keys of length>=3 only, so short keys must live here. */
 
 let _enDict=null,_enLoading=null,_enKeys=null;
+let _enMain=false,_enPart2=false,_en2Loading=null,_en2FailedAt=0;
 const _enCache=new Map();
 function enDict(){return _enDict||window.MF_EN||null}
+/* Round-34: dictionary split — data/en.js is at its size cap, so new
+   English entries live in data/en2.js (MF_LAZY en2), loaded in
+   parallel and merged into window.MF_EN. English counts as ready
+   only once the main file lands (en2 alone is a few hundred
+   entries); en2 failure is graceful — English works from en.js
+   alone and en2 retries on a later route/reload. Neither file is
+   fetched in Arabic mode. */
+function mergeEnPart2(){
+ if(window.MF_EN2&&window.MF_EN){Object.assign(window.MF_EN,window.MF_EN2);
+  _enKeys=null;_enCache.clear()}}
+function ensureEnPart2(){
+ if(_enPart2||_en2Loading)return;
+ _en2Loading=loadLazy('en2').then(ok=>{_en2Loading=null;
+  if(ok){_enPart2=true;mergeEnPart2();
+   if(siteLang==='en'&&_enMain)applySiteLang()}
+  else _en2FailedAt=Date.now();
+  return ok})}
 function ensureEnDict(){
- if(enDict()){_enDict=enDict();return Promise.resolve(true)}
+ ensureEnPart2();
+ if(_enMain){_enDict=enDict();return Promise.resolve(true)}
  if(_enLoading)return _enLoading;
  _enLoading=new Promise(res=>{
   const sc=document.createElement('script');
-  sc.src='data/en.js?v=204';sc.async=true;
-  let done=false;const fin=ok=>{if(done)return;done=true;
-   if(!ok)_enLoading=null;res(ok)};
-  sc.onload=()=>{_enDict=window.MF_EN||{};fin(true)};
-  sc.onerror=()=>fin(false);
-  setTimeout(()=>fin(!!enDict()),15000); /* round-18: hung load = retryable */
+  sc.src='data/en.js?v=205';sc.async=true;
+  let done=false;const fin=ok=>{if(done)return;done=true;res(ok)};
+  sc.onload=()=>{const late=done;_enMain=true;mergeEnPart2();
+   _enDict=window.MF_EN||{};
+   _enKeys=null;_enCache.clear();_enLoading=null;fin(true);
+   /* Slow network: the 15s timeout already told the user, but the
+      download kept going — apply English as soon as it lands. */
+   if(late&&siteLang==='en')applySiteLang()};
+  sc.onerror=()=>{_enLoading=null;fin(false)};
+  setTimeout(()=>fin(_enMain),15000); /* round-18: hung load = retryable */
   document.head.appendChild(sc)});
  return _enLoading}
 function enTranslateText(raw){
@@ -302,7 +325,7 @@ function enTranslateText(raw){
  _enCache.set(raw,res);return res}
 const EN_SKIP='script,style,noscript,textarea,input,code,.tt-name,.user-ava,[lang="fr"],.fr,[data-no-translate],.msg-bubble,.msg-intro,.tt-bio,.settings-dev-name,.msg-item-main strong,.msg-head-main strong';
 function translateRootEn(root){
- if(!root||siteLang!=='en'||!enDict())return;
+ if(!root||siteLang!=='en'||!_enMain)return;
  const walker=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,{acceptNode(n){
   const p=n.parentElement;if(!p)return NodeFilter.FILTER_REJECT;
   if(p.closest(EN_SKIP))return NodeFilter.FILTER_REJECT;
@@ -327,7 +350,7 @@ function restoreRootAr(root){
 let _enObs=null,_enQueued=false;
 function watchEnglish(){
  if(siteLang!=='en'){if(_enObs){_enObs.disconnect();_enObs=null}return}
- if(_enObs||!enDict())return;
+ if(_enObs||!_enMain)return;
  _enObs=new MutationObserver(()=>{if(_enQueued)return;_enQueued=true;
   requestAnimationFrame(()=>{_enQueued=false;if(!_enObs)return;
    _enObs.disconnect();translateRootEn(document.body);
@@ -339,7 +362,7 @@ function applySiteLang(){
     a failed load used to leave Arabic text in a mirrored LTR layout
     with no message. Failure keeps Arabic RTL and says so once;
     the next route retries the load. */
- const en=siteLang==='en'&&!!enDict();
+ const en=siteLang==='en'&&_enMain;
  document.documentElement.lang=en?'en':'ar';
  document.documentElement.dir=en?'ltr':'rtl';
  document.body.classList.toggle('lang-en',en);
@@ -347,6 +370,7 @@ function applySiteLang(){
  if(mb)mb.setAttribute('aria-label',en?'Settings':'الإعدادات');
  if(siteLang!=='en'){restoreRootAr(document.body);watchEnglish();return}
  if(en){translateRootEn(document.body);watchEnglish();
+  if(!_enPart2&&!_en2Loading&&Date.now()-_en2FailedAt>30000)ensureEnPart2();
   if(document.title){const t=enTranslateText(document.title);
    document.title=t.replace(/^[a-z]/,c=>c.toUpperCase())}}
  else ensureEnDict().then(ok=>{if(siteLang!=='en')return;
@@ -438,8 +462,8 @@ let muted=store.get('muted',false)===true;
 /* Stage 22: heavy data (deep vocab, culture, reading-comp, extra phrases,
    audio map ≈1.9MB) loads after first paint / on demand, not upfront.
    The service worker still precaches it in the background for offline. */
-const MF_LAZY={audio:'data/audio-map.js?v=180',extra:'data/extra.js?v=204',culture:'data/culture.js?v=204',rc:'data/reading-comp.js?v=129',
- libA:'data/library-a.js?v=204',libX:'data/library-extra.js?v=129',slang:'data/slang.js?v=129',libB:'data/library-b.js?v=129',libC:'data/library-c.js?v=129',lib31a:'data/library31-a.js?v=129',lib31b:'data/library31-b.js?v=129',lib51:'data/library51.js?v=129',lib73:'data/library73.js?v=129',practice:'data/practice31.js?v=165',foundA:'data/found35-a.js?v=204',foundB:'data/found35-b.js?v=129',foundC:'data/found35-c.js?v=204',deepA1:'data/deep-a1.js?v=204',deepA2:'data/deep-a2.js?v=204',deepB1:'data/deep-b1.js?v=204',deepB2:'data/deep-b2.js?v=204',deepC1:'data/deep-c1.js?v=204',deepC2:'data/deep-c2.js?v=204',freedict:'data/free-dict.js?v=129',gram75:'data/gram75.js?v=129',exam78:'data/exam78.js?v=204',tasks84:'data/tasks84.js?v=204',hours110:'data/hours110.js?v=129',lib110:'data/library110.js?v=129',curricula:'data/curricula114.js?v=204'};
+const MF_LAZY={en2:'data/en2.js?v=205',audio:'data/audio-map.js?v=180',extra:'data/extra.js?v=205',culture:'data/culture.js?v=205',rc:'data/reading-comp.js?v=129',
+ libA:'data/library-a.js?v=205',libX:'data/library-extra.js?v=129',slang:'data/slang.js?v=129',libB:'data/library-b.js?v=129',libC:'data/library-c.js?v=129',lib31a:'data/library31-a.js?v=129',lib31b:'data/library31-b.js?v=129',lib51:'data/library51.js?v=129',lib73:'data/library73.js?v=129',practice:'data/practice31.js?v=165',foundA:'data/found35-a.js?v=205',foundB:'data/found35-b.js?v=129',foundC:'data/found35-c.js?v=205',deepA1:'data/deep-a1.js?v=205',deepA2:'data/deep-a2.js?v=205',deepB1:'data/deep-b1.js?v=205',deepB2:'data/deep-b2.js?v=205',deepC1:'data/deep-c1.js?v=205',deepC2:'data/deep-c2.js?v=205',freedict:'data/free-dict.js?v=129',gram75:'data/gram75.js?v=129',exam78:'data/exam78.js?v=205',tasks84:'data/tasks84.js?v=205',hours110:'data/hours110.js?v=129',lib110:'data/library110.js?v=129',curricula:'data/curricula114.js?v=205'};
 const _lazyDone={},_lazyLoaded={};
 /* Stage 53 load safeguards: every dynamic script gets a 20s timeout and
    one retry; failure resolves false (never hangs, never loops) and the
@@ -506,7 +530,12 @@ function resolveAudio(text,audioFile){
  if(!_audioNorm&&Object.keys(map).length){_audioNorm={};Object.keys(map).forEach(k=>{const n=normAudioKey(k);if(n&&!_audioNorm[n])_audioNorm[n]=map[k]})}
  if(!_audioNorm)return''
  return _audioNorm[normAudioKey(text)]||''}
-function clearCtl(){if(curCtl){curCtl.classList.remove('playing','paused','slow-on');
+/* Round-34 slow network: sentence audio first loads the audio map
+   (665 KB gzip) — the tap used to show nothing for seconds. */
+function setCtlLoading(ctl,on){if(!ctl)return;ctl.classList.toggle('loading',on);
+ ctl.setAttribute('aria-busy',String(on));
+ const lb=ctl.querySelector('.ac-play-label');if(lb)lb.textContent=on?'بيجهّز…':'اسمع'}
+function clearCtl(){if(curCtl){curCtl.classList.remove('playing','paused','slow-on','loading');curCtl.removeAttribute('aria-busy');
  const pb=curCtl.querySelector('[data-act="play"]');
  if(pb){pb.innerHTML=icon('play')+'<span class="ac-play-label">اسمع</span>';pb.setAttribute('aria-label','تشغيل الصوت')}curCtl=null}curSlow=false}
 function stopAudio(){curSeq=null;if(curAudio){try{curAudio.pause();curAudio.currentTime=0}catch(e){}curAudio=null}
@@ -532,8 +561,8 @@ function playFile(file,slow,onended,onerror){
  return a}
 let _audioPendingCtl=null;
 function speakSeq(parts,slow=false,ctl=null){
- if(!window.MF_AUDIO_MAP){if(ctl&&_audioPendingCtl===ctl)return;_audioPendingCtl=ctl;
-  loadLazy('audio').then(ok=>{_audioPendingCtl=null;if(ok)speakSeq(parts,slow,ctl);else speakTTS(parts.join(' '),slow)});return}
+ if(!window.MF_AUDIO_MAP){if(ctl&&_audioPendingCtl===ctl)return;_audioPendingCtl=ctl;setCtlLoading(ctl,true);
+  loadLazy('audio').then(ok=>{_audioPendingCtl=null;setCtlLoading(ctl,false);if(ok)speakSeq(parts,slow,ctl);else speakTTS(parts.join(' '),slow)});return}
  if(ctl&&curCtl===ctl&&curSeq&&curAudio&&!curAudio.ended){
   if(slow===curSlow){if(curAudio.paused){curAudio.play().catch(()=>{});ctl.classList.add('playing');ctl.classList.remove('paused')}
    else{curAudio.pause();ctl.classList.remove('playing');ctl.classList.add('paused')}}
@@ -552,8 +581,8 @@ function speakSeq(parts,slow=false,ctl=null){
  step()}
 function speak(text,slow=false,audioFile='',ctl=null){
  const file=resolveAudio(text,audioFile);
- if(!file&&!audioFile&&!window.MF_AUDIO_MAP){if(ctl&&_audioPendingCtl===ctl)return;_audioPendingCtl=ctl;
-  loadLazy('audio').then(ok=>{_audioPendingCtl=null;if(ok)speak(text,slow,audioFile,ctl);else speakTTS(text,slow)});return}
+ if(!file&&!audioFile&&!window.MF_AUDIO_MAP){if(ctl&&_audioPendingCtl===ctl)return;_audioPendingCtl=ctl;setCtlLoading(ctl,true);
+  loadLazy('audio').then(ok=>{_audioPendingCtl=null;setCtlLoading(ctl,false);if(ok)speak(text,slow,audioFile,ctl);else speakTTS(text,slow)});return}
  if(!file){stopAudio();speakTTS(text,slow);return}
  if(ctl&&curCtl===ctl&&curAudio&&!curAudio.ended){
   if(slow===curSlow){ /* same speed: toggle pause/resume */
@@ -1109,7 +1138,7 @@ function viewLesson(lv,id,stepId){const L=D[lv],u=L?.units.find(x=>x.id===+id);i
  main.innerHTML=`<a href="#/level/${lv}">← خطة مستوى ${lv} بالترتيب</a>
  <h2 class="title">وحدة ${u.id}: ${esc(u.titleAr)} <span class="pill">${lv}</span> <span class="pill">${mastery?`إتقانك ${mastery}%`:'لسه ما خلّصتش الوحدة'}</span></h2>
  <div class="lesson-menu" id="lessonMenu">
-  <div class="lesson-progress"><span id="lessonProgText">خلصت: ${doneCount} / ${steps.length} قسم</span>
+  <div class="lesson-progress"><span id="lessonProgText" tabindex="-1">خلصت: ${doneCount} / ${steps.length} قسم</span>
    <div class="lp-bar" aria-hidden="true"><i id="lessonProgBar" style="width:${steps.length?Math.round(doneCount/steps.length*100):0}%"></i></div></div>
   <p class="muted lesson-menu-hint">اختار قسم وادخله، وخلّصه وبعدين روح للي بعده</p>
   <ol class="lesson-list" aria-label="أقسام الدرس">
@@ -1125,7 +1154,7 @@ function viewLesson(lv,id,stepId){const L=D[lv],u=L?.units.find(x=>x.id===+id);i
  </div>
  ${steps.map((st,i)=>`<section class="block lesson-step" id="${st[2]}" hidden>
    <div class="step-head"><span class="step-num" aria-hidden="true">${i+1}</span>
-   <h2 class="title">${icon(st[1],'section-icon')} ${st[0]}</h2></div>
+   <h2 class="title" tabindex="-1">${icon(st[1],'section-icon')} ${st[0]}</h2></div>
    ${st[3]}
    <div class="lesson-step-nav">
     <button type="button" class="btn ghost" data-lesson-menu>${icon('layers')} قائمة الدرس</button>
@@ -1151,7 +1180,7 @@ function viewLesson(lv,id,stepId){const L=D[lv],u=L?.units.find(x=>x.id===+id);i
     that section directly. */
  const lessonHash='#/lesson/'+lv+'/'+u.id;
  let curStep=null;
- const showStep=(i,push=true)=>{
+ const showStep=(i,push=true,focusIt=false)=>{
   curStep=i;
   window._lessonStepBack=i!==null?()=>{
    if(history.state&&history.state.mfDeep){refreshMenu();showStep(null)}
@@ -1159,22 +1188,28 @@ function viewLesson(lv,id,stepId){const L=D[lv],u=L?.units.find(x=>x.id===+id);i
   menuEl.hidden=i!==null;
   sectionEls.forEach((el,k)=>{if(el)el.hidden=k!==i});
   if(push)history.pushState({mfStep:i},'',i===null?lessonHash:lessonHash+'/'+steps[i][2]);
-  window.scrollTo({top:0,behavior:'auto'})};
+  window.scrollTo({top:0,behavior:'auto'});
+  /* Round-34 keyboard: Enter on a row hid the focused button and
+     dropped focus to <body> — land on the section heading instead
+     (keyboard activation only, detail===0; mouse/touch untouched). */
+  if(focusIt){const t=i===null?$('#lessonProgText')
+    :(sectionEls[i]&&sectionEls[i].querySelector('h2'));
+   if(t)t.focus({preventScroll:true})}};
  const onPop=()=>{if(!location.hash.startsWith(lessonHash))return;
   const st=history.state;
   refreshMenu();showStep(st&&typeof st.mfStep==='number'?st.mfStep:null,false)};
  addEventListener('popstate',onPop);
  onRouteCleanup(()=>{removeEventListener('popstate',onPop);window._lessonStepBack=null});
- $$('.lesson-row').forEach(row=>row.onclick=()=>showStep(+row.dataset.openStep));
- $$('[data-lesson-menu]').forEach(b=>b.onclick=()=>{refreshMenu();showStep(null)});
- $$('[data-finish-step]').forEach(b=>b.onclick=()=>{
+ $$('.lesson-row').forEach(row=>row.onclick=e=>showStep(+row.dataset.openStep,true,e.detail===0));
+ $$('[data-lesson-menu]').forEach(b=>b.onclick=e=>{refreshMenu();showStep(null,true,e.detail===0)});
+ $$('[data-finish-step]').forEach(b=>b.onclick=e=>{
   const i=+b.dataset.finishStep;
   state.lessonDone=state.lessonDone||{};
   const key=lv+'-'+u.id;
   const arr=state.lessonDone[key]||(state.lessonDone[key]=[]);
   if(!arr.includes(steps[i][2]))arr.push(steps[i][2]);
   save();refreshMenu();
-  if(i<steps.length-1)showStep(i+1);else{showStep(null);toast('خلصت أقسام الدرس كلها، أحسنت!')}});
+  if(i<steps.length-1)showStep(i+1,true,e.detail===0);else{showStep(null,true,e.detail===0);toast('خلصت أقسام الدرس كلها، أحسنت!')}});
  if(stepId){const si=steps.findIndex(st=>st[2]===stepId);
   if(si>=0){history.replaceState({mfStep:si,mfDeep:1},'',location.hash);showStep(si,false)}
   /* deep/extra sections appear only after lazy data lands and the
@@ -1417,8 +1452,22 @@ function examOverlay(html){closeExamOverlay();
  const ov=document.createElement('div');ov.id='examGuard';ov.className='exam-guard';
  ov.setAttribute('role','alertdialog');ov.setAttribute('aria-modal','true');ov.setAttribute('aria-label','تنبيه الامتحان');
  ov.innerHTML=`<div class="exam-guard-card">${html}</div>`;document.body.appendChild(ov);
+ ov._prevFocus=document.activeElement;
+ /* Round-34 keyboard: aria-modal promised a trap that did not exist
+    — Tab walked out to the exam behind, Escape did nothing. Trap
+    Tab inside; Escape takes the safe first button (stay/continue);
+    closing returns focus to where the user was. */
+ ov.addEventListener('keydown',e=>{
+  if(e.key==='Escape'){e.preventDefault();const b=ov.querySelector('button');if(b)b.click()}
+  else if(e.key==='Tab'){const btns=[...ov.querySelectorAll('button')].filter(x=>!x.disabled);
+   if(!btns.length)return;const first=btns[0],last=btns[btns.length-1];
+   if(e.shiftKey&&document.activeElement===first){e.preventDefault();last.focus()}
+   else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus()}
+   else if(!ov.contains(document.activeElement)){e.preventDefault();first.focus()}}});
  const b=ov.querySelector('button');if(b)b.focus({preventScroll:true});return ov}
-function closeExamOverlay(){const ov=$('#examGuard');if(ov)ov.remove()}
+function closeExamOverlay(){const ov=$('#examGuard');if(!ov)return;
+ const pf=ov._prevFocus;ov.remove();
+ if(pf&&document.contains(pf)&&!pf.closest('[hidden]'))pf.focus({preventScroll:true})}
 function releaseExamLock(){if(!examLock)return;const L=examLock;examLock=null;clearTimeout(L.hiddenTimer);
  Object.entries(L.handlers).forEach(([ev,fn])=>{
   const t=['visibilitychange','contextmenu','copy','click'].includes(ev)?document:window;
@@ -1443,7 +1492,7 @@ function invalidateExam(reason,navigateTo){if(!examLock)return;const lv=examLock
   ولو عايز تكمل تبدأ الامتحان <strong>من الأول</strong>.</p>
   <p><button type="button" class="btn gold" id="examRestart">ابدأ امتحان ${lv} من الأول</button>
   <a class="btn ghost" href="#/level/${lv}">ارجع لخطة ${lv}</a></p></div>`;
- const r=$('#examRestart');if(r)r.onclick=()=>viewExam(lv);
+ const r=$('#examRestart');if(r){r.onclick=()=>viewExam(lv);r.focus({preventScroll:true})}
  window.scrollTo({top:0})}
 function showExamLeaveConfirm(intended){if(!examLock||$('#examGuard'))return;
  const ov=examOverlay(`<h2>${icon('shield','section-icon')} انت جوه امتحان شغال</h2>
@@ -4178,6 +4227,10 @@ function mergeLibraryExtra(){window.MF_LIBRARY=window.MF_LIBRARY||{};
 const libWordsTotal=lv=>Object.values((window.MF_LIBRARY||{})[lv]||{}).flat().reduce((n,it)=>n+libWordsOf(it),0);
 function viewLibrary(lv,kind,idx){mergeLibraryExtra();
  const LIB=window.MF_LIBRARY||{};
+ /* Round-34 slow network: counts are 0 until the library files land
+    — show an honest ellipsis instead of fake zeros (culture, r33). */
+ const libLoaded=Object.keys(LIB).length>0;
+ const cnt=n=>libLoaded?n:'…';
  /* Landing: looks like a library, organized by level shelves */
  if(!lv||!LEVELS.includes(lv)){
   const mine=state.placement||'A1';
@@ -4203,15 +4256,15 @@ function viewLibrary(lv,kind,idx){mergeLibraryExtra();
      <span class="lib-level-icon">${icon(m.icon)}</span>
      <span class="lib-level-code" lang="fr">${l}</span>
      <strong>${D[l].nameAr}</strong>
-     <span class="lib-level-counts">${icon('book')} ${libCount(l,'stories')} قصص · ${icon('message')} ${libCount(l,'conversations')} محادثات · ${icon('file')} ${libCount(l,'readings')} قراءة</span>
-     <span class="muted">${libWordsTotal(l).toLocaleString(siteLang==='en'?'en-US':'ar-EG')} كلمة فرنسية بصوتها وترجمتها</span>
+     <span class="lib-level-counts">${icon('book')} ${cnt(libCount(l,'stories'))} قصص · ${icon('message')} ${cnt(libCount(l,'conversations'))} محادثات · ${icon('file')} ${cnt(libCount(l,'readings'))} قراءة</span>
+     <span class="muted">${cnt(libWordsTotal(l).toLocaleString(siteLang==='en'?'en-US':'ar-EG'))} كلمة فرنسية بصوتها وترجمتها</span>
      <span class="text-link">ادخل رف ${l} ←</span></a>`}).join('')}
    </div></section>
   <section class="block"><h2 class="title big-title">${icon('sparkle','section-icon')} أقسام المكتبة</h2>
    <div class="tools bento-grid">${Object.keys(LIB_KINDS).map(k=>`
     <a class="tool reveal" href="#/library/${mine}/${k}"><span class="tool-icon">${icon(LIB_KINDS[k][1])}</span>
      <h3>${LIB_KINDS[k][0]}</h3><p>${LIB_KINDS[k][2]}</p>
-     <span class="text-link">${LEVELS.reduce((n,l)=>n+libCount(l,k),0)} نص على الست مستويات — ابدأ من ${mine} ←</span></a>`).join('')}
+     <span class="text-link">${cnt(LEVELS.reduce((n,l)=>n+libCount(l,k),0))} نص على الست مستويات — ابدأ من ${mine} ←</span></a>`).join('')}
    </div></section>`;
   animateIn();return}
  const cur=lv,L=LIB[cur];

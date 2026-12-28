@@ -408,6 +408,8 @@ details[open] summary{margin-bottom:.5rem}
 .ac-slow:hover{color:var(--ink)}
 .ac-stop{color:var(--muted);padding-inline:.6rem}
 .ac-stop:hover{color:var(--bad);background:var(--bad-bg)}
+.audio-ctl.loading{opacity:.75}
+.audio-ctl.loading .ac-play{cursor:progress}
 .audio-ctl.playing{border-color:var(--gold-bright);
   background:color-mix(in srgb,var(--gold-bright) 8%,var(--surface))}
 .audio-ctl.playing .ac-play{background:var(--gold-bright);color:#fff}
@@ -889,6 +891,7 @@ h2.h3like{font-size:1.12rem}
    ============================================================ */
 /* No orange frame: main is programmatically focused on route change */
 main:focus,main:focus-visible{outline:none}
+.step-head h2:focus,#lessonProgText:focus{outline:none}
 /* Brand: logo already says MF Français — drop duplicated wordmark */
 .topbar .brand-text{display:none}
 .topbar .brand-mark{width:52px;height:50px}
@@ -1099,12 +1102,27 @@ main p a:not(.btn),main li a:not(.btn){text-decoration:underline;text-underline-
 /* Media never overflows its column at any size */
 img,video,iframe{max-width:100%}
 video{height:auto;aspect-ratio:16/9;background:#000}
-/* Print: clean lesson/library sheets */
+/* Print: clean lesson/library sheets. Round-34: dark theme printed
+   near-white text on dropped backgrounds (unreadable), reveal/cv
+   sections could print blank, audio/video/hero photos wasted ink. */
 @media print{
-  .topbar,.backbar,.footer,.btn{display:none!important}
-  body{background:#fff;color:#000}
+  :root,[data-theme=dark]{--bg:#fff;--surface:#fff;--surface-2:#f4f4f4;
+    --ink:#000;--muted:#333;--line:#ccc;--link:#000;--gold:#7c4a03;
+    --ok-bg:#fff;--bad-bg:#fff;--shadow:none;--shadow-lift:none}
+  .topbar,.backbar,.footer,.btn,.audio-ctl,.va-label,.lesson-step-nav,.skip,
+  #confetti,.toast,video,.phero-img,.phero-shade,.lib-hero img,
+  .lib-hero-shade{display:none!important}
+  /* !important: index.html critical CSS html[data-theme=dark] body
+     outranks a plain print body rule */
+  html,body{background:#fff!important;color:#000!important}
   main{max-width:none;padding:0}
-  .card{box-shadow:none;border:1px solid #ccc;break-inside:avoid}
+  .card,.vocab-card{box-shadow:none;border:1px solid #ccc;break-inside:avoid}
+  .phero,.lib-hero{color:#000;box-shadow:none;min-height:0}
+  .phero-sub,.phero-next,.lib-hero-in>p{color:#222}
+  .phero-brand,.lib-hero-eyebrow,.phero-next a{color:#7c4a03;text-shadow:none}
+  .reveal{opacity:1!important;transform:none!important}
+  .cv{content-visibility:visible}
+  a{color:#000;text-decoration:none}
 }
 
 /* ===== Stage 38: ready-pattern design upgrade =====
