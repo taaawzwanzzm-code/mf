@@ -1,7 +1,10 @@
 'use strict';
-const MF_BUILD=238;
+const MF_BUILD=239;
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+/* Arabic text with French verb endings (-er/-ir/-re): isolate LTR so
+   the ending does not flip to "er-" in RTL rendering. */
+const escAr=s=>esc(s).replace(/-(er|ir|re|iss)-?(?![A-Za-z])/g,(m,g)=>'<bdi dir="ltr" lang="fr">-'+g+(m.endsWith('-')?'-':'')+'</bdi>');
 const LEVELS=['A1','A2','B1','B2','C1','C2'];
 const D=window.MF_DATA||{};
 applySampleLesson();
@@ -983,7 +986,7 @@ function viewLevel(lv){const L=D[lv];if(!L)return view404();
   return `<li class="unit-step${done?' is-done':''}${isNext?' is-next':''}" style="--c:${L.color}">
    <span class="unit-num" aria-hidden="true">${done?icon('check'):u.id}</span>
    <div class="unit-body"><h3><a href="#/lesson/${lv}/${u.id}">وحدة ${u.id}: ${esc(u.titleAr)}</a></h3>
-   <p class="muted">القاعدة: ${esc(u.grammar.titleAr)} · حوالي ${{A1:88,A2:98,B1:91,B2:175,C1:310,C2:192}[lv]} كلمة بصوتها وبجملها · حوار وقراءة وكتابة وتمارين وتحدي إنتاج (3 مهام)</p>
+   <p class="muted">القاعدة: ${escAr(u.grammar.titleAr)} · حوالي ${{A1:88,A2:98,B1:91,B2:175,C1:310,C2:192}[lv]} كلمة بصوتها وبجملها · حوار وقراءة وكتابة وتمارين وتحدي إنتاج (3 مهام)</p>
    <p class="unit-status"><span class="status-pill ${done?'is-done':isNext?'is-next':''}">${done?icon('check')+` مكتملة — نتيجتك ${done}%`:isNext?icon('play')+' ابدأ من هنا':'بعد ما تخلّص اللي قبلها'}</span></p></div>
    <a class="btn small ${isNext?'gold':'ghost'}" href="#/lesson/${lv}/${u.id}">${done?'راجع الدرس':isNext?'ابدأ الدرس':'افتح الدرس'}</a>
   </li>`}).join('')}
@@ -1092,7 +1095,7 @@ function viewLesson(lv,id,stepId){const L=D[lv],u=L?.units.find(x=>x.id===+id);i
  const formParts=String(g.form||'').split(/\s+·\s+/).filter(Boolean);
  const steps=[];
  steps.push(['هدف الدرس','target','step-goal',
-  `<p>${esc(u.objective)}</p>${u.explain?`<p class="muted">${esc(u.explain)}</p>`:''}
+  `<p>${escAr(u.objective)}</p>${u.explain?`<p class="muted">${esc(u.explain)}</p>`:''}
    <p class="muted">اختار قسم وادخله، وخلّصه وبعدين روح للي بعده.</p>`]);
  steps.push(['المفردات الأساسية (15 كلمة)','book','step-vocab',
   `<p class="muted">اسمع كل كلمة وكررها، وخد بالك من نوعها (مذكر/مؤنث) والمثال اللي جت فيه.</p>
@@ -1101,9 +1104,9 @@ function viewLesson(lv,id,stepId){const L=D[lv],u=L?.units.find(x=>x.id===+id);i
    <p class="vocab-ar">${esc(w.ar)}</p><p class="vocab-ex fr" lang="fr">${esc(w.ex)}</p><p class="vocab-exar muted">${esc(w.exAr)}</p>
    <div class="vocab-audio"><span class="va-label">الكلمة</span>${speakBtn(w.base,w.audio)}<span class="va-label">الجملة</span>${speakBtn(w.ex)}</div></article>`).join('')}
    </div><p><button class="btn small" id="addSrs">${icon('plus')} ضيف كلمات الوحدة للمراجعة الذكية</button></p>`]);
- steps.push([`القاعدة: ${esc(g.titleAr)}`,'blocks','step-grammar',
+ steps.push([`القاعدة: ${escAr(g.titleAr)}`,'blocks','step-grammar',
   `<p class="grammar-fr fr" lang="fr">${esc(g.title)}</p>
-   <div class="grammar-part"><h3>١ · إمتى تستخدمها؟</h3><p>${esc(g.when)}</p></div>
+   <div class="grammar-part"><h3>١ · إمتى تستخدمها؟</h3><p>${escAr(g.when)}</p></div>
    <div class="grammar-part"><h3>٢ · التركيب</h3>
    ${formParts.length>1?`<ul class="grammar-form">${formParts.map(f=>`<li>${esc(f)}</li>`).join('')}</ul>`
                         :`<p class="grammar-form">${esc(g.form)}</p>`}</div>
@@ -2064,7 +2067,7 @@ function viewGrammar(){
  </div>
  ${LEVELS.map(lv=>`<section class="block grammar-level" data-level="${lv}"><h3>${lv} — ${D[lv].nameAr} (${unitRules(lv).length+extraRules(lv).length} قاعدة)</h3>
  ${[...unitRules(lv),...extraRules(lv)].map(({g,unit})=>{const id=ri++;rules[id]={g,lv,unit};return `
- <details class="grammar-acc" data-rule="${id}" data-search="${esc(foldQ(g.title+' '+g.titleAr+' '+g.when))}"><summary><span class="fr" lang="fr">${esc(g.title)}</span> — ${esc(g.titleAr)}
+ <details class="grammar-acc" data-rule="${id}" data-search="${esc(foldQ(g.title+' '+g.titleAr+' '+g.when))}"><summary><span class="fr" lang="fr">${esc(g.title)}</span> — ${escAr(g.titleAr)}
   <span class="pill">${lv} · ${unit?'وحدة '+unit:'إكمال'}</span></summary><div class="grammar-body"></div>
  </details>`}).join('')}
  </section>`).join('')}`;
@@ -2073,7 +2076,7 @@ function viewGrammar(){
   if(!acc.open||acc.dataset.filled)return;acc.dataset.filled='1';
   const{g,lv,unit}=rules[acc.dataset.rule];
   acc.querySelector('.grammar-body').innerHTML=`
-  <div class="grammar-part"><h3>إمتى تستخدمها؟</h3><p>${esc(g.when)}</p></div>
+  <div class="grammar-part"><h3>إمتى تستخدمها؟</h3><p>${escAr(g.when)}</p></div>
   ${g.form?`<div class="grammar-part"><h3>التركيب</h3><p class="grammar-form">${esc(g.form)}</p></div>`:''}
   <div class="grammar-part"><h3>أمثلة</h3>
   ${g.examples.map(e=>`<p class="grammar-ex"><span class="fr" lang="fr">${esc(e.t)}</span> ${speakBtn(e.t)}<br><span class="muted">${esc(e.ar)}</span></p>`).join('')}</div>
@@ -3286,13 +3289,13 @@ function contactUnread(c,uid){
  return c.status==='approved'&&!!c.lastMessageBy&&c.lastMessageBy!==uid
   &&Math.min(c.lastMessageAt||0,Date.now()+300000)>((c.readBy||{})[uid]||0)}
 /* Report fix (age safeguard): chat/video contact needs an explicit
-   18+ or guardian-consent declaration, stored on this device and
-   re-asked for pre-existing approved conversations. */
-function ageConsentOK(){return store.get('ageConsent',false)===true}
+   18+ only declaration (new key ageConsent18, so anyone who agreed
+   under the old parental-consent wording is asked again). */
+function ageConsentOK(){return store.get('ageConsent18',false)===true}
 function ensureAgeConsent(){
  if(ageConsentOK())return true;
- const ok=confirm('التواصل بالمحادثة أو الفيديو متاح فقط لو عمرك 18 سنة أو أكثر، أو معاك موافقة ولي أمرك.\n\nبالضغط على «موافق» أنت بتقر إن الشرط ده متحقق. لو مش متحقق، اضغط «إلغاء» وكمّل تعلمك في الدروس عادي.');
- if(ok)store.set('ageConsent',true);
+ const ok=confirm('التواصل بالمحادثة أو الفيديو متاح فقط لمن عمره 18 سنة أو أكثر.\n\nبالضغط على «موافق» أنت بتقر إن عمرك 18 سنة أو أكثر. لو عمرك أقل من 18، اضغط «إلغاء» وكمّل تعلمك في الدروس عادي.');
+ if(ok)store.set('ageConsent18',true);
  return ok}
 function viewGraduates(){
  main.innerHTML=`<h2 class="title">${icon('grad','section-icon')} خريجو MF</h2>
@@ -3333,14 +3336,14 @@ function viewGraduates(){
      <p class="muted">الطلب هيوصل للخريج، ومافيش ${type==='video'?'مكالمة':'رسائل'} هتبدأ إلا لو وافق. اكتب تعريف قصير وسؤالك.</p>
      <label class="grad-contact-label" for="contactIntro">رسالة التعريف</label>
      <textarea id="contactIntro" class="grad-tip" rows="3" maxlength="500" placeholder="أهلًا، أنا بتعلم فرنساوي وعايز أسألك عن…"></textarea>
-     <label class="grad-consent"><input type="checkbox" id="contactAgeConsent" ${ageConsentOK()?'checked':''}> عمري 18 سنة أو أكثر، أو معايا موافقة ولي أمري على التواصل بالمحادثة/الفيديو</label>
+     <label class="grad-consent"><input type="checkbox" id="contactAgeConsent" ${ageConsentOK()?'checked':''}> عمري 18 سنة أو أكثر</label>
      <p class="cert-actions"><button type="button" class="btn gold" id="contactSend">${icon('send')} ابعت الطلب</button>
      <button type="button" class="btn ghost" id="contactCancel">إلغاء</button></p>`;
     panel.scrollIntoView({behavior:'smooth',block:'center'});
     $('#contactCancel').onclick=()=>{panel.hidden=true;panel.innerHTML=''};
     $('#contactSend').onclick=async()=>{
-     if(!$('#contactAgeConsent').checked){toast('لازم تأكد إن عمرك 18+ أو معاك موافقة ولي أمرك الأول');$('#contactAgeConsent').focus();return}
-     store.set('ageConsent',true);
+     if(!$('#contactAgeConsent').checked){toast('المحادثة والفيديو لمن عمره 18 سنة أو أكثر فقط');$('#contactAgeConsent').focus();return}
+     store.set('ageConsent18',true);
      const send=$('#contactSend');send.disabled=true;send.textContent='بيتبعت…';
      try{
       const existing=await new Promise((resolve,reject)=>{
@@ -3453,7 +3456,7 @@ function viewMessages(selectedId){
   const lv=$('#localVideo');if(lv)lv.srcObject=localStream;
  }
  async function startCall(){
-  if(!ensureAgeConsent()){toast('مكالمة الفيديو محتاجة تأكيد السن أو موافقة ولي الأمر');return}
+  if(!ensureAgeConsent()){toast('مكالمة الفيديو لمن عمره 18 سنة أو أكثر فقط');return}
   if(callState!=='idle')return;
   if(!selected||selected.status!=='approved'||selected.type!=='video')return;
   const btn=$('#callStart');if(btn){btn.disabled=true;btn.textContent='بنجهّز الكاميرا…'}
@@ -3473,7 +3476,7 @@ function viewMessages(selectedId){
    cleanupCall(false);toast(e&&e.name==='NotAllowedError'?'لازم تسمح بالكاميرا والميكروفون للمكالمة':'المكالمة ما بدأتش — ممكن شبكتك بتمنع الفيديو المباشر. جرّب واي فاي أو شبكة تانية، أو استخدموا المحادثة الكتابية')}
  }
  async function joinCall(){
-  if(!ensureAgeConsent()){toast('مكالمة الفيديو محتاجة تأكيد السن أو موافقة ولي الأمر');return}
+  if(!ensureAgeConsent()){toast('مكالمة الفيديو لمن عمره 18 سنة أو أكثر فقط');return}
   if(callState!=='idle'&&callState!=='calling')return;
   if(!incoming||!selected)return;
   const btn=$('#callJoin');if(btn){btn.disabled=true;btn.textContent='بنوصل…'}
@@ -3534,8 +3537,8 @@ function viewMessages(selectedId){
     ${profileAvatarHTML(o.photo,o.name,'msg-ava')}
     <span class="msg-head-main"><strong>${esc(o.name)}</strong><small>${esc(o.role)} · ${esc(contactStatusAr(c,u.uid))}</small></span>
     <span class="msg-head-actions">
-     <button type="button" class="btn small ghost" id="msgReport">${icon('flag')} إبلاغ</button>
-     <button type="button" class="btn small ghost danger" id="msgBlock">${icon('ban')} حظر</button>
+     <button type="button" class="btn ghost msg-safety-btn msg-report-btn" id="msgReport">${icon('flag')} إبلاغ</button>
+     <button type="button" class="btn ghost danger msg-safety-btn msg-block-btn" id="msgBlock">${icon('ban')} حظر</button>
     </span>
    </header>
    <form class="msg-report" id="reportForm" hidden>
@@ -3578,7 +3581,7 @@ function viewMessages(selectedId){
      <button type="submit" class="btn gold" aria-label="ابعت">${icon('send')}</button>
     </form>`:''}`;
   const decide=(id,status)=>{const b=$(id);if(b)b.onclick=()=>{
-   if(status==='approved'&&!ensureAgeConsent()){toast('الموافقة على التواصل محتاجة تأكيد السن أو موافقة ولي الأمر');return}
+   if(status==='approved'&&!ensureAgeConsent()){toast('الموافقة على التواصل لمن عمره 18 سنة أو أكثر فقط');return}
    b.disabled=true;A.decideContact(c.id,status).catch(()=>{b.disabled=false;
     toast('القرار ما اتحفظش. اتأكد إن قواعد Firestore الجديدة منشورة')})}};
   decide('#contactApprove','approved');decide('#contactReject','rejected');
@@ -3603,7 +3606,7 @@ function viewMessages(selectedId){
    if(input)input.addEventListener('keydown',e=>{
     if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();composer.requestSubmit()}});
    composer.onsubmit=e=>{e.preventDefault();
-    if(!ensureAgeConsent()){toast('إرسال الرسائل محتاج تأكيد السن أو موافقة ولي الأمر');return}
+    if(!ensureAgeConsent()){toast('إرسال الرسائل لمن عمره 18 سنة أو أكثر فقط');return}
     const text=input.value.trim();if(!text)return;
     input.value='';A.sendMessage(c.id,text).catch(()=>{
      if(!input.value)input.value=text; /* don't clobber a newer draft */
@@ -4263,7 +4266,7 @@ function viewSearch(){main.innerHTML=`<div class="narrow-page"><h2 class="title"
   $('#searchOut').innerHTML=`<h3>كلمات (${words.length})</h3>${words.slice(0,30).map(w=>`<p><span class="fr" lang="fr"><strong>${esc(w.fr)}</strong></span> <span class="fr" lang="fr">${esc(w.ipa||'')}</span> — ${esc(w.ar)} <span class="pill">${w.lv}</span> <a href="#/lesson/${w.lv}/${w.unit}">وحدة ${w.unit}</a> ${speakBtn(w.base,w.audio)}</p>`).join('')||'<p class="muted">لا نتائج</p>'}
   ${phrases.length?`<h3>عبارات وتعبيرات وعامية وثقافة (${phrases.length})</h3>${phrases.slice(0,20).map(p=>`<p><span class="pill">${esc(p.kind)}</span>${p.reg?` <span class="pill gold">${esc(p.reg)}</span>`:''} <span class="fr" lang="fr"><strong>${esc(p.fr)}</strong></span> — ${esc(p.ar)} <span class="pill">${p.lv}</span> ${speakBtn(p.fr)}</p>`).join('')}`:''}
   ${libHits.length?`<h3>من المكتبة (${libHits.length})</h3>${libHits.map(h=>`<p><span class="pill">${h.lv}</span> <a href="${h.href}"><span class="fr" lang="fr"><strong>${esc(h.t)}</strong></span> — ${esc(h.ta)}</a></p>`).join('')}`:''}
-  <h3>وحدات وقواعد (${us.length+gs.length})</h3>${us.map(({lv,u})=>`<p><a href="#/lesson/${lv}/${u.id}">${lv} · وحدة ${u.id}: ${esc(u.titleAr)}</a> — قاعدة <span class="fr" lang="fr">${esc(u.grammar.title)}</span></p>`).join('')}${gs.map(g=>`<p><a href="#/foundation/${g.lv}">${g.lv} · إكمال: ${esc(g.ta)}</a> — قاعدة <span class="fr" lang="fr">${esc(g.t)}</span></p>`).join('')}${us.length+gs.length?'':'<p class="muted">لا نتائج</p>'}`};
+  <h3>وحدات وقواعد (${us.length+gs.length})</h3>${us.map(({lv,u})=>`<p><a href="#/lesson/${lv}/${u.id}">${lv} · وحدة ${u.id}: ${esc(u.titleAr)}</a> — قاعدة <span class="fr" lang="fr">${esc(u.grammar.title)}</span></p>`).join('')}${gs.map(g=>`<p><a href="#/foundation/${g.lv}">${g.lv} · إكمال: ${escAr(g.ta)}</a> — قاعدة <span class="fr" lang="fr">${esc(g.t)}</span></p>`).join('')}${us.length+gs.length?'':'<p class="muted">لا نتائج</p>'}`};
  let deb;$('#siteQ').oninput=()=>{clearTimeout(deb);deb=setTimeout(run,120)};
  /* round29 keyboard: ArrowDown input->results, arrows move between result links */
  $('#siteQ').addEventListener('keydown',e=>{if(e.key!=='ArrowDown')return;
@@ -4504,15 +4507,15 @@ function viewFoundation(lv){lv=LEVELS.includes(lv)?lv:'A1';
  <section class="block"><h3 class="title">${icon('languages','section-icon')} ${esc(F.introTitle||'أساسيات المستوى')}</h3>
  <ul class="extra-list">${F.intro.map(x=>`<li class="extra-phrase"><div><span class="fr" lang="fr"><strong>${esc(x[0])}</strong></span><br><span class="muted">${esc(x[1])}</span></div>${speakBtn(x[0])}</li>`).join('')}</ul></section>
  <section class="block"><h3 class="title">${icon('blocks','section-icon')} قواعد الإكمال (${F.grammar.length})</h3>
- ${F.grammar.map((g,i)=>`<article class="card practice-task"><h4>${icon('blocks')} ${esc(g.ta)} — <span class="fr" lang="fr">${esc(g.t)}</span></h4>
+ ${F.grammar.map((g,i)=>`<article class="card practice-task"><h4>${icon('blocks')} ${escAr(g.ta)} — <span class="fr" lang="fr">${esc(g.t)}</span></h4>
   <p>${esc(g.ex)}</p>
   <ul class="extra-list">${g.examples.map(x=>`<li class="extra-phrase"><div><span class="fr" lang="fr"><strong>${esc(x[0])}</strong></span><br><span class="muted">${esc(x[1])}</span></div>${speakBtn(x[0])}</li>`).join('')}</ul>
   <div class="found-quiz" data-i="${i}">${exerciseHTML(quizzes[i],0)}</div></article>`).join('')}
  <div id="foundResult"></div></section>
  ${G75.length?`<section class="block"><h3 class="title">${icon('blocks','section-icon')} قواعد إكمال إضافية (${G75.length})</h3>
  <p class="muted">أربع قواعد تانية كانت ناقصة في منهج ${lv}، كل واحدة بإمتى تستخدمها وتركيبها وأمثلة بصوتها المسجل وأخطاء شائعة عند العرب و3 أسئلة اختبار.</p>
- ${G75.map((g,i)=>`<article class="card practice-task"><h4>${icon('blocks')} ${esc(g.ta)} — <span class="fr" lang="fr">${esc(g.t)}</span></h4>
-  <div class="grammar-part"><h3>إمتى تستخدمها؟</h3><p>${esc(g.when)}</p></div>
+ ${G75.map((g,i)=>`<article class="card practice-task"><h4>${icon('blocks')} ${escAr(g.ta)} — <span class="fr" lang="fr">${esc(g.t)}</span></h4>
+  <div class="grammar-part"><h3>إمتى تستخدمها؟</h3><p>${escAr(g.when)}</p></div>
   <div class="grammar-part"><h3>التركيب</h3><p class="grammar-form">${esc(g.form)}</p></div>
   <div class="grammar-part"><h3>أمثلة</h3>
   ${g.ex.map(x=>`<p class="grammar-ex"><span class="fr" lang="fr">${esc(x[0])}</span> ${speakBtn(x[0])}<br><span class="muted">${esc(x[1])}</span></p>`).join('')}</div>
@@ -4832,7 +4835,8 @@ router();
    event, standalone launch, or an installed related app) it is marked
    done permanently and never shown again; there is no second
    "restore the icon" state. */
-let _installEvent=window.__mfInstallEvent||null,_installEl=null,_installTimer=0,_installShown=false,_installBusy=false,_installChecked=!navigator.getInstalledRelatedApps;
+let _installEvent=window.__mfInstallEvent||null,_installEl=null,_installTimer=0,_installShown=false,_installBusy=false,_installChecked=!navigator.getInstalledRelatedApps,_installInteracted=false;const _installLoadedAt=Date.now();
+addEventListener('pointerdown',()=>{_installInteracted=true},{passive:true});addEventListener('keydown',()=>{_installInteracted=true});addEventListener('scroll',()=>{if(scrollY>240)_installInteracted=true},{passive:true});
 const _installStandalone=()=>matchMedia('(display-mode: standalone)').matches||matchMedia('(display-mode: fullscreen)').matches||matchMedia('(display-mode: minimal-ui)').matches||navigator.standalone===true;
 const _installTouchDevice=()=>matchMedia('(pointer: coarse)').matches||((navigator.maxTouchPoints||0)>0&&Math.min(screen.width||innerWidth,innerHeight)<=1180);
 const _installIos=()=>/iPad|iPhone|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&(navigator.maxTouchPoints||0)>1);
@@ -4870,6 +4874,9 @@ function _installWaitEvent(ms){if(_installEvent)return Promise.resolve(_installE
   const t=setTimeout(done,ms);addEventListener('mf-install-ready',done)})}
 function _installShow(){if(_installShown||_installEl||!_installCanShow())return;
  if(document.hidden||examLock||($('#loginModal')&&!$('#loginModal').hidden)){setTimeout(_installShow,2500);return}
+ /* Mobile/tablet: small prompt at the bottom, only after the user
+    has interacted with the site a little (tap/scroll/key + 6s). */
+ if(_installTouchDevice()&&(!_installInteracted||Date.now()-_installLoadedAt<6000)){setTimeout(_installShow,2000);return}
  _installShown=true;
  const touch=_installTouchDevice();
  const el=document.createElement('aside');el.className='install-prompt';el.id='installPrompt';
