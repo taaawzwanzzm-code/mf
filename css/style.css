@@ -2326,3 +2326,21 @@ html:not([data-theme=dark]) .status-pill.is-next{color:#92400e}
 .progress>i{background:var(--blue)}
 .settings-row-text{flex:1 1 0}
 .settings-current{flex:none}
+
+/* Stage 198 — theme toggle square a bit smaller, professional header
+   proportion: the visible square is 36px (matching the 36px profile
+   circle), while the button keeps a full 44px touch target. */
+.topbar #themeBtn{width:44px;height:44px;min-width:44px;min-height:44px;
+ border-color:transparent;background:transparent;border-radius:12px}
+.topbar #themeBtn::before{content:"";display:block;position:absolute;inset:4px;
+ border:1px solid var(--line);border-radius:10px;background:var(--surface);
+ transition:background-color .18s,border-color .18s}
+.topbar #themeBtn::after{display:none}
+.topbar #themeBtn:hover{background:transparent;border-color:transparent}
+.topbar #themeBtn:hover::before{background:var(--surface-2)}
+[data-theme=dark] .topbar #themeBtn,html.theme-fx-dark .topbar #themeBtn{
+ border-color:transparent;background:transparent}
+[data-theme=dark] .topbar #themeBtn::before,html.theme-fx-dark .topbar #themeBtn::before{
+ border-color:var(--line);background:var(--surface)}
+.topbar #themeBtn .icon{width:19px;height:19px;z-index:1}
+@media(prefers-reduced-motion:reduce){.topbar #themeBtn::before{transition:none}}
