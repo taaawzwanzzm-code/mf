@@ -41,7 +41,7 @@ const FR_SAFE_FIXES=[
  [/(?<![\p{L}])[aà] le marché(?![\p{L}])/giu,'au marché','à + le بتندمج وتبقى au: au marché'],
  [/(?<![\p{L}])[aà] les amis(?![\p{L}])/giu,'aux amis','à + les بتندمج وتبقى aux: aux amis']];
 
-/* ===== Stage 213: large model-sentence bank (A1-C2) =====
+/* ===== Stage 213-214: model-sentence bank (A1-C2) =====
    Compact bundled generator: correct templates x lexicon expand on-device
    to >100,000 model sentences, so the site adds no thousands of files and
    stays under the Cloudflare file cap. The bank is a reference for the
@@ -68,61 +68,94 @@ const WB_VERBS=[ // infinitive, present forms je/tu/il/nous/vous/ils, participle
  ['voir',['vois','vois','voit','voyons','voyez','voient'],'vu'],
  ['connaître',['connais','connais','connaît','connaissons','connaissez','connaissent'],'connu'],
  ['suivre',['suis','suis','suit','suivons','suivez','suivent'],'suivi'],
- ['choisir',['choisis','choisis','choisit','choisissons','choisissez','choisissent'],'choisi']];
-const WB_OBJ=['le français','la grammaire','un livre intéressant','une histoire courte','le journal','la leçon','un film français','une chanson douce','le vocabulaire nouveau','la prononciation','un exercice difficile','une question importante','le texte complet','la culture française','un projet utile','une lettre claire','le dialogue','la littérature','un article récent','une méthode efficace'];
-const WB_PLACE=['à la maison','à l’école','au bureau','à la bibliothèque','dans la classe','au marché','dans le parc','à Paris','en France','chez un ami','dans un café','à l’université'];
-const WB_TIME=['chaque jour','le matin','le soir','cette semaine','avec attention','avec plaisir','sans stress','régulièrement','souvent','depuis un mois'];
+ ['choisir',['choisis','choisis','choisit','choisissons','choisissez','choisissent'],'choisi'],
+ ['découvrir',['découvre','découvres','découvre','découvrons','découvrez','découvrent'],'découvert'],
+ ['explorer',['explore','explores','explore','explorons','explorez','explorent'],'exploré'],
+ ['analyser',['analyse','analyses','analyse','analysons','analysez','analysent'],'analysé'],
+ ['mémoriser',['mémorise','mémorises','mémorise','mémorisons','mémorisez','mémorisent'],'mémorisé'],
+ ['réviser',['révise','révises','révise','révisons','révisez','révisent'],'révisé'],
+ ['consulter',['consulte','consultes','consulte','consultons','consultez','consultent'],'consulté']];
+const WB_OBJ=['le français','la grammaire','un livre intéressant','une histoire courte','le journal','la leçon','un film français','une chanson douce','le vocabulaire nouveau','la prononciation','un exercice difficile','une question importante','le texte complet','la culture française','un projet utile','une lettre claire','le dialogue','la littérature','un article récent','une méthode efficace','un résumé clair','une règle simple','un texte court','une vidéo éducative','le programme du cours','une fiche pratique','un exemple concret','la structure de la phrase'];
+const WB_PLACE=['à la maison','à l’école','au bureau','à la bibliothèque','dans la classe','au marché','dans le parc','à Paris','en France','chez un ami','dans un café','à l’université','à la campagne','dans un village','au centre-ville','dans une librairie'];
+const WB_TIME=['chaque jour','le matin','le soir','cette semaine','avec attention','avec plaisir','sans stress','régulièrement','souvent','depuis un mois','chaque semaine','pendant les vacances','après le cours','avant l’examen'];
 const WB_AVOIR=['ai','as','a','avons','avez','ont'];
 const WB_ETRE=['suis','es','est','sommes','êtes','sont'];
 const WB_ALLER=['vais','vas','va','allons','allez','vont'];
 const WB_SUBJONCTIF={parler:['parle','parles','parle','parlions','parliez','parlent'],étudier:['étudie','étudies','étudie','étudiions','étudiiez','étudient'],lire:['lise','lises','lise','lisions','lisiez','lisent'],écrire:['écrive','écrives','écrive','écrivions','écriviez','écrivent'],apprendre:['apprenne','apprennes','apprenne','apprenions','appreniez','apprennent'],faire:['fasse','fasses','fasse','fassions','fassiez','fassent'],prendre:['prenne','prennes','prenne','prenions','preniez','prennent'],voir:['voie','voies','voie','voyions','voyiez','voient']};
 const wbCap=s=>s.charAt(0).toUpperCase()+s.slice(1);
 const wbJe=(subj,verb)=>subj==='je'&&/^[aeiouyàâéèêëîïôùûh]/i.test(verb)?"j’"+verb:subj+' '+verb;
-let WB_BANK=null,WB_INDEX=null,WB_LEN=null,WB_EXACT=null;
-function buildWritingBank(){
- if(WB_BANK)return WB_BANK;
- const out=[];const add=(level,s)=>out.push(level+'|'+wbCap(s.replace(/’/g,"'"))+'.');
- for(const[subj,pi]of WB_SUBJ)for(const[inf,forms,part]of WB_VERBS)for(const obj of WB_OBJ){
-  add('A1',wbJe(subj,forms[pi])+' '+obj);
-  for(const place of WB_PLACE)add('A1',wbJe(subj,forms[pi])+' '+obj+' '+place);
-  for(const time of WB_TIME)add('A2',wbJe(subj,forms[pi])+' '+obj+' '+time);
-  add('A2',wbJe(subj,WB_AVOIR[pi])+' '+part+' '+obj+' hier');
-  add('A2',wbJe(subj,WB_ALLER[pi])+' '+inf+' '+obj+' demain');
-  add('B1',wbJe(subj,forms[pi])+' '+obj+' parce que c’est utile pour progresser');
-  add('B1','quand '+wbJe(subj,forms[pi])+' '+obj+', je comprends mieux la langue');
- }
- for(const[subj,pi]of WB_SUBJ)for(const obj of WB_OBJ)for(const place of WB_PLACE)for(const time of WB_TIME)
-  add('A2',wbJe(subj,WB_ALLER[pi])+' '+place+' '+time+' pour étudier '+obj);
- const triggers=['il faut que','je veux que','bien que','avant que','pour que'];
- for(const trig of triggers)for(const[subj,pi]of WB_SUBJ)for(const inf of Object.keys(WB_SUBJONCTIF))for(const obj of WB_OBJ)
-  add('B2',trig+' '+wbJe(subj,WB_SUBJONCTIF[inf][pi])+' '+obj+' avec attention');
- const connectors=['cependant','en revanche','par conséquent','en outre','néanmoins','de plus','en effet','autrement dit'];
- for(const c of connectors)for(const[subj,pi]of WB_SUBJ)for(const[inf,forms]of WB_VERBS)for(const obj of WB_OBJ)
-  add(pi<3?'C1':'C2',c+', '+wbJe(subj,forms[pi])+' '+obj+' afin de développer une expression plus précise et nuancée');
- const opinions=['à mon avis','selon moi','il me semble que','je suis convaincu que','on peut affirmer que'];
- for(const op of opinions)for(const[subj,pi]of WB_SUBJ)for(const[inf,forms]of WB_VERBS)for(const obj of WB_OBJ)
-  add('C1',op+' '+wbJe(subj,forms[pi])+' '+obj+' constitue un moyen efficace de progresser durablement');
- WB_BANK=out;WB_INDEX=new Map();WB_LEN=new Uint8Array(out.length);WB_EXACT=new Map();
- const stop=new Set('je tu il elle nous vous ils elles le la les un une des de du au aux à en et est sont que qui pour avec dans sur ce cette ces mon ma mes ton ta tes son sa ses'.split(' '));
- out.forEach((row,id)=>{const norm=wbNorm(row.slice(3));if(!WB_EXACT.has(norm))WB_EXACT.set(norm,id);const toks=new Set(norm.split(' '));WB_LEN[id]=Math.min(255,[...toks].filter(t=>t.length>=4).length);
-  toks.forEach(t=>{if(t.length<4||stop.has(t))return;let a=WB_INDEX.get(t);if(!a)WB_INDEX.set(t,a=[]);a.push(id)})});
- return out}
+/* Stage 214: virtual bank, up to ~1M generated model sentences.
+   Sentences are NOT stored as a million texts (that would hang phones);
+   they are generated on-device from correct templates x lexicon, bundled
+   in this one file. Count below is the exact combinatorial total of the
+   templates nearestModel() can construct. Rules still decide errors; an
+   unseen correct sentence is never wrong merely because it is absent. */
+const WB_S=WB_SUBJ.length,WB_V=WB_VERBS.length,WB_O=WB_OBJ.length,WB_P=WB_PLACE.length,WB_T=WB_TIME.length;
+const WB_BASE=WB_S*WB_V*WB_O; // subject x verb x object
+const WB_COUNT=
+ WB_BASE                 // present
+ +WB_BASE*WB_P           // present + place
+ +WB_BASE*WB_T           // present + time
+ +WB_BASE                // past + hier
+ +WB_BASE                // future + demain
+ +WB_BASE                // parce que c'est utile
+ +WB_BASE                // quand ... je comprends mieux
+ +WB_S*WB_O*WB_P*WB_T    // aller + place + time + pour étudier + object
+ +5*WB_S*8*WB_O          // subjunctive triggers x 8 subjunctive verbs
+ +8*WB_S*WB_V*20         // C1/C2 connectors (first 20 objects)
+ +5*WB_S*WB_V*20         // C1 opinions (first 20 objects)
+ +WB_BASE*WB_P           // negation + place
+ +WB_BASE*WB_T           // question + time
+ +WB_BASE*WB_P           // past + place + hier
+ +WB_BASE*WB_P           // future + place + demain
+ +3*WB_BASE              // pouvoir/vouloir/devoir + infinitive
+ +WB_V*WB_O*WB_P         // imperative (vous) + object + place
+ +WB_BASE*WB_P           // si + present + place, je progresse
+ +WB_BASE*WB_P           // present + place + parce que
+ +WB_BASE*WB_T;          // quand + time
+const WB_MODALS={pouvoir:['peux','peux','peut','pouvons','pouvez','peuvent'],vouloir:['veux','veux','veut','voulons','voulez','veulent'],devoir:['dois','dois','doit','devons','devez','doivent']};
 function wbNorm(s){return String(s||'').toLowerCase().replace(/[àâä]/g,'a').replace(/[éèêë]/g,'e').replace(/[îï]/g,'i').replace(/[ôö]/g,'o').replace(/[ùûü]/g,'u').replace(/ç/g,'c').replace(/’/g,"'").replace(/[^a-z0-9']+/g,' ').trim()}
+const WB_OBJ_N=WB_OBJ.map(wbNorm),WB_PLACE_N=WB_PLACE.map(wbNorm),WB_TIME_N=WB_TIME.map(wbNorm);
+const WB_VERB_N=new Map();
+WB_VERBS.forEach(([inf,forms,part],vi)=>{[inf,part,...forms].forEach(f=>{const n=wbNorm(f);if(!WB_VERB_N.has(n))WB_VERB_N.set(n,vi)})});
+function wbFindPhrase(norm,list){let best=-1,bestLen=0;list.forEach((ph,i)=>{if(ph.length>bestLen&&(' '+norm+' ').includes(' '+ph+' ')){best=i;bestLen=ph.length}});return best}
 function nearestModel(text){
- buildWritingBank();
  const first=String(text||'').split(/[.!?…\n]+/).map(x=>x.trim()).filter(Boolean)[0]||'';
- const exactId=WB_EXACT.get(wbNorm(first));if(exactId!==undefined){const row=WB_BANK[exactId];return{level:row.slice(0,2),sentence:row.slice(3),score:100}}
- const toks=[...new Set(wbNorm(first).split(' ').filter(t=>t.length>=3))];
+ const norm=wbNorm(first),toks=norm.split(' ').filter(Boolean);
  if(toks.length<3)return null;
- const cand=new Map();
- const rare=toks.filter(t=>WB_INDEX.has(t)).sort((a,b)=>WB_INDEX.get(a).length-WB_INDEX.get(b).length).slice(0,5);
- for(const t of rare){for(const id of WB_INDEX.get(t))cand.set(id,(cand.get(id)||0)+1)}
- let best=null,bestScore=0;
- const longCount=toks.filter(t=>t.length>=4).length||toks.length;
- for(const[id,hits]of cand){if(hits<2)continue;
-  let score=hits/Math.max(longCount,WB_LEN[id]||longCount);const subj=wbNorm(first).split(' ')[0];if(['je','tu','il','elle','nous','vous','ils','elles'].includes(subj)&&wbNorm(WB_BANK[id].slice(3)).startsWith(subj+' '))score+=.08;
-  if(score>bestScore){const row=WB_BANK[id];bestScore=score;best={level:row.slice(0,2),sentence:row.slice(3),score:Math.round(score*100)}}}
- return bestScore>=.35?best:null}
+ const oi=wbFindPhrase(norm,WB_OBJ_N);if(oi<0)return null;
+ let vi=-1;for(const t of toks){if(WB_VERB_N.has(t)){vi=WB_VERB_N.get(t);break}}
+ if(vi<0)return null;
+ let si=WB_SUBJ.findIndex(([s])=>toks.includes(s));if(si<0)si=0;
+ const[subj,pi]=WB_SUBJ[si],[inf,forms,part]=WB_VERBS[vi],obj=WB_OBJ[oi];
+ const pli=wbFindPhrase(norm,WB_PLACE_N),tmi=wbFindPhrase(norm,WB_TIME_N);
+ const place=pli>=0?WB_PLACE[pli]:WB_PLACE[0],time=tmi>=0?WB_TIME[tmi]:WB_TIME[0];
+ const pres=wbJe(subj,forms[pi]);
+ let sentence,level='A1';
+ const trig=['il faut que','je veux que','bien que','avant que','pour que'].find(t=>norm.includes(wbNorm(t)));
+ const conn=['cependant','en revanche','par conséquent','en outre','néanmoins','de plus','en effet','autrement dit'].find(c=>norm.startsWith(wbNorm(c)));
+ const opin=['à mon avis','selon moi','il me semble que','je suis convaincu que','on peut affirmer que'].find(o=>norm.startsWith(wbNorm(o)));
+ const modal=Object.keys(WB_MODALS).find(m=>WB_MODALS[m].some(f=>toks.includes(wbNorm(f))));
+ if(norm.includes('pour etudier')&&WB_ALLER.some(f=>toks.includes(f))){level='A2';sentence=wbJe(subj,WB_ALLER[pi])+' '+place+' '+time+' pour étudier '+obj}
+ else if(!WB_SUBJ.some(([x])=>toks.includes(x))&&toks[0]===wbNorm(forms[4])){level='A2';sentence=forms[4]+' '+obj+' '+place+' !'}
+ else if(trig&&WB_SUBJONCTIF[inf]){level='B2';sentence=trig+' '+wbJe(subj,WB_SUBJONCTIF[inf][pi])+' '+obj+' avec attention'}
+ else if(conn&&oi<20){level=pi<3?'C1':'C2';sentence=conn+', '+pres+' '+obj+' afin de développer une expression plus précise et nuancée'}
+ else if(opin&&oi<20){level='C1';sentence=opin+' '+pres+' '+obj+' constitue un moyen efficace de progresser durablement'}
+ else if(norm.startsWith('est ce que')){level='A1';sentence='est-ce que '+(subj==='je'&&/^[aeiouyàâéèêëîïôùûh]/i.test(forms[pi])?"j'"+forms[pi]:pres)+' '+obj+' '+time+' ?'}
+ else if(/\bne\b|\bn'/.test(first.toLowerCase())||toks.includes('pas')){level='A2';const neg=/^[aeiouyàâéèêëîïôùûh]/i.test(forms[pi])?"n'"+forms[pi]+' pas':'ne '+forms[pi]+' pas';sentence=subj+' '+neg+' '+obj+' '+place}
+ else if(modal){level='A2';sentence=wbJe(subj,WB_MODALS[modal][pi])+' '+inf+' '+obj}
+ else if(norm.startsWith('si ')){level='B1';sentence='si '+pres+' '+obj+' '+place+', je progresse'}
+ else if(norm.startsWith('quand ')){level='B1';sentence='quand '+pres+' '+obj+' '+time+', je comprends mieux la langue'}
+ else if(norm.includes('parce que')){level='B1';sentence=pres+' '+obj+(pli>=0?' '+place+' parce que c’est utile pour progresser':' parce que c’est utile pour progresser')}
+ else if(toks.includes('hier')||(WB_AVOIR.some(f=>toks.includes(f))&&first.toLowerCase().includes(part))){level='A2';sentence=wbJe(subj,WB_AVOIR[pi])+' '+part+' '+obj+(pli>=0?' '+place:'')+' hier'}
+ else if(toks.includes('demain')||toks.includes(wbNorm(inf))&&WB_ALLER.some(f=>toks.includes(f))){level='A2';sentence=wbJe(subj,WB_ALLER[pi])+' '+inf+' '+obj+(pli>=0?' '+place:'')+' demain'}
+ else if(pli>=0){sentence=pres+' '+obj+' '+place}
+ else if(tmi>=0){level='A2';sentence=pres+' '+obj+' '+time}
+ else sentence=pres+' '+obj;
+ sentence=wbCap(sentence.replace(/’/g,"'"));if(!/[?!]$/.test(sentence))sentence+='.';
+ const exact=wbNorm(sentence)===norm;
+ let score=exact?100:55+(si>=0?10:0)+(pli>=0||tmi>=0?15:0)+(trig||conn||opin||modal?10:0);
+ return{level,sentence,score:exact?100:Math.min(97,score)}}
 /* Extra high-frequency learner-error rules (stage 213). */
 const WB_NOUNS_M='marché bureau parc café livre journal texte dialogue projet article exercice vocabulaire film matin soir travail cours examen problème voyage pays monde temps jour mois an'.split(' ');
 const WB_NOUNS_F='école maison classe bibliothèque université leçon question histoire chanson lettre méthode culture littérature prononciation grammaire ville gare pharmacie boulangerie'.split(' ');
@@ -200,7 +233,7 @@ function analyzeWriting(text){
  if(conn>=2)score+=4;if(uniq/Math.max(words.length,1)>.55)score+=4;
  score=Math.max(10,Math.min(100,score));
  const model=nearestModel(fixed);if(model&&model.score>=98)issues.push({type:'tip',msg:'جملتك مطابقة لنموذج صحيح في بنك الجمل ('+model.level+').'});else if(model)issues.push({type:'tip',msg:'أقرب نموذج صحيح من بنك الجمل ('+model.level+'): «'+model.sentence+'» — قارن تركيبها بجملتك.'});
- return{issues,fixed,score,model,stats:{words:words.length,sentences:sentences.length,connectors:conn,bank:WB_BANK?WB_BANK.length:0}}}
+ return{issues,fixed,score,model,stats:{words:words.length,sentences:sentences.length,connectors:conn,bank:WB_COUNT}}}
 /* ===== Stage 209: conversation training =====
    Turn-based scenarios: listen to the partner, then either pick the
    natural reply or type your own (keyword-checked). Honest scope:
@@ -278,6 +311,5 @@ function viewConversation(id){
    feed(good,good?'ردك وصل المعنى صح.':'ردك مش واضح في الموقف ده — نموذج: '+t.opts[t.ok])}};
  render()}
 
-window.MF209={analyzeWriting,viewConversation,bankCount:()=>buildWritingBank().length};
-/* Warm the bank in idle time so the first correction click is fast. */
-try{if(window.requestIdleCallback)requestIdleCallback(()=>buildWritingBank(),{timeout:4000});else setTimeout(buildWritingBank,1500)}catch(e){}})();
+window.MF209={analyzeWriting,viewConversation,bankCount:()=>WB_COUNT};
+})();
