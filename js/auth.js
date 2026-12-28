@@ -125,7 +125,7 @@ function mergeState(remoteStr,localStr){
        outright, so reset/import is not undone by max/union merge. */
     if((+l.resetAt||0)>(+r.resetAt||0))return localStr;
     if((+r.resetAt||0)>(+l.resetAt||0))return remoteStr;
-    var maxMap=function(a,b){var o=Object.assign({},a||{});Object.keys(b||{}).forEach(function(k){o[k]=Math.max(+o[k]||0,+b[k]||0)});return o};
+    var maxMap=function(a,b){var o={};var val=function(v){return v===true?100:(+v||0)};Object.keys(a||{}).forEach(function(k){o[k]=val(a[k])});Object.keys(b||{}).forEach(function(k){o[k]=Math.max(o[k]||0,val(b[k]))});return o};
     var m=Object.assign({},r,l);
     m.xp=Math.max(+r.xp||0,+l.xp||0);
     m.streak=Math.max(+r.streak||0,+l.streak||0);

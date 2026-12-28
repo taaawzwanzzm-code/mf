@@ -1,5 +1,5 @@
 'use strict';
-const MF_BUILD=167;
+const MF_BUILD=168;
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const LEVELS=['A1','A2','B1','B2','C1','C2'];
@@ -1484,9 +1484,9 @@ function viewExam(lv){if(!D[lv])return view404();
       name:(oldCert&&oldCert.name)||certificateName()}}
     save();
     if(pass)addXP(xpRepeat(prevExam,100,50),'لامتحان المستوى');
-    const writeKey='exam-'+lv,wr=state.writing[writeKey]||{text:'',checks:[]};
     const bank=examBank(lv);
     const wp=bank?sample(bank.writing,1)[0]:null;
+    const writeKey='exam-'+lv+'-'+(wp?Math.abs([...JSON.stringify(wp)].reduce((h,c)=>(h*31+c.charCodeAt(0))|0,7))%100000:0),wr=state.writing[writeKey]||{text:'',checks:[]};
     const op=bank?sample(bank.oral,1)[0]:null;
     $('#qResult').innerHTML=`<div class="card"><div class="celebrate" style="text-align:center">${icon(pass?'trophy':'heart')}</div>
     <h3 style="text-align:center">${pass?'ناجح في محاكاة MF!':'لسه ما نجحتش في المحاكاة'} — ${c}/${t} (${pct}%)</h3>
@@ -1607,7 +1607,7 @@ function viewExams(lv,kind){
   if(!bank){main.innerHTML=`<h2 class="title">${icon('grad','section-icon')} امتحانات الأقسام — ${lv}</h2>${pills}<p class="muted">مواضيع الإنتاج بتتحمل…</p>`;return}
   const examName=lv[0]==='C'?'DALF':'DELF';
   if(kind==='writing'){
-   const wp=sample(bank.writing,1)[0],key='secw-'+lv;
+   const wp=sample(bank.writing,1)[0],key='secw-'+lv+'-'+(Math.abs([...JSON.stringify(wp)].reduce((h,c)=>(h*31+c.charCodeAt(0))|0,7))%100000);
    const wr=state.writing[key]||{text:'',checks:[]};
    main.innerHTML=`<h2 class="title">${icon('pen','section-icon')} امتحان الكتابة — ${lv}</h2>
    <p class="muted">موضوع على نمط ${examName} ${lv} بعدد الكلمات الرسمي. اكتب من غير ما تبص على نموذج، وبعدين قيّم نفسك بالقائمة — مفيش درجة وهمية، التقييم ذاتي زي ما بيحصل في التدريب.</p>${pills}
@@ -1667,7 +1667,7 @@ const foldAr=v=>String(v??'').replace(/[\u064B-\u0652\u0640]/g,'')
 const foldQ=q=>foldAr(foldFr(q)).trim();
 let _dictIndex=null,_dictKey='';
 function dictDataReady(){return LEVELS.every(lv=>(window.MF_DEEP||{})[lv])&&!!window.MF_EXTRA&&!!window.MF_CULTURE&&!!window.MF_SLANG}
-function ensureDictData(){return Promise.all([loadAllCore(),...LEVELS.map(lv=>loadLazy('deep'+lv)),loadLazy('extra'),loadLazy('culture'),loadLazy('slang'),loadLazy('libA'),loadLazy('libB'),loadLazy('libC')])}
+function ensureDictData(){return Promise.all([loadAllCore(),...LEVELS.map(lv=>loadLazy('deep'+lv)),loadLazy('extra'),loadLazy('culture'),loadLazy('slang'),loadLazy('libA'),loadLazy('libB'),loadLazy('libC'),loadLazy('libX'),loadLazy('lib31a'),loadLazy('lib31b'),loadLazy('lib51'),loadLazy('lib73'),loadLazy('lib110')]).then(r=>{try{mergeLibraryExtra()}catch(e){}return r})}
 function allPhrases(){const out=[];
  allUnits().forEach(({lv,u})=>{const d=deepUnit(lv,u.id);
   (d?.phrases||[]).forEach(p=>out.push({fr:p[0],ar:p[1],lv,unit:u.id,kind:'عبارة'}));
@@ -1732,7 +1732,7 @@ function viewGrammar(){
   ...(((window.MF_GRAM75||{})[lv])||[]).map(g=>({g:{title:g.t,titleAr:g.ta,when:g.when,form:g.form,
     examples:(g.ex||[]).map(x=>({t:x[0],ar:x[1]})),
     mistakes:(g.mis||[]).map(m=>({w:m[0],r:m[1],why:m[2]})),quiz:g.quiz||[]},lv,unit:0}))];
- const unitRules=lv=>[...new Map(D[lv].units.map(u=>[u.grammar.title,{g:u.grammar,lv,unit:u.id}])).values()];
+ const unitRules=lv=>D[lv].units.map(u=>({g:u.grammar,lv,unit:u.id}));
  const totalRules=LEVELS.reduce((n,lv)=>n+unitRules(lv).length+extraRules(lv).length,0);
  const rules={};let ri=0;
  main.innerHTML=`<h2 class="title">${icon('blocks','section-icon')} مرجع القواعد</h2>
@@ -2108,12 +2108,12 @@ function pronSoundUnits(word){
   if(two==='gu'&&/[eiéèy]/.test(after)){take(2,'/g/');continue}
   const c=w[i];
   if(last&&'estdxpz'.includes(c)&&units.length){take(1,'/∅/');continue}
+  if(c==='c'&&/[eiéèy]/.test(r[1]||'')){take(1,'/s/');continue}
+  if(c==='g'&&/[eiéèy]/.test(r[1]||'')){take(1,'/ʒ/');continue}
   const single={a:'/a/',à:'/a/',â:'/a/',e:'/ə/',é:'/e/',è:'/ɛ/',ê:'/ɛ/',ë:'/ɛ/',
    i:'/i/',î:'/i/',ï:'/i/',o:'/o/',ô:'/o/',u:'/y/',ù:'/y/',û:'/y/',y:'/i/',
    j:'/ʒ/',r:'/ʁ/',ç:'/s/',c:'/k/',g:'/g/',h:'/∅/',"'":'/∅/'}[c];
   if(single){take(1,single);continue}
-  if(c==='c'&&/[eiéèy]/.test(r[1]||'')){take(1,'/s/');continue}
-  if(c==='g'&&/[eiéèy]/.test(r[1]||'')){take(1,'/ʒ/');continue}
   take(1,'/'+c+'/')}
  return units.filter(u=>u.g!=="'")}
 const pronSoundEq=(a,b)=>a===b||([' /e/','/ɛ/','/ə/'].includes(' '+a)&&['/e/','/ɛ/','/ə/','/∅/'].includes(b));
@@ -2390,7 +2390,7 @@ function freeDictAsync(onProgress){
   _freeDict=await freeDictBuild(onProgress);
   freeDictSave(_freeDict);
   try{localStorage.setItem('mf.freeDictBuild',String(MF_BUILD))}catch(e){}
-  return _freeDict})();
+  return _freeDict})().catch(e=>{_freeDictPromise=null;throw e});
  return _freeDictPromise}
 function freeDict(){return _freeDict||{map:new Map(),byKey:{},size:0}}
 function pronLevCap(a,b,cap){
@@ -2521,8 +2521,11 @@ function viewPronunciation(modeArg){let rec=null,chunks=[],stream=null,sr=null;
   if(freeReady)return;
   $('#freeBtn').disabled=true;
   const showT=setTimeout(()=>{const el=$('#freeLoad');if(el)el.hidden=false},350);
-  await freeDictAsync(pct=>{const bar=$('#freeBar');
-   if(bar)bar.style.width=pct+'%'});
+  try{await freeDictAsync(pct=>{const bar=$('#freeBar');
+   if(bar)bar.style.width=pct+'%'})}catch(e){clearTimeout(showT);
+   const el2=$('#freeLoad');if(el2)el2.hidden=true;
+   const b2=$('#freeBtn');if(b2)b2.disabled=false;
+   toast('القاموس ما اتحمّلش — جرّب تاني');return}
   clearTimeout(showT);
   const el=$('#freeLoad');if(el)el.hidden=true;
   freeReady=true;
@@ -3452,8 +3455,8 @@ function viewDashboard(){const done=Object.keys(state.done).length;checkBadges()
    const clean=cleanState(parsed);
    const summary=`وحدات مكتملة: ${Object.keys(clean.done).length} · بطاقات مراجعة: ${Object.keys(clean.srs).length} · XP: ${clean.xp}`;
    if(!confirm('استيراد التقدم ده هيستبدل تقدمك الحالي على الجهاز ده.\n'+summary+'\nمتأكد؟'))return;
-   clean.resetAt=Date.now();state=clean;save();toast('تم استيراد التقدم');viewDashboard()}).catch(()=>toast('مقدرناش نقرأ الملف'))};
- $('#resetBtn').onclick=()=>{if(confirm('متأكد؟ هيتمسح كل تقدمك.')){state=cleanState({resetAt:Date.now()});save();viewDashboard()}}}
+   clean.resetAt=Date.now();state=clean;['mf.pron','mf.gameBest','mf.srsDone','mf.srsDoneDay'].forEach(k=>{try{localStorage.removeItem(k)}catch(e){}});save();toast('تم استيراد التقدم');viewDashboard()}).catch(()=>toast('مقدرناش نقرأ الملف'))};
+ $('#resetBtn').onclick=()=>{if(confirm('متأكد؟ هيتمسح كل تقدمك.')){state=cleanState({resetAt:Date.now()});['mf.pron','mf.gameBest','mf.srsDone','mf.srsDoneDay'].forEach(k=>{try{localStorage.removeItem(k)}catch(e){}});save();viewDashboard()}}}
 
 /* Study plan generated from current level + target + minutes/day (CEFR hours). */
 const LEVEL_HOURS_NUM={A1:100,A2:150,B1:150,B2:200,C1:200,C2:300}; /* per-level hours; cumulative 100/250/400/600/800/1100 (CECRL spec) */
@@ -3834,7 +3837,7 @@ function viewFoundation(lv){lv=LEVELS.includes(lv)?lv:'A1';
    original MF wording (no textbook text copied) ===== */
 function currQuiz(u,count){
  const V=u.vocab,qs=[];
- for(let i=0;i<Math.min(6,V.length);i++){const v=V[i*2%V.length];
+ for(let i=0;i<Math.min(6,V.length);i++){const v=V[(i*2)%V.length]&&V.length>10?V[i*2%V.length]:V[i%V.length];
   qs.push({q:`ما معنى «${v[0]}»؟`,options:[v[1],V[(i*2+3)%V.length][1],V[(i*2+5)%V.length][1],V[(i*2+7)%V.length][1]],answer:0,why:`«${v[0]}» معناها ${v[1]}.`})}
  for(let i=0;i<2&&u.expr;i++){const v=u.expr[i];
   qs.push({q:`ما معنى «${v[0]}»؟`,options:[v[1],u.expr[(i+1)%4][1],u.expr[(i+2)%4][1],u.expr[(i+3)%4][1]],answer:0,why:`معناها: ${v[1]}`})}
@@ -3881,6 +3884,7 @@ function viewCurricula(gid,unit){
  if(grade&&(unit==='exam'||unit==='exam1'||unit==='exam2')){
   const term=unit==='exam'?0:+unit.slice(4);
   const units=term?grade.units.filter(u=>currTerm(u,gid)===term):grade.units;
+  if(!units.length)return view404();
   const qs=units.flatMap(u=>currQuiz(u,Math.max(1,Math.round(20/Math.max(1,units.length))))).slice(0,20);
   main.innerHTML=`<section class="block curr-lesson"><p class="lib-hero-eyebrow">${icon(CURR_TRACK_META[grade.track][0])} ${esc(grade.name)}</p>
    <h2 class="title big-title">${term?'امتحان '+currTermName(term):'امتحان الصف الكامل'}</h2><p class="muted">${qs.length} سؤال من ${term?'وحدتي '+currTermName(term):'وحدات منهجك الأربع'} (${units.map(u=>'الوحدة '+u.n+': '+esc(u.ar)).join('، ')}) بتصحيح فوري وشرح.</p>
@@ -4045,7 +4049,7 @@ function router(){
    [...h.attributes].forEach(at=>n.setAttribute(at.name,at.value));n.classList.add('h3like');n.innerHTML=h.innerHTML;h.replaceWith(n)});
  const need=page==='curricula'?['curricula']:page==='lesson'&&LEVELS.includes(a)?['extra','rc','tasks84','deep'+a]:page==='culture'?['culture','slang']:page==='library'?['libA','libB','libC','libX','lib31a','lib31b','lib51','lib73','lib110']:page==='practice'?['practice']:page==='plan'?['hours110']:page==='foundation'?[{A1:'foundA',A2:'foundA',B1:'foundB',B2:'foundB',C1:'foundC',C2:'foundC'}[a]||'foundA','gram75']:page==='grammar'?['foundA','foundB','foundC','gram75']:page==='placement'?LEVELS.map(l=>'deep'+l):(page==='exam'||page==='exams')&&LEVELS.includes(a)?['deep'+a,'rc','exam78']:[];
  if(need.length&&need.some(n=>!lazyReady(n))){const hash=location.hash;
-  Promise.all(need.map(loadLazy)).then(oks=>{if(location.hash!==hash||examLock||_userEngaged)return;
+  Promise.all(need.map(loadLazy)).then(oks=>{if(location.hash!==hash||examLock)return;if(_userEngaged&&page!=='lesson')return;
    if(oks.every(Boolean)){_preserveScroll=scrollY;router()}
    else toast('جزء من المحتوى ما اتحمّلش — حدّث الصفحة لو لقيت حاجة ناقصة')})}
  applyExplainMode(main);watchFusha();syncExplainToggle();applySiteLang();document.body.classList.add('app-ready');
