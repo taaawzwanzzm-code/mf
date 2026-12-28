@@ -1,5 +1,5 @@
 'use strict';
-const MF_BUILD=229;
+const MF_BUILD=230;
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const LEVELS=['A1','A2','B1','B2','C1','C2'];
@@ -649,23 +649,15 @@ function syncTop(){const dark=document.documentElement.dataset.theme==='dark';
  tb.setAttribute('aria-pressed',String(dark));
  tb.setAttribute('aria-label',dark?'تفعيل الوضع النهاري':'تفعيل الوضع الليلي');
  decorateNav()}
-/* Stage 226 theme flip: translucent half-circle, content visible.
-   A white (to light) or neutral-dark (to night) semicircle expands
-   downward from the toggle over 0.5s. Its fill is see-through, so
-   the content is never hidden under an opaque/blue cover. The theme
-   swaps shortly after motion starts, while the arc is still small. */
-let _themeFx=null,_themeLayers=null;
-function themeLayers(){if(_themeLayers)return _themeLayers;
- const mk=cls=>{const el=document.createElement('div');el.className=cls;
-  el.setAttribute('aria-hidden','true');document.body.appendChild(el);return el};
- _themeLayers=[mk('theme-ring ring-b to-dark'),mk('theme-ring ring-a to-dark'),mk('theme-disc to-dark')];
- return _themeLayers}
-function warmThemeFx(){if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
- themeLayers().forEach(el=>{
-  const a=el.animate([{transform:'scale(.04)',opacity:.001},
-   {transform:'scale(.10)',opacity:.001}],
-   {duration:240,easing:'linear',fill:'forwards'});
-  a.onfinish=()=>a.cancel()})}
+/* Stage 45 theme flip: HEAVY visible motion graphic, GPU-smooth.
+   A pre-rendered disc in the NEW theme colour (gold rim) grows from the
+   toggle and covers the screen (transform only, one compositor layer),
+   the theme swaps underneath at full cover, then the disc fades to reveal
+   the new theme. A trailing gold ring adds the motion-graphic feel.
+   No View Transition snapshot (Stage 43 measured ~83ms stall), no
+   clip-path repaint, no layout. ~660ms total. Instant under
+   reduced-motion; rapid clicks finalise cleanly. */
+let _themeFx=null;
 function setTheme(t,srcEl){const root=document.documentElement;
  const dark=t==='dark';
  store.set('theme',t);
@@ -674,40 +666,43 @@ function setTheme(t,srcEl){const root=document.documentElement;
  const hb=$('#themeBtn');
  hb.setAttribute('aria-pressed',String(dark));
  hb.setAttribute('aria-label',dark?'تفعيل الوضع النهاري':'تفعيل الوضع الليلي');
+ syncSettingsControls(t);
  if(_themeFx)_themeFx.finish();
  if(matchMedia('(prefers-reduced-motion: reduce)').matches||!document.body.animate){
-  root.dataset.theme=t;syncSettingsControls(t);return}
+  root.dataset.theme=t;return}
  const r=tb.getBoundingClientRect(),x=r.left+r.width/2,y=r.top+r.height/2;
- /* Base semicircle radius is 80px; scale it to the farthest lower corner. */
- const sc=Math.ceil(Math.hypot(Math.max(x,innerWidth-x),Math.max(0,innerHeight-y))/80*100)/100+.08;
- const layers=themeLayers(),disc=layers[2],dir=dark?'to-dark':'to-light';
- layers[0].className='theme-ring ring-b '+dir;
- layers[1].className='theme-ring ring-a '+dir;
- disc.className='theme-disc '+dir;
- layers.forEach(el=>{el.getAnimations().forEach(a=>a.cancel());
-  el.style.left=(x-80)+'px';el.style.top=y+'px'});
- root.classList.add(dark?'theme-fx-dark':'theme-fx-light');
+ const d=Math.ceil(Math.hypot(Math.max(x,innerWidth-x),Math.max(y,innerHeight-y))*2)+8;
+ /* 512px pre-rendered disc scaled up by transform: rasterising a
+    full-screen gradient on a phone is the expensive part, scaling a
+    small cached layer is free — and the rim reads as a soft glow. */
+ const S=512,sc=d/S;
+ const mk=cls=>{const el=document.createElement('div');el.className=cls;
+  el.style.width=el.style.height=S+'px';
+  el.style.left=(x-S/2)+'px';el.style.top=(y-S/2)+'px';
+  document.body.appendChild(el);return el};
+ const ring=mk('theme-ring'),disc=mk('theme-disc '+(dark?'to-dark':'to-light'));
+ root.classList.add('theme-switching',dark?'theme-fx-dark':'theme-fx-light');
  const fx={target:t,done:false};
- const cleanup=()=>{layers.forEach(el=>{el.getAnimations().forEach(a=>a.cancel());
-   el.style.opacity='0'});
-  root.classList.remove('theme-fx-dark','theme-fx-light');
+ const cleanup=()=>{ring.remove();disc.remove();
+  root.classList.remove('theme-switching','theme-fx-dark','theme-fx-light');
   if(_themeFx===fx)_themeFx=null};
  fx.finish=()=>{if(fx.done)return;fx.done=true;root.dataset.theme=t;cleanup()};
  _themeFx=fx;
- layers[1].animate([{transform:'scale(.05)',opacity:.9},
-   {transform:`scale(${sc*1.03})`,opacity:0}],
-  {duration:480,delay:20,easing:'cubic-bezier(.22,1,.36,1)',fill:'forwards'});
- layers[0].animate([{transform:'scale(.05)',opacity:.55},
-   {transform:`scale(${sc*1.08})`,opacity:0}],
-  {duration:470,delay:30,easing:'cubic-bezier(.22,1,.36,1)',fill:'forwards'});
- const grow=disc.animate([{transform:'scale(.05)',opacity:1},
-   {transform:`scale(${sc*.55})`,opacity:1,offset:.55},
-   {transform:`scale(${sc})`,opacity:0}],
-  {duration:500,easing:'cubic-bezier(.65,0,.25,1)',fill:'forwards'});
- requestAnimationFrame(()=>syncSettingsControls(t));
- setTimeout(()=>{if(!fx.done)root.dataset.theme=t},140);
- grow.onfinish=()=>{if(!fx.done){fx.done=true;root.dataset.theme=t;cleanup()}};
- setTimeout(()=>fx.finish(),700)}
+ ring.animate([{transform:'scale(.04)',opacity:.95},
+   {transform:`scale(${sc*1.05})`,opacity:0}],
+  {duration:640,delay:70,easing:'cubic-bezier(.22,1,.36,1)',fill:'forwards'});
+ const grow=disc.animate([{transform:'scale(.04)'},
+   {transform:`scale(${sc*.58})`,offset:.55},{transform:`scale(${sc*1.02})`} ],
+  {duration:460,easing:'cubic-bezier(.65,0,.25,1)',fill:'forwards'});
+ /* Swap mid-grow: the disc animation runs on the compositor, so the
+    full-page theme repaint happens underneath the expanding disc and
+    never stalls the visible motion or the reveal fade. */
+ setTimeout(()=>{if(!fx.done)root.dataset.theme=t},240);
+ grow.onfinish=()=>{if(fx.done)return;root.dataset.theme=t;
+  const fade=disc.animate([{opacity:1},{opacity:0}],
+   {duration:200,easing:'ease-out',fill:'forwards'});
+  fade.onfinish=()=>{if(!fx.done){fx.done=true;cleanup()}}};
+ setTimeout(()=>fx.finish(),900)}
 $('#themeBtn').onclick=e=>{const cur=_themeFx?_themeFx.target:document.documentElement.dataset.theme;
  setTheme(cur==='dark'?'light':'dark',e.currentTarget)};
 /* Settings row icons + segmented checks must follow state wherever it
@@ -759,7 +754,6 @@ document.addEventListener('click',e=>{
 /* Stage 151: side drawer deleted entirely — the gear opens the
    full settings page; no slide-in panel anywhere. */
 syncTop();
-{const warm=()=>warmThemeFx();if('requestIdleCallback' in window)requestIdleCallback(warm,{timeout:1200});else setTimeout(warm,350)}
 let routeCleanups=[];
 const onRouteCleanup=fn=>routeCleanups.push(fn);
 function runRouteCleanups(){const fns=routeCleanups;routeCleanups=[];fns.forEach(f=>{try{f()}catch(e){}})}

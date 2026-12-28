@@ -1259,28 +1259,23 @@ summary:active{filter:brightness(.96)}
    reveal. Concepts only — no third-party code/assets copied. All motion is
    transform/opacity/clip-path, reduced-motion safe, zero new downloads. */
 
-/* Theme flip (Stage 226, 0.5s): a translucent half-circle expands
-   downward from the toggle — white toward light, neutral dark toward
-   night. The fill stays see-through, so the page content remains
-   visible throughout; nothing opaque or blue covers it. */
-.theme-disc,.theme-ring{position:fixed;left:0;top:0;width:160px;height:80px;
-  border-radius:0 0 160px 160px;pointer-events:none;opacity:0;contain:strict;
-  will-change:transform,opacity;transform:scale(.04);transform-origin:50% 0;
-  backface-visibility:hidden}
-.theme-disc{z-index:49;box-sizing:border-box}
-.theme-disc.to-dark{background:rgba(17,24,39,.34);border:2px solid rgba(17,24,39,.82);border-top:0}
-.theme-disc.to-light{background:rgba(255,255,255,.42);border:2px solid rgba(255,255,255,.95);border-top:0}
-.theme-ring{z-index:48;background:none;box-sizing:border-box;border-top:0}
-.theme-ring.to-dark.ring-a{border:2px solid rgba(17,24,39,.55);border-top:0}
-.theme-ring.to-dark.ring-b{border:1px solid rgba(17,24,39,.32);border-top:0}
-.theme-ring.to-light.ring-a{border:2px solid rgba(255,255,255,.75);border-top:0}
-.theme-ring.to-light.ring-b{border:1px solid rgba(255,255,255,.45);border-top:0}
-html.theme-fx-dark .phero-img,html.theme-fx-light .phero-img{animation-play-state:paused}
+/* Theme flip (Stage 45): heavy circular-reveal motion graphic.
+   Pre-rendered disc in the new theme colour with a gold rim + trailing
+   gold ring, both transform/opacity only (compositor layers), theme
+   swaps under full cover, disc fades to reveal. Hero drift pauses. */
+.theme-disc,.theme-ring{position:fixed;border-radius:50%;pointer-events:none;
+  will-change:transform,opacity;transform:scale(.02)}
+.theme-disc{z-index:49}
+.theme-disc.to-dark{background:radial-gradient(circle,#0a1122 0 82%,#13234a 90%,#f59e0b 96%,rgba(245,158,11,0) 100%)}
+.theme-disc.to-light{background:radial-gradient(circle,#f7f6f2 0 82%,#f3e9d2 90%,#f59e0b 96%,rgba(245,158,11,0) 100%)}
+.theme-ring{z-index:48;opacity:0;
+  background:radial-gradient(circle,transparent 0 86%,rgba(245,158,11,.85) 94%,rgba(245,158,11,0) 100%)}
+html.theme-switching .phero-img{animation-play-state:paused}
 /* Sun/moon morph inside the toggle (both icons stay in DOM); the fx
    classes start the morph at click, data-theme keeps the end state. */
 #themeBtn{position:relative;overflow:hidden}
 #themeBtn .icon{position:absolute;inset:0;margin:auto;
-  transition:transform .5s cubic-bezier(.22,1,.36,1),opacity .3s var(--ease)}
+  transition:transform .5s var(--ease),opacity .3s var(--ease)}
 #themeBtn .icon-moon{transform:rotate(0) scale(1);opacity:1}
 #themeBtn .icon-sun{display:block;transform:rotate(120deg) scale(.3);opacity:0}
 [data-theme=dark] #themeBtn .icon-moon,html.theme-fx-dark #themeBtn .icon-moon{display:block;transform:rotate(-120deg) scale(.3);opacity:0}
