@@ -1,5 +1,5 @@
 'use strict';
-const MF_BUILD=195;
+const MF_BUILD=196;
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const LEVELS=['A1','A2','B1','B2','C1','C2'];
@@ -15,7 +15,7 @@ B1:{cumHours:'400',cumWords:3000,topics:'التجارب والمشاريع وا�
 B2:{cumHours:'600',cumWords:5000,topics:'المناظرة والمقالات والاقتصاد والتكنولوجيا والثقافة والرسائل الرسمية وعرض رأي بحجج',grammar:'subjonctif présent وpassé · conditionnel passé · si + plus-que-parfait · الضمائر الموصولة المركبة lequel وauquel وduquel · الكلام المنقول في الماضي وتوافق الأزمنة · futur antérieur · infinitif passé · التحويل للمصادر nominalisation · روابط المعارضة والتنازل · التوكيد ce qui / ce que · السببية faire + infinitif · الأفعال وحروف جرها · au cas où وsi seulement · التراكيب غير الشخصية il s\u2019agit de'},
 C1:{cumHours:'800',cumWords:8000,topics:'نصوص أكاديمية ومهنية طويلة ومحاضرات وتلخيص وتركيب synthèse ومقال حجاجي ومستويات الأسلوب',grammar:'كل ما سبق بدقة · التعرف على passé simple · ne explétif · حالات subjonctif المتقدمة · اتفاق اسم المفعول في الحالات الصعبة · تنويع تركيب الجملة · الروابط المتقدمة quoique وnéanmoins وor وdès lors · الجملة الحالية participiale · avoir beau وà force de وfaute de · التحفظ il se peut que/soi-disant · القلب بعد peut-être/à peine/ainsi'},
 C2:{cumHours:'1000–1200',cumWords:10000,topics:'الأدب والصحافة المتخصصة والتعبيرات الاصطلاحية والسخرية والتلميح واللهجات الفرنكوفونية وإعادة الصياغة والإقناع بدقة عالية',grammar:'التمكن الكامل · passé antérieur والأزمنة الأدبية · subjonctif imparfait للفهم · الفروق الأسلوبية الدقيقة · الأزمنة النادرة passé surcomposé · لغة القانون attendu que/nonobstant · الصور البلاغية litote/hyperbole/chiasme · الأفعال الناقصة ci-gît/ouï dire'}};
-const LEVEL_HOURS=Object.fromEntries(LEVELS.map(lv=>[lv,`حوالي <bdi dir="ltr">${LEVEL_SPEC[lv].cumHours}</bdi> ساعة تراكمية من الصفر (تقدير شائع) · هدف الكلمات التراكمي <bdi dir="ltr">${LEVEL_SPEC[lv].cumWords.toLocaleString('en-US')}</bdi> كلمة · كلمات الموقع لحد المستوى ده <bdi dir="ltr">${[1050,2130,3112,5071,8660,10843][LEVELS.indexOf(lv)]}</bdi> كلمة فريدة بصوتها، والباقي بيتبني من المكتبة والقراءة والممارسة`]));
+const LEVEL_HOURS=Object.fromEntries(LEVELS.map(lv=>[lv,`حوالي <bdi dir="ltr">${LEVEL_SPEC[lv].cumHours}</bdi> ساعة تراكمية من الصفر (تقدير شائع) · هدف الكلمات التراكمي <bdi dir="ltr">${LEVEL_SPEC[lv].cumWords.toLocaleString('en-US')}</bdi> كلمة · كلمات الموقع لحد المستوى ده <bdi dir="ltr">${[1050,2132,3120,5077,8698,10881][LEVELS.indexOf(lv)]}</bdi> كلمة فريدة بصوتها، والباقي بيتبني من المكتبة والقراءة والممارسة`]));
 const deepUnit=(lv,id)=>((window.MF_DEEP||{})[lv]||{})[id]||null;
 /* Stage 94: gender backfill for l'/les nouns (article hides gender) +
    head-noun gender for phrases; verified vs site le/la cross-refs and
@@ -323,7 +323,7 @@ function ensureEnDict(){
  if(_enLoading)return _enLoading;
  _enLoading=new Promise(res=>{
   const sc=document.createElement('script');
-  sc.src='data/en.js?v=195';sc.async=true;
+  sc.src='data/en.js?v=196';sc.async=true;
   let done=false;const fin=ok=>{if(done)return;done=true;
    if(!ok)_enLoading=null;res(ok)};
   sc.onload=()=>{_enDict=window.MF_EN||{};fin(true)};
@@ -510,8 +510,8 @@ let muted=store.get('muted',false)===true;
 /* Stage 22: heavy data (deep vocab, culture, reading-comp, extra phrases,
    audio map ≈1.9MB) loads after first paint / on demand, not upfront.
    The service worker still precaches it in the background for offline. */
-const MF_LAZY={audio:'data/audio-map.js?v=180',extra:'data/extra.js?v=129',culture:'data/culture.js?v=195',rc:'data/reading-comp.js?v=129',
- libA:'data/library-a.js?v=195',libX:'data/library-extra.js?v=129',slang:'data/slang.js?v=129',libB:'data/library-b.js?v=129',libC:'data/library-c.js?v=129',lib31a:'data/library31-a.js?v=129',lib31b:'data/library31-b.js?v=129',lib51:'data/library51.js?v=129',lib73:'data/library73.js?v=129',practice:'data/practice31.js?v=165',foundA:'data/found35-a.js?v=195',foundB:'data/found35-b.js?v=129',foundC:'data/found35-c.js?v=195',deepA1:'data/deep-a1.js?v=129',deepA2:'data/deep-a2.js?v=129',deepB1:'data/deep-b1.js?v=134',deepB2:'data/deep-b2.js?v=129',deepC1:'data/deep-c1.js?v=165',deepC2:'data/deep-c2.js?v=129',freedict:'data/free-dict.js?v=129',gram75:'data/gram75.js?v=129',exam78:'data/exam78.js?v=195',tasks84:'data/tasks84.js?v=195',hours110:'data/hours110.js?v=129',lib110:'data/library110.js?v=129',curricula:'data/curricula114.js?v=195'};
+const MF_LAZY={audio:'data/audio-map.js?v=180',extra:'data/extra.js?v=129',culture:'data/culture.js?v=196',rc:'data/reading-comp.js?v=129',
+ libA:'data/library-a.js?v=196',libX:'data/library-extra.js?v=129',slang:'data/slang.js?v=129',libB:'data/library-b.js?v=129',libC:'data/library-c.js?v=129',lib31a:'data/library31-a.js?v=129',lib31b:'data/library31-b.js?v=129',lib51:'data/library51.js?v=129',lib73:'data/library73.js?v=129',practice:'data/practice31.js?v=165',foundA:'data/found35-a.js?v=196',foundB:'data/found35-b.js?v=129',foundC:'data/found35-c.js?v=196',deepA1:'data/deep-a1.js?v=196',deepA2:'data/deep-a2.js?v=196',deepB1:'data/deep-b1.js?v=196',deepB2:'data/deep-b2.js?v=196',deepC1:'data/deep-c1.js?v=196',deepC2:'data/deep-c2.js?v=196',freedict:'data/free-dict.js?v=129',gram75:'data/gram75.js?v=129',exam78:'data/exam78.js?v=196',tasks84:'data/tasks84.js?v=196',hours110:'data/hours110.js?v=129',lib110:'data/library110.js?v=129',curricula:'data/curricula114.js?v=196'};
 const _lazyDone={},_lazyLoaded={};
 /* Stage 53 load safeguards: every dynamic script gets a 20s timeout and
    one retry; failure resolves false (never hangs, never loops) and the
@@ -900,7 +900,7 @@ const LEVEL_META={
  B2:{icon:'feather',dur:'<bdi dir="ltr">600</bdi> ساعة تراكمية · هدف <bdi dir="ltr">5,000</bdi> كلمة',desc:'ناقش وحلّل واكتب مقالات منظمة بطلاقة قريبة من أهل اللغة.'},
  C1:{icon:'grad',dur:'<bdi dir="ltr">800</bdi> ساعة تراكمية · هدف <bdi dir="ltr">8,000</bdi> كلمة',desc:'عبّر بدقة أكاديمية ومهنية، وافهم النصوص الصعبة بعمق.'},
  C2:{icon:'crown',dur:'<bdi dir="ltr">1000–1200</bdi> ساعة تراكمية · هدف <bdi dir="ltr">10,000+</bdi> كلمة',desc:'إتقان أسلوبي كامل: دقة وبلاغة وفهم لكل ظلال المعنى.'}};
-const LEVEL_VOCAB={A1:1050,A2:1166,B1:1083,B2:2100,C1:3735,C2:2293};
+const LEVEL_VOCAB={A1:1050,A2:1166,B1:1083,B2:2090,C1:3731,C2:2288};
 function segProgressHTML(lv){const done=D[lv].units.filter(u=>state.done[lv+'-'+u.id]).length;
  return `<div class="lc-progress"><div class="seg-progress" role="progressbar" aria-label="تقدم مستوى ${lv}: ${done} من 12 وحدة" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${levelProgress(lv)}">${D[lv].units.map(u=>`<i class="${state.done[lv+'-'+u.id]?'on':''}"></i>`).join('')}</div><span class="lc-pct">${levelProgress(lv)}%</span></div>`}
 function levelCardHTML(lv,opts={}){const L=D[lv],m=LEVEL_META[lv],pc=levelProgress(lv);
@@ -1815,7 +1815,7 @@ function viewExams(lv,kind){
     bar.parentElement.setAttribute('aria-valuenow',String(Math.round(a/t*100)))}}})}
 
 /* ===== Dictionary/search: ALL vocab + phrases + idioms/slang/culture =====
-   Covers every word (core + deep = 11427), unit phrases (deep + extra),
+   Covers every word (core + deep = 11408), unit phrases (deep + extra),
    192 culture idioms, 96 slang/register items and 48 culture notes
    (Stage 80). Accent-insensitive French, normalized Arabic. */
 const foldFr=v=>String(v??'').toLowerCase().replace(/[’‘`]/g,"'")
@@ -4082,7 +4082,7 @@ function viewSearch(){main.innerHTML=`<div class="narrow-page"><h2 class="title"
  if(!dictDataReady())ensureDictData().then(()=>{if($('#siteQ')&&$('#siteQ').value.trim().length>=2)run()})}
 function viewAbout(){main.innerHTML=`<div class="card narrow-card"><h2 class="title">عن MF</h2>
  <p>MF موقع مجاني بالكامل لتعليم الفرنسية للناطقين بالعربية، من الصفر (A1) إلى الإتقان (C2)، وفق الإطار الأوروبي المرجعي CEFR.</p>
- <p>72 وحدة، 10843 كلمة فريدة بصوت فرنسي مسجل، قواعد مشروحة بالعربي، حوارات وقراءة وكتابة وتحدث، تمارين بتصحيح فوري، مراجعة ذكية، وامتحانات على نمط DELF وDALF.</p>
+ <p>72 وحدة، 10881 كلمة فريدة بصوت فرنسي مسجل، قواعد مشروحة بالعربي، حوارات وقراءة وكتابة وتحدث، تمارين بتصحيح فوري، مراجعة ذكية، وامتحانات على نمط DELF وDALF.</p>
  <p>مفيش اشتراكات ولا إعلانات، وتسجيل الدخول اختياري — من غيره تقدمك بيتحفظ على جهازك انت بس.</p>
  <p><a class="btn gold" href="#/placement">ابدأ باختبار المستوى</a></p></div>`}
 function viewPrivacy(){main.innerHTML=`<div class="card narrow-card"><h2 class="title">الخصوصية</h2>

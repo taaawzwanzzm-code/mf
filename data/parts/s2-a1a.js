@@ -2,7 +2,7 @@ window.MF_STAGE2=window.MF_STAGE2||{};
 Object.assign(window.MF_STAGE2,{
 'A1-1':{titleFr:"Au café",objective:"في نهاية الوحدة هتقدر تطلب أكل وشرب في مقهى أو مطعم بجمل بسيطة، وتقول إنت بتحب إيه ومش بتحب إيه، وتستخدم أفعال -er في المضارع صح.",explain:"أول درس ليك، وهنبدأ بأكتر موقف هتقابله: الأكل والشرب. خد بالك إن كل كلمة في الفرنساوي ليها جنس، مذكر أو مؤنث، ولازم تحفظها بالأداة بتاعتها: le riz مذكر وla soupe مؤنث. ولاحظ إن حرف s الأخير غالبًا ساكت، فكلمة riz بتتنطق «ري» بس. وأفعال -er هي أسهل أفعال الفرنساوي وأكترها، ونهاياتها في المضارع ثابتة ومش بتتغير من فعل لفعل.",
 vocab:{
-'riz':["/ri/","Je mange du riz avec le poulet.","أنا باكل رز مع الفراخ."],
+'riz':["/ʁi/","Je mange du riz avec le poulet.","أنا باكل رز مع الفراخ."],
 'viande':["/vjɑ̃d/","La viande est chaude et bonne.","اللحمة سخنة وحلوة."],
 'poulet':["/pu.lɛ/","Le poulet est dans la cuisine.","الفراخ في المطبخ."],
 'poisson':["/pwa.sɔ̃/","Nous mangeons du poisson le vendredi.","احنا بناكل سمك يوم الجمعة."],

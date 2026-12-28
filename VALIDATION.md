@@ -1198,3 +1198,85 @@ Stage 111: data file cap 1750->1900KB for audio-map.js (18,121 entries, lazy-loa
   privacy wording rendered. No data change, no stamp bump.
   No commit/build bump (parent decides). Rules changes above need
   Firebase console publish to take effect.
+
+## Round 27 — vocabulary data integrity audit (2026-12-28)
+- Method: automated pass over ALL effective vocab entries (core 72
+  units with parts/sample overrides applied as loadCore does + deep),
+  plus curricula (48 units/584 entries), culture idioms (192), slang/
+  register (96), deep phrases/dialogue/reading (720/720/72), EN dict.
+  Before fixes: 11,427 entries; cumulative unique French forms
+  1050/2132/3120/5077/8698/10881 — site claims (1050/2130/3112/5071/
+  8660/10843) had drifted. No missing fr/base/ar/ipa/ex/exAr anywhere
+  (10 number entries carry digit meanings, intended); no TODO/
+  placeholder/Latin garbage in meanings (6 legitimate Latin terms:
+  ATM/DNA/RNA/ABBA/vous/en aveugle). IPA present on all, plausible
+  charset only (optional-schwa parens, Aufhebung ʊ/ŋ kept); 5 ASCII
+  /r/ fixed to /ʁ/ (riz in parts, enfouir, dépeindre, accélérateur,
+  combattre).
+- Gender/article: article-vs-gender mismatches 109 -> 0. 106 plural
+  les/des entries labelled singular مذكر/مؤنث now جمع مذكر/جمع مؤنث;
+  wrong ones corrected: les soldes جمع مذكر, les promesses…
+  جمع مؤنث, les qualia جمع مذكر, la majoration… مؤنث (was جمع مؤنث),
+  le cas échéant مذكر. Core wrong genders fixed: l'acte de naissance
+  مؤنث->مذكر (B2 deep already مذكر); verb/adverb entries no longer
+  gendered by their object (pleuvoir, prévoir, en effet, évidemment,
+  faire une présentation, vérifier une information, respirer
+  profondément, mettre de l'argent de côté, changer de vie, défendre
+  une idée -> —). Remaining same-lemma gender differences are all
+  — vs correct value, and every l'/جمع case is covered by the runtime
+  GENDER_FIX table (77/77, 47/47, 0 uncovered); poste/critique d'art
+  m/f pairs are distinct senses, kept.
+- Duplicates: 19 exact duplicates within a unit (12 core+deep,
+  7 deep+deep: B2 réforme/opposition/majorité/inflation/concurrence/
+  crise économique/faillite/pouvoir d'achat/philosophie/carte
+  d'électeur, C1 terrain d'entente/perception/inconscient/
+  refoulement, C2 rasoir d'ockham/regard d'autrui/expansion de
+  l'univers/trait d'esprit/sondage d'opinion) — deep copies removed.
+  Entries now 11,408 (A1 1050, A2 1166, B1 1083, B2 2090, C1 3731,
+  C2 2288); unique forms unchanged 10,881. Claims updated to exact
+  recomputed numbers: LEVEL_HOURS cumulative unique
+  1050/2132/3120/5077/8698/10881, home 10881, LEVEL_VOCAB, README
+  (11,408 entries / 10,881 unique). Dictionary header renders the
+  live count (verified 11408).
+- Examples: stem heuristic flagged 89; 67 are conjugated/feminine/
+  plural forms (correct). 22 true mismatches fixed: A2-12 deep
+  pronoun-only examples (appartement…préavis, several with wrong-
+  gender Arabic pronouns) and A2-5 taille — replaced with sentences
+  containing the word, chosen from existing recorded audio-map
+  sentences so audio stays recorded, with new Arabic translations
+  (+EN entries).
+- Audio: word + example audio resolves to a recorded file/sprite for
+  11,408/11,408 entries at every level (0 TTS fallback, 0 broken
+  refs); audio-map 20,063 entries, 0 broken files, 0 bad sprite
+  ranges; curricula vocab 584/584 recorded.
+- Deep dialogue/reading/phrases gloss alignment: 0 missing glosses;
+  length-ratio outliers all legitimate short replies. Idioms 192
+  (32/level, 0 dup, examples use conjugated forms), slang 96 with
+  register on all (عامية 46/محايد 31/رسمي 19); spot-checked A1/B2/C2
+  dialogue+reading and idiom/slang samples — aligned.
+- EN dictionary: 10,987 unique Arabic meanings, exact EN hit for all
+  but the 10 digit meanings. Name scan found لينا mistranslated as
+  Layla/Leila in 4 sentences — fixed to Lina. 110 override entries
+  appended to data/en.js: sampled + egregious beginner meaning fixes
+  (garlic press, filter bubble, culture shock, shoe sole, mosque…),
+  10 missing meanings, 22 new A2 example translations. Leftover:
+  EN meanings are machine-translated and still contain many weak
+  renderings (566 verb meanings start with a pronoun, e.g. "He
+  asks."); a full human re-translation pass is beyond one round —
+  sampled/egregious ones fixed, rest honestly left.
+- Curricula: 48 units, 584 vocab, 0 missing Arabic, 0 within-unit
+  duplicates; 72 repeats across grades are spiral revision with
+  consistent meanings (tableau سبورة/لوحة both valid); article vs
+  main-site gender conflicts only epicene une artiste/une élève
+  (valid). Curricula vocab carries no IPA/gender fields by design
+  (fr+ar+audio UI); audio 584/584 recorded.
+- Stamps: deep-a1/a2/b1/b2/c1/c2 and en.js -> ?v=196 (changed lazy
+  files only). Core a2/b1/b2 + parts/s2-a1a ride the ?v=MF_BUILD
+  stamp (parent build bump covers them).
+- Tests: minify-js.sh; node --check app/app.min + all changed data;
+  budgets OK (app.min 362.9/368, auth.min 29.5/30, css 121.8/126,
+  precache 593.7/610, 19,847 files, no new files); headless Chrome
+  390px smoke home/level B2+C1/lesson A2-12+A2-5+B2-1+C1-7+B1-12/
+  vocab/curricula — 0 page errors, 0 overflow; deep-vocab steps
+  opened and new examples/gender chips verified rendered; dictionary
+  shows 11408. No commit/build bump (parent decides).
