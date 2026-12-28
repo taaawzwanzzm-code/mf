@@ -1,5 +1,5 @@
 'use strict';
-const MF_BUILD=232;
+const MF_BUILD=233;
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const LEVELS=['A1','A2','B1','B2','C1','C2'];
@@ -4803,17 +4803,25 @@ router();
 /* Stage 228: gentle PWA install prompt. Phone/tablet: stays on screen
    until installed (or snoozed with "not now"). Windows/Mac/laptop:
    appears briefly and disappears by itself after 10 seconds. */
-let _installEvent=null,_installEl=null,_installTimer=0,_installShown=false;
+let _installEvent=null,_installEl=null,_installTimer=0,_installShown=false,_installRelated=false;
 const _installStandalone=()=>matchMedia('(display-mode: standalone)').matches||matchMedia('(display-mode: fullscreen)').matches||matchMedia('(display-mode: minimal-ui)').matches||navigator.standalone===true;
 const _installTouchDevice=()=>matchMedia('(pointer: coarse)').matches||((navigator.maxTouchPoints||0)>0&&Math.min(screen.width||innerWidth,innerHeight)<=1180);
-function _installMarkDone(){try{localStorage.setItem('mf.installPromptDone','1');localStorage.removeItem('mf.installPromptSnooze')}catch(e){}}
+/* Stage 229 fix: stage 228 permanently marked the prompt done the first
+   time the site was opened as an installed app, so after removing the
+   app from the home screen the banner never came back. New keys reset
+   that stale flag, standalone/related-app detection now only hides the
+   banner for the current visit, and proof the app is NOT installed
+   (beforeinstallprompt, or no related apps) clears the done flag. */
+try{localStorage.removeItem('mf.installPromptDone');localStorage.removeItem('mf.installPromptSnooze')}catch(e){}
+function _installMarkDone(){try{localStorage.setItem('mf.installPromptDone2','1');localStorage.removeItem('mf.installPromptSnooze2')}catch(e){}}
+function _installClearDone(){try{localStorage.removeItem('mf.installPromptDone2')}catch(e){}}
 function _installHide(snoozeDays){if(_installEl)_installEl.classList.remove('show');clearTimeout(_installTimer);
- if(snoozeDays){try{localStorage.setItem('mf.installPromptSnooze',String(Date.now()+snoozeDays*864e5))}catch(e){}}
+ if(snoozeDays){try{localStorage.setItem('mf.installPromptSnooze2',String(Date.now()+snoozeDays*864e5))}catch(e){}}
  setTimeout(()=>{if(_installEl){_installEl.remove();_installEl=null}},450)}
-function _installCanShow(){try{
-  if(localStorage.getItem('mf.installPromptDone')==='1')return false;
-  if(+localStorage.getItem('mf.installPromptSnooze')>Date.now())return false}catch(e){}
- if(_installStandalone()){_installMarkDone();return false}
+function _installCanShow(){if(_installStandalone()||_installRelated)return false;
+ try{
+  if(localStorage.getItem('mf.installPromptDone2')==='1')return false;
+  if(+localStorage.getItem('mf.installPromptSnooze2')>Date.now())return false}catch(e){}
  return true}
 function _installShow(){if(_installShown||_installEl||!_installCanShow())return;
  if(document.hidden||examLock||($('#loginModal')&&!$('#loginModal').hidden)){setTimeout(_installShow,2500);return}
@@ -4847,10 +4855,10 @@ function _installShow(){if(_installShown||_installEl||!_installCanShow())return;
    help.textContent=ios?'من Safari: دوس زر المشاركة، وبعدين «إضافة إلى الشاشة الرئيسية».':'افتح قائمة المتصفح واختار «تثبيت التطبيق» أو «إضافة إلى الشاشة الرئيسية».';
    applySiteLang()};
  if(!touch)_installTimer=setTimeout(()=>_installHide(7),10000)}
-addEventListener('beforeinstallprompt',e=>{e.preventDefault();_installEvent=e;setTimeout(_installShow,900)});
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();_installEvent=e;_installRelated=false;_installClearDone();setTimeout(_installShow,700)});
 addEventListener('appinstalled',()=>{_installMarkDone();_installHide(0);toast('تمام، MF اتثبت على شاشتك')});
-if(navigator.getInstalledRelatedApps)navigator.getInstalledRelatedApps().then(apps=>{if(apps&&apps.length){_installMarkDone();_installHide(0)}}).catch(()=>{});
-setTimeout(_installShow,1800);
+if(navigator.getInstalledRelatedApps)navigator.getInstalledRelatedApps().then(apps=>{if(apps&&apps.length){_installRelated=true;_installHide(0)}else _installClearDone()}).catch(()=>{});
+setTimeout(_installShow,1400);
 
 /* Stage 53: idle preload capped to ~155KB small files (see idlePreload);
    data loads on demand per route. SW registers after load, off the
