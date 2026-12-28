@@ -1,5 +1,5 @@
 'use strict';
-const MF_BUILD=198;
+const MF_BUILD=199;
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const LEVELS=['A1','A2','B1','B2','C1','C2'];
@@ -182,140 +182,34 @@ let toastT;function toast(m){const t=$('#toast');t.textContent=m;t.classList.add
    touched. Coverage is systematic but not a full re-authoring: a few
    dialectal turns of phrase may remain. */
 let explainMode=store.get('explain','eg')==='fusha'?'fusha':'eg';
-const FUSHA_PHRASES=[
-['من غير ما','دون أن'],['تبص على','تنظر إلى'],['هتتسجل','ستُسجَّل'],['يرجعلك','يعود إليك'],
-['دوس تحقق','اضغط تحقق'],['بالظبط','بالضبط'],['براحتك','على مهلك'],['بطّئه','أبطئه'],
-['ودنك','أذنك'],['قريته','قرأته'],['وانت','وأنت'],['فطارك','فطورك'],
-['من حيث وقفت','من حيث توقفت'],['على قد مستواك','بما يناسب مستواك'],['على قد','بقدر'],
-['خد بالك','انتبه'],['خلي بالك','انتبه'],['خليك','كن'],['ما تنساش','لا تنسَ'],['متنساش','لا تنسَ'],
-['ما تقفش','لا تتوقف'],['متقفش','لا تتوقف'],['ما تخافش','لا تخف'],['متخافش','لا تخف'],
-['مش هيضيع','لن يضيع'],['مش هيتنطق','لن يُنطق'],['مش بتتنطق','لا تُنطق'],['مش بيتنطق','لا يُنطق'],
-['هتلاقي','ستجد'],['هتلاقيه','ستجده'],['هتلاقيها','ستجدها'],['هتقدر','ستستطيع'],['هتقدرى','ستستطيعين'],
-['هتتعلم','ستتعلم'],['هتخلص','ستنهي'],['هتبدأ','ستبدأ'],['هتكمل','ستكمل'],['هتعمل','ستفعل'],
-['هتروح','ستذهب'],['هتيجي','ستأتي'],['هتسمع','ستسمع'],['هتقرأ','ستقرأ'],['هتكتب','ستكتب'],
-['هيبقى','سيكون'],['هيكون','سيكون'],['هتبقى','ستكون'],['هنعملك','سنعدّ لك'],['هنعمل','سنفعل'],
-['بيتحفظ لوحده','يُحفظ تلقائيًا'],['بيتحفظ','يُحفظ'],['بيتقال','يُقال'],['بيتكتب','يُكتب'],
-['في الأول','في البداية'],['من الأول','من البداية'],['على طول','مباشرة'],['وحدة وحدة','وحدةً وحدةً'],
-['حتة حتة','جزءًا جزءًا'],['كلمة كلمة','كلمةً كلمةً'],['سطر سطر','سطرًا سطرًا'],
-['بالهنا والشفا','بالهناء والشفاء'],['صباح الخير','صباح الخير'],['أهلًا بيك','أهلًا بك'],
-['أهلا بيك','أهلًا بك'],['أهلًا بيكم','أهلًا بكم'],['شكرًا جدًا','شكرًا جزيلًا'],
-['تمام جدًا','حسنًا جدًا'],['قريب جدًا','قريب جدًا'],['لسه محتاجة','ما تزال تحتاج'],
-['لسه ما','لم'],['لسه','ما يزال'],['عشان كده','لذلك'],['عشان','لكي'],['علشان','لكي'],
-['إزاي','كيف'],['ازاي','كيف'],['إيه','ماذا'],['ايه','ماذا'],['ليه','لماذا'],['فين','أين'],
-['امتى','متى'],['إمتى','متى'],['دلوقتي','الآن'],['دلوقت','الآن'],['كده','هكذا'],
-['أوي','جدًا'],['اوي','جدًا'],['خالص','تمامًا'],['كمان','أيضًا'],['برضه','أيضًا'],['برده','أيضًا'],
-['عايز','تريد'],['عاوز','تريد'],['عايزة','تريد'],['عايزين','تريدون'],['عايزك','أريدك'],
-['تقدر','تستطيع'],['تقدري','تستطيعين'],['نقدر','نستطيع'],['يقدر','يستطيع'],
-['مافيش','لا يوجد'],['مفيش','لا يوجد'],['مافيهاش','ليس فيها'],['مافيهوش','ليس فيه'],
-['فيه','فيه'],['عنده','لديه'],['عندك','لديك'],['معاك','معك'],['معاه','معه'],['معاها','معها'],
-['ليك','لك'],['ليه هو','له'],['عليك','عليك'],['منك','منك'],['بيك','بك'],
-['ده','هذا'],['دي','هذه'],['دول','هؤلاء'],['اللي','الذي'],['اللى','الذي'],
-['كده كده','على أي حال'],['يعني','يعني'],['طيب','حسنًا'],['ماشي','حسنًا'],['تمام','حسنًا'],
-['بس','لكن'],['مش','ليس'],['مو','ليس'],['لأ','لا'],['أيوه','نعم'],['ايوه','نعم'],
-['أهلا','أهلًا'],['مرحبا','مرحبًا'],['يلا','هيا'],['يالا','هيا'],['بسرعة','بسرعة'],
-['شوية','قليلًا'],['حبة','قليلًا'],['كتير','كثيرًا'],['قليل','قليلًا'],['كبير','كبير'],
-['صغير','صغير'],['حلو','جميل'],['وحش','سيئ'],['كويس','جيد'],['كويّس','جيد'],
-['الصبح','في الصباح'],['بالليل','في الليل'],['النهارده','اليوم'],['النهاردة','اليوم'],
-['بكرة','غدًا'],['امبارح','أمس'],['إمبارح','أمس'],['دايمًا','دائمًا'],['دايما','دائمًا'],
-['أبدًا','أبدًا'],['ساعات','أحيانًا'],['أحيانا','أحيانًا'],['عادةً','عادةً'],
-['بياكل','يأكل'],['باكل','آكل'],['بتاكل','تأكل'],['بيشرب','يشرب'],['بشرب','أشرب'],
-['بيتكلم','يتكلم'],['بتتكلم','تتكلم'],['بيتعلم','يتعلم'],['بتتعلم','تتعلم'],
-['بيعمل','يفعل'],['بتعمل','تفعل'],['بيروح','يذهب'],['بروح','أذهب'],['بييجي','يأتي'],
-['بيسمع','يسمع'],['بتسمع','تسمع'],['بيقرأ','يقرأ'],['بيكتب','يكتب'],['بيحب','يحب'],
-['بحب','أحب'],['بيقدر','يستطيع'],['بيبقى','يكون'],['بتبقى','تكون'],['بنبقى','نكون'],
-['بيستخدم','يستخدم'],['بتستخدم','تستخدم'],['بيبدأ','يبدأ'],['بتبدأ','تبدأ'],
-['بيخلص','ينتهي'],['بتخلص','تنتهي'],['بيكمل','يكمل'],['بتكمل','تكمل'],
-['بيساعد','يساعد'],['بيخليك','يجعلك'],['بيخلي','يجعل'],['بتخلي','تجعل'],
-['فراخ','دجاج'],['الفراخ','الدجاج'],['لحمة','لحم'],['اللحمة','اللحم'],['جبنة','جبن'],
-['الجبنة','الجبن'],['عيش','خبز'],['العيش','الخبز'],['رز','أرز'],['الرز','الأرز'],
-['مية','ماء'],['الميه','الماء'],['قهوة','قهوة'],['شاي','شاي'],['سكر','سكر'],
-['بيضة','بيضة'],['موزة','موزة'],['تفاحة','تفاحة'],['سلطة','سلطة'],['شوربة','حساء'],
-['الشوربة','الحساء'],['خضرا','خضراء'],['حمرا','حمراء'],['صفرا','صفراء'],['بيضا','بيضاء'],
-['سخنة','ساخنة'],['باردة','باردة'],['لذيذة','لذيذة'],['طيبة','طيبة'],
-['جرسون','نادل'],['الجرسون','النادل'],['مقهى','مقهى'],['كافيه','مقهى'],
-['شغل','عمل'],['الشغل','العمل'],['فلوس','مال'],['الفلوس','المال'],['هدوم','ملابس'],
-['عربية','سيارة'],['العربية','السيارة'],['فون','هاتف'],['تليفون','هاتف'],
-['أوضة','غرفة'],['الأوضة','الغرفة'],['شقة','شقة'],['بيت','بيت'],['شارع','شارع'],
-['محطة','محطة'],['مطار','مطار'],['سوق','سوق'],['محل','متجر'],['المحل','المتجر'],
-['حاجة','شيء'],['حاجات','أشياء'],['الحاجة','الشيء'],['حد','أحد'],['واحد','واحد'],
-['ناس','ناس'],['راجل','رجل'],['ست','امرأة'],['ولد','ولد'],['بنت','فتاة'],
-['أب','أب'],['أم','أم'],['أخ','أخ'],['أخت','أخت'],['صاحب','صديق'],['أصحاب','أصدقاء'],
-['كمّل','أكمل'],['كمل','أكمل'],['ابدأ','ابدأ'],['ارجع','ارجع'],['جرّب','جرّب'],
-['اسمع','اسمع'],['اقرأ','اقرأ'],['اكتب','اكتب'],['قول','قل'],['شوف','انظر'],
-['خد','خذ'],['حط','ضع'],['سيب','اترك'],['استنى','انتظر'],['امشِ','سر'],
-['متستعجلش','لا تستعجل'],['متقفزش','لا تقفز'],['متدخلش','لا تدخل'],['متنساش','لا تنسَ'],
-['متعملش','لا تفعل'],['متقولش','لا تقل'],['متكتبش','لا تكتب'],['متلخبطش','لا تخلط'],
-['هيتسلم','سيُسلَّم'],['هيتفتح','سيُفتح'],['هيظهر','سيظهر'],['هيبقى','سيكون'],
-['اتسجلت','سُجّلت'],['اتضافت','أُضيفت'],['اتعملت','عُملت'],['اتكتبت','كُتبت'],
-['لوحده','وحده'],['لوحدها','وحدها'],['لوحدك','وحدك'],['مع بعض','معًا'],
-['ورا بعض','متتالية'],['قدام','أمام'],['ورا','خلف'],['جنب','بجانب'],['تحت','تحت'],
-['فوق','فوق'],['جوه','داخل'],['بره','خارج'],['برا','خارج'],['عند','لدى'],
-['أول ما','بمجرد أن'],['بعد ما','بعد أن'],['قبل ما','قبل أن'],['لحد ما','حتى'],
-['لحد','حتى'],['من غير','دون'],['بدل ما','بدلًا من أن'],['زي ما','كما'],['زي','مثل'],
-['أكتر','أكثر'],['أقل','أقل'],['أحسن','أفضل'],['أسهل','أسهل'],['أصعب','أصعب'],
-['أسرع','أسرع'],['أبطأ','أبطأ'],['أقوى','أقوى'],['أضعف','أضعف'],
-['هيقولك','سيخبرك'],['هيقول','سيقول'],['هتقول','ستقول'],['هتدخل','ستدخل'],['هيدخل','سيدخل'],
-['متنساهاش','لا تنسها'],['متنسهاش','لا تنسها'],['متنساش','لا تنسَ'],['هتخلّص','ستنهي'],
-['تخلّص','تنهي'],['تخلص','تنهي'],['خلّصت','أنهيت'],['خلصت','أنهيت'],['هتفتح','ستفتح'],
-['هتظهر','ستظهر'],['هيظهر','سيظهر'],['هتلاقي','ستجد'],['هتشتغل','ستعمل'],['هتكتب','ستكتب'],
-['هتقرا','ستقرأ'],['هتسمع','ستسمع'],['هتشوف','سترى'],['هيشوف','سيرى'],['هتعرف','ستعرف'],
-['هيعرف','سيعرف'],['هتفهم','ستفهم'],['هتحفظ','ستحفظ'],['هتراجع','ستراجع'],['هتذاكر','ستذاكر'],
-['هتتمرن','ستتدرب'],['هتلعب','ستلعب'],['هتنجح','ستنجح'],['هتعدي','ستتجاوز'],['هتعدّي','ستتجاوز'],
-['عدّيت','تجاوزت'],['عديت','تجاوزت'],['جبت','حصلت على'],['تجيب','تحصل على'],['يجيب','يحصل على'],
-['بيجيب','يحضر'],['بتجيب','تحضر'],['هات','أحضر'],['خلي','اجعل'],['خلّي','اجعل'],
-['عشان ما','حتى لا'],['عشان مت','حتى لا ت'],['مش عشان','ليس لأن'],['ليه كده','لماذا هكذا'],
-['كده بس','هكذا فقط'],['أي حاجة','أي شيء'],['أي حد','أي أحد'],['كل حاجة','كل شيء'],
-['مافيش حاجة','لا يوجد شيء'],['في حاجة','يوجد شيء'],['حاجة تانية','شيء آخر'],
-['تانية','أخرى'],['تاني','آخر'],['أول حاجة','أول شيء'],['آخر حاجة','آخر شيء'],
-['بيتقال','يُقال'],['بتتقال','تُقال'],['بيتنطق','يُنطق'],['بتتنطق','تُنطق'],
-['مش مفهوم','غير مفهوم'],['مفهومة','مفهومة'],['صعبة أوي','صعبة جدًا'],
-['سهلة أوي','سهلة جدًا'],['مهم أوي','مهم جدًا'],['حلو أوي','جميل جدًا'],
-['كويس أوي','جيد جدًا'],['كبير أوي','كبير جدًا'],['صغير أوي','صغير جدًا'],
-['بعيد أوي','بعيد جدًا'],['قريب أوي','قريب جدًا'],['بسرعة أوي','بسرعة كبيرة'],
-['واحدة واحدة','واحدةً واحدةً'],['خطوة خطوة','خطوةً خطوةً'],['يوم يوم','يومًا بعد يوم'],
-['كل يوم','كل يوم'],['كل أسبوع','كل أسبوع'],['كل شهر','كل شهر'],
-['من دلوقتي','من الآن'],['لحد دلوقتي','حتى الآن'],['قبل كده','قبل ذلك'],['بعد كده','بعد ذلك'],
-['مع كده','مع ذلك'],['غير كده','غير ذلك'],['زي كده','مثل ذلك'],['كده تمام','هكذا حسنًا'],
-/* Round 29: frequent leftovers from A1/C1 lesson-page sample. */
-['مش بس','ليس فقط'],['إيه اللي','ما الذي'],['ايه اللي','ما الذي'],['إيه معنى','ما معنى'],['إيه هو','ما هو'],['إيه هي','ما هي'],
-['احنا','نحن'],['إنت','أنت'],['انت','أنت'],['انتوا','أنتم'],['جعان','جائع'],['تعبان','متعب'],['زعلان','حزين'],['تخين','سمين'],
-['شغال','يعمل'],['بيشتغل','يعمل'],['بتشتغل','تعمل'],['بيشتغلوا','يعملون'],['أوض','غرف'],['أوضها','غرفها'],['حاجاتك','أغراضك'],
-['لحاجات','لأشياء'],['الفرنساوي','الفرنسية'],['الفرنساويين','الفرنسيين'],['بنقولها','نقولها'],['بنقول','نقول'],['بنستخدم','نستخدم'],
-['بنحط','نضع'],['بنزود','نضيف'],['بناخد','نأخذ'],['بنعمل','نفعل'],['بنتكلم','نتحدث'],['بنتعلم','نتعلم'],['بنروح','نذهب'],
-['بنيجي','نأتي'],['بنحب','نحب'],['بياخد','يأخذ'],['بتاخد','تأخذ'],['بتفضل','تظل'],['بيفضل','يظل'],['بتيجي','تأتي'],
-['بتحب','تحب'],['بتصحى','تستيقظ'],['بيصحى','يستيقظ'],['بيغيّر','يغيّر'],['بتغيّر','تغيّر'],['بتقلب','تتحول'],['بيقلب','يتحول'],
-['ليها','لها'],['ليهم','لهم'],['بتستخدمه','تستخدمه'],['بيستخدمه','يستخدمه'],['بتوصف','تصف'],['بيوصف','يصف'],['توصف','تصف'],
-['بتقول','تقول'],['بيقول','يقول'],['بيبقوا','يصبحون'],['بتروح','تذهب'],['بتدرس','تدرس'],['بيدرس','يدرس'],['بتتفق','تتفق'],
-['بيتفق','يتفق'],['بتتحول','تتحول'],['بيتحول','يتحول'],['بيحمي','يحمي'],['بيفرض','يفرض'],['بتنقل','تنقل'],['بينقل','ينقل'],
-['بيخنق','يخنق'],['بيتراجع','يتراجع'],['بتظهر','تظهر'],['بيظهر','يظهر'],['بتتكتب','تُكتب'],['بتتغير','تتغير'],['بيتغير','يتغير'],
-['ممكن','يمكن'],['تيجي','تأتي'],['ييجي','يأتي'],['لما','عندما'],['ساكتة','صامتة'],['ساكت','صامت'],['بتتلزق','تلتصق'],
-['التاني','الثاني'],['التانية','الثانية'],['الضهر','الظهر'],['كام','كم'],['مين اللي','من الذي'],['مين','من'],['بتشرب','تشرب'],
-['بيلبس','يلبس'],['قاعد','جالس'],
-['غلط','خطأ'],['ونص','ونصف'],
-
-
-['بيوصل','يصل'],['بيرجع','يعود'],
-['تتكلم','تتحدث'],['يتكلم','يتحدث'],['نتكلم','نتحدث'],['أتكلم','أتحدث'],['لما يعني','عندما يعني'],['عشان حرف','لأن بعده حرف'],['هي بس','هي فقط'],['بس في','فقط في']];
-/* Stage 92 perf: regexes precompiled once + conversion cache. The old
-   code rebuilt ~330 RegExps per Arabic text node, and the observer
-   below re-ran on its own edits — entry froze in Fusha mode. */
-/* Round 29: optional و/ف clitic prefix — ومش/وكمان/وإيه never
-   converted before because the clitic blocked the word boundary;
-   boundary is Arabic letters only, so ؟/، no longer block either. */
-const FUSHA_SORTED=[...FUSHA_PHRASES].sort((a,b)=>b[0].length-a[0].length)
- .map(([eg,fu])=>[eg,fu,new RegExp('(?<![\u0621-\u065F\u066E-\u06D3])([وف])?'+eg.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+'(?![\u0621-\u065F\u066E-\u06D3])','g')]);
+/* Round 30: the lexicon itself lives in data/extra.js (window.MF_FUSHA),
+   lazy-loaded only when Fusha is selected — Egyptian default and the
+   first-load bundle no longer carry it. Regexes precompiled once +
+   conversion cache (stage 92); optional و/ف clitic prefix and
+   Arabic-letters-only boundary (round 29). */
+let _fushaSorted=null,_fushaLoading=null;
 const _fushaCache=new Map();
+function ensureFusha(){
+ if(_fushaSorted)return Promise.resolve(true);
+ if(window.MF_FUSHA){_fushaSorted=[...window.MF_FUSHA].sort((x,y)=>y[0].length-x[0].length)
+  .map(([eg,fu])=>[eg,fu,new RegExp('(?<![\u0621-\u065F\u066E-\u06D3])([وف])?'+eg.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+'(?![\u0621-\u065F\u066E-\u06D3])','g')]);
+  return Promise.resolve(true)}
+ if(_fushaLoading)return _fushaLoading;
+ _fushaLoading=loadLazy('extra').then(ok=>{if(ok&&window.MF_FUSHA)return ensureFusha();
+  _fushaLoading=null;return false});
+ return _fushaLoading}
 function fushaConvert(s){
- if(!/[\u0600-\u06FF]/.test(s))return s;
+ if(!_fushaSorted||!/[\u0600-\u06FF]/.test(s))return s;
  const hit=_fushaCache.get(s);if(hit!==undefined)return hit;
  let out=s;
- for(const [eg,fu,re] of FUSHA_SORTED){
+ for(const [eg,fu,re] of _fushaSorted){
   if(out.includes(eg))out=out.replace(re,(m,pre)=>(pre||'')+fu);
  }
  if(_fushaCache.size>3000)_fushaCache.clear();
  _fushaCache.set(s,out);return out}
 function applyExplainMode(root){
  if(siteLang==='en'||explainMode!=='fusha'||!root)return;
+ if(!_fushaSorted){ensureFusha().then(ok=>{if(ok)applyExplainMode(root)});return}
  const walker=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,{acceptNode(n){
   const p=n.parentElement;if(!p)return NodeFilter.FILTER_REJECT;
   if(p.closest('script,style,textarea,input,code,[lang="fr"],.fr,[data-no-fusha]'))return NodeFilter.FILTER_REJECT;
@@ -349,7 +243,7 @@ function ensureEnDict(){
  if(_enLoading)return _enLoading;
  _enLoading=new Promise(res=>{
   const sc=document.createElement('script');
-  sc.src='data/en.js?v=198';sc.async=true;
+  sc.src='data/en.js?v=199';sc.async=true;
   let done=false;const fin=ok=>{if(done)return;done=true;
    if(!ok)_enLoading=null;res(ok)};
   sc.onload=()=>{_enDict=window.MF_EN||{};fin(true)};
@@ -536,8 +430,8 @@ let muted=store.get('muted',false)===true;
 /* Stage 22: heavy data (deep vocab, culture, reading-comp, extra phrases,
    audio map ≈1.9MB) loads after first paint / on demand, not upfront.
    The service worker still precaches it in the background for offline. */
-const MF_LAZY={audio:'data/audio-map.js?v=180',extra:'data/extra.js?v=129',culture:'data/culture.js?v=198',rc:'data/reading-comp.js?v=129',
- libA:'data/library-a.js?v=198',libX:'data/library-extra.js?v=129',slang:'data/slang.js?v=129',libB:'data/library-b.js?v=129',libC:'data/library-c.js?v=129',lib31a:'data/library31-a.js?v=129',lib31b:'data/library31-b.js?v=129',lib51:'data/library51.js?v=129',lib73:'data/library73.js?v=129',practice:'data/practice31.js?v=165',foundA:'data/found35-a.js?v=198',foundB:'data/found35-b.js?v=129',foundC:'data/found35-c.js?v=198',deepA1:'data/deep-a1.js?v=198',deepA2:'data/deep-a2.js?v=198',deepB1:'data/deep-b1.js?v=198',deepB2:'data/deep-b2.js?v=198',deepC1:'data/deep-c1.js?v=198',deepC2:'data/deep-c2.js?v=198',freedict:'data/free-dict.js?v=129',gram75:'data/gram75.js?v=129',exam78:'data/exam78.js?v=198',tasks84:'data/tasks84.js?v=198',hours110:'data/hours110.js?v=129',lib110:'data/library110.js?v=129',curricula:'data/curricula114.js?v=198'};
+const MF_LAZY={audio:'data/audio-map.js?v=180',extra:'data/extra.js?v=199',culture:'data/culture.js?v=199',rc:'data/reading-comp.js?v=129',
+ libA:'data/library-a.js?v=199',libX:'data/library-extra.js?v=129',slang:'data/slang.js?v=129',libB:'data/library-b.js?v=129',libC:'data/library-c.js?v=129',lib31a:'data/library31-a.js?v=129',lib31b:'data/library31-b.js?v=129',lib51:'data/library51.js?v=129',lib73:'data/library73.js?v=129',practice:'data/practice31.js?v=165',foundA:'data/found35-a.js?v=199',foundB:'data/found35-b.js?v=129',foundC:'data/found35-c.js?v=199',deepA1:'data/deep-a1.js?v=199',deepA2:'data/deep-a2.js?v=199',deepB1:'data/deep-b1.js?v=199',deepB2:'data/deep-b2.js?v=199',deepC1:'data/deep-c1.js?v=199',deepC2:'data/deep-c2.js?v=199',freedict:'data/free-dict.js?v=129',gram75:'data/gram75.js?v=129',exam78:'data/exam78.js?v=199',tasks84:'data/tasks84.js?v=199',hours110:'data/hours110.js?v=129',lib110:'data/library110.js?v=129',curricula:'data/curricula114.js?v=199'};
 const _lazyDone={},_lazyLoaded={};
 /* Stage 53 load safeguards: every dynamic script gets a 20s timeout and
    one retry; failure resolves false (never hangs, never loops) and the
@@ -580,7 +474,7 @@ const loadAllCore=()=>Promise.all(LEVELS.map(loadCore));
    map, library and deep files load only when a route actually needs them. */
 function idlePreload(){const c=navigator.connection;
  if(c&&(c.saveData||/slow-2g|2g/.test(c.effectiveType||'')))return;
- const small=['extra','culture','slang','foundA','foundB','foundC'];let i=0;
+ const small=['culture','slang','foundA','foundB','foundC'] /* round30: extra on demand (Fusha lexicon) */;let i=0;
  const step=()=>{if(i>=small.length)return;loadLazy(small[i++]).then(()=>setTimeout(step,400))};
  if('requestIdleCallback' in window)setTimeout(()=>requestIdleCallback(step,{timeout:8000}),20000)}
 /* Last-resort only: every spoken French text on the site has a pre-recorded
@@ -791,11 +685,21 @@ document.addEventListener('click',e=>{
   $$('.settings-opts').forEach(o=>{o.hidden=true});
   $$('[data-settings-toggle]').forEach(b=>b.setAttribute('aria-expanded','false'));
   if(opts&&!open){opts.hidden=false;tg.setAttribute('aria-expanded','true')}return}
+});
+document.addEventListener('keydown',e=>{
+ if(e.key!=='Escape')return;
+ const open=$('.settings-opts:not([hidden])');if(!open)return;
+ open.hidden=true;
+ const row=open.closest('.settings-row'),tg3=row&&row.querySelector('[data-settings-toggle]');
+ if(tg3){tg3.setAttribute('aria-expanded','false');tg3.focus()}});
+document.addEventListener('click',e=>{
  const opt=e.target.closest('.settings-opts .settings-opt');
  if(opt){const row=opt.closest('.settings-row'),opts=opt.closest('.settings-opts');
   if(opts)opts.hidden=true;
   const tg2=row&&row.querySelector('[data-settings-toggle]');
-  if(tg2)tg2.setAttribute('aria-expanded','false');
+  if(tg2){tg2.setAttribute('aria-expanded','false');
+   const al=tg2.getAttribute('aria-label');
+   if(al)tg2.setAttribute('aria-label',al.split(':')[0]+': '+opt.querySelector('span').textContent)}
   const lab=row&&row.querySelector('.settings-current-label');
   if(lab)lab.textContent=opt.querySelector('span').textContent}});
 /* Stage 151: side drawer deleted entirely — the gear opens the
@@ -1892,20 +1796,25 @@ function dictIndex(){const words=allWords(),phrases=allPhrases(),en=enDict();
  const key=words.length+'/'+phrases.length+(en?'/en':'');
  if(_dictIndex&&_dictKey===key)return _dictIndex;
  const prep=(o,kind)=>({...o,kind:kind||o.kind,
-  _fr:foldFr(o.fr),_base:foldFr(o.base||o.fr),_ar:foldAr(o.ar),_exAr:foldAr(o.exAr||''),_ex:foldFr(o.ex||''),
-  _en:en?foldFr(en[o.ar]||'').replace(/\.$/,''):''}); /* round29: English meanings searchable */
+  _fr:foldFr(o.fr),_base:foldFr(o.base||o.fr),_ar:foldAr(o.ar),_arSyn:(o.base||o.fr)==='voiture'?'سياره':(o.base||o.fr)==='train'?'قطار':'', /* round30: Fusha synonyms for Egyptian-only meanings */_exAr:foldAr(o.exAr||''),_ex:foldFr(o.ex||''),
+  /* round29/30: English meanings searchable; slash synonyms and
+     to/a/the prefixes match as whole segments (house, to eat, a cat).
+     voiture: العربية must stay 'Arabic' in en.js (settings language
+     name), so its car sense is added here by French base form. */
+  _enSeg:en?[...foldFr(en[o.ar]||'').replace(/\.$/,'').split('/').map(x=>x.trim().replace(/^(to|a|an|the) /,'')).filter(Boolean),
+   ...((o.base||o.fr)==='voiture'?['car']:[])]:[]});
  _dictIndex={words:words.map(w=>prep(w,'كلمة')),phrases:phrases.map(p=>prep(p))};
  _dictKey=key;return _dictIndex}
 function dictSearch(q,lv){const fq=foldQ(q);const{words,phrases}=dictIndex();
  const score=o=>{if(!fq)return 1;
   if(o._base===fq||o._fr===fq)return 100;
-  if(o._ar===fq||o._ar==='ال'+fq)return 95;
-  if(o._en&&(o._en===fq||o._en==='the '+fq||o._en==='a '+fq))return 94;
+  if(o._ar===fq||o._ar==='ال'+fq||(o._arSyn&&o._arSyn===fq))return 95;
+  if(o._enSeg&&o._enSeg.some(x=>x===fq))return 94;
   if(o._base.startsWith(fq)||o._fr.startsWith(fq))return 80;
   if(o._ar.startsWith(fq+' ')||o._ar.includes(' '+fq+' ')||o._ar.endsWith(' '+fq))return 78;
-  if(o._en&&o._en.startsWith(fq+' '))return 76;
+  if(o._enSeg&&o._enSeg.some(x=>x.startsWith(fq+' ')))return 76;
   if(o._ar.includes(fq))return 70;
-  if(o._en&&(o._en.includes(' '+fq+' ')||o._en.endsWith(' '+fq)))return 65;
+  if(o._enSeg&&o._enSeg.some(x=>x.includes(' '+fq+' ')||x.endsWith(' '+fq)))return 65;
   if(o._fr.includes(fq)||o._base.includes(fq))return 60;
   if(o._exAr.includes(fq))return 40;
   if(o._ex.includes(fq))return 30;
@@ -3548,30 +3457,30 @@ function viewSettings(){
  /* Ready pattern (iOS/Android grouped settings): the row shows only
     the chosen value with a small chevron; tapping it expands the
     other choice underneath. Nothing else is visible until then. */
- const seg=(attr,val,opts)=>{const cur=opts.find(o=>o[0]===val)||opts[0];
-  return `<button type="button" class="settings-current" data-settings-toggle aria-expanded="false"><span class="settings-current-label">${cur[1]}</span><svg class="settings-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button><div class="settings-opts" role="group" hidden>${opts.map(o=>`<button type="button" ${attr}="${o[0]}" aria-pressed="${String(val===o[0])}" class="settings-opt${val===o[0]?' on':''}"><span>${o[1]}</span><span class="settings-opt-check" aria-hidden="true">${val===o[0]?icon('check'):''}</span></button>`).join('')}</div>`};
+ const seg=(attr,val,opts,label)=>{const cur=opts.find(o=>o[0]===val)||opts[0];
+  return `<button type="button" class="settings-current" data-settings-toggle aria-expanded="false" aria-label="${label}: ${cur[1]}"><span class="settings-current-label">${cur[1]}</span><svg class="settings-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button><div class="settings-opts" role="group" hidden>${opts.map(o=>`<button type="button" ${attr}="${o[0]}" aria-pressed="${String(val===o[0])}" class="settings-opt${val===o[0]?' on':''}"><span>${o[1]}</span><span class="settings-opt-check" aria-hidden="true">${val===o[0]?icon('check'):''}</span></button>`).join('')}</div>`};
  main.innerHTML=`<section class="settings-page" ${en?'dir="ltr" lang="en"':''}>
   <h1 class="title settings-title"><span class="settings-title-icon">${icon('gear')}</span>${t('الإعدادات','Settings')}</h1>
   <div class="settings-group">
-   <div class="settings-row"><span class="settings-row-icon">${icon('globe')}</span>
+   <div class="settings-row" data-no-fusha><span class="settings-row-icon">${icon('globe')}</span>
     <div class="settings-row-text"><strong>${t('لغة الموقع','Site language')}</strong>
     <span>${t('الموقع والشرح كله','Site and explanations')}</span></div>
-    ${seg('data-sitelang',siteLang,[['ar','العربية'],['en','English']])}
+    ${seg('data-sitelang',siteLang,[['ar','العربية'],['en','English']],t('لغة الموقع','Site language'))}
    </div>
    <div class="settings-row"><span class="settings-row-icon">${icon('languages')}</span>
     <div class="settings-row-text"><strong>${t('لغة الشرح','Explanation language')}</strong>
     <span>${t('شرح الفرنساوي بالعربي','French explained in Arabic')}</span></div>
-    ${seg('data-explain',explainMode,[['eg',t('عامية مصرية','Egyptian')],['fusha',t('فصحى','Fusha')]])}
+    ${seg('data-explain',explainMode,[['eg',t('عامية مصرية','Egyptian')],['fusha',t('فصحى','Fusha')]],t('لغة الشرح','Explanation language'))}
    </div>
    <div class="settings-row"><span class="settings-row-icon" data-settings-icon="theme">${icon(dark?'moon':'sun')}</span>
     <div class="settings-row-text"><strong>${t('المظهر','Appearance')}</strong>
     <span>${t('نهاري ولا ليلي','Light or dark')}</span></div>
-    ${seg('data-theme-opt',dark?'dark':'light',[['light',t('نهاري','Light')],['dark',t('ليلي','Dark')]])}
+    ${seg('data-theme-opt',dark?'dark':'light',[['light',t('نهاري','Light')],['dark',t('ليلي','Dark')]],t('المظهر','Appearance'))}
    </div>
    <div class="settings-row"><span class="settings-row-icon" data-settings-icon="sound">${icon(muted?'volx':'volume')}</span>
     <div class="settings-row-text"><strong>${t('أصوات التنبيه','Alert sounds')}</strong>
     <span>${t('صوت الصح والغلط','Right/wrong sounds')}</span></div>
-    ${seg('data-sound-opt',muted?'off':'on',[['on',t('شغالة','On')],['off',t('مقفولة','Off')]])}
+    ${seg('data-sound-opt',muted?'off':'on',[['on',t('شغالة','On')],['off',t('مقفولة','Off')]],t('أصوات التنبيه','Alert sounds'))}
    </div>
   </div>
   <a class="settings-group settings-dev-row" id="settingsDev" href="#/developer" aria-label="${t('عن المطوّر — افتح ملف المطوّر','About the developer — open the developer profile')}">
@@ -3585,7 +3494,7 @@ function viewSettings(){
   const box=$('#settingsDev');if(!box||location.hash!=='#/settings')return;
   const name=(p&&p.name)||'محمود عصام صلاح',photo=(p&&p.photo)||'',bio=(p&&p.bio)||'';
   box.innerHTML=`${profileAvatarHTML(photo,name,'settings-dev-ava')}
-   <span class="settings-row-text"><strong>${t('عن المطوّر','About the developer')}</strong><span>${esc(name)}</span></span>
+   <span class="settings-row-text"><strong>${t('عن المطوّر','About the developer')}</strong><span class="settings-dev-name">${esc(name)}</span></span>
    <span class="settings-dev-chev" aria-hidden="true">${en?'›':'‹'}</span>`};
  const loadDev=()=>{const A=window.MF_AUTH;
   if(!A||!A.developerProfile){renderDev(null);return}

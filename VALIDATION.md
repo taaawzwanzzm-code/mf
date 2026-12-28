@@ -1344,3 +1344,143 @@ Stage 111: data file cap 1750->1900KB for audio-map.js (18,121 entries, lazy-loa
   B1-3+B1-6+A1-3+A1-1(EN)/foundation A1/sounds — 0 JS errors
   (3 external tunnel failures, sandbox has no network), 0 overflow.
   No commit/build bump (parent decides).
+
+## Round 29 — EN lesson texts A1–B1 / MC length cue / Fusha / search (2026-12-28)
+- EN lesson texts: effective objective/explain/writing-prompt/grammar
+  when+form strings re-extracted after parts/sample overrides: 360
+  total, 355 missing from en.js (~99k chars). Hand-translated all
+  A1+A2+B1 (175 strings, appended as exact-key overrides in
+  data/en.js, stamp ?v=198) plus EN for 29 trimmed bank answers.
+  Re-extraction: A1/A2/B1 missing 0/0/0; remaining exactly 180
+  strings (B2 60 + C1 60 + C2 60, 59,616 chars) for next round.
+  Headless EN lesson sections A1-2/A2-1/B1-3/B1-12 render full
+  English objective ("By the end of the unit…"), LTR, 0 Arabic
+  chars in the open section, 0 overflow.
+- MC length cue: generated questions already symmetric (~23.4%
+  unique-longest over 24,000 simulated vocab/listening items, since
+  the answer is drawn from the distractor pool); optsFor now prefers
+  length-similar distractors from a 24-candidate random set with
+  jitter, and conjugation/curricula-quiz/exam78 builders route
+  through it (exam78 stamp ?v=198). Simulation after: unique-longest
+  20.0%, unique-shortest 13.4%, length-rank 23.8/28.7/27.4/20.1
+  (no middle-length collapse), answer position uniform, 0 duplicate
+  options, 0 missing answers. Bank: 2,379 items, unique-longest
+  47.2% -> 46.6%; egregious (>2x longest distractor) 288 -> 260
+  after trimming 33 answers where wording could shorten without
+  meaning change (slash alternatives, redundant qualifiers; options
+  only, vocab/reading/explain untouched, sample-checked). Remaining
+  egregious are mostly reading-comp detail/list answers and
+  definition answers where trimming would change meaning — left.
+- Fusha: converted all A1+C1 lesson strings (1,128: objective/
+  explain/writing/grammar/dialogue/reading/examples/mistakes/
+  exercises). Fixed broken conversions: عشان/علشان لأن->لكي
+  (purpose), بس فقط->لكن with مش بس->ليس فقط, إيه ما->ماذا with
+  إيه اللي/معنى phrases, يعني أي->يعني (re-conversion bug).
+  Engine: optional و/ف clitic prefix (ومش/وكمان/وإيه never
+  converted before) and Arabic-letters-only boundary (؟/، blocked
+  conversion; diacritics still block, تمامًا intact; وحدة/وزير/
+  وديعة/فيلم false-positive sample clean). ~110 frequent leftover
+  entries added (بنقول/بنستخدم/بياخد/احنا/إنت/كام/مين/لما->عندما…;
+  a few low-frequency ones dropped again for the app.min budget).
+  Headless Fusha A1-2/C1-1 converted (ستستطيع تصف/تتحدث، وأيضًا،
+  عندما يعني), no ومش left; Egyptian default re-verified unchanged
+  (هتقدر توصف…/خد بالك). Known limits remain: syntax stays
+  Egyptian-order in places (ستستطيع تصف), عايز person ambiguity.
+- Search: sample queries Arabic/French/English over 11,408 words +
+  1,488 phrases. English returned 0 (coffee/school/house/love) —
+  dictIndex now indexes the EN meaning when en.js is loaded
+  (word-boundary scoring, a/the/period normalised so merci does not
+  match commercial), and site search lazy-loads en.js on a Latin
+  no-result query in AR mode. Relevance: ال+query and Arabic
+  word-boundary bonuses (بيت->la maison first, كتاب->le livre
+  first); duplicates removed from results (maison/livre repeats,
+  dup-in-top-30 now 0 on all samples; browse-all unaffected).
+  coffee/school/book/cat/love now top-hit correctly; house still
+  tops بيت شعر items (la maison EN meaning is "Home" — synonym gap
+  left). Keyboard: ArrowDown input->first result link, ArrowUp/Down
+  move between result links (headless-verified), Tab order natural.
+- Stamps: en.js, exam78, deep-a1/a2/b1/b2 -> ?v=198; parts ride
+  MF_BUILD. Tests: minify-js.sh; node --check app/app.min + all
+  changed data; budgets OK (app.min 367.8/368 KB — tight, Fusha
+  lexicon is the cost; auth.min 29.5/30, css 125.6/126, precache
+  602.4/610, 19,847 files, no new files); headless Chrome 390px
+  home/lesson A1-2 AR+EN+Fusha+EG, EN A2-1/B1-3/B1-12, Fusha C1-1,
+  search coffee + arrow keys — 0 page errors, 0 overflow.
+
+## Round 30 — EN lesson texts B2–C2 / app headroom / search synonyms / settings (2026-12-28)
+- EN lesson texts: hand-translated the remaining 180 effective
+  objective/explain/writing-prompt/grammar when+form strings
+  (B2 60 + C1 60 + C2 60, 59,616 Arabic chars) as exact-key
+  overrides in data/en.js (stamp ?v=199). Re-extraction over all
+  360 lesson strings: missing 0 at every level A1–C2. Headless EN
+  lessons B2-1/B2-12/C1-1/C1-12/C2-1/C2-12: goal + writing
+  sections full English (0 Arabic chars), grammar when/form
+  English, LTR, 0 overflow, 0 page errors. Honest leftover:
+  grammar example translations, mistake/quiz explanations inside
+  the grammar section are still Arabic in EN mode (outside the
+  180-string scope); EN meanings overall remain partly MT.
+- en.js size: the 180 keys+translations (+165 KB) would have
+  broken the 5,300 KB data cap, so 763 dead entries were dropped
+  (641 keys overridden by a later chunk + 122 overridden by this
+  round) and objects re-serialised compactly. Verified against
+  git HEAD: 0 keys removed, 182 added (180 lessons + 2 sound
+  toasts), 110 changed (the synonym fixes below), everything else
+  byte-identical values. en.js 5,260.8/5,300 KB.
+- App headroom: Fusha lexicon (518 entries, ~15 KB) moved out of
+  js/app.js into existing lazy data/extra.js as window.MF_FUSHA
+  (stamp extra ?v=199), loaded via ensureFusha() only when Fusha
+  is selected/persisted; extra also dropped from idle preload so
+  Egyptian default never fetches it on first load (headless:
+  EG home loads neither extra.js nor en.js; Fusha lesson loads
+  extra.js?v=199 and converts). 62 identity/duplicate lexicon
+  entries dropped (456 kept): conversion equivalence vs the old
+  lexicon = 0 diffs over 19,397 corpus strings (app + lesson
+  parts + all vocab meanings, 2,027 changed by conversion).
+  app.min 367.8 -> 354.5/368 KB, precache 602.4 -> 589.1/610 KB.
+- Search synonyms: 124 EN meaning overrides for top beginner
+  words (house/home, table, train, garden, head, sky, snow,
+  family, friend, child, day/today, evening, telephone/phone,
+  flower, fire, hour, eye, music, film, happy/sad/hot/cold and
+  ~55 verb glosses to infinitive form), fixing egregious MT
+  (الترابيزة "The dust", القطر "Cats", الجنينة "The fetus",
+  الراس "Race", السما "The poison", التلج "The clutch",
+  العيلة "Empty"). dictIndex now matches EN slash-synonym
+  segments and to/a/the prefixes as whole segments (word-boundary
+  safe: merci still does not match commercial); voiture gets a
+  code-side "car" segment because العربية must stay "Arabic"
+  (settings language name), and Arabic Fusha synonyms سيارة/
+  قطار match voiture/train. 12 competing exact-segment meanings
+  narrowed (foyer, parc, idée, clair, salle, siège, sol, soir,
+  emploi, chariot, ouvert, fauteuil). Simulation over 11,408
+  words, 151 EN/AR/FR sample queries: top hit correct on all
+  except bonjour (phrase-only, not a vocab word); "car" tops the
+  French conjunction car (= because, exact French) with la
+  voiture second — kept, French exact match wins by design.
+  Headless site search (AR mode): house/train/garden/snow/
+  family/phone/see/coffee/school/بيت/سيارة/قطار/maison/
+  voiture/café all top-hit correctly.
+- Settings disclosure rows audit (360px, AR/EN/Fusha/dark):
+  interactions, one-open-at-a-time, collapse-on-pick, persistence
+  (theme/muted/explain/sitelang across reload) and 0 overflow
+  verified headless. FIXED clear defects: (1) Fusha lexicon
+  converted the site-language value العربية -> السيارة (car) —
+  that row is now data-no-fusha, label stays العربية;
+  (2) disclosure toggles had no accessible name (value only) —
+  aria-label "Setting: value" on all four, updated on pick;
+  (3) Escape now closes an open row and returns focus to its
+  toggle; (4) EN toasts for explain/sound showed MT garbage
+  ("Explain to the hospital") — exact overrides added;
+  (5) developer name in the settings row was machine-translated
+  in EN mode — now skipped like the profile name, and its dict
+  entry corrected to Mahmoud Essam Salah. Left: شغالة/مقفولة
+  stay Egyptian in Fusha mode (lexicon entries would break
+  door/female-worker senses elsewhere); explain row remains
+  visible in EN mode (choice persists and applies back in AR).
+- Stamps: en.js, extra.js -> ?v=199 (changed lazy files only);
+  app.js rides MF_BUILD (parent bump). Tests: minify-js.sh;
+  node --check app/app.min/en/extra; budgets OK (app.min
+  354.5/368, auth.min 29.5/30, css 125.6/126, precache
+  589.1/610, 19,847 files, no new files); headless Chrome
+  390px EN lessons B2/C1/C2 + EG home + Fusha A1-2 + search,
+  360px settings AR/EN/Fusha/dark — 0 page errors, 0 overflow.
+  No commit/build bump (parent decides).
