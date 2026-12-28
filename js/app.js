@@ -1,5 +1,5 @@
 'use strict';
-const MF_BUILD=208;
+const MF_BUILD=209;
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const LEVELS=['A1','A2','B1','B2','C1','C2'];
@@ -4867,9 +4867,10 @@ function viewHome(){const done=Object.keys(state.done).length;const due=dueCards
    <a class="btn glass big" href="#/placement">اعرف مستواك في 3 دقائق</a>`
   :`<a class="btn gold big" href="#/placement">اعرف مستواك في 3 دقائق</a>
    <a class="btn glass big" href="#/lesson/A1/1">جرّب أول درس</a>`;
- const streakTxt=streak===1?'يوم واحد':streak===2?'يومين':streak<=10?streak+' أيام':streak+' يوم';
+ const enHome=siteLang==='en';
+ const streakTxt=enHome?(streak===1?'1 day':streak+' days'):(streak===1?'يوم واحد':streak===2?'يومين':streak<=10?streak+' أيام':streak+' يوم');
  const nextParts=[];
- if(streak)nextParts.push(`${icon('flame')} سلسلتك ${streakTxt}${state.lastDay===today()?' وكمّلت النهاردة':' — ذاكر النهاردة عشان ما تقعش'}`);
+ if(streak)nextParts.push(enHome?`${icon('flame')} Your streak: ${streakTxt}${state.lastDay===today()?' — done for today':' — study today so you do not lose it'}`:`${icon('flame')} سلسلتك ${streakTxt}${state.lastDay===today()?' وكمّلت النهاردة':' — ذاكر النهاردة عشان ما تقعش'}`);
  if(due)nextParts.push(`عندك ${due} بطاقة مراجعة مستحقة النهاردة`);
  else if(done)nextParts.push(`خلّصت ${done} من 72 وحدة`);
  else if(state.placement)nextParts.push(`مستواك المقترح ${state.placement}`);
@@ -4879,10 +4880,10 @@ function viewHome(){const done=Object.keys(state.done).length;const due=dueCards
   <picture><source media="(max-width:700px)" srcset="assets/photos/hero-eiffel-mobile.webp"><img class="phero-img" src="assets/photos/hero-eiffel.webp" srcset="assets/photos/hero-eiffel-sm.webp 800w, assets/photos/hero-eiffel.webp 1600w" sizes="100vw" alt="برج إيفل، رمز باريس وفرنسا" width="1600" height="1064" fetchpriority="high" decoding="async"></picture>
   <div class="phero-shade"></div>
   <div class="phero-in">
-   <h1>${welcomeName?`مرحبًا بك ${esc(welcomeName)}<br>في <span class="phero-brand" dir="ltr">MF</span> لتعلم اللغة الفرنسية`:'مرحبًا بك في <span class="phero-brand" dir="ltr">MF</span><br>لتعلم اللغة الفرنسية'}</h1>
+   <h1>${enHome?(welcomeName?`Welcome, ${esc(welcomeName)},<br>to <span class="phero-brand" dir="ltr">MF</span> — learn French`:'Welcome to <span class="phero-brand" dir="ltr">MF</span><br>learn French'):(welcomeName?`مرحبًا بك ${esc(welcomeName)}<br>في <span class="phero-brand" dir="ltr">MF</span> لتعلم اللغة الفرنسية`:'مرحبًا بك في <span class="phero-brand" dir="ltr">MF</span><br>لتعلم اللغة الفرنسية')}</h1>
    <p class="phero-sub">منهج كامل على إطار CEFR الأوروبي، مشروح بالعربي، بصوت فرنسي مسجل وتمارين وامتحانات.</p>
    <div class="hero-cta">${cta}</div>
-   ${returning&&nextParts.length?`<p class="phero-next">أهلًا بيك من جديد — ${nextParts.join(' · ')}.</p>`:''}
+   ${returning&&nextParts.length?`<p class="phero-next">${enHome?'Welcome back —':'أهلًا بيك من جديد —'} ${nextParts.join(' · ')}.</p>`:''}
   </div>
  </section>
  <section class="block reveal">

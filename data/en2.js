@@ -55,3 +55,4 @@ Object.assign(window.MF_EN2,{
 "إملاء: اسمع واكتب":"Dictation: listen and write","عبارات الموقف":"Situation phrases","تمارين إضافية":"Extra exercises",
 "تحدي الإنتاج (3 مهام)":"Production challenge (3 tasks)","عبارات إضافية ونصيحة":"Extra phrases and a tip",
 "تدريب النطق":"Pronunciation training","الخصوصية":"Privacy"});
+Object.assign(window.MF_EN2,{"يوم واحد":"1 day","يومين":"2 days","سلسلتك":"Your streak:","أهلًا بيك من جديد":"Welcome back","وكمّلت النهاردة":"— done for today","من غير":"without","دون":"without","واحد":"one","ذاكر النهاردة عشان ما تقعش":"study today so you do not lose it"});
