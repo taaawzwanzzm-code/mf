@@ -1,5 +1,5 @@
 'use strict';
-const MF_BUILD=227;
+const MF_BUILD=228;
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const LEVELS=['A1','A2','B1','B2','C1','C2'];
@@ -649,12 +649,12 @@ function syncTop(){const dark=document.documentElement.dataset.theme==='dark';
  tb.setAttribute('aria-pressed',String(dark));
  tb.setAttribute('aria-label',dark?'تفعيل الوضع النهاري':'تفعيل الوضع الليلي');
  decorateNav()}
-/* Stage 224 theme flip: ready circular-reveal pattern, GPU-light.
+/* Stage 225 theme flip: ready circular-reveal pattern, GPU-light.
    Solid pre-warmed layers, transform/opacity only. The theme itself
    swaps only after the disc fully covers the screen, so the heavy
    full-page repaint happens hidden underneath and cannot stall the
    visible motion. No universal transition freeze (that invalidated
-   every element on tap). Total exactly 0.8s: clearly noticeable, smooth. */
+   every element on tap). Total exactly 0.5s: clearly noticeable, smooth. */
 let _themeFx=null,_themeLayers=null;
 function themeLayers(){if(_themeLayers)return _themeLayers;
  const mk=cls=>{const el=document.createElement('div');el.className=cls;
@@ -695,14 +695,14 @@ function setTheme(t,srcEl){const root=document.documentElement;
  /* Two gold ripples trailing the disc: the noticeable motion. */
  layers[1].animate([{transform:'scale(.05)',opacity:.95},
    {transform:`scale(${sc*1.03})`,opacity:0}],
-  {duration:660,delay:40,easing:'cubic-bezier(.22,1,.36,1)',fill:'forwards'});
+  {duration:420,delay:20,easing:'cubic-bezier(.22,1,.36,1)',fill:'forwards'});
  layers[0].animate([{transform:'scale(.05)',opacity:.55},
    {transform:`scale(${sc*1.10})`,opacity:0}],
-  {duration:690,delay:110,easing:'cubic-bezier(.22,1,.36,1)',fill:'forwards'});
+  {duration:450,delay:50,easing:'cubic-bezier(.22,1,.36,1)',fill:'forwards'});
  const grow=disc.animate([{transform:'scale(.05)',opacity:1},
    {transform:`scale(${sc*.42})`,opacity:1,offset:.38},
    {transform:`scale(${sc})`,opacity:1}],
-  {duration:580,easing:'cubic-bezier(.65,0,.25,1)',fill:'forwards'});
+  {duration:340,easing:'cubic-bezier(.65,0,.25,1)',fill:'forwards'});
  /* Settings sync after motion has started, never before first frame. */
  requestAnimationFrame(()=>syncSettingsControls(t));
  grow.onfinish=()=>{if(fx.done)return;
@@ -710,9 +710,9 @@ function setTheme(t,srcEl){const root=document.documentElement;
   requestAnimationFrame(()=>requestAnimationFrame(()=>{
    if(fx.done)return;
    const fade=disc.animate([{opacity:1},{opacity:0}],
-    {duration:220,easing:'ease-out',fill:'forwards'});
+    {duration:140,easing:'ease-out',fill:'forwards'});
    fade.onfinish=()=>{if(!fx.done){fx.done=true;cleanup()}}}))};
- setTimeout(()=>fx.finish(),1000)}
+ setTimeout(()=>fx.finish(),700)}
 $('#themeBtn').onclick=e=>{const cur=_themeFx?_themeFx.target:document.documentElement.dataset.theme;
  setTheme(cur==='dark'?'light':'dark',e.currentTarget)};
 /* Settings row icons + segmented checks must follow state wherever it
@@ -4813,7 +4813,7 @@ router();
 /* Stage 53: idle preload capped to ~155KB small files (see idlePreload);
    data loads on demand per route. SW registers after load, off the
    critical path, so first paint/interaction are never competing with it. */
-addEventListener('load',()=>{idlePreload();const reg=()=>{if('serviceWorker' in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('sw.js').then(r=>{r.update().catch(()=>{});document.addEventListener('visibilitychange',()=>{if(!document.hidden)r.update().catch(()=>{})});
+{idlePreload();const reg=()=>{if('serviceWorker' in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('sw.js').then(r=>{r.update().catch(()=>{});document.addEventListener('visibilitychange',()=>{if(!document.hidden)r.update().catch(()=>{})});
  /* Round-24 offline warm-up: auth scripts and the desktop hero are
     fetched before the SW controls the first visit, so an offline
     reload had no login/avatar and a broken hero. Re-fetch them
@@ -4829,7 +4829,7 @@ addEventListener('load',()=>{idlePreload();const reg=()=>{if('serviceWorker' in 
  if(navigator.serviceWorker.controller)warm();
  else navigator.serviceWorker.addEventListener('controllerchange',warm,{once:true});
 }).catch(()=>{})};
- if('requestIdleCallback' in window)requestIdleCallback(reg,{timeout:4000});else setTimeout(reg,1500)},{once:true});
+ if('requestIdleCallback' in window)requestIdleCallback(reg,{timeout:2500});else setTimeout(reg,1200)};
 
 /* ===== Stage 1: premium home, motion, sample lesson A1-1 ===== */
 function applySampleLesson(){try{const u=D.A1.units[0];
@@ -4939,21 +4939,35 @@ injectGrammar();
    and on return to the tab (throttled); reload at once only when
    idle, otherwise defer to the next navigation (router applies
    _pendingBuild, never mid-exam). Reload once per build. */
+let _reloadAttempted=0;
 function reloadForBuild(build){
- try{if(sessionStorage.getItem('mf.reloadedFor')===String(build))return;
-  sessionStorage.setItem('mf.reloadedFor',String(build))}catch(e){}
- const go=()=>location.reload();
+ /* Loop-proof: claim this build in persistent storage BEFORE reloading.
+    If storage is blocked we do not auto-reload at all — a stale cached
+    shell + fresh version.json must never spin refreshes on entry. */
+ if(_reloadAttempted>=build)return;
+ let claimed=false;
+ for(const st of [localStorage,sessionStorage]){try{
+  if((+st.getItem('mf.reloadedFor')||0)>=build)return;
+  st.setItem('mf.reloadedFor',String(build));
+  claimed=st.getItem('mf.reloadedFor')===String(build);if(claimed)break}catch(e){}}
+ if(!claimed)return;
+ _reloadAttempted=build;
+ let went=false;const go=()=>{if(!went){went=true;location.reload()}};
+ setTimeout(go,1500); /* SW update must never hang the refresh */
  if(navigator.serviceWorker&&navigator.serviceWorker.getRegistration)
   navigator.serviceWorker.getRegistration().then(reg=>reg?reg.update():null).then(go).catch(go);
  else go()}
 let _updChecked=0;
 function checkUpdate(){
  if(Date.now()-_updChecked<60000)return;_updChecked=Date.now();
- fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.json()).then(v=>{
+ const ctl=('AbortController' in window)?new AbortController():null;
+ const kill=ctl?setTimeout(()=>ctl.abort(),4000):0;
+ fetch('version.json?t='+Date.now(),{cache:'no-store',signal:ctl?ctl.signal:undefined})
+  .then(r=>r.json()).then(v=>{clearTimeout(kill);
   if(!v||!(v.build>MF_BUILD))return;
-  if(examLock||_userEngaged){_pendingBuild=v.build;return}
-  reloadForBuild(v.build)}).catch(()=>{})}
-addEventListener('load',()=>setTimeout(checkUpdate,2500),{once:true});
+  if(examLock||_userEngaged||document.hidden){_pendingBuild=v.build;return}
+  reloadForBuild(v.build)}).catch(()=>clearTimeout(kill))}
+setTimeout(checkUpdate,2500);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)checkUpdate()});
 
 /* ===== Stage 11: homepage order — welcome, levels, curricula, library, graduates, tools (real photography, proven landing patterns) ===== */
