@@ -600,8 +600,6 @@ label.btn{min-height:44px}
 }
 /* Reveal must never leave content invisible without JS/IO */
 @media(scripting:none){.reveal{opacity:1;transform:none}}
-/* stage17 videos: named pattern = video card grid (namethatui) */
-.lesson-video{max-width:640px}
 
 /* Stage 18: labeled word/example audio rows, visible play/slow labels */
 .vocab-audio{flex-wrap:wrap;align-items:center;gap:.45rem .6rem}
