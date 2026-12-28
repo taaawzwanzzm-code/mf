@@ -13,6 +13,13 @@
   Cache-Control: public, max-age=2592000
 /audio/*
   Cache-Control: public, max-age=2592000
+/*.html
+  Cache-Control: no-cache
+/
+  Cache-Control: no-cache
+/data/bigdict/*
+  ! Cache-Control
+  Cache-Control: public, max-age=86400, must-revalidate
 /sw.js
   Cache-Control: no-cache
 /version.json
