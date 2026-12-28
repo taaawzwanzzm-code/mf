@@ -1,5 +1,5 @@
 'use strict';
-const MF_BUILD=175;
+const MF_BUILD=176;
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const LEVELS=['A1','A2','B1','B2','C1','C2'];
@@ -2984,6 +2984,7 @@ function viewMessages(selectedId){
   const lv=$('#localVideo');if(lv)lv.srcObject=localStream;
  }
  async function startCall(){
+  if(callState!=='idle')return;
   if(!selected||selected.status!=='approved'||selected.type!=='video')return;
   const btn=$('#callStart');if(btn){btn.disabled=true;btn.textContent='بنجهّز الكاميرا…'}
   try{
@@ -2992,9 +2993,12 @@ function viewMessages(selectedId){
    const offer=await pc.createOffer();await pc.setLocalDescription(offer);
    await A.sendSignal(selected.id,sessionId,'offer',offer);
    const st=$('#callStatus');if(st)st.textContent='بنرن على الطرف التاني… خليه يفتح المحادثة دي ويوافق على المكالمة.';
+   const ringSession=sessionId;setTimeout(()=>{if(callState==='calling'&&sessionId===ringSession){
+    cleanupCall(true);toast('مافيش رد على المكالمة')}},45000);
   }catch(e){cleanupCall(false);toast(e&&e.name==='NotAllowedError'?'لازم تسمح بالكاميرا والميكروفون للمكالمة':'المكالمة ما بدأتش، جرب تاني')}
  }
  async function joinCall(){
+  if(callState!=='idle'&&callState!=='calling')return;
   if(!incoming||!selected)return;
   const btn=$('#callJoin');if(btn){btn.disabled=true;btn.textContent='بنوصل…'}
   try{
@@ -3011,6 +3015,8 @@ function viewMessages(selectedId){
  }
  async function onSignal(sig){
   if(!selected||sig.createdAt<Date.now()-10*60*1000)return;
+  if(sig.kind==='offer'&&callState==='calling'&&!endedSessions.has(sig.sessionId)&&sig.sessionId!==sessionId){
+   if(u.uid<sig.senderUid){cleanupCall(false);incoming=sig;joinCall()}return}
   if(sig.kind==='offer'&&callState==='idle'&&!endedSessions.has(sig.sessionId)){
    incoming=sig;const b=$('#incomingCall');if(b)b.hidden=false;
    const st=$('#callStatus');if(st)st.textContent='في مكالمة فيديو واردة.';
@@ -3105,6 +3111,8 @@ function viewMessages(selectedId){
   const start=$('#callStart');if(start)start.onclick=startCall;
   const join=$('#callJoin');if(join)join.onclick=joinCall;
   const decline=$('#callDecline');if(decline)decline.onclick=()=>{
+   if(incoming&&selected&&A.sendSignal){endedSessions.add(incoming.sessionId);
+    A.sendSignal(selected.id,incoming.sessionId,'end',{}).catch(()=>{})}
    incoming=null;$('#incomingCall').hidden=true;
    const st=$('#callStatus');if(st)st.textContent='رفضت المكالمة دي.'};
   const mute=$('#callMute'),cam=$('#callCam'),end=$('#callEnd');
@@ -4259,7 +4267,7 @@ injectGrammar();
 /* update check: if server build is newer, reload once (guarded) */
 addEventListener('load',()=>setTimeout(()=>{try{
  fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.json()).then(v=>{
-  if(v&&v.build>MF_BUILD&&sessionStorage.getItem('mf.reloadedFor')!==String(v.build)){
+  if(v&&v.build>MF_BUILD&&!examLock&&sessionStorage.getItem('mf.reloadedFor')!==String(v.build)){
    sessionStorage.setItem('mf.reloadedFor',String(v.build));
    const go=()=>location.reload();
    if(navigator.serviceWorker&&navigator.serviceWorker.getRegistration)
