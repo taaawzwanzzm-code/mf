@@ -1,5 +1,5 @@
 'use strict';
-const MF_BUILD=217;
+const MF_BUILD=218;
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const LEVELS=['A1','A2','B1','B2','C1','C2'];
@@ -1037,14 +1037,17 @@ function wireWritingBox(key,taSel,countSel,savedSel,checksSel,items,opts){
   const el=$(savedSel);if(el)el.textContent='محفوظ على جهازك ✓'};
  if(opts&&opts.correct&&!ta.dataset.corrWired){ta.dataset.corrWired='1';
   const wrap=document.createElement('div');wrap.className='write-correct';
-  wrap.innerHTML='<p><button type="button" class="btn small gold">صحّح كتابتي</button> <span class="muted">تصحيح آلي بجمل نموذجية A1–C2 وقواعد أخطاء — مساعد تدريبي، مش مدرس ومش درجة رسمية.</span></p><div class="write-correct-out" role="status"></div>';
+  wrap.innerHTML='<p><button type="button" class="btn small gold">صحّح كتابتي</button> <span class="muted">عند الضغط على الزرار بس، النص بيتبعت لخدمة <a href="https://languagetool.org" target="_blank" rel="noopener">LanguageTool</a> للفحص، وبيندمج مع قواعد MF المحلية احتياطيًا — مساعد تدريبي، مش مدرس ومش درجة رسمية.</span></p><div class="write-correct-out" role="status"></div>';
   ta.insertAdjacentElement('afterend',wrap);
   wrap.querySelector('button').onclick=async()=>{
    if(!window.MF209)await loadLazy('conv209');
    const out=wrap.querySelector('.write-correct-out');
    if(!window.MF209){out.innerHTML='<div class="tip-box">المصحح ما اتحمّلش — اتأكد من النت وجرب تاني.</div>';return}
-   const r=MF209.analyzeWriting(ta.value);
+   const btn=wrap.querySelector('button');btn.disabled=true;btn.textContent='بيصحح…';
+   const r=MF209.analyzeWritingOnline?await MF209.analyzeWritingOnline(ta.value):MF209.analyzeWriting(ta.value);
+   btn.disabled=false;btn.textContent='صحّح كتابتي';
    out.innerHTML=`<div class="tip-box"><strong>تقدير تدريبي: ${r.score}/100</strong> · ${r.stats.words} كلمة · ${r.stats.sentences} جملة · ${r.stats.connectors} رابط
+   ${r.notice?'<p>⚠️ '+esc(r.notice)+'</p>':''}
    ${r.issues.length?'<ul>'+r.issues.map(i=>`<li>${i.type==='fix'?'✏️':i.type==='warn'?'⚠️':'💡'} ${esc(i.msg)}</li>`).join('')+'</ul>':'<p>مافيش أخطاء واضحة من اللي بنراجعها — راجع المعنى والاتفاق بنفسك برضه.</p>'}
    ${r.fixed!==ta.value?'<p><button type="button" class="btn small" data-apply-fix>طبّق التصحيحات الآمنة</button></p><p class="fr" lang="fr">'+esc(r.fixed)+'</p>':''}</div>`;
    const ap=out.querySelector('[data-apply-fix]');
@@ -4198,6 +4201,7 @@ function viewPrivacy(){main.innerHTML=`<div class="card narrow-card"><h2 class="
  <p>تقدر تستخدم MF بالكامل من غير حساب، ومفيش إعلانات ولا أدوات تتبع من MF.</p>
  <ul><li>من غير تسجيل دخول: تقدمك (XP، الوحدات، بطاقات المراجعة) محفوظ في متصفحك بس عبر localStorage، ومش بيغادر جهازك.</li>
  <li>تسجيل الدخول بحساب Google اختياري: لو سجّلت، تقدمك بيتحفظ في حسابك الخاص عشان تكمل من أي جهاز ومش بيظهر لحد. اسمك وصورتك ونبذتك اللي تختارها ظاهرة للزوار في ملفك العام، وإيميلك مش بيظهر أبدًا لأي حد.</li>
+ <li>مصحح الكتابة: النص مش بيتبعت أثناء الكتابة. عند الضغط على «صحّح كتابتي» بس، النص بيتبعت إلى خدمة <a href="https://languagetool.org" target="_blank" rel="noopener">LanguageTool</a> عشان ترجع ملاحظات التصحيح، وMF مش بيحفظ نسخة من النص ده. لو مفيش نت أو الخدمة رفضت، الفحص بيكمل بالقواعد المحلية وبيظهر تنبيه إن الفحص محدود.</li>
  <li>تدريب النطق بيستخدم خدمة التعرف على الكلام في متصفحك (في كروم الصوت بيتبعت لخوادم Google عشان يتحول لنص) — MF نفسه مش بيحفظ أي تسجيل صوتي.</li>
 <li>لو استخدمت خريجو MF: اسمك وصورتك وبايو وطلبات المحادثة والرسائل والبلاغات بتتحفظ في حسابك على Firebase عشان التواصل يشتغل، ومكالمة الفيديو نفسها مباشرة بينك وبين الطرف التاني ومش بتتسجل.</li>
  <li>تقدر تصدّر تقدمك أو تمسحه في أي وقت من <a href="#/dashboard">لوحة التقدم</a>، وتقدر تحذف حسابك نهائيًا من ملفك الشخصي — بيتمسح ملفك العام وتقدمك المتزامن، والرسائل اللي بعتها بتفضل عند الطرف التاني.</li>

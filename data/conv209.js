@@ -39,7 +39,10 @@ const FR_SAFE_FIXES=[
  [/\belle a allée\b/gi,'elle est allée','فعل aller بيتصرف مع être في الماضي: elle est allée'],
  [/(?<![\p{L}])[aà] le école(?![\p{L}])/giu,"à l'école",'قبل حرف متحرك le بتبقى l\' : à l\'école'],
  [/(?<![\p{L}])[aà] le marché(?![\p{L}])/giu,'au marché','à + le بتندمج وتبقى au: au marché'],
- [/(?<![\p{L}])[aà] les amis(?![\p{L}])/giu,'aux amis','à + les بتندمج وتبقى aux: aux amis']];
+ [/(?<![\p{L}])[aà] les amis(?![\p{L}])/giu,'aux amis','à + les بتندمج وتبقى aux: aux amis'],
+ [/\btu es (\d+) ans\b/gi,'tu as $1 ans','العمر بـavoir مش être: tu as … ans'],
+ [/(?<![\p{L}])[aà] la université(?![\p{L}])/giu,"à l'université",'قبل حرف متحرك la بتبقى l\' : à l\'université'],
+ [/\bles enfant joue\b/gi,'les enfants jouent','بعد les الاسم والفعل جمع: les enfants jouent']];
 
 /* ===== Stage 213-214: model-sentence bank (A1-C2) =====
    Compact bundled generator: correct templates x lexicon expand on-device
@@ -206,7 +209,7 @@ function extraWritingIssues(fixed,issues){
 function analyzeWriting(text){
  const issues=[];let fixed=String(text||'');
  const words=(fixed.match(/[\p{L}\p{N}][\p{L}\p{N}'-]*/gu)||[]);
- if(words.length<5)return{issues:[{type:'warn',msg:'اكتب 5 كلمات على الأقل عشان أقدر أراجع معاك.'}],fixed,score:0,stats:{words:words.length,sentences:0,connectors:0}};
+ if(words.length<5)issues.push({type:'tip',msg:'اكتب جملة أطول شوية عشان المراجعة تبقى أدق.'});
  fixed=extraWritingIssues(fixed,issues);
  for(const[re,to,why]of FR_SAFE_FIXES){if(!why)continue;
   const m=fixed.match(re);if(m){const shown=m[0].replace(re,to);const cap=/^[A-ZÀ-Ö]/.test(m[0])&&typeof shown==='string'?shown.charAt(0).toUpperCase()+shown.slice(1):shown;issues.push({type:'fix',msg:`«${m[0]}» ← «${cap}» — ${why}`});fixed=fixed.replace(re,typeof to==='function'?cap:cap)}}
@@ -234,6 +237,51 @@ function analyzeWriting(text){
  score=Math.max(10,Math.min(100,score));
  const model=nearestModel(fixed);if(model&&model.score>=98)issues.push({type:'tip',msg:'جملتك مطابقة لنموذج صحيح في بنك الجمل ('+model.level+').'});else if(model)issues.push({type:'tip',msg:'أقرب نموذج صحيح من بنك الجمل ('+model.level+'): «'+model.sentence+'» — قارن تركيبها بجملتك.'});
  return{issues,fixed,score,model,stats:{words:words.length,sentences:sentences.length,connectors:conn,bank:WB_COUNT}}}
+/* Stage 216: LanguageTool online check, only when the student presses
+   «صحّح كتابتي». Local bank/rules remain the fallback and are merged
+   without duplicates. No text is sent while typing. */
+function ltArabicWhy(m){
+ const id=((m.rule&&m.rule.id)||'').toUpperCase(),cat=((m.rule&&m.rule.category&&m.rule.category.id)||'').toUpperCase(),msg=(m.message||'').toLowerCase();
+ if(/AGREEMENT|ACCORD|PLURAL|NUMBER/.test(id+cat)||/accord|pluriel/.test(msg))return 'راجع الاتفاق بين الاسم والصفة أو الفاعل والفعل، خصوصًا المفرد والجمع والمذكر والمؤنث.';
+ if(/VERB|CONJUG|TENSE/.test(id+cat)||/verbe|conjug/.test(msg))return 'راجع تصريف الفعل مع الفاعل والزمن المستخدم.';
+ if(/ARTICLE|DETERMINER/.test(id+cat)||/article|déterminant/.test(msg))return 'راجع أداة التعريف أو التنكير، وافتكر إن le/la بيبقوا l’ قبل حرف متحرك.';
+ if(/PREPOSITION|PREP/.test(id+cat)||/préposition/.test(msg))return 'راجع حرف الجر المناسب، وافتكر اندماج à/de مع le وles.';
+ if(/SPELL|TYPO|ORTHO/.test(id+cat)||/orthographe|faute de frappe/.test(msg))return 'دي غلطة إملائية أو accent ناقص/غلط.';
+ if(/PUNCT|SPACE|CASE/.test(id+cat)||/ponctuation|espace|majuscule/.test(msg))return 'راجع علامات الترقيم والمسافات والحروف الكبيرة.';
+ if(/STYLE|REDUNDANCY|COLLOCATION/.test(id+cat))return 'الصياغة دي مش طبيعية في الفرنساوي، والصح المعروض أشيع وأوضح.';
+ return 'راجع القاعدة هنا، والصح المعروض هو الصياغة السليمة في السياق ده.'}
+const ltNorm=s=>String(s||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[’]/g,"'").replace(/[^a-z0-9']+/g,' ').trim();
+async function analyzeWritingOnline(text){
+ const local=analyzeWriting(text);
+ try{
+  const ctl=new AbortController();const timer=setTimeout(()=>ctl.abort(),12000);
+  let res;
+  try{res=await fetch('https://api.languagetool.org/v2/check',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:new URLSearchParams({text:String(text||''),language:'fr'}),signal:ctl.signal})}
+  finally{clearTimeout(timer)}
+  if(!res.ok)throw new Error('LanguageTool '+res.status);
+  const data=await res.json();
+  const issues=[...local.issues];let fixed=local.fixed;
+  const seen=new Set(issues.map(i=>ltNorm(i.msg)));
+  const localWrongs=local.issues.map(i=>{const m=i.msg.match(/«([^»]+)»/);return m?ltNorm(m[1]):''}).filter(Boolean);
+  for(const m of (data.matches||[])){
+   const wrong=String(text||'').substr(m.offset,m.length);
+   const correct=(m.replacements&&m.replacements[0]&&m.replacements[0].value)||'راجع الصياغة دي';
+   const key=ltNorm(wrong+' '+correct);
+   if(!wrong||seen.has(key))continue;
+   /* Skip if a local rule already covers same wrong->correct pair. */
+   const nw=ltNorm(wrong);
+   if(localWrongs.some(w=>w===nw||w.includes(nw)||nw.includes(w)))continue;
+   seen.add(key);
+   issues.push({type:'fix',msg:`«${wrong}» ← «${correct}» — ${ltArabicWhy(m)}`});
+   if(correct!=='راجع الصياغة دي'&&fixed.includes(wrong))fixed=fixed.replace(wrong,correct);
+  }
+  let score=100-issues.filter(i=>i.type==='fix').length*6-issues.filter(i=>i.type==='warn').length*8;
+  if(local.stats.connectors>=2)score+=4;
+  score=Math.max(10,Math.min(100,score));
+  return{...local,issues,fixed,score,online:true,limited:false};
+ }catch(e){
+  return{...local,online:false,limited:true,notice:'الفحص محدود دلوقتي: مفيش نت أو خدمة LanguageTool رفضت الطلب، فاشتغلنا بالقواعد المحلية بس.'};
+ }}
 /* ===== Stage 209: conversation training =====
    Turn-based scenarios: listen to the partner, then either pick the
    natural reply or type your own (keyword-checked). Honest scope:
@@ -311,5 +359,5 @@ function viewConversation(id){
    feed(good,good?'ردك وصل المعنى صح.':'ردك مش واضح في الموقف ده — نموذج: '+t.opts[t.ok])}};
  render()}
 
-window.MF209={analyzeWriting,viewConversation,bankCount:()=>WB_COUNT};
+window.MF209={analyzeWriting,analyzeWritingOnline,viewConversation,bankCount:()=>WB_COUNT};
 })();
