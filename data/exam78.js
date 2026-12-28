@@ -30,8 +30,8 @@ function listeningDocExercises(lv,docs){
   const other=sample(units.filter(x=>x.id!==u.id),1)[0];
   const otherLines=other?deepUnit(lv,other.id).dialogue:[];
   const i1=Math.floor(Math.random()*doc.length);
-  const pool=[...doc.filter((_,j)=>j!==i1),...otherLines].map(l=>l[2])
-   .filter((v,j,a)=>a.indexOf(v)===j&&v!==doc[i1][2]);
+  const docAr=new Set(doc.map(l=>l[2]));
+  const pool=[...new Set(otherLines.map(l=>l[2]))].filter(v=>!docAr.has(v));
   const o1=shuffle([doc[i1][2],...sample(pool,3)]);
   out.push({q:'اسمع الوثيقة كلها الأول، وبعدين اختار: إيه اللي اتقال فيها فعلًا؟',
    options:o1,answer:o1.indexOf(doc[i1][2]),
@@ -47,7 +47,7 @@ function listeningDocExercises(lv,docs){
   const spk=x=>x==='A'?'المتكلم الأول':'المتكلم التاني';
   const truth=Math.random()<.5;
   const claimed=truth?line[0]:(line[0]==='A'?'B':'A');
-  const wrongLine=sample(doc.filter(l=>l!==line),1)[0];
+  const wrongLine=sample(doc.filter(l=>l[1]!==line[1]),1)[0]||line;
   const mk=(v,ev)=>`${v?'صح':'غلط'} — الدليل: «${ev}»`;
   const o3=shuffle([mk(truth,line[1]),mk(!truth,line[1]),mk(truth,wrongLine[1]),mk(!truth,wrongLine[1])]);
   out.push({q:`صح ولا غلط مع التبرير: ${spk(claimed)} هو اللي قال «${esc(line[2])}». اختار الحكم والدليل الصح:`,
@@ -73,10 +73,12 @@ function readingDocExercises(lv,docs,perDoc){
   const sents=passage.split(/(?<=[.!?…])\s+/).filter(x=>x.trim().length>25);
   const inText=(deep.vocab||[]).filter(w=>w[1].length>3&&passage.toLowerCase().includes(w[1].toLowerCase()));
   if(inText.length>=2&&sents.length>=2){
-   const w=sample(inText,1)[0],truth=Math.random()<.5;
-   const claimed=truth?w[2]:sample(inText.filter(x=>x!==w),1)[0][2];
+   const w=sample(inText,1)[0];let truth=Math.random()<.5;
+   const alt=sample(inText.filter(x=>x!==w&&x[2]!==w[2]),1)[0];
+   if(!truth&&!alt)truth=true;
+   const claimed=truth?w[2]:alt[2];
    const ev=sents.find(x=>x.toLowerCase().includes(w[1].toLowerCase()))||sents[0];
-   const wrongEv=sample(sents.filter(x=>x!==ev),1)[0]||ev;
+   const wrongEv=sample(sents.filter(x=>x.trim()!==ev.trim()),1)[0]||ev;
    const mk=(v,e)=>`${v?'صح':'غلط'} — الدليل من النص: «${e.trim()}»`;
    const opts=shuffle([mk(truth,ev),mk(!truth,ev),mk(truth,wrongEv),mk(!truth,wrongEv)]);
    qs.push({q:`صح ولا غلط مع التبرير من النص: كلمة <span class="fr" lang="fr">${esc(w[0])}</span> معناها «${esc(claimed)}».`,
@@ -95,12 +97,12 @@ function readingDocExercises(lv,docs,perDoc){
     why:`الجملة كاملة في النص: «${sent.trim()}»`,lv,skill:'reading'});
   }
   /* guarantee perDoc even when a text has few long sentences: vocab-in-context */
-  const fillPool=shuffle([...inText,...(deep.vocab||[]).filter(w=>!inText.includes(w))]);
+  const fillPool=[...shuffle((deep.vocab||[]).filter(w=>!inText.includes(w))),...shuffle(inText)];
   while(qs.length<perDoc&&fillPool.length>=4){
    const w=fillPool.pop();
    const opts=shuffle([w[2],...sample([...new Set(fillPool.map(x=>x[2]))].filter(x=>x!==w[2]),3)]);
    if(opts.length<4)break;
-   qs.push({q:`في النص، كلمة <span class="fr" lang="fr">${esc(w[0])}</span> معناها إيه؟`,
+   qs.push({q:`كلمة <span class="fr" lang="fr">${esc(w[0])}</span> معناها إيه؟`,
     options:opts,answer:opts.indexOf(w[2]),
     why:`«${w[0]}» معناها «${w[2]}».`,lv,skill:'reading'})}
   rc.slice(rcN).forEach(q=>{if(qs.length<perDoc)

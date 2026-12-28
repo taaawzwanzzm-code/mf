@@ -625,3 +625,54 @@ Stage 111: data file cap 1750->1900KB for audio-map.js (18,121 entries, lazy-loa
   overflow, MF_AUTH/deleteAccount present, theme-color correct,
   focus outline visible; landing + 404 routes render. No build
   bump/commit in this round (parent decides).
+
+- Round-20 audit (after build 188, uncommitted): learning-engine
+  correctness. Listening-document Q1 («what was actually said») drew
+  distractors from the SAME document, so another option was also
+  true in 58–82% of generated docs (2,000/level measured) — pool is
+  now only the other unit's lines, excluding every meaning in the
+  document (0/24,000 after); exam78 lazy stamp ?v=170→?v=189.
+  Reading-doc guards: false-claim meaning can no longer equal the
+  true meaning, wrong-evidence line must differ in text, fill-vocab
+  prefers in-text words and no longer claims «في النص». cleanState
+  SRS cap check was Object.keys(srs).length inside the loop —
+  O(n²), 16s in Node at the 12,000-card cap (entry hang for a heavy
+  reviewer); counter now, and addUnitToSrs respects the cap instead
+  of adding cards cleanState would silently drop on reload.
+  Vocab-exercise distractors exclude the twin entry (same French,
+  other Arabic sense, B2/C1/C2 pools) that was also a correct
+  meaning; games pool dedupes twin French (memory pairs/questions)
+  and level change now loads that level's deep words too (was
+  core-only 180). Repeat-pass XP for unit/section/level exams joins
+  the 60/day practice cap (was uncapped farmable); writing
+  self-check +10 now needs ≥5 written words (ticking boxes on an
+  empty box paid). Dictionary: Arabic hamza search fixed (NFD in
+  foldFr decomposed إ/أ/ؤ/ئ past foldAr's strip range — «إسلام»
+  found nothing, «اسلام» did), meaning matches now outrank
+  example-sentence matches («قهوة»→le café first, «مدرسة»→l'école
+  first), 1-char dictionary query asks for 2+ like site search,
+  search inputs maxlength=80, grammar search is accent/Arabic-folded
+  («passe»→27 rules). Audited clean, no change: answer-position
+  distribution (200k shuffles, chi²=5.51 on 3df), 300 generated
+  exams per level/type + 1,200 placement generations (0 duplicate
+  options, 0 bad answer indices, exact question counts; identical
+  prompt text across listening documents is per-document by design), all grammar/bespoke/RC/
+  practice/deep/curricula question data (only intentional
+  accent-spelling distractors), 70% gate + 20% skill-minimum math
+  (level exam 20/28, each skill ≥2), placement mapping (≥3/4 per
+  level, guessing P≈5%/level, must answer all 24, result saved),
+  SRS intervals (new hard +1d/good +3d, forget +1d + same-session
+  requeue, cap 20 new/day with started/overdue never held, local
+  dates), games XP cap 60/day + timer cleanup, conjugation 30×11
+  (53 irregular tables spot-checked vs standard French, 0
+  mismatches; falloir/pleuvoir are not in the 30-verb trainer),
+  XSS escaping for bio/name/chat/writing/search/graduates.
+  Verified: node --check (app/exam78 + minified), budgets OK
+  (app.min 367.3/368 KB, auth.min 29.4/30 KB, precache 602.3/610 KB,
+  19,846 files), headless Chrome 390px review/games/vocab/grammar/
+  conjugation/placement/section-vocab/level-exam/search: 0 page
+  errors, no horizontal overflow, seeded SRS queue holds 10 new
+  cards past the daily cap, placement/section/exam answer-and-submit
+  flows save results, search XSS payload renders as text, and a
+  seeded 12,000-card review loads in ~1s. No build bump/commit in
+  this round (parent decides).

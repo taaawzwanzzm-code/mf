@@ -1,5 +1,5 @@
 'use strict';
-const MF_BUILD=188;
+const MF_BUILD=189;
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const LEVELS=['A1','A2','B1','B2','C1','C2'];
@@ -57,11 +57,11 @@ function cleanState(v){const o=(v&&typeof v==='object'&&!Array.isArray(v))?v:{};
  const certificates={};LEVELS.forEach(l=>{const c=obj(obj(o.certificates)[l]);
   if(Number.isFinite(+c.pct)&&+c.pct>=50)certificates[l]={pct:Math.round(num(c.pct,0,100)),
    date:dateOk(c.date)&&c.date<=today()?c.date:today(),name:typeof c.name==='string'?c.name.slice(0,60):''}});
- const srs={};Object.entries(obj(o.srs)).forEach(([k,c])=>{c=obj(c);
-  if(Object.keys(srs).length<12000&&typeof c.fr==='string'&&c.fr&&typeof c.ar==='string')srs[String(k).slice(0,120)]={fr:c.fr.slice(0,200),ar:c.ar.slice(0,200),
+ const srs={};let srsN=0;Object.entries(obj(o.srs)).forEach(([k,c])=>{c=obj(c);
+  if(srsN<12000&&typeof c.fr==='string'&&c.fr&&typeof c.ar==='string'){srsN++;srs[String(k).slice(0,120)]={fr:c.fr.slice(0,200),ar:c.ar.slice(0,200),
    ipa:typeof c.ipa==='string'?c.ipa.slice(0,60):'',audio:typeof c.audio==='string'&&/^(sprite:)?audio\/(?!.*\.\.)[\w./-]+\.mp3(#[\d.]+-[\d.]+)?$/.test(c.audio)?c.audio:'',
    due:dateOk(c.due)?c.due:today(),step:Math.round(num(c.step,0,6)),
-   lapses:Math.round(num(c.lapses,0,999)),reps:Math.round(num(c.reps,0,9999))}});
+   lapses:Math.round(num(c.lapses,0,999)),reps:Math.round(num(c.reps,0,9999))}}});
  const badges=['first','ten','half','all','xp500','xp2000','streak7'];
  /* day+amount are a pair; a future day (clock skew/import) clamps to
     today — otherwise lastDay in the future froze the streak forever
@@ -155,6 +155,8 @@ const addSrsXP=(n,why)=>addCappedXP('srsXpDay','srsXpToday',SRS_XP_DAILY_CAP,'ا
 /* Stage 93: best score is kept; XP full on first pass, small on repeats. */
 const bestTest=(k,pct)=>{const prev=state.tests[k];if(prev==null||pct>prev)state.tests[k]=pct;return prev};
 const xpRepeat=(prev,full,threshold=70)=>(prev==null||prev<threshold)?full:Math.max(1,Math.round(full/10));
+/* round-20: repeat-pass XP joins the practice cap (was farmable uncapped) */
+const xpAward=(prev,full,thr,why)=>(prev==null||prev<thr)?addXP(full,why):addPracticeXP(xpRepeat(prev,full,thr),why);
 function checkBadges(){const done=Object.keys(state.done).length;const b=[['first','أول وحدة',done>=1],['ten','10 وحدات',done>=10],['half','نص الطريق',done>=36],['all','C2 كامل',done>=72],['xp500','500 XP',state.xp>=500],['xp2000','2000 XP',state.xp>=2000],['streak7','أسبوع متواصل',currentStreak()>=7]];
  state.badges=[...new Set([...(state.badges||[]),...b.filter(x=>x[2]).map(x=>x[0])])];}
 let toastT;function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('show');clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove('show'),2600)}
@@ -488,7 +490,7 @@ let muted=store.get('muted',false)===true;
    audio map ≈1.9MB) loads after first paint / on demand, not upfront.
    The service worker still precaches it in the background for offline. */
 const MF_LAZY={audio:'data/audio-map.js?v=180',extra:'data/extra.js?v=129',culture:'data/culture.js?v=129',rc:'data/reading-comp.js?v=129',
- libA:'data/library-a.js?v=129',libX:'data/library-extra.js?v=129',slang:'data/slang.js?v=129',libB:'data/library-b.js?v=129',libC:'data/library-c.js?v=129',lib31a:'data/library31-a.js?v=129',lib31b:'data/library31-b.js?v=129',lib51:'data/library51.js?v=129',lib73:'data/library73.js?v=129',practice:'data/practice31.js?v=165',foundA:'data/found35-a.js?v=129',foundB:'data/found35-b.js?v=129',foundC:'data/found35-c.js?v=129',deepA1:'data/deep-a1.js?v=129',deepA2:'data/deep-a2.js?v=129',deepB1:'data/deep-b1.js?v=134',deepB2:'data/deep-b2.js?v=129',deepC1:'data/deep-c1.js?v=165',deepC2:'data/deep-c2.js?v=129',freedict:'data/free-dict.js?v=129',gram75:'data/gram75.js?v=129',exam78:'data/exam78.js?v=170',tasks84:'data/tasks84.js?v=165',hours110:'data/hours110.js?v=129',lib110:'data/library110.js?v=129',curricula:'data/curricula114.js?v=181'};
+ libA:'data/library-a.js?v=129',libX:'data/library-extra.js?v=129',slang:'data/slang.js?v=129',libB:'data/library-b.js?v=129',libC:'data/library-c.js?v=129',lib31a:'data/library31-a.js?v=129',lib31b:'data/library31-b.js?v=129',lib51:'data/library51.js?v=129',lib73:'data/library73.js?v=129',practice:'data/practice31.js?v=165',foundA:'data/found35-a.js?v=129',foundB:'data/found35-b.js?v=129',foundC:'data/found35-c.js?v=129',deepA1:'data/deep-a1.js?v=129',deepA2:'data/deep-a2.js?v=129',deepB1:'data/deep-b1.js?v=134',deepB2:'data/deep-b2.js?v=129',deepC1:'data/deep-c1.js?v=165',deepC2:'data/deep-c2.js?v=129',freedict:'data/free-dict.js?v=129',gram75:'data/gram75.js?v=129',exam78:'data/exam78.js?v=189',tasks84:'data/tasks84.js?v=165',hours110:'data/hours110.js?v=129',lib110:'data/library110.js?v=129',curricula:'data/curricula114.js?v=181'};
 const _lazyDone={},_lazyLoaded={};
 /* Stage 53 load safeguards: every dynamic script gets a 20s timeout and
    one retry; failure resolves false (never hangs, never loops) and the
@@ -846,8 +848,8 @@ function generatedLessonExercises(lv,u){const v=u.vocab,ex=[];
 /* views */
 const main=$('#main');
 function nextUnit(){for(const lv of LEVELS){const u=(D[lv]?.units||[]).find(u=>!state.done[lv+'-'+u.id]);if(u)return{lv,u}}return null}
-function addUnitToSrs(lv,u){let added=0;[...u.vocab,...deepWords(lv,u.id)].forEach(w=>{const k=lv+'-'+u.id+'-'+w.fr;
- if(!state.srs[k]){state.srs[k]={fr:w.fr,ar:w.ar,ipa:w.ipa,audio:w.audio,due:today(),step:0};added++}});return added}
+function addUnitToSrs(lv,u){let added=0,n=Object.keys(state.srs).length;[...u.vocab,...deepWords(lv,u.id)].forEach(w=>{const k=lv+'-'+u.id+'-'+w.fr;
+ if(!state.srs[k]&&n<12000){state.srs[k]={fr:w.fr,ar:w.ar,ipa:w.ipa,audio:w.audio,due:today(),step:0};added++;n++}});return added}
 function levelProgress(lv){const us=D[lv]?.units||[];if(!us.length)return 0;const d=us.filter(u=>state.done[lv+'-'+u.id]).length;return Math.round(d/us.length*100)}
 /* Level design: premium course-card pattern (Coursera-style card grid +
    namethatui badge / segmented progress bar / accordion), adult not childish.
@@ -1010,7 +1012,7 @@ function wireWritingBox(key,taSel,countSel,savedSel,checksSel,items){
    cur.checks=items.map((_,i)=>!!box.querySelector(`input[data-check="${i}"]`).checked);
    cur.text=ta.value.slice(0,8000);cur.updated=new Date().toISOString();
    state.writing[key]=cur;save();score();
-   if(cur.checks.every(Boolean)&&!cur.xpDone){cur.xpDone=true;save();addXP(10,'لإكمال تقييم الكتابة الذاتي')}});
+   if(cur.checks.every(Boolean)&&!cur.xpDone&&ta.value.trim().split(/\s+/).filter(Boolean).length>=5){cur.xpDone=true;save();addXP(10,'لإكمال تقييم الكتابة الذاتي')}});
   score()}}
 /* Stage 84: production challenge (216 tasks) logic lives in lazy
    data/tasks84.js (MF84F), like exam78, to keep app.min in budget. */
@@ -1263,7 +1265,7 @@ function runQuiz(title,exercises,onDone){main.innerHTML=`<h2 class="title">${tit
 /* ===== Stage 19: multi-skill question builders (recorded audio only) ===== */
 function vocabExercise(lv,used){const words=allWords().filter(w=>w.lv===lv);
  const w=used?pickUnused(words,used,x=>x.fr):sample(words,1)[0];
- const opts=optsFor(w.ar,words.map(x=>x.ar));
+ const opts=optsFor(w.ar,words.filter(x=>x.fr!==w.fr).map(x=>x.ar)); /* twin entry, same fr other ar = also correct */
  return{q:`ما معنى <span class="fr" lang="fr">${esc(w.fr)}</span>؟`,options:opts,answer:opts.indexOf(w.ar),
   why:`«${w.fr}» معناها «${w.ar}».`,lv,skill:'vocab'}}
 function grammarExercise(lv,used){const pool=D[lv].units.flatMap(u=>u.grammar.quiz||[]);
@@ -1368,7 +1370,7 @@ function viewTest(lv,id){id=+id;const u=D[lv]?.units.find(x=>x.id===id);if(!u)re
  runQuiz(`اختبار وحدة ${id} — ${esc(u.titleAr)} (${lv})`,ex,(c,t,pct,extra)=>{
   const prevUnit=bestTest(lv+'-'+id,pct);let added=0;
   if(pct>=70){if(!state.done[lv+'-'+id]||pct>state.done[lv+'-'+id])state.done[lv+'-'+id]=pct;added=addUnitToSrs(lv,u)}
-  save();if(pct>=70)addXP(xpRepeat(prevUnit,30),'لاختبار الوحدة');
+  save();if(pct>=70)xpAward(prevUnit,30,70,'لاختبار الوحدة');
   extra.innerHTML=`<p>${pct>=70?'ناجح! الوحدة اتسجلت مكتملة'+(added?` واتضافت ${added} بطاقة للمراجعة.`:'')+' كمّل للوحدة اللي بعدها بالترتيب.':'أقل من 70% — راجع الدرس وحاول تاني.'}</p>
   <a class="btn" href="#/lesson/${lv}/${id}">ارجع للدرس</a>
   ${pct>=70&&+id<12?`<a class="btn gold" href="#/lesson/${lv}/${+id+1}">الوحدة اللي بعدها</a>`:''}`})}
@@ -1595,7 +1597,7 @@ function viewExam(lv){if(!D[lv])return view404();
      if(!oldCert||pct>=oldCert.pct)state.certificates[lv]={pct,date:today(),
       name:(oldCert&&oldCert.name)||certificateName()}}
     save();
-    if(pass)addXP(xpRepeat(prevExam,100,50),'لامتحان المستوى');
+    if(pass)xpAward(prevExam,100,50,'لامتحان المستوى');
     const bank=examBank(lv);
     const wp=bank?sample(bank.writing,1)[0]:null;
     const writeKey='exam-'+lv+'-'+(wp?Math.abs([...JSON.stringify(wp)].reduce((h,c)=>(h*31+c.charCodeAt(0))|0,7))%100000:0),wr=state.writing[writeKey]||{text:'',checks:[]};
@@ -1753,7 +1755,7 @@ function viewExams(lv,kind){
  wireExercises($('#secBox'),ex,(c,t,results)=>{
   const pct=Math.round(c/t*100);
   const prevSec=bestTest(`sec-${lv}-${kind}`,pct);save();
-  if(pct>=70)addXP(xpRepeat(prevSec,30),'لامتحان '+meta.name);
+  if(pct>=70)xpAward(prevSec,30,70,'لامتحان '+meta.name);
   $('#secResult').innerHTML=`<div class="card" style="text-align:center">
    <div class="celebrate">${icon(pct>=70?'trophy':'heart')}</div>
    <h3>${meta.name} ${lv}: ${c}/${t} (${pct}%)</h3>
@@ -1774,8 +1776,8 @@ function viewExams(lv,kind){
    (Stage 80). Accent-insensitive French, normalized Arabic. */
 const foldFr=v=>String(v??'').toLowerCase().replace(/[’‘`]/g,"'")
  .normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/œ/g,'oe').replace(/æ/g,'ae');
-const foldAr=v=>String(v??'').replace(/[\u064B-\u0652\u0640]/g,'')
- .replace(/[إأآ]/g,'ا').replace(/ى/g,'ي').replace(/ة/g,'ه');
+const foldAr=v=>String(v??'').replace(/[\u064B-\u065F\u0640]/g,'')
+ .replace(/[إأآ]/g,'ا').replace(/ى/g,'ي').replace(/ة/g,'ه').replace(/ؤ/g,'و').replace(/ئ/g,'ي');
 const foldQ=q=>foldAr(foldFr(q)).trim();
 let _dictIndex=null,_dictKey='';
 function dictDataReady(){return LEVELS.every(lv=>(window.MF_DEEP||{})[lv])&&!!window.MF_EXTRA&&!!window.MF_CULTURE&&!!window.MF_SLANG}
@@ -1793,16 +1795,17 @@ function dictIndex(){const words=allWords(),phrases=allPhrases();
  const key=words.length+'/'+phrases.length;
  if(_dictIndex&&_dictKey===key)return _dictIndex;
  const prep=(o,kind)=>({...o,kind:kind||o.kind,
-  _fr:foldFr(o.fr),_base:foldFr(o.base||o.fr),_ar:foldAr(o.ar+' '+(o.exAr||'')),_ex:foldFr(o.ex||'')});
+  _fr:foldFr(o.fr),_base:foldFr(o.base||o.fr),_ar:foldAr(o.ar),_exAr:foldAr(o.exAr||''),_ex:foldFr(o.ex||'')});
  _dictIndex={words:words.map(w=>prep(w,'كلمة')),phrases:phrases.map(p=>prep(p))};
  _dictKey=key;return _dictIndex}
 function dictSearch(q,lv){const fq=foldQ(q);const{words,phrases}=dictIndex();
  const score=o=>{if(!fq)return 1;
   if(o._base===fq||o._fr===fq)return 100;
+  if(o._ar===fq)return 95;
   if(o._base.startsWith(fq)||o._fr.startsWith(fq))return 80;
-  if(o._ar===fq)return 75;
+  if(o._ar.includes(fq))return 70;
   if(o._fr.includes(fq)||o._base.includes(fq))return 60;
-  if(o._ar.includes(fq))return 55;
+  if(o._exAr.includes(fq))return 40;
   if(o._ex.includes(fq))return 30;
   return 0};
  const run=list=>list.filter(o=>(!lv||o.lv===lv)).map(o=>[score(o),o])
@@ -1811,7 +1814,7 @@ function dictSearch(q,lv){const fq=foldQ(q);const{words,phrases}=dictIndex();
 
 function viewVocab(){main.innerHTML=`<h2 class="title">${icon('book','section-icon')} المفردات والقاموس</h2>
  <p class="muted">دوّر على أي كلمة فرنساوي أو عربي — القاموس فيه كل كلمات الموقع وعباراته وتعبيراته الاصطلاحية والعامية وملاحظاته الثقافية، بصوتها. البحث بيشتغل من غير همزات فرنساوي كمان (اكتب cafe تلاقي café).</p>
- <div class="grid c2"><input id="dictQ" type="search" placeholder="ابحث: café أو قهوة" aria-label="بحث في القاموس">
+ <div class="grid c2"><input id="dictQ" type="search" maxlength="80" placeholder="ابحث: café أو قهوة" aria-label="بحث في القاموس">
  <select id="dictLv" aria-label="المستوى"><option value="">كل المستويات</option>${LEVELS.map(l=>`<option>${l}</option>`).join('')}</select></div>
  <p class="muted" id="dictCount" aria-live="polite">بيحمّل القاموس الكامل…</p><div class="vocab-list" id="dictBody"></div>
  <div id="dictPhrases"></div>
@@ -1828,8 +1831,9 @@ function viewVocab(){main.innerHTML=`<h2 class="title">${icon('book','section-ic
    ?`<h3 class="title">عبارات وتعبيرات وعامية وثقافة (${current.phrases.length})</h3><div class="vocab-list">${current.phrases.slice(0,30).map(phraseCard).join('')}</div>`:'';
   const more=$('#dictMore');more.hidden=current.words.length<=shown;
   if(!more.hidden)more.textContent=`عرض المزيد (${current.words.length-shown} باقية)`};
- const render=()=>{shown=60;
-  current=dictSearch($('#dictQ').value,$('#dictLv').value);paint()};
+ const render=()=>{shown=60;const q=$('#dictQ').value;
+  if(q.trim().length===1){current={words:[],phrases:[]};paint();$('#dictCount').textContent='اكتب حرفين على الأقل عشان البحث يبدأ.';return}
+  current=dictSearch(q,$('#dictLv').value);paint()};
  $('#dictMore').onclick=()=>{shown+=60;paint()};
  let deb;$('#dictQ').oninput=()=>{clearTimeout(deb);deb=setTimeout(render,120)};
  $('#dictLv').onchange=render;
@@ -1849,7 +1853,7 @@ function viewGrammar(){
  const rules={};let ri=0;
  main.innerHTML=`<h2 class="title">${icon('blocks','section-icon')} مرجع القواعد</h2>
  <p class="muted">${totalRules} قاعدة مرتبة بالمستوى: قواعد الوحدات بترتيب ظهورها، وبعدها قواعد الإكمال اللي بتسد فجوات منهج CECRL في كل مستوى. كل قاعدة بشرح وتركيب وأمثلة بصوتها المسجل وأخطاء شائعة عند العرب واختبار سريع. اختر مستواك أو ابحث، وافتح القاعدة اللي عايز تراجعها — ولو لسه بتتعلمها أول مرة، ادرسها جوه درسها أو صفحة إكمال مستواك بالترتيب.</p>
- <input id="gramQ" type="search" placeholder="ابحث في القواعد بالفرنساوي أو العربي… (مثال: subjonctif أو الماضي)" aria-label="بحث في القواعد">
+ <input id="gramQ" type="search" maxlength="80" placeholder="ابحث في القواعد بالفرنساوي أو العربي… (مثال: subjonctif أو الماضي)" aria-label="بحث في القواعد">
  <p class="muted" id="gramCount" aria-live="polite"></p>
  <div class="filter-pills pills-all" role="group" aria-label="تصفية حسب المستوى">
   <button type="button" data-glv="" aria-pressed="true">كل المستويات</button>
@@ -1857,7 +1861,7 @@ function viewGrammar(){
  </div>
  ${LEVELS.map(lv=>`<section class="block grammar-level" data-level="${lv}"><h3>${lv} — ${D[lv].nameAr} (${unitRules(lv).length+extraRules(lv).length} قاعدة)</h3>
  ${[...unitRules(lv),...extraRules(lv)].map(({g,unit})=>{const id=ri++;rules[id]={g,lv,unit};return `
- <details class="grammar-acc" data-rule="${id}" data-search="${esc((g.title+' '+g.titleAr+' '+g.when).toLowerCase())}"><summary><span class="fr" lang="fr">${esc(g.title)}</span> — ${esc(g.titleAr)}
+ <details class="grammar-acc" data-rule="${id}" data-search="${esc(foldQ(g.title+' '+g.titleAr+' '+g.when))}"><summary><span class="fr" lang="fr">${esc(g.title)}</span> — ${esc(g.titleAr)}
   <span class="pill">${lv} · ${unit?'وحدة '+unit:'إكمال'}</span></summary><div class="grammar-body"></div>
  </details>`}).join('')}
  </section>`).join('')}`;
@@ -1879,7 +1883,7 @@ function viewGrammar(){
    if(ex.length){box.innerHTML=ex.map(exerciseHTML).join('');wireExercises(box,ex,c=>{if(c)addPracticeXP(3,'لمراجعة قاعدة')})}}
  }));
  let gLv='';
- const applyGramFilter=()=>{const q=$('#gramQ').value.trim().toLowerCase();let shown=0;
+ const applyGramFilter=()=>{const q=foldQ($('#gramQ').value);let shown=0;
   $$('.grammar-level').forEach(sec=>{let secShown=0;
    sec.querySelectorAll('.grammar-acc').forEach(acc=>{
     const ok=(!gLv||sec.dataset.level===gLv)&&(!q||acc.dataset.search.includes(q));
@@ -3588,7 +3592,7 @@ function viewReview(){const{heldNew}=srsTodayQueue();const due=srsTodayQueue().d
  const grade=g=>{if(!flipped||graded)return;graded=true;
   const c=state.srs[card._k]||card;const days=[0,1,3,7,14,30,60];
   if(!c.reps){const nu=srsNewUsedToday();state.srsNewDay=today();state.srsNewToday=nu+1}
-  c.reps=(c.reps||0)+1;if(g===0)c.lapses=(c.lapses||0)+1;
+  c.reps=Math.min(9999,(c.reps||0)+1);if(g===0)c.lapses=Math.min(999,(c.lapses||0)+1);
   c.step=g===0?0:Math.min(c.step+g,days.length-1);
   c.due=g===0?addDaysLocal(1):addDaysLocal(days[c.step]);
   _srsRequeue=srsRequeue().filter(k=>k!==card._k);
@@ -3627,7 +3631,7 @@ function viewGames(){let level=state.placement||'A1';
  <button class="btn gold" id="dictBtn">ابدأ لعبة الإملاء</button><div id="dictBox"></div></div>
  <div class="card" style="margin-top:1rem"><h3>${icon('zap','section-icon')} تحدي السرعة</h3><p>10 أسئلة مفردات، جاوب بسرعة ودقة.</p>
  <button class="btn gold" id="speedBtn">ابدأ التحدي</button><div id="speedBox"></div></div>`;
- const pool=()=>allWords().filter(w=>w.lv===level);
+ const pool=()=>[...new Map(allWords().filter(w=>w.lv===level).map(w=>[w.fr,w])).values()]; /* dedupe twin fr: memory pairs/questions */
  const startMemory=()=>{const words=sample(pool(),6);
   const cards=shuffle(words.flatMap((w,wi)=>[{t:w.fr,k:wi},{t:w.ar,k:wi}])); /* pair by index: homonyms share fr */
   $('#memScore').textContent='0';
@@ -3643,7 +3647,7 @@ function viewGames(){let level=state.placement||'A1';
     else{lock=true;beep(false);setTimeout(()=>{a.textContent=b.textContent='؟';lock=false},800)}}})};
  startMemory();
  $('#memRestart').onclick=startMemory;
- $$('[data-game-lv]').forEach(b=>b.onclick=async()=>{const lv=b.dataset.gameLv;level=lv;await loadCore(lv); /* Stage 135: load only chosen level */
+ $$('[data-game-lv]').forEach(b=>b.onclick=async()=>{const lv=b.dataset.gameLv;level=lv;await Promise.all([loadCore(lv),loadLazy('deep'+lv)]); /* chosen level core+deep */
   if(level!==lv||location.hash!=='#/games')return; /* round-18: rapid level taps raced */
   $$('[data-game-lv]').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));
   startMemory();$('#listenBox').innerHTML='';$('#genderBox').innerHTML='';$('#speedBox').innerHTML='';
@@ -3962,7 +3966,7 @@ function renderHours110(lv){
  box.querySelectorAll('[data-hlv]').forEach(b=>b.onclick=()=>renderHours110(b.dataset.hlv))}
 function viewSearch(){main.innerHTML=`<div class="narrow-page"><h2 class="title">${icon('search','section-icon')} البحث</h2>
  <p class="muted">دوّر على أي كلمة أو عبارة بالفرنساوي أو العربي — البحث بيشمل كل كلمات الموقع وعباراته وتعبيراته الاصطلاحية والعامية وسجلات الكلام وملاحظاته الثقافية، وبيشتغل من غير همزات.</p>
- <input id="siteQ" type="search" placeholder="ابحث في الكلمات والعبارات والوحدات والقواعد…" aria-label="بحث في الموقع">
+ <input id="siteQ" type="search" maxlength="80" placeholder="ابحث في الكلمات والعبارات والوحدات والقواعد…" aria-label="بحث في الموقع">
  <div class="search-examples" aria-label="أمثلة بحث جاهزة"><span class="muted">جرّب:</span>${['café','قهوة','merci','مدرسة','bonjour'].map(q=>`<button type="button" class="chip" data-q="${q}">${q}</button>`).join('')}</div>
  <div id="searchOut" style="margin-top:1rem"></div></div>`;
  const run=()=>{const q=$('#siteQ').value.trim();
