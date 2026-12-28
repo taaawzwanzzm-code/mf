@@ -802,3 +802,105 @@ Stage 111: data file cap 1750->1900KB for audio-map.js (18,121 entries, lazy-loa
   m1/s1/s2/a1 grade + unit + term-exam routes and writing/t84
   interactions checked live. No build bump/commit in this round
   (parent decides; lazy stamps already at ?v=191 for next build).
+
+## Round 23 — content quality/accuracy deep sample (2026-12-28)
+- Grammar: all 24 gram75 reference rules read in full — clean (à vélo
+  teaching choice, il est probable que + indicatif, passé surcomposé
+  example all standard). All 38 found35 rules + intros + level
+  conversations read; all 72 unit grammar rules (stage loaders
+  applied) scanned for titles/mistake claims/quizzes. Clear errors
+  fixed: four ambiguous quizzes where a second option was also
+  correct French (found35 A1 prépositions: derrière le sac also
+  valid -> à côté, which needs de; found35 A2 conditionnel: je veux
+  réserver also grammatical -> stem now asks for polite form; A1u3
+  articles: un/le/la collègue all possible -> stylo/n'importe
+  lequel; A2u7: elle est couchée also correct -> option est
+  replaced), one malformed quiz (A1u10 double est-ce que in the
+  correct answer), and two misleading explanations (found35 A1
+  impératif why claimed ouvrir is an -er verb — it conjugates like
+  one; found35 C2 passé antérieur called plus-que-parfait
+  «الماضي الأقرب», which implies passé récent).
+- Dialogues/reading: units 1/3/6/9/12 dialogue + reading read in
+  full at every level — natural French, FR/AR meanings match, no
+  Arabic inside French strings anywhere (programmatic check, 0
+  hits), reading length grows A1 51-68 words to C2 109-127, A1u6
+  price arithmetic correct. No changes.
+- Library: 270 texts confirmed (A1/A2/B1 42 each = 16 stories/14
+  conversations/12 readings; B2/C1/C2 48 each = 18/16/14). Grading
+  monotonic: mean length 147.9 words (A1) to 542 (C2), mean
+  sentence 8.1 to 19.4 words. All 828 comprehension questions have
+  a valid answer index and distinct options (programmatic). 18
+  texts read in full (story+conversation+reading per level):
+  questions answerable from the text with one correct option.
+  Fixed: heroine Lina was rendered ليلى (Laylā) in two A1 items
+  (13+4 occurrences) -> لينا; Leïla items untouched; en.js keys
+  mirrored and EN value "Lily" -> "Lina" (7 occurrences). No
+  U+FFFD anywhere in the repo.
+- Expressions/slang/culture: all 192 culture idioms, 48 culture
+  notes and 96 slang entries read; register labels sound (en
+  revanche as رسمي accepted). Wrong facts fixed: Mali note claimed
+  French is still the official language — Mali's 2023 constitution
+  (art. 31, promulgated 22 July 2023) made the 13 national
+  languages official and French a working language
+  (constituteproject.org/constitution/Mali_2023;
+  azertag.az/en/xeber/mali_drops_french_as_its_official_language-2707432);
+  huitante is not pan-Swiss — Vaud/Valais/Fribourg only, Geneva/
+  Neuchâtel/Jura say quatre-vingts, septante/nonante general in
+  Romandie and Belgium, Belgium keeps quatre-vingts
+  (numbersinfrench.com/numbers-in-swiss-french). Also coup de cœur
+  example gender (عجبتني القرية) and se mettre à gloss (no
+  «فجأة» — suddenness is se mettre soudainement à). Québec
+  déjeuner/magasiner, Haiti first independent republic in Latin
+  America, and verlan items verified as stated.
+- Foundation: A1 alphabet/numbers 0-100/greetings checked. Letter
+  G gloss was wrong for Egyptian readers (جي = /g/, French G name
+  is /ʒe/) -> «ژي (صوت ژ، زي J بس أقصر)». A1u5/u9 vocab: argenté
+  gender مؤنث -> مذكر (runtime only backfills —/جمع, so the wrong
+  gender displayed); midi gloss/gender fixed (الضهر, مذكر). Audio
+  refs verified against audio-map (20,063 entries): A/B/G/J, zéro,
+  quatre-vingts, Bonjour!, Enchanté!/Enchantée!, Je suis égyptien.
+- Curricula leftovers researched (official topic lists, indexes
+  only, no textbook text copied). Provable mismatches found for
+  p4/p5/m2/m3/a2/a3, so MF_CURR_NOTES now name the official book
+  and state plainly that MF's 4 units are an original foundation/
+  practice progression, not the book's units in order (same honesty
+  pattern as round-22 s1; full book alignment would be a future
+  content round, not a relabel, since unit contents differ):
+  p4/p5 = Alex et Zoé (language schools); p4 term 1: Bonjour!
+  Comment tu t'appelles? / Tu as quel âge? / Qu'est-ce que c'est?
+  (fournitures, couleurs) / Qu'est-ce que tu fais?
+  (fr.scribd.com/document/1041536039); p5 term 1: Qu'est-ce que tu
+  prends au petit-déjeuner? / Quelle heure est-il? (vêtements,
+  jours) (fr.scribd.com/document/1041536067). m2/m3 = Ensemble,
+  apprenons le français, 3 modules/term; m2 term 1: Mes vêtements
+  / Chez moi / Je prends le train pour Alexandrie, then Ma journée
+  / Dans ma ville / Qu'est-ce que tu manges? (mozkratgahza.com/pdf/7063
+  teacher-guide index; nezakr.net/edu/p/3226; cursati.com Bravo
+  index); m3 term 1: Mes activités de loisir / Tu veux aller à la
+  fête de la musique? / Je vais au restaurant, then Faire une
+  recette de cuisine / Demain, il va faire beau / C'est mon ami, il
+  est très sympa (nezakr.net/edu/p/3227). a2/a3 (Azhar, current
+  system) share the ministry Club @dos plus 2 (citadins/
+  photographes/lookés/décorateurs) and Club @dos plus 3
+  (sportifs/gourmands/explorateurs/voyageurs) with general
+  secondary (yamister.com/583;
+  uaojalofc5.beacon.host/subject/2-sec-french/index.html; Azhar
+  exam mlzma.mozkrty.com/pdf/6124). p6: no single official topic
+  list verifiable (book varies by school type) — note says so and
+  keeps MF units disclosed as original foundation. English
+  translations of all 7 new notes added to en.js; Arabic-string
+  changes mirrored into en.js keys so EN matching does not break.
+- Lazy stamps bumped to ?v=192 for changed files only: en,
+  library-a, culture, found35-a, found35-c, curricula114 (exam78/
+  tasks84 stay ?v=191; core level files ride MF_BUILD). Verified:
+  node --check on all changed files, minify-js.sh, budgets OK
+  (app.min 359.9/368 KB, auth.min 29.4/30 KB, precache 595.0/610
+  KB, 19,846 files, no new files), headless Chrome 390px smoke of
+  15 changed routes (foundation A1/C2, culture, library A1 + story,
+  curricula p4/p5/m2/m3/a2/a3, lessons A1/3, A1/9, A1/10, A2/7):
+  0 page errors, 0 horizontal overflow, new G gloss and curricula
+  book names rendered. Leftovers: p6 official list unverifiable
+  (disclosed); p4-p6/m2/m3/a2/a3 MF units remain original, not
+  book-aligned; a few EN dictionary values still carry machine-
+  translation name errors (e.g. Layla) beyond the Lily->Lina fix.
+  No build bump/commit in this round (parent decides).

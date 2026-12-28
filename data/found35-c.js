@@ -76,7 +76,7 @@ intro:[
 ["Il y a anguille sous roche.","فيه حاجة مش مظبوطة ومستخبية."]
 ],
 grammar:[
-{t:"Le passé antérieur",ta:"الماضي الأسبق الأدبي",ex:"ده زمن أدبي بييجي غالبًا في جملة تابعة بعد quand أو lorsque أو dès que، وبيعبّر عن حدث خلص قبل حدث تاني في passé simple. تركيبه avoir أو être في passé simple زائد اسم المفعول، وفي الكلام العادي بنستبدله بالماضي الأقرب plus-que-parfait.",examples:[
+{t:"Le passé antérieur",ta:"الماضي الأسبق الأدبي",ex:"ده زمن أدبي بييجي غالبًا في جملة تابعة بعد quand أو lorsque أو dès que، وبيعبّر عن حدث خلص قبل حدث تاني في passé simple. تركيبه avoir أو être في passé simple زائد اسم المفعول، وفي الكلام العادي بنستبدله بـ plus-que-parfait.",examples:[
 ["Quand il eut fini, il sortit sans un mot.","لما خلّص، خرج من غير ولا كلمة."],
 ["Dès qu'elle fut arrivée, la réunion commença.","أول ما وصلت، الاجتماع بدأ."],
 ["Après qu'ils eurent signé, tout le monde applaudit.","بعد ما مضوا، الكل سقّف."]

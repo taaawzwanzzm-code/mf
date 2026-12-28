@@ -34,7 +34,7 @@ mistakes:[
 {w:'Je me ai levé à six heures.',r:'Je me suis levé à six heures.',why:'الفعل الانعكاسي دايمًا مع être: je me suis levé.'}],
 quiz:[
 {q:'Hier soir, nous ___ rentrés très tard.',o:['avons','sommes','êtes'],a:1,why:'rentrer من أفعال être، ومع nous بنقول nous sommes rentrés.'},
-{q:'Elle ___ couchée après le film.',o:['s’est','a','est'],a:0,why:'se coucher فعل انعكاسي: elle s’est couchée.'}]},
+{q:'Elle ___ couchée après le film.',o:['s’est','a','se'],a:0,why:'se coucher فعل انعكاسي: elle s’est couchée.'}]},
 dialogue:[
 {fr:'Salut Karim ! Tu es déjà rentré de vacances ?',ar:'أهلًا يا كريم! رجعت من الأجازة خلاص؟'},
 {fr:'Oui, je suis revenu hier soir. Je suis allé à Alexandrie avec ma famille.',ar:'أيوه، رجعت امبارح بالليل. رحت إسكندرية مع عيلتي.'},
