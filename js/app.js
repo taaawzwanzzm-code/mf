@@ -1,5 +1,5 @@
 'use strict';
-const MF_BUILD=173;
+const MF_BUILD=174;
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const LEVELS=['A1','A2','B1','B2','C1','C2'];
@@ -224,7 +224,7 @@ function ensureEnDict(){
  if(_enLoading)return _enLoading;
  _enLoading=new Promise(res=>{
   const sc=document.createElement('script');
-  sc.src='data/en.js?v=166';sc.async=true;
+  sc.src='data/en.js?v=174';sc.async=true;
   sc.onload=()=>{_enDict=window.MF_EN||{};res(true)};
   sc.onerror=()=>{_enLoading=null;res(false)};
   document.head.appendChild(sc)});
