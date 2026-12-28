@@ -1,5 +1,5 @@
 'use strict';
-const MF_BUILD=218;
+const MF_BUILD=219;
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const LEVELS=['A1','A2','B1','B2','C1','C2'];
@@ -1037,7 +1037,7 @@ function wireWritingBox(key,taSel,countSel,savedSel,checksSel,items,opts){
   const el=$(savedSel);if(el)el.textContent='محفوظ على جهازك ✓'};
  if(opts&&opts.correct&&!ta.dataset.corrWired){ta.dataset.corrWired='1';
   const wrap=document.createElement('div');wrap.className='write-correct';
-  wrap.innerHTML='<p><button type="button" class="btn small gold">صحّح كتابتي</button> <span class="muted">عند الضغط على الزرار بس، النص بيتبعت لخدمة <a href="https://languagetool.org" target="_blank" rel="noopener">LanguageTool</a> للفحص، وبيندمج مع قواعد MF المحلية احتياطيًا — مساعد تدريبي، مش مدرس ومش درجة رسمية.</span></p><div class="write-correct-out" role="status"></div>';
+  wrap.innerHTML='<p><button type="button" class="btn small gold">صحّح كتابتي</button> <span class="muted" style="font-size:.72rem;opacity:.65">عبر <a href="https://languagetool.org" target="_blank" rel="noopener">LanguageTool</a></span></p><div class="write-correct-out" role="status"></div>';
   ta.insertAdjacentElement('afterend',wrap);
   wrap.querySelector('button').onclick=async()=>{
    if(!window.MF209)await loadLazy('conv209');
