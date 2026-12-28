@@ -1,5 +1,5 @@
 'use strict';
-const MF_BUILD=220;
+const MF_BUILD=221;
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const LEVELS=['A1','A2','B1','B2','C1','C2'];
@@ -466,7 +466,7 @@ let muted=store.get('muted',false)===true;
    audio map ≈1.9MB) loads after first paint / on demand, not upfront.
    The service worker still precaches it in the background for offline. */
 const MF_LAZY={en2:'data/en2.js',audio:'data/audio-map.js',extra:'data/extra.js',culture:'data/culture.js',rc:'data/reading-comp.js',
- libA:'data/library-a.js',libX:'data/library-extra.js',slang:'data/slang.js',libB:'data/library-b.js',libC:'data/library-c.js',lib31a:'data/library31-a.js',lib31b:'data/library31-b.js',lib51:'data/library51.js',lib73:'data/library73.js',practice:'data/practice31.js',foundA:'data/found35-a.js',foundB:'data/found35-b.js',foundC:'data/found35-c.js',deepA1:'data/deep-a1.js',deepA2:'data/deep-a2.js',deepB1:'data/deep-b1.js',deepB2:'data/deep-b2.js',deepC1:'data/deep-c1.js',deepC2:'data/deep-c2.js',freedict:'data/free-dict.js',gram75:'data/gram75.js',exam78:'data/exam78.js',tasks84:'data/tasks84.js',hours110:'data/hours110.js',lib110:'data/library110.js',curricula:'data/curricula114.js',conv209:'data/conv209.js'};
+ libA:'data/library-a.js',libX:'data/library-extra.js',slang:'data/slang.js',libB:'data/library-b.js',libC:'data/library-c.js',lib31a:'data/library31-a.js',lib31b:'data/library31-b.js',lib51:'data/library51.js',lib73:'data/library73.js',practice:'data/practice31.js',foundA:'data/found35-a.js',foundB:'data/found35-b.js',foundC:'data/found35-c.js',deepA1:'data/deep-a1.js',deepA2:'data/deep-a2.js',deepB1:'data/deep-b1.js',deepB2:'data/deep-b2.js',deepC1:'data/deep-c1.js',deepC2:'data/deep-c2.js',freedict:'data/free-dict.js',gram75:'data/gram75.js',exam78:'data/exam78.js',tasks84:'data/tasks84.js',hours110:'data/hours110.js',lib110:'data/library110.js',curricula:'data/curricula114.js',conv209:'data/conv209.js',bigdict:'data/bigdict/index.js'};
 const _lazyDone={},_lazyLoaded={};
 /* Stage 53 load safeguards: every dynamic script gets a 20s timeout and
    one retry; failure resolves false (never hangs, never loops) and the
@@ -1932,12 +1932,69 @@ function dictSearch(q,lv){const fq=foldQ(q);const{words,phrases}=dictIndex();
    if(seen.has(k))return false;seen.add(k);return true})}; /* round29: no dup results */
  return{words:run(words),phrases:fq?run(phrases):[]}}
 
+
+/* Stage 219: big dictionary — 2,111,644 French forms/entries
+   (Wiktionnaire + kaikki/Wiktionary + Lexique, CC BY-SA 4.0),
+   sharded by prefix inside letter bundles; only the matching
+   shard slice is fetched (HTTP Range), never the whole bundle. */
+const _bigShardCache=new Map();
+async function bigDictShard(prefix){
+ let text=_bigShardCache.get(prefix);
+ if(text)return text;
+ const[file,off,len]=window.MF_BIGDICT_INDEX[prefix];
+ const r=await fetch(`data/bigdict/${file}.txt?v=${MF_BUILD}`,
+  {headers:{Range:`bytes=${off}-${off+len-1}`}});
+ if(!r.ok&&r.status!==206)throw new Error('bigdict');
+ let buf=await r.arrayBuffer();
+ if(r.status===200)buf=buf.slice(off,off+len);
+ text=new TextDecoder().decode(buf);
+ if(_bigShardCache.size>12)_bigShardCache.clear();
+ _bigShardCache.set(prefix,text);
+ return text;
+}
+async function bigDictSearch(q){
+ const fq=foldFr(q).trim();
+ if(fq.length<2||/[؀-ۿ]/.test(q))return null;
+ if(!window.MF_BIGDICT_INDEX){if(!await loadLazy('bigdict'))return null}
+ const idx=window.MF_BIGDICT_INDEX||{};
+ const key=fq.replace(/[^a-z]/g,'_');
+ let prefixes=[];
+ for(let n=Math.min(6,key.length);n>=1;n--){const cand=key.slice(0,n);
+  if(idx[cand]){prefixes=[cand];break}}
+ if(!prefixes.length){
+  prefixes=Object.keys(idx).filter(p=>p.startsWith(key));
+  if(prefixes.length>10)return{rows:[],total:0,short:true};
+  if(!prefixes.length)return{rows:[],total:0};
+ }
+ let texts;
+ try{texts=await Promise.all(prefixes.map(bigDictShard))}
+ catch(e){return null}
+ const rows=[];let total=0;
+ for(const text of texts)for(const line of text.split('\n')){
+  if(!line)continue;
+  const tab=line.indexOf('\t');
+  const form=tab<0?line:line.slice(0,tab);
+  const ff=foldFr(form);
+  if(ff===fq||ff.startsWith(fq)){
+   total++;
+   if(rows.length<400){
+    const parts=line.split('\t');
+    rows.push({form,lemma:parts[1]||'',pos:parts[2]||'',
+     gloss:parts[3]||'',ipa:parts[4]||'',exact:ff===fq});
+   }
+  }
+ }
+ rows.sort((a,b)=>(b.exact-a.exact)||a.form.length-b.form.length||
+  a.form.localeCompare(b.form,'fr'));
+ return{rows:rows.slice(0,30),total};
+}
+
 function viewVocab(){main.innerHTML=`<h2 class="title">${icon('book','section-icon')} المفردات والقاموس</h2>
- <p class="muted">دوّر على أي كلمة فرنساوي أو عربي — القاموس فيه كل كلمات الموقع وعباراته وتعبيراته الاصطلاحية والعامية وملاحظاته الثقافية، بصوتها. البحث بيشتغل من غير همزات فرنساوي كمان (اكتب cafe تلاقي café).</p>
+ <p class="muted">دوّر على أي كلمة فرنساوي أو عربي — كلمات الموقع بالعربي والصوت، وقاموس كبير فيه 2,111,644 صيغة ومدخل فرنساوي بشرحها. البحث بيشتغل من غير همزات فرنساوي كمان (اكتب cafe تلاقي café).</p>
  <div class="grid c2"><input id="dictQ" type="search" maxlength="80" placeholder="ابحث: café أو قهوة" aria-label="بحث في القاموس">
  <select id="dictLv" aria-label="المستوى"><option value="">كل المستويات</option>${LEVELS.map(l=>`<option>${l}</option>`).join('')}</select></div>
  <p class="muted" id="dictCount" aria-live="polite">بيحمّل القاموس الكامل…</p><div class="vocab-list" id="dictBody"></div>
- <div id="dictPhrases"></div>
+ <div id="dictPhrases"></div><div id="dictBig"></div>
  <p style="text-align:center;margin-top:1rem"><button class="btn ghost" id="dictMore" hidden>عرض المزيد</button></p>`;
  let shown=60,current={words:[],phrases:[]};
  const wordCard=w=>`<article class="vocab-card"><div class="vocab-head"><span class="vocab-word fr" lang="fr">${esc(w.fr)}</span><span class="gender ${(w.gender||'').includes('مؤنث')?'f':'m'}">${esc(genderOf(w))}</span><span class="vocab-ipa fr" lang="fr" title="النطق الصوتي${w.base&&w.base.includes(' ')&&!(w.ipa||'').includes(' ')?' للكلمة الأولى بس':''}">${esc(ipaOf(w))}</span><span class="pill">${w.lv}</span></div><p class="vocab-ar">${esc(w.ar)}</p>${w.ex?`<p class="vocab-ex fr" lang="fr">${esc(w.ex)}</p><p class="vocab-exar muted">${esc(w.exAr||'')}</p>`:``}<p class="muted"><a href="#/lesson/${w.lv}/${w.unit}">${w.lv} · وحدة ${w.unit}: ${esc(w.topic||'')}</a></p><div class="vocab-audio"><span class="va-label">الكلمة</span>${speakBtn(w.base,w.audio)}${w.ex?`<span class="va-label">الجملة</span>${speakBtn(w.ex,w.exAudio)}`:``}</div></article>`;
@@ -1951,9 +2008,19 @@ function viewVocab(){main.innerHTML=`<h2 class="title">${icon('book','section-ic
    ?`<h3 class="title">عبارات وتعبيرات وعامية وثقافة (${current.phrases.length})</h3><div class="vocab-list">${current.phrases.slice(0,30).map(phraseCard).join('')}</div>`:'';
   const more=$('#dictMore');more.hidden=current.words.length<=shown;
   if(!more.hidden)more.textContent=`عرض المزيد (${current.words.length-shown} باقية)`};
+ let bigToken=0;
+ const bigCard=r=>`<article class="vocab-card"><div class="vocab-head"><span class="vocab-word fr" lang="fr">${esc(r.form)}</span>${r.pos?`<span class="pill">${esc(r.pos)}</span>`:''}${r.ipa?`<span class="vocab-ipa fr" lang="fr">${esc(r.ipa)}</span>`:''}</div>${r.lemma?`<p class="muted">الصيغة الأساسية: <span class="fr" lang="fr">${esc(r.lemma)}</span></p>`:''}${r.gloss?`<p class="vocab-exar">${esc(r.gloss)}</p>`:''}<div class="vocab-audio"><span class="va-label">الكلمة</span>${speakBtn(r.form)}</div></article>`;
+ const renderBig=q=>{const token=++bigToken;const box=$('#dictBig');if(!box)return;
+  if(q.trim().length<2||/[؀-ۿ]/.test(q)){box.innerHTML='';return}
+  box.innerHTML='<p class="muted">بيدوّر في القاموس الكبير…</p>';
+  bigDictSearch(q).then(res=>{if(token!==bigToken||!$('#dictBig'))return;
+   if(!res){box.innerHTML='<p class="muted">القاموس الكبير ما اتحمّلش — اتأكد من النت وجرّب تاني.</p>';return}
+   box.innerHTML=res.short?'<p class="muted">اكتب حروف أكتر من الكلمة عشان القاموس الكبير يدور بدقة.</p>':res.rows.length
+    ?`<h3 class="title">القاموس الكبير (${res.total} نتيجة)</h3><div class="vocab-list">${res.rows.map(bigCard).join('')}</div>`
+    :'<p class="muted">مش موجودة في القاموس الكبير — اتأكد من الإملاء.</p>'}).catch(()=>{if(token===bigToken&&$('#dictBig'))box.innerHTML='<p class="muted">القاموس الكبير ما اتحمّلش — جرّب تاني.</p>'})};
  const render=()=>{shown=60;const q=$('#dictQ').value;
-  if(q.trim().length===1){current={words:[],phrases:[]};paint();$('#dictCount').textContent='اكتب حرفين على الأقل عشان البحث يبدأ.';return}
-  current=dictSearch(q,$('#dictLv').value);paint()};
+  if(q.trim().length===1){current={words:[],phrases:[]};paint();$('#dictCount').textContent='اكتب حرفين على الأقل عشان البحث يبدأ.';renderBig('');return}
+  current=dictSearch(q,$('#dictLv').value);paint();renderBig(q)};
  $('#dictMore').onclick=()=>{shown+=60;paint()};
  let deb;$('#dictQ').oninput=()=>{clearTimeout(deb);deb=setTimeout(render,120)};
  $('#dictLv').onchange=render;
@@ -4213,6 +4280,7 @@ function viewCredits(){main.innerHTML=`<div class="card narrow-card credits-card
  <tr><td>الصوت الفرنسي — المتحدث الثاني في الحوارات</td><td>Piper TTS — صوت fr_FR-gilles (CSS10 / LibriVox، قراءة Gilles G. Le Blanc)</td><td>CC0 (بيانات الصوت)</td></tr>
  <tr><td>محرك توليد الصوت</td><td>Piper (استُخدم محليًا لتوليد الملفات، ولا يُشحن مع الموقع)</td><td>GPL-3.0</td></tr>
  <tr><td>قاموس النطق الحر (70,000 كلمة فرنسية)</td><td>Lexique 3.83 — New, Pallier, Brysbaert &amp; Ferrand (lexique.org)، قائمة مشتقة من أكثر الصيغ تكرارًا</td><td>CC BY-SA 4.0</td></tr>
+ <tr><td>القاموس الكبير (2,111,644 صيغة ومدخل فرنساوي)</td><td>ويكشنري الفرنسي Wiktionnaire ومساهموه، واستخراج kaikki.org/wiktextract من Wiktionary، وLexique 3.83 — قائمة مشتقة ومدمجة</td><td>CC BY-SA 4.0</td></tr>
  <tr><td>خط Cairo</td><td>Google Fonts</td><td>SIL Open Font License</td></tr>
  <tr><td>خطا Fraunces وInter</td><td>Google Fonts</td><td>SIL Open Font License</td></tr>
  <tr><td>صور باريس والمقهى والمكتبة والكرواسون</td><td>Unsplash (images.unsplash.com) — صور حقيقية لمصورين مستقلين</td><td>Unsplash License (استخدام مجاني)</td></tr>

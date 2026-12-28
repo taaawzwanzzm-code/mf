@@ -1,0 +1,1761 @@
+!	tu veux rire	intj	you gotta be joking! you must be kidding!	/ty vø ʁiʁ/
+!!			Symbole de la double factorielle.
+$			Symbole dollar.
+$LIBRA			Cryptomonnaie créée le 14 février 2025.
+&		conj	abbreviation of et	/e/
+& al.
+& cetera	et cetera	phrase	et cetera	/ɛt se.te.ʁa/
+& cétéra			.
+&c
+&c.	et cetera	phrase	et cetera	/ɛt se.te.ʁa/
+’			( <code lang="HTML">&rsquo;</code>), appelé guillemet-apostrophe ou ap
+'a		article	contraction of la
+’aïn			Nom de la dix-huitième lettre de l’alphabet arabe ( isolée ع, initiale
+’Alaq			Quatre-vingt-seizième sourate du Coran.
+'alif		N	variante ortho de alif.
+'álif		N	variante ortho de alif.
+’alif			.
+’álif			.
+’Ankabut			Vingt-neuvième sourate du Coran.
+’aqiqa			Tradition islamique consistant à sacrifier un animal à l’occasion de l
+’aqîqa			Tradition islamique consistant à sacrifier un animal à l’occasion de l
+’aqiqah			Tradition islamique consistant à sacrifier un animal à l’occasion de l
+’aqiqahs			Pluriel de ’aqiqah.
+’aqiqas			Pluriel de ’aqiqa.
+’aqîqas			Pluriel de ’aqîqa.
+’are’are			Langue de la famille des langues des Salomon du Sud-Est, parlée au sud
+’are’ares			Pluriel de ’are’are.
+’auhelawa			Langue austronésienne parlée dans l’île de Nuakata et la pointe sud-es
+’Imran			Troisième sourate du Coran.
+'lut	s'lut	intj	alternative form of salut (“hi”)	/sly/
+’ndrangheta			Organisation mafieuse de la région de Calabre au sud de l’Italie.
+’ndrina			Organisation criminelle (souvent une famille) appartenant à la mafia c
+’ndrine			Pluriel de ’ndrina.
+’nduja			Saucisse de porc épicée fabriquée en Italie, à l’origine en Calabre.
+’pataphysique	pataphysique	noun	pataphysics (absurdist philosophy)	/pa.ta.fi.zik/
+’pataphysiques			Pluriel de ’pataphysique.
+’s Graeuwen			Nom de famille néerlandais.
+’s Gravendijk			Nom de famille néerlandais.
+’s Gravenmoer			Village des Pays-Bas situé dans la commune de Dongen.
+’s Grevelduin-Capelle			Village des Pays-Bas situé dans la commune de Waalwijk.
+’s Heeren			Nom de famille néerlandais.
+’s Herenelderen			Section de la commune de Tongres en Belgique.
+’s Hertogen			Nom de famille néerlandais.
+’s Jongers			Nom de famille néerlandais.
+’s-Graveland			Village des Pays-Bas situé dans la commune de Wijdemeren.
+’s-Gravenambacht			Ancienne commune des Pays-Bas intégrée à la commune de Rotterdam.
+’s-Gravendeel			Village des Pays-Bas situé dans la commune de Binnenmaas.
+’s-Gravenhoek			Ancienne commune des Pays-Bas intégrée à la commune de Wissenkerke.
+’s-Gravenpolder			Ville des Pays-Bas située dans la commune de Borsele.
+’s-Gravenweg			Hameau des Pays-Bas situé dans la commune de Zuidplas.
+’s-Gravenwezel			Section de la commune de Schilde en Belgique.
+’s-Gravenzande			Village des Pays-Bas situé dans la commune de Westland.
+’s-Gravesloot			Hameau des Pays-Bas situé dans la commune de Woerden.
+’s-Heer Abtskerke			Village des Pays-Bas situé dans la commune de Borsele.
+’s-Heer Arendskerke			Village des Pays-Bas situé dans la commune de Goes.
+’s-Heer Hendrikskinderen			Village des Pays-Bas situé dans la commune de Goes.
+’s-Heerenberg			Village des Pays-Bas situé dans la commune de Montferland.
+’s-Heerenbroek			Village des Pays-Bas situé dans la commune de Kampen.
+’s-Heerenhoek			Village des Pays-Bas situé dans la commune de Borsele.
+'sti	hostie	noun	the host used in church	/ɔs.ti/
+’sti			Variante orthographique de sti, lui-même dérivé de hostie.
+'stie	ostie	noun	An expletive and intensifier for all purposes.	/ɔs.ti/
+’stie			Variante orthographique de sti, lui-même dérivé de hostie.
+’t Beijersche			Hameau des Pays-Bas situé dans la commune de Krimpenerwaard.
+’t Broek			Hameau des Pays-Bas situé dans la commune de Laarbeek.
+’t Buurtje			Hameau des Pays-Bas situé dans la commune de Schagen.
+’t Goy			Village des Pays-Bas situé dans la commune de Houten.
+’t Haantje			Village des Pays-Bas situé dans la commune de Coevorden.
+’t Harde			Village des Pays-Bas situé dans la commune de Elburg.
+’t Hardt			Nom de famille néerlandais.
+’t Hart			Nom de famille néerlandais.
+’t Heechhout			Hameau des Pays-Bas situé dans la commune de Littenseradiel.
+’t Heem			Hameau des Pays-Bas situé dans la commune de Vlagtwedde.
+’t Hoekje			Hameau des Pays-Bas situé dans la commune de Hulst.
+’t Hoen			Nom de famille néerlandais.
+’t Hof			Hameau des Pays-Bas situé dans la commune de Laarbeek.
+’t Hooft			Nom de famille néerlandais.
+’t Hoogezand			Hameau des Pays-Bas situé dans la commune de Ooststellingwerf.
+’t Horntje			Hameau des Pays-Bas situé dans la commune de Texel.
+’t Jaeckx			Nom de famille néerlandais.
+’t Jagertje			Hameau des Pays-Bas situé dans la commune de Hulst.
+’t Jampens			Nom de famille néerlandais.
+’t Joen			Nom de famille néerlandais.
+’t Jonck			Nom de famille néerlandais.
+’t Jong			Nom de famille néerlandais.
+’t Kabel			Hameau des Pays-Bas situé dans la commune de Haarlemmermeer.
+’t Kalf			Hameau des Pays-Bas situé dans la commune de Zaanstad.
+’t Kindt			Nom de famille néerlandais.
+’t Kint			Nom de famille néerlandais.
+’t Klooster			Hameau des Pays-Bas situé dans la commune de Aalten.
+’t Kruis			Hameau des Pays-Bas situé dans la commune de Heerhugowaard.
+’t Laar			Hameau des Pays-Bas situé dans la commune de Epe.
+’t Lage van de Weg			Hameau des Pays-Bas situé dans la commune de Eemsmond.
+’t Lam			Nom de famille néerlandais.
+’t Loo			Village des Pays-Bas situé dans la commune de Oldebroek.
+’t Mannetje			Nom de famille néerlandais.
+’t Rijpje			Village des Pays-Bas situé dans la commune de Schagen.
+’t Rooth			Hameau des Pays-Bas situé dans la commune de Eijsden-Margraten.
+’t Sas			Nom de famille néerlandais.
+’t Schoor			Hameau des Pays-Bas situé dans la commune de Dongeradeel.
+’t Schot			Hameau des Pays-Bas situé dans la commune de Vlagtwedde.
+’t Seyen			Nom de famille néerlandais.
+’t Syen			Nom de famille néerlandais.
+’t Veld			Village des Pays-Bas situé dans la commune de Hollands Kroon.
+’t Vlaandertje			Hameau des Pays-Bas situé dans la commune de Borsele.
+’t Vlot			Hameau des Pays-Bas situé dans la commune de Arnhem.
+’t Waar			Village des Pays-Bas situé dans la commune de Oldambt.
+’t Wad			Hameau des Pays-Bas situé dans la commune de Schagen.
+’t Westeinde			Hameau des Pays-Bas situé dans la commune de Medemblik.
+’t Wildeveld			Hameau des Pays-Bas situé dans la commune de Winsum.
+’t Woud			Village des Pays-Bas situé dans la commune de Midden-Delfland.
+’t Woudt			Village des Pays-Bas situé dans la commune de Midden-Delfland.
+’t Zand			Village des Pays-Bas situé dans la commune de Schagen.
+’t Zandt			Village des Pays-Bas situé dans la commune de Loppersum.
+'tain		intj	informal spelling of putain or contraction of putain	/tɛ̃/
+’tain			.
+'ti		Adj	.
+’ti			.
+'tis		flex-adj	Masculin pluriel de 'ti.
+’tis			Masculin pluriel de ’ti.
+'tit		Adj	.
+’tit			.
+'tite		flex-adj	Féminin singulier de 'ti.
+’tite			Féminin singulier de ’ti.
+'tites		flex-adj	Féminin pluriel de 'ti.
+’tites			Féminin pluriel de ’ti.
+'tits		flex-adj	Masculin pluriel de 'tit.
+’tits			Masculin pluriel de ’tit.
+’upa’upa			Danse traditionnelle tahitienne.
+'zza		N	Dix-septième lettre de l'alphabet arabe : /zˁ, ðˁ/.
+(((écho)))			Symbole antisémite , utilisé afin d’indiquer que la chose ou personne 
+(((échos)))			Pluriel de (((écho))).
+(2S)			variation orthographique de (2s).
+(2s)		LocN	Signifie « 2ème section des officiers généraux » et Indique qu'un géné
+(R)-acétate de sec-butyle			L’un des deux énantiomères de l’acétate de sec-butyle.
+(R)-amphétamine			l-amphétamine.
+(S)-acétate de sec-butyle			L’un des deux énantiomères de l’acétate de sec-butyle.
+(S)-amphétamine			d-amphétamine.
+,			Virgule. Unicode : U+002C.
+-	choir	verb	to fall	/ʃwaʁ/
+-( )-			Permet de ne pas spécifier le genre de la personne.
+-(s)			Permet de ne pas spécifier s’il s’agit d’un singulier ou d’un pluriel.
+-15			Classement d'un licencié à la Fédération Française de Tennis.
+-a	-er	suffix	forms infinitives of first-conjugation verbs	/e/
+-abilité			après un adjectif en -able. Forme un nom souvent à partir d’un verbe t
+-able		suffix	-able	/abl/
+-ables	-able	suffix	-able	/abl/
+-ac			Terminaison de nombreux toponymes (ex. : Cognac, Armagnac, Jarnac, Jen
+-acanthe			Suffixe employé pour former des adjectifs ou noms communs ayant un rap
+-ace			Suffixe utilisé pour former des noms ou des adjectifs comportant une n
+-acé		suffix	a suffix forming adjectives; -aceous	/a.se/
+-acée		suffix	suffix replacing -acées when designating a single member of a plant fa	/a.se/
+-acées	-acée	suffix	suffix replacing -acées when designating a single member of a plant fa	/a.se/
+-acer			.
+-acés	-acé	suffix	a suffix forming adjectives; -aceous	/a.se/
+-ache			Suffixe des mots populaires à valeur péjorative le plus souvent.
+-acher			.
+-ade		suffix	Used to form collectives.	/ad/
+-adelphe			(tératologie) Suffixe employé pour former des adjectifs ou noms commun
+-ades	-ade	suffix	Used to form collectives.	/ad/
+-adique		suffix	-adic	/a.dik/
+-adiques	-adique	suffix	-adic	/a.dik/
+-æ			Pluriel de certains mots en -a originaires du latin.
+-æl			Utilisé pour former des néologismes ne marquant pas le genre pour les 
+-ær			Utilisé pour former des néologismes ne marquant pas le genre pour les 
+-aga			Suffixe de nom à fonction essentiellement déformatrice.
+-age		suffix	Forming nouns with the sense of "action or result of Xing" or, more ra	/aʒ/
+-ages	-age	suffix	Forming nouns with the sense of "action or result of Xing" or, more ra	/aʒ/
+-agogue			Suffixe nominal dans des mots grecs anciens signifiant « qui mène, qui
+-ai	-er	suffix	forms infinitives of first-conjugation verbs	/e/
+-aie		suffix	used to form names of orchards or places where trees/plants are grown	/ɛ/
+-aient	-er	suffix	forms infinitives of first-conjugation verbs	/e/
+-aies	-aie	suffix	used to form names of orchards or places where trees/plants are grown	/ɛ/
+-ail		suffix	Forming masculine nouns from verbs and nouns, having the sense of ‘too	/aj/
+-aille		suffix	forms feminine nouns having a colloquial or pejorative meaning, or ind	/aj/
+-ailler		suffix	forms verbs with frequentative effect, often somewhat pejorative	/a.je/
+-ailles	-aille	suffix	forms feminine nouns having a colloquial or pejorative meaning, or ind	/aj/
+-aillon		suffix	forms masculine nouns with diminutive or pejorative meaning	/a.jɔ̃/
+-aillons	-aillon	suffix	forms masculine nouns with diminutive or pejorative meaning	/a.jɔ̃/
+-ails	-ail	suffix	Forming masculine nouns from verbs and nouns, having the sense of ‘too	/aj/
+-ain		suffix	suffix used to form noun (uppercase) demonyms	/ɛ̃/
+-aine	-ain	suffix	suffix used to form noun (uppercase) demonyms	/ɛ̃/
+-aines	-ain	suffix	suffix used to form noun (uppercase) demonyms	/ɛ̃/
+-ains	-ain	suffix	suffix used to form noun (uppercase) demonyms	/ɛ̃/
+-aire		suffix	-ary (nominal suffix)	/ɛʁ/
+-aires	-aire	suffix	-ary (nominal suffix)	/ɛʁ/
+-ais	-er	suffix	forms infinitives of first-conjugation verbs	/e/
+-aise	-ais	suffix	forms adjectives that denote where something or someone is from	/ɛ/
+-aises	-ais	suffix	forms adjectives that denote where something or someone is from	/ɛ/
+-aison		suffix	forms feminine nouns of action from verbs	/ɛ.zɔ̃/
+-aisons	-aison	suffix	forms feminine nouns of action from verbs	/ɛ.zɔ̃/
+-ait	-er	suffix	forms infinitives of first-conjugation verbs	/e/
+-al		suffix	-al; appended to various words, often nouns, to make an adjective form	/al/
+-ale	-al	suffix	-al; appended to various words, often nouns, to make an adjective form	/al/
+-ales	-al	suffix	-al; appended to various words, often nouns, to make an adjective form	/al/
+-algie			Suffixe formant un nom correspondant à une notion de douleur, de souff
+-als			Forme particulière du pluriel de -al.
+-âmes	-er	suffix	forms infinitives of first-conjugation verbs	/e/
+-amment		suffix	variant of -ment appended to adjectives ending in -ant	/a.mɑ̃/
+-an		suffix	alternative form of -ain
+-ance		suffix	-ance; forms abstract nouns	/ɑ̃s/
+-ances	-ance	suffix	-ance; forms abstract nouns	/ɑ̃s/
+-anche			Suffixe nominal à fonction essentiellement déformatrice.
+-ande			Suffixe nominal.
+-andes			Pluriel de -ande.
+-andre			Suffixe indiquant un rapport avec le sexe masculin.
+-ane	-an	suffix	alternative form of -ain
+-ané		suffix	-aneous	/a.ne/
+-anée	-ané	suffix	-aneous	/a.ne/
+-anées	-ané	suffix	-aneous	/a.ne/
+-anes	-an	suffix	alternative form of -ain
+-anés	-ané	suffix	-aneous	/a.ne/
+-ange		suffix	Creates nouns from verbs.	/ɑ̃ʒ/
+-anité			après -ain.
+-anne			.
+-annes			Pluriel de -anne.
+-ans	-an	suffix	alternative form of -ain
+-ant	-er	suffix	forms infinitives of first-conjugation verbs	/e/
+-ante	-ant	suffix	-ant, -ing; forms adjectives out of verbs	/ɑ̃/
+-antes	-ant	suffix	-ant, -ing; forms adjectives out of verbs	/ɑ̃/
+-anthe			Suffixe employé pour former des adjectifs ou noms communs ayant un rap
+-anthème			Suffixe indiquant la fleur.
+-anthrope		suffix	human	/ɑ̃.tʁɔp/
+-anthropes	-anthrope	suffix	human	/ɑ̃.tʁɔp/
+-anthropie		suffix	-anthropy (human)	/ɑ̃.tʁɔ.pi/
+-anthropies	-anthropie	suffix	-anthropy (human)	/ɑ̃.tʁɔ.pi/
+-ants	-ant	suffix	-ant, -ing; forms adjectives out of verbs	/ɑ̃/
+-anx			Utilisé pour forger des néologismes ne marquant pas le genre pour les 
+-aque			.
+-archie		suffix	-archy	/aʁ.ʃi/
+-archies	-archie	suffix	-archy	/aʁ.ʃi/
+-ard		suffix	forms pejoratives, diminutives, and nouns representing or belonging to	/aʁ/
+-arde	-ard	suffix	forms pejoratives, diminutives, and nouns representing or belonging to	/aʁ/
+-ardes	-arde	suffix	female equivalent of -ard	/aʁd/
+-ards	-ard	suffix	forms pejoratives, diminutives, and nouns representing or belonging to	/aʁ/
+-argues			Suffixe toponymique que l’on retrouve dans un grand nombre de toponyme
+-arium			Suffixe locatif.
+-arque			Utilisé pour former un nom correspondant à une notion de pouvoir, de c
+-ars		flex-suf	Pluriel de -ar.
+-as	-er	suffix	forms infinitives of first-conjugation verbs	/e/
+-ase			Qui a une propriété enzymatique en rapport avec un substrat, ou une ré
+-asque			Suffixe servant à former des adjectifs, des noms d’habitant (gentilés)
+-asse	-er	suffix	forms infinitives of first-conjugation verbs	/e/
+-assent	-er	suffix	forms infinitives of first-conjugation verbs	/e/
+-asser			Suffixe verbal péjoratif.
+-asses	-er	suffix	forms infinitives of first-conjugation verbs	/e/
+-assiez	-er	suffix	forms infinitives of first-conjugation verbs	/e/
+-assions	-er	suffix	forms infinitives of first-conjugation verbs	/e/
+-aste			Sert à former des noms désignant des professions ou des activités.
+-at		suffix	-ate (abstract noun), -ship, -hood, -age, -cy	/a/
+-ât	-er	suffix	forms infinitives of first-conjugation verbs	/e/
+-ate		suffix	-ate	/at/
+-ates	-ate	suffix	-ate	/at/
+-âtes	-er	suffix	forms infinitives of first-conjugation verbs	/e/
+-ateur		suffix	-ator	/a.tœʁ/
+-ateurs	-ateur	suffix	-ator	/a.tœʁ/
+-athlon			Compétition, en rapport avec la compétition.
+-atif		suffix	-ative	/a.tif/
+-atifs	-atif	suffix	-ative	/a.tif/
+-ation		suffix	Used to indicate action, condition, result or effect; -ation	/a.sjɔ̃/
+-ations	-ation	suffix	Used to indicate action, condition, result or effect; -ation	/a.sjɔ̃/
+-ative	-atif	suffix	-ative	/a.tif/
+-atives	-atif	suffix	-ative	/a.tif/
+-atoire		suffix	-atory	/a.twaʁ/
+-atoires	-atoire	suffix	-atory	/a.twaʁ/
+-âtre		suffix	-ish	/atʁ/
+-âtres	-âtre	suffix	-ish	/atʁ/
+-atrice	-trice	suffix	female equivalent of -teur; -trix	/tʁis/
+-atrices	-atrice	suffix	alternative form of -trice: -(a)trix, -ess	/a.tʁis/
+-ats	-at	suffix	-ate (abstract noun), -ship, -hood, -age, -cy	/a/
+-ature			.
+-au			ou de .
+-aud		suffix	a suffix appended to forenames, especially those of Germanic origin	/o/
+-aude	-aud	suffix	a suffix appended to forenames, especially those of Germanic origin	/o/
+-audes	-aud	suffix	forms augmentatives	/o/
+-auds	-aud	suffix	a suffix appended to forenames, especially those of Germanic origin	/o/
+-aut			ou '.
+-aux	-al	suffix	-al; appended to various words, often nouns, to make an adjective form	/al/
+-av-			(Javanais) Infixe à fonction cryptique utilisé dans l'argot dit javana
+-ave			Suffixe courant de mot provenant du .
+-aver			Suffixe servant à former des verbes à l’infinitif, souvent en rapport 
+-ax		suffix	Adjective-forming suffix.	/aks/
+-ay			Suffixe toponymique fréquent dans le nord de la France.
+-ayer			.
+-aze			.
+-bare		suffix	-baric	/baʁ/
+-bares	-bare	suffix	-baric	/baʁ/
+-bate			Forme des mots en rapport avec la marche, le déplacement.
+-bie			Suffixe exprimant l’idée de vie.
+-bionte			Utilisé pour former des noms masculins et des adjectifs se rapportant 
+-blaste		suffix	-blast (an immature cell or tissue; a precursor)	/blast/
+-ble	-ple	suffix	-ple (“-polis”)	/pl/
+-boche			Suffixe adjectival ou nominal à fonction essentiellement déformatrice.
+-bole			Forme des substantifs relatifs au jeter.
+-bourg		suffix	forms placenames	/buʁ/
+-bourgs	-bourg	suffix	forms placenames	/buʁ/
+-branche			Suffixe des mots en rapport avec les branchies.
+-carde			Utilisé pour former des noms en relation avec le cœur anatomique.
+-cardie		suffix	-cardia
+-cardies	-cardie	suffix	-cardia
+-carpe		suffix	-carp	/kaʁp/
+-carpes	-carpe	suffix	-carp	/kaʁp/
+-cèle		suffix	-cele, -coel	/sɛl/
+-cèles	-cèle	suffix	-cele, -coel	/sɛl/
+-celle			Suffixe diminutif.
+-cène			Relatif à la période géologique du Cénozoïque, l’ère actuelle.
+-centèse			Suffixe des mots en rapport avec une piqure, une ponction.
+-centrique		suffix	-centric	/sɑ̃.tʁik/
+-centriques	-centrique	suffix	-centric	/sɑ̃.tʁik/
+-centrisme		suffix	-centrism	/sɑ̃.tʁism/
+-centrismes	-centrisme	suffix	-centrism	/sɑ̃.tʁism/
+-céphale		suffix	-cephalic	/se.fal/
+-céphales	-céphale	suffix	-cephalic	/se.fal/
+-céphalie		suffix	-cephaly	/se.fa.li/
+-céphalies	-céphalie	suffix	-cephaly	/se.fa.li/
+-cère			Relatif aux cornes, aux antennes.
+-chézie			Utilisé pour former des substantifs en rapport avec la défécation.
+-chondre			Suffixe exprimant un lien avec le cartilage.
+-chore			Indique une dispersion des graines, des spores…
+-chorie		suffix	-chory	/kɔ.ʁi/
+-chories	-chorie	suffix	-chory	/kɔ.ʁi/
+-chrome		suffix	-chrome	/kʁɔm/
+-chromes	-chrome	suffix	-chrome	/kʁɔm/
+-chrone			Suffixe des mots en rapport avec le temps ; .
+-ci		particle	Used with the demonstrative ce and all its forms in order to specify t	/si/
+-cide		suffix	-cide (killing)	/sid/
+-cides		flex-suf	Pluriel de -cide.
+-ciel			Sert à former des noms masculins désignant des types de programmes inf
+-cisme			Ajouté aux noms de lettres principalement grecques pour indiquer un ph
+-claste		suffix	-clast	/klast/
+-clastes	-claste	suffix	-clast	/klast/
+-clastie			Suffixe utilisé pour former des mots correspondant à la notion de bris
+-cline			Qui favorise, sans se limiter à ; qui préfère légèrement.
+-clines			Pluriel de -cline.
+-cole		suffix	-cultural (relating to the cultivation of)	/kɔl/
+-coles	-cole	suffix	-cultural (relating to the cultivation of)	/kɔl/
+-coque		suffix	-coccus	/kɔk/
+-coques	-coque	suffix	-coccus	/kɔk/
+-cosme			Forme des substantifs relatifs au monde, à l’univers.
+-court			Appellatif toponymique suffixé, caractéristique de la partie septentri
+-crate		suffix	-crat	/kʁat/
+-crates	-crate	suffix	-crat	/kʁat/
+-cratie		suffix	-cracy	/kʁa.si/
+-crine			Suffixe qui donne le sens de séparation, sécrétion.
+-croiseur			Suffixe utilisé pour signaler qu’un objet astronomique croise l’orbite
+-cule			Suffixe diminutif.
+-culteur		suffix	indicates a grower or a keep of something, usually animal or plant rel	/kyl.tœʁ/
+-cultrice	-culteur	suffix	indicates a grower or a keep of something, usually animal or plant rel	/kyl.tœʁ/
+-cultrices			Pluriel de -cultrice.
+-culture			Suffixe utilisé pour former un nom correspondant à une notion de cultu
+-cycle			Forme des substantifs relatifs au cercle.
+-cyte		suffix	-cyte	/sit/
+-da			Sert à construire des adjectifs, des formes verbales.
+-dactyle		suffix	-dactyl	/dak.til/
+-delphe			Suffixe exprimant un rapport avec l'utérus ou les organes génitaux fem
+-démie			Qui a rapport avec le peuple.
+-dendre			Suffixe nominal des arbres ou des arbustes.
+-dendron			Suffixe nominal des arbres ou des arbustes.
+-derme			Suffixe les mots en rapport avec la peau.
+-dèse			, .
+-dicée			Relatif au concept de justice.
+-dingue		suffix	alternative form of -ingue
+-dingues	-dingue	suffix	alternative form of -ingue
+-doxe			suffixe d’origine grecque relatif à l’opinion.
+-drome		suffix	-drome	/dʁɔm/
+-dromes	-drome	suffix	-drome	/dʁɔm/
+-duc			Élément utilisé pour former le nom d’un conduit (tunnel, tuyau, tube o
+-dun			Suffixe des noms de localités en rapport avec une colline, une fortere
+-dyme			Terminaison adoptée par pour les noms des monstres doubles supérieurem
+-E			Permet de ne pas spécifier le genre de la personne.
+-e	-er	suffix	forms infinitives of first-conjugation verbs	/e/
+-è	-é	suffix	inflection of -er	/ɛ/
+-é	-er	suffix	forms infinitives of first-conjugation verbs	/e/
+-eau		suffix	forms diminutive masculine nouns, especially with the sense "young ani	/o/
+-eaux	-eau	suffix	forms diminutive masculine nouns, especially with the sense "young ani	/o/
+-ectasie			Suffixe donnant le sens de dilatation.
+-ectomie		suffix	-ectomy	/ɛk.tɔ.mi/
+-ectomies	-ectomie	suffix	-ectomy	/ɛk.tɔ.mi/
+-èdre		suffix	-hedron	/ɛdʁ/
+-èdres	-èdre	suffix	-hedron	/ɛdʁ/
+-édrique		suffix	-hedral	/e.dʁik/
+-édriques	-édrique	suffix	-hedral	/e.dʁik/
+-ée	-é	suffix	past participle root verb suffix of regular -er verbs, an inflected in	/e/
+-éen		suffix	-ean	/e.ɛ̃/
+-éenne	-éen	suffix	-ean	/e.ɛ̃/
+-éennes	-éen	suffix	-ean	/e.ɛ̃/
+-éens	-éen	suffix	-ean	/e.ɛ̃/
+-ées	-é	suffix	past participle root verb suffix of regular -er verbs, an inflected in	/e/
+-éger			Suffixe verbal à valeur itérative, que l’on retrouve dans certains ver
+-ègne			Suffixe servant à former des adjectifs, des noms d’habitant (gentilés)
+-éien			Indique une idée d’origine et sert à former des adjectifs, des noms d’
+-éjer			Suffixe verbal à valeur itérative, que l’on retrouve dans certains ver
+-el		suffix	forms adjectives from nouns: -al	/ɛl/
+-èle			Suffixe indiquant l’ensemble des personnes appartenant à un groupe.
+-eler			Suffixe verbal formateur de verbes diminutifs ou fréquentatifs.
+-elet	-elette	suffix	diminutive suffix utilized to form feminine nouns or adjectives	/(ə).lɛt/
+-elets	-elet	suffix	diminutive suffix utilized to form masculine nouns or adjectives	/(ə).lɛ/
+-elette		suffix	diminutive suffix utilized to form feminine nouns or adjectives	/(ə).lɛt/
+-elettes	-elet	suffix	diminutive suffix utilized to form masculine nouns or adjectives	/(ə).lɛ/
+-élique		suffix	Used to form adjectives relating to certain acids or their derivatives
+-elle	-el	suffix	forms adjectives from nouns: -al	/ɛl/
+-elles	-el	suffix	forms adjectives from nouns: -al	/ɛl/
+-els	-el	suffix	forms adjectives from nouns: -al	/ɛl/
+-ème		suffix	-eme	/ɛm/
+-ement			Suffixe nominal permettant de former un nom d’action à partir d’un ver
+-ément			, suffixe adverbial.
+-èmes	-ème	suffix	-eme	/ɛm/
+-émie		suffix	-aemia	/e.mi/
+-émies	-émie	suffix	-aemia	/e.mi/
+-emment			Variante du suffixe adverbial -ment. — Utilisé pour les adjectifs qui 
+-en			Indique une idée d’origine et sert à former des adjectifs, des noms d’
+-enaire		suffix	Forms adjectives or nouns denoting age and masculine nouns denoting an	/(ə).nɛʁ/
+-enc			Suffixe formateur de gentilés, d’adjectifs en rapport avec les gentilé
+-ence		suffix	-ence, -ance	/ɑ̃s/
+-ences	-ence	suffix	-ence, -ance	/ɑ̃s/
+-enchyme			Élément formant des noms désignant la substance fonctionnelle d'un org
+-ène		suffix	-ene	/ɛn/
+-enne		suffix	female equivalent of -en (noun)	/ɛn/
+-ennes	-enne	suffix	female equivalent of -en (noun)	/ɛn/
+-enque			Suffixe formateur de certains gentilés au féminin singulier et de l’ad
+-ent	-er	suffix	forms infinitives of first-conjugation verbs	/e/
+-ente	-ent	suffix	adjectival and nominal suffix	/ɑ̃/
+-entes	-ent	suffix	adjectival and nominal suffix	/ɑ̃/
+-ents	-ent	suffix	adjectival and nominal suffix	/ɑ̃/
+-er		suffix	forms infinitives of first-conjugation verbs	/e/
+-er-		interfix	used before various noun-forming suffixes
+-era	-er	suffix	forms infinitives of first-conjugation verbs	/e/
+-erai	-er	suffix	forms infinitives of first-conjugation verbs	/e/
+-eraie		suffix	alternative form of -aie; used to form names of orchards or places whe	/(ə).ʁɛ/
+-eraient	-er	suffix	forms infinitives of first-conjugation verbs	/e/
+-eraies	-eraie	suffix	alternative form of -aie; used to form names of orchards or places whe	/(ə).ʁɛ/
+-erais	-er	suffix	forms infinitives of first-conjugation verbs	/e/
+-erait	-er	suffix	forms infinitives of first-conjugation verbs	/e/
+-eras	-er	suffix	forms infinitives of first-conjugation verbs	/e/
+-ère	-ière	suffix	female equivalent of -ier	/jɛʁ/
+-èrent	-er	suffix	forms infinitives of first-conjugation verbs	/e/
+-ères	-ère	suffix	female equivalent of -er	/ɛʁ/
+-eresse	-eur	suffix	forms masculine agent nouns from verbs (some of which are also used as	/œʁ/
+-eresses	-eresse	suffix	used to form feminine forms of nouns, especially ones with masculine c	/(ə).ʁɛs/
+-erez	-er	suffix	forms infinitives of first-conjugation verbs	/e/
+-ergique		suffix	-ergic	/ɛʁ.ʒik/
+-ergiques	-ergique	suffix	-ergic	/ɛʁ.ʒik/
+-erie		suffix	denotes a shop selling a certain product	/(ə).ʁi/
+-eries	-erie	suffix	denotes a shop selling a certain product	/(ə).ʁi/
+-eriez	-er	suffix	forms infinitives of first-conjugation verbs	/e/
+-erions	-er	suffix	forms infinitives of first-conjugation verbs	/e/
+-erole		suffix	forms diminutive nouns; alternative form of -ole	/(ə).ʁɔl/
+-eroles	-erole	suffix	forms diminutive nouns; alternative form of -ole	/(ə).ʁɔl/
+-erolle		suffix	alternative form of -erole	/(ə).ʁɔl/
+-erolles	-erolle	suffix	alternative form of -erole	/(ə).ʁɔl/
+-eron		suffix	a lengthened form of -on	/(ə).ʁɔ̃/
+-erons	-er	suffix	forms infinitives of first-conjugation verbs	/e/
+-eront	-er	suffix	forms infinitives of first-conjugation verbs	/e/
+-ers	-er	suffix	forms nouns indicating the person who exercises a particular activity	/e/
+-Es			Pluriel de -E.
+-es	-er	suffix	forms infinitives of first-conjugation verbs	/e/
+-és	-é	suffix	past participle root verb suffix of regular -er verbs, an inflected in	/e/
+-escence			Suffixe qui décrit un état ou une propriété.
+-escent			Suffixe adjectival.
+-esque		suffix	-esque	/ɛsk/
+-esques	-esque	suffix	-esque	/ɛsk/
+-esse		suffix	used to form nouns describing the condition of being something (-ness,	/ɛs/
+-esses	-esse	suffix	used to form nouns describing the condition of being something (-ness,	/ɛs/
+-et	-ette	suffix	female equivalent of -et, diminutive suffix	/ɛt/
+-eté		suffix	alternative form of -té	/(ə).te/
+-ète			.
+-eter			Suffixe formateur de verbes ou de déverbaux sur une base nominale ou v
+-etés	-eté	suffix	alternative form of -té	/(ə).te/
+-ets		flex-suf	Masculin pluriel du suffixe -et.
+-ette		suffix	female equivalent of -et, diminutive suffix	/ɛt/
+-ettes		flex-suf	Féminin pluriel du suffixe -et.
+-eur		suffix	forms masculine agent nouns from verbs (some of which are also used as	/œʁ/
+-eure	-eur	suffix	forms masculine agent nouns from verbs (some of which are also used as	/œʁ/
+-eures	-eur	suffix	forms adjectives with a comparative sense	/œʁ/
+-eureuse			Utilisé pour former des néologismes ne marquant pas le genre pour les 
+-eurs	-eur	suffix	forms masculine agent nouns from verbs (some of which are also used as	/œʁ/
+-euse	-eur	suffix	forms masculine agent nouns from verbs (some of which are also used as	/œʁ/
+-euses	-euse	suffix	female equivalent of -eur	/øz/
+-eux		suffix	-ous, -y	/ø/
+-ey			, suffixe toponymique relativement propre à l’est de la France.
+-eyer			.
+-ez	-er	suffix	forms infinitives of first-conjugation verbs	/e/
+-fère		suffix	-ferous, -iferous	/fɛʁ/
+-ficateur			Variante de -ificateur.
+-fication			.
+-fide			Indique la fente d’un organe en parties équivalentes.
+-fier		suffix	alternative form of -ifier	/fje/
+-fique			Qui produit, qui fait.
+-flore		suffix	of or relating to flowers
+-flores	-flore	suffix	of or relating to flowers
+-forme		suffix	-form	/fɔʁm/
+-fuge			Qui fuit ou fait fuir, éloigne.
+-gale			Suffixe indiquant un rapport avec le lait.
+-game		suffix	-gamous (forms adjectives)	/ɡam/
+-games	-game	suffix	-gamous (forms adjectives)	/ɡam/
+-gamie		suffix	-gamy	/ɡa.mi/
+-gamies	-gamie	suffix	-gamy	/ɡa.mi/
+-garou		suffix	were-	/ɡa.ʁu/
+-garous	-garou	suffix	were-	/ɡa.ʁu/
+-gastre			Suffixe employé pour former des adjectifs ou noms communs ayant un rap
+-gate		suffix	-gate (forms names of scandals)	/ɡɛt/
+-gates	-gate	suffix	-gate (forms names of scandals)	/ɡɛt/
+-gène		suffix	-gen, -genous, -genic	/ʒɛn/
+-gènes	-gène	suffix	-gen, -genous, -genic	/ʒɛn/
+-genèse		suffix	-genesis	/ʒə.nɛz/
+-génie		suffix	-genesis; -geny	/ʒe.ni/
+-génies	-génie	suffix	-genesis; -geny	/ʒe.ni/
+-génique		suffix	-genic	/ʒe.nik/
+-géniques	-génique	suffix	-genic	/ʒe.nik/
+-genitus			Suffixe pour indiquer une forme de nuage générant une autre forme de n
+-giciel			Sert à former des noms masculins désignant des types de programmes inf
+-glosse		suffix	tongue	/ɡlɔs/
+-glosses	-glosse	suffix	tongue	/ɡlɔs/
+-gnathe			Suffixe servant à former des mots relatifs à la mâchoire.
+-gnosie			Forme des substantifs féminins relatifs à la .
+-gone		suffix	-gon	/ɡon/
+-gonie		suffix	-gony	/ɡɔ.ni/
+-gonies	-gonie	suffix	-gony	/ɡɔ.ni/
+-grade			Suffixe utilisé pour former des noms associés à une notion de marche.
+-gramme		suffix	-gram	/ɡʁam/
+-grammes	-gramme	suffix	-gram	/ɡʁam/
+-graphe		adj	-graphous	/ɡʁaf/
+-graphes	-graphe	adj	-graphous	/ɡʁaf/
+-graphie		suffix	-graphy	/ɡʁa.fi/
+-graphies	-graphie	suffix	-graphy	/ɡʁa.fi/
+-graphique		suffix	-graphic	/ɡʁa.fik/
+-gyne			Suffixe des mots en rapport avec les femmes ou les femelles.
+-gyre			Suffixe servant à former des mots en rapport avec la rotation.
+-hélie			Suffixe indiquant des positions d’orbites par rapport au Soleil.
+-hémie			.
+-hydre			Qui se rapporte à l’eau.
+-i	-ir	suffix	forms the infinitives of many verbs	/iʁ/
+-i-		interfix	forms compounds
+-iatre			Utilisé pour former un nom de soignant, de médecin.
+-iatrie			Suffixe utilisé pour former un nom désignant une spécialité médicale d
+-ibilité			Suffixe qui indique la possibilité de quelque chose, le fait que quelq
+-ible		suffix	-ible	/ibl/
+-ibles	-ible	suffix	-ible	/ibl/
+-iche		suffix	forms colloquial nouns, chiefly with hypocoristic effect	/iʃ/
+-iches	-iche	suffix	forms colloquial nouns, chiefly with hypocoristic effect	/iʃ/
+-iciel			Sert à former des noms masculins désignant des types de programmes inf
+-ick			Suffixe apposé à certains noms propres français d’origine bretonne, pa
+-ico			-ico, variante de -ique ; suffixe qui sert à former des adjectifs comp
+-ide		suffix	-id (dynast)	/id/
+-idé		suffix	-id	/i.de/
+-ides	-ide	suffix	-id (dynast)	/id/
+-idés	-idé	suffix	-id	/i.de/
+-ie		suffix	indicates a feminine noun, often an abstract one	/i/
+-iel		suffix	Used to form adjectives. Compare with English -ial.	/jɛl/
+-ielle	-iel	suffix	Used to form adjectives. Compare with English -ial.	/jɛl/
+-ielles	-iel	suffix	Used to form adjectives. Compare with English -ial.	/jɛl/
+-iels	-iel	suffix	Used to form adjectives. Compare with English -ial.	/jɛl/
+-ième		suffix	-st, -nd, and -th; forms ordinal numbers	/jɛm/
+-ièmes	-ième	suffix	-st, -nd, and -th; forms ordinal numbers	/jɛm/
+-ien		suffix	forms nouns denoting where something or someone is from; -ian	/jɛ̃/
+-ienne		suffix	female equivalent of -ien	/jɛn/
+-iennes	-ienne	suffix	female equivalent of -ien	/jɛn/
+-iens	-ien	suffix	forms nouns denoting where something or someone is from; -ian	/jɛ̃/
+-ier		suffix	forms the names of trees or bushes bearing a particular type of fruit	/je/
+-ière	-ier	suffix	forms the names of trees or bushes bearing a particular type of fruit	/je/
+-ières	-ier	suffix	forms adjectives	/je/
+-iers	-ier	suffix	forms the names of trees or bushes bearing a particular type of fruit	/je/
+-ies	-ie	suffix	indicates a feminine noun, often an abstract one	/i/
+-ieux			.
+-iez	-er	suffix	forms infinitives of first-conjugation verbs	/e/
+-if		suffix	-ive; forms adjectives denoting characteristics or qualities	/if/
+-ifiant			Suffixe superlatif humoristique, se substituant au suffixe habituel -a
+-ificateur		suffix	forms nouns referring to someone or something that realizes an action	/i.fi.ka.tœʁ/
+-ificateurs	-ificateur	suffix	forms nouns referring to someone or something that realizes an action	/i.fi.ka.tœʁ/
+-ification		suffix	-ification	/i.fi.ka.sjɔ̃/
+-ifications	-ification	suffix	-ification	/i.fi.ka.sjɔ̃/
+-ificatrice	-ificateur	suffix	forms nouns referring to someone or something that realizes an action	/i.fi.ka.tœʁ/
+-ifier		suffix	-ify	/i.fje/
+-ifs	-if	suffix	-ive; forms adjectives denoting characteristics or qualities	/if/
+-il			Suffixe locatif inactif en français moderne, servant à créer des noms 
+-ille			Suffixe servant à former des substantifs féminins.
+-iller			Suffixe servant à former des verbes du premier groupe à l'infinitif.
+-illiard		suffix	-illiard	/i.ljaʁ/
+-illiards	-illiard	suffix	-illiard	/i.ljaʁ/
+-illion		suffix	-illion	/i.ljɔ̃/
+-illions	-illion	suffix	-illion	/i.ljɔ̃/
+-illon			Donne un nom commun diminutif d’un adjectif ou d’un adverbe.
+-im			Terminaison des mots français ayant conservé le suffixe du masculin pl
+-îmes	-re	suffix	one of the three main verb endings, along with -er and -ir	/ʁ/
+-in		suffix	forms adjectives indicating a quality; -ish, -ic	/ɛ̃/
+-ine	-in	suffix	forms adjectives indicating a quality; -ish, -ic	/ɛ̃/
+-ines	-in	suffix	forms adjectives indicating a quality; -ish, -ic	/ɛ̃/
+-ing		suffix	Used to form verbal nouns from verbs	/iŋ(ɡ)/
+-inge		suffix	Suffix found in nouns naming members of Germanic tribes or dynasties.	/ɛ̃ʒ/
+-inges	-inge	suffix	Suffix found in nouns naming members of Germanic tribes or dynasties.	/ɛ̃ʒ/
+-ings	-ing	suffix	Used to form verbal nouns from verbs	/iŋ(ɡ)/
+-ingue		suffix	Forming augmentatives, especially of adjectives	/ɛ̃ɡ/
+-ingues	-ingue	suffix	Forming augmentatives, especially of adjectives	/ɛ̃ɡ/
+-ino			Suffixe utilisé pour former les noms d’un fermion superpartenaire d’un
+-ins	-in	suffix	forms adjectives indicating a quality; -ish, -ic	/ɛ̃/
+-ion		suffix	-ion	/jɔ̃/
+-ions	-er	suffix	forms infinitives of first-conjugation verbs	/e/
+-iote			.
+-ique		suffix	forms adjectives from nouns: -ic, -ical, -ish, -ly	/ik/
+-iques	-ique	suffix	forms adjectives from nouns: -ic, -ical, -ish, -ly	/ik/
+-ir		suffix	forms the infinitives of many verbs	/iʁ/
+-ira	-ir	suffix	forms the infinitives of many verbs	/iʁ/
+-irai	-ir	suffix	forms the infinitives of many verbs	/iʁ/
+-iraient	-ir	suffix	forms the infinitives of many verbs	/iʁ/
+-irais	-ir	suffix	forms the infinitives of many verbs	/iʁ/
+-irait	-ir	suffix	forms the infinitives of many verbs	/iʁ/
+-iras	-ir	suffix	forms the infinitives of many verbs	/iʁ/
+-irent	-re	suffix	one of the three main verb endings, along with -er and -ir	/ʁ/
+-irez	-ir	suffix	forms the infinitives of many verbs	/iʁ/
+-iriez	-ir	suffix	forms the infinitives of many verbs	/iʁ/
+-irions	-ir	suffix	forms the infinitives of many verbs	/iʁ/
+-irons	-ir	suffix	forms the infinitives of many verbs	/iʁ/
+-iront	-ir	suffix	forms the infinitives of many verbs	/iʁ/
+-is		suffix	forms the first-person singular present indicative of -ir verbs	/i/
+-isation		suffix	-ization	/i.za.sjɔ̃/
+-isations	-isation	suffix	-ization	/i.za.sjɔ̃/
+-ise		suffix	-ise; forms abstract nouns	/iz/
+-isé			Morphème causatif, exprimant une transformation vers la notion exprimé
+-iser		suffix	-ise/-ize	/i.ze/
+-ises	-ise	suffix	-ise; forms abstract nouns	/iz/
+-isme		suffix	-ism	/ism/
+-ïsme		suffix	-ism; variant of -isme following vowels	/ism/
+-ismes	-isme	suffix	-ism	/ism/
+-ïsmes	-ïsme	suffix	-ism; variant of -isme following vowels	/ism/
+-iss-		infix	An infix found in most parts of the conjugation of regular -ir verbs.
+-issaient	-ir	suffix	forms the infinitives of many verbs	/iʁ/
+-issais	-ir	suffix	forms the infinitives of many verbs	/iʁ/
+-issait	-ir	suffix	forms the infinitives of many verbs	/iʁ/
+-issant	-ir	suffix	forms the infinitives of many verbs	/iʁ/
+-isse	-is	suffix	adjective-forming suffix, generally found attached to verbs	/i/
+-issent	-re	suffix	one of the three main verb endings, along with -er and -ir	/ʁ/
+-isses	-is	suffix	adjective-forming suffix, generally found attached to verbs	/i/
+-issez	-ir	suffix	forms the infinitives of many verbs	/iʁ/
+-issiez	-re	suffix	one of the three main verb endings, along with -er and -ir	/ʁ/
+-issime		suffix	suffix used to build absolute superlative forms of adjectives	/i.sim/
+-issimes	-issime	suffix	suffix used to build absolute superlative forms of adjectives	/i.sim/
+-issions	-re	suffix	one of the three main verb endings, along with -er and -ir	/ʁ/
+-issons	-ir	suffix	forms the infinitives of many verbs	/iʁ/
+-istan			.
+-iste		suffix	-ist	/ist/
+-ïste			.
+-istes	-iste	suffix	-ist	/ist/
+-istique		suffix	-istic	/is.tik/
+-istiques	-istique	suffix	-istic	/is.tik/
+-it	-re	suffix	one of the three main verb endings, along with -er and -ir	/ʁ/
+-ît	-re	suffix	one of the three main verb endings, along with -er and -ir	/ʁ/
+-itain			Suffixe permettant de former des gentilés.
+-itaine			Féminin de -itain.
+-ite		suffix	-itis	/it/
+-ité		suffix	alternative form of -té, giving a quality or characteristic of an adje	/i.te/
+-ites	-ite	suffix	-itis	/it/
+-ités	-ité	suffix	alternative form of -té, giving a quality or characteristic of an adje	/i.te/
+-îtes	-re	suffix	one of the three main verb endings, along with -er and -ir	/ʁ/
+-itif			.
+-ition			.
+-itud			. Sert à former des noms associés à des qualités.
+-itude		suffix	-itude	/i.tyd/
+-itudes	-itude	suffix	-itude	/i.tyd/
+-ium			Désigne un élément chimique (pour les métaux pour la plupart mais auss
+-ive		suffix	female equivalent of -if	/iv/
+-ives	-if	suffix	-ive; forms adjectives denoting characteristics or qualities	/if/
+-kini		suffix	-kini	/ki.ni/
+-l-		interfix	used to break up certain vowel sequences, when certain suffixes—partic
+-là		particle	that; always used with ce	/la/
+-lalie			Suffixe des mots en rapport avec le fait de dire des paroles dénuées d
+-latère			Suffixe ajoutant la notion de côté.
+-lâtre		suffix	-later (A worshipper of...)	/latʁ/
+-lâtrie		suffix	-latry	/la.tʁi/
+-lécithe		suffix	lecithal; relating to yolk	/le.sit/
+-lecte		suffix	-lect	/lɛkt/
+-lepsie			Attaque, crise.
+-lin			Suffixe nominal ou adjectival péjoratif ou diminutif.
+-lingue		suffix	-lingual	/lɛ̃ɡ/
+-lingues	-lingue	suffix	-lingual	/lɛ̃ɡ/
+-lite	-lithe	suffix	-lite; -lith	/lit/
+-lithe		suffix	-lite; -lith	/lit/
+-lithes	-lithe	suffix	-lite; -lith	/lit/
+-logie		suffix	-logy	/lɔ.ʒi/
+-logique		suffix	-logic; -logical	/lɔ.ʒik/
+-logiques	-logique	suffix	-logic; -logical	/lɔ.ʒik/
+-logiste		suffix	-logist	/lɔ.ʒist/
+-logistes	-logiste	suffix	-logist	/lɔ.ʒist/
+-logue		suffix	-logist	/lɔɡ/
+-logues	-logue	suffix	-logist	/lɔɡ/
+-lophe			Suffixe formant des mots relatif à l'aigrette, la houppe.
+-lude			Qui est relatif au jeu
+-lyse		suffix	-lysis	/liz/
+-lyses	-lyse	suffix	-lysis	/liz/
+-lytique			Relatif à la lyse, qui provoque la lyse.
+-machie			Suffixe servant à former des mots indiquant un rapport avec le combat.
+-man		suffix	used to form names of male professions or sportspersons	/man/
+-mancie		suffix	-mancy	/mɑ̃.si/
+-mane		suffix	-mane, -maniac; Used to form adjectives and nouns describing sufferers	/man/
+-manie		suffix	-mania
+-mans	-man	suffix	used to form names of male professions or sportspersons	/man/
+-maque			Suffixe servant à former des mots indiquant un rapport avec le combat.
+-mar			Suffixe argotique.
+-me		suffix	abbreviation of -ième when an ordinal number is written with Arabic or
+-mégalie			Suffixe servant à former des noms, et exprimant l’idée de grandeur.
+-mélie			En rapport avec un membre, les membres.
+-mélique			Sert à former, dans le domaine anatomique, des adjectifs qui ont trait
+-men	-man	suffix	used to form names of male professions or sportspersons	/man/
+-ménil			Suffixe employé pour former des toponymes.
+-ment		suffix	Attaches to an adjective in the feminine singular to form the correspo	/mɑ̃/
+-ment parlant			Pour parler d’un point de vue. En français courant, on utilise libreme
+-ments	-ment	suffix	forms nouns from verbs, usually indicating a resulting action or state	/mɑ̃/
+-mère		suffix	-merous	/mɛʁ/
+-mètre		suffix	-meter, -metre (multiple of a meter/metre)	/mɛtʁ/
+-mètres	-mètre	suffix	-meter, -metre (multiple of a meter/metre)	/mɛtʁ/
+-métrie		suffix	-metry	/me.tʁi/
+-métrique		suffix	-metric	/me.tʁik/
+-mnésie		suffix	-mnesia	/mne.zi/
+-mobile			Suffixe désignant un véhicule en mouvement.
+-mont		suffix	Forming a placename or a surname derived therefrom and denoting or con	/mɔ̃/
+-morphe		suffix	-morphic, -morphous	/mɔʁf/
+-morphes	-morphe	suffix	-morphic, -morphous	/mɔʁf/
+-morphique			En relation avec la forme ; qui a la forme de.
+-morphisme			Suffixe indiquant une idée de formation. suffixe inactif en tant que t
+-morphose			Sert à former des termes en lien avec un processus de transformation.
+-muche		suffix	Suffix added to the end of any word to make it more incomprehensible.	/myʃ/
+-mutatus			Suffixe indiquant qu’un nuage est le siège d'une transformation intern
+-mycine			Suffixe utilisé pour former des antibiotiques sécrétés par des bactéri
+-n-		interfix	Used to break up certain vowel sequences, for euphonic reasons.
+-naute		suffix	-naut	/not/
+-nautes	-naute	suffix	-naut	/not/
+-né			Suffixe de certains noms pour signifier que la qualité qu’ils exprimen
+-nik			Dénote une personne.
+-nome			Forme des substantifs relatifs à la loi.
+-nôme		suffix	-nomial	/nom/
+-nomie		suffix	-nomy	/nɔ.mi/
+-nose			Utilisé pour former des noms de maladies.
+-nyme			Variante du suffixe -onyme.
+-o		suffix	added to a clipped noun	/o/
+-o-		interfix	-o-	/o/
+-oc			; productif notamment en louchébem.
+-oche		suffix	Used to form nouns or adjectives.	/ɔʃ/
+-ocher			Suffixe verbal populaire à valeur dépréciative.
+-oches	-oche	suffix	Used to form nouns or adjectives.	/ɔʃ/
+-ode			Suffixe signifiant « semblable à ».
+-odon			Suffixe relatif aux dents.
+-odonte		suffix	-odont	/ɔ.dɔ̃t/
+-odontie			Sert à former des noms et des adjectifs en rapport avec des dents et u
+-odynie			Suffixe employé pour former des adjectifs ou noms communs ayant un rap
+-oïdal		N	(Suffixe d'adjectif) Qui est en forme de, qui a la forme de, qui resse
+-oïde		suffix	-oid	/ɔ.id/
+-oient		suffix	obsolete spelling of -aient	/ɛ/
+-oïque		suffix	-oic	/ɔ.ik/
+-oïques	-oïque	suffix	-oic	/ɔ.ik/
+-oir		suffix	A suffix used on verbs to form masculine words for objects or tools us	/waʁ/
+-oire		suffix	Suffix used to form adjectives matched to nouns ending in -ation (or i	/waʁ/
+-oires	-oire	suffix	Suffix used to form adjectives matched to nouns ending in -ation (or i	/waʁ/
+-oirs	-oir	suffix	A suffix used on verbs to form masculine words for objects or tools us	/waʁ/
+-ois		suffix	Used to form adjectives related to a particular country, region or cit	/wa/
+-oise			Suffixe servant à construire des mots féminins de gentilés sur la base
+-oises			Pluriel de -oise.
+-oison	-aison	suffix	forms feminine nouns of action from verbs	/ɛ.zɔ̃/
+-oisons	-oison	suffix	alternative form of -aison	/wa.zɔ̃/
+-ol		suffix	-ol	/ɔl/
+-ole		suffix	added to a noun to form a diminutive, or a depreciative form of that n	/ɔl/
+-oles	-ole	suffix	added to a noun to form a diminutive, or a depreciative form of that n	/ɔl/
+-olide			Suffixe nominal désignant les lactones.
+-olle			ou de .
+-oma		suffix	alternative form of -ome
+-ome		suffix	-oma	/ɔm/
+-omes	-ome	suffix	-oma	/ɔm/
+-on		suffix	forms diminutives of things, including some animals	/ɔ̃/
+-one			Suffixe servant à former des substantifs dans les domaines de la chimi
+-onium		suffix	-onium	/ɔ.njɔm/
+-onne	-on	suffix	forms diminutives of things, including some animals	/ɔ̃/
+-onner			Suffixe verbal fréquentatif.
+-onnes	-on	suffix	forms adjectives of characteristic	/ɔ̃/
+-ons	-er	suffix	forms infinitives of first-conjugation verbs	/e/
+-ont			Terminaison verbale indiquant la 3 personne du pluriel aux présents in
+-onyme		suffix	-onymous (having a specified number or type of names)	/ɔ.nim/
+-onymes	-onyme	suffix	-onymous (having a specified number or type of names)	/ɔ.nim/
+-opsone			Suffixe permettant de créer les noms désignant un type de marché selon
+-oque			Suffixe nominal attribuant une valeur péjorative.
+-orama			Suffixe des mots lié à la vue, au fait de voir, en particulier quand i
+-oresse	-eur	suffix	forms masculine agent nouns from verbs (some of which are also used as	/œʁ/
+-orexie			Indique un rapport avec l’appétit.
+-orium			Suffixe locatif.
+-os	-o	suffix	added to a clipped noun	/o/
+-ose		suffix	-osis, a functional disease or condition	/oz/
+-oses	-ose	suffix	-osis, a functional disease or condition	/oz/
+-osis			-ose (pour les maladies).
+-osité		suffix	-osity	/o.zi.te/
+-osités	-osité	suffix	-osity	/o.zi.te/
+-ot		suffix	forms the diminutive of certain words; often the meaning changes unpre	/o/
+-ote	-o	suffix	added to a clipped adjective	/o/
+-oter		suffix	forms verbs from other verbs or sometimes nouns, with a diminutive or 	/ɔ.te/
+-otes	-o	suffix	added to a clipped adjective	/o/
+-otin			Suffixe péjoratif.
+-ots	-ot	suffix	forms the diminutive of certain words; often the meaning changes unpre	/o/
+-otte	-ot	suffix	forms the diminutive of adjectives	/o/
+-otter	-oter	suffix	forms verbs from other verbs or sometimes nouns, with a diminutive or 	/ɔ.te/
+-ottes	-ot	suffix	forms the diminutive of adjectives	/o/
+-ou			Utilisé pour former des diminutifs.
+-ouille			Donne une note plaisante, populaire, argotique, diminutive voire affec
+-ouiller			Suffixe verbal diminutif et familier.
+-ounet			Variation enfantine du diminutif -et, et comme lui sert à la formation
+-ounette			Variation enfantine du diminutif -ette, qui sert à la formation :
+-oure			Suffixe indiquant un rapport avec la queue.
+-ouse		suffix	alternative spelling of -ouze	/uz/
+-ouz	-ouze	suffix	forms colloquial or slang feminine forms of nouns	/uz/
+-ouze	-ouse	suffix	alternative spelling of -ouze	/uz/
+-ouzes	-ouze	suffix	forms colloquial or slang feminine forms of nouns	/uz/
+-oyer		suffix	a suffix used to form some verbs, often with factitive effect	/wa.je/
+-page			Suffixe indiquant un lien, une soudure.
+-pare			Utilisé pour former des noms correspondant à une notion de naissance, 
+-pareunie			Relatif à l'accouplement.
+-pathe		suffix	-path	/pat/
+-pathes	-pathe	suffix	-path	/pat/
+-pathie		suffix	-pathy	/pa.ti/
+-pathies	-pathie	suffix	-pathy	/pa.ti/
+-pause		suffix	-pause	/poz/
+-pède		suffix	-pedal (having a specified number or type of feet)	/pɛd/
+-pèdes	-pède	suffix	-pedal (having a specified number or type of feet)	/pɛd/
+-pédie		suffix	-pedalism	/pe.di/
+-pédies	-pédie	suffix	-pedalism	/pe.di/
+-pénie		suffix	-penia	/pe.ni/
+-pète			Qui va vers quelque chose.
+-pexie			Suffixe exprimant l’idée de fixation dans l’organisme.
+-phage		suffix	-phage	/faʒ/
+-phagie		suffix	-phagy	/fa.ʒi/
+-phagies	-phagie	suffix	-phagy	/fa.ʒi/
+-phane			Forme des substantifs relatifs à l'apparence.
+-phanie			Utilisé dans des mots en rapport avec l’idée de « montrer, laisser voi
+-phase			Désigne l’idée de phase.
+-phémie			Exprime l’idée de parole.
+-phène			Forme des noms relatifs aux apparitions. Ce qui semble être, l'apparen
+-phile		suffix	-philic	/fil/
+-philes	-phile	suffix	-philic	/fil/
+-philie		suffix	-philia	/fi.li/
+-philies	-philie	suffix	-philia	/fi.li/
+-philiste			Synonyme de -phile.
+-phobe		suffix	-phobic (forms adjectives)
+-phobes	-phobe	suffix	-phobic (forms adjectives)
+-phobie		suffix	-phobia	/fɔ.bi/
+-phobies	-phobie	suffix	-phobia	/fɔ.bi/
+-phone		suffix	forming adjectives: -phone (speaking a specific language)	/fɔn/
+-phonie			Sert à former des mots en rapport à la voix, la parole, au fait d'écou
+-phonique			Sert à transformer en adjectif certains mots se terminant par le suffi
+-phore		suffix	-phore	/fɔʁ/
+-phores	-phore	suffix	-phore	/fɔʁ/
+-phrénie			Suffixe utilisé pour former un nom féminin en rapport avec l’esprit, l
+-phthore			Suffixe qui indique l’idée de corruption, d’atteinte à l’intégrité.
+-phylle		suffix	-phyllous	/fil/
+-phylles	-phylle	suffix	-phyllous	/fil/
+-physe			Suffixe indiquant un lien avec la croissance, le développement ou la f
+-phyte			Relatif aux végétaux.
+-pithèque			Utilisé pour former des noms de singes, d’anthropoïdes, et d’ancêtres 
+-plasie			Suffixe indiquant une relation avec la croissance ou formation.
+-plasme			Indique une matière.
+-plastie		suffix	-plasty	/plas.ti/
+-plasties	-plastie	suffix	-plasty	/plas.ti/
+-ple		suffix	-ple (“-polis”)	/pl/
+-plégie			Suffixe servant à former des noms de paralysie.
+-plégique			Sert à former des substantifs désignant des personnes atteintes d’une 
+-plex			Comprenant un nombre de partie.
+-ploitation			Permet de former des mots désignant des films créés pour l’exploitatio
+-pode		suffix	-podal (having a specified number or type of feet)	/pɔd/
+-podes	-pode	suffix	-podal (having a specified number or type of feet)	/pɔd/
+-podie		suffix	-pody	/pɔ.di/
+-podies	-podie	suffix	-pody	/pɔ.di/
+-poïèse			Suffixe indiquant l’idée de création.
+-pole		suffix	-polis	/pɔl/
+-poles	-pole	suffix	-polis	/pɔl/
+-ponie			Sert à former des mots en rapport à le labeur et la peine, en particul
+-port			Forme des noms de lieu aménagé techniquement pour accueillir des appar
+-potent			Suffixe adjectival indiquant une capacité, une puissance ou une facult
+-ptère		suffix	-pteran or -pterous	/ptɛʁ/
+-ptile		suffix	-ptile (leaf)	/ptil/
+-ptiles	-ptile	suffix	-ptile (leaf)	/ptil/
+-ptose			Relatif à une chute (au sens propre ou figurée).
+-punk		suffix	-punk	/pœŋk/
+-punks			Pluriel de -punk.
+-pyge			Relatif aux fesses.
+-quin		suffix	a suffix forming masculine nouns, originally diminutives, occurring es	/kɛ̃/
+-quins	-quin	suffix	a suffix forming masculine nouns, originally diminutives, occurring es	/kɛ̃/
+-ra	-re	suffix	one of the three main verb endings, along with -er and -ir	/ʁ/
+-rachie			Présence anormale d'élément physiologique dans le liquide cérébro-spin
+-rai	-re	suffix	one of the three main verb endings, along with -er and -ir	/ʁ/
+-raient	-re	suffix	one of the three main verb endings, along with -er and -ir	/ʁ/
+-rais	-re	suffix	one of the three main verb endings, along with -er and -ir	/ʁ/
+-rait	-re	suffix	one of the three main verb endings, along with -er and -ir	/ʁ/
+-rama			.
+-ras	-re	suffix	one of the three main verb endings, along with -er and -ir	/ʁ/
+-re		suffix	one of the three main verb endings, along with -er and -ir	/ʁ/
+-rez	-re	suffix	one of the three main verb endings, along with -er and -ir	/ʁ/
+-rhize			Suffixe employé pour former des mots ayant un rapport avec une racine.
+-rhodon			Suffixe des mots en rapport avec la rose.
+-rice	-eur	suffix	forms masculine agent nouns from verbs (some of which are also used as	/œʁ/
+-rices			Pluriel de -rice.
+-riez	-re	suffix	one of the three main verb endings, along with -er and -ir	/ʁ/
+-rions	-re	suffix	one of the three main verb endings, along with -er and -ir	/ʁ/
+-rons	-re	suffix	one of the three main verb endings, along with -er and -ir	/ʁ/
+-ront	-re	suffix	one of the three main verb endings, along with -er and -ir	/ʁ/
+-rragie			Sert à la construction de substantifs féminins, exprime l’idée d’écoul
+-rraphie			Sert à la construction de substantifs exprimant la suture de la plaie 
+-rrhée		suffix	-rrhea	/ʁe/
+-rrhées	-rrhée	suffix	-rrhea	/ʁe/
+-rrhize			.
+-rupt			Suffixe toponymique vosgien désignant un ru « petit cours d'eau, ruiss
+-s		suffix	Used to form the regular plurals of most nouns and adjectives.
+-san			Titre honorifique pour un Japonais ou pour la personne dont des Japona
+-saure		suffix	-saur	/sɔʁ/
+-saures	-saure	suffix	-saur	/sɔʁ/
+-scaphe			Suffixe qui donne l’idée d’embarcation.
+-scope		suffix	-scope	/skɔp/
+-scopes	-scope	suffix	-scope	/skɔp/
+-scopie		suffix	-scopy	/skɔ.pi/
+-sème		suffix	-semous
+-sèmes	-sème	suffix	-semous
+-sémie			Qui est lié au sens, à la sémantique.
+-sémique			Qualifie une propriété rattachée au sens.
+-sion	-ation	suffix	Used to indicate action, condition, result or effect; -ation	/a.sjɔ̃/
+-sme			utilisé après y.
+-some			Suffixe qui exprime un rapport avec le corps.
+-somie			Suffixe servant à former des noms indiquant le nombre d'exemplaires d’
+-sperme		suffix	-spermous	/spɛʁm/
+-spermes	-sperme	suffix	-spermous	/spɛʁm/
+-spermie		noun	-spermia	/spɛʁ.mi/
+-spermies	-spermie	noun	-spermia	/spɛʁ.mi/
+-sphère		suffix	-sphere	/sfɛʁ/
+-stan			Suffixe employé pour composer des noms de contrées, de pays sur la bas
+-stat		suffix	-stat
+-stats	-stat	suffix	-stat
+-stérone			Suffixe des hormones stéroïdiennes.
+-sthan			.
+-stome			Suffixe des mots en rapport avec la bouche.
+-stomie			Élément formant du vocabulaire médical désignant une affection en rapp
+-style		suffix	-style	/stil/
+-styles	-style	suffix	-style	/stil/
+-t	-oir	suffix	A suffix forming infinitives of some verbs.	/waʁ/
+-t-		interfix	an interfix, liaison or linking consonant used in inversion constructi	/t/
+-taphe			Forme des substantifs relatifs au fait d'enterrer.
+-taxie			Suffixe employé pour former des noms communs ayant un rapport avec un 
+-te		suffix	forms result nouns from -dre and a few other third-group verbs
+-té		suffix	-ty (suffix used to form nouns from adjectives, often denoting a quali	/te/
+-tech			Qui est lié à l’innovation technologique.
+-technie			Suffixe utilisé pour former des noms d'arts de sciences.
+-ter			Correspond à -er et s'utilise pour certains radicaux se terminant par 
+-tes	-te	suffix	forms result nouns from -dre and a few other third-group verbs
+-teur			Si le suffixe -tion est celui d'une action, -teur sert à former des no
+-teurice			Utilisé pour former des néologismes ne marquant pas le genre pour les 
+-teurs		flex-suf	Pluriel de -teur.
+-thèque		suffix	furniture where things are stored	/tɛk/
+-thèques	-thèque	suffix	furniture where things are stored	/tɛk/
+-therme			Forme des adjectifs relatifs à la chaleur, la température.
+-thermie			Forme des substantifs féminins relatifs à la chaleur, la température.
+-thermique		suffix	-thermic; -thermal	/tɛʁ.mik/
+-thermiques	-thermique	suffix	-thermic; -thermal	/tɛʁ.mik/
+-thon			Suffixe nominal désignant un évènement caractérisé par l’endurance qu’
+-tifs		flex-suf	Masculin pluriel de -tif.
+-tion		suffix	alternative form of -ation: Used to indicate action, condition, result	/sjɔ̃/
+-tions	-tion	suffix	alternative form of -ation: Used to indicate action, condition, result	/sjɔ̃/
+-tique			Suffixe servant à créer des mots féminins ayant rapport avec l’électro
+-tive		flex-suf	Féminin singulier de -tif.
+-tives		flex-suf	Féminin pluriel de -tif.
+-tome			Suffixe des mots en relation avec une section, une coupure.
+-tomie		suffix	-tomy	/tɔ.mi/
+-tomies	-tomie	suffix	-tomy	/tɔ.mi/
+-tope			Suffixe signifiant lieu. Sert à former, divers mots du langage scienti
+-toxie			Forme un nom relatif à la toxicité.
+-trice		suffix	female equivalent of -teur; -trix	/tʁis/
+-trices	-trice	suffix	female equivalent of -teur; -trix	/tʁis/
+-troche			Suffixe servant à former des noms désignant des couronnes ou bandes de
+-tron			Sert à suffixer des mots en rapport avec des instruments scientifiques
+-trope			Qui se tourne vers le mot préfixé : héliotrope.
+-trophe		suffix	-trophic	/tʁɔf/
+-trophes	-trophe	suffix	-trophic	/tʁɔf/
+-trophie		suffix	-trophy	/tʁɔ.fi/
+-trophies	-trophie	suffix	-trophy	/tʁɔ.fi/
+-trophisme			Suffixe des mots relatifs à la croissance, au développement d'un organ
+-tropisme			Suffixe des mots relatifs à l’affinité d'un organisme avec quelque cho
+-tude			.
+-type			Forme des substantifs relatifs aux empreintes (d'imprimerie, photograp
+-typie			Forme des substantifs féminins relatifs aux empreintes (d'imprimerie, 
+-u		suffix	forms adjectives having the sense of ‘having quality of, being provide	/y/
+-uche			Suffixe formateur de mots argotiques, familier ou populaires à valeur 
+-ue	-u	suffix	forms adjectives having the sense of ‘having quality of, being provide	/y/
+-ues	-u	suffix	forms adjectives having the sense of ‘having quality of, being provide	/y/
+-ueuse	-ueux	suffix	alternative form of -eux	/ɥø/
+-ueuses	-ueux	suffix	alternative form of -eux	/ɥø/
+-ueux	-eux	suffix	-ous, -y	/ø/
+-ule		suffix	-ule	/yl/
+-um			Suffixe qui sert à créer des noms, généralement à caractère scientifiq
+-ûmes	-oir	suffix	A suffix forming infinitives of some verbs.	/waʁ/
+-ure		suffix	forms nouns describing the result or product of an action	/yʁ/
+-urent	-oir	suffix	A suffix forming infinitives of some verbs.	/waʁ/
+-ures	-ure	suffix	forms nouns describing the result or product of an action	/yʁ/
+-urgie			Suffixe nominal indiquant une technique, méthode pour travailler ou in
+-urgique			Suffixe adjectival indiquant une relation avec une technique, une méth
+-urie			Utilisé pour former des mots en rapport avec l’urine.
+-us	-u	suffix	forms adjectives having the sense of ‘having quality of, being provide	/y/
+-usse	-oir	suffix	A suffix forming infinitives of some verbs.	/waʁ/
+-ussent	-oir	suffix	A suffix forming infinitives of some verbs.	/waʁ/
+-usses	-oir	suffix	A suffix forming infinitives of some verbs.	/waʁ/
+-ussiez	-oir	suffix	A suffix forming infinitives of some verbs.	/waʁ/
+-ussions	-oir	suffix	A suffix forming infinitives of some verbs.	/waʁ/
+-ut	-oir	suffix	A suffix forming infinitives of some verbs.	/waʁ/
+-ût	-oir	suffix	A suffix forming infinitives of some verbs.	/waʁ/
+-ûtes	-oir	suffix	A suffix forming infinitives of some verbs.	/waʁ/
+-valent			A valeur de .
+-ve			Suffixe pour des noms communs féminins.
+-ves			Pluriel de -ve.
+-ville		suffix	-ville	/vil/
+-viller	-willer	suffix	placename suffix found in Alsace, Lorraine, and adjacent areas of east	/vi.lɛʁ/
+-voque			Relatif à une voie, un canal de transmission ou une méthode d’interpré
+-vore		suffix	-vore	/vɔʁ/
+-vores	-vore	suffix	-vore	/vɔʁ/
+-weiler	-willer	suffix	placename suffix found in Alsace, Lorraine, and adjacent areas of east	/vi.lɛʁ/
+-weiller	-willer	suffix	placename suffix found in Alsace, Lorraine, and adjacent areas of east	/vi.lɛʁ/
+-wihr	-willer	suffix	placename suffix found in Alsace, Lorraine, and adjacent areas of east	/vi.lɛʁ/
+-willer		suffix	placename suffix found in Alsace, Lorraine, and adjacent areas of east	/vi.lɛʁ/
+-woman	-man	suffix	used to form names of male professions or sportspersons	/man/
+-womans	-woman	suffix	used to form the names of female sportspersons or professions	/wo.man/
+-women	-woman	suffix	used to form the names of female sportspersons or professions	/wo.man/
+-x		suffix	Used to form the regular plurals of nouns and adjectives in -au and -e
+-x gender-neutral	-x	suffix	forms the gender-neutral of adjectives and nouns	/ks/
+-xe			Utilisé pour former des néologismes ne marquant pas le genre pour les 
+-xion	-ation	suffix	Used to indicate action, condition, result or effect; -ation	/a.sjɔ̃/
+-xs	-x	suffix	forms the gender-neutral of adjectives and nouns	/ks/
+-xyle			Qui est lié au bois.
+-y			Suffixe toponymique fréquent dans le nord de la France.
+-yle			Suffixe employé en nomenclature chimique pour désigner diverses entité
+-yne		suffix	-yne	/in/
+-yste			Variante de -iste pour certains mots se terminant par y.
+-z	-x	suffix	forms the gender-neutral of adjectives and nouns	/ks/
+-z-	z'	infix	A prefix used to represent a nonstandard liaison within a plural noun 	/z‿/
+-zoaire		N	Désigne les grandes divisions du règne animal.
+-zoaires		N	Pluriel de -zoaire. Désigne les grandes divisions du règne animal.
+-zoïde			Relatif aux zooïdes.
+-zygote			Qui concerne l’œuf fécondé.
+.44			Type de pistolet Magnum.
+.45			Munition de 0,45 pouces de diamètre.
+.45s			Pluriel de .45.
+.exe			Fichier exécutable, suffixé par .exe sous MS-DOS, Windows, etc.
+.NET			Framework de Microsoft pour rendre des applications facilement portabl
+.onscrit			Élève de première année avant le baptême de la promotion
+.onscrite			Élève de première année avant le baptême de la promotion
+.onscrites			Pluriel de .onscrite.
+.onscrits			Pluriel de .onscrit.
+0	⠼	num	0
+0-day			Variante de zero day.
+0-days			Pluriel de 0-day.
+0.9			Cocaïne.
+00			Échelle correspondant au rapport 1:76.
+01		NP	Valeur (alphanumérique) du  "Code Officiel Géographique" pour le dépar
+02		NP	Valeur (alphanumérique) du  "Code Officiel Géographique" pour le dépar
+03		NP	Valeur (alphanumérique) du  "Code Officiel Géographique" pour le dépar
+04		NP	Valeur (alphanumérique) du  "Code Officiel Géographique" pour le dépar
+05		NP	Valeur (alphanumérique) du  "Code Officiel Géographique" pour le dépar
+06		noun	mobile phone number, cellphone number	/ze.ʁo sis/
+07		NP	Valeur (alphanumérique) du  "Code Officiel Géographique" pour le dépar
+08		NP	Valeur (alphanumérique) du  "Code Officiel Géographique" pour le dépar
+09		N	Numéro du département de l'Ariège.
+1	⠡	num	1
+1 500 mètres			Épreuve d’athlétisme qui consiste à courir le plus rapidement possible
+1 Chroniques		name	1 Chronicles
+1 Corinthiens		name	1 Corinthians
+1 Jean		name	1 John
+1 Maccabées		name	1 Maccabees	/œ̃ ma.ka.be/
+1 Pierre		name	1 Peter
+1 Rois		name	1 Kings
+1 Samuel		name	1 Samuel
+1 sur 5			Variante orthographique de un sur cinq.
+1 Thessaloniciens		name	1 Thessalonians	/œ̃ tɛ.sa.lɔ.ni.sjɛ̃/
+1 Timothée		name	1 Timothy
+1,1-diméthylhydrazine			(nom UICPA) Synonyme de .
+1,2 bis-(3-méthoxycarbonyl-2-thiouréido) benzène			Synonyme de méthylthiophanate.
+1,2,3-tris-nitrooxy-propane			(nom UICPA) Synonyme de nitroglycérine ().
+1,2-diazine			Synonyme de pyridazine.
+1,2-dichloropropane			Substance phytosanitaire, de formule chimique , à usage de nématicide 
+1,3,7-triméthylxanthine			Alcaloïde, dérivé triméthylé de la xanthine et principe actif du café 
+1,3-diazine			Synonyme de pyrimidine.
+1,3-dichloropropène			Substance phytosanitaire, de formule chimique , à usage de nématicide 
+1,4-diazine			Synonyme de pyrazine.
+1,7-diméthylxanthine			Paraxanthine.
+1-benzazole			Composé hétérocyclique aromatique de formule brute , constitué d’un cy
+1-DDOL			Abréviation de 1-dodécanol.
+1-dodécanol			Phéromone de synthèse, de formule brute et utilisé comme moyen de lutt
+1-hexadécanol			Isomère de position de l’hexadécanol, de formule , où le groupe foncti
+1-méthyl-2,4,6-trinitrobenzène			Synonyme de trinitrotoluène ().
+1-octadécanol			Isomère de position de l’octadécanol, de formule , où le groupe foncti
+1-TDOL			Abréviation de 1-tétradécanol.
+1-tétradécanol			Phéromone de synthèse, de formule brute et utilisé comme moyen de lutt
+10			Numéral en chiffres arabes du nombre dix, en notation décimale. Selon 
+10 000 mètres			Épreuve d’athlétisme qui consiste à courir le plus vite possible une d
+10 Downing Street			Résidence du premier ministre britannique, à Londres.
+10 downing street		NP	Résidence du premier ministre britannique, à Londres.
+100		prep	nonstandard spelling of sans (“without, -less”)	/sɑ̃/
+100 balles et un Mars			Expression servant à souligner le caractère déraisonnable (réel ou per
+100 m			Abréviation de 100 mètres.
+100 mètres		noun	100 metres	/sɑ̃ mɛtʁ/
+100 mètres haies		LocN	Épreuve d'athlétisme réservée aux femmes qui consiste à courir une dis
+100 pour cent			.
+100 premiers jours			Période suivant l’arrivée d’un nouveau dirigeant après laquelle seulem
+1000-Club			Variante orthographique de Mille-Club.
+1000-Clubs			Pluriel de 1000-Club.
+10000 mètres		LocN	Épreuve d'athlétisme qui consiste à courir le plus vite possible une d
+1000000000000e			Billionième (ordinal).
+1000000000000es			Pluriel de {{lien|1000000000000|fr}}.
+1000000000e			Milliardième (ordinal).
+1000000000es			Pluriel de {{lien|1000000000|fr}}.
+1000000e			Millionième (ordinal).
+1000000es			Pluriel de {{lien|1000000|fr}}.
+100000e			Cent-millième (ordinal).
+100000es			Pluriel de {{lien|100000|fr}}.
+10000e			Dix-millième (ordinal).
+10000es			Pluriel de {{lien|10000|fr}}.
+1000Base-T			Norme aussi appelée gigabit-ethernet qui est une évolution de l’ethern
+1000base-t		N	Norme aussi appelée gigabit-ethernet qui est une évolution de l'ethern
+1000BaseT			Variante orthographique de 1000Base-T.
+1000baset		N	Variante orthographique de 1000Base-T.
+1000e		adj	abbreviation of millième (thousandth)	/mi.ljɛm/
+1000è	1000e	adj	abbreviation of millième (thousandth)	/mi.ljɛm/
+1000ème	1000e	adj	abbreviation of millième (thousandth)	/mi.ljɛm/
+1000es			Pluriel de {{lien|1000|fr}}.
+1000ième	1000e	adj	abbreviation of millième (thousandth)	/mi.ljɛm/
+100Base-T			Terme pour n'importe lequel des standards 100 Mbit/s sur paire torsadé
+100base-t		N	Terme pour n'importe lequel des standards 100 Mbit/s sur paire torsadé
+100Base-T4			Câblage pouvant être utilisé en topologie étoile ou sous forme de bus 
+100base-t4		N	Câblage pouvant être utilisé en topologie étoile ou sous forme de bus 
+100Base-TX			Mis au point pour l'élaboration du fast ethernet 100Base-T en extrapol
+100base-tx		N	Mis au point pour l'élaboration du fast ethernet 100Base-T en extrapol
+100e		adj	abbreviation of centième (“hundredth”)	/sɑ̃.tjɛm/
+100ème	100e	adj	abbreviation of centième (“hundredth”)	/sɑ̃.tjɛm/
+100es			Pluriel de {{lien|100|fr}}.
+100ième	100e	adj	abbreviation of centième (“hundredth”)	/sɑ̃.tjɛm/
+100ne			.
+100nes			Pluriel de {{lien|100|fr}}.
+104			Modèle automobile de la marque Peugeot.
+105			Numéral en chiffres arabes du nombre cent-cinq, en notation décimale. 
+107 ans			Très longtemps.
+107ème			Cent-septième.
+10BASE-F			Standard Ethernet 10 Mbit/s pour fibre optique.
+10Base-T			Type de câblage destiné à remplacer les câblages en 10Base5 ou 10Base2
+10base-t		N	Type de câblage destiné à remplacer les câblage en 10Base5 ou 10Base2.
+10Base2			Type de câblage utilisé dans les réseaux informatiques. Le câblage 10B
+10base2		N	Type de câblage utilisé dans les réseaux informatiques. Le câblage 10B
+10Base5			Mis au point pour l'élaboration de l'ethernet, le câblage 10Base5 util
+10base5		N	Mis au point pour l'élaboration de l'ethernet, le câblage 10Base5 util
+10bre			Décembre.
+10e		adj	tenth, 10ᵗʰ; abbreviation of dixième	/di.zjɛm/
+10ème			Dixième.
+10es		flex-adj	Dixièmes.
+10ne			.
+10nes			Pluriel de {{lien|10|fr}}.
+10o		adv	10th (abbreviation of decimo)	/de.si.mo/
+11			Numéral en chiffres arabes du nombre onze, en notation décimale. Selon
+11 Septembre			Les .
+11 septembre			Les .
+11,43			Ce projectile de 11,43 millimètres de diamètre.
+11,43 mm			Calibre de 11,43 millimètres en diamètre, soit exactement 0,45 pouce a
+11-Septembre			Les .
+11-septembre			Les .
+11.561 RP			Carbétamide.
+110 mètres haies		noun	110 meters hurdles	/sɑ̃.di mɛtʁ ɛ/
+11e		adj	11th	/ɔ̃.zjɛm/
+11es		flex-adj	onzièmes.
+12			Numéral en chiffres arabes du nombre douze, en notation décimale. Selo
+12 coups de minuit	douze coups de minuit	noun	the twelve strokes of midnight	/duz ku d(ə) mi.nɥi/
+12 nuits de Noël			Période de douze jours allant de Noël au Baptême du Christ dans le cal
+12,7			Ce projectile lui-même.
+120			Pièce d'artillerie (mortier ou canon) qui tire des projectiles de 120 
+120-cellules			Polychore construit à partir de 120 octaèdres.
+12e		adj	12th	/du.zjɛm/
+12es		flex-adj	douzièmes.
+12ne			.
+12nes			Pluriel de {{lien|12|fr}}.
+13			Numéral en chiffres arabes du nombre treize, en notation décimale. Sel
+130			Numéral en chiffres arabes du nombre cent-trente, en notation décimale
+1312			Synonyme de ACAB.
+1337			Numéral en chiffres arabes du nombre mille-trois-cent-trente-sept, en 
+13e		adj	13th	/tʁɛ.zjɛm/
+13es		flex-adj	treizièmes.
+14			Numéral en chiffres arabes du nombre quatorze, en notation décimale. S
+14 Juillet			Fête nationale française.
+14 juillet			Fête nationale française.
+14 Juillets			Pluriel de 14 Juillet.
+14 juillets			Pluriel de 14 juillet.
+14-18			Première Guerre mondiale.
+14-Juillet			Fête nationale française.
+1492			Numéral en chiffres arabes du nombre mille-quatre-cent-quatre-vingt-do
+14e		adj	14th	/ka.tɔʁ.zjɛm/
+14es		flex-adj	quatorzièmes.
+15		N	Quinze. En représentation romaine « XV ».
+15 jours			Période de deux semaines.
+15 Mai			Allusion à la journée du 15 mai 1848 à Paris, où eut lieu notamment l’
+150 mètres			Épreuve d’athlétisme qui consiste à faire un sprint le plus rapidement
+1500 mètres		LocN	Épreuve d'athlétisme qui consiste à courir le plus rapidement possible
+155			Numéral en chiffres arabes du nombre cent-cinquante-cinq, en notation 
+15e		adj	15th	/kɛ̃.zjɛm/
+15es		flex-adj	quinzièmes.
+15ne			.
+15nes			Pluriel de {{lien|15|fr}}.
+16			Numéral en chiffres arabes du nombre seize, en notation décimale. Selo
+16-cellules			Polychore construit à partir de 16 tétraèdres.
+16e		adj	16th	/sɛ.zjɛm/
+16e république soviétique			Vassal de l’URSS (1922-1991). Pays sous le contrôle militaire ou diplo
+16ème			Seizième.
+16èmes			Pluriel de 16.
+16es		flex-adj	seizièmes.
+16es de finale	seizième de finale	noun	round of 32, round of thirty two, last 32, (nonstandard) thirty second
+17			Numéral en chiffres arabes du nombre dix-sept, en notation décimale. S
+17 cm			Format des disques vinyl 45 tours, correspondant à leur diamètre.
+17.623 RP			Oxadiazon.
+1789			Numéral en chiffres arabes du nombre mille sept cent quatre-vingt-neuf
+17e		adj	17th	/di.sɛ.tjɛm/
+17e parallèle			Parallèle dont la latitude est de 17 degrés, nord ou sud.
+17ème			Dix-septième.
+17èmes			Pluriel de 17.
+17es		flex-adj	dix-septièmes.
+18			Numéral en chiffres arabes du nombre dix-huit, en notation décimale. S
+18 brumaire			Coup d’État en France du 9 novembre 1799 (18 brumaire an VIII) organis
+18 trous			Parcours de golf comportant 18 trous.
+180			Numéral en chiffres arabes du nombre cent-quatre-vingts, en notation d
+1830			Année de la Révolution de Juillet, qui en France mit fin à la Restaura
+1848			Année de la Révolution dite de Février, qui en France mit fin à la Mon
+1867			Numéral en chiffres arabes du nombre mille huit cent soixante-sept, en
+18e		adj	18th	/di.z‿ɥi.tjɛm/
+18ème			Dix-huitième.
+18èmes			Pluriel de 18.
+18es		flex-adj	dix-huitièmes.
+19			Numéral en chiffres arabes du nombre dix-neuf, en notation décimale. S
+1900			Numéral en chiffres arabes du nombre mille neuf cents, en notation déc
+1929			Numéral en chiffres arabes du nombre mille-neuf-cent-vingt-neuf, en no
+1968			Numéral en chiffres arabes du nombre mille-neuf-cent-soixante-huit, en
+1982			Numéral en chiffres arabes du nombre mille neuf cent quatre-vingt-deux
+1984			Numéral en chiffres arabes du nombre mille neuf cent quatre-vingt-quat
+19e		adj	19th	/diz.nœ.vjɛm/
+19ème			Dix-neuvième.
+19èmes			Pluriel de 19.
+19es		flex-adj	dix-neuvièmes.
+1er		adj	abbreviation of premier (“first”): 1st	/pʁə.mje/
+1er Mai			Jour férié consacré à la Fête du Travail.
+1er mai			Jour férié consacré à la Fête du Travail.
+1ère		adj	feminine singular of 1er; alternative form of 1re; abbreviation of pre
+1ère classe			Soldat de première classe.
+1ères	1ère	noun	abbreviation of première
+1ers		adj	masculine plural of 1er
+1FN			Première forme normale : relation d'une base de données dont tous les 
+1o		adv	1st (abbreviation of primo)	/pʁi.mo/
+1re		adj	feminine singular of 1er	/pʁə.mjɛʁ/
+1re classe			Soldat de première classe.
+1re personne		LocN	Variante abrégée de première personne.
+1res		adj	feminine plural of 1er
+1T-SRAM			Type de mémoire vive à un transistor.
+1X			Vitesse de lecture et de gravure de disque. Elle vaut 150 ko/s pour le
+2		prep	alternative form of de	/dø/
+2 C.V.			Deux-chevaux.
+2 Chevaux			Modèle de véhicule automobile de la marque Citroën, la 2CV.
+2 Chroniques		name	2 Chronicles
+2 Corinthiens		name	2 Corinthians	/dø kɔ.ʁɛ̃.tjɛ̃/
+2 CV	2CV	noun	synonym of deux-chevaux	/dø.ʃ(ə).vo/
+2 de tension	deux de tension	noun	unenergetic person, slug	/dø də tɑ̃.sjɔ̃/
+2 en 1			Long métrage composé d’images issues de deux autres films différents.
+2 Jean		name	2 John
+2 Maccabées		name	2 Maccabees	/dø ma.ka.be/
+2 parmi 5 entrelacé			Type de code-barres.
+2 parmi 5 entrelacés			Pluriel de 2 parmi 5 entrelacé.
+2 Pierre		name	2 Peter
+2 Rois		name	2 Kings
+2 Samuel		name	2 Samuel
+2 sur 4			Pari hippique consistant à essayer de trouver deux chevaux sur les qua
+2 sur 5			Variante orthographique de deux sur cinq.
+2 Thessaloniciens		name	2 Thessalonians	/dø tɛ.sa.lɔ.ni.sjɛ̃/
+2 Timothée		name	2 Timothy	/dø ti.mɔ.te/
+2 tone			Sous-genre du ska de la fin des années 1970.
+2,2’-iminodi(éthylamine)			Synonyme de .
+2,3,4,5,6-pentachlorobiphényle			Composé organique dérivé pentachloré du biphényle de formule brute .
+2,3,4,5-tétrachlorobiphényle			Composé organique dérivé tétrachloré du biphényle de formule brute .
+2,3,4,6-tétrachlorobiphényle			Composé organique dérivé tétrachloré du biphényle de formule brute .
+2,3,4-trichlorobiphényle			Composé organique dérivé trichloré du biphényle de formule brute .
+2,3,5,6-tétrachlorobiphényle			Composé organique dérivé tétrachloré du biphényle de formule brute .
+2,3,5-trichlorobiphényle			Composé organique dérivé trichloré du biphényle de formule brute .
+2,3,6-TBA			Substance phytosanitaire, de formule chimique , à usage d'herbicide co
+2,3,6-trichlorobiphényle			Composé organique dérivé trichloré du biphényle de formule brute .
+2,3-dichlorobiphényle			Composé organique dérivé dichloré du biphényle de formule brute .
+2,4,5-T			Substance phytosanitaire, de formule chimique , à usage de débroussail
+2,4,5-TP			Substance phytosanitaire, de formule chimique , à usage d'herbicide de
+2,4,5-trichlorobiphényle			Composé organique dérivé trichloré du biphényle de formule brute .
+2,4,6-trichlorobiphényle			Composé organique dérivé trichloré du biphényle de formule brute .
+2,4,6-trinitrophénol			(nom UICPA) Synonyme de acide picrique.
+2,4-D			Substance phytosanitaire, de formule chimique , à usage d’herbicide de
+2,4-DB			Substance phytosanitaire, de formule brute , à usage d'herbicide des d
+2,4-dichlorobiphényle			Composé organique dérivé dichloré du biphényle de formule brute .
+2,4-DP			Substance phytosanitaire, de formule brute , à usage d'herbicide de ce
+2,4-MCPA			Substance phytosanitaire, de formule chimique , à usage d'herbicide de
+2,4-MCPB			Substance phytosanitaire, de formule chimique , à usage d'herbicide de
+2,5-dichlorobiphényle			Composé organique dérivé dichloré du biphényle de formule brute .
+2,5D			Ensemble de technologies d’imagerie qui se trouvent à mi-chemin entre 
+2,6-dichlorobiphényle			Composé organique dérivé dichloré du biphényle de formule brute .
+2-amino-1-phénylpropan-1-ol			Aminoalcool aromatique de formule , constitué d’un squelette de propan
+2-amino-1-phénylpropan-1-ols			Pluriel de 2-amino-1-phénylpropan-1-ol.
+2-chlorobenzylidène malonitrile			Dérivé du malononitrile et du 2-chlorobenzaldéhyde, mieux connu sous l
+2-chorobiphényle			Composé organique dérivé monochloré du biphényle de formule brute .
+2-désoxyribose		N	Pentose dérivé du ribose, de formule C5H10O4, dans lequel on a substit
+2-méthylbutane		noun	the organic compound isopentane
+2-méthylbutanes	2-méthylbutane	noun	the organic compound isopentane
+2-méthylpropane		noun	2-methylpropane	/dø.me.til.pʁɔ.pan/
+2-méthylpropanes	2-méthylpropane	noun	2-methylpropane	/dø.me.til.pʁɔ.pan/
+2-spirit			.
+2-step			Sous-genre du UK garage.
+2-step garage			Sous-genre du UK garage.
+2.0			Qui s'est renouvelé de façon majeure.
+20			Numéral en chiffres arabes du nombre vingt, en notation décimale. Selo
+20 mm			Calibre de 20 millimètres.
+200 mètres		noun	200 metres	/dø.sɑ̃ mɛtʁ/
+2000			Numéral en chiffres arabes du nombre deux-mille, en notation décimale.
+2000e			Deux-millième.
+2000es			Pluriel de {{lien|2000|fr}}.
+200e			Deux-centième (ordinal).
+200es			Pluriel de {{lien|200|fr}}.
+2019-nCoV			Autre nom de SARS-CoV-2, coronavirus qui a provoqué l’épidémie de la m
+202			Modèle de voiture de la marque Peugeot.
+205			Numéral en chiffres arabes du nombre deux-cent-cinq, en notation décim
+206			Numéral en chiffres arabes du nombre deux-cent-six, en notation décima
+207			Numéral en chiffres arabes du nombre deux-cent-sept, en notation décim
+208			Numéral en chiffres arabes du nombre deux-cent-huit, en notation décim
+20e		adj	20th	/vɛ̃.tjɛm/
+20ème			Vingtième.
+20èmes			Pluriel de {{lien|20}}.
+20es		flex-adj	vingtièmes.
+20ne			.
+20nes			Pluriel de {{lien|20|fr}}.
+21		N	Vingt-et-un.
+21 avril			Bon résultat inattendu d’un petit parti, généralement d’extrême droite
+21e		adj	21st	/vɛ̃.te.y.njɛm/
+21ème			Vingt-et-unième.
+21èmes			Pluriel de 21.
+21es		flex-adj	vingt-et-unièmes.
+22			Numéral en chiffres arabes du nombre vingt-deux, en notation décimale.
+22 mètres		LocN	Surface d'un terrain de rugby à XV délimitée par la ligne d'en-but, la
+22, v’là les flics !			Expression employée lorsque quelqu’un tient à avertir les membres d’un
+22-dihydroergocalciférol			Synonyme de vitamine D4.
+220			Canon qui tire des projectiles de 220 millimètres de diamètre.
+229E			Espèce de coronavirus qui infecte les humains et les chauves-souris. I
+22e			Vingt-deuxième.
+22es			Pluriel de {{lien|22|fr}}.
+23			Numéral en chiffres arabes du nombre vingt-trois, en notation décimale
+23-F			Surnom donné à la .
+23e			Vingt-troisième.
+23F			Surnom donné à la .
+24			Numéral en chiffres arabes du nombre vingt-quatre, en notation décimal
+24 heures		LocN	variante ortho de vingt-quatre heures.
+24 heures sur 24			Variante graphique de vingt-quatre heures sur vingt-quatre.
+24 Promenade Sussex			Résidence officielle à Ottawa du premier ministre du Canada, depuis 19
+24 promenade Sussex	24 Sussex	name	24 Sussex; alternative form of 24, Sussex
+24 rue Sussex	24 Sussex	name	24 Sussex; alternative form of 24, Sussex
+24 Sussex		name	24 Sussex; alternative form of 24, Sussex
+24 x 36		noun	35 mm SLR	/vɛ̃.ka.tʁə paʁ tʁɑ̃t.sis/
+24, promenade Sussex	24 Sussex	name	24 Sussex; alternative form of 24, Sussex
+24, rue Sussex	24 Sussex	name	24 Sussex; alternative form of 24, Sussex
+24-cellules			Polychore construit à partir de 24 octaèdres.
+24e			Vingt-quatrième.
+25			Numéral en chiffres arabes du nombre vingt-cinq, en notation décimale.
+25 centimètres			Diamètre de certains disques de l’industrie phonographique.
+25 cm			Format de certains disques vinyl 33 tours, correspondant à leur diamèt
+257-gone			Polygone ayant 257 côtés et sommets.
+257-gones			Pluriel de 257-gone.
+25e			Vingt-cinquième.
+26		N	Vingt-six.
+26e			Vingt-sixième.
+27			Numéral en chiffres arabes du nombre vingt-sept, en notation décimale.
+276			Deux cent soixante-seize en chiffres arabes.
+28		N	Vingt-huit. En représentation romaine « XXVIII »
+29			Numéral en chiffres arabes du nombre vingt-neuf, en notation décimale.
+29e			Vingt-neuvième.
+2A			Numéral du nombre quarante-deux, en notation hexadécimale. Selon la ba
+2a		NP	Numéro du département français de la Corse-du-Sud.
+2B			Dureté des mines un peu tendres, entre B et 3B.
+2b		NP	Numéro du département français de la Haute-Corse.
+2chan			Futaba Channel, forum japonais sous la forme d’imageboards.
+2CV		noun	synonym of deux-chevaux	/dø.ʃ(ə).vo/
+2D			À deux dimensions, bidimensionnel.
+2d		adj-num	second.
+2de		flex-adj	seconde.
+2des		flex-adj	secondes.
+2ds		flex-adj	seconds.
+2e		adj	2nd	/dø.zjɛm/
+2e classe			Soldat de deuxième classe.
+2e personne		LocN	Variante abrégée de deuxième personne.
+2ème		adj	2nd	/dø.zjɛm/
+2ème classe			Soldat de deuxième classe.
+2èmes	2ème	adj	2nd	/dø.zjɛm/
+2es		flex-adj	deuxièmes.
+2FN			Deuxième forme normale, relation d'une base de données respectant la 1
+2G			Deuxième génération des standards pour la téléphonie mobile : réseau m
+2ième			Deuxième.
+2ièmes			Pluriel de 2ième.
+2K			Résolution d’écran ayant environ 2000 pixels à l’horizontal.
+2m1		adv	abbreviation of demain	/də.mɛ̃/
+2mander			Demander.
+2nd			Second.
+2nde			Seconde (éducation collégienne).
+2ndes			Pluriel de 2.
+2nds			Masculin pluriel de 2.
+2o		adv	2nd (abbreviation of secundo)	/sə.ɡɔ̃.do/
+2ri1		intj	abbreviation of de rien
+2RM			Deux-roues motorisé.
+2S			Représente la date du 2 décembre, en souvenir de la bataille d’Austerl
+2SLGBT			Terme inclusif désignant collectivement les personnes qui s’identifien
+2STNBGD			Relatif aux personnes two-spirit, trans, non-binaires et de genre dive
+2STNBNCG			Relatif aux personnes two-spirit, trans, non-binaires et non conformes
+2TMV			En France, organisation permettant à deux trains d’attendre simultaném
+2XL			variante orthographique de XXL.
+3	⠩	num	3
+3 Amigos		name	Three Amigos (“3 Amigos”); alternative form of Trois Amigos
+3 CV			Surnom donné à un modèle de véhicule automobile de marque Citroën.
+3 Jean		name	3 John
+3 sur 5			Variante orthographique de trois sur cinq.
+3 tiers		LocN	Type d'architecture à trois niveaux réprésentée par une couche présent
+3,4,5-tricholobiphényle			Composé organique dérivé trichloré du biphényle de formule brute .
+3,4-DCPA			Propanil
+3,4-dichlorobiphényle			Composé organique dérivé dichloré du biphényle de formule brute .
+3,5-dichlorobiphényle			Composé organique dérivé dichloré du biphényle de formule brute .
+3,6-DCP			Produit chimique de formule brute , utilisé comme herbicide sous le no
+3-1-1		name	alternative form of 311
+3-chlorobiphényle			Composé organique dérivé monochloré du biphényle de formule brute .
+3-hydroxyflavone			Synonyme de flavonol.
+3-méthylmorphine			Codéine.
+3-MMC			Cathinone de synthèse aux effets stimulants, dérivée de la méthcathino
+3-Ski			Sorte de luge à trois skis, deux à l’arrière et un directionnel à l’av
+30			Numéral en chiffres arabes du nombre trente, en notation décimale. Sel
+30 cm			Format de certains disques vinyl 33 tours, correspondant à leur diamèt
+30e			Trentième.
+30ne			.
+30nes			Pluriel de {{lien|30|fr}}.
+31		N	Trente-et-un.
+311		name	311	/tʁwa.sɑ̃.ɔ̃z/
+32			Numéral en chiffres arabes du nombre trente-deux, en notation décimale
+33			Numéral en chiffres arabes du nombre trente-trois, en notation décimal
+33 tours			Variante orthographique de trente-trois tours.
+33-tours			.
+34			Numéral en chiffres arabes du nombre trente-quatre, en notation décima
+35			Numéral en chiffres arabes du nombre trente-cinq, en notation décimale
+35 mm			Qualifie le format de pellicule mesurant 35 millimètres de large.
+36		name	synonym of Quai des Orfèvres	/tʁɑ̃t.sis/
+36 fillette			Pied.
+36 heures		LocN	variante ortho de trente-six heures.
+36, quai des Orfèvres			Ancien siège de la de la préfecture de Paris. Le service a déménagé en
+360			Numéral en chiffres arabes du nombre trois-cent-soixante, en notation 
+360 flip			Figure consistant à faire effectuer à la planche un tour complet de 36
+360 flips			Pluriel de 360 flip.
+3615		noun	Prefix code for (usually commercial) Minitel services.	/tʁɑ̃t.sis kɛ̃z/
+36e dessous	trente-sixième dessous	noun	a very miserable situation, a very dark place, a very sad and unhappy 	/tʁɑ̃t.si.zjɛm də.su/
+37			Numéral en chiffres arabes du nombre trente-sept, en notation décimale
+38		N	Nombre trente-huit. Représenté en numérotation romaine XXXVIII.
+38 tonnes			Poids lourd dont le poids total autorisé en charge (PTAC) est fixé à t
+38e parallèle			Parallèle dont la latitude est de 38 degrés, nord ou sud.
+39			Numéral en chiffres arabes du nombre trente-neuf, en notation décimale
+39-45			Seconde Guerre mondiale.
+3a9i9a			Tradition islamique consistant à sacrifier un animal à l’occasion de l
+3a9i9as			Pluriel de 3a9i9a.
+3abaya	abaya	noun	abaya	/a.ba.ja/
+3abayas			Pluriel de 3abaya.
+3arabizi			Ensemble de romanisations informelles des langues arabes utilisées dan
+3ayn			Lettre ع de l’alphabet arabe.
+3D			Tridimensionnel, le plus souvent visuellement.
+3d		Adj	tridimensionnel.
+3D active			Affichage de 3D par occultation alternée.
+3D actives			Pluriel de 3D active.
+3D passive			Affichage de 3D par polarisation.
+3D passives			Pluriel de 3D passive.
+3DS			Console de jeux portable de huitième génération développée par Nintend
+3e		adj	3rd	/tʁwa.zjɛm/
+3e classe			Catégorie de places dans un transport en commun d’un niveau de confort
+3e personne		LocN	Variante abrégée de troisième personne.
+3ème		adj	3rd	/tʁwa.zjɛm/
+3ème classe			Catégorie de places dans un transport en commun d’un niveau de confort
+3èmes	3ème	adj	3rd	/tʁwa.zjɛm/
+3es		flex-adj	troisièmes.
+3F		name	initialism of Fédération Française de Football, the governing body of 
+3FN			Troisième forme normale, relation d’une base de données respectant la 
+3G			Réseau mobile à débits théoriques de 2 à 42 Mb/s.
+3M			Concept de pilotage des avions de chasse selon lequel toutes les comma
+3o		adv	3rd (abbreviation of tertio)	/tɛʁ.sjo/
+3R			Démarche consistant à réduire l’impact environnemental d’un matériau e
+3XL			Variante orthographique de XXXL.
+4	⠹	num	4
+4 CV			Quatre-chevaux, nom d'un modèle de la marque Renault.
+4 nages		noun	medley
+4 sur 5			Variante orthographique de quatre sur cinq.
+4-1-1		name	alternative form of 411
+4-3-3			Variante de quatre-trois-trois.
+4-4-2			Variante de quatre-quatre-deux.
+4-4-6-4			Locomotive à vapeur duplex qui possède quatre roues motrices dans un b
+4-5-1			Variante de quatre-cinq-un.
+4-acétylaminophénol			Synonyme de paracétamol.
+4-chlorobiphényle			Composé organique dérivé monochloré du biphényle de formule brute .
+4-CPA			dénomination courante de acide chloro-4-phénoxyacétique.
+4-méthyl-N-méthylcathinone			Synonyme de méphédrone.
+4-méthyléphédrone			Synonyme de méphédrone.
+4-méthylméthcathinone			Synonyme de méphédrone.
+4-MMC			Synonyme de méphédrone.
+40		N	quarante.
+400 mètres		noun	400 metres	/ka.tʁə.sɑ̃ mɛtʁ/
+400 mètres haies			Épreuve d’athlétisme qui consiste à courir une distance de 400 mètres,
+404		noun	Peugeot 404	/ka.tʁə.sɑ̃.katʁ/
+40e			Quarantième.
+40ne			.
+40nes			Pluriel de {{lien|40|fr}}.
+41		N	Quarante-et-un. Représenté en numérotation romaine « XLI ».
+411		name	411	/katʁ œ̃ œ̃/
+42		N	Quarante-deux. Représenté en numérotation romaine « XLII ».
+421			Sorte de jeu de dés qui se joue avec une piste circulaire et trois dés
+43		N	Quarante-trois. Représenté en numérotation romaine « XXXVIII ».
+44			Numéral en chiffres arabes du nombre quarante-quatre, en notation déci
+44 tonnes			Poids lourd dont le poids total autorisé en charge (PTAC) est fixé à q
+45			Numéral en chiffres arabes du nombre quarante-cinq, en notation décima
+45 fillette			Pied.
+45 permalloy			Alliage composé de 45 % de nickel avec 55 % de fer.
+45 tours			.
+450			Ensemble des banlieues entourant l’agglomération de Montréal et l’ile 
+450 Nord			Rive-Nord.
+454		N	Technique de pyroséquençage de génome très rapide et moins couteux que
+45e			Quarante-cinquième.
+46		N	Quarante-six. Représentation en numérotation romaine « XLVI »
+46e			Quarante-sixième.
+47			Numéral en chiffres arabes du nombre quarante-sept, en notation décima
+48			Numéral en chiffres arabes du nombre quarante-huit, en notation décima
+48 heures		LocN	variante ortho de quarante-huit heures.
+49			Numéral en chiffres arabes du nombre quarante-neuf, en notation décima
+49-3			.
+49.3			Troisième alinéa de l’article 49 de la Constitution de la Cinquième Ré
+49e parallèle			Parallèle dont la latitude est de 49 degrés, nord ou sud.
+49er			Dériveur léger monotype à deux équipiers.
+4chan			Forum anonyme anglophone sous la forme d’imageboards.
+4chanesque			Qui est caractéristique de 4chan.
+4chanesques			Pluriel de 4chanesque.
+4channer			Utilisataire de 4chan.
+4channers			Pluriel de 4channer.
+4D			Quadridimensionnel, le plus souvent en considérant le temps comme une 
+4e		adj	4th	/ka.tʁi.jɛm/
+4ème		adj	4th	/ka.tʁi.jɛm/
+4èmes	4ème	adj	4th	/ka.tʁi.jɛm/
+4es		flex-adj	quatrièmes.
+4FN			Quatrième forme normale, relation d'une base de données, qui pour tout
+4G			Réseau mobile à débits théoriques supérieurs à 100 Mb/s, voire supérie
+4GL			Langage de programmation associé au SGBD Informix.
+4K			Définition d’image numérique de × , utilisée notamment en cinéma numér
+4L		noun	Renault 4	/ka.tʁɛl/
+4o		adv	4th (abbreviation of quarto)	/kwaʁ.to/
+4p-			Synonyme de syndrome de Wolf-Hirschhorn.
+4X4	4x4	noun	4x4, 4WD	/ka.tʁə.katʁ/
+4x4		noun	4x4, 4WD	/ka.tʁə.katʁ/
+5	⠱	num	5
+5 000 mètres			Épreuve d’athlétisme qui consiste à courir le plus rapidement possible
+5 a 7	5 à 7	noun	happy hour	/sɛ̃k a sɛt/
+5 à 7		noun	happy hour	/sɛ̃k a sɛt/
+5 sur 5	cinq sur cinq	adv	loud and clear	/sɛ̃k syʁ sɛ̃k/
+5-4-1			Variante de cinq-quatre-un.
+5-a-7	5 à 7	noun	happy hour	/sɛ̃k a sɛt/
+5-à-7	5 à 7	noun	happy hour	/sɛ̃k a sɛt/
+5-cellules			Polychore construit à partir de cinq tétraèdres.
+5-HPETE			Acide 5-hydroxyperoxyeicosatétraénoïque.
+5-hydroxytryptamine			Nom semi-systématique de la sérotonine.
+5-hydroxytryptamines			Pluriel de 5-hydroxytryptamine.
+5-oxoproline			Type d’acide aminé.
+50			Numéral en chiffres arabes du nombre cinquante, en notation décimale. 
+50-50			, ou '.
+5000 mètres		LocN	Épreuve d'athlétisme qui consiste à courir le plus rapidement possible
+50e			Cinquantième.
+50ne			.
+50nes			Pluriel de {{lien|50|fr}}.
+51			Numéral en chiffres arabes du nombre cinquante-et-un, en notation déci
+51 Pegasi b			Exoplanète confirmée en orbite autour de l’étoile 51 Pegasi, une sous-
+514		name	The Island of Montreal	/sɛ̃k.sɑ̃.ka.tɔʁz/
+51e État		noun	fifty-first state	/sɛ̃.kɑ̃.te.y.njɛm e.ta/
+52			Numéral en chiffres arabes du nombre cinquante-deux, en notation décim
+53			Numéral en chiffres arabes du nombre cinquante-trois, en notation déci
+54			Numéral en chiffres arabes du nombre cinquante-quatre, en notation déc
+55			Numéral en chiffres arabes du nombre cinquante-cinq, en notation décim
+56			Numéral en chiffres arabes du nombre cinquante-six, en notation décima
+57			Numéral en chiffres arabes du nombre cinquante-sept, en notation décim
+58			Numéral en chiffres arabes du nombre cinquante-huit, en notation décim
+59			Numéral en chiffres arabes du nombre cinquante-neuf, en notation décim
+5a7	5 à 7	noun	happy hour	/sɛ̃k a sɛt/
+5à7	5 à 7	noun	happy hour	/sɛ̃k a sɛt/
+5e		adj	5th	/sɛ̃.kjɛm/
+5ème		adj	5th	/sɛ̃.kjɛm/
+5èmes	5ème	adj	5th	/sɛ̃.kjɛm/
+5es		flex-adj	cinquièmes.
+5FN			Cinquième forme normale, relation d'une base de données, qui pour tout
+5G			Réseau mobile à débits théoriques de 1 à 2 Gbit/s, avec une faible lat
+5o		adv	5th (abbreviation of quinto)	/kɛ̃.to/
+5pa	sympa	adj	nice; likeable	/sɛ̃.pa/
+5S			Technique de management japonaise, élaborée par , avec cinq opérations
+6	⠫	num	6
+6 Nations	Six Nations	name	Six Nations; ellipsis of Réserve des Six Nations	/si na.sjɔ̃/
+6-APA			Nom de l'acide 6-aminopénicillanique qui est le squelette commun à tou
+6-benzyladénine			Substance chimique, de formule brute , à usage de régulateur de croiss
+6-Nations	Six Nations	name	Six Nations; ellipsis of Réserve des Six Nations	/si na.sjɔ̃/
+60			Numéral en chiffres arabes du nombre soixante, en notation décimale. S
+60 mètres		LocN	Épreuve d'athlétisme qui consiste à courir le plus rapidement possible
+60 mètres haies		LocN	Épreuve d'athlétisme généralement courue en salle qui consiste à couri
+600-cellules			Polychore construit à partir de 600 tétraèdres dont vingt se rencontre
+604			Modèle automobile de la marque Peugeot.
+60e			Soixantième.
+60ne			.
+60nes			Pluriel de {{lien|60|fr}}.
+61			Numéral en chiffres arabes du nombre soixante-et-un, en notation décim
+62			Numéral en chiffres arabes du nombre soixante-deux, en notation décima
+63		N	Soixante-trois.
+64			Numéral en chiffres arabes du nombre soixante-quatre, en notation déci
+65		N	Soixante-cinq.
+66			Numéral en chiffres arabes du nombre soixante-six, en notation décimal
+666			Numéral en chiffres arabes du nombre six-cent-soixante-six, en notatio
+67		adj	synonym of cishet
+68			Numéral en chiffres arabes du nombre soixante-huit, en notation décima
+68ard			Forme abrégée de l’adjectif de soixante-huitard.
+68arde			Féminin singulier de 68ard.
+68ardes			Féminin pluriel de 68ard.
+68ards			Masculin pluriel de 68ard.
+69		noun	alternative spelling of soixante-neuf	/swa.sɑ̃t.nœf/
+69M			Métropole de Lyon.
+6e		adj	6th	/si.zjɛm/
+6ème		adj	6th	/si.zjɛm/
+6èmes	6ème	adj	6th	/si.zjɛm/
+6es		flex-adj	sixièmes.
+6FN			Sixième forme normale.
+6G			Réseau mobile à débits théoriques supérieur à celui de la 5G (de 1 à 2
+6genre			Dont l’identité de genre est identique à celle assignée à la naissance
+6genres			Pluriel de 6genre.
+6néma			Cinéma.
+6némas			Pluriel de 6néma.
+6o		adv	6th (abbreviation of sexto)	/sɛk.sto/
+6PPD			N1-(4-méthylpentane-2-yl)-N4-phénylbenzène-1,4-diamine, un additif pou
+6té			Cité.
+6ter		name	6ter (a French TV channel)	/sis.tɛʁ/
+7	⠻	num	7
+7 familles			.
+7 Octobre			Variante de 7-Octobre.
+7-Octobre			Nom donné à l’attaque menée principalement par le Hamas contre Israël,
+70			Numéral en chiffres arabes du nombre soixante-dix ou septante, en nota
+70e			Soixante-dixième, septantième.
+70ème			Abréviation de .
+71			Numéral en chiffres arabes du nombre soixante-et-onze ou septante-et-u
+71e			Soixante-et-onzième.
+72			Numéral en chiffres arabes du nombre soixante-douze ou septante-deux, 
+72 heures		LocN	variante ortho de soixante-douze heures.
+73		N	Soixante-treize. En représentation romaine : « LXXIII ».
+732			Nombre sept-cent-trente-deux en base 10 ; mille-huit-cent-quarante-deu
+74		N	Soixante-quatorze. Représenté en numérotation romaine « LXXIV ».
+75		N	Soixante-quinze.
+76			Numéral en chiffres arabes du nombre soixante-seize, en notation décim
+76e			Soixante-seizième, septante-sixième.
+77		N	Soixante-dix-sept.
+77e			Soixante-dix-septième.
+78		N	Soixante-dix-huit.
+78 tours			.
+79			Numéral en chiffres arabes du nombre soixante-dix-neuf, en notation dé
+79e			Soixante-dix-neuvième, septante-neuvième.
+79es			Pluriel de 79e.
+7allouf	halouf	noun	pork (bears a religious connotation, since pork bears a negative conno	/a.luf/
+7alloufs			Pluriel de 7allouf.
+7archa			Galette à base de semoule du Maroc.
+7archas			Pluriel de 7archa.
+7bre			Septembre.
+7e		adj	7th	/sɛ.tjɛm/
+7ème		adj	7th	/sɛ.tjɛm/
+7èmes	7ème	adj	7th	/sɛ.tjɛm/
+7es		flex-adj	septièmes.
+7o		adv	7th (abbreviation of septimo)	/sɛp.ti.mo/
+7P			Code OACI des aéronefs immatriculés au .
+7rira			Sorte de soupe, typique de la cuisine marocaine.
+7riras			Pluriel de 7rira.
+8	⠳	num	8
+8 américain			Sorte de jeu de cartes dans lequel il faut être le premier joueur à ne
+8-1-1		name	alternative form of 811
+8-cellules			Polychore dont les cellules sont 8 cubes.
+8-hydroxyquinoléine			Autre dénomination de l’oxyquinoléine.
+8.6			Bière, bière fortement alcoolisée.
+80			Numéral en chiffres arabes du nombre quatre-vingts ou huitante, en not
+800 mètres		noun	800 metres	/ɥi.sɑ̃ mɛtʁ/
+80e			Quatre-vingtième, octantième.
+81		N	Quatre-vingt un.
+810		noun	peace bond	/ɥi sɑ̃ dis/
+811		name	811	/ɥi.sɑ̃.ɔ̃z/
+82		N	Quatre-vingt deux.
+8200			Huit-mille deux-cents en chiffres arabes ; quantité formée de huit mil
+82e			Quatre-vingt-deuxième, huitante-deuxième, octante-deuxième.
+83			Numéral en chiffres arabes du nombre quatre-vingt-trois ou huitante-tr
+84			Numéral en chiffres arabes du nombre quatre-vingt-quatre ou huitante-q
+85			Numéral en chiffres arabes du nombre quatre-vingt-cinq ou huitante-cin
+86			Numéral en chiffres arabes du nombre quatre-vingt-six ou huitante-six,
+87			Numéral en chiffres arabes du nombre quatre-vingt-sept ou huitante-sep
+88			Numéral en chiffres arabes du nombre quatre-vingt-huit, octante-huit o
+89		N	Rugby à XV Combinaison en fin de mêlée consistant en une récupération 
+8bre			Octobre. surtout utilisée dans la correspondance épistolaire du siècle
+8e		adj	8th	/ɥi.tjɛm/
+8e de finale	huitième de finale	noun	round of 16, round of sixteen, last 16, last sixteen (the round before	/ɥi.tjɛm də fi.nal/
+8ème		adj	8th	/ɥi.tjɛm/
+8èmes	8ème	adj	8th	/ɥi.tjɛm/
+8es		flex-adj	huitièmes.
+8K			Type de qualité d’images UHD.
+8ne			Huitaine.
+8nes			Huitaines, pluriel de {{lien|8|fr}}.
+8o		adv	8th (abbreviation of octavo)	/ɔk.ta.vo/
+9	⠪	num	9
+9 3	9-3	noun	the department of Seine-Saint-Denis	/nœf.tʁwa/
+9,5 mm			Qualifie le format de pellicule mesurant 9,5 millimètres de large.
+9-1-1		name	9-1-1
+9-2			Hauts-de-Seine (département français).
+9-3	93	name	abbreviation of Seine-Saint-Denis: a department in Île-de-France, Fran	/ka.tʁə.vɛ̃.tʁɛz/
+9-9-6
+90			Numéral en chiffres arabes du nombre quatre-vingt-dix ou nonante, en n
+90e			Quatre-vingt-dixième, nonantième.
+91			Numéral en chiffres arabes du nombre quatre-vingt-onze ou nonante-et-u
+911		name	911	/nœf œ̃ œ̃/
+914			Médicament de synthèse mis au point par Paul Ehrlich (1854-1915), util
+92		N	Nombre cardinal quatre-vingt-douze.
+92i			92 Injection, collectifs de rappeurs et label de hip-hop français.
+93		name	abbreviation of Seine-Saint-Denis: a department in Île-de-France, Fran	/ka.tʁə.vɛ̃.tʁɛz/
+94		N	Nombre cardinal quatre-vingt-quatorze.
+95		N	Nombre cardinal quatre-vingt-quinze.
+96 heures		LocN	variante ortho de quatre-vingt-seize heures.
+969			Mouvement bouddhiste nationaliste et extrémiste en Birmanie.
+971			Valeur (alphanumérique) du Code Officiel Géographique<ref>[http://www.
+972			Valeur (alphanumérique) du Code Officiel Géographique<ref>[http://www.
+973			Valeur (alphanumérique) du Code Officiel Géographique<ref>[http://www.
+974		N	Numéro du département français de La Réunion.
+975			Valeur (alphanumérique) du Code Officiel Géographique<ref>[http://www.
+976			Valeur (alphanumérique) du Code Officiel Géographique<ref>[http://www.
+977			Valeur (alphanumérique) du Code Officiel Géographique<ref>[http://www.
+978			Valeur (alphanumérique) du Code Officiel Géographique<ref>[http://www.
+97e			Quatre-vingt-dix-septième.
+984			Code géographique de la collectivité des Terres australes et antarctiq
+986			Valeur (alphanumérique) du Code Officiel Géographique<ref>[http://www.
+987			Valeur (alphanumérique) du Code Officiel Géographique<ref>[http://www.
+988			Valeur (alphanumérique) du Code Officiel Géographique<ref>[http://www.
+989			Valeur (alphanumérique) du Code Officiel Géographique<ref>[http://www.
+99		N	quatre-vingt-dix-neuf.
+996			Régime de travail consistant à travailler de 9 heures à 21 heures, six
+99e			Quatre-vingt-dix-neuvième, nonante-neuvième.
+9a7ba			Pute, salope.
+9a7bas			Pluriel de 9a7ba.
+9amis			Vêtement masculin traditionnel dans certains pays musulmans, semblable
+9bre			Novembre.
+9e		adj	9th	/nœ.vjɛm/
+9ème		adj	9th	/nœ.vjɛm/
+9èmes	9ème	adj	9th	/nœ.vjɛm/
+9es		flex-adj	neuvièmes.
+9G			Réseau de signalement des ours en Ariège (France), utilisant WhatsApp.
+9ne			.
+9nes			Pluriel de {{lien|9|fr}}.
+9o		adv	9th (abbreviation of nono)	/nɔ.no/
+9ra9eb			Instrument idiophone à percussion constitué de deux pièces métalliques
+9ra9ebs			Pluriel de 9ra9eb.
+;			Point-virgule. Unicode : U+003B.
+?			Point d’interrogation. Unicode : U+003F.
+??			Erreur grossière.
+`num`		symbol	The number sign.
+ß			Lettre latine . : U+00DF.
+Ðorðe			Prénom serbo-croate.
+øre			Subdivision monétaire équivalent à un centième d’une couronne danoise,
+øres			Pluriel de øre.
+Øystein			Prénom masculin scandinave.
+Þingvellir			Site historique et parc national du sud-ouest de l’Islande.

@@ -1,4 +1,4 @@
-const CACHE='mf-v211-stage216';
+const CACHE='mf-v221-stage219';
 const ASSETS='mf-assets-v1'; /* Stage 135: ?v= stamped files immutable — survive build bumps, no cold start each build */
 const MEDIA='mf-media-v2'; /* audio/video/images survive version bumps */
 /* Stage 92 perf: precache ONLY the minimal shell. Version-stamped
@@ -6,7 +6,7 @@ const MEDIA='mf-media-v2'; /* audio/video/images survive version bumps */
    longer waits on the network for CSS/JS/data it already has. HTML
    stays network-first (fresh updates) but with a 2.5s timeout falling
    back to cache, so a slow network can never freeze entry. */
-const CORE=['./','index.html','css/style.min.css?v=220','js/app.min.js?v=220','data/meta.js?v=220','assets/logo-mf-book-sm.png?v=220','assets/photos/hero-eiffel-mobile.webp','app-manifest.webmanifest','version.json'];
+const CORE=['./','index.html','css/style.min.css?v=221','js/app.min.js?v=221','data/meta.js?v=221','assets/logo-mf-book-sm.png?v=221','assets/photos/hero-eiffel-mobile.webp','app-manifest.webmanifest','version.json'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(CACHE)
  .then(c=>Promise.allSettled(CORE.map(u=>c.add(u))))
  .then(()=>self.skipWaiting()))});
@@ -15,7 +15,8 @@ self.addEventListener('fetch',e=>{
  if(e.request.method!=='GET')return;
  const url=new URL(e.request.url);
  if(url.origin!==self.location.origin)return; /* fonts/CDN: network as-is */
- if(url.pathname.startsWith('/__/'))return; /* Stage 135: auth helper proxy — never cache/fallback */
+ if(url.pathname.startsWith('/__/'))return;
+ if(url.pathname.includes('/data/bigdict/')&&url.pathname.endsWith('.txt'))return; /* stage219: Range slices, never cache */ /* Stage 135: auth helper proxy — never cache/fallback */
  const isAsset=/\.(mp3|mp4|png|jpg|jpeg|webp|svg|woff2?|ttf)$/i.test(url.pathname);
  const stamped=/[?&]v=\d+/.test(url.search)&&/\.(js|css|png|jpg|jpeg|webp|svg)$/i.test(url.pathname); /* manifest excluded: network-first, fresh PWA icons (Stage 144) */ /* stamped = exact URL, never ignoreSearch (old-logo bug) */
  if(isAsset||stamped){ /* cache-first: immutable or rarely-changing */
