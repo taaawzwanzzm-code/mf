@@ -2344,3 +2344,33 @@ html:not([data-theme=dark]) .status-pill.is-next{color:#92400e}
  border-color:var(--line);background:var(--surface)}
 .topbar #themeBtn .icon{width:19px;height:19px;z-index:1}
 @media(prefers-reduced-motion:reduce){.topbar #themeBtn::before{transition:none}}
+
+/* Header action spacing — professional app-bar cluster (Material/iOS
+   icon-button pattern): the three actions read as one grouped unit
+   with a uniform 8px visual gap, not scattered and not cramped.
+   Each keeps a full 44px touch target; the visible shapes are all
+   36px (profile circle, theme square, gear square inset by 4px),
+   so gap:0 + the 4px insets give exactly 8px between shapes.
+   The avatar is centred in its reserved slot so its gap matches. */
+.top-actions{gap:0}
+.topbar .auth-slot{justify-content:center}
+.topbar .login-btn{margin-inline-end:4px}
+.topbar .settings-gear-btn{position:relative;border-color:transparent;
+ background:transparent}
+.topbar .settings-gear-btn::before{content:"";position:absolute;inset:4px;
+ border:1px solid var(--line);border-radius:10px;background:var(--surface);
+ transition:background-color .18s,border-color .18s}
+.topbar .settings-gear-btn:hover{background:transparent;border-color:transparent}
+.topbar .settings-gear-btn:hover::before{background:var(--surface-2)}
+.topbar .settings-gear-btn .icon{position:relative;z-index:1}
+@media(max-width:430px){.top-actions{gap:0}}
+@media(prefers-reduced-motion:reduce){.topbar .settings-gear-btn::before{transition:none}}
+
+/* Instant professional opening: hero text sits on a navy ground from
+   the first paint (never white-on-cream while the photo loads), the
+   static SEO block never flashes as weird text before the router
+   renders, and the footer never flashes on inner pages. */
+.phero{background:linear-gradient(160deg,#123a7d,#0a1e46 70%)}
+.seo-landing{display:none}
+html[data-route="inner"] .footer{display:none}
+main{min-height:60vh}
