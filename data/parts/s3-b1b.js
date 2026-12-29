@@ -28,7 +28,7 @@ window.MF_STAGE3=Object.assign(window.MF_STAGE3||{},{
 "examples":[
 {"t":"Tu vas souvent sur ce site web ? — Oui, j’y vais tous les jours.","ar":"بتدخل على الموقع ده كتير؟ — أيوه، بدخل عليه كل يوم."},
 {"t":"Tu as combien de comptes ? — J’en ai deux, un pour le travail et un personnel.","ar":"عندك كام حساب؟ — عندي اتنين، واحد للشغل وواحد شخصي."},
-{"t":"Ce dossier est important : n’en supprime aucun document !","ar":"المجلد ده مهم: متمسحش منه أي مستند!"}
+{"t":"Ce dossier est important : n’en supprime aucun !","ar":"المجلد ده مهم: متمسحش منه أي مستند!"}
 ],
 "mistakes":[
 {"w":"Je vais à Paris demain, je vais à y.","r":"Je vais à Paris demain, j’y vais.","why":"y بتحل محل à Paris وتيجي قبل الفعل: j’y vais، ومبنكررش حرف الجر."},
@@ -104,7 +104,7 @@ window.MF_STAGE3=Object.assign(window.MF_STAGE3||{},{
 "form":"أساس المستقبل (المصدر، والشاذ: être → ser-، avoir → aur-، aller → ir-، faire → fer-، pouvoir → pourr-، vouloir → voudr-، devoir → devr-، savoir → saur-، venir → viendr-، voir → verr-) + نهايات imparfait: je -ais، tu -ais، il -ait، nous -ions، vous -iez، ils -aient. مثال: visiter → je visiterais / pouvoir → nous pourrions.",
 "examples":[
 {"t":"On pourrait aller voir l’exposition samedi, si tu es libre.","ar":"ممكن نروح نشوف المعرض يوم السبت، لو إنت فاضي."},
-{"t":"Tu devrais lire ce roman, c’est un vrai chef-d’œuvre.","ar":"لازم تقرأ الرواية دي، دي تحفة حقيقية."},
+{"t":"Tu devrais lire ce roman, c’est un vrai chef-d’œuvre.","ar":"أنصحك تقرأ الرواية دي، دي تحفة حقيقية."},
 {"t":"Selon le journal, le festival aurait lieu en juin cette année.","ar":"حسب الجريدة، يُقال إن المهرجان هيبقى في يونيو السنة دي (خبر غير مؤكد)."}
 ],
 "mistakes":[
@@ -122,7 +122,7 @@ window.MF_STAGE3=Object.assign(window.MF_STAGE3||{},{
 {"fr":"Pas encore, mais j’aimerais beaucoup y aller.","ar":"لسه، بس نفسي جدًا أروح."},
 {"fr":"On pourrait y aller samedi après-midi, si tu veux.","ar":"ممكن نروح يوم السبت بعد الضهر، لو تحب."},
 {"fr":"Avec plaisir ! Et le soir, on irait voir une pièce de théâtre ?","ar":"بكل سرور! وبالليل، نروح نشوف مسرحية؟"},
-{"fr":"Bonne idée. Tu devrais réserver les billets dès maintenant.","ar":"فكرة حلوة. لازم تحجز التذاكر من دلوقتي."},
+{"fr":"Bonne idée. Tu devrais réserver les billets dès maintenant.","ar":"فكرة حلوة. الأفضل تحجز التذاكر من دلوقتي."},
 {"fr":"D’accord. Au fait, le réalisateur du film que tu aimes serait au festival.","ar":"تمام. على فكرة، يُقال إن مخرج الفيلم اللي بتحبه هيبقى في المهرجان."},
 {"fr":"Vraiment ? Ce serait formidable de le rencontrer !","ar":"بجد؟ ده هيبقى رائع لو قابلناه!"},
 {"fr":"Oui, mais c’est une information non confirmée, on verra bien.","ar":"أيوه، بس دي معلومة غير مؤكدة، هنشوف."}
@@ -154,7 +154,7 @@ window.MF_STAGE3=Object.assign(window.MF_STAGE3||{},{
 ]
 },
 "B1-9":{
-"titleFr":"Voyager en profondeur",
+"titleFr":"Voyager seul et gérer les imprévus",
 "objective":"في نهاية الوحدة هتقدر تخطط رحلة لوحدك، تتعامل مع مشاكل السفر، وتعبّر عن فرضيات حقيقية وخيالية وندم على الماضي بـ si.",
 "explain":"الفخ الأكبر للمصريين: خلط أزمنة si. احفظها تلات معادلات: حقيقي ممكن Si + présent → futur، خيالي دلوقتي Si + imparfait → conditionnel présent، وندم على الماضي Si + plus-que-parfait → conditionnel passé. ومفيش شرطي ولا مستقبل بعد si نفسها أبدًا. وانتبه: au cas où بياخد شرطي، وsauf si بياخد مضارع/ماضي عادي، وà condition que بياخد subjonctif.",
 "vocab":{
@@ -324,7 +324,7 @@ window.MF_STAGE3=Object.assign(window.MF_STAGE3||{},{
 "logement social":["/lɔʒ.mɑ̃ sɔ.sjal/","Les familles modestes peuvent demander un logement social.","العائلات محدودة الدخل تقدر تطلب سكن اجتماعي."],
 "surface":["/syʁ.fas/","La surface de l’appartement est de cinquante mètres carrés.","مساحة الشقة خمسين متر مربع."],
 "syndic":["/sɛ̃.dik/","Le syndic s’occupe de l’entretien de l’immeuble.","اتحاد الملاك مسؤول عن صيانة العمارة."],
-"copropriété":["/kɔ.pʁɔ.pʁi.e.te/","Les travaux sont votés par la copropriété chaque année.","الأعمال بتتصوت عليها من جمعية الملاك كل سنة."],
+"copropriété":["/kɔ.pʁɔ.pʁi.e.te/","L’assemblée de la copropriété vote les travaux chaque année.","جمعية الملاك بتصوّت على الأعمال كل سنة."],
 "agence immobilière":["/a.ʒɑ̃s i.mɔ.bi.ljɛʁ/","L’agence immobilière nous a fait visiter trois appartements.","وكالة العقارات ورتنا تلات شقق."],
 "visite du logement":["/vi.zit dy lɔʒ.mɑ̃/","La visite du logement aura lieu samedi à dix heures.","معاينة الشقة هتبقى يوم السبت الساعة عشرة."]
 },
@@ -389,7 +389,7 @@ window.MF_STAGE3=Object.assign(window.MF_STAGE3||{},{
 "objective":"في نهاية الوحدة هتقدر تخلّص إجراءاتك الإدارية بالفرنساوي، وتفهم طلبات الموظفين، وتنقل كلامهم وأسئلتهم وأوامرهم بدقة.",
 "explain":"الفخ الأكبر للمصريين: نقل السؤال بنفس شكله — بنقول Il m’a demandé si je venais مش est-ce que je viens. السؤال بنعم/لا بيبقى si، وqu’est-ce que بتبقى ce que، والأمر بيبقى de + مصدر: Il m’a dit de revenir demain. ولو فعل النقل في الماضي، الأزمنة بترجع خطوة: présent → imparfait، وdemain → le lendemain. واحفظ: la préfecture، le titre de séjour، la carte vitale.",
 "vocab":{
-"préfecture":["/pʁe.fɛk.tyʁ/","Je dois aller à la préfecture pour renouveler mon titre de séjour.","لازم أروح المحافظة / مديرية الأمن عشان أجدد تصريح الإقامة."],
+"préfecture":["/pʁe.fɛk.tyʁ/","Je dois aller à la préfecture pour renouveler mon titre de séjour.","لازم أروح مكتب المحافظة عشان أجدد تصريح الإقامة."],
 "service public":["/sɛʁ.vis py.blik/","Le service public doit aider tous les citoyens.","الخدمة العامة لازم تساعد كل المواطنين."],
 "démarches administratives":["/de.maʁʃ ad.mi.nis.tʁa.tiv/","Les démarches administratives prennent parfois beaucoup de temps.","الإجراءات الإدارية بتاخد وقت كتير أحيانًا."],
 "dossier administratif":["/dɔ.sje ad.mi.nis.tʁa.tif/","Prépare ton dossier administratif avant le rendez-vous.","جهز ملفك الإداري قبل المعاد."],
@@ -458,7 +458,7 @@ window.MF_STAGE3=Object.assign(window.MF_STAGE3||{},{
 {"q":"مين اللي بيشتغل في المصلحة الحكومية؟","options":["le fonctionnaire","le garant","le colocataire","l’influenceur"],"answer":0,"why":"الموظف الحكومي هو le fonctionnaire."},
 {"type":"input","q":"اكتب بالفرنساوي كلمة معناها «ختم» (من غير أداة التعريف):","accept":["cachet","le cachet","un cachet"],"why":"الإجابة: le cachet /ka.ʃɛ/."},
 {"type":"input","q":"كمّل: <span class=\"fr\" lang=\"fr\">«Tu as ton passeport ?» → Il m’a demandé ___ j’avais mon passeport.</span> — اكتب الأداة بس:","accept":["si"],"why":"السؤال بنعم/لا المنقول بيبدأ بـ si."},
-{"q":"اسمع واختر الكلمة اللي سمعتها:","options":["la préfecture","la perfection","la protection","la production"],"answer":0,"why":"الكلمة هي la préfecture ومعناها المحافظة / مديرية الأمن.","audioBase":"préfecture"}
+{"q":"اسمع واختر الكلمة اللي سمعتها:","options":["la préfecture","la perfection","la protection","la production"],"answer":0,"why":"الكلمة هي la préfecture ومعناها مكتب المحافظة.","audioBase":"préfecture"}
 ]
 }
 });

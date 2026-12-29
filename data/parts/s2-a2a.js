@@ -34,7 +34,7 @@ exercises:[
 {type:'input',q:'اكتب بالفرنساوي كلمة معناها «الأسانسير» (من غير أداة التعريف):',accept:['ascenseur','l’ascenseur',"l'ascenseur"],why:'الإجابة: l’ascenseur /a.sɑ̃.sœʁ/.'},
 {type:'input',q:'كمّل: <span class="fr" lang="fr">Je ___ allé au marché hier.</span> — اكتب المساعد بس:',accept:['suis'],why:'aller بياخد être: je suis allé.'},
 {q:'اسمع واختر الكلمة اللي سمعتها:',options:['le bagage','le voyage','le passage','le fromage'],answer:0,why:'الكلمة هي le bagage ومعناها الشنطة / الأمتعة.',audioBase:'bagage'}]},
-'A2-2':{titleFr:'La santé et les petits problèmes',objective:'في نهاية الوحدة هتقدر توصف تعبك وأعراضك عند الدكتور والصيدلي، وتتكلم عن عادات وحالات في الماضي باستخدام الـimparfait.',explain:'فخ مشهور: «عندي برد» مش j’ai un froid — البرد المرض اسمه un rhume، وfroid يعني ساقع. و«راسي بتوجعني» بتتقال j’ai mal à la tête، مش ma tête me fait mal في الكلام اليومي البسيط. وخلي بالك: la santé مؤنث، le médicament مذكر، وordonnance هي الروشتة اللي الدكتور بيكتبها، مش أي ورقة.',
+'A2-2':{titleFr:'La santé et les petits problèmes',objective:'في نهاية الوحدة هتقدر توصف تعبك وأعراضك عند الدكتور والصيدلي، وتتكلم عن عادات وحالات في الماضي باستخدام الـimparfait.',explain:'فخ مشهور: «عندي برد» مش j’ai un froid — البرد المرض اسمه un rhume، وfroid يعني ساقع. و«راسي بتوجعني» الأبسط والأشهر ليها j’ai mal à la tête (وجملة ma tête me fait mal صحيحة كمان). وخلي بالك: la santé مؤنث، le médicament مذكر، وordonnance هي الروشتة اللي الدكتور بيكتبها، مش أي ورقة.',
 vocab:{
 'santé':['/sɑ̃.te/','La santé est plus importante que l’argent.','الصحة أهم من الفلوس.'],
 'rendez-vous':['/ʁɑ̃.de.vu/','J’ai un rendez-vous chez le médecin demain matin.','عندي ميعاد عند الدكتور بكرة الصبح.'],
@@ -170,7 +170,7 @@ exercises:[
 {type:'input',q:'اكتب بالفرنساوي كلمة معناها «العلاج» (من غير أداة التعريف):',accept:['traitement','le traitement'],why:'الإجابة: le traitement /tʁɛt.mɑ̃/.'},
 {type:'input',q:'كمّل: <span class="fr" lang="fr">Ce sirop est ___ (bon) que l’autre.</span> — اكتب صيغة المقارنة بس:',accept:['meilleur'],why:'bon في المقارنة بتبقى meilleur.'},
 {q:'اسمع واختر الكلمة اللي سمعتها:',options:['la pharmacie','la fantaisie','la jalousie','la poésie'],answer:0,why:'الكلمة هي la pharmacie ومعناها الصيدلية.',audioBase:'pharmacie'}]},
-'A2-6':{titleFr:'Les métiers autour de nous',objective:'في نهاية الوحدة هتقدر تتكلم عن المهن والناس اللي بيشتغلوها حوالينا، وتستخدم ضمائر المفعول le/la/les وlui/leur بدل تكرار الأسماء.',explain:'أهم فخ: الضمير بييجي قبل الفعل في الفرنساوي، عكس العربي اللي بييجي لازق بعد الفعل: «شفته» = je l’ai vu، مش je ai vu le. وتاني فخ: lui/leur للأشخاص مع à (je lui parle = بكلمه)، وle/la/les للحاجة أو الشخص كمفعول مباشر (je le vois = شايفه). واسأل: الفعل بياخد à ولا لا؟ parler à quelqu’un → lui، وvoir quelqu’un → le.',
+'A2-6':{titleFr:'Les métiers autour de nous',objective:'في نهاية الوحدة هتقدر تتكلم عن المهن والناس اللي بيشتغلوها حوالينا، وتستخدم ضمائر المفعول le/la/les وlui/leur بدل تكرار الأسماء.',explain:'أهم فخ: الضمير بييجي قبل الفعل في الفرنساوي، عكس العربي اللي بييجي لازق بعد الفعل: «شفته» = je l’ai vu، الضمير قبل الفعل مش بعده. وتاني فخ: lui/leur للأشخاص مع à (je lui parle = بكلمه)، وle/la/les للحاجة أو الشخص كمفعول مباشر (je le vois = شايفه). واسأل: الفعل بياخد à ولا لا؟ parler à quelqu’un → lui، وvoir quelqu’un → le.',
 vocab:{
 'boulanger':['/bu.lɑ̃.ʒe/','Le boulanger se lève très tôt pour préparer le pain.','الخبّاز بيصحى بدري جدًا عشان يحضّر العيش.'],
 'cuisinier':['/kɥi.zi.nje/','Le cuisinier goûte la soupe avant de la servir.','الطبّاخ بيدوق الشوربة قبل ما يقدمها.'],

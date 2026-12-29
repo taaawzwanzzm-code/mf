@@ -161,7 +161,7 @@ vocab:{
 "hypothèse":["/i.pɔ.tɛz/","Notre hypothèse de départ était fausse.","فرضيتنا الأولية كانت غلط."],
 "théorie":["/te.ɔ.ʁi/","Cette théorie explique le mouvement des planètes.","النظرية دي بتفسّر حركة الكواكب."],
 "laboratoire":["/la.bɔ.ʁa.twaʁ/","Les chercheurs travaillent jour et nuit au laboratoire.","الباحثين بيشتغلوا ليل نهار في المعمل."],
-"scientifique":["/sjɑ̃.ti.fik/","Cette scientifique a publié un article important.","العالِمة دي نشرت مقال مهم."],
+"scientifique":["/sjɑ̃.ti.fik/","Ce scientifique a publié un article important.","العالِم ده نشر مقال مهم."],
 "découverte":["/de.ku.vɛʁt/","Cette découverte pourrait changer la médecine.","الاكتشاف ده ممكن يغيّر الطب."],
 "analyser":["/a.na.li.ze/","Nous devons analyser les résultats avec prudence.","لازم نحلّل النتايج بحذر."],
 "données":["/dɔ.ne/","Les données recueillies sont insuffisantes.","البيانات اللي اتجمعت مش كافية."],
@@ -190,7 +190,7 @@ mistakes:[
 {w:"Le professeur a expliqué que l’eau bouillait à cent degrés.",r:"Le professeur a expliqué que l’eau bout à cent degrés.",why:"الحقيقة العلمية الثابتة بتفضل في الحاضر حتى بعد فعل ماضٍ."}
 ],
 quiz:[
-{q:"Les chercheurs ont déclaré que l’expérience ___ un succès. (être, présent à l’origine)",o:["est","était","sera"],a:1,why:"présent بعد فعل رئيسي ماضٍ بيتراجع لـ imparfait: que l’expérience était un succès."},
+{q:"Les chercheurs ont déclaré que l’expérience ___ un succès. (être, présent à l’origine)",o:["soit","était","sera"],a:1,why:"présent بعد فعل رئيسي ماضٍ بيتراجع لـ imparfait: que l’expérience était un succès."},
 {q:"Elle espérait que nous ___ les données avant vendredi. (recevoir, futur à l’origine)",o:["recevrons","recevons","recevrions"],a:2,why:"futur بعد ماضٍ يبقى conditionnel: elle espérait que nous recevrions."}
 ]
 },
@@ -283,7 +283,7 @@ dialogue:[
 ],
 reading:{
 fr:"Le procès s’est ouvert lundi devant le tribunal, en présence de nombreux journalistes. L’accusé, un jeune homme de vingt-cinq ans, était soupçonné d’avoir commis un crime dans un magasin du centre-ville. Dès le premier jour, il a affirmé qu’il était innocent et qu’il n’avait jamais rencontré la victime. Un témoin a cependant déclaré qu’il l’avait aperçu près des lieux le soir des faits. La défense a alors demandé si les caméras de surveillance fonctionnaient correctement ce jour-là. Le juge a annoncé qu’il examinerait les enregistrements le lendemain et que la décision serait rendue la semaine suivante. En attendant, l’accusé reste en liberté sous contrôle judiciaire, car le tribunal estime que les preuves sont encore insuffisantes pour prononcer une peine.",
-ar:"المحاكمة بدأت يوم الاتنين قدام المحكمة، بحضور صحفيين كتير. المتهم، شاب عنده خمسة وعشرين سنة، كان مشتبه فيه إنه ارتكب جريمة في محل في وسط المدينة. من أول يوم، أكد إنه بريء وإنه عمره ما قابل الضحية. شاهد مع ذلك صرّح إنه لمحه جنب المكان ليلة الوقائع. الدفاع سأل ساعتها إذا كانت كاميرات المراقبة شغالة صح اليوم ده. القاضي أعلن إنه هيفحص التسجيلات تاني يوم وإن القرار هيصدر الأسبوع اللي بعده. في الانتظار، المتهم لسه في إفراج مشروط، لأن المحكمة شايفة إن الأدلة لسه مش كافية للنطق بعقوبة."
+ar:"المحاكمة بدأت يوم الاتنين قدام المحكمة، بحضور صحفيين كتير. المتهم، شاب عنده خمسة وعشرين سنة، كان مشتبه فيه إنه ارتكب جريمة في محل في وسط المدينة. من أول يوم، أكد إنه بريء وإنه عمره ما قابل الضحية. شاهد مع ذلك صرّح إنه لمحه جنب المكان ليلة الوقائع. الدفاع سأل ساعتها إذا كانت كاميرات المراقبة شغالة صح اليوم ده. القاضي أعلن إنه هيفحص التسجيلات تاني يوم وإن القرار هيصدر الأسبوع اللي بعده. في الانتظار، المتهم لسه حر تحت الرقابة القضائية، لأن المحكمة شايفة إن الأدلة لسه مش كافية للنطق بعقوبة."
 },
 writing:{
 prompt:"اكتب فقرة حجاجية بالفرنساوي (حوالي ٧ جمل): هل الإفراج المشروط (liberté conditionnelle) فكرة عادلة؟ اعرض حجة مؤيدة وحجة معارضة، واستخدم روابط مثل d’abord, toutefois, en revanche, en conclusion، وانقل قولًا واحدًا بالكلام المنقول في الماضي (مثال: un juge a expliqué que...).",
@@ -296,7 +296,7 @@ exercises:[
 {q:"<span class=\"fr\" lang=\"fr\">« Avez-vous vu le voleur ? » → Le juge lui a demandé ___ il avait vu le voleur.</span>",options:["que","si","ce que"],answer:1,why:"سؤال نعم/لا بيتنقل بـ si."},
 {q:"كلمة <span class=\"fr\" lang=\"fr\">victime</span> مذكر ولا مؤنث؟",options:["مذكر","مؤنث"],answer:1,why:"بنقول la victime دايمًا، حتى لو الضحية راجل."},
 {q:"في الحوار، الدفاع سأل عن إيه؟",options:["عن عمر المتهم","إذا كانت الكاميرات شغالة يوم الحادثة","عن اسم القاضي","عن عقوبة السجن"],answer:1,why:"الحوار: la défense a demandé si les caméras fonctionnaient ce jour-là."},
-{q:"حسب القراءة، ليه المتهم في إفراج مشروط؟",options:["لأنه اعترف","لأن الأدلة لسه مش كافية","لأن المحاكمة خلصت","لأن الضحية سامحته"],answer:1,why:"النص: les preuves sont encore insuffisantes pour prononcer une peine."},
+{q:"حسب القراءة، ليه المتهم حر تحت الرقابة القضائية؟",options:["لأنه اعترف","لأن الأدلة لسه مش كافية","لأن المحاكمة خلصت","لأن الضحية سامحته"],answer:1,why:"النص: les preuves sont encore insuffisantes pour prononcer une peine."},
 {q:"أي جملة صح في الكلام المنقول؟",options:["Elle a demandé qu’est-ce qu’il voulait.","Elle a demandé ce qu’il voulait.","Elle a demandé ce que voulait-il."],answer:1,why:"qu’est-ce que بتتنقل بـ ce que، من غير قلب ترتيب الجملة."},
 {q:"<span class=\"fr\" lang=\"fr\">Il risque une ___ de cinq ans de prison.</span> — كلمة معناها «عقوبة»:",options:["relaxe","peine","défense","victime"],answer:1,why:"une peine de prison عقوبة سجن."},
 {q:"« <span class=\"fr\" lang=\"fr\">Partez immédiatement !</span> » في الكلام المنقول تبقى:",options:["Il leur a dit qu’ils partent immédiatement.","Il leur a dit de partir immédiatement.","Il leur a dit partir immédiatement."],answer:1,why:"الأمر بيتنقل بـ de + infinitif: il leur a dit de partir."},
@@ -352,15 +352,15 @@ dialogue:[
 {fr:"Tu as lu les gros titres ce matin ? Quelle polémique !",ar:"قريت العناوين الرئيسية الصبح؟ يا له من جدل!"},
 {fr:"Oui, l’émission d’hier a été critiquée par presque tous les journaux.",ar:"أيوه، برنامج امبارح اتنقد من كل الجرايد تقريبًا."},
 {fr:"Le rédacteur en chef a été accusé de désinformation.",ar:"رئيس التحرير اتُّهم بالتضليل."},
-{fr:"Pourtant, son éditorial était entouré de précautions et de sources.",ar:"ومع ذلك، مقاله الافتتاحي كان محاطًا باحتياطات ومصادر."},
+{fr:"Pourtant, son éditorial citait ses sources avec précaution.",ar:"ومع ذلك، مقاله الافتتاحي ذكر مصادره بحذر."},
 {fr:"Le problème, c’est que les fausses nouvelles sont partagées sans vérification.",ar:"المشكلة إن الأخبار الكاذبة بتتشارك من غير تحقق."},
 {fr:"On devrait enseigner le journalisme et l’esprit critique à l’école.",ar:"لازم نعلّم الصحافة والتفكير النقدي في المدرسة."},
-{fr:"Le ministre s’est fait interviewer ce matin pour répondre aux critiques.",ar:"الوزير عمل مقابلة الصبح عشان يرد على الانتقادات."},
+{fr:"Le ministre s’est fait interviewer ce matin pour répondre aux critiques.",ar:"اتعملت مع الوزير مقابلة الصبح عشان يرد على الانتقادات."},
 {fr:"Espérons que son discours sera entendu par le lectorat le plus large.",ar:"يا رب خطابه يوصل لأوسع جمهور من القرّاء."}
 ],
 reading:{
 fr:"Hier soir, une émission politique a provoqué une polémique nationale. Pendant le débat, une fausse nouvelle a été présentée comme un fait certain, puis elle a été partagée des milliers de fois sur les réseaux sociaux. Dès ce matin, les gros titres des journaux ont dénoncé cette désinformation, et le rédacteur en chef de la chaîne a été interrogé par les autorités. De son côté, le ministre concerné s’est fait interviewer pour rétablir la vérité. Les spécialistes rappellent que l’audience ne doit jamais justifier le mensonge : le journalisme repose sur la vérification des sources. Pour beaucoup d’observateurs, l’interdiction de la diffusion serait toutefois une mauvaise réponse, car la liberté de la presse doit être protégée, même lorsque des erreurs sont commises.",
-ar:"امبارح بالليل، برنامج سياسي أثار جدلًا وطنيًا. أثناء النقاش، خبر كاذب اتقدّم على إنه حقيقة مؤكدة، وبعدين اتشارك آلاف المرات على السوشيال ميديا. من الصبح، العناوين الرئيسية للجرايد ندّدت بالتضليل ده، ورئيس تحرير القناة اتحقق معاه من السلطات. من ناحيته، الوزير المعني عمل مقابلة عشان يصحح الحقيقة. المختصين بيذكّروا إن نسبة المشاهدة عمرها ما تبرر الكذب: الصحافة قائمة على التحقق من المصادر. بالنسبة لمراقبين كتير، منع الإذاعة هيكون مع ذلك ردًا غلط، لأن حرية الصحافة لازم تتحمي، حتى لما تحصل أخطاء."
+ar:"امبارح بالليل، برنامج سياسي أثار جدلًا وطنيًا. أثناء النقاش، خبر كاذب اتقدّم على إنه حقيقة مؤكدة، وبعدين اتشارك آلاف المرات على السوشيال ميديا. من الصبح، العناوين الرئيسية للجرايد ندّدت بالتضليل ده، ورئيس تحرير القناة اتحقق معاه من السلطات. من ناحيته، الوزير المعني اتعملت معاه مقابلة عشان يصحح الحقيقة. المختصين بيذكّروا إن نسبة المشاهدة عمرها ما تبرر الكذب: الصحافة قائمة على التحقق من المصادر. بالنسبة لمراقبين كتير، منع الإذاعة هيكون مع ذلك ردًا غلط، لأن حرية الصحافة لازم تتحمي، حتى لما تحصل أخطاء."
 },
 writing:{
 prompt:"اكتب فقرة حجاجية بالفرنساوي (حوالي ٧ جمل): هل يجب حظر الأخبار الكاذبة على الإنترنت؟ اعرض مزايا الحظر ومخاطره على حرية التعبير، واستخدم روابط مثل en effet, cependant, en revanche, en définitive، وجملتين على الأقل بالمبني للمجهول.",

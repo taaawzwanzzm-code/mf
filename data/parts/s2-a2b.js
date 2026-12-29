@@ -95,7 +95,7 @@ examples:[
 mistakes:[
 {w:'Hier, je regardais un reportage et après je dormais.',r:'Hier, j’ai regardé un reportage et après j’ai dormi.',why:'حدثين خلصوا ورا بعض امبارح = passé composé، مش imparfait.'},
 {w:'Quand je suis petit, je jouais dehors.',r:'Quand j’étais petit, je jouais dehors.',why:'الوصف في الماضي بـ imparfait: j’étais petit، وêtre استثناء جذره ét-.'},
-{w:'Nous regardions → je regardons hier.',r:'Je regardais la télé hier soir (habitude).',why:'نهاية je في الـ imparfait هي -ais: je regardais.'}],
+{w:'Je regardons la télé hier soir.',r:'Je regardais la télé hier soir (habitude).',why:'نهاية je في الـ imparfait هي -ais: je regardais.'}],
 quiz:[
 {q:'Avant, nous ___ la radio tous les matins.',o:['écoutons','écoutions','avons écouté demain'],a:1,why:'عادة زمان مع nous: nous écoutions.'},
 {q:'Quand elle était enfant, elle ___ souvent chez sa grand-mère.',o:['allait','va','ira'],a:0,why:'عادة متكررة في الماضي: elle allait.'}]},
@@ -283,7 +283,7 @@ form:'plus/moins/aussi + صفة أو حال + que: Ce compte est plus simple que
 examples:[
 {t:'Ce compte d’épargne est plus intéressant que le compte classique.',ar:'حساب التوفير ده أحسن/أفيد من الحساب العادي.'},
 {t:'Le virement est plus rapide que le chèque, mais il n’est pas aussi simple pour tout le monde.',ar:'التحويل أسرع من الشيك، بس مش سهل بنفس الدرجة لكل الناس.'},
-{t:'C’est le distributeur le plus proche de chez moi, et le taux d’intérêt y est le plus bas.',ar:'دي أقرب ماكينة صراف لبيتي، ونسبة الفايدة فيها هي الأقل.'}],
+{t:'C’est le distributeur le plus proche de chez moi, et il est ouvert jour et nuit.',ar:'دي أقرب ماكينة صراف لبيتي، وهي مفتوحة ليل ونهار.'}],
 mistakes:[
 {w:'Cette banque est plus bonne que l’autre.',r:'Cette banque est meilleure que l’autre.',why:'bon في المقارنة بتتقال meilleur، مش plus bon.'},
 {w:'Mon frère a plus argent de moi.',r:'Mon frère a plus d’argent que moi.',why:'كمية: plus de + اسم + que.'},

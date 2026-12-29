@@ -440,9 +440,9 @@ window.MF_STAGE3=Object.assign(window.MF_STAGE3||{},{
    ],
    "mistakes": [
     {
-     "w": "C’est le plus beau roman que j’ai lu.",
+     "w": "C’est le plus beau roman que j’aie lis.",
      "r": "C’est le plus beau roman que j’aie lu.",
-     "why": "بعد صيغة التفضيل بحكم شخصي بنستخدم الـsubjonctif passé: que j’aie lu."
+     "why": "الـparticipe passé من lire هو lu مش lis: que j’aie lu."
     },
     {
      "w": "Je doute qu’il a compris l’intrigue.",
@@ -459,7 +459,7 @@ window.MF_STAGE3=Object.assign(window.MF_STAGE3||{},{
     {
      "q": "C’est la plus belle sculpture que nous ___ jamais vue.",
      "o": [
-      "avons",
+      "aurions",
       "ayons",
       "aurons"
      ],
@@ -609,7 +609,7 @@ window.MF_STAGE3=Object.assign(window.MF_STAGE3||{},{
    {
     "q": "أي جملة صح؟",
     "options": [
-     "C’est le seul récit que j’ai aimé.",
+     "C’est le seul récit que j’aie aimer.",
      "C’est le seul récit que j’aie aimé.",
      "C’est le seul récit que j’aimerai."
     ],
@@ -796,7 +796,7 @@ window.MF_STAGE3=Object.assign(window.MF_STAGE3||{},{
    ],
    "quiz": [
     {
-     "q": "Si tu avais programmé le logiciel autrement, il ___ plus vite.",
+     "q": "Si tu avais programmé le logiciel autrement, il ___ plus vite hier.",
      "o": [
       "fonctionnerait",
       "aurait fonctionné",
@@ -883,7 +883,7 @@ window.MF_STAGE3=Object.assign(window.MF_STAGE3||{},{
     "why": "الأمن السيبراني هو la cybersécurité."
    },
    {
-    "q": "<span class=\"fr\" lang=\"fr\">Si nous avions su, nous ___ autrement. (agir)</span> — اختر الصح:",
+    "q": "<span class=\"fr\" lang=\"fr\">Si nous avions su, nous ___ autrement à l’époque. (agir)</span> — اختر الصح:",
     "options": [
      "agirions",
      "aurions agi",
@@ -1059,7 +1059,7 @@ window.MF_STAGE3=Object.assign(window.MF_STAGE3||{},{
    "nuancer": [
     "/ny.ɑ̃.se/",
     "Il faut nuancer ce jugement : la réalité est plus complexe.",
-    "لازم ننوّع الحكم ده: الواقع أعقد من كده."
+    "لازم ندقّق الحكم ده: الواقع أعقد من كده."
    ],
    "néanmoins": [
     "/ne.ɑ̃.mwɛ̃/",
@@ -1109,7 +1109,7 @@ window.MF_STAGE3=Object.assign(window.MF_STAGE3||{},{
     },
     {
      "t": "Si tu avais nuancé ton propos hier, le débat serait plus calme aujourd’hui.",
-     "ar": "لو كنت نوّعت كلامك امبارح، النقاش كان هيبقى أهدى النهاردة."
+     "ar": "لو كنت دقّقت كلامك امبارح، النقاش كان هيبقى أهدى النهاردة."
     },
     {
      "t": "Elle a affirmé qu’elle réfuterait chaque objection et qu’elle avait préparé ses chiffres.",
@@ -1135,7 +1135,7 @@ window.MF_STAGE3=Object.assign(window.MF_STAGE3||{},{
    ],
    "quiz": [
     {
-     "q": "Si nous avions écouté ses arguments, nous ___ notre position.",
+     "q": "Si nous avions écouté ses arguments, nous ___ notre position hier.",
      "o": [
       "nuancerions",
       "aurions nuancé",
@@ -1147,7 +1147,7 @@ window.MF_STAGE3=Object.assign(window.MF_STAGE3||{},{
     {
      "q": "Elle a prétendu qu’elle ___ la vérité depuis le début. (savoir)",
      "o": [
-      "sait",
+      "sache",
       "savait",
       "saura"
      ],
@@ -1163,7 +1163,7 @@ window.MF_STAGE3=Object.assign(window.MF_STAGE3||{},{
    },
    {
     "fr": "Je l’affirme, mais je vais nuancer : tout dépend de l’usage qu’on en fait.",
-    "ar": "بأكد ده، بس هنوّع: كله بيتوقف على الاستخدام."
+    "ar": "بأكد ده، بس هدقّق كلامي: كله بيتوقف على الاستخدام."
    },
    {
     "fr": "Certes, les algorithmes amplifient la colère ; néanmoins, ils diffusent aussi le savoir.",
@@ -1192,7 +1192,7 @@ window.MF_STAGE3=Object.assign(window.MF_STAGE3||{},{
   ],
   "reading": {
    "fr": "Convaincre ne consiste pas à parler plus fort que son adversaire. Les meilleurs orateurs commencent par écouter l’objection adverse, puis ils la reformulent honnêtement avant de la réfuter. Certes, la persuasion utilise l’émotion, mais elle s’effondre si les faits la contredisent. Un argument solide reconnaît ce que l’autre a de juste : il nuance, il concède un point, puis il montre pourquoi sa conclusion tient malgré tout. Si l’on prétendait détenir toute la vérité, on cesserait d’être crédible. En revanche, celui qui affirme clairement sa position tout en respectant son interlocuteur gagne la confiance du public. Par conséquent, l’art de défendre une idée est d’abord un art d’écouter, de vérifier et de répondre avec précision.",
-   "ar": "الإقناع مش إنك تتكلم أعلى من خصمك. أفضل الخطباء بيبدأوا بسماع اعتراض الطرف التاني، وبعدين يعيدوا صياغته بأمانة قبل دحضه. صحيح الإقناع بيستخدم المشاعر، بس بينهار لو الوقائع ناقضته. الحجة القوية بتعترف باللي عند التاني من حق: بتنوّع، وبتتنازل عن نقطة، وبعدين بتوضّح ليه نتيجتها ثابتة رغم كل حاجة. لو زعمنا إننا بنملك الحقيقة كلها، هنبطل نكون موثوقين. في المقابل، اللي بيؤكد موقفه بوضوح مع احترام محاوره بيكسب ثقة الجمهور. وبالتالي، فن الدفاع عن فكرة هو أولًا فن السماع والتحقق والرد بدقة."
+   "ar": "الإقناع مش إنك تتكلم أعلى من خصمك. أفضل الخطباء بيبدأوا بسماع اعتراض الطرف التاني، وبعدين يعيدوا صياغته بأمانة قبل دحضه. صحيح الإقناع بيستخدم المشاعر، بس بينهار لو الوقائع ناقضته. الحجة القوية بتعترف باللي عند التاني من حق: بتدقّق، وبتتنازل عن نقطة، وبعدين بتوضّح ليه نتيجتها ثابتة رغم كل حاجة. لو زعمنا إننا بنملك الحقيقة كلها، هنبطل نكون موثوقين. في المقابل، اللي بيؤكد موقفه بوضوح مع احترام محاوره بيكسب ثقة الجمهور. وبالتالي، فن الدفاع عن فكرة هو أولًا فن السماع والتحقق والرد بدقة."
   },
   "writing": {
    "prompt": "اكتب فقرة حجاجية (حوالي ٧ جمل) تدافع فيها عن فكرة تختارها: ابدأ بتنازل (certes... mais)، ورد على اعتراض، واستخدم جملة شرط من نوعين مختلفين ونتيجة بـpar conséquent.",
@@ -1232,7 +1232,7 @@ window.MF_STAGE3=Object.assign(window.MF_STAGE3||{},{
     "why": "si + imparfait → conditionnel présent: tu convaincrais."
    },
    {
-    "q": "<span class=\"fr\" lang=\"fr\">Si elle avait préparé ses chiffres, elle ___ l’objection. (réfuter)</span> — اختر الصح:",
+    "q": "<span class=\"fr\" lang=\"fr\">Si elle avait préparé ses chiffres, elle ___ l’objection ce jour-là. (réfuter)</span> — اختر الصح:",
     "options": [
      "réfuterait",
      "aurait réfuté",
@@ -1580,7 +1580,7 @@ window.MF_STAGE3=Object.assign(window.MF_STAGE3||{},{
     "why": "سؤال نعم/لا المنقول بيبدأ بـsi."
    },
    {
-    "q": "<span class=\"fr\" lang=\"fr\">Le sénateur a promis qu’il ___ des comptes. (rendre)</span> — اختر الصح:",
+    "q": "<span class=\"fr\" lang=\"fr\">Le sénateur a promis qu’il ___ des comptes le lendemain. (rendre)</span> — اختر الصح:",
     "options": [
      "rendra",
      "rendrait",

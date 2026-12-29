@@ -131,7 +131,7 @@ window.MF_STAGE4=Object.assign(window.MF_STAGE4||{},{
      "q": "Quelle phrase convient dans une lettre officielle ?",
      "o": [
       "Je vous prie d’agréer l’expression de mes salutations distinguées.",
-      "Salut, à plus !",
+      "Salut, à plus tard, on se voit demain !",
       "Merci, c’est cool."
      ],
      "a": 0,
@@ -210,7 +210,7 @@ window.MF_STAGE4=Object.assign(window.MF_STAGE4||{},{
      "J’ai pas le temps, désolé.",
      "Je vous prie de bien vouloir m’excuser pour ce retard.",
      "Désolé, c’est ouf, ce retard !",
-     "Excuse, j’étais au boulot."
+     "Excuse-moi vraiment, j’étais coincé au boulot toute la journée."
     ],
     "answer": 1,
     "why": "الصيغة الكاملة المهذبة هي المناسبة رسميًا."
@@ -220,7 +220,7 @@ window.MF_STAGE4=Object.assign(window.MF_STAGE4||{},{
     "options": [
      "مفيش فرق",
      "الأول محلّل نفسي بمنهج فرويد، والتاني معالج بمناهج متنوعة",
-     "الأول طبيب أسنان",
+     "الأول طبيب أسنان بيعالج الجذور والحشو والتقويم والزراعة بس",
      "التاني بيوصف دوا دايمًا"
     ],
     "answer": 1,
@@ -242,7 +242,7 @@ window.MF_STAGE4=Object.assign(window.MF_STAGE4||{},{
     "options": [
      "مش لاقي معاد",
      "محتار بين استكشاف اللاوعي وتغيير عادات محددة",
-     "العلاج غالي",
+     "العلاج غالي جدًا ومش بيغطيه التأمين الصحي بتاعه",
      "خايف من الكنبة"
     ],
     "answer": 1,
@@ -494,7 +494,7 @@ window.MF_STAGE4=Object.assign(window.MF_STAGE4||{},{
    },
    {
     "fr": "Parce qu’un empire, si puissant soit-il, finit par s’épuiser de l’intérieur.",
-    "ar": "لأن الإمبراطورية، مهما كانت قوية، بتنتهك من جوه في النهاية."
+    "ar": "لأن الإمبراطورية، مهما كانت قوية، بتتآكل وتستنزف من جوه في النهاية."
    },
    {
     "fr": "L’Antiquité nous l’a montré, et le Moyen Âge aussi, avec ses dynasties fragiles.",
@@ -568,7 +568,7 @@ window.MF_STAGE4=Object.assign(window.MF_STAGE4||{},{
     "options": [
      "مفيش فرق",
      "الأولى فرض الاستعمار والتانية إنهاؤه واستقلال الشعوب",
-     "الأولى تجارة والتانية حرب",
+     "الأولى تجارة بحرية واسعة جدًا والتانية حرب أهلية طويلة",
      "العكس تمامًا"
     ],
     "answer": 1,
@@ -588,7 +588,7 @@ window.MF_STAGE4=Object.assign(window.MF_STAGE4||{},{
    {
     "q": "في الحوار، إيه اللي مش كفاية لوحده حسب المتكلم؟",
     "options": [
-     "بناء عاصمة",
+     "بناء عاصمة جديدة ضخمة وفخمة جدًا في قلب الصحرا",
      "الانتقال من ملكية لجمهورية من غير مؤسسات قوية",
      "إعلان الاستقلال",
      "دراسة التاريخ"
@@ -674,7 +674,7 @@ window.MF_STAGE4=Object.assign(window.MF_STAGE4||{},{
    },
    {
     "type": "input",
-    "q": "اكتب صيغة الـsubjonctif من <span class=\"fr\" lang=\"fr\">être</span> في: <span class=\"fr\" lang=\"fr\">Bien qu’il ___ empereur, il craignait le peuple.</span>",
+    "q": "اكتب صيغة الـsubjonctif الأدبية (style littéraire) من <span class=\"fr\" lang=\"fr\">être</span> في: <span class=\"fr\" lang=\"fr\">Bien qu’il ___ empereur, il craignait le peuple.</span>",
     "accept": [
      "fût"
     ],
@@ -915,7 +915,7 @@ window.MF_STAGE4=Object.assign(window.MF_STAGE4||{},{
     "options": [
      "مفيش فرق",
      "اللهجة تنوع إقليمي/اجتماعي، والأرغو لغة خاصة بجماعة",
-     "الأرغو لغة رسمية",
+     "الأرغو لغة رسمية معتمدة في المدارس والجامعات كلها رسميًا",
      "اللهجة مكتوبة بس"
     ],
     "answer": 1,
@@ -946,7 +946,7 @@ window.MF_STAGE4=Object.assign(window.MF_STAGE4||{},{
    {
     "q": "حسب القراءة، اللهجة إيه؟",
     "options": [
-     "لغة غلط لازم تتصلح",
+     "لغة غلط لازم تتصلح وتتلغي من كلام الناس",
      "نظام متماسك غني بالأمثال والتعبيرات",
      "أرغو شبابي",
      "لغة رسمية"
@@ -1253,7 +1253,7 @@ window.MF_STAGE4=Object.assign(window.MF_STAGE4||{},{
     "options": [
      "مفيش فرق",
      "inventer اختراع جديد، وcréer إبداع/إنشاء أوسع",
-     "créer للآلات بس",
+     "créer للآلات والمصانع الكبيرة بس، مش للفن خالص",
      "inventer للفن بس"
     ],
     "answer": 1,
@@ -1295,7 +1295,7 @@ window.MF_STAGE4=Object.assign(window.MF_STAGE4||{},{
    {
     "q": "حسب القراءة، الإبداع الأبقى بييجي من إيه؟",
     "options": [
-     "ومضة عبقرية",
+     "ومضة عبقرية مفاجئة تمامًا من غير أي شغل أو تعب قبلها",
      "تحالف القدرة على الاختراع مع الدقة والشغل الصبور",
      "الحظ",
      "الثراء"
@@ -1642,7 +1642,7 @@ window.MF_STAGE4=Object.assign(window.MF_STAGE4||{},{
    {
     "q": "حسب القراءة، خطر الإفراط في الاسمية إيه؟",
     "options": [
-     "النص بيقصر",
+     "النص بيقصر جدًا وبيفقد كل تفاصيله المهمة",
      "فقدان الفاعلين والمسؤوليات",
      "كثرة الصفات",
      "ضعف الإملاء"
@@ -1677,7 +1677,7 @@ window.MF_STAGE4=Object.assign(window.MF_STAGE4||{},{
     "options": [
      "مفيش فرق",
      "ambigu غامض يحتمل معنيين، وsubtil دقيق خفي الفروق",
-     "subtil غامض",
+     "subtil غامض وملتبس تمامًا، وambigu دقيق خفي الفروق",
      "ambigu دقيق"
     ],
     "answer": 1,
@@ -1925,7 +1925,7 @@ window.MF_STAGE4=Object.assign(window.MF_STAGE4||{},{
     "options": [
      "مفيش فرق",
      "éclair الوميض، tonnerre الصوت، foudre الصاعقة الضاربة",
-     "éclair الصوت",
+     "éclair الصوت المدوي، وtonnerre الوميض، وfoudre الضباب",
      "foudre الضباب"
     ],
     "answer": 1,
@@ -1978,7 +1978,7 @@ window.MF_STAGE4=Object.assign(window.MF_STAGE4||{},{
    {
     "q": "في الحوار، إيه حجة حماية المستنقع الاقتصادية؟",
     "options": [
-     "السياحة",
+     "السياحة البيئية وجذب الزوار من كل مكان",
      "تدميره هيكلّف أكتر في الفيضانات",
      "بيع السمك",
      "بناء فنادق"
@@ -2044,7 +2044,7 @@ window.MF_STAGE4=Object.assign(window.MF_STAGE4||{},{
    {
     "q": "بنية <span class=\"fr\" lang=\"fr\">Certes... mais...</span> وظيفتها إيه؟",
     "options": [
-     "سبب ونتيجة",
+     "سبب ونتيجة مترتبة عليه بشكل مباشر وواضح",
      "اعتراف بحجة الخصم ثم الرد عليها",
      "ترتيب زمني",
      "مقارنة أسعار"

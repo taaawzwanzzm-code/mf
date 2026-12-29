@@ -243,7 +243,7 @@ window.MF_STAGE4=Object.assign(window.MF_STAGE4||{},{
      "مفيش فرق",
      "calembour لعب على تشابه الأصوات تحديدًا، وjeu de mots أعمّ",
      "العكس تمامًا",
-     "الاتنين أرغو"
+     "الاتنين أرغو شبابي دارج في الشارع والحارة مالوش أي قاعدة لغوية"
     ],
     "answer": 1,
     "why": "الـcalembour نوع خاص قائم على تشابه النطق."
@@ -551,7 +551,7 @@ window.MF_STAGE4=Object.assign(window.MF_STAGE4||{},{
     "q": "<span class=\"fr\" lang=\"fr\">Vive les vacances !</span> — ليه مش vivent؟",
     "options": [
      "لأن vive ثابتة في صيغة التمني المتجمدة",
-     "لأن vacances مفرد",
+     "لأن vacances مفرد مؤنث في الفرنساوي القديم",
      "لأن الفعل في الماضي",
      "لأنها أرغو"
     ],
@@ -586,7 +586,7 @@ window.MF_STAGE4=Object.assign(window.MF_STAGE4||{},{
      "مفيش فرق",
      "maxime قاعدة أخلاقية مصقولة، وdicton مثل شعبي من التجربة",
      "العكس تمامًا",
-     "الاتنين ملاحم"
+     "الاتنين ملاحم شعرية بطولية طويلة جدًا جدًا من العصور الوسطى"
     ],
     "answer": 1,
     "why": "الـmaxime حكمة مصقولة، والـdicton شعبي تجريبي."
@@ -861,8 +861,8 @@ window.MF_STAGE4=Object.assign(window.MF_STAGE4||{},{
    }
   ],
   "reading": {
-   "fr": "Le 12 mars 1889, la cour d’assises ouvrit une session qui allait marquer la jurisprudence. L’accusé, un comptable discret, comparut pour un délit de faux en écriture. Dès que le greffier eut lu l’acte d’accusation, le procureur prit la parole et requit une peine exemplaire. L’avocat, figure respectée du barreau, plaida longuement la présomption d’innocence et contesta chaque clause du rapport d’expertise. Quand il eut achevé sa plaidoirie, un silence pesant s’installa dans la salle. Les jurés se retirèrent, délibérèrent deux heures, puis rendirent leur sentence : l’accusé fut acquitté, faute de préjudice démontré. L’huissier signifia la décision le soir même, et l’affaire entra dans les manuels de droit.",
-   "ar": "في ١٢ مارس ١٨٨٩، محكمة الجنايات افتتحت دورة هتسيب علامة في الاجتهاد القضائي. المتهم، محاسب هادي، مثل بتهمة جنحة تزوير في محررات. أول ما كاتب المحكمة قرأ قرار الاتهام، المدعي اتكلم وطلب عقوبة رادعة. المحامي، وهو شخصية محترمة في نقابة المحامين، ترافع طويلًا بقرينة البراءة وطعن في كل بند في تقرير الخبرة. لما خلّص مرافعته، ساد صمت تقيل في القاعة. المحلّفون انسحبوا، تداولوا ساعتين، وبعدين أصدروا حكمهم: المتهم خد براءة، لعدم ثبوت ضرر. المحضر بلّغ القرار في نفس الليلة، والقضية دخلت كتب القانون."
+   "fr": "Le 12 mars 1889, la cour d’assises ouvrit une session qui allait marquer la jurisprudence. L’accusé, un comptable discret, comparut pour un crime de faux en écriture publique. Dès que le greffier eut lu l’acte d’accusation, le procureur prit la parole et requit une peine exemplaire. L’avocat, figure respectée du barreau, plaida longuement la présomption d’innocence et contesta chaque clause du rapport d’expertise. Quand il eut achevé sa plaidoirie, un silence pesant s’installa dans la salle. Les jurés se retirèrent, délibérèrent deux heures, puis rendirent leur verdict : l’accusé fut acquitté, faute de préjudice démontré. L’huissier signifia la décision le soir même, et l’affaire entra dans les manuels de droit.",
+   "ar": "في ١٢ مارس ١٨٨٩، محكمة الجنايات افتتحت دورة هتسيب علامة في الاجتهاد القضائي. المتهم، محاسب هادي، مثل بتهمة جناية تزوير في محررات رسمية. أول ما كاتب المحكمة قرأ قرار الاتهام، المدعي اتكلم وطلب عقوبة رادعة. المحامي، وهو شخصية محترمة في نقابة المحامين، ترافع طويلًا بقرينة البراءة وطعن في كل بند في تقرير الخبرة. لما خلّص مرافعته، ساد صمت تقيل في القاعة. المحلّفون انسحبوا، تداولوا ساعتين، وبعدين أصدروا قرار المحلفين: المتهم خد براءة، لعدم ثبوت ضرر. المحضر بلّغ القرار في نفس الليلة، والقضية دخلت كتب القانون."
   },
   "writing": {
    "prompt": "اكتب فقرة سردية (حوالي ٧ جمل) عن محاكمة تاريخية أو متخيلة: استخدم الـpassé simple للأحداث المتتابعة، والـpassé antérieur مرة واحدة على الأقل بعد quand أو dès que، وثلاث كلمات قضائية من الوحدة.",
@@ -906,7 +906,7 @@ window.MF_STAGE4=Object.assign(window.MF_STAGE4||{},{
     "options": [
      "renda",
      "rendit",
-     "rendait hier soir au téléphone"
+     "rendait"
     ],
     "answer": 1,
     "why": "rendre في passé simple: rendit."
@@ -927,7 +927,7 @@ window.MF_STAGE4=Object.assign(window.MF_STAGE4||{},{
      "مفيش فرق",
      "infraction مخالفة عامة، وdélit جنحة محددة في قانون العقوبات",
      "délit أخف دايمًا من مخالفة مرور",
-     "الاتنين أحكام"
+     "الاتنين أحكام قضائية نهائية وباتة تمامًا واجبة التنفيذ فورًا"
     ],
     "answer": 1,
     "why": "infraction أعمّ، وdélit تصنيف جنائي محدد."
@@ -1267,7 +1267,7 @@ window.MF_STAGE4=Object.assign(window.MF_STAGE4||{},{
      "مفيش فرق",
      "battage تضخيم وضجة، وcouverture تغطية الحدث نفسه",
      "العكس تمامًا",
-     "الاتنين تكذيب"
+     "الاتنين تكذيب رسمي صريح ومباشر بينفي الخبر من أساسه"
     ],
     "answer": 1,
     "why": "battage فيه مبالغة ترويجية، وcouverture وصف محايد للتغطية."
@@ -1327,7 +1327,7 @@ window.MF_STAGE4=Object.assign(window.MF_STAGE4||{},{
    {
     "q": "ما معنى <span class=\"fr\" lang=\"fr\">le sensationnalisme</span>؟",
     "options": [
-     "التحقق الدقيق",
+     "التحقق الدقيق من كل خبر قبل نشره للناس",
      "الإثارة الصحفية على حساب الدقة",
      "التعددية",
      "صحافة الرأي"
@@ -1598,7 +1598,7 @@ window.MF_STAGE4=Object.assign(window.MF_STAGE4||{},{
      "مفيش فرق",
      "الأول يتملق لمصلحة، والتاني خاضع بزيادة في التعامل",
      "العكس تمامًا",
-     "الاتنين مدح"
+     "الاتنين مدح صريح ومباشر وواضح بيعبّر عن إعجاب حقيقي"
     ],
     "answer": 1,
     "why": "التمييز الدقيق هو لبّ الوحدة."
@@ -1617,7 +1617,7 @@ window.MF_STAGE4=Object.assign(window.MF_STAGE4||{},{
    {
     "q": "في الحوار، العنوان المقترح كان إيه؟",
     "options": [
-     "Hausse des prix",
+     "Hausse vertigineuse des prix du marché",
      "Chute inéluctable d’un flagorneur",
      "Silence absolu",
      "Nuit profonde"
@@ -1803,7 +1803,7 @@ window.MF_STAGE4=Object.assign(window.MF_STAGE4||{},{
      "ar": "خايف إن الخنزيرة تهرب قبل ما راعي البقر يرجع. — ne زائدة في الموضعين، ما بتنفيش."
     },
     {
-     "t": "Il ne reste guère de foin dans l’étable, et nullement assez pour tout l’hiver.",
+     "t": "Il ne reste guère de foin dans l’étable, et il n’y en a nullement assez pour tout l’hiver.",
      "ar": "ما فاضلش غير قليل جدًا من التبن في الحظيرة، وإطلاقًا مش كفاية للشتاء كله."
     }
    ],
@@ -1826,10 +1826,10 @@ window.MF_STAGE4=Object.assign(window.MF_STAGE4||{},{
    ],
    "quiz": [
     {
-     "q": "Je crains que le vautour ___ sur le troupeau. (fondre, style soutenu)",
+     "q": "Je crains que le vautour ___ sur le troupeau. (fondre, style soutenu — خايف ينقضّ عليه)",
      "o": [
       "ne fonde",
-      "ne fonde pas, donc je souhaite sa venue",
+      "ne fonde pas",
       "fondera"
      ],
      "a": 0,
@@ -1882,7 +1882,7 @@ window.MF_STAGE4=Object.assign(window.MF_STAGE4||{},{
    }
   ],
   "reading": {
-   "fr": "À l’aube, le bouvier ouvrait l’étable et comptait ses bêtes une à une. Nulle brebis ne manquait, le bélier veillait déjà sur le pâturage, et la jument poussait doucement son poulain vers l’herbe fraîche. Il ne craignait point le sanglier, mais il redoutait les nuits de gel, car il ne restait guère de foin en réserve. La volaille picorait dans la cour, indifférente au vautour qui planait très haut, et la truie grognait contre le chevreau trop curieux. Avant que le soleil ne fût levé, le mulet était chargé, prêt pour le village. Une colombe, enfin, se posait sur le toit, comme pour bénir ce petit monde que nullement le bruit des villes ne troublait encore.",
+   "fr": "À l’aube, le bouvier ouvrait l’étable et comptait ses bêtes une à une. Nulle brebis ne manquait, le bélier veillait déjà sur le pâturage, et la jument poussait doucement son poulain vers l’herbe fraîche. Il ne craignait point le sanglier, mais il redoutait les nuits de gel, car il ne restait guère de foin en réserve. La volaille picorait dans la cour, indifférente au vautour qui planait très haut, et la truie grognait contre le chevreau trop curieux. Avant que le soleil ne fût levé, le mulet était chargé, prêt pour le village. Une colombe, enfin, se posait sur le toit, comme pour bénir ce petit monde que le bruit des villes ne troublait nullement encore.",
    "ar": "عند الفجر، راعي البقر كان بيفتح الحظيرة ويعدّ بهايمه واحدة واحدة. ولا نعجة كانت ناقصة، والكبش كان صاحي أصلًا على المرعى، والفرسة بتدفع مهرها بلطف ناحية العشب الطازج. ما كانش بيخاف إطلاقًا من الخنزير البري، بس كان بيخشى ليالي الصقيع، لأنه ما فاضلش غير قليل جدًا من التبن احتياطي. الدواجن كانت بتنقر في الحوش، لا مبالية بالنسر اللي بيحلّق عالي جدًا، والخنزيرة بتزمجر على الجدي الفضولي زيادة. قبل ما الشمس تطلع، البغل كان محمّل، جاهز للقرية. وحمامة أخيرًا حطت على السقف، كأنها بتبارك العالم الصغير ده اللي ضجيج المدن ما كانش بيقلقه إطلاقًا لسه."
   },
   "writing": {

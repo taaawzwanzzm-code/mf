@@ -39,7 +39,7 @@ CORE_CAP = 622 * KB  # build 177: 588.3 KB
 DATA_CAP = 1900 * KB
 DATA_EXCEPTIONS = {
     "en.js": 5310 * KB,  # build 177: 5016 KB, English-mode only (gzip ~1.65 MB) — split by level before growing
-    "en2.js": 160 * KB,  # round-34: 42 KB, English-mode only overflow (A2+B1 core examples; B2-C2 batch fits)
+    "en2.js": 230 * KB,  # stage243: 458 re-keyed English strings
     "audio-map.js": 2050 * KB,  # build 177: 1914 KB (gzip ~665 KB)
 }
 # Cloudflare Pages free plan: 20,000 files per site, 25 MiB per file.
