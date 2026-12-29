@@ -1,5 +1,5 @@
 'use strict';
-const MF_BUILD=265;
+const MF_BUILD=266;
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 /* Arabic text with French verb endings (-er/-ir/-re): isolate LTR so
@@ -82,7 +82,7 @@ function cleanState(v){const o=(v&&typeof v==='object'&&!Array.isArray(v))?v:{};
  const obj=x=>(x&&typeof x==='object'&&!Array.isArray(x))?x:{};
  const num=(x,lo,hi)=>Number.isFinite(+x)?Math.min(hi,Math.max(lo,+x)):lo;
  const dateOk=x=>{if(typeof x!=='string'||!/^\d{4}-\d{2}-\d{2}$/.test(x))return false;const[y,m,d]=x.split('-').map(Number),dt=new Date(Date.UTC(y,m-1,d));return dt.getUTCFullYear()===y&&dt.getUTCMonth()===m-1&&dt.getUTCDate()===d};
- const scores={};Object.entries(obj(o.done)).forEach(([k,val])=>{const v=num(val===true?100:val,0,100);if(/^(A1|A2|B1|B2|C1|C2)-(1[0-2]|[1-9])$/.test(k)&&v>0)scores[k]=v});
+ const scores={};Object.entries(obj(o.done)).forEach(([k,val])=>{const v=num(val===true?100:val,0,100);if(/^(A1|A2|B1|B2|C1|C2)-(1[0-2]|[1-9])$/.test(k)&&v>=70)scores[k]=v});
  const tests={};Object.entries(obj(o.tests)).forEach(([k,val])=>{if(/^(exam-(A1|A2|B1|B2|C1|C2)|sec-(A1|A2|B1|B2|C1|C2)-(vocab|grammar|listening|reading|mixed|conjugation)|(A1|A2|B1|B2|C1|C2)-(1[0-2]|[1-9])|placement)$/.test(k))tests[k]=num(val,0,100)});
  const gates={};LEVELS.forEach(l=>{if(typeof obj(o.gates)[l]==='boolean')gates[l]=o.gates[l]});
  const certificates={};LEVELS.forEach(l=>{const c=obj(obj(o.certificates)[l]);
@@ -118,7 +118,7 @@ function cleanState(v){const o=(v&&typeof v==='object'&&!Array.isArray(v))?v:{};
  if(seenToday)np=[tdy,Math.min(SRS_NEW_DAILY_CAP,
   Math.max(np[0]===tdy?np[1]:0,seenToday))];
  return{xp:Math.round(num(o.xp,0,1000000)),done:scores,tests,gates,certificates,srs,
- streak:Math.round(num(o.streak,0,3650)),
+ streak:Math.max(dateOk(o.lastDay)?1:0,Math.round(num(o.streak,0,3650))),
  lastDay:dateOk(o.lastDay)?(o.lastDay>tdy?tdy:o.lastDay):'',
  gameXpDay:gp[0],gameXpToday:gp[1],pronXpDay:pp[0],pronXpToday:pp[1],
  srsXpDay:sp[0],srsXpToday:sp[1],srsNewDay:np[0],srsNewToday:np[1],
@@ -128,7 +128,7 @@ function cleanState(v){const o=(v&&typeof v==='object'&&!Array.isArray(v))?v:{};
    lv=LEVELS.includes(pl.level)?pl.level:'',tg=LEVELS.includes(pl.target)?pl.target:lv;
    return{days:Math.round(num(pl.days,0,3650)),
    /* perWeek is fractional (e.g. 0.4 units/week) — never round it up */
-   perWeek:Math.round(num(pl.perWeek,0,72)*1000)/1000,
+   perWeek:Math.round(num(pl.perWeek,0,72)*10000)/10000,
    /* a future start (skewed clock/import) froze pace at day 0 and
       pushed the anchored finish years out — clamp to today */
    start:dateOk(pl.start)?(pl.start>tdy?tdy:pl.start):'',level:lv,
@@ -545,8 +545,10 @@ function applySiteLang(){
  document.body.classList.toggle('lang-en',en);
  const mb=$('#settingsBtn');
  if(mb)mb.setAttribute('aria-label',en?'Settings':'الإعدادات');
- if(siteLang!=='en'){restoreRootAr(document.body);watchEnglish();return}
- if(en){translateRootEn(document.body);watchEnglish();
+ /* syncTop after restore/translate: both rewrite the theme
+    button's aria-label (stale Arabic / dictionary garble) */
+ if(siteLang!=='en'){restoreRootAr(document.body);watchEnglish();syncTop();return}
+ if(en){translateRootEn(document.body);watchEnglish();syncTop();
   if(!_enPart2&&!_en2Loading&&Date.now()-_en2FailedAt>30000)ensureEnPart2();
   if(document.title){const t=enTranslateText(document.title);
    document.title=t.replace(/^[a-z]/,c=>c.toUpperCase())}}
@@ -841,12 +843,14 @@ document.addEventListener('click',e=>{
    speakSeq(Array.isArray(s)?s:s.p,b.dataset.act==='slow',b.closest('.audio-ctl'),Array.isArray(s)?'':(s.f||''))}catch(e){}}
  else if(b)speak(b.dataset.speak,b.dataset.act==='slow',b.dataset.audio,b.closest('.audio-ctl'))});
 /* theme/sound/menu */
-function syncTop(){const dark=document.documentElement.dataset.theme==='dark';
+function syncTop(t){const dark=(t||(_themeFx?_themeFx.target:document.documentElement.dataset.theme))==='dark';
  const tb=$('#themeBtn');
  /* Stage 43: keep both sun+moon icons in DOM so CSS can morph between them */
  if(!tb.querySelector('.icon-sun'))tb.innerHTML='<svg class="icon icon-moon" aria-hidden="true"><use href="#i-moon"/></svg><svg class="icon icon-sun" aria-hidden="true"><use href="#i-sun"/></svg>';
  tb.setAttribute('aria-pressed',String(dark));
- tb.setAttribute('aria-label',dark?'تفعيل الوضع النهاري':'تفعيل الوضع الليلي');
+ /* English label set directly: the dictionary turned the Arabic
+    one into "Activating the night situation." */
+ tb.setAttribute('aria-label',siteLang==='en'&&_enMain?(dark?'Switch to light mode':'Switch to dark mode'):dark?'تفعيل الوضع النهاري':'تفعيل الوضع الليلي');
  decorateNav()}
 /* Stage 45 theme flip: HEAVY visible motion graphic, GPU-smooth.
    A pre-rendered disc in the NEW theme colour (gold rim) grows from the
@@ -862,9 +866,7 @@ function setTheme(t,srcEl){const root=document.documentElement;
  persistSet('theme',t);
  {const tc=document.querySelector('meta[name="theme-color"]');if(tc)tc.setAttribute('content',dark?'#0a1122':'#f7f6f2')}
  const tb=srcEl||$('#themeBtn');
- const hb=$('#themeBtn');
- hb.setAttribute('aria-pressed',String(dark));
- hb.setAttribute('aria-label',dark?'تفعيل الوضع النهاري':'تفعيل الوضع الليلي');
+ syncTop(t);
  syncSettingsControls(t);
  if(_themeFx)_themeFx.finish();
  if(matchMedia('(prefers-reduced-motion: reduce)').matches||!document.body.animate){
@@ -945,7 +947,7 @@ document.addEventListener('click',e=>{
  if(opt){const row=opt.closest('.settings-row'),opts=opt.closest('.settings-opts');
   if(opts)opts.hidden=true;
   const tg2=row&&row.querySelector('[data-settings-toggle]');
-  if(tg2){tg2.setAttribute('aria-expanded','false');
+  if(tg2){tg2.setAttribute('aria-expanded','false');tg2.focus();
    const al=tg2.getAttribute('aria-label');
    if(al)tg2.setAttribute('aria-label',al.split(':')[0]+': '+opt.querySelector('span').textContent)}
   const lab=row&&row.querySelector('.settings-current-label');
@@ -1188,14 +1190,15 @@ function generatedLessonExercises(lv,u){const v=u.vocab,ex=[];
 /* views */
 const main=$('#main');
 /* Next unit follows the learner's entry point: a placement result
-   means lower levels are assumed mastered, so finishing B1-1 must
-   continue to B1-2, not bounce back to A1-1. Levels below the
+   (or a study plan's declared current level, for manual plans with
+   no placement) means lower levels are assumed mastered, so
+   finishing B1-1 must continue to B1-2, not bounce back to A1-1. Levels below the
    placement are only offered once everything at/above it is done
    (so "all done" is never claimed while units remain). An explicit
    range (study plan) is searched first, then the same fallback. */
 function nextUnit(range){const findIn=lvs=>{for(const lv of lvs){const u=(D[lv]?.units||[]).find(u=>!state.done[lv+'-'+u.id]);if(u)return{lv,u}}return null};
  if(range&&range.length)return findIn(range)||nextUnit();
- const start=LEVELS.includes(state.placement)?LEVELS.indexOf(state.placement):0;
+ const start=Math.max(0,LEVELS.indexOf(state.placement),LEVELS.indexOf(state.plan?.level));
  return findIn(LEVELS.slice(start))||findIn(LEVELS.slice(0,start))}
 function addUnitToSrs(lv,u){let added=0,n=Object.keys(state.srs).length;
  /* identical fr+ar already carded from another unit (237 such
@@ -1803,7 +1806,7 @@ function viewPlacement(){
  const ex=placementExercises();
  main.innerHTML=`<div class="card"><h2 class="title">${icon('target','section-icon')} اختبار تحديد المستوى</h2>
  <p>اختبار قوي على منطق <strong>CEFR وDELF/DALF</strong>: <strong>${ex.length} سؤال</strong> — 9 أسئلة من كل مستوى من A1 لحد C2: نص قراءة بأسئلة تفاصيل واستنتاج، قواعد وصياغة في سياق ومفردات من B2، ووثيقة استماع بصوت مسجل: في A1 لحد B1 وC2 تسمعها <strong>مرتين بس</strong>، وفي B2 وC1 وثيقة قصيرة تسمعها <strong>مرة واحدة بس</strong> — زي قاعدة الوثائق القصيرة في الامتحان الحقيقي.</p>
- <p>مفيش تصحيح أثناء الحل، وتقدر تغيّر إجابتك قبل التسليم. الوقت <strong>50 دقيقة</strong>. المستوى يتحسب متقن لو جبت <strong>6 من 9 على الأقل</strong> ومفيش مهارة أساسية (قراءة أو استماع أو قواعد) واقعة منك خالص — سؤال واحد مش هيضيّع عليك مستوى كامل، وفي نفس الوقت مفيش مستوى هيتخطى بالحظ. وكل مرة تعيد الاختبار هتلاقي أسئلة مختلفة.</p>
+ <p>مفيش تصحيح أثناء الحل، وتقدر تغيّر إجابتك قبل التسليم. الوقت <strong>50 دقيقة</strong>. المستوى يتحسب متقن لو جبت <strong>6 من 9 على الأقل</strong> ومفيش مهارة أساسية (قراءة أو استماع أو قواعد) واقعة منك خالص — سؤال واحد مش هيضيّع عليك مستوى كامل، وفي نفس الوقت مفيش مستوى هيتخطى بالحظ. وإعادة الاختبار بتقلبك لنموذج مختلف.</p>
  <div class="skill-chips">${['listening','reading','grammar','vocab'].map(k=>`<span class="pill">${icon(SKILLS[k][1])} ${SKILLS[k][0]}</span>`).join('')}</div>
  <p class="muted">الاختبار بيقيس الفهم واستخدام اللغة بدقة. الكتابة والتحدث الحر محتاجين تصحيح بشري، فالنتيجة نقطة بداية صادقة مش شهادة مستوى رسمية.</p>
  <p><button class="btn gold" id="startP">ابدأ الاختبار</button></p></div>`;
@@ -1814,7 +1817,9 @@ function viewPlacement(){
   <strong id="pTimer" aria-label="الوقت المتبقي">50:00</strong></div>
   <div id="qBox">${ex.map(exerciseHTML).join('')}</div>
   <p><button class="btn gold big" id="submitP">سلّم الاختبار وشوف نتيجتك</button></p><div id="qResult"></div>`;
-  let submitted=false,left=50*60;
+  /* Deadline-based: a decrementing counter pauses under background
+     tab throttling (1 tick/min), silently stretching 50 min. */
+  let submitted=false;const end=Date.now()+3e6;
   const wired=wireExercises($('#qBox'),ex,(c,t,results)=>{
    submitted=true;clearInterval(timer);
    const pct=Math.round(c/t*100);
@@ -1851,7 +1856,7 @@ function viewPlacement(){
     const bar=$('#pBar');if(bar){bar.style.width=Math.round(a/t*100)+'%';
      bar.parentElement.setAttribute('aria-valuenow',String(Math.round(a/t*100)))}}});
   const timer=setInterval(()=>{if(submitted){clearInterval(timer);return}
-   left--;const el=$('#pTimer');
+   const left=Math.round((end-Date.now())/1e3),el=$('#pTimer');
    if(el)el.textContent=String(Math.floor(left/60)).padStart(2,'0')+':'+String(left%60).padStart(2,'0');
    if(left<=0){clearInterval(timer);toast('خلص الوقت — اتسلّم الاختبار تلقائيًا');wired.finishAll()}},1000);
   onRouteCleanup(()=>clearInterval(timer));
@@ -6042,7 +6047,7 @@ function viewDashboard(){const done=Object.keys(state.done).length;
      legacy plans without a baseline keep the old from-zero count */
   const hasBaseline=typeof state.plan.baselineDone==='number';
   const baseline=hasBaseline
-   ?Math.min(state.plan.baselineDone,pl.units):0;
+   ?Math.min(state.plan.baselineDone,pl.doneUnits):0;
   /* legacy plans have no baseline: their count is every done unit
      in the plan's range, not units finished since it was made —
      say so instead of claiming they all came after the plan */
@@ -6056,10 +6061,10 @@ function viewDashboard(){const done=Object.keys(state.done).length;
   return `خطتك الحالية: من ${pl.level} لحد ${pl.target} بـ${state.plan.minutes||60} دقيقة في اليوم، ${state.plan.daysPerWeek||6} أيام في الأسبوع، ${pl.remainingUnits?`فاضل ${pl.remainingUnits} وحدة والوصول المتوقع ${pl.finish}`:'وخلّصت كل وحداتها'}.${pace}`})()
  :'لسه ما عملتش خطة دراسة على قد وقتك.'}</p>
  <p><a class="btn small" href="#/plan">${state.plan&&state.plan.level?'عدّل خطتي':'اعمل خطة دراسة'}</a></p></section>
- ${(()=>{const testVals=Object.entries(state.tests).filter(([k])=>k!=='placement').map(([,v])=>v);
-  /* the pronunciation best is listed with the results above, so it
-     counts in their average too — pron-only learners saw a result
-     row beside an average of "— (0 نتيجة)" */
+ ${(()=>{const testVals=Object.values(state.tests);
+  /* every listed result counts in the average (placement and the
+     pronunciation best included) — the count beside the average
+     must match the rows above it */
   const avgVals=_pron.attempts?[...testVals,_pron.best]:testVals;
   const avg=avgVals.length?Math.round(avgVals.reduce((a,b)=>a+b,0)/avgVals.length):null;
   const weak=Object.entries(state.tests).filter(([k,v])=>/^(A1|A2|B1|B2|C1|C2)-\d+$/.test(k)&&v<70)
@@ -6236,7 +6241,7 @@ function buildPlan(level,target,minutes,daysPerWeek,anchorFinish){
   finish:fmtDay(finish),
   /* fractional on purpose (0.4/week is a real pace); 3 decimals so a
      very slow plan does not collapse to 0 */
-  unitsPerWeek:weeks?Math.round(remainingUnits/weeks*1000)/1000:0,split}}
+  unitsPerWeek:weeks?Math.round(remainingUnits/weeks*10000)/10000:0,split}}
 function viewPlan(preset){
  const cur=state.plan||{};
  /* #/plan/<lv> (from the placement result) prefills that level even
@@ -6282,7 +6287,7 @@ function viewPlan(preset){
   /* heading, form and saved plan all use the clamped target */
   const clamped=plan.target!==target;level=plan.level;target=plan.target;
   const targetSel=$('#planTarget');if(targetSel&&targetSel.value!==target)targetSel.value=target;
-  if(saveIt){const firstPlan=!state.plan;
+  if(saveIt){const firstPlan=!(state.plan&&state.plan.level);
    state.plan={days:plan.weeks*7,
     /* fractional pace stored as-is — Math.ceil turned 0.4/week into 1 */
     perWeek:plan.unitsPerWeek,start:today(),
@@ -6298,7 +6303,7 @@ function viewPlan(preset){
    <div class="grid c3">
     <div class="card"><div class="stat">${plan.hours}</div>ساعة دراسة فاضلة تقريبًا (تقدير)</div>
     <div class="card"><div class="stat">${plan.weeks} أسبوع</div>بـ${minutes} دقيقة × ${daysPerWeek} أيام/أسبوع</div>
-    <div class="card"><div class="stat">${plan.remainingUnits?plan.finish:'خلّصتها'}</div>تاريخ الوصول المتوقع</div>
+    <div class="card"><div class="stat">${plan.remainingUnits?plan.finish:'خلّصت'}</div>تاريخ الوصول المتوقع</div>
    </div>
    ${plan.remainingUnits?`<p><strong>${plan.remainingUnits} وحدة فاضلة</strong> من ${plan.units} في ${plan.levels.join(' ← ')}${plan.doneUnits?` (خلّصت ${plan.doneUnits} منهم، والخطة محسوبة على اللي فاضل بس)`:''}، يعني حوالي
    <strong>${plan.unitsPerWeek>=.5?(Math.round(plan.unitsPerWeek*100)/100)+' وحدة في الأسبوع':'وحدة كل '+Math.round(1/Math.max(plan.unitsPerWeek,.001))+' أسابيع تقريبًا (الوحدة موسّعة وبتتذاكر على أيام)'}</strong>،
@@ -6358,9 +6363,9 @@ function renderHours110(lv){lv=LEVELS.includes(lv)?lv:'A1';
  <p class="muted">${esc(L.hoursFormulaAr)}</p>
  <h2 class="h3like">روتين أسبوعك في ${lv} — جلسة جلسة</h2>
  ${days.map(d=>`<div class="card hours-day"><h3>${esc(d)} <span class="pill">${L.weeklyRoutine.filter(r=>r.dayAr===d).reduce((n,r)=>n+r.minutes,0)} دقيقة</span></h3>
-  <ul class="score-list">${L.weeklyRoutine.filter(r=>r.dayAr===d).map(r=>`<li><span><strong>${esc(r.titleAr)}</strong> (${esc(r.skillAr)}) — ${esc(r.instructionAr)} <a href="${esc(r.route)}">افتح ←</a></span><strong>${r.minutes} د</strong></li>`).join('')}</ul></div>`).join('')}
+  <ul class="score-list">${L.weeklyRoutine.filter(r=>r.dayAr===d).map(r=>`<li><span><strong>${esc(r.titleAr)}</strong> (${esc(r.skillAr)}) — <span>${esc(r.instructionAr)}</span> <a href="${esc(r.route)}">افتح ←</a></span><strong>${r.minutes} د</strong></li>`).join('')}</ul></div>`).join('')}
  <h2 class="h3like">مراحل أول 12 أسبوع في ${lv}</h2>
- <ol class="roadmap">${L.milestones12.map(m=>`<li><b>${m.week}</b><div><strong>${esc(m.focusAr)}</strong><br>${esc(m.goalAr)}<br><span class="muted">فحص الأسبوع: ${esc(m.checkAr)}</span> <a href="${esc(m.route)}">ابدأ ←</a></div></li>`).join('')}</ol>
+ <ol class="roadmap">${L.milestones12.map(m=>`<li><b>${m.week}</b><div><strong>${esc(m.focusAr)}</strong><br>${esc(m.goalAr)}<br><span class="muted">فحص الأسبوع: <span>${esc(m.checkAr)}</span></span> <a href="${esc(m.route)}">ابدأ ←</a></div></li>`).join('')}</ol>
  <p>${esc(L.continuationAr)}</p>
  <p><strong>الهدف النهائي — الأسبوع ${L.finalMilestone.week}:</strong> ${esc(L.finalMilestone.goalAr)}<br><span class="muted">فحصه: ${esc(L.finalMilestone.checkAr)}</span></p>
  <p class="muted">${esc(L.honestyAr)}</p>
@@ -7529,10 +7534,10 @@ function viewHome(){const done=Object.keys(state.done).length;const due=srsDueCo
   ?`<a class="btn gold big" href="#/dashboard">لوحة تقدمي</a>
    <a class="btn glass big" href="#/exams">امتحانات الأقسام</a>`
   :state.placement
-  ?`<a class="btn gold big" href="#/lesson/${state.placement}/1">ابدأ من مستواك ${state.placement} · وحدة 1</a>
+  ?`<a class="btn gold big" href="#/lesson/${nxt.lv}/${nxt.u.id}">ابدأ من مستواك ${nxt.lv} · وحدة ${nxt.u.id}</a>
    <a class="btn glass big" href="#/levels">تصفح المستويات</a>`
   :returning
-  ?`<a class="btn gold big" href="#/lesson/A1/1">ابدأ أول درس</a>
+  ?`<a class="btn gold big" href="#/lesson/${nxt.lv}/${nxt.u.id}">ابدأ أول درس</a>
    <a class="btn glass big" href="#/placement">اعرف مستواك الحقيقي</a>`
   :`<a class="btn gold big" href="#/placement">اعرف مستواك الحقيقي</a>
    <a class="btn glass big" href="#/lesson/A1/1">جرّب أول درس</a>`;
