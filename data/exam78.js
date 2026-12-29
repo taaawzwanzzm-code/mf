@@ -73,9 +73,14 @@ function readingDocExercises(lv,docs,perDoc){
   rc.slice(0,rcN).forEach(q=>qs.push({q:esc(q[0]),options:q[1],answer:q[2],why:q[3],lv,skill:'reading'}));
   const sents=passage.split(/(?<=[.!?…])\s+/).filter(x=>x.trim().length>25);
   const inText=(deep.vocab||[]).filter(w=>w[1].length>3&&passage.toLowerCase().includes(w[1].toLowerCase()));
-  if(inText.length>=2&&sents.length>=2){
+  /* Exam audit: B2-8/C2-7 have a single in-text deep word, so the
+     true/false+evidence item vanished and an out-of-text vocab item
+     filled a "reading" slot under "نفس النص اللي فوق". The false
+     meaning may come from any deep word; the tested word/evidence
+     still come from the passage. */
+  if(inText.length>=1&&sents.length>=2){
    const w=sample(inText,1)[0];let truth=Math.random()<.5;
-   const alt=sample(inText.filter(x=>x!==w&&x[2]!==w[2]),1)[0];
+   const alt=sample((deep.vocab||[]).filter(x=>x!==w&&x[2]!==w[2]),1)[0];
    if(!truth&&!alt)truth=true;
    const claimed=truth?w[2]:alt[2];
    const ev=sents.find(x=>x.toLowerCase().includes(w[1].toLowerCase()))||sents[0];
@@ -97,6 +102,11 @@ function readingDocExercises(lv,docs,perDoc){
     options:opts,answer:opts.indexOf(tail),
     why:`الجملة كاملة في النص: «${sent.trim()}»`,lv,skill:'reading'});
   }
+  /* Exam audit: remaining authored RC questions (real reading) fill
+     before any vocab item — vocab fill ran first and could put an
+     out-of-text word under "نفس النص اللي فوق". */
+  rc.slice(rcN).forEach(q=>{if(qs.length<perDoc)
+   qs.push({q:esc(q[0]),options:q[1],answer:q[2],why:q[3],lv,skill:'reading'})});
   /* guarantee perDoc even when a text has few long sentences: vocab-in-context */
   const fillPool=[...shuffle((deep.vocab||[]).filter(w=>!inText.includes(w))),...shuffle(inText)];
   while(qs.length<perDoc&&fillPool.length>=4){
@@ -106,8 +116,6 @@ function readingDocExercises(lv,docs,perDoc){
    qs.push({q:`كلمة <span class="fr" lang="fr">${esc(w[0])}</span> معناها إيه؟`,
     options:opts,answer:opts.indexOf(w[2]),
     why:`«${w[0]}» معناها «${w[2]}».`,lv,skill:'reading'})}
-  rc.slice(rcN).forEach(q=>{if(qs.length<perDoc)
-   qs.push({q:esc(q[0]),options:q[1],answer:q[2],why:q[3],lv,skill:'reading'})});
   qs.slice(0,perDoc).forEach((q,j)=>{
    if(j===0){q.passage=passage;
     q.q=`<span class="muted">نص قراءة طويل (${words} كلمة) — اقراه كله الأول، وبعدين جاوب الأسئلة اللي تحته (فهم، صح/غلط مع التبرير، وتوصيل).</span><br>`+q.q}
@@ -289,7 +297,11 @@ function placementExercises(){
  LEVELS.forEach(lv=>{
   const b=Math.random()<.5?PLACE_BANK[lv]:PLACE_BANK_B[lv];
   shuffle(b.read.slice()).forEach((r,i)=>ex.push({q:(i?'<span class="muted">نفس النص اللي فوق.</span><br>':'')+`<span class="fr" lang="fr">${esc(r[0])}</span>`,options:r[1],answer:r[2],why:r[3],lv,skill:'reading',...(i===0?{passage:b.passage}:{})}));
-  shuffle(b.lang.slice()).forEach(r=>ex.push({q:`<span class="fr" lang="fr">${esc(r[0])}</span>`,options:r[1],answer:r[2],why:r[3],lv,skill:r[4]}));
+  /* Exam audit: language-use items (esp. writing formulation, correct
+     option unique-longest 34.7% displayed) got no length balancing —
+     only reading did. Neutral-tail balancing now (short grammar forms
+     stay under the length threshold and are untouched). */
+  shuffle(b.lang.slice()).forEach(r=>ex.push({q:`<span class="fr" lang="fr">${esc(r[0])}</span>`,options:r[1],answer:r[2],why:r[3],lv,skill:r[4],balanceOpts:true}));
   ex.push(...listeningDocExercises(lv,1));
  });
  return ex}

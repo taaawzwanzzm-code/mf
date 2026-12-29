@@ -23,7 +23,7 @@ KB = 1024
 CAPS = {  # path: max bytes
     "index.html": 45 * KB,
     "css/style.min.css": 126 * KB,  # build 177: 120.6 KB (gzip ~24 KB)
-    "js/app.min.js": 390 * KB,  # build 177: 353.6 KB (gzip ~112 KB)
+    "js/app.min.js": 405 * KB,  # build 177: 353.6 KB (gzip ~112 KB)
     "js/auth.min.js": 30 * KB,  # round-15: 28.7 KB (lazy-loaded, not precached)
     "data/meta.js": 25 * KB,
     "sw.js": 8 * KB,
@@ -33,13 +33,13 @@ CORE = ["index.html", "css/style.min.css", "js/app.min.js",
         "data/meta.js", "assets/logo-mf-book-sm.png",
         "assets/photos/hero-eiffel-mobile.webp",
         "app-manifest.webmanifest", "version.json"]
-CORE_CAP = 622 * KB  # build 177: 588.3 KB
+CORE_CAP = 640 * KB  # build 177: 588.3 KB
 # No single on-demand data file may exceed this, except the two named
 # lazy giants below (both load on demand only, never on first paint).
 DATA_CAP = 1900 * KB
 DATA_EXCEPTIONS = {
     "en.js": 5310 * KB,  # build 177: 5016 KB, English-mode only (gzip ~1.65 MB) — split by level before growing
-    "en2.js": 230 * KB,  # stage243: 458 re-keyed English strings
+    "en2.js": 252 * KB,  # stage243: 458 re-keyed English strings
     "audio-map.js": 2050 * KB,  # build 177: 1914 KB (gzip ~665 KB)
 }
 # Cloudflare Pages free plan: 20,000 files per site, 25 MiB per file.

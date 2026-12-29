@@ -1,5 +1,5 @@
 'use strict';
-const MF_BUILD=244;
+const MF_BUILD=245;
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 /* Arabic text with French verb endings (-er/-ir/-re): isolate LTR so
@@ -201,13 +201,50 @@ function ensureFusha(){
  _fushaLoading=loadLazy('extra').then(ok=>{if(ok&&window.MF_FUSHA)return ensureFusha();
   _fushaLoading=null;return false});
  return _fushaLoading}
+/* Build-244 audit: the word lexicon alone broke grammar — بس (only)
+   became لكن, مش + verb became ليس + verb, اللي after feminine/plural
+   nouns became الذي, ساعات (hours) became أحيانًا, تاني (again)
+   became آخر, أنا عايز became أنا تريد. Context rules run before
+   (dialect patterns) and after (repairing lexicon output) it. */
+const _FB='(?<![\\u0621-\\u065F\\u066E-\\u06D3])',_FA='(?![\\u0621-\\u065F\\u066E-\\u06D3])',_AW='[\\u0621-\\u064A]';
+const FUSHA_MAP={'أنا عايز':'أريد',
+'اللي قدامك':'من أمامك','اللي قبلها':'التي قبلها','وبعدين':'وبعد ذلك','إحنا':'نحن',
+'ما تنزلش':'لا تنزل','أنا محتاج':'أحتاج','محتاجة':'تحتاج','لازم':'يجب',
+'بتاعك':'لك','بتاعي':'لي',
+'المستحقة الأول':'المستحقة أولًا',
+};
+const FUSHA_MAP_RE=new RegExp(_FB+'(?:'+Object.keys(FUSHA_MAP).sort((a,b)=>b.length-a.length)
+ .map(k=>k.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')).join('|')+')'+_FA,'g');
+const _FR=a=>a.map(([p,r])=>[new RegExp(p,'g'),r]);
+const FUSHA_PRE=_FR([
+ ['(^|[.؟!،؛—]\\s*)بس\\s+(?!(?:في|من|على)\\s)','$1لكن '],
+ [_FB+'بس'+_FA,'فقط'],
+ ['ساعات(?=\\s+(?:كل|ال|تراكمية)|[):.،؛])','\uE000'],
+ ['تاني(?=\\s*[.؛،؟!]|$)','مرة أخرى'],
+ ['(القواعد) اللي','$1 التي'],
+ ['('+_AW+'*(?:ة|ات)) اللي','$1 التي'],
+ ['اللي ب([تن]'+_AW+'{2,})','التي $1'], [_FB+'ب(?!يت(?:ي|ه|ها|نا|كم|هم)'+_FA+'|يتك'+_FA+'|يت'+_FA+'|تاع|نا[تء]|يئة|يان|ينا|يوت|يتزا)([يتن]'+_AW+'{2,})','$1'],
+]);
+const FUSHA_POST=_FR([
+ ['ليس ب([يتن]'+_AW+'{2,})','لا $1'],['ليس ([يتن]'+_AW+'{2,})','لا $1'],
+ ['ليس ه([يتن]'+_AW+'{2,})','لن $1'],
+ ['ليس ('+_AW+'+ين)'+_FA,'ليسوا $1'],
+ ['ليس ('+_AW+'*(?:ة|ات))'+_FA,'ليست $1'],
+ ['ليس (مهم|معروف)'+_FA,'ليس $1ًا'],['ليس وعود'+_FA,'ليست وعودًا'],
+['من لدي(ك|ها|ه|نا|كم|هم)','من عند$1'],
+ [_FB+'ه(?!نالك)([يتن]'+_AW+'{3,})','س$1'],
+ ['(تريد|أريد|يريد|تحتاج|يحتاج|تستطيع|يمكن|يجب) ([تن]'+_AW+'+)','$1 أن $2'],
+]);
 function fushaConvert(s){
  if(!_fushaSorted||!/[\u0600-\u06FF]/.test(s))return s;
  const hit=_fushaCache.get(s);if(hit!==undefined)return hit;
- let out=s;
+ let out=s.replace(FUSHA_MAP_RE,m=>FUSHA_MAP[m]);
+ for(const [re,rep] of FUSHA_PRE)out=out.replace(re,rep);
  for(const [eg,fu,re] of _fushaSorted){
   if(out.includes(eg))out=out.replace(re,(m,pre)=>(pre||'')+fu);
  }
+ for(const [re,rep] of FUSHA_POST)out=out.replace(re,rep);
+ out=out.replace(/\uE000/g,'ساعات');
  if(_fushaCache.size>3000)_fushaCache.clear();
  _fushaCache.set(s,out);return out}
 function applyExplainMode(root){
@@ -277,55 +314,83 @@ function ensureEnDict(){
   setTimeout(()=>fin(_enMain),15000); /* round-18: hung load = retryable */
   document.head.appendChild(sc)});
  return _enLoading}
-function enTranslateText(raw){
+/* Build-244 audit: fragment composition is accepted only when it
+   leaves NO Arabic letters (partial mangling like "test Strong. on
+   منطق" / "correctّح كتابتي" stayed Arabic instead); short clauses
+   between numbers/French and ·-list segments translate as units;
+   diacritics count as part of a word for fragment boundaries, so
+   صح no longer matches inside صحّح. Long sentences still need a
+   complete dictionary entry — never word-by-word. */
+const AR_LETTER=/[\u0621-\u065F\u066E-\u06D3]/;
+let _fragLong=0,_fragCount=0;
+function enFragment(t,dict){
+ _fragLong=_fragCount=0;
+ if(!_enKeys)_enKeys=[...Object.keys(UI_EN),...Object.keys(dict).filter(k=>k.length>=3)]
+  .sort((a,b)=>b.length-a.length);
+ for(const k of _enKeys){
+  if(!t.includes(k))continue;
+  const re=new RegExp('(?<![\\u0621-\\u065F\\u066E-\\u06D3])'+k.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+'(?![\\u0621-\\u065F\\u066E-\\u06D3])','g');
+  const nt=t.replace(re,UI_EN[k]||dict[k]);
+  if(nt!==t){_fragLong=Math.max(_fragLong,k.length);_fragCount++;t=nt;
+   if(!AR_LETTER.test(t))break}}
+ return t}
+const arWords=s=>s.split(/\s+/).filter(w=>AR_LETTER.test(w)).length;
+function enTranslateText(raw,depth){
  const dict=enDict();if(!dict)return raw;
  const hit=_enCache.get(raw);if(hit!==undefined)return hit;
  const lead=(raw.match(/^\s*/)||[''])[0],trail=(raw.match(/\s*$/)||[''])[0];
- let key=raw.trim();let out=null;
+ /* Bidi isolates (e.g. around 2026/2027) are presentation only:
+    strip for dictionary matching; Arabic mode keeps the original. */
+ let key=raw.trim().replace(/[\u2066-\u2069\u200e\u200f]/g,'');let out=null;
  if(UI_EN[key])out=UI_EN[key];
  else if(dict[key])out=dict[key];
+ else if(!depth&&arWords(key)<=7){
+  const t=enFragment(key,dict);
+  if(t!==key&&!AR_LETTER.test(t))out=t;
+  else{const r=enTranslateText(key,1);if(r!==key)out=r}}
+ else if(!depth&&key.includes('·')){
+  const parts=key.split(/(\s*·\s*)/).map((sg,i)=>i%2?sg:enTranslateText(sg,1));
+  if(parts.length>2&&parts.every(p=>!AR_LETTER.test(p)))out=parts.join('').replace(/\s{2,}/g,' ').trim()
+  if(out===null){const r=enTranslateText(key,1);if(r!==key)out=r}}
  else{
-  /* Embedded Arabic inside a longer node (numbers, French words):
-     replace the longest known Arabic fragments first. */
-  if(!_enKeys)_enKeys=[...Object.keys(UI_EN),...Object.keys(dict).filter(k=>k.length>=3)]
-    .sort((a,b)=>b.length-a.length);
   /* Template sentences: translate Arabic chunks between numbers /
-     French words as whole fragments first. */
+     French words; a short chunk may compose from fragments only
+     when that leaves it fully English. Spacing is repaired where
+     a translated chunk meets a number/French word (at400 → at 400). */
   const chunks=key.split(/([0-9][0-9,\.]*|[A-Za-zÀ-ÖØ-öø-ÿ][A-Za-zÀ-ÖØ-öø-ÿ'’\-]*(?:[ \/]+[A-Za-zÀ-ÖØ-öø-ÿ][A-Za-zÀ-ÖØ-öø-ÿ'’\-]*)*)/);
   if(chunks.length>1){
     let ct='',cChanged=false;
-    for(const c of chunks){
-      if(!/[\u0600-\u06FF]/.test(c)){ct+=c;continue}
+    chunks.forEach((c,i)=>{
+      if(!AR_LETTER.test(c)){ct+=c;return}
       const ck=c.trim();
-      const cv=UI_EN[ck]||dict[ck];
-      if(cv){ct+=(c.startsWith(' ')?' ':'')+cv+(c.endsWith(' ')?' ':'');cChanged=true}
-      else ct+=c}
-    if(cChanged&&!/[\u0600-\u06FF]/.test(ct))out=ct.replace(/\s{2,}/g,' ').trim();
+      let cv=UI_EN[ck]||dict[ck];
+      if(!cv&&arWords(ck)<=6){const fv=enFragment(ck,dict);
+       if(fv!==ck&&!AR_LETTER.test(fv))cv=fv}
+      if(cv){
+        if(/[A-Za-z0-9]$/.test(ct)&&/^[A-Za-z]/.test(cv)&&!c.startsWith(' '))ct+=' ';
+        ct+=(c.startsWith(' ')?' ':'')+cv;
+        if(c.endsWith(' ')||(/[A-Za-z]$/.test(cv)&&/^[0-9A-Za-zÀ-ÿ]/.test(chunks[i+1]||'')))ct+=' ';
+        cChanged=true}
+      else ct+=c});
+    if(cChanged&&!AR_LETTER.test(ct))out=ct.replace(/\s{2,}/g,' ').trim();
     else if(cChanged)key=ct}
-  if(out===null&&key.split(/\s+/).filter(w=>/[\u0600-\u06FF]/.test(w)).length<=7){
-  /* Report fix: never word-by-word a long sentence — full-sentence
-     dictionary entries only; untranslated long text stays Arabic
-     instead of broken English ("You can. Use. MF completely Don."). */
-  let t=key,changed=false;
-  for(const k of _enKeys){
-    if(!t.includes(k))continue;
-    const re=new RegExp('(?<![\\u0621-\\u064A\\u066E-\\u06D3])'+k.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+'(?![\\u0621-\\u064A\\u066E-\\u06D3])','g');
-    const nt=t.replace(re,UI_EN[k]||dict[k]);
-    if(nt!==t){t=nt;changed=true;
-      if(!/[\u0600-\u06FF]/.test(t))break}}
-  if(changed)out=t;
-  }
+  if(out===null){
+   /* Complete-only fragment pass: short labels, or a longer node
+      built from a few long known phrases/titles (grammar titles,
+      curricula term summaries) — not word-by-word sentences. */
+   const t=enFragment(key,dict),fl=_fragLong,fc=_fragCount;
+   if(t!==key&&!AR_LETTER.test(t)&&(arWords(key)<=7||(fl>=14&&fc<=8&&arWords(key)<=20)))out=t}
  }
- if(out!==null&&/[\u0600-\u06FF]/.test(out)){
+ if(out!==null&&AR_LETTER.test(out)){
    const second=UI_EN[out.trim()]||dict[out.trim()];
    if(second)out=second}
- /* Round-33: joined lists kept Arabic punctuation in EN output
-    ("Term 1: Greetings.، In class..") — normalise once no Arabic
-    remains (ellipsis and decimals untouched). */
- if(out!==null&&!/[\u0621-\u064A\u066E-\u06D3]/.test(out))
-  out=out.replace(/،/g,',').replace(/؛/g,';')
-   .replace(/([.!?]),/g,'$1').replace(/,([.!?])/g,'$1')
-   .replace(/(?<!\.)\.\.(?!\.)/g,'.');
+ /* Arabic punctuation and RTL forward arrows normalise once no
+    Arabic remains: progression/next-unit ← reads backwards in LTR. */
+ if(out!==null&&!AR_LETTER.test(out))
+  out=out.replace(/[،؛؟]/g,c=>({'،':',','؛':';','؟':'?'}[c]))
+   .replace(/([.!?])[, :]/g,'$1').replace(/,([.!?])/g,'$1')
+   .replace(/(?<!\.)\.\.(?!\.)/g,'.').replace(/\s+([.,])/g,'$1')
+   .replace(/([A-C] ?[12]) ←/g,'$1 →');
  const res=out===null?raw:lead+out+trail;
  if(_enCache.size>6000)_enCache.clear();
  _enCache.set(raw,res);return res}
@@ -536,6 +601,7 @@ function dialogueAudio(lv,unit,line){
  const ds=DIALOGUE_DUR[lv]||[],idx=(unit-1)*8+(line-1);let st=0;
  for(let i=0;i<idx;i++)st+=ds[i]+.35;
  return 'sprite:audio/sprite/dialogue-'+lv.toLowerCase()+'.mp3#'+st.toFixed(3)+'-'+(st+(ds[idx]||0)).toFixed(3)}
+let _baseAudio=null,_baseAudioKey='';
 function resolveAudio(text,audioFile){
  if(audioFile)return audioFile;
  const map=window.MF_AUDIO_MAP||{};
@@ -543,8 +609,19 @@ function resolveAudio(text,audioFile){
  /* round-18: building the norm index before the map loads poisoned
     it empty for the whole session (normalized lookups fell to TTS) */
  if(!_audioNorm&&Object.keys(map).length){_audioNorm={};Object.keys(map).forEach(k=>{const n=normAudioKey(k);if(n&&!_audioNorm[n])_audioNorm[n]=map[k]})}
- if(!_audioNorm)return''
- return _audioNorm[normAudioKey(text)]||''}
+ const hit=_audioNorm?_audioNorm[normAudioKey(text)]:'';
+ if(hit)return hit;
+ /* build244 audit: 6,502 site vocab base forms (chat, femme, école…)
+    have a recorded clip on their vocab entry but no audio-map key, so
+    dictionary/pronunciation taps on the bare form fell back to TTS.
+    Index base->entry audio from whatever vocab data is loaded;
+    rebuild when more data arrives (word count changes). */
+ try{const words=allWords(),key=String(words.length);
+  if(key!==_baseAudioKey){_baseAudioKey=key;_baseAudio={};
+   words.forEach(w=>{const b=w.base||w.fr;
+    if(b&&w.audio){const n=normAudioKey(b);
+     if(n&&!_baseAudio[n])_baseAudio[n]=w.audio}})}
+  return (_baseAudio&&_baseAudio[normAudioKey(text)])||''}catch(e){return''}}
 /* Round-34 slow network: sentence audio first loads the audio map
    (665 KB gzip) — the tap used to show nothing for seconds. */
 function setCtlLoading(ctl,on){if(!ctl)return;ctl.classList.toggle('loading',on);
@@ -776,14 +853,27 @@ const sample=(a,n,ex)=>{const out=[],used=new Set();let g=0;
    far too often, so from a random candidate set we prefer distractors
    whose length is close to the answer's (jitter keeps it from always
    picking the very closest / making the answer the shortest). */
+/* Exam audit: generated distractors could contain / be contained in
+   the answer (الطفل beside الطفل الرضيع, الجوز beside الجوز (عين الجمل),
+   سماد beside سماد نيتروجيني) — a second defensible answer. Reject
+   such candidates (normalised, word-boundary containment). */
+const optNormAmb=s=>String(s).toLowerCase().normalize('NFD')
+ .replace(/[\u0300-\u036f\u064B-\u0652]/g,'').replace(/[؟،؛]/g,' ')
+ .replace(/[إأآ]/g,'ا').replace(/ة/g,'ه').replace(/ى/g,'ي')
+ .replace(/[^\u0600-\u06FFa-z0-9 ]/g,' ').split(/\s+/).filter(Boolean)
+ .map(w=>w.startsWith('ال')&&w.length>3?w.slice(2):w).join(' ');
+const optAmbiguous=(a,b)=>{const x=optNormAmb(a),y=optNormAmb(b);
+ return!!x&&!!y&&(x===y||(' '+x+' ').includes(' '+y+' ')||(' '+y+' ').includes(' '+x+' '))};
 const optsFor=(correct,pool,n=3)=>{const out=[correct];
  if(pool.length){const seen=new Set([correct]),cand=[];
-  const tries=pool.length<=24?pool.length:24;
-  for(let i=0;i<tries;i++){const v=pool.length<=24?pool[i]:pool[Math.random()*pool.length|0];
-   if(seen.has(v))continue;seen.add(v);cand.push(v)}
+  const tries=pool.length<=24?pool.length:72;
+  for(let i=0;i<tries&&cand.length<24;i++){const v=pool.length<=24?pool[i]:pool[Math.random()*pool.length|0];
+   if(seen.has(v)||optAmbiguous(correct,v))continue;seen.add(v);cand.push(v)}
   const cl=String(correct).length;
   cand.map(v=>[Math.abs(String(v).length-cl)+Math.random()*(8+cl*2),v])
    .sort((a,b)=>a[0]-b[0]).slice(0,n).forEach(x=>out.push(x[1]));
+  if(out.length<=n)for(const v of pool){if(out.length>n)break;
+   if(!seen.has(v)&&!optAmbiguous(correct,v)){seen.add(v);out.push(v)}}
   if(out.length<=n)for(const v of pool){if(out.length>n)break;
    if(!seen.has(v)){seen.add(v);out.push(v)}}}
  for(let i=out.length-1;i>0;i--){const j=Math.random()*(i+1)|0;
@@ -814,9 +904,15 @@ const _reg=v=>{const id=++_exSeq;_exReg.set(id,v);
    forms, صح/غلط evidence pairs) never reach the thresholds. */
 const BAL_TAILS_AR=[' حسب النص',' في النص','، حسب ما النص بيقوله','، زي ما القراءة وضّحت','، وده مذكور في النص','، على حسب ما اتقال','، وده باين من التفاصيل','، زي ما الكاتب شرح','، وده اللي اتأكد بالتفصيل','، زي ما وضّحت الفقرات اللي فاتت','، وده واضح من الشرح','، زي ما اتشرح قبل كده'];
 const BAL_TAILS_FR=[' dans le texte',' selon le texte',", d'après le passage",', comme le dit le texte',', dans ce passage',", d'après ce qui est écrit",', comme indiqué dans le document',', selon ce qui est expliqué ici',", d'après l'auteur",", comme on l'a vu"];
-function padOpt(text,target,seed){let s=String(text).trim();
+/* Exam audit: non-reading items (bespoke sentence choice, placement
+   formulation) were padded with "selon le texte" tails although no
+   text is shown — nonsense, and a tell. Neutral tails for those. */
+const BAL_TAILS_AR_N=[' فعلًا',' بجد',' في الحقيقة',' ببساطة',' من غير شك',' على طول',' زي ما هو واضح',' من غير لف ودوران'];
+const BAL_TAILS_FR_N=[' vraiment',' bien sûr',' en fait',' tout simplement',' sans aucun doute',' à vrai dire',' de toute évidence',' en toute logique'];
+function padOpt(text,target,seed,neutral){let s=String(text).trim();
  if(s.length>=target)return s;
- const tails=/[\u0600-\u06FF]/.test(s)?BAL_TAILS_AR:BAL_TAILS_FR;
+ const tails=/[\u0600-\u06FF]/.test(s)?(neutral?BAL_TAILS_AR_N:BAL_TAILS_AR)
+  :(neutral?BAL_TAILS_FR_N:BAL_TAILS_FR);
  let end='';const m=s.match(/(\s*)([.!?…])$/);
  if(m){end=(m[1]?' ':'')+m[2];s=s.slice(0,s.length-m[0].length).trim()}
  const used=new Set();let guard=0;
@@ -829,7 +925,7 @@ function padOpt(text,target,seed){let s=String(text).trim();
    if(score<bestScore){bestScore=score;best=k}});
   if(best===null)break;used.add(best);s+=tails[best]}
  return s+end}
-function balanceOpts(options,answer){
+function balanceOpts(options,answer,neutral){
  if(!options||options.length<3||answer==null||!options[answer])return options;
  const lens=options.map(o=>String(o).length),cl=lens[answer];
  const sorted=[...lens].sort((a,b)=>b-a);
@@ -837,13 +933,17 @@ function balanceOpts(options,answer){
  const out=options.slice();
  const cand=options.map((o,i)=>i).filter(i=>i!==answer)
   .sort((a,b)=>lens[b]-lens[a]);
+ /* Exam audit: padded options were correct only ~17% of the time
+    (correct padded 35% vs ~1.65 distractors), so "has a tail" itself
+    predicted wrong. Pad the correct one half the time and let
+    distractors overshoot a little more, keeping both cues weak. */
  const nPad=cand.length>1&&Math.random()<.65?2:1;
  cand.slice(0,nPad).forEach((idx,k)=>{
-  out[idx]=padOpt(out[idx],cl+Math.round(Math.random()*12)-6,k*3+1)});
- if(Math.random()<.35)out[answer]=padOpt(out[answer],cl+6+Math.random()*4,2);
+  out[idx]=padOpt(out[idx],cl+Math.round(Math.random()*14)-4,k*3+1,neutral)});
+ if(Math.random()<.5)out[answer]=padOpt(out[answer],cl+6+Math.random()*4,2,neutral);
  return out}
 function exerciseHTML(ex,i){const order=ex.options?shuffle(ex.options.map((o,j)=>j)):null;
- const disp=ex.options?((ex.skill==='reading'||ex.balanceOpts)?balanceOpts(ex.options,ex.answer):ex.options):null;
+ const disp=ex.options?((ex.skill==='reading'||ex.balanceOpts)?balanceOpts(ex.options,ex.answer,ex.skill!=='reading'):ex.options):null;
  return `<div class="exercise" data-ex="${i}"${order?` data-optid="${_reg(order)}"`:''}>${ex.skill&&SKILLS[ex.skill]?`<p class="skill-tag">${icon(SKILLS[ex.skill][1])} ${SKILLS[ex.skill][0]}${ex.lv?' · '+ex.lv:''}</p>`:''}
  ${ex.passage?`<div class="passage fr" lang="fr">${esc(ex.passage)}</div>`:''}
  ${ex.doc?`<div class="passage doc-player" style="text-align:start" data-docid="${_reg(ex.doc)}"><p><strong>${icon('headphones')} وثيقة استماع كاملة — ${ex.doc.length} جمل بصوتين</strong><br><span class="muted">زي DELF/DALF الحقيقي: هتسمع الوثيقة <strong>مرتين بس</strong>، وبعدين تجاوب الأسئلة اللي تحتها. اقرا الأسئلة الأول قبل ما تشغّل.</span></p><p><button type="button" class="btn small gold doc-play">${icon('play')} اسمع الوثيقة (المرة الأولى)</button> <span class="muted doc-status" aria-live="polite"></span></p></div>`:''}
@@ -883,7 +983,9 @@ function wireExercises(root,exercises,onDone,opts={}){let answered=0,correct=0,d
    next()}});
  const results=new Array(exercises.length).fill(null);
  const maybeDone=()=>{if(!done&&answered===exercises.length){done=true;onDone&&onDone(correct,exercises.length,results)}};
- const finishAll=()=>{correct=0;root.querySelectorAll('.exercise').forEach(el=>{const ex=exercises[+el.dataset.ex];
+ const finishAll=()=>{if(done)return; /* exam audit: a second submit
+   rewrote "ما اتجاوبش عليها" feedback to "مش صح" — submit is final */
+  correct=0;root.querySelectorAll('.exercise').forEach(el=>{const ex=exercises[+el.dataset.ex];
    const was=results[+el.dataset.ex];
    if(was===null){results[+el.dataset.ex]=false;answered++}
    if(results[+el.dataset.ex])correct++;
@@ -1154,7 +1256,7 @@ function viewLesson(lv,id,stepId){const L=D[lv],u=L?.units.find(x=>x.id===+id);i
    <div class="grammar-part"><h3>٣ · أمثلة</h3>
    ${g.examples.map(e=>`<p class="grammar-ex"><span class="fr" lang="fr">${esc(e.t)}</span> ${speakBtn(e.t)}<br><span class="muted">${esc(e.ar)}</span></p>`).join('')}</div>
    ${(g.mistakes||[]).length?`<div class="grammar-part"><h3>٤ · أخطاء شائعة عند العرب</h3>
-   ${g.mistakes.map(m=>`<p class="mistake">${icon('alert')} <span class="fr" lang="fr"><s>${esc(m.w)}</s> ← <strong>${esc(m.r)}</strong></span><br><span class="muted">${esc(m.why)}</span></p>`).join('')}</div>`:''}`]);
+   ${g.mistakes.map(m=>`<p class="mistake">${icon('alert')} <span class="fr" lang="fr"><s>${esc(m.w)}</s> → <strong>${esc(m.r)}</strong></span><br><span class="muted">${esc(m.why)}</span></p>`).join('')}</div>`:''}`]);
  if(!hasDeep||isSample)steps.push(['الحوار والاستماع والتحدث','message','step-dialogue',
   `<p class="muted">اسمع الحوار كله الأول من غير ما تقرأ، وبعدين اسمع كل سطر لوحده وكرره.</p>
    <p class="dialogue-controls"><button class="btn small" id="listenAll">${icon('play')} شغّل الحوار كله</button>
@@ -1521,13 +1623,17 @@ function viewPlacement(){
    wired.finishAll()}}}
 
 function viewTest(lv,id){id=+id;const u=D[lv]?.units.find(x=>x.id===id);if(!u)return view404();
- const ex=[...quizFromWords(u.vocab.map(w=>({...w,lv})),10),
-  ...(u.grammar.quiz||[]).map(q=>({q:`<span class="fr" lang="fr">${esc(q.q)}</span>`,options:q.o,answer:q.a,why:q.why,lv,skill:'grammar'})),
-  ...sample(u.vocab.filter(w=>w.gender==='مذكر'||w.gender==='مؤنث'),3).map(w=>{
+ const gram=(u.grammar.quiz||[]).map(q=>({q:`<span class="fr" lang="fr">${esc(q.q)}</span>`,options:q.o,answer:q.a,why:q.why,lv,skill:'grammar'}));
+ const gender=sample(u.vocab.filter(w=>w.gender==='مذكر'||w.gender==='مؤنث'),3).map(w=>{
    const bare=w.fr.replace(/^(le |la |les |l['’])/,'');
    return{q:`<span class="fr" lang="fr"><strong>${esc(bare)}</strong></span> (${esc(w.ar)}) — مذكر ولا مؤنث؟`,
     options:['مذكر (le)','مؤنث (la)'],answer:w.gender==='مذكر'?0:1,
-    why:`الصواب: «${w.fr}» — ${w.gender}.`,lv,skill:'vocab'}})];
+    why:`الصواب: «${w.fr}» — ${w.gender}.`,lv,skill:'vocab'}});
+ /* Exam audit: units with no gendered nouns (A1 numbers/verbs/
+    adjectives) silently shrank to 12 questions vs 15 elsewhere, so
+    the 70% gate weighed each question differently. Top vocab up. */
+ const ex=[...quizFromWords(u.vocab.map(w=>({...w,lv})),
+   Math.max(10,15-gram.length-gender.length)),...gram,...gender];
  runQuiz(`اختبار وحدة ${id} — ${esc(u.titleAr)} (${lv})`,ex,(c,t,pct,extra)=>{
   const prevUnit=bestTest(lv+'-'+id,pct);let added=0;
   if(pct>=70){if(!state.done[lv+'-'+id]||pct>state.done[lv+'-'+id])state.done[lv+'-'+id]=pct;added=addUnitToSrs(lv,u)}
@@ -1733,8 +1839,20 @@ function viewExam(lv){if(!D[lv])return view404();
     their document/passage inside the exam. */
  const CONTEXT_Q=/في الحوار|حسب الحوار|الحوار بيقول|في القراءة|حسب القراءة|في النص|حسب النص|من النص|النص بيقول|في الدرس|حسب الدرس|في الوحدة|حسب الوحدة/;
  const bespoke=[];D[lv].units.forEach(u=>{(u.bespokeExercises||[]).forEach(e=>{if(e.options)bespoke.push(e)})});
- const bespokePool=[...new Map(bespoke.filter(e=>!e.audio&&!e.audioText&&!CONTEXT_Q.test(String(e.q).replace(/<[^>]+>/g,''))).map(e=>[e.q,e])).values()];
- sample(bespokePool,4).forEach(e=>ex.push({...e,lv,skill:'grammar',balanceOpts:true}));
+ /* Exam audit: dedupe by prompt alone collapsed every generic
+    «أي جملة صح؟» item (up to 34) into the last unit's one, shrinking
+    the pool 96-120 -> 84-117 and biasing it. Dedupe by prompt+options,
+    then sample preferring distinct prompt texts in one exam. */
+ const bespokePool=[...new Map(bespoke.filter(e=>!e.audio&&!e.audioText&&!CONTEXT_Q.test(String(e.q).replace(/<[^>]+>/g,'')))
+  .map(e=>[e.q+'|'+e.options.join('|'),e])).values()];
+ const bespokePick=[],seenPrompt=new Set();
+ for(const e of shuffle(bespokePool.slice())){
+  if(bespokePick.length>=4)break;
+  if(seenPrompt.has(e.q))continue;
+  seenPrompt.add(e.q);bespokePick.push(e)}
+ for(const e of bespokePool){if(bespokePick.length>=4)break;
+  if(!bespokePick.includes(e))bespokePick.push(e)}
+ bespokePick.forEach(e=>ex.push({...e,lv,skill:'grammar',balanceOpts:true}));
  while(ex.length<28)ex.push(grammarExercise(lv,usedG)); /* pool guard, keeps 28 */
  const prod=sample(D[lv].units,1)[0];
  const minutes={A1:25,A2:30,B1:35,B2:45,C1:50,C2:50}[lv];
@@ -1930,11 +2048,16 @@ function viewExams(lv,kind){
   return}
  const meta=SECTION_EXAMS[kind],ex=sectionExamQuestions(lv,kind);
  main.innerHTML=`<h2 class="title">${icon(meta.icon,'section-icon')} ${meta.name} — ${lv}</h2>
- <p class="muted">${meta.desc} النجاح من 70%، والنتيجة بتتحفظ في لوحتك.</p>${pills}
+ <p class="muted">${meta.desc} النجاح من 70%، والنتيجة بتتحفظ في لوحتك. مفيش تصحيح أثناء الحل — تقدر تغيّر إجابتك، والشرح بيظهر بعد التسليم.</p>${pills}
  <div class="exam-bar"><span id="secProgress">جاوبت 0 من ${ex.length}</span>
- <span class="progress" role="progressbar" aria-label="تقدم الامتحان" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i id="secBar" style="width:0%"></i></span></div>
+ <span class="progress" role="progressbar" aria-label="تقدم الامتحان" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i id="secBar" style="width:0%"></i></span>
+ <button type="button" class="btn small gold" id="secSubmit">${siteLang==='en'?'Submit':'سلّم الامتحان'}</button></div>
  <div id="secBox">${ex.map(exerciseHTML).join('')}</div><div id="secResult"></div>`;
- wireExercises($('#secBox'),ex,(c,t,results)=>{
+ /* Exam audit: section exams gave instant right/wrong + explanation,
+    so a listening/reading document's first explanation quoted the
+    transcript/text its sibling questions ask about. Exam mode now,
+    like level/placement: changeable answers, feedback after submit. */
+ const secCtl=wireExercises($('#secBox'),ex,(c,t,results)=>{
   const pct=Math.round(c/t*100);
   const prevSec=bestTest(`sec-${lv}-${kind}`,pct);save();
   if(pct>=70)xpAward(prevSec,30,70,'لامتحان '+meta.name);
@@ -1947,10 +2070,14 @@ function viewExams(lv,kind){
    <a class="btn ghost" href="#/exams/${lv}">كل امتحانات ${lv}</a>
    <a class="btn ghost" href="#/level/${lv}">خطة المستوى</a></p></div>`;
   const nb=$('#secNewExam');if(nb)nb.onclick=()=>viewExams(lv,kind);
+  const sb=$('#secSubmit');if(sb)sb.disabled=true;
   $('#secResult').scrollIntoView({behavior:'smooth',block:'start'})},
-  {onProgress:(a,t)=>{const el=$('#secProgress');if(el)el.textContent=`جاوبت ${a} من ${t}`;
+  {exam:true,onProgress:(a,t)=>{const el=$('#secProgress');if(el)el.textContent=`جاوبت ${a} من ${t}`;
    const bar=$('#secBar');if(bar){bar.style.width=Math.round(a/t*100)+'%';
-    bar.parentElement.setAttribute('aria-valuenow',String(Math.round(a/t*100)))}}})}
+    bar.parentElement.setAttribute('aria-valuenow',String(Math.round(a/t*100)))}}});
+ $('#secSubmit').onclick=()=>{const a=secCtl.answered();
+  if(a<ex.length&&!confirm(`لسه ما جاوبتش على ${ex.length-a} سؤال. تسلّم كده؟ اللي ما اتجاوبش هيتحسب غلط.`))return;
+  secCtl.finishAll()}}
 
 /* ===== Dictionary/search: ALL vocab + phrases + idioms/slang/culture =====
    Covers every word (core + deep = 11408), unit phrases (deep + extra),
@@ -1977,7 +2104,11 @@ function dictIndex(){const words=allWords(),phrases=allPhrases(),en=enDict();
  const key=words.length+'/'+phrases.length+(en?'/en':'');
  if(_dictIndex&&_dictKey===key)return _dictIndex;
  const prep=(o,kind)=>({...o,kind:kind||o.kind,
-  _fr:foldFr(o.fr),_base:foldFr(o.base||o.fr),_ar:foldAr(o.ar),_arSyn:(o.base||o.fr)==='voiture'?'سياره':(o.base||o.fr)==='train'?'قطار':'', /* round30: Fusha synonyms for Egyptian-only meanings */_exAr:foldAr(o.exAr||''),_ex:foldFr(o.ex||''),
+  _fr:foldFr(o.fr),_base:foldFr(o.base||o.fr),
+  /* build244 audit: compact form (no space/apostrophe/hyphen) so
+     aujourdhui / quatre vingt / rendez vous / sil vous plait match */
+  _frC:foldFr(o.fr).replace(/[^a-z0-9]/g,''),_baseC:foldFr(o.base||o.fr).replace(/[^a-z0-9]/g,''),
+  _ar:foldAr(o.ar),_arSyn:(o.base||o.fr)==='voiture'?'سياره':(o.base||o.fr)==='train'?'قطار':'', /* round30: Fusha synonyms for Egyptian-only meanings */_exAr:foldAr(o.exAr||''),_ex:foldFr(o.ex||''),
   /* round29/30: English meanings searchable; slash synonyms and
      to/a/the prefixes match as whole segments (house, to eat, a cat).
      voiture: العربية must stay 'Arabic' in en.js (settings language
@@ -1986,15 +2117,25 @@ function dictIndex(){const words=allWords(),phrases=allPhrases(),en=enDict();
    ...((o.base||o.fr)==='voiture'?['car']:[])]:[]});
  _dictIndex={words:words.map(w=>prep(w,'كلمة')),phrases:phrases.map(p=>prep(p))};
  _dictKey=key;return _dictIndex}
-function dictSearch(q,lv){const fq=foldQ(q);const{words,phrases}=dictIndex();
+function dictSearch(q,lv){const fq=foldQ(q).replace(/[.!?؟،,;:]+$/,'').trim();
+ /* build244 audit: strip Arabic definite article (السيارة/القهوة) and
+    English the/to/a/an (the house, to eat) from the query, and match
+    a compact form ignoring spaces/apostrophes/hyphens */
+ const fqAr=fq.startsWith('ال')&&fq.length>4?fq.slice(2):fq;
+ const fqEn=fq.replace(/^(the|to|a|an) /,'');
+ const fqC=fq.replace(/[^a-z0-9]/g,'');
+ const{words,phrases}=dictIndex();
  const score=o=>{if(!fq)return 1;
   if(o._base===fq||o._fr===fq)return 100;
-  if(o._ar===fq||o._ar==='ال'+fq||(o._arSyn&&o._arSyn===fq))return 95;
-  if(o._enSeg&&o._enSeg.some(x=>x===fq))return 94;
+  if(fqC&&(o._baseC===fqC||o._frC===fqC))return 99;
+  if(o._ar===fq||o._ar===fqAr||o._ar==='ال'+fq||(o._arSyn&&(o._arSyn===fq||o._arSyn===fqAr)))return 95;
+  if(o._enSeg&&o._enSeg.some(x=>x===fq||x===fqEn))return 94;
   if(o._base.startsWith(fq)||o._fr.startsWith(fq))return 80;
+  if(fqC.length>=4&&(o._baseC.startsWith(fqC)||o._frC.startsWith(fqC)))return 79;
   if(o._ar.startsWith(fq+' ')||o._ar.includes(' '+fq+' ')||o._ar.endsWith(' '+fq))return 78;
-  if(o._enSeg&&o._enSeg.some(x=>x.startsWith(fq+' ')))return 76;
-  if(o._ar.includes(fq))return 70;
+  if(fqAr!==fq&&(o._ar.startsWith(fqAr+' ')||o._ar.includes(' '+fqAr+' ')||o._ar.endsWith(' '+fqAr)))return 78;
+  if(o._enSeg&&o._enSeg.some(x=>x.startsWith(fq+' ')||x.startsWith(fqEn+' ')))return 76;
+  if(o._ar.includes(fq)||(fqAr!==fq&&o._ar.includes(fqAr)))return 70;
   if(o._enSeg&&o._enSeg.some(x=>x.includes(' '+fq+' ')||x.endsWith(' '+fq)))return 65;
   if(o._fr.includes(fq)||o._base.includes(fq))return 60;
   if(o._exAr.includes(fq))return 40;
@@ -2028,16 +2169,25 @@ async function bigDictShard(prefix){
  return text;
 }
 async function bigDictSearch(q){
- const fq=foldFr(q).trim();
+ /* build244 audit: strip a leading article (le café, la voiture,
+    l'école) — big-dict forms are bare, so those queries found 0 */
+ let rawQ=String(q).trim();
+ const stripped=rawQ.replace(/^((les|une|des|le|la|un|du|de la)\s+|(de l|l)['’])/i,'');
+ if(stripped.length>=2)rawQ=stripped;
+ const fq=foldFr(rawQ).trim();
  if(fq.length<2||/[؀-ۿ]/.test(q))return null;
  if(!window.MF_BIGDICT_INDEX){if(!await loadLazy('bigdict'))return null}
  const idx=window.MF_BIGDICT_INDEX||{};
  const key=fq.replace(/[^a-z]/g,'_');
+ const fqC=fq.replace(/[^a-z0-9]/g,'');
  let prefixes=[];
  for(let n=Math.min(6,key.length);n>=1;n--){const cand=key.slice(0,n);
   if(idx[cand]){prefixes=[cand];break}}
  if(!prefixes.length){
   prefixes=Object.keys(idx).filter(p=>p.startsWith(key));
+  /* whole short words (ça, dès) live in the key+'_' shard; without
+     this they reported "type more letters" despite existing */
+  if(prefixes.length>10&&idx[key+'_'])prefixes=[key+'_'];
   if(prefixes.length>10)return{rows:[],total:0,short:true};
   if(!prefixes.length)return{rows:[],total:0};
  }
@@ -2050,17 +2200,22 @@ async function bigDictSearch(q){
   const tab=line.indexOf('\t');
   const form=tab<0?line:line.slice(0,tab);
   const ff=foldFr(form);
-  if(ff===fq||ff.startsWith(fq)){
+  /* compact match: quatre vingt / rendez vous find hyphenated forms */
+  const ffC=ff.replace(/[^a-z0-9]/g,'');
+  if(ff===fq||ff.startsWith(fq)||(fqC.length>=4&&ffC.startsWith(fqC))){
    total++;
    if(rows.length<400){
     const parts=line.split('\t');
     rows.push({form,lemma:parts[1]||'',pos:parts[2]||'',
-     gloss:parts[3]||'',ipa:parts[4]||'',exact:ff===fq});
+     gloss:parts[3]||'',ipa:parts[4]||'',exact:ff===fq,
+     /* raw-accent exact beats fold-exact: très over tres (Cuban
+        instrument), août over aout, école over ecole, après over aprés */
+     rawExact:form.toLowerCase()===rawQ.toLowerCase()});
    }
   }
  }
- rows.sort((a,b)=>(b.exact-a.exact)||a.form.length-b.form.length||
-  a.form.localeCompare(b.form,'fr'));
+ rows.sort((a,b)=>(b.rawExact-a.rawExact)||(b.exact-a.exact)||
+  a.form.length-b.form.length||a.form.localeCompare(b.form,'fr'));
  return{rows:rows.slice(0,30),total};
 }
 
@@ -2076,7 +2231,9 @@ function viewVocab(){main.innerHTML=`<h2 class="title">${icon('book','section-ic
  const phraseCard=p=>`<article class="vocab-card"><div class="vocab-head"><span class="pill">${esc(p.kind)}</span>${p.reg?`<span class="pill gold">${esc(p.reg)}</span>`:''}<span class="pill">${p.lv}</span></div><p class="vocab-ex fr" lang="fr">${esc(p.fr)}</p><p class="vocab-ar">${esc(p.ar)}</p>${p.ex?`<p class="vocab-ex fr" lang="fr">${esc(p.ex)}</p>`:``}${p.exAr?`<p class="vocab-exar muted">${esc(p.exAr)}</p>`:``}${p.unit?`<p class="muted"><a href="#/lesson/${p.lv}/${p.unit}">${p.lv} · وحدة ${p.unit}</a></p>`:`<p class="muted"><a href="#/culture/${p.lv}">تعبيرات وثقافة ${p.lv}</a></p>`}<div class="vocab-audio"><span class="va-label">اسمعها</span>${speakBtn(p.fr)}${p.ex?`<span class="va-label">المثال</span>${speakBtn(p.ex)}`:``}</div></article>`;
  const paint=()=>{const rows=current.words.slice(0,shown);
   const idx=dictIndex();
-  $('#dictCount').textContent=`القاموس الكامل: ${idx.words.length} كلمة + ${idx.phrases.length} عبارة وتعبير — النتائج: ${current.words.length} كلمة${current.phrases.length?` و${current.phrases.length} عبارة/تعبير`:''}، بيعرض ${rows.length} كلمة منها`;
+  $('#dictCount').textContent=siteLang==='en'
+   ?`Dict: ${idx.words.length} words + ${idx.phrases.length} phrases — results: ${current.words.length} words${current.phrases.length?` and ${current.phrases.length} phrases`:''}, showing ${rows.length}`
+   :`القاموس الكامل: ${idx.words.length} كلمة + ${idx.phrases.length} عبارة وتعبير — النتائج: ${current.words.length} كلمة${current.phrases.length?` و${current.phrases.length} عبارة/تعبير`:''}، بيعرض ${rows.length} كلمة منها`;
   $('#dictBody').innerHTML=rows.map(wordCard).join('')
    ||'<p class="muted">لا نتائج في الكلمات — جرّب كلمة تانية أو من غير همزات.</p>';
   $('#dictPhrases').innerHTML=current.phrases.length
@@ -2137,7 +2294,7 @@ function viewGrammar(){
   <div class="grammar-part"><h3>أمثلة</h3>
   ${g.examples.map(e=>`<p class="grammar-ex"><span class="fr" lang="fr">${esc(e.t)}</span> ${speakBtn(e.t)}<br><span class="muted">${esc(e.ar)}</span></p>`).join('')}</div>
   ${(g.mistakes||[]).length?`<div class="grammar-part"><h3>أخطاء شائعة عند العرب</h3>
-  ${g.mistakes.map(m=>`<p class="mistake">${icon('alert')} <span class="fr" lang="fr"><s>${esc(m.w)}</s> ← <strong>${esc(m.r)}</strong></span> ${speakBtn(m.r)}<br><span class="muted">${esc(m.why)}</span></p>`).join('')}</div>`:''}
+  ${g.mistakes.map(m=>`<p class="mistake">${icon('alert')} <span class="fr" lang="fr"><s>${esc(m.w)}</s> → <strong>${esc(m.r)}</strong></span> ${speakBtn(m.r)}<br><span class="muted">${esc(m.why)}</span></p>`).join('')}</div>`:''}
   ${(g.quiz||[]).length?`<div class="grammar-part"><h3>اختبر القاعدة</h3><div class="gram-quiz"></div></div>`:''}
   <p><a class="text-link" href="${unit?`#/lesson/${lv}/${unit}`:`#/foundation/${lv}`}">${unit?`ادرسها في وحدة ${unit}`:`ادرسها في إكمال مستوى ${lv}`} ←</a></p>`;
   const box=acc.querySelector('.gram-quiz');
@@ -2415,8 +2572,14 @@ function pronDigitWords(w){if(!/^\d+$/.test(w))return[w];
  if(n>=1000&&n<10000){const th=Math.floor(n/1000),r=n%1000; /* years: 2026 */
   return[...(th>1?[PRON_NUM[th]]:[]),'mille',...(r?pronDigitWords(String(r)):[])]}
  return[w]}
+/* build244 audit: recognizer contractions of whole phrases
+   (est-ce que -> "esque", il y a -> "ilya", je suis -> "jsuis")
+   scored 50-89% despite being understood perfectly */
+const PRON_CONTRACT={esque:['est','ce','que'],ilya:['il','y','a'],
+ jsuis:['je','suis'],quess:['qu','est','ce'],chais:['je','sais']};
 const pronWords=x=>pronNorm(x).split(' ').filter(Boolean)
- .flatMap(w=>w.split("'").filter(Boolean)).flatMap(pronDigitWords);
+ .flatMap(w=>w.split("'").filter(Boolean))
+ .flatMap(w=>PRON_CONTRACT[w]||[w]).flatMap(pronDigitWords);
 /* Stage 59 accuracy: homophones the recognizer legitimately swaps, elision
    contractions (je suis heard as "jsuis"), and liaison merges (les amis
    heard as one token "lezami") must not be punished as wrong words. */
@@ -2424,7 +2587,10 @@ const PRON_HOMO={a:'a',as:'a',est:'est',es:'est',son:'son',sont:'son',
  ce:'se',se:'se',ces:'ses',ses:'ses',cest:'ses',mais:'me',mes:'me',met:'me',
  ou:'ou',on:'on',ont:'on',peu:'pe',peut:'pe',
  la:'la',las:'la',leur:'leur',leurs:'leur',quand:'kan',quant:'kan',
- sans:'san',cent:'san',sang:'san',ver:'ver',vers:'ver',vert:'ver',verre:'ver'};
+ sans:'san',cent:'san',cents:'san',sang:'san',ver:'ver',vers:'ver',vert:'ver',verre:'ver',
+ /* build244: vingt/vingts, cent/cents identical spoken (digit
+    expansion yields vingts/cent, targets may write the other) */
+ vingt:'vingt',vingts:'vingt'};
 const pronCanon=w=>PRON_HOMO[w]||w;
 function pronLev(a,b){const m=a.length,n=b.length;if(!m)return n;if(!n)return m;
  let prev=Array.from({length:n+1},(_,j)=>j);
@@ -2477,10 +2643,68 @@ const PRON_SOUND_TIPS={'/ɑ̃/':'صوت أنفي an/en — من المناخير
  '/ʁ/':'حرف r الفرنساوي — من آخر الحلق، غرغرة خفيفة، مش «ر» عربي',
  '/w/':'صوت w — شفايف مدوّرة وبتفتح بسرعة، زي «و»',
  '/j/':'صوت y/ill — «ي» سريعة، لسان قدام',
+ '/jɛ̃/':'صوت ien أنفي — «يا» خفيفة من المناخير',
+ '/sjɔ̃/':'صوت tion — «سيون» أنفية',
+ '/zjɔ̃/':'صوت sion — «زيون» أنفية',
+ '/œ/':'صوت œ — بين «أو» و«إيه» بشفايف مدوّرة',
+ '/ɥ/':'صوت u قبل حرف متحرك — «وي» سريعة بشفايف مدوّرة',
+ '/ɥi/':'صوت ui — «وي» بشفايف مدوّرة',
+ '/gz/':'صوت ex — بيتنطق «جز»',
+ '/ɔ/':'صوت o مفتوح — «أو» قصيرة ومفتوحة',
  '/wa/':'صوت oi — بيبدأ «و» وينتهي «ا»: «وا»'};
+/* build244 audit: irregular words the grapheme rules got wrong
+   (monsieur, femme, oignon, œil, août, six, vingt, temps…) —
+   feedback was teaching the wrong sound for these */
+const PRON_SOUND_EXC={
+ monsieur:[['m','/m/'],['on','/ə/'],['s','/s/'],['i','/j/'],['eu','/ø/'],['r','/ʁ/']],
+ messieurs:[['m','/m/'],['e','/e/'],['ss','/s/'],['i','/j/'],['eu','/ø/'],['r','/ʁ/'],['s','/∅/']],
+ femme:[['f','/f/'],['e','/a/'],['mm','/m/'],['e','/∅/']],
+ femmes:[['f','/f/'],['e','/a/'],['mm','/m/'],['e','/∅/'],['s','/∅/']],
+ oignon:[['oi','/ɔ/'],['gn','/ɲ/'],['on','/ɔ̃/']],
+ oignons:[['oi','/ɔ/'],['gn','/ɲ/'],['on','/ɔ̃/'],['s','/∅/']],
+ 'œil':[['œ','/œ/'],['il','/j/']],yeux:[['y','/j/'],['eu','/ø/'],['x','/∅/']],
+ 'août':[['août','/u/']],aout:[['aout','/u/']],
+ six:[['s','/s/'],['i','/i/'],['x','/s/']],dix:[['d','/d/'],['i','/i/'],['x','/s/']],
+ fils:[['f','/f/'],['i','/i/'],['l','/∅/'],['s','/s/']],
+ est:[['e','/ɛ/'],['st','/∅/']],
+ sept:[['s','/s/'],['e','/ɛ/'],['p','/∅/'],['t','/t/']],
+ huit:[['h','/∅/'],['ui','/ɥi/'],['t','/t/']],
+ vingt:[['v','/v/'],['in','/ɛ̃/'],['gt','/∅/']],
+ vingts:[['v','/v/'],['in','/ɛ̃/'],['gts','/∅/']],
+ temps:[['t','/t/'],['em','/ɑ̃/'],['ps','/∅/']],
+ longtemps:[['l','/l/'],['on','/ɔ̃/'],['g','/∅/'],['t','/t/'],['em','/ɑ̃/'],['ps','/∅/']],
+ printemps:[['p','/p/'],['r','/ʁ/'],['in','/ɛ̃/'],['t','/t/'],['em','/ɑ̃/'],['ps','/∅/']],
+ corps:[['c','/k/'],['o','/ɔ/'],['r','/ʁ/'],['ps','/∅/']],
+ compter:[['c','/k/'],['om','/ɔ̃/'],['p','/∅/'],['t','/t/'],['er','/e/']],
+ sculpteur:[['s','/s/'],['c','/k/'],['u','/y/'],['l','/l/'],['p','/∅/'],['t','/t/'],['eu','/ø/'],['r','/ʁ/']],
+ 'baptême':[['b','/b/'],['a','/a/'],['p','/∅/'],['t','/t/'],['ê','/ɛ/'],['m','/m/'],['e','/∅/']],
+ automne:[['au','/o/'],['t','/t/'],['o','/ɔ/'],['mn','/n/'],['e','/∅/']],
+ chaos:[['ch','/k/'],['a','/a/'],['o','/o/'],['s','/s/']],
+ second:[['s','/s/'],['e','/ə/'],['c','/g/'],['on','/ɔ̃/'],['d','/∅/']],
+ seconde:[['s','/s/'],['e','/ə/'],['c','/g/'],['on','/ɔ̃/'],['d','/d/'],['e','/∅/']],
+ examen:[['e','/ɛ/'],['x','/gz/'],['a','/a/'],['m','/m/'],['en','/ɛ̃/']],
+ 'où':[['où','/u/']],
+ 'sœur':[['s','/s/'],['œur','/œʁ/']],'cœur':[['c','/k/'],['œur','/œʁ/']],
+ 'œuf':[['œu','/œ/'],['f','/f/']],'bœuf':[['b','/b/'],['œu','/œ/'],['f','/f/']],
+ 'œufs':[['œu','/ø/'],['fs','/∅/']],'bœufs':[['b','/b/'],['œu','/ø/'],['fs','/∅/']],
+ ville:[['v','/v/'],['i','/i/'],['ll','/l/'],['e','/∅/']],
+ mille:[['m','/m/'],['i','/i/'],['ll','/l/'],['e','/∅/']],
+ tranquille:[['t','/t/'],['r','/ʁ/'],['an','/ɑ̃/'],['qu','/k/'],['i','/i/'],['ll','/l/'],['e','/∅/']],
+ gentil:[['g','/ʒ/'],['en','/ɑ̃/'],['t','/t/'],['i','/i/'],['l','/∅/']],
+ outil:[['ou','/u/'],['t','/t/'],['i','/i/'],['l','/∅/']],
+ fusil:[['f','/f/'],['u','/y/'],['s','/z/'],['i','/i/'],['l','/∅/']],
+ persil:[['p','/p/'],['e','/ɛ/'],['r','/ʁ/'],['s','/s/'],['i','/i/'],['l','/∅/']],
+ clef:[['c','/k/'],['l','/l/'],['e','/e/'],['f','/∅/']],
+ nerf:[['n','/n/'],['e','/ɛ/'],['r','/ʁ/'],['f','/∅/']],
+ cerf:[['c','/s/'],['e','/ɛ/'],['r','/ʁ/'],['f','/∅/']],
+ tabac:[['t','/t/'],['a','/a/'],['b','/b/'],['a','/a/'],['c','/∅/']],
+ estomac:[['e','/ɛ/'],['s','/s/'],['t','/t/'],['o','/o/'],['m','/m/'],['a','/a/'],['c','/∅/']],
+ porc:[['p','/p/'],['o','/ɔ/'],['r','/ʁ/'],['c','/∅/']]};
 function pronSoundUnits(word){
- const w=String(word||'').toLowerCase().replace(/[’‘]/g,"'").replace(/œ/g,'oeu')
-  .replace(/[^a-zàâäéèêëîïôöùûüç']/g,'');
+ const orig=String(word||'').toLowerCase().replace(/[’‘]/g,"'")
+  .replace(/[^a-zàâäéèêëîïôöùûüçœ']/g,'');
+ if(PRON_SOUND_EXC[orig])return PRON_SOUND_EXC[orig].map(([g,s])=>({g,s}));
+ const w=orig.replace(/œ/g,'oeu');
  const units=[];let i=0;
  const rest=()=>w.slice(i);
  const take=(n,sound)=>{units.push({g:w.slice(i,i+n),s:sound});i+=n};
@@ -2493,7 +2717,18 @@ function pronSoundUnits(word){
   if(r.startsWith('ill')&&!/^(ville|mille)/.test(w)){take(3,'/ij/');continue} /* ville/mille = /il/, not /ij/ */
   if(r.startsWith('ail')){take(3,'/aj/');continue}
   if(r.startsWith('eil')){take(3,'/ɛj/');continue}
+  /* build244: -tion/-ssion = /sjɔ̃/, -sion = /zjɔ̃/ (nation, mission,
+     vision); word-final -ien = /jɛ̃/ (chien, bien, vient) */
+  if(r.startsWith('tion')){take(4,'/sjɔ̃/');continue}
+  if(r.startsWith('ssion')){take(5,'/sjɔ̃/');continue}
+  if(r.startsWith('sion')){take(4,'/zjɔ̃/');continue}
+  if(/^ien[st]?$/.test(r)){take(3,'/jɛ̃/');continue}
   const two=r.slice(0,2),after=r[2]||'';
+  /* doubled consonant = one sound (bonne, terre, pomme, poisson);
+     cc stays /ks/ via the single-letter rules (accès) */
+  if(two[0]===two[1]&&'bcdfglmnprstz'.includes(two[0])&&two!=='cc'){
+   take(2,{b:'/b/',d:'/d/',f:'/f/',g:'/g/',l:'/l/',m:'/m/',n:'/n/',
+    p:'/p/',r:'/ʁ/',s:'/s/',t:'/t/',z:'/z/'}[two[0]]);continue}
   /* doubled n/m (bonne, femme, année) is oral, never nasal */
   const oralNext=/[aeiouyàâéèêîôùû]/.test(after)||after===two[1];
   const nasal=/^(an|en|am|em)$/.test(two)&&!oralNext?'/ɑ̃/'
@@ -2508,6 +2743,18 @@ function pronSoundUnits(word){
   const c=w[i];
   if(last&&c==='s'&&['bus','fils','mars','sens','ours','tous','os'].includes(w)){take(1,'/s/');continue}
   if(last&&'estdxpz'.includes(c)&&units.length){take(1,'/∅/');continue}
+  /* build244: final c silent after nasal spelling (blanc, tronc;
+     donc is the pronounced exception), ex+vowel = /ɛgz/
+     (exercice, exemple), ui = /ɥ/ (nuit, cuisine), i/y before a
+     vowel = /j/ glide (pied, lion, voyage, payer) */
+  if(last&&c==='c'&&/(anc|enc|onc)$/.test(w)&&w!=='donc'){take(1,'/∅/');continue}
+  if(c==='e'&&r[1]==='x'&&/[aeiouyàâéèêîôùû]/.test(r[2]||'')){take(1,'/ɛ/');continue}
+  if(c==='x'&&i>0&&w[i-1]==='e'&&/[aeiouyàâéèêîôùû]/.test(r[1]||'')){take(1,'/gz/');continue}
+  if(c==='s'&&i>0&&'aeiouyàâéèêîôùû'.includes(w[i-1])
+   &&/[aeiouyàâéèêîôùû]/.test(r[1]||'')){take(1,'/z/');continue} /* maison, cuisine */
+  if(c==='u'&&r[1]==='i'&&i>0){take(1,'/ɥ/');continue}
+  if((c==='i'||c==='y')&&/[aeiouàâéèêîôùû]/.test(r[1]||'')&&i>0
+   &&!'aeiouyàâéèêîôùû'.includes(w[i-1])){take(1,'/j/');continue}
   if(c==='e'&&i===1&&/^(les|des|mes|tes|ses|ces)$/.test(w)){take(1,'/e/');continue}
   if(c==='c'&&/[eiéèy]/.test(r[1]||'')){take(1,'/s/');continue}
   if(c==='g'&&/[eiéèy]/.test(r[1]||'')){take(1,'/ʒ/');continue}
@@ -2569,7 +2816,13 @@ function pronScore(target,said){
      with its neighbour and the omission scores ~90% (round-14) */
   if(i+1<m&&j<n&&pronCanon(S[j])!==pronCanon(T[i])&&pronCanon(S[j])!==pronCanon(T[i+1])){
    const merged=T[i]+T[i+1],base=T[i].replace(/[stx]$/,''),lia=base+'z'+T[i+1],liaT=base+'t'+T[i+1];
-   const sim=Math.max(simOf(merged,S[j]),simOf(lia,S[j]),simOf(liaT,S[j]));
+   /* build244: liaison token also drops the 2nd word's silent final
+      (les amis -> lezami, vous avez -> vouzave, nous avons -> nouzavon);
+      without these variants a perfect liaison scored only ~88-92% */
+   const tail=T[i+1].replace(/(e|es|s|t|d|x|z|ent)$/,'');
+   const sim=Math.max(simOf(merged,S[j]),simOf(lia,S[j]),simOf(liaT,S[j]),
+    simOf(base+'z'+tail,S[j]),simOf(base+'t'+tail,S[j]),
+    simOf(T[i]+tail,S[j]));
    if(sim>=.8)go(i+2,j+1,cur+2*sim,{t:'merge',sim})}
   if(i<m&&j+1<n&&pronCanon(S[j])!==pronCanon(T[i])&&pronCanon(S[j+1])!==pronCanon(T[i])){
    const sim=simOf(T[i],S[j]+S[j+1]);
@@ -4426,7 +4679,7 @@ function libShelfHTML(lv,kind,limit){
   ${limit&&items.length>limit?`<p class="lib-more"><a class="btn ghost" href="#/library/${lv}/${kind}">عرض كل ${LIB_KINDS[kind][0]} ${lv} (${items.length})</a></p>`:''}
  </section>`}
 function libCrumbs(parts){return `<nav class="crumbs" aria-label="مسار التنقل">${parts.map((p,i)=>
- i===parts.length-1?`<span aria-current="page">${p[0]}</span>`:`<a href="${p[1]}">${p[0]}</a><span aria-hidden="true">‹</span>`).join('')}</nav>`}
+ i===parts.length-1?`<span aria-current="page">${p[0]}</span>`:`<a href="${p[1]}">${p[0]}</a><span aria-hidden="true">${siteLang==='en'?'›':'‹'}</span>`).join('')}</nav>`}
 function mergeLibraryExtra(){window.MF_LIBRARY=window.MF_LIBRARY||{};
  for(const X of [window.MF_LIBRARY_EXTRA,window.MF_LIBRARY31,window.MF_LIBRARY51,window.MF_LIBRARY73,window.MF_LIBRARY110]){if(!X||X._merged)continue;
   for(const lv of Object.keys(X)){window.MF_LIBRARY[lv]=window.MF_LIBRARY[lv]||{};
@@ -4472,7 +4725,7 @@ function viewLibrary(lv,kind,idx){mergeLibraryExtra();
    <div class="tools bento-grid">${Object.keys(LIB_KINDS).map(k=>`
     <a class="tool reveal" href="#/library/${mine}/${k}"><span class="tool-icon">${icon(LIB_KINDS[k][1])}</span>
      <h3>${LIB_KINDS[k][0]}</h3><p>${LIB_KINDS[k][2]}</p>
-     <span class="text-link">${cnt(LEVELS.reduce((n,l)=>n+libCount(l,k),0))} نص على الست مستويات — ابدأ من ${mine} ←</span></a>`).join('')}
+     <span class="text-link">${cnt(LEVELS.reduce((n,l)=>n+libCount(l,k),0))} ${siteLang==='en'?'texts, all levels, from':'نص على الست مستويات — ابدأ من'} ${mine} ${siteLang==='en'?'→':'←'}</span></a>`).join('')}
    </div></section>`;
   animateIn();return}
  const cur=lv,L=LIB[cur];
@@ -4577,7 +4830,7 @@ function viewFoundation(lv){lv=LEVELS.includes(lv)?lv:'A1';
   <div class="grammar-part"><h3>أمثلة</h3>
   ${g.ex.map(x=>`<p class="grammar-ex"><span class="fr" lang="fr">${esc(x[0])}</span> ${speakBtn(x[0])}<br><span class="muted">${esc(x[1])}</span></p>`).join('')}</div>
   <div class="grammar-part"><h3>أخطاء شائعة عند العرب</h3>
-  ${g.mis.map(m=>`<p class="mistake">${icon('alert')} <span class="fr" lang="fr"><s>${esc(m[0])}</s> ← <strong>${esc(m[1])}</strong></span> ${speakBtn(m[1])}<br><span class="muted">${esc(m[2])}</span></p>`).join('')}</div>
+  ${g.mis.map(m=>`<p class="mistake">${icon('alert')} <span class="fr" lang="fr"><s>${esc(m[0])}</s> → <strong>${esc(m[1])}</strong></span> ${speakBtn(m[1])}<br><span class="muted">${esc(m[2])}</span></p>`).join('')}</div>
   <div class="grammar-part"><h3>اختبر القاعدة (${g.quiz.length} أسئلة)</h3>
   <div class="gram75-quiz" data-i="${i}">${g75Quizzes[i].map(exerciseHTML).join('')}</div>
   <div class="gram75-result" data-i="${i}"></div></div></article>`).join('')}
@@ -4608,6 +4861,10 @@ function viewFoundation(lv){lv=LEVELS.includes(lv)?lv:'A1';
    never sit beside it. Normalise Arabic (diacritics, ة/ه, ى/ي, ال-)
    and drop such pool entries before optsFor picks distractors. */
 const currNormOpt=s=>String(s).toLowerCase().replace(/[\u064B-\u0652]/g,'')
+ /* Exam audit: ؟،؛ sit inside the Arabic block kept below, so
+    «بالقطار؟» never matched inside «…بالقطار.» and slipped past the
+    ambiguous-option guard beside its own answer. */
+ .replace(/[؟،؛]/g,' ')
  .replace(/[إأآ]/g,'ا').replace(/ة/g,'ه').replace(/ى/g,'ي')
  .replace(/[^\u0600-\u06FFa-z0-9 ]/g,' ').split(/\s+/).filter(Boolean)
  .map(w=>w.startsWith('ال')&&w.length>3?w.slice(2):w).join(' ');
@@ -4682,31 +4939,37 @@ function currExamQuiz(units,allUnits,gid){
   dialPool=units.flatMap(u=>u.dialogue.map(d=>d[1]));
  const push=(skill,q,correct,pool,why,passage)=>{const o=currOpts(correct,pool);
   qs.push({skill,q,options:o,answer:o.indexOf(correct),why,...(passage?{passage}:{})})};
- const queue=(pick)=>units.map(u=>pick(u).slice());
+ /* Exam audit: selection was fully deterministic — every retake of a
+    term/full exam asked the identical 20 prompts (only option order
+    changed), so answers could be memorised. Shuffle each unit queue
+    and randomise round-robin starts; coverage/counts unchanged. */
+ const queue=(pick)=>units.map(u=>shuffle(pick(u).slice()));
  const take=(queues,turn)=>{for(let t=0;t<units.length;t++){const ui=(turn+t)%units.length;
    while(queues[ui].length){const v=queues[ui].shift();
     if(!used.has(currPromptKey(v[0]))){used.add(currPromptKey(v[0]));return[v,ui+1]}}}
   return[null,turn]};
- const vq=queue(u=>{const idx=u.vocab.map((_,i)=>i);
-  return[...idx.filter(i=>i%2===0),...idx.filter(i=>i%2===1)].map(i=>u.vocab[i])});
- let vturn=0;const addVocab=()=>{const[v,nx]=take(vq,vturn);vturn=nx;if(!v)return false;
+ const rndUnit=()=>Math.floor(Math.random()*units.length);
+ const vq=queue(u=>u.vocab);
+ let vturn=rndUnit();const addVocab=()=>{const[v,nx]=take(vq,vturn);vturn=nx;if(!v)return false;
   push('vocab',`ما معنى «${v[0]}»؟`,v[1],vocabPool,`«${v[0]}» معناها ${v[1]}.`);return true};
  for(let i=0;i<8;i++)addVocab();
- const gramVisit={};
- for(let i=0;i<4;i++){const ui=(i+2)%units.length,u=units[ui],
+ const gramStart=rndUnit(),gramType={};
+ for(let i=0;i<4;i++){const ui=(gramStart+i)%units.length,u=units[ui],
    others=allUnits.filter(x=>x!==u),
-   visit=gramVisit[u.n]=(gramVisit[u.n]||0)+1,
-   meaning=(ui%2===0)===(visit%2===1);
+   /* a revisited unit (2-unit term) flips question type, never repeats */
+   meaning=u.n in gramType?!gramType[u.n]:(gramType[u.n]=Math.random()<.5);
   if(meaning)push('grammar',`ما معنى جملة القاعدة «${u.grammar[2]}»؟`,u.grammar[3],
    [...others.map(x=>x.grammar[3]),...dialPool,...exprPool],`القاعدة «${u.grammar[0]}»: ${u.grammar[1]}`);
   else push('grammar',`إيه الشرح الصح لقاعدة «${u.grammar[0]}»؟`,u.grammar[1],
    others.map(x=>x.grammar[1]),`مثال: ${u.grammar[2]} — ${u.grammar[3]}`)}
- const readCount={},seenPassage=new Set();
- for(let i=0;i<4;i++){const u=units[(i+1)%units.length],r=currReading(u,gid),
+ const readUsedIdx={},seenPassage=new Set(),readStart=rndUnit();
+ for(let i=0;i<4;i++){const u=units[(readStart+i)%units.length],r=currReading(u,gid),
    fr=currSent(r.fr),ar=currSent(r.ar),
-   c=readCount[u.n]=(readCount[u.n]||0)+1,
-   idx=Math.min(fr.length-1,ar.length-1,c===1?1:3),
-   passage=seenPassage.has(u.n)?null:r.fr;seenPassage.add(u.n);
+   maxIdx=Math.min(fr.length,ar.length)-1,
+   usedIdx=readUsedIdx[u.n]=readUsedIdx[u.n]||new Set(),
+   candIdx=shuffle([...Array(maxIdx+1).keys()].filter(j=>j>0&&!usedIdx.has(j))),
+   idx=candIdx.length?candIdx[0]:Math.min(1,maxIdx),
+   passage=seenPassage.has(u.n)?null:r.fr;seenPassage.add(u.n);usedIdx.add(idx);
   const pre=passage?'حسب النص':'حسب نفس النص اللي فوق';
   if(i%2===0)push('reading',`${pre}، ما معنى «${fr[idx]}»؟`,ar[idx],
    [...ar.filter((_,j)=>j!==idx),
@@ -4717,7 +4980,7 @@ function currExamQuiz(units,allUnits,gid){
     ...units.filter(x=>x!==u).flatMap(x=>currSent(currReading(x,gid).fr))],
    `في النص: ${fr[idx]} — ${ar[idx]}`,passage)}
  const eq=queue(u=>u.expr||[]),dq=queue(u=>u.dialogue);
- let eturn=0,dturn=0;
+ let eturn=rndUnit(),dturn=rndUnit();
  for(let i=0;i<4;i++){if(i%2===0){const[v,nx]=take(eq,eturn);eturn=nx;
     if(v)push('vocab',`ما معنى «${v[0]}»؟`,v[1],[...exprPool,...vocabPool],`معناها: ${v[1]}`)}
   else{const[d,nx]=take(dq,dturn);dturn=nx;
@@ -4812,7 +5075,7 @@ function viewCurricula(gid,unit){
   main.innerHTML=`<section class="block">
    <p class="lib-hero-eyebrow">${icon(m[0])} مناهج مصر — ${esc(grade.track)}</p>
    <h2 class="title big-title">${esc(grade.name)}</h2>
-   <p class="muted">${gid==='a1'?'رسميًا في البكالوريا الأزهرية 2026/2027: الفرنساوي (اللغة التانية) في الترم الثاني فقط وخارج المجموع، فكل وحداتك هنا في الترم الثاني، والترم الأول مفيهوش فرنساوي.':grade.units.every(u=>currTerm(u,gid)===1)?'وحدات MF هنا بتغطي كتاب الترم الأول الرسمي، وكتاب الترم الثاني لسه مش مغطى — التفاصيل في ملحوظة «رسميًا» تحت.':'منهجك متقسم ترمين، ولكل ترم وحداته وامتحانه.'}</p>${MF_CURR_NOTE(gid)?`<div class="card"><strong>رسميًا:</strong> ${esc(MF_CURR_NOTE(gid))}</div>`:''}
+   <p class="muted">${gid==='a1'?'رسميًا في البكالوريا الأزهرية \u20662026/2027\u2069: الفرنساوي (اللغة التانية) في الترم الثاني فقط وخارج المجموع، فكل وحداتك هنا في الترم الثاني، والترم الأول مفيهوش فرنساوي.':grade.units.every(u=>currTerm(u,gid)===1)?'وحدات MF هنا بتغطي كتاب الترم الأول الرسمي، وكتاب الترم الثاني لسه مش مغطى — التفاصيل في ملحوظة «رسميًا» تحت.':'منهجك متقسم ترمين، ولكل ترم وحداته وامتحانه.'}</p>${MF_CURR_NOTE(gid)?`<div class="card"><strong>رسميًا:</strong> ${esc(MF_CURR_NOTE(gid))}</div>`:''}
    ${[1,2].map(t=>{const tu=grade.units.filter(u=>currTerm(u,gid)===t);return `<h3 class="title">${icon('calendar','section-icon')} ${currTermName(t)}</h3><div class="level-grid curr-grid">${tu.map(u=>currCard([m[1],'book','وحدة '+u.n,u.ar,u.fr,
      'كلمات وقاعدة وحوار وقراءة وتدريبات وكتابة بترتيب الدرس المدرسي.',
      [['book',u.vocab.length+' كلمة بصوتها'],['blocks',esc(u.grammar[0])],['target','تدريبات بتصحيح فوري']],
@@ -4820,14 +5083,14 @@ function viewCurricula(gid,unit){
    ${tu.length?currCard(['#b45309','trophy','امتحان',currTermName(t),tu.length===2?'20 سؤال من وحدتي الترم':'20 سؤال من '+tu.length+' وحدات الترم',
      'امتحان وحدات '+currTermName(t)+' — كلمات وقواعد وقراءة بتصحيح وشرح فوري.',
      [['target','20 سؤال'],['check','تصحيح وشرح فوري']],tu.length,tu.length===2?'وحدتا الترم':tu.length+' وحدات الترم','',
-     `<a class="btn gold" href="#/curricula/${gid}/exam${t}">ابدأ الامتحان</a>`,tu.length===2?'وحدتان':tu.length+' وحدات']):t===1?'<div class="card"><strong>الترم الأول: مفيش فرنساوي رسميًا</strong><p class="muted">في البكالوريا الأزهرية 2026/2027 اللغة التانية بتتدرس في الترم الثاني فقط، فابدأ من وحدات الترم الثاني تحت.</p></div>':'<div class="card"><strong>الترم الثاني: كتابه الرسمي لسه مش مغطى هنا</strong><p class="muted">وحدات MF في الصف ده بتغطي كتاب الترم الأول الرسمي بس، فخلّصها وامتحنها، وكتاب الترم الثاني هيتضاف لما يبقى متاح.</p></div>'}</div>`}).join('')}
+     `<a class="btn gold" href="#/curricula/${gid}/exam${t}">ابدأ الامتحان</a>`,tu.length===2?'وحدتان':tu.length+' وحدات']):t===1?'<div class="card"><strong>الترم الأول: مفيش فرنساوي رسميًا</strong><p class="muted">في البكالوريا الأزهرية \u20662026/2027\u2069 اللغة التانية بتتدرس في الترم الثاني فقط، فابدأ من وحدات الترم الثاني تحت.</p></div>':'<div class="card"><strong>الترم الثاني: كتابه الرسمي لسه مش مغطى هنا</strong><p class="muted">وحدات MF في الصف ده بتغطي كتاب الترم الأول الرسمي بس، فخلّصها وامتحنها، وكتاب الترم الثاني هيتضاف لما يبقى متاح.</p></div>'}</div>`}).join('')}
    <p class="lib-prevnext"><a class="btn gold" href="#/curricula/${gid}/exam">امتحان الصف الكامل ←</a></p></section>`;animateIn();return}
  const tracks=[...new Set(data.map(g=>g.track))];
  main.innerHTML=`<section class="lib-home reveal">
    <img src="assets/photos/study.webp" srcset="assets/photos/study-480.webp 480w, assets/photos/study-sm.webp 800w, assets/photos/study.webp 1600w" sizes="(max-width:820px) 100vw, 55vw" alt="طالب يذاكر" width="1600" height="1202" fetchpriority="high" decoding="async">
    <div class="lib-home-in"><p class="lib-hero-eyebrow">${icon('school')} قسم المناهج</p>
    <h2>موضوعات منهج الفرنساوي في مدرستك، مشروحة هنا</h2>
-   <p>ابتدائي وإعدادي لغات وثانوي عام وأزهري، موضوعات منهجك بترتيب الترم وامتحان لكل ترم مغطى. وحدات MF شرح أصلي، وكل صف وضعه الرسمي 2026/2027.</p></div></section>
+   <p>ابتدائي وإعدادي لغات وثانوي عام وأزهري، موضوعات منهجك بترتيب الترم وامتحان لكل ترم مغطى. وحدات MF شرح أصلي، وكل صف وضعه الرسمي &#x2066;2026/2027&#x2069;.</p></div></section>
   ${tracks.map(t=>`<section class="block cv"><h2 class="title">${icon(CURR_TRACK_META[t][0],'section-icon')} ${esc(t)}</h2>
    <div class="level-grid curr-grid">${data.filter(g=>g.track===t).map(currGradeCardHTML).join('')}</div></section>`).join('')}`;
  animateIn()}
@@ -4873,7 +5136,7 @@ function renderBreadcrumbs(parts){const el=$('#breadcrumbs');if(!el)return;const
  else if(page==='library'&&a)crumbs.push(['المكتبة','#/library'],['رف '+a,'']);
  else if((page==='foundation'||page==='practice'||page==='exams')&&a)crumbs.push(['المستويات','#/levels'],['مستوى '+a,'#/level/'+a],[names[page],'']);
  else if(names[page])crumbs.push([names[page],'']);
- el.innerHTML=crumbs.map((c,i)=>i<crumbs.length-1&&c[1]?`<a href="${esc(c[1])}">${esc(c[0])}</a><span aria-hidden="true">‹</span>`:`<span aria-current="page">${esc(c[0])}</span>`).join('')}
+ el.innerHTML=crumbs.map((c,i)=>i<crumbs.length-1&&c[1]?`<a href="${esc(c[1])}">${esc(c[0])}</a><span aria-hidden="true">${siteLang==='en'?'›':'‹'}</span>`:`<span aria-current="page">${esc(c[0])}</span>`).join('')}
 /* Stage 95: after a sync merge, refresh in-memory state + re-render
    (never mid-exam: state refresh only, exam DOM untouched). */
 addEventListener('mf:state-synced',()=>{state=cleanState(store.get('state',DEFSTATE));
