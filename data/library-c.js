@@ -40,7 +40,7 @@ window.MF_LIBRARY=window.MF_LIBRARY||{};Object.assign(window.MF_LIBRARY,{
      ],
      [
       "Lorsque le ferry accosta enfin, Claire descendit avec un sac de toile et le regard attentif de ceux qui cherchent une ressemblance. Elle n'avait ni l'âge ni les traits de la disparue, mais sa manière de lever la tête vers la lampe troubla profondément Élias.",
-      "حين رسا العبّارة أخيرًا، نزلت كلير بحقيبة قماشية وبنظرة يقظة كمن يبحث عن شبه. لم تكن في عمر المفقودة ولا بملامحها، لكن طريقتها في رفع رأسها نحو المصباح هزّت إلياس بعمق."
+      "حين رست العبّارة أخيرًا، نزلت كلير بحقيبة قماشية وبنظرة يقظة كمن يبحث عن شبه. لم تكن في عمر المفقودة ولا بملامحها، لكن طريقتها في رفع رأسها نحو المصباح هزّت إلياس بعمق."
      ],
      [
       "Ils marchèrent jusqu'aux rochers du nord, où la mer, ce jour-là, semblait presque douce. Claire raconta la vie de sa mère, son refus d'évoquer le naufrage, puis, à la fin de sa vie, son désir soudain de remercier l'inconnu de la lumière.",
@@ -114,7 +114,7 @@ window.MF_LIBRARY=window.MF_LIBRARY||{};Object.assign(window.MF_LIBRARY,{
       "شعر بالذنب لأنه تردد وتأخر في تلك الليلة."
      ],
      [
-      "Où la sœur disparue avait-elle vécu ?",
+      "Où la mère de Claire avait-elle vécu ?",
       [
        "À Lyon",
        "À Dakar",
@@ -416,7 +416,7 @@ window.MF_LIBRARY=window.MF_LIBRARY||{};Object.assign(window.MF_LIBRARY,{
     "paras": [
      [
       "Lorsque Nadia revint au village après quinze ans d'absence, la maison aux volets bleus lui parut à la fois plus petite et plus obstinée que dans ses souvenirs. La vigne avait envahi le mur sud, le portail grinçait toujours sur la même note, et l'odeur du figuier, dans la cour, la frappa comme une évidence.",
-      "حين عادت نادية إلى القرية بعد خمسة عشر عامًا من الغياب، بدا لها البيت ذو المصاريع الزرقاء أصغر وأكثر عنادًا مما في ذكرياتها. كانت الكرمة قد غزت الجدار الجنوبي، والبوابة تصرّ دائمًا على النغمة نفسها، ورائحة التين في الفناء صدمتها كحقيقة بديهية."
+      "حين عادت نادية إلى القرية بعد خمسة عشر عامًا من الغياب، بدا لها البيت ذو المصاريع الزرقاء أصغر وأكثر عنادًا مما في ذكرياتها. كانت الكرمة قد غزت الجدار الجنوبي، والبوابة تصرّ دائمًا على النغمة نفسها، ورائحة شجرة التين في الفناء صدمتها كحقيقة بديهية."
      ],
      [
       "Elle avait quitté ce lieu à dix-huit ans, une valise à la main et la certitude farouche de ne jamais y revenir. La ville lui avait donné un métier, des amis, un appartement lumineux, mais aussi cette fatigue particulière des vies trop bien organisées, où chaque heure semble déjà appartenir à quelqu'un d'autre.",
@@ -448,7 +448,7 @@ window.MF_LIBRARY=window.MF_LIBRARY||{};Object.assign(window.MF_LIBRARY,{
      ],
      [
       "Les jours suivants, le village entier sembla conspirer pour la retenir : la boulangère lui offrit du levain, l'instituteur lui demanda de raconter son métier aux enfants, et la chorale répéta sous ses fenêtres une chanson qu'elle croyait oubliée. Nadia riait, protestait, mais retardait chaque jour son départ.",
-      "في الأيام التالية، بدت القرية كلها تتآمر لاحتجازها: أهدتها الخبازة خميرة، وطلب منها المعلم أن تروي مهنتها للأطفال، وتمرّنت الجوقة تحت نوافذها على أغنية ظنتها منسية. كانت نادية تضحك وتحتج لكنها تؤجل رحيلها كل يوم."
+      "في الأيام التالية، بدت القرية كلها تتآمر لاستبقائها: أهدتها الخبازة خميرة، وطلب منها المعلم أن تروي مهنتها للأطفال، وتمرّنت الجوقة تحت نوافذها على أغنية ظنتها منسية. كانت نادية تضحك وتحتج لكنها تؤجل رحيلها كل يوم."
      ],
      [
       "Elle travaillait pourtant à distance, depuis la table de la cuisine, et découvrit que ses dossiers avançaient aussi bien face au figuier que face aux tours de la ville. Le soir, Julien passait avec des outils et des histoires, et la maison, peu à peu, cessait d'être un héritage pour redevenir un lieu.",
@@ -3517,7 +3517,7 @@ window.MF_LIBRARY=window.MF_LIBRARY||{};Object.assign(window.MF_LIBRARY,{
      [
       "Architecte",
       "Oui, car une ville qui ne construit plus est un musée, et un musée ne loge personne.",
-      "نعم لأن مدينة لا تبني متحف والمتحف لا يسكن أحدًا."
+      "نعم لأن مدينة لم تعد تبني هي متحف والمتحف لا يسكن أحدًا."
      ],
      [
       "Conservatrice",
@@ -3537,12 +3537,12 @@ window.MF_LIBRARY=window.MF_LIBRARY||{};Object.assign(window.MF_LIBRARY,{
      [
       "Conservatrice",
       "Et elle est devenue un symbole. Le temps trie les audaces des provocations.",
-      "وصار رمزًا. الزمن يفرز الجرأة من الاستفزاز."
+      "وصارت رمزًا. الزمن يفرز الجرأة من الاستفزاز."
      ],
      [
       "Architecte",
       "Encore faut-il des concours ouverts et des jurys indépendants.",
-      "يبقى مسابقات مفتوحة ولجان مستقلة."
+      "ولا بد أيضًا من مسابقات مفتوحة ولجان مستقلة."
      ],
      [
       "Journaliste",

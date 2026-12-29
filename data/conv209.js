@@ -272,7 +272,7 @@ function extraWritingIssues(fixed,issues){
   'créatif':['créative','créatifs'],doux:['douce','doux'],faux:['fausse','faux'],jaloux:['jalouse','jaloux'],
   curieux:['curieuse','curieux'],'délicieux':['délicieuse','délicieux'],silencieux:['silencieuse','silencieux'],
   courageux:['courageuse','courageux'],merveilleux:['merveilleuse','merveilleux'],dangereux:['dangereuse','dangereux'],
-  'généreux':['généreuse','généreux'],travailleur:['travailleuse','travailleurs'],seul:['seule','seuls'],
+  'généreux':['généreuse','généreux'],travailleur:['travailleuse','travailleurs'],seul:['seule','seuls'],gentil:['gentille','gentils'],
   'sûr':['sûre','sûrs'],cher:['chère','chers'],fier:['fière','fiers'],'léger':['légère','légers'],
   complet:['complète','complets'],concret:['concrète','concrets'],secret:['secrète','secrets'],
   discret:['discrète','discrets'],inquiet:['inquiète','inquiets']};
@@ -281,6 +281,10 @@ function extraWritingIssues(fixed,issues){
   (m,a)=>'elle est '+ADJ[a.toLowerCase()][0],(m,cap)=>'المؤنث '+cap.split(' ').pop());
  apply(new RegExp('\\b(ils sont|nous sommes) ('+adjAlt+')(?![-\\p{L}])','giu'),
   (m,s,a)=>s+' '+ADJ[a.toLowerCase()][1],(m,cap)=>'الجمع '+cap.split(' ').pop());
+ apply(new RegExp('\\belle est (?:très )?('+adjAlt+')(?![-\\p{L}])','giu'),
+  (m,a)=>'elle est '+(/très/i.test(m)?'très ':'')+ADJ[a.toLowerCase()][0],(m,cap)=>'المؤنث '+cap.split(' ').pop());
+ apply(new RegExp('\\b(?:elle est (?:très )?[\\p{L}]+|(?:la|ma|ta|sa|cette) (?:'+alt(WB_NOUNS_F)+') est [\\p{L}]+) et (très )?('+adjAlt+')(?![-\\p{L}])','giu'),
+  (m,t,a)=>m.replace(new RegExp(a+'$','i'),ADJ[a.toLowerCase()][0]),(m,cap)=>'المؤنث '+cap.split(' ').pop());
  apply(new RegExp('\\belles sont ('+adjAlt+')(?![-\\p{L}])','giu'),
   (m,a)=>'elles sont '+ADJ[a.toLowerCase()][0]+'s',(m,cap)=>'جمع المؤنث '+cap.split(' ').pop());
  /* Reverse directions: ils sont contente / elles sont grande /
@@ -563,9 +567,9 @@ function extraWritingIssues(fixed,issues){
   ['rester',['reste','restes','reste','restons','restez','restent']],
   ['arriver',['arrive','arrives','arrive','arrivons','arrivez','arrivent']]
  ].forEach(([inf,forms])=>{if(forms[2]!==forms[5])PL_VERB[forms[2]]=forms[5]});
- apply(new RegExp('\\b(les|des|ces|mes|tes|ses) ([\\p{L}]+[sxz]) ('+alt(Object.keys(PL_VERB))+')\\b','giu'),
-  (m,p,n,v)=>p+' '+n+' '+PL_VERB[v.toLowerCase()],(m,cap)=>'بعد الجمع الفعل جمع: '+cap.split(' ').pop());
- apply(new RegExp('(?<![\\p{L}])(le|la|l[\'’]) ?('+alt([...WB_NOUNS_M,...WB_NOUNS_F])+') (sont|ont)\\b','giu'),
+ apply(new RegExp('(^|[.!?…]\\s+|[,;:]\\s+|\\b(?:que|et|mais|quand|alors|car)\\s+)(les|des|ces|mes|tes|ses) ([\\p{L}]+[sxz]) ('+alt(Object.keys(PL_VERB))+')\\b','giu'),
+  (m,pre,p,n,v)=>pre+p+' '+n+' '+PL_VERB[v.toLowerCase()],(m,cap)=>'بعد الجمع الفعل جمع: '+cap.split(' ').pop());
+ apply(new RegExp('(?<!\\b(?:de|du|des|et|à|au|aux|chez|pour|avec|dans|sur) )(?<![\\p{L}])(le|la|l[\'’]) ?('+alt([...WB_NOUNS_M,...WB_NOUNS_F])+') (sont|ont)\\b','giu'),
   (m,art,n,v)=>art+(/l['’]$/.test(art.toLowerCase())?'':' ')+n+' '+(v.toLowerCase()==='sont'?'est':'a'),
   'المفرد بياخد est/a مش sont/ont');
  apply(/\b(ils|elles) est\b/gi,'$1 sont','الجمع بياخد sont');
@@ -587,7 +591,24 @@ function extraWritingIssues(fixed,issues){
  /* son for sont / sont for est */
  apply(new RegExp('\\b(ils|elles) son ('+PRED+')(?![\\p{L}])','giu'),'$1 sont $2','الجمع بياخد sont، وson معناها «بتاعه»');
  apply(new RegExp('\\b(mes|tes|ses|ces|les|des|nos|vos|leurs) ([\\p{L}]+[sxz]) son ('+PRED+')(?![\\p{L}])','giu'),'$1 $2 sont $3','الجمع بياخد sont');
- apply(new RegExp('(?<![\\p{L}])(mon|ton|son|ma|ta|sa|notre|votre|leur|ce|cet|cette) ('+alt([...WB_NOUNS_M,...WB_NOUNS_F,'livre'])+') sont(?![\\p{L}])','giu'),'$1 $2 est','المفرد بياخد est مش sont');
+ apply(new RegExp('(?<!\\b(?:de|du|des|et|à|au|aux|chez|pour|avec|dans|sur) )(?<![\\p{L}])(mon|ton|son|ma|ta|sa|notre|votre|leur|ce|cet|cette) ('+alt([...WB_NOUNS_M,...WB_NOUNS_F,'livre'])+') sont(?![\\p{L}])','giu'),'$1 $2 est','المفرد بياخد est مش sont');
+ /* Stage297 audit: professeur des élèves parle — des after a noun is
+    a complement, not a subject; the lookbehind above covers de/et
+    complements (fenêtres de la maison sont, frère et la sœur sont). */
+ apply(/\b(je|tu|il|elle|nous|vous|ils|elles) (lève|lèves|levons|levez|lèvent|couche|couches|couchons|couchez|couchent|réveille|réveilles|réveillons|réveillez|réveillent) (tôt|tard|à \w+ heures?)/giu,
+  (m,s,v,t)=>s+' '+({je:'me',tu:'te',il:'se',elle:'se',nous:'nous',vous:'vous',ils:'se',elles:'se'}[s.toLowerCase()])+' '+v+' '+t,'الفعل الانعكاسي محتاج me/te/se: je me lève');
+ apply(/\b(je|tu|il|elle|nous|vous|ils|elles) (vais|vas|va|allons|allez|vont) (coucher|lever|reposer)(?![\p{L}])/giu,
+  (m,s,v,inf)=>s+' '+v+' '+({je:'me',tu:'te',il:'se',elle:'se',nous:'nous',vous:'vous',ils:'se',elles:'se'}[s.toLowerCase()])+' '+inf,'الفعل الانعكاسي: je vais me coucher');
+ apply(/\b(je|tu|il|elle) (sais|sait) (Paris|Lyon|Marseille|la France|la ville|le quartier)(?![\p{L}])/giu,'$1 connais $3','connaître للمكان/الشخص، وsavoir للمعلومة');
+ apply(/\b(je|tu|il|elle) (connais|connaît) que(?![\p{L}])/giu,'$1 sais que','savoir que + جملة');
+ apply(/\b(je suis|tu es|il est|elle est|nous sommes|vous êtes|ils sont|elles sont) accord(?![\p{L}])/giu,"$1 d'accord","d'accord بـd'");
+ apply(/\b(je suis|tu es|il est|elle est) tard(?![\p{L}])/giu,'$1 en retard','en retard = متأخر');
+ apply(/\b(je|tu|il|elle|nous|vous|ils|elles) (fais|fait|faisons|faites|font|demande|demandes|demandons|demandez|demandent) une question(?![\p{L}])/giu,
+  (m,s,v)=>s+' '+({je:'pose',tu:'poses',il:'pose',elle:'pose',nous:'posons',vous:'posez',ils:'posent',elles:'posent'}[s.toLowerCase()])+' une question','poser une question');
+ apply(/\b(je suis|tu es|il est|elle est) sommeil(?![\p{L}])/giu,
+  (m,s)=>({'je suis':"j'ai",'tu es':'tu as','il est':'il a','elle est':'elle a'}[s.toLowerCase()])+' sommeil','avoir sommeil');
+ apply(/\bbeaucoup de ([aeiouyàâéèêëîïôùû][\p{L}]*)/giu,"beaucoup d'$1","beaucoup d' قبل حرف متحرك");
+ apply(/\b(nous sommes|vous êtes|ils sont|elles sont) (étudiant|étudiante|professeur|élève|enfant)(?![\p{L}])/giu,'$1 $2s','الخبر جمع بعد nous/vous/ils/elles');
  /* ce for se before reflexive verbs (ce livre / ce qui stay) */
  const REFL='lève|lèves|lèvent|levons|levez|couche|couches|couchent|couchons|couchez|trouve|trouvent|prépare|prépares|préparent|préparons|préparez|lave|laves|lavent|habille|habilles|habillent|repose|reposes|reposent|promène|promènes|promènent|souvient|souviennent|rappelle|rappelles|rappellent|demande|demandes|demandent|sent|sentent|marie|maries|marient|réveille|réveilles|réveillent|dépêche|dépêches|dépêchent|appelle|appelles|appellent|nomme|nommes|nomment|passe|passent|met|mettent|fait|font|dit|disent|voit|voient|regarde|regardes|regardent|parle|parles|parlent|rencontre|rencontres|rencontrent|assied|asseyent|tient|tiennent|rend|rendent|sert|servent|plaît|plaisent|termine|terminent|déroule|déroulent|douche|douches|douchent|maquille|maquilles|maquillent|brosse|brosses|brossent|déshabille|déshabilles|déshabillent|peigne|peignes|peignent|rase|rases|rasent|baigne|baignes|baignent|aperçoit|aperçoivent|ennuie|ennuient|inquiète|inquiètent|occupe|occupent|intéresse|intéressent|amuse|amusent|trompe|trompent|arrête|arrêtent';
  apply(new RegExp('\\b(il|elle|ils|elles|on) ce ('+REFL+')(?![\\p{L}])','giu'),'$1 se $2','الفعل الانعكاسي بـse، وce معناها «ده»');
@@ -906,7 +927,7 @@ function analyzeWriting(text){
     instead of the old 100/100 for a full Arabic sentence. */
  const arLetters=(fixed.match(/[\u0600-\u06FF]/g)||[]).length,laLetters=(fixed.match(/[A-Za-zÀ-ÖØ-öø-ÿ]/g)||[]).length;
  if(words.length&&!laLetters){issues.push({type:'warn',w:4,msg:'النص مش بالفرنساوي — اكتب جمل فرنساوية عشان المصحح يراجعها.'});score=Math.min(score,20)}
- else if(arLetters>laLetters&&arLetters>3)issues.push({type:'warn',w:4,msg:'فيه عربي كتير في النص — المصحح بيراجع الفرنساوي بس.'});
+ else if(arLetters>laLetters&&arLetters>3){issues.push({type:'warn',w:4,msg:'فيه عربي كتير في النص — المصحح بيراجع الفرنساوي بس.'});score=Math.min(score,60)}
  /* A nearest model is only shown when it matches exactly or when there
     is an error to compare against; showing it for a correct but
     different sentence implies the student's sentence is wrong. */

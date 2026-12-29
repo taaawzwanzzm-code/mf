@@ -1,5 +1,5 @@
 'use strict';
-const MF_BUILD=296;
+const MF_BUILD=297;
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 /* Arabic text with French verb endings (-er/-ir/-re): isolate LTR so
@@ -719,6 +719,12 @@ function resolveAudio(text,audioFile){
  if(!_audioNorm&&Object.keys(map).length){_audioNorm={};Object.keys(map).forEach(k=>{const n=normAudioKey(k);if(n&&!_audioNorm[n])_audioNorm[n]=map[k]})}
  const hit=_audioNorm?_audioNorm[normAudioKey(text)]:'';
  if(hit)return hit;
+ /* Stage297 library audit: 130 library vocab buttons (une orange,
+    le travail…) had no clip because the map keys the bare form.
+    Strip a leading article and retry before TTS fallback. */
+ const bare=String(text).replace(/^(le|la|les|un|une|des)\s+|^l['’]/i,'');
+ if(bare!==text&&(map[bare]||(_audioNorm&&_audioNorm[normAudioKey(bare)])))
+  return map[bare]||_audioNorm[normAudioKey(bare)];
  /* build244 audit: 6,502 site vocab base forms (chat, femme, école…)
     have a recorded clip on their vocab entry but no audio-map key, so
     dictionary/pronunciation taps on the bare form fell back to TTS.
@@ -1011,7 +1017,7 @@ const optsFor=(correct,pool,n=3)=>{const out=[correct];
  return shuffle(out)};
 const pickUnused=(pool,used,key)=>{const fresh=pool.filter(x=>!used.has(key(x)));const w=sample(fresh.length?fresh:pool,1)[0];if(w)used.add(key(w));return w};
 /* exercise engine */
-const SKILLS={vocab:['مفردات','book'],grammar:['قواعد','blocks'],listening:['استماع','headphones'],reading:['قراءة وفهم','read' in ICON_PATHS?'read':'book'],writing:['كتابة','pen'],speaking:['تحدث','mic']};
+const SKILLS={vocab:['مفردات','book'],grammar:['قواعد','blocks'],listening:['استماع','headphones'],reading:['قراءة وفهم','read' in ICON_PATHS?'read':'book'],writing:['كتابة','pen'],speaking:['تحدث','mic'],mixed:['متنوعة','blocks']};
 /* Stage 95: option order + listening transcript/audio live in JS-side
    registries, never in DOM attributes (data-j/data-doc/data-speak). */
 const _exReg=new Map();let _exSeq=0;
@@ -1079,10 +1085,13 @@ function balanceOpts(options,answer,neutral){
     cl>=20 and the gentler cl..cl+6 target: listening picker drops
     to 25-29%, short options stay untouched, and stacked/absurd
     padding falls on every surface vs the old constants. */
- const nPad=Math.min(2,cand.length);
+ /* Stage297 audit: padding exactly 2 distractors to cl..cl+6 made the
+    correct option 3rd-longest ~60% of reading items. Randomise how
+    many distractors pad (1-3) and targets below/above cl. */
+ const nPad=1+Math.floor(Math.random()*Math.min(3,cand.length));
  cand.slice(0,nPad).forEach((idx,k)=>{
-  out[idx]=padOpt(out[idx],cl+Math.round(Math.random()*6),k*3+1,neutral)});
- if(Math.random()<.5)out[answer]=padOpt(out[answer],cl+Math.random()*4,2,neutral);
+  out[idx]=padOpt(out[idx],cl-4+Math.round(Math.random()*14),k*3+1,neutral)});
+ if(Math.random()<.5)out[answer]=padOpt(out[answer],cl-4+Math.random()*6,2,neutral);
  return out}
 function exerciseHTML(ex,i){const order=ex.options?shuffle(ex.options.map((o,j)=>j)):null;
  /* Lesson-exercise audit: balance every MC set, not only reading —
@@ -2179,7 +2188,7 @@ function viewExam(lv){if(!D[lv])return view404();
   seenPrompt.add(pq);bespokePick.push(e)}
  for(const e of bespokePool){if(bespokePick.length>=4)break;
   if(!bespokePick.includes(e))bespokePick.push(e)}
- bespokePick.forEach(e=>ex.push({...e,lv,skill:'grammar',balanceOpts:true}));
+ bespokePick.forEach(e=>ex.push({...e,lv,skill:'mixed',balanceOpts:true}));
  while(ex.length<28)ex.push(grammarExercise(lv,usedG)); /* pool guard, keeps 28 */
  const prod=sample(D[lv].units,1)[0];
  const minutes={A1:25,A2:30,B1:35,B2:45,C1:50,C2:50}[lv];
@@ -2196,7 +2205,7 @@ function viewExam(lv){if(!D[lv])return view404();
   C1:'استماع على <strong>وثيقة طويلة</strong> (560–651 كلمة، حوالي 3.4–3.8 دقيقة) تتسمع <strong>مرتين بس</strong>، و<strong>وثيقة قصيرة</strong> (121–135 كلمة، حوالي 45 ثانية) تتسمع <strong>مرة واحدة بس</strong>، و3 أسئلة على كل واحدة — في الحقيقي الوثيقة الطويلة حوالي 6–8 دقائق مرتين وبعدها وثائق قصيرة مرة واحدة، فطويلة MF أقصر من الحقيقية. وقراءة على <strong>نصين</strong> (483–564 كلمة، مجموعهم قريب من 1000 كلمة) — في الحقيقي نص واحد حوالي 1000 كلمة، وMF مقسماه على نصين.',
   C2:'استماع على <strong>وثيقة طويلة</strong> (518–621 كلمة، حوالي 3.3–3.8 دقيقة) و<strong>وثيقة أقصر</strong> (228–229 كلمة)، والاتنين يتسمعوا <strong>مرتين بس</strong> و3 أسئلة على كل واحدة — في الحقيقي الاستماع تسجيل حوالي 15 دقيقة يتسمع مرتين في الورقة الشفهية، فمحاكاة MF أقصر بكتير وده تدريب على الفهم مش على طول التسجيل الحقيقي. وقراءة على <strong>نصين</strong> (434–573 كلمة، مجموعهم حوالي 1007 كلمة) — في الحقيقي ملف حوالي 2000 كلمة بتكتب منه، فقراءة MF حوالي نص الحقيقي.'}[lv];
  main.innerHTML=`<div class="card"><h2 class="title">${icon('grad','section-icon')} امتحان نهاية مستوى ${lv}</h2>
- <p>محاكاة على نمط ${examName}: <strong>${ex.length} سؤال محسوب</strong> في مفردات وقواعد واستماع وقراءة — مفردات وقواعد،
+ <p>محاكاة على نمط ${examName}: <strong>${ex.length} سؤال محسوب</strong> في مفردات وقواعد واستماع وقراءة وأسئلة متنوعة،
  و${docNote} أسئلة الاستماع والقراءة فهم وتفاصيل ومواقف، —
  وبعدها إنتاج كتابي وشفهي على صيغة ${examName} بتقييم ذاتي ومش داخلين في النسبة. بصراحة: دي محاكاة تدريبية أقصر من الامتحان الحقيقي — وثائقها أقصر، وقسما المفردات والقواعد تدريب MF مش ورقتين رسميتين، والكتابة والشفهي من غير مصحّح. الوقت: <strong>${minutes} دقيقة</strong>، ولما يخلص الامتحان هيتسلم لوحده.
  مافيش تصحيح فوري أثناء الامتحان — هتعرف الصح والغلط بعد التسليم بس، وتقدر تغيّر إجابتك قبل ما تسلّم. النجاح في المحاكاة من 50% في المجموع، وبشرط ما تنزلش عن 20% في أي قسم محسوب، على نفس مبدأ الامتحان الحقيقي (50/100 وحد أدنى لكل قسم). <strong>وبوابة الانتقال في MF أعلى: 70% على الأقل</strong> عشان نرشّح لك المستوى اللي بعده.</p>
@@ -2225,7 +2234,7 @@ function viewExam(lv){if(!D[lv])return view404();
   const ctl=wireExercises($('#qBox'),ex,(c,t,results)=>{
     submitted=true;clearInterval(timer);releaseExamLock();
     const pct=Math.round(c/t*100),scores=skillScores(ex,results);
-    const weak=Object.entries(scores).filter(([,v])=>v.t&&v.c/v.t<.2);
+    const weak=Object.entries(scores).filter(([k,v])=>k!=='mixed'&&v.t&&v.c/v.t<.2);
     const pass=pct>=50&&!weak.length;const gate=pct>=70&&!weak.length;const nextLv=LEVELS[LEVELS.indexOf(lv)+1];
     const prevExam=bestTest('exam-'+lv,pct);
     /* a high earlier score can still be a FAIL (weak section), so
@@ -4042,6 +4051,11 @@ const PRON_CONTRACT={esque:['est','ce','que'],ilya:['il','y','a'],
  silvousplait:['s','il','vous','plait'],jmappelle:['je','m','appelle'],
  keske:['qu','est','ce','que'],kes:['qu','est','ce']};
 const pronWords=x=>pronNorm(String(x||'').replace(/aujourd['’]hui/gi,'aujourdhui')
+  /* Stage297: recognizer writes 7h30/12h30 for sept heures et demie /
+     midi et demi — canonicalise spoken clock phrases to match. */
+  .replace(/\b(midi|minuit)( et demi)?\b/gi,(m,h,d)=>(h=='midi'?'douze':'zéro')+' heures'+(d?' trente':''))
+  .replace(/(\b\w+ heures) et (demie?|quart)\b/gi,(m,h,q)=>h+' '+(q[0]=='d'?'trente':'quinze'))
+  .replace(/\b1 (?=jan|fév|mar|avr|mai|juin|juil|aoû|sep|oct|nov|déc)/gi,'premier ')
   .replace(/(\d+),(\d+)\s*(?:€|euros?\b)/gi,'$1 euros $2') /* 2,50 € = deux euros cinquante */
   .replace(/(\d)[.,](\d)/g,'$1 virgule $2') /* 38,5 = trente-huit virgule cinq */
   .replace(/%/g,' pour cent ').replace(/€/g,' euros '))
@@ -4063,7 +4077,7 @@ function pronTokens(x){const out=[];
 /* Stage 59 accuracy: homophones the recognizer legitimately swaps, elision
    contractions (je suis heard as "jsuis"), and liaison merges (les amis
    heard as one token "lezami") must not be punished as wrong words. */
-const PRON_HOMO={as:'a',es:'est',ai:'est',et:'est',sont:'son',
+const PRON_HOMO={ils:'il',elles:'elle',une:'un',as:'a',es:'est',ai:'est',et:'est',sont:'son',
  ce:'se',ces:'ses',cest:'ses',mes:'mais',met:'mais',
  ont:'on',peut:'peu',
  las:'la',leurs:'leur',quant:'quand',
@@ -4099,7 +4113,9 @@ function pronLev(a,b){const m=a.length,n=b.length;if(!m)return n;if(!n)return m;
 function pronSim(w,sw){if(w===sw||pronCanon(w)===pronCanon(sw))return 1;
  /* silent final letters: petit/petite-style endings heard without them */
  const strip=x=>x.replace(/(e|es|s|t|d|x|ent)+$/,'');
- if(strip(w)===strip(sw)&&strip(w).length>2)return .92;
+ if(strip(w)===strip(sw)&&strip(w).length>2){
+  /* Stage297: petit/petite differ by a pronounced /t/ — not free */
+  const pc=x=>/[tdsx]$/.test(x)&&!/ent$/.test(x);return pc(w)!==pc(sw)?.82:.92}
  /* build254 audit: verb endings that sound alike — -er/-ez/-é
     (parler/parlez/parlé, accent already stripped to parle),
     imparfait -ais/-ait/-aient, futur/conditionnel -ai/-ais.
@@ -7022,20 +7038,20 @@ const currOpts=(correct,pool,rankBalance)=>{
 const currPromptKey=s=>String(s).toLowerCase().replace(/[.!?…]+$/,'').replace(/\.\.\.$/,'').trim();
 function currQuiz(u,count){
  const V=u.vocab,qs=[],used=new Set();
- const add=(fr,ar,pool,why)=>{if(used.has(currPromptKey(fr)))return false;
+ const add=(fr,ar,pool,why,noBal)=>{if(used.has(currPromptKey(fr)))return false;
   used.add(currPromptKey(fr));const o=currOpts(ar,pool);
-  qs.push({q:`ما معنى «${fr}»؟`,options:o,answer:o.indexOf(ar),why});return true};
+  qs.push({q:`ما معنى «${fr}»؟`,options:o,answer:o.indexOf(ar),why,...(noBal?{noBalance:true}:{})});return true};
  for(let i=0;i<Math.min(6,V.length);i++){const v=V.length>10?V[i*2%V.length]:V[i%V.length];
   add(v[0],v[1],V.filter(x=>currPromptKey(x[0])!==currPromptKey(v[0])).map(x=>x[1]),`«${v[0]}» معناها ${v[1]}.`)}
  /* expr/dialogue lines that repeat a vocab prompt (p4u1: comment ça
     va / je m'appelle / enchanté) are skipped, not asked twice */
  let ex=0;for(const v of u.expr||[]){if(ex>=2)break;
-  if(add(v[0],v[1],u.expr.filter(x=>currPromptKey(x[0])!==currPromptKey(v[0])).map(x=>x[1]),`معناها: ${v[1]}`))ex++}
+  if(add(v[0],v[1],u.expr.filter(x=>currPromptKey(x[0])!==currPromptKey(v[0])).map(x=>x[1]),`معناها: ${v[1]}`,true))ex++}
  let di=0;for(const d of u.dialogue){if(di>=2)break;
   if(used.has(currPromptKey(d[0])))continue;used.add(currPromptKey(d[0]));
   const o=currOpts(d[1],[...u.dialogue.filter(x=>currPromptKey(x[0])!==currPromptKey(d[0])).map(x=>x[1]),
    ...(currPromptKey(u.grammar[2])!==currPromptKey(d[0])?[u.grammar[3]]:[])]);
-  qs.push({q:`ترجم: «${d[0]}»`,options:o,answer:o.indexOf(d[1]),why:`الترجمة: ${d[1]}`});di++}
+  qs.push({q:`ترجم: «${d[0]}»`,options:o,answer:o.indexOf(d[1]),why:`الترجمة: ${d[1]}`,noBalance:true});di++}
  for(let i=0;qs.length<(count||10)&&i<V.length;i++){const v=V[i];
   add(v[0],v[1],V.filter(x=>currPromptKey(x[0])!==currPromptKey(v[0])).map(x=>x[1]),`«${v[0]}» معناها ${v[1]}.`)}
  qs.forEach(q=>{q.options=[...new Set(q.options)].slice(0,4);
@@ -7076,7 +7092,7 @@ function currExamQuiz(units,allUnits,gid){
  const qs=[],used=new Set(),usedAns=new Set();
  const vocabItems=units.flatMap(u=>u.vocab),
   exprItems=units.flatMap(u=>u.expr||[]),
-  dialItems=units.flatMap(u=>u.dialogue),
+  dialItems=units.flatMap(u=>currDialogue(u,gid).slice(0,4)),
   /* Curricula audit: pools were bare Arabic strings, so another
      translation of the very sentence asked (p5u2 grammar example
      «J'ai mal à la tête» = عندي صداع beside its expression
@@ -7175,7 +7191,7 @@ function currExamQuiz(units,allUnits,gid){
     expressions + vocab + grammar examples (shorter candidates
     exist; closest-length picking keeps vocab words out unless
     nothing sentence-like is near). noBal: no tail padding on top. */
- const eq=queue(u=>u.expr||[]),dq=queue(u=>u.dialogue);
+ const eq=queue(u=>u.expr||[]),dq=queue(u=>currDialogue(u,gid).slice(0,4));
  let eturn=rndUnit(),dturn=rndUnit();
  for(let i=0;i<4;i++){if(i%2===0){let ok=false;
     while(!ok){const[v,nx]=take(eq,eturn);eturn=nx;if(!v)break;
