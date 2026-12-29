@@ -40,7 +40,7 @@ grammar:[
 ["Cela étant, il faut nuancer ce constat.","ومع كده، لازم نخفّف الحكم ده شوية."],
 ["En définitive, la prudence s'impose.","في النهاية، الحذر واجب."]
 ],quiz:{q:"Pour conclure : « ___, je défendrai cette idée. »",o:["En définitive","D'abord","Par exemple"],a:0,why:"En définitive بتستخدم للخلاصة والحكم النهائي، أما d'abord للبداية وpar exemple لضرب مثال."}},
-{t:"Changer de registre : formel et familier",ta:"تبديل الأسلوب: رسمي وكلام صحاب",ex:"نفس المعنى ممكن يتقال برسمية شديدة في جواب رسمي، أو بخفة بين الصحاب، والغلط في الاختيار بيبان فورًا. راقب الضمير vous ولا tu، والكلمات زي veuillez في الرسمي وça te dit في كلام الصحاب.",examples:[
+{t:"Changer de registre : formel et familier (révision)",ta:"تبديل الأسلوب: رسمي وكلام صحاب",ex:"نفس المعنى ممكن يتقال برسمية شديدة في جواب رسمي، أو بخفة بين الصحاب، والغلط في الاختيار بيبان فورًا. راقب الضمير vous ولا tu، والكلمات زي veuillez في الرسمي وça te dit في كلام الصحاب.",examples:[
 ["Je vous prie d'agréer l'expression de mes salutations distinguées.","أرجو قبول خالص تحياتي. (خاتمة رسمية جدًا)"],
 ["Ça te dit, un café après le cours ?","إيه رأيك في قهوة بعد المحاضرة؟ (كلام صحاب)"],
 ["Veuillez patienter un instant, s'il vous plaît.","من فضلك استنى لحظة. (رسمي ومهذّب)"]
@@ -86,7 +86,7 @@ grammar:[
 ["Bien qu'elle fût fatiguée, elle continua.","رغم إنها كانت تعبانة، كمّلت."],
 ["Je voulais qu'ils sussent la vérité.","كنت عايزهم يعرفوا الحقيقة."]
 ],quiz:{q:"Dans un texte classique : « Bien qu'il ___ malade, il vint. »",o:["fût","est","sera"],a:0,why:"Bien que بتطلب subjonctif، وفي النص الكلاسيكي الماضي بنلاقي fût وهي صيغة être في subjonctif imparfait."}},
-{t:"Négations littéraires et ellipses",ta:"النفي الأدبي والحذف",ex:"النصوص الأدبية بتستخدم ne...point وne...guère وnul...ne بدل pas العادية، وأحيانًا تحذف pas خالص زي il ne dit mot. وكمان je ne saurais معناها ما أقدرش بأدب، مش معناها أنا عارف، فخد بالك من السياق.",examples:[
+{t:"Négations littéraires et ellipses (révision)",ta:"النفي الأدبي والحذف",ex:"النصوص الأدبية بتستخدم ne...point وne...guère وnul...ne بدل pas العادية، وأحيانًا تحذف pas خالص زي il ne dit mot. وكمان je ne saurais معناها ما أقدرش بأدب، مش معناها أنا عارف، فخد بالك من السياق.",examples:[
 ["Il ne dit mot pendant tout le repas.","ما قالش ولا كلمة طول الأكلة."],
 ["Je ne saurais vous le dire avec certitude.","ما أقدرش أقولك ده بيقين."],
 ["Nul ne le sait, pas même lui.","محدش يعرف، ولا حتى هو."]
@@ -105,7 +105,7 @@ grammar:[
 ["Non pas qu'il refuse, mais il hésite.","مش إنه رافض، هو متردد."],
 ["Il s'agit, en l'occurrence, d'une erreur de méthode.","الموضوع هنا تحديدًا غلطة في الطريقة."],
 ["Autrement dit, le problème est moins technique que politique.","بمعنى أدق، المشكلة سياسية أكتر منها تقنية."]
-],quiz:{q:"Reformuler précisément : « Ce n'est pas faux, c'est simplement ___. »",o:["incomplet","faux","vrai"],a:0,why:"إعادة الصياغة الدقيقة هنا بتوضّح إن الكلام ناقص مش غلط، فالصح incomplet."}}
+],quiz:{q:"Reformuler précisément : « Ce n'est pas faux, mais il manque une partie : c'est simplement ___. »",o:["incomplet","faux","vrai"],a:0,why:"إعادة الصياغة الدقيقة هنا بتوضّح إن الكلام ناقص مش غلط، فالصح incomplet."}}
 ],
 conversation:{title:"مناظرة أدبية وسياسية بسخرية خفيفة",lines:[
 ["Elle","Interdire ce roman au nom de la morale, quelle belle preuve de confiance dans les lecteurs !","منع الرواية دي باسم الأخلاق، يا سلام على الثقة في القرّاء! (سخرية)"],

@@ -1,3 +1,9 @@
+/* Section-exam audit (build269): grammar quiz items get a 4th option
+   (was 3: 33% guessing, correct uniquely longest in 54% of B2 items)
+   and the level gram75 quiz items are appended to unit quiz arrays so
+   the section grammar exam draws 20 from ~39, not 20 from 24 (retake
+   overlap was ~16.7/20). Appended items sit after the first two, so
+   lesson grammar steps are unchanged. */
 window.MF_STAGE4=Object.assign(window.MF_STAGE4||{},{
  "C2-1": {
   "titleFr": "La nuance et les figures de style",
@@ -36,9 +42,9 @@ window.MF_STAGE4=Object.assign(window.MF_STAGE4||{},{
     {"w": "Je suis content que tu aies venu me voir.", "r": "Je suis content que tu sois venu me voir.", "why": "venir بياخد être في الـsubjonctif passé: que tu sois venu، مش aies venu."}
    ],
    "quiz": [
-    {"q": "Dans un roman classique : « Il craignait que la lettre ne ___ jamais. » (arriver)", "o": ["arrivât", "arrive", "arrivera"], "a": 0, "why": "سرد كلاسيكي وفعل رئيسي ماضٍ وحدث متزامن: subjonctif imparfait arrivât."},
-    {"q": "« Je regrette que vous ___ cette allusion hier. » (manquer)", "o": ["manquiez", "ayez manqué", "eussiez manqué"], "a": 1, "why": "حكم حاضر على حدث ماضٍ سابق: subjonctif passé ayez manqué."}
-   ]
+    {"q": "Dans un roman classique : « Il craignait que la lettre ne ___ jamais. » (arriver)", "o": ["arrivât", "arrive", "arrivera", "arrivassent"], "a": 0, "why": "سرد كلاسيكي وفعل رئيسي ماضٍ وحدث متزامن: subjonctif imparfait arrivât."},
+    {"q": "« Je regrette que vous ___ cette allusion hier. » (manquer)", "o": ["manquiez", "ayez manqué", "eussiez manqué", "ayez manquées"], "a": 1, "why": "حكم حاضر على حدث ماضٍ سابق: subjonctif passé ayez manqué."}
+   ,{"q":"Quelle phrase est au passé surcomposé ?","o":["Il avait fini avant midi.","Il eut fini avant midi.","Il a eu fini avant midi.","Il aura fini avant midi."],"a":2,"why":"a eu fini: مساعد في الماضي المركب + اسم مفعول."},{"q":"« Tu es enfin arrivé ! » suppose que…","o":["l'attente a été longue","c'est la première visite","il est en avance","personne ne l'attendait"],"a":0,"why":"enfin بتفترض انتظارًا طويلًا."}]
   },
   "dialogue": [
    {"fr": "Ton éditorial est d’une concision rare, mais le sous-entendu final m’échappe.", "ar": "افتتاحيتك موجزة بشكل نادر، بس المعنى المضمر في آخرها فاتني."},
@@ -113,9 +119,9 @@ window.MF_STAGE4=Object.assign(window.MF_STAGE4||{},{
     {"w": "Pendant qu’il lisait, le téléphone sonnait soudain et il répondait.", "r": "Pendant qu’il lisait, le téléphone sonna soudain et il répondit.", "why": "الخلفية المستمرة imparfait (lisait)، والحدث المفاجئ المكتمل passé simple (sonna, répondit)."}
    ],
    "quiz": [
-    {"q": "« Dès qu’elle ___ la lettre, elle la brûla. » (recevoir)", "o": ["reçut", "receva", "recevait"], "a": 0, "why": "recevoir شاذة في passé simple: elle reçut."},
-    {"q": "« Les voyageurs ___ à l’aube et repartirent aussitôt. » (venir)", "o": ["venèrent", "vinrent", "venaient"], "a": 1, "why": "venir: ils vinrent، وهي من أشهر الصيغ الشاذة."}
-   ]
+    {"q": "« Dès qu’elle ___ la lettre, elle la brûla. » (recevoir)", "o": ["reçut", "receva", "recevait", "reçurent"], "a": 0, "why": "recevoir شاذة في passé simple: elle reçut."},
+    {"q": "« Les voyageurs ___ à l’aube et repartirent aussitôt. » (venir)", "o": ["venèrent", "vinrent", "venaient", "vint"], "a": 1, "why": "venir: ils vinrent، وهي من أشهر الصيغ الشاذة."}
+   ,{"q":"___-il su la vérité, il aurait refusé.","o":["Aurait","Avait","Saurait","Eût"],"a":3,"why":"القلب الأدبي Eût-il su يعني s'il eût su."},{"q":"« Même le directeur a applaudi » suppose que le directeur…","o":["applaudit toujours","était le moins susceptible d'applaudir","a organisé la fête","n'était pas présent"],"a":1,"why":"même يعني ضد التوقع: آخر واحد متوقع يصفق."}]
   },
   "dialogue": [
    {"fr": "Ton article dénonce un amalgame, mais n’est-ce pas toi qui confonds objectivité et impartialité ?", "ar": "مقالك بيندد بخلط، بس مش إنت اللي بتخلط بين الموضوعية والحياد؟"},
@@ -190,9 +196,9 @@ window.MF_STAGE4=Object.assign(window.MF_STAGE4||{},{
     {"w": "Aussi il est mélancolique ce soir. (au sens de « également »)", "r": "Il est aussi mélancolique ce soir. / Aussi est-il mélancolique ce soir. (= c’est pourquoi)", "why": "aussi أول الجملة معناها «لذلك» وبتفرض القلب؛ بمعنى «أيضًا» مكانها وسط الجملة."}
    ],
    "quiz": [
-    {"q": "« Jamais ___ une telle mélancolie. » (je / éprouver, registre littéraire)", "o": ["je n’avais éprouvé", "n’avais-je éprouvé", "je éprouvais ne"], "a": 1, "why": "jamais في أول الجملة الأدبية بتفرض القلب: jamais n’avais-je éprouvé."},
-    {"q": "« Que ___ le printemps, et avec lui l’espérance ! » (venir)", "o": ["vient", "vienne", "viendra"], "a": 1, "why": "تمنٍّ أدبي بعد que: subjonctif مع قلب، que vienne le printemps."}
-   ]
+    {"q": "« Jamais ___ une telle mélancolie. » (je / éprouver, registre littéraire)", "o": ["je n’avais éprouvé", "n’avais-je éprouvé", "je éprouvais ne", "n’avais-je éprouvée"], "a": 1, "why": "jamais في أول الجملة الأدبية بتفرض القلب: jamais n’avais-je éprouvé."},
+    {"q": "« Que ___ le printemps, et avec lui l’espérance ! » (venir)", "o": ["vient", "vienne", "viendra", "viennent"], "a": 1, "why": "تمنٍّ أدبي بعد que: subjonctif مع قلب، que vienne le printemps."}
+   ,{"q":"« Qu'il eût compris » est au…","o":["passé simple","subjonctif plus-que-parfait","conditionnel présent","futur antérieur"],"a":1,"why":"eût + اسم مفعول هي صيغة subjonctif plus-que-parfait الأدبية."},{"q":"« Encore un retard ! » exprime…","o":["une première surprise","un fait nouveau sans passé","l'agacement devant une répétition","un compliment sincère"],"a":2,"why":"encore + تعجب = انزعاج من تكرار."}]
   },
   "dialogue": [
    {"fr": "Relis ce vers : « Sur la cime des pins passait un zéphyr. » Quelle légèreté !", "ar": "اقرأ البيت ده تاني: «فوق قمم الصنوبر كان يمر نسيم». يا للخفة!"},
@@ -267,9 +273,9 @@ window.MF_STAGE4=Object.assign(window.MF_STAGE4||{},{
     {"w": "Une allocution courte. Une rhétorique sobre. Des faits. (tout un éditorial ainsi)", "r": "Son allocution, courte et sobre, s’appuyait sur des faits vérifiés.", "why": "تكديس الجمل الاسمية في نص كامل بيحوّله لشعارات؛ لازم جمل فعلية تحمل الحجة."}
    ],
   "quiz": [
-    {"q": "Quel titre est une phrase nominale typique de la presse ?", "o": ["Le ministre a démissionné hier soir.", "Démission du ministre, gouvernement en crise", "Le ministre démissionnera demain."], "a": 1, "why": "من غير فعل مصرف ولا أدوات: عنوان اسمي صحفي نموذجي."},
-    {"q": "« Ni promesses, ni slogans : des actes. » Cette construction est…", "o": ["une subordonnée relative introduite par qui", "une phrase elliptique à valeur rhétorique", "une question indirecte"], "a": 1, "why": "حذف الفعل وتوازٍ خطابي: جملة محذوفة بتأثير بلاغي."}
-   ]
+    {"q": "Quel titre est une phrase nominale typique de la presse ?", "o": ["Le ministre a démissionné hier soir.", "Démission du ministre, gouvernement en crise", "Le ministre démissionnera demain.", "Le ministre démissionne, le gouvernement est en crise"], "a": 1, "why": "من غير فعل مصرف ولا أدوات: عنوان اسمي صحفي نموذجي."},
+    {"q": "« Ni promesses, ni slogans : des actes. » Cette construction est…", "o": ["une subordonnée relative introduite par qui", "une phrase elliptique à valeur rhétorique", "une question indirecte", "une proposition subordonnée circonstancielle de cause"], "a": 1, "why": "حذف الفعل وتوازٍ خطابي: جملة محذوفة بتأثير بلاغي."}
+   ,{"q":"___ que le contrat a expiré, il doit être renouvelé.","o":["Nonobstant","Ci-joint","Attendu","À défaut"],"a":2,"why":"تقديم حيثية قانونية: attendu que."}]
   },
   "dialogue": [
    {"fr": "Tu as lu sa tribune ? Un plaidoyer sobre, sans démagogie.", "ar": "قريت مقال رأيه؟ مرافعة رصينة، من غير ديماغوجية."},
@@ -344,9 +350,9 @@ window.MF_STAGE4=Object.assign(window.MF_STAGE4||{},{
     {"w": "Il n’a pas que vingt ans, il est très jeune.", "r": "Il n’a que vingt ans, il est très jeune.", "why": "ne...que من غير pas معناها «فقط»؛ n’a pas que معناها «مش بس» وبتطلب تكملة."}
    ],
    "quiz": [
-    {"q": "« Je crains qu’il ne soit trop tard. » Que signifie cette phrase ?", "o": ["Je crains qu’il ne soit pas trop tard.", "Je crains qu’il soit trop tard.", "Je suis sûr qu’il est tôt."], "a": 1, "why": "الـne هنا explétif زائدة لا تنفي: خايف يكون الوقت فات."},
-    {"q": "« Elle ne vit que pour ses enfants. » = ", "o": ["Elle ne vit pas pour ses enfants.", "Elle vit uniquement pour ses enfants.", "Elle vit à peine pour ses enfants."], "a": 1, "why": "ne...que تقييد بمعنى فقط: تعيش لأولادها فقط."}
-   ]
+    {"q": "« Je crains qu’il ne soit trop tard. » Que signifie cette phrase ?", "o": ["Je crains qu’il ne soit pas trop tard.", "Je crains qu’il soit trop tard.", "Je suis sûr qu’il est tôt.", "Je crains qu’il ne soit pas encore trop tard."], "a": 1, "why": "الـne هنا explétif زائدة لا تنفي: خايف يكون الوقت فات."},
+    {"q": "« Elle ne vit que pour ses enfants. » = ", "o": ["Elle ne vit pas pour ses enfants.", "Elle vit uniquement pour ses enfants.", "Elle vit à peine pour ses enfants.", "Elle ne vit que très rarement pour ses enfants."], "a": 1, "why": "ne...que تقييد بمعنى فقط: تعيش لأولادها فقط."}
+   ,{"q":"___ de réponse sous huit jours, nous annulerons.","o":["Attendu","À défaut","Considérant","Ci-joint"],"a":1,"why":"في غياب رد: à défaut de réponse."}]
   },
   "dialogue": [
    {"fr": "L’existence précède l’essence : voilà qui ne laisse guère de place au déterminisme.", "ar": "الوجود يسبق الماهية: ده ما بيسبش مكان يُذكر للحتمية."},
@@ -421,9 +427,9 @@ window.MF_STAGE4=Object.assign(window.MF_STAGE4||{},{
     {"w": "Elle a demandé si la simulation était-elle terminée.", "r": "Elle a demandé si la simulation était terminée.", "why": "في السؤال غير المباشر مفيش قلب ترتيب: si + فاعل + فعل بترتيب عادي."}
    ],
    "quiz": [
-    {"q": "« Je séquencerai le génome demain. » → Il a promis qu’il ___ le génome le lendemain.", "o": ["séquencera", "séquencerait", "séquençait"], "a": 1, "why": "futur بعد نقل ماضٍ بيبقى conditionnel présent: qu’il séquencerait."},
-    {"q": "Dans un roman classique : « Si elle eût su, elle ___ partie. »", "o": ["serait", "fût", "était"], "a": 1, "why": "النتيجة بالصيغة الثانية الأدبية: elle fût partie، بدل serait partie الحديثة."}
-   ]
+    {"q": "« Je séquencerai le génome demain. » → Il a promis qu’il ___ le génome le lendemain.", "o": ["séquencera", "séquencerait", "séquençait", "séquenceraient"], "a": 1, "why": "futur بعد نقل ماضٍ بيبقى conditionnel présent: qu’il séquencerait."},
+    {"q": "Dans un roman classique : « Si elle eût su, elle ___ partie. »", "o": ["serait", "fût", "était", "fusse"], "a": 1, "why": "النتيجة بالصيغة الثانية الأدبية: elle fût partie، بدل serait partie الحديثة."}
+   ,{"q":"Veuillez trouver ___ la facture.","o":["ci-jointe","ci-joints","ci-jointes","ci-joint"],"a":3,"why":"ci-joint قبل الاسم ثابتة، حتى لو الاسم مؤنث."}]
   },
   "dialogue": [
    {"fr": "La simulation prédit un réchauffement plus rapide que prévu.", "ar": "المحاكاة بتتنبأ باحترار أسرع من المتوقع."},

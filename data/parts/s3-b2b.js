@@ -1,3 +1,9 @@
+/* Section-exam audit (build269): grammar quiz items get a 4th option
+   (was 3: 33% guessing, correct uniquely longest in 54% of B2 items)
+   and the level gram75 quiz items are appended to unit quiz arrays so
+   the section grammar exam draws 20 from ~39, not 20 from 24 (retake
+   overlap was ~16.7/20). Appended items sit after the first two, so
+   lesson grammar steps are unchanged. */
 window.MF_STAGE3=Object.assign(window.MF_STAGE3||{},{
  "B2-7": {
   "titleFr": "L’immigration et l’identité",
@@ -120,9 +126,7 @@ window.MF_STAGE3=Object.assign(window.MF_STAGE3||{},{
     {
      "q": "___ ses efforts constants, son intégration reste difficile.",
      "o": [
-      "Bien que",
-      "Malgré",
-      "De sorte que"
+      "Bien que", "Malgré", "De sorte que", "En dépit"
      ],
      "a": 1,
      "why": "بعد الفراغ اسم (ses efforts) فبنستخدم malgré + اسم."
@@ -130,14 +134,12 @@ window.MF_STAGE3=Object.assign(window.MF_STAGE3||{},{
     {
      "q": "Il a appris la langue du pays, ___ il a trouvé un emploi plus facilement.",
      "o": [
-      "de sorte qu’",
-      "bien qu’",
-      "tandis qu’"
+      "de sorte qu’", "bien qu’", "tandis qu’", "de sorte que"
      ],
      "a": 0,
      "why": "دي نتيجة حصلت فعلًا: de sorte que + indicatif."
     }
-   ]
+   ,{"q":"Au cas où tu ___ en retard, appelle-moi.","o":["seras","es","serais","sois"],"a":2,"why":"au cas où + conditionnel: tu serais."}]
   },
   "dialogue": [
    {
@@ -459,9 +461,7 @@ window.MF_STAGE3=Object.assign(window.MF_STAGE3||{},{
     {
      "q": "C’est la plus belle sculpture que nous ___ jamais vue.",
      "o": [
-      "aurions",
-      "ayons",
-      "aurons"
+      "aurions", "ayons", "aurons", "ayez"
      ],
      "a": 1,
      "why": "تفضيل + حكم شخصي + حدث ماضي: que nous ayons vue بالـsubjonctif passé."
@@ -469,14 +469,12 @@ window.MF_STAGE3=Object.assign(window.MF_STAGE3||{},{
     {
      "q": "Je ne crois pas que le narrateur ___ la vérité. (dire)",
      "o": [
-      "a dit",
-      "ait dit",
-      "dira"
+      "a dit", "ait dit", "dira", "aient dit"
      ],
      "a": 1,
      "why": "النفي والشك في الاعتقاد بيفرضوا الـsubjonctif passé: qu’il ait dit."
     }
-   ]
+   ,{"q":"Si seulement nous ___ riches !","o":["sommes","étions","serons","soyons"],"a":1,"why":"تمني في الحاضر: si seulement + imparfait."}]
   },
   "dialogue": [
    {
@@ -798,9 +796,7 @@ window.MF_STAGE3=Object.assign(window.MF_STAGE3||{},{
     {
      "q": "Si tu avais programmé le logiciel autrement, il ___ plus vite hier.",
      "o": [
-      "fonctionnerait",
-      "aurait fonctionné",
-      "fonctionnera"
+      "fonctionnerait", "aurait fonctionné", "fonctionnera", "aurait fonctionnée"
      ],
      "a": 1,
      "why": "si + plus-que-parfait في الماضي → conditionnel passé: il aurait fonctionné."
@@ -808,14 +804,12 @@ window.MF_STAGE3=Object.assign(window.MF_STAGE3||{},{
     {
      "q": "D’après l’agence, le satellite ___ des images du séisme. (information non confirmée)",
      "o": [
-      "a envoyé",
-      "aurait envoyé",
-      "enverra"
+      "a envoyé", "aurait envoyé", "enverra", "aurait envoyée"
      ],
      "a": 1,
      "why": "خبر غير مؤكد = conditionnel passé journalistique: aurait envoyé."
     }
-   ]
+   ,{"q":"Je t'aide pourvu que tu ___ un effort.","o":["fais","feras","faisais","fasses"],"a":3,"why":"pourvu que + subjonctif: que tu fasses."}]
   },
   "dialogue": [
    {
@@ -1137,9 +1131,7 @@ window.MF_STAGE3=Object.assign(window.MF_STAGE3||{},{
     {
      "q": "Si nous avions écouté ses arguments, nous ___ notre position hier.",
      "o": [
-      "nuancerions",
-      "aurions nuancé",
-      "nuancerons"
+      "nuancerions", "aurions nuancé", "nuancerons", "aurions nuancée"
      ],
      "a": 1,
      "why": "si + plus-que-parfait → conditionnel passé: nous aurions nuancé."
@@ -1147,14 +1139,12 @@ window.MF_STAGE3=Object.assign(window.MF_STAGE3||{},{
     {
      "q": "Elle a prétendu qu’elle ___ la vérité depuis le début. (savoir)",
      "o": [
-      "sache",
-      "savait",
-      "saura"
+      "sache", "savait", "saura", "savaient"
      ],
      "a": 1,
      "why": "النقل بعد ماضي: présent بيتحول imparfait: qu’elle savait."
     }
-   ]
+   ,{"q":"___ d'une erreur, pas d'un mensonge.","o":["Il est","Il s'agit","Il y a","C'est"],"a":1,"why":"«الموضوع خطأ» تركيبها il s'agit de."}]
   },
   "dialogue": [
    {
@@ -1476,9 +1466,7 @@ window.MF_STAGE3=Object.assign(window.MF_STAGE3||{},{
     {
      "q": "D’après la société civile, la transparence ___ encore insuffisante. (rester, fait rapporté au présent)",
      "o": [
-      "reste",
-      "restait hier",
-      "restera demain"
+      "reste", "restait hier", "restera demain", "restent"
      ],
      "a": 0,
      "why": "d’après + مصدر من غير فعل نقل ماضي، فالجملة بتفضل في زمنها: reste."
@@ -1486,14 +1474,12 @@ window.MF_STAGE3=Object.assign(window.MF_STAGE3||{},{
     {
      "q": "Ils ont demandé aux citoyens ___ voter massivement.",
      "o": [
-      "que",
-      "de",
-      "si"
+      "que", "de", "si", "à"
      ],
      "a": 1,
      "why": "الأمر المنقول بيتحول لـde + مصدر: demander de voter."
     }
-   ]
+   ,{"q":"Il suffit ___ demander poliment.","o":["à","en","de","que"],"a":2,"why":"il suffit de + مصدر."}]
   },
   "dialogue": [
    {
@@ -1816,9 +1802,7 @@ window.MF_STAGE3=Object.assign(window.MF_STAGE3||{},{
     {
      "q": "Les offres d’intérim ___ chaque semaine sur le site. (publier)",
      "o": [
-      "sont publiées",
-      "sont publié",
-      "publient"
+      "sont publiées", "sont publié", "publient", "sont publiée"
      ],
      "a": 0,
      "why": "مبني للمجهول متوافق مع المؤنث الجمع: sont publiées."
@@ -1826,14 +1810,12 @@ window.MF_STAGE3=Object.assign(window.MF_STAGE3||{},{
     {
      "q": "Elle s’est vu ___ un contrat à durée déterminée. (proposer)",
      "o": [
-      "proposé",
-      "proposer",
-      "proposée"
+      "proposé", "proposer", "proposée", "proposées"
      ],
      "a": 1,
      "why": "se voir + مصدر دايمًا: elle s’est vu proposer."
     }
-   ]
+   ,{"q":"Il arrive qu'il ___ en retard.","o":["est","sera","était","soit"],"a":3,"why":"il arrive que + subjonctif: qu'il soit."}]
   },
   "dialogue": [
    {

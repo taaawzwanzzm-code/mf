@@ -1,3 +1,9 @@
+/* Section-exam audit (build269): grammar quiz items get a 4th option
+   (was 3: 33% guessing, correct uniquely longest in 54% of B2 items)
+   and the level gram75 quiz items are appended to unit quiz arrays so
+   the section grammar exam draws 20 from ~39, not 20 from 24 (retake
+   overlap was ~16.7/20). Appended items sit after the first two, so
+   lesson grammar steps are unchanged. */
 window.MF_STAGE4=Object.assign(window.MF_STAGE4||{},{
  "C2-7": {
   "titleFr": "L’humour, l’ironie et les registres extrêmes",
@@ -120,9 +126,7 @@ window.MF_STAGE4=Object.assign(window.MF_STAGE4||{},{
     {
      "q": "« Super, encore un retard ! » dit-elle en souriant froidement. C’est…",
      "o": [
-      "un compliment sincère",
-      "de l’ironie au second degré",
-      "un archaïsme"
+      "un compliment sincère", "de l’ironie au second degré", "un archaïsme", "un compliment sincère au premier degré"
      ],
      "a": 1,
      "why": "المعنى عكس الحرفي والسياق بيكشفه: دي سخرية بالدرجة التانية."
@@ -130,14 +134,12 @@ window.MF_STAGE4=Object.assign(window.MF_STAGE4||{},{
     {
      "q": "Lequel relève de l’argot ?",
      "o": [
-      "néanmoins",
-      "le fric",
-      "jadis"
+      "néanmoins", "le fric", "jadis", "pourtant"
      ],
      "a": 1,
      "why": "fric أرغو بمعنى الفلوس؛ néanmoins رسمي وjadis قديم أدبي."
     }
-   ]
+   ,{"q":"« Ce n'est pas un génie », pour dire qu'il est médiocre, est…","o":["une hyperbole","une litote","un chiasme","une gradation"],"a":1,"why":"تقليل مقصود بيخفي حكم قاسي: litote."}]
   },
   "dialogue": [
    {
@@ -463,9 +465,7 @@ window.MF_STAGE4=Object.assign(window.MF_STAGE4||{},{
     {
      "q": "___ la transmission des contes ! (souhait figé)",
      "o": [
-      "Vive",
-      "Vivent",
-      "Vivra"
+      "Vive", "Vivent", "Vivra", "Vivrait"
      ],
      "a": 0,
      "why": "vive ثابتة في التمني: Vive la transmission !"
@@ -473,14 +473,12 @@ window.MF_STAGE4=Object.assign(window.MF_STAGE4||{},{
     {
      "q": "« Advienne que pourra » signifie…",
      "o": [
-      "Il faut empêcher l’avenir",
-      "Quoi qu’il arrive, j’accepte",
-      "Il viendra sûrement"
+      "Il faut empêcher l’avenir", "Quoi qu’il arrive, j’accepte", "Il viendra sûrement", "Quoi qu'il arrive, je refuse d'avance"
      ],
      "a": 1,
      "why": "معناها: ليحدث ما يحدث، أنا قابل."
     }
-   ]
+   ,{"q":"« Manger pour vivre, non vivre pour manger » est…","o":["une litote","une hyperbole","un chiasme","une gradation"],"a":2,"why":"تقابل معكوس ABBA: chiasme."}]
   },
   "dialogue": [
    {
@@ -807,9 +805,7 @@ window.MF_STAGE4=Object.assign(window.MF_STAGE4||{},{
     {
      "q": "Quand le greffier ___ le procès-verbal, l’audience reprit.",
      "o": [
-      "eut achevé",
-      "ait achevé",
-      "achèvera"
+      "eut achevé", "ait achevé", "achèvera", "eut achevée"
      ],
      "a": 0,
      "why": "حدث أسبق مباشرة قبل passé simple: passé antérieur eut achevé."
@@ -817,14 +813,12 @@ window.MF_STAGE4=Object.assign(window.MF_STAGE4||{},{
     {
      "q": "Le passé simple de « venir » à la 3e personne du singulier :",
      "o": [
-      "vena",
-      "vint",
-      "venit"
+      "vena", "vint", "venit", "vinrent"
      ],
      "a": 1,
      "why": "venir شاذ: il vint، وtenir: il tint."
     }
-   ]
+   ,{"q":"« Il court, il vole, il disparaît » est…","o":["une litote","un chiasme","une hyperbole","une gradation"],"a":3,"why":"تصاعد متدرج في القوة: gradation."}]
   },
   "dialogue": [
    {
@@ -1146,9 +1140,7 @@ window.MF_STAGE4=Object.assign(window.MF_STAGE4||{},{
     {
      "q": "Peut-être ___ le démenti demain. (publier, style éditorial)",
      "o": [
-      "publiera-t-on",
-      "que publiera-t-on",
-      "on publiera que"
+      "publiera-t-on", "que publiera-t-on", "on publiera que", "on publiera-t"
      ],
      "a": 0,
      "why": "peut-être + قلب بسيط: peut-être publiera-t-on..."
@@ -1156,14 +1148,12 @@ window.MF_STAGE4=Object.assign(window.MF_STAGE4||{},{
     {
      "q": "À peine l’édition spéciale ___ que les réseaux s’enflammaient.",
      "o": [
-      "avait-elle commencé",
-      "qu’elle avait commencé",
-      "elle avait commencé que"
+      "avait-elle commencé", "qu’elle avait commencé", "elle avait commencé que", "avait-elle commencée"
      ],
      "a": 0,
      "why": "à peine + قلب + que: à peine avait-elle commencé que..."
     }
-   ]
+   ,{"q":"Sur la tombe, on lit : « Ci-___ un soldat inconnu. »","o":["gisent","gît","gîtent","gisant"],"a":1,"why":"مفرد: ci-gît."}]
   },
   "dialogue": [
    {
@@ -1487,9 +1477,7 @@ window.MF_STAGE4=Object.assign(window.MF_STAGE4||{},{
     {
      "q": "Lequel est un titre nominal correct ?",
      "o": [
-      "Les prix ont augmenté fortement",
-      "Hausse brutale des prix",
-      "Les prix augmentent"
+      "Les prix ont augmenté fortement", "Hausse brutale des prix", "Les prix augmentent", "Les prix ont brutalement augmenté hier"
      ],
      "a": 1,
      "why": "العنوان الاسمي: Hausse brutale des prix من غير فعل مصرّف."
@@ -1497,14 +1485,12 @@ window.MF_STAGE4=Object.assign(window.MF_STAGE4||{},{
     {
      "q": "« Un cri. Puis le silence. » relève de…",
      "o": [
-      "la phrase nominale",
-      "l’argot",
-      "le passé antérieur"
+      "la phrase nominale", "l’argot", "le passé antérieur", "la proposition subordonnée relative"
      ],
      "a": 0,
      "why": "جمل اسمية قصيرة لإيقاع أدبي مكثف."
     }
-   ]
+   ,{"q":"J'ai ___ dire que le musée fermerait.","o":["ouïr","oyant","ouï","ouït"],"a":2,"why":"الصيغة المتجمدة j'ai ouï dire."}]
   },
   "dialogue": [
    {
@@ -1828,9 +1814,7 @@ window.MF_STAGE4=Object.assign(window.MF_STAGE4||{},{
     {
      "q": "Je crains que le vautour ___ sur le troupeau. (fondre, style soutenu — خايف ينقضّ عليه)",
      "o": [
-      "ne fonde",
-      "ne fonde pas",
-      "fondera"
+      "ne fonde", "ne fonde pas", "fondera", "ne fondent"
      ],
      "a": 0,
      "why": "ne explétif بعد craindre que: الخوف من انقضاضه، والمعنى إيجابي."
@@ -1838,14 +1822,12 @@ window.MF_STAGE4=Object.assign(window.MF_STAGE4||{},{
     {
      "q": "« Il ne reste guère de foin » signifie…",
      "o": [
-      "Il reste beaucoup de foin",
-      "Il reste très peu de foin",
-      "Il ne reste que du foin"
+      "Il reste beaucoup de foin", "Il reste très peu de foin", "Il ne reste que du foin", "Il reste une grande quantité de foin"
      ],
      "a": 1,
      "why": "ne...guère يعني بالكاد/قليل جدًا."
     }
-   ]
+   ,{"q":"___, son dernier album déçoit.","o":["Soit dit","Ci-gît","Il appert","N'en déplaise à ses fans"],"a":3,"why":"n'en déplaise à يعني مع احترامي لـ… رغم كده."}]
   },
   "dialogue": [
    {

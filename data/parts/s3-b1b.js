@@ -1,3 +1,9 @@
+/* Section-exam audit (build269): grammar quiz items get a 4th option
+   (was 3: 33% guessing, correct uniquely longest in 54% of B2 items)
+   and the level gram75 quiz items are appended to unit quiz arrays so
+   the section grammar exam draws 20 from ~39, not 20 from 24 (retake
+   overlap was ~16.7/20). Appended items sit after the first two, so
+   lesson grammar steps are unchanged. */
 window.MF_STAGE3=Object.assign(window.MF_STAGE3||{},{
 "B1-7":{
 "titleFr":"La technologie et Internet",
@@ -36,9 +42,9 @@ window.MF_STAGE3=Object.assign(window.MF_STAGE3||{},{
 {"w":"Prends de l’eau ! — Prends en !","r":"Prends de l’eau ! — Prends-en !","why":"في الأمر المثبت الضمير بعد الفعل بشرطة: prends-en، وبنزود s للربط الصوتي عند الحاجة زي vas-y."}
 ],
 "quiz":[
-{"q":"Tu penses à ton mot de passe ? — Oui, j’___ pense souvent.","o":["en","y","le"],"a":1,"why":"penser à + شيء بتتعوّض بـ y: j’y pense."},
-{"q":"Elle parle de son nouveau site ? — Oui, elle ___ parle tout le temps.","o":["y","en","la"],"a":1,"why":"parler de + شيء بتتعوّض بـ en: elle en parle."}
-]
+{"q":"Tu penses à ton mot de passe ? — Oui, j’___ pense souvent.","o":["en", "y", "le", "lui"],"a":1,"why":"penser à + شيء بتتعوّض بـ y: j’y pense."},
+{"q":"Elle parle de son nouveau site ? — Oui, elle ___ parle tout le temps.","o":["y", "en", "la", "lui"],"a":1,"why":"parler de + شيء بتتعوّض بـ en: elle en parle."}
+,{"q":"Après ___ ses devoirs, il est sorti.","o":["être fini","avoir fini","avoir finit","fini"],"a":1,"why":"finir بياخد avoir: après avoir fini."}]
 },
 "dialogue":[
 {"fr":"Karim, je n’arrive plus à me connecter à mon compte !","ar":"كريم، مبقيتش عارف أدخل على حسابي!"},
@@ -113,9 +119,9 @@ window.MF_STAGE3=Object.assign(window.MF_STAGE3||{},{
 {"w":"Le ministre viendrait demain, c’est sûr et certain.","r":"Le ministre viendrait demain, selon la presse.","why":"الشرطي الصحفي معناه خبر غير مؤكد، فمينفعش نقول بعده إنه أكيد مية في المية."}
 ],
 "quiz":[
-{"q":"___ -tu m’aider à choisir un roman ? (pouvoir — demande polie)","o":["Peux","Pourrais","Pourras"],"a":1,"why":"الطلب المهذب بالشرطي: Pourrais-tu...؟"},
-{"q":"Si nous avions des billets, nous ___ au spectacle.","o":["irons","allions","irions"],"a":2,"why":"si + imparfait → نتيجة بالشرطي: nous irions."}
-]
+{"q":"___ -tu m’aider à choisir un roman ? (pouvoir — demande polie)","o":["Peux", "Pourrais", "Pourras", "Pourrait"],"a":1,"why":"الطلب المهذب بالشرطي: Pourrais-tu...؟"},
+{"q":"Si nous avions des billets, nous ___ au spectacle.","o":["irons", "allions", "irions", "iriez"],"a":2,"why":"si + imparfait → نتيجة بالشرطي: nous irions."}
+,{"q":"Téléphone-moi avant que je ___.","o":["pars","partirai","parte","parti"],"a":2,"why":"avant que + subjonctif: avant que je parte."}]
 },
 "dialogue":[
 {"fr":"Tu as vu l’exposition de peinture au musée ?","ar":"شفت معرض الرسم في المتحف؟"},
@@ -190,9 +196,9 @@ window.MF_STAGE3=Object.assign(window.MF_STAGE3||{},{
 {"w":"Tu peux partir à condition que tu es prêt.","r":"Tu peux partir à condition que tu sois prêt.","why":"à condition que بياخد subjonctif: que tu sois prêt، مش المضارع العادي tu es."}
 ],
 "quiz":[
-{"q":"Si tu ___ ton itinéraire, tu ne te perdras pas.","o":["prépareras","prépares","préparerais"],"a":1,"why":"فرضية حقيقية: si + présent → futur: si tu prépares... tu ne te perdras pas."},
-{"q":"Si j’avais su pour l’escale, je ___ un autre vol.","o":["prendrai","prendrais","aurais pris"],"a":2,"why":"ندم على الماضي: si + plus-que-parfait → conditionnel passé: j’aurais pris."}
-]
+{"q":"Si tu ___ ton itinéraire, tu ne te perdras pas.","o":["prépareras", "prépares", "préparerais", "préparons"],"a":1,"why":"فرضية حقيقية: si + présent → futur: si tu prépares... tu ne te perdras pas."},
+{"q":"Si j’avais su pour l’escale, je ___ un autre vol.","o":["prendrai", "prendrais", "aurais pris", "aurait pris"],"a":2,"why":"ندم على الماضي: si + plus-que-parfait → conditionnel passé: j’aurais pris."}
+,{"q":"Après qu'ils ___, le film a commencé.","o":["soient arrivés","arriver","arrivant","sont arrivés"],"a":3,"why":"après que بتاخد indicatif: après qu'ils sont arrivés."}]
 },
 "dialogue":[
 {"fr":"Alors, tu pars voyager seul cet été ?","ar":"إذن، إنت مسافر لوحدك الصيف ده؟"},
@@ -267,9 +273,9 @@ window.MF_STAGE3=Object.assign(window.MF_STAGE3||{},{
 {"w":"Après qu’il soit parti, nous avons dîné.","r":"Après qu’il est parti, nous avons dîné.","why":"après que بياخد indicatif عكس avant que اللي بياخد subjonctif."}
 ],
 "quiz":[
-{"q":"Je t’aide pour que tu ___ vite. (progresser)","o":["progresses","progresseras","progresserais"],"a":0,"why":"pour que + subjonctif: pour que tu progresses (شكله زي المضارع هنا)."},
-{"q":"Bien qu’elle ___ peur, elle a relevé le défi. (avoir)","o":["a","ait","aura"],"a":1,"why":"bien que + subjonctif: bien qu’elle ait peur."}
-]
+{"q":"Je t’aide pour que tu ___ vite. (progresser)","o":["progresses", "progresseras", "progresserais", "progresse"],"a":0,"why":"pour que + subjonctif: pour que tu progresses (شكله زي المضارع هنا)."},
+{"q":"Bien qu’elle ___ peur, elle a relevé le défi. (avoir)","o":["a", "ait", "aura", "aies"],"a":1,"why":"bien que + subjonctif: bien qu’elle ait peur."}
+,{"q":"C'est Paul ___ a gagné le match.","o":["que","dont","qui","où"],"a":2,"why":"Paul فاعل gagné، يبقى qui."}]
 },
 "dialogue":[
 {"fr":"Alors, quel est ton objectif pour cette année ?","ar":"إذن، إيه هدفك للسنة دي؟"},
@@ -344,9 +350,9 @@ window.MF_STAGE3=Object.assign(window.MF_STAGE3||{},{
 {"w":"La table sur lequel je travaille est en bois.","r":"La table sur laquelle je travaille est en bois.","why":"la table مؤنث مفرد، فالضمير laquelle مش lequel."}
 ],
 "quiz":[
-{"q":"L’appartement ___ je rêve est au centre-ville. (rêver de)","o":["que","dont","qui"],"a":1,"why":"rêver de + اسم → dont: l’appartement dont je rêve."},
-{"q":"Les voisins avec ___ nous parlons sont sympathiques.","o":["lesquels","qui","dont"],"a":1,"why":"بعد حرف جر مع أشخاص بنفضّل qui: avec qui."}
-]
+{"q":"L’appartement ___ je rêve est au centre-ville. (rêver de)","o":["que", "dont", "qui", "où"],"a":1,"why":"rêver de + اسم → dont: l’appartement dont je rêve."},
+{"q":"Les voisins avec ___ nous parlons sont sympathiques.","o":["lesquels", "qui", "dont", "auxquels"],"a":1,"why":"بعد حرف جر مع أشخاص بنفضّل qui: avec qui."}
+,{"q":"C'est la clé ___ je cherche.","o":["qui","que","dont","où"],"a":1,"why":"المفتاح مفعول chercher، يبقى que."}]
 },
 "dialogue":[
 {"fr":"Bonjour, je cherche un appartement en colocation.","ar":"صباح الخير، بدور على شقة سكن مشترك."},
@@ -421,9 +427,9 @@ window.MF_STAGE3=Object.assign(window.MF_STAGE3||{},{
 {"w":"Elle m’a demandé qu’est-ce que je voulais.","r":"Elle m’a demandé ce que je voulais.","why":"qu’est-ce que في الكلام المنقول بتبقى ce que."}
 ],
 "quiz":[
-{"q":"«Tu as un justificatif de domicile ?» → Il m’a demandé ___ j’avais un justificatif.","o":["que","si","ce que"],"a":1,"why":"سؤال بنعم/لا منقول بيبدأ بـ si."},
-{"q":"«Ne fumez pas ici !» → Il nous a dit ___ fumer là.","o":["de ne pas","que ne pas","ne pas de"],"a":0,"why":"الأمر المنفي المنقول: de ne pas + مصدر."}
-]
+{"q":"«Tu as un justificatif de domicile ?» → Il m’a demandé ___ j’avais un justificatif.","o":["que", "si", "ce que", "ce qui"],"a":1,"why":"سؤال بنعم/لا منقول بيبدأ بـ si."},
+{"q":"«Ne fumez pas ici !» → Il nous a dit ___ fumer là.","o":["de ne pas", "que ne pas", "ne pas de", "de pas ne"],"a":0,"why":"الأمر المنفي المنقول: de ne pas + مصدر."}
+,{"q":"C'est en 2020 ___ nous avons déménagé.","o":["qui","dont","lequel","que"],"a":3,"why":"توكيد ظرف الزمان بيكون بـque."}]
 },
 "dialogue":[
 {"fr":"Bonjour, je viens pour renouveler mon titre de séjour.","ar":"صباح الخير، جاي أجدد تصريح الإقامة."},

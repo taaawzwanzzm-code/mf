@@ -41,11 +41,11 @@ grammar:[
 ["La femme dont le fils est médecin habite dans notre rue.","الست اللي ابنها دكتور ساكنة في شارعنا."],
 ["Voici le projet dont nous sommes très fiers.","ده المشروع اللي إحنا فخورين بيه جداً."]
 ],quiz:{q:"C'est un ami fidèle, c'est l'ami ___ j'ai besoin en ce moment.",o:["dont","que","qui"],a:0,why:"الفعل avoir besoin بييجي مع de، فالضمير المناسب هو dont، مش que ولا qui."}},
-{t:"Cause, conséquence et but",ta:"السبب والنتيجة والهدف: parce que و donc و pour que",ex:"عشان نشرح السبب بنقول parce que وبعدها جملة عادية، وعشان النتيجة بنقول donc أو alors. أما الهدف فبنقول pour que وبعدها لازم subjunctive، زي pour que tu comprennes. ولو الفاعل هو نفسه في الجملتين، الأسهل نقول pour وبعدها مصدر الفعل.",examples:[
+{t:"Cause, conséquence et but",ta:"السبب والنتيجة والهدف: parce que و donc و pour que",ex:"عشان نشرح السبب بنقول parce que وبعدها جملة عادية، وعشان النتيجة بنقول donc أو alors. أما الهدف فبنقول pour que وبعدها لازم subjonctif، زي pour que tu comprennes. ولو الفاعل هو نفسه في الجملتين، الأسهل نقول pour وبعدها مصدر الفعل.",examples:[
 ["Il est resté à la maison parce qu'il était malade.","هو فضل في البيت لأنه كان تعبان."],
 ["Il pleuvait très fort, donc nous avons annulé la sortie.","كانت بتمطر جامد، فعشان كده لغينا الخروجة."],
 ["Je parle lentement pour que tu comprennes tout.","أنا بتكلم بالراحة عشان تفهم كل حاجة."]
-],quiz:{q:"Je t'explique encore une fois pour que tu ___ bien la règle.",o:["comprends","comprendras","comprennes"],a:2,why:"بعد pour que لازم subjunctive، فبنقول comprennes مش comprends بتاعة المضارع العادي."}}
+],quiz:{q:"Je t'explique encore une fois pour que tu ___ bien la règle.",o:["comprends","comprendras","comprennes"],a:2,why:"بعد pour que لازم subjonctif، فبنقول comprennes مش comprends بتاعة المضارع العادي."}}
 ],
 conversation:{title:"مشكلة في السفر وحلّها بهدوء",lines:[
 ["Elle","Tu ne vas pas le croire : notre vol a été annulé ce matin !","مش هتصدق: رحلتنا اتلغت الصبح ده!"],
@@ -82,11 +82,11 @@ grammar:[
 ["Ce que je préfère, c'est travailler tôt le matin.","اللي بفضّله هو إني أشتغل بدري الصبح."],
 ["Ce dont nous avons besoin, c'est de plus de temps.","اللي إحنا محتاجينه هو وقت أكتر."]
 ],quiz:{q:"___ m'inquiète le plus, c'est le retard du projet.",o:["Ce que","Ce dont","Ce qui"],a:2,why:"الحاجة اللي بتقلقني هي الفاعل بتاع inquiète، فبنستخدم ce qui مش ce que ولا ce dont."}},
-{t:"Les connecteurs de concession",ta:"التنازل والاعتراض: bien que و malgré و pourtant و cependant",ex:"أدوات التنازل بتعبّر عن فكرة عكس المتوقع: bien que وبعدها subjunctive، و malgré وبعدها اسم أو ضمير. أما pourtant و cependant فبييجوا في أول الجملة التانية أو وسطها، و cependant رسمية أكتر من pourtant. خلي بالك إن malgré ما بيجيش بعدها جملة كاملة أبداً.",examples:[
+{t:"Les connecteurs de concession",ta:"التنازل والاعتراض: bien que و malgré و pourtant و cependant",ex:"أدوات التنازل بتعبّر عن فكرة عكس المتوقع: bien que وبعدها subjonctif، و malgré وبعدها اسم أو ضمير. أما pourtant و cependant فبييجوا في أول الجملة التانية أو وسطها، و cependant رسمية أكتر من pourtant. خلي بالك إن malgré ما بيجيش بعدها جملة كاملة أبداً.",examples:[
 ["Bien qu'il soit fatigué, il continue à travailler.","رغم إنه تعبان، هو مكمل شغل."],
 ["Malgré la pluie, nous sommes sortis nous promener.","رغم المطر، خرجنا نتمشى."],
 ["Il a beaucoup travaillé ; pourtant, il n'a pas réussi l'examen.","هو اشتغل كتير؛ ومع ذلك ما نجحش في الامتحان."]
-],quiz:{q:"Bien qu'elle ___ malade, elle est venue à la réunion.",o:["soit","est","sera"],a:0,why:"بعد bien que لازم subjunctive، فبنقول soit مش est بتاعة المضارع العادي."}},
+],quiz:{q:"Bien qu'elle ___ malade, elle est venue à la réunion.",o:["soit","est","sera"],a:0,why:"بعد bien que لازم subjonctif، فبنقول soit مش est بتاعة المضارع العادي."}},
 {t:"La nominalisation avancée",ta:"تحويل الفعل والصفة لاسم: أسلوب رسمي وراقي",ex:"الـ nominalisation يعني نحوّل الفعل أو الصفة لاسم، زي décider بتبقى décision و augmenter بتبقى augmentation و fier بتبقى fierté. الأسلوب ده بيخلي الكلام رسمي ومختصر، وهو منتشر في الصحافة والتقارير. وغالباً بنحتاج نضيف de قبل المفعول القديم، زي la réalisation du projet.",examples:[
 ["La décision a été prise après une longue discussion.","القرار اتاخد بعد مناقشة طويلة."],
 ["L'augmentation des prix inquiète beaucoup de familles.","زيادة الأسعار مقلقة أسر كتير."],
@@ -97,16 +97,16 @@ grammar:[
 ["Si j'avais su, je serais venu plus tôt.","لو كنت عرفت، كنت جيت بدري."],
 ["À cette heure-ci, ils seront déjà arrivés chez eux.","على الوقت ده، هيكونوا وصلوا بيتهم خلاص."]
 ],quiz:{q:"Si tu m'avais prévenu à temps, je ___ t'aider.",o:["aurai pu","peux","aurais pu"],a:2,why:"دي حاجة كانت ممكنة في الماضي وما حصلتش، فبنستخدم conditionnel passé وهو aurais pu، مش futur antérieur."}},
-{t:"Le discours rapporté : les changements de temps",ta:"الكلام المنقول: تغيير الأزمنة والظروف",ex:"لما ننقل كلام اتقال في الماضي، الأزمنة بتتراجع خطوة: المضارع بيبقى imparfait، والـ futur بيبقى conditionnel، والـ passé composé بيبقى plus-que-parfait. وكمان ظروف الزمان بتتغير: demain بتبقى le lendemain، و hier بتبقى la veille، و aujourd'hui بتبقى ce jour-là. والسؤال اللي إجابته أيوه أو لأ بننقله بـ si.",examples:[
+{t:"Le discours rapporté : les changements de temps (révision)",ta:"الكلام المنقول: تغيير الأزمنة والظروف",ex:"لما ننقل كلام اتقال في الماضي، الأزمنة بتتراجع خطوة: المضارع بيبقى imparfait، والـ futur بيبقى conditionnel، والـ passé composé بيبقى plus-que-parfait. وكمان ظروف الزمان بتتغير: demain بتبقى le lendemain، و hier بتبقى la veille، و aujourd'hui بتبقى ce jour-là. والسؤال اللي إجابته أيوه أو لأ بننقله بـ si.",examples:[
 ["Il a dit qu'il viendrait le lendemain matin.","قال إنه هييجي تاني يوم الصبح."],
 ["Elle m'a demandé si j'avais fini mon travail la veille.","سألتني إذا كنت خلصت شغلي اليوم اللي قبله."],
 ["Ils ont annoncé qu'ils avaient déjà réservé leurs places.","أعلنوا إنهم كانوا حجزوا أماكنهم خلاص."]
 ],quiz:{q:"Il a dit : « Je partirai demain. » → Il a dit qu'il ___ le lendemain.",o:["partira","partirait","partait"],a:1,why:"الـ futur في الكلام المباشر بيبقى conditionnel لما ننقله في الماضي، فبنقول partirait و demain بتبقى le lendemain."}},
-{t:"Le subjonctif après un superlatif ou « le seul »",ta:"الـ subjunctive بعد الأفضل والوحيد",ex:"بعد صيغ التفضيل زي le meilleur و le plus grand، وبعد le seul و l'unique، بنستخدم الـ subjunctive لما بنعبّر عن رأي أو تقييم شخصي. عشان كده بنقول c'est le meilleur film que j'aie vu. أما لو بنذكر حقيقة مؤكدة وموضوعية، فالمضارع العادي ممكن يبقى مقبول.",examples:[
+{t:"Le subjonctif après un superlatif ou « le seul »",ta:"الـ subjonctif بعد الأفضل والوحيد",ex:"بعد صيغ التفضيل زي le meilleur و le plus grand، وبعد le seul و l'unique، بنستخدم الـ subjonctif لما بنعبّر عن رأي أو تقييم شخصي. عشان كده بنقول c'est le meilleur film que j'aie vu. أما لو بنذكر حقيقة مؤكدة وموضوعية، فالمضارع العادي ممكن يبقى مقبول.",examples:[
 ["C'est le meilleur film que j'aie jamais vu.","ده أحسن فيلم شفته في حياتي."],
 ["C'est la seule personne qui puisse nous aider.","ده الشخص الوحيد اللي يقدر يساعدنا."],
 ["C'est le plus grand défi que nous ayons relevé.","ده أكبر تحدي واجهناه."]
-],quiz:{q:"C'est le seul train qui ___ encore ce soir vers Lyon.",o:["parte","partes","partirait"],a:0,why:"بعد le seul بنستخدم subjunctive لما بنبرز إنه الوحيد، فبنقول parte مش part."}}
+],quiz:{q:"C'est le seul train qui ___ encore ce soir vers Lyon.",o:["parte","partes","part"],a:0,why:"بعد le seul بنستخدم subjonctif لما بنبرز إنه الوحيد، فبنقول parte مش part."}}
 ],
 conversation:{title:"مناظرة: التكنولوجيا والبيئة",lines:[
 ["Elle","Force est de constater que la technologie pollue de plus en plus.","لازم نعترف إن التكنولوجيا بتلوث أكتر وأكتر."],

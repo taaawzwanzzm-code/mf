@@ -1,3 +1,9 @@
+/* Section-exam audit (build269): grammar quiz items get a 4th option
+   (was 3: 33% guessing, correct uniquely longest in 54% of B2 items)
+   and the level gram75 quiz items are appended to unit quiz arrays so
+   the section grammar exam draws 20 from ~39, not 20 from 24 (retake
+   overlap was ~16.7/20). Appended items sit after the first two, so
+   lesson grammar steps are unchanged. */
 window.MF_STAGE2=window.MF_STAGE2||{};
 Object.assign(window.MF_STAGE2,{
 'A2-7':{
@@ -33,8 +39,8 @@ mistakes:[
 {w:'Elle est parti sans sa valise.',r:'Elle est partie sans sa valise.',why:'مع être الـ participe passé بيتفق مع الفاعل: elle → partie بالـ e.'},
 {w:'Je me ai levé à six heures.',r:'Je me suis levé à six heures.',why:'الفعل الانعكاسي دايمًا مع être: je me suis levé.'}],
 quiz:[
-{q:'Hier soir, nous ___ rentrés très tard.',o:['avons','sommes','êtes'],a:1,why:'rentrer من أفعال être، ومع nous بنقول nous sommes rentrés.'},
-{q:'Elle ___ couchée après le film.',o:['s’est','a','se'],a:0,why:'se coucher فعل انعكاسي: elle s’est couchée.'}]},
+{q:'Hier soir, nous ___ rentrés très tard.',o:["avons", "sommes", "êtes", "sommes rentré"],a:1,why:'rentrer من أفعال être، ومع nous بنقول nous sommes rentrés.'},
+{q:'Elle ___ couchée après le film.',o:["s’est", "a", "se", "s'a"],a:0,why:'se coucher فعل انعكاسي: elle s’est couchée.'},{"q":"___ les matins, elle court dans le parc.","o":["Tout","Tous","Toute","Chaque"],"a":1,"why":"les matins جمع مذكر: tous."}]},
 dialogue:[
 {fr:'Salut Karim ! Tu es déjà rentré de vacances ?',ar:'أهلًا يا كريم! رجعت من الأجازة خلاص؟'},
 {fr:'Oui, je suis revenu hier soir. Je suis allé à Alexandrie avec ma famille.',ar:'أيوه، رجعت امبارح بالليل. رحت إسكندرية مع عيلتي.'},
@@ -97,8 +103,8 @@ mistakes:[
 {w:'Quand je suis petit, je jouais dehors.',r:'Quand j’étais petit, je jouais dehors.',why:'الوصف في الماضي بـ imparfait: j’étais petit، وêtre استثناء جذره ét-.'},
 {w:'Je regardons la télé hier soir.',r:'Je regardais la télé hier soir (habitude).',why:'نهاية je في الـ imparfait هي -ais: je regardais.'}],
 quiz:[
-{q:'Avant, nous ___ la radio tous les matins.',o:['écoutons','écoutions','avons écouté demain'],a:1,why:'عادة زمان مع nous: nous écoutions.'},
-{q:'Quand elle était enfant, elle ___ souvent chez sa grand-mère.',o:['allait','va','ira'],a:0,why:'عادة متكررة في الماضي: elle allait.'}]},
+{q:'Avant, nous ___ la radio tous les matins.',o:["écoutons", "écoutions", "avons écouté demain", "écoutiez"],a:1,why:'عادة زمان مع nous: nous écoutions.'},
+{q:'Quand elle était enfant, elle ___ souvent chez sa grand-mère.',o:["allait", "va", "ira", "allaient"],a:0,why:'عادة متكررة في الماضي: elle allait.'},{"q":"___ élève a un cahier.","o":["Chaques","Tous","Quelques","Chaque"],"a":3,"why":"chaque + مفرد: chaque élève."}]},
 dialogue:[
 {fr:'Dis, quand tu étais petit, tu regardais beaucoup la télévision ?',ar:'قولي، لما كنت صغير كنت بتتفرج على التلفزيون كتير؟'},
 {fr:'Oui, chaque soir nous regardions une émission en famille. Il n’y avait pas de téléphone portable.',ar:'أيوه، كل ليلة كنا بنتفرج على برنامج مع العيلة. ما كانش في موبايل.'},
@@ -161,8 +167,8 @@ mistakes:[
 {w:'Pendant que je dormais, le téléphone sonnait une fois et je me réveillais.',r:'Pendant que je dormais, le téléphone a sonné et je me suis réveillé.',why:'الحدث اللي قطع النوم والصحيان أحداث خلصت = passé composé.'},
 {w:'Soudain, il pleuvait très fort et nous courions à la maison.',r:'Soudain, il a plu très fort et nous avons couru à la maison.',why:'soudain علامة حدث مفاجئ خلص = passé composé.'}],
 quiz:[
-{q:'Il ___ froid quand nous sommes sortis de la maison.',o:['faisait','a fait soudain','fera'],a:0,why:'وصف الجو كخلفية: il faisait froid.'},
-{q:'Pendant que je marchais dans la forêt, je ___ un renard.',o:['voyais toujours','ai vu','vois'],a:1,why:'حدث حصل أثناء الخلفية: j’ai vu.'}]},
+{q:'Il ___ froid quand nous sommes sortis de la maison.',o:["faisait", "a fait soudain", "fera", "faisaient"],a:0,why:'وصف الجو كخلفية: il faisait froid.'},
+{q:'Pendant que je marchais dans la forêt, je ___ un renard.',o:["voyais toujours", "ai vu", "vois", "a vu"],a:1,why:'حدث حصل أثناء الخلفية: j’ai vu.'},{"q":"Il a ___ amis à Paris.","o":["chaque","plusieurs","tout","même"],"a":1,"why":"amis جمع، وplusieurs مناسبة للجمع وما بتتغيرش."}]},
 dialogue:[
 {fr:'Tu te souviens de notre journée à la montagne, l’hiver dernier ?',ar:'فاكر يومنا في الجبل الشتا اللي فات؟'},
 {fr:'Bien sûr ! Il faisait très froid et il neigeait un peu le matin.',ar:'طبعًا! الجو كان برد جدًا وكان بينزل تلج خفيف الصبح.'},
@@ -225,8 +231,8 @@ mistakes:[
 {w:'Si tu viendras demain, je t’aiderai.',r:'Si tu viens demain, je t’aiderai.',why:'بعد si بنستخدم المضارع، والمستقبل في الجملة التانية.'},
 {w:'Quand tu arrives demain, je serai là.',r:'Quand tu arriveras demain, je serai là.',why:'بعد quand لما الكلام عن المستقبل بنستخدم futur: quand tu arriveras.'}],
 quiz:[
-{q:'La semaine prochaine, nous ___ le formulaire au service.',o:['enverrons','envoyons hier','enverrai'],a:0,why:'nous + futur: nous enverrons (envoyer شاذ: enverr-).'},
-{q:'Demain, elle ___ à la poste à neuf heures.',o:['ira','allera','va hier'],a:0,why:'aller في المستقبل شاذ: elle ira.'}]},
+{q:'La semaine prochaine, nous ___ le formulaire au service.',o:["enverrons", "envoyons hier", "enverrai", "enverront"],a:0,why:'nous + futur: nous enverrons (envoyer شاذ: enverr-).'},
+{q:'Demain, elle ___ à la poste à neuf heures.',o:["ira", "allera", "va hier", "iras"],a:0,why:'aller في المستقبل شاذ: elle ira.'},{"q":"Attends, je suis en train ___ écrire un message.","o":["à","pour","d'","sans"],"a":2,"why":"en train de + مصدر، وde قبل صوت متحرك بتبقى d'."}]},
 dialogue:[
 {fr:'Bonjour monsieur, je voudrais envoyer ce colis en France, s’il vous plaît.',ar:'صباح الخير يا فندم، عايز أبعت الطرد ده لفرنسا لو سمحت.'},
 {fr:'Bien sûr. Vous remplirez d’abord ce formulaire avec le nom du destinataire.',ar:'طبعًا. هتملى الأول الاستمارة دي باسم المرسل إليه.'},
@@ -289,8 +295,8 @@ mistakes:[
 {w:'Mon frère a plus argent de moi.',r:'Mon frère a plus d’argent que moi.',why:'كمية: plus de + اسم + que.'},
 {w:'C’est le compte le plus intéressant de la ville que tous.',r:'C’est le compte le plus intéressant de la ville.',why:'التفضيل بياخد de + المجموعة، مش que.'}],
 quiz:[
-{q:'Le taux de cette banque est ___ bas que celui de l’autre.',o:['plus','le plus de','aussi de'],a:0,why:'مقارنة بين اتنين: plus bas que.'},
-{q:'C’est ___ meilleur compte pour les étudiants.',o:['le','plus','aussi'],a:0,why:'تفضيل: le meilleur compte.'}]},
+{q:'Le taux de cette banque est ___ bas que celui de l’autre.',o:["plus", "le plus de", "aussi de", "très"],a:0,why:'مقارنة بين اتنين: plus bas que.'},
+{q:'C’est ___ meilleur compte pour les étudiants.',o:["le", "plus", "aussi", "la"],a:0,why:'تفضيل: le meilleur compte.'},{"q":"Il vient ___ partir, tu l'as manqué.","o":["de","à","en","pour"],"a":0,"why":"venir de + مصدر يعني لسه ماشي دلوقتي."}]},
 dialogue:[
 {fr:'Bonjour, je voudrais ouvrir un compte, s’il vous plaît.',ar:'صباح الخير، عايز أفتح حساب لو سمحت.'},
 {fr:'Bien sûr. Vous voulez un compte classique ou un compte d’épargne ?',ar:'طبعًا. عايز حساب عادي ولا حساب توفير؟'},
@@ -353,8 +359,8 @@ mistakes:[
 {w:'Appelle me ce soir !',r:'Appelle-moi ce soir !',why:'في الأمر المثبت الضمير بعد الفعل بشرطة، وme بتبقى moi.'},
 {w:'Je vais appeler lui demain.',r:'Je vais l’appeler demain. (appeler quelqu’un) / Je vais lui téléphoner demain.',why:'الضمير بييجي قبل المصدر، مش بعده.'}],
 quiz:[
-{q:'Tu vois le propriétaire ? — Oui, je ___ vois souvent sur le palier.',o:['lui','le','leur'],a:1,why:'voir quelqu’un من غير à يبقى COD: je le vois.'},
-{q:'Elle parle à sa voisine tous les jours ; elle ___ parle le matin.',o:['la','lui','les'],a:1,why:'parler à quelqu’un يبقى COI: elle lui parle.'}]},
+{q:'Tu vois le propriétaire ? — Oui, je ___ vois souvent sur le palier.',o:["lui", "le", "leur", "les"],a:1,why:'voir quelqu’un من غير à يبقى COD: je le vois.'},
+{q:'Elle parle à sa voisine tous les jours ; elle ___ parle le matin.',o:["la", "lui", "les", "y"],a:1,why:'parler à quelqu’un يبقى COI: elle lui parle.'},{"q":"___ réserver les billets ce soir.","o":["Il est","Il y a","C'est","Il faut"],"a":3,"why":"«لازم نحجز» تركيبها il faut + مصدر."}]},
 dialogue:[
 {fr:'Bonjour, vous êtes le nouveau locataire du troisième étage ?',ar:'صباح الخير، انت المستأجر الجديد في الدور التالت؟'},
 {fr:'Oui, je viens d’emménager. Je m’appelle Youssef, enchanté.',ar:'أيوه، لسه ساكن جديد. اسمي يوسف، تشرفنا.'},

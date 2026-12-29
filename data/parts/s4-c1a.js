@@ -1,3 +1,9 @@
+/* Section-exam audit (build269): grammar quiz items get a 4th option
+   (was 3: 33% guessing, correct uniquely longest in 54% of B2 items)
+   and the level gram75 quiz items are appended to unit quiz arrays so
+   the section grammar exam draws 20 from ~39, not 20 from 24 (retake
+   overlap was ~16.7/20). Appended items sit after the first two, so
+   lesson grammar steps are unchanged. */
 window.MF_STAGE4=Object.assign(window.MF_STAGE4||{},{
  "C1-1": {
   "titleFr": "La recherche universitaire",
@@ -36,9 +42,9 @@ window.MF_STAGE4=Object.assign(window.MF_STAGE4||{},{
     {"w": "Je voulais qu’elle eusse terminé sa synthèse.", "r": "Je voulais qu’elle eût terminé sa synthèse.", "why": "مع elle النهاية -^t: qu’elle eût؛ أما eusse فدي مع je."}
    ],
    "quiz": [
-    {"q": "Le jury demanda que la candidate ___ sa démarche. (expliquer, style littéraire)", "o": ["expliquât", "expliquait", "expliquera"], "a": 0, "why": "توافق أدبي بعد ماضي: imparfait du subjonctif qu’elle expliquât."},
-    {"q": "« S’il eût connu la source, il l’aurait citée » équivaut à :", "o": ["S’il connaît la source…", "S’il avait connu la source…", "S’il connaîtra la source…"], "a": 1, "why": "plus-que-parfait du subjonctif في جملة si الأدبية = plus-que-parfait de l’indicatif."}
-   ]
+    {"q": "Le jury demanda que la candidate ___ sa démarche. (expliquer, style littéraire)", "o": ["expliquât", "expliquait", "expliquera", "expliqua"], "a": 0, "why": "توافق أدبي بعد ماضي: imparfait du subjonctif qu’elle expliquât."},
+    {"q": "« S’il eût connu la source, il l’aurait citée » équivaut à :", "o": ["S’il connaît la source…", "S’il avait connu la source…", "S’il connaîtra la source…", "S'il aurait connu"], "a": 1, "why": "plus-que-parfait du subjonctif في جملة si الأدبية = plus-que-parfait de l’indicatif."}
+   ,{"q":"Une fois les lettres ___, elle est sortie.","o":["envoyé","envoyée","envoyées","envoyés"],"a":2,"why":"les lettres جمع مؤنث: envoyées."},{"q":"Deux solutions existent. ___ semble plus réaliste.","o":["La seconde","Seconde elle","Celle","Il"],"a":0,"why":"إعادة تسمية مرتبة: la seconde."}]
   },
   "dialogue": [
    {"fr": "Ta problématique est-elle enfin arrêtée pour le mémoire ?", "ar": "إشكاليتك اتحددت أخيرًا للبحث؟"},
@@ -113,9 +119,9 @@ window.MF_STAGE4=Object.assign(window.MF_STAGE4||{},{
     {"w": "Elle serait écrit une satire célèbre.", "r": "Elle aurait écrit une satire célèbre.", "why": "écrire بياخد avoir: elle aurait écrit، مش serait."}
    ],
    "quiz": [
-    {"q": "« Le protagoniste serait inspiré d’un personnage réel » signifie :", "o": ["C’est prouvé par des documents officiels", "On le dit, sans confirmation", "C’est faux"], "a": 1, "why": "الـconditionnel الصحفي بينسب المعلومة لمصدر من غير تأكيد."},
-    {"q": "D’après la radio, l’auteur ___ un prix international. (recevoir, hier, non confirmé)", "o": ["a reçu", "aurait reçu", "recevra"], "a": 1, "why": "حدث ماضي غير مؤكد: conditionnel passé aurait reçu."}
-   ]
+    {"q": "« Le protagoniste serait inspiré d’un personnage réel » signifie :", "o": ["C’est prouvé par des documents officiels", "On le dit, sans confirmation", "C’est faux", "C'est confirmé par l'auteur lui-même"], "a": 1, "why": "الـconditionnel الصحفي بينسب المعلومة لمصدر من غير تأكيد."},
+    {"q": "D’après la radio, l’auteur ___ un prix international. (recevoir, hier, non confirmé)", "o": ["a reçu", "aurait reçu", "recevra", "aurait reçue"], "a": 1, "why": "حدث ماضي غير مؤكد: conditionnel passé aurait reçu."}
+   ,{"q":"___ la vérité, il a changé d'avis.","o":["Compris que","Ayant compris","Il comprend","Avoir comprendre"],"a":1,"why":"مشارك ماضي مركب للسبب/الأسبقية: ayant compris."},{"q":"Le gouvernement a annoncé une réforme. ___ inquiète les syndicats.","o":["Il","Cette mesure","Celui","En"],"a":1,"why":"إعادة تسمية تلخّص: cette mesure."}]
   },
   "dialogue": [
    {"fr": "Tu as lu la critique ? Le romancier aurait plagié le dénouement d’un classique.", "ar": "قريت النقد؟ يُقال إن الروائي سرق خاتمة عمل كلاسيكي."},
@@ -190,9 +196,9 @@ window.MF_STAGE4=Object.assign(window.MF_STAGE4||{},{
     {"w": "C’est moi qui a raison.", "r": "C’est moi qui ai raison.", "why": "الفعل بيتوافق مع الضمير المبرز: moi → j’ai، فبنقول qui ai."}
    ],
    "quiz": [
-    {"q": "C’est à la contemplation ___ il consacre ses matinées.", "o": ["qui", "que", "dont"], "a": 1, "why": "العنصر المبرز متمم بحرف جر (à la contemplation) فبنستخدم que مع بقاء حرف الجر."},
-    {"q": "___ je retiens de ce paradoxe, c’est sa fécondité.", "o": ["Ce qui", "Ce que", "Ce dont"], "a": 1, "why": "je retiens quelque chose: المبرز مفعول، فبنستخدم ce que."}
-   ]
+    {"q": "C’est à la contemplation ___ il consacre ses matinées.", "o": ["qui", "que", "dont", "auquel"], "a": 1, "why": "العنصر المبرز متمم بحرف جر (à la contemplation) فبنستخدم que مع بقاء حرف الجر."},
+    {"q": "___ je retiens de ce paradoxe, c’est sa fécondité.", "o": ["Ce qui", "Ce que", "Ce dont", "Ce à quoi"], "a": 1, "why": "je retiens quelque chose: المبرز مفعول، فبنستخدم ce que."}
+   ,{"q":"___ fatiguée, elle s'est assise un moment.","o":["Être","Été","Est","Étant"],"a":3,"why":"المشارك الحاضر من être هو étant."},{"q":"Les résultats sont bons ; ___, les coûts augmentent.","o":["parce que","en revanche","afin que","dès que"],"a":1,"why":"en revanche للتقابل مع ما سبق."}]
   },
   "dialogue": [
    {"fr": "Ce qui me frappe chez ce penseur, c’est son scepticisme méthodique.", "ar": "اللي بيدهشني عند المفكر ده هو شكّه المنهجي."},
@@ -267,9 +273,9 @@ window.MF_STAGE4=Object.assign(window.MF_STAGE4||{},{
     {"w": "La mesure par l’écart a révélé un problème.", "r": "La mesure de l’écart a révélé un problème.", "why": "المفعول بعد الاسم بييجي بـde، أما par فللفاعل: la mesure de l’écart par l’équipe."}
    ],
    "quiz": [
-    {"q": "Nominalisez : « On a calibré l’instrument » →", "o": ["Le calibrage de l’instrument", "La calibrance de l’instrument", "Le calibré de l’instrument"], "a": 0, "why": "calibrer → le calibrage باللاحقة -age."},
-    {"q": "« Parce que l’échantillon était représentatif, on a généralisé » →", "o": ["La représentativité de l’échantillon a permis la généralisation", "La représentation de l’échantillon a permis le général", "Le représentatif de l’échantillon a généralisé"], "a": 0, "why": "représentatif → représentativité، وgénéraliser → généralisation."}
-   ]
+    {"q": "Nominalisez : « On a calibré l’instrument » →", "o": ["Le calibrage de l’instrument", "La calibrance de l’instrument", "Le calibré de l’instrument", "Le calibrement"], "a": 0, "why": "calibrer → le calibrage باللاحقة -age."},
+    {"q": "« Parce que l’échantillon était représentatif, on a généralisé » →", "o": ["La représentativité de l’échantillon a permis la généralisation", "La représentation de l’échantillon a permis le général", "Le représentatif de l’échantillon a généralisé", "La représentativité de l'échantillon a permis la généralisance"], "a": 0, "why": "représentatif → représentativité، وgénéraliser → généralisation."}
+   ,{"q":"Elle a beau ___, elle ne comprend toujours pas.","o":["répète","répéter","répété","que répéter"],"a":1,"why":"avoir beau + مصدر: a beau répéter."}]
   },
   "dialogue": [
    {"fr": "La reproductibilité de vos résultats a-t-elle été vérifiée ?", "ar": "قابلية إعادة إنتاج نتائجكم اتحققت؟"},
@@ -344,9 +350,9 @@ window.MF_STAGE4=Object.assign(window.MF_STAGE4||{},{
     {"w": "Il est beau négocier, rien ne change.", "r": "Il a beau négocier, rien ne change.", "why": "الصيغة avoir beau + مصدر: il a beau négocier، مش être beau."}
    ],
    "quiz": [
-    {"q": "Quoique le traité ___ signé, son application reste incertaine.", "o": ["est", "soit", "sera"], "a": 1, "why": "quoique + subjonctif: qu’il soit signé."},
-    {"q": "Elle a beau ___ , le médiateur ne tranche pas.", "o": ["insister", "insiste", "insistera"], "a": 0, "why": "avoir beau + infinitif: elle a beau insister."}
-   ]
+    {"q": "Quoique le traité ___ signé, son application reste incertaine.", "o": ["est", "soit", "sera", "soient"], "a": 1, "why": "quoique + subjonctif: qu’il soit signé."},
+    {"q": "Elle a beau ___ , le médiateur ne tranche pas.", "o": ["insister", "insiste", "insistera", "insistant"], "a": 0, "why": "avoir beau + infinitif: elle a beau insister."}
+   ,{"q":"___ de preuves, l'affaire a été classée.","o":["À force","Quitte","Faute","Loin"],"a":2,"why":"لعدم وجود أدلة: faute de preuves."}]
   },
   "dialogue": [
    {"fr": "Les pourparlers ont-ils avancé, malgré le climat de méfiance ?", "ar": "المحادثات تقدّمت، رغم أجواء عدم الثقة؟"},
@@ -421,9 +427,9 @@ window.MF_STAGE4=Object.assign(window.MF_STAGE4||{},{
     {"w": "Il se demanda si est-ce qu’il publierait le scoop.", "r": "Publierait-il le scoop ? / Il se demanda s’il publierait le scoop.", "why": "خلط سؤال مباشر بغير مباشر؛ اختر صيغة واحدة: حر بسؤال، أو غير مباشر بـsi."}
    ],
    "quiz": [
-    {"q": "« Il ferma le journal. Encore un canular ! » — ce passage relève :", "o": ["du style direct", "du style indirect libre", "d’une citation officielle"], "a": 1, "why": "مفيش فعل قول ولا تنصيص، والتعجب صوت الشخصية داخل سرد ماضي."},
-    {"q": "Transformez en indirect libre (récit au passé) : « Je publierai demain. »", "o": ["Il publierait demain.", "Il publiera demain, dit-il.", "Qu’il publie demain."], "a": 0, "why": "ضمير غائب + conditionnel + بقاء demain: Il publierait demain."}
-   ]
+    {"q": "« Il ferma le journal. Encore un canular ! » — ce passage relève :", "o": ["du style direct", "du style indirect libre", "d’une citation officielle", "du discours rapporté au style direct"], "a": 1, "why": "مفيش فعل قول ولا تنصيص، والتعجب صوت الشخصية داخل سرد ماضي."},
+    {"q": "Transformez en indirect libre (récit au passé) : « Je publierai demain. »", "o": ["Il publierait demain.", "Il publiera demain, dit-il.", "Qu’il publie demain.", "Il publierait le lendemain, dit-il."], "a": 0, "why": "ضمير غائب + conditionnel + بقاء demain: Il publierait demain."}
+   ,{"q":"Il a pris le risque, ___ à tout perdre.","o":["faute","loin","force","quitte"],"a":3,"why":"حتى لو خسر كل حاجة: quitte à tout perdre."}]
   },
   "dialogue": [
    {"fr": "Le paysage médiatique ne laisse plus le temps de vérifier, tu ne trouves pas ?", "ar": "المشهد الإعلامي ما بقاش يسيب وقت للتحقق، مش شايف كده؟"},

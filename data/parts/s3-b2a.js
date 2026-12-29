@@ -1,3 +1,9 @@
+/* Section-exam audit (build269): grammar quiz items get a 4th option
+   (was 3: 33% guessing, correct uniquely longest in 54% of B2 items)
+   and the level gram75 quiz items are appended to unit quiz arrays so
+   the section grammar exam draws 20 from ~39, not 20 from 24 (retake
+   overlap was ~16.7/20). Appended items sit after the first two, so
+   lesson grammar steps are unchanged. */
 window.MF_STAGE3=Object.assign(window.MF_STAGE3||{},{
 "B2-1":{
 titleFr:"La politique et la société",
@@ -36,9 +42,9 @@ mistakes:[
 {w:"Je doute qu’il aie compris la réforme.",r:"Je doute qu’il ait compris la réforme.",why:"تصريف avoir مع il هو ait، أما aie فهي مع je."}
 ],
 quiz:[
-{q:"Je suis heureux que nous ___ le débat avant le vote. (gagner)",o:["avons gagné","ayons gagné","gagnerons"],a:1,why:"مشاعر + حدث خلص قبلها: subjonctif passé، وnous بتاخد ayons."},
-{q:"Avant que la loi ___ votée, l’opposition veut être entendue. (être)",o:["est","soit","était"],a:1,why:"avant que بيفرض الـ subjonctif: avant que la loi soit votée."}
-]
+{q:"Je suis heureux que nous ___ le débat avant le vote. (gagner)",o:["avons gagné", "ayons gagné", "gagnerons", "ayez gagné"],a:1,why:"مشاعر + حدث خلص قبلها: subjonctif passé، وnous بتاخد ayons."},
+{q:"Avant que la loi ___ votée, l’opposition veut être entendue. (être)",o:["est", "soit", "était", "soient"],a:1,why:"avant que بيفرض الـ subjonctif: avant que la loi soit votée."}
+,{"q":"Je vais ___ repeindre l'appartement.","o":["fais","fait","faire","faisant"],"a":2,"why":"aller + مصدر، والتركيب faire repeindre."},{"q":"Si tu m'avais téléphoné, je ___ t'aider.","o":["pourrais","aurais pu","pourrai","pouvais hier"],"a":1,"why":"نتيجة ماضٍ افتراضية: j'aurais pu."}]
 },
 dialogue:[
 {fr:"Tu as suivi les résultats du scrutin hier soir ?",ar:"تابعت نتايج الاقتراع امبارح بالليل؟"},
@@ -113,9 +119,9 @@ mistakes:[
 {w:"Nous aurions partis plus tôt sans la crise.",r:"Nous serions partis plus tôt sans la crise.",why:"partir بياخد être: nous serions partis، مع توافق الـ participe."}
 ],
 quiz:[
-{q:"Si les impôts ___ moins élevés, les entreprises auraient investi davantage.",o:["auraient été","avaient été","seraient"],a:1,why:"جملة الشرط بـ si + plus-que-parfait: si les impôts avaient été moins élevés."},
-{q:"Je ___ t’aider, mais tu ne m’as rien demandé. (pouvoir, reproche)",o:["aurais pu","avais pu","pourrai"],a:0,why:"لوم على فرصة فاتت: j’aurais pu t’aider بالـ conditionnel passé."}
-]
+{q:"Si les impôts ___ moins élevés, les entreprises auraient investi davantage.",o:["auraient été", "avaient été", "seraient", "avait été"],a:1,why:"جملة الشرط بـ si + plus-que-parfait: si les impôts avaient été moins élevés."},
+{q:"Je ___ t’aider, mais tu ne m’as rien demandé. (pouvoir, reproche)",o:["aurais pu", "avais pu", "pourrai", "aurait pu"],a:0,why:"لوم على فرصة فاتت: j’aurais pu t’aider بالـ conditionnel passé."}
+,{"q":"Elle s'est ___ voler son sac dans le métro.","o":["faite","fait","fais","faites"],"a":1,"why":"fait قبل مصدر ثابتة ما بتتغيرش."},{"q":"Si elle ___ plus tôt, elle aurait pris le train.","o":["serait partie","partirait","était partie","partira"],"a":2,"why":"بعد si: plus-que-parfait — si elle était partie."}]
 },
 dialogue:[
 {fr:"Tu as vu les chiffres ? La croissance économique a encore ralenti.",ar:"شفت الأرقام؟ النمو الاقتصادي تباطأ تاني."},
@@ -190,9 +196,9 @@ mistakes:[
 {w:"Le professeur a expliqué que l’eau bouillait à cent degrés.",r:"Le professeur a expliqué que l’eau bout à cent degrés.",why:"الحقيقة العلمية الثابتة بتفضل في الحاضر حتى بعد فعل ماضٍ."}
 ],
 quiz:[
-{q:"Les chercheurs ont déclaré que l’expérience ___ un succès. (être, présent à l’origine)",o:["soit","était","sera"],a:1,why:"présent بعد فعل رئيسي ماضٍ بيتراجع لـ imparfait: que l’expérience était un succès."},
-{q:"Elle espérait que nous ___ les données avant vendredi. (recevoir, futur à l’origine)",o:["recevrons","recevons","recevrions"],a:2,why:"futur بعد ماضٍ يبقى conditionnel: elle espérait que nous recevrions."}
-]
+{q:"Les chercheurs ont déclaré que l’expérience ___ un succès. (être, présent à l’origine)",o:["soit", "était", "sera", "étaient"],a:1,why:"présent بعد فعل رئيسي ماضٍ بيتراجع لـ imparfait: que l’expérience était un succès."},
+{q:"Elle espérait que nous ___ les données avant vendredi. (recevoir, futur à l’origine)",o:["recevrons", "recevons", "recevrions", "recevraient"],a:2,why:"futur بعد ماضٍ يبقى conditionnel: elle espérait que nous recevrions."}
+,{"q":"Il laisse les enfants ___ dans le jardin.","o":["jouent","joué","joue","jouer"],"a":3,"why":"laisser + مصدر: laisser jouer."},{"q":"Nous aurions réussi si nous ___ mieux préparés.","o":["nous étions","nous serions","nous préparerons","préparés nous"],"a":0,"why":"si + plus-que-parfait: si nous nous étions mieux préparés."}]
 },
 dialogue:[
 {fr:"Tu as lu l’article sur la nouvelle découverte en biologie ?",ar:"قريت المقال عن الاكتشاف الجديد في علم الأحياء؟"},
@@ -267,9 +273,9 @@ mistakes:[
 {w:"Elle a dit : qu’elle était innocente.",r:"Elle a dit qu’elle était innocente.",why:"في الكلام المنقول مفيش نقطتين رأسيتين ولا علامات اقتباس؛ بنربط بـ que على طول."}
 ],
 quiz:[
-{q:"« Je suis innocent », a déclaré l’accusé. → L’accusé a déclaré qu’il ___ innocent.",o:["est","était","sera"],a:1,why:"présent (je suis) بعد فعل ماضٍ يبقى imparfait: qu’il était innocent."},
-{q:"« Où étiez-vous hier ? » → Le juge lui a demandé où il ___ la veille.",o:["était","est","sera"],a:0,why:"الـ imparfait بيفضل زي ما هو في النقل (où il était)، وhier تبقى la veille."}
-]
+{q:"« Je suis innocent », a déclaré l’accusé. → L’accusé a déclaré qu’il ___ innocent.",o:["est", "était", "sera", "étaient"],a:1,why:"présent (je suis) بعد فعل ماضٍ يبقى imparfait: qu’il était innocent."},
+{q:"« Où étiez-vous hier ? » → Le juge lui a demandé où il ___ la veille.",o:["était", "est", "sera", "étaient"],a:0,why:"الـ imparfait بيفضل زي ما هو في النقل (où il était)، وhier تبقى la veille."}
+,{"q":"Il a réussi ___ passer l'examen.","o":["de","à","en","pour"],"a":1,"why":"réussir à + مصدر."}]
 },
 dialogue:[
 {fr:"Tu as suivi le procès du voleur de la banque ?",ar:"تابعت محاكمة حرامي البنك؟"},
@@ -344,9 +350,9 @@ mistakes:[
 {w:"Il a été fait arrêter par la police.",r:"Il s’est fait arrêter par la police.",why:"الصيغة الصح se faire + infinitif: il s’est fait arrêter."}
 ],
 quiz:[
-{q:"Les fausses nouvelles ___ par des milliers d’internautes hier. (partager)",o:["ont été partagées","ont été partagé","sont partagé"],a:0,why:"مبني للمجهول في الماضي مع توافق جمع مؤنث: elles ont été partagées."},
-{q:"Après son éditorial, elle s’est fait ___ par ses lecteurs. (critiquer)",o:["critiquée","critiquer","critiquant"],a:1,why:"بعد se faire بنستخدم infinitif: elle s’est fait critiquer."}
-]
+{q:"Les fausses nouvelles ___ par des milliers d’internautes hier. (partager)",o:["ont été partagées", "ont été partagé", "sont partagé", "ont été partagée"],a:0,why:"مبني للمجهول في الماضي مع توافق جمع مؤنث: elles ont été partagées."},
+{q:"Après son éditorial, elle s’est fait ___ par ses lecteurs. (critiquer)",o:["critiquée", "critiquer", "critiquant", "critiquées"],a:1,why:"بعد se faire بنستخدم infinitif: elle s’est fait critiquer."}
+,{"q":"Nous rêvons ___ voyager en Asie.","o":["à","en","de","sur"],"a":2,"why":"rêver de + مصدر."}]
 },
 dialogue:[
 {fr:"Tu as lu les gros titres ce matin ? Quelle polémique !",ar:"قريت العناوين الرئيسية الصبح؟ يا له من جدل!"},
@@ -421,9 +427,9 @@ mistakes:[
 {w:"Avec réfléchir beaucoup, tu comprendras.",r:"En réfléchissant beaucoup, tu comprendras.",why:"الوسيلة/الطريقة بتتقال بالـ gérondif: en réfléchissant، مش avec + infinitif."}
 ],
 quiz:[
-{q:"___ la vérité, il a perdu beaucoup d’amis. (dire, gérondif)",o:["En disant","En diseant","Avec dire"],a:0,why:"gérondif من dire: en disant la vérité، وفاعله نفس فاعل الجملة."},
-{q:"Ce sont des idées ___ pour notre époque. (provoquer, adjectif verbal)",o:["provoquant","provocantes","provoquantes"],a:1,why:"صفة فعلية بتتوافق جمع مؤنث وإملاؤها بـ c: des idées provocantes."}
-]
+{q:"___ la vérité, il a perdu beaucoup d’amis. (dire, gérondif)",o:["En disant", "En diseant", "Avec dire", "En dit"],a:0,why:"gérondif من dire: en disant la vérité، وفاعله نفس فاعل الجملة."},
+{q:"Ce sont des idées ___ pour notre époque. (provoquer, adjectif verbal)",o:["provoquant", "provocantes", "provoquantes", "provocants"],a:1,why:"صفة فعلية بتتوافق جمع مؤنث وإملاؤها بـ c: des idées provocantes."}
+,{"q":"Elle écoute ___ professeur avec attention.","o":["au","du","à le","le"],"a":3,"why":"écouter بياخد مفعول مباشر: écouter le professeur."}]
 },
 dialogue:[
 {fr:"Tu crois que nous cherchons tous le sens de la vie ?",ar:"إنت شايف إننا كلنا بندور على معنى الحياة؟"},

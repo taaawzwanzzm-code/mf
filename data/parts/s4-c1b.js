@@ -1,3 +1,9 @@
+/* Section-exam audit (build269): grammar quiz items get a 4th option
+   (was 3: 33% guessing, correct uniquely longest in 54% of B2 items)
+   and the level gram75 quiz items are appended to unit quiz arrays so
+   the section grammar exam draws 20 from ~39, not 20 from 24 (retake
+   overlap was ~16.7/20). Appended items sit after the first two, so
+   lesson grammar steps are unchanged. */
 window.MF_STAGE4=Object.assign(window.MF_STAGE4||{},{
  "C1-7": {
   "titleFr": "La psychologie et les registres de langue",
@@ -120,9 +126,7 @@ window.MF_STAGE4=Object.assign(window.MF_STAGE4||{},{
     {
      "q": "« Bosser » appartient à quel registre ?",
      "o": [
-      "Soutenu",
-      "Courant",
-      "Familier"
+      "Soutenu", "Courant", "Familier", "Administratif"
      ],
      "a": 2,
      "why": "bosser عامية بمعنى travailler؛ الراقية ممكن تكون exercer une activité professionnelle."
@@ -130,14 +134,12 @@ window.MF_STAGE4=Object.assign(window.MF_STAGE4||{},{
     {
      "q": "Quelle phrase convient dans une lettre officielle ?",
      "o": [
-      "Je vous prie d’agréer l’expression de mes salutations distinguées.",
-      "Salut, à plus tard, on se voit demain !",
-      "Merci, c’est cool."
+      "Je vous prie d’agréer l’expression de mes salutations distinguées.", "Salut, à plus tard, on se voit demain !", "Merci, c’est cool.", "Avec mes salutations distinguées, à très bientôt !"
      ],
      "a": 0,
      "why": "دي صيغة ختام رسمية كلاسيكية في registre soutenu."
     }
-   ]
+   ,{"q":"Il se peut qu'elle ___ déjà partie.","o":["est","soit","sera","était"],"a":1,"why":"il se peut que + subjonctif: qu'elle soit partie."}]
   },
   "dialogue": [
    {
@@ -468,9 +470,7 @@ window.MF_STAGE4=Object.assign(window.MF_STAGE4||{},{
     {
      "q": "La civilisation a prospéré jusqu’à ce que l’empire ___ .",
      "o": [
-      "s’effondre",
-      "s’est effondré",
-      "s’effondrait"
+      "s’effondre", "s’est effondré", "s’effondrait", "s'effondrent"
      ],
      "a": 0,
      "why": "jusqu’à ce que + subjonctif présent: s’effondre."
@@ -478,14 +478,12 @@ window.MF_STAGE4=Object.assign(window.MF_STAGE4||{},{
     {
      "q": "Après que le coup d’État ___ , le souverain a été exilé.",
      "o": [
-      "ait eu lieu",
-      "a eu lieu",
-      "ait lieu"
+      "ait eu lieu", "a eu lieu", "ait lieu", "aura eu lieu"
      ],
      "a": 1,
      "why": "après que + indicatif لأن الانقلاب وقع فعلًا."
     }
-   ]
+   ,{"q":"___ les témoins, l'accident a eu lieu à minuit.","o":["Soi-disant","Prétendument","Selon","On dirait"],"a":2,"why":"نسبة الكلام لمصدر: selon les témoins."}]
   },
   "dialogue": [
    {
@@ -815,9 +813,7 @@ window.MF_STAGE4=Object.assign(window.MF_STAGE4||{},{
     {
      "q": "« L’actrice serait enceinte », titre de magazine. Cela signifie :",
      "o": [
-      "C’est confirmé officiellement",
-      "C’est une rumeur non confirmée",
-      "Elle veut un enfant"
+      "C’est confirmé officiellement", "C’est une rumeur non confirmée", "Elle veut un enfant", "C'est une information confirmée par l'actrice"
      ],
      "a": 1,
      "why": "الـconditionnel الصحفي بينقل إشاعة/معلومة غير مؤكدة."
@@ -825,14 +821,12 @@ window.MF_STAGE4=Object.assign(window.MF_STAGE4||{},{
     {
      "q": "Information passée non confirmée : « Il ___ le pays en secret. »",
      "o": [
-      "aurait quitté",
-      "quitterait",
-      "quitte"
+      "aurait quitté", "quitterait", "quitte", "aurait quittée"
      ],
      "a": 0,
      "why": "ماضي غير مؤكد: conditionnel passé: il aurait quitté."
     }
-   ]
+   ,{"q":"Il semble ___ la réponse.","o":["connaît","connu","que connaître","connaître"],"a":3,"why":"sembler + مصدر: il semble connaître."}]
   },
   "dialogue": [
    {
@@ -1164,9 +1158,7 @@ window.MF_STAGE4=Object.assign(window.MF_STAGE4||{},{
     {
      "q": "C’est ce brevet ___ protège son invention.",
      "o": [
-      "que",
-      "qui",
-      "dont"
+      "que", "qui", "dont", "auquel"
      ],
      "a": 1,
      "why": "البراءة هي الفاعل (هي اللي بتحمي)، فبنستخدم qui: c’est ce brevet qui protège..."
@@ -1174,14 +1166,12 @@ window.MF_STAGE4=Object.assign(window.MF_STAGE4||{},{
     {
      "q": "Ce ___ m’impressionne, c’est son originalité.",
      "o": [
-      "que",
-      "qui",
-      "dont"
+      "que", "qui", "dont", "à quoi"
      ],
      "a": 1,
      "why": "ce qui + فعل: ce qui m’impressionne."
     }
-   ]
+   ,{"q":"À peine ___ que le téléphone a sonné.","o":["elle était assise","était-elle assise","assise elle était","était assise elle"],"a":1,"why":"à peine + قلب: à peine était-elle assise que…"}]
   },
   "dialogue": [
    {
@@ -1511,9 +1501,7 @@ window.MF_STAGE4=Object.assign(window.MF_STAGE4||{},{
     {
      "q": "Nominalisez : « Les effets s’atténuent » → « L’___ des effets »",
      "o": [
-      "atténuation",
-      "atténuité",
-      "atténuence"
+      "atténuation", "atténuité", "atténuence", "atténuement"
      ],
      "a": 0,
      "why": "atténuer → atténuation بلاحقة -tion."
@@ -1521,14 +1509,12 @@ window.MF_STAGE4=Object.assign(window.MF_STAGE4||{},{
     {
      "q": "« Sa réponse est ambiguë » → « L’___ de sa réponse »",
      "o": [
-      "ambiguence",
-      "ambiguïté",
-      "ambiguitude"
+      "ambiguence", "ambiguïté", "ambiguitude", "ambiguïsation"
      ],
      "a": 1,
      "why": "ambigu → ambiguïté بلاحقة -ité."
     }
-   ]
+   ,{"q":"Ainsi ___ le récit.","o":["termine se","se terminer","se termine","terminé"],"a":2,"why":"ainsi في الأول وبعدها قلب: ainsi se termine le récit."}]
   },
   "dialogue": [
    {
@@ -1858,9 +1844,7 @@ window.MF_STAGE4=Object.assign(window.MF_STAGE4||{},{
     {
      "q": "Si fragile ___ cet écosystème, il peut se régénérer.",
      "o": [
-      "que soit",
-      "qu’il est",
-      "qu’il serait"
+      "que soit", "qu’il est", "qu’il serait", "qu'il soit"
      ],
      "a": 0,
      "why": "si + صفة + que + subjonctif: si fragile que soit..."
@@ -1868,14 +1852,12 @@ window.MF_STAGE4=Object.assign(window.MF_STAGE4||{},{
     {
      "q": "___ les coûts élevés, la protection des marais reste indispensable.",
      "o": [
-      "Bien que",
-      "Malgré",
-      "Même si"
+      "Bien que", "Malgré", "Même si", "En dépit"
      ],
      "a": 1,
      "why": "بعد الفراغ اسم (les coûts) فالصح malgré + اسم."
     }
-   ]
+   ,{"q":"Le plan est prêt. Encore ___ maintenant le financer.","o":["il faut","falloir","faut","faut-il"],"a":3,"why":"التركيب الثابت encore faut-il + مصدر."}]
   },
   "dialogue": [
    {
