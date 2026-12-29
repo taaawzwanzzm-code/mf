@@ -1815,7 +1815,7 @@ window.MF_LIBRARY=window.MF_LIBRARY||{};Object.assign(window.MF_LIBRARY,{
      ],
      [
       "Regarder l'océan, finalement, c'est regarder notre propre histoire : nous en venons, nous en vivons, et nous y rejetons ce que nous ne voulons plus voir. Le traiter en poumon, en mémoire et en voisin exige plus que des slogans : des lois appliquées, des sciences financées, des habitudes transformées. La bonne nouvelle est que les écosystèmes marins savent se régénérer lorsque la pression diminue, comme le montrent certaines réserves. Il nous reste à leur en laisser le temps, ce qui est peut-être la définition même de la sagesse.",
-      "النظر إلى المحيط في النهاية نظر إلى قصتنا: منه جئنا ومنه نعيش وفيه نرمي ما لا نريد رؤيته. معاملته رئة وذاكرة وجارًا تتطلب أكثر من شعارات: قوانين مطبقة وعلومًا ممولة وعادات متحولة. الخبر الجيد أن الأنظمة البحرية تعرف التجدد حين ينخفض الضغط كما تظهر بعض المحميات. يبقى أن نترك لها الوقت، وهو ربما تعريف الحكمة نفسه."
+      "النظر إلى المحيط، في النهاية، هو النظر إلى قصتنا: منه جئنا، ومنه نعيش، وفيه نرمي ما لا نريد أن نراه. معاملته بوصفه رئة وذاكرة وجارًا تتطلب أكثر من شعارات: قوانين مطبقة وعلومًا ممولة وعادات متحولة. الخبر الجيد أن الأنظمة البحرية تعرف كيف تتجدد حين ينخفض الضغط، كما تُظهر بعض المحميات. يبقى أن نترك لها الوقت، وهو ربما تعريف الحكمة نفسه."
      ]
     ],
     "vocab": [
@@ -2263,7 +2263,7 @@ window.MF_LIBRARY=window.MF_LIBRARY||{};Object.assign(window.MF_LIBRARY,{
     "paras": [
      [
       "Élise Moreau dessinait des cartes de mers qui n'existaient plus, et c'était, disait-elle, la seule manière honnête de raconter la Terre. Géologue de formation, elle reconstituait les océans anciens à partir de coquilles fossiles, de sédiments et de ces lignes de rivage que l'on retrouve, incongrues, au sommet des collines. Les visiteurs en sortaient songeurs, comme après un voyage dans un pays dont on leur aurait caché l'existence.",
-      "رسمت إليز مورو خرائط بحار لم تعد موجودة، وكانت تقول إنها الطريقة الصادقة الوحيدة لرواية الأرض. جيولوجية التكوين، أعادت بناء المحيطات القديمة من أصداف متحجرة ورواسب وخطوط ساحل نجدها غريبة على قمم التلال. خرج الزوار مفكرين كبعد سفر إلى بلد أُخفي وجوده عنهم."
+      "كانت إليز مورو ترسم خرائط لبحار لم تعد موجودة، وكانت تقول إنها الطريقة الصادقة الوحيدة لحكاية الأرض. بوصفها جيولوجية التكوين، كانت تعيد بناء المحيطات القديمة انطلاقًا من أصداف متحجرة ورواسب وخطوط ساحل نجدها، في غير موضعها، على قمم التلال. خرج الزوار مستغرقين في التفكير، كما بعد سفر إلى بلد أُخفي وجوده عنهم."
      ],
      [
       "Elle avait grandi dans un port de pêche où son père réparait les filets et où la mer semblait une évidence éternelle. À douze ans, elle avait trouvé, dans une carrière, un coquillage fossile parfait, et cette découverte avait fait basculer son imagination : la colline avait été un fond marin, le village une île, le monde une histoire de disparitions et de retours. Cette attention au temps long, rare et presque inconfortable, allait devenir sa signature scientifique.",
@@ -2307,11 +2307,11 @@ window.MF_LIBRARY=window.MF_LIBRARY||{};Object.assign(window.MF_LIBRARY,{
      ],
      [
       "Elle continua de travailler jusqu'à un âge avancé, entourée d'étudiants devenus collègues, qui perpétuaient sa méthode et son exigence. Ses cartes, désormais numériques et interactives, permettaient de faire glisser le temps comme un curseur et de voir les mers naître, s'étendre et mourir. Élise, elle, gardait sur son bureau le coquillage de ses douze ans, sa première carte, disait-elle, et la plus exacte.",
-      "واصلت العمل حتى عمر متقدم محاطة بطلاب صاروا زملاء يخلّدون طريقتها ومتطلباتها. سمحت خرائطها الرقمية التفاعلية الآن بتحريك الزمن كمؤشر ورؤية البحار تولد وتمتد وتموت. احتفظت إليز على مكتبها بصدفة الثانية عشرة، خريطتها الأولى والأدق كما قالت."
+      "واصلت العمل حتى عمر متقدم محاطة بطلاب صاروا زملاء يواصلون طريقتها وتطلبها. كانت خرائطها، الرقمية والتفاعلية الآن، تسمح بتحريك الزمن كمؤشر وبرؤية البحار تولد وتمتد وتموت. احتفظت إليز على مكتبها بصدفة سنواتها الاثنتي عشرة، خريطتها الأولى، كما كانت تقول، والأدق."
      ],
      [
       "Un soir, devant la mer de son village, elle regarda le soleil descendre sur des eaux que ses cartes savaient provisoires. Elle n'en éprouva ni tristesse ni vertige, mais une gratitude tranquille pour cette planète qui nous prête ses rivages. Et dans le bruit régulier des vagues, elle entendit, comme une réponse, le temps long lui murmurer qu'il n'était pas notre ennemi, mais notre maître le plus patient.",
-      "ذات مساء أمام بحر قريتها نظرت إلى الشمس تنزل على مياه تعرف خرائطها أنها مؤقتة. لم تشعر بحزن ولا دوار بل بامتنان هادئ لهذا الكوكب الذي يعيرنا سواحله. وفي ضجيج الموج المنتظم سمعت كجواب الزمن الطويل يهمس أنه ليس عدونا بل معلمنا الأكثر صبرًا."
+      "ذات مساء، أمام بحر قريتها، نظرت إلى الشمس تنزل على مياه تعرف خرائطها أنها مؤقتة. لم تشعر بحزن ولا دوار بل بامتنان هادئ لهذا الكوكب الذي يعيرنا سواحله. وفي ضجيج الموج المنتظم سمعت، كجواب، الزمن الطويل يهمس لها بأنه ليس عدونا بل معلمنا الأكثر صبرًا."
      ],
      [
       "On l'appelle toujours, dans les revues et les écoles, la cartographe des mers disparues. Elle corrige en souriant : « Je cartographie surtout ce qui demeure : notre capacité à comprendre, et donc à choisir. » Ses atlas continuent de circuler, annotés par des mains inconnues, comme elle l'avait souhaité. Car une carte, au fond, n'appartient pas à celui qui la dessine, mais à ceux qui, en la lisant, décident du chemin qu'ils prendront ensuite, sur une Terre qui, elle, n'a jamais cessé de bouger.",
@@ -2419,7 +2419,7 @@ window.MF_LIBRARY=window.MF_LIBRARY||{};Object.assign(window.MF_LIBRARY,{
      ],
      [
       "Il forma un apprenti, Théo, jeune homme impatient que les écrans avaient rendu incapable d'attendre quoi que ce soit. Les premiers mois furent rudes : Théo voulait aller vite, Samuel exigeait de démonter lentement, de nommer chaque pièce, d'écouter le tic-tac comme on écoute une respiration. Peu à peu, le jeune homme découvrit un plaisir nouveau, celui des gestes précis et du temps qui ne se laisse pas compresser. « Tu n'apprends pas un métier, lui dit Samuel un soir, tu apprends une manière d'être au monde. »",
-      "درّب متدربًا، تيو، شابًا نفد صبره جعلته الشاشات عاجزًا عن انتظار أي شيء. كانت الأشهر الأولى قاسية: أراد تيو السرعة وطلب صموئيل الفك ببطء وتسمية كل قطعة وسماع التكتكة كتنفس. اكتشف الشاب شيئًا فشيئًا متعة جديدة: حركات دقيقة وزمن لا يُضغط. قال له صموئيل ذات مساء: «لا تتعلم مهنة بل طريقة وجود في العالم»."
+      "درّب متدربًا، تيو، شابًا نافد الصبر جعلته الشاشات عاجزًا عن انتظار أي شيء. كانت الأشهر الأولى قاسية: أراد تيو أن يسرع، وطلب صموئيل الفك ببطء، وتسمية كل قطعة، وسماع التكتكة كما يُسمع التنفس. اكتشف الشاب شيئًا فشيئًا متعة جديدة: متعة الحركات الدقيقة والزمن الذي لا يقبل الضغط. قال له صموئيل ذات مساء: «أنت لا تتعلم مهنة، بل طريقة في الوجود في العالم»."
      ],
      [
       "La municipalité, soucieuse de patrimoine, proposa de classer l'atelier et d'en faire un musée vivant, avec visites guidées et subventions. Samuel hésita, craignant que la muséification ne tue ce qui faisait la valeur du lieu : son usage réel, quotidien, imparfait. Théo, devenu associé, veilla à ce que les réseaux sociaux racontent l'atelier sans le trahir, équilibre délicat qu'il apprit à tenir.",
@@ -2443,7 +2443,7 @@ window.MF_LIBRARY=window.MF_LIBRARY||{};Object.assign(window.MF_LIBRARY,{
      ],
      [
       "Un soir d'hiver, la femme au pendentif revint, des années après, accompagnée d'un homme qu'elle présenta en souriant comme « la suite de l'histoire ». Elle portait toujours le pendentif aux aiguilles figées, mais à côté, au poignet, une montre neuve, à l'heure exacte. Samuel comprit sans qu'elle ait besoin d'expliquer, et il nota dans son registre, à la page de 17 h 42, une simple mention : « Repassée, heureuse. » Certaines réparations, pensa-t-il, ne se font pas avec des outils, mais avec du temps, précisément.",
-      "ذات مساء شتاء عادت امرأة القلادة بعد سنوات برفقة رجل قدّمته مبتسمة «تكملة القصة». لبست دائمًا القلادة بالعقارب المجمدة لكن بجانبها على المعصم ساعة جديدة بالوقت الدقيق. فهم صموئيل دون حاجة شرح ودوّن في سجله عند صفحة 17:42 ملاحظة بسيطة: «عادت، سعيدة». فكر أن بعض الإصلاحات لا تتم بأدوات بل بالزمن تحديدًا."
+      "ذات مساء شتاء عادت صاحبة القلادة، بعد سنوات، برفقة رجل قدّمته مبتسمة بوصفه «تكملة القصة». كانت ما تزال تلبس القلادة ذات العقارب المجمدة، لكن بجانبها، على المعصم، ساعة جديدة بالوقت الدقيق. فهم صموئيل دون حاجة إلى شرح، ودوّن في سجله، عند صفحة 17:42، ملاحظة بسيطة: «عادت، سعيدة». فكر أن بعض الإصلاحات لا تتم بالأدوات، بل بالزمن تحديدًا."
      ],
      [
       "Samuel mourut un printemps, tranquillement, et l'horloge de sa cuisine, par un hasard que personne n'osa commenter, s'arrêta le même jour. Théo la laissa ainsi pendant un an, fidèle à l'enseignement de son maître, avant de la remettre en marche lors d'une petite cérémonie entre amis. Depuis, elle sonne les heures dans l'atelier, mêlant sa voix à celle des autres horloges, ni plus ni moins importante. Les clients qui demandent son histoire reçoivent cette réponse : « C'est l'horloge du patron. Elle nous rappelle de ne pas presser les gens. »",
@@ -2666,7 +2666,7 @@ window.MF_LIBRARY=window.MF_LIBRARY||{};Object.assign(window.MF_LIBRARY,{
     "paras": [
      [
       "Le théâtre des Amandiers allait fermer, et tout le monde le savait, sauf peut-être les affiches qui continuaient de promettre une saison prochaine. Faute de subventions, faute de public, faute, disait le directeur, d'une époque qui sache encore s'asseoir deux heures dans le noir pour écouter des mots. Hélène, la doyenne, âgée de soixante-dix-huit ans, y tenait le rôle principal avec une obstination qui forçait le respect.",
-      "كان مسرح اللوزيات سيغلق وعرف الجميع إلا ربما الملصقات التي واصلت الوعد بموسم مقبل. لقلة إعانات وجمهور وقلة عصر يعرف الجلوس ساعتين في الظلام لسماع كلمات كما قال المدير. أدت هيلين، العميدة البالغة ثمانية وسبعين عامًا الدور الرئيسي بعناد فرض الاحترام."
+      "كان مسرح اللوزيات سيغلق، وكان الجميع يعرف، إلا ربما الملصقات التي واصلت الوعد بموسم مقبل. لقلة الإعانات، ولقلة الجمهور، ولقلة، كما قال المدير، عصر يعرف أن يجلس ساعتين في الظلام ليستمع إلى كلمات. أدت هيلين، العميدة البالغة ثمانية وسبعين عامًا الدور الرئيسي بعناد فرض الاحترام."
      ],
      [
       "Hélène avait débuté sur cette scène à dix-sept ans, dans un rôle de servante qu'elle jouait avec un accent que le metteur en scène avait mis des mois à corriger. Depuis, elle avait tout joué : les reines et les mendiantes, les amoureuses et les folles, en français, parfois en italien, une fois même en silence, dans une pièce sans paroles qui avait fait pleurer la critique. Elle répétait donc, chaque jour, avec une rigueur de jeune première.",
@@ -2690,7 +2690,7 @@ window.MF_LIBRARY=window.MF_LIBRARY||{};Object.assign(window.MF_LIBRARY,{
      ],
      [
       "À une semaine de la première, Hélène tomba malade, une bronchite qui la cloua au lit et fit trembler toute la troupe. Le médecin exigea du repos, Karim envisagea de reporter, le directeur calcula ce qu'un report coûterait en billets remboursés. « Si je ne peux pas jouer, dit-elle, tu joueras mon rôle et le tien, et le théâtre comprendra. » Lina pleura, puis se mit au travail avec une détermination nouvelle.",
-      "قبل أسبوع من العرض الأول مرضت هيلين بالتهاب قصبات ألزمها الفراش وأرعب الفرقة. طلب الطبيب راحة وفكر كريم بالتأجيل وحسب المدير كلفة التأجيل تذاكر مستردة. قالت: «إن لم أستطع التمثيل ستلعبين دوري ودورك وسيفهم المسرح». بكت لينا ثم عملت بعزم جديد."
+      "قبل أسبوع من العرض الأول مرضت هيلين، التهاب قصبات ألزمها الفراش وجعل الفرقة كلها ترتجف. طلب الطبيب الراحة، وفكر كريم في التأجيل، وحسب المدير ما سيكلفه التأجيل من تذاكر مستردة. قالت: «إن لم أستطع التمثيل ستلعبين دوري ودورك وسيفهم المسرح». بكت لينا، ثم انكبت على العمل بعزم جديد."
      ],
      [
       "Elle guérit, lentement, et revint en répétition trois jours avant la première, amaigrie, les yeux brillants, refusant qu'on la ménage. La troupe l'accueillit par un silence, puis par des applaudissements qu'elle fit taire d'un geste agacé. Quelque chose était prêt, qui dépassait la pièce et la fermeture annoncée : une manière de dire adieu qui ressemblait à un commencement.",
@@ -2702,7 +2702,7 @@ window.MF_LIBRARY=window.MF_LIBRARY||{};Object.assign(window.MF_LIBRARY,{
      ],
      [
       "La pièce se termina sur la grand-mère transmettant à sa petite-fille une histoire inachevée, à charge pour elle de la continuer. Le rideau tomba, le silence dura quelques secondes, puis la salle se leva d'un bloc, applaudissant longuement, certains en pleurant sans s'en cacher. Elle ne dit rien, mais son sourire, fatigué et lumineux, disait l'essentiel : ce qui se transmet ne meurt pas, même lorsque les murs ferment.",
-      "انتهت المسرحية بالجدة تنقل لحفيدتها قصة غير مكتملة عليها مواصلتها. نزل الستار ودام الصمت ثواني ثم وقفت القاعة كتلة مصفقة طويلًا وبعضهم يبكي دون إخفاء. لم تقل شيئًا لكن ابتسامتها المتعبة المضيئة قالت الأساسي: ما يُنقل لا يموت حتى حين تغلق الجدران."
+      "انتهت المسرحية بالجدة تنقل إلى حفيدتها قصة غير مكتملة، على أن تواصلها هي. نزل الستار ودام الصمت بضع ثوانٍ، ثم وقفت القاعة كتلة واحدة مصفقة طويلًا، وبعضهم يبكي دون أن يخفي ذلك. لم تقل شيئًا لكن ابتسامتها المتعبة المضيئة قالت الأساسي: ما يُنقَل لا يموت، حتى حين تُغلق الجدران."
      ],
      [
       "Le succès fut tel que la municipalité, prise de court, accorda un sursis d'une saison, le temps d'étudier un projet de reprise en coopérative. Des spectateurs devinrent bénévoles, des entreprises locales mirent la main à la poche, et Karim présenta un programme où le théâtre accueillerait aussi des écoles, des ateliers, des débats. Lina, elle, signa son premier contrat professionnel, dans ce même théâtre qui avait failli disparaître.",
@@ -3819,7 +3819,7 @@ window.MF_LIBRARY=window.MF_LIBRARY||{};Object.assign(window.MF_LIBRARY,{
      ],
      [
       "Le sommeil et les rêves offrent, de leur côté, un laboratoire naturel de la conscience modifiée. Chaque nuit, nous perdons et retrouvons le monde, nous vivons des histoires impossibles que nous prenons, sur le moment, pour réelles. Les troubles de la conscience, du somnambulisme aux expériences de mort imminente, posent des questions analogues, entre neurologie et métaphysique. Ils nous rappellent que la conscience ordinaire, loin d'être un donné simple, est une construction fragile et réversible.",
-      "يوفر النوم والأحلام من جانبهما مختبرًا طبيعيًا للوعي المعدل. كل ليلة نفقد العالم ونستعيده ونعيش قصصًا مستحيلة نأخذها لحظتها حقيقية. تطرح اضطرابات الوعي من السير نومًا إلى تجارب قرب الموت أسئلة مشابهة بين طب أعصاب وميتافيزيقا. تذكّرنا أن الوعي العادي بعيدًا عن معطى بسيط بناء هش قابل للانعكاس."
+      "يوفر النوم والأحلام من جانبهما مختبرًا طبيعيًا للوعي المتحوّل. كل ليلة نفقد العالم ونستعيده ونعيش قصصًا مستحيلة نأخذها، في لحظتها، على أنها حقيقية. تطرح اضطرابات الوعي، من السير أثناء النوم إلى تجارب الاقتراب من الموت، أسئلة مشابهة بين طب الأعصاب والميتافيزيقا. تذكّرنا بأن الوعي العادي، بعيدًا عن أن يكون معطى بسيطًا، بناء هش قابل للانعكاس."
      ],
      [
       "Peut-être faut-il accepter que le mystère de la conscience ne se dissipera pas d'un coup, mais se déplacera à mesure que nos questions s'affineront. L'histoire des sciences montre que des problèmes réputés insolubles, de la vie à l'hérédité, ont fini par changer de forme avant de trouver des réponses partielles. En attendant, la conscience demeure ce lieu où la science, la philosophie, l'art et l'éthique se rencontrent nécessairement. La littérature, en particulier, explore depuis des siècles ce que les laboratoires peinent à mesurer : le flux intérieur, la mémoire involontaire, la présence à soi et aux autres. Proust, Woolf ou Ernaux sont, à leur manière, des chercheurs de la conscience.",
@@ -3911,7 +3911,7 @@ window.MF_LIBRARY=window.MF_LIBRARY||{};Object.assign(window.MF_LIBRARY,{
      ],
      [
       "La révolution industrielle a franchi un seuil en puisant dans les stocks fossiles, charbon puis pétrole et gaz, accumulés pendant des millions d'années. En deux siècles, l'humanité a libéré une puissance sans précédent, multipliant la production, les transports et l'espérance de vie. Mais cette abondance a reposé sur un malentendu : traiter comme un revenu ce qui n'était qu'un capital, et rejeter dans l'atmosphère le dioxyde de carbone correspondant. Le changement climatique est, en ce sens, la facture différée d'une énergie trop bon marché, dont les coûts ont été externalisés vers l'avenir et vers les plus pauvres.",
-      "عبرت الثورة الصناعية عتبة بالاغتراف من مخزونات أحفورية فحم ثم نفط وغاز تراكمت ملايين السنين. في قرنين حررت البشرية قوة بلا سابقة مضاعفة الإنتاج والنقل وأمل الحياة. لكن الوفرة قامت على سوء فهم: معاملة رأس مال كدخل ورمي ثاني أكسيد الكربون المقابل في الغلاف الجوي. تغير المناخ بهذا المعنى فاتورة مؤجلة لطاقة رخيصة أكثر من اللازم نُقلت تكاليفها إلى المستقبل والأفقر."
+      "تجاوزت الثورة الصناعية عتبة حين اغترفت من المخزونات الأحفورية، فحمًا ثم نفطًا وغازًا، تراكمت ملايين السنين. في قرنين أطلقت البشرية قوة لا سابقة لها، مضاعفةً الإنتاج والنقل وأمل الحياة. لكن الوفرة قامت على سوء فهم: معاملة ما لم يكن إلا رأس مال بوصفه دخلًا، وإلقاء ثاني أكسيد الكربون المقابل في الغلاف الجوي. تغير المناخ، بهذا المعنى، هو الفاتورة المؤجلة لطاقة أرخص مما ينبغي، نُقلت تكاليفها إلى المستقبل وإلى الأفقر."
      ],
      [
       "Sortir des énergies fossiles suppose donc bien plus qu'un changement de machines : c'est repenser l'habitat, la mobilité, l'alimentation et le travail. Les énergies renouvelables, solaire et éolienne en tête, sont devenues compétitives et progressent à un rythme que peu d'experts avaient prévu. Mais la question décisive reste politique : qui paie la transition, qui en profite, et comment accompagner les régions et les métiers qui vivent encore des énergies anciennes ?",
@@ -3923,7 +3923,7 @@ window.MF_LIBRARY=window.MF_LIBRARY||{};Object.assign(window.MF_LIBRARY,{
      ],
      [
       "La sobriété énergétique, longtemps confondue avec la privation, mérite d'être repensée comme un art de vivre mieux avec moins de gaspillage. Isoler un logement, rapprocher les services, concevoir des produits réparables, préférer le train à l'avion sur les courtes distances : ces gestes, additionnés, dessinent une autre prospérité. Ils supposent pourtant des infrastructures et des règles qui rendent le choix sobre facile, et non héroïque. On ne demande pas aux individus de compenser, par leur vertu, l'absence de transports publics ou de logements décents. La transition réussie sera collective ou ne sera pas.",
-      "يستحق الاعتدال الطاقي المخلوط طويلًا بالحرمان إعادة تفكير فن عيش أفضل بهدر أقل. عزل سكن وتقريب خدمات وتصميم منتجات قابلة للإصلاح وتفضيل قطار على طائرة لمسافات قصيرة: حركات مرسومة مجتمعة ازدهارًا آخر. تفترض مع ذلك بنى وقواعد تجعل خيار الاعتدال سهلًا لا بطوليًا. لا نطلب أفرادًا تعويض غياب نقل عام أو سكن لائق بفضيلتهم. سيكون الانتقال الناجح جماعيًا أو لن يكون."
+      "يستحق الاعتدال الطاقي، الذي خُلط طويلًا بالحرمان، أن يُعاد التفكير فيه بوصفه فن عيش أفضل بهدر أقل. عزل سكن وتقريب خدمات وتصميم منتجات قابلة للإصلاح وتفضيل قطار على طائرة لمسافات قصيرة: هذه الحركات، مجتمعة، ترسم ازدهارًا آخر. تفترض مع ذلك بنى تحتية وقواعد تجعل خيار الاعتدال سهلًا لا بطوليًا. لا نطلب من الأفراد أن يعوّضوا بفضيلتهم غياب النقل العام أو السكن اللائق. سيكون الانتقال الناجح جماعيًا أو لن يكون."
      ],
      [
       "Les pays du Sud, qui ont le moins contribué au réchauffement, en subissent déjà les effets les plus rudes et réclament, à juste titre, les moyens de leur propre développement. Leur donner accès à une énergie propre et abordable n'est pas une charité, mais une condition de justice et de stabilité mondiale. Les transferts de technologie, les financements climatiques et l'annulation de certaines dettes font partie de cette équation. À l'inverse, imposer des normes sans moyens reviendrait à punir deux fois ceux qui ont le moins profité de l'ère fossile. L'énergie révèle ainsi, crûment, l'état de nos solidarités.",
@@ -4053,7 +4053,7 @@ window.MF_LIBRARY=window.MF_LIBRARY||{};Object.assign(window.MF_LIBRARY,{
      ],
      [
       "En définitive, les avant-gardes nous lèguent moins des styles que des questions, et c'est là leur véritable héritage. Qu'est-ce qu'une œuvre, qui peut créer, pour qui, avec quels moyens, et au nom de quoi ? Chaque génération d'artistes, de critiques et de spectateurs doit y répondre à nouveaux frais, dans un monde que les précédents n'ont pas connu. Recommencer, en art comme ailleurs, n'est pas répéter : c'est prendre au sérieux ce que le passé nous a transmis, y compris ses erreurs, et oser, à partir de là, un geste que personne n'attendait. C'est à ce prix, fragile et joyeux, que l'art continue de nous apprendre à voir.",
-      "في النهاية تترك الطليعيات أسئلة أكثر من أساليب وهو إرثها الحقيقي. ما العمل ومن يستطيع الإبداع ولمن وبأي وسائل وباسم ماذا؟ يجب أن يجيب كل جيل فنانين ونقاد ومشاهدين من جديد في عالم لم يعرفه السابقون. البدء من جديد في الفن وغيره ليس تكرارًا: أخذ ما نقله الماضي بجدية بما فيه أخطاؤه والجرأة من هناك على حركة لم ينتظرها أحد. بهذا الثمن الهش المبهج يواصل الفن تعليمنا الرؤية."
+      "في النهاية، تترك لنا الطليعيات أسئلة أكثر مما تترك أساليب، وهذا هو إرثها الحقيقي. ما العمل ومن يستطيع الإبداع ولمن وبأي وسائل وباسم ماذا؟ يجب أن يجيب كل جيل من الفنانين والنقاد والمشاهدين من جديد، في عالم لم يعرفه السابقون. البدء من جديد، في الفن كما في غيره، ليس تكرارًا: إنه أخذ ما نقله الماضي بجدية، بما فيه أخطاؤه، والجرأة انطلاقًا من هناك على حركة لم ينتظرها أحد. بهذا الثمن، الهش والمبهج، يواصل الفن تعليمنا أن نرى."
      ]
     ],
     "vocab": [

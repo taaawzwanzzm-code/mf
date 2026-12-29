@@ -78,6 +78,8 @@ Build287 library paragraph alignment re-keys: en cap 5323 -> 5326 KB
 (longer corrected Arabic keys; lazy English only).
 Build288 English completion curricula short: en2 cap 1040 -> 1060 KB
 for 306 curricula + 22 misc short strings (lazy English only).
+Build289 library mid-ratio paragraph re-keys: en cap 5326 -> 5329 KB
+(longer corrected Arabic keys; lazy English only).
 Build276 broken-English round 6 (unbumped): en cap 5312 -> 5318 KB
 (+6 KB, the authorised maximum) for 17 complete retranslations of
 truncated 908-1100-char library texts; 31 long trap/grammar
@@ -116,7 +118,7 @@ CORE_CAP = 705 * KB  # build272 search audit: 700.7 KB (cap was 702 KB)
 # lazy giants below (both load on demand only, never on first paint).
 DATA_CAP = 1900 * KB
 DATA_EXCEPTIONS = {
-    "en.js": 5326 * KB,  # build276 round 6: 5317.7 KB after 17 complete library retranslations, partly funded by 31 tightened explanations; English-mode only (gzip ~1.71 MB) — split by level before growing
+    "en.js": 5329 * KB,  # build276 round 6: 5317.7 KB after 17 complete library retranslations, partly funded by 31 tightened explanations; English-mode only (gzip ~1.71 MB) — split by level before growing
     "en2.js": 1060 * KB,  # build283-288 English completion; build282 re-keys; build260 grammar/conjugation English re-keys (English-mode lazy only, never precached); cap was 552 KB
     "audio-map.js": 2120 * KB,  # build 177: 1914 KB (gzip ~665 KB)
 }
