@@ -392,7 +392,7 @@ window.MF_STAGE4=Object.assign(window.MF_STAGE4||{},{
  },
  "C2-6": {
   "titleFr": "La science et les modèles du réel",
-  "objective": "في نهاية الوحدة هتقدر تناقش منهج العلم وحدوده بدقة: الفرق بين الارتباط والسببية، ودور النموذج والمحاكاة، وتنقل كلام العلماء في الماضي بتوافق أزمنة كامل، وتستعمل الشرطي الماضي بصيغته الثانية الأدبية في سياقها الصحيح.",
+  "objective": "في نهاية الوحدة هتقدر تناقش منهج العلم وحدوده بدقة: الفرق بين الارتباط والسببية، ودور النموذج والمحاكاة، وتنقل كلام العلماء في الماضي بتوافق أزمنة كامل، وتستعمل الصيغة الشرطية الماضية بصيغته الثانية الأدبية في سياقها الصحيح.",
   "explain": "فخاخ العلم: corrélation ارتباط إحصائي، وcausalité علاقة سبب ونتيجة؛ الأولى لا تثبت التانية أبدًا لوحدها. وparadigme إطار نظري حاكم لعصر علمي عند كون، مش مجرد «مثال». وmodélisation بناء نموذج مبسّط للواقع، وsimulation تشغيل النموذج لاستكشاف سيناريوهات. وgravité جاذبية في الفيزياء، وقد تعني خطورة في سياق آخر (la gravité de la situation). وmutation تغيّر وراثي أو تحوّل عام، وgénome مجموع المادة الوراثية، مذكر. وneurone مذكر، وparticule مؤنث. وrelativité نظرية أينشتاين، مش «كل حاجة نسبية» بالمعنى العامي. وفي النقل: التوافق الكامل بيحترم لحظة الكلام الأصلية، مش لحظة النقل.",
   "vocab": {
    "paradigme": ["/pa.ʁa.diɡm/", "Un nouveau paradigme ne s’impose qu’après une longue crise.", "النموذج الإرشادي الجديد مش بيفرض نفسه إلا بعد أزمة طويلة."],
@@ -413,7 +413,7 @@ window.MF_STAGE4=Object.assign(window.MF_STAGE4||{},{
   },
   "grammar": {
    "title": "Concordance complète et conditionnel passé 2e forme",
-   "titleAr": "توافق الأزمنة الكامل والشرطي الماضي بصيغته الثانية الأدبية",
+   "titleAr": "توافق الأزمنة الكامل والصيغة الشرطية الماضية بصيغته الثانية الأدبية",
    "when": "في نقل الكلام بعد فعل ماضٍ (il a dit que...) بنرجّع الأزمنة درجة: présent → imparfait، passé composé → plus-que-parfait، futur → conditionnel présent، futur antérieur → conditionnel passé، impératif → de + مصدر أو subjonctif. الحقائق العلمية الثابتة ممكن تفضل في الحاضر: Il a rappelé que la lumière se propage dans le vide. وفي السرد الأدبي الرفيع، الـconditionnel passé بصيغته الثانية (شكله شكل subjonctif plus-que-parfait: j’eusse fait, il fût venu) بيحل محل الصيغة الأولى في جملة النتيجة: Si tu m’eusses écouté, tu eusses compris. استعماله في كلام عادي متكلّف جدًا؛ مكانه الرواية الكلاسيكية والنص الرفيع.",
    "form": "توافق: « Je publierai demain » → Il a dit qu’il publierait le lendemain. « J’ai fini » → qu’il avait fini. « Viens ! » → Il lui a dit de venir. ظروف الزمان بتتحول: aujourd’hui → ce jour-là، demain → le lendemain، hier → la veille، ici → là. صيغة ثانية: subjonctif imparfait من avoir/être + participe passé: j’eusse publié، elle fût venue، nous eussions compris. تركيبها الأدبي الكامل: Si + subjonctif plus-que-parfait، نتيجة بالصيغة الثانية: Si le modèle eût été exact, la simulation eût prévu l’écart. أما الحديث: Si le modèle avait été exact, la simulation aurait prévu l’écart.",
    "examples": [

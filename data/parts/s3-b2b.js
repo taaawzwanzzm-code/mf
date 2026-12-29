@@ -758,7 +758,7 @@ window.MF_STAGE3=Object.assign(window.MF_STAGE3||{},{
   },
   "grammar": {
    "title": "Révision et approfondissement : le conditionnel passé",
-   "titleAr": "مراجعة وتعمّق: الشرطي الماضي — فرضية فاتت وخبر غير مؤكد وندم",
+   "titleAr": "مراجعة وتعمّق: الصيغة الشرطية الماضية — فرضية فاتت وخبر غير مؤكد وندم",
    "when": "مراجعة وتعمّق صريحة: القاعدة دي اتشرحت أول مرة في وحدة 2 من نفس المستوى، وهنا بنثبّتها ونوسّعها في سياق وتركيز جديد، مش قاعدة جديدة من الصفر — لو الأساس مش ثابت ارجع لوحدة 2 الأول. ثلاث وظائف: (١) فرضية مستحيلة في الماضي: si + plus-que-parfait → conditionnel passé (لو كنت عرفت، كنت جيت). (٢) خبر غير مؤكد في الصحافة: le satellite aurait détecté... يعني «حسب مصادر، يُقال». (٣) ندم ولوم: j’aurais dû vérifier (كان لازم أتحقق)، tu aurais pu m’aider (كان ممكن تساعدني) — reproche مهذب بس حاد.",
    "form": "conditionnel présent من avoir أو être + participe passé: j’aurais fini، elle serait venue. المساعد والتوافق زي الـpassé composé. تركيبة الفرضية: Si + plus-que-parfait (j’avais su)، conditionnel passé (je serais venu). وبعد si ممنوع الـconditionnel تمامًا. للندم: j’aurais aimé / voulu + مصدر، وللّوم: tu aurais dû / pu + مصدر.",
    "examples": [

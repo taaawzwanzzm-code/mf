@@ -105,7 +105,7 @@ window.MF_STAGE4=Object.assign(window.MF_STAGE4||{},{
   },
   "grammar": {
    "title": "Le conditionnel journalistique",
-   "titleAr": "الشرطي الصحفي: نقل الخبر من غير تأكيده",
+   "titleAr": "الصيغة الشرطية الصحفية: نقل الخبر من غير تأكيده",
    "when": "الصحافة الفرنساوية بتستخدم الـconditionnel لنقل معلومة من مصدر من غير ما تتبناها: présent للحدث الجاري أو المستقبلي المزعوم (le ministre démissionnerait demain)، وpassé للحدث اللي حصل حسب المصدر (le romancier aurait copié un manuscrit). وظيفته الحذر ونسبة الكلام لمصدره، وغالبًا مع selon, d’après, aux dires de. لو المعلومة مؤكدة رسميًا، الصحفي بيستخدم الـindicatif، فاختيار الصيغة نفسه موقف من صدق الخبر.",
    "form": "Conditionnel présent: radical du futur + نهايات imparfait: il démissionnerait, ils annonceraient. Conditionnel passé: conditionnel من avoir/être + participe passé: il aurait annoncé, elle serait partie. صيغ ثابتة في الأخبار: aurait été aperçu (يُقال إنه شوهد)، serait en fuite، aurait l’intention de. وتنبيه: ده مش شرط si؛ مفيش فرضية، فيه مسافة من الخبر.",
    "examples": [

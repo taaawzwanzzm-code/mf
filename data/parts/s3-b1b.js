@@ -84,7 +84,7 @@ window.MF_STAGE3=Object.assign(window.MF_STAGE3||{},{
 },
 "B1-8":{
 "titleFr":"La culture et l’art",
-"objective":"في نهاية الوحدة هتقدر تتكلم عن الفن والأدب والمسرح، وتقترح وتنصح وتتمنى بالشرطي الحاضر، وتفهم أخبار الصحافة غير المؤكدة.",
+"objective":"في نهاية الوحدة هتقدر تتكلم عن الفن والأدب والمسرح، وتقترح وتنصح وتتمنى بالصيغة الشرطية الحاضرة، وتفهم أخبار الصحافة غير المؤكدة.",
 "explain":"الفخ الأكبر للمصريين: وضع الشرطي بعد si نفسها — بنقول Si j’avais le temps, j’irais au musée، مش si j’aurais. الشرطي بييجي في النتيجة مش في الشرط. وكمان في الصحافة الشرطي معناه معلومة غير مؤكدة: Le festival aurait lieu en juin يعني «يُقال إن المهرجان هيبقى في يونيو» مش خبر أكيد. واحفظ جنس الكلمات: une œuvre d’art، un chef-d’œuvre، la peinture.",
 "vocab":{
 "vie culturelle":["/vi kyl.ty.ʁɛl/","La vie culturelle du Caire est riche : musées, théâtres et concerts.","الحياة الثقافية في القاهرة غنية: متاحف ومسارح وحفلات."],
@@ -105,7 +105,7 @@ window.MF_STAGE3=Object.assign(window.MF_STAGE3||{},{
 },
 "grammar":{
 "title":"Révision et approfondissement : le conditionnel présent",
-"titleAr":"مراجعة وتعمّق: الشرطي الحاضر — اقتراح ونصيحة وخبر غير مؤكد",
+"titleAr":"مراجعة وتعمّق: الصيغة الشرطية الحاضرة — اقتراح ونصيحة وخبر غير مؤكد",
 "when":"مراجعة وتعمّق صريحة: القاعدة دي اتشرحت أول مرة في وحدة 1 من نفس المستوى، وهنا بنثبّتها ونوسّعها في سياق وتركيز جديد، مش قاعدة جديدة من الصفر — لو الأساس مش ثابت ارجع لوحدة 1 الأول. بنستخدمه للاقتراح المهذب (On pourrait visiter ce musée ?)، والنصيحة (Tu devrais lire ce roman)، والتمنّي (J’aimerais voir cette pièce)، والعتاب الخفيف (Tu pourrais faire attention !)، وفي الصحافة لمعلومة غير مؤكدة (Le musée fermerait en août = يُقال إنه هيقفل). وبعد si + imparfait في النتيجة الافتراضية.",
 "form":"أساس المستقبل (المصدر، والشاذ: être → ser-، avoir → aur-، aller → ir-، faire → fer-، pouvoir → pourr-، vouloir → voudr-، devoir → devr-، savoir → saur-، venir → viendr-، voir → verr-) + نهايات imparfait: je -ais، tu -ais، il -ait، nous -ions، vous -iez، ils -aient. مثال: visiter → je visiterais / pouvoir → nous pourrions.",
 "examples":[
@@ -116,11 +116,11 @@ window.MF_STAGE3=Object.assign(window.MF_STAGE3||{},{
 "mistakes":[
 {"w":"Si j’aurais le temps, je visiterais le musée.","r":"Si j’avais le temps, je visiterais le musée.","why":"بعد si بنستخدم imparfait (j’avais)، والشرطي بييجي في النتيجة بس (je visiterais)."},
 {"w":"Je voudrais que tu viens avec moi au théâtre.","r":"Je voudrais que tu viennes avec moi au théâtre.","why":"بعد voudrais que بييجي subjonctif: que tu viennes."},
-{"w":"Le ministre viendrait demain, c’est sûr et certain.","r":"Le ministre viendrait demain, selon la presse.","why":"الشرطي الصحفي معناه خبر غير مؤكد، فمينفعش نقول بعده إنه أكيد مية في المية."}
+{"w":"Le ministre viendrait demain, c’est sûr et certain.","r":"Le ministre viendrait demain, selon la presse.","why":"الصيغة الشرطية الصحفية معناه خبر غير مؤكد، فمينفعش نقول بعده إنه أكيد مية في المية."}
 ],
 "quiz":[
-{"q":"___ -tu m’aider à choisir un roman ? (pouvoir — demande polie)","o":["Peux", "Pourrais", "Pourras", "Pourrait"],"a":1,"why":"الطلب المهذب بالشرطي: Pourrais-tu...؟"},
-{"q":"Si nous avions des billets, nous ___ au spectacle.","o":["irons", "allions", "irions", "iriez"],"a":2,"why":"si + imparfait → نتيجة بالشرطي: nous irions."}
+{"q":"___ -tu m’aider à choisir un roman ? (pouvoir — demande polie)","o":["Peux", "Pourrais", "Pourras", "Pourrait"],"a":1,"why":"الطلب المهذب بالصيغة الشرطية: Pourrais-tu...؟"},
+{"q":"Si nous avions des billets, nous ___ au spectacle.","o":["irons", "allions", "irions", "iriez"],"a":2,"why":"si + imparfait → نتيجة بالصيغة الشرطية: nous irions."}
 ,{"q":"Téléphone-moi avant que je ___.","o":["pars","partirai","parte","parti"],"a":2,"why":"avant que + subjonctif: avant que je parte."}]
 },
 "dialogue":[
@@ -138,24 +138,24 @@ window.MF_STAGE3=Object.assign(window.MF_STAGE3||{},{
 "ar":"الحياة الثقافية لأي مدينة مش بتتلخص في متاحفها. في القاهرة زي باريس، الناس بتقرأ روايات وبتسمع شعر وبتروح تشوف مسرحيات. كل فنان بيحكي عصره بطريقته: الرسام بألوانه، والشاعر بكلماته، والمخرج بكاميرته. حماية التراث معناها حماية ذاكرة شعب وتقاليده. لو أخدنا وقت أكتر للثقافة، كنا فهمنا غيرنا ونفسنا أحسن. ومين عارف؟ التحفة الجاية يمكن تتولد في حيّك."
 },
 "writing":{
-"prompt":"اكتب ٦ جمل بالفرنساوي عن عمل فني أو كتاب بتحبه، واقترح على صاحبك يزور معرض أو يشوف عرض معاك. استخدم الشرطي الحاضر في الاقتراح والتمنّي.",
+"prompt":"اكتب ٦ جمل بالفرنساوي عن عمل فني أو كتاب بتحبه، واقترح على صاحبك يزور معرض أو يشوف عرض معاك. استخدم الصيغة الشرطية الحاضرة في الاقتراح والتمنّي.",
 "model":"J’aimerais vous parler d’un roman que j’adore depuis mon enfance. L’auteur raconte la vie d’une famille avec beaucoup de poésie. À mon avis, c’est un chef-d’œuvre de la littérature arabe. Samedi, on pourrait visiter l’exposition de peinture au centre-ville. Tu devrais venir avec moi, tu aimerais sûrement les tableaux. Si nous avions le temps, nous irions aussi voir une pièce de théâtre le soir."
 },
 "exercises":[
 {"q":"ما معنى <span class=\"fr\" lang=\"fr\">un chef-d’œuvre</span>؟","options":["عرض مسرحي","تحفة فنية","معرض","تقليد"],"answer":1,"why":"un chef-d’œuvre معناها تحفة فنية، عمل استثنائي."},
 {"q":"إزاي تقول «مسرحية» بالفرنساوي؟","options":["une exposition","un spectacle","une pièce de théâtre","une peinture"],"answer":2,"why":"المسرحية هي une pièce de théâtre، أما العرض عمومًا فهو un spectacle."},
 {"q":"<span class=\"fr\" lang=\"fr\">Si j’avais de l’argent, j’___ ce tableau.</span>","options":["achèterait","achèterais","achetais"],"answer":1,"why":"si + imparfait → شرطي في النتيجة: j’achèterais."},
-{"q":"<span class=\"fr\" lang=\"fr\">Tu ___ lire ce poète, il est magnifique. (devoir — conseil)</span>","options":["devrait","devrais","devras"],"answer":1,"why":"النصيحة المهذبة بالشرطي: tu devrais."},
+{"q":"<span class=\"fr\" lang=\"fr\">Tu ___ lire ce poète, il est magnifique. (devoir — conseil)</span>","options":["devrait","devrais","devras"],"answer":1,"why":"النصيحة المهذبة بالصيغة الشرطية: tu devrais."},
 {"q":"كلمة <span class=\"fr\" lang=\"fr\">œuvre d’art</span> مذكر ولا مؤنث؟","options":["مذكر","مؤنث"],"answer":1,"why":"بنقول une œuvre d’art، فهي مؤنث رغم إن chef-d’œuvre مذكر."},
 {"q":"في الحوار، إيه الخبر غير المؤكد؟","options":["المعرض يوم السبت","المخرج هيبقى في المهرجان","التذاكر خلصت","المسرحية اتلغت"],"answer":1,"why":"قال: le réalisateur... serait au festival، والشرطي هنا خبر غير مؤكد."},
 {"q":"حسب القراءة، حماية التراث معناها إيه؟","options":["بناء متاحف جديدة","حماية ذاكرة الشعب وتقاليده","بيع الأعمال الفنية","ترجمة الروايات"],"answer":1,"why":"النص بيقول: Protéger le patrimoine, c’est protéger la mémoire d’un peuple et ses traditions."},
 {"q":"أي جملة صح؟","options":["Si tu viendrais, on irait au musée.","Si tu venais, on irait au musée.","Si tu viens, on irait au musée hier."],"answer":1,"why":"si + imparfait (venais) → شرطي (on irait)."},
-{"q":"<span class=\"fr\" lang=\"fr\">Selon la radio, le concert ___ lieu vendredi. (avoir — information non confirmée)</span>","options":["auront","aurait","avait"],"answer":1,"why":"الخبر الصحفي غير المؤكد بالشرطي: aurait lieu."},
+{"q":"<span class=\"fr\" lang=\"fr\">Selon la radio, le concert ___ lieu vendredi. (avoir — information non confirmée)</span>","options":["auront","aurait","avait"],"answer":1,"why":"الخبر الصحفي غير المؤكد بالصيغة الشرطية: aurait lieu."},
 {"q":"مين اللي بيصوّر الأفلام؟","options":["le poète","le réalisateur","le peintre","l’artiste de théâtre"],"answer":1,"why":"المخرج هو le réalisateur."},
 {"q":"<span class=\"fr\" lang=\"fr\">On ___ visiter le musée ensemble ? (pouvoir — suggestion)</span>","options":["pourront","pourrait","pourra"],"answer":1,"why":"الاقتراح المهذب: On pourrait...؟"},
 {"q":"إيه الفرق بين <span class=\"fr\" lang=\"fr\">roman</span> و<span class=\"fr\" lang=\"fr\">poésie</span>؟","options":["الرواية نثر طويل والشعر كلام موزون ومكثف","الاتنين نفس الحاجة","الرواية للرسم والشعر للسينما","الشعر أطول من الرواية دايمًا"],"answer":0,"why":"le roman رواية نثرية، وla poésie شعر."},
 {"type":"input","q":"اكتب بالفرنساوي كلمة معناها «التراث» (من غير أداة التعريف):","accept":["patrimoine","le patrimoine"],"why":"الإجابة: le patrimoine /pa.tʁi.mwan/."},
-{"type":"input","q":"كمّل بالشرطي: <span class=\"fr\" lang=\"fr\">Je ___ voir cette exposition. (aimer — souhait)</span> — اكتب الفعل بس:","accept":["aimerais"],"why":"التمنّي بالشرطي: j’aimerais."},
+{"type":"input","q":"كمّل بالصيغة الشرطية: <span class=\"fr\" lang=\"fr\">Je ___ voir cette exposition. (aimer — souhait)</span> — اكتب الفعل بس:","accept":["aimerais"],"why":"التمنّي بالصيغة الشرطية: j’aimerais."},
 {"q":"اسمع واختر الكلمة اللي سمعتها:","options":["la peinture","la ceinture","la voiture","la lecture"],"answer":0,"why":"الكلمة هي la peinture ومعناها الرسم / اللوحة.","audioBase":"peinture"}
 ]
 },
@@ -232,7 +232,7 @@ window.MF_STAGE3=Object.assign(window.MF_STAGE3||{},{
 {"q":"<span class=\"fr\" lang=\"fr\">Tu peux venir, à condition que tu ___ prêt à six heures.</span>","options":["es","sois","seras"],"answer":1,"why":"à condition que + subjonctif: que tu sois prêt."},
 {"q":"<span class=\"fr\" lang=\"fr\">Prends un manteau, au cas où il ___ froid.</span>","options":["feront","ferait","fait"],"answer":1,"why":"au cas où + شرطي: au cas où il ferait froid."},
 {"type":"input","q":"اكتب بالفرنساوي كلمة معناها «مغامرة» (من غير أداة التعريف):","accept":["aventure","une aventure","l’aventure","l'aventure"],"why":"الإجابة: une aventure /a.vɑ̃.tyʁ/."},
-{"type":"input","q":"كمّل: <span class=\"fr\" lang=\"fr\">Si nous avions le temps, nous ___ la vieille ville. (explorer)</span> — اكتب الفعل بالشرطي بس:","accept":["explorerions"],"why":"si + imparfait → شرطي: nous explorerions."},
+{"type":"input","q":"كمّل: <span class=\"fr\" lang=\"fr\">Si nous avions le temps, nous ___ la vieille ville. (explorer)</span> — اكتب الفعل بالصيغة الشرطية بس:","accept":["explorerions"],"why":"si + imparfait → شرطي: nous explorerions."},
 {"q":"اسمع واختر الكلمة اللي سمعتها:","options":["atterrir","attirer","atterrer","attendre"],"answer":0,"why":"الكلمة هي atterrir ومعناها يهبط (الطيارة تنزل).","audioBase":"atterrir"}
 ]
 },

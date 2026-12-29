@@ -105,7 +105,7 @@ vocab:{
 },
 grammar:{
 title:"Le conditionnel passé",
-titleAr:"الشرطي الماضي (الندم، اللوم، والفرضية الماضية)",
+titleAr:"الصيغة الشرطية الماضية (الندم، اللوم، والفرضية الماضية)",
 when:"ليه تلات استخدامات أساسية في B2: الندم على ما لم يحدث (j’aurais dû étudier)، اللوم المهذب أو القاسي (tu aurais pu m’appeler !)، ونتيجة شرط ماضٍ لم يتحقق (si tu avais économisé, tu aurais acheté la maison). كمان بيعبّر عن معلومة غير مؤكدة في الصحافة: le ministre aurait démissionné.",
 form:"avoir أو être في الـ conditionnel présent + participe passé: j’aurais fini, tu serais parti, nous aurions investi. اختيار المساعد والتوافق زي الـ passé composé. القاعدة الذهبية للشرط الماضي: si + plus-que-parfait في جملة الشرط، وconditionnel passé في النتيجة: si j’avais su, je n’aurais pas investi. وممنوع الـ conditionnel بعد si مباشرة. أفعال مفيدة للندم: j’aurais dû + infinitif (كان لازم)، j’aurais pu (كان ممكن)، j’aurais aimé (كنت أتمنى).",
 examples:[
