@@ -1,5 +1,5 @@
 'use strict';
-const MF_BUILD=259;
+const MF_BUILD=260;
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 /* Arabic text with French verb endings (-er/-ir/-re): isolate LTR so
@@ -3539,7 +3539,7 @@ venir:'je viens / nous venons / ils viennent، والمستقبل je viendrai، 
 devoir:'je dois / nous devons / ils doivent، واسم المفعول dû بعلامة ^ عشان يفرق عن du.',
 savoir:'je sais، والمستقبل je saurai، والمنصوب que je sache، والأمر sache !',
 prendre:'je prends / nous prenons / ils prennent (n بتتضاعف)، واسم المفعول pris.',
-mettre:'je mets / il met من غير t في الآخر، وnous mettons بـ t مضاعفة، واسم المفعول mis.',
+mettre:'je mets / il met بـ t واحدة من غير s، وnous mettons بـ t مضاعفة، واسم المفعول mis.',
 dire:'vous dites شاذة (مش disez)، واسم المفعول dit.',
 voir:'je vois / nous voyons / ils voient، والمستقبل je verrai بـ r مضاعفة.',
 connaître:'je connais / nous connaissons، وعلامة ^ في il connaît، واسم المفعول connu.',
@@ -3602,12 +3602,12 @@ Object.entries(VERB_BASE).forEach(([v,d])=>{
   condpasse:withParts('condpasse',auxOf('conditionnel')),
   subjpasse:withParts('subjpasse',auxOf('subjonctif'))}});
 const TENSES={present:['المضارع','Présent','A1','للحاضر والعادة اليومية والحقائق العامة.'],
- imperatif:['الأمر','Impératif','A1','للطلب والأمر والنصيحة من غير ضمير: Parle ! / Parlons ! / Parlez ! — أفعال -er بتشيل الـ s في المفرد (parle مش parles)، وaller أمرها va.'],
+ imperatif:['صيغة الأمر','Impératif','A1','للطلب والأمر والنصيحة من غير ضمير: Parle ! / Parlons ! / Parlez ! — أفعال -er بتشيل الـ s في المفرد (parle مش parles)، وaller أمرها va وouvrir أمرها ouvre.'],
  passe:['الماضي المركب','Passé composé','A2','لحدث خلص في الماضي: avoir أو être في المضارع + اسم المفعول (participe passé). أفعال الحركة زي aller وvenir وpartir بتاخد être واسم المفعول بيتفق مع الفاعل (allé / allée / allés).'],
  imparfait:['الماضي الناقص','Imparfait','A2','للوصف والعادات في الماضي: جذر nous في المضارع + نهايات -ais, -ais, -ait, -ions, -iez, -aient. الاستثناء الوحيد être: j’étais.'],
  futur:['المستقبل البسيط','Futur simple','A2','للي هيحصل بعدين: جذر المستقبل + نهايات -ai, -as, -a, -ons, -ez, -ont.'],
- conditionnel:['الشرطي','Conditionnel présent','B1','للطلب المؤدب والافتراض: جذر المستقبل + نهايات الماضي الناقص. Je voudrais = عايز من فضلك.'],
- subjonctif:['المنصوب','Subjonctif présent','B1','بعد il faut que و je veux que والتعبير عن ضرورة أو رغبة أو شك: جذر ils في المضارع + نهايات -e, -es, -e, -ions, -iez, -ent.'],
+ conditionnel:['الشرطي الحاضر','Conditionnel présent','B1','للطلب المؤدب والافتراض: جذر المستقبل + نهايات الماضي الناقص. Je voudrais = عايز من فضلك.'],
+ subjonctif:['صيغة المنصوب','Subjonctif présent','B1','بعد il faut que و je veux que والتعبير عن ضرورة أو رغبة أو شك: جذر ils في المضارع + نهايات -e, -es, -e, -ions, -iez, -ent، ما عدا أفعال شاذة زي être (sois) وavoir (aie) وfaire (fasse) وpouvoir (puisse) وsavoir (sache).'],
  plusque:['الماضي التام','Plus-que-parfait','B1','لحدث حصل قبل حدث تاني في الماضي: avoir/être في الماضي الناقص + اسم المفعول. J’avais déjà mangé quand il est arrivé.'],
  futurant:['المستقبل التام','Futur antérieur','B1','لحدث هيكون خلص قبل لحظة في المستقبل: avoir/être في المستقبل + اسم المفعول. Quand tu arriveras, j’aurai fini. (تقديم في B1 وبيتثبّت في B2.)'],
  condpasse:['الشرطي الماضي','Conditionnel passé','B2','للندم والافتراض في الماضي: avoir/être في الشرطي + اسم المفعول. J’aurais voulu venir = كنت عايز آجي (وما حصلش).'],
@@ -4821,7 +4821,7 @@ function viewProfile(){
   if(!name){toast('اكتب اسمك الأول');input.focus();return}
   btn.disabled=true;btn.textContent='بيحفظ…';
   const bioInput=$('#profileBio');
-  (A.updateProfileFields?A.updateProfileFields(name,bioInput?bioInput.value:''):A.updateName(name))
+  (A.updateProfileFields?A.updateProfileFields(name,pd&&bioInput?bioInput.value:undefined):A.updateName(name))
    .then(r=>{toast(r==='queued'?'اتحفظ على الجهاز وهيتزامن لما النت يرجع':'ملفك الشخصي اتحفظ');if(location.hash==='#/profile')router()})
    .catch(()=>{btn.disabled=false;btn.textContent='حفظ الملف الشخصي';toast('الملف ما اتحفظش، جرب تاني')})};
  const photoInput=$('#profilePhoto');
@@ -4935,8 +4935,9 @@ function viewProfile(){
  const del=$('#deleteAccount');
  if(del)del.onclick=()=>{
   if(!A.deleteAccount){toast('حذف الحساب بيتم تجهيزه دلوقتي، جرب كمان شوية');return}
-  if(!confirm('متأكد إنك عايز تحذف حسابك نهائيًا؟ تقدمك وملفك هيتمسحوا ومش هيترجعوا.'))return;
-  if(prompt('اكتب كلمة «حذف» للتأكيد النهائي:')!=='حذف'){toast('اتلغى حذف الحساب');return}
+  const enDel=siteLang==='en';
+  if(!confirm(enDel?'Delete your account permanently? Your progress and profile will be erased and cannot be restored.':'متأكد إنك عايز تحذف حسابك نهائيًا؟ تقدمك وملفك هيتمسحوا ومش هيترجعوا.'))return;
+  if(prompt(enDel?'Type DELETE to confirm:':'اكتب كلمة «حذف» للتأكيد النهائي:')!==(enDel?'DELETE':'حذف')){toast('اتلغى حذف الحساب');return}
   del.disabled=true;del.textContent='بنحذف حسابك… هيطلب منك تأكيد حساب Google';
   A.deleteAccount().then(()=>{location.hash='#/home';router()})
    .catch(e=>{del.disabled=false;del.textContent='حذف حسابي نهائيًا';
@@ -4952,8 +4953,10 @@ function viewProfile(){
      ?'المتصفح منع نافذة Google — اسمح بالنوافذ المنبثقة وحاول تاني'
      :e&&e.code==='auth/network-request-failed'
      ?'النت قطع أثناء الحذف. جرب تاني'
+     :e&&(e.code==='auth/user-mismatch'||e.code==='auth/requires-recent-login'||e.message==='user-mismatch')
+     ?(siteLang==='en'?'Choose the same Google account to confirm deletion':'اختار نفس حساب Google عشان تأكد الحذف')
      :'الحذف ما تمش، وحسابك زي ما هو. جرب تاني')})};
- wireCertificate(main);wireGraduateOptIn(A,bio);
+ wireCertificate(main);wireGraduateOptIn(A,pd?bio:undefined);
 }
 function devSocialsHTML(){return `<div class="dev-socials" role="group" aria-label="روابط المطوّر">
   <a class="social-btn wa dev-social-btn" href="https://wa.me/201094328190" target="_blank" rel="noopener" aria-label="واتساب محمود عصام" title="WhatsApp"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.6-6.1c-.3-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.6-1.3a.5.5 0 0 0 0-.5L9.5 8c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.5.1-.7.3-.9.9-1.1 2.2-.2 3.9a11.6 11.6 0 0 0 4.5 4c1.7.8 2.4.9 3.2.7.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2 0-.1-.2-.2-.4-.3z"/></svg></a>
@@ -5060,7 +5063,7 @@ function contactUnread(c,uid){
 function ageConsentOK(){return store.get('ageConsent18',false)===true}
 function ensureAgeConsent(){
  if(ageConsentOK())return true;
- const ok=confirm('التواصل بالمحادثة أو الفيديو متاح فقط لمن عمره 18 سنة أو أكثر.\n\nبالضغط على «موافق» أنت بتقر إن عمرك 18 سنة أو أكثر. لو عمرك أقل من 18، اضغط «إلغاء» وكمّل تعلمك في الدروس عادي.');
+ const ok=confirm(siteLang==='en'?'Chat and video contact is only for people aged 18 or over.\n\nBy pressing OK you declare that you are 18 or over. If you are under 18, press Cancel and keep learning in the lessons.':'التواصل بالمحادثة أو الفيديو متاح فقط لمن عمره 18 سنة أو أكثر.\n\nبالضغط على «موافق» أنت بتقر إن عمرك 18 سنة أو أكثر. لو عمرك أقل من 18، اضغط «إلغاء» وكمّل تعلمك في الدروس عادي.');
  if(ok)store.set('ageConsent18',true);
  return ok}
 function viewGraduates(){
@@ -5359,7 +5362,7 @@ function viewMessages(selectedId){
      <button type="button" class="btn ghost danger" id="callEnd" hidden>إنهاء المكالمة</button></p>
     </section>`:''}
    <div class="msg-thread" id="msgThread" aria-live="polite">
-    <p class="muted">${c.status==='approved'||readOnly?'بنحمّل الرسائل…':'الرسائل هتتفتح بعد موافقة الخريج.'}</p>
+    <p class="muted">${c.status!=='pending'||readOnly?'بنحمّل الرسائل…':'الرسائل هتتفتح بعد موافقة الخريج.'}</p>
    </div>
    ${!readOnly&&c.status==='approved'?`<form class="msg-composer" id="msgComposer">
      <textarea id="msgInput" rows="1" maxlength="1000" placeholder="اكتب رسالتك…" aria-label="رسالتك">${esc(draft)}</textarea>
@@ -5415,7 +5418,7 @@ function viewMessages(selectedId){
   if(end)end.onclick=()=>cleanupCall(true);
   if(msgUnsub)msgUnsub();msgUnsub=null;
   if(signalUnsub)signalUnsub();signalUnsub=null;
-  if(c.status==='approved'||readOnly){
+  if(c.status!=='pending'||readOnly){
    msgUnsub=A.watchMessages(c.id,msgs=>{
     const thread=$('#msgThread');if(!thread||!selected||selected.id!==c.id)return;
     const nearBottom=thread.scrollHeight-thread.scrollTop-thread.clientHeight<140;
@@ -6058,7 +6061,7 @@ function viewDashboard(){const done=Object.keys(state.done).length;
       :{attempts:0,best:0,sum:0,last:0})}
     if(parsed.gameBest&&typeof parsed.gameBest==='object'&&!Array.isArray(parsed.gameBest))
      store.set('gameBest',Object.fromEntries(Object.entries(parsed.gameBest)
-      .filter(([k,v])=>/^[\w-]{1,30}$/.test(k)&&Number.isFinite(+v))
+      .filter(([k,v])=>/^[\w-]{1,30}$/.test(k)&&Number.isFinite(+v)).slice(0,100)
       /* dictation best is out of 10 — 1000 showed «1000/10» forever */
       .map(([k,v])=>[k,Math.min(10,Math.max(0,Math.round(+v)))])));
     const sdd=parsed.srsDoneDay;

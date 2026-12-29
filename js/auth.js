@@ -63,18 +63,28 @@ function loadPublicProfile(){
        device used to overwrite a newer name edited elsewhere —
        only fill it when the public doc has none. */
     var patch={};
-    if(!publicProfile.name&&u.displayName)
+    /* Account audit: legacy/manual docs with oversized or wrong-typed
+       name/bio/photo made EVERY owner update fail publicOk() in the
+       rules — sanitize the fields the owner is allowed to fix. */
+    if(typeof publicProfile.name!=='string'||publicProfile.name.length>100)
+      patch.name=String(publicProfile.name||u.displayName||'').slice(0,100);
+    else if(!publicProfile.name&&u.displayName)
       patch.name=String(u.displayName).slice(0,100);
+    if(typeof publicProfile.bio!=='string'||publicProfile.bio.length>300)
+      patch.bio=String(publicProfile.bio||'').slice(0,300);
     var cached=cachedPhoto(uid);
-    if(publicProfile.photo&&publicProfile.photo.indexOf('data:')===0)cachePhoto(uid,publicProfile.photo);
+    if(publicProfile.photo&&typeof publicProfile.photo==='string'
+      &&publicProfile.photo.indexOf('data:')===0&&safePhoto(publicProfile.photo))
+      cachePhoto(uid,publicProfile.photo);
     else if(cached)patch.photo=cached;
-    else if(!publicProfile.photo&&u.photoURL)patch.photo=u.photoURL;
+    else if(!safePhoto(publicProfile.photo))patch.photo=safePhoto(u.photoURL||'');
     if(isDev(u)){patch.verified=true;patch.developer=true}
     var changed=Object.keys(patch).some(k=>{return publicProfile[k]!==patch[k]});
     publicProfile=Object.assign({},publicProfile,patch);
     if(!changed)return publicProfile; /* no Firestore write on plain entry */
     return FS().setDoc(publicRef(uid),patch,{merge:true}).then(()=>{return publicProfile});
-  }).then(()=>{if(publicProfile){flag('mf.bio',publicProfile.bio||null);
+  }).then(()=>{if(!user||user.uid!==uid)return publicProfile;
+    if(publicProfile){flag('mf.bio',publicProfile.bio||null);
       if(publicProfile.name)flag('mf.displayName',publicProfile.name)}
     render();return publicProfile}).catch(()=>{return publicProfile});
 }
@@ -136,6 +146,12 @@ function applyAuthUser(u){
   if(u&&user&&user.uid===u.uid){user=u;render();return}
   if(!u&&!user&&authStateKnown){render();return}
   authStateKnown=true;
+  /* Account audit: signing out must not leave the 18+ declaration,
+     bio or custom photo for the next person on this device (guest
+     progress itself stays, as designed). Initial signed-out load
+     has no `user`, so a guest's own declaration survives reloads. */
+  if(!u&&user){flag('mf.ageConsent18',null);flag('mf.bio',null);
+    flag('mf.customPhoto.'+user.uid,null)}
   /* Stage 95 partition: a different uid on this device must not
      inherit/merge the previous user's local progress. */
   if(u){var prevUid=getFlag('mf.lastUid');
@@ -148,7 +164,7 @@ function applyAuthUser(u){
   }
   user=u;publicProfile=null;verifyStatus=null;graduateProfile=null;
   flag('mf.signedIn',u?'1':null);flag('mf.isDev',u&&isDev(u)?'1':null);
-  flag('mf.displayName',u&&u.displayName?u.displayName:(u?getFlag('mf.displayName'):null));
+  flag('mf.displayName',u?(getFlag('mf.displayName')||u.displayName||null):null);
   render();
   try{window.dispatchEvent(new CustomEvent('mf:auth-changed'))}catch(e){}
   if(u){
@@ -166,7 +182,7 @@ function boot(){
   ]).then(m=>{
     var app=m[0].initializeApp(window.MF_FIREBASE);
     authMod={a:m[1],auth:m[1].getAuth(app),fs:m[2],db:m[2].getFirestore(app)};
-    authMod.auth.languageCode='ar';
+    authMod.auth.languageCode=getFlag('mf.sitelang')==='"en"'?'en':'ar';
     m[1].onAuthStateChanged(authMod.auth,applyAuthUser);
     /* Complete a redirect sign-in (iOS / popup-blocked fallback).
        getRedirectResult surfaces errors (e.g. unauthorized domain)
@@ -192,23 +208,36 @@ function localProgress(){
     if(v!=null)out[k]=v})}catch(e){}
   return out;
 }
+function parseObj(s){try{var v=JSON.parse(s||'{}');
+  return v&&typeof v==='object'&&!Array.isArray(v)?v:null}catch(e){return null}}
 function mergePron(rStr,lStr){
-  try{var r=JSON.parse(rStr||'{}'),l=JSON.parse(lStr||'{}');
+  /* Account audit: a corrupt local copy must never overwrite the
+     good remote one (the old catch returned localStr). */
+  var r=parseObj(rStr),l=parseObj(lStr);
+  if(!r)return lStr||rStr;if(!l)return rStr;
+  try{
     var n=(o,k,h)=>{var v=o&&+o[k];return Number.isFinite(v)?Math.min(h,Math.max(0,Math.round(v))):0};
     var ra=n(r,'attempts',1e6),la=n(l,'attempts',1e6),w=la>=ra?l:r;
     return JSON.stringify({attempts:Math.max(ra,la),best:Math.max(n(r,'best',100),n(l,'best',100)),
       sum:Math.max(n(r,'sum',1e8),n(l,'sum',1e8)),last:n(w,'last',100)});
-  }catch(e){return lStr||rStr}
+  }catch(e){return rStr}
 }
 function mergeGameBest(rStr,lStr){
+  var rp=parseObj(rStr),lp=parseObj(lStr);
+  if(!rp)return lStr||rStr;if(!lp)return rStr;
   try{var o={};
-    [JSON.parse(rStr||'{}'),JSON.parse(lStr||'{}')].forEach(src=>{
+    [rp,lp].forEach(src=>{
       if(src&&typeof src==='object'&&!Array.isArray(src))Object.keys(src).forEach(k=>{
         var v=+src[k];if(/^[\w-]{1,30}$/.test(k)&&Number.isFinite(v))
           o[k]=Math.max(o[k]||0,Math.min(1000,Math.max(0,Math.round(v))))})});
     return JSON.stringify(o);
-  }catch(e){return lStr||rStr}
+  }catch(e){return rStr}
 }
+function mergeEntry(m,k,a,b){
+  if(a&&b&&typeof a==='object'&&typeof b==='object')return false;
+  if(b&&typeof b==='object')m[k]=b;
+  else if(!a||typeof a!=='object')delete m[k];
+  return true}
 function mergeState(remoteStr,localStr){
   /* Progress must never be lost either way: union completed units /
      tests / SRS cards and keep the higher XP, whichever device synced
@@ -219,9 +248,14 @@ function mergeState(remoteStr,localStr){
      (idempotent re-sync; never sum, that double-counts one ledger).
      Other mf.* keys: local (this device) wins. */
   try{
-    var r=JSON.parse(remoteStr||'{}'), l=JSON.parse(localStr||'{}');
-    if(!r||typeof r!=='object'||Array.isArray(r))return localStr;
-    if(!l||typeof l!=='object'||Array.isArray(l))return remoteStr;
+    var r=parseObj(remoteStr), l=parseObj(localStr);
+    if(!l)return r?remoteStr:localStr;
+    if(!r)return localStr;
+    /* null/wrong-typed sub-maps (legacy/manual docs) used to crash
+       the merge into the local-only fallback, dropping remote XP */
+    [r,l].forEach(o=>{['done','tests','srs','certificates','writing',
+      'lessonDone','gates'].forEach(k=>{
+      if(!o[k]||typeof o[k]!=='object'||Array.isArray(o[k]))o[k]={}})})
     /* Stage 95 reset tombstone: the side with the newer reset wins
        outright, so reset/import is not undone by max/union merge. */
     if((+l.resetAt||0)>(+r.resetAt||0))return localStr;
@@ -257,7 +291,7 @@ function mergeState(remoteStr,localStr){
     m.tests=maxMap(r.tests,l.tests);
     m.srs=Object.assign({},r.srs||{});
     Object.keys(l.srs||{}).forEach(k=>{var a=m.srs[k],b=l.srs[k];
-      if(!a){m.srs[k]=b;return}
+      if(mergeEntry(m.srs,k,a,b))return
       var w=((+b.reps||0)>(+a.reps||0)||((+b.reps||0)===(+a.reps||0)&&(b.due||'')>(a.due||'')))?b:a,
           o=w===b?a:b;
       /* Round-19: the synced copy may be trimmed (ipa/audio dropped
@@ -268,7 +302,7 @@ function mergeState(remoteStr,localStr){
       if(!m.srs[k].audio&&o.audio)m.srs[k].audio=o.audio});
     m.certificates=Object.assign({},r.certificates||{});
     Object.keys(l.certificates||{}).forEach(k=>{var a=m.certificates[k],b=l.certificates[k];
-      if(!a){m.certificates[k]=b;return}
+      if(mergeEntry(m.certificates,k,a,b))return
       /* pct/date from the better result; the printed name from the
          newer name edit — equal-pct merges used to drop a just-edited
          (or cleared) name and resurrect the remote one */
@@ -278,7 +312,7 @@ function mergeState(remoteStr,localStr){
         {name:ns.name||'',nameAt:ns===b?nb:na})});
     m.writing=Object.assign({},r.writing||{});
     Object.keys(l.writing||{}).forEach(k=>{var a=m.writing[k],b=l.writing[k];
-      if(!a){m.writing[k]=b;return}
+      if(mergeEntry(m.writing,k,a,b))return
       var w=String(b.updated||'')>=String(a.updated||'')?b:a,o=w===b?a:b;
       m.writing[k]=Object.assign({},w);
       /* Round-19: same stamp, longer text wins — a trimmed synced
@@ -307,7 +341,7 @@ function mergeState(remoteStr,localStr){
     m.plan=r.plan&&l.plan?((+l.plan.updated||0)>=(+r.plan.updated||0)?l.plan:r.plan)
       :(l.plan||r.plan);
     return JSON.stringify(m);
-  }catch(e){return localStr||remoteStr}
+  }catch(e){return remoteStr||localStr}
 }
 var syncQueued=false,syncTrimToast=false,syncDirty=false,syncFailToast=false;
 function byteLen(s){return new Blob([s]).size}
@@ -356,7 +390,7 @@ function syncProgress(){
   var u=user,uid=u.uid;
   var ref=FS().doc(authMod.db,'mf_users',uid);
   return FS().getDoc(ref).then(snap=>{
-    if(!user||user.uid!==uid||deletingAccount)return null;
+    if(!user||user.uid!==uid||deletingAccount)return 'abort';
     var data=(snap.exists()&&snap.data())||{};
     var remoteAll=data.progress||{}, local=localProgress();
     var remote={};SYNC_KEYS.forEach(k=>{
@@ -415,7 +449,7 @@ function syncProgress(){
       photo:photo,progress:up,updatedAt:Date.now()})
       .then(()=>{if(trimmed&&!syncTrimToast){syncTrimToast=true;
         toast('تقدمك كبير: النسخة المتزامنة مختصرة، والكاملة على جهازك زي ما هي')}});
-  }).then(()=>{syncDirty=false;syncFailToast=false;
+  }).then(r=>{if(r==='abort')return;syncDirty=false;syncFailToast=false;
       if(!getFlag('mf.syncToastShown')){flag('mf.syncToastShown','1');toast('تقدمك اتحفظ في حسابك')}})
     .catch(e=>{
       /* Offline: getDoc rejects (no Firestore persistence), so the
@@ -469,7 +503,7 @@ function loadGIS(){
           window.google.accounts.id.renderButton(host,{
             type:'standard',theme:'outline',size:'large',
             text:'continue_with',shape:'rectangular',
-            logo_alignment:'center',locale:'ar',
+            logo_alignment:'center',locale:getFlag('mf.sitelang')==='"en"'?'en':'ar',
             width:Math.min(400,Math.max(260,host.clientWidth||320))});
           /* Swap only once Google's button actually rendered. */
           setTimeout(()=>{
@@ -536,7 +570,6 @@ document.addEventListener('visibilitychange',()=>{
 window.addEventListener('online',()=>{
   if(syncDirty&&user&&authMod&&!deletingAccount)syncProgress()});
 function signOut(){
-  closeMenus();
   var pending=null;
   if(syncTimer){clearTimeout(syncTimer);syncTimer=null;pending=syncProgress()}
   if(!authMod)return;
@@ -554,13 +587,6 @@ function signOut(){
   else doOut();
 }
 function initials(n){return [...(n||'؟').trim()][0]||'؟'}
-function closeMenus(){
-  document.querySelectorAll('.user-menu').forEach(menu=>{
-    menu.hidden=true;
-    var chip=menu.parentElement&&menu.parentElement.querySelector('.user-chip');
-    if(chip)chip.setAttribute('aria-expanded','false');
-  });
-}
 var _renderSig='';
 function render(){
   var slot=$('#authSlot');
@@ -571,24 +597,22 @@ function render(){
   /* Stage 64 (ready profile pattern): on the profile page itself the
      header avatar is redundant — hide it there, show it elsewhere. */
   if(slot)slot.hidden=(location.hash==='#/profile');
-  [slot].forEach(el=>{
-    if(!el)return;
-    if(user){
-      /* Stage 63: avatar ONLY in header — no name beside it;
-         tapping it opens the profile page. */
-      var dev=isDev(user);
-      el.innerHTML='<a class="user-chip'+(dev?' dev-chip':'')+'" href="#/profile" aria-label="الملف الشخصي'+(dev?' — المطوّر':'')+'">'
-        +(currentPhoto()?'<img src="'+esc(currentPhoto())+'" alt="" width="34" height="34" referrerpolicy="no-referrer">'
-                        :'<span class="user-ava" aria-hidden="true">'+esc(initials(displayName()))+'</span>')
+  if(slot){
+    if(user||getFlag('mf.signedIn')==='1'){
+      /* Stage 63/135: avatar ONLY in header; signed-in placeholder
+         (cached photo/name) never flashes the login button. */
+      var dev=user?isDev(user):getFlag('mf.isDev')==='1';
+      var photo=user?currentPhoto():safePhoto(cachedPhoto());
+      var name=user?displayName():getFlag('mf.displayName');
+      slot.innerHTML='<a class="user-chip'+(dev?' dev-chip':'')+'" href="#/profile" aria-label="الملف الشخصي'+(dev?' — المطوّر':'')+'">'
+        +(photo?'<img src="'+esc(photo)+'" alt="" width="34" height="34" referrerpolicy="no-referrer">'
+                        :'<span class="user-ava" aria-hidden="true">'+esc(initials(name))+'</span>')
         +(dev?devCrownHTML():'')+'</a>';
-    }else if(getFlag('mf.signedIn')==='1'){ /* Stage 135: signed-in placeholder even without cached photo (other device) — never flash login button */
-      var cdev=getFlag('mf.isDev')==='1';
-      el.innerHTML='<a class="user-chip'+(cdev?' dev-chip':'')+'" href="#/profile" aria-label="الملف الشخصي'+(cdev?' — المطوّر':'')+'">'+(safePhoto(cachedPhoto())?'<img src="'+esc(safePhoto(cachedPhoto()))+'" alt="" width="34" height="34" referrerpolicy="no-referrer">':'<span class="user-ava" aria-hidden="true">'+esc(initials(getFlag('mf.displayName')))+'</span>')+(cdev?devCrownHTML():'')+'</a>';
     }else{
-      el.innerHTML='<button type="button" class="login-btn">تسجيل الدخول</button>';
-      el.querySelector('.login-btn').addEventListener('click',openModal);
+      slot.innerHTML='<button type="button" class="login-btn">تسجيل الدخول</button>';
+      slot.querySelector('.login-btn').addEventListener('click',openModal);
     }
-  });
+  }
   var note=$('#authNote');
   if(note)note.hidden=configured();
   var gb=$('#googleBtn');
@@ -636,7 +660,7 @@ document.addEventListener('DOMContentLoaded',()=>{
     if(priv)priv.addEventListener('click',closeModal);
   }
   document.addEventListener('keydown',e=>{
-    if(e.key==='Escape'){closeModal();closeMenus();return}
+    if(e.key==='Escape'){closeModal();return}
     /* Focus trap: Tab cycles inside the open modal only. */
     if(e.key==='Tab'&&m&&!m.hidden){
       var f=focusables(m);if(!f.length)return;
@@ -645,10 +669,6 @@ document.addEventListener('DOMContentLoaded',()=>{
       else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus()}
       else if(!m.contains(document.activeElement)){e.preventDefault();first.focus()}
     }
-  });
-  document.addEventListener('click',e=>{
-    document.querySelectorAll('.user-menu').forEach(menu=>{
-      if(!menu.hidden&&!menu.parentElement.contains(e.target))closeMenus()});
   });
   /* Stage 50: Firebase loads ONLY on login tap, or on return visits of a
      signed-in user (mf.signedIn flag) — anonymous first paint pays zero.
@@ -679,22 +699,33 @@ document.addEventListener('DOMContentLoaded',()=>{
    Now the UI updates instantly, one merged write runs in background,
    and after 9s we report queued (Firestore syncs it when back). */
 function withTimeout(p,ms){return Promise.race([p,new Promise(r=>{setTimeout(()=>{r('queued')},ms||9000)})])}
-function updateProfileFields(name,bio){
-  name=String(name||'').trim().slice(0,60);bio=String(bio||'').trim().slice(0,300);
+function updateProfileFields(name,bio,tried){
+  name=String(name||'').trim().slice(0,60);
   if(!name)return Promise.reject(new Error('empty'));
-  if(publicProfile){publicProfile.name=name;publicProfile.bio=bio}
-  flag('mf.displayName',name);flag('mf.bio',bio||null);render();
+  /* Account audit: bio===undefined means the form rendered before
+     the public profile loaded (empty textarea) — preserve the saved
+     bio instead of wiping it, and do not let the stale Auth name in
+     that form overwrite a newer public name. */
+  if(bio==null&&!publicProfile&&user&&authMod&&!tried)
+    return loadPublicProfile().then(()=>{return updateProfileFields(
+      publicProfile&&publicProfile.name&&name===user.displayName
+        ?publicProfile.name:name,bio,1)});
+  if(bio!=null)bio=String(bio).trim().slice(0,300);
+  if(publicProfile){publicProfile.name=name;
+    if(bio!=null)publicProfile.bio=bio}
+  flag('mf.displayName',name);if(bio!=null)flag('mf.bio',bio||null);render();
   return boot().then(m=>{
     if(!user)throw new Error('signed-out');
     /* the public doc is authoritative; the Auth displayName is a
        secondary copy — its failure alone must not report the
        (already saved) profile edit as failed */
     var authP=m.a.updateProfile(user,{displayName:name}).catch(()=>{});
-    var pub=FS().setDoc(publicRef(user.uid),{name:name,bio:bio},{merge:true});
+    var patch={name:name};if(bio!=null)patch.bio=bio;
+    var pub=FS().setDoc(publicRef(user.uid),patch,{merge:true});
     return withTimeout(pub.then(()=>{return authP})).then(r=>{render();return r});
   });
 }
-function updateName(name){return updateProfileFields(name,publicProfile?publicProfile.bio:'')}
+function updateName(name){return updateProfileFields(name)}
 function updatePhoto(dataUrl){
   if(!dataUrl||dataUrl.length>180000||!/^data:image\/(jpeg|png|webp);base64,/.test(dataUrl))return Promise.reject(new Error('photo-size'));
   if(!publicProfile)publicProfile={name:displayName(),verified:isDev(user)};
@@ -705,7 +736,7 @@ function updatePhoto(dataUrl){
     if(!user)throw new Error('signed-out');
     cachePhoto(user.uid,dataUrl);
     return withTimeout(FS().setDoc(publicRef(user.uid),
-      {photo:dataUrl,name:String(displayName()||'').slice(0,100)},{merge:true}))
+      {photo:dataUrl},{merge:true}))
       .then(r=>{toast(r==='queued'?'صورتك اتحفظت وهتتزامن لما النت يرجع':'صورتك اتحدّثت');return dataUrl});
   });
 }
@@ -768,16 +799,6 @@ function rejectVerification(uid){
       .then(()=>{toast('طلب التوثيق اتلغى');return true});
   });
 }
-function updateBio(bio){
-  bio=String(bio||'').trim().slice(0,300);
-  if(publicProfile)publicProfile.bio=bio;
-  flag('mf.bio',bio||null);render();
-  return boot().then(()=>{
-    if(!user)throw new Error('signed-out');
-    return withTimeout(FS().setDoc(publicRef(user.uid),{bio:bio},{merge:true}))
-      .then(()=>{render();return bio});
-  });
-}
 /* Stage 138: MF graduates — opt-in public listing for B2+ only.
    Consent is explicit; contact is a link the graduate chooses to
    publish (never the account email). Removing consent deletes doc. */
@@ -791,17 +812,23 @@ function cleanContact(v){
 function publishGraduate(d){
   return boot().then(()=>{
     if(!user)throw new Error('signed-out');
+    /* Account audit: publishing before the public profile loaded
+       used a stale name and wiped the graduate bio with '' */
+    var pre=publicProfile?Promise.resolve():loadPublicProfile();
+    return pre.then(()=>{
+    if(!user)throw new Error('signed-out');
     if(!isVerified(user))throw new Error('not-verified');
     var level=['B2','C1','C2'].includes(d&&d.level)?d.level:'';
     var pct=Math.round(Math.min(100,Math.max(0,+(d&&d.pct)||0)));
     if(!level||pct<50)throw new Error('level');
     var doc={name:String(displayName()||'طالب MF').slice(0,100),
       photo:currentPhoto().slice(0,200000),level:level,pct:pct,
-      bio:String((d&&d.bio)||'').trim().slice(0,300),
+      bio:String(d&&d.bio!=null?d.bio:(publicProfile&&publicProfile.bio)||'').trim().slice(0,300),
       contact:cleanContact(d&&d.contact),consent:true,status:'pending',
       tip:String((d&&d.tip)||'').trim().slice(0,300),acceptChat:!(d&&d.acceptChat===false),acceptVideo:!(d&&d.acceptVideo===false),updatedAt:Date.now()};
     return withTimeout(FS().setDoc(gradRef(user.uid),doc)).then(r=>{
       graduateProfile=doc;toast(r==='queued'?'اتحفظ وهيتزامن لما النت يرجع':'طلبك اتبعت للإدارة للمراجعة');return doc});
+    });
   });
 }
 function unpublishGraduate(){
@@ -889,16 +916,23 @@ function requestContact(g,type,intro){
        even when the request is sent right after sign-in */
     return loadPublicProfile().then(()=>{
       if(!user||user.uid!==u.uid)throw new Error('signed-out');
+      /* Re-read the doc itself: the in-memory profile may carry a
+         cached photo whose patch write was denied/offline, and the
+         rules pin these fields to the stored doc exactly. */
+      return FS().getDoc(publicRef(u.uid)).then(snap=>{
+      if(!user||user.uid!==u.uid)throw new Error('signed-out');
+      var pd=snap.exists()?(snap.data()||{}):{};
       var now=Date.now();
       var doc={requesterUid:u.uid,graduateUid:g.uid,participants:[u.uid,g.uid],
         type:type,status:'pending',intro:String(intro||'').trim().slice(0,500),
-        requesterName:String((publicProfile&&publicProfile.name)||u.displayName||'طالب MF').slice(0,100),
-        requesterPhoto:String((publicProfile&&publicProfile.photo)||currentPhoto()).slice(0,200000),
+        requesterName:String(pd.name||'طالب MF').slice(0,100),
+        requesterPhoto:String(pd.photo||'').slice(0,200000),
         graduateName:String(g.name||'طالب MF').slice(0,100),
         graduatePhoto:String(g.photo||'').slice(0,200000),
         createdAt:now,updatedAt:now};
       return FS().addDoc(FS().collection(authMod.db,'mf_contact_requests'),doc)
         .then(ref=>{toast('طلبك اتبعت للخريج للموافقة');return Object.assign({id:ref.id},doc)});
+      });
     });
   });
 }
@@ -1138,7 +1172,7 @@ function fetchPublicProfile(uid){
   });
 }
 window.MF_AUTH={open:openModal,close:closeModal,queueSync:queueSync,user:()=>{return user},
-  signOut:signOut,updateName:updateName,updateProfileFields:updateProfileFields,updatePhoto:updatePhoto,updateBio:updateBio,developerProfile:fetchDeveloperProfile,isDev:isDev,isVerified:isVerified,
+  signOut:signOut,updateName:updateName,updateProfileFields:updateProfileFields,updatePhoto:updatePhoto,developerProfile:fetchDeveloperProfile,isDev:isDev,isVerified:isVerified,
   profileData:()=>{return publicProfile},photo:currentPhoto,
   requestVerification:requestVerification,verifyStatus:()=>{return verifyStatus},
   refreshVerify:()=>{return loadVerifyStatus(true)},listVerifyRequests:listVerifyRequests,

@@ -41,6 +41,8 @@ Build258 games/export/a11y/culture audit: en2 cap 545 -> 552 KB for
 games/export/culture English entries (lazy English only); precache
 cap 696 -> 702 KB and CORE now lists the four boot scripts sw.js
 actually precaches (offline theme/language/install capture).
+Build260 grammar/conjugation/account audit: en2 cap 552 -> 560 KB for
+grammar+conjugation English re-keys (lazy English only, gzip ~170 KB).
 """
 import pathlib, sys
 
@@ -67,7 +69,7 @@ CORE_CAP = 702 * KB  # build258: boot scripts counted in CORE (cap was 696 KB)
 DATA_CAP = 1900 * KB
 DATA_EXCEPTIONS = {
     "en.js": 5310 * KB,  # build 177: 5016 KB, English-mode only (gzip ~1.65 MB) — split by level before growing
-    "en2.js": 552 * KB,  # build258 games/export/culture English entries (English-mode lazy only, never precached); cap was 545 KB
+    "en2.js": 560 * KB,  # build260 grammar/conjugation English re-keys (English-mode lazy only, never precached); cap was 552 KB
     "audio-map.js": 2120 * KB,  # build 177: 1914 KB (gzip ~665 KB)
 }
 # Cloudflare Pages free plan: 20,000 files per site, 25 MiB per file.
