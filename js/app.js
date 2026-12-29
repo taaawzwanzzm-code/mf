@@ -1,5 +1,5 @@
 'use strict';
-const MF_BUILD=277;
+const MF_BUILD=278;
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 /* Arabic text with French verb endings (-er/-ir/-re): isolate LTR so
@@ -4002,11 +4002,7 @@ const PRON_NUM={0:'zero',1:'un',2:'deux',3:'trois',4:'quatre',5:'cinq',6:'six',
  7:'sept',8:'huit',9:'neuf',10:'dix',11:'onze',12:'douze',13:'treize',
  14:'quatorze',15:'quinze',16:'seize',17:'dix sept',18:'dix huit',19:'dix neuf',
  20:'vingt',30:'trente',40:'quarante',50:'cinquante',60:'soixante',
- 70:'soixante dix',80:'quatre vingts',90:'quatre vingt dix',100:'cent',1000:'mille'};
-const PRON_ORD={1:'premier',2:'deuxieme',3:'troisieme',4:'quatrieme',5:'cinquieme',
- 6:'sixieme',7:'septieme',8:'huitieme',9:'neuvieme',10:'dixieme',11:'onzieme',
- 12:'douzieme',13:'treizieme',14:'quatorzieme',15:'quinzieme',16:'seizieme',
- 17:'dix septieme',18:'dix huitieme',19:'dix neuvieme',20:'vingtieme'};
+ 80:'quatre vingts',100:'cent',1000:'mille'}; /* 70/90 built by the branch below */
 function pronDigitWords(w){
  /* build254 audit: recognizers write "1er", "2e", "9h30", "8h" for
     spoken premier / deuxième / neuf heures trente — these scored
@@ -4016,7 +4012,12 @@ function pronDigitWords(w){
   ...(hm[2]&&+hm[2]?pronDigitWords(String(+hm[2])):[])];
  if(/^0\d/.test(w))return[...w].flatMap(pronDigitWords); /* phone: 06 = zéro six */
  const om=/^(\d+)(er|re|e|eme)$/.exec(w);
- if(om&&PRON_ORD[+om[1]])return PRON_ORD[+om[1]].split(' ');
+ /* ordinal = cardinal with last word turned -ième (21e, 23e, 100e
+    scored 54-75% when only 1er-20e were known) */
+ if(om){if(+om[1]===1)return['premier'];
+  const c=pronDigitWords(om[1]),l=c.pop();
+  return[...c,{vingts:'vingtieme',neuf:'neuvieme'}[l]
+   ||l.replace(/e$/,'')+'ieme']}
  if(!/^\d+$/.test(w))return[w];
  const n=+w;if(PRON_NUM[n])return PRON_NUM[n].split(' ');
  if(n>20&&n<100){const t=Math.floor(n/10)*10,u=n%10;
@@ -4028,6 +4029,9 @@ function pronDigitWords(w){
   return[...(h>1?[PRON_NUM[h]]:[]),'cent',...(r?pronDigitWords(String(r)):[])]}
  if(n>=1000&&n<1000000){const th=Math.floor(n/1000),r=n%1000; /* years, dix mille */
   return[...(th>1?pronDigitWords(String(th)):[]),'mille',...(r?pronDigitWords(String(r)):[])]}
+ if(n>999999){const m=n/1e6|0,r=n%1e6; /* un million, deux millions */
+  return[...pronDigitWords(''+m),'million'+(m>1?'s':''),
+   ...(r?pronDigitWords(''+r):[])]}
  return[w]}
 /* build244 audit: recognizer contractions of whole phrases
    (est-ce que -> "esque", il y a -> "ilya", je suis -> "jsuis")
@@ -4066,7 +4070,7 @@ const PRON_HOMO={as:'a',es:'est',ai:'est',et:'est',sont:'son',
  cent:'sans',cents:'sans',sang:'sans',vert:'vers',verre:'vers',
  /* build244: vingt/vingts, cent/cents identical spoken (digit
     expansion yields vingts/cent, targets may write the other) */
- vingts:'vingt',
+ vingts:'vin',vingt:'vin',
  /* build254 audit (200-case simulation): common homophone swaps the
     recognizer makes that still cost a full word */
  veut:'veux',peux:'peu',sait:'sais',
@@ -4077,6 +4081,10 @@ const PRON_HOMO={as:'a',es:'est',ai:'est',et:'est',sont:'son',
  maire:'mere',paire:'pere',pair:'pere',
  court:'cours',lis:'lit',dis:'dit',
  fete:'fait',
+ /* fresh held-out audit: faim/fin, an/en, lait/les, nom/non,
+    eau/aux/haut, maux/mot scored 69-83% on identical sounds */
+ faim:'fin',an:'en',lait:'les',laid:'les',nom:'non',
+ eau:'au',aux:'au',haut:'au',maux:'mot',pin:'pain',
  /* elided pronoun/article heard un-elided or vice versa
     (t'as for tu as, je aime for j'aime) */
  j:'je',t:'tu',m:'me',s:'se',
@@ -4100,7 +4108,6 @@ function pronSim(w,sw){if(w===sw||pronCanon(w)===pronCanon(sw))return 1;
  if(stem(w)===stem(sw)&&stem(w).length>2
   &&/(aient|ais|ait|er|ez)$/.test(w)&&/(aient|ais|ait|er|ez)$/.test(sw))return .96;
  if((w+'r'===sw||sw+'r'===w)&&/e$/.test(w.length<sw.length?w:sw))return .92;
- if((w+'s'===sw||sw+'s'===w)&&/ai$/.test(w.length<sw.length?w:sw))return .92;
  return Math.max(0,1-pronLev(w,sw)/Math.max(w.length,sw.length))}
 
 /* Stage 70: sound-level feedback. French grapheme->sound units so a
@@ -4191,25 +4198,19 @@ const PRON_SOUND_EXC={
  'deuxième':[['d','/d/'],['eu','/ø/'],['x','/z/'],['i','/j/'],['è','/ɛ/'],['m','/m/'],['e','/∅/']],
  'sixième':[['s','/s/'],['i','/i/'],['x','/z/'],['i','/j/'],['è','/ɛ/'],['m','/m/'],['e','/∅/']],
  'dixième':[['d','/d/'],['i','/i/'],['x','/z/'],['i','/j/'],['è','/ɛ/'],['m','/m/'],['e','/∅/']],
- sud:[['s','/s/'],['u','/y/'],['d','/d/']],cap:[['c','/k/'],['a','/a/'],['p','/p/']],
+ sud:[['s','/s/'],['u','/y/'],['d','/d/']],
  net:[['n','/n/'],['e','/ɛ/'],['t','/t/']],brut:[['b','/b/'],['r','/ʁ/'],['u','/y/'],['t','/t/']],
  chez:[['ch','/ʃ/'],['e','/e/'],['z','/∅/']],nez:[['n','/n/'],['e','/e/'],['z','/∅/']],
  assez:[['a','/a/'],['ss','/s/'],['e','/e/'],['z','/∅/']],
  pied:[['p','/p/'],['i','/j/'],['e','/e/'],['d','/∅/']],
- mer:[['m','/m/'],['e','/ɛ/'],['r','/ʁ/']],fer:[['f','/f/'],['e','/ɛ/'],['r','/ʁ/']],
- cher:[['ch','/ʃ/'],['e','/ɛ/'],['r','/ʁ/']],hier:[['h','/∅/'],['i','/j/'],['e','/ɛ/'],['r','/ʁ/']],
+ hier:[['h','/∅/'],['i','/j/'],['e','/ɛ/'],['r','/ʁ/']],
  fier:[['f','/f/'],['i','/j/'],['e','/ɛ/'],['r','/ʁ/']],
  orchestre:[['o','/ɔ/'],['r','/ʁ/'],['ch','/k/'],['e','/ɛ/'],['s','/s/'],['t','/t/'],['r','/ʁ/'],['e','/∅/']],
  chorale:[['ch','/k/'],['o','/ɔ/'],['r','/ʁ/'],['a','/a/'],['l','/l/'],['e','/∅/']],
  'écho':[['é','/e/'],['ch','/k/'],['o','/o/']],
  psychologie:[['p','/p/'],['s','/s/'],['y','/i/'],['ch','/k/'],['o','/ɔ/'],['l','/l/'],['o','/ɔ/'],['g','/ʒ/'],['i','/i/'],['e','/∅/']],
- terre:[['t','/t/'],['e','/ɛ/'],['rr','/ʁ/'],['e','/∅/']],
- verre:[['v','/v/'],['e','/ɛ/'],['rr','/ʁ/'],['e','/∅/']],
  'œuf':[['œu','/œ/'],['f','/f/']],'bœuf':[['b','/b/'],['œu','/œ/'],['f','/f/']],
  'œufs':[['œu','/ø/'],['fs','/∅/']],'bœufs':[['b','/b/'],['œu','/ø/'],['fs','/∅/']],
- ville:[['v','/v/'],['i','/i/'],['ll','/l/'],['e','/∅/']],
- mille:[['m','/m/'],['i','/i/'],['ll','/l/'],['e','/∅/']],
- tranquille:[['t','/t/'],['r','/ʁ/'],['an','/ɑ̃/'],['qu','/k/'],['i','/i/'],['ll','/l/'],['e','/∅/']],
  gentil:[['g','/ʒ/'],['en','/ɑ̃/'],['t','/t/'],['i','/i/'],['l','/∅/']],
  outil:[['ou','/u/'],['t','/t/'],['i','/i/'],['l','/∅/']],
  fusil:[['f','/f/'],['u','/y/'],['s','/z/'],['i','/i/'],['l','/∅/']],
@@ -4230,41 +4231,50 @@ function pronSoundUnits(word){
  const take=(n,sound)=>{units.push({g:w.slice(i,i+n),s:sound});i+=n};
  while(i<w.length){
   const r=rest(),last=i===w.length-1;
-  /* verb 3pl -ent is silent (étaient, passent, mettent, viennent,
-     soient) — teaching it as nasal /ɑ̃/ was wrong in feedback+chips;
-     noun/adverb -ment and argent/présent keep the nasal below */
-  if(r==='ent'&&/(aient|[stn]{2}ent)$|^soient$/.test(w)){take(3,'/∅/');continue}
+  /* verb 3pl -ent is silent (parlent, mangent, écoutent, travaillent,
+     étaient, soient) — chips taught it as nasal /ɑ̃/; pronounced
+     -ent (argent, présent, souvent, content, excellent...) and
+     noun/adverb -ment (vraiment, appartement) keep the nasal.
+     Ambiguous spellings (président, différent) keep the noun sound. */
+  if(r==='ent'&&w.length>4
+   &&!/^(?:souv|comm|mom|arg|prés(?:id)?|abs|cont|acc(?:id)?|tal|prud|urg|réc|viol|excell|innoc|différ|intellig|évid|perman|ag|incid|fréqu|appar|précéd|compét|néglig|indulg|conséqu|transpar|occid|cim|pim|alim|serm|adolesc|déc|pati|cli|quoti|ori|ingrédi|inconvéni)ent$/.test(w)
+   &&!(/ment$/.test(w)&&w.length>7
+    &&!/(?:prim|clam|tam|somm)ent$/.test(w))){take(3,'/∅/');continue}
   if(r==='ds'){take(2,'/∅/');continue} /* comprends, prends, poids */
   if(r==='er'&&units.length>1&&!/^(super|hiver)$/.test(w)){take(2,'/e/');continue}
   if(r.startsWith('eau')){take(3,'/o/');continue}
   if(r.startsWith('oeu')){take(3,'/ø/');continue}
   if(/^(ain|ein|aim|eim)(?![aeiouyàâéèêîôùû])/.test(r)){take(3,'/ɛ̃/');continue}
   if(r.startsWith('oin')){take(3,'/wɛ̃/');continue}
-  if(r.startsWith('ill')&&!/^(ville|mille)/.test(w)){take(3,'/ij/');continue} /* ville/mille = /il/, not /ij/ */
+  if(r.startsWith('ill')&&!/^(vill|mill|tranquill|oscill|distill)/.test(w)){take(3,'/ij/');continue} /* ville/village/milliard/tranquille = /il/, not /ij/ */
   /* build254 audit: -ail/-eil final l is part of the glide, not a
      second /l/ (travail, soleil); -aille/-eille likewise
      (travaille, oreille); -euil/-ueil = /œj/ (fauteuil, accueil);
      ay/oy/uy before a vowel = /ɛj waj ɥij/ (payer, voyage, ennuyer);
      oû = /u/ (goût, coût), not o + /y/ */
-  if(r.startsWith('aille')){take(5,'/aj/');continue}
-  if(r.startsWith('eille')){take(5,'/ɛj/');continue}
-  if(r==='ail'||r==='ails'){take(3,'/aj/');continue}
+  /* -aille/-eille keep the e only word-finally: travaillent/
+     travailler/conseiller need it for silent -ent / -er /e/ */
+  if(r.startsWith('aille')){take(r[5]&&r[5]!=='s'?4:5,'/aj/');continue}
+  if(r.startsWith('eille')){take(r[5]&&r[5]!=='s'?4:5,'/ɛj/');continue}
+  if(r==='ail'||r==='ails'){take(3,'/aj/');continue} /* aile = ai+l /ɛl/, not /aj/ */
   if(r==='eil'||r==='eils'){take(3,'/ɛj/');continue}
-  if(r.startsWith('ail')){take(3,'/aj/');continue}
-  if(r.startsWith('eil')){take(3,'/ɛj/');continue}
-  if(r.startsWith('euil')){take(4,'/œj/');continue}
-  if(r.startsWith('ueil')){take(4,'/œj/');continue}
+  if(r.startsWith('euil')||r.startsWith('ueil')){take(4,'/œj/');continue}
   if(/^ay[aeiouyàâéèêîôùû]/.test(r)){take(2,'/ɛj/');continue}
   if(/^oy[aeiouyàâéèêîôùû]/.test(r)){take(2,'/waj/');continue}
   if(/^uy[aeiouyàâéèêîôùû]/.test(r)){take(2,'/ɥi/');continue}
   if(r.startsWith('oû')){take(2,'/u/');continue}
   if(/^ch[rln]/.test(r)){take(2,'/k/');continue} /* orchestre, technique, chrétien */
   /* build244: -tion/-ssion = /sjɔ̃/, -sion = /zjɔ̃/ (nation, mission,
-     vision); word-final -ien = /jɛ̃/ (chien, bien, vient) */
-  if(r.startsWith('tion')){take(4,'/sjɔ̃/');continue}
+     vision) but -stion = /stjɔ̃/ (question, gestion, not «سيون»);
+     -ien = /jɛ̃/ only in chien/bien/vient/tient/-cien words —
+     patient/client are /jɑ̃/, étudient/rient have silent -ent */
+  if(r.startsWith('tion')){if(w[i-1]==='s'){take(1,'/t/');continue}
+   take(4,'/sjɔ̃/');continue}
   if(r.startsWith('ssion')){take(5,'/sjɔ̃/');continue}
   if(r.startsWith('sion')){take(4,'/zjɔ̃/');continue}
-  if(/^ien[st]?$/.test(r)){take(3,'/jɛ̃/');continue}
+  if(/^ien[st]?$/.test(r)
+   &&/(?:chien|bien|ancien|lien|mien|tien|sien|cien|vient|tient)s?$/.test(w)
+   &&!/^(patient|quotient)/.test(w)){take(3,'/jɛ̃/');continue}
   const two=r.slice(0,2),after=r[2]||'';
   /* doubled consonant = one sound (bonne, terre, pomme, poisson);
      cc stays /ks/ via the single-letter rules (accès) */
@@ -4284,7 +4294,7 @@ function pronSoundUnits(word){
   if(digraph){take(2,digraph);continue}
   if(two==='gu'&&/[eiéèy]/.test(after)){take(2,'/g/');continue}
   const c=w[i];
-  if(last&&c==='s'&&['bus','fils','mars','sens','ours','tous','os'].includes(w)){take(1,'/s/');continue}
+  if(last&&((c==='s'&&['bus','fils','mars','sens','ours','tous','os'].includes(w))||w==='cap')){take(1,c==='s'?'/s/':'/p/');continue}
   if(last&&'estdxpz'.includes(c)&&units.length){take(1,'/∅/');continue}
   /* build244: final c silent after nasal spelling (blanc, tronc;
      donc is the pronounced exception), ex+vowel = /ɛgz/
@@ -4304,9 +4314,10 @@ function pronSoundUnits(word){
   /* build254 audit: non-final x = /ks/ (texte, luxe, excellent) and
      q without u = /k/ (cinq, coq) — both fell through to a bare
      /x/ /q/ unit with no tip */
-  /* e in a closed syllable = /ɛ/ (merci, service, cette, question),
-     not the weak /ə/ of le/de/petit (consonant+liquid stays /ə/) */
-  if(c==='e'&&/^[bcdfglmnprstvzç]([bcdfghlmnpstvzç]|$)/.test(r.slice(1))){take(1,'/ɛ/');continue}
+  /* e in a closed syllable = /ɛ/ (merci, service, cette, question,
+     terre/verre/guerre before rr), not weak /ə/ of le/de/petit */
+  if(c==='e'&&(/^[bcdfglmnprstvzç]([bcdfghlmnpstvzç]|$)/.test(r.slice(1))
+   ||r[1]+r[2]==='rr')){take(1,'/ɛ/');continue}
   if(c==='x'){take(1,'/ks/');continue}
   if(c==='q'){take(1,'/k/');continue}
   const single={a:'/a/',à:'/a/',â:'/a/',e:'/ə/',é:'/e/',è:'/ɛ/',ê:'/ɛ/',ë:'/ɛ/',
@@ -4363,9 +4374,10 @@ function pronScore(target,said){
    go(i+1,j+1,cur+(sim>=.55?sim:sim-.6),{t:'match',sim})}
   /* build254 audit: spoken French drops ne (je sais pas) and il
      before faut / y a — native-like, so a missing one costs a
-     fraction of a word, not the whole word */
-  if(i<m){const soft=(T[i]==='ne'||T[i]==='n'
-    ||(T[i]==='il'&&['faut','fallait','faudra','y'].includes(T[i+1])))?0.7:0;
+     fraction of a word, not the whole word. But an empty/Arabic
+     transcript (S empty) must score 0, not 14-23% of soft credit. */
+  if(i<m){const soft=(S.length&&(T[i]==='ne'||T[i]==='n'
+    ||(T[i]==='il'&&['faut','fallait','faudra','y'].includes(T[i+1]))))?0.7:0;
    go(i+1,j,cur+soft,{t:'miss',credit:soft})}
   if(j<n)go(i,j+1,cur-.25,{t:'extra'});
   /* merge/split only when the heard token is not exactly one side —
@@ -4392,19 +4404,20 @@ function pronScore(target,said){
   if(i<m&&j+1<n&&pronCanon(S[j])!==pronCanon(T[i])&&pronCanon(S[j+1])!==pronCanon(T[i])){
    const sim=simOf(T[i],S[j]+S[j+1]);
    if(sim>=.8)go(i+1,j+2,cur+sim,{t:'split',sim})}}
- const words=TT.map(x=>({w:x.w,o:x.o,said:'',credit:0})),extra=[];
+ const words=TT.map(x=>({w:x.w,o:x.o,said:'',credit:0})),extra=[],
+  cr=s=>s>=.98?1:Math.round(s*100)/100;
  let i=m,j=n;
  while(i>0||j>0){const b=bk[i][j];if(!b)break;const op=b.op;
   if(op.t==='match'){words[b.i].said=S[b.j];
-    if(op.sim>=.55)words[b.i].credit=op.sim>=.98?1:Math.round(op.sim*100)/100}
+    if(op.sim>=.55)words[b.i].credit=cr(op.sim)}
   else if(op.t==='miss'){if(op.credit)words[b.i].credit=op.credit}
   else if(op.t==='extra')extra.unshift(S[b.j]);
   else if(op.t==='merge'){words[b.i].said=S[b.j];words[b.i+1].said=S[b.j];
-   words[b.i].credit=words[b.i+1].credit=op.sim>=.98?1:Math.round(op.sim*100)/100}
+   words[b.i].credit=words[b.i+1].credit=cr(op.sim)}
   else if(op.t==='merge3'){for(let k=0;k<3;k++){words[b.i+k].said=S[b.j];
-   words[b.i+k].credit=op.sim>=.98?1:Math.round(op.sim*100)/100}}
+   words[b.i+k].credit=cr(op.sim)}}
   else if(op.t==='split'){words[b.i].said=S[b.j]+' '+S[b.j+1];
-   words[b.i].credit=op.sim>=.98?1:Math.round(op.sim*100)/100}
+   words[b.i].credit=cr(op.sim)}
   i=b.i;j=b.j}
  const credit=words.reduce((a,x)=>a+x.credit,0);
  /* extra words cost, but never erase correctly spoken words entirely */
@@ -4519,7 +4532,10 @@ function lessonPronItems(lv,u){
    their accents (pronWords). Now: rarest/hardest first, examples
    keep accents, regexes exclude the false friends (oui, oin,
    bien/chien, ville/mille, oignon, orchestre/technique, bus/tous). */
-const PRON_LIA=/\b(les|des|nous|vous|ils|elles|mes|tes|ses|ces|deux|trois|mon|ton|son|un|en|on|grand|petit|très|trop|quand|comment|vingt|cent|plus)\s+([aeiouyàâéèêîôùûh][A-Za-zÀ-ÿœŒ'’-]*)/i;
+/* liaison chip must not teach a liaison that does not exist:
+   h aspiré (les héros/haricots, en haut, un hasard) and the
+   vowel-initial blockers huit/onze/oui/yaourt/yoga take none */
+const PRON_LIA=/\b(les|des|nous|vous|ils|elles|mes|tes|ses|ces|deux|trois|mon|ton|son|un|en|on|grand|petit|très|trop|quand|comment|vingt|cent|plus)\s+(?!(?:h(?:aut|éros|asard|onte|ache|aricot|aine|ibou|érisson|olland|ongr|andicap|angar|âte|uit)|onz|oui|yaourt|yoga))([aeiouyàâéèêîôùûh][A-Za-zÀ-ÿœŒ'’-]*)/i;
 function lessonSounds(lv,u){
  const deep=deepUnit(lv,u.id);
  const lines=[...(u.dialogue||[]).map(d=>d.fr),
@@ -4530,17 +4546,22 @@ function lessonSounds(lv,u){
   .filter(w=>!w.includes(' ')&&!(skip&&skip.test(pronNorm(w))))
   .sort((a,b)=>Math.abs(a.length-7)-Math.abs(b.length-7))
   .find(w=>re.test(pronNorm(w)));
+ /* skips exclude words where the spelling is NOT that sound:
+    diagnostic gn=/ɡn/, village/milliard ill=/il/, chrétien/
+    technologie/choléra ch=/k/, innocent/année/bonne doubled
+    n/m oral, parlent -ent silent, humble/un/brun u nasal,
+    sept/huit/net/brut final t/d pronounced */
  const defs=[
-  ['صوت gn',/gn/,'بيتنطق «ني»'],
-  ['صوت ill',/ill/,'بيتنطق «ي»',/(^|-)ville$|^mille$|^tranquille$/],
+  ['صوت gn',/gn/,'بيتنطق «ني»',/diagnostic/],
+  ['صوت ill',/ill/,'بيتنطق «ي»',/^(vill|mill|tranquill|oscill|distill)/],
   ['صوت oi',/oi/,'بيتنطق «وا»',/^oignons?$|oin/],
-  ['صوت ch',/ch/,'بيتنطق «ش»',/^(orchestre|technique|chaos|psychologie)$/],
-  ['صوت أنفي in/ain',/(?<!o)(in|ain|ein)(?![aeiouy])/,'صوت أنفي خفيف'],
-  ['حرف u الضيق',/(?<![aeiouy])u(?![aeiouy])/,'غير ou — ضيّق شفايفك وقول «ي»',/^qu/],
-  ['صوت أنفي an/en',/(?<!i)(an|en)(?![aeiouy])/,'آخره من المناخير ومش بيتنطق n لوحده',/^monsieur$/],
-  ['صوت أنفي on',/on(?![aeiouy])/,'زي an بس الشفايف مدوّرة',/^monsieur$/],
+  ['صوت ch',/ch/,'بيتنطق «ش»',/orchestr|techn|chaos|psych|chr|chol|choeur/],
+  ['صوت أنفي in/ain',/(?<!o)(in|ain|ein)(?![aeiouy])/,'صوت أنفي خفيف',/inn|imm/],
+  ['حرف u الضيق',/(?<![aeiouy])u(?![aeiouy])/,'غير ou — ضيّق شفايفك وقول «ي»',/^qu|u[nm](?![aeiouy])/],
+  ['صوت أنفي an/en',/(?<!i)(an|en)(?![aeiouy])/,'آخره من المناخير ومش بيتنطق n لوحده',/^monsieur$|ann|enn|amm|emm|ent$/],
+  ['صوت أنفي on',/on(?![aeiouy])/,'زي an بس الشفايف مدوّرة',/^monsieur$|onn|omm/],
   ['صوت ou',/ou(?![aeiouy])/,'«و» واضحة'],
-  ['حرف أخير صامت',/(t|d|s|x|p)$/,'آخر حرف غالبًا مش بيتنطق',/^(bus|tous|fils|sens|mars|ours|os|sud|cap)$/]];
+  ['حرف أخير صامت',/(t|d|s|x|p)$/,'آخر حرف غالبًا مش بيتنطق',/^(bus|tous|fils|sens|mars|ours|os|sud|cap|sept|huit|net|brut)$/]];
  const found={};
  defs.forEach(([name,re,tip,skip])=>{const w=has(re,skip);
   if(w)found[name]={name,tip,
