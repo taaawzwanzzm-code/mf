@@ -15,7 +15,7 @@ function html(lv,u,deep){
  return `<p class="muted">3 مهام إنتاج تدريبية على موضوع الوحدة وقاعدتها، أقصر عمدًا من مهمة امتحان DELF/DALF الكاملة في نهاية المستوى — اكتب وحوّل واتكلم بنفسك قبل ما تبص على النموذج. إجاباتك بتتحفظ على جهازك وبترجعلك لما تفتح الدرس تاني.</p>`
  +[0,1,2].map(k=>`<article class="card practice-task"><h4>${icon(KINDS[k][1])} ${k+1} · ${KINDS[k][0]}</h4>
   <p>${esc(t[k*2])}</p>
-  ${k===2&&starter?`<p class="muted">عبارة بداية من عبارات الوحدة بصوتها المسجل — اسمعها وكررها وبعدين كمّل كلامك:</p><ul class="extra-list"><li class="extra-phrase"><div><span class="fr" lang="fr"><strong>${esc(starter[0])}</strong></span><br><span class="muted">${esc(starter[1])}</span></div>${speakBtn(starter[0])}</li></ul>`:''}
+  ${k===2&&starter?`<p class="muted">عبارة بداية من عبارات الوحدة بصوتها المولّد — اسمعها وكررها وبعدين كمّل كلامك:</p><ul class="extra-list"><li class="extra-phrase"><div><span class="fr" lang="fr"><strong>${esc(starter[0])}</strong></span><br><span class="muted">${esc(starter[1])}</span></div>${speakBtn(starter[0])}</li></ul>`:''}
   <textarea class="t84-box" data-t84="${k}" rows="${k===0?5:3}" aria-label="إجابتك على مهمة ${KINDS[k][0]}" placeholder="${k===2?'اكتب نقاط كلامك هنا قبل ما تتكلم… Écris tes idées…':'Écris ici…'}"></textarea>
   <p class="muted"><span data-t84-count="${k}">0 كلمة</span> · <span data-t84-saved="${k}">بيتحفظ لوحده على جهازك وانت بتكتب</span></p>
   <details><summary>نموذج إجابة للمقارنة — بعد ما تحاول بنفسك</summary><p class="fr reading-text" lang="fr">${esc(t[k*2+1])}</p></details></article>`).join('')

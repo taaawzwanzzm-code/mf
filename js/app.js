@@ -1,5 +1,5 @@
 'use strict';
-const MF_BUILD=281;
+const MF_BUILD=282;
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 /* Arabic text with French verb endings (-er/-ir/-re): isolate LTR so
@@ -18,7 +18,7 @@ B1:{cumHours:'400',cumWords:3000,topics:'التجارب والمشاريع وا�
 B2:{cumHours:'600',cumWords:5000,topics:'المناظرة والمقالات والاقتصاد والتكنولوجيا والثقافة والرسائل الرسمية وعرض رأي بحجج',grammar:'subjonctif présent وpassé · conditionnel passé · si + plus-que-parfait · الكلام المنقول في الماضي وتوافق الأزمنة · تثبيت futur antérieur (اتقدّم في B1) قدام conditionnel passé · infinitif passé · التحويل للمصادر nominalisation · روابط المعارضة والتنازل · التوكيد ce qui / ce que · السببية faire + infinitif · الأفعال وحروف جرها · au cas où وsi seulement · التراكيب غير الشخصية il s\u2019agit de'},
 C1:{cumHours:'800',cumWords:8000,topics:'نصوص أكاديمية ومهنية طويلة ومحاضرات وتلخيص وتركيب synthèse ومقال حجاجي ومستويات الأسلوب',grammar:'كل ما سبق بدقة · التعرف على passé simple · ne explétif · التعرّف على subjonctif littéraire (imparfait وplus-que-parfait) لفهم الأدب، من غير مطالبة بإنتاجه في الكلام اليومي · اتفاق اسم المفعول في الحالات الصعبة · تنويع تركيب الجملة · الروابط المتقدمة quoique وnéanmoins وor وdès lors · الجملة الحالية participiale · avoir beau وà force de وfaute de · التحفظ il se peut que/soi-disant · القلب بعد peut-être/à peine/ainsi'},
 C2:{cumHours:'1000–1200',cumWords:10000,topics:'الأدب والصحافة المتخصصة والتعبيرات الاصطلاحية والسخرية والتلميح واللهجات الفرنكوفونية وإعادة الصياغة والإقناع بدقة عالية',grammar:'التمكن الكامل · passé antérieur والأزمنة الأدبية · الاختيار الأسلوبي بين صيغ subjonctif الأربع وإتقان الصيغ الأدبية (اتعرّفت عليها في C1) · الفروق الأسلوبية الدقيقة · الأزمنة النادرة passé surcomposé · لغة القانون attendu que/nonobstant · الصور البلاغية litote/hyperbole/chiasme · الأفعال الناقصة ci-gît/ouï dire'}};
-const LEVEL_HOURS=Object.fromEntries(LEVELS.map(lv=>[lv,`حوالي <bdi dir="ltr">${LEVEL_SPEC[lv].cumHours}</bdi> ساعة تراكمية من الصفر (تقدير شائع) · هدف الكلمات التراكمي <bdi dir="ltr">${LEVEL_SPEC[lv].cumWords.toLocaleString('en-US')}</bdi> كلمة · كلمات الموقع لحد المستوى ده <bdi dir="ltr">${[1050,2130,3111,5068,8654,10831][LEVELS.indexOf(lv)]}</bdi> كلمة فريدة بصوتها، والباقي بيتبني من المكتبة والقراءة والممارسة`]));
+const LEVEL_HOURS=Object.fromEntries(LEVELS.map(lv=>[lv,`حوالي <bdi dir="ltr">${LEVEL_SPEC[lv].cumHours}</bdi> ساعة تراكمية من الصفر (تقدير شائع) · هدف الكلمات التراكمي <bdi dir="ltr">${LEVEL_SPEC[lv].cumWords.toLocaleString('en-US')}</bdi> كلمة · كلمات الموقع لحد المستوى ده <bdi dir="ltr">${[1050,2132,3119,5076,8695,10878][LEVELS.indexOf(lv)]}</bdi> كلمة فريدة بصوتها، والباقي بيتبني من المكتبة والقراءة والممارسة`]));
 const deepUnit=(lv,id)=>((window.MF_DEEP||{})[lv]||{})[id]||null;
 /* Stage 94: gender backfill for l'/les nouns (article hides gender) +
    head-noun gender for phrases; verified vs site le/la cross-refs and
@@ -1349,12 +1349,12 @@ function viewLevel(lv){const L=D[lv];if(!L)return view404();
  <section class="block"><h3 class="title">${icon('target','section-icon')} تدريب ومكتبة مستوى ${lv}</h3>
  <div class="tools bento-grid">
   <a class="tool" href="#/foundation/${lv}"><span class="tool-icon">${icon('blocks')}</span><h3>${lv==='A1'?'البداية الصح + إكمال قواعد':'إكمال قواعد ومحادثة'} ${lv}</h3><p>${lv==='A1'?'الحروف والأرقام والتحية والتعارف والأسرة، وقواعد A1 الناقصة و5 قواعد إكمال إضافية ومحادثة أول لقاء — ابدأ من هنا قبل الوحدة 1.':'القواعد اللي كانت ناقصة في المستوى ده و5 قواعد إكمال إضافية بشرح وأمثلة بصوتها واختبارات، ومحادثة موقف كاملة بصوتين.'}</p><span class="text-link">افتح الإكمال ←</span></a>
-  <a class="tool" href="#/practice/${lv}"><span class="tool-icon">${icon('target')}</span><h3>تدريب مكثف ${lv}</h3><p>60 تدريب قواعد ومفردات و9 مهام كتابة بنماذج و9 مهام تحدث بعبارات بصوتها المسجل.</p><span class="text-link">ابدأ التدريب ←</span></a>
+  <a class="tool" href="#/practice/${lv}"><span class="tool-icon">${icon('target')}</span><h3>تدريب مكثف ${lv}</h3><p>60 تدريب قواعد ومفردات و9 مهام كتابة بنماذج و9 مهام تحدث بعبارات بصوتها المولّد.</p><span class="text-link">ابدأ التدريب ←</span></a>
   <a class="tool" href="#/exams/${lv}"><span class="tool-icon">${icon('grad')}</span><h3>امتحانات أقسام ${lv}</h3><p>امتحان مستقل للمفردات والقواعد والاستماع والقراءة والتصريف والنطق، وشامل مصغر — أسئلة متغيرة بالسحب العشوائي ونتيجة محفوظة لكل قسم.</p><span class="text-link">افتح الامتحانات ←</span></a>
-  <a class="tool" href="#/library/${lv}"><span class="tool-icon">${icon('book')}</span><h3>رف مكتبة ${lv}</h3><p>قصص ومحادثات ونصوص قراءة على مستواك، مترجمة وبصوت مسجل وأسئلة فهم.</p><span class="text-link">ادخل الرف ←</span></a>
+  <a class="tool" href="#/library/${lv}"><span class="tool-icon">${icon('book')}</span><h3>رف مكتبة ${lv}</h3><p>قصص ومحادثات ونصوص قراءة على مستواك، مترجمة وبصوت مولّد وأسئلة فهم.</p><span class="text-link">ادخل الرف ←</span></a>
  </div></section>
  <section class="block"><h3 class="title">${icon('globe','section-icon')} تعبيرات وثقافة — مستوى ${lv}</h3>
- <p class="muted">32 تعبيرًا اصطلاحيًا و16 تعبير عامية وسجلات كلام و8 ملاحظات ثقافية عن فرنسا والعالم الناطق بالفرنساوي، كلها بصوتها المسجل وعلى قد مستواك.</p>
+ <p class="muted">32 تعبيرًا اصطلاحيًا و16 تعبير عامية وسجلات كلام و8 ملاحظات ثقافية عن فرنسا والعالم الناطق بالفرنساوي، كلها بصوتها المولّد وعلى قد مستواك.</p>
  <p><a class="btn" href="#/culture/${lv}">افتح تعبيرات وثقافة ${lv}</a></p></section>`;
  wireCertificate(main)}
 function extraSectionHTML(lv,u){
@@ -1532,7 +1532,7 @@ function viewLesson(lv,id,stepId){const L=D[lv],u=L?.units.find(x=>x.id===+id);
   if(rc&&rc.length)steps.push(['أسئلة فهم القراءة','target','step-reading-comp',
    `<p class="muted">جاوب من النص اللي قريته فوق من غير ما تبص على الترجمة الأول. كل إجابة معاها شرح من النص.</p><div id="rcBox"></div><div id="rcResult"></div>`]);
   if(deep.dialogue&&deep.dialogue.length>=6)steps.push(['إملاء: اسمع واكتب','pen','step-dictation',
-   `<p class="muted">اسمع الجملة بصوتها المسجل واكتبها بالفرنساوي زي ما سمعتها بالظبط. عيد الصوت وبطّئه براحتك، وبعدين دوس تحقق.</p><div id="dictBox"></div><div id="dictResult"></div>`]);
+   `<p class="muted">اسمع الجملة بصوتها المولّد واكتبها بالفرنساوي زي ما سمعتها بالظبط. عيد الصوت وبطّئه براحتك، وبعدين دوس تحقق.</p><div id="dictBox"></div><div id="dictResult"></div>`]);
   if(deep.phrases&&deep.phrases.length)steps.push(['عبارات الموقف','star','step-deep-phrases',
    `<ul class="extra-list">${deep.phrases.map(ph=>`<li class="extra-phrase"><div><span class="fr" lang="fr"><strong>${esc(ph[0])}</strong></span><br><span class="muted">${esc(ph[1])}</span></div>${speakBtn(ph[0])}</li>`).join('')}</ul>`]);
   if(deep.exercises&&deep.exercises.length)steps.push([`تمارين إضافية (${deep.exercises.length})`,'file','step-deep-ex',
@@ -1844,10 +1844,10 @@ const placementMastered=L=>L.c>=6&&Object.values(L.skills).every(v=>v.t<2||v.c>=
 function viewPlacement(){
  const ex=placementExercises();
  main.innerHTML=`<div class="card"><h2 class="title">${icon('target','section-icon')} اختبار تحديد المستوى</h2>
- <p>اختبار قوي على منطق <strong>CEFR وDELF/DALF</strong>: <strong>${ex.length} سؤال</strong> — 9 أسئلة من كل مستوى من A1 لحد C2: نص قراءة بأسئلة تفاصيل واستنتاج، قواعد وصياغة في سياق ومفردات من B2، ووثيقة استماع بصوت مسجل: في A1 لحد B1 وC2 تسمعها <strong>مرتين بس</strong>، وفي B2 وC1 وثيقة قصيرة تسمعها <strong>مرة واحدة بس</strong> — زي قاعدة الوثائق القصيرة في الامتحان الحقيقي.</p>
+ <p>اختبار قوي على منطق <strong>CEFR وDELF/DALF</strong>: <strong>${ex.length} سؤال</strong> — 9 أسئلة من كل مستوى من A1 لحد C2: نص قراءة بأسئلة تفاصيل واستنتاج، قواعد وصياغة في سياق ومفردات من B2، ووثيقة استماع بصوت مولّد: في A1 لحد B1 وC2 تسمعها <strong>مرتين بس</strong>، وفي B2 وC1 وثيقة قصيرة تسمعها <strong>مرة واحدة بس</strong> — زي قاعدة الوثائق القصيرة في الامتحان الحقيقي.</p>
  <p>مفيش تصحيح أثناء الحل، وتقدر تغيّر إجابتك قبل التسليم. الوقت <strong>50 دقيقة</strong>. المستوى يتحسب متقن لو جبت <strong>6 من 9 على الأقل</strong> ومفيش مهارة أساسية (قراءة أو استماع أو قواعد) واقعة منك خالص — سؤال واحد مش هيضيّع عليك مستوى كامل، وفي نفس الوقت مفيش مستوى هيتخطى بالحظ. وإعادة الاختبار بتقلبك لنموذج مختلف.</p>
  <div class="skill-chips">${['listening','reading','grammar','vocab'].map(k=>`<span class="pill">${icon(SKILLS[k][1])} ${SKILLS[k][0]}</span>`).join('')}</div>
- <p class="muted">الاختبار بيقيس الفهم واستخدام اللغة بدقة. الكتابة والتحدث الحر محتاجين تصحيح بشري، فالنتيجة نقطة بداية صادقة مش شهادة مستوى رسمية.</p>
+ <p class="muted">الاختبار بيقيس الفهم واستخدام اللغة بدقة. الكتابة والتحدث الحر محتاجين تصحيح بشري، فالنتيجة نقطة بداية صادقة.</p>
  <p><button class="btn gold" id="startP">ابدأ الاختبار</button></p></div>`;
  $('#startP').onclick=()=>{
   main.innerHTML=`<h2 class="title">${icon('target','section-icon')} اختبار تحديد المستوى</h2>
@@ -1883,7 +1883,7 @@ function viewPlacement(){
      <span class="progress" role="progressbar" aria-label="مستوى ${l}" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${pc}"><i style="width:${pc}%"></i></span>
      <strong>${v.c}/${v.t}</strong><span class="muted">${masteredLv(l)?'متقنه':'لسه محتاج شغل'}</span></div>`}).join('')}</div>
    <p>المستوى المقترح ليك: <strong style="font-size:1.6rem">${rec}</strong>
-   ${allMastered?'— جبت 6 من 9 على الأقل في كل المستويات لحد C2 ومن غير مهارة أساسية واقعة خالص، فابدأ من C2 وراجع اللي وقع منك. الاختبار ده مش شهادة مستوى رسمية.'
+   ${allMastered?'— جبت 6 من 9 على الأقل في كل المستويات لحد C2 ومن غير مهارة أساسية واقعة خالص، فابدأ من C2 وراجع اللي وقع منك.'
     :mastered.length?`— أول مستوى ما أتقنتوش بمعيار 6 من 9 من غير مهارة أساسية واقعة هو ${rec}، فهو نقطة بدايتك الحقيقية. ${mastered.some(l=>LEVELS.indexOf(l)>LEVELS.indexOf(rec))?'خد بالك: نتيجتك مش متسلسلة، فيه مستويات أعلى أحسن من مستويات أقل، فابدأ من الأقل اللي وقع منك وما تتخطاهوش.':'المستويات اللي قبله أتقنتها بمعيار الاختبار.'}`
     :'— ابدأ من الأساس وامشِ بالترتيب، وده طبيعي وصادق أحسن من مستوى عالي بالحظ.'}</p>
    <p class="muted">ابدأ من وحدة 1 في ${rec} وامشِ بالترتيب لحد 12، وبعدها امتحان المستوى ثم المستوى اللي بعده. نتيجتك اتسجلت في لوحتك، والإجابات الصح باينة فوق كل سؤال للمراجعة.</p>
@@ -3860,7 +3860,7 @@ function conjOptions(v,tense,i,lv){
   .sort((a,b)=>a[0]-b[0]).slice(0,3).map(x=>x[1])])}
 function viewConjugation(){const verbs=Object.keys(VERBS);let tense='present';
  main.innerHTML=`<h2 class="title">${icon('type','section-icon')} مدرب التصريف</h2><div class="card">
- <p class="muted">${verbs.length} فعلًا أساسيًا في 11 زمنًا وصيغة: المضارع والأمر والماضي المركب والماضي الناقص والمستقبل والشرطي والمنصوب، وزودنا الماضي التام والمستقبل التام والشرطي الماضي والمنصوب الماضي — وكل صيغة بصوت فرنسي مسجل. اختر الفعل والزمن، اسمع وكرر، وبعدين اختبر نفسك تحت.</p>
+ <p class="muted">${verbs.length} فعلًا أساسيًا في 11 زمنًا وصيغة: المضارع والأمر والماضي المركب والماضي الناقص والمستقبل والشرطي والمنصوب، وزودنا الماضي التام والمستقبل التام والشرطي الماضي والمنصوب الماضي — وكل صيغة بصوت فرنسي مولّد. اختر الفعل والزمن، اسمع وكرر، وبعدين اختبر نفسك تحت.</p>
  <label>الفعل <select id="verbSel" aria-label="اختر الفعل">${verbs.map(v=>`<option value="${v}">${v} — ${VERB_BASE[v].ar}</option>`).join('')}</select></label>
  <p id="verbNote" style="margin:.6rem 0 0"></p>
  <div class="verb-switch" role="group" aria-label="اختر الزمن">
@@ -4953,7 +4953,7 @@ const SOUNDS=[
   ['Je vais à la maison demain matin.','هروح البيت بكره الصبح.'],['Elle parle français très bien.','هي بتتكلم فرنساوي كويس جدًا.'],
   ['Nous étudions ensemble tous les jours.','بندرس مع بعض كل يوم.'],['C\'est une très bonne idée.','دي فكرة كويسة جدًا.']]]];
 function viewSounds(){main.innerHTML=`<h2 class="title">${icon('headphones','section-icon')} الأصوات والربط والإملاء</h2>
- <p class="muted">الأساس الصوتي اللي بيخلي نطقك مفهوم وسمعك يلقط الكلام بسرعته الطبيعية. اسمع كل مثال بصوته المسجل، وببطء، وكرر بصوت عالي.</p>
+ <p class="muted">الأساس الصوتي اللي بيخلي نطقك مفهوم وسمعك يلقط الكلام بسرعته الطبيعية. اسمع كل مثال بصوته المولّد، وببطء، وكرر بصوت عالي.</p>
  ${SOUNDS.map(sec=>`<section class="block"><h3 class="title">${icon('volume','section-icon')} ${sec[0]}</h3>
  <p class="muted">${sec[1]}</p><ul class="extra-list">${sec[2].map(x=>`<li class="extra-phrase"><div>
  <span class="fr" lang="fr"><strong>${esc(x[0])}</strong></span><br><span class="muted">${esc(x[1])}</span></div>
@@ -6013,7 +6013,7 @@ function viewReview(){const q=srsTodayQueue(),heldNew=q.heldNew,due=q.due;
  onRouteCleanup(()=>document.removeEventListener('keydown',keyHandler))}
 function viewGames(){let level=state.placement||'A1';
  main.innerHTML=`<h2 class="title">${icon('game','section-icon')} الألعاب</h2>
- <p class="muted">خمس ألعاب مفردات بصوت فرنسي مسجل. اختر مستواك وابدأ أي لعبة.</p>
+ <p class="muted">خمس ألعاب مفردات بصوت فرنسي مولّد. اختر مستواك وابدأ أي لعبة.</p>
  <p class="muted" id="gameXpStatus" role="status">${gameXpStatusText()}</p>
  <div class="filter-pills" role="group" aria-label="مستوى الألعاب">
  ${LEVELS.map(l=>`<button type="button" data-game-lv="${l}" aria-pressed="${l===level}">${l}</button>`).join('')}
@@ -6626,7 +6626,7 @@ function viewSearch(initialQ){main.innerHTML=`<div class="narrow-page"><h2 class
  if(!dictDataReady())ensureDictData().then(()=>{if($('#siteQ')&&$('#siteQ').value.trim())run()})}
 function viewAbout(){main.innerHTML=`<div class="card narrow-card"><h2 class="title">عن MF</h2>
  <p>MF موقع مجاني بالكامل لتعليم الفرنسية للناطقين بالعربية، من الصفر (A1) إلى الإتقان (C2)، وفق الإطار الأوروبي المرجعي CEFR.</p>
- <p>72 وحدة، 10831 صيغة ومدخلًا فريدًا بصوت فرنسي مولّد آليًا واضح (مش تسجيلات بشرية)، قواعد مشروحة بالعربي، حوارات وقراءة وكتابة وتحدث، تمارين بتصحيح فوري، مراجعة ذكية، وامتحانات محاكاة على نمط DELF وDALF.</p>
+ <p>72 وحدة، 10878 صيغة ومدخلًا فريدًا بصوت فرنسي مولّد آليًا واضح (مش تسجيلات بشرية)، قواعد مشروحة بالعربي، حوارات وقراءة وكتابة وتحدث، تمارين بتصحيح فوري، مراجعة ذكية، وامتحانات محاكاة على نمط DELF وDALF.</p>
  <h3 class="title">مستويات CEFR: هتقدر تعمل إيه؟</h3>
  <ul><li><strong>A1:</strong> تعرّف بنفسك وتسأل وتجاوب عن معلومات بسيطة لو اللي قدامك بيتكلم ببطء.</li>
  <li><strong>A2:</strong> تتعامل في مواقف يومية بسيطة: شراء، عيلة، شغل، وصف مكانك.</li>
@@ -6635,7 +6635,7 @@ function viewAbout(){main.innerHTML=`<div class="card narrow-card"><h2 class="ti
  <li><strong>C1:</strong> تفهم نصوصًا طويلة وصعبة ومعاني ضمنية، وتستخدم الفرنسية بمرونة في الدراسة والشغل.</li>
  <li><strong>C2:</strong> تفهم تقريبًا كل اللي بتسمعه وتقراه، وتلخص من مصادر مختلفة وتعبّر بدقة عن فروق المعنى الدقيقة.</li></ul>
  <p>مهارة الوساطة جزء من CEFR الحديث: تنقل معنى من مصدر لشخص تاني — تلخّص، تشرح، تقارن بين رأيين، وتركّب synthèse. كل وحدة فيها خطوة وساطة على قد مستواها بعد تحدي الإنتاج.</p>
- <p>بصراحة: MF يبني أساسك ويدربك لحد محتوى C2، بس المستويات العالية B2–C2 محتاجة كمان قراءة واستماع أصيلين وكتابة ومحادثة بتصحيح بشري بره الموقع، وامتحانات الموقع محاكاة تدريبية مش شهادة رسمية.</p>
+ <p>بصراحة: MF يبني أساسك ويدربك لحد محتوى C2، بس المستويات العالية B2–C2 محتاجة كمان قراءة واستماع أصيلين وكتابة ومحادثة بتصحيح بشري بره الموقع، وامتحانات الموقع محاكاة تدريبية.</p>
  <p>مفيش اشتراكات ولا إعلانات، وتسجيل الدخول اختياري — من غيره تقدمك بيتحفظ على جهازك انت بس.</p>
  <p><a class="btn gold" href="#/placement">ابدأ باختبار المستوى</a></p></div>`}
 function viewPrivacy(){main.innerHTML=`<div class="card narrow-card"><h2 class="title">الخصوصية</h2>
@@ -6668,7 +6668,7 @@ function viewCulture(lv){const cur=LEVELS.includes(lv)?lv:(state.placement||'A1'
  if(!window.MF_CULTURE){main.innerHTML=`<h2 class="title">${icon('globe','section-icon')} تعبيرات وثقافة فرانكفونية</h2><p class="muted" data-load-wait>التعبيرات بتتحمل…</p>`;return}
  const C=(window.MF_CULTURE||{})[cur]||{idioms:[],notes:[]};
  main.innerHTML=`<h2 class="title">${icon('globe','section-icon')} تعبيرات وثقافة فرانكفونية</h2>
- <p class="muted">192 تعبيرًا اصطلاحيًا و96 تعبير عامية وسجلات كلام و48 ملاحظة ثقافية عن فرنسا والعالم الناطق بالفرنساوي — 32 تعبيرًا و16 عامية و8 ملاحظات في كل مستوى، مرتبة على مستواك، وكل فرنساوي فيها بصوته المسجل.</p>
+ <p class="muted">192 تعبيرًا اصطلاحيًا و96 تعبير عامية وسجلات كلام و48 ملاحظة ثقافية عن فرنسا والعالم الناطق بالفرنساوي — 32 تعبيرًا و16 عامية و8 ملاحظات في كل مستوى، مرتبة على مستواك، وكل فرنساوي فيها بصوته المولّد.</p>
  <nav class="filter-pills" aria-label="اختر المستوى">${LEVELS.map(l=>`<a class="btn small ${l===cur?'gold':'ghost'}" href="#/culture/${l}" ${l===cur?'aria-current="page"':''}>${l}</a>`).join('')}</nav>
  <section class="block"><h3 class="title">${icon('message','section-icon')} تعبيرات مستوى ${cur} (${C.idioms.length})</h3>
  <ul class="extra-list">${C.idioms.map(id=>`<li class="extra-phrase"><div>
@@ -6702,7 +6702,7 @@ function libBookHTML(lv,kind,it,idx){
    <span class="lib-cover-title fr" lang="fr">${esc(it.t)}</span></span>
   <span class="lib-book-in"><strong>${esc(it.ta)}</strong>
    <span class="lib-book-meta">${icon('clock')} حوالي ${mins} دقائق قراءة واستماع · ${words} كلمة</span>
-   <span class="lib-book-meta">${icon('headphones')} صوت مسجل · ${icon('languages')} ترجمة عربية · ${icon('target')} أسئلة فهم</span>
+   <span class="lib-book-meta">${icon('headphones')} صوت مولّد · ${icon('languages')} ترجمة عربية · ${icon('target')} أسئلة فهم</span>
    <span class="text-link">اقرأ واسمع ←</span></span></a>`}
 function libShelfHTML(lv,kind,limit){
  const items=((window.MF_LIBRARY||{})[lv]||{})[kind]||[];
@@ -6738,7 +6738,7 @@ function viewLibrary(lv,kind,idx){mergeLibraryExtra();
    <div class="lib-hero-shade"></div>
    <div class="lib-hero-in"><p class="lib-hero-eyebrow">${icon('book')} مكتبة MF</p>
     <h1>مكتبة فرنسية كاملة،<br>مرتبة على مستواك</h1>
-    <p>قصص وروايات قصيرة ومحادثات ونصوص قراءة أصلية من A1 لحد C2 — كل نص بصوت فرنسي مسجل وترجمة عربية وأسئلة فهم.</p>
+    <p>قصص وروايات قصيرة ومحادثات ونصوص قراءة أصلية من A1 لحد C2 — كل نص بصوت فرنسي مولّد وترجمة عربية وأسئلة فهم.</p>
     <div class="hero-cta"><a class="btn gold big" href="#/library/${mine}">ادخل رف مستواك ${mine}</a>
     <a class="btn glass big" href="#/placement">مش عارف مستواك؟ اعرفه الأول</a></div>
    </div></section>
@@ -6832,7 +6832,7 @@ function viewLibrary(lv,kind,idx){mergeLibraryExtra();
  main.innerHTML=`${libCrumbs([['المكتبة','#/library'],['رف '+cur]])}
  <section class="lib-level-hero"><span class="lib-level-icon big">${icon(LEVEL_META[cur].icon)}</span>
   <div><h2 class="title">رف ${cur} — ${D[cur].nameAr}</h2>
-  <p class="muted">${total} نص مرتبين في 3 أقسام: قصص، محادثات، ونصوص قراءة — ${libWordsTotal(cur).toLocaleString(siteLang==='en'?'en-US':'ar-EG')} كلمة فرنسية، كلها مترجمة وبصوت مسجل وأسئلة فهم. ابدأ بالقصص، وبعدين المحادثات، وبعدين القراءة.</p></div></section>
+  <p class="muted">${total} نص مرتبين في 3 أقسام: قصص، محادثات، ونصوص قراءة — ${libWordsTotal(cur).toLocaleString(siteLang==='en'?'en-US':'ar-EG')} كلمة فرنسية، كلها مترجمة وبصوت مولّد وأسئلة فهم. ابدأ بالقصص، وبعدين المحادثات، وبعدين القراءة.</p></div></section>
  ${pills}
  ${Object.keys(LIB_KINDS).map(k=>libShelfHTML(cur,k,3)).join('')}`}
 
@@ -6886,7 +6886,7 @@ function viewFoundation(lv){lv=LEVELS.includes(lv)?lv:(state.placement||'A1');
   <div class="gram75-result" data-i="${i}"></div></div></article>`).join('')}
  </section>`:'';
  main.innerHTML=`<h2 class="title">${icon('blocks','section-icon')} ${lv==='A1'?'البداية الصح وإكمال':'إكمال قواعد ومحادثة'} مستوى ${lv}</h2>
- <p class="muted">${lv==='A1'?'ابدأ من هنا قبل الوحدة 1: الحروف والأرقام والتحية والتعارف، وبعدين قواعد A1 اللي كانت ناقصة، ومحادثة أول لقاء بصوتين.':'القواعد اللي كانت ناقصة في '+lv+' على منهج CECRL، بشرح بسيط وأمثلة بصوتها المسجل واختبار لكل قاعدة، ومحادثة موقف كاملة بصوتين.'}</p>${pills}
+ <p class="muted">${lv==='A1'?'ابدأ من هنا قبل الوحدة 1: الحروف والأرقام والتحية والتعارف، وبعدين قواعد A1 اللي كانت ناقصة، ومحادثة أول لقاء بصوتين.':'القواعد اللي كانت ناقصة في '+lv+' على منهج CECRL، بشرح بسيط وأمثلة بصوتها المولّد واختبار لكل قاعدة، ومحادثة موقف كاملة بصوتين.'}</p>${pills}
  <section class="block"><h3 class="title">${icon('languages','section-icon')} ${esc(F.introTitle||'أساسيات المستوى')}</h3>
  <ul class="extra-list">${F.intro.map(x=>`<li class="extra-phrase"><div><span class="fr" lang="fr"><strong>${esc(x[0])}</strong></span><br><span class="muted">${esc(x[1])}</span></div>${speakBtn(x[0],'',x[0])}</li>`).join('')}</ul></section>
  <section class="block"><h3 class="title">${icon('blocks','section-icon')} قواعد الإكمال (${F.grammar.length})</h3>
@@ -7264,7 +7264,7 @@ function viewCurricula(gid,unit){
    <p class="lib-prevnext"><a class="btn gold" href="#/curricula/${gid}/exam">امتحان الصف الكامل ←</a></p></section>`;animateIn();return}
  const tracks=[...new Set(data.map(g=>g.track))];
  main.innerHTML=`<section class="lib-home reveal">
-   <img src="assets/photos/study.webp" srcset="assets/photos/study-480.webp 480w, assets/photos/study-sm.webp 800w, assets/photos/study.webp 1600w" sizes="(max-width:820px) 100vw, 55vw" alt="طالب يذاكر" width="1600" height="1202" fetchpriority="high" decoding="async">
+   <img src="assets/photos/study.webp" srcset="assets/photos/study-480.webp 480w, assets/photos/study-sm.webp 800w, assets/photos/study.webp 1600w" sizes="(max-width:820px) 100vw,(min-width:1240px) 597px,55vw" alt="طالب يذاكر" width="1600" height="1202" fetchpriority="high" decoding="async">
    <div class="lib-home-in"><p class="lib-hero-eyebrow">${icon('school')} قسم المناهج</p>
    <h2>موضوعات منهج الفرنساوي في مدرستك، مشروحة هنا</h2>
    <p>ابتدائي لغات متميزة وخاصة، وإعدادي لغات، وثانوي عام وبكالوريا وأزهري. موضوعات منهجك بترتيب الترم المغطى وامتحان لكل ترم مغطى، ووحدات MF شرح أصلي، وكل صف وضعه الرسمي &#x2066;2026/2027&#x2069;.</p></div></section>
@@ -7799,7 +7799,7 @@ function viewHome(){const done=Object.keys(state.done).length;const due=srsDueCo
  const welcomeName=(()=>{try{const u=window.MF_AUTH&&MF_AUTH.user&&MF_AUTH.user();if(u&&u.displayName)return u.displayName;return localStorage.getItem('mf.signedIn')==='1'?(localStorage.getItem('mf.displayName')||''):''}catch(e){return ''}})();
  main.innerHTML=`
  <section class="phero">
-  <picture><source media="(max-width:700px)" srcset="assets/photos/hero-eiffel-mobile.webp"><img class="phero-img" src="assets/photos/hero-eiffel.webp" srcset="assets/photos/hero-eiffel-sm.webp 800w, assets/photos/hero-eiffel.webp 1600w" sizes="100vw" alt="برج إيفل، رمز باريس وفرنسا" width="1600" height="1064" fetchpriority="high" decoding="async"></picture>
+  <picture><source media="(max-width:700px)" srcset="assets/photos/hero-eiffel-mobile.webp"><img class="phero-img" src="assets/photos/hero-eiffel.webp" srcset="assets/photos/hero-eiffel-sm.webp 800w, assets/photos/hero-eiffel.webp 1600w" sizes="(min-width:1240px) 1116px,100vw" alt="برج إيفل، رمز باريس وفرنسا" width="1600" height="1064" fetchpriority="high" decoding="async"></picture>
   <div class="phero-shade"></div>
   <div class="phero-in">
    <h1>${enHome?(welcomeName?`Welcome, ${esc(welcomeName)},<br>to <span class="phero-brand" dir="ltr">MF</span> — learn French`:'Welcome to <span class="phero-brand" dir="ltr">MF</span><br>learn French'):(welcomeName?`مرحبًا بك ${esc(welcomeName)}<br>في <span class="phero-brand" dir="ltr">MF</span> لتعلم اللغة الفرنسية`:'مرحبًا بك في <span class="phero-brand" dir="ltr">MF</span><br>لتعلم اللغة الفرنسية')}</h1>
@@ -7818,7 +7818,7 @@ function viewHome(){const done=Object.keys(state.done).length;const due=srsDueCo
 
 
 <section class="lib-home reveal cv">
-  <img src="assets/photos/library.webp" srcset="assets/photos/library-480.webp 480w, assets/photos/library-sm.webp 800w, assets/photos/library.webp 1600w" sizes="(max-width:820px) 100vw, 55vw" alt="مكتبة كبيرة مليانة كتب" width="1600" height="938" loading="lazy" decoding="async">
+  <img src="assets/photos/library.webp" srcset="assets/photos/library-480.webp 480w, assets/photos/library-sm.webp 800w, assets/photos/library.webp 1600w" sizes="(max-width:820px) 100vw,(min-width:1240px) 597px,55vw" alt="مكتبة كبيرة مليانة كتب" width="1600" height="938" loading="lazy" decoding="async">
   <div class="lib-home-in">
    <p class="lib-hero-eyebrow">${icon('book')} مكتبة MF</p>
    <h2>عندنا مكتبة فرنسية كاملة</h2>

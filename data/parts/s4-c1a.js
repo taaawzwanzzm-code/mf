@@ -131,11 +131,11 @@ window.MF_STAGE4=Object.assign(window.MF_STAGE4||{},{
    {"fr": "Et chaque chapitre se termine sur un rebondissement.", "ar": "وكل فصل بيخلص بتطوّر مفاجئ."},
    {"fr": "Tu préfères sa narration ou ses poèmes ?", "ar": "بتفضل سرده ولا قصايده؟"},
    {"fr": "Ses poèmes : une strophe suffit à installer le lyrisme, rime après rime.", "ar": "قصايده: مقطع واحد يكفي لتأسيس الغنائية، قافية ورا قافية."},
-   {"fr": "L’allégorie du voyage y traverse tout le recueil, paraît-il.", "ar": "أليجوريا الرحلة بتخترق الديوان كله، على ما يبدو."}
+   {"fr": "L’allégorie du voyage y traverse tout le recueil, paraît-il.", "ar": "رمزية الرحلة بتخترق الديوان كله، على ما يبدو."}
   ],
   "reading": {
    "fr": "La presse littéraire s’est emballée cette semaine : un romancier célèbre aurait retrouvé, dans les papiers de sa grand-mère, le chapitre perdu d’un poème épique. Selon son éditeur, le texte compterait douze strophes d’une grande pureté, où la rime soutient un lyrisme rare. Mais les spécialistes restent prudents : l’allégorie centrale rappellerait étrangement une satire du siècle précédent, et la narration, en point de vue interne, semblerait trop moderne pour l’époque supposée. Le protagoniste, un marin sans mémoire, y connaîtrait un rebondissement final digne d’un roman contemporain. En attendant l’expertise, le conditionnel s’impose : il protège le lecteur contre l’enthousiasme des titres et rappelle qu’une ironie de l’histoire peut transformer un scoop en parodie involontaire.",
-   "ar": "الصحافة الأدبية اتحمست الأسبوع ده: يُقال إن روائي مشهور لقى، في أوراق جدته، الفصل المفقود من قصيدة ملحمية. حسب ناشره، النص فيه اتناشر مقطعًا بنقاء كبير، والقافية فيه بتدعم غنائية نادرة. لكن المتخصصين حذرين: الأليجوريا المركزية بتفكّر بشكل غريب بهجاء من القرن اللي فات، والسرد بوجهة نظر داخلية يبدو أحدث من العصر المفترض. والبطل، بحّار فاقد الذاكرة، بيعرف فيه تطوّرًا أخيرًا يليق برواية معاصرة. وفي انتظار الخبرة، الشرطي الصحفي بيفرض نفسه: بيحمي القارئ من حماس العناوين وبيفكّرنا إن سخرية التاريخ ممكن تحوّل السبق الصحفي لمحاكاة ساخرة غير مقصودة."
+   "ar": "الصحافة الأدبية اتحمست الأسبوع ده: يُقال إن روائي مشهور لقى، في أوراق جدته، الفصل المفقود من قصيدة ملحمية. حسب ناشره، يُقال إن النص فيه اتناشر مقطعًا بنقاء كبير، والقافية فيه بتدعم غنائية نادرة. لكن المتخصصين حذرين: يُقال إن الرمزية المركزية بتفكّر بشكل غريب بهجاء من القرن اللي فات، والسرد بوجهة نظر داخلية يبدو أحدث من العصر المفترض. ويُقال إن البطل، بحّار فاقد الذاكرة، بيواجه فيه تطوّرًا أخيرًا يليق برواية معاصرة. وفي انتظار الخبرة، صيغة الاحتمال الصحفية بتفرض نفسها: بيحمي القارئ من حماس العناوين وبيفكّرنا إن سخرية التاريخ ممكن تحوّل السبق الصحفي لمحاكاة ساخرة غير مقصودة."
   },
   "writing": {
    "prompt": "اكتب فقرة نقدية (حوالي ٧ جمل) عن رواية أو قصيدة: البطل، وجهة النظر، تطوّر مفاجئ، والخاتمة، وانقل معلومة غير مؤكدة عن المؤلف بالـconditionnel journalistique مع مصدرها.",
@@ -278,7 +278,7 @@ window.MF_STAGE4=Object.assign(window.MF_STAGE4||{},{
    ,{"q":"Elle a beau ___, elle ne comprend toujours pas.","o":["répète","répéter","répété","que répéter"],"a":1,"why":"avoir beau + مصدر: a beau répéter."}]
   },
   "dialogue": [
-   {"fr": "La reproductibilité de vos résultats a-t-elle été vérifiée ?", "ar": "قابلية إعادة إنتاج نتائجكم اتحققت؟"},
+   {"fr": "La reproductibilité de vos résultats a-t-elle été vérifiée ?", "ar": "تم التحقق من قابلية إعادة إنتاج نتائجكم؟"},
    {"fr": "Oui, deux laboratoires ont suivi le même protocole, à la lettre.", "ar": "أيوه، معملين اتبعوا نفس البروتوكول حرفيًا."},
    {"fr": "Quelle est la marge d’erreur sur la mesure principale ?", "ar": "إيه هامش الخطأ في القياس الرئيسي؟"},
    {"fr": "Un écart maximal de deux pour cent, incertitude comprise.", "ar": "فارق أقصى اتنين في المية، شامل عدم اليقين."},

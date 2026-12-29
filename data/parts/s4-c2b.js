@@ -177,7 +177,7 @@ window.MF_STAGE4=Object.assign(window.MF_STAGE4||{},{
   ],
   "reading": {
    "fr": "L’humour français cultive volontiers le second degré. Un trait d’esprit, une boutade ou un calembour peuvent désamorcer une tension, à condition que l’auditoire partage les mêmes références. Mais la frontière est mince entre taquinerie affectueuse et moquerie cruelle, entre ironie fine et sarcasme qui humilie. La caricature, elle, grossit les traits pour révéler une vérité que le discours officiel dissimule. Encore faut-il choisir le bon registre : l’argot crée une complicité immédiate entre proches, tandis qu’un archaïsme glissé dans une conversation ordinaire produit un effet comique, parfois involontaire. Maîtriser ces registres extrêmes, c’est donc moins accumuler des mots rares que sentir, à chaque instant, ce qu’une phrase fera entendre au-delà de ce qu’elle dit.",
-   "ar": "الفكاهة الفرنساوية بتحب المعنى الساخر غير المباشر. تعليق ذكي أو مزحة أو تلاعب لفظي ممكن يهدّي توتر، بشرط إن الجمهور يشارك نفس المرجعيات. لكن الحد رفيع بين المشاكسة المحببة والسخرية القاسية، وبين السخرية الراقية والتهكم المهين. أما الكاريكاتير فبيضخّم الملامح عشان يكشف حقيقة بيخفيها الخطاب الرسمي. ولازم تختار السجل الصح: الأرغو بيخلق ألفة فورية بين القريبين، بينما لفظ قديم يتحط في محادثة عادية بيعمل أثر كوميدي، أحيانًا غير مقصود. فإتقان السجلات القصوى مش تجميع كلمات نادرة، لكن إحساس في كل لحظة بما ستُسمِعه الجملة وراء ما تقوله."
+   "ar": "الفكاهة الفرنساوية بتحب المعنى الساخر غير المباشر. تعليق ذكي أو مزحة أو تلاعب لفظي ممكن يهدّي توتر، بشرط إن الجمهور يشارك نفس المرجعيات. لكن الحد رفيع بين المشاكسة المحببة والسخرية القاسية، وبين السخرية الراقية والتهكم المهين. أما الكاريكاتير فبيضخّم الملامح عشان يكشف حقيقة بيخفيها الخطاب الرسمي. ولازم تختار مستوى اللغة الصح: لغة الجماعات الخاصة (الأرغو) بتخلق ألفة فورية بين القريبين، بينما لفظ قديم يتحط في محادثة عادية بيعمل أثر كوميدي، أحيانًا غير مقصود. فإتقان السجلات القصوى مش تجميع كلمات نادرة، لكن إحساس في كل لحظة بما ستُسمِعه الجملة وراء ما تقوله."
   },
   "writing": {
    "prompt": "اكتب فقرة قصيرة (حوالي ٧ جمل) تسخر فيها بلطف من موقف يومي مزعج (تأخير قطار، اجتماع طويل...)، مستخدمًا سخرية بالدرجة التانية، ولفظًا قديمًا واحدًا بقصد كوميدي، وكلمة أرغو واحدة بين الأصدقاء، مع الحفاظ على سجل متماسك.",
@@ -827,7 +827,7 @@ window.MF_STAGE4=Object.assign(window.MF_STAGE4||{},{
    },
    {
     "fr": "Le procureur avait requis davantage, au nom du code pénal.",
-    "ar": "المدعي كان طلب أكتر، باسم قانون العقوبات."
+    "ar": "وكيل النيابة كان طلب أكتر، باسم قانون العقوبات."
    },
    {
     "fr": "Mais la présomption d’innocence a pesé lourd dans la délibération.",
@@ -856,7 +856,7 @@ window.MF_STAGE4=Object.assign(window.MF_STAGE4||{},{
   ],
   "reading": {
    "fr": "Le 12 mars 1889, la cour d’assises ouvrit une session qui allait marquer la jurisprudence. L’accusé, un comptable discret, comparut pour un crime de faux en écriture publique. Dès que le greffier eut lu l’acte d’accusation, le procureur prit la parole et requit une peine exemplaire. L’avocat, figure respectée du barreau, plaida longuement la présomption d’innocence et contesta chaque clause du rapport d’expertise. Quand il eut achevé sa plaidoirie, un silence pesant s’installa dans la salle. Les jurés se retirèrent, délibérèrent deux heures, puis rendirent leur verdict : l’accusé fut acquitté, faute de préjudice démontré. L’huissier signifia la décision le soir même, et l’affaire entra dans les manuels de droit.",
-   "ar": "في ١٢ مارس ١٨٨٩، محكمة الجنايات افتتحت دورة هتسيب علامة في الاجتهاد القضائي. المتهم، محاسب هادي، مثل بتهمة جناية تزوير في محررات رسمية. أول ما كاتب المحكمة قرأ قرار الاتهام، المدعي اتكلم وطلب عقوبة رادعة. المحامي، وهو شخصية محترمة في نقابة المحامين، ترافع طويلًا بقرينة البراءة وطعن في كل بند في تقرير الخبرة. لما خلّص مرافعته، ساد صمت تقيل في القاعة. المحلّفون انسحبوا، تداولوا ساعتين، وبعدين أصدروا قرار المحلفين: المتهم خد براءة، لعدم ثبوت ضرر. المحضر بلّغ القرار في نفس الليلة، والقضية دخلت كتب القانون."
+   "ar": "في ١٢ مارس ١٨٨٩، محكمة الجنايات افتتحت دورة هتسيب علامة في الاجتهاد القضائي. المتهم، محاسب هادي، مثل بتهمة جناية تزوير في محررات رسمية. أول ما كاتب المحكمة قرأ قرار الاتهام، وكيل النيابة اتكلم وطلب عقوبة رادعة. المحامي، وهو شخصية محترمة في نقابة المحامين، دفع طويلًا بقرينة البراءة وطعن في كل بند في تقرير الخبرة. لما خلّص مرافعته، ساد صمت تقيل في القاعة. المحلّفون انسحبوا، تداولوا ساعتين، وبعدين أصدروا قرار المحلفين: المتهم خد براءة، لعدم ثبوت ضرر. المحضر بلّغ القرار في نفس الليلة، والقضية دخلت كتب القانون."
   },
   "writing": {
    "prompt": "اكتب فقرة سردية (حوالي ٧ جمل) عن محاكمة تاريخية أو متخيلة: استخدم الـpassé simple للأحداث المتتابعة، والـpassé antérieur مرة واحدة على الأقل بعد quand أو dès que، وثلاث كلمات قضائية من الوحدة.",
@@ -1186,12 +1186,12 @@ window.MF_STAGE4=Object.assign(window.MF_STAGE4||{},{
    },
    {
     "fr": "Ainsi va le débat public : les médias de masse informent, la presse d’opinion commente.",
-    "ar": "كده النقاش العام: الإعلام الجماهيري بيُعلم، وصحافة الرأي بتعلّق."
+    "ar": "كده النقاش العام: الإعلام الجماهيري بيوصّل الأخبار، وصحافة الرأي بتعلّق."
    }
   ],
   "reading": {
    "fr": "Jamais la couverture médiatique d’un événement n’a été aussi rapide, ni aussi fragile. À peine une rumeur paraît-elle sur les réseaux que les médias de masse la reprennent, parfois sans vérification des faits. Le buzz devient alors une preuve, le gros titre un verdict, et l’emballement médiatique tient lieu d’enquête. Sans doute les rédactions subissent-elles la pression de l’audimat ; peut-être craignent-elles surtout d’arriver après leurs concurrents. Pourtant, le pluralisme ne se mesure pas au nombre de voix qui répètent la même erreur, mais à la capacité de chacune de la corriger. Le démenti, publié en bas de page, ne rattrape jamais le sensationnalisme de la une. Aussi convient-il de défendre une presse lente, précise, et fière de l’être.",
-   "ar": "عمر التغطية الإعلامية لحدث ما كانت بالسرعة دي، ولا بالهشاشة دي. يا دوب إشاعة تظهر على الشبكات، والإعلام الجماهيري ينقلها، أحيانًا من غير تحقق من الحقائق. الضجة بتبقى دليل، والعنوان الضخم حكم، والهيجان الإعلامي بيحل محل التحقيق. على الأرجح غرف الأخبار تحت ضغط نسبة المشاهدة؛ وربما خايفة خصوصًا توصل بعد منافسيها. لكن التعددية ما بتتقاسش بعدد الأصوات اللي بتكرر نفس الغلطة، لكن بقدرة كل صوت يصححها. التكذيب المنشور في آخر الصفحة عمره ما يلحق إثارة الصفحة الأولى. لذلك لازم ندافع عن صحافة بطيئة ودقيقة وفخورة بكده."
+   "ar": "عمر التغطية الإعلامية لحدث ما كانت بالسرعة دي، ولا بالهشاشة دي. يا دوب إشاعة تظهر على الشبكات، والإعلام الجماهيري ينقلها، أحيانًا من غير تحقق من الحقائق. الضجة بتبقى دليل، والعنوان الضخم حكم، والانفعال الإعلامي المفرط بيحل محل التحقيق. على الأرجح غرف الأخبار تحت ضغط نسبة المشاهدة؛ وربما خايفة خصوصًا توصل بعد منافسيها. لكن التعددية ما بتتقاسش بعدد الأصوات اللي بتكرر نفس الغلطة، لكن بقدرة كل صوت يصححها. التكذيب المنشور في آخر الصفحة عمره ما يلحق إثارة الصفحة الأولى. لذلك لازم ندافع عن صحافة بطيئة ودقيقة وفخورة بكده."
   },
   "writing": {
    "prompt": "اكتب افتتاحية قصيرة (حوالي ٧ جمل) تنقد فيها تغطية إعلامية متسرعة لحدث ما، مستخدمًا قلبًا بعد peut-être أو sans doute، وتركيب à peine... que، وثلاث كلمات من الوحدة على الأقل.",
@@ -1519,7 +1519,7 @@ window.MF_STAGE4=Object.assign(window.MF_STAGE4||{},{
    },
    {
     "fr": "Reste magnanime envers ton critique obséquieux d’hier.",
-    "ar": "خليك كريم النفس مع ناقدك الخاضع بتاع امبارح."
+    "ar": "خليك كريم النفس مع ناقدك المتذلّل بتاع امبارح."
    },
    {
     "fr": "Intransigeant sur la vérité, magnanime sur les personnes : voilà ma maxime.",
@@ -1528,7 +1528,7 @@ window.MF_STAGE4=Object.assign(window.MF_STAGE4||{},{
   ],
   "reading": {
    "fr": "Le mot juste ne se cherche pas dans les dictionnaires de synonymes, mais dans la pensée même. Dire d’un homme qu’il est flagorneur n’est pas dire qu’il est obséquieux : le premier flatte par intérêt, le second s’incline par habitude. Un lecteur perspicace sent ces nuances ; un auteur pointilleux les vérifie une à une. La phrase nominale, elle, impose une autre discipline : supprimer le verbe, ne garder que l’image. « Nuit profonde. Silence inéluctable. Une épiphanie. » Trois fragments, et tout un monde se lève. Encore faut-il que cette concision éclaire au lieu d’obscurcir, car l’abstrus n’est jamais une profondeur. La pulchritude d’un style tient à cette exactitude : chaque mot à sa place, ni plus, ni moins.",
-   "ar": "الكلمة الصح ما بتتدوّرش في قواميس المرادفات، لكن في الفكرة نفسها. إنك تقول عن راجل إنه متملّق مش زي ما تقول إنه خاضع بزيادة: الأول بيتملق لمصلحة، والتاني بينحني بالعادة. القارئ النافذ بيحس بالفروق دي؛ والكاتب الدقيق بيتحقق منها واحدة واحدة. أما الجملة الاسمية فبتفرض انضباط تاني: تحذف الفعل وتسيب الصورة بس. «ليل عميق. صمت حتمي. إدراك مفاجئ.» تلات شذرات، وعالم كامل بيقوم. ولازم التكثيف ده ينوّر مش يعتّم، لأن الغموض عمره ما كان عمقًا. وجمال الأسلوب في الدقة دي: كل كلمة في مكانها، لا أكتر ولا أقل."
+   "ar": "الكلمة الصح ما بتتدوّرش في قواميس المرادفات، لكن في الفكرة نفسها. إنك تقول عن راجل إنه متملّق مش زي ما تقول إنه متذلّل بزيادة: الأول بيتملق لمصلحة، والتاني بينحني بالعادة. القارئ النافذ بيحس بالفروق دي؛ والكاتب الدقيق بيتحقق منها واحدة واحدة. أما الجملة الاسمية فبتفرض انضباط تاني: تحذف الفعل وتسيب الصورة بس. «ليل عميق. صمت حتمي. إدراك مفاجئ.» تلات شذرات، وعالم كامل بيقوم. ولازم التكثيف ده ينوّر مش يعتّم، لأن الغموض عمره ما كان عمقًا. وجمال الأسلوب في الدقة دي: كل كلمة في مكانها، لا أكتر ولا أقل."
   },
   "writing": {
    "prompt": "اكتب فقرة وصفية قصيرة (حوالي ٧ جمل) عن لحظة إدراك أو اكتشاف بالصدفة، مستخدمًا ثلاث جمل اسمية على الأقل، وثلاث كلمات نادرة من الوحدة بدقة، من غير تكديس صفات.",

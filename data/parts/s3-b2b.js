@@ -168,7 +168,7 @@ window.MF_STAGE3=Object.assign(window.MF_STAGE3||{},{
    },
    {
     "fr": "C’est un devoir de tolérance, de sorte qu’il faut organiser l’accueil, pas le subir.",
-    "ar": "ده واجب تسامح، فالمفروض ننظّم الاستقبال مش نتحمّله بعشوائية."
+    "ar": "ده واجب تسامح، فالمفروض ننظّم الاستقبال مش نسيبه يفرض نفسه علينا."
    },
    {
     "fr": "Nous sommes d’accord : la diversité est une force si l’intégration est réelle.",
@@ -507,7 +507,7 @@ window.MF_STAGE3=Object.assign(window.MF_STAGE3||{},{
    },
    {
     "fr": "Alors ce drame te plaira : il mêle rire et émotion à chaque vers.",
-    "ar": "يبقى الدراما دي هتعجبك: بتمزج الضحك والمشاعر في كل بيت."
+    "ar": "يبقى الدراما دي هتعجبك: بتمزج الضحك والمشاعر في كل بيت شعر."
    }
   ],
   "reading": {
@@ -818,7 +818,7 @@ window.MF_STAGE3=Object.assign(window.MF_STAGE3||{},{
    },
    {
     "fr": "Si les ingénieurs avaient testé le logiciel plus longtemps, ce bug aurait été évité.",
-    "ar": "لو المهندسين اختبروا البرنامج مدة أطول، الخطأ ده كان اتجنّب."
+    "ar": "لو المهندسين اختبروا البرنامج مدة أطول، الخطأ ده كان ممكن يتجنّب."
    },
    {
     "fr": "Ils auraient dû publier leurs critères, au nom de la transparence.",
@@ -1504,7 +1504,7 @@ window.MF_STAGE3=Object.assign(window.MF_STAGE3||{},{
    },
    {
     "fr": "Et les élections municipales ? Le maire a promis de rendre des comptes chaque mois.",
-    "ar": "والانتخابات البلدية؟ العمدة وعد بتقديم حساب كل شهر."
+    "ar": "والانتخابات البلدية؟ العمدة وعد إنه يقدّم كشف حساب عن شغله كل شهر."
    },
    {
     "fr": "C’est la citoyenneté en acte : voter, puis surveiller les élus pendant leur mandat.",
@@ -1517,7 +1517,7 @@ window.MF_STAGE3=Object.assign(window.MF_STAGE3||{},{
   ],
   "reading": {
    "fr": "Dimanche soir, les résultats des élections municipales ont surpris tous les observateurs. Selon le ministère, le taux de participation aurait atteint un niveau inédit depuis vingt ans. La nouvelle maire a affirmé qu’elle appliquerait son programme électoral sans retard et qu’elle rendrait des comptes aux habitants chaque trimestre. Son adversaire a reconnu sa défaite, tout en estimant que la campagne avait été inégale. D’après plusieurs associations de la société civile, les jeunes citoyens engagés ont fait la différence dans les quartiers populaires. Un sénateur présent sur le plateau a averti que la confiance retrouvée resterait fragile si la transparence politique ne suivait pas. Le second tour, lui, a confirmé une évidence : le suffrage universel ne vit que si les citoyens s’en saisissent.",
-   "ar": "ليلة الحد، نتائج الانتخابات البلدية فاجأت كل المراقبين. حسب الوزارة، يُقال إن نسبة المشاركة وصلت لمستوى غير مسبوق من عشرين سنة. العمدة الجديدة أكدت إنها هتطبّق برنامجها الانتخابي من غير تأخير وإنها هتقدّم حساب للسكان كل تلات شهور. خصمها اعترف بهزيمته، مع تقديره إن الحملة ماكانتش متكافئة. حسب جمعيات كتير من المجتمع المدني، المواطنين الشباب الملتزمين عملوا الفرق في الأحياء الشعبية. سيناتور حاضر في الاستوديو حذّر إن الثقة المستعادة هتفضل هشة لو الشفافية السياسية ما تبعتهاش. أما الجولة التانية، فأكدت بديهية: الاقتراع العام ما يعيشش إلا لو المواطنين تمسكوا بيه."
+   "ar": "ليلة الحد، نتائج الانتخابات البلدية فاجأت كل المراقبين. حسب الوزارة، يُقال إن نسبة المشاركة وصلت لمستوى غير مسبوق من عشرين سنة. العمدة الجديدة أكدت إنها هتطبّق برنامجها الانتخابي من غير تأخير وإنها هتقدّم كشف حساب عن شغلها للسكان كل تلات شهور. خصمها اعترف بهزيمته، مع تقديره إن الحملة ماكانتش متكافئة. حسب جمعيات كتير من المجتمع المدني، المواطنين الشباب الملتزمين عملوا الفرق في الأحياء الشعبية. سيناتور حاضر في الاستوديو حذّر إن الثقة المستعادة هتفضل هشة لو الشفافية السياسية ما تبعتهاش. أما الجولة التانية، فأكدت بديهية: الاقتراع العام ما يعيشش إلا لو المواطنين تمسكوا بيه."
   },
   "writing": {
    "prompt": "اكتب خبر صحفي قصير (حوالي ٧ جمل) عن انتخابات في مدينتك: انسب معلومة بـselon، وانقل تصريح مرشح واعتراف خصمه وسؤال صحفي، مع تحويل الأزمنة صح.",
@@ -1853,7 +1853,7 @@ window.MF_STAGE3=Object.assign(window.MF_STAGE3||{},{
   ],
   "reading": {
    "fr": "Le marché du travail français est en train d’être redessiné par trois forces : le numérique, le travail hybride et l’aspiration à un meilleur équilibre de vie. Les compétences recherchées ne sont plus seulement techniques ; le savoir-être, l’autonomie et la capacité d’apprendre sont désormais évalués dès l’entretien. Pourtant, cette modernité a son revers : la précarité de l’emploi s’est installée, l’intérim et le contrat à durée déterminée se sont multipliés, et les travailleurs indépendants se voient parfois privés de protection sociale. Le burn-out, longtemps ignoré, est aujourd’hui reconnu par les entreprises elles-mêmes. Une reconversion professionnelle réussie suppose donc un réseau professionnel actif et une image professionnelle soignée, mais aussi des règles collectives qui protègent ceux que le changement fragilise le plus.",
-   "ar": "سوق العمل الفرنساوي جاري إعادة رسمه بتلات قوى: الرقمنة، والشغل الهجين، والتطلع لتوازن حياة أفضل. المهارات المطلوبة ما بقتش تقنية بس؛ المهارات السلوكية والاستقلالية والقدرة على التعلم بتتقيّم دلوقتي من المقابلة. لكن للحداثة دي وجه تاني: هشاشة الشغل استقرت، والشغل المؤقت والعقد محدد المدة اتكاثروا، والعاملين المستقلين أحيانًا بيتحرموا من الحماية الاجتماعية. الاحتراق الوظيفي، اللي اتجاهل طويلًا، معترف بيه النهاردة من الشركات نفسها. فالتحوّل المهني الناجح بيطلب شبكة علاقات مهنية نشطة وصورة مهنية مهتم بيها، وكمان قواعد جماعية تحمي اللي التغيير بيضعفهم أكتر."
+   "ar": "سوق العمل الفرنساوي جاري إعادة رسمه بتلات قوى: الرقمنة، والشغل الهجين، والتطلع لتوازن حياة أفضل. المهارات المطلوبة ما بقتش تقنية بس؛ المهارات السلوكية والاستقلالية والقدرة على التعلم بتتقيّم دلوقتي من المقابلة. لكن للحداثة دي وجه تاني: هشاشة الشغل استقرت، والشغل المؤقت والعقد محدد المدة اتكاثروا، والعاملين المستقلين أحيانًا بيتحرموا من الحماية الاجتماعية. الاحتراق الوظيفي، اللي اتجاهل طويلًا، معترف بيه النهاردة من الشركات نفسها. فالتحوّل المهني الناجح بيطلب شبكة علاقات مهنية نشطة وصورة مهنية متقنة، وكمان قواعد جماعية تحمي اللي التغيير بيضعفهم أكتر."
   },
   "writing": {
    "prompt": "اكتب فقرة مهنية (حوالي ٧ جمل) عن تحوّل مهني أو وظيفة المستقبل: استخدم المبني للمجهول مرتين على الأقل، وصيغة se voir + مصدر، وبديل نشط بـon، واتكلم عن التوازن والمهارات المطلوبة.",

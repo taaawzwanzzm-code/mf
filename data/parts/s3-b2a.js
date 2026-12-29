@@ -366,7 +366,7 @@ dialogue:[
 ],
 reading:{
 fr:"Hier soir, une émission politique a provoqué une polémique nationale. Pendant le débat, une fausse nouvelle a été présentée comme un fait certain, puis elle a été partagée des milliers de fois sur les réseaux sociaux. Dès ce matin, les gros titres des journaux ont dénoncé cette désinformation, et le rédacteur en chef de la chaîne a été interrogé par les autorités. De son côté, le ministre concerné s’est fait interviewer pour rétablir la vérité. Les spécialistes rappellent que l’audience ne doit jamais justifier le mensonge : le journalisme repose sur la vérification des sources. Pour beaucoup d’observateurs, l’interdiction de la diffusion serait toutefois une mauvaise réponse, car la liberté de la presse doit être protégée, même lorsque des erreurs sont commises.",
-ar:"امبارح بالليل، برنامج سياسي أثار جدلًا وطنيًا. أثناء النقاش، خبر كاذب اتقدّم على إنه حقيقة مؤكدة، وبعدين اتشارك آلاف المرات على السوشيال ميديا. من الصبح، العناوين الرئيسية للجرايد ندّدت بالتضليل ده، ورئيس تحرير القناة اتحقق معاه من السلطات. من ناحيته، الوزير المعني اتعملت معاه مقابلة عشان يصحح الحقيقة. المختصين بيذكّروا إن نسبة المشاهدة عمرها ما تبرر الكذب: الصحافة قائمة على التحقق من المصادر. بالنسبة لمراقبين كتير، منع الإذاعة هيكون مع ذلك ردًا غلط، لأن حرية الصحافة لازم تتحمي، حتى لما تحصل أخطاء."
+ar:"امبارح بالليل، برنامج سياسي أثار جدلًا وطنيًا. أثناء النقاش، خبر كاذب اتقدّم على إنه حقيقة مؤكدة، وبعدين اتشارك آلاف المرات على السوشيال ميديا. من الصبح، العناوين الرئيسية للجرايد ندّدت بالتضليل ده، ورئيس تحرير القناة اتحقق معاه من السلطات. من ناحيته، الوزير المعني اتعملت معاه مقابلة عشان يوضّح الحقيقة ويرجّعها لصورتها الصح. المختصين بيذكّروا إن نسبة المشاهدة عمرها ما تبرر الكذب: الصحافة قائمة على التحقق من المصادر. بالنسبة لمراقبين كتير، منع الإذاعة هيكون مع ذلك ردًا غلط، لأن حرية الصحافة لازم تتحمي، حتى لما تحصل أخطاء."
 },
 writing:{
 prompt:"اكتب فقرة حجاجية بالفرنساوي (حوالي ٧ جمل): هل يجب حظر الأخبار الكاذبة على الإنترنت؟ اعرض مزايا الحظر ومخاطره على حرية التعبير، واستخدم روابط مثل en effet, cependant, en revanche, en définitive، وجملتين على الأقل بالمبني للمجهول.",
@@ -436,7 +436,7 @@ dialogue:[
 {fr:"Oui, mais en réfléchissant, chacun trouve une réponse différente.",ar:"أيوه، بس بالتفكير كل واحد بيلاقي إجابة مختلفة."},
 {fr:"Pour moi, la vérité commence par le doute.",ar:"بالنسبة لي، الحقيقة بتبدأ بالشك."},
 {fr:"Un philosophe disait que la sagesse consiste à connaître son ignorance.",ar:"فيلسوف كان بيقول إن الحكمة إنك تعرف جهلك."},
-{fr:"Tout en respectant la morale de sa société, on peut garder sa conscience libre.",ar:"مع احترام أخلاق مجتمعك، تقدر تخلي ضميرك حر."},
+{fr:"Tout en respectant la morale de sa société, on peut garder sa conscience libre.",ar:"مع احترام أخلاق المجتمع، الواحد يقدر يخلي ضميره حر."},
 {fr:"Et le libre arbitre ? Sommes-nous vraiment libres de choisir ?",ar:"والإرادة الحرة؟ إحنا فعلًا أحرار نختار؟"},
 {fr:"En écoutant les philosophes, je comprends que la question reste ouverte.",ar:"بسماع الفلاسفة، بفهم إن السؤال لسه مفتوح."},
 {fr:"C’est peut-être cela, la philosophie : poser des questions en cherchant sans cesse.",ar:"يمكن ده هو الفلسفة: طرح الأسئلة مع البحث المستمر."}
