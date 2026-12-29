@@ -1,5 +1,5 @@
 'use strict';
-const MF_BUILD=249;
+const MF_BUILD=250;
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 /* Arabic text with French verb endings (-er/-ir/-re): isolate LTR so
@@ -1152,9 +1152,10 @@ function viewLevel(lv){const L=D[lv];if(!L)return view404();
  <p>امشِ على الوحدات <strong>بالترتيب من 1 لحد 12</strong>، ومتدخلش وحدة جديدة قبل ما تخلّص تمارين واختبار اللي قبلها — كل وحدة بتستخدم كلمات وقواعد اللي قبلها.
  ${first?`نقطة بدايتك دلوقتي: <strong>وحدة ${first.id} — ${esc(first.titleAr)}</strong>.`:'خلّصت وحدات المستوى كله، اعمل امتحان المستوى تحت.'}</p>
  <p class="muted">مدة المستوى الواقعية (تقديرات مدارس اللغة الفرنسية؛ إطار CECRL بيوصف «أقدر أعمل إيه» ومش بيحدد ساعات): <strong>${LEVEL_HOURS[lv]}</strong> — امشِ وحدة وحدة ومتستعجلش، المستوى الحقيقي بيتبني بالتكرار والمراجعة.</p>
+ <p><strong>وصف CEFR ${lv} — فهم / إنتاج / تفاعل / وساطة:</strong> ${{A1:'أفهم عبارات مألوفة ببطء، أقدّم نفسي وأسأل وأجاوب ببساطة، وأنقل معلومة بسيطة لغيري',A2:'أفهم جملًا عن العيلة والشغل والشراء، أتعامل في مهام يومية بسيطة، وألخّص معلومة قصيرة',B1:'أفهم النقط الأساسية في كلام واضح مألوف، أسافر وأكتب نصًا مترابطًا وأقول رأيي بسبب، وأنقل فكرة نص لزميل',B2:'أفهم نصوصًا معقدة وأتفاعل بطلاقة مع ناطقين، أدافع عن وجهة نظري بحجج، وأقارن مواقف من مصادر',C1:'أفهم نصوصًا طويلة صعبة ومعاني ضمنية، أعبّر بمرونة أكاديميًا ومهنيًا، وأركّب synthèse من مصادر',C2:'أفهم تقريبًا كل ما أسمعه وأقرأه، أعبّر بدقة عن فروق المعنى الدقيقة، وأعيد صياغة حجج معقدة بأمانة'}[lv]}.</p>
  <p><strong>موضوعات المستوى:</strong> ${LEVEL_SPEC[lv].topics}.</p>
  <p><strong>قواعد المستوى:</strong> ${LEVEL_SPEC[lv].grammar}.</p>
- <p class="muted">كل وحدة فيها: هدف «أقدر أعمل كذا»، مفردات، قاعدة، نطق، استماع، قراءة، محادثة، كتابة، تمارين بتصحيح، تحدي إنتاج (3 مهام: كتابة موجهة وتحويل جملة وتحدث)، ومراجعة بالتكرار المتباعد. وفي نهاية المستوى امتحان على نمط ${lv[0]==='C'?'DALF':'DELF'} للمهارات الأربع — <strong>بوابة الانتقال في MF: 70% على الأقل</strong> قبل ما نرشّح لك المستوى اللي بعده.</p>
+ <p class="muted">كل وحدة فيها: هدف «أقدر أعمل كذا»، مفردات، قاعدة، نطق، استماع، قراءة، محادثة، كتابة، تمارين بتصحيح، تحدي إنتاج (3 مهام: كتابة موجهة وتحويل جملة وتحدث)، وخطوة وساطة تنقل فيها معنى النص لغيرك، ومراجعة بالتكرار المتباعد. وفي نهاية المستوى امتحان على نمط ${lv[0]==='C'?'DALF':'DELF'} للمهارات الأربع — <strong>بوابة الانتقال في MF: 70% على الأقل</strong> قبل ما نرشّح لك المستوى اللي بعده.</p>
  ${(()=>{const i=LEVELS.indexOf(lv);if(!i)return'';const prev=LEVELS[i-1],sc=state.tests['exam-'+prev],gate=state.gates&&state.gates[prev];
    return sc==null?`<p class="feedback">تنبيه ترتيب: لسه ما عملتش امتحان ${prev}. الأفضل تخلّصه وتجيب 70% على الأقل من غير مهارة تحت 20% قبل ما تبدأ ${lv} بجد — بس تقدر تتصفح الوحدات عادي.</p>`
    :gate===true||(gate==null&&sc>=70)?`<p class="feedback ok">عدّيت بوابة ${prev} (70% على الأقل ومن غير مهارة تحت 20%) — أحسن نتيجة ${sc}%. كمّل في ${lv} بثقة.</p>`
@@ -1178,7 +1179,7 @@ function viewLevel(lv){const L=D[lv];if(!L)return view404();
  ${(state.certificates||{})[lv]?`<section class="card">${certificateHTML(lv,state.certificates[lv].pct)}</section>`:''}
  <section class="block"><h3 class="title">${icon('target','section-icon')} تدريب ومكتبة مستوى ${lv}</h3>
  <div class="tools bento-grid">
-  <a class="tool" href="#/foundation/${lv}"><span class="tool-icon">${icon('blocks')}</span><h3>${lv==='A1'?'البداية الصح + إكمال قواعد':'إكمال قواعد ومحادثة'} ${lv}</h3><p>${lv==='A1'?'الحروف والأرقام والتحية والتعارف والأسرة، وقواعد A1 الناقصة و4 قواعد إكمال إضافية ومحادثة أول لقاء — ابدأ من هنا قبل الوحدة 1.':'القواعد اللي كانت ناقصة في المستوى ده و4 قواعد إكمال إضافية بشرح وأمثلة بصوتها واختبارات، ومحادثة موقف كاملة بصوتين.'}</p><span class="text-link">افتح الإكمال ←</span></a>
+  <a class="tool" href="#/foundation/${lv}"><span class="tool-icon">${icon('blocks')}</span><h3>${lv==='A1'?'البداية الصح + إكمال قواعد':'إكمال قواعد ومحادثة'} ${lv}</h3><p>${lv==='A1'?'الحروف والأرقام والتحية والتعارف والأسرة، وقواعد A1 الناقصة و5 قواعد إكمال إضافية ومحادثة أول لقاء — ابدأ من هنا قبل الوحدة 1.':'القواعد اللي كانت ناقصة في المستوى ده و5 قواعد إكمال إضافية بشرح وأمثلة بصوتها واختبارات، ومحادثة موقف كاملة بصوتين.'}</p><span class="text-link">افتح الإكمال ←</span></a>
   <a class="tool" href="#/practice/${lv}"><span class="tool-icon">${icon('target')}</span><h3>تدريب مكثف ${lv}</h3><p>60 تدريب قواعد ومفردات و9 مهام كتابة بنماذج و9 مهام تحدث بعبارات بصوتها المسجل.</p><span class="text-link">ابدأ التدريب ←</span></a>
   <a class="tool" href="#/exams/${lv}"><span class="tool-icon">${icon('grad')}</span><h3>امتحانات أقسام ${lv}</h3><p>امتحان مستقل للمفردات والقواعد والاستماع والقراءة والتصريف والنطق، وشامل مصغر — أسئلة متغيرة بالسحب العشوائي ونتيجة محفوظة لكل قسم.</p><span class="text-link">افتح الامتحانات ←</span></a>
   <a class="tool" href="#/library/${lv}"><span class="tool-icon">${icon('book')}</span><h3>رف مكتبة ${lv}</h3><p>قصص ومحادثات ونصوص قراءة على مستواك، مترجمة وبصوت مسجل وأسئلة فهم.</p><span class="text-link">ادخل الرف ←</span></a>
@@ -1266,7 +1267,9 @@ function viewConversation(id){
    data/tasks84.js (MF84F), like exam78, to keep app.min in budget. */
 window.MF84={esc,icon,speakBtn,save,addXP,toast,$$,getState:()=>state};
 const tasks84HTML=(lv,u,deep)=>window.MF84F?MF84F.html(lv,u,deep):'';
-const wireTasks84=(lv,u)=>{if(window.MF84F)MF84F.wire(lv,u)};
+const canDoHTML=(lv,u)=>window.MF84F&&MF84F.canDo?MF84F.canDo(lv,u):'';
+const mediationHTML=(lv,u)=>window.MF84F&&MF84F.mediation?MF84F.mediation(lv,u):'';
+const wireTasks84=(lv,u)=>{if(window.MF84F){MF84F.wire(lv,u);if(MF84F.wireMediation)MF84F.wireMediation(lv,u)}};
 function viewLesson(lv,id,stepId){const L=D[lv],u=L?.units.find(x=>x.id===+id);if(!u)return view404();
  const deep0=deepUnit(lv,u.id);const hasDeep=!!(deep0&&deep0.dialogue&&deep0.dialogue.length&&deep0.reading);const isSample=lv==='A1'&&u.id===1;
  const ex=lessonExercises(lv,u);
@@ -1275,7 +1278,7 @@ function viewLesson(lv,id,stepId){const L=D[lv],u=L?.units.find(x=>x.id===+id);i
  const formParts=String(g.form||'').split(/\s+·\s+/).filter(Boolean);
  const steps=[];
  steps.push(['هدف الدرس','target','step-goal',
-  `<p>${escAr(u.objective)}</p>${u.explain?`<p class="muted">${esc(u.explain)}</p>`:''}
+  `${canDoHTML(lv,u)}<p>${escAr(u.objective)}</p>${u.explain?`<p class="muted">${esc(u.explain)}</p>`:''}
    <p class="muted">اختار قسم وادخله، وخلّصه وبعدين روح للي بعده.</p>`]);
  steps.push(['المفردات الأساسية (15 كلمة)','book','step-vocab',
   `<p class="muted">اسمع كل كلمة وكررها، وخد بالك من نوعها (مذكر/مؤنث) والمثال اللي جت فيه.</p>
@@ -1346,6 +1349,8 @@ function viewLesson(lv,id,stepId){const L=D[lv],u=L?.units.find(x=>x.id===+id);i
  }
  const t84=tasks84HTML(lv,u,deepUnit(lv,u.id));
  if(t84)steps.push(['تحدي الإنتاج (3 مهام)','target','step-tasks84',t84]);
+ const med=mediationHTML(lv,u);
+ if(med)steps.push(['الوساطة: انقل المعنى لغيرك','users','step-mediation',med]);
  if(extraHTML)steps.push(['عبارات إضافية ونصيحة','sparkle' in ICON_PATHS?'sparkle':'star','step-extra',extraHTML]);
  const prevLesson=u.id>1?{lv,id:u.id-1}:(LEVELS.indexOf(lv)>0?{lv:LEVELS[LEVELS.indexOf(lv)-1],id:12}:null);
  const mastery=state.done[lv+'-'+u.id];
@@ -1905,7 +1910,7 @@ function viewExam(lv){if(!D[lv])return view404();
  <p>محاكاة على نمط ${examName}: <strong>${ex.length} سؤال محسوب</strong> في مفردات وقواعد واستماع وقراءة — مفردات وقواعد،
  واستماع على <strong>وثيقتين كاملتين</strong> (${DOC_LINES[lv]} جمل بصوتين، كل وثيقة تتسمع <strong>مرتين بس</strong> زي الحقيقي، و3 أسئلة عليها: تفاصيل وترتيب وصح/غلط مع التبرير)،
  وقراءة على <strong>نصين طوال</strong> بأسئلة فهم وصح/غلط مع التبرير وتوصيل —
- وبعدها إنتاج كتابي بعدد كلمات ${examName} الرسمي وشفهي بمؤقت تحضير، بتقييم ذاتي ومش داخلين في النسبة. الوقت: <strong>${minutes} دقيقة</strong>، ولما يخلص الامتحان هيتسلم لوحده.
+ وبعدها إنتاج كتابي وشفهي على صيغة ${examName} بتقييم ذاتي ومش داخلين في النسبة. بصراحة: دي محاكاة تدريبية أقصر من الامتحان الحقيقي — وثائقها أقصر، وقسما المفردات والقواعد تدريب MF مش ورقتين رسميتين، والكتابة والشفهي من غير مصحّح. الوقت: <strong>${minutes} دقيقة</strong>، ولما يخلص الامتحان هيتسلم لوحده.
  مافيش تصحيح فوري أثناء الامتحان — هتعرف الصح والغلط بعد التسليم بس، وتقدر تغيّر إجابتك قبل ما تسلّم. النجاح في المحاكاة من 50% في المجموع، وبشرط ما تنزلش عن 20% في أي قسم محسوب، على نفس مبدأ الامتحان الحقيقي (50/100 وحد أدنى لكل قسم). <strong>وبوابة الانتقال في MF أعلى: 70% على الأقل</strong> عشان نرشّح لك المستوى اللي بعده.</p>
  <div class="skill-chips">${['vocab','grammar','listening','reading','writing','speaking'].map(k=>`<span class="pill">${icon(SKILLS[k][1])} ${SKILLS[k][0]}</span>`).join('')}</div>
  <div class="exam-security">${icon('shield','section-icon')}<div><strong>قواعد محاولة الامتحان — اقرا قبل ما تبدأ:</strong>
@@ -1972,7 +1977,7 @@ function viewExam(lv){if(!D[lv])return view404();
     <p><a class="btn" href="#/level/${lv}">خطة مستوى ${lv}</a>
     ${gate&&nextLv?`<a class="btn gold" href="#/level/${nextLv}">اطلع للمستوى اللي بعده (${nextLv})</a>`:''}</p></div>`;
     wireWritingBox(writeKey,'#examWrite','#examWordCount','#examSaved','#examChecks',
-     ['جاوبت على المطلوب في السؤال كله','عدد الكلمات جوه النطاق الرسمي','راجعت الاتفاق والتصريف','استخدمت روابط بين الجمل','كل جملة بتبدأ بحرف كبير وبتنتهي بنقطة']);
+     ['جاوبت على المطلوب في السؤال كله','وصلت للحد الأدنى لعدد الكلمات المطلوب','راجعت الاتفاق والتصريف','استخدمت روابط بين الجمل','كل جملة بتبدأ بحرف كبير وبتنتهي بنقطة']);
     if(wp)wireWordTarget('#examWrite','#examWordTarget',wp.words[0],wp.words[1]);
     if(op)wireOral($('#qResult'),op.prep,op.speak);
     wireCertificate($('#qResult'));
@@ -2081,7 +2086,7 @@ function viewExams(lv,kind){
    <p><button type="button" class="btn gold" id="secNewTopic">موضوع كتابة تاني</button>
    <a class="btn ghost" href="#/exams/${lv}">كل امتحانات ${lv}</a></p></div>`;
    wireWritingBox(key,'#secWrite','#secWordCount','#secSaved','#secChecks',
-    ['جاوبت على المطلوب في السؤال كله','عدد الكلمات جوه النطاق الرسمي','راجعت الاتفاق والتصريف','استخدمت روابط بين الجمل','كل جملة بتبدأ بحرف كبير وبتنتهي بنقطة','قرأت اللي كتبته بصوت عالي وصلحت اللي وقفت عنده']);
+    ['جاوبت على المطلوب في السؤال كله','وصلت للحد الأدنى لعدد الكلمات المطلوب','راجعت الاتفاق والتصريف','استخدمت روابط بين الجمل','كل جملة بتبدأ بحرف كبير وبتنتهي بنقطة','قرأت اللي كتبته بصوت عالي وصلحت اللي وقفت عنده']);
    wireWordTarget('#secWrite','#secWordTarget',wp.words[0],wp.words[1]);
    $('#secNewTopic').onclick=()=>viewExams(lv,'writing');
    return}
@@ -4732,7 +4737,7 @@ function viewAbout(){main.innerHTML=`<div class="card narrow-card"><h2 class="ti
  <li><strong>B2:</strong> تتكلم مع ناطقين بطلاقة من غير مجهود كبير، وتفهم نصوص معقدة وتدافع عن وجهة نظرك.</li>
  <li><strong>C1:</strong> تفهم نصوصًا طويلة وصعبة ومعاني ضمنية، وتستخدم الفرنسية بمرونة في الدراسة والشغل.</li>
  <li><strong>C2:</strong> تفهم تقريبًا كل اللي بتسمعه وتقراه، وتلخص من مصادر مختلفة وتعبّر بدقة عن فروق المعنى الدقيقة.</li></ul>
- <p>مهارة الوساطة جزء من CEFR الحديث: لخّص نصًا فرنسيًا بالعربي، واشرح فكرة من مصدر لشخص تاني، وقارن بين رأيين — درّبها في القراءة والكتابة والمحادثة.</p>
+ <p>مهارة الوساطة جزء من CEFR الحديث: تنقل معنى من مصدر لشخص تاني — تلخّص، تشرح، تقارن بين رأيين، وتركّب synthèse. كل وحدة فيها خطوة وساطة على قد مستواها بعد تحدي الإنتاج.</p>
  <p>بصراحة: MF يبني أساسك ويدربك لحد محتوى C2، بس المستويات العالية B2–C2 محتاجة كمان قراءة واستماع أصيلين وكتابة ومحادثة بتصحيح بشري بره الموقع، وامتحانات الموقع محاكاة تدريبية مش شهادة رسمية.</p>
  <p>مفيش اشتراكات ولا إعلانات، وتسجيل الدخول اختياري — من غيره تقدمك بيتحفظ على جهازك انت بس.</p>
  <p><a class="btn gold" href="#/placement">ابدأ باختبار المستوى</a></p></div>`}
@@ -4943,12 +4948,12 @@ function viewFoundation(lv){lv=LEVELS.includes(lv)?lv:(state.placement||'A1');
  const pills=`<nav class="filter-pills lib-pills" aria-label="اختر المستوى">${LEVELS.map(l=>`<a class="btn small ${l===lv?'gold':'ghost'}" href="#/foundation/${l}" ${l===lv?'aria-current="page"':''}>${icon(LEVEL_META[l].icon)} ${l}</a>`).join('')}</nav>`;
  if(!F){main.innerHTML=`<h2 class="title">${icon('blocks','section-icon')} إكمال مستوى ${lv}</h2>${pills}<p class="muted" data-load-wait>المحتوى بيتحمل…</p>`;return}
  const quizzes=F.grammar.map(g=>({q:`<span class="fr" lang="fr">${esc(g.quiz.q)}</span>`,options:g.quiz.o,answer:g.quiz.a,why:g.quiz.why,skill:'grammar',lv}));
- /* Stage 75 gap pack: 4 more CEFR rules per level, full when/form/
+ /* Stage 75 gap pack (+CEFR audit rule): 5 more CEFR rules per level, full when/form/
     examples/mistakes + 3 quizzes each (data/gram75.js). */
  const G75=((window.MF_GRAM75||{})[lv])||[];
  const g75Quizzes=G75.map(g=>g.quiz.map(q=>({q:`<span class="fr" lang="fr">${esc(q.q)}</span>`,options:q.o,answer:q.a,why:q.why,skill:'grammar',lv})));
  const g75HTML=(G75,g75Quizzes)=>G75.length?`<section class="block"><h3 class="title">${icon('blocks','section-icon')} قواعد إكمال إضافية (${G75.length})</h3>
- <p class="muted">أربع قواعد تانية كانت ناقصة في منهج ${lv}، كل واحدة بإمتى تستخدمها وتركيبها وأمثلة بصوتها المسجل وأخطاء شائعة عند العرب و3 أسئلة اختبار.</p>
+ <p class="muted">خمس قواعد تانية كانت ناقصة في منهج ${lv}، كل واحدة بإمتى تستخدمها وتركيبها وأمثلة بصوتها وأخطاء شائعة عند العرب و3 أسئلة اختبار.</p>
  ${G75.map((g,i)=>`<article class="card practice-task"><h3>${icon('blocks')} ${escAr(g.ta)} — <span class="fr" lang="fr">${esc(g.t)}</span></h3>
   <div class="grammar-part"><h3>إمتى تستخدمها؟</h3><p>${escAr(g.when)}</p></div>
   <div class="grammar-part"><h3>التركيب</h3><p class="grammar-form">${esc(g.form)}</p></div>
@@ -5146,7 +5151,7 @@ const currTermName=t=>t===1?'الترم الأول':'الترم الثاني';
 const CURR_TRACK_META={
  'ابتدائي لغات':['backpack','#2563eb','Primaire — langues',[['p4','الرابع الابتدائي لغات'],['p5','الخامس الابتدائي لغات'],['p6','السادس الابتدائي لغات']]],
  'إعدادي لغات':['notebook','#0891b2','Collège — langues',[['m1','الأول الإعدادي لغات'],['m2','الثاني الإعدادي لغات'],['m3','الثالث الإعدادي لغات']]],
- 'ثانوي عام':['school','#7c3aed','Lycée général',[['s1','الأول الثانوي عام'],['s2','الثاني الثانوي عام'],['s3','الثالث الثانوي عام']]],
+ 'ثانوي عام وبكالوريا':['school','#7c3aed','Lycée général',[['s1','الأول الثانوي عام وبكالوريا'],['s2','الثاني الثانوي عام وبكالوريا'],['s3','الثالث الثانوي عام']]],
  'ثانوي أزهري':['dome','#b45309','Lycée azhari',[['a1','الأول الثانوي أزهري'],['a2','الثاني الثانوي أزهري'],['a3','الثالث الثانوي أزهري']]]};
 function currCard(c){return `<article class="level-card curr-card reveal" style="--c:${c[0]}">
  <div class="lc-head"><span class="lc-icon" aria-hidden="true">${icon(c[1])}</span>
@@ -5225,7 +5230,7 @@ function viewCurricula(gid,unit){
   main.innerHTML=`<section class="block">
    <p class="lib-hero-eyebrow">${icon(m[0])} مناهج مصر — ${esc(grade.track)}</p>
    <h2 class="title big-title">${esc(grade.name)}</h2>
-   <p class="muted">${gid==='a1'?'رسميًا في البكالوريا الأزهرية \u20662026/2027\u2069: الفرنساوي (اللغة التانية) في الترم الثاني فقط وخارج المجموع، فكل وحداتك هنا في الترم الثاني، والترم الأول مفيهوش فرنساوي.':grade.units.every(u=>currTerm(u,gid)===1)?'وحدات MF هنا بتغطي كتاب الترم الأول الرسمي، وكتاب الترم الثاني لسه مش مغطى — التفاصيل في ملحوظة «رسميًا» تحت.':'منهجك متقسم ترمين، ولكل ترم وحداته وامتحانه.'}</p>${MF_CURR_NOTE(gid)?`<div class="card"><strong>رسميًا:</strong> ${esc(MF_CURR_NOTE(gid))}</div>`:''}
+   <p class="muted">${gid==='a1'?'رسميًا في البكالوريا الأزهرية \u20662026/2027\u2069: الفرنساوي (اللغة التانية) في الترم الثاني فقط وخارج المجموع، فكل وحداتك هنا في الترم الثاني، والترم الأول مفيهوش فرنساوي.':grade.units.every(u=>currTerm(u,gid)===1)?'وحدات MF هنا بتغطي كتاب الترم الأول الرسمي، وكتاب الترم الثاني لسه مش مغطى — التفاصيل في ملحوظة «رسميًا» تحت.':'وحدات MF متقسمة ترم أول وترم ثاني، ولكل ترم وحداته وامتحانه هنا — والتفاصيل الرسمية في ملحوظة «رسميًا» تحت.'}</p>${MF_CURR_NOTE(gid)?`<div class="card"><strong>رسميًا:</strong> ${esc(MF_CURR_NOTE(gid))}</div>`:''}
    ${[1,2].map(t=>{const tu=grade.units.filter(u=>currTerm(u,gid)===t);return `<h3 class="title">${icon('calendar','section-icon')} ${currTermName(t)}</h3><div class="level-grid curr-grid">${tu.map(u=>currCard([m[1],'book','وحدة '+u.n,u.ar,u.fr,
      'كلمات وقاعدة وحوار وقراءة وتدريبات وكتابة بترتيب الدرس المدرسي.',
      [['book',u.vocab.length+' كلمة بصوتها'],['blocks',esc(u.grammar[0])],['target','تدريبات بتصحيح فوري']],
@@ -5240,7 +5245,7 @@ function viewCurricula(gid,unit){
    <img src="assets/photos/study.webp" srcset="assets/photos/study-480.webp 480w, assets/photos/study-sm.webp 800w, assets/photos/study.webp 1600w" sizes="(max-width:820px) 100vw, 55vw" alt="طالب يذاكر" width="1600" height="1202" fetchpriority="high" decoding="async">
    <div class="lib-home-in"><p class="lib-hero-eyebrow">${icon('school')} قسم المناهج</p>
    <h2>موضوعات منهج الفرنساوي في مدرستك، مشروحة هنا</h2>
-   <p>ابتدائي وإعدادي لغات وثانوي عام وأزهري، موضوعات منهجك بترتيب الترم وامتحان لكل ترم مغطى. وحدات MF شرح أصلي، وكل صف وضعه الرسمي &#x2066;2026/2027&#x2069;.</p></div></section>
+   <p>ابتدائي لغات متميزة وخاصة، وإعدادي لغات، وثانوي عام وبكالوريا وأزهري. موضوعات منهجك بترتيب الترم المغطى وامتحان لكل ترم مغطى، ووحدات MF شرح أصلي، وكل صف وضعه الرسمي &#x2066;2026/2027&#x2069;.</p></div></section>
   ${tracks.map(t=>`<section class="block cv"><h2 class="title">${icon(CURR_TRACK_META[t][0],'section-icon')} ${esc(t)}</h2>
    <div class="level-grid curr-grid">${data.filter(g=>g.track===t).map(currGradeCardHTML).join('')}</div></section>`).join('')}`;
  animateIn()}

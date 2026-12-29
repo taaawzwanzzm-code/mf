@@ -1735,7 +1735,7 @@ window.MF_LIBRARY=window.MF_LIBRARY||{};Object.assign(window.MF_LIBRARY,{
     "ta": "المحيطات، رئتا الكوكب وذاكرته",
     "paras": [
      [
-      "On dit souvent que les forêts sont les poumons de la planète, mais les océans produisent environ la moitié de l'oxygène que nous respirons. Le phytoplancton, ensemble d'organismes microscopiques dérivant à la surface des eaux, capte le dioxyde de carbone et libère de l'oxygène par photosynthèse. La protéger n'est donc pas un luxe esthétique, mais une condition de notre propre respiration.",
+      "On dit souvent que les forêts sont les poumons de la planète, mais les océans produisent environ la moitié de l'oxygène que nous respirons. Le phytoplancton, ensemble d'organismes microscopiques dérivant à la surface des eaux, capte le dioxyde de carbone et libère de l'oxygène par photosynthèse. Les protéger n'est donc pas un luxe esthétique, mais une condition de notre propre respiration.",
       "يُقال غالبًا إن الغابات رئتا الكوكب، لكن المحيطات تنتج نحو نصف الأكسجين الذي نتنفسه. تلتقط العوالق النباتية، وهي كائنات مجهرية تنجرف على سطح المياه، ثاني أكسيد الكربون وتطلق الأكسجين بالتمثيل الضوئي. حمايتها إذن ليست ترفًا جماليًا بل شرطًا لتنفسنا."
      ],
      [
@@ -1759,7 +1759,7 @@ window.MF_LIBRARY=window.MF_LIBRARY||{};Object.assign(window.MF_LIBRARY,{
       "يجب أن يغير الصيد أيضًا حجمه وطريقته ليدوم. يستنزف الصيد المفرط المخزونات، وتصطاد الشباك المنجرفة أنواعًا غير مستهدفة، وتجرف شباك القاع موائل هشة. توجد حلول: حصص مبنية على العلم ومناطق بحرية محمية وأدوات انتقائية وتتبع المنتجات. تتطلب شجاعة سياسية لأن خلف كل سمكة وظائف وتقاليد وقرى كاملة تعيش من البحر."
      ],
      [
-      "Les océans sont aussi une mémoire : sédiments, coquilles et glaces racontent les climats du passé avec une précision étonnante. En carottant les fonds marins, les chercheurs lisent les époques chaudes et froides, les éruptions, les extinctions. Elle nous apprend également que la vie, après chaque crise, invente des formes nouvelles, mais rarement à l'échelle d'une vie humaine.",
+      "Les océans sont aussi une mémoire : sédiments, coquilles et glaces racontent les climats du passé avec une précision étonnante. En carottant les fonds marins, les chercheurs lisent les époques chaudes et froides, les éruptions, les extinctions. Cette mémoire nous apprend également que la vie, après chaque crise, invente des formes nouvelles, mais rarement à l'échelle d'une vie humaine.",
       "المحيطات ذاكرة أيضًا: تروي الرواسب والأصداف والجليد مناخات الماضي بدقة مدهشة. بأخذ عينات من قيعان البحار يقرأ الباحثون العصور الحارة والباردة والثورات والانقراضات. وتعلمنا أيضًا أن الحياة بعد كل أزمة تخترع أشكالًا جديدة لكن نادرًا على مقياس حياة بشرية."
      ],
      [
@@ -2000,7 +2000,7 @@ window.MF_LIBRARY=window.MF_LIBRARY||{};Object.assign(window.MF_LIBRARY,{
      ],
      [
       "vernaculaire",
-      "محلي"
+      "محلي / عامي"
      ],
      [
       "un butin",
@@ -2951,7 +2951,7 @@ window.MF_LIBRARY=window.MF_LIBRARY||{};Object.assign(window.MF_LIBRARY,{
      ],
      [
       "discriminer",
-      "يميز"
+      "يمارس التمييز"
      ],
      [
       "un audit",
@@ -3092,7 +3092,7 @@ window.MF_LIBRARY=window.MF_LIBRARY||{};Object.assign(window.MF_LIBRARY,{
      ],
      [
       "co-créer",
-      "يبدع مشتركًا"
+      "يُبدع معًا"
      ],
      [
       "le métissage",

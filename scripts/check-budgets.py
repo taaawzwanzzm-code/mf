@@ -17,6 +17,9 @@ ships 19,837 — new audio must be sprite-packed, not added per-file.
 Stage 242 deep-audit fixes: app/precache/en caps raised ~1.5% for exam-fairness + curricula code.
 Build 247: en2 cap 252 -> 368 KB for 853 rewritten deep-vocab example
 translations + 21 UI strings (English-mode lazy file only, gzip ~131 KB).
+Build 248 CEFR/curricula audit: en2 cap 368 -> 412 KB for 206 complete
+English entries (can-do/mediation, exam-format notes, gram75 audit
+rules, corrected library Arabic; English-mode lazy only).
 """
 import pathlib, sys
 
@@ -41,7 +44,7 @@ CORE_CAP = 648 * KB  # build 177: 588.3 KB
 DATA_CAP = 1900 * KB
 DATA_EXCEPTIONS = {
     "en.js": 5310 * KB,  # build 177: 5016 KB, English-mode only (gzip ~1.65 MB) — split by level before growing
-    "en2.js": 368 * KB,  # build247: 352.7 KB after +853 deep-vocab example translations +21 UI strings (gzip ~131 KB, English-mode lazy only, never precached); cap was 252 KB at stage243
+    "en2.js": 412 * KB,  # build248 audit: 408.9 KB after +206 can-do/mediation/exam-format/gram75 English entries (English-mode lazy only, never precached); cap was 368 KB at build247
     "audio-map.js": 2120 * KB,  # build 177: 1914 KB (gzip ~665 KB)
 }
 # Cloudflare Pages free plan: 20,000 files per site, 25 MiB per file.

@@ -1,5 +1,7 @@
 /* Stage 75: CEFR grammar gap pack — 4 genuinely missing topics per level
-   (24 rules), audited against unit grammar + Stage 35 foundation packs.
+   (30 rules; CEFR audit build248 added 1/level: A1 pronominaux,
+   A2 conditionnel formes, B1 discours rapporté interrogatif,
+   B2 si+plus-que-parfait, C1 cohésion/anaphore, C2 implicite),
    Shape: {t,ta,when,form,ex:[[fr,ar]],mis:[[wrong,right,why]],
    quiz:[{q,o,a,why}]}. Example + corrected-mistake sentences have
    pre-recorded Piper audio in data/audio-map.js. */
@@ -52,7 +54,19 @@ A1:[
       ["Il attendent le bus.","Il attend le bus.","مع il المفرد الفعل attendre ما بياخدش نهاية: il attend."]],
  quiz:[{q:"Nous ___ nos devoirs avant le dîner.",o:["finons","finissez","finissons","finit"],a:2,why:"finir مع nous بيبقى finissons بـ-iss-. "},
        {q:"Tu ___ à quelle heure demain ?",o:["part","pars","partons","partez"],a:1,why:"partir مع tu: tu pars، من غير t."},
-       {q:"Vous ___ la réponse du professeur ?",o:["attends","attend","attendent","attendez"],a:3,why:"attendre مع vous: vous attendez."}]}
+       {q:"Vous ___ la réponse du professeur ?",o:["attends","attend","attendent","attendez"],a:3,why:"attendre مع vous: vous attendez."}]},
+{t:"Les verbes pronominaux au présent : se lever, se coucher",ta:"الأفعال الضميرية في المضارع: أصحى وأنام",
+ when:"دي أفعال الروتين اليومي، وأول حاجة هتحتاجها تحكي يومك في DELF A1. الضمير الصغير (me/te/se) جزء من الفعل وبيتغير مع الفاعل، ومش بيتحذف أبدًا.",
+ form:"je me lève · tu te lèves · il/elle se lève · nous nous levons · vous vous levez · ils/elles se lèvent · se coucher, se laver, s'habiller, s'appeler",
+ ex:[["Je me lève à six heures.","أنا بصحى الساعة ستة."],
+     ["Je me lève tôt le matin.","أنا بصحى بدري الصبح."],
+     ["Elle se couche à onze heures.","هي بتنام الساعة حداشر."],
+     ["Elle lit un livre avant de se coucher.","هي بتقرأ كتاب قبل ما تنام."]],
+ mis:[["Je lève à six heures.","Je me lève à six heures.","من غير me المعنى «أرفع حاجة»؛ الصحيان فعل ضميري: je me lève."],
+      ["Nous se levons tôt.","Nous nous levons tôt.","مع nous الضمير nous: nous nous levons."]],
+ quiz:[{q:"Tu ___ à quelle heure ?",o:["te lèves","se lève","me lève","vous levez"],a:0,why:"مع tu الضمير te: tu te lèves."},
+       {q:"Elles ___ tôt le dimanche.",o:["se couche","te couches","se couchent","nous couchons"],a:2,why:"مع elles الضمير se والفعل جمع: elles se couchent."},
+       {q:"Nous ___ les mains avant le repas.",o:["se lavons","nous lavons","me lave","vous lavez"],a:1,why:"مع nous: nous nous lavons."}]}
 ],
 A2:[
 {t:"Les négations : ne… jamais, plus, rien, personne, que",ta:"النفي المتقدم: أبدًا، ما بقاش، لا شيء، لا أحد، فقط",
@@ -102,7 +116,19 @@ A2:[
       ["Il faut de réserver les billets.","Il faut réserver les billets.","بعد il faut المصدر بييجي على طول من غير de."]],
  quiz:[{q:"Attends, je suis en train ___ écrire un message.",o:["à","pour","d'","sans"],a:2,why:"en train de + مصدر، وde قبل صوت متحرك بتبقى d'."},
        {q:"Il vient ___ partir, tu l'as manqué.",o:["de","à","en","pour"],a:0,why:"venir de + مصدر يعني لسه ماشي دلوقتي."},
-       {q:"___ réserver les billets ce soir.",o:["Il est","Il y a","C'est","Il faut"],a:3,why:"«لازم نحجز» تركيبها il faut + مصدر."}]}
+       {q:"___ réserver les billets ce soir.",o:["Il est","Il y a","C'est","Il faut"],a:3,why:"«لازم نحجز» تركيبها il faut + مصدر."}]},
+{t:"Le conditionnel présent : les formes (je voudrais, tu pourrais)",ta:"الشرطي الحاضر: تصريفه الكامل للطلب المهذب",
+ when:"في A2 خدت je voudrais كعبارة جاهزة؛ دلوقتي صرّفها مع كل الفاعلين: جذر المستقبل + نهايات الماضي المستمر. بيخلي الطلب مهذبًا والاقتراح لطيفًا، وهو أساس B1 بعد كده.",
+ form:"je voudrais · tu voudrais · il voudrait · nous voudrions · vous voudriez · ils voudraient · pouvoir → je pourrais · aimer → j'aimerais · être → je serais · avoir → j'aurais",
+ ex:[["Bonjour madame, je voudrais un billet pour Lyon, s'il vous plaît.","صباح الخير يا مدام، عايز تذكرة لليون من فضلك."],
+     ["Je pourrais travailler le week-end si nécessaire.","أقدر أشتغل في الويك إند لو لازم."],
+     ["Pourrais-tu les réserver en ligne ?","تقدر تحجزهم أونلاين؟"],
+     ["Bonjour, je voudrais envoyer ce colis.","صباح الخير، عايز أبعت الطرد ده."]],
+ mis:[["Je voudrai un café, s'il vous plaît.","Je voudrais un café, s'il vous plaît.","voudrai مستقبل؛ الطلب المهذب شرطي: je voudrais."],
+      ["Nous voudrait visiter le musée.","Nous voudrions visiter le musée.","مع nous النهاية -ions: nous voudrions."]],
+ quiz:[{q:"Vous ___ m'aider, s'il vous plaît ?",o:["pourriez","pourrez","pouvez-vous hier","pourrait"],a:0,why:"مع vous الشرطي pourriez، ألطف من pouvez."},
+       {q:"Ils ___ partir demain matin.",o:["voudrait","voudraient","voudrons","voulaient hier"],a:1,why:"مع ils النهاية -aient: ils voudraient."},
+       {q:"J'___ un thé, merci.",o:["aimerai hier","aimez","aimerais","aimais demain"],a:2,why:"الطلب المهذب: j'aimerais."}]}
 ],
 B1:[
 {t:"Les pronoms possessifs et démonstratifs",ta:"ضمائر الملكية والإشارة: le mien وcelui-ci",
@@ -152,7 +178,19 @@ B1:[
       ["C'est ce livre qui je cherche.","C'est ce livre que je cherche.","الكتاب مفعول فعل chercher، فبنستخدم que."]],
  quiz:[{q:"C'est Paul ___ a gagné le match.",o:["que","dont","qui","où"],a:2,why:"Paul فاعل gagné، يبقى qui."},
        {q:"C'est la clé ___ je cherche.",o:["qui","que","dont","où"],a:1,why:"المفتاح مفعول chercher، يبقى que."},
-       {q:"C'est en 2020 ___ nous avons déménagé.",o:["qui","dont","lequel","que"],a:3,why:"توكيد ظرف الزمان بيكون بـque."}]}
+       {q:"C'est en 2020 ___ nous avons déménagé.",o:["qui","dont","lequel","que"],a:3,why:"توكيد ظرف الزمان بيكون بـque."}]},
+{t:"Le discours rapporté interrogatif : demander si, où, ce que",ta:"نقل الأسئلة: سأل إذا، أين، ماذا",
+ when:"وحدة الكلام المنقول نقلت الجمل الخبرية؛ الأسئلة المنقولة ليها أدواتها: سؤال نعم/لا بيبقى si، وسؤال qu'est-ce que بيبقى ce que، وباقي أدوات السؤال بتفضل زي ما هي، وترتيب الجملة خبرى مش استفهامي.",
+ form:"« Tu viens ? » → Il demande si tu viens · « Où habites-tu ? » → Elle demande où tu habites · « Qu'est-ce que tu fais ? » → Il demande ce que tu fais · « Qui est là ? » → Elle demande qui est là",
+ ex:[["Il demande si tu viens.","هو بيسأل إذا كنت هتيجي."],
+     ["Elle demande si nous votons dimanche prochain.","هي بتسأل إذا كنا هنصوّت الأحد الجاي."],
+     ["Elle m'a demandé si j'avais fini mon travail la veille.","هي سألتني إذا كنت خلّصت شغلي اليوم اللي قبله."],
+     ["Je me demande si le vote obligatoire serait la solution.","بتساءل إذا كان التصويت الإجباري هو الحل."]],
+ mis:[["Il demande est-ce que tu viens.","Il demande si tu viens.","في النقل ما فيش est-ce que؛ سؤال نعم/لا بيبقى si."],
+      ["Elle demande ce que fais-tu.","Elle demande ce que tu fais.","ترتيب الجملة المنقولة خبرى: ce que tu fais، من غير قلب."]],
+ quiz:[{q:"« Tu es prêt ? » → Il demande ___ tu es prêt.",o:["que","si","ce que","est-ce que"],a:1,why:"سؤال نعم/لا المنقول بيبدأ بـsi."},
+       {q:"« Qu'est-ce qu'elle veut ? » → Je ne sais pas ___ elle veut.",o:["qu'est-ce que","si","ce que","que"],a:2,why:"qu'est-ce que بتبقى ce que في النقل."},
+       {q:"« Où vas-tu ? » → Elle demande où ___.",o:["vas-tu","tu vas","est-ce que tu vas","que tu vas"],a:1,why:"ترتيب خبرى: où tu vas."}]}
 ],
 B2:[
 {t:"Faire + infinitif : le causatif",ta:"السببية: faire réparer وse faire couper",
@@ -202,7 +240,19 @@ B2:[
       ["Il vaut mieux que tu pars maintenant.","Il vaut mieux que tu partes maintenant.","il vaut mieux que بياخد subjonctif، أو الأسهل il vaut mieux partir."]],
  quiz:[{q:"___ d'une erreur, pas d'un mensonge.",o:["Il est","Il s'agit","Il y a","C'est"],a:1,why:"«الموضوع خطأ» تركيبها il s'agit de."},
        {q:"Il suffit ___ demander poliment.",o:["à","en","de","que"],a:2,why:"il suffit de + مصدر."},
-       {q:"Il arrive qu'il ___ en retard.",o:["est","sera","était","soit"],a:3,why:"il arrive que + subjonctif: qu'il soit."}]}
+       {q:"Il arrive qu'il ___ en retard.",o:["est","sera","était","soit"],a:3,why:"il arrive que + subjonctif: qu'il soit."}]},
+{t:"Si + plus-que-parfait → conditionnel passé : le regret",ta:"لو كان حصل: فرضية الماضي والندم",
+ when:"دي الصيغة اللي LEVEL_SPEC بيعد بيها في B2 وكانت متبعترة: شرط ما حصلش في الماضي ونتيجته ما حصلتش. si + plus-que-parfait في جملة الشرط، وconditionnel passé في النتيجة، وممنوع conditionnel بعد si مباشرة.",
+ form:"Si + plus-que-parfait, conditionnel passé · Si j'avais su, je serais venu · Si nous avions investi plus tôt, nous aurions gagné davantage",
+ ex:[["Si j'avais su, je serais venu plus tôt.","لو كنت عرفت، كنت جيت بدري."],
+     ["Si nous avions investi plus tôt, nous aurions gagné davantage.","لو كنا استثمرنا بدري، كنا كسبنا أكتر."],
+     ["Si nous avions investi plus tôt, nous aurions évité la faillite.","لو كنا استثمرنا بدري، كنا تجنبنا الإفلاس."],
+     ["J'aurais aimé acheter ces actions l'an dernier.","كان نفسي أشتري الأسهم دي السنة اللي فاتت."]],
+ mis:[["Si j'aurais su, je serais venu.","Si j'avais su, je serais venu.","بعد si ما فيش conditionnel أبدًا؛ الشرط plus-que-parfait: si j'avais su."],
+      ["Si nous avions investi plus tôt, nous gagnerions davantage.","Si nous avions investi plus tôt, nous aurions gagné davantage.","نتيجة ماضٍ ما حصلش conditionnel passé: nous aurions gagné."]],
+ quiz:[{q:"Si tu m'avais téléphoné, je ___ t'aider.",o:["pourrais","aurais pu","pourrai","pouvais hier"],a:1,why:"نتيجة ماضٍ افتراضية: j'aurais pu."},
+       {q:"Si elle ___ plus tôt, elle aurait pris le train.",o:["serait partie","partirait","était partie","partira"],a:2,why:"بعد si: plus-que-parfait — si elle était partie."},
+       {q:"Nous aurions réussi si nous ___ mieux préparés.",o:["nous étions","nous serions","nous préparerons","préparés nous"],a:0,why:"si + plus-que-parfait: si nous nous étions mieux préparés."}]}
 ],
 C1:[
 {t:"La proposition participiale",ta:"الجملة الحالية بالمشارك: Le soleil se levant…",
@@ -252,7 +302,19 @@ C1:[
       ["À peine il était arrivé qu'il a dû repartir.","À peine était-il arrivé qu'il a dû repartir.","à peine بييجي بعدها قلب وجوبًا في الكتابة: à peine était-il…"]],
  quiz:[{q:"À peine ___ que le téléphone a sonné.",o:["elle était assise","était-elle assise","assise elle était","était assise elle"],a:1,why:"à peine + قلب: à peine était-elle assise que…"},
        {q:"Ainsi ___ le récit.",o:["termine se","se terminer","se termine","terminé"],a:2,why:"ainsi في الأول وبعدها قلب: ainsi se termine le récit."},
-       {q:"Le plan est prêt. Encore ___ maintenant le financer.",o:["il faut","falloir","faut","faut-il"],a:3,why:"التركيب الثابت encore faut-il + مصدر."}]}
+       {q:"Le plan est prêt. Encore ___ maintenant le financer.",o:["il faut","falloir","faut","faut-il"],a:3,why:"التركيب الثابت encore faut-il + مصدر."}]},
+{t:"La cohésion textuelle : anaphores et reprises nominales",ta:"تماسك النص: الإحالة وإعادة التسمية",
+ when:"الفرق بين نص C1 ونص مدرسي هو إزاي بترجع للي اتقال من غير تكرار الاسم نفسه: ضمير، أو اسم عام (cette mesure, ce dernier point)، أو إعادة تسمية بتلخّص موقفك منه. دي مهارة synthèse وDALF الأساسية.",
+ form:"le texte → il / celui-ci / ce dernier · une mesure → cette mesure / ce dispositif / une telle décision · en revanche / dès lors / à cet égard : relier sans répéter",
+ ex:[["Ce quartier est calme ; en revanche, il est loin du centre.","الحي ده هادي؛ في المقابل، هو بعيد عن المركز."],
+     ["En revanche, le rythme devient parfois lent au milieu du récit.","في المقابل، الإيقاع بيبطأ أحيانًا في نص الحكاية."],
+     ["Contrairement à une idée reçue, les adultes possèdent des atouts pour apprendre.","على عكس فكرة شائعة، الكبار عندهم مزايا للتعلم."],
+     ["En revanche, ils manquent de disponibilité et craignent parfois le regard des autres.","في المقابل، وقتهم قليل وبيخافوا أحيانًا من نظرة الناس."]],
+ mis:[["La mesure est utile. La mesure coûte cher. La mesure divise.","La mesure est utile. Ce dispositif coûte cher et divise.","تكرار الاسم نفسه بيضعف النص؛ أعد تسميته: ce dispositif."],
+      ["Les étudiants travaillent. Ils-ci réussissent.","Les étudiants travaillent. Ceux-ci réussissent.","الإحالة للجمع المذكر ceux-ci، مش ils-ci."]],
+ quiz:[{q:"Deux solutions existent. ___ semble plus réaliste.",o:["La seconde","Seconde elle","Celle","Il"],a:0,why:"إعادة تسمية مرتبة: la seconde."},
+       {q:"Le gouvernement a annoncé une réforme. ___ inquiète les syndicats.",o:["Il","Cette mesure","Celui","En"],a:1,why:"إعادة تسمية تلخّص: cette mesure."},
+       {q:"Les résultats sont bons ; ___, les coûts augmentent.",o:["parce que","en revanche","afin que","dès que"],a:1,why:"en revanche للتقابل مع ما سبق."}]}
 ],
 C2:[
 {t:"Les temps rares : passé surcomposé, subjonctif plus-que-parfait",ta:"الأزمنة النادرة: الماضي المركب المضاعف",
@@ -302,6 +364,18 @@ C2:[
       ["Il s'ensuit de que la conclusion est fausse.","Il s'ensuit que la conclusion est fausse.","التركيب ثابت il s'ensuit que، من غير de."]],
  quiz:[{q:"Sur la tombe, on lit : « Ci-___ un soldat inconnu. »",o:["gisent","gît","gîtent","gisant"],a:1,why:"مفرد: ci-gît."},
        {q:"J'ai ___ dire que le musée fermerait.",o:["ouïr","oyant","ouï","ouït"],a:2,why:"الصيغة المتجمدة j'ai ouï dire."},
-       {q:"___, son dernier album déçoit.",o:["Soit dit","Ci-gît","Il appert","N'en déplaise à ses fans"],a:3,why:"n'en déplaise à يعني مع احترامي لـ… رغم كده."}]}
+       {q:"___, son dernier album déçoit.",o:["Soit dit","Ci-gît","Il appert","N'en déplaise à ses fans"],a:3,why:"n'en déplaise à يعني مع احترامي لـ… رغم كده."}]},
+{t:"L'implicite : présupposé, sous-entendu et ironie",ta:"المعنى الضمني: المفترض والمُلمّح والسخرية",
+ when:"في C2 الفهم مش اللي اتقال بس: كلمات زي encore وenfin وmême بتفترض تاريخًا كاملًا، وجملة مدح ممكن تكون سخرية من السياق. دي مهارة قراءة الإعلام والأدب والمناظرة.",
+ form:"encore = ce n'est pas la première fois · enfin = après une longue attente · même X = contre toute attente · Bravo ! + erreur = ironie",
+ ex:[["Bravo, tu as encore oublié les clés.","برافو، نسيت المفاتيح تاني. (سخرية: encore يعني مش أول مرة)"],
+     ["Ce traité abstrus décourage même les lecteurs les plus patients.","الرسالة المعقدة دي بتحبط حتى أكثر القراء صبرًا."],
+     ["Garde ta motivation même les jours difficiles.","حافظ على حماسك حتى في الأيام الصعبة."],
+     ["Aujourd'hui, les satellites photographient la Terre entière avec une précision étonnante.","النهاردة الأقمار الصناعية بتصور الأرض كلها بدقة مدهشة."]],
+ mis:[["Il a encore réussi : c'est sa première fois.","Il a encore réussi : ce n'est pas sa première fois.","encore بتفترض تكرارًا؛ ما تنفعش مع أول مرة."],
+      ["Bravo ! dit-elle après son erreur, elle le félicite sincèrement.","Bravo ! dit-elle après son erreur : c'est de l'ironie.","المدح بعد خطأ واضح سخرية، مش تهنئة صادقة."]],
+ quiz:[{q:"« Tu es enfin arrivé ! » suppose que…",o:["l'attente a été longue","c'est la première visite","il est en avance","personne ne l'attendait"],a:0,why:"enfin بتفترض انتظارًا طويلًا."},
+       {q:"« Même le directeur a applaudi » suppose que le directeur…",o:["applaudit toujours","était le moins susceptible d'applaudir","a organisé la fête","n'était pas présent"],a:1,why:"même يعني ضد التوقع: آخر واحد متوقع يصفق."},
+       {q:"« Encore un retard ! » exprime…",o:["une première surprise","un fait nouveau sans passé","l'agacement devant une répétition","un compliment sincère"],a:2,why:"encore + تعجب = انزعاج من تكرار."}]}
 ]
 };
