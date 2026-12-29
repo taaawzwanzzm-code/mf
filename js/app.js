@@ -1,5 +1,5 @@
 'use strict';
-const MF_BUILD=260;
+const MF_BUILD=261;
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 /* Arabic text with French verb endings (-er/-ir/-re): isolate LTR so
@@ -282,23 +282,23 @@ const FUSHA_PRE=_FR([
  ['('+_AW+'*(?:ة|ات)) اللي'+_FA,'$1 التي'],
  ['اللي ب(?!يها|يه|يهم|يك|تاع)(ي'+_AW+'{2,})','الذي $1'],
  ['اللي ب(?!تاع)(ت'+_AW+'{2,})','التي $1'],
- ['اللي ب(ن'+_AW+'{2,})','الذين $1'],
+ ['اللي ب(ن'+_AW+'{2,})(?<!ها)'+_FA,'الذين $1'],
  /* ما…ش present negation: ما بيجيش/ما بتتفقش/ما ينفعش (lexicon
     phrase, excluded here)/ما تقلقش — stem must not end in ا
     (ما تنساش is the imperative لا تنسَ, a lexicon phrase) */
  [_FB+'([وف])?ما ب([يتن](?:'+_AW+'|[\\u064B-\\u065F])+[^اش])ش'+_FA,'$1لا $2'],
- [_FB+'([وف])?ما (?!ينفعش)([يتن](?:'+_AW+'|[\\u064B-\\u065F])+[^اش])ش'+_FA,'$1لا $2'],
- [_FB+'([وف])?ب(?!يت(?:ي|ه|ها|نا|كم|هم)'+_FA+'|يتك'+_FA+'|يت'+_FA+'|تاع|نا[تء]|يئة|يان|ينا|ينما|يننا|يني|ينك|ينه|يوت|يتزا|يجامة|نفس|نية|ترتيب|تاريخ)([يتن]'+_AW+'{2,})','$1$2'],
+ [_FB+'([وف])?ما (?!ينفعش|تمتش)([يتن](?:'+_AW+'|[\\u064B-\\u065F])+[^اش])ش'+_FA,'$1لا $2'],
+ [_FB+'([وف])?ب(?!يت(?:ي|ه|ها|نا|كم|هم)'+_FA+'|يتك'+_FA+'|يت'+_FA+'|يها|يهم|تاع|نا[تء]|يئة|يان|ينا|ينما|يننا|يني|ينك|ينه|يوت|يتزا|يجامة|نفس|نية|ترتيب|تاريخ)([يتن]'+_AW+'{2,})','$1$2'],
 ]);
 const FUSHA_POST=_FR([
- ['ليس ب([يتن][\\u064B-\\u065F]?'+_AW+'{2,})','لا $1'],['ليس ([يتن][\\u064B-\\u065F]?'+_AW+'{2,})','لا $1'],
+ ['ليس ب([يتن][\\u064B-\\u065F]?'+_AW+'{2,})','لا $1'],['ليس ([يتن](?!صحيح)[\\u064B-\\u065F]?'+_AW+'{2,})','لا $1'],
  ['ليس ه([يتن]'+_AW+'{2,})','لن $1'],
- ['ليس س([يتنأآ]'+_AW+'{2,})','لن $1'],
+ ['ليس س([يتنأآ][\\u064B-\\u065F]?'+_AW+'{2,})','لن $1'],
  ['ليس ('+_AW+'+ين)'+_FA,'ليسوا $1'],
  ['ليسوا ورقتين','ليستا ورقتين'],['ليسوا فعلين','ليسا فعلين'],
  ['ليس ('+_AW+'*(?:ة|ات))'+_FA,'ليست $1'],
  ['ليس (مهم|معروف)'+_FA,'ليس $1ًا'],['ليس وعود'+_FA,'ليست وعودًا'],
-['من لدي(ك|ها|ه|نا|كم|هم)','من عند$1'],
+['من لدي(ك|ها|ه|نا|كم|هم)','من عند$1'],['هذا ليست','هذا ليس'],
  [_FB+'([وف])?ه(?!نالك)([يتن]'+_AW+'{3,})','$1س$2'],
  /* dialect verb roots left behind a converted future/negation prefix */
  ['(س|لن |لا )([يتن])روح'+_FA,'$1$2ذهب'],
@@ -1055,7 +1055,11 @@ function balanceOpts(options,answer,neutral){
  if(Math.random()<.5)out[answer]=padOpt(out[answer],cl+6+Math.random()*4,2,neutral);
  return out}
 function exerciseHTML(ex,i){const order=ex.options?shuffle(ex.options.map((o,j)=>j)):null;
- const disp=ex.options?((ex.skill==='reading'||ex.balanceOpts)?balanceOpts(ex.options,ex.answer,ex.skill!=='reading'):ex.options):null;
+ /* Lesson-exercise audit: balance every MC set, not only reading —
+    main dialogue/reading/difference items had the correct option
+    unique-longest by >=6 chars in 13.7% (B2 21.8%); balanceOpts
+    itself guards short form options (cl<16 / margin<6 untouched). */
+ const disp=ex.options?balanceOpts(ex.options,ex.answer,ex.skill!=='reading'):null;
  return `<div class="exercise" data-ex="${i}"${order?` data-optid="${_reg(order)}"`:''}>${ex.skill&&SKILLS[ex.skill]?`<p class="skill-tag">${icon(SKILLS[ex.skill][1])} ${SKILLS[ex.skill][0]}${ex.lv?' · '+ex.lv:''}</p>`:''}
  ${ex.passage?`<div class="passage fr" lang="fr">${esc(ex.passage)}</div>`:''}
  ${ex.doc?`<div class="passage doc-player" style="text-align:start" data-docid="${_reg({lines:ex.doc,audio:ex.docAudio||[],plays:ex.docPlays||2})}"><p><strong>${icon('headphones')} ${ex.docKind==='long'?'وثيقة استماع طويلة':ex.docKind==='short'?'وثيقة استماع قصيرة':'وثيقة استماع كاملة'}${ex.docTitle?' — '+esc(ex.docTitle):''} (${ex.doc.length} جمل)</strong><br><span class="muted">زي DELF/DALF الحقيقي: هتسمع الوثيقة <strong>${(ex.docPlays||2)===1?'مرة واحدة بس':'مرتين بس'}</strong>، وبعدين تجاوب الأسئلة اللي تحتها. اقرا الأسئلة الأول قبل ما تشغّل.</span></p><p><button type="button" class="btn small gold doc-play">${icon('play')} اسمع الوثيقة (${(ex.docPlays||2)===1?'المرة الوحيدة':'المرة الأولى'})</button> <span class="muted doc-status" aria-live="polite"></span></p></div>`:''}

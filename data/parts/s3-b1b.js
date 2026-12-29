@@ -294,7 +294,7 @@ window.MF_STAGE3=Object.assign(window.MF_STAGE3||{},{
 {"q":"إزاي تقول «أنا ناوي» بالفرنساوي؟","options":["je décide de","j’ai l’intention de","je prévois de côté","je change de vie"],"answer":1,"why":"avoir l’intention de + مصدر معناها ناوي يعمل حاجة."},
 {"q":"<span class=\"fr\" lang=\"fr\">Je t’explique pour que tu ___ . (comprendre)</span>","options":["comprends","comprennes","comprendras"],"answer":1,"why":"pour que + subjonctif: pour que tu comprennes."},
 {"q":"<span class=\"fr\" lang=\"fr\">J’espère que vous ___ demain. (venir)</span>","options":["veniez","viendrez","soyez venus"],"answer":1,"why":"espérer que + futur: j’espère que vous viendrez."},
-{"q":"كلمة <span class=\"fr\" lang=\"fr\">réussite</span> مذكر ولا مؤنث؟","options":["مذكر","مؤنث"],"answer":1,"why":"بنقول la réussite، فهي مؤنث."},
+{"q":"كلمة <span class=\"fr\" lang=\"fr\">avenir</span> مذكر ولا مؤنث؟","options":["مذكر","مؤنث"],"answer":0,"why":"بنقول l’avenir وأصله le، فهو مذكر."},
 {"q":"في الحوار، إيه هدف المتكلم؟","options":["يفتح كافيه","يتقدم في الفرنساوي ويشتغل بره","يغيّر شقته","يسافر إجازة"],"answer":1,"why":"قال: Je veux progresser en français pour pouvoir travailler à l’étranger."},
 {"q":"حسب القراءة، الهدف الواضح لازم يكون ليه إيه؟","options":["فلوس كتير","تاريخ وخطوات محددة","صحاب يساعدوك","حظ كويس"],"answer":1,"why":"النص بيقول: Un objectif clair a une date et des étapes précises."},
 {"q":"أي جملة صح؟","options":["Bien qu’il est fatigué, il travaille.","Bien qu’il soit fatigué, il travaille.","Bien qu’il sera fatigué, il travaille."],"answer":1,"why":"bien que + subjonctif: bien qu’il soit fatigué."},

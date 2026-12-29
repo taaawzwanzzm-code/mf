@@ -1336,9 +1336,10 @@ window.MF_STAGE3=Object.assign(window.MF_STAGE3||{},{
     "type": "input",
     "q": "اكتب كلمة معناها «ومع ذلك» بالفرنساوي (كلمة واحدة):",
     "accept": [
-     "néanmoins"
+     "néanmoins",
+     "toutefois"
     ],
-    "why": "néanmoins يعني ومع ذلك، وtoutefois قريبة منها."
+    "why": "néanmoins يعني ومع ذلك، وtoutefois قريبة منها ومقبولة كمان."
    },
    {
     "q": "اسمع واختر الكلمة اللي سمعتها:",
