@@ -231,6 +231,10 @@ window.MF_LIBRARY=window.MF_LIBRARY||{};Object.assign(window.MF_LIBRARY,{
      [
       "la vitrine",
       "الواجهة"
+     ],
+     [
+      "un livre",
+      "كتاب"
      ]
     ],
     "qs": [
@@ -363,6 +367,10 @@ window.MF_LIBRARY=window.MF_LIBRARY||{};Object.assign(window.MF_LIBRARY,{
      [
       "la pénombre",
       "العتمة الخفيفة"
+     ],
+     [
+      "la gare",
+      "المحطة"
      ]
     ],
     "qs": [
@@ -909,6 +917,10 @@ window.MF_LIBRARY=window.MF_LIBRARY||{};Object.assign(window.MF_LIBRARY,{
      [
       "durablement",
       "بشكل دائم"
+     ],
+     [
+      "un projet",
+      "مشروع"
      ]
     ],
     "qs": [
@@ -1046,6 +1058,10 @@ window.MF_LIBRARY=window.MF_LIBRARY||{};Object.assign(window.MF_LIBRARY,{
      [
       "l'équité",
       "الإنصاف"
+     ],
+     [
+      "la liberté",
+      "الحرية"
      ]
     ],
     "qs": [
@@ -1183,6 +1199,10 @@ window.MF_LIBRARY=window.MF_LIBRARY||{};Object.assign(window.MF_LIBRARY,{
      [
       "une passerelle",
       "جسر انتقال"
+     ],
+     [
+      "le droit",
+      "القانون"
      ]
     ],
     "qs": [
@@ -1461,6 +1481,10 @@ window.MF_LIBRARY=window.MF_LIBRARY||{};Object.assign(window.MF_LIBRARY,{
      [
       "sceptique",
       "متشكك"
+     ],
+     [
+      "un habitant",
+      "واحد من السكان"
      ]
     ],
     "qs": [
@@ -3016,6 +3040,10 @@ window.MF_LIBRARY=window.MF_LIBRARY||{};Object.assign(window.MF_LIBRARY,{
      [
       "un actif",
       "أصل / ميزة"
+     ],
+     [
+      "la transparence",
+      "الشفافية"
      ]
     ],
     "qs": [
@@ -3153,6 +3181,10 @@ window.MF_LIBRARY=window.MF_LIBRARY||{};Object.assign(window.MF_LIBRARY,{
      [
       "manipuler",
       "يتلاعب"
+     ],
+     [
+      "la culture",
+      "الثقافة"
      ]
     ],
     "qs": [
@@ -3290,6 +3322,10 @@ window.MF_LIBRARY=window.MF_LIBRARY||{};Object.assign(window.MF_LIBRARY,{
      [
       "la fuite des cerveaux",
       "هجرة العقول"
+     ],
+     [
+      "financer",
+      "يموّل"
      ]
     ],
     "qs": [
@@ -3427,6 +3463,10 @@ window.MF_LIBRARY=window.MF_LIBRARY||{};Object.assign(window.MF_LIBRARY,{
      [
       "un pronostic",
       "توقع"
+     ],
+     [
+      "la langue",
+      "اللغة"
      ]
     ],
     "qs": [
@@ -3564,6 +3604,10 @@ window.MF_LIBRARY=window.MF_LIBRARY||{};Object.assign(window.MF_LIBRARY,{
      [
       "un palimpseste",
       "مخطوط معاد الكتابة"
+     ],
+     [
+      "la ville",
+      "المدينة"
      ]
     ],
     "qs": [
@@ -3701,6 +3745,10 @@ window.MF_LIBRARY=window.MF_LIBRARY||{};Object.assign(window.MF_LIBRARY,{
      [
       "un indicateur",
       "مؤشر"
+     ],
+     [
+      "l'économie",
+      "الاقتصاد"
      ]
     ],
     "qs": [
