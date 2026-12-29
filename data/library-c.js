@@ -2146,15 +2146,15 @@ window.MF_LIBRARY=window.MF_LIBRARY||{};Object.assign(window.MF_LIBRARY,{
      ],
      [
       "Un jour, on lui demanda d'interpréter pour un témoin dans un procès pour crimes de guerre, un vieil homme qui parlait un dialecte presque disparu. La salle d'audience retenait son souffle, les juges prenaient des notes, et le témoin racontait, d'une voix égale, des choses que la langue ordinaire refuse de porter. Karim traduisait, phrase après phrase, sentant chaque mot lui traverser le corps comme une écharde. À la fin, le vieil homme le regarda et dit, dans un français hésitant : « Merci d'avoir eu mal avec moi. »",
-      "ذات يوم طُلب منه الترجمة لشاهد في محاكمة جرائم حرب، شيخ يتكلم لهجة شبه منقرضة. حبست قاعة المحكمة أنفاسها ودوّن القضاة ملاحظات وروى الشاهد بصوت مستوٍ أشياء ترفض اللغة العادية حملها. ترجم كريم جملة بعد جملة شاعرًا بكل كلمة تخترق جسده كشظية. في النهاية نظر إليه الشيخ وقال بفرنسية مترددة: «شكرًا لأنك تألمت معي»."
+      "ذات يوم طُلب منه أن يترجم لشاهد في محاكمة جرائم حرب، شيخ يتكلم لهجة شبه منقرضة. حبست قاعة المحكمة أنفاسها، وكان القضاة يدوّنون ملاحظات، والشاهد يروي بصوت مستوٍ أشياء ترفض اللغة العادية أن تحملها. كان كريم يترجم جملة بعد جملة، شاعرًا بكل كلمة تخترق جسده كشظية. في النهاية نظر إليه الشيخ وقال بفرنسية مترددة: «شكرًا لأنك تألمت معي»."
      ],
      [
       "Cette phrase le poursuivit des semaines, bien après la fin du procès et les félicitations officielles. Il avait toujours cru que son métier exigeait une neutralité absolue, une sorte d'effacement de soi devant les paroles des autres. Or le vieil homme lui révélait l'inverse : traduire, c'est aussi porter, et porter laisse des traces. Il commença à refuser certaines missions, à choisir celles où sa présence pouvait servir autre chose que la mécanique des institutions.",
-      "طاردته هذه الجملة أسابيع بعد نهاية المحاكمة والتهاني الرسمية. ظن دائمًا أن مهنته تتطلب حيادًا مطلقًا، نوعًا من محو الذات أمام كلمات الآخرين. غير أن الشيخ كشف له العكس: الترجمة حمل أيضًا، والحمل يترك آثارًا. بدأ يرفض مهمات معينة ويختار ما تستطيع حضوره خدمة شيء غير آلية المؤسسات."
+      "طاردته هذه الجملة أسابيع، بعد نهاية المحاكمة والتهاني الرسمية بكثير. ظن دائمًا أن مهنته تتطلب حيادًا مطلقًا، نوعًا من محو الذات أمام كلمات الآخرين. غير أن الشيخ كشف له العكس: أن تترجم هو أيضًا أن تحمل، والحمل يترك آثارًا. بدأ يرفض مهمات معينة، ويختار تلك التي يستطيع حضوره فيها أن يخدم شيئًا غير آلية المؤسسات."
      ],
      [
       "Il se mit à travailler pour des associations qui aidaient les demandeurs d'asile à raconter leur histoire devant les administrations. Là, traduire n'était plus un exercice de virtuosité, mais une question de dignité : un mot mal choisi pouvait faire douter d'un récit, un silence mal interprété pouvait coûter un titre de séjour. Karim apprenait aux jeunes interprètes bénévoles à écouter avant de traduire, à respecter les hésitations, les larmes, les phrases inachevées. « Le silence aussi se traduit, leur disait-il, mais il ne se remplit pas. »",
-      "بدأ يعمل لجمعيات تساعد طالبي اللجوء على رواية قصتهم أمام الإدارات. هناك لم تعد الترجمة تمرين براعة بل مسألة كرامة: كلمة سيئة الاختيار قد تشكك في رواية، وصمت سيئ التفسير قد يكلف إقامة. علّم المترجمين المتطوعين الشباب الإصغاء قبل الترجمة واحترام الترددات والدموع والجمل غير المكتملة. قال لهم: «الصمت يُترجم أيضًا لكنه لا يُملأ»."
+      "بدأ يعمل لصالح جمعيات تساعد طالبي اللجوء على رواية قصتهم أمام الإدارات. هناك لم تعد الترجمة تمرينًا في البراعة بل مسألة كرامة: كلمة سيئة الاختيار قد تثير الشك في رواية، وصمت سيئ التفسير قد يكلّف تصريح إقامة. كان يعلّم المترجمين المتطوعين الشباب أن يصغوا قبل أن يترجموا، وأن يحترموا الترددات والدموع والجمل غير المكتملة. قال لهم: «الصمت يُترجم أيضًا لكنه لا يُملأ»."
      ],
      [
       "Sa femme remarqua le changement avant lui : il riait plus souvent, il racontait enfin ses journées, il avait recommencé à jouer du oud, instrument de son enfance délaissé depuis des années. La musique, disait-il, est la seule langue qui n'exige pas d'être traduite pour être comprise, et pourtant chacun l'entend à sa manière. Entre les livres, sa voix lui semblait enfin à sa place.",
@@ -2411,7 +2411,7 @@ window.MF_LIBRARY=window.MF_LIBRARY||{};Object.assign(window.MF_LIBRARY,{
      ],
      [
       "Un matin, une femme d'une cinquantaine d'années apporta une montre-bracelet d'homme, arrêtée à 17 h 42. « C'est l'heure où il est parti, dit-elle simplement, sans préciser s'il s'agissait d'une mort ou d'un départ. » Samuel posa la montre sur un velours, l'examina longuement, puis proposa de la transformer en pendentif, aiguilles figées, mécanisme retiré et conservé à part. Elle pleura, puis rit, surprise de trouver, dans cette idée, une forme de liberté.",
-      "ذات صباح جلبت امرأة في الخمسين ساعة يد رجل متوقفة عند 17:42. قالت ببساطة: «إنها ساعة رحيله» دون تحديد موت أم مغادرة. وضع صموئيل الساعة على مخمل وفحصها طويلًا ثم اقترح تحويلها إلى قلادة بعقارب مجمدة وآلية منزوعة محفوظة جانبًا. بكت ثم ضحكت مندهشة أن تجد في الفكرة شكل حرية."
+      "ذات صباح جلبت امرأة في الخمسين من عمرها ساعة يد رجل متوقفة عند 17:42. قالت ببساطة: «إنها الساعة التي رحل فيها»، دون أن تحدد إن كان الأمر موتًا أم مغادرة. وضع صموئيل الساعة على قطعة مخمل وفحصها طويلًا، ثم اقترح تحويلها إلى قلادة، بعقارب مجمدة وآلية منزوعة محفوظة على حدة. بكت، ثم ضحكت، مندهشة أن تجد في هذه الفكرة شكلًا من الحرية."
      ],
      [
       "L'atelier devint peu à peu un lieu de récits autant que de réparations, où les gens se croisaient et, parfois, se parlaient. Une étudiante en histoire y enregistra des témoignages pour un mémoire sur le rapport au temps ; un photographe y fit une série sur les mains des horlogers. Il comprenait que son métier, en voie de disparition, racontait quelque chose d'essentiel sur notre manière d'habiter la durée.",
@@ -2427,7 +2427,7 @@ window.MF_LIBRARY=window.MF_LIBRARY||{};Object.assign(window.MF_LIBRARY,{
      ],
      [
       "Un jour, un collectionneur fortuné offrit une somme importante pour l'horloge de la cuisine, celle de la mère de Samuel, dont l'histoire avait circulé. Samuel refusa poliment, puis, le soir, il décrocha l'horloge du mur et la remit en marche, pour la première fois depuis des années. Il nota la date dans son registre, à côté de l'heure figée autrefois, comme on tourne une page sans l'arracher.",
-      "ذات يوم عرض جامع ثري مبلغًا مهمًا لساعة مطبخ أم صموئيل التي انتشرت قصتها. رفض صموئيل بلطف ثم في المساء أنزل الساعة عن الجدار وأعاد تشغيلها لأول مرة منذ سنوات. دوّن التاريخ في سجله بجانب الساعة المجمدة قديمًا كما نقلب صفحة دون تمزيقها."
+      "ذات يوم عرض جامع ثري مبلغًا مهمًا مقابل ساعة مطبخ أم صموئيل، التي انتشرت قصتها. رفض صموئيل بلطف ثم في المساء أنزل الساعة عن الجدار وأعاد تشغيلها لأول مرة منذ سنوات. دوّن التاريخ في سجله، بجانب الوقت المجمد قديمًا، كما نقلب صفحة دون أن نمزقها."
      ],
      [
       "Les années passèrent, et l'atelier traversa les modes, les crises et l'arrivée des montres connectées qui mesurent tout sauf l'essentiel. Samuel vieillissait, ses mains tremblaient légèrement, mais son œil restait d'une précision redoutable. Ces règles simples, affichées derrière le comptoir, valaient, disait-il, tous les diplômes.",
@@ -2447,7 +2447,7 @@ window.MF_LIBRARY=window.MF_LIBRARY||{};Object.assign(window.MF_LIBRARY,{
      ],
      [
       "Samuel mourut un printemps, tranquillement, et l'horloge de sa cuisine, par un hasard que personne n'osa commenter, s'arrêta le même jour. Théo la laissa ainsi pendant un an, fidèle à l'enseignement de son maître, avant de la remettre en marche lors d'une petite cérémonie entre amis. Depuis, elle sonne les heures dans l'atelier, mêlant sa voix à celle des autres horloges, ni plus ni moins importante. Les clients qui demandent son histoire reçoivent cette réponse : « C'est l'horloge du patron. Elle nous rappelle de ne pas presser les gens. »",
-      "مات صموئيل ذات ربيع بهدوء وتوقفت ساعة مطبخه بمصادفة لم يجرؤ أحد تعليقها في اليوم نفسه. تركها تيو هكذا عامًا وفيًا لتعليم معلمه قبل إعادة تشغيلها في حفل صغير بين أصدقاء. منذئذ تدق الساعات في الورشة مازجة صوتها بأصوات الساعات الأخرى لا أهم ولا أقل. يتلقى الزبائن السائلون عن قصتها الجواب: «ساعة المعلم. تذكّرنا ألا نضغط الناس»."
+      "مات صموئيل ذات ربيع بهدوء، وتوقفت ساعة مطبخه، بمصادفة لم يجرؤ أحد على التعليق عليها، في اليوم نفسه. تركها تيو هكذا عامًا، وفاءً لتعليم معلمه، قبل أن يعيد تشغيلها في حفل صغير بين أصدقاء. منذئذ تدق الساعات في الورشة، مازجة صوتها بأصوات الساعات الأخرى، لا أهم ولا أقل. يتلقى الزبائن الذين يسألون عن قصتها هذا الجواب: «ساعة المعلم. تذكّرنا ألا نضغط الناس»."
      ],
      [
       "Aujourd'hui, l'atelier des horloges arrêtées est devenu, sans l'avoir cherché, un lieu connu bien au-delà de Besançon. On y vient de loin, parfois sans horloge, simplement pour écouter et être écouté, ce qui est peut-être la même chose. Théo, à son tour, forme un apprenti impatient, et il lui répète la phrase de Samuel, en la faisant sienne. Car le temps, il l'a appris, ne se répare pas : il s'accompagne, il se traverse, et parfois, avec beaucoup de patience, il se remet à sonner juste, au moment où l'on s'y attend le moins.",
@@ -2567,7 +2567,7 @@ window.MF_LIBRARY=window.MF_LIBRARY||{};Object.assign(window.MF_LIBRARY,{
      ],
      [
       "Sa relation avec Ibrahima, longtemps amicale, prit dans ces années une couleur nouvelle, faite de projets partagés et de silences complices. Ils se marièrent simplement, dans la cour de la maison, entourés de cousins réconciliés et d'enfants en habits de fête. Le soir, sous les bougainvilliers, quelqu'un raconta un conte ancien, et elle se dit que la saison, décidément, avait pris racine.",
-      "أخذت علاقتها بإبراهيما الصديقة طويلًا في هذه السنوات لونًا جديدًا من مشاريع مشتركة وصمت متواطئ. تزوجا ببساطة في فناء البيت محاطين بأقارب متصالحين وأطفال بملابس عيد. مساء تحت الجهنمية روى أحدهم حكاية قديمة وقالت إن الموسم تجذّر حتمًا."
+      "أخذت علاقتها بإبراهيما، الصديقة طويلًا، في هذه السنوات لونًا جديدًا، مصنوعًا من مشاريع مشتركة وصمت متواطئ. تزوجا ببساطة في فناء البيت محاطين بأقارب متصالحين وأطفال بملابس عيد. في المساء، تحت الجهنمية، روى أحدهم حكاية قديمة، وقالت لنفسها إن الموسم، حتمًا، قد تجذّر."
      ],
      [
       "Elle retourna à Paris, bien sûr, pour des salons du livre, des amis, des hivers qu'elle redécouvrait avec tendresse. Mais elle y allait désormais en visiteuse, comme on rend visite à une partie de soi que l'on n'habite plus. Cette double appartenance, qu'elle avait longtemps vécue comme une déchirure, devint une richesse qu'elle apprit à raconter aux jeunes de la bibliothèque. « On peut avoir deux maisons, leur disait-elle, à condition de ne pas laisser les livres prendre la poussière dans aucune. »",
@@ -2583,7 +2583,7 @@ window.MF_LIBRARY=window.MF_LIBRARY||{};Object.assign(window.MF_LIBRARY,{
      ],
      [
       "On dit encore, dans le quartier, que la maison Mame Diarra ne dort jamais tout à fait, car il y a toujours une lampe allumée pour un lecteur attardé. Awa sourit quand on le lui rapporte, sachant ce que ces lampes coûtent en électricité et en patience. C'est pour cette lumière, au fond, qu'elle était revenue une saison, et qu'elle n'était jamais repartie.",
-      "ما يزال يقال في الحي إن بيت مام ديارا لا ينام تمامًا أبدًا إذ يوجد دائمًا مصباح مضاء لقارئ متأخر. تبتسم آوا حين يُروى لها عارفة كلفة المصابيح كهرباء وصبرًا. من أجل هذا النور في العمق عادت موسمًا ولم ترحل أبدًا."
+      "ما يزال يقال في الحي إن بيت مام ديارا لا ينام تمامًا أبدًا إذ يوجد دائمًا مصباح مضاء لقارئ متأخر. تبتسم آوا حين يُروى لها ذلك، عارفة ما تكلفه هذه المصابيح كهرباءً وصبرًا. من أجل هذا النور، في العمق، كانت قد عادت لموسم، ولم ترحل أبدًا."
      ]
     ],
     "vocab": [
@@ -2718,7 +2718,7 @@ window.MF_LIBRARY=window.MF_LIBRARY||{};Object.assign(window.MF_LIBRARY,{
      ],
      [
       "Ainsi, la dernière répétition n'eut pas lieu, ou plutôt elle eut lieu et elle changea tout, comme les adieux réussis changent ceux qui les prononcent. Le théâtre, promis à la fermeture, apprit qu'il pouvait renaître autrement, en s'ouvrant, en transmettant, en acceptant de ne plus être ce qu'il avait été. Et c'est peut-être cela, au fond, la leçon de toutes les dernières répétitions : elles préparent, sans le dire, les premières représentations de demain.",
-      "هكذا لم تحدث البروفة الأخيرة أو بالأحرى حدثت وغيّرت كل شيء كما يغير الوداع الناجح قائليه. تعلّم المسرح الموعود بالإغلاق أنه يستطيع الولادة من جديد بشكل مختلف بالانفتاح والنقل وقبول ألا يعود ما كان. وربما هذا في العمق درس كل البروفات الأخيرة: تعد دون قول عروض الغد الأولى."
+      "هكذا لم تحدث البروفة الأخيرة، أو بالأحرى حدثت وغيّرت كل شيء، كما يغيّر الوداع الناجح من ينطقون به. تعلّم المسرح، الموعود بالإغلاق، أنه يستطيع أن يولد من جديد بشكل مختلف، بالانفتاح والنقل وقبول ألا يعود ما كان. وربما كان هذا، في العمق، درس كل البروفات الأخيرة: إنها تُعدّ، دون أن تقول، عروض الغد الأولى."
      ]
     ],
     "vocab": [
@@ -3827,7 +3827,7 @@ window.MF_LIBRARY=window.MF_LIBRARY||{};Object.assign(window.MF_LIBRARY,{
      ],
      [
       "En définitive, s'interroger sur la conscience, c'est s'interroger sur ce qui fait la valeur d'une vie et la dignité d'un être. Si l'expérience vécue compte, alors la manière dont nous traitons les êtres capables de souffrir et de jouir n'est pas indifférente. Elle nous invite à une attention redoublée : aux autres, dont nous ne vivrons jamais l'expérience de l'intérieur, et à nous-mêmes, dont la conscience, familière et mystérieuse, reste le premier et le dernier des territoires à explorer.",
-      "في النهاية التساؤل عن الوعي تساؤل عما يصنع قيمة حياة وكرامة كائن. إن كانت التجربة المعيشة مهمة فطريقة معاملتنا كائنات قادرة على الألم والمتعة ليست لا مبالية. يدعونا لانتباه مضاعف: للآخرين الذين لن نعيش تجربتهم من الداخل أبدًا ولأنفسنا التي يبقى وعيها المألوف الغامض أول الأراضي وآخرها للاستكشاف."
+      "في النهاية، التساؤل عن الوعي هو التساؤل عما يصنع قيمة حياة وكرامة كائن. إن كانت التجربة المعيشة تهم، فطريقة معاملتنا للكائنات القادرة على الألم والمتعة ليست أمرًا لا مبالاة فيه. يدعونا إلى انتباه مضاعف: إلى الآخرين، الذين لن نعيش تجربتهم من الداخل أبدًا، وإلى أنفسنا، التي يبقى وعيها، المألوف والغامض، أول الأراضي وآخرها للاستكشاف."
      ]
     ],
     "vocab": [
@@ -3907,7 +3907,7 @@ window.MF_LIBRARY=window.MF_LIBRARY||{};Object.assign(window.MF_LIBRARY,{
     "paras": [
      [
       "Toute civilisation est, au fond, une manière de capter, de transformer et de dépenser de l'énergie. Le feu, apprivoisé il y a des centaines de milliers d'années, a permis de cuire, de se chauffer, de fondre les métaux et de raconter des histoires le soir. Chaque transition énergétique a redessiné les rapports de pouvoir, les paysages et les imaginaires, bien au-delà de la seule technique. Comprendre l'énergie, c'est donc comprendre une part essentielle de l'histoire humaine.",
-      "كل حضارة في العمق طريقة لالتقاط الطاقة وتحويلها وإنفاقها. سمحت النار المروضة منذ مئات آلاف السنين بالطهي والتدفئة وصهر المعادن ورواية قصص مساء. أعادت كل تحوّل طاقي رسم علاقات القوة والمناظر الطبيعية والمخيالات بعيدًا عن التقنية وحدها. فهم الطاقة إذن فهم جزء أساسي من التاريخ البشري."
+      "كل حضارة هي، في العمق، طريقة لالتقاط الطاقة وتحويلها وإنفاقها. سمحت النار، المروَّضة منذ مئات آلاف السنين، بالطهي والتدفئة وصهر المعادن ورواية القصص في المساء. أعاد كل تحوّل طاقي رسم علاقات القوة والمناظر الطبيعية والمخيالات، بما يتجاوز بكثير التقنية وحدها. فهم الطاقة إذن هو فهم جزء أساسي من التاريخ البشري."
      ],
      [
       "La révolution industrielle a franchi un seuil en puisant dans les stocks fossiles, charbon puis pétrole et gaz, accumulés pendant des millions d'années. En deux siècles, l'humanité a libéré une puissance sans précédent, multipliant la production, les transports et l'espérance de vie. Mais cette abondance a reposé sur un malentendu : traiter comme un revenu ce qui n'était qu'un capital, et rejeter dans l'atmosphère le dioxyde de carbone correspondant. Le changement climatique est, en ce sens, la facture différée d'une énergie trop bon marché, dont les coûts ont été externalisés vers l'avenir et vers les plus pauvres.",
@@ -3915,7 +3915,7 @@ window.MF_LIBRARY=window.MF_LIBRARY||{};Object.assign(window.MF_LIBRARY,{
      ],
      [
       "Sortir des énergies fossiles suppose donc bien plus qu'un changement de machines : c'est repenser l'habitat, la mobilité, l'alimentation et le travail. Les énergies renouvelables, solaire et éolienne en tête, sont devenues compétitives et progressent à un rythme que peu d'experts avaient prévu. Mais la question décisive reste politique : qui paie la transition, qui en profite, et comment accompagner les régions et les métiers qui vivent encore des énergies anciennes ?",
-      "يتطلب الخروج من الطاقات الأحفورية إذن أكثر من تغيير آلات: إعادة تفكير سكن وتنقل وغذاء وعمل. صارت الطاقات المتجددة شمسية ورياحية في المقدمة تنافسية وتتقدم بإيقاع توقعه خبراء قلائل. لكن السؤال الحاسم سياسي: من يدفع الانتقال ومن يستفيد وكيف نرافق مناطق ومهنًا تعيش بعد من طاقات قديمة؟"
+      "يتطلب الخروج من الطاقات الأحفورية إذن أكثر بكثير من تغيير الآلات: إنه إعادة التفكير في السكن والتنقل والغذاء والعمل. صارت الطاقات المتجددة، الشمسية والرياحية في المقدمة، تنافسية وتتقدم بإيقاع توقعه خبراء قلائل. لكن السؤال الحاسم يبقى سياسيًا: من يدفع ثمن الانتقال، ومن يستفيد منه، وكيف نرافق المناطق والمهن التي تعيش بعد على الطاقات القديمة؟"
      ],
      [
       "Le nucléaire occupe, dans ce débat, une place singulière et passionnée, entre promesse d'électricité bas carbone et crainte des accidents et des déchets. La France en a fait un pilier de son mix électrique, d'autres pays l'ont abandonné après Fukushima, d'autres encore y reviennent au nom du climat. Les faits, ici, ne tranchent pas seuls, car ils s'entremêlent de valeurs : rapport au risque, confiance dans l'État, horizon temporel des responsabilités. Un débat démocratique éclairé suppose de distinguer les questions techniques, où l'expertise compte, des choix de société, où nul expert ne peut décider à la place des citoyens.",
@@ -4041,7 +4041,7 @@ window.MF_LIBRARY=window.MF_LIBRARY||{};Object.assign(window.MF_LIBRARY,{
      ],
      [
       "Aujourd'hui, l'art contemporain est mondial, polycentrique, et traversé par des questions que les avant-gardes historiques n'avaient qu'effleurées : décolonisation des musées, restitution des œuvres pillées, place des artistes du Sud, art et climat, art et intelligence artificielle. Les biennales, de Dakar à Sharjah, de São Paulo à Gwangju, dessinent une cartographie où Paris et New York ne sont plus que deux nœuds parmi d'autres. Cette pluralité est une chance, à condition qu'elle ne se réduise pas à une diversification de façade du même marché. Le défi est de construire des institutions, des critiques et des publics dans chaque contexte, sans renoncer au dialogue entre eux.",
-      "اليوم الفن المعاصر عالمي متعدد المراكز تعبره أسئلة لمستها الطليعيات التاريخية فقط: إنهاء استعمار متاحف وإعادة أعمال منهوبة ومكان فناني الجنوب وفن ومناخ وفن وذكاء اصطناعي. ترسم البيناليات من داكار إلى الشارقة ومن ساو باولو إلى غوانغجو خريطة لم تعد فيها باريس ونيويورك سوى عقدتين بين أخرى. التعدد فرصة بشرط عدم اختزاله تنويع واجهة سوق نفسه. التحدي بناء مؤسسات ونقد وجماهير في كل سياق دون التخلي عن حوار بينها."
+      "اليوم، الفن المعاصر عالمي، متعدد المراكز، تعبره أسئلة لم تلمسها الطليعيات التاريخية إلا لمسًا: إنهاء استعمار المتاحف، وإعادة الأعمال المنهوبة، ومكان فناني الجنوب، والفن والمناخ، والفن والذكاء الاصطناعي. ترسم البيناليات، من داكار إلى الشارقة ومن ساو باولو إلى غوانغجو، خريطة لم تعد فيها باريس ونيويورك سوى عقدتين بين عقد أخرى. هذه التعددية فرصة، بشرط ألا تُختزل إلى تنويع واجهة للسوق نفسه. التحدي هو بناء مؤسسات ونقاد وجماهير في كل سياق، دون التخلي عن الحوار بينها."
      ],
      [
       "Le numérique, de son côté, a bouleversé la production et la diffusion des images, jusqu'à rendre poreuse la frontière entre art et communication. N'importe qui peut publier, remixer, générer des images d'un réalisme confondant, et les plateformes décident, par algorithme, de ce qui sera vu. Les questions anciennes reviennent sous des formes nouvelles : originalité, auteur, valeur, attention. Les avant-gardes d'aujourd'hui ne portent plus de manifestes en capitales, mais elles cherchent, comme leurs aînées, à recommencer le regard.",
@@ -4144,7 +4144,7 @@ window.MF_LIBRARY=window.MF_LIBRARY||{};Object.assign(window.MF_LIBRARY,{
      ],
      [
       "Les écrivains francophones, pourtant, n'ont pas attendu un manifeste pour inventer des formes et des voix qui ont transformé la langue. Aimé Césaire, depuis la Martinique, a forgé une poésie de la négritude qui a résonné dans tout le monde noir et au-delà. Maryse Condé, Scholastique Mukasonga, Dany Laferrière, Wajdi Mouawad, parmi tant d'autres, ont chacun déplacé le centre de la littérature en français, simplement en écrivant depuis leur lieu et leur histoire.",
-      "مع ذلك لم ينتظر كتّاب فرنكوفونيون بيانًا لاختراع أشكال وأصوات حوّلت اللغة. صاغ إيميه سيزير من المارتينيك شعر زنوجة تردد في العالم الأسود كله وبعده. نقل ماريز كونديه وسكولاستيك موكاسونغا وداني لافيريير ووجدي معوض بين كثيرين مركز أدب الفرنسية ببساطة بالكتابة من مكانهم وتاريخهم."
+      "مع ذلك، لم ينتظر الكتّاب الفرنكوفونيون بيانًا ليخترعوا أشكالًا وأصواتًا حوّلت اللغة. صاغ إيميه سيزير، من المارتينيك، شعرًا للزنوجة تردد صداه في العالم الأسود كله وما بعده. نقل كل من ماريز كونديه وسكولاستيك موكاسونغا وداني لافيريير ووجدي معوض، بين كثيرين غيرهم، مركز الأدب بالفرنسية، ببساطة بأن كتب من مكانه وتاريخه."
      ],
      [
       "La question de la langue elle-même est au cœur de ces littératures, car écrire en français, pour beaucoup, c'est écrire dans une langue apprise, parfois imposée, toujours habitée autrement. Les écrivains y inscrivent d'autres rythmes, d'autres syntaxes, des mots wolofs, arabes, créoles, québécois, qui font entendre le pluriel du monde. Cette créolisation de la langue, théorisée par Édouard Glissant, n'est pas un appauvrissement, mais un enrichissement, à condition de renoncer au fantasme d'une pureté originelle. Une langue ne vit que de ses contacts, de ses frottements, de ses métamorphoses, et le français n'échappe pas à cette loi commune.",
@@ -4152,7 +4152,7 @@ window.MF_LIBRARY=window.MF_LIBRARY||{};Object.assign(window.MF_LIBRARY,{
      ],
      [
       "L'enseignement joue, dans cette histoire, un rôle décisif, car c'est à l'école que se transmet, ou non, le sentiment d'appartenir à une littérature. Trop d'élèves francophones, en Afrique, au Maghreb ou dans les Outre-mer, apprennent une littérature qui ne leur parle ni de leurs paysages ni de leurs ancêtres. On lit mieux Molière, paraît-il, lorsqu'on a aussi lu Césaire, et l'on comprend mieux Racine après avoir rencontré les tragédies de Mouawad.",
-      "يلعب التعليم في القصة دورًا حاسمًا لأن في المدرسة يُنقل شعور انتماء لأدب أو لا. يتعلم طلاب فرنكوفونيون كثيرون في أفريقيا والمغرب وما وراء البحار أدبًا لا يخاطب مناظرهم ولا أسلافهم. نقرأ موليير أفضل يبدو حين قرأنا سيزير أيضًا ونفهم راسين أفضل بعد لقاء تراجيديات معوض."
+      "يلعب التعليم، في هذه القصة، دورًا حاسمًا، لأن في المدرسة يُنقَل شعور الانتماء إلى أدب، أو لا يُنقَل. يتعلم طلاب فرنكوفونيون كثيرون جدًا، في أفريقيا والمغرب العربي وما وراء البحار، أدبًا لا يخاطبهم لا عن مناظرهم ولا عن أسلافهم. نقرأ موليير أفضل، فيما يبدو، حين نكون قد قرأنا سيزير أيضًا، ونفهم راسين أفضل بعد أن نلتقي بتراجيديات معوض."
      ],
      [
       "La traduction, souvent invisible, est l'autre grande actrice de la littérature-monde, car elle fait circuler les œuvres au-delà de leur langue d'origine. Traduire vers le français des romans écrits en arabe, en wolof, en anglais ou en espagnol, et traduire depuis le français vers toutes les langues, élargit l'horizon des lecteurs. Les traducteurs, longtemps mal payés et mal reconnus, revendiquent aujourd'hui leur statut de créateurs à part entière. Sans eux, la littérature-monde resterait un slogan ; avec eux, elle devient une expérience quotidienne de l'altérité, dans les librairies et les bibliothèques.",
