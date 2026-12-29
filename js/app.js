@@ -1,5 +1,5 @@
 'use strict';
-const MF_BUILD=301;
+const MF_BUILD=302;
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 /* Arabic text with French verb endings (-er/-ir/-re): isolate LTR so
@@ -77,7 +77,7 @@ const SRS_XP_DAILY_CAP=40,SRS_NEW_DAILY_CAP=20;
    the conjugation answer sits in the table above its quiz, so +5
    every ~2s farmed badges; a lesson pays 50, cap is 60/day. */
 const PRACTICE_XP_DAILY_CAP=60;
-const DEFSTATE={xp:0,done:{},tests:{},gates:{},certificates:{},srs:{},streak:0,lastDay:'',gameXpDay:'',gameXpToday:0,pronXpDay:'',pronXpToday:0,srsXpDay:'',srsXpToday:0,srsNewDay:'',srsNewToday:0,practiceXpDay:'',practiceXpToday:0,badges:[],plan:null,placement:'',placementAt:0,writing:{},lessonDone:{},resetAt:0};
+const DEFSTATE={xp:0,done:{},tests:{},gates:{},certificates:{},srs:{},streak:0,lastDay:'',gameXpDay:'',gameXpToday:0,pronXpDay:'',pronXpToday:0,srsXpDay:'',srsXpToday:0,srsNewDay:'',srsNewToday:0,practiceXpDay:'',practiceXpToday:0,badges:[],plan:null,placement:'',placementAt:0,startSub:'',writing:{},lessonDone:{},resetAt:0};
 function cleanState(v){const o=(v&&typeof v==='object'&&!Array.isArray(v))?v:{};
  const obj=x=>(x&&typeof x==='object'&&!Array.isArray(x))?x:{};
  const num=(x,lo,hi)=>Number.isFinite(+x)?Math.min(hi,Math.max(lo,+x)):lo;
@@ -135,6 +135,8 @@ function cleanState(v){const o=(v&&typeof v==='object'&&!Array.isArray(v))?v:{};
    /* target can never sit below the current level */
    target:lv&&LEVELS.indexOf(tg)<LEVELS.indexOf(lv)?lv:tg,
    minutes:Math.round(num(pl.minutes,0,600)),daysPerWeek:Math.round(num(pl.daysPerWeek,0,7)),
+   startSub:/^(A1|A2|B1|B2|C1|C2)\.[123]$/.test(pl.startSub||'')?pl.startSub:'',
+   targetSub:/^(A1|A2|B1|B2|C1|C2)\.[123]$/.test(pl.targetSub||'')?pl.targetSub:'',
    /* units already done when the plan was created; null on legacy
       plans saved before this field existed (pace falls back) */
    baselineDone:typeof pl.baselineDone==='number'&&Number.isFinite(pl.baselineDone)
@@ -146,6 +148,7 @@ function cleanState(v){const o=(v&&typeof v==='object'&&!Array.isArray(v))?v:{};
    updated:Math.round(num(pl.updated,0,Date.now()+300000))}})():null,
  placement:typeof o.placement==='string'&&LEVELS.includes(o.placement)?o.placement:'',
  placementAt:Math.round(num(o.placementAt,0,Date.now()+300000)),
+ startSub:typeof o.startSub==='string'&&/^(A1|A2|B1|B2|C1|C2)\.[123]$/.test(o.startSub)?o.startSub:'',
  writing:Object.fromEntries(Object.entries(obj(o.writing))
   .filter(([k,v])=>/^[\w-]{1,40}$/.test(k)&&v&&typeof v==='object').slice(0,600)
   .map(([k,v])=>[k,{text:typeof v.text==='string'?v.text.slice(0,8000):'',
@@ -1246,8 +1249,27 @@ const main=$('#main');
    placement are only offered once everything at/above it is done
    (so "all done" is never claimed while units remain). An explicit
    range (study plan) is searched first, then the same fallback. */
+const SUB_CODES=LEVELS.flatMap(lv=>[1,2,3].map(n=>lv+'.'+n));
+const parseSub=code=>{const m=/^(A1|A2|B1|B2|C1|C2)\.([123])$/.exec(code||'');
+ return m?{lv:m[1],n:+m[2],code:m[0],from:(+m[2]-1)*4+1,to:+m[2]*4,
+  idx:LEVELS.indexOf(m[1])*3+ +m[2]-1}:null};
+/* Free start choice: the student may begin at ANY sub-level
+   (A1.1..C2.3), never forced to A1.1. Choosing one only sets the
+   entry point; every unit stays open and nothing is locked. */
+function chooseStartSub(code){const st=parseSub(code);if(!st)return;
+ state.startSub=st.code;state.placement=st.lv;state.placementAt=Date.now();save();
+ toast(siteLang==='en'?'Your start point is now '+st.code+' — unit '+st.from+' of '+st.lv
+  :'نقطة بدايتك بقت '+st.code+' — وحدة '+st.from+' في مستوى '+st.lv)}
 function nextUnit(range){const findIn=lvs=>{for(const lv of lvs){const u=(D[lv]?.units||[]).find(u=>!state.done[lv+'-'+u.id]);if(u)return{lv,u}}return null};
  if(range&&range.length)return findIn(range)||nextUnit();
+ const st=parseSub(state.startSub||(state.plan&&state.plan.startSub));
+ if(st){const li=LEVELS.indexOf(st.lv);
+  const first=(D[st.lv]?.units||[]).find(u=>u.id>=st.from&&!state.done[st.lv+'-'+u.id]);
+  if(first)return{lv:st.lv,u:first};
+  return findIn(LEVELS.slice(li+1))
+   ||findIn(LEVELS.slice(0,li))
+   ||(()=>{const u=(D[st.lv]?.units||[]).find(u=>!state.done[st.lv+'-'+u.id]);
+     return u?{lv:st.lv,u}:null})()}
  const start=Math.max(0,LEVELS.indexOf(state.placement),LEVELS.indexOf(state.plan?.level));
  return findIn(LEVELS.slice(start))||findIn(LEVELS.slice(0,start))}
 function addUnitToSrs(lv,u){let added=0,n=Object.keys(state.srs).length;
@@ -1306,14 +1328,16 @@ function subHeadHTML(lv,g,color,first){const en=siteLang==='en',d=subDone(lv,g),
 function subExamStepHTML(lv,g,color){const en=siteLang==='en',sc=state.tests['sub-'+lv+'-'+g.n];
  return `<li class="unit-step is-exam is-subexam" style="--c:${color}"><span class="unit-num" aria-hidden="true">${icon('grad')}</span>
   <div class="unit-body"><h3>${en?'Sub-level exam':'امتحان المرحلة الفرعية'} <bdi dir="ltr">${g.code}</bdi></h3>
-  <p class="muted">${en?'20 questions from units '+g.from+'–'+g.to+' only: vocabulary, grammar, listening and reading. Pass mark 70%.':'20 سؤالًا من الوحدات '+g.from+'–'+g.to+' بس: مفردات وقواعد واستماع وقراءة. النجاح من 70%.'}</p>
+  <p class="muted">${en?'A strong 60-question exam from units '+g.from+'–'+g.to+' only: listening, reading, vocabulary, grammar and mixed questions. Pass = 70% and no section under 20%.':'امتحان قوي 60 سؤال من الوحدات '+g.from+'–'+g.to+' بس: استماع وقراءة ومفردات وقواعد وأسئلة متنوعة. النجاح من 70% ومن غير قسم تحت 20%.'}</p>
   ${sc!=null?`<p class="unit-status">${en?'Best score':'أحسن نتيجة'}: ${sc}%</p>`:''}</div>
   <a class="btn small gold" href="#/exams/${lv}/sub${g.n}">${en?'Start exam':'ابدأ الامتحان'}</a></li>`}
 
 function segProgressHTML(lv){const done=D[lv].units.filter(u=>state.done[lv+'-'+u.id]).length;
  return `<div class="lc-progress"><div class="seg-progress" role="progressbar" aria-label="تقدم مستوى ${lv}: ${done} من 12 وحدة" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${levelProgress(lv)}">${D[lv].units.map(u=>`<i class="${state.done[lv+'-'+u.id]?'on':''}"></i>`).join('')}</div><span class="lc-pct">${levelProgress(lv)}%</span></div>`}
 function levelCardHTML(lv,opts={}){const L=D[lv],m=LEVEL_META[lv],pc=levelProgress(lv),en=siteLang==='en';
- const first=L.units.find(u=>!state.done[lv+'-'+u.id]);
+ const st0=parseSub(state.startSub);
+ const first=L.units.find(u=>!state.done[lv+'-'+u.id]&&(!st0||st0.lv!==lv||u.id>=st0.from))
+  ||L.units.find(u=>!state.done[lv+'-'+u.id]);
  return `<article class="level-card" style="--c:${L.color}">
   <div class="lc-head"><span class="lc-icon" aria-hidden="true">${icon(m.icon)}</span>
    <div class="lc-titles"><h3><span class="lc-code" lang="fr">${lv}</span> ${L.nameAr}</h3>
@@ -1337,7 +1361,9 @@ function viewLevels(){const nxt=nextUnit();
  main.innerHTML=`<h2 class="title">${icon('layers','section-icon')} المستويات من A1 إلى C2</h2>
  <div class="card roadmap-card"><h3>خريطة الطريق — ابدأ من هنا وامشِ بالترتيب</h3>
  <ol class="roadmap">
-  <li><b>١</b><div><strong>حدّد نقطة بدايتك:</strong> لو صفر خالص ابدأ من <a href="#/foundation/A1">البداية الصح A1</a> (الحروف والأرقام والتحية والتعارف) وبعدين A1 وحدة 1. لو درست فرنساوي قبل كده، اعمل <a href="#/placement">اختبار المستوى</a> الأول وهو هيقولك تبدأ منين.</div></li>
+  <li><b>١</b><div><strong>حدّد نقطة بدايتك بحرية:</strong> مش لازم تبدأ من A1.1. اختر أي مرحلة فرعية من A1.1 لحد C2.3 وابدأ منها على طول، أو اعمل <a href="#/placement">اختبار المستوى</a> لو مش عارف مستواك. كل مرحلة فرعية 4 وحدات، والتلات مراحل مع بعض = المستوى الكامل 12 وحدة، من غير ما يتنقص من المحتوى حاجة.
+  <div class="filter-pills" role="group" aria-label="اختر مرحلة البداية">${SUB_CODES.map(c=>`<button type="button" class="btn small ${state.startSub===c?'gold':'ghost'}" data-start-sub="${c}" aria-pressed="${state.startSub===c}">${c}</button>`).join('')}</div>
+  ${state.startSub?`<p class="muted">نقطة بدايتك الحالية: <strong>${state.startSub}</strong> — تقدر تغيّرها في أي وقت، وكل الوحدات مفتوحة.</p>`:''}</div></li>
   <li><b>٢</b><div><strong>امشِ وحدة وحدة بالترتيب</strong> جوه كل مستوى (1 ← 12)، ومتقفزش لوحدة بعدها قبل ما تخلّص اللي قبلها — كل وحدة مبنية على اللي قبلها.</div></li>
   <li><b>٣</b><div><strong>بعد كل درس:</strong> حلّ التمارين واختبار الوحدة، وكلمات الوحدة هتدخل <a href="#/review">المراجعة الذكية</a> لوحدها عشان متنساهاش.</div></li>
   <li><b>٤</b><div><strong>في نهاية كل مستوى</strong> اعمل امتحان المستوى (على نمط DELF/DALF)، ولو جبت 70% على الأقل ومن غير قسم تحت 20% اطلع للمستوى اللي بعده: A1 ← A2 ← B1 ← B2 ← C1 ← C2.</div></li>
@@ -1346,9 +1372,13 @@ function viewLevels(){const nxt=nextUnit();
       :`<p><strong>خلّصت كل الوحدات!</strong> راجع من <a href="#/review">المراجعة الذكية</a> أو أعد امتحانات المستويات.</p>`}
  </div>
  <div class="level-grid">
- ${LEVELS.map(lv=>levelCardHTML(lv,{units:true})).join('')}</div>`}
+ ${LEVELS.map(lv=>levelCardHTML(lv,{units:true})).join('')}</div>`;
+ main.querySelectorAll('[data-start-sub]').forEach(b=>b.onclick=()=>{
+  chooseStartSub(b.dataset.startSub);viewLevels()})}
 function viewLevel(lv){const L=D[lv];if(!L)return view404();
- const first=L.units.find(u=>!state.done[lv+'-'+u.id]);
+ const st0=parseSub(state.startSub);
+ const first=L.units.find(u=>!state.done[lv+'-'+u.id]&&(!st0||st0.lv!==lv||u.id>=st0.from))
+  ||L.units.find(u=>!state.done[lv+'-'+u.id]);
  const m=LEVEL_META[lv],pc=levelProgress(lv),doneN=L.units.filter(u=>state.done[lv+'-'+u.id]).length,en=siteLang==='en';
  main.innerHTML=`<section class="level-hero" style="--c:${L.color}">
   <div class="lh-head"><span class="lc-icon lh-icon" aria-hidden="true">${icon(m.icon)}</span>
@@ -1380,7 +1410,8 @@ function viewLevel(lv){const L=D[lv];if(!L)return view404();
   <span class="sub-range">${en?'Units':'الوحدات'} ${g.from}–${g.to}</span>
   <span class="sub-bar" role="progressbar" aria-label="${g.code}: ${d}/4" aria-valuemin="0" aria-valuemax="4" aria-valuenow="${d}"><i style="width:${d*25}%"></i></span>
   <span class="sub-state">${subState(lv,g,first,en)}</span>
-  <a class="sub-exam-link" href="#/exams/${lv}/sub${g.n}">${icon('grad')} ${en?'Exam':'امتحان'} <bdi dir="ltr">${g.code}</bdi>${state.tests['sub-'+lv+'-'+g.n]!=null?' · '+state.tests['sub-'+lv+'-'+g.n]+'%':''}</a></div>`}).join('')}
+  <a class="sub-exam-link" href="#/exams/${lv}/sub${g.n}">${icon('grad')} ${en?'Exam':'امتحان'} <bdi dir="ltr">${g.code}</bdi>${state.tests['sub-'+lv+'-'+g.n]!=null?' · '+state.tests['sub-'+lv+'-'+g.n]+'%':''}</a>
+  <button type="button" class="btn small ${state.startSub===g.code?'gold':'ghost'}" data-start-sub="${g.code}">${state.startSub===g.code?(en?'Your start point':'نقطة بدايتك'):(en?'Start from here':'ابدأ من هنا')}</button></div>`}).join('')}
  </div>
  <p class="muted sub-note">${en?'MF organises each CEFR level into three sub-levels of four units ('+lv+'.1, '+lv+'.2, '+lv+'.3), each ending with its own exam, so progress is easier to follow. The CEFR itself runs from A1 to C2.':'تقسيم <bdi dir="ltr">'+lv+'.1 · '+lv+'.2 · '+lv+'.3</bdi> تنظيم من MF داخل المستوى عشان تتابع تقدمك خطوة خطوة، وكل مرحلة فرعية 4 وحدات وفي آخرها امتحانها. إطار CEFR الأوروبي نفسه مستوياته من A1 إلى C2.'}</p>
  <p class="muted">مدة المستوى الواقعية (تقديرات مدارس اللغة الفرنسية؛ إطار CECRL بيوصف «أقدر أعمل إيه» ومش بيحدد ساعات): <strong>${LEVEL_HOURS[lv]}</strong> — امشِ وحدة وحدة ومتستعجلش، المستوى الحقيقي بيتبني بالتكرار والمراجعة.</p>
@@ -1422,6 +1453,8 @@ function viewLevel(lv){const L=D[lv];if(!L)return view404();
  <section class="block"><h3 class="title">${icon('globe','section-icon')} تعبيرات وثقافة — مستوى ${lv}</h3>
  <p class="muted">32 تعبيرًا اصطلاحيًا و16 تعبير عامية وسجلات كلام و8 ملاحظات ثقافية عن فرنسا والعالم الناطق بالفرنساوي، كلها بصوتها المولّد وعلى قد مستواك.</p>
  <p><a class="btn" href="#/culture/${lv}">افتح تعبيرات وثقافة ${lv}</a></p></section>`;
+ main.querySelectorAll('[data-start-sub]').forEach(b=>b.onclick=()=>{
+  chooseStartSub(b.dataset.startSub);viewLevel(lv)});
  wireCertificate(main)}
 function extraSectionHTML(lv,u){
  const raw=(window.MF_EXTRA||{})[lv+'-'+u.id];
@@ -1864,7 +1897,7 @@ function vocabExercise(lv,used){const words=levelWords(lv);
  const poolV=words.filter(x=>x.fr!==w.fr&&(x.base||x.fr)!==(w.base||w.fr)).map(x=>x.ar);
  const opts=currOpts(w.ar,poolV.length>300?sample(poolV,300):poolV,true); /* sampled pool: rank balance needs length variety, not all ~2k meanings */
  return{q:`ما معنى <span class="fr" lang="fr">${esc(w.fr)}</span>؟`,options:opts,answer:opts.indexOf(w.ar),
-  why:`«${w.fr}» معناها «${w.ar}».`,lv,skill:'vocab',noBalance:true}}
+  why:`«${w.fr}» معناها «${w.ar}».`,lv,skill:'vocab',unit,noBalance:true}}
 function grammarExercise(lv,used){const pool=D[lv].units.flatMap(u=>u.grammar.quiz||[]);
  const q=used?pickUnused(pool,used,x=>x.q):sample(pool,1)[0];
  if(!q)return vocabExercise(lv);
@@ -1961,9 +1994,10 @@ function viewPlacement(){
    ${allMastered?'— جبت 6 من 9 على الأقل في كل المستويات لحد C2 ومن غير مهارة أساسية واقعة خالص، فابدأ من C2 وراجع اللي وقع منك.'
     :mastered.length?`— أول مستوى ما أتقنتوش بمعيار 6 من 9 من غير مهارة أساسية واقعة هو ${rec}، فهو نقطة بدايتك الحقيقية. ${mastered.some(l=>LEVELS.indexOf(l)>LEVELS.indexOf(rec))?'خد بالك: نتيجتك مش متسلسلة، فيه مستويات أعلى أحسن من مستويات أقل، فابدأ من الأقل اللي وقع منك وما تتخطاهوش.':'المستويات اللي قبله أتقنتها بمعيار الاختبار.'}`
     :'— ابدأ من الأساس وامشِ بالترتيب، وده طبيعي وصادق أحسن من مستوى عالي بالحظ.'}</p>
-   <p class="muted">ابدأ من وحدة 1 في ${rec} وامشِ بالترتيب لحد 12، وبعدها امتحان المستوى ثم المستوى اللي بعده. نتيجتك اتسجلت في لوحتك، والإجابات الصح باينة فوق كل سؤال للمراجعة.</p>
+   <p class="muted">المقترح تبدأ من ${rec}.1 (وحدة 1 في ${rec}) وتمشي بالترتيب، بس الاختيار حر: تقدر تبدأ من أي مرحلة فرعية من A1.1 لحد C2.3 لو حاسس إن جزء من المستوى عندك أصلًا. نتيجتك اتسجلت في لوحتك، والإجابات الصح باينة فوق كل سؤال للمراجعة.</p>
    <p><a class="btn gold" href="#/level/${rec}">افتح خطة ${rec} بالترتيب</a>
-   <a class="btn ghost" href="#/plan/${rec}">اعمل خطة دراسة على قد وقتك</a></p></div>`;
+   <a class="btn ghost" href="#/plan/${rec}.1">اعمل خطة دراسة على قد وقتك</a>
+   <a class="btn ghost" href="#/levels">اختر مرحلة البداية بنفسك</a></p></div>`;
    $('#qResult').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'});
    if(first)addXP(20,'لاختبار المستوى');else addPracticeXP(5,'لاختبار المستوى')},
   {exam:true,onProgress:(a,t)=>{const el=$('#pProgress');if(el)el.textContent=`جاوبت ${a} من ${t}`;
@@ -2434,73 +2468,147 @@ function sectionExamQuestions(lv,kind){
 /* p = current writing/oral prompt, excluded on «موضوع تاني» redraw
    (3 prompts/level, so an unexcluded redraw repeated it 33%) */
 
-/* Stage 299: sub-level exam — 20 questions drawn ONLY from the
-   sub-level's 4 units (vocab/grammar/bespoke/listening/reading),
-   exam mode (no feedback until submit), pass 70%, best score saved
-   as tests['sub-<lv>-<n>']. Context-dependent bespoke items are
-   excluded exactly as in the level exam. */
+/* Stage 302: sub-level exam rebuilt as a strong 60-question
+   DELF/DALF-style paper (user order: 20 was too light to move up a
+   sub-level). Sections in exam order, questions ONLY from the
+   sub-level's 4 units, 12 per section:
+   - listening: the 4 unit dialogues as documents, heard twice
+     only (doc player), 3 questions per document;
+   - reading: the 4 deep readings with their authored comprehension
+     questions (data/reading-comp.js, 3 per unit);
+   - vocabulary: 12 words (3 per unit), mixed directions;
+   - grammar: 12 grammar-quiz items (3 per unit);
+   - mixed: 12 bespoke/deep-exercise items (3 per unit),
+     context-dependent items excluded exactly as in the level exam.
+   Exam mode (no feedback until submit), timed, pass = 70% overall
+   AND no section under 20% (same gate principle as the level
+   exam), best score saved as tests['sub-<lv>-<n>']. */
+const SUB_EXAM_MINUTES={A1:60,A2:65,B1:70,B2:80,C1:90,C2:90};
 function subExamQuestions(lv,n){
  const g=subGroups(lv)[n-1],ids=new Set(g.units.map(u=>u.id)),ex=[],seen=new Set();
- const add=e=>{if(!e||!e.options||e.answer<0||e.answer>=e.options.length)return;
-  /* generic listening/reading prompts repeat verbatim — dedupe on
-     prompt+audio/passage, or the 2nd of each silently drops */
-  const k=String(e.q).replace(/<[^>]+>/g,'')+'|'+(e.audioText||'')+'|'+(e.passage||'').slice(0,80);
-  if(seen.has(k))return;seen.add(k);ex.push(e)};
- const words=levelWords(lv).filter(w=>ids.has(w.unit));
- const usedW=new Set();
- for(let i=0;i<6&&words.length;i++){const w=pickUnused(words,usedW,x=>x.fr);
-  const opts=optsFor(w.ar,words.filter(x=>x.fr!==w.fr).map(x=>x.ar));
-  add({q:`ما معنى <span class="fr" lang="fr">${esc(w.fr)}</span>؟`,options:opts,
-   answer:opts.indexOf(w.ar),why:`«${w.fr}» معناها «${w.ar}».`,lv,skill:'vocab'})}
- const gpool=g.units.flatMap(u=>u.grammar.quiz||[]),usedG=new Set();
- for(let i=0;i<6&&gpool.length;i++){const q=pickUnused(gpool,usedG,x=>x.q);
-  add({q:`<span class="fr" lang="fr">${esc(q.q)}</span>`,options:q.o,answer:q.a,why:q.why,lv,skill:'grammar'})}
+ const add=e=>{if(!e||!Array.isArray(e.options)||e.options.length<2
+   ||e.answer<0||e.answer>=e.options.length||!e.why)return false;
+  if(new Set(e.options.map(o=>String(o).trim())).size!==e.options.length)return false;
+  const k=(e.skill||'')+'|'+String(e.q).replace(/<[^>]+>/g,'')+'|'+e.options.join('|');
+  if(seen.has(k))return false;seen.add(k);ex.push(e);return true};
  const CONTEXT_Q=/في الحوار|حسب الحوار|الحوار بيقول|في القراءة|حسب القراءة|في النص|حسب النص|من النص|النص بيقول|في الدرس|حسب الدرس|في الوحدة|حسب الوحدة/;
- const bespoke=g.units.flatMap(u=>(u.bespokeExercises||[]).filter(e=>e.options&&!e.audio&&!e.audioText
-  &&!CONTEXT_Q.test(String(e.q).replace(/<[^>]+>/g,''))));
- for(const e of shuffle(bespoke.slice())){if(ex.length>=16)break;
-  add({...e,lv,skill:'mixed',balanceOpts:true})}
- const lines=g.units.flatMap(u=>{const d=deepUnit(lv,u.id);
-  return d&&d.dialogue?d.dialogue:[]});
- const usedL=new Set();
- for(let i=0;i<2&&lines.length;i++){const line=pickUnused(lines,usedL,x=>x[1]);
-  const opts=optsFor(line[2],lines.map(d=>d[2]));
-  add({q:'اسمع الجملة من غير ما تقراها، واختار معناها الصح:',options:opts,
-   answer:opts.indexOf(line[2]),why:`الجملة كانت: «${line[1]}» ومعناها: ${line[2]}`,
-   lv,skill:'listening',audioText:line[1]})}
- for(const u of sample(g.units,2)){const deep=deepUnit(lv,u.id);
+ /* 1) Listening — 4 dialogue documents x 3 questions, twice only */
+ g.units.forEach(u=>{const deep=deepUnit(lv,u.id);
+  const lines=(deep&&deep.dialogue)||[];
+  if(lines.length<4)return;
+  sample(lines,3).forEach((line,i)=>{
+   const others=lines.filter(d=>d[1]!==line[1]);
+   let e;
+   if(i===1){const opts=optsFor(line[1],others.map(d=>d[1]));
+    e={q:'حسب وثيقة الاستماع، إيه الجملة اللي اتقالت فعلًا؟',options:opts,
+     answer:opts.indexOf(line[1]),
+     why:`الجملة اللي اتقالت: «${line[1]}» ومعناها: ${line[2]}`,lv,skill:'listening',unit:u.id}}
+   else{const opts=optsFor(line[2],others.map(d=>d[2]));
+    e={q:i===0?'اسمع الوثيقة واختار المعنى الصح للجملة اللي سمعتها:'
+      :'حسب وثيقة الاستماع، إيه المعنى الصح للي اتقال؟',options:opts,
+     answer:opts.indexOf(line[2]),
+     why:`الجملة كانت: «${line[1]}» ومعناها: ${line[2]}`,lv,skill:'listening',unit:u.id}}
+   if(i===0){e.doc=lines.map(d=>d[1]);e.docPlays=2;e.docKind='short';
+    e.docTitle='حوار وحدة '+u.id+' — '+u.titleAr}
+   else e.docRef=true;
+   add(e)})});
+ /* 2) Reading — 4 deep readings x 3 authored comprehension questions */
+ g.units.forEach(u=>{const deep=deepUnit(lv,u.id);
   const passage=(deep&&deep.reading&&deep.reading.t)||u.reading.fr;
-  const opts=optsFor(u.titleAr,g.units.map(x=>x.titleAr));
-  add({q:'اقرأ النص واختار: النص ده بيتكلم أساسًا عن إيه؟',passage,options:opts,
-   answer:opts.indexOf(u.titleAr),why:`النص من وحدة «${u.titleAr}» وموضوعه الأساسي هو ده.`,
-   lv,skill:'reading'})}
+  const rc=((window.MF_RC||{})[lv]||{})[u.id]||[];
+  rc.slice(0,3).forEach((r,i)=>add({
+   q:(i?'<span class="muted">نفس النص اللي فوق.</span><br>':'')
+     +esc(r[0]),options:r[1],answer:r[2],why:r[3],lv,skill:'reading',unit:u.id,
+   ...(i===0?{passage}:{})}))});
+ /* 3) Vocabulary — 12 words, 3 per unit, mixed directions */
+ const words=levelWords(lv).filter(w=>ids.has(w.unit));
+ const usedW=new Set();let vIdx=0;
+ const vocabQ=(w,unit)=>{const type=vIdx++%3;
+  if(type===1){const pool=words.filter(x=>x.fr!==w.fr&&x.ar!==w.ar).map(x=>x.fr);
+   const opts=currOpts(w.fr,pool.length>300?sample(pool,300):pool,true);
+   return{q:`إزاي تقول «${esc(w.ar)}» بالفرنساوي؟`,options:opts,
+    answer:opts.indexOf(w.fr),why:`الإجابة: ${w.fr} — معناها «${w.ar}».`,
+    lv,skill:'vocab',unit,noBalance:true}}
+  const pool=words.filter(x=>x.fr!==w.fr&&(x.base||x.fr)!==(w.base||w.fr)).map(x=>x.ar);
+  const opts=currOpts(w.ar,pool.length>300?sample(pool,300):pool,true);
+  return{q:type===2&&w.ex
+    ?`في جملة <span class="fr" lang="fr">«${esc(w.ex)}»</span> كلمة <span class="fr" lang="fr">${esc(w.fr)}</span> معناها إيه؟`
+    :`ما معنى <span class="fr" lang="fr">${esc(w.fr)}</span>؟`,
+   options:opts,answer:opts.indexOf(w.ar),
+   why:`«${w.fr}» معناها «${w.ar}».`,lv,skill:'vocab',unit,noBalance:true}};
+ g.units.forEach(u=>{const uw=words.filter(w=>w.unit===u.id);
+  /* coverage: at least one of the unit's 15 core words in every
+     paper, not only deep-vocab bulk */
+  const coreFr=new Set((u.vocab||[]).map(w=>w.fr));
+  const core=uw.filter(w=>coreFr.has(w.fr));
+  if(core.length)add(vocabQ(pickUnused(core,usedW,x=>x.fr),u.id));
+  for(let i=ex.filter(e=>e.skill==='vocab'&&e.unit===u.id).length;i<3&&uw.length;i++)
+   add(vocabQ(pickUnused(uw,usedW,x=>x.fr),u.id))});
+ /* 4) Grammar — 12 quiz items, 3 per unit */
+ g.units.forEach(u=>{const pool=shuffle((u.grammar.quiz||[]).slice());
+  pool.slice(0,3).forEach(q=>add({q:`<span class="fr" lang="fr">${esc(q.q)}</span>`,
+   options:q.o,answer:q.a,why:q.why,lv,skill:'grammar',unit:u.id}))});
+ /* 5) Mixed — 12 bespoke/deep items, 3 per unit, no unseen context */
+ const allPhrases=g.units.flatMap(u=>((deepUnit(lv,u.id)||{}).phrases)||[]);
+ const mixedPool=u=>{const deep=deepUnit(lv,u.id);
+  return shuffle([...(u.bespokeExercises||[])
+    .filter(e=>e.options&&!e.audio&&!e.audioText
+     &&!CONTEXT_Q.test(String(e.q).replace(/<[^>]+>/g,'')))
+    .map(e=>({...e,lv,skill:'mixed',unit:u.id})),
+   ...((deep&&deep.exercises)||[])
+    .map(e=>({q:e[0],options:e[1],answer:e[2],why:e[3],lv,skill:'mixed',unit:u.id})),
+   /* unit phrases (10 per unit) join the pool so the paper also
+      covers the spoken expressions of every unit */
+   ...((deep&&deep.phrases)||[]).map((ph,i)=>{
+    if(i%2){const opts=optsFor(ph[0],allPhrases.filter(x=>x[0]!==ph[0]&&x[1]!==ph[1]).map(x=>x[0]));
+     return{q:`إزاي تقول «${esc(ph[1])}» بالفرنساوي؟`,options:opts,
+      answer:opts.indexOf(ph[0]),why:`الإجابة: ${ph[0]} — معناها «${ph[1]}».`,
+      lv,skill:'mixed',unit:u.id}}
+    const opts=optsFor(ph[1],allPhrases.filter(x=>x[0]!==ph[0]).map(x=>x[1]));
+    return{q:`إيه معنى <span class="fr" lang="fr">«${esc(ph[0])}»</span>؟`,options:opts,
+     answer:opts.indexOf(ph[1]),why:`«${ph[0]}» معناها «${ph[1]}».`,
+     lv,skill:'mixed',unit:u.id}})])};
+ const mixedLeft=[];
+ g.units.forEach(u=>{let got=0;
+  for(const e of mixedPool(u)){if(got>=3){mixedLeft.push(e);continue}
+   if(add(e))got++}});
+ /* Backfill guard: pools above hold far more than 60, but never
+    ship a short paper if a data file ever fails to load. */
  let guard=0;
- while(ex.length<20&&guard++<60){const w=pickUnused(words,usedW,x=>x.fr);if(!w)break;
-  const opts=optsFor(w.ar,words.filter(x=>x.fr!==w.fr).map(x=>x.ar));
-  add({q:`ما معنى <span class="fr" lang="fr">${esc(w.fr)}</span>؟`,options:opts,
-   answer:opts.indexOf(w.ar),why:`«${w.fr}» معناها «${w.ar}».`,lv,skill:'vocab'})}
- return shuffle(ex.slice(0,20))}
+ while(ex.length<60&&guard++<200){
+  const e=mixedLeft.shift();
+  if(e){add(e);continue}
+  const w=pickUnused(words,usedW,x=>x.fr);if(!w)break;add(vocabQ(w,w.unit))}
+ return ex.slice(0,60)}
 function viewSubExam(lv,n,pills){
  const en=siteLang==='en',g=subGroups(lv)[n-1],ex=subExamQuestions(lv,n);
- const best=state.tests['sub-'+lv+'-'+n];
+ const best=state.tests['sub-'+lv+'-'+n],minutes=SUB_EXAM_MINUTES[lv]||60;
+ const examName=lv[0]==='C'?'DALF':'DELF';
  main.innerHTML=`<h2 class="title">${icon('grad','section-icon')} ${en?'Sub-level exam':'امتحان المرحلة الفرعية'} <bdi dir="ltr">${g.code}</bdi></h2>
- <p class="muted">${en?'20 questions from units '+g.from+'–'+g.to+' of '+lv+' only: vocabulary, grammar, listening and reading. Pass mark 70%, and your best score is saved. No feedback while you answer — you can change answers, and explanations appear after you submit.':'20 سؤالًا من وحدات '+g.from+'–'+g.to+' في مستوى '+lv+' بس: مفردات وقواعد واستماع وقراءة. النجاح من 70%، وأحسن نتيجة بتتحفظ. مفيش تصحيح أثناء الحل — تقدر تغيّر إجابتك، والشرح بيظهر بعد التسليم.'}${best!=null?' '+(en?'Best score so far: ':'أحسن نتيجة لحد دلوقتي: ')+best+'%.':''}</p>${pills}
- <div class="exam-bar"><span id="subProgress">${en?'Answered':'جاوبت'} 0 ${en?'of':'من'} ${ex.length}</span>
+ <p class="muted">${en?'A strong 60-question exam in '+examName+' style, from units '+g.from+'–'+g.to+' of '+lv+' only: 12 listening (4 dialogue documents, heard twice only), 12 reading (4 texts with comprehension questions), 12 vocabulary, 12 grammar and 12 mixed questions. Time: '+minutes+' minutes, then it submits itself. Pass = 70% overall and no section under 20%. No feedback while you answer — you can change answers, and explanations appear after you submit.':'امتحان قوي 60 سؤال على نمط '+examName+'، من وحدات '+g.from+'–'+g.to+' في مستوى '+lv+' بس: 12 استماع (4 وثائق حوار تتسمع مرتين بس)، و12 قراءة وفهم (4 نصوص بأسئلة فهم)، و12 مفردات، و12 قواعد، و12 أسئلة متنوعة. الوقت '+minutes+' دقيقة وبعدها بيتسلم لوحده. النجاح من 70% في المجموع ومن غير أي قسم ينزل عن 20%. مفيش تصحيح أثناء الحل — تقدر تغيّر إجابتك، والشرح بيظهر بعد التسليم.'}${best!=null?' '+(en?'Best score so far: ':'أحسن نتيجة لحد دلوقتي: ')+best+'%.':''}</p>${pills}
+ <div class="exam-bar"><span class="exam-clock">${icon('compass')} <strong id="subClock">${minutes}:00</strong></span>
+ <span id="subProgress">${en?'Answered':'جاوبت'} 0 ${en?'of':'من'} ${ex.length}</span>
  <span class="progress" role="progressbar" aria-label="${en?'Exam progress':'تقدم الامتحان'}" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i id="subBar" style="width:0%"></i></span>
  <button type="button" class="btn small gold" id="subSubmit">${en?'Submit':'سلّم الامتحان'}</button></div>
  <div id="subBox">${ex.map(exerciseHTML).join('')}</div><div id="subResult"></div>`;
+ let submitted=false;const deadline=Date.now()+minutes*60000;let warned=false;
  const ctl=wireExercises($('#subBox'),ex,(c,t,results)=>{
+  submitted=true;clearInterval(timer);
   const pct=Math.round(c/t*100),prev=bestTest('sub-'+lv+'-'+n,pct);save();
-  if(pct>=70)xpAward(prev,40,70,en?'for the '+g.code+' sub-level exam':'لامتحان المرحلة الفرعية '+g.code);
+  const scores=skillScores(ex,results);
+  const weak=Object.entries(scores).filter(([,v])=>v.t&&v.c/v.t<.2);
+  const pass=pct>=70&&!weak.length;
+  if(pass)xpAward(prev,60,70,en?'for the '+g.code+' sub-level exam':'لامتحان المرحلة الفرعية '+g.code);
   const next=n<3?`<a class="btn gold" href="#/lesson/${lv}/${g.to+1}">${en?'Continue to '+lv+'.'+(n+1):'كمّل لمرحلة '+lv+'.'+(n+1)}</a>`
    :`<a class="btn gold" href="#/exam/${lv}">${en?'Level exam '+lv:'امتحان نهاية مستوى '+lv}</a>`;
   $('#subResult').innerHTML=`<div class="card" style="text-align:center">
-   <div class="celebrate">${icon(pct>=70?'trophy':'heart')}</div>
+   <div class="celebrate">${icon(pass?'trophy':'heart')}</div>
    <h3>${en?'Sub-level exam':'امتحان المرحلة الفرعية'} <bdi dir="ltr">${g.code}</bdi>: ${c}/${t} (${pct}%)</h3>
-   <h4>${en?'Your score in each skill':'نتيجتك في كل مهارة'}</h4>${skillBarsHTML(skillScores(ex,results))}
-   <p class="muted">${pct>=90?(en?'Excellent — this sub-level is solid.':'ممتاز، المرحلة الفرعية دي بقت قوية عندك.'):pct>=70?(en?'Passed! Review the explanations under the questions you missed, then carry on.':'ناجح! راجع الشرح تحت الأسئلة اللي غلطت فيها وكمل.'):(en?'Below 70% — review units '+g.from+'–'+g.to+' and take the exam again.':'أقل من 70% — راجع وحدات '+g.from+'–'+g.to+' واعمل الامتحان تاني.')}</p>
+   <h4>${en?'Your score in each section':'نتيجتك في كل قسم'}</h4>${skillBarsHTML(scores)}
+   ${weak.length?`<p class="feedback no">${en?'A section fell under 20%: ':'قسم نزل عن 20%: '}${weak.map(([k])=>SKILLS[k]?SKILLS[k][0]:k).join(en?', ':'، ')} — ${en?'in the real exam that means failing even with a high total. Focus on it and retake.':'في الامتحان الحقيقي ده معناه رسوب حتى لو المجموع عالي. ركّز عليه واعمل الامتحان تاني.'}</p>`:''}
+   <p class="muted">${pass?(pct>=90?(en?'Excellent — this sub-level is solid.':'ممتاز، المرحلة الفرعية دي بقت قوية عندك.'):(en?'Passed! Review the explanations under the questions you missed, then carry on.':'ناجح! راجع الشرح تحت الأسئلة اللي غلطت فيها وكمل.')):(en?'Not passed yet — review units '+g.from+'–'+g.to+' and take the exam again.':'لسه ما نجحتش — راجع وحدات '+g.from+'–'+g.to+' واعمل الامتحان تاني.')}</p>
    <p><button type="button" class="btn gold" id="subNewExam">${en?'Another exam':'امتحان تاني'}</button>
-   ${pct>=70?next:''}
+   ${pass?next:''}
    <a class="btn ghost" href="#/level/${lv}">${en?'Level plan':'خطة المستوى'}</a>
    <a class="btn ghost" href="#/exams/${lv}">${en?'All '+lv+' exams':'كل امتحانات '+lv}</a></p></div>`;
   const nb=$('#subNewExam');if(nb)nb.onclick=()=>viewSubExam(lv,n,pills);
@@ -2509,6 +2617,13 @@ function viewSubExam(lv,n,pills){
   {exam:true,onProgress:(a,t)=>{const el=$('#subProgress');if(el)el.textContent=(en?'Answered ':'جاوبت ')+a+(en?' of ':' من ')+t;
    const bar=$('#subBar');if(bar){bar.style.width=Math.round(a/t*100)+'%';
     bar.parentElement.setAttribute('aria-valuenow',String(Math.round(a/t*100)))}}});
+ const fmt=sec=>`${Math.floor(sec/60)}:${String(sec%60).padStart(2,'0')}`;
+ const timer=setInterval(()=>{const remain=Math.ceil((deadline-Date.now())/1000);
+  const clock=$('#subClock');if(!clock){clearInterval(timer);return}
+  clock.textContent=fmt(Math.max(0,remain));
+  if(remain<=60&&remain>0&&!warned){warned=true;toast(en?'One minute left':'فاضل دقيقة واحدة على نهاية الامتحان')}
+  if(remain<=0){clearInterval(timer);if(!submitted){toast(en?'Time is up — exam submitted':'خلص الوقت — اتسلم الامتحان');ctl.finishAll()}}},250);
+ onRouteCleanup(()=>clearInterval(timer));
  $('#subSubmit').onclick=()=>{const a=ctl.answered();
   if(a<ex.length&&!confirm(en?'You still have '+(ex.length-a)+' unanswered question(s). Submit anyway? Unanswered questions count as wrong.':'لسه ما جاوبتش على '+(ex.length-a)+' سؤال. تسلّم كده؟ اللي ما اتجاوبش هيتحسب غلط.'))return;
   ctl.finishAll()}}
@@ -2538,7 +2653,7 @@ function viewExams(lv,kind,p){
    <h3>تدريب كتابة وتحدث ${lv}</h3><p>مهام إضافية بنماذج وقوائم مراجعة ذاتية على نمط DELF/DALF.</p>
    <span class="text-link">افتح المهام ←</span></a>
    ${subGroups(lv).map(g=>`<a class="tool" href="#/exams/${lv}/sub${g.n}"><span class="tool-icon">${icon('layers')}</span>
-   <h3>امتحان المرحلة الفرعية <bdi dir="ltr">${g.code}</bdi></h3><p>20 سؤالًا من الوحدات ${g.from}–${g.to} بس: مفردات وقواعد واستماع وقراءة، والنجاح من 70%.</p>
+   <h3>امتحان المرحلة الفرعية <bdi dir="ltr">${g.code}</bdi></h3><p>امتحان قوي 60 سؤال من الوحدات ${g.from}–${g.to} بس: استماع وقراءة ومفردات وقواعد وأسئلة متنوعة، والنجاح من 70% ومن غير قسم تحت 20%.</p>
    ${state.tests['sub-'+lv+'-'+g.n]!=null?`<span class="pill">${icon('check')} أحسن نتيجة: ${state.tests['sub-'+lv+'-'+g.n]}%</span>`:''}
    <span class="text-link">ابدأ الامتحان ←</span></a>`).join('')}
    <a class="tool" href="#/exam/${lv}"><span class="tool-icon">${icon('shield')}</span>
@@ -6413,7 +6528,7 @@ function viewDashboard(){const done=Object.keys(state.done).length;
  ${doneRows?`<h3>الوحدات المكتملة</h3><ul class="score-list">${doneRows}</ul>`:''}</section>
  <section class="block"><h3>${icon('pen','section-icon')} كتاباتي المحفوظة وخطة الدراسة</h3>
  <p>${Object.values(state.writing).filter(w=>w.text&&w.text.trim()).length} نص كتابة محفوظ على جهازك (في دروس الوحدات وامتحانات المستويات)، بيرجعلك لما تفتح نفس الدرس.
- ${state.plan&&state.plan.level?(()=>{const pl=buildPlan(state.plan.level,state.plan.target||state.plan.level,state.plan.minutes||60,state.plan.daysPerWeek||6,planAnchorFinish(state.plan));
+ ${state.plan&&state.plan.level?(()=>{const pl=buildPlan(state.plan.level,state.plan.target||state.plan.level,state.plan.minutes||60,state.plan.daysPerWeek||6,planAnchorFinish(state.plan),state.plan.startSub,state.plan.targetSub);
   const elapsed=state.plan.start?Math.max(0,Math.floor((Date.now()-new Date(state.plan.start+'T00:00:00'))/864e5)):null;
   /* pace counts from the baseline done at plan creation, so units
      finished before the plan existed do not mask falling behind;
@@ -6431,7 +6546,7 @@ function viewDashboard(){const done=Object.keys(state.done).length;
   const pace=expected==null?'':pl.doneUnits>=expected
    ?` وانت ماشي على الخطة (خلّصت ${sincePlan} وحدة ${sinceLabel}، والمتوقع لحد دلوقتي ${Math.max(0,expected-baseline)}).`
    :` وانت متأخر شوية عن الخطة (خلّصت ${sincePlan} وحدة ${sinceLabel}، والمتوقع لحد دلوقتي ${Math.max(0,expected-baseline)}) — زوّد دقايقك أو عدّل الخطة.`;
-  return `خطتك الحالية: من ${pl.level} لحد ${pl.target} بـ${state.plan.minutes||60} دقيقة في اليوم، ${state.plan.daysPerWeek||6} أيام في الأسبوع، ${pl.remainingUnits?`فاضل ${pl.remainingUnits} وحدة والوصول المتوقع ${pl.finish}`:'وخلّصت كل وحداتها'}.${pace}`})()
+  return `خطتك الحالية: من ${pl.startSub} لحد ${pl.targetSub} بـ${state.plan.minutes||60} دقيقة في اليوم، ${state.plan.daysPerWeek||6} أيام في الأسبوع، ${pl.remainingUnits?`فاضل ${pl.remainingUnits} وحدة والوصول المتوقع ${pl.finish}`:'وخلّصت كل وحداتها'}.${pace}`})()
  :'لسه ما عملتش خطة دراسة على قد وقتك.'}</p>
  <p><a class="btn small" href="#/plan">${state.plan&&state.plan.level?'عدّل خطتي':'اعمل خطة دراسة'}</a></p></section>
  ${(()=>{const testVals=Object.values(state.tests);
@@ -6573,28 +6688,46 @@ function planAnchorFinish(pl){if(!pl)return '';
  if(typeof pl.start==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(pl.start)&&pl.days>0){
   const d=new Date(pl.start+'T00:00:00');d.setDate(d.getDate()+pl.days);return fmtDay(d)}
  return ''}
-function buildPlan(level,target,minutes,daysPerWeek,anchorFinish){
+function buildPlan(level,target,minutes,daysPerWeek,anchorFinish,startSub,targetSub){
  const li=Math.max(0,LEVELS.indexOf(level));
  /* target below the current level clamps up to it, everywhere */
  const ti=Math.max(li,LEVELS.indexOf(target));
  const levels=LEVELS.slice(li,ti+1);
- const totalHours=levels.reduce((sum,l)=>sum+LEVEL_HOURS_NUM[l],0);
- const units=levels.length*12;
+ /* Plan per sub-level: start/target are sub-levels (A1.1..C2.3),
+    each 4 units; the three sub-levels of a level together are the
+    full 12-unit level, so no content is skipped by the split. */
+ const st=parseSub(startSub)||{lv:levels[0],n:1,code:levels[0]+'.1',from:1,to:4,
+  idx:LEVELS.indexOf(levels[0])*3};
+ let tg=parseSub(targetSub)||{lv:levels[levels.length-1],n:3,
+  code:levels[levels.length-1]+'.3',from:9,to:12,
+  idx:LEVELS.indexOf(levels[levels.length-1])*3+2};
+ if(tg.idx<st.idx)tg=st;
+ const subBreakdown=[];
+ for(let i=st.idx;i<=tg.idx;i++){const lv=LEVELS[Math.floor(i/3)],n=i%3+1;
+  const from=(n-1)*4+1,to=n*4;
+  const doneInSub=Array.from({length:4},(_,k)=>from+k)
+   .filter(id=>state.done[lv+'-'+id]!=null).length;
+  subBreakdown.push({lv,n,code:lv+'.'+n,from,to,doneUnits:doneInSub,
+   remainingUnits:4-doneInSub,
+   hours:Math.round(LEVEL_HOURS_NUM[lv]*(4-doneInSub)/12*10)/10})}
+ const planLevels=[...new Set(subBreakdown.map(x=>x.lv))];
+ const totalHours=subBreakdown.reduce((sum,x)=>sum+LEVEL_HOURS_NUM[x.lv]/3,0);
+ const units=subBreakdown.length*4;
  /* Stage 82: plan from REMAINING work — units already done in the range
     shrink hours/weeks/finish instead of restarting the clock.
     Remaining hours are summed PER LEVEL: a C2 unit (~25h) is not an
     A1 unit (~8.3h), so scaling total hours by remaining/total units
     over- or under-counts depending on which levels are already done. */
- const levelBreakdown=levels.map(lv=>{
-  const doneInLevel=Array.from({length:12},(_,i)=>i+1)
-   .filter(id=>state.done[lv+'-'+id]!=null).length;
-  const remainingInLevel=12-doneInLevel;
+ const levelBreakdown=planLevels.map(lv=>{
+  const subs=subBreakdown.filter(x=>x.lv===lv);
+  const doneInLevel=subs.reduce((n,x)=>n+x.doneUnits,0);
+  const remainingInLevel=subs.reduce((n,x)=>n+x.remainingUnits,0);
   return{lv,doneUnits:doneInLevel,remainingUnits:remainingInLevel,
    hours:Math.round(LEVEL_HOURS_NUM[lv]*remainingInLevel/12*10)/10}});
  const doneUnits=levelBreakdown.reduce((n,x)=>n+x.doneUnits,0);
  const remainingUnits=Math.max(0,units-doneUnits);
  /* total from the exact per-level sum (breakdown hours are display-rounded) */
- const hours=remainingUnits?Math.max(1,Math.ceil(levelBreakdown
+ const hours=remainingUnits?Math.max(1,Math.ceil(subBreakdown
   .reduce((sum,x)=>sum+LEVEL_HOURS_NUM[x.lv]*x.remainingUnits/12,0))):0;
  const perWeekHours=Math.max(.25,minutes*daysPerWeek/60);
  const weeks=remainingUnits?Math.max(1,Math.ceil(hours/perWeekHours)):0;
@@ -6611,7 +6744,12 @@ function buildPlan(level,target,minutes,daysPerWeek,anchorFinish){
  raw.map((v,i)=>[v-base[i],i]).sort((a,b)=>b[0]-a[0])
   .forEach(([,i])=>{if(left>0){base[i]++;left--}});
  const split=parts.map(([label],i)=>[label,base[i]]);
- return{levels,level:levels[0],target:levels[levels.length-1],
+ let planNext=null;
+ for(const x of subBreakdown){const u=(D[x.lv]?.units||[])
+   .find(u=>u.id>=x.from&&u.id<=x.to&&!state.done[x.lv+'-'+u.id]);
+  if(u){planNext={lv:x.lv,u};break}}
+ return{levels:planLevels,level:st.lv,target:tg.lv,startSub:st.code,
+  targetSub:tg.code,subBreakdown,next:planNext,
   hours,totalHours,levelBreakdown,weeks,units,doneUnits,remainingUnits,
   finish:fmtDay(finish),
   /* fractional on purpose (0.4/week is a real pace); 3 decimals so a
@@ -6622,11 +6760,15 @@ function viewPlan(preset){
  /* #/plan/<lv> (from the placement result) prefills that level even
     when an older saved plan starts elsewhere — the saved plan itself
     is only replaced when the form is submitted */
- const presetLv=LEVELS.includes(preset)?preset:'';
- const startLevel=presetLv||cur.level||state.placement||'A1';
- /* a saved/legacy target below the current level clamps up to it */
- const targetLevel=LEVELS[Math.max(LEVELS.indexOf(startLevel),
-  LEVELS.indexOf(cur.target||'B2'))];
+ const presetSub=parseSub(preset)?preset:(LEVELS.includes(preset)?preset+'.1':'');
+ const startSubSel=presetSub||cur.startSub
+  ||(cur.level?cur.level+'.1':state.startSub
+  ||(state.placement?state.placement+'.1':'A1.1'));
+ const startLevel=parseSub(startSubSel).lv;
+ /* a saved/legacy target below the start sub-level clamps up to it */
+ let targetSubSel=cur.targetSub||(cur.target?cur.target+'.3':'B2.3');
+ if(parseSub(targetSubSel).idx<parseSub(startSubSel).idx)targetSubSel=startSubSel;
+ const targetLevel=parseSub(targetSubSel).lv;
  /* a saved plan can carry minutes/days outside today's option
     lists (legacy/import/sync): keep its exact values as options,
     or the selects silently showed 15 min / 3 days while the plan
@@ -6636,12 +6778,12 @@ function viewPlan(preset){
  const minuteOpts=[...new Set([15,30,45,60,90,120,curMinutes])].sort((a,b)=>a-b);
  const dayOpts=[...new Set([3,4,5,6,7,curDays])].sort((a,b)=>a-b);
  main.innerHTML=`<h2 class="title">${icon('calendar','section-icon')} خطة الدراسة</h2><div class="card narrow-card">
- <p>قولنا مستواك الحالي وعايز توصل لإيه ووقتك اليومي، وهنعملك خطة واقعية على تقديرات الساعات الشائعة لمستويات CEFR — مش وعود فاضية.</p>
+ <p>قولنا هتبدأ من أنهي مرحلة فرعية وعايز توصل لحد فين ووقتك اليومي، وهنعملك خطة واقعية لكل مرحلة فرعية على تقديرات الساعات الشائعة لمستويات CEFR — مش وعود فاضية. البداية حرة: مش لازم A1.1، اختر أي مرحلة من A1.1 لحد C2.3. وكل 3 مراحل فرعية (4 وحدات × 3) = المستوى الكامل 12 وحدة بمحتواه كله.</p>
  <form id="planForm" class="plan-form">
-  <label>مستواك الحالي
-   <select id="planLevel" aria-label="مستواك الحالي">${LEVELS.map(l=>`<option ${l===startLevel?'selected':''}>${l}</option>`).join('')}</select></label>
-  <label>عايز توصل لحد
-   <select id="planTarget" aria-label="المستوى المستهدف">${LEVELS.map(l=>`<option ${l===targetLevel?'selected':''}>${l}</option>`).join('')}</select></label>
+  <label>هتبدأ من مرحلة
+   <select id="planLevel" aria-label="مرحلة البداية">${SUB_CODES.map(c=>{const x=parseSub(c);return `<option value="${c}" ${c===startSubSel?'selected':''}>${c} (وحدات ${x.from}–${x.to} في ${x.lv})</option>`}).join('')}</select></label>
+  <label>عايز توصل لحد مرحلة
+   <select id="planTarget" aria-label="المرحلة المستهدفة">${SUB_CODES.map(c=>{const x=parseSub(c);return `<option value="${c}" ${c===targetSubSel?'selected':''}>${c} (وحدات ${x.from}–${x.to} في ${x.lv})</option>`}).join('')}</select></label>
   <label>دقايق مذاكرة في اليوم
    <select id="planMinutes" aria-label="دقائق الدراسة يوميًا">${minuteOpts.map(m=>`<option value="${m}" ${m===curMinutes?'selected':''}>${m} دقيقة</option>`).join('')}</select></label>
   <label>أيام في الأسبوع
@@ -6650,40 +6792,44 @@ function viewPlan(preset){
  </form>
  <p class="muted">مش عارف مستواك؟ اعمل <a href="#/placement">اختبار تحديد المستوى</a> الأول وارجع.</p>
  <div id="planOut" style="margin-top:1rem"></div></div><div id="hours110"></div>`;
- const render=(level,target,minutes,daysPerWeek,saveIt)=>{
+ const render=(startSub,targetSub,minutes,daysPerWeek,saveIt)=>{
+  const level=parseSub(startSub).lv,target=parseSub(targetSub).lv;
   /* saved plan shown as-is keeps its anchored finish; submitting the
      form creates a new plan with a fresh finish from today */
-  const anchor=!saveIt&&state.plan&&state.plan.level===level
-   &&(state.plan.target||state.plan.level)===target
+  const anchor=!saveIt&&state.plan
+   &&(state.plan.startSub||state.plan.level+'.1')===startSub
+   &&(state.plan.targetSub||(state.plan.target||state.plan.level)+'.3')===targetSub
    &&(state.plan.minutes||60)===minutes
    &&(state.plan.daysPerWeek||6)===daysPerWeek
    ?planAnchorFinish(state.plan):'';
-  const plan=buildPlan(level,target,minutes,daysPerWeek,anchor);
+  const plan=buildPlan(level,target,minutes,daysPerWeek,anchor,startSub,targetSub);
   /* heading, form and saved plan all use the clamped target */
-  const clamped=plan.target!==target;level=plan.level;target=plan.target;
-  const targetSel=$('#planTarget');if(targetSel&&targetSel.value!==target)targetSel.value=target;
+  const clamped=plan.targetSub!==targetSub;targetSub=plan.targetSub;
+  const targetSel=$('#planTarget');if(targetSel&&targetSel.value!==targetSub)targetSel.value=targetSub;
   if(saveIt){const firstPlan=!(state.plan&&state.plan.level);
    state.plan={days:plan.weeks*7,
     /* fractional pace stored as-is — Math.ceil turned 0.4/week into 1 */
     perWeek:plan.unitsPerWeek,start:today(),
-    level,target,minutes,daysPerWeek,finish:plan.finish,
+    level,target,startSub:plan.startSub,targetSub:plan.targetSub,
+    minutes,daysPerWeek,finish:plan.finish,
     /* baseline: units done BEFORE this plan, so dashboard pace only
        counts progress made since the plan was created */
     baselineDone:plan.doneUnits,updated:Date.now()};
+   state.startSub=plan.startSub;state.placement=level;state.placementAt=Date.now();
    save();if(firstPlan)addXP(5,'لعمل خطة دراسة')}
-  const nxt=nextUnit(plan.levels);
+  const nxt=plan.next;
   $('#planOut').innerHTML=`<div class="plan-result">
-   <h3>خطتك من ${level} لحد ${target}</h3>
-   ${clamped?`<p class="muted">الهدف اللي اخترته أقل من مستواك الحالي، فعدّلناه لـ${target} — الهدف لازم يكون مستواك الحالي أو أعلى.</p>`:''}
+   <h3>خطتك من ${plan.startSub} لحد ${plan.targetSub}</h3>
+   ${clamped?`<p class="muted">الهدف اللي اخترته قبل مرحلة البداية، فعدّلناه لـ${plan.targetSub} — الهدف لازم يكون مرحلة البداية أو بعدها.</p>`:''}
    <div class="grid c3">
     <div class="card"><div class="stat">${plan.hours}</div>ساعة دراسة فاضلة تقريبًا (تقدير)</div>
     <div class="card"><div class="stat">${plan.weeks} أسبوع</div>بـ${minutes} دقيقة × ${daysPerWeek} أيام/أسبوع</div>
     <div class="card"><div class="stat">${plan.remainingUnits?plan.finish:'خلّصت'}</div>تاريخ الوصول المتوقع</div>
    </div>
-   ${plan.remainingUnits?`<p><strong>${plan.remainingUnits} وحدة فاضلة</strong> من ${plan.units} في ${plan.levels.join(' ← ')}${plan.doneUnits?` (خلّصت ${plan.doneUnits} منهم، والخطة محسوبة على اللي فاضل بس)`:''}، يعني حوالي
+   ${plan.remainingUnits?`<p><strong>${plan.remainingUnits} وحدة فاضلة</strong> من ${plan.units} في ${plan.subBreakdown.map(x=>x.code).join(' ← ')}${plan.doneUnits?` (خلّصت ${plan.doneUnits} منهم، والخطة محسوبة على اللي فاضل بس)`:''}، يعني حوالي
    <strong>${plan.unitsPerWeek>=.5?(Math.round(plan.unitsPerWeek*100)/100)+' وحدة في الأسبوع':'وحدة كل '+Math.round(1/Math.max(plan.unitsPerWeek,.001))+' أسابيع تقريبًا (الوحدة موسّعة وبتتذاكر على أيام)'}</strong>،
-   وامتحان مستوى في نهاية كل مستوى قبل ما تطلع للي بعده.</p>
-   <ul class="score-list">${plan.levelBreakdown.map(x=>`<li><span>${x.lv}: ${x.remainingUnits} وحدة فاضلة${x.doneUnits?' (خلّصت '+x.doneUnits+' من 12)':''}</span><strong>حوالي ${x.hours} ساعة</strong></li>`).join('')}</ul>`
+   وامتحان 60 سؤال في نهاية كل مرحلة فرعية، وامتحان مستوى في نهاية كل مستوى قبل ما تطلع للي بعده.</p>
+   <ul class="score-list">${plan.subBreakdown.map(x=>`<li><span><strong>${x.code}</strong> (وحدات ${x.from}–${x.to} في ${x.lv}): ${x.remainingUnits} وحدة فاضلة${x.doneUnits?' (خلّصت '+x.doneUnits+' من 4)':''} · <a href="#/exams/${x.lv}/sub${x.n}">امتحان ${x.code}</a></span><strong>حوالي ${x.hours} ساعة</strong></li>`).join('')}</ul>`
    :'<p><strong>خلّصت كل وحدات الخطة دي!</strong> اختر هدف أعلى أو حافظ على مستواك بالمراجعة والامتحانات.</p>'}
    <h2 class="h3like">يومك الدراسي (${minutes} دقيقة) يتقسم كده</h2>
    <ul class="score-list">${plan.split.map(([label,m])=>`<li><span>${label}</span><strong>${m} دقيقة</strong></li>`).join('')}</ul>
@@ -6694,7 +6840,7 @@ function viewPlan(preset){
     <li><b>٣</b><div>يوم في الأسبوع: استماع ونطق بس — حوارات الدروس بصوتها ومدرب النطق بمستواك.</div></li>
     <li><b>٤</b><div>آخر الأسبوع: اختبار الوحدة، ولو أقل من 70% أعد الدرس قبل ما تكمل.</div></li>
    </ol>
-   ${nxt?`<p><a class="btn gold" href="#/lesson/${nxt.lv}/${nxt.u.id}">ابدأ من خطوتك الجاية: ${nxt.lv} وحدة ${nxt.u.id}</a></p>`:''}
+   ${nxt?`<p><a class="btn gold" href="#/lesson/${nxt.lv}/${nxt.u.id}">ابدأ من خطوتك الجاية: ${subCode(nxt.lv,nxt.u.id)} · ${nxt.lv} وحدة ${nxt.u.id}</a></p>`:''}
   </div>`;
   /* the guided-hours programme below follows the generated plan's
      level — it used to stay on the entry level after submitting a
@@ -6702,12 +6848,13 @@ function viewPlan(preset){
   renderHours110(level)};
  $('#planForm').onsubmit=e=>{e.preventDefault();
   render($('#planLevel').value,$('#planTarget').value,+$('#planMinutes').value,+$('#planDays').value,true)};
- $('#planLevel').onchange=e=>renderHours110(e.target.value);
+ $('#planLevel').onchange=e=>renderHours110(parseSub(e.target.value).lv);
  /* a saved plan with no stored minutes (legacy) still shows, on
     the same 60/6 defaults the dashboard computes it with — it
     used to render nothing until resubmitted, which reset its
     start/baseline/finish */
- if(cur.level&&!presetLv)render(cur.level,cur.target||'B2',curMinutes,curDays,false);
+ if(cur.level&&!presetSub)render(cur.startSub||cur.level+'.1',
+  cur.targetSub||(cur.target||'B2')+'.3',curMinutes,curDays,false);
  else renderHours110(startLevel)}
 
 /* Stage 110: guided-hours program — weekly routine + 12-week milestones
@@ -7611,7 +7758,8 @@ function router(){
  /* Round-33: an invalid level/kind/mode id used to silently fall
     back to A1/placement/landing — a shared typo looked like the
     wrong page with no explanation. Honest 404 with recovery. */
- const badId=(['culture','practice','foundation','exams','library','plan'].includes(page)&&a&&!LEVELS.includes(a))
+ const badId=(['culture','practice','foundation','exams','library'].includes(page)&&a&&!LEVELS.includes(a))
+  ||(page==='plan'&&a&&!LEVELS.includes(a)&&!/^(A1|A2|B1|B2|C1|C2)\.[123]$/.test(a))
   ||(page==='exams'&&b&&!SECTION_EXAMS[b]&&b!=='writing'&&b!=='speaking'&&!/^sub[123]$/.test(b))
   ||(page==='pronunciation'&&a&&a!=='free'&&!LEVELS.includes(a))
   /* #/lesson/A1/1/step-vocab/junk silently opened the section */
