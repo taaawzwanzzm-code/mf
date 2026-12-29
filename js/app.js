@@ -1,5 +1,5 @@
 'use strict';
-const MF_BUILD=254;
+const MF_BUILD=255;
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 /* Arabic text with French verb endings (-er/-ir/-re): isolate LTR so
@@ -71,10 +71,13 @@ function cleanState(v){const o=(v&&typeof v==='object'&&!Array.isArray(v))?v:{};
  const gates={};LEVELS.forEach(l=>{if(typeof obj(o.gates)[l]==='boolean')gates[l]=o.gates[l]});
  const certificates={};LEVELS.forEach(l=>{const c=obj(obj(o.certificates)[l]);
   if(Number.isFinite(+c.pct)&&+c.pct>=50)certificates[l]={pct:Math.round(num(c.pct,0,100)),
-   date:dateOk(c.date)&&c.date<=today()?c.date:today(),name:typeof c.name==='string'?c.name.slice(0,60):'',
+   date:dateOk(c.date)&&c.date<=today()?c.date:today(),
+   name:typeof c.name==='string'?c.name.replace(/[\u0000-\u001f\u007f]/g,' ').slice(0,60):'',
    /* when the printed name was last edited (sync merge picks the
-      newer name; nameAt>0 with name:'' = deliberately cleared) */
-   nameAt:Math.round(num(c.nameAt,0,4102444800000))}});
+      newer name; nameAt>0 with name:'' = deliberately cleared).
+      Clamp to ~now: a far-future stamp (skewed clock/import) won
+      every merge and resurrected the old name over fresh edits. */
+   nameAt:Math.round(num(c.nameAt,0,Date.now()+300000))}});
  const srs={};let srsN=0;Object.entries(obj(o.srs)).forEach(([k,c])=>{c=obj(c);
   if(srsN<12000&&typeof c.fr==='string'&&c.fr&&typeof c.ar==='string'){srsN++;srs[String(k).slice(0,120)]={fr:c.fr.slice(0,200),ar:c.ar.slice(0,200),
    ipa:typeof c.ipa==='string'?c.ipa.slice(0,60):'',audio:typeof c.audio==='string'&&/^(sprite:)?audio\/(?!.*\.\.)[\w./-]+\.mp3(#[\d.]+-[\d.]+)?$/.test(c.audio)?c.audio:'',
@@ -1113,7 +1116,11 @@ function wireExercises(root,exercises,onDone,opts={}){let answered=0,correct=0,d
    btn.classList.add(j===ex.answer?'right':'wrong');
    const ord=_exReg.get(+el.dataset.optid)||[];el.querySelectorAll('.opt').forEach((x,bi)=>{if(ord[bi]===ex.answer)x.classList.add('right')});finish(j===ex.answer)});
   const fold=v=>v.trim().toLowerCase().replace(/[’‘]/g,"'").replace(/œ/g,'oe').replace(/æ/g,'ae').replace(/[-']/g,' ').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/\s+/g,' ').replace(/^[.!?؟،,;:]+|[.!?؟،,;:]+$/g,'').trim();
-  const chk=el.querySelector('.ex-check');if(chk){chk.onclick=()=>finish(ex.accept.map(fold).includes(fold(el.querySelector('.ex-input').value)));
+  /* Games audit: an accidental empty check locked the question
+     as wrong (dictation/exam input) — empty is not an answer. */
+  const chk=el.querySelector('.ex-check');if(chk){chk.onclick=()=>{const inp=el.querySelector('.ex-input');
+    if(!inp.value.trim()){inp.focus();return}
+    finish(ex.accept.map(fold).includes(fold(inp.value)))};
    el.querySelector('.ex-input').addEventListener('keydown',e=>{if(e.key==='Enter')chk.click()})}});
  return{finishAll,results,answered:()=>answered}}
 function generatedLessonExercises(lv,u){const v=u.vocab,ex=[];
@@ -1640,14 +1647,16 @@ function viewLesson(lv,id,stepId){const L=D[lv],u=L?.units.find(x=>x.id===+id);
   $('#dictBox').innerHTML=picks.map((li,k)=>{const line=lines[li];
    return `<div class="exercise dict-item" data-dict="${k}">
     <p><strong>${k+1}.</strong> اسمع واكتب الجملة:</p>
-    <p>${speakBtn(line[1])}</p>
+    <p>${audioCtl(`data-exaudio="${_reg({t:line[1],a:''})}"`)}</p>
     <input class="ex-input dict-input" dir="ltr" lang="fr" aria-label="اكتب الجملة اللي سمعتها" placeholder="Écris la phrase…" autocomplete="off">
     <p><button type="button" class="btn small dict-check">تحقق</button></p>
     <div class="feedback" aria-live="polite"></div></div>`}).join('');
   $$('#dictBox .dict-item').forEach((el,k)=>{
    const target=lines[picks[k]][1];let locked=false;
-   const check=()=>{if(locked)return;locked=true;
+   const check=()=>{if(locked)return;
     const got=el.querySelector('.dict-input').value;
+    if(!got.trim()){el.querySelector('.dict-input').focus();return} /* empty ≠ wrong */
+    locked=true;
     const a=foldD(got).split(' ').filter(Boolean).flatMap(pronDigitWords),
      b=foldD(target).split(' ').filter(Boolean).flatMap(pronDigitWords);
     /* Round-21: LCS alignment, not positional — one extra/missing
@@ -1917,7 +1926,10 @@ function startExamLock(lv,onInvalidate,fsWanted){releaseExamLock();
    on-device: downloadable PNG + Web Share where supported. */
 function certificateName(){
  const A=window.MF_AUTH,u=A&&A.user&&A.user();
- return (u&&u.displayName)||(()=>{try{return localStorage.getItem('mf.displayName')||''}catch(e){return ''}})()}
+ /* the public profile name is the one the user chose to show;
+    the Auth displayName can be stale from another device */
+ const pd=A&&A.profileData&&A.profileData();
+ return (pd&&pd.name)||(u&&u.displayName)||(()=>{try{return localStorage.getItem('mf.displayName')||''}catch(e){return ''}})()}
 function certificateHTML(lv,pct){
  const cert=(state.certificates||{})[lv]||{};
  return `<div class="cert-box" data-cert="${lv}">
@@ -1931,6 +1943,8 @@ function certificateHTML(lv,pct){
    <button type="button" class="btn ghost" data-cert-share="${lv}" data-pct="${pct}">${icon('share')} شاركها</button>
   </p></div>`}
 function drawCertificate(lv,pct,name){
+ pct=Math.round(Math.min(100,Math.max(0,+pct||0)));
+ name=String(name||'').replace(/[\u0000-\u001f\u007f]/g,' ').trim().slice(0,60);
  return new Promise((resolve,reject)=>{
   const W=1600,H=1131,cv=document.createElement('canvas');cv.width=W;cv.height=H;
   const x=cv.getContext('2d');if(!x){reject(new Error('canvas'));return}
@@ -1943,15 +1957,18 @@ function drawCertificate(lv,pct,name){
    x.textBaseline='middle';x.fillText(txt,W/2,y)};
   const fit=(txt,maxW,weight,size,family)=>{let s=size;
    x.font=`${weight} ${s}px ${family}`;
-   while(x.measureText(txt).width>maxW&&s>24){s-=4;x.font=`${weight} ${s}px ${family}`}return x.font};
+   while(x.measureText(txt).width>maxW&&s>18){s-=2;x.font=`${weight} ${s}px ${family}`}return x.font};
   const finish=logo=>{
    if(logo){const lh=170,lw=lh*logo.width/logo.height;x.drawImage(logo,(W-lw)/2,78,lw,lh)}
    const serif='"Playfair Display", "Cormorant Garamond", Georgia, serif';
    center('CERTIFICAT D\u2019ACCOMPLISSEMENT',372,fit('CERTIFICAT D\u2019ACCOMPLISSEMENT',1280,'700',76,serif),navy);
    x.fillStyle=gold;x.fillRect(W/2-190,424,380,4);
    center('La plateforme MF certifie que',486,'italic 600 44px '+serif,ink);
-   const nm=(name||'Apprenant MF').trim()||'Apprenant MF';
+   const nm=name||'Apprenant MF';
+   /* Arabic names need RTL bidi order on the (LTR) certificate */
+   x.direction=/[\u0600-\u06ff]/.test(nm)?'rtl':'ltr';
    center(nm,570,fit(nm,1240,'700',82,serif),ink);
+   x.direction='ltr';
    center(`a achevé avec succès le niveau ${lv} de français`,650,
     fit(`a achevé avec succès le niveau ${lv} de français`,1300,'600',48,serif),ink);
    center('et a réussi l\u2019examen de fin de niveau',706,'italic 600 42px '+serif,muted);
@@ -1982,27 +1999,43 @@ function wireCertificate(root){
   return{lv,pct:+btn.dataset.pct||0,name:input?input.value.trim():''}};
  const saveName=(lv,name)=>{state.certificates=state.certificates||{};
   const c=state.certificates[lv];if(c&&c.name!==name){c.name=name;c.nameAt=Date.now();save()}};
+ /* a name edit must persist even if the user leaves without
+    downloading/sharing (before, only those two clicks saved it) */
+ root.querySelectorAll('.cert-box').forEach(box=>{
+  const input=box.querySelector('.cert-name');if(!input)return;
+  let t=null;input.addEventListener('input',()=>{clearTimeout(t);
+   t=setTimeout(()=>saveName(box.dataset.cert,input.value.trim()),600)});
+  input.addEventListener('change',()=>saveName(box.dataset.cert,input.value.trim()))});
+ const downloadBlob=(lv,blob)=>{const a=document.createElement('a');
+  a.href=URL.createObjectURL(blob);a.download=`MF-certificate-${lv}.png`;
+  document.body.appendChild(a);a.click();a.remove();
+  setTimeout(()=>URL.revokeObjectURL(a.href),4000)};
  root.querySelectorAll('[data-cert-download]').forEach(btn=>btn.onclick=()=>{
   const{lv,pct,name}=get(btn);saveName(lv,name);
   btn.disabled=true;const old=btn.innerHTML;btn.textContent='بنجهّز الشهادة…';
-  drawCertificate(lv,pct,name).then(blob=>{
-   const a=document.createElement('a');a.href=URL.createObjectURL(blob);
-   a.download=`MF-certificate-${lv}.png`;document.body.appendChild(a);a.click();a.remove();
-   setTimeout(()=>URL.revokeObjectURL(a.href),4000);toast('الشهادة نزلت')})
+  drawCertificate(lv,pct,name).then(blob=>{downloadBlob(lv,blob);toast('الشهادة نزلت')})
   .catch(()=>toast('الشهادة ما اتعملتش، جرب تاني'))
   .finally(()=>{btn.disabled=false;btn.innerHTML=old})});
  root.querySelectorAll('[data-cert-share]').forEach(btn=>btn.onclick=()=>{
   const{lv,pct,name}=get(btn);saveName(lv,name);
   btn.disabled=true;const old=btn.innerHTML;btn.textContent='بنجهّز الشهادة…';
-  drawCertificate(lv,pct,name).then(async blob=>{
+  let blob=null;
+  drawCertificate(lv,pct,name).then(async b=>{blob=b;
    const file=new File([blob],`MF-certificate-${lv}.png`,{type:'image/png'});
    const text=`J'ai achevé le niveau ${lv} de français sur MF avec un résultat de ${pct} %.`;
    if(navigator.canShare&&navigator.canShare({files:[file]}))
     await navigator.share({files:[file],title:`Certificat d'accomplissement ${lv} — MF`,text});
-   else if(navigator.share)await navigator.share({title:`Certificat d'accomplissement ${lv} — MF`,text});
-   else{await navigator.clipboard.writeText(text);
-    toast('نص المشاركة اتنسخ — نزّل الشهادة وشاركها كصورة')}})
-  .catch(e=>{if(!e||e.name!=='AbortError')toast('المشاركة ما تمتش، نزّل الشهادة وشاركها بنفسك')})
+   /* no file-share here: a text-only share looked like the
+      certificate itself was shared — download the image instead */
+   else{downloadBlob(lv,blob);
+    if(navigator.clipboard&&navigator.clipboard.writeText)
+     await navigator.clipboard.writeText(text).catch(()=>{});
+    toast('نزّلنا الشهادة كصورة — شاركها من جهازك')}})
+  .catch(e=>{if(e&&e.name==='AbortError')return;
+   /* share can also fail after the async canvas render outlives
+      the tap's activation window (Safari) — fall back to download */
+   if(blob){downloadBlob(lv,blob);toast('نزّلنا الشهادة كصورة — شاركها من جهازك')}
+   else toast('المشاركة ما تمتش، نزّل الشهادة وشاركها بنفسك')})
   .finally(()=>{btn.disabled=false;btn.innerHTML=old})})}
 function viewExam(lv){if(!D[lv])return view404();
  /* DELF/DALF-style sections with per-skill scoring + countdown timer */
@@ -2089,7 +2122,9 @@ function viewExam(lv){if(!D[lv])return view404();
     state.gates=state.gates||{};state.gates[lv]=!!(state.gates[lv]||gate);
     if(pass){state.certificates=state.certificates||{};
      const oldCert=state.certificates[lv];
-     if(!oldCert||pct>=oldCert.pct)state.certificates[lv]={pct,date:today(),
+     /* strictly better only: an equal-pct retake used to re-date
+        the certificate to the retake day */
+     if(!oldCert||pct>oldCert.pct)state.certificates[lv]={pct,date:today(),
       name:oldCert?(oldCert.nameAt?oldCert.name:(oldCert.name||certificateName())):certificateName(),
       nameAt:(oldCert&&oldCert.nameAt)||0}}
     save();
@@ -2952,18 +2987,36 @@ function viewConjugation(){const verbs=Object.keys(VERBS);let tense='present';
  $$('[data-tense]').forEach(btn=>btn.onclick=()=>{tense=btn.dataset.tense;
   $$('[data-tense]').forEach(x=>x.setAttribute('aria-pressed',String(x===btn)));render()});
  $('#verbSel').onchange=render;render()}
-const PRON_SENTENCES=['Bonjour, je m’appelle Marie.','Je voudrais un café, s’il vous plaît.','Où sont les toilettes ?','Le chat dort sur le canapé.','Nous allons à la plage demain.','Je ne comprends pas, pouvez-vous répéter ?','La liaison est importante en français.','Il fait beau aujourd’hui.'];
+const PRON_SENTENCES=[['Bonjour, je m’appelle Marie.','صباح الخير، اسمي ماري.'],
+ ['Je voudrais un café, s’il vous plaît.','عايز قهوة، من فضلك.'],
+ ['Où sont les toilettes ?','فين الحمّامات؟'],
+ ['Le chat dort sur le canapé.','القط نايم على الكنبة.'],
+ ['Nous allons à la plage demain.','هنروح الشاطئ بكره.'],
+ ['Je ne comprends pas, pouvez-vous répéter ?','مش فاهم، ممكن تعيد؟'],
+ ['La liaison est importante en français.','الربط مهم في الفرنساوي.'],
+ ['Il fait beau aujourd’hui.','الجو حلو النهارده.']];
 
-/* Pronunciation: 12 recorded sentences per level (one situation line per unit,
-   explicit dialogue audio files) + the original foundation set. */
+/* Pronunciation guided set: the deep dialogue lines (10/unit, 118-120
+   per level, all with recorded audio in the audio map) + the foundation
+   set. build254 audit: the view only loaded core data, so a direct
+   entry silently fell back to the longer base dialogues (96/level,
+   A2 median 11 words vs deep 7) and the set then CHANGED under the
+   learner once any other route loaded the deep file. The view now
+   loads deep before showing guided sentences; base dialogue (sprite
+   audio) is only the fallback when the deep file itself fails, and
+   that choice sticks for the session (_pronDeepFailed) so the set
+   can never swap mid-session. */
+const _pronDeepFailed={};
 function pronSentences(lv){
- if(lv==='base')return PRON_SENTENCES.map(t=>({fr:t,ar:'',audio:'',unit:''}));
- return (D[lv]?.units||[]).flatMap(u=>{const deep=deepUnit(lv,u.id);
+ if(lv==='base')return PRON_SENTENCES.map(([fr,ar])=>({fr,ar,audio:'',unit:''}));
+ const seen=new Set();
+ return (D[lv]?.units||[]).flatMap(u=>{const deep=_pronDeepFailed[lv]?null:deepUnit(lv,u.id);
   if(deep&&deep.dialogue&&deep.dialogue.length&&!(lv==='A1'&&u.id===1))
    return deep.dialogue.map(d=>({fr:d[1],ar:d[2],unit:`وحدة ${u.id} — ${u.titleAr}`,audio:''}));
   return (u.dialogue||[]).map((d,i)=>({fr:d.fr,ar:d.ar,
   unit:`وحدة ${u.id} — ${u.titleAr}`,
-  audio:dialogueAudio(lv,u.id,i+1)}))})}
+  audio:dialogueAudio(lv,u.id,i+1)}))})
+  .filter(s=>s.fr&&!seen.has(s.fr)&&seen.add(s.fr))}
 /* Stage 56: honest pronunciation scoring. The % is how much of the target
    sentence the browser's French speech recognizer understood, aligned
    word-by-word (exact=1, near-miss partial credit by edit distance,
@@ -2979,7 +3032,20 @@ const PRON_NUM={0:'zero',1:'un',2:'deux',3:'trois',4:'quatre',5:'cinq',6:'six',
  14:'quatorze',15:'quinze',16:'seize',17:'dix sept',18:'dix huit',19:'dix neuf',
  20:'vingt',30:'trente',40:'quarante',50:'cinquante',60:'soixante',
  70:'soixante dix',80:'quatre vingts',90:'quatre vingt dix',100:'cent',1000:'mille'};
-function pronDigitWords(w){if(!/^\d+$/.test(w))return[w];
+const PRON_ORD={1:'premier',2:'deuxieme',3:'troisieme',4:'quatrieme',5:'cinquieme',
+ 6:'sixieme',7:'septieme',8:'huitieme',9:'neuvieme',10:'dixieme',11:'onzieme',
+ 12:'douzieme',13:'treizieme',14:'quatorzieme',15:'quinzieme',16:'seizieme',
+ 17:'dix septieme',18:'dix huitieme',19:'dix neuvieme',20:'vingtieme'};
+function pronDigitWords(w){
+ /* build254 audit: recognizers write "1er", "2e", "9h30", "8h" for
+    spoken premier / deuxième / neuf heures trente — these scored
+    25-58% on otherwise perfect sentences */
+ const hm=/^(\d{1,2})h(\d{1,2})?$/.exec(w);
+ if(hm)return[...pronDigitWords(hm[1]),'heures',
+  ...(hm[2]&&+hm[2]?pronDigitWords(String(+hm[2])):[])];
+ const om=/^(\d+)(er|re|e|eme)$/.exec(w);
+ if(om&&PRON_ORD[+om[1]])return PRON_ORD[+om[1]].split(' ');
+ if(!/^\d+$/.test(w))return[w];
  const n=+w;if(PRON_NUM[n])return PRON_NUM[n].split(' ');
  if(n>20&&n<100){const t=Math.floor(n/10)*10,u=n%10;
   if(n>=70&&n<80)return['soixante',...(n===71?['et','onze']:PRON_NUM[10+u].split(' '))];
@@ -2995,10 +3061,26 @@ function pronDigitWords(w){if(!/^\d+$/.test(w))return[w];
    (est-ce que -> "esque", il y a -> "ilya", je suis -> "jsuis")
    scored 50-89% despite being understood perfectly */
 const PRON_CONTRACT={esque:['est','ce','que'],ilya:['il','y','a'],
- jsuis:['je','suis'],quess:['qu','est','ce'],chais:['je','sais']};
-const pronWords=x=>pronNorm(x).split(' ').filter(Boolean)
+ jsuis:['je','suis'],quess:['qu','est','ce'],chais:['je','sais'],
+ keske:['qu','est','ce','que'],kes:['qu','est','ce']};
+const pronWords=x=>pronNorm(String(x||'')
+  .replace(/(\d+),(\d+)\s*(?:€|euros?\b)/gi,'$1 euros $2') /* 2,50 € = deux euros cinquante */
+  .replace(/(\d)[.,](\d)/g,'$1 virgule $2') /* 38,5 = trente-huit virgule cinq */
+  .replace(/%/g,' pour cent ').replace(/€/g,' euros '))
+ .split(' ').filter(Boolean)
  .flatMap(w=>w.split("'").filter(Boolean))
  .flatMap(w=>PRON_CONTRACT[w]||[w]).flatMap(pronDigitWords);
+/* Target tokens with their original spelling kept for display and
+   sound feedback: pronWords strips accents, so the result used to
+   show "ecole fermee" and teach the /ə/ of "ecole" instead of the
+   /e/ of "école" (build254 audit). Each normalized token carries
+   the original piece it came from (l' / école, est- / ce). */
+function pronTokens(x){const out=[];
+ const parts=String(x||'').match(/\d+(?:[.,]\d+)?|[%€]|[A-Za-zÀ-ÿœŒæÆ0-9]+(?:['’-][A-Za-zÀ-ÿœŒæÆ0-9]+)*/g)||[];
+ for(const p of parts){
+  const subs=p.split(/(?<=['’-])/).filter(Boolean);
+  for(const sub of subs)pronWords(sub).forEach((w,i)=>out.push({w,o:i?'':sub}))}
+ return out}
 /* Stage 59 accuracy: homophones the recognizer legitimately swaps, elision
    contractions (je suis heard as "jsuis"), and liaison merges (les amis
    heard as one token "lezami") must not be punished as wrong words. */
@@ -3009,7 +3091,21 @@ const PRON_HOMO={a:'a',as:'a',est:'est',es:'est',son:'son',sont:'son',
  sans:'san',cent:'san',cents:'san',sang:'san',ver:'ver',vers:'ver',vert:'ver',verre:'ver',
  /* build244: vingt/vingts, cent/cents identical spoken (digit
     expansion yields vingts/cent, targets may write the other) */
- vingt:'vingt',vingts:'vingt'};
+ vingt:'vingt',vingts:'vingt',
+ /* build254 audit (200-case simulation): common homophone swaps the
+    recognizer makes that still cost a full word */
+ veux:'veu',veut:'veu',peux:'pe',sais:'se2',sait:'se2',
+ connais:'conne',connait:'conne',dans:'dan',dent:'dan',
+ temps:'tan',tant:'tan',pret:'pre',pres:'pre',
+ voix:'voi',voie:'voi',voit:'voi',fois:'foi',foie:'foi',foi:'foi',
+ moi:'moi',mois:'moi',toi:'toi',toit:'toi',
+ mer:'mer',mere:'mer',maire:'mer',pere:'pere',paire:'pere',pair:'pere',
+ cours:'cour',court:'cour',cour:'cour',lit:'li',lis:'li',dit:'di',dis:'di',
+ fait:'fet',fete:'fet',
+ /* elided pronoun/article heard un-elided or vice versa
+    (t'as for tu as, je aime for j'aime) */
+ j:'je',je:'je',t:'tu',tu:'tu',m:'me',me:'me',s:'se',
+ l:'le',le:'le',d:'de',de:'de',n:'ne',ne:'ne',qu:'que',que:'que',c:'se'};
 const pronCanon=w=>PRON_HOMO[w]||w;
 function pronLev(a,b){const m=a.length,n=b.length;if(!m)return n;if(!n)return m;
  let prev=Array.from({length:n+1},(_,j)=>j);
@@ -3020,6 +3116,16 @@ function pronSim(w,sw){if(w===sw||pronCanon(w)===pronCanon(sw))return 1;
  /* silent final letters: petit/petite-style endings heard without them */
  const strip=x=>x.replace(/(e|es|s|t|d|x|ent)$/,'');
  if(strip(w)===strip(sw)&&strip(w).length>2)return .92;
+ /* build254 audit: verb endings that sound alike — -er/-ez/-é
+    (parler/parlez/parlé, accent already stripped to parle),
+    imparfait -ais/-ait/-aient, futur/conditionnel -ai/-ais.
+    The recognizer picks the spelling by grammar, not by sound,
+    so a pronunciation score must not charge full price. */
+ const stem=x=>x.replace(/(aient|ais|ait|er|ez)$/,'');
+ if(stem(w)===stem(sw)&&stem(w).length>2
+  &&/(aient|ais|ait|er|ez)$/.test(w)&&/(aient|ais|ait|er|ez)$/.test(sw))return .96;
+ if((w+'r'===sw||sw+'r'===w)&&/e$/.test(w.length<sw.length?w:sw))return .92;
+ if((w+'s'===sw||sw+'s'===w)&&/ai$/.test(w.length<sw.length?w:sw))return .92;
  return Math.max(0,1-pronLev(w,sw)/Math.max(w.length,sw.length))}
 
 /* Stage 70: sound-level feedback. French grapheme->sound units so a
@@ -3068,7 +3174,8 @@ const PRON_SOUND_TIPS={'/ɑ̃/':'صوت أنفي an/en — من المناخير
  '/œ/':'صوت œ — بين «أو» و«إيه» بشفايف مدوّرة',
  '/ɥ/':'صوت u قبل حرف متحرك — «وي» سريعة بشفايف مدوّرة',
  '/ɥi/':'صوت ui — «وي» بشفايف مدوّرة',
- '/gz/':'صوت ex — بيتنطق «جز»',
+ '/gz/':'صوت ex — بيتنطق «جز»','/ks/':'حرف x — بيتنطق «كس»',
+ '/œj/':'صوت euil — «أوي» بشفايف مدوّرة','/waj/':'صوت oy — بيتنطق «واي»',
  '/ɔ/':'صوت o مفتوح — «أو» قصيرة ومفتوحة',
  '/wa/':'صوت oi — بيبدأ «و» وينتهي «ا»: «وا»'};
 /* build244 audit: irregular words the grapheme rules got wrong
@@ -3103,7 +3210,26 @@ const PRON_SOUND_EXC={
  seconde:[['s','/s/'],['e','/ə/'],['c','/g/'],['on','/ɔ̃/'],['d','/d/'],['e','/∅/']],
  examen:[['e','/ɛ/'],['x','/gz/'],['a','/a/'],['m','/m/'],['en','/ɛ̃/']],
  'où':[['où','/u/']],
- 'sœur':[['s','/s/'],['œur','/œʁ/']],'cœur':[['c','/k/'],['œur','/œʁ/']],
+ 'sœur':[['s','/s/'],['œu','/œ/'],['r','/ʁ/']],'cœur':[['c','/k/'],['œu','/œ/'],['r','/ʁ/']],
+ 'œuvre':[['œu','/œ/'],['v','/v/'],['r','/ʁ/'],['e','/∅/']],
+ 'manœuvre':[['m','/m/'],['a','/a/'],['n','/n/'],['œu','/œ/'],['v','/v/'],['r','/ʁ/'],['e','/∅/']],
+ 'deuxième':[['d','/d/'],['eu','/ø/'],['x','/z/'],['i','/j/'],['è','/ɛ/'],['m','/m/'],['e','/∅/']],
+ 'sixième':[['s','/s/'],['i','/i/'],['x','/z/'],['i','/j/'],['è','/ɛ/'],['m','/m/'],['e','/∅/']],
+ 'dixième':[['d','/d/'],['i','/i/'],['x','/z/'],['i','/j/'],['è','/ɛ/'],['m','/m/'],['e','/∅/']],
+ sud:[['s','/s/'],['u','/y/'],['d','/d/']],cap:[['c','/k/'],['a','/a/'],['p','/p/']],
+ net:[['n','/n/'],['e','/ɛ/'],['t','/t/']],brut:[['b','/b/'],['r','/ʁ/'],['u','/y/'],['t','/t/']],
+ chez:[['ch','/ʃ/'],['e','/e/'],['z','/∅/']],nez:[['n','/n/'],['e','/e/'],['z','/∅/']],
+ assez:[['a','/a/'],['ss','/s/'],['e','/e/'],['z','/∅/']],
+ pied:[['p','/p/'],['i','/j/'],['e','/e/'],['d','/∅/']],
+ mer:[['m','/m/'],['e','/ɛ/'],['r','/ʁ/']],fer:[['f','/f/'],['e','/ɛ/'],['r','/ʁ/']],
+ cher:[['ch','/ʃ/'],['e','/ɛ/'],['r','/ʁ/']],hier:[['h','/∅/'],['i','/j/'],['e','/ɛ/'],['r','/ʁ/']],
+ fier:[['f','/f/'],['i','/j/'],['e','/ɛ/'],['r','/ʁ/']],
+ orchestre:[['o','/ɔ/'],['r','/ʁ/'],['ch','/k/'],['e','/ɛ/'],['s','/s/'],['t','/t/'],['r','/ʁ/'],['e','/∅/']],
+ chorale:[['ch','/k/'],['o','/ɔ/'],['r','/ʁ/'],['a','/a/'],['l','/l/'],['e','/∅/']],
+ 'écho':[['é','/e/'],['ch','/k/'],['o','/o/']],
+ psychologie:[['p','/p/'],['s','/s/'],['y','/i/'],['ch','/k/'],['o','/ɔ/'],['l','/l/'],['o','/ɔ/'],['g','/ʒ/'],['i','/i/'],['e','/∅/']],
+ terre:[['t','/t/'],['e','/ɛ/'],['rr','/ʁ/'],['e','/∅/']],
+ verre:[['v','/v/'],['e','/ɛ/'],['rr','/ʁ/'],['e','/∅/']],
  'œuf':[['œu','/œ/'],['f','/f/']],'bœuf':[['b','/b/'],['œu','/œ/'],['f','/f/']],
  'œufs':[['œu','/ø/'],['fs','/∅/']],'bœufs':[['b','/b/'],['œu','/ø/'],['fs','/∅/']],
  ville:[['v','/v/'],['i','/i/'],['ll','/l/'],['e','/∅/']],
@@ -3134,8 +3260,24 @@ function pronSoundUnits(word){
   if(/^(ain|ein|aim|eim)(?![aeiouyàâéèêîôùû])/.test(r)){take(3,'/ɛ̃/');continue}
   if(r.startsWith('oin')){take(3,'/wɛ̃/');continue}
   if(r.startsWith('ill')&&!/^(ville|mille)/.test(w)){take(3,'/ij/');continue} /* ville/mille = /il/, not /ij/ */
+  /* build254 audit: -ail/-eil final l is part of the glide, not a
+     second /l/ (travail, soleil); -aille/-eille likewise
+     (travaille, oreille); -euil/-ueil = /œj/ (fauteuil, accueil);
+     ay/oy/uy before a vowel = /ɛj waj ɥij/ (payer, voyage, ennuyer);
+     oû = /u/ (goût, coût), not o + /y/ */
+  if(r.startsWith('aille')){take(5,'/aj/');continue}
+  if(r.startsWith('eille')){take(5,'/ɛj/');continue}
+  if(r==='ail'||r==='ails'){take(3,'/aj/');continue}
+  if(r==='eil'||r==='eils'){take(3,'/ɛj/');continue}
   if(r.startsWith('ail')){take(3,'/aj/');continue}
   if(r.startsWith('eil')){take(3,'/ɛj/');continue}
+  if(r.startsWith('euil')){take(4,'/œj/');continue}
+  if(r.startsWith('ueil')){take(4,'/œj/');continue}
+  if(/^ay[aeiouyàâéèêîôùû]/.test(r)){take(2,'/ɛj/');continue}
+  if(/^oy[aeiouyàâéèêîôùû]/.test(r)){take(2,'/waj/');continue}
+  if(/^uy[aeiouyàâéèêîôùû]/.test(r)){take(2,'/ɥi/');continue}
+  if(r.startsWith('oû')){take(2,'/u/');continue}
+  if(/^ch[rln]/.test(r)){take(2,'/k/');continue} /* orchestre, technique, chrétien */
   /* build244: -tion/-ssion = /sjɔ̃/, -sion = /zjɔ̃/ (nation, mission,
      vision); word-final -ien = /jɛ̃/ (chien, bien, vient) */
   if(r.startsWith('tion')){take(4,'/sjɔ̃/');continue}
@@ -3177,6 +3319,11 @@ function pronSoundUnits(word){
   if(c==='e'&&i===1&&/^(les|des|mes|tes|ses|ces)$/.test(w)){take(1,'/e/');continue}
   if(c==='c'&&/[eiéèy]/.test(r[1]||'')){take(1,'/s/');continue}
   if(c==='g'&&/[eiéèy]/.test(r[1]||'')){take(1,'/ʒ/');continue}
+  /* build254 audit: non-final x = /ks/ (texte, luxe, excellent) and
+     q without u = /k/ (cinq, coq) — both fell through to a bare
+     /x/ /q/ unit with no tip */
+  if(c==='x'){take(1,'/ks/');continue}
+  if(c==='q'){take(1,'/k/');continue}
   const single={a:'/a/',à:'/a/',â:'/a/',e:'/ə/',é:'/e/',è:'/ɛ/',ê:'/ɛ/',ë:'/ɛ/',
    i:'/i/',î:'/i/',ï:'/i/',o:'/o/',ô:'/o/',u:'/y/',ù:'/y/',û:'/y/',y:'/i/',
    j:'/ʒ/',r:'/ʁ/',ç:'/s/',c:'/k/',g:'/g/',h:'/∅/',"'":'/∅/'}[c];
@@ -3211,7 +3358,8 @@ function pronSoundHTML(target,said){
   <small class="pron-sound-count">${good} من ${T.filter(u=>u.s!=='/∅/').length} أصوات صح</small>
   ${lines||'<small class="pron-sound-tip is-right">كل أصوات الكلمة اتنطقت صح</small>'}</span>`}
 function pronScore(target,said){
- const T=pronWords(target),S=pronWords(said).slice(0,Math.max(80,T.length*3));
+ const TT=pronTokens(target),T=TT.map(x=>x.w),
+  S=pronWords(said).slice(0,Math.max(80,T.length*3));
  /* Round-21: memoize word-pair similarity (DP revisits pairs; a long
     transcript froze low-end phones) and cap the transcript scored. */
  const _sim=new Map(),simOf=(x,y)=>{const k=x+'|'+y;let v=_sim.get(k);
@@ -3228,7 +3376,12 @@ function pronScore(target,said){
   const go=(ni,nj,val,op)=>{if(val>dp[ni][nj]){dp[ni][nj]=val;bk[ni][nj]={i,j,op}}};
   if(i<m&&j<n){const sim=simOf(T[i],S[j]);
    go(i+1,j+1,cur+(sim>=.55?sim:sim-.6),{t:'match',sim})}
-  if(i<m)go(i+1,j,cur,{t:'miss'});
+  /* build254 audit: spoken French drops ne (je sais pas) and il
+     before faut / y a — native-like, so a missing one costs a
+     fraction of a word, not the whole word */
+  if(i<m){const soft=(T[i]==='ne'||T[i]==='n'
+    ||(T[i]==='il'&&['faut','fallait','faudra','y'].includes(T[i+1])))?0.7:0;
+   go(i+1,j,cur+soft,{t:'miss',credit:soft})}
   if(j<n)go(i,j+1,cur-.25,{t:'extra'});
   /* merge/split only when the heard token is not exactly one side —
      otherwise a dropped short word (à, ne) masquerades as a merge
@@ -3243,17 +3396,28 @@ function pronScore(target,said){
     simOf(base+'z'+tail,S[j]),simOf(base+'t'+tail,S[j]),
     simOf(T[i]+tail,S[j]));
    if(sim>=.8)go(i+2,j+1,cur+2*sim,{t:'merge',sim})}
+  /* build254 audit: three target words heard as one token
+     (je m'appelle -> jmappelle, n'est-ce -> nestce) scored 67-70% */
+  if(i+2<m&&j<n&&pronCanon(S[j])!==pronCanon(T[i])
+   &&pronCanon(S[j])!==pronCanon(T[i+1])&&pronCanon(S[j])!==pronCanon(T[i+2])){
+   const tail3=T[i+2].replace(/(e|es|s|t|d|x|z|ent)$/,'');
+   const sim=Math.max(simOf(T[i]+T[i+1]+T[i+2],S[j]),
+    simOf(T[i]+T[i+1]+tail3,S[j]));
+   if(sim>=.8)go(i+3,j+1,cur+3*sim,{t:'merge3',sim})}
   if(i<m&&j+1<n&&pronCanon(S[j])!==pronCanon(T[i])&&pronCanon(S[j+1])!==pronCanon(T[i])){
    const sim=simOf(T[i],S[j]+S[j+1]);
    if(sim>=.8)go(i+1,j+2,cur+sim,{t:'split',sim})}}
- const words=T.map(w=>({w,said:'',credit:0})),extra=[];
+ const words=TT.map(x=>({w:x.w,o:x.o,said:'',credit:0})),extra=[];
  let i=m,j=n;
  while(i>0||j>0){const b=bk[i][j];if(!b)break;const op=b.op;
   if(op.t==='match'){words[b.i].said=S[b.j];
     if(op.sim>=.55)words[b.i].credit=op.sim>=.98?1:Math.round(op.sim*100)/100}
+  else if(op.t==='miss'){if(op.credit)words[b.i].credit=op.credit}
   else if(op.t==='extra')extra.unshift(S[b.j]);
   else if(op.t==='merge'){words[b.i].said=S[b.j];words[b.i+1].said=S[b.j];
    words[b.i].credit=words[b.i+1].credit=op.sim>=.98?1:Math.round(op.sim*100)/100}
+  else if(op.t==='merge3'){for(let k=0;k<3;k++){words[b.i+k].said=S[b.j];
+   words[b.i+k].credit=op.sim>=.98?1:Math.round(op.sim*100)/100}}
   else if(op.t==='split'){words[b.i].said=S[b.j]+' '+S[b.j+1];
    words[b.i].credit=op.sim>=.98?1:Math.round(op.sim*100)/100}
   i=b.i;j=b.j}
@@ -3294,10 +3458,10 @@ function pronResultHTML(sc,said,conf){
    <strong>${pct}%</strong></div>
   <div class="pron-detail"><h3>${grade}</h3>
    <p class="muted">سمعتك بتقول:${confNote}  <span class="fr" lang="fr">${esc(said)}</span></p>
-   <p class="pron-words" lang="fr">${words.map(x=>`<span class="pron-word ${x.credit>=0.98?'is-ok':x.credit>0?'is-near':'is-miss'}" title="${x.credit>=0.98?'اتقالت صح':x.said?'اتسمعت: '+esc(x.said):'ما اتسمعتش'}">${esc(x.w)}</span>`).join(' ')}</p>
+   <p class="pron-words" lang="fr">${words.map((x,i)=>`${i&&!/[’'\-]$/.test(words[i-1].o||'')?' ':''}<span class="pron-word ${x.credit>=0.98?'is-ok':x.credit>0?'is-near':'is-miss'}" title="${x.credit>=0.98?'اتقالت صح':x.said?'اتسمعت: '+esc(x.said):'ما اتسمعتش'}">${esc(x.o||x.w)}</span>`).join('')}</p>
    <p class="muted"><span class="pron-dot is-ok"></span> صح · <span class="pron-dot is-near"></span> قريبة · <span class="pron-dot is-miss"></span> ما اتفهمتش${extra&&extra.length?` · كلمات زيادة: <span class="fr" lang="fr">${esc(extra.join(' '))}</span>`:''}</p>
-   ${(()=>{const rows=missed?[...new Map(missed.map(x=>[x.w.toLowerCase(),x])).values()].slice(0,4).map(x=>pronSoundHTML(x.w,pronSim(pronNorm(x.w),pronNorm(x.said||''))>=.35?x.said:'')).filter(h=>h.includes('is-wrong')):[];return rows.length?`<div class="pron-sound-box"><p class="muted">الأصوات اللي محتاجة ضبط (أخضر اتسمع صح، أحمر ما اتسمعش):</p>${rows.join('')}</div>`:''})()}
-   ${missed&&missed.length?`<p class="pron-focus"><span>ركّز على:</span> ${[...new Map(missed.map(x=>[x.w.toLowerCase(),x])).values()].map(x=>`<span class="pron-focus-chip"><span class="fr" lang="fr">${esc(x.w)}</span><button type="button" class="ac-btn pron-focus-play" data-act="play" data-speak="${esc(x.w)}" aria-label="اسمع ${esc(x.w)}" title="اسمع الكلمة">${icon('play')}</button></span>`).join('')}</p>`
+   ${(()=>{const rows=missed?[...new Map(missed.map(x=>[x.w.toLowerCase(),x])).values()].slice(0,4).map(x=>pronSoundHTML((x.o||x.w).replace(/[’'\-]+$/,''),pronSim(pronNorm(x.w),pronNorm(x.said||''))>=.35?x.said:'')).filter(h=>h.includes('is-wrong')):[];return rows.length?`<div class="pron-sound-box"><p class="muted">الأصوات اللي محتاجة ضبط (أخضر اتسمع صح، أحمر ما اتسمعش):</p>${rows.join('')}</div>`:''})()}
+   ${missed&&missed.length?`<p class="pron-focus"><span>ركّز على:</span> ${[...new Map(missed.map(x=>[x.w.toLowerCase(),x])).values()].map(x=>{const disp=(x.o||x.w).replace(/[’'\-]+$/,'');return `<span class="pron-focus-chip"><span class="fr" lang="fr">${esc(disp)}</span><button type="button" class="ac-btn pron-focus-play" data-act="play" data-speak="${esc(disp)}" aria-label="اسمع ${esc(disp)}" title="اسمع الكلمة">${icon('play')}</button></span>`}).join('')}</p>`
     :'<p>كل الكلمات اتفهمت — جرّب اللي بعدها.</p>'}
   </div></div>`}
 /* Recognize once; pick the alternative scoring best for the target
@@ -3362,27 +3526,72 @@ function lessonPronItems(lv,u){
  (u.vocab||[]).slice(0,6).forEach(w=>items.push({fr:w.ex,ar:w.exAr,kind:'كلمة الدرس: '+w.fr,audio:''}));
  const seen=new Set();
  return items.filter(x=>x.fr&&!seen.has(x.fr)&&seen.add(x.fr))}
-/* Tricky sounds actually present in this lesson's words. */
-function lessonSounds(u){
+/* Tricky sounds actually present in this lesson's words.
+   build254 audit: defs were in nasal-first order and sliced to 5, so
+   every one of the 72 lessons showed the same an/en+on+in+u+ou chips
+   and gn/ill/ch/silent-final NEVER appeared; the ou example was
+   "oui" (/wi/, not /u/) in 11 lessons, and dialogue examples lost
+   their accents (pronWords). Now: rarest/hardest first, examples
+   keep accents, regexes exclude the false friends (oui, oin,
+   bien/chien, ville/mille, oignon, orchestre/technique, bus/tous). */
+function lessonSounds(lv,u){
+ const deep=deepUnit(lv,u.id);
+ const lines=[...(u.dialogue||[]).map(d=>d.fr),
+  ...((deep&&deep.dialogue)||[]).map(d=>d[1])];
  const words=[...(u.vocab||[]).map(w=>w.base||w.fr),
-  ...(u.dialogue||[]).flatMap(d=>pronWords(d.fr))];
- const has=(re)=>words.find(w=>re.test(pronNorm(w)));
+  ...lines.flatMap(fr=>fr.split(/[^A-Za-zÀ-ÿœŒ'’-]+/).filter(Boolean))];
+ const has=(re,skip)=>words
+  .filter(w=>!w.includes(' ')&&!(skip&&skip.test(pronNorm(w))))
+  .sort((a,b)=>Math.abs(a.length-7)-Math.abs(b.length-7))
+  .find(w=>re.test(pronNorm(w)));
  const defs=[
-  ['صوت أنفي an/en',/(an|en)(?![aeiouy])/,'آخره من المناخير ومش بيتنطق n لوحده'],
-  ['صوت أنفي on',/on(?![aeiouy])/,'زي an بس الشفايف مدوّرة'],
-  ['صوت أنفي in/ain',/(in|ain|ein)(?![aeiouy])/,'صوت أنفي خفيف'],
-  ['حرف u الضيق',/(?<![aeiouy])u(?![aeiouy])/,'غير ou — ضيّق شفايفك وقول «ي»'],
-  ['صوت ou',/ou/,'«و» واضحة'],
-  ['صوت oi',/oi/,'بيتنطق «وا»'],
   ['صوت gn',/gn/,'بيتنطق «ني»'],
-  ['صوت ill',/ill/,'بيتنطق «ي»'],
-  ['صوت ch',/ch/,'بيتنطق «ش»'],
-  ['حرف أخير صامت',/(t|d|s|x|p)$/,'آخر حرف غالبًا مش بيتنطق']];
- const out=[];
- defs.forEach(([name,re,tip])=>{const w=has(re);if(w)out.push({name,tip,ex:w})});
+  ['صوت ill',/ill/,'بيتنطق «ي»',/(^|-)ville$|^mille$|^tranquille$/],
+  ['صوت oi',/oi/,'بيتنطق «وا»',/^oignons?$|oin/],
+  ['صوت ch',/ch/,'بيتنطق «ش»',/^(orchestre|technique|chaos|psychologie)$/],
+  ['صوت أنفي in/ain',/(?<!o)(in|ain|ein)(?![aeiouy])/,'صوت أنفي خفيف'],
+  ['حرف u الضيق',/(?<![aeiouy])u(?![aeiouy])/,'غير ou — ضيّق شفايفك وقول «ي»',/^qu/],
+  ['صوت أنفي an/en',/(?<!i)(an|en)(?![aeiouy])/,'آخره من المناخير ومش بيتنطق n لوحده',/^monsieur$/],
+  ['صوت أنفي on',/on(?![aeiouy])/,'زي an بس الشفايف مدوّرة',/^monsieur$/],
+  ['صوت ou',/ou(?![aeiouy])/,'«و» واضحة'],
+  ['حرف أخير صامت',/(t|d|s|x|p)$/,'آخر حرف غالبًا مش بيتنطق',/^(bus|tous|fils|sens|mars|ours|os|sud|cap)$/]];
+ const found={};
+ defs.forEach(([name,re,tip,skip])=>{const w=has(re,skip);
+  if(w)found[name]={name,tip,
+   ex:w.replace(/[’'-]+$/,'').replace(/^./,c=>c.toLowerCase())}});
+ const lia=lines.map(fr=>/\b(les|des|nous|vous|ils|elles|mes|tes|ses|ces|deux|trois|mon|ton|son|un|en|on)\s+([aeiouyàâéèêîôùûh][A-Za-zÀ-ÿœŒ'’-]*)/i.exec(fr)).find(Boolean);
+ if(lia)found['ربط liaison']={name:'ربط liaison',
+  tip:'آخر حرف صامت بيتنطق مع الكلمة اللي بعدها',
+  ex:lia[1].toLowerCase()+' '+lia[2].toLowerCase()};
+ /* one chip per family (gn/ill/ch · oi/ou · a nasal · u ·
+    liaison/silent), rotating inside each family by unit so the
+    five chips are not the same five in every lesson */
+ const rot=a=>a.map((_,i)=>a[(i+u.id)%a.length]);
+ const pick=names=>names.map(n=>found[n]).find(Boolean);
+ const out=[pick(rot(['صوت gn','صوت ill','صوت ch'])),
+  pick(rot(['صوت oi','صوت ou'])),
+  pick(rot(['صوت أنفي in/ain','صوت أنفي an/en','صوت أنفي on'])),
+  found['حرف u الضيق'],
+  pick(rot(['ربط liaison','حرف أخير صامت']))].filter(Boolean);
+ for(const d of defs){if(out.length>=5)break;
+  if(found[d[0]]&&!out.includes(found[d[0]]))out.push(found[d[0]])}
  return out.slice(0,5)}
+/* Difficult sounds in one guided sentence, for the focus chips. */
+function pronFocusSounds(fr){
+ const want=['/ɲ/','/wɛ̃/','/œ̃/','/ɛ̃/','/ɑ̃/','/ɔ̃/','/y/','/ʒ/','/ʃ/',
+  '/wa/','/ɥ/','/ø/','/œ/','/sjɔ̃/','/ʁ/'];
+ const found=new Map();
+ for(const w of String(fr||'').split(/[^A-Za-zÀ-ÿœŒ'’-]+/).filter(Boolean))
+  for(const u of pronSoundUnits(w))
+   if(want.includes(u.s)&&!found.has(u.s))found.set(u.s,w.replace(/[’'-]+$/,''));
+ const out=want.filter(s=>found.has(s)).slice(0,3)
+  .map(s=>({name:s,tip:PRON_SOUND_TIPS[s]||'',ex:found.get(s)}));
+ const lia=/\b(les|des|nous|vous|ils|elles|mes|tes|ses|ces|deux|trois|mon|ton|son|un|en|on)\s+([aeiouyàâéèêîôùûh][A-Za-zÀ-ÿœŒ'’-]*)/i.exec(fr||'');
+ if(lia)out.unshift({name:'ربط liaison',tip:'آخر حرف صامت بيتنطق مع الكلمة اللي بعدها',
+  ex:lia[1].toLowerCase()+' '+lia[2].toLowerCase()});
+ return out.slice(0,3)}
 function lessonPronHTML(lv,u){
- const items=lessonPronItems(lv,u),sounds=lessonSounds(u);
+ const items=lessonPronItems(lv,u),sounds=lessonSounds(lv,u);
  if(!items.length)return'<p class="muted">تدريب النطق في مدرب النطق.</p>';
  return `<p class="muted">درّب نطقك على كلام الدرس نفسه: اسمع، كرر بصوت عالي، وخد نسبتك كلمة كلمة.</p>
  ${sounds.length?`<p class="pron-sounds">${sounds.map(x=>`<span class="pron-sound-chip" title="${esc(x.tip)}">${esc(x.name)} · <span class="fr" lang="fr">${esc(x.ex)}</span></span>`).join('')}</p>`:''}
@@ -3402,20 +3611,21 @@ function wireLessonPron(lv,u){
  /* a lazy/sync re-render reset to item 1, hiding the saved result
     for the item the learner was on (stage 251 kept the result) */
  const _lk=_lastPronResult.lessonKey.split('/');
- let idx=(_lk[0]===lv&&+_lk[1]===u.id&&+_lk[2]<items.length)?+_lk[2]:0,sr=null;
+ let idx=(_lk[0]===lv&&+_lk[1]===u.id&&+_lk[2]<items.length
+  &&items[+_lk[2]]&&_lastPronResult.lessonKey===lv+'/'+u.id+'/'+_lk[2]+'/'+items[+_lk[2]].fr)?+_lk[2]:0,sr=null;
  onRouteCleanup(()=>{try{if(sr&&sr._mfCancel)sr._mfCancel()}catch(e){}});
  const show=()=>{const cur=items[idx];
   $('#lpText').textContent=cur.fr;$('#lpAr').textContent=cur.ar||'';
   $('#lpMeta').textContent=cur.kind;
   $('#lpCount').textContent=`${idx+1} من ${items.length}`;
   $('#lpCtl').innerHTML=speakBtn(cur.fr,cur.audio,cur.fr);
-  $('#lpOut').innerHTML=_lastPronResult.lessonKey===lv+'/'+u.id+'/'+idx?_lastPronResult.lesson:''};
+  $('#lpOut').innerHTML=_lastPronResult.lessonKey===lv+'/'+u.id+'/'+idx+'/'+cur.fr?_lastPronResult.lesson:''};
  show();
  $('#lpNext').onclick=()=>{if(sr&&sr._mfCancel)sr._mfCancel();_lastPronResult.lesson='';_lastPronResult.lessonKey='';idx=(idx+1)%items.length;stopAudio();show()};
  $('#lpPrev').onclick=()=>{if(sr&&sr._mfCancel)sr._mfCancel();_lastPronResult.lesson='';_lastPronResult.lessonKey='';idx=(idx-1+items.length)%items.length;stopAudio();show()};
  btn.onclick=()=>{if(sr&&sr._mfCancel)sr._mfCancel();_lastPronResult.lesson='';_lastPronResult.lessonKey='';sr=pronRecognize(btn,$('#lpOut'),items[idx].fr,best=>{
   pronSaveScore(best.sc.pct);
-  _lastPronResult.lessonKey=lv+'/'+u.id+'/'+idx;
+  _lastPronResult.lessonKey=lv+'/'+u.id+'/'+idx+'/'+items[idx].fr;
   _lastPronResult.lesson=pronResultHTML(best.sc,best.said,best.conf);
   $('#lpOut').innerHTML=_lastPronResult.lesson;
   if(best.sc.pct>=75)addPronXP(10,'لنطق واضح '+best.sc.pct+'%');
@@ -3581,6 +3791,18 @@ function viewPronunciation(modeArg){let sr=null;
     re-render/reload after scoring can never bounce back to guided. */
  let pronMode=modeArg==='free'?'free':'guided';
  let level=state.placement||'A1',idx=0;
+ /* build254 audit: guided sentences are the deep dialogues; loading
+    only core made the set depend on which routes ran before */
+ const pronReady=lv=>lv==='base'||(coreReady(lv)
+  &&(lazyReady('deep'+lv)||_pronDeepFailed[lv]));
+ const pronLoad=async lv=>{if(lv==='base')return true;
+  const[coreOk,deepOk]=await Promise.all([loadCore(lv),
+   _pronDeepFailed[lv]?Promise.resolve(false):loadLazy('deep'+lv)]);
+  if(coreOk&&!deepOk)_pronDeepFailed[lv]=true;
+  return coreOk};
+ if(pronMode==='guided'&&!pronReady(level)){
+  main.innerHTML='<section class="skeleton-page" role="status" aria-label="بنجهّز جمل النطق"><div class="skeleton skeleton-title"></div><div class="skeleton skeleton-card"></div><p class="muted">بنجهّز جمل النطق…</p></section>';
+  const hash=location.hash;pronLoad(level).then(ok=>{if(location.hash===hash&&ok)router()});return}
  if(!coreReady(level)){main.innerHTML='<section class="skeleton-page" role="status" aria-label="بنجهّز جمل النطق"><div class="skeleton skeleton-title"></div><div class="skeleton skeleton-card"></div><p class="muted">بنجهّز جمل النطق…</p></section>';
   const hash=location.hash;loadCore(level).then(ok=>{if(location.hash===hash&&ok)router()});return}
  onRouteCleanup(()=>{try{if(sr&&sr._mfCancel)sr._mfCancel()}catch(e){}});
@@ -3614,6 +3836,7 @@ function viewPronunciation(modeArg){let sr=null;
  <div class="pron-sentence"><p class="muted" id="pronMeta"></p>
  <p class="fr serif" lang="fr" id="pronText"></p>
  <p class="muted" id="pronAr"></p>
+ <p class="pron-sounds" id="pronSounds"></p>
  <p class="pron-audio"><span id="pronCtl"></span></p></div>
  <p class="pron-nav"><button type="button" class="btn ghost" id="pronPrev">→ اللي قبلها</button>
  <span id="pronCount" aria-live="polite"></span>
@@ -3629,19 +3852,21 @@ function viewPronunciation(modeArg){let sr=null;
   $('#pronMeta').textContent=level==='base'?'جمل الأساسيات':`${level} · ${cur.unit}`;
   $('#pronCount').textContent=`${idx+1} من ${list.length}`;
   $('#pronCtl').innerHTML=speakBtn(cur.fr,cur.audio,cur.fr);
-  const out=$('#srOut');if(out)out.innerHTML=_lastPronResult.guidedKey===level+'/'+idx?_lastPronResult.guided:''};
+  const snd=$('#pronSounds');
+  if(snd)snd.innerHTML=pronFocusSounds(cur.fr).map(x=>`<span class="pron-sound-chip" title="${esc(x.tip)}">${esc(x.name)} · <span class="fr" lang="fr">${esc(x.ex)}</span></span>`).join('');
+  const out=$('#srOut');if(out)out.innerHTML=_lastPronResult.guidedKey===level+'/'+idx+'/'+cur.fr?_lastPronResult.guided:''};
  show();
  if(_lastPronResult.free)$('#freeOut').innerHTML=_lastPronResult.free;
  $$('[data-pron-lv]').forEach(btn=>btn.onclick=async()=>{cancelSr();_lastPronResult.guided='';_lastPronResult.guidedKey='';level=btn.dataset.pronLv;idx=0;
   $$('[data-pron-lv]').forEach(x=>x.setAttribute('aria-pressed',String(x===btn)));stopAudio();
-  if(level!=='base'&&!coreReady(level)){toast('بنجهّز جمل '+level+'…');
-   if(!await loadCore(level)){toast('جمل المستوى ده ما اتحمّلتش — جرّب تاني');return}}
+  if(!pronReady(level)){toast('بنجهّز جمل '+level+'…');
+   if(!await pronLoad(level)){toast('جمل المستوى ده ما اتحمّلتش — جرّب تاني');return}}
   if(location.hash.startsWith('#/pronunciation'))show()});
  $('#pronNext').onclick=()=>{const n=pronSentences(level).length;if(!n)return;cancelSr();_lastPronResult.guided='';_lastPronResult.guidedKey='';idx=(idx+1)%n;stopAudio();show()};
  $('#pronPrev').onclick=()=>{const n=pronSentences(level).length;if(!n)return;cancelSr();_lastPronResult.guided='';_lastPronResult.guidedKey='';idx=(idx-1+n)%n;stopAudio();show()};
  $('#srBtn').onclick=()=>{const cur=current();if(!cur)return;cancelSr();_lastPronResult.guided='';_lastPronResult.guidedKey='';sr=pronRecognize($('#srBtn'),$('#srOut'),cur.fr,best=>{
   pronSaveScore(best.sc.pct);
-  _lastPronResult.guidedKey=level+'/'+idx;
+  _lastPronResult.guidedKey=level+'/'+idx+'/'+cur.fr;
   _lastPronResult.guided=pronResultHTML(best.sc,best.said,best.conf);
   $('#srOut').innerHTML=_lastPronResult.guided;
   if(best.sc.pct>=75)addPronXP(10,'لنطق واضح '+best.sc.pct+'%');
@@ -3670,7 +3895,9 @@ function viewPronunciation(modeArg){let sr=null;
   $('#pronFree').hidden=!free;$('#pronGuided').hidden=free;stopAudio();
   const h=free?'#/pronunciation/free':'#/pronunciation';
   if(location.hash!==h)history.replaceState(null,'',h);
-  if(free)await freeLoadUI()};
+  if(free)await freeLoadUI();
+  else if(!pronReady(level)){toast('بنجهّز جمل '+level+'…');
+   if(await pronLoad(level)&&location.hash.startsWith('#/pronunciation'))show()}};
  $$('[data-pron-mode]').forEach(tab=>{tab.onclick=()=>setPronMode(tab.dataset.pronMode);
   tab.onkeydown=e=>{const tabs=$$('[data-pron-mode]'),i=tabs.indexOf(tab);
    const rtl=document.documentElement.dir!=='ltr';
@@ -3769,16 +3996,22 @@ function viewProfile(){
   waitForAuth(A,'#/profile');return}
  const dev=A.isDev(u),verified=A.isVerified(u),done=Object.keys(state.done).length;
  const photo=A.photo();
- const bio=(A.profileData&&A.profileData()&&A.profileData().bio)||(()=>{try{return localStorage.getItem('mf.bio')||''}catch(e){return ''}})();
+ const pd=A.profileData&&A.profileData();
+ /* public name/bio are authoritative once loaded — the Auth
+    displayName and the mf.bio cache can both be stale from another
+    device, and a deliberately cleared bio ('') must not fall back
+    to the stale cache and resurrect on the next save */
+ const profileName=(pd&&pd.name)||u.displayName||'';
+ const bio=pd?(pd.bio||''):(()=>{try{return localStorage.getItem('mf.bio')||''}catch(e){return ''}})();
  const vstat=A.verifyStatus();
  main.innerHTML=`<div class="tt-profile">
   <div class="tt-head">
    <label class="tt-ava-wrap" title="غيّر صورتك">
-    ${profileAvatarHTML(photo,u.displayName,'tt-ava')}
+    ${profileAvatarHTML(photo,profileName,'tt-ava')}
     <span class="tt-ava-edit" aria-hidden="true">${icon('pen')}</span>
     <input type="file" id="profilePhoto" accept="image/*" aria-label="غيّر صورتك" style="position:absolute;inset:0;opacity:0;cursor:pointer">
    </label>
-   <h1 class="tt-name">${esc(u.displayName||'طالب MF')}${verified?' <span class="verified-badge" title="حساب موثّق" aria-label="حساب موثّق"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#1d9bf0" d="M12 1.7l2.5 2 3.1-.5 1 3 3 1-.5 3.1 2 2.5-2 2.5.5 3.1-3 1-1 3-3.1-.5-2.5 2-2.5-2-3.1.5-1-3-3-1 .5-3.1-2-2.5 2-2.5-.5-3.1 3-1 1-3 3.1.5z"/><path fill="#fff" d="m10.6 15.6-3-3 1.4-1.4 1.6 1.6 4.4-4.4 1.4 1.4z"/></svg></span>':''}</h1>
+   <h1 class="tt-name">${esc(profileName||'طالب MF')}${verified?' <span class="verified-badge" title="حساب موثّق" aria-label="حساب موثّق"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#1d9bf0" d="M12 1.7l2.5 2 3.1-.5 1 3 3 1-.5 3.1 2 2.5-2 2.5.5 3.1-3 1-1 3-3.1-.5-2.5 2-2.5-2-3.1.5-1-3-3-1 .5-3.1-2-2.5 2-2.5-.5-3.1 3-1 1-3 3.1.5z"/><path fill="#fff" d="m10.6 15.6-3-3 1.4-1.4 1.6 1.6 4.4-4.4 1.4 1.4z"/></svg></span>':''}</h1>
    ${dev?`<p class="dev-pill-row">${devPillHTML()}</p>`:''}
    ${bio?`<div class="profile-bio-card"><p class="tt-bio">${esc(bio)}</p></div>`:''}
    <div class="tt-stats" aria-label="ملخص تقدمك">
@@ -3797,7 +4030,7 @@ function viewProfile(){
    <form class="profile-form" id="profileForm">
     <label for="profileName">الاسم اللي يظهر للناس</label>
     <div class="profile-edit-row">
-     <input id="profileName" type="text" maxlength="60" autocomplete="name" value="${esc(u.displayName||'')}">
+     <input id="profileName" type="text" maxlength="60" autocomplete="name" value="${esc(profileName)}">
     </div>
     <div class="bio-editor">
      <div class="bio-editor-head"><label for="profileBio">نبذة عنك (بايو)</label><span class="bio-count" id="bioCount" aria-live="polite">${bio.length}/300</span></div>
@@ -3807,6 +4040,7 @@ function viewProfile(){
    </form>
    ${verified?'':`<div class="tt-verify">
      ${vstat==='pending'?'<p class="tt-verify-status">طلب التوثيق بتاعك قيد المراجعة.</p>'
+      :vstat==='approved'?'<p class="tt-verify-status">طلب التوثيق اتوافق عليه.</p><button type="button" class="btn gold" id="requestVerify">إكمال التوثيق</button>'
       :'<button type="button" class="btn gold" id="requestVerify">طلب توثيق</button>'}
     </div>`}
    ${dev?'<div id="adminReports"><h3 class="title">بلاغات المحادثات</h3><p class="muted">بنحمّل البلاغات…</p></div><div id="adminVerify"><h3 class="title">طلبات التوثيق</h3><p class="muted">بنحمّل الطلبات…</p></div><div id="adminGrads"><h3 class="title">طلبات خريجو MF</h3><p class="muted">بنحمّل الطلبات…</p></div>':''}
@@ -3848,11 +4082,15 @@ function viewProfile(){
    img.onerror=()=>{URL.revokeObjectURL(url);toast('الصورة دي ما اتفتحتش، جرب غيرها')};
    img.src=url}};
  const rv=$('#requestVerify');
- if(rv)rv.onclick=()=>{rv.disabled=true;rv.textContent='بيتبعت…';
+ if(rv)rv.onclick=()=>{const old=rv.textContent;rv.disabled=true;rv.textContent='بيتبعت…';
   A.requestVerification().then(()=>{if(location.hash==='#/profile')router()})
-   .catch(()=>{rv.disabled=false;rv.textContent='طلب توثيق';toast('الطلب ما اتبعتش، جرب تاني')})};
- if(!verified&&!vstat&&A.refreshVerify)
-  A.refreshVerify().then(st=>{if(st&&location.hash==='#/profile')router()}).catch(()=>{});
+   .catch(()=>{rv.disabled=false;rv.textContent=old;toast('الطلب ما اتبعتش، جرب تاني')})};
+ /* re-check on every profile visit while unverified: an approval
+    that landed mid-session used to stay "قيد المراجعة" until a
+    full reload. Re-render only when something actually changed. */
+ if(!verified&&A.refreshVerify)
+  A.refreshVerify().then(st=>{if(location.hash==='#/profile'
+    &&(st!==vstat||A.isVerified(u)))router()}).catch(()=>{});
  if(dev&&A.listVerifyRequests){
   A.listVerifyRequests().then(list=>{
    const box=$('#adminVerify');if(!box)return;
@@ -4563,6 +4801,7 @@ function viewPublicProfile(uid){
    ${p.developer?`<p class="dev-pill-row">${devPillHTML()}</p>`:''}
    <p class="dev-pill-row" id="mentorPill" hidden></p>
    ${p.bio?`<div class="profile-bio-card"><p class="tt-bio">${esc(p.bio)}</p></div>`:''}
+   ${p.developer?devSocialsHTML():''}
    </div></div>`;
   if(A.isMentor)A.isMentor(uid).then(lv=>{const el=$('#mentorPill');
    if(el&&lv&&location.hash==='#/u/'+uid){el.hidden=false;
@@ -4745,7 +4984,7 @@ function viewGames(){let level=state.placement||'A1';
  ${LEVELS.map(l=>`<button type="button" data-game-lv="${l}" aria-pressed="${l===level}">${l}</button>`).join('')}
  </div>
  <div class="card"><h3>${icon('game','section-icon')} لعبة الذاكرة: طابق الكلمة بمعناها</h3>
- <p class="muted">النقاط: <strong id="memScore">0</strong>/6</p>
+ <p class="muted">النقاط: <strong id="memScore">0</strong>/6 · أخطاء: <strong id="memMiss">0</strong> (كل خطأ ينقّص XP الفوز)</p>
  <div id="memGrid"></div>
  <p><button class="btn small ghost" id="memRestart">لعبة جديدة</button></p></div>
  <div class="card" style="margin-top:1rem"><h3>${icon('headphones','section-icon')} لعبة السمع: سمعت إيه؟</h3>
@@ -4759,59 +4998,120 @@ function viewGames(){let level=state.placement||'A1';
  <button class="btn gold" id="dictBtn">ابدأ لعبة الإملاء</button><div id="dictBox"></div></div>
  <div class="card" style="margin-top:1rem"><h3>${icon('zap','section-icon')} تحدي السرعة</h3><p>10 أسئلة مفردات، جاوب بسرعة ودقة.</p>
  <button class="btn gold" id="speedBtn">ابدأ التحدي</button><div id="speedBox"></div></div>`;
- const pool=()=>[...new Map(levelWords(level).map(w=>[w.fr,w])).values()]; /* dedupe twin fr: memory pairs/questions */
- const gameReady=n=>{if(pool().length>=n)return true;
+ /* Games audit: dedupe twin entries beyond exact fr — curly vs
+    straight apostrophe (l’immigration/l'immigration) and same
+    base+meaning under le/une both dealt the same word twice. */
+ const pool=()=>{const seen=new Set(),out=[];
+  for(const w of levelWords(level)){
+   const k1='f:'+String(w.fr).toLowerCase().replace(/[’‘]/g,"'").replace(/\s+/g,' ').trim(),
+    k2='b:'+String(w.base||'').toLowerCase().replace(/[’‘]/g,"'")+'|'+w.ar;
+   if(seen.has(k1)||seen.has(k2))continue;seen.add(k1);seen.add(k2);out.push(w)}
+  return out};
+ let gamesLoading=false;
+ const gameReady=n=>{if(!gamesLoading&&pool().length>=n)return true;
   toast('كلمات المستوى ده لسه بتتحمّل — استنى لحظة وجرّب تاني');return false};
+ /* Hidden-answer audio goes through the JS registry (stage 95),
+    never data-speak: dictation's exact spelling sat in the DOM. */
+ const hiddenSpeak=w=>audioCtl(`data-exaudio="${_reg({t:w.base,a:w.audio||''})}"`);
  const startMemory=()=>{if(pool().length<6){$('#memGrid').innerHTML='<p class="muted">كلمات المستوى ده لسه بتتحمّل…</p>';return}
-  const words=sample([...new Map(pool().map(w=>[w.ar,w])).values()],6); /* distinct meanings */
+  const distinct=[...new Map(pool().map(w=>[w.ar,w])).values()];
+  /* distinct meanings, and no pair whose meanings contain each
+     other (الطفل/الطفل الرضيع dealt an ambiguous match) */
+  let words=sample(distinct,6);
+  for(let t=0;t<24&&words.some((x,i)=>words.some((y,j)=>j>i&&optAmbiguous(x.ar,y.ar)));t++)
+   words=sample(distinct,6);
   const cards=shuffle(words.flatMap((w,wi)=>[{t:w.fr,k:wi},{t:w.ar,k:wi}])); /* pair by index: homonyms share fr */
-  $('#memScore').textContent='0';
-  $('#memGrid').innerHTML=cards.map((c,i)=>`<button type="button" class="opt mem-cell" data-k="${esc(c.k)}" data-i="${i}" aria-label="بطاقة ذاكرة ${i+1} من ${cards.length} — مقفولة">؟</button>`).join('');
-  let open=[],score=0,lock=false;
+  $('#memScore').textContent='0';$('#memMiss').textContent='0';
+  /* pair key stays in the closure, not data-k in the DOM */
+  $('#memGrid').innerHTML=cards.map((c,i)=>`<button type="button" class="opt mem-cell" data-i="${i}" aria-label="بطاقة ذاكرة ${i+1} من ${cards.length} — مقفولة">؟</button>`).join('');
+  let open=[],score=0,miss=0,lock=false;
   $$('#memGrid .opt').forEach((btn,i)=>btn.onclick=()=>{if(lock||btn.disabled||open.includes(btn))return;
    btn.textContent=cards[i].t;
    btn.setAttribute('aria-label',`بطاقة ذاكرة ${i+1}: ${cards[i].t}`);open.push(btn);
    if(open.length===2){const[a,b]=open;open=[];
-    if(a.dataset.k===b.dataset.k){const kb=document.activeElement===b&&b.matches(':focus-visible');
+    if(cards[+a.dataset.i].k===cards[+b.dataset.i].k){const kb=document.activeElement===b&&b.matches(':focus-visible');
      a.disabled=b.disabled=true;a.classList.add('right');b.classList.add('right');
      [a,b].forEach(x=>x.setAttribute('aria-label',x.getAttribute('aria-label')+' — اتطابقت'));
      score++;$('#memScore').textContent=score;beep(true);
      if(kb){const nxt=$$('#memGrid .opt:not(:disabled)')[0];if(nxt)nxt.focus()}
-     const w=words[+a.dataset.k];if(w)speak(w.base,false,w.audio);
-     if(score===6)addGameXP(30,'للفوز في لعبة الذاكرة','كسبت لعبة الذاكرة!')}
-    else{lock=true;beep(false);setTimeout(()=>{[a,b].forEach(x=>{x.textContent='؟';
+     const w=words[cards[+a.dataset.i].k];if(w)speak(w.base,false,w.audio);
+     /* Games audit: flat 30 XP was guaranteed by flipping every
+        card (optimal recall, zero vocab: ~3.2 mismatches) — two
+        brute-force games farmed the whole daily cap. XP now
+        scales with mistakes; knowing the meanings pays full. */
+     if(score===6)addGameXP(Math.max(10,30-4*miss),'للفوز في لعبة الذاكرة','كسبت لعبة الذاكرة!')}
+    else{lock=true;miss++;$('#memMiss').textContent=miss;beep(false);setTimeout(()=>{[a,b].forEach(x=>{x.textContent='؟';
       x.setAttribute('aria-label',`بطاقة ذاكرة ${+x.dataset.i+1} من ${cards.length} — مقفولة`)});lock=false},800)}}})};
  startMemory();
- $('#memRestart').onclick=startMemory;
- $$('[data-game-lv]').forEach(b=>b.onclick=async()=>{const lv=b.dataset.gameLv;level=lv;await Promise.all([loadCore(lv),loadLazy('deep'+lv)]); /* chosen level core+deep */
-  if(level!==lv||location.hash!=='#/games')return; /* round-18: rapid level taps raced */
+ $('#memRestart').onclick=()=>{if(gameReady(6))startMemory()};
+ $$('[data-game-lv]').forEach(b=>b.onclick=async()=>{const lv=b.dataset.gameLv;level=lv;
+  /* Games audit: clear at once and block starts while loading —
+     the old game stayed playable against the new level (dictation
+     best was written to the new level), and a failed load left
+     "loading…" forever with no error. */
+  gamesLoading=true;
   $$('[data-game-lv]').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));
-  startMemory();$('#listenBox').innerHTML='';$('#genderBox').innerHTML='';$('#speedBox').innerHTML='';
-  $('#dictBox').innerHTML='';showDictBest()});
- $('#listenBtn').onclick=()=>{if(!gameReady(10))return;const words=sample(pool(),10);
-  const ex=words.map(w=>{const opts=optsFor(w.ar,pool().map(x=>x.ar));
-   return{q:`اسمع الكلمة واختار معناها: ${speakBtn(w.base,w.audio)}`,
+  $('#memGrid').innerHTML='<p class="muted">كلمات المستوى ده بتتحمّل…</p>';
+  $('#listenBox').innerHTML='';$('#genderBox').innerHTML='';$('#speedBox').innerHTML='';
+  $('#dictBox').innerHTML='';showDictBest();
+  const oks=await Promise.all([loadCore(lv),loadLazy('deep'+lv)]); /* chosen level core+deep */
+  if(level!==lv||location.hash!=='#/games')return; /* round-18: rapid level taps raced */
+  gamesLoading=false;
+  if(!oks.every(Boolean)||pool().length<10){
+   $('#memGrid').innerHTML='<p class="muted">كلمات المستوى ده ما اتحمّلتش — اتأكد من النت ودوس على المستوى تاني.</p>';
+   toast('كلمات المستوى ده ما اتحمّلتش — اتأكد من النت وجرّب تاني');return}
+  startMemory()});
+ $('#listenBtn').onclick=()=>{if(!gameReady(10))return;const p=pool(),words=sample(p,10);
+  const ipaK=w=>String(w.ipa||'').replace(/[\/\[\].ˈˌ ]/g,'');
+  const ex=words.map(w=>{
+   /* Games audit: a homophone's meaning is a second defensible
+      answer to a heard word (C2: 2.4% of questions, mostly
+      phrase entries whose IPA covers only the head word). */
+   const sib=new Set(p.filter(x=>x!==w&&ipaK(x)&&ipaK(x)===ipaK(w)
+     &&x.base.toLowerCase()!==w.base.toLowerCase()).map(x=>x.ar));
+   const opts=optsFor(w.ar,p.map(x=>x.ar).filter(a=>!sib.has(a)));
+   return{q:`اسمع الكلمة واختار معناها: ${hiddenSpeak(w)}`,
     options:opts,answer:opts.indexOf(w.ar),
     why:`الكلمة هي «${w.fr}» ومعناها: ${w.ar}.`}});
   $('#listenBox').innerHTML=ex.map(exerciseHTML).join('');
   wireExercises($('#listenBox'),ex,c=>addGameXP(c*3,'للعبة السمع'))};
- $('#genderBtn').onclick=()=>{const gw=pool().filter(w=>w.gender==='مذكر'||w.gender==='مؤنث');if(gw.length<10){toast('كلمات المستوى ده لسه بتتحمّل — استنى لحظة وجرّب تاني');return}const words=sample(gw,10);
+ /* Games audit: single-word nouns only (B2 was 63% phrases whose
+    agreeing adjective gives the gender away), no epicene person
+    nouns (une élève/artiste/juge is equally correct), and a
+    balanced 5+5 deal — pools skew up to 60% masculine (A2), so
+    always answering مذكر paid ~18 XP/game with zero knowledge. */
+ const GENDER_SKIP=new Set(['élève','artiste','touriste','collègue','partenaire','adulte','juge','ministre','journaliste','secrétaire','enfant','membre','violet','argenté','implicite']);
+ $('#genderBtn').onclick=()=>{if(gamesLoading){toast('كلمات المستوى ده لسه بتتحمّل — استنى لحظة وجرّب تاني');return}
+  const gw=pool().filter(w=>(w.gender==='مذكر'||w.gender==='مؤنث')
+   &&w.base&&!w.base.includes(' ')&&!GENDER_SKIP.has(w.base.toLowerCase()));
+  const masc=gw.filter(w=>w.gender==='مذكر'),fem=gw.filter(w=>w.gender==='مؤنث');
+  if(masc.length<5||fem.length<5){toast('كلمات المستوى ده لسه بتتحمّل — استنى لحظة وجرّب تاني');return}
+  const words=shuffle([...sample(masc,5),...sample(fem,5)]);
   const ex=words.map(w=>{const bare=w.fr.replace(/^(le |la |les |l['’]|un |une |des )/,'' );
    return{q:`<span class="fr" lang="fr"><strong>${esc(bare)}</strong></span> (${esc(w.ar)}) — مذكر ولا مؤنث؟ ${speakBtn(w.base,w.audio)}`,
     options:['مذكر (le)','مؤنث (la)'],answer:w.gender==='مذكر'?0:1,
     why:`الصواب: «${w.fr}» — ${w.gender}. احفظ الكلمة دايمًا مع أداتها.`}});
   $('#genderBox').innerHTML=ex.map(exerciseHTML).join('');
-  wireExercises($('#genderBox'),ex,c=>addGameXP(c*3,'للعبة المذكر والمؤنث'))};
+  /* binary choice: guessing alone expects half right, so it pays
+     2 XP/correct (max 20), not the 3 of 4-option/dictation games */
+  wireExercises($('#genderBox'),ex,c=>addGameXP(c*2,'للعبة المذكر والمؤنث'))};
  const showDictBest=()=>{const gb=store.get('gameBest',{}),b=(gb&&typeof gb==='object'&&!Array.isArray(gb)?gb:{})['dict-'+level];
   $('#dictBest').textContent=b!=null?`أحسن نتيجة ليك في ${level}: ${b}/10.`:'لسه ما لعبتش المستوى ده.'};
  showDictBest();
- $('#dictBtn').onclick=()=>{const dw=pool().filter(w=>w.base&&w.base.length<=20);if(dw.length<10){toast('كلمات المستوى ده لسه بتتحمّل — استنى لحظة وجرّب تاني');return}const words=sample(dw,10);
+ /* Games audit: single words only — B2 dictation was 48% phrases
+    (up to 20 chars, incl. «émission de co2») under a "write the
+    word" prompt, vs 4% at A1: difficulty swung by level data,
+    not by level. Every level keeps 760+ single words. */
+ $('#dictBtn').onclick=()=>{if(gamesLoading){toast('كلمات المستوى ده لسه بتتحمّل — استنى لحظة وجرّب تاني');return}
+  const dw=pool().filter(w=>w.base&&w.base.length<=20&&!w.base.includes(' '));
+  if(dw.length<10){toast('كلمات المستوى ده لسه بتتحمّل — استنى لحظة وجرّب تاني');return}
+  const dictLevel=level,words=sample(dw,10);
   const ex=words.map(w=>({type:'input',
-   q:`اسمع واكتب الكلمة بالفرنساوي (معناها: ${esc(w.ar)}): ${speakBtn(w.base,w.audio)}`,
+   q:`اسمع واكتب الكلمة بالفرنساوي (معناها: ${esc(w.ar)}): ${hiddenSpeak(w)}`,
    accept:[w.base,w.fr],why:`الكلمة هي «${w.fr}» ${w.ipa||''} ومعناها: ${w.ar}.`}));
   $('#dictBox').innerHTML=ex.map(exerciseHTML).join('');
   wireExercises($('#dictBox'),ex,c=>{const gb=store.get('gameBest',{}),best=(gb&&typeof gb==='object'&&!Array.isArray(gb))?gb:{};
-   if(c>(best['dict-'+level]??-1)){best['dict-'+level]=c;store.set('gameBest',best)}
+   if(c>(best['dict-'+dictLevel]??-1)){best['dict-'+dictLevel]=c;store.set('gameBest',best)}
    $('#dictBox').insertAdjacentHTML('beforeend',
     `<div class="card" style="text-align:center"><h3>نتيجة الإملاء: ${c}/10</h3><p class="muted">${c>=8?'ودنك وإملاؤك ممتازين في المستوى ده.':c>=5?'كويس — راجع الكلمات اللي غلطت فيها فوق واسمعها تاني.':'اسمع كل كلمة ببطء (زر «بطيء») واكتبها تاني، هتتحسن بسرعة.'}</p></div>`);
    showDictBest();addGameXP(c*3,'للعبة الإملاء')})};

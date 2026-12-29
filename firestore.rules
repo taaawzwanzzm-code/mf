@@ -83,14 +83,26 @@ service cloud.firestore {
       // the only list query in the client is the developer lookup.
       allow get: if true;
       allow list: if resource.data.get('developer', false) == true;
+      // An owner whose verification was approved may restore
+      // verified=true if the public doc lost it (partial account
+      // deletion / manual removal) — never without an approved
+      // request, so this is not self-verification.
+      function approvedVerify() {
+        return exists(/databases/$(database)/documents/mf_verify_requests/$(uid))
+          && get(/databases/$(database)/documents/mf_verify_requests/$(uid))
+               .data.get('status', '') == 'approved';
+      }
       allow create: if publicOk() && (isAdmin()
         || (isOwner(uid)
-            && request.resource.data.get('verified', false) == false
+            && (request.resource.data.get('verified', false) == false
+                || approvedVerify())
             && request.resource.data.get('developer', false) == false));
       allow update: if publicOk() && (isAdmin()
         || (isOwner(uid)
-            && request.resource.data.get('verified', false)
-                == resource.data.get('verified', false)
+            && (request.resource.data.get('verified', false)
+                  == resource.data.get('verified', false)
+                || (request.resource.data.get('verified', false) == true
+                    && approvedVerify()))
             && request.resource.data.get('developer', false)
                 == resource.data.get('developer', false)));
       // Round-15: owner may delete own public doc (account deletion)

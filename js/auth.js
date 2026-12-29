@@ -17,6 +17,11 @@ var publicProfile=null, verifyStatus=null, graduateProfile=null;
 function FS(){return authMod.fs}
 function isDev(u){return !!(u&&u.email&&u.emailVerified&&u.email.toLowerCase()===DEV_EMAIL)}
 function isVerified(u){return isDev(u)||!!(publicProfile&&publicProfile.verified)}
+/* The public profile name is the name the user chose to show; the
+   Auth displayName can be stale on a device that has not refreshed
+   since the name was edited elsewhere. Public wins everywhere. */
+function displayName(){return (publicProfile&&publicProfile.name)
+  ||(user&&user.displayName)||''}
 var CROWN='<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M3 8.5 7.2 12 12 5l4.8 7L21 8.5 19.4 18H4.6L3 8.5Zm1.8 11h14.4v2H4.8v-2Z"/></svg>';
 function devPillHTML(){return '<span class="dev-pill" title="مطوّر MF">'+CROWN+'<span>المطوّر</span></span>'}
 function devCrownHTML(){return '<span class="dev-crown" title="المطوّر">'+CROWN+'</span>'}
@@ -51,10 +56,15 @@ function loadPublicProfile(){
       publicProfile={name:String(u.displayName||'').slice(0,100),photo:u.photoURL||'',bio:'',verified:isDev(u),developer:isDev(u)};
       return FS().setDoc(publicRef(uid),publicProfile,{merge:true}).then(()=>{return publicProfile});
     }
-    /* Keep public name/photo fresh, never email. Dev stays verified.
-       A custom photo (data:) is never overwritten by the Google one;
-       if this device has it cached but the doc lost it, restore it. */
-    var patch={name:String(u.displayName||publicProfile.name||'').slice(0,100)};
+    /* Never email. Dev stays verified. A custom photo (data:) is
+       never overwritten by the Google one; if this device has it
+       cached but the doc lost it, restore it. The public name is
+       NOT refreshed from Auth: a stale Auth displayName on this
+       device used to overwrite a newer name edited elsewhere —
+       only fill it when the public doc has none. */
+    var patch={};
+    if(!publicProfile.name&&u.displayName)
+      patch.name=String(u.displayName).slice(0,100);
     var cached=cachedPhoto(uid);
     if(publicProfile.photo&&publicProfile.photo.indexOf('data:')===0)cachePhoto(uid,publicProfile.photo);
     else if(cached)patch.photo=cached;
@@ -64,14 +74,41 @@ function loadPublicProfile(){
     publicProfile=Object.assign({},publicProfile,patch);
     if(!changed)return publicProfile; /* no Firestore write on plain entry */
     return FS().setDoc(publicRef(uid),patch,{merge:true}).then(()=>{return publicProfile});
-  }).then(()=>{if(publicProfile)flag('mf.bio',publicProfile.bio||null);render();return publicProfile}).catch(()=>{return publicProfile});
+  }).then(()=>{if(publicProfile){flag('mf.bio',publicProfile.bio||null);
+      if(publicProfile.name)flag('mf.displayName',publicProfile.name)}
+    render();return publicProfile}).catch(()=>{return publicProfile});
 }
-function loadVerifyStatus(){
+/* An approved request whose public doc lost verified (partial
+   account deletion, manual doc removal) used to be a dead end:
+   requestVerification returned 'verified' without restoring it,
+   and the admin queue only lists pending. Restore it — the rules
+   allow the owner to set verified=true ONLY when an approved
+   request exists, so this cannot self-verify. */
+function ensureVerified(){
+  if(isVerified(user)){verifyStatus=null;return Promise.resolve('verified')}
+  var uid=user.uid;
+  return loadPublicProfile().then(()=>{
+    if(!user||user.uid!==uid)throw new Error('signed-out');
+    if(isVerified(user)){verifyStatus=null;return 'verified'}
+    return FS().setDoc(publicRef(uid),{verified:true},{merge:true})
+      .then(()=>{if(publicProfile)publicProfile.verified=true;
+        else publicProfile={name:displayName(),verified:true};
+        verifyStatus=null;render();return 'verified'});
+  });
+}
+function loadVerifyStatus(recheck){
   if(!user||!authMod||isVerified(user))return Promise.resolve(verifyStatus);
   var uid=user.uid;
   return FS().getDoc(FS().doc(authMod.db,'mf_verify_requests',uid))
     .then(snap=>{if(!user||user.uid!==uid)return verifyStatus;
-      verifyStatus=snap.exists()?(snap.data().status||'pending'):null;return verifyStatus})
+      verifyStatus=snap.exists()?(snap.data().status||'pending'):null;
+      if(verifyStatus==='approved')
+        return ensureVerified().catch(()=>{verifyStatus='approved';return verifyStatus});
+      /* approval writes the public doc first, the request second:
+         a pending request can already mean a verified profile */
+      if(recheck&&verifyStatus==='pending')
+        return loadPublicProfile().then(()=>{return verifyStatus});
+      return verifyStatus})
     .catch(()=>{return verifyStatus});
 }
 function $(s){return document.querySelector(s)}
@@ -106,15 +143,15 @@ function boot(){
           flag('mf.customPhoto.'+prevUid,null);
           /* round-27: the 18+ declaration is per person, not per
              device — a different account must declare for itself */
-          ['mf.state','mf.pron','mf.gameBest','mf.srsDir','mf.srsDone','mf.srsDoneDay','mf.bio','mf.ageConsent18','mf.authRedirect'].forEach(k=>{flag(k,null)});
+          ['mf.state','mf.pron','mf.gameBest','mf.srsDir','mf.srsDone','mf.srsDoneDay','mf.bio','mf.displayName','mf.ageConsent18','mf.authRedirect'].forEach(k=>{flag(k,null)});
           try{window.dispatchEvent(new CustomEvent('mf:state-synced'))}catch(e){}
         }
         flag('mf.lastUid',u.uid);
       }
-      user=u;publicProfile=null;verifyStatus=null;graduateProfile=null;flag('mf.signedIn',u?'1':null);flag('mf.isDev',u&&isDev(u)?'1':null);flag('mf.displayName',u&&u.displayName?u.displayName:null);render();if(u){/* round-27: profile page rendered before the public
+      user=u;publicProfile=null;verifyStatus=null;graduateProfile=null;flag('mf.signedIn',u?'1':null);flag('mf.isDev',u&&isDev(u)?'1':null);flag('mf.displayName',u&&u.displayName?u.displayName:(u?getFlag('mf.displayName'):null));render();if(u){/* round-27: profile page rendered before the public
        profile/verify status landed stayed "unverified" until the
        next navigation — tell the app to refresh it (guarded there) */
-      loadPublicProfile().then(loadVerifyStatus).then(()=>{
+      loadPublicProfile().then(()=>{return loadVerifyStatus()}).then(()=>{
         try{window.dispatchEvent(new CustomEvent('mf:profile-loaded'))}catch(e){}});
       syncProgress()}});
     /* Complete a redirect sign-in (iOS / popup-blocked fallback).
@@ -360,7 +397,7 @@ function syncProgress(){
     if(JSON.stringify(up)===JSON.stringify(remote)&&Object.keys(remoteAll).length===Object.keys(remote).length)return null; /* nothing new to save */
     /* no merge:true — a merged write would keep deleted progress
        keys (mf.pron after reset) alive inside the remote map */
-    return FS().setDoc(ref,{name:String(u.displayName||'').slice(0,200),email:u.email||'',
+    return FS().setDoc(ref,{name:String(displayName()||'').slice(0,200),email:u.email||'',
       photo:photo,progress:up,updatedAt:Date.now()})
       .then(()=>{if(trimmed&&!syncTrimToast){syncTrimToast=true;
         toast('تقدمك كبير: النسخة المتزامنة مختصرة، والكاملة على جهازك زي ما هي')}});
@@ -513,7 +550,7 @@ function render(){
   var slot=$('#authSlot');
   /* Stage 92 perf: hashchange used to rewrite the avatar <img> (a data:
      URL) on every route — skip when nothing visible changed. */
-  var sig=(location.hash==='#/profile'?'p':'')+'|'+(user?user.uid+'|'+currentPhoto()+'|'+(user.displayName||'')+'|'+isVerified(user):(getFlag('mf.signedIn')||'')+'|'+cachedPhoto()+'|'+(getFlag('mf.displayName')||''));
+  var sig=(location.hash==='#/profile'?'p':'')+'|'+(user?user.uid+'|'+currentPhoto()+'|'+displayName()+'|'+isVerified(user):(getFlag('mf.signedIn')||'')+'|'+cachedPhoto()+'|'+(getFlag('mf.displayName')||''));
   if(sig===_renderSig&&slot&&slot.innerHTML)return;_renderSig=sig;
   /* Stage 64 (ready profile pattern): on the profile page itself the
      header avatar is redundant — hide it there, show it elsewhere. */
@@ -526,7 +563,7 @@ function render(){
       var dev=isDev(user);
       el.innerHTML='<a class="user-chip'+(dev?' dev-chip':'')+'" href="#/profile" aria-label="الملف الشخصي'+(dev?' — المطوّر':'')+'">'
         +(currentPhoto()?'<img src="'+esc(currentPhoto())+'" alt="" width="34" height="34" referrerpolicy="no-referrer">'
-                        :'<span class="user-ava" aria-hidden="true">'+esc(initials(user.displayName))+'</span>')
+                        :'<span class="user-ava" aria-hidden="true">'+esc(initials(displayName()))+'</span>')
         +(dev?devCrownHTML():'')+'</a>';
     }else if(getFlag('mf.signedIn')==='1'){ /* Stage 135: signed-in placeholder even without cached photo (other device) — never flash login button */
       var cdev=getFlag('mf.isDev')==='1';
@@ -543,7 +580,7 @@ function render(){
   /* Stage 66: welcome title carries the signed-in name as written in
      the site; guests keep the plain welcome. */
   var wh=document.querySelector('.phero h1');
-  if(wh){var wn=user&&user.displayName?user.displayName:(getFlag('mf.signedIn')==='1'?(getFlag('mf.displayName')||''):'');
+  if(wh){var wn=user?displayName():(getFlag('mf.signedIn')==='1'?(getFlag('mf.displayName')||''):'');
     wh.innerHTML=wn?('مرحبًا بك '+esc(wn)+'<br>في <span class="phero-brand" dir="ltr">MF</span> لتعلم اللغة الفرنسية')
                    :'مرحبًا بك في <span class="phero-brand" dir="ltr">MF</span><br>لتعلم اللغة الفرنسية';}
 }
@@ -633,15 +670,18 @@ function updateProfileFields(name,bio){
   flag('mf.displayName',name);flag('mf.bio',bio||null);render();
   return boot().then(m=>{
     if(!user)throw new Error('signed-out');
-    var writes=[FS().setDoc(publicRef(user.uid),{name:name,bio:bio},{merge:true}),
-                m.a.updateProfile(user,{displayName:name})];
-    return withTimeout(Promise.all(writes)).then(r=>{render();return r});
+    /* the public doc is authoritative; the Auth displayName is a
+       secondary copy — its failure alone must not report the
+       (already saved) profile edit as failed */
+    var authP=m.a.updateProfile(user,{displayName:name}).catch(()=>{});
+    var pub=FS().setDoc(publicRef(user.uid),{name:name,bio:bio},{merge:true});
+    return withTimeout(pub.then(()=>{return authP})).then(r=>{render();return r});
   });
 }
 function updateName(name){return updateProfileFields(name,publicProfile?publicProfile.bio:'')}
 function updatePhoto(dataUrl){
   if(!dataUrl||dataUrl.length>180000||!/^data:image\/(jpeg|png|webp);base64,/.test(dataUrl))return Promise.reject(new Error('photo-size'));
-  if(!publicProfile)publicProfile={name:(user&&user.displayName)||'',verified:isDev(user)};
+  if(!publicProfile)publicProfile={name:displayName(),verified:isDev(user)};
   publicProfile.photo=dataUrl;
   if(user)cachePhoto(user.uid,dataUrl);
   render(); /* instant preview everywhere, upload continues behind */
@@ -649,7 +689,7 @@ function updatePhoto(dataUrl){
     if(!user)throw new Error('signed-out');
     cachePhoto(user.uid,dataUrl);
     return withTimeout(FS().setDoc(publicRef(user.uid),
-      {photo:dataUrl,name:String(user.displayName||'').slice(0,100)},{merge:true}))
+      {photo:dataUrl,name:String(displayName()||'').slice(0,100)},{merge:true}))
       .then(r=>{toast(r==='queued'?'صورتك اتحفظت وهتتزامن لما النت يرجع':'صورتك اتحدّثت');return dataUrl});
   });
 }
@@ -658,11 +698,15 @@ function requestVerification(){
     if(!user)throw new Error('signed-out');
     if(isVerified(user))return 'verified';
     if(verifyStatus==='pending')return 'pending';
+    /* the admin reviews the name/photo the public actually sees */
+    return loadPublicProfile().then(()=>{
+    if(!user)throw new Error('signed-out');
+    if(isVerified(user))return 'verified';
     var ref=FS().doc(authMod.db,'mf_verify_requests',user.uid);
     return FS().getDoc(ref)
      .then(snap=>{
        if(snap.exists()){var st=snap.data().status;
-         if(st==='approved'){verifyStatus=null;return 'verified'}
+         if(st==='approved')return ensureVerified();
          if(st==='pending'){verifyStatus='pending';return 'pending'}
          /* round-27: a legacy/manual 'rejected' doc could never be
             re-requested — rules only let the owner update a pending
@@ -672,18 +716,21 @@ function requestVerification(){
        return create();
        function create(){
          return FS().setDoc(ref,
-          {uid:user.uid,name:String(user.displayName||'').slice(0,200),photo:currentPhoto(),status:'pending',createdAt:Date.now()})
+          {uid:user.uid,name:String(displayName()||'').slice(0,200),photo:currentPhoto(),status:'pending',createdAt:Date.now()})
           .then(()=>{verifyStatus='pending';toast('طلب التوثيق اتبعت');return 'pending'})}
      });
+    });
   });
 }
 function listVerifyRequests(){
   return boot().then(()=>{
     if(!isDev(user))throw new Error('not-admin');
     var q=FS().query(FS().collection(authMod.db,'mf_verify_requests'),
-      FS().where('status','==','pending'));
+      FS().where('status','==','pending'),FS().limit(200));
     return FS().getDocs(q).then(snap=>{
-      var out=[];snap.forEach(d=>{out.push(Object.assign({uid:d.id},d.data()))});return out});
+      var out=[];snap.forEach(d=>{out.push(Object.assign({uid:d.id},d.data()))});
+      /* oldest first: the queue is reviewed in request order */
+      return out.sort((a,b)=>{return (a.createdAt||0)-(b.createdAt||0)})});
   });
 }
 function approveVerification(uid){
@@ -732,7 +779,7 @@ function publishGraduate(d){
     var level=['B2','C1','C2'].includes(d&&d.level)?d.level:'';
     var pct=Math.round(Math.min(100,Math.max(0,+(d&&d.pct)||0)));
     if(!level||pct<50)throw new Error('level');
-    var doc={name:String(user.displayName||'طالب MF').slice(0,100),
+    var doc={name:String(displayName()||'طالب MF').slice(0,100),
       photo:currentPhoto().slice(0,200000),level:level,pct:pct,
       bio:String((d&&d.bio)||'').trim().slice(0,300),
       contact:cleanContact(d&&d.contact),consent:true,status:'pending',
@@ -1078,7 +1125,7 @@ window.MF_AUTH={open:openModal,close:closeModal,queueSync:queueSync,user:()=>{re
   signOut:signOut,updateName:updateName,updateProfileFields:updateProfileFields,updatePhoto:updatePhoto,updateBio:updateBio,developerProfile:fetchDeveloperProfile,isDev:isDev,isVerified:isVerified,
   profileData:()=>{return publicProfile},photo:currentPhoto,
   requestVerification:requestVerification,verifyStatus:()=>{return verifyStatus},
-  refreshVerify:loadVerifyStatus,listVerifyRequests:listVerifyRequests,
+  refreshVerify:()=>{return loadVerifyStatus(true)},listVerifyRequests:listVerifyRequests,
   approveVerification:approveVerification,rejectVerification:rejectVerification,
   publicProfile:fetchPublicProfile,publishGraduate:publishGraduate,unpublishGraduate:unpublishGraduate,myGraduate:myGraduate,listGraduates:listGraduates,listGraduateRequests:listGraduateRequests,approveGraduate:approveGraduate,rejectGraduate:rejectGraduate,isMentor:isMentor,requestContact:requestContact,getContact:getContact,watchContacts:watchContacts,decideContact:decideContact,watchMessages:watchMessages,sendMessage:sendMessage,markContactRead:markContactRead,sendSignal:sendSignal,watchSignals:watchSignals,blockUser:blockUser,reportUser:reportUser,listReports:listReports,resolveReport:resolveReport,
   deleteAccount:deleteAccount,
