@@ -21,5 +21,20 @@ export async function onRequest(context) {
   headers.delete('content-encoding');
   headers.delete('content-length');
   headers.set('x-robots-tag', 'noindex, nofollow');
+  /* Security audit: _headers does not cover Function responses, so
+     carry the baseline set here too. Frame-ancestors is APPENDED as
+     a second CSP (browsers intersect policies) so any upstream CSP
+     the handler needs stays intact; SAMEORIGIN still allows our own
+     hidden auth iframe and the top-level popup. No COOP: it would
+     sever the popup opener channel. */
+  headers.set('strict-transport-security', 'max-age=31536000; includeSubDomains');
+  headers.set('x-content-type-options', 'nosniff');
+  headers.set('referrer-policy', 'strict-origin-when-cross-origin');
+  headers.set('x-frame-options', 'SAMEORIGIN');
+  headers.append('content-security-policy', "frame-ancestors 'self'");
+  const loc = headers.get('location');
+  if (loc && loc.startsWith('https://mf-french.firebaseapp.com/')) {
+    headers.set('location', url.origin + loc.slice('https://mf-french.firebaseapp.com'.length));
+  }
   return new Response(res.body, { status: res.status, headers });
 }

@@ -28,6 +28,7 @@ mfAnalyticsInit.send_page_view=false;
 mfAnalyticsInit.anonymize_ip=true;
 mfAnalyticsInit.allow_google_signals=false;
 mfAnalyticsInit.allow_ad_personalization_signals=false;
+mfAnalyticsInit.cookie_flags='SameSite=Lax;Secure';
 gtag('config','G-W7GVRMRC4H',mfAnalyticsInit);
 function mfAnalyticsPageView(){
   var page=mfAnalyticsPage();
