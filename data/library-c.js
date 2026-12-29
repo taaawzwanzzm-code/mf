@@ -724,7 +724,7 @@ window.MF_LIBRARY=window.MF_LIBRARY||{};Object.assign(window.MF_LIBRARY,{
      ],
      [
       "Au milieu du mois d'août, une tempête d'une violence rare s'abattit sur la côte, arrachant des tuiles dans tout le village et couchant les blés mûrs. Les trois enfants veillèrent toute la nuit dans le moulin, écoutant les ailes gémir et les pierres tenir bon, comme leurs ancêtres l'avaient fait avant eux. Personne ne lui demanda ce qu'il voulait dire ; tous avaient compris que le moulin, une fois de plus, avait décidé pour eux, ou plutôt avec eux.",
-      "في منتصف أغسطس ضربت عاصفة نادرة العنف الساحل، مقتلعةً قرميد القرية كله ومُضجعةً القمح الناضج. سهر الأبناء الثلاثة الليل كله في الطاحونة مصغين إلى الأجنحة تئن والحجارة تصمد كما فعل أسلافهم قبلهم. لم يسأله أحد ماذا يعني؛ فهم الجميع أن الطاحونة قررت مرة أخرى عنهم، أو بالأحرى معهم."
+      "في منتصف شهر أغسطس، ضربت عاصفة نادرة العنف الساحل، مقتلعةً القرميد في القرية كلها ومُضجعةً القمح الناضج. سهر الأبناء الثلاثة الليل كله في الطاحونة، مصغين إلى الأجنحة تئن والحجارة تصمد، كما فعل أسلافهم قبلهم. لم يسأله أحد ماذا كان يعني؛ فهم الجميع أن الطاحونة قررت مرة أخرى عنهم، أو بالأحرى معهم."
      ],
      [
       "La décision fut prise un soir de fin août, autour de la table de la cuisine, sans notaire ni discours. Le moulin deviendrait une coopérative : meunerie artisanale, ateliers pour les enfants, une petite salle où les anciens raconteraient l'histoire du village, et deux chambres pour les artistes de passage, parce que Soizic tenait à son rêve, même réduit. Ils signèrent le pacte sur une page de cahier, comme des enfants, puis ils burent un cidre à la mémoire de leur père, qui n'avait jamais su dire les choses autrement qu'en plantant, en réparant, en tenant bon.",
@@ -1910,7 +1910,7 @@ window.MF_LIBRARY=window.MF_LIBRARY||{};Object.assign(window.MF_LIBRARY,{
      ],
      [
       "La science profita tout autant de cette révolution silencieuse, car les observations pouvaient désormais circuler et être vérifiées. Les planches anatomiques, les cartes et les tables astronomiques imprimées réduisirent les erreurs de copie qui faussaient les calculs. Une communauté de savants, reliée par les livres et les lettres, se constitua à l'échelle européenne, puis mondiale. Sans l'imprimerie, il est difficile d'imaginer la rapidité avec laquelle les idées de Copernic, de Galilée ou de Newton se sont imposées, malgré les résistances.",
-      "استفاد العلم بالمقدار نفسه من هذه الثورة الصامتة لأن الملاحظات صارت تنتشر وتُتحقق. قللت اللوحات التشريحية والخرائط والجداول الفلكية المطبوعة أخطاء النسخ التي شوّهت الحسابات. تشكل مجتمع علماء يربطهم الكتاب والرسائل على مستوى أوروبي ثم عالمي. دون الطباعة يصعب تخيل السرعة التي فرضت بها أفكار كوبرنيكوس وغاليليو ونيوتن نفسها رغم المقاومات."
+      "استفاد العلم بالمقدار نفسه من هذه الثورة الصامتة، لأن الملاحظات صارت تنتشر ويُتحقَّق منها. قللت اللوحات التشريحية والخرائط والجداول الفلكية المطبوعة أخطاء النسخ التي شوّهت الحسابات. تشكّلت جماعة علماء تربطهم الكتب والرسائل على مستوى أوروبي ثم عالمي. دون الطباعة، يصعب تخيّل السرعة التي فرضت بها أفكار كوبرنيكوس وغاليليو ونيوتن نفسها، رغم المقاومات."
      ],
      [
       "L'imprimerie transforma aussi les langues elles-mêmes, en fixant progressivement orthographe et grammaire. Les imprimeurs, soucieux de vendre au-delà de leur ville, privilégiaient les formes les plus largement comprises, contribuant à l'unification des langues nationales. Lire devint peu à peu une compétence attendue, et l'école, des siècles plus tard, en ferait un droit universel.",
@@ -1930,7 +1930,7 @@ window.MF_LIBRARY=window.MF_LIBRARY||{};Object.assign(window.MF_LIBRARY,{
      ],
      [
       "Aujourd'hui, alors que l'écran semble remplacer la page, l'héritage de Gutenberg demeure partout : dans la mise en page, la ponctuation, la notion même d'auteur et de droit d'auteur. Nous lisons des textes reproductibles, citables, archivables, comme les lecteurs du seizième siècle apprenaient à le faire. Comprendre l'imprimerie, c'est donc comprendre que nos technologies les plus banales portent des révolutions anciennes. Et c'est se rappeler que la liberté de publier, conquise lentement, demande à être défendue à chaque génération.",
-      "اليوم بينما تبدو الشاشة تحل محل الصفحة، يبقى إرث غوتنبرغ في كل مكان: في الإخراج والترقيم ومفهوم المؤلف وحقوق المؤلف نفسه. نقرأ نصوصًا قابلة لإعادة الإنتاج والاقتباس والأرشفة كما تعلم قراء القرن السادس عشر. فهم الطباعة إذن فهم أن تقنياتنا الأكثر عادية تحمل ثورات قديمة. وهو تذكّر بأن حرية النشر المكتسبة ببطء تحتاج دفاعًا في كل جيل."
+      "اليوم، بينما تبدو الشاشة وكأنها تحل محل الصفحة، يبقى إرث غوتنبرغ في كل مكان: في الإخراج، والترقيم، ومفهوم المؤلف وحقوق المؤلف نفسه. نقرأ نصوصًا قابلة لإعادة الإنتاج والاقتباس والأرشفة، كما تعلّم قراء القرن السادس عشر أن يفعلوا. فهم الطباعة إذن هو فهم أن تقنياتنا الأكثر عادية تحمل ثورات قديمة. وهو تذكّر أن حرية النشر، المكتسبة ببطء، تحتاج إلى أن يُدافَع عنها في كل جيل."
      ]
     ],
     "vocab": [
@@ -2142,7 +2142,7 @@ window.MF_LIBRARY=window.MF_LIBRARY||{};Object.assign(window.MF_LIBRARY,{
      ],
      [
       "Le soir, rentré dans son appartement genevois, il retrouvait le silence comme on retrouve un pays. Sa femme, professeur de musique, lui demandait parfois de raconter sa journée, et il répondait par des banalités, lié par le secret professionnel autant que par une fatigue plus profonde. Il écrivait alors, dans un cahier que personne ne lisait, des phrases sans destinataire, dans un mélange de langues qui n'appartenait qu'à lui.",
-      "في المساء عائدًا إلى شقته في جنيف، كان يجد الصمت كما نجد بلدًا. سألته زوجته أستاذة الموسيقى أحيانًا أن يروي يومه، فكان يجيب بعموميات، مقيدًا بالسر المهني بقدر ما هو مقيد بإرهاق أعمق. كتب عندئذ في دفتر لا يقرأه أحد جملًا بلا مرسَل إليه، بمزيج من اللغات لا يخص سواه."
+      "في المساء، عائدًا إلى شقته في جنيف، كان يجد الصمت كما نجد بلدًا. كانت زوجته، أستاذة الموسيقى، تسأله أحيانًا أن يروي يومه، فكان يجيب بعموميات، مقيدًا بالسر المهني بقدر ما هو مقيد بإرهاق أعمق. كتب عندئذ، في دفتر لا يقرأه أحد، جملًا بلا مرسَل إليه، بمزيج من اللغات لا يخص سواه."
      ],
      [
       "Un jour, on lui demanda d'interpréter pour un témoin dans un procès pour crimes de guerre, un vieil homme qui parlait un dialecte presque disparu. La salle d'audience retenait son souffle, les juges prenaient des notes, et le témoin racontait, d'une voix égale, des choses que la langue ordinaire refuse de porter. Karim traduisait, phrase après phrase, sentant chaque mot lui traverser le corps comme une écharde. À la fin, le vieil homme le regarda et dit, dans un français hésitant : « Merci d'avoir eu mal avec moi. »",
@@ -2170,7 +2170,7 @@ window.MF_LIBRARY=window.MF_LIBRARY||{};Object.assign(window.MF_LIBRARY,{
      ],
      [
       "Des années plus tard, lors d'une conférence sur la paix, on l'invita à prononcer, pour une fois, un discours en son propre nom. Il hésita longtemps, lui qui avait passé sa vie dans la cabine de verre, puis accepta, à condition de parler sans notes. La salle, composée de diplomates blasés, se leva pour l'applaudir, et il comprit que sa voix, enfin, ne tremblait plus.",
-      "بعد سنوات في مؤتمر سلام دُعي لإلقاء خطاب مرة واحدة باسمه الخاص. تردد طويلًا هو الذي قضى حياته في كابينة الزجاج ثم قبل بشرط الكلام دون ملاحظات. وقفت القاعة المكونة من دبلوماسيين شبعوا لتصفق له، وفهم أن صوته أخيرًا لم يعد يرتجف."
+      "بعد سنوات، في مؤتمر للسلام، دُعي لأن يلقي، لمرة واحدة، خطابًا باسمه الخاص. تردد طويلًا، هو الذي قضى حياته في كابينة الزجاج، ثم قبل بشرط أن يتكلم دون ملاحظات. وقفت القاعة، المكوّنة من دبلوماسيين ملّوا كل شيء، لتصفق له، وفهم أن صوته، أخيرًا، لم يعد يرتجف."
      ],
      [
       "Le soir même, il écrivit dans son cahier une phrase nouvelle, en français, sans la traduire dans aucune autre langue. « Je ne suis pas la voix des autres, je suis le passage. » Il relut, sourit, puis ferma le cahier et rejoignit sa femme qui jouait du piano dans la pièce voisine. La musique montait, claire et sans frontières, et pour la première fois depuis longtemps, Karim n'eut pas besoin de mots pour dire ce qu'il ressentait. Le silence, enfin, n'était plus un exil, mais une demeure.",
@@ -2178,7 +2178,7 @@ window.MF_LIBRARY=window.MF_LIBRARY||{};Object.assign(window.MF_LIBRARY,{
      ],
      [
       "On continue de dire de Karim Benali qu'il peut tout traduire, y compris ce qui n'a pas été dit. Lui répond désormais, avec un sourire qui déconcerte les jeunes interprètes : « Je traduis les mots ; le reste, je l'écoute. » Et dans son école, au-dessus de la porte de la salle principale, une phrase est gravée en trois langues, que chaque étudiant lit en entrant. Elle dit simplement que comprendre commence là où l'on accepte de ne pas tout comprendre, et que c'est dans cet intervalle, fragile et lumineux, que les humains se rencontrent vraiment.",
-      "ما يزال يقال عن كريم بن علي إنه يستطيع ترجمة كل شيء بما فيه ما لم يُقل. يجيب الآن بابتسامة تحيّر المترجمين الشباب: «أترجم الكلمات؛ والباقي أصغي إليه». وفي مدرسته فوق باب القاعة الرئيسية حُفرت جملة بثلاث لغات يقرأها كل طالب عند الدخول. تقول ببساطة إن الفهم يبدأ حيث نقبل ألا نفهم كل شيء، وإن في هذا الفاصل الهش المضيء يلتقي البشر حقًا."
+      "ما يزال يُقال عن كريم بن علي إنه يستطيع أن يترجم كل شيء، بما فيه ما لم يُقَل. يجيب الآن بابتسامة تحيّر المترجمين الشباب: «أترجم الكلمات؛ والباقي أصغي إليه». وفي مدرسته، فوق باب القاعة الرئيسية، حُفرت جملة بثلاث لغات يقرأها كل طالب عند الدخول. تقول ببساطة إن الفهم يبدأ حيث نقبل ألا نفهم كل شيء، وإنه في هذا الفاصل، الهش والمضيء، يلتقي البشر حقًا."
      ]
     ],
     "qs": [
@@ -2279,7 +2279,7 @@ window.MF_LIBRARY=window.MF_LIBRARY||{};Object.assign(window.MF_LIBRARY,{
      ],
      [
       "Ce refus la conduisit, presque malgré elle, vers les débats publics sur le climat, où sa voix calme tranchait avec les polémiques. Elle y expliquait que la Terre avait déjà connu des mondes plus chauds, mais jamais un changement aussi rapide provoqué par une seule espèce. On l'écoutait parce qu'elle ne criait pas, et parce que ses cartes donnaient à voir ce que les chiffres seuls ne font pas ressentir.",
-      "قادها هذا الرفض شبه رغمًا عنها إلى نقاشات المناخ العامة حيث قطع صوتها الهادئ مع الجدل. شرحت أن الأرض عرفت عوالم أكثر حرارة لكن أبدًا تغييرًا بهذه السرعة تسببه نوع واحد. أُصغي إليها لأنها لم تصرخ ولأن خرائطها أظهرت ما لا تجعل الأرقام وحدها نشعر به."
+      "قادها هذا الرفض، شبه رغمًا عنها، إلى النقاشات العامة حول المناخ، حيث كان صوتها الهادئ يتباين مع الجدل. كانت تشرح أن الأرض عرفت عوالم أكثر حرارة، لكنها لم تعرف أبدًا تغييرًا بهذه السرعة يسببه نوع واحد. كان يُصغى إليها لأنها لم تكن تصرخ، ولأن خرائطها كانت تُظهر ما لا تجعلنا الأرقام وحدها نشعر به."
      ],
      [
       "Elle entreprit alors son œuvre majeure : un atlas des mers disparues, en douze planches, du Cambrien à nos jours. Chaque planche demandait des mois de vérifications, de correspondances avec des collègues étrangers, de doutes assumés en notes de bas de page. L'atlas, publié par une maison indépendante, devint un succès inattendu, lu par des géologues comme par des poètes.",
@@ -2287,7 +2287,7 @@ window.MF_LIBRARY=window.MF_LIBRARY||{};Object.assign(window.MF_LIBRARY,{
      ],
      [
       "Au cours de ce travail, elle retourna dans son village natal, où la mer, cette fois, avançait au lieu de reculer. Les pêcheurs parlaient de tempêtes plus violentes, de quais submergés, de poissons venus du sud que leurs pères ne connaissaient pas. Elle proposa à la commune une carte d'un autre genre : celle des rivages futurs, selon les scénarios du niveau de la mer.",
-      "أثناء هذا العمل عادت إلى قريتها حيث تقدم البحر هذه المرة بدل التراجع. تحدث الصيادون عن عواصف أعنف وأرصفة مغمورة وأسماك من الجنوب لم يعرفها آباؤهم. اقترحت على البلدية خريطة من نوع آخر: سواحل المستقبل بحسب سيناريوهات مستوى البحر."
+      "أثناء هذا العمل، عادت إلى قريتها الأصلية، حيث كان البحر، هذه المرة، يتقدم بدل أن يتراجع. تحدث الصيادون عن عواصف أعنف، وأرصفة مغمورة، وأسماك قادمة من الجنوب لم يعرفها آباؤهم. اقترحت على البلدية خريطة من نوع آخر: خريطة السواحل المستقبلية بحسب سيناريوهات مستوى البحر."
      ],
      [
       "La réunion publique fut houleuse, car une carte de l'avenir ressemble toujours à une menace ou à une promesse. Certains habitants refusèrent de croire que leur rue pourrait un jour être sous l'eau ; d'autres demandèrent, très concrètement, par où commencer. Élise ne chercha ni à rassurer ni à effrayer, fidèle à sa méthode : montrer, expliquer, laisser chacun mesurer ce que les faits impliquent. À la fin, le maire, un ancien pêcheur, dit simplement : « La mer nous a nourris ; il faudra bien apprendre à négocier avec elle. »",
@@ -2451,7 +2451,7 @@ window.MF_LIBRARY=window.MF_LIBRARY||{};Object.assign(window.MF_LIBRARY,{
      ],
      [
       "Aujourd'hui, l'atelier des horloges arrêtées est devenu, sans l'avoir cherché, un lieu connu bien au-delà de Besançon. On y vient de loin, parfois sans horloge, simplement pour écouter et être écouté, ce qui est peut-être la même chose. Théo, à son tour, forme un apprenti impatient, et il lui répète la phrase de Samuel, en la faisant sienne. Car le temps, il l'a appris, ne se répare pas : il s'accompagne, il se traverse, et parfois, avec beaucoup de patience, il se remet à sonner juste, au moment où l'on s'y attend le moins.",
-      "اليوم صارت ورشة الساعات المتوقفة دون سعي مكانًا معروفًا بعيدًا عن بيزانسون. يأتي الناس من بعيد أحيانًا بلا ساعة لمجرد الإصغاء وأن يُصغى إليهم، وهو ربما الشيء نفسه. يدرّب تيو بدوره متدربًا نفد صبره ويكرر جملة صموئيل جاعلًا إياها له. لأن الزمن كما تعلّم لا يُصلح: يُرافق ويُعبر وأحيانًا بصبر كثير يعيد الدق بدقة حين نتوقع أقل."
+      "اليوم صارت ورشة الساعات المتوقفة، دون أن تسعى إلى ذلك، مكانًا معروفًا إلى ما وراء بيزانسون بكثير. يأتي الناس إليها من بعيد، أحيانًا بلا ساعة، لمجرد الإصغاء وأن يُصغى إليهم، وهو ربما الشيء نفسه. يدرّب تيو بدوره متدربًا نافد الصبر، ويكرر له جملة صموئيل جاعلًا إياها جملته. لأن الزمن، كما تعلّم، لا يُصلَح: يُرافَق ويُعبَر، وأحيانًا، بصبر كثير، يعيد الدق بدقة في اللحظة التي نتوقع فيها ذلك أقل ما يكون."
      ]
     ],
     "vocab": [
@@ -2575,7 +2575,7 @@ window.MF_LIBRARY=window.MF_LIBRARY||{};Object.assign(window.MF_LIBRARY,{
      ],
      [
       "Des années plus tard, la fillette au bissap, devenue enseignante, prit la direction de la bibliothèque, et Awa put enfin souffler, écrire, voyager. Elle écrivit un roman inspiré de cette saison qui n'en finissait pas, et le dédia à Mame Diarra, « qui savait que les maisons, comme les livres, ne meurent que si on cesse de les ouvrir ». Awa, elle, continuait de marcher le long de la corniche, reconnaissante envers cette ville qui l'avait reprise sans la retenir prisonnière.",
-      "بعد سنوات تولت طفلة الكركديه التي صارت معلمة إدارة المكتبة واستطاعت آوا أخيرًا التنفس والكتابة والسفر. كتبت رواية مستوحاة من الموسم الذي لا ينتهي وأهدتها لمام ديارا «التي عرفت أن البيوت كالكتب لا تموت إلا إذا توقفنا عن فتحها». واصلت آوا المشي على الكورنيش ممتنة لمدينة استعادتها دون أسرها."
+      "بعد سنوات، تولت طفلة الكركديه، التي صارت معلمة، إدارة المكتبة، واستطاعت آوا أخيرًا أن تتنفس وتكتب وتسافر. كتبت رواية مستوحاة من هذا الموسم الذي لا ينتهي، وأهدتها إلى مام ديارا «التي عرفت أن البيوت كالكتب لا تموت إلا إذا توقفنا عن فتحها». واصلت آوا، هي، المشي على الكورنيش، ممتنة لهذه المدينة التي استعادتها دون أن تأسرها."
      ],
      [
       "Un soir, un enfant lui demanda pourquoi elle était restée, alors qu'elle aurait pu vivre ailleurs, plus facilement. Awa chercha une réponse simple et trouva celle-ci : « Parce qu'ici, quelqu'un m'attendait sans le savoir, et que j'avais quelque chose à transmettre. » L'enfant hocha la tête, satisfait, et retourna à son livre. Au-dessus de la cour, le ciel de Dakar prenait ses couleurs du soir, ocre, rose et or, et la maison, pleine de voix, semblait respirer comme un être vivant. La saison continuait, et c'était très bien ainsi.",
@@ -2810,7 +2810,7 @@ window.MF_LIBRARY=window.MF_LIBRARY||{};Object.assign(window.MF_LIBRARY,{
      ],
      [
       "Un hiver, une tempête d'une violence exceptionnelle arracha une partie du toit et inonda le rez-de-chaussée, emportant des meubles et des archives familiales. En déblayant, Luc découvrit, derrière un mur de la cave, une cache murée contenant des lettres, des cartes marines annotées et un carnet de bord datant de la Seconde Guerre mondiale. Les enfants comprirent que l'histoire familiale, qu'ils croyaient connaître, comportait un chapitre que la mer avait gardé pour elle.",
-      "ذات شتاء اقتلعت عاصفة استثنائية العنف جزء سقف وأغرقت الطابق الأرضي حاملة أثاثًا وأرشيف عائلة. أثناء الإزالة اكتشف لوك خلف جدار قبو مخبأ مسدودًا فيه رسائل وخرائط بحرية معلّق عليها ودفتر ملاحة من الحرب العالمية الثانية. فهم الأبناء أن تاريخ العائلة الذي ظنوا معرفته تضمن فصلًا احتفظ به البحر."
+      "ذات شتاء اقتلعت عاصفة استثنائية العنف جزءًا من السقف وأغرقت الطابق الأرضي، حاملة أثاثًا وأرشيف العائلة. أثناء إزالة الأنقاض اكتشف لوك، خلف جدار في القبو، مخبأ مسدودًا فيه رسائل وخرائط بحرية معلّق عليها ودفتر ملاحة يعود إلى الحرب العالمية الثانية. فهم الأبناء أن تاريخ العائلة، الذي ظنوا أنهم يعرفونه، تضمن فصلًا احتفظ به البحر لنفسه."
      ],
      [
       "Le carnet racontait, d'une écriture serrée, des traversées nocturnes entre la Bretagne et les îles anglo-normandes, des passagers clandestins, des messages codés et des rendez-vous manqués. Joseph, alors âgé de vingt ans, avait fait passer des résistants, des aviateurs alliés, et aussi, semble-t-il, des marchandises moins avouables qui finançaient ces traversées. Les lettres, signées d'une main inconnue, parlaient d'une femme, Claire, restée à Jersey, et d'un enfant dont on ne savait presque rien. Marie lut ces pages à voix haute, un soir, pendant que la marée montait et que Joseph, les yeux fermés, écoutait son passé revenir comme une vague.",
@@ -2838,7 +2838,7 @@ window.MF_LIBRARY=window.MF_LIBRARY||{};Object.assign(window.MF_LIBRARY,{
      ],
      [
       "De retour en Bretagne, la famille décida de ne plus cacher le carnet ni les lettres, mais de les confier aux archives départementales, avec un récit complet, sans héroïsation ni honte. Un historien local les aida à contextualiser ces traversées, entre résistance, survie et trafics, dans une Bretagne occupée où les frontières morales étaient souvent brouillées par la faim et la peur. Le document, publié en ligne, fut lu par des milliers de personnes, dont des descendants d'aviateurs sauvés, qui écrivirent à Joseph des lettres de gratitude tardives et bouleversantes.",
-      "عائدة إلى بريتاني قررت العائلة عدم إخفاء الدفتر والرسائل بل ائتمان أرشيف المحافظة عليها مع رواية كاملة بلا بطولة ولا خجل. ساعدهم مؤرخ محلي وضع العبورات في سياق مقاومة وبقاء وتهريب في بريتاني محتلة ضبّب فيها الجوع والخوف الحدود الأخلاقية غالبًا. قُرئت الوثيقة المنشورة إلكترونيًا من آلاف منهم أحفاد طيارين أُنقذوا كتبوا ليوسف رسائل امتنان متأخرة مؤثرة."
+      "عند عودتها إلى بريتاني، قررت العائلة ألا تخفي الدفتر والرسائل، بل أن تأتمن أرشيف المحافظة عليها، مع رواية كاملة بلا بطولة ولا خجل. ساعدهم مؤرخ محلي على وضع هذه العبورات في سياقها، بين مقاومة وبقاء وتهريب، في بريتاني محتلة كان الجوع والخوف يطمس فيها الحدود الأخلاقية غالبًا. قُرئت الوثيقة، المنشورة على الإنترنت، من آلاف الأشخاص، منهم أحفاد طيارين أُنقذوا كتبوا إلى يوسف رسائل امتنان متأخرة ومؤثرة."
      ],
      [
       "Pendant ce temps, Luc, le pêcheur, traversait sa propre tempête : les quotas, le prix du carburant, la concurrence des chalutiers industriels rendaient son métier presque impossible. Il envisageait de vendre son bateau, décision qui, dans la famille Le Goff, ressemblait à une trahison de l'empire des marées. Joseph, qui avait connu d'autres époques difficiles, lui dit un soir, en regardant la marée monter : « La mer ne nous doit rien, Luc. Elle nous prête, et parfois elle reprend. Ce qui compte, c'est ce que nous transmettons quand elle reprend. » Cette phrase, simple comme un proverbe, aida Luc à imaginer une reconversion sans reniement.",
@@ -2850,7 +2850,7 @@ window.MF_LIBRARY=window.MF_LIBRARY||{};Object.assign(window.MF_LIBRARY,{
      ],
      [
       "Joseph mourut l'hiver suivant, à quatre-vingt-onze ans, un matin de grande marée, comme s'il avait choisi son heure avec la mer. Anna le suivit quelques mois plus tard, tranquillement, après avoir rangé la maison, classé les papiers et laissé, sur la table de la cuisine, une lettre pour ses enfants. Les funérailles réunirent le village, des descendants d'aviateurs, Margaret venue de Jersey, et cette foule silencieuse que la mer, ce jour-là, semblait écouter.",
-      "مات يوسف الشتاء التالي في الحادية والتسعين صباح مد كبير كأنه اختار ساعته مع البحر. تبعته آنا بعد أشهر بهدوء بعد ترتيب البيت وتصنيف الأوراق وترك رسالة لأبنائها على طاولة المطبخ. جمعت الجنازة القرية وأحفاد طيارين ومارغريت القادمة من جيرسي وجمهورًا صامتًا بدا البحر يصغي إليه ذلك اليوم."
+      "مات يوسف في الشتاء التالي، في الحادية والتسعين من عمره، ذات صباح مد كبير، كأنه اختار ساعته مع البحر. تبعته آنا بعد بضعة أشهر، بهدوء، بعد أن رتبت البيت وصنفت الأوراق وتركت، على طاولة المطبخ، رسالة لأبنائها. جمعت الجنازة القرية، وأحفاد طيارين، ومارغريت القادمة من جيرسي، وجمهورًا صامتًا بدا البحر يصغي إليه ذلك اليوم."
      ],
      [
       "La maison de granit ne fut pas vendue ; elle devint, selon le vœu d'Anna, une maison partagée : résidence pour chercheurs, artistes, familles de passage, et lieu d'archives vivantes de l'empire des marées. Chaque génération y laissait une trace, un objet, un récit, sans que rien ne soit figé en musée. Margaret y séjournait chaque été, apportant des photographies de Jersey que l'on accrochait à côté de celles de Bretagne, comme deux rives d'une même histoire. Les enfants de Marie, de Paul et de Luc y grandissaient en apprenant que les familles, comme les baies, se découvrent à marée basse, avec leurs rochers et leurs trésors.",
@@ -2862,7 +2862,7 @@ window.MF_LIBRARY=window.MF_LIBRARY||{};Object.assign(window.MF_LIBRARY,{
      ],
      [
       "Ainsi s'achève, sans vraiment s'achever, l'histoire des Le Goff et de leur empire instable. On continue, dans le village, de raconter les traversées nocturnes, mais on y ajoute désormais le nom de Claire, celui d'Anna, celui de Margaret, comme on ajoute des noms sur une carte que l'on corrige enfin. Les marées, elles, poursuivent leur œuvre indifférente et magnifique, couvrant et découvrant, reprenant et rendant. Et ceux qui vivent sur ces rivages savent, mieux que d'autres peut-être, que la fidélité ne consiste pas à empêcher la mer de monter, mais à savoir, lorsque l'eau se retire, quels chemins emprunter pour continuer, ensemble, vers l'autre rive.",
-      "هكذا تنتهي دون انتهاء حقًا قصة آل لو غوف وإمبراطوريتهم غير المستقرة. ما يزال يُروى في القرية العبورات الليلية لكن يضاف الآن اسم كلير وآنا ومارغريت كما نضيف أسماء على خريطة نصححها أخيرًا. يواصل المد والجزر عمله اللامبالي الرائع مغطيًا وكاشفًا ومستعيدًا ومعيدًا. ويعرف سكان هذه السواحل أفضل من غيرهم ربما أن الوفاء ليس منع البحر الصعود بل معرفة حين ينسحب الماء أي دروب نسلك للمواصلة معًا نحو الضفة الأخرى."
+      "هكذا تنتهي، دون أن تنتهي حقًا، قصة آل لو غوف وإمبراطوريتهم غير المستقرة. ما يزال يُروى في القرية عن العبورات الليلية، لكن يُضاف الآن اسم كلير واسم آنا واسم مارغريت، كما نضيف أسماء على خريطة نصححها أخيرًا. يواصل المد والجزر، هو، عمله اللامبالي والرائع، مغطيًا وكاشفًا، مستعيدًا ومعيدًا. ويعرف سكان هذه السواحل، أفضل من غيرهم ربما، أن الوفاء لا يكمن في منع البحر من الصعود، بل في معرفة أي دروب نسلك، حين ينسحب الماء، للمواصلة معًا نحو الضفة الأخرى."
      ]
     ],
     "vocab": [
