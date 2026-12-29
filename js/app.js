@@ -1,5 +1,5 @@
 'use strict';
-const MF_BUILD=270;
+const MF_BUILD=271;
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 /* Arabic text with French verb endings (-er/-ir/-re): isolate LTR so
@@ -494,7 +494,7 @@ function enTranslateText(raw,depth){
     Arabic remains: progression/next-unit ← reads backwards in LTR. */
  if(out!==null&&!AR_LETTER.test(out))
   out=out.replace(/[،؛؟]/g,c=>({'،':',','؛':';','؟':'?'}[c]))
-   .replace(/([.!?])[, :]/g,'$1').replace(/,([.!?])/g,'$1')
+   .replace(/([.!?])[,:]/g,'$1').replace(/,([.!?])/g,'$1')
    .replace(/(?<!\.)\.\.(?!\.)/g,'.').replace(/\s+([.,])/g,'$1')
    .replace(/([A-C] ?[12]) ←/g,'$1 →');
  const res=out===null?raw:lead+out+trail;
@@ -1403,7 +1403,10 @@ function wireWritingBox(key,taSel,countSel,savedSel,checksSel,items,opts){
    cur.checks=items.map((_,i)=>!!box.querySelector(`input[data-check="${i}"]`).checked);
    cur.text=ta.value.slice(0,8000);cur.updated=new Date().toISOString();
    state.writing[key]=cur;save();score();
-   if(cur.checks.every(Boolean)&&!cur.xpDone&&ta.value.trim().split(/\s+/).filter(w=>/[\p{L}\p{N}]/u.test(w)).length>=5){cur.xpDone=true;save();addXP(10,'لإكمال تقييم الكتابة الذاتي')}});
+   /* audit: exam writing XP needed only 5 words vs the stated
+      DELF/DALF minimum — opts.min carries that minimum (lesson
+      writing keeps 5, matching its checklist) */
+   if(cur.checks.every(Boolean)&&!cur.xpDone&&ta.value.trim().split(/\s+/).filter(w=>/[\p{L}\p{N}]/u.test(w)).length>=(opts?.min||5)){cur.xpDone=true;save();addXP(10,'لإكمال تقييم الكتابة الذاتي')}});
   score()}}
 /* Stage 209 bridge to lazy data/conv209.js (writing correction +
    conversation training) — keeps app.min within budget. */
@@ -2234,7 +2237,7 @@ function viewExam(lv){if(!D[lv])return view404();
     <p><a class="btn" href="#/level/${lv}">خطة مستوى ${lv}</a>
     ${gate&&nextLv?`<a class="btn gold" href="#/level/${nextLv}">اطلع للمستوى اللي بعده (${nextLv})</a>`:''}</p></div>`;
     wireWritingBox(writeKey,'#examWrite','#examWordCount','#examSaved','#examChecks',
-     ['جاوبت على المطلوب في السؤال كله','وصلت للحد الأدنى لعدد الكلمات المطلوب','راجعت الاتفاق والتصريف','استخدمت روابط بين الجمل','كل جملة بتبدأ بحرف كبير وبتنتهي بنقطة']);
+     ['جاوبت على المطلوب في السؤال كله','وصلت للحد الأدنى لعدد الكلمات المطلوب','راجعت الاتفاق والتصريف','استخدمت روابط بين الجمل','كل جملة بتبدأ بحرف كبير وبتنتهي بنقطة'],{min:wp?.words[0]});
     if(wp)wireWordTarget('#examWrite','#examWordTarget',wp.words[0],wp.words[1]);
     if(op)wireOral($('#qResult'),op.prep,op.speak);
     wireCertificate($('#qResult'));
@@ -2255,7 +2258,9 @@ function viewExam(lv){if(!D[lv])return view404();
 
 /* ===== Stage 57: section exams in every section, every level =====
    امتحان مستقل لكل قسم: مفردات/قواعد/استماع/قراءة/تصريف/شامل مصغر،
-   بأسئلة جديدة كل مرة من بنك المستوى، ونتيجة محفوظة لكل قسم. */
+   ونتيجة محفوظة لكل قسم. Audit: listening/reading authored docs
+   (12/10 questions) repeat every attempt, so UI copy must not claim
+   new/different questions for section exams. */
 const SECTION_EXAMS={
  vocab:{name:'امتحان المفردات',icon:'book',n:20,desc:'20 سؤال من كلمات المستوى كلها، بأسئلة متغيرة بالسحب العشوائي.'},
  grammar:{name:'امتحان القواعد',icon:'blocks',n:20,desc:'20 سؤال من قواعد وحدات المستوى الاثنتاشر.'},
@@ -2307,7 +2312,7 @@ function conjugationExercise(lv){const verbs=Object.keys(VERBS);
  const v=sample(verbs,1)[0],tense=pickTense(v==='pouvoir');
  const forms=VERBS[v][tense];
  const i=Math.floor(Math.random()*forms.length);
- const opts=conjOptions(v,tense,i);
+ const opts=conjOptions(v,tense,i,lv);
  const person=tense==='imperatif'?['tu','nous','vous'][i]:PERSONS[i];
  return{q:`صرف <span class="fr" lang="fr">${v}</span> (${VERB_BASE[v].ar}) في ${TENSES[tense][0]} مع <span class="fr" lang="fr">${person}</span>:`,
   options:opts,answer:opts.indexOf(forms[i]),why:`الصواب: ${forms[i]}.`,lv,skill:'grammar'}}
@@ -2322,12 +2327,14 @@ function sectionExamQuestions(lv,kind){
  /* mixed stays sectioned like DELF so each document keeps its questions */
  return [...shuffle([...gen(u=>vocabExercise(lv,u),8),...gen(u=>grammarExercise(lv,u),8)]),
   ...listeningDocExercises(lv,2),...readingDocExercises(lv,2,4)]}
-function viewExams(lv,kind){
+/* p = current writing/oral prompt, excluded on «موضوع تاني» redraw
+   (3 prompts/level, so an unexcluded redraw repeated it 33%) */
+function viewExams(lv,kind,p){
  lv=LEVELS.includes(lv)?lv:(state.placement||'A1');
  const pills=`<nav class="filter-pills lib-pills" aria-label="اختر المستوى">${LEVELS.map(l=>`<a class="btn small ${l===lv?'gold':'ghost'}" href="#/exams/${l}" ${l===lv?'aria-current="page"':''}>${icon(LEVEL_META[l].icon)} ${l}</a>`).join('')}</nav>`;
  if(!kind||(!SECTION_EXAMS[kind]&&kind!=='writing'&&kind!=='speaking')){
   main.innerHTML=`<h2 class="title">${icon('grad','section-icon')} امتحانات الأقسام — مستوى ${lv}</h2>
-  <p class="muted">امتحان مستقل لكل قسم في كل مستوى، بأسئلة متغيرة بالسحب العشوائي من بنك ${lv}، ونتيجتك بتتحفظ هنا وفي لوحة تقدمك. اعمل امتحان القسم اللي عايز تقوّيه، وبعدين الامتحان الشامل المصغر، وفي الآخر امتحان نهاية المستوى.</p>${pills}
+  <p class="muted">امتحان مستقل لكل قسم في مستوى ${lv}، ونتيجتك بتتحفظ هنا وفي لوحة تقدمك. اعمل امتحان القسم اللي عايز تقوّيه، وبعدين الامتحان الشامل المصغر، وفي الآخر امتحان نهاية المستوى.</p>${pills}
   <div class="tools bento-grid">${Object.entries(SECTION_EXAMS).map(([k,m])=>{
    const sc=state.tests[`sec-${lv}-${k}`];
    return `<a class="tool" href="#/exams/${lv}/${k}"><span class="tool-icon">${icon(m.icon)}</span>
@@ -2357,7 +2364,7 @@ function viewExams(lv,kind){
   if(!bank){main.innerHTML=`<h2 class="title">${icon('grad','section-icon')} امتحانات الأقسام — ${lv}</h2>${pills}<p class="muted" data-load-wait>مواضيع الإنتاج بتتحمل…</p>`;return}
   const examName=lv[0]==='C'?'DALF':'DELF';
   if(kind==='writing'){
-   const wp=sample(bank.writing,1)[0],key='secw-'+lv+'-'+(Math.abs([...JSON.stringify(wp)].reduce((h,c)=>(h*31+c.charCodeAt(0))|0,7))%100000);
+   const wp=sample(bank.writing,1,p)[0],key='secw-'+lv+'-'+(Math.abs([...JSON.stringify(wp)].reduce((h,c)=>(h*31+c.charCodeAt(0))|0,7))%100000);
    const wr=state.writing[key]||{text:'',checks:[]};
    main.innerHTML=`<h2 class="title">${icon('pen','section-icon')} امتحان الكتابة — ${lv}</h2>
    <p class="muted">موضوع على نمط ${examName} ${lv} بعدد الكلمات الرسمي. اكتب من غير ما تبص على نموذج، وبعدين قيّم نفسك بالقائمة — مفيش درجة وهمية، التقييم ذاتي زي ما بيحصل في التدريب.</p>${pills}
@@ -2368,11 +2375,11 @@ function viewExams(lv,kind){
    <p><button type="button" class="btn gold" id="secNewTopic">موضوع كتابة تاني</button>
    <a class="btn ghost" href="#/exams/${lv}">كل امتحانات ${lv}</a></p></div>`;
    wireWritingBox(key,'#secWrite','#secWordCount','#secSaved','#secChecks',
-    ['جاوبت على المطلوب في السؤال كله','وصلت للحد الأدنى لعدد الكلمات المطلوب','راجعت الاتفاق والتصريف','استخدمت روابط بين الجمل','كل جملة بتبدأ بحرف كبير وبتنتهي بنقطة','قرأت اللي كتبته بصوت عالي وصلحت اللي وقفت عنده']);
+    ['جاوبت على المطلوب في السؤال كله','وصلت للحد الأدنى لعدد الكلمات المطلوب','راجعت الاتفاق والتصريف','استخدمت روابط بين الجمل','كل جملة بتبدأ بحرف كبير وبتنتهي بنقطة','قرأت اللي كتبته بصوت عالي وصلحت اللي وقفت عنده'],{min:wp.words[0]});
    wireWordTarget('#secWrite','#secWordTarget',wp.words[0],wp.words[1]);
-   $('#secNewTopic').onclick=()=>viewExams(lv,'writing');
+   $('#secNewTopic').onclick=()=>viewExams(lv,'writing',wp);
    return}
-  const op=sample(bank.oral,1)[0];
+  const op=sample(bank.oral,1,p)[0];
   main.innerHTML=`<h2 class="title">${icon('mic','section-icon')} امتحان الشفهي — ${lv}</h2>
   <p class="muted">موضوع على نمط ${examName} ${lv}: حضّر في الوقت الرسمي (أو تحضير سريع للتدريب)، وبعدين اتكلم بصوت عالي لحد ما المؤقت يخلص.</p>${pills}
   <div class="card">${oralHTML(lv,op)}
@@ -2380,7 +2387,7 @@ function viewExams(lv,kind){
   <a class="btn ghost" href="#/pronunciation/${lv}">سجّل نفسك في مدرب النطق</a>
   <a class="btn ghost" href="#/exams/${lv}">كل امتحانات ${lv}</a></p></div>`;
   wireOral(main,op.prep,op.speak);
-  $('#secNewOral').onclick=()=>viewExams(lv,'speaking');
+  $('#secNewOral').onclick=()=>viewExams(lv,'speaking',op);
   return}
  const meta=SECTION_EXAMS[kind],ex=sectionExamQuestions(lv,kind);
  main.innerHTML=`<h2 class="title">${icon(meta.icon,'section-icon')} ${meta.name} — ${lv}</h2>
@@ -2401,8 +2408,8 @@ function viewExams(lv,kind){
    <div class="celebrate">${icon(pct>=70?'trophy':'heart')}</div>
    <h3>${meta.name} ${lv}: ${c}/${t} (${pct}%)</h3>
    <h4>نتيجتك في كل مهارة</h4>${skillBarsHTML(skillScores(ex,results))}
-   <p class="muted">${pct>=90?'ممتاز، القسم ده بقى قوي عندك.':pct>=70?'ناجح! راجع الشرح تحت الأسئلة اللي غلطت فيها وكمل.':'أقل من 70% — راجع دروس القسم ده واعمل الامتحان تاني، الأسئلة هتتغير.'}</p>
-   <p><button type="button" class="btn gold" id="secNewExam">امتحان جديد بأسئلة مختلفة</button>
+   <p class="muted">${pct>=90?'ممتاز، القسم ده بقى قوي عندك.':pct>=70?'ناجح! راجع الشرح تحت الأسئلة اللي غلطت فيها وكمل.':'أقل من 70% — راجع دروس القسم ده واعمل الامتحان تاني.'}</p>
+   <p><button type="button" class="btn gold" id="secNewExam">امتحان تاني</button>
    <a class="btn ghost" href="#/exams/${lv}">كل امتحانات ${lv}</a>
    <a class="btn ghost" href="#/level/${lv}">خطة المستوى</a></p></div>`;
   const nb=$('#secNewExam');if(nb)nb.onclick=()=>viewExams(lv,kind);
@@ -3704,9 +3711,15 @@ const PERSONS=['je','tu','il/elle','nous','vous','ils/elles'];
    Imperative keeps other-verb forms: same-verb alternatives are only
    the 2 other persons, and pronoun-bearing forms would be a tell.
    Subjonctif pools stay inside the two que-tenses for the same reason.
-   Pool is >=6 distinct non-answer forms for every verb/tense/person
-   (verified exhaustively), so optsFor always returns 4 options. */
-function conjOptions(v,tense,i){
+   Pool always yields 4 options (verified exhaustively per level,
+   incl. A1 présent whose pool is just the 5 other persons). */
+/* Audit: distractor tenses came from all 8 regardless of level, so
+   A1 présent (short) sat beside compound/future forms and a
+   shortest-answer picker won ~38-40%. The tense list below is in
+   level order (present A1; passe/imparfait/futur A2; conditionnel/
+   plusque/futurant B1; condpasse B2), so slice it to the exam level
+   (trainer passes no lv: the tense's own level applies). */
+function conjOptions(v,tense,i,lv){
  const d=VERBS[v],forms=d[tense],correct=forms[i];
  let pool;
  if(tense==='imperatif')
@@ -3717,6 +3730,7 @@ function conjOptions(v,tense,i){
    .concat(d[tense==='subjonctif'?'subjpasse':'subjonctif'][i]);
  else
   pool=['present','passe','imparfait','futur','conditionnel','plusque','futurant','condpasse']
+   .slice(0,{A1:1,A2:4,B1:7}[lv||TENSES[tense][2]]||8)
    .filter(t=>t!==tense).map(t=>d[t][i])
    .concat(forms.filter((_,j)=>j!==i));
  return optsFor(correct,[...new Set(pool)].filter(x=>x!==correct))}

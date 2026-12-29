@@ -539,7 +539,7 @@ window.MF_STAGE4=Object.assign(window.MF_STAGE4||{},{
     "options": [
      "un aphorisme",
      "un dicton",
-     "une épopée",
+     "une fable",
      "une lignée"
     ],
     "answer": 1,
@@ -614,7 +614,7 @@ window.MF_STAGE4=Object.assign(window.MF_STAGE4||{},{
    {
     "q": "أي صيغة صح؟",
     "options": [
-     "Vivent les conteurs !",
+     "Vivent les conteur!",
      "Vive les conteurs !",
      "Vivra les conteurs !"
     ],
@@ -961,7 +961,7 @@ window.MF_STAGE4=Object.assign(window.MF_STAGE4||{},{
    {
     "q": "الـpassé simple من <span class=\"fr\" lang=\"fr\">être</span> (il) هو:",
     "options": [
-     "était",
+     "est",
      "fut",
      "sera"
     ],
@@ -1225,7 +1225,7 @@ window.MF_STAGE4=Object.assign(window.MF_STAGE4||{},{
     "options": [
      "que viendra-t-il",
      "viendra-t-il",
-     "il viendra que"
+     "viendra-t-on"
     ],
     "answer": 1,
     "why": "peut-être لوحدها + قلب: peut-être viendra-t-il."
@@ -1234,7 +1234,7 @@ window.MF_STAGE4=Object.assign(window.MF_STAGE4||{},{
     "q": "<span class=\"fr\" lang=\"fr\">À peine était-il arrivé ___ le téléphone sonna.</span> — كمّل:",
     "options": [
      "que",
-     "quand",
+     "où",
      "dont"
     ],
     "answer": 0,
@@ -1287,7 +1287,7 @@ window.MF_STAGE4=Object.assign(window.MF_STAGE4||{},{
    {
     "q": "أي جملة صح أسلوبيًا؟",
     "options": [
-     "Peut-être que viendra-t-il.",
+     "Peut-être viendra il.",
      "Peut-être viendra-t-il.",
      "Peut-être il viendra-t-il que."
     ],

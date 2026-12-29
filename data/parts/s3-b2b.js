@@ -199,7 +199,7 @@ window.MF_STAGE3=Object.assign(window.MF_STAGE3||{},{
     "q": "إزاي تقول «تصريح إقامة» بالفرنساوي؟",
     "options": [
      "le permis de séjour",
-     "la nationalité",
+     "la nationalité française",
      "l’asile",
      "le séjour"
     ],
@@ -231,7 +231,7 @@ window.MF_STAGE3=Object.assign(window.MF_STAGE3||{},{
     "options": [
      "de sorte qu’",
      "bien qu’",
-     "malgré"
+     "étant donné qu’"
     ],
     "answer": 0,
     "why": "النتيجة حصلت فعلًا: de sorte qu’elle a obtenu..."
@@ -533,7 +533,7 @@ window.MF_STAGE3=Object.assign(window.MF_STAGE3||{},{
    {
     "q": "إزاي تقول «استعارة» بالفرنساوي؟",
     "options": [
-     "le symbole",
+     "la comparaison",
      "la métaphore",
      "le vers",
      "le drame"
@@ -566,7 +566,7 @@ window.MF_STAGE3=Object.assign(window.MF_STAGE3||{},{
     "options": [
      "a mort",
      "soit mort",
-     "est mort"
+     "serait mort"
     ],
     "answer": 1,
     "why": "mourir بياخد être: qu’il soit mort بالـsubjonctif passé."
@@ -868,7 +868,7 @@ window.MF_STAGE3=Object.assign(window.MF_STAGE3||{},{
    {
     "q": "إزاي تقول «الأمن السيبراني» بالفرنساوي؟",
     "options": [
-     "le numérique",
+     "le numérique éducatif",
      "la cybersécurité",
      "le clonage",
      "l’innovation"
@@ -881,7 +881,7 @@ window.MF_STAGE3=Object.assign(window.MF_STAGE3||{},{
     "options": [
      "agirions",
      "aurions agi",
-     "agirons"
+     "auraient agi"
     ],
     "answer": 1,
     "why": "فرضية ماضية مستحيلة: si + plus-que-parfait → conditionnel passé: aurions agi."
@@ -891,7 +891,7 @@ window.MF_STAGE3=Object.assign(window.MF_STAGE3||{},{
     "options": [
      "a franchi",
      "aurait franchi",
-     "franchira"
+     "auraient franchi"
     ],
     "answer": 1,
     "why": "خبر غير مؤكد من شاهد: aurait franchi بصيغة الحذر الصحفي."
@@ -1224,7 +1224,7 @@ window.MF_STAGE3=Object.assign(window.MF_STAGE3||{},{
    {
     "q": "<span class=\"fr\" lang=\"fr\">Si elle avait préparé ses chiffres, elle ___ l’objection ce jour-là. (réfuter)</span> — اختر الصح:",
     "options": [
-     "réfuterait",
+     "aurait réfutée",
      "aurait réfuté",
      "réfutera"
     ],
@@ -1234,7 +1234,7 @@ window.MF_STAGE3=Object.assign(window.MF_STAGE3||{},{
    {
     "q": "<span class=\"fr\" lang=\"fr\">Il a affirmé qu’il ___ le lendemain. (venir)</span> — اختر الصح:",
     "options": [
-     "viendra",
+     "viendront",
      "viendrait",
      "vient"
     ],
@@ -1288,7 +1288,7 @@ window.MF_STAGE3=Object.assign(window.MF_STAGE3||{},{
     "options": [
      "par conséquent",
      "en revanche",
-     "certes"
+     "en d’autres termes"
     ],
     "answer": 0,
     "why": "par conséquent يعني وبالتالي، رابط نتيجة."
@@ -1309,7 +1309,7 @@ window.MF_STAGE3=Object.assign(window.MF_STAGE3||{},{
     "options": [
      "a préparé",
      "avait préparé",
-     "préparera"
+     "avaient préparé"
     ],
     "answer": 1,
     "why": "passé composé في النقل بعد ماضي بيبقى plus-que-parfait: elle avait préparé."
@@ -1561,7 +1561,7 @@ window.MF_STAGE3=Object.assign(window.MF_STAGE3||{},{
     "options": [
      "est-ce que",
      "si",
-     "que"
+     "où"
     ],
     "answer": 1,
     "why": "سؤال نعم/لا المنقول بيبدأ بـsi."
@@ -1569,7 +1569,7 @@ window.MF_STAGE3=Object.assign(window.MF_STAGE3||{},{
    {
     "q": "<span class=\"fr\" lang=\"fr\">Le sénateur a promis qu’il ___ des comptes le lendemain. (rendre)</span> — اختر الصح:",
     "options": [
-     "rendra",
+     "rendront",
      "rendrait",
      "rend"
     ],
@@ -1612,7 +1612,7 @@ window.MF_STAGE3=Object.assign(window.MF_STAGE3||{},{
    {
     "q": "أي جملة صح؟",
     "options": [
-     "Il a affirmé qu’il gagnera demain.",
+     "Il a affirmé qu’il gagnera le lendemain matin.",
      "Il a affirmé qu’il gagnerait le lendemain.",
      "Il a affirmé que gagnerait le lendemain."
     ],
@@ -1887,7 +1887,7 @@ window.MF_STAGE3=Object.assign(window.MF_STAGE3||{},{
     "options": [
      "ont été examinées",
      "ont été examiné",
-     "sont examiner"
+     "sont en train examiner"
     ],
     "answer": 0,
     "why": "مبني للمجهول متوافق مؤنث جمع: ont été examinées."
@@ -1907,7 +1907,7 @@ window.MF_STAGE3=Object.assign(window.MF_STAGE3||{},{
     "options": [
      "être",
      "avoir",
-     "faire"
+     "été"
     ],
     "answer": 0,
     "why": "التركيبة: être en train d’être + participe."
