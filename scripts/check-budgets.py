@@ -37,6 +37,10 @@ precache cap 668 -> 696 KB for search correctness (core-word index,
 plural/conjugation/Arabic/English matching, library+grammar search,
 did-you-mean), placement retake fairness and study-plan/dashboard
 fixes. app.min gzip is ~154 KB; precache gzip grows far less than raw.
+Build258 games/export/a11y/culture audit: en2 cap 545 -> 552 KB for
+games/export/culture English entries (lazy English only); precache
+cap 696 -> 702 KB and CORE now lists the four boot scripts sw.js
+actually precaches (offline theme/language/install capture).
 """
 import pathlib, sys
 
@@ -52,16 +56,18 @@ CAPS = {  # path: max bytes
 }
 # Everything the service worker precaches on first visit (sw.js CORE).
 CORE = ["index.html", "css/style.min.css", "js/app.min.js",
+        "js/boot-head.js", "js/boot-auth.js", "js/boot-route.js",
+        "js/boot-welcome.js",
         "data/meta.js", "assets/logo-mf-book-sm.png",
         "assets/photos/hero-eiffel-mobile.webp",
         "app-manifest.webmanifest"]
-CORE_CAP = 696 * KB  # build257 search/placement/plan audit (cap was 668 KB)
+CORE_CAP = 702 * KB  # build258: boot scripts counted in CORE (cap was 696 KB)
 # No single on-demand data file may exceed this, except the two named
 # lazy giants below (both load on demand only, never on first paint).
 DATA_CAP = 1900 * KB
 DATA_EXCEPTIONS = {
     "en.js": 5310 * KB,  # build 177: 5016 KB, English-mode only (gzip ~1.65 MB) — split by level before growing
-    "en2.js": 545 * KB,  # build256 audit: study-plan/hours/dashboard + exam English entries (English-mode lazy only, never precached); cap was 535 KB
+    "en2.js": 552 * KB,  # build258 games/export/culture English entries (English-mode lazy only, never precached); cap was 545 KB
     "audio-map.js": 2120 * KB,  # build 177: 1914 KB (gzip ~665 KB)
 }
 # Cloudflare Pages free plan: 20,000 files per site, 25 MiB per file.

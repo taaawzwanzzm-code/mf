@@ -1,5 +1,5 @@
 'use strict';
-const MF_BUILD=257;
+const MF_BUILD=258;
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 /* Arabic text with French verb endings (-er/-ir/-re): isolate LTR so
@@ -210,7 +210,7 @@ let toastT;function toast(m){const t=$('#toast');
     them — convert here once the lexicon is loaded (fushaConvert and
     explainMode are declared below; both exist by first call). */
  try{if(explainMode==='fusha'&&_fushaSorted&&siteLang!=='en')m=fushaConvert(String(m))}catch(e){}
- t.textContent=m;t.classList.add('show');clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove('show'),2600)}
+ t.textContent=m;t.classList.add('show');clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove('show'),Math.min(8000,Math.max(2600,String(m).length*55)))} /* a11y: long toasts stay readable */
 /* ===== Stage 33: explanation dialect option — Egyptian (default) / Fusha =====
    The site's explanations are written in Egyptian Arabic. Choosing Fusha
    converts Arabic explanation/UI text at render time with a curated
@@ -1050,7 +1050,7 @@ function exerciseHTML(ex,i){const order=ex.options?shuffle(ex.options.map((o,j)=
  ${ex.docRef?`<p class="muted">${icon('headphones')} نفس وثيقة الاستماع اللي فوق${ex.docPlays===1?' (اتسمعت مرة واحدة بس)':''} — جاوب من اللي سمعته.</p>`:''}
  <p><strong>${i+1}.</strong> ${ex.q}</p>${(ex.audio||ex.audioText)?`<p>${audioCtl(`data-exaudio="${_reg({t:ex.audioText||'',a:ex.audio||''})}"`)}</p>`:''}
  ${ex.type==='input'?`<input class="ex-input" aria-label="إجابتك" placeholder="اكتب إجابتك بالفرنساوي"><p><button type="button" class="btn small ex-check">تحقق</button></p>`
- :order.map(j=>`<button type="button" class="opt" dir="auto">${esc(disp[j])}</button>`).join('')}
+ :order.map(j=>`<button type="button" class="opt" dir="auto"${/[A-Za-zÀ-ÖØ-öø-ÿ]/.test(disp[j])&&!/[\u0600-\u06FF]/.test(disp[j])?' lang="fr"':''}>${esc(disp[j])}</button>`).join('')}
  <div class="feedback" aria-live="polite"></div></div>`}
 function wireExercises(root,exercises,onDone,opts={}){let answered=0,correct=0,done=false;
  /* Stage 78: listening document player — full multi-sentence document from
@@ -1121,14 +1121,18 @@ function wireExercises(root,exercises,onDone,opts={}){let answered=0,correct=0,d
      ||boxes.map(b=>b.querySelector('.opt:not(:disabled),.ex-input:not(:disabled)')).find(Boolean);
     if(next)next.focus();else{const fb=el.querySelector('.feedback');
      fb.tabIndex=-1;fb.focus()}}};
-  el.querySelectorAll('.opt').forEach((btn,bi)=>btn.onclick=()=>{const j=(_exReg.get(+el.dataset.optid)||[])[bi];
+  el.querySelectorAll('.opt').forEach((btn,bi)=>{if(opts.exam)btn.setAttribute('aria-pressed','false');
+   btn.addEventListener('keydown',e=>{if(e.key!=='ArrowDown'&&e.key!=='ArrowUp')return;
+    const bs=[...el.querySelectorAll('.opt:not(:disabled)')],i=bs.indexOf(btn);if(i<0)return;
+    e.preventDefault();bs[(i+(e.key==='ArrowDown'?1:-1)+bs.length)%bs.length].focus()});
+   btn.onclick=()=>{const j=(_exReg.get(+el.dataset.optid)||[])[bi];
    if(opts.exam){/* exam validity: no right/wrong feedback until submit; answer changeable */
     const first=results[+el.dataset.ex]===null;
-    el.querySelectorAll('.opt').forEach(x=>x.classList.remove('selected'));
-    btn.classList.add('selected');results[+el.dataset.ex]=(j===ex.answer);
+    el.querySelectorAll('.opt').forEach(x=>{x.classList.remove('selected');x.setAttribute('aria-pressed','false')});
+    btn.classList.add('selected');btn.setAttribute('aria-pressed','true');results[+el.dataset.ex]=(j===ex.answer);
     if(first)answered++;opts.onProgress&&opts.onProgress(answered,exercises.length);return}
    btn.classList.add(j===ex.answer?'right':'wrong');
-   const ord=_exReg.get(+el.dataset.optid)||[];el.querySelectorAll('.opt').forEach((x,bi)=>{if(ord[bi]===ex.answer)x.classList.add('right')});finish(j===ex.answer)});
+   const ord=_exReg.get(+el.dataset.optid)||[];el.querySelectorAll('.opt').forEach((x,bi)=>{if(ord[bi]===ex.answer)x.classList.add('right')});finish(j===ex.answer)}});
   const fold=v=>v.trim().toLowerCase().replace(/[’‘]/g,"'").replace(/œ/g,'oe').replace(/æ/g,'ae').replace(/[-']/g,' ').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/\s+/g,' ').replace(/^[.!?؟،,;:]+|[.!?؟،,;:]+$/g,'').trim();
   /* Games audit: an accidental empty check locked the question
      as wrong (dictation/exam input) — empty is not an answer. */
@@ -1624,7 +1628,7 @@ function viewLesson(lv,id,stepId){const L=D[lv],u=L?.units.find(x=>x.id===+id);
   ${pct>=70?`<a class="btn gold" href="${u.id<12?`#/lesson/${lv}/${u.id+1}`:`#/exam/${lv}`}">${u.id<12?'كمّل للوحدة اللي بعدها':'اعمل امتحان المستوى'}</a>`:''}</p></div>`;
   const rb=$('#retryEx');if(rb)rb.onclick=()=>{$('#exBox').innerHTML=lessonExercises(lv,u).map(exerciseHTML).join('');
    $('#lessonResult').innerHTML='';wireLessonEx();
-   $('#step-exercises')?.scrollIntoView({behavior:'smooth',block:'start'})};
+   $('#step-exercises')?.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'})};
   if(pct>=70){celebrate();const wasDone=!!state.done[lv+'-'+u.id];
    if(!wasDone||pct>state.done[lv+'-'+u.id])state.done[lv+'-'+u.id]=pct;
    const pill=$('#masteryPill');if(pill)pill.textContent=`إتقانك ${state.done[lv+'-'+u.id]}%`;
@@ -1654,9 +1658,14 @@ function viewLesson(lv,id,stepId){const L=D[lv],u=L?.units.find(x=>x.id===+id);
  if(deepL&&deepL.dialogue&&deepL.dialogue.length>=6&&$('#dictBox')){
   const lines=deepL.dialogue;
   const picks=[1,3,5,7].filter(i=>i<lines.length);
+  /* Dictation audit: œ/æ typed as oe/ae (sœur, œuvre, vitæ in the
+     picks) scored as wrong words; "ne...rien" fused into one token;
+     a heard "bé deux" never matched the written B2. Fold all three. */
   const foldD=v=>String(v).trim().toLowerCase().replace(/[\u2019\u2018]/g,"'")
-   .replace(/[«»".,!?;:…]/g,'').replace(/['\-]/g,' ').replace(/\s+/g,' ')
-   .normalize('NFD').replace(/[\u0300-\u036f]/g,'');
+   .replace(/œ/g,'oe').replace(/æ/g,'ae').replace(/\.{2,}|…/g,' ')
+   .replace(/[«»".,!?;:]/g,'').replace(/['\-]/g,' ').replace(/\s+/g,' ')
+   .normalize('NFD').replace(/[\u0300-\u036f]/g,'')
+   .replace(/\b([a-c])([12])\b/g,(m,l,d)=>({a:'a',b:'be',c:'ce'}[l]+' '+(d==='1'?'un':'deux')));
   let dictDone=0,dictScore=0;
   $('#dictBox').innerHTML=picks.map((li,k)=>{const line=lines[li];
    return `<div class="exercise dict-item" data-dict="${k}">
@@ -1804,7 +1813,7 @@ function viewPlacement(){
    <p class="muted">ابدأ من وحدة 1 في ${rec} وامشِ بالترتيب لحد 12، وبعدها امتحان المستوى ثم المستوى اللي بعده. نتيجتك اتسجلت في لوحتك، والإجابات الصح باينة فوق كل سؤال للمراجعة.</p>
    <p><a class="btn gold" href="#/level/${rec}">افتح خطة ${rec} بالترتيب</a>
    <a class="btn ghost" href="#/plan/${rec}">اعمل خطة دراسة على قد وقتك</a></p></div>`;
-   $('#qResult').scrollIntoView({behavior:'smooth',block:'start'});
+   $('#qResult').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'});
    if(first)addXP(20,'لاختبار المستوى');else addPracticeXP(5,'لاختبار المستوى')},
   {exam:true,onProgress:(a,t)=>{const el=$('#pProgress');if(el)el.textContent=`جاوبت ${a} من ${t}`;
     const bar=$('#pBar');if(bar){bar.style.width=Math.round(a/t*100)+'%';
@@ -2172,7 +2181,7 @@ function viewExam(lv){if(!D[lv])return view404();
     if(wp)wireWordTarget('#examWrite','#examWordTarget',wp.words[0],wp.words[1]);
     if(op)wireOral($('#qResult'),op.prep,op.speak);
     wireCertificate($('#qResult'));
-    $('#qResult').scrollIntoView({behavior:'smooth',block:'start'})},
+    $('#qResult').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'})},
    {exam:true,onProgress:(a,t)=>{const el=$('#examProgress');if(el)el.textContent=`جاوبت ${a} من ${t}`;
      const bar=$('#examBar');if(bar){bar.style.width=Math.round(a/t*100)+'%';
       bar.parentElement.setAttribute('aria-valuenow',String(Math.round(a/t*100)))}}});
@@ -2341,7 +2350,7 @@ function viewExams(lv,kind){
    <a class="btn ghost" href="#/level/${lv}">خطة المستوى</a></p></div>`;
   const nb=$('#secNewExam');if(nb)nb.onclick=()=>viewExams(lv,kind);
   const sb=$('#secSubmit');if(sb)sb.disabled=true;
-  $('#secResult').scrollIntoView({behavior:'smooth',block:'start'})},
+  $('#secResult').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'})},
   {exam:true,onProgress:(a,t)=>{const el=$('#secProgress');if(el)el.textContent=`جاوبت ${a} من ${t}`;
    const bar=$('#secBar');if(bar){bar.style.width=Math.round(a/t*100)+'%';
     bar.parentElement.setAttribute('aria-valuenow',String(Math.round(a/t*100)))}}});
@@ -4665,14 +4674,14 @@ function viewPronunciation(modeArg){let sr=null;
 const SOUNDS=[
  ['الأصوات الصعبة على العرب','u /y/ غير ou /u/، وé غير è، والأصوات الأنفية an/en/on/in.',[
   ['Tu as vu la rue ?','شفت الشارع؟ (u ضيقة)'],['Tout est sous la table.','كل حاجة تحت الترابيزة. (ou)'],
-  ['Le café est fermé.','القهوة مقفولة. (é)'],['Mon père est très fier.','أبويا فخور جدًا. (è)'],
+  ['Le café est fermé.','الكافيه مقفول. (é)'],['Mon père est très fier.','أبويا فخور جدًا. (è)'],
   ['Enfant, vent, temps','طفل، هوا، وقت — صوت أنفي an/en'],['Bon, nom, pont','كويس، اسم، كوبري — صوت أنفي on'],
   ['Vin, pain, matin','نبيذ، عيش، صباح — صوت أنفي in'],['Je veux du pain et du vin.','عايز عيش ونبيذ.']]],
  ['الربط Liaison','آخر حرف صامت بيتنطق لما الكلمة اللي بعدها تبدأ بصوت متحرك، في حالات معروفة: les/nous/vous + كلمة، والصفة قبل الاسم.',[
   ['Les amis arrivent.','الأصحاب جايين. (les‿amis)'],['Nous avons un examen.','عندنا امتحان. (nous‿avons)'],
   ['Vous êtes en retard.','إنتو متأخرين. (vous‿êtes)'],['Un petit enfant joue.','طفل صغير بيلعب. (petit‿enfant)'],
   ['Ils ont deux enfants.','عندهم طفلين. (deux‿enfants)'],['Mon ami habite ici.','صاحبي ساكن هنا. (mon‿ami)']]],
- ['الحروف الصامتة والإملاء','آخر حرف غالبًا صامت، وتركيبات ثابتة: eau=«و»، ou=«و»، oi=«وا»، gn=«ني»، ill غالبًا «ي»، ch=«ش»، qu=«ك».',[
+ ['الحروف الصامتة والإملاء','آخر حرف غالبًا صامت، وتركيبات ثابتة: eau صوت o مفتوح، ou صوت u مضموم، oi=«وا»، gn=«ني»، ill غالبًا «ي»، ch=«ش»، qu=«ك».',[
   ['Le petit chat est trop gros.','القط الصغير تخين قوي.'],['Beaucoup de gens parlent français.','ناس كتير بتتكلم فرنساوي.'],
   ['La fille travaille à la montagne.','البنت بتشتغل في الجبل.'],['Pourquoi tu pars ce soir ?','ليه مسافر الليلة؟'],
   ['Qui cherche trouve.','اللي يدور يلاقي.'],['Chaque chose a son temps.','كل حاجة ليها وقتها.']]],
@@ -5085,7 +5094,7 @@ function viewGraduates(){
      <label class="grad-consent"><input type="checkbox" id="contactAgeConsent" ${ageConsentOK()?'checked':''}> عمري 18 سنة أو أكثر</label>
      <p class="cert-actions"><button type="button" class="btn gold" id="contactSend">${icon('send')} ابعت الطلب</button>
      <button type="button" class="btn ghost" id="contactCancel">إلغاء</button></p>`;
-    panel.scrollIntoView({behavior:'smooth',block:'center'});
+    panel.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'center'});
     $('#contactCancel').onclick=()=>{panel.hidden=true;panel.innerHTML=''};
     $('#contactSend').onclick=async()=>{
      if(!$('#contactAgeConsent').checked){toast('المحادثة والفيديو لمن عمره 18 سنة أو أكثر فقط');$('#contactAgeConsent').focus();return}
@@ -5445,7 +5454,9 @@ function viewMessages(selectedId){
    social logos and the English credit at the very bottom. */
 function viewSettings(){
  const en=siteLang==='en',t=(ar,enT)=>en?enT:ar;
- const dark=document.documentElement.dataset.theme==='dark';
+ /* dataset.theme swaps mid-animation: opening settings right after
+    the header toggle showed the OLD theme as chosen (stale seg) */
+ const dark=(_themeFx?_themeFx.target:document.documentElement.dataset.theme)==='dark';
  /* Ready pattern (iOS/Android grouped settings): the row shows only
     the chosen value with a small chevron; tapping it expands the
     other choice underneath. Nothing else is visible until then. */
@@ -5665,7 +5676,7 @@ function viewReview(){const q=srsTodayQueue(),heldNew=q.heldNew,due=q.due;
  <p class="muted" id="gradeHint" style="text-align:center">اقلب البطاقة الأول عشان تقيّم نفسك بصدق. (لوحة مفاتيح: مسافة للقلب، 1 نسيتها، 2 بصعوبة، 3 كويس)</p>
  <p style="text-align:center"><button type="button" class="btn" data-grade="0" disabled>نسيتها</button>
  <button type="button" class="btn gold" data-grade="1" disabled>فاكرها بصعوبة</button>
- <button type="button" class="btn" data-grade="2" style="background:var(--ok)" disabled>فاكرها كويس</button></p>
+ <button type="button" class="btn" data-grade="2" style="background:#047857" disabled>فاكرها كويس</button></p>
  ${forecastHTML}`;
  $$('[data-dir]').forEach(b=>b.onclick=()=>{store.set('srsDir',b.dataset.dir);viewReview()});wireLeech();
  let flipped=false;
@@ -5735,12 +5746,17 @@ function viewGames(){let level=state.placement||'A1';
  <button class="btn gold" id="speedBtn">ابدأ التحدي</button><div id="speedBox"></div></div>`;
  /* Games audit: dedupe twin entries beyond exact fr — curly vs
     straight apostrophe (l’immigration/l'immigration) and same
-    base+meaning under le/une both dealt the same word twice. */
+    base+meaning under le/une both dealt the same word twice.
+    Same base with a DIFFERENT meaning wording (C1: la/une
+    dissertation, le/un corpus — 24 such twins) is also one word:
+    dealt twice it made two defensible answers in listening/speed
+    (both meanings among the options) and an ambiguous memory
+    pair, so the pool keeps one entry per base word. */
  const pool=()=>{const seen=new Set(),out=[];
   for(const w of levelWords(level)){
    const k1='f:'+String(w.fr).toLowerCase().replace(/[’‘]/g,"'").replace(/\s+/g,' ').trim(),
-    k2='b:'+String(w.base||'').toLowerCase().replace(/[’‘]/g,"'")+'|'+w.ar;
-   if(seen.has(k1)||seen.has(k2))continue;seen.add(k1);seen.add(k2);out.push(w)}
+    k2='b:'+String(w.base||'').toLowerCase().replace(/[’‘]/g,"'").trim();
+   if(seen.has(k1)||(k2.length>2&&seen.has(k2)))continue;seen.add(k1);seen.add(k2);out.push(w)}
   return out};
  let gamesLoading=false;
  const gameReady=n=>{if(!gamesLoading&&pool().length>=n)return true;
@@ -5757,16 +5773,20 @@ function viewGames(){let level=state.placement||'A1';
    words=sample(distinct,6);
   const cards=shuffle(words.flatMap((w,wi)=>[{t:w.fr,k:wi},{t:w.ar,k:wi}])); /* pair by index: homonyms share fr */
   $('#memScore').textContent='0';$('#memMiss').textContent='0';
+  /* aria-labels are set after render (attribute changes are not
+     re-translated in English mode), so label in the site language */
+  const memClosed=i=>siteLang==='en'?`Memory card ${i+1} of ${cards.length} — face down`:`بطاقة ذاكرة ${i+1} من ${cards.length} — مقفولة`;
+  const memOpen=(i,t)=>siteLang==='en'?`Memory card ${i+1}: ${t}`:`بطاقة ذاكرة ${i+1}: ${t}`;
   /* pair key stays in the closure, not data-k in the DOM */
-  $('#memGrid').innerHTML=cards.map((c,i)=>`<button type="button" class="opt mem-cell" data-i="${i}" aria-label="بطاقة ذاكرة ${i+1} من ${cards.length} — مقفولة">؟</button>`).join('');
+  $('#memGrid').innerHTML=cards.map((c,i)=>`<button type="button" class="opt mem-cell" data-i="${i}" aria-label="${esc(memClosed(i))}">؟</button>`).join('');
   let open=[],score=0,miss=0,lock=false;
   $$('#memGrid .opt').forEach((btn,i)=>btn.onclick=()=>{if(lock||btn.disabled||open.includes(btn))return;
    btn.textContent=cards[i].t;
-   btn.setAttribute('aria-label',`بطاقة ذاكرة ${i+1}: ${cards[i].t}`);open.push(btn);
+   btn.setAttribute('aria-label',memOpen(i,cards[i].t));open.push(btn);
    if(open.length===2){const[a,b]=open;open=[];
     if(cards[+a.dataset.i].k===cards[+b.dataset.i].k){const kb=document.activeElement===b&&b.matches(':focus-visible');
      a.disabled=b.disabled=true;a.classList.add('right');b.classList.add('right');
-     [a,b].forEach(x=>x.setAttribute('aria-label',x.getAttribute('aria-label')+' — اتطابقت'));
+     [a,b].forEach(x=>x.setAttribute('aria-label',x.getAttribute('aria-label')+(siteLang==='en'?' — matched':' — اتطابقت')));
      score++;$('#memScore').textContent=score;beep(true);
      if(kb){const nxt=$$('#memGrid .opt:not(:disabled)')[0];if(nxt)nxt.focus()}
      const w=words[cards[+a.dataset.i].k];if(w)speak(w.base,false,w.audio);
@@ -5776,7 +5796,7 @@ function viewGames(){let level=state.placement||'A1';
         scales with mistakes; knowing the meanings pays full. */
      if(score===6)addGameXP(Math.max(10,30-4*miss),'للفوز في لعبة الذاكرة','كسبت لعبة الذاكرة!')}
     else{lock=true;miss++;$('#memMiss').textContent=miss;beep(false);setTimeout(()=>{[a,b].forEach(x=>{x.textContent='؟';
-      x.setAttribute('aria-label',`بطاقة ذاكرة ${+x.dataset.i+1} من ${cards.length} — مقفولة`)});lock=false},800)}}})};
+      x.setAttribute('aria-label',memClosed(+x.dataset.i))});lock=false},800)}}})};
  startMemory();
  $('#memRestart').onclick=()=>{if(gameReady(6))startMemory()};
  $$('[data-game-lv]').forEach(b=>b.onclick=async()=>{const lv=b.dataset.gameLv;level=lv;
@@ -5815,10 +5835,14 @@ function viewGames(){let level=state.placement||'A1';
     nouns (une élève/artiste/juge is equally correct), and a
     balanced 5+5 deal — pools skew up to 60% masculine (A2), so
     always answering مذكر paid ~18 XP/game with zero knowledge. */
- const GENDER_SKIP=new Set(['élève','artiste','touriste','collègue','partenaire','adulte','juge','ministre','journaliste','secrétaire','enfant','membre','violet','argenté','implicite']);
+ /* après-midi takes le or la (both accepted); holorime's entry is
+    the phrase «la rime holorime», whose bare form is two words and
+    rime gives the gender away — require bare===base below. */
+ const GENDER_SKIP=new Set(['élève','artiste','touriste','collègue','partenaire','adulte','juge','ministre','journaliste','secrétaire','enfant','membre','violet','argenté','implicite','après-midi']);
  $('#genderBtn').onclick=()=>{if(gamesLoading){toast('كلمات المستوى ده لسه بتتحمّل — استنى لحظة وجرّب تاني');return}
   const gw=pool().filter(w=>(w.gender==='مذكر'||w.gender==='مؤنث')
-   &&w.base&&!w.base.includes(' ')&&!GENDER_SKIP.has(w.base.toLowerCase()));
+   &&w.base&&!w.base.includes(' ')&&!GENDER_SKIP.has(w.base.toLowerCase())
+   &&w.fr.replace(/^(le |la |les |l['’]|un |une |des )/i,'').toLowerCase()===w.base.toLowerCase());
   const masc=gw.filter(w=>w.gender==='مذكر'),fem=gw.filter(w=>w.gender==='مؤنث');
   if(masc.length<5||fem.length<5){toast('كلمات المستوى ده لسه بتتحمّل — استنى لحظة وجرّب تاني');return}
   const words=shuffle([...sample(masc,5),...sample(fem,5)]);
@@ -5830,7 +5854,9 @@ function viewGames(){let level=state.placement||'A1';
   /* binary choice: guessing alone expects half right, so it pays
      2 XP/correct (max 20), not the 3 of 4-option/dictation games */
   wireExercises($('#genderBox'),ex,c=>addGameXP(c*2,'للعبة المذكر والمؤنث'))};
- const showDictBest=()=>{const gb=store.get('gameBest',{}),b=(gb&&typeof gb==='object'&&!Array.isArray(gb)?gb:{})['dict-'+level];
+ const showDictBest=()=>{const gb=store.get('gameBest',{}),raw=(gb&&typeof gb==='object'&&!Array.isArray(gb)?gb:{})['dict-'+level],
+  /* a corrupted/imported best showed «1000/10» and could never be beaten */
+  b=Number.isFinite(+raw)&&raw!=null?Math.min(10,Math.max(0,Math.round(+raw))):null;
   $('#dictBest').textContent=b!=null?`أحسن نتيجة ليك في ${level}: ${b}/10.`:'لسه ما لعبتش المستوى ده.'};
  showDictBest();
  /* Games audit: single words only — B2 dictation was 48% phrases
@@ -5970,9 +5996,12 @@ function viewDashboard(){const done=Object.keys(state.done).length;
  <nav class="dash-small" aria-label="روابط الموقع"><a href="#/about">عن الموقع</a><a href="#/privacy">الخصوصية</a><a href="#/credits">المصادر والتراخيص</a></nav>`;
  /* Round-24: compact export — pretty-printing pushed a full-SRS
     export (2.56MB) past the import cap, so MF could not re-import
-    its own backup. */
+    its own backup. Settings ride along in the manual file only
+    (they still never sync to the account): moving devices by
+    export used to reset theme/language/explanation/sounds. */
  $('#exportBtn').onclick=()=>{const blob=new Blob([JSON.stringify(
-  {mfExport:1,state,pron:pronStats(),gameBest:store.get('gameBest',{}),srsDone:store.get('srsDone',0),srsDoneDay:store.get('srsDoneDay','')})],
+  {mfExport:1,state,pron:pronStats(),gameBest:store.get('gameBest',{}),srsDone:store.get('srsDone',0),srsDoneDay:store.get('srsDoneDay',''),
+   settings:{theme:(_themeFx?_themeFx.target:document.documentElement.dataset.theme)==='dark'?'dark':'light',sitelang:siteLang,explain:explainMode,muted:!!muted}})],
   {type:'application/json'});
   const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='mf-progress.json';
   document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000)};
@@ -5992,22 +6021,49 @@ function viewDashboard(){const done=Object.keys(state.done).length;
       !['xp','done','tests','srs','streak'].some(k=>k in rawState)){
     toast('ده مش ملف تقدم MF');return}
    const clean=cleanState(rawState);
-   const summary=`وحدات مكتملة: ${Object.keys(clean.done).length} · بطاقات مراجعة: ${Object.keys(clean.srs).length} · XP: ${clean.xp} · سلسلة: ${clean.streak} يوم · شهادات: ${Object.keys(clean.certificates).length}`;
-   if(!confirm('استيراد التقدم ده هيستبدل تقدمك الحالي على الجهاز ده.\n'+summary+'\nمتأكد؟'))return;
+   const impSettings=wrapped&&parsed.settings&&typeof parsed.settings==='object'&&!Array.isArray(parsed.settings)?parsed.settings:null;
+   /* native confirm is outside the DOM, so English mode needs its
+      own wording here (the summary never translated) */
+   const en=siteLang==='en';
+   const summary=en
+    ?`Completed units: ${Object.keys(clean.done).length} · Review cards: ${Object.keys(clean.srs).length} · XP: ${clean.xp} · Streak: ${clean.streak} days · Certificates: ${Object.keys(clean.certificates).length}${impSettings?' · Site settings (language, appearance, sounds) will also be applied':''}`
+    :`وحدات مكتملة: ${Object.keys(clean.done).length} · بطاقات مراجعة: ${Object.keys(clean.srs).length} · XP: ${clean.xp} · سلسلة: ${clean.streak} يوم · شهادات: ${Object.keys(clean.certificates).length}${impSettings?' · وهيتطبق معاه إعدادات الموقع (اللغة والمظهر والصوت)':''}`;
+   if(!confirm((en?'Importing this progress will replace your current progress on this device.\n':'استيراد التقدم ده هيستبدل تقدمك الحالي على الجهاز ده.\n')+summary+(en?'\nAre you sure?':'\nمتأكد؟')))return;
    clean.resetAt=Date.now();state=clean;
    ['mf.pron','mf.gameBest','mf.srsDone','mf.srsDoneDay'].forEach(k=>{try{localStorage.removeItem(k)}catch(e){}});
    if(wrapped){if(parsed.pron&&typeof parsed.pron==='object'&&!Array.isArray(parsed.pron)){
      const pn=(x,hi)=>Number.isFinite(+x)?Math.min(hi,Math.max(0,Math.round(+x))):0;
-     store.set('pron',{attempts:pn(parsed.pron.attempts,1e6),best:pn(parsed.pron.best,100),
-      sum:pn(parsed.pron.sum,1e8),last:pn(parsed.pron.last,100)})}
+     /* consistency: attempts 0 with best 100 / sum 1e8 imported an
+        unearned best that surfaced after the first real attempt */
+     const att=pn(parsed.pron.attempts,1e6);
+     store.set('pron',att?{attempts:att,best:pn(parsed.pron.best,100),
+      sum:Math.min(att*100,pn(parsed.pron.sum,1e8)),last:pn(parsed.pron.last,100)}
+      :{attempts:0,best:0,sum:0,last:0})}
     if(parsed.gameBest&&typeof parsed.gameBest==='object'&&!Array.isArray(parsed.gameBest))
      store.set('gameBest',Object.fromEntries(Object.entries(parsed.gameBest)
       .filter(([k,v])=>/^[\w-]{1,30}$/.test(k)&&Number.isFinite(+v))
-      .map(([k,v])=>[k,Math.min(1000,Math.max(0,Math.round(+v)))])));
-    if(/^\d{4}-\d{2}-\d{2}$/.test(parsed.srsDoneDay||'')&&parsed.srsDoneDay<=today()){
-     store.set('srsDoneDay',parsed.srsDoneDay);
-     store.set('srsDone',Math.min(1e4,Math.max(0,Math.round(+parsed.srsDone)||0)))}}
-   save();toast('تم استيراد التقدم');viewDashboard()}).catch(()=>toast('مقدرناش نقرأ الملف'))};
+      /* dictation best is out of 10 — 1000 showed «1000/10» forever */
+      .map(([k,v])=>[k,Math.min(10,Math.max(0,Math.round(+v)))])));
+    const sdd=parsed.srsDoneDay;
+    if(typeof sdd==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(sdd)&&sdd<=today()
+     &&fmtDay(new Date(sdd+'T00:00:00'))===sdd){ /* real date, not 2026-02-31 */
+     store.set('srsDoneDay',sdd);
+     store.set('srsDone',Math.min(1e4,Math.max(0,Math.round(+parsed.srsDone)||0)))}
+    if(impSettings){/* validated one by one; unknown values keep current */
+     if(impSettings.theme==='dark'||impSettings.theme==='light'){
+      document.documentElement.dataset.theme=impSettings.theme;
+      const tc=document.querySelector('meta[name="theme-color"]');
+      if(tc)tc.setAttribute('content',impSettings.theme==='dark'?'#0a1122':'#f7f6f2');
+      persistSet('theme',impSettings.theme)}
+     if(impSettings.sitelang==='en'||impSettings.sitelang==='ar'){
+      siteLang=impSettings.sitelang;persistSet('sitelang',siteLang);_enFailToast=false}
+     if(impSettings.explain==='fusha'||impSettings.explain==='eg'){
+      explainMode=impSettings.explain;persistSet('explain',explainMode)}
+     if(typeof impSettings.muted==='boolean'){
+      muted=impSettings.muted;persistSet('muted',muted)}
+     syncSettingsControls();syncExplainToggle()}}
+   save();toast('تم استيراد التقدم');viewDashboard();
+   applyExplainMode(main);applySiteLang()}).catch(()=>toast('مقدرناش نقرأ الملف'))};
  $('#resetBtn').onclick=()=>{if(confirm('متأكد؟ هيتمسح كل تقدمك.')){state=cleanState({resetAt:Date.now()});['mf.pron','mf.gameBest','mf.srsDone','mf.srsDoneDay'].forEach(k=>{try{localStorage.removeItem(k)}catch(e){}});save();viewDashboard()}}}
 
 /* Study plan generated from current level + target + minutes/day (CEFR hours). */
@@ -6459,15 +6515,16 @@ function viewLibrary(lv,kind,idx){mergeLibraryExtra();
   ${(it.qs||[]).map((q,qi)=>{const disp=balanceOpts(q[1],q[2]);
    return `<div class="exercise lib-q" data-q="${qi}"><p><strong>${qi+1}.</strong> <span class="fr" lang="fr">${esc(q[0])}</span></p>
    <div class="opts">${shuffle(q[1].map((o,oi)=>oi)).map(oi=>`<button type="button" class="opt" dir="auto" data-oi="${oi}"><span class="fr" lang="fr">${esc(disp[oi])}</span></button>`).join('')}</div>
-   <p class="fb" hidden></p></div>`}).join('')}</section>
+   <p class="fb" hidden aria-live="polite" tabindex="-1"></p></div>`}).join('')}</section>
   <nav class="lib-prevnext" aria-label="النص السابق والتالي">
    ${n>0?`<a class="btn ghost" href="#/library/${cur}/${kind}/${n-1}">→ النص اللي قبله</a>`:`<a class="btn ghost" href="#/library/${cur}/${kind}">كل ${LIB_KINDS[kind][0]} ${cur}</a>`}
    ${n<total-1?`<a class="btn gold" href="#/library/${cur}/${kind}/${n+1}">النص اللي بعده ←</a>`:`<a class="btn gold" href="#/library/${cur}">ارجع لرف ${cur}</a>`}
   </nav>`;
   main.querySelectorAll('.lib-q').forEach((el,qi)=>{const q=it.qs[qi];
    el.querySelectorAll('.opt').forEach(btn=>btn.onclick=()=>{const oi=+btn.dataset.oi,ok=oi===q[2];
+    const kb=document.activeElement===btn&&btn.matches(':focus-visible');
     el.querySelectorAll('.opt').forEach(b=>{b.disabled=true;if(+b.dataset.oi===q[2])b.classList.add('correct');else if(+b.dataset.oi===oi)b.classList.add('wrong')});
-    const fb=el.querySelector('.fb');fb.hidden=false;
+    const fb=el.querySelector('.fb');fb.hidden=false;if(kb)fb.focus({preventScroll:true});
     fb.innerHTML=(ok?'أحسنت! ':'مش دي. ')+esc(q[3]||'');if(ok)addPracticeXP(5,'سؤال مكتبة')})});
   return}
  if(kind&&(!LIB_KINDS[kind]||(idx!==undefined&&!(L[kind]||[])[+idx]))
@@ -7052,7 +7109,8 @@ const _installIos=()=>/iPad|iPhone|iPod/.test(navigator.userAgent)||(navigator.p
    flag is never cleared by a later browser visit. */
 try{localStorage.removeItem('mf.installPromptDone');localStorage.removeItem('mf.installPromptSnooze')}catch(e){}
 function _installMarkDone(){try{localStorage.setItem('mf.installPromptDone2','1');localStorage.removeItem('mf.installPromptSnooze2')}catch(e){}}
-function _installHide(snoozeDays){if(_installEl)_installEl.classList.remove('show');clearTimeout(_installTimer);
+function _installHide(snoozeDays){if(_installEl&&_installEl.contains(document.activeElement)){const m=$('#main');if(m)m.focus({preventScroll:true})}
+ if(_installEl)_installEl.classList.remove('show');clearTimeout(_installTimer);
  if(snoozeDays){try{localStorage.setItem('mf.installPromptSnooze2',String(Date.now()+snoozeDays*864e5))}catch(e){}}
  setTimeout(()=>{if(_installEl){_installEl.remove();_installEl=null}},450)}
 function _installCanShow(){if(!_installChecked)return false;
@@ -7109,6 +7167,7 @@ function _installShow(){if(_installShown||_installEl||!_installCanShow())return;
  const snooze=()=>_installHide(7);
  el.querySelector('.install-close').onclick=snooze;
  el.querySelector('.install-later').onclick=snooze;
+ el.addEventListener('keydown',e=>{if(e.key==='Escape'){e.preventDefault();snooze()}});
  _installSyncUi();
  go.onclick=async()=>{if(_installBusy)return;
   clearTimeout(_installTimer); /* tapped: never auto-hide/snooze under the native prompt or the help text */
@@ -7127,7 +7186,8 @@ function _installShow(){if(_installShown||_installEl||!_installCanShow())return;
     else{_installBusy=false;_installSyncUi();_installHelp(_installSteps())}}
    else{_installBusy=false;_installSyncUi();_installHelp(_installSteps())}}
   catch(e){_installBusy=false;_installSyncUi();_installHelp(_installSteps())}};
- if(!touch)_installTimer=setTimeout(()=>_installHide(7),10000)}
+ if(!touch){const autoHide=()=>{if(_installEl===el&&(el.contains(document.activeElement)||el.matches(':hover'))){_installTimer=setTimeout(autoHide,4000);return}_installHide(7)};
+  _installTimer=setTimeout(autoHide,10000)}}
 addEventListener('beforeinstallprompt',e=>{e.preventDefault();_installSetEvent(e)});
 addEventListener('mf-install-ready',()=>{if(window.__mfInstallEvent)_installSetEvent(window.__mfInstallEvent)});
 addEventListener('appinstalled',()=>{_installEvent=null;window.__mfInstallEvent=null;

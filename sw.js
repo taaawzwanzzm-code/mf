@@ -1,4 +1,4 @@
-const CACHE='mf-v257';
+const CACHE='mf-v258';
 const ASSETS='mf-assets-v1'; /* Stage 135: ?v= stamped files immutable — survive build bumps, no cold start each build */
 const MEDIA='mf-media-v2'; /* audio/video/images survive version bumps */
 /* Stage 92 perf: precache ONLY the minimal shell. Version-stamped
@@ -6,7 +6,7 @@ const MEDIA='mf-media-v2'; /* audio/video/images survive version bumps */
    longer waits on the network for CSS/JS/data it already has. HTML
    stays network-first (fresh updates) but with a 2.5s timeout falling
    back to cache, so a slow network can never freeze entry. */
-const CORE=['./','index.html','css/style.min.css?v=257','js/app.min.js?v=257','data/meta.js?v=257','assets/logo-mf-book-sm.png?v=257','assets/photos/hero-eiffel-mobile.webp','app-manifest.webmanifest'] /* perf audit: version.json not precached — a stale copy could answer the update check offline */;
+const CORE=['./','index.html','css/style.min.css?v=258','js/app.min.js?v=258','js/boot-head.js?v=258','js/boot-auth.js?v=258','js/boot-route.js?v=258','js/boot-welcome.js?v=258','data/meta.js?v=258','assets/logo-mf-book-sm.png?v=258','assets/photos/hero-eiffel-mobile.webp','app-manifest.webmanifest'] /* perf audit: version.json not precached — a stale copy could answer the update check offline */;
 self.addEventListener('install',e=>{e.waitUntil(caches.open(CACHE)
  .then(c=>Promise.allSettled(CORE.map(u=>Promise.race([c.add(u),
   new Promise((_,rej)=>setTimeout(()=>rej(new Error('slow')),4000))]))))
@@ -24,10 +24,21 @@ self.addEventListener('fetch',e=>{
   /* Stage 99: iOS Safari media elements issue Range requests and can
      refuse a full 200 cached response; answer 206 slices from cache. */
   const range=e.request.headers.get('range');
-  if(range&&isAsset){e.respondWith(caches.match(e.request,{ignoreSearch:true}).then(async hit=>{
+  if(range&&isAsset){let bgDone;e.waitUntil(new Promise(r=>bgDone=r));
+   e.respondWith(caches.match(e.request,{ignoreSearch:true}).then(async hit=>{
    /* round-24: a range cache-miss offline rejected the fetch
       (media error) instead of the honest 504 other assets get */
-   if(!hit)return fetch(e.request).catch(()=>new Response('',{status:504,statusText:'Offline'}));
+   if(!hit){const net=fetch(e.request).catch(()=>new Response('',{status:504,statusText:'Offline'}));
+    if(/\.mp3$/i.test(url.pathname))fetch(url.href).then(async res=>{
+     if(res.status!==200||(+res.headers.get('content-length')||0)>10485760)return;
+     const c=await caches.open(MEDIA);await c.put(url.href,res);
+     const ks=await c.keys();let over=ks.length-400;
+     for(const r of ks){if(over<=0)break;
+      if(/hero-eiffel[^/]*\.webp$/.test(new URL(r.url).pathname))continue;
+      await c.delete(r);over--}}).catch(()=>{}).then(bgDone,bgDone);
+    else bgDone();
+    return net}
+   bgDone();
    const buf=await hit.arrayBuffer();const m=/bytes=(\d*)-(\d*)/.exec(range);
    let start,end;
    if(m&&!m[1]&&m[2]){const n=+m[2];start=Math.max(0,buf.byteLength-n);end=buf.byteLength-1}
@@ -36,7 +47,7 @@ self.addEventListener('fetch',e=>{
    return new Response(buf.slice(start,end+1),{status:206,headers:{
     'Content-Type':hit.headers.get('Content-Type')||'application/octet-stream',
     'Content-Range':`bytes ${start}-${end}/${buf.byteLength}`,
-    'Content-Length':String(end-start+1),'Accept-Ranges':'bytes'}})}));
+    'Content-Length':String(end-start+1),'Accept-Ranges':'bytes'}})}).catch(()=>{bgDone();return new Response('',{status:504,statusText:'Offline'})}));
    return}
   e.respondWith(caches.match(e.request,{ignoreSearch:!stamped}).then(hit=>{
    if(hit)return hit;
