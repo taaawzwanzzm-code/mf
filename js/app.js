@@ -1,5 +1,5 @@
 'use strict';
-const MF_BUILD=294;
+const MF_BUILD=295;
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 /* Arabic text with French verb endings (-er/-ir/-re): isolate LTR so
@@ -4040,7 +4040,7 @@ const PRON_CONTRACT={esque:['est','ce','que'],ilya:['il','y','a'],
  jsuis:['je','suis'],quess:['qu','est','ce'],chais:['je','sais'],
  silvousplait:['s','il','vous','plait'],jmappelle:['je','m','appelle'],
  keske:['qu','est','ce','que'],kes:['qu','est','ce']};
-const pronWords=x=>pronNorm(String(x||'')
+const pronWords=x=>pronNorm(String(x||'').replace(/aujourd['’]hui/gi,'aujourdhui')
   .replace(/(\d+),(\d+)\s*(?:€|euros?\b)/gi,'$1 euros $2') /* 2,50 € = deux euros cinquante */
   .replace(/(\d)[.,](\d)/g,'$1 virgule $2') /* 38,5 = trente-huit virgule cinq */
   .replace(/%/g,' pour cent ').replace(/€/g,' euros '))
@@ -4500,7 +4500,7 @@ function pronRecognize(btn,out,target,onDone,scorer){
    if(!said)continue;
    const conf=finals.reduce((a,res)=>a+(res[Math.min(i,res.length-1)].confidence||0),0)/finals.length;
    const sc=target?pronScore(target,said):null;
-   const rank=(target?sc.pct:scorer?scorer(said):conf*100)+Math.min(conf,1);
+   const rank=target?sc.pct+Math.min(conf,1):(scorer?scorer(said)*.6:0)+Math.min(conf,1)*40;
    if(!best||rank>best.rank)best={said,sc,conf,rank}}
   if(best)deliver(best.said,best.conf)};
  r.onerror=e=>{if(!finish())return;
@@ -4744,26 +4744,51 @@ function pronLevCap(a,b,cap){
    prev[j-1]+(a[i-1]===b[j-1]?0:1));if(cur[j]<rowMin)rowMin=cur[j]}
   if(rowMin>cap)return cap+1;prev=cur}
  return prev[b.length]}
+/* Stage 295 accuracy audit: near-miss ranking was spelling-only, so
+   mersi suggested mers (not merci), chein -> chemin, franse -> fraise,
+   rouj -> roue. Rank candidates mostly by SOUND sequence
+   (pronSoundUnits), spelling as tiebreak; no arbitrary 900-bucket cut. */
+const _freeSoundCache=new Map();
+function freeSoundSeq(w){let s=_freeSoundCache.get(w);
+ if(!s){s=pronSoundUnits(w).filter(u=>u.s!=='/∅/').map(u=>u.s);
+  if(_freeSoundCache.size>6000)_freeSoundCache.clear();
+  _freeSoundCache.set(w,s)}return s}
+function freePhonSim(a,b){const A=freeSoundSeq(a),B=freeSoundSeq(b);
+ if(!A.length||!B.length)return 0;
+ let prev=Array.from({length:B.length+1},(_,j)=>j);
+ for(let i=1;i<=A.length;i++){const cur=[i];
+  for(let j=1;j<=B.length;j++){const x=A[i-1],y=B[j-1];
+   /* glide+nazal (chein/chien) and wa~o/a (noar/noir) are near
+      sounds, not full substitutions */
+   const sub=pronSoundEq(x,y)?0:(x==='/j'+y.slice(1)||y==='/j'+x.slice(1))?.4
+    :(x==='/wa/'&&(y==='/o/'||y==='/a/'))||(y==='/wa/'&&(x==='/o/'||x==='/a/'))?.5:1;
+   cur[j]=Math.min(prev[j]+1,cur[j-1]+1,prev[j-1]+sub)}prev=cur}
+ return Math.max(0,1-prev[B.length]/Math.max(A.length,B.length))}
 function freeScore(said){
  const{map,byKey}=freeDict();
  const toks=pronWords(said).slice(0,200); /* pasted mega-text must not freeze near-miss lookup */
- const words=toks.map(t=>{
+ const words=toks.map((t,ti)=>{
   if(t.length===1&&'ayldjmnstc'.includes(t))
    return{w:t,credit:1,fr:t==='a'?'à':t,ar:''}; /* also covers pre-fix cached dicts */
+  if(t==='aujourdhui')return{w:t,credit:1,fr:"aujourd'hui",ar:'النهاردة'};
+  /* je sui: sui is a dictionary word, but after je the intended word
+     is suis — full credit here inflated a clear error to 87% */
+  if(t==='sui'&&toks[ti-1]==='je')
+   return{w:t,credit:.6,near:'suis',ar:''};
   if(_freeCache.has(t))return _freeCache.get(t);
   let res;
   const hit=map.get(t)||map.get(pronCanon(t));
   if(hit)res={w:t,credit:1,fr:hit.fr,ar:hit.ar};
   else{let bestKey='',bestSim=0;
-   if(t.length>=3)for(let len=t.length-2;len<=t.length+2;len++){
+   if(t.length>=3)for(let len=Math.max(2,t.length-2);len<=t.length+2;len++){
     const bucket=byKey[t[0]+':'+len]||[];
-    for(const k of bucket.slice(0,900)){
-     const cap=Math.floor(Math.max(t.length,k.length)*.28);
+    for(const k of bucket){
+     const cap=Math.ceil(Math.max(t.length,k.length)*.45);
      const d=pronLevCap(t,k,cap);if(d>cap)continue;
-     const sim=Math.max(0,1-d/Math.max(t.length,k.length));
-     if(sim>bestSim){bestSim=sim;bestKey=k;if(sim>=.95)break}}
-    if(bestSim>=.95)break}
-   res=bestKey&&bestSim>=.72?{w:t,credit:Math.round(bestSim*70)/100,
+     const ortho=Math.max(0,1-d/Math.max(t.length,k.length));
+     const sim=.75*freePhonSim(t,k)+.25*ortho;
+     if(sim>bestSim){bestSim=sim;bestKey=k}}}
+   res=bestKey&&bestSim>=.65?{w:t,credit:Math.round(bestSim*70)/100,
      near:map.get(bestKey).fr,ar:map.get(bestKey).ar}:{w:t,credit:0}}
   if(_freeCache.size>4000)_freeCache.clear();
   _freeCache.set(t,res);return res});
@@ -7803,6 +7828,7 @@ function viewHome(){const done=Object.keys(state.done).length;const due=srsDueCo
   <div class="phero-shade"></div>
   <div class="phero-in">
    <h1>${enHome?(welcomeName?`Welcome, ${esc(welcomeName)},<br>to <span class="phero-brand" dir="ltr">MF</span> — learn French`:'Welcome to <span class="phero-brand" dir="ltr">MF</span><br>learn French'):(welcomeName?`مرحبًا بك ${esc(welcomeName)}<br>في <span class="phero-brand" dir="ltr">MF</span> لتعلم اللغة الفرنسية`:'مرحبًا بك في <span class="phero-brand" dir="ltr">MF</span><br>لتعلم اللغة الفرنسية')}</h1>
+   <p class="phero-sub">${enHome?'A complete curriculum based on the European CEFR framework.':'منهج كامل على إطار CEFR الأوروبي.'}</p>
    <div class="hero-cta">${cta}</div>
    ${returning&&nextParts.length?`<p class="phero-next">${enHome?'Welcome back —':'أهلًا بيك من جديد —'} ${nextParts.join(' · ')}.</p>`:''}
   </div>

@@ -94,6 +94,8 @@ passer/sentir/devenir/sembler/paraitre), Arabic/English synonyms,
 feminine-plural lemma resolution, accent tie-break and
 function-word flood floors. app.min 475.9 -> 477.8 KB raw,
 gzip 156,559 -> 157,302 bytes.
+Stage295: app.min cap 479 -> 480 KB for phonetic free-pronunciation
+near-miss ranking (sound-sequence similarity) + welcome EU line.
 """
 import pathlib, sys
 
@@ -102,7 +104,7 @@ KB = 1024
 CAPS = {  # path: max bytes
     "index.html": 45 * KB,
     "css/style.min.css": 126 * KB,  # build 177: 120.6 KB (gzip ~24 KB)
-    "js/app.min.js": 479 * KB,  # build272 search audit: 477.8 KB (cap was 476 KB, gzip ~154 KB)
+    "js/app.min.js": 480 * KB,  # stage295 phonetic free-pronunciation ranking
     "js/auth.min.js": 32 * KB,  # round-27: 30.5 KB after chat/verify/sync audit fixes; cap was already exceeded at build 245 (30.2 KB). Lazy-loaded, not precached.
     "data/meta.js": 25 * KB,
     "sw.js": 8 * KB,
