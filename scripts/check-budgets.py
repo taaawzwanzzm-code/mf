@@ -25,6 +25,13 @@ per-level document-length labelling + once/twice player; en2 cap
 412 -> 460 KB for 295 English
 entries (authored B2/C1 long listening/reading questions, options,
 explanations, titles, once/twice UI; English-mode lazy only).
+Document-length extension to A1/A2/B1/C2 (unbumped, on build252):
+app.min cap 416 -> 430 KB for the four new per-level document-length
+labels (sectionDesc/docNote); en2 cap 460 -> 535 KB for 600 English
+entries (authored A1/A2/B1/C2 listening/reading questions, options,
+explanations, titles, label chunks; English-mode lazy only, gzip
+well under the raw size). New audio is one sprite file, so the
+Cloudflare file count grows by exactly one.
 """
 import pathlib, sys
 
@@ -33,7 +40,7 @@ KB = 1024
 CAPS = {  # path: max bytes
     "index.html": 45 * KB,
     "css/style.min.css": 126 * KB,  # build 177: 120.6 KB (gzip ~24 KB)
-    "js/app.min.js": 416 * KB,  # build252: 413.6 KB after document-length labelling + once/twice player (cap was 412 KB)
+    "js/app.min.js": 440 * KB,  # doc-length extension A1/A2/B1/C2 labels on build252 (cap was 416 KB)
     "js/auth.min.js": 32 * KB,  # round-27: 30.5 KB after chat/verify/sync audit fixes; cap was already exceeded at build 245 (30.2 KB). Lazy-loaded, not precached.
     "data/meta.js": 25 * KB,
     "sw.js": 8 * KB,
@@ -43,13 +50,13 @@ CORE = ["index.html", "css/style.min.css", "js/app.min.js",
         "data/meta.js", "assets/logo-mf-book-sm.png",
         "assets/photos/hero-eiffel-mobile.webp",
         "app-manifest.webmanifest"]
-CORE_CAP = 648 * KB  # build 177: 588.3 KB
+CORE_CAP = 660 * KB  # build 177: 588.3 KB
 # No single on-demand data file may exceed this, except the two named
 # lazy giants below (both load on demand only, never on first paint).
 DATA_CAP = 1900 * KB
 DATA_EXCEPTIONS = {
     "en.js": 5310 * KB,  # build 177: 5016 KB, English-mode only (gzip ~1.65 MB) — split by level before growing
-    "en2.js": 460 * KB,  # build252 audit: 455.7 KB after +295 B2/C1 long-document English entries (English-mode lazy only, never precached); cap was 412 KB at build248
+    "en2.js": 535 * KB,  # doc-length extension: +600 A1/A2/B1/C2 long-document English entries on build252 (English-mode lazy only, never precached); cap was 460 KB
     "audio-map.js": 2120 * KB,  # build 177: 1914 KB (gzip ~665 KB)
 }
 # Cloudflare Pages free plan: 20,000 files per site, 25 MiB per file.

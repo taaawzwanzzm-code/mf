@@ -1,5 +1,5 @@
 'use strict';
-const MF_BUILD=252;
+const MF_BUILD=253;
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 /* Arabic text with French verb endings (-er/-ir/-re): isolate LTR so
@@ -187,7 +187,12 @@ const xpRepeat=(prev,full,threshold=70)=>(prev==null||prev<threshold)?full:Math.
 const xpAward=(prev,full,thr,why)=>(prev==null||prev<thr)?addXP(full,why):addPracticeXP(xpRepeat(prev,full,thr),why);
 function checkBadges(){const done=Object.keys(state.done).length;const b=[['first','أول وحدة',done>=1],['ten','10 وحدات',done>=10],['half','نص الطريق',done>=36],['all','C2 كامل',done>=72],['xp500','500 XP',state.xp>=500],['xp2000','2000 XP',state.xp>=2000],['streak7','أسبوع متواصل',currentStreak()>=7]];
  state.badges=[...new Set([...(state.badges||[]),...b.filter(x=>x[2]).map(x=>x[0])])];}
-let toastT;function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('show');clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove('show'),2600)}
+let toastT;function toast(m){const t=$('#toast');
+ /* build252: toasts live outside <main>, so Fusha mode never reached
+    them — convert here once the lexicon is loaded (fushaConvert and
+    explainMode are declared below; both exist by first call). */
+ try{if(explainMode==='fusha'&&_fushaSorted&&siteLang!=='en')m=fushaConvert(String(m))}catch(e){}
+ t.textContent=m;t.classList.add('show');clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove('show'),2600)}
 /* ===== Stage 33: explanation dialect option — Egyptian (default) / Fusha =====
    The site's explanations are written in Egyptian Arabic. Choosing Fusha
    converts Arabic explanation/UI text at render time with a curated
@@ -216,57 +221,110 @@ function ensureFusha(){
    became لكن, مش + verb became ليس + verb, اللي after feminine/plural
    nouns became الذي, ساعات (hours) became أحيانًا, تاني (again)
    became آخر, أنا عايز became أنا تريد. Context rules run before
-   (dialect patterns) and after (repairing lexicon output) it. */
+   (dialect patterns) and after (repairing lexicon output) it.
+   Build-252 audit: الليلة became التيلة and التاني became المرة أخرى
+   (missing word boundaries), بينما/بينهم/بنفسه/بيجامة lost their ب,
+   ما…ش negation and first-person هـ future (هرجع/هروح) survived,
+   مش + future became ليس ست…, ولازم never converted (no clitic on
+   the map), and ست (six) became امرأة. Lexicon completed in
+   data/extra.js; rules below cover the pattern classes. */
 const _FB='(?<![\\u0621-\\u065F\\u066E-\\u06D3])',_FA='(?![\\u0621-\\u065F\\u066E-\\u06D3])',_AW='[\\u0621-\\u064A]';
 const FUSHA_MAP={'أنا عايز':'أريد',
 'اللي قدامك':'من أمامك','اللي قبلها':'التي قبلها','وبعدين':'وبعد ذلك','إحنا':'نحن',
 'ما تنزلش':'لا تنزل','أنا محتاج':'أحتاج','محتاجة':'تحتاج','لازم':'يجب',
 'بتاعك':'لك','بتاعي':'لي',
 'المستحقة الأول':'المستحقة أولًا',
+'أنا بتكلم':'أتحدث','أنا بتفرج':'أشاهد','أنا بتعلم':'أتعلم','ماشي على':'ماضٍ على',
 };
-const FUSHA_MAP_RE=new RegExp(_FB+'(?:'+Object.keys(FUSHA_MAP).sort((a,b)=>b.length-a.length)
+const FUSHA_MAP_RE=new RegExp(_FB+'([وف])?('+Object.keys(FUSHA_MAP).sort((a,b)=>b.length-a.length)
  .map(k=>k.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')).join('|')+')'+_FA,'g');
 const _FR=a=>a.map(([p,r])=>[new RegExp(p,'g'),r]);
 const FUSHA_PRE=_FR([
  ['(^|[.؟!،؛—]\\s*)بس\\s+(?!(?:في|من|على)\\s)','$1لكن '],
  [_FB+'بس'+_FA,'فقط'],
- ['ساعات(?=\\s+(?:كل|ال|تراكمية)|[):.،؛])','\uE000'],
- ['تاني(?=\\s*[.؛،؟!]|$)','مرة أخرى'],
- ['(القواعد) اللي','$1 التي'],
- ['('+_AW+'*(?:ة|ات)) اللي','$1 التي'],
- ['اللي ب([تن]'+_AW+'{2,})','التي $1'], [_FB+'ب(?!يت(?:ي|ه|ها|نا|كم|هم)'+_FA+'|يتك'+_FA+'|يت'+_FA+'|تاع|نا[تء]|يئة|يان|ينا|يوت|يتزا)([يتن]'+_AW+'{2,})','$1'],
+ ['(تلات|ثلاث|أربع|خمس|ست|سبع|تماني|تسع|عشر)\\s+ساعات','$1 \uE000'],
+ ['ساعات(?=\\s+(?:كل|ال|تراكمية|قليلة|طويلة|إضافية|نوم|عمل|تدريب|دراسة|شغل)|[):.،؛])','\uE000'],
+ ['(فاعل|شخص|يوم|موضوع|سؤال|درس|امتحان|زمن|كتاب|مستوى|شيء) تاني'+_FA,'$1 آخر'],
+ ['(اللغة|أتكلم|يتكلم|تتكلم|نتكلم|يتحدث|تتحدث|أتحدث) العربية','$1 \uE001'],
+ ['العربية (لغة|والفرنسية|الفصحى)','\uE001 $1'],
+ [_FB+'تاني(?=\\s*[.؛،؟!]|$)','مرة أخرى'],
+ ['(القواعد) اللي'+_FA,'$1 التي'],
+ ['('+_AW+'*(?:ة|ات)) اللي'+_FA,'$1 التي'],
+ ['اللي ب(?!يها|يه|يهم|يك|تاع)(ي'+_AW+'{2,})','الذي $1'],
+ ['اللي ب(?!تاع)(ت'+_AW+'{2,})','التي $1'],
+ ['اللي ب(ن'+_AW+'{2,})','الذين $1'],
+ /* ما…ش present negation: ما بيجيش/ما بتتفقش/ما ينفعش (lexicon
+    phrase, excluded here)/ما تقلقش — stem must not end in ا
+    (ما تنساش is the imperative لا تنسَ, a lexicon phrase) */
+ [_FB+'([وف])?ما ب([يتن](?:'+_AW+'|[\\u064B-\\u065F])+[^اش])ش'+_FA,'$1لا $2'],
+ [_FB+'([وف])?ما (?!ينفعش)([يتن](?:'+_AW+'|[\\u064B-\\u065F])+[^اش])ش'+_FA,'$1لا $2'],
+ [_FB+'([وف])?ب(?!يت(?:ي|ه|ها|نا|كم|هم)'+_FA+'|يتك'+_FA+'|يت'+_FA+'|تاع|نا[تء]|يئة|يان|ينا|ينما|يننا|يني|ينك|ينه|يوت|يتزا|يجامة|نفس|نية|ترتيب|تاريخ)([يتن]'+_AW+'{2,})','$1$2'],
 ]);
 const FUSHA_POST=_FR([
- ['ليس ب([يتن]'+_AW+'{2,})','لا $1'],['ليس ([يتن]'+_AW+'{2,})','لا $1'],
+ ['ليس ب([يتن][\\u064B-\\u065F]?'+_AW+'{2,})','لا $1'],['ليس ([يتن][\\u064B-\\u065F]?'+_AW+'{2,})','لا $1'],
  ['ليس ه([يتن]'+_AW+'{2,})','لن $1'],
+ ['ليس س([يتنأآ]'+_AW+'{2,})','لن $1'],
  ['ليس ('+_AW+'+ين)'+_FA,'ليسوا $1'],
+ ['ليسوا ورقتين','ليستا ورقتين'],['ليسوا فعلين','ليسا فعلين'],
  ['ليس ('+_AW+'*(?:ة|ات))'+_FA,'ليست $1'],
  ['ليس (مهم|معروف)'+_FA,'ليس $1ًا'],['ليس وعود'+_FA,'ليست وعودًا'],
 ['من لدي(ك|ها|ه|نا|كم|هم)','من عند$1'],
- [_FB+'ه(?!نالك)([يتن]'+_AW+'{3,})','س$1'],
- ['(تريد|أريد|يريد|تحتاج|يحتاج|تستطيع|يمكن|يجب) ([تن]'+_AW+'+)','$1 أن $2'],
+ [_FB+'([وف])?ه(?!نالك)([يتن]'+_AW+'{3,})','$1س$2'],
+ /* dialect verb roots left behind a converted future/negation prefix */
+ ['(س|لن |لا )([يتن])روح'+_FA,'$1$2ذهب'],
+ ['(س|لن |لا )([يتن])شتغل','$1$2عمل'],
+ ['(س|لن |لا )([يتن])بقى','$1$2كون'],
+ ['(س|لن |لا )([يتن])خلص','$1$2نتهي'],
+ ['(س|لن |لا )([يتن])يجي','$1$2أتي'],
+ ['(س|لن |لا )([يتن])قعد','$1$2جلس'],
+ ['لكي س([يتنأ]'+_AW+'{2,})','لكي $1'],
+ ['(أريد) (أ(?:ذهب|تعلم|عمل|كتب|قرأ|سمع|حب|عرف|فهم|حفظ|راجع|ذاكر|لعب|نجح|دخل|خرج|نزل|قعد|قوم|نام|لبس|فطر|شرب|جيب|وري|بعت|ستلم|تصل|كلم|حجز|طلب|فتح|قفل|شتري|بيع|زور|قابل|ساعد|جرب|حاول|فكر|ختار|غير|جهز|حضر|طبخ|رتب|ركب|جري|مشي|سافر|رجع|بدأ|كمل|خلص|قدر|ستطيع|جي|خد|دي|خلي|حط|سيب|ستنى|فتكر|لاقي|بص|تفرج|عدي|صحى))','$1 أن $2'],
+ ['(تريد|أريد|يريد|نريد|تحتاج|أحتاج|يحتاج|تستطيع|أستطيع|يستطيع|نستطيع|يمكن|يجب|ينبغي|يصح) ([تن]'+_AW+'+)','$1 أن $2'],
+ ['(تريد|أريد|يريد|نريد) أن (تفاح|تذكرة|تدريب|تمرين|نتيجة|نسخة|نقطة|نوع|تخصص|توظيف)','$1 $2'],
+ ['(هو [^،؛.]{0,30}?)وتريد (ي'+_AW+'{2,})','$1ويريد $2'],
+ ['الشيء التي','الشيء الذي'],['شيء ممكنة','شيء ممكن'],['شيء خيالية','شيء خيالي'],
+ ['شيء مهمة','شيء مهم'],['شيء كبيرة','شيء كبير'],['شيء صغيرة','شيء صغير'],
+ ['شيء جديدة','شيء جديد'],['شيء صعبة','شيء صعب'],['شيء سهلة','شيء سهل'],
+ ['إلى أحد ما','إلى حد ما'],['على أحد قولهم','على حد قولهم'],
+ ['أحد (البطاقات|الدفع|الأدنى|الأقصى)','حد $1'],
+ ['(ناس|أشخاص|طلاب) كثيرًا','$1 كثيرون'],['كثيرًا من','كثير من'],
+ ['الذي فوق','الذي أعلاه'],['التي فوق','التي أعلاه'],
+ ['الذي تحت','الذي أدناه'],['التي تحت','التي أدناه'],
 ]);
 function fushaConvert(s){
  if(!_fushaSorted||!/[\u0600-\u06FF]/.test(s))return s;
  const hit=_fushaCache.get(s);if(hit!==undefined)return hit;
- let out=s.replace(FUSHA_MAP_RE,m=>FUSHA_MAP[m]);
+ let out=s.replace(FUSHA_MAP_RE,(m,pre,key)=>(pre||'')+FUSHA_MAP[key]);
  for(const [re,rep] of FUSHA_PRE)out=out.replace(re,rep);
  for(const [eg,fu,re] of _fushaSorted){
   if(out.includes(eg))out=out.replace(re,(m,pre)=>(pre||'')+fu);
  }
  for(const [re,rep] of FUSHA_POST)out=out.replace(re,rep);
- out=out.replace(/\uE000/g,'ساعات');
+ out=out.replace(/\uE000/g,'ساعات').replace(/\uE001/g,'العربية');
  if(_fushaCache.size>3000)_fushaCache.clear();
  _fushaCache.set(s,out);return out}
 function applyExplainMode(root){
  if(siteLang==='en'||explainMode!=='fusha'||!root)return;
  if(!_fushaSorted){ensureFusha().then(ok=>{if(ok)applyExplainMode(root);else if(!_fushaFailToast){_fushaFailToast=true;toast('الفصحى ما اتحمّلتش — بالعامية لحد رجوع النت')}});return}
- const walker=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,{acceptNode(n){
-  const p=n.parentElement;if(!p)return NodeFilter.FILTER_REJECT;
-  if(p.closest('script,style,textarea,input,code,[lang="fr"],.fr,[data-no-fusha]'))return NodeFilter.FILTER_REJECT;
-  return /[\u0600-\u06FF]/.test(n.nodeValue)?NodeFilter.FILTER_ACCEPT:NodeFilter.FILTER_REJECT}});
- const nodes=[];while(walker.nextNode())nodes.push(walker.currentNode);
- nodes.forEach(n=>{const c=fushaConvert(n.nodeValue);if(c!==n.nodeValue)n.nodeValue=c})}
+ /* build252: chrome outside <main> (login modal, header, footer,
+    back bar) and placeholder/title/aria-label attributes kept their
+    Egyptian text in Fusha mode on every route — convert them too.
+    Conversion is idempotent, so re-walking the small chrome is safe. */
+ const roots=[root];
+ if(root.id==='main')for(const id of['topbar','siteFooter','loginModal','backBar']){
+  const el=document.getElementById(id);if(el)roots.push(el)}
+ for(const r of roots){
+  const walker=document.createTreeWalker(r,NodeFilter.SHOW_TEXT,{acceptNode(n){
+   const p=n.parentElement;if(!p)return NodeFilter.FILTER_REJECT;
+   if(p.closest('script,style,textarea,input,code,[lang="fr"],.fr,[data-no-fusha]'))return NodeFilter.FILTER_REJECT;
+   return /[\u0600-\u06FF]/.test(n.nodeValue)?NodeFilter.FILTER_ACCEPT:NodeFilter.FILTER_REJECT}});
+  const nodes=[];while(walker.nextNode())nodes.push(walker.currentNode);
+  nodes.forEach(n=>{const c=fushaConvert(n.nodeValue);if(c!==n.nodeValue)n.nodeValue=c});
+  r.querySelectorAll('[placeholder],[title],[aria-label]').forEach(el=>{
+   if(el.closest('[lang="fr"],.fr,[data-no-fusha]'))return;
+   for(const a of['placeholder','title','aria-label']){
+    const v=el.getAttribute(a);
+    if(v&&/[\u0600-\u06FF]/.test(v)){const c=fushaConvert(v);if(c!==v)el.setAttribute(a,c)}}})}}
 function syncExplainToggle(){$$('[data-explain]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.explain===explainMode)))}
 function setExplainMode(mode){explainMode=mode==='fusha'?'fusha':'eg';persistSet('explain',explainMode);
  syncExplainToggle();toast(explainMode==='fusha'?'الشرح بالفصحى':'الشرح بالعامية المصرية');router()}
@@ -971,9 +1029,10 @@ function exerciseHTML(ex,i){const order=ex.options?shuffle(ex.options.map((o,j)=
  <div class="feedback" aria-live="polite"></div></div>`}
 function wireExercises(root,exercises,onDone,opts={}){let answered=0,correct=0,done=false;
  /* Stage 78: listening document player — full multi-sentence document from
-    recorded lines. Build252 once/twice rule (DELF/DALF): long documents
-    are heard twice, short B2/C1 documents once only; A1-B1/C2 dialogue
-    documents twice. A play is counted when it STARTS, so stopping
+    recorded lines. Once/twice rule (DELF/DALF): long documents are
+    heard twice, short B2/C1 documents once only; A1/A2/B1/C2 authored
+    documents and generated dialogue documents twice, as in the real
+    papers. A play is counted when it STARTS, so stopping
     cannot farm replays. Authored docs carry sprite refs (docAudio);
     generated docs resolve through the audio map. */
  root.querySelectorAll('.doc-player').forEach(box=>{
@@ -1911,16 +1970,17 @@ function viewExam(lv){if(!D[lv])return view404();
  const prod=sample(D[lv].units,1)[0];
  const minutes={A1:25,A2:30,B1:35,B2:45,C1:50,C2:50}[lv];
  const examName=lv[0]==='C'?'DALF':'DELF';
- /* Build252 document-length audit: state MF document lengths against
-    the real DELF/DALF ones per level, and the once/twice rule that
-    applies in this exam (B2/C1 long twice + short once; others twice). */
+ /* Build252 document-length audit, extended to A1/A2/B1/C2: state MF
+    document lengths against the real DELF/DALF ones per level, and the
+    once/twice rule in this exam (B2/C1 long twice + short once;
+    A1/A2/B1/C2 every document twice, as in the real papers). */
  const docNote={
-  A1:'استماع على <strong>وثيقتين قصيرتين</strong> (4 جمل، حوالي 25 كلمة للوثيقة) كل واحدة تتسمع <strong>مرتين بس</strong>، و3 أسئلة عليها — في الحقيقي 3 أو 4 وثائق قصيرة جدًا (حوالي 45–50 كلمة) تتسمع مرتين. وقراءة على <strong>نصين</strong> (120–142 كلمة) — في الحقيقي 4 أو 5 وثائق قصيرة من الحياة اليومية.',
-  A2:'استماع على <strong>وثيقتين قصيرتين</strong> (5 جمل، حوالي 33 كلمة للوثيقة) كل واحدة تتسمع <strong>مرتين بس</strong>، و3 أسئلة عليها — في الحقيقي 3 أو 4 وثائق قصيرة تتسمع مرتين، منها رسالة صوتية 70–80 كلمة، فاستماع MF أقصر. وقراءة على <strong>نصين</strong> (120–133 كلمة) — في الحقيقي 3 أو 4 وثائق قصيرة من الحياة اليومية.',
-  B1:'استماع على <strong>وثيقتين</strong> (6 جمل، حوالي 55 كلمة للوثيقة) كل واحدة تتسمع <strong>مرتين بس</strong>، و3 أسئلة عليها — في الحقيقي 3 وثائق حوالي دقيقتين للواحدة تتسمع مرتين، فاستماع MF أقصر بكتير وده تدريب على الفكرة مش على الطول. وقراءة على <strong>نصين</strong> (161–179 كلمة) — في الحقيقي نصين 300–350 كلمة ووثائق قصيرة للمقارنة، فقراءة MF أقصر كمان.',
+  A1:'استماع على <strong>وثيقتين مؤلفتين</strong> (63–114 كلمة، حوالي 23–42 ثانية للوثيقة) كل واحدة تتسمع <strong>مرتين بس</strong>، و3 أسئلة عليها — في الحقيقي 3 أو 4 وثائق قصيرة جدًا (حوالي 45–50 كلمة) تتسمع مرتين، فوثيقة MF أطول من الوثيقة الواحدة الحقيقية بس عدد الوثائق أقل. وقراءة على <strong>نصين</strong> (156–165 كلمة) — في الحقيقي 4 أو 5 وثائق قصيرة من الحياة اليومية، فنص MF أطول من الوثيقة الواحدة وعدد النصوص أقل.',
+  A2:'استماع على <strong>وثيقتين مؤلفتين</strong> (79–141 كلمة، حوالي 25–49 ثانية للوثيقة) كل واحدة تتسمع <strong>مرتين بس</strong>، و3 أسئلة عليها — في الحقيقي 3 أو 4 وثائق قصيرة تتسمع مرتين، منها رسالة صوتية 70–80 كلمة، فوثائق MF قريبة من طول الحقيقي بس عددها أقل. وقراءة على <strong>نصين</strong> (168–173 كلمة) — في الحقيقي 3 أو 4 وثائق قصيرة من الحياة اليومية، فنص MF أطول من الوثيقة الواحدة وعدد النصوص أقل.',
+  B1:'استماع على <strong>وثيقة طويلة</strong> (231–265 كلمة، حوالي دقيقة وتلت لدقيقة ونص) و<strong>وثيقة أقصر</strong> (129–130 كلمة)، والاتنين يتسمعوا <strong>مرتين بس</strong> و3 أسئلة على كل واحدة — في الحقيقي 3 وثائق من دقيقة لدقيقتين للواحدة وكلها تتسمع مرتين، وMF بتاخد وثيقتين من التلاتة. وقراءة على <strong>نصين</strong> (283–322 كلمة) — في الحقيقي نصين 300–350 كلمة ووثائق قصيرة للمقارنة، فطول نص MF قريب من الحقيقي.',
   B2:'استماع على <strong>وثيقة طويلة</strong> (369–422 كلمة، حوالي دقيقتين وربع لدقيقتين ونص) تتسمع <strong>مرتين بس</strong>، و<strong>وثيقة قصيرة</strong> (125–128 كلمة، حوالي 45 ثانية) تتسمع <strong>مرة واحدة بس</strong>، و3 أسئلة على كل واحدة — زي قاعدة الحقيقي: وثيقتين طوال مرتين و3 وثائق قصيرة مرة واحدة، وMF بتاخد واحدة من كل نوع. وقراءة على <strong>نصين طوال</strong> (416–426 كلمة) — في الحقيقي نصين 425–450 كلمة وتمرين توصيل آراء بأصحابها.',
   C1:'استماع على <strong>وثيقة طويلة</strong> (560–651 كلمة، حوالي 3.4–3.8 دقيقة) تتسمع <strong>مرتين بس</strong>، و<strong>وثيقة قصيرة</strong> (121–135 كلمة، حوالي 45 ثانية) تتسمع <strong>مرة واحدة بس</strong>، و3 أسئلة على كل واحدة — في الحقيقي الوثيقة الطويلة حوالي 6–8 دقائق مرتين وبعدها وثائق قصيرة مرة واحدة، فطويلة MF أقصر من الحقيقية. وقراءة على <strong>نصين</strong> (483–564 كلمة، مجموعهم قريب من 1000 كلمة) — في الحقيقي نص واحد حوالي 1000 كلمة، وMF مقسماه على نصين.',
-  C2:'استماع على <strong>وثيقتين</strong> (8 جمل، حوالي 65 كلمة للوثيقة) كل واحدة تتسمع <strong>مرتين بس</strong>، و3 أسئلة عليها — في الحقيقي الاستماع تسجيل حوالي 15 دقيقة يتسمع مرتين في الورقة الشفهية، فمحاكاة MF أقصر بكتير. وقراءة على <strong>نصين</strong> (241–264 كلمة) — في الحقيقي ملف حوالي 2000 كلمة بتكتب منه.'}[lv];
+  C2:'استماع على <strong>وثيقة طويلة</strong> (518–621 كلمة، حوالي 3.3–3.8 دقيقة) و<strong>وثيقة أقصر</strong> (228–229 كلمة)، والاتنين يتسمعوا <strong>مرتين بس</strong> و3 أسئلة على كل واحدة — في الحقيقي الاستماع تسجيل حوالي 15 دقيقة يتسمع مرتين في الورقة الشفهية، فمحاكاة MF أقصر بكتير وده تدريب على الفهم مش على طول التسجيل الحقيقي. وقراءة على <strong>نصين</strong> (434–573 كلمة، مجموعهم حوالي 1007 كلمة) — في الحقيقي ملف حوالي 2000 كلمة بتكتب منه، فقراءة MF حوالي نص الحقيقي.'}[lv];
  main.innerHTML=`<div class="card"><h2 class="title">${icon('grad','section-icon')} امتحان نهاية مستوى ${lv}</h2>
  <p>محاكاة على نمط ${examName}: <strong>${ex.length} سؤال محسوب</strong> في مفردات وقواعد واستماع وقراءة — مفردات وقواعد،
  و${docNote} أسئلة الاستماع والقراءة فهم وتفاصيل ومواقف، —
@@ -2020,17 +2080,25 @@ const SECTION_EXAMS={
  reading:{name:'امتحان القراءة والفهم',icon:'book',n:15,desc:'3 نصوص بأسئلة فهم وصح/غلط مع التبرير.'},
  conjugation:{name:'امتحان التصريف',icon:'repeat',n:20,desc:'20 سؤال تصريف أفعال في الأزمنة المناسبة لمستواك.'},
  mixed:{name:'امتحان شامل مصغر',icon:'grad',n:30,desc:'30 سؤال من المهارات الأربع بوثائق استماع ونصوص قراءة كاملة، تدريب قبل امتحان نهاية المستوى.'}};
-/* Build252: section-exam document lengths/rules by level (see docNote
-   in viewExam) — B2/C1 authored long/short docs, others generated. */
+/* Build252 section-exam document lengths/rules by level (see docNote
+   in viewExam), extended to every level: authored long/short docs
+   (B2/C1 short once only; A1/A2/B1/C2 all twice) + one generated
+   short dialogue doc as the fifth listening document. */
 function sectionDesc(lv,kind){
  if(kind==='listening'){
   if(lv==='B2')return '5 وثائق: وثيقتين طوال (369–422 كلمة) تتسمع كل واحدة مرتين بس، ووثيقتين قصيرتين (125–128 كلمة) مرة واحدة بس، ووثيقة حوار قصيرة مرتين، و3 أسئلة على كل وثيقة — زي قاعدة DELF B2: الطويل مرتين والقصير مرة واحدة.';
   if(lv==='C1')return '5 وثائق: وثيقتين طوال (560–651 كلمة، أقصر من وثيقة DALF الطويلة 6–8 دقائق) تتسمع كل واحدة مرتين بس، ووثيقتين قصيرتين (121–135 كلمة) مرة واحدة بس، ووثيقة حوار قصيرة مرتين، و3 أسئلة على كل وثيقة.';
-  return `5 وثائق استماع قصيرة (${DOC_LINES[lv]} جمل للوثيقة) كل واحدة تتسمع مرتين بس زي ${lv[0]==='C'?'DALF':'DELF'}، و3 أسئلة عليها — وثائق الحقيقي أطول، فده تدريب على الفكرة والقاعدة مش على الطول.`}
+  if(lv==='A1')return '5 وثائق: 4 وثائق مؤلفة (63–114 كلمة) ووثيقة حوار قصيرة، كل واحدة تتسمع مرتين بس زي DELF A1، و3 أسئلة على كل وثيقة — في الحقيقي الوثيقة الواحدة حوالي 45–50 كلمة وعدد الوثائق 3 أو 4.';
+  if(lv==='A2')return '5 وثائق: 4 وثائق مؤلفة (79–141 كلمة) ووثيقة حوار قصيرة، كل واحدة تتسمع مرتين بس زي DELF A2، و3 أسئلة على كل وثيقة.';
+  if(lv==='B1')return '5 وثائق: وثيقتين طوال (231–265 كلمة) ووثيقتين أقصر (129–130 كلمة) ووثيقة حوار قصيرة، كل واحدة تتسمع مرتين بس زي DELF B1، و3 أسئلة على كل وثيقة.';
+  return '5 وثائق: وثيقتين طوال (518–621 كلمة) ووثيقتين أقصر (228–229 كلمة) ووثيقة حوار قصيرة، كل واحدة تتسمع مرتين بس، و3 أسئلة على كل وثيقة — في الحقيقي تسجيل حوالي 15 دقيقة مرتين، فده تدريب أقصر بكتير.'}
  if(kind==='reading'){
   if(lv==='B2')return 'نصين طوال (416–426 كلمة، قريب من نصي DELF B2 اللي 425–450 كلمة) ونص تالت أقصر، بأسئلة فهم وصح/غلط مع التبرير.';
   if(lv==='C1')return 'نصين (483–564 كلمة، مجموعهم قريب من نص DALF الواحد اللي حوالي 1000 كلمة) ونص تالت أقصر، بأسئلة فهم وصح/غلط مع التبرير.';
-  return '3 نصوص (120–267 كلمة حسب المستوى) بأسئلة فهم وصح/غلط مع التبرير وتوصيل جمل — نصوص الامتحان الحقيقي في B1 وC2 أطول من كده.'}
+  if(lv==='A1')return 'نصين مؤلفين (156–165 كلمة) ونص تالت أقصر، بأسئلة فهم وصح/غلط مع التبرير — في الحقيقي 4 أو 5 وثائق قصيرة من الحياة اليومية.';
+  if(lv==='A2')return 'نصين مؤلفين (168–173 كلمة) ونص تالت أقصر، بأسئلة فهم وصح/غلط مع التبرير — في الحقيقي وثائق قصيرة من الحياة اليومية وعددها أكبر.';
+  if(lv==='B1')return 'نصين مؤلفين (283–322 كلمة، قريب من نصي DELF B1 اللي 300–350 كلمة) ونص تالت أقصر، بأسئلة فهم وصح/غلط مع التبرير.';
+  return 'نصين مؤلفين (434–573 كلمة، مجموعهم حوالي 1007 كلمة) ونص تالت أقصر، بأسئلة فهم وصح/غلط مع التبرير — في الحقيقي ملف حوالي 2000 كلمة، فده حوالي نصه.'}
  return SECTION_EXAMS[kind].desc}
 function dedupeEx(list,n){const seen=new Set(),out=[];
  for(const ex of list){const k=(ex.q+'|'+(ex.audioText||'')+'|'+(ex.passage||'').slice(0,80)).replace(/<[^>]+>/g,'');
@@ -2197,18 +2265,25 @@ function dictIndex(){const words=allWords(),phrases=allPhrases(),en=enDict();
    ...((o.base||o.fr)==='voiture'?['car']:[])]:[]});
  _dictIndex={words:words.map(w=>prep(w,'كلمة')),phrases:phrases.map(p=>prep(p))};
  _dictKey=key;return _dictIndex}
-function dictSearch(q,lv){const fq=foldQ(q).replace(/[.!?؟،,;:]+$/,'').trim();
+function dictSearch(q,lv){const fq0=foldQ(q).replace(/[.!?؟،,;:…]+$/,'').trim();
  /* build244 audit: strip Arabic definite article (السيارة/القهوة) and
     English the/to/a/an (the house, to eat) from the query, and match
-    a compact form ignoring spaces/apostrophes/hyphens */
- const fqAr=fq.startsWith('ال')&&fq.length>4?fq.slice(2):fq;
+    a compact form ignoring spaces/apostrophes/hyphens.
+    build252 audit: strip a French article too (le café / l'école —
+    the big dictionary already did, the curriculum search did not),
+    and allow ال + 2-letter nouns (اليد/الباب); الله/الآن/الذي/التي
+    are not article+noun, never strip those. */
+ const fqFr=fq0.replace(/^((les|une|des|le|la|un|du|de la) |(de l|l)')/,'');
+ const fq=fqFr.length>=2?fqFr:fq0;
+ const fqAr=fq.startsWith('ال')&&fq.length>=4&&!['الله','الان','الذي','التي'].includes(fq)?fq.slice(2):fq;
  const fqEn=fq.replace(/^(the|to|a|an) /,'');
  const fqC=fq.replace(/[^a-z0-9]/g,'');
  const{words,phrases}=dictIndex();
  const score=o=>{if(!fq)return 1;
   if(o._base===fq||o._fr===fq)return 100;
   if(fqC&&(o._baseC===fqC||o._frC===fqC))return 99;
-  if(o._ar===fq||o._ar===fqAr||o._ar==='ال'+fq||(o._arSyn&&(o._arSyn===fq||o._arSyn===fqAr)))return 95;
+  if(o._ar===fq)return 96; /* exact Arabic beats article-stripped */
+  if(o._ar===fqAr||o._ar==='ال'+fq||(o._arSyn&&(o._arSyn===fq||o._arSyn===fqAr)))return 95;
   if(o._enSeg&&o._enSeg.some(x=>x===fq||x===fqEn))return 94;
   if(o._base.startsWith(fq)||o._fr.startsWith(fq))return 80;
   if(fqC.length>=4&&(o._baseC.startsWith(fqC)||o._frC.startsWith(fqC)))return 79;
@@ -2234,71 +2309,262 @@ function dictSearch(q,lv){const fq=foldQ(q).replace(/[.!?؟،,;:]+$/,'').trim();
    sharded by prefix inside letter bundles; only the matching
    shard slice is fetched (HTTP Range), never the whole bundle. */
 const _bigShardCache=new Map();
-async function bigDictShard(prefix){
- let text=_bigShardCache.get(prefix);
+async function bigDictRange(file,off,len){
+ const ck=file+':'+off+':'+len;
+ let text=_bigShardCache.get(ck);
  if(text)return text;
- const[file,off,len]=window.MF_BIGDICT_INDEX[prefix];
  const r=await fetch(`data/bigdict/${file}.txt?v=${MF_BUILD}`,
   {headers:{Range:`bytes=${off}-${off+len-1}`}});
  if(!r.ok&&r.status!==206)throw new Error('bigdict');
  let buf=await r.arrayBuffer();
  if(r.status===200)buf=buf.slice(off,off+len);
  text=new TextDecoder().decode(buf);
- if(_bigShardCache.size>12)_bigShardCache.clear();
- _bigShardCache.set(prefix,text);
+ if(len<=1200000){if(_bigShardCache.size>8)_bigShardCache.clear();
+  _bigShardCache.set(ck,text)}
  return text;
 }
+function bigDictShard(prefix){
+ const[file,off,len]=window.MF_BIGDICT_INDEX[prefix];
+ return bigDictRange(file,off,len);
+}
+/* build252 audit (sample 1,999 entries across all 368 shards + full
+   corpus counts): raw POS codes (flex-verb/N/NP/LocN…) meant nothing
+   to an Arabic learner — show Arabic labels, keep the code in title. */
+const BIG_POS_AR={noun:'اسم',N:'اسم',verb:'فعل',V:'فعل',adj:'صفة',Adj:'صفة',
+ adv:'ظرف',Adv:'ظرف',prep:'حرف جر','prép':'حرف جر',prep_phrase:'عبارة بحرف جر',
+ pron:'ضمير','pronom-pers':'ضمير شخصي','pronom-int':'ضمير استفهام',
+ 'pronom-pos':'ضمير ملكية','loc-pronom':'عبارة ضميرية',det:'أداة تحديد',
+ conj:'حرف ربط','loc-conj':'عبارة ربط',intj:'تعجب',interj:'تعجب',
+ 'loc-interj':'عبارة تعجب',num:'عدد','adj-num':'عدد',article:'أداة تعريف',
+ contraction:'صيغة مختصرة',particle:'أداة',phrase:'عبارة','loc-phr':'عبارة',
+ loc:'عبارة',LocN:'عبارة اسمية',LocV:'عبارة فعلية',LocAdj:'عبارة وصفية',
+ LocAdv:'عبارة ظرفية',name:'اسم علم',NP:'اسم علم',proverb:'مثل',
+ prefix:'بادئة',suffix:'لاحقة','flex-suf':'لاحقة',infix:'حشو',
+ interfix:'حشو',character:'حرف',symbol:'رمز',postp:'حرف جر لاحق',
+ 'flex-verb':'صيغة فعل','flex-nom':'صيغة اسم','flex-adj':'صيغة صفة',
+ 'flex-interj':'صيغة تعجب'};
+/* build252: glosses are capped at 70 chars in the data (30.6% of all
+   entries, 28.5% cut mid-word with no ellipsis), 6,171 contain raw
+   HTML/entities (<ref></ref>, &rsquo;) that esc() showed literally,
+   and 10,481 are just '.'. Clean for display; never regenerate data. */
+function bigGlossClean(g){
+ if(!g)return '';
+ let s=g.replace(/<ref[^>]*>.*?<\/ref>/gi,'').replace(/<[^>]+>/g,'')
+  .replace(/&rsquo;|&lsquo;|&#0?39;|&apos;/gi,"'")
+  .replace(/&quot;/gi,'"').replace(/&nbsp;/gi,' ')
+  .replace(/&lt;/gi,'<').replace(/&gt;/gi,'>').replace(/&amp;/gi,'&')
+  .replace(/^\(\s*['’]\s*\)\s*,\s*/,'').replace(/\s+/g,' ').trim();
+ if(!/[A-Za-zÀ-ÿ0-9؀-ۿ]/.test(s)||/^Audio \(/.test(s))return '';
+ if((g.length>=70||/[:,;]$/.test(s))&&!/[.!?…»)\]]$/.test(s))
+  s=s.replace(/[:,;]$/,'')+'…';
+ return s;
+}
+/* build252 ranking: length-only order buried common words under
+   obscure short forms and let misspellings/variants (ecole, tres,
+   coeur, etre) beat the standard form on unaccented queries — the
+   exact queries this page promises to support. Quality signals:
+   IPA + core POS + being a lemma rank up; proper names/communes,
+   abbreviations, form-of glosses and spelling variants rank down.
+   Function words (pron/det/prep/conj…) get the biggest core bonus
+   so le/la/des/ce beat lé/là/dés/cé on plain queries. */
+function bigQuality(r,rawQ){
+ let s=0;
+ if(r.ipa)s+=3;
+ if(r.pos)s+=2;
+ const func=/^(pron|det|prep|prép|conj|article|particle|contraction|pronom)/.test(r.pos);
+ if(func&&r.exact)s+=5; /* exact le/la/des/ce beat lé/là/dés/cé */
+ else if(func||/^(noun|N|verb|V|adj|Adj|adv|Adv|intj|num)$/.test(r.pos))s+=3;
+ if(r.pos==='name'||r.pos==='NP')s-= /^[A-ZÀ-Þ]/.test(rawQ)?0:4;
+ if(/^flex-/.test(r.pos))s-=2;
+ if(/^Loc/.test(r.pos))s-=1;
+ if(!r.pos&&!r.ipa)s-=3;
+ if(r.lemma&&!func)s-=2; /* inflection/variant: gloss+IPA are lemma's */
+ if(!r.glossClean)s-=4;
+ if(/^(Pluriel|Féminin|Masculin|Participe|Première|Deuxième|Troisième|Variante|Forme|Orthographe|plural of|feminine( singular| plural)? of|masculine( singular| plural)? of|inflection of|past participle of|present participle of)/i.test(r.gloss))s-=2;
+ if(/obsolete spelling|misspelling|nonstandard|non-standard|Mauvaise orthographe|Graphie souvent|alternative spelling|alternative form/i.test(r.gloss))s-=5;
+ if(/commune|Nom de famille|Habitant/i.test(r.gloss))s-=3;
+ if(/^[A-ZÀ-Þ]{2,}$/.test(r.form))s-=4; /* CHAT, DES, EST… */
+ else if(/^[A-ZÀ-Þ]/.test(r.form)&&!/^[A-ZÀ-Þ]/.test(rawQ))s-=2;
+ else if(/^[A-ZÀ-Þ]/.test(r.form)&&/^[A-ZÀ-Þ]/.test(rawQ))s+=2; /* Paris */
+ if(r.form.includes(' '))s-=3; /* phrases after single words (prefix) */
+ return s;
+}
+/* build252: the merged data dropped the PRIMARY sense of several
+   core homographs (plus=only past participle of pleuvoir, mais=May,
+   fils=threads, cours=to run, son=sound, le=he /il/, à/a=letter,
+   mon=I /ʒə/, mes=/man/, vers=worm, pendant/partie/est/y/pas…).
+   The curriculum dictionary above covers these in Arabic, but the
+   big-dictionary card must not teach the wrong sense/IPA. Small
+   curated overrides in app code (data itself is not regenerated);
+   [form,pos,gloss,ipa,primarySenseBoost]. */
+const BIG_OVERRIDES={
+ plus:[['plus','adv','more; (ne…plus) no longer','/plys/',1]],
+ mais:[['mais','conj','but','/mɛ/',1]],
+ fils:[['fils','noun','son','/fis/',1]],
+ cours:[['cours','noun','lesson; course; class','/kuʁ/',1]],
+ son:[['son','det','his/her/its (masculine singular)','/sɔ̃/',1]],
+ le:[['le','article','the (masculine singular)','/lə/',1]],
+ a:[['à','prep','to; at; in','/a/',1],
+    ['a','verb','has (il/elle a, from avoir)','/a/',1]],
+ mon:[['mon','det','my (masculine singular)','/mɔ̃/',1]],
+ mes:[['mes','det','my (plural)','/me/',1]],
+ vers:[['vers','prep','towards; around (time)','/vɛʁ/',1]],
+ pendant:[['pendant','prep','during; for','/pɑ̃.dɑ̃/',1]],
+ partie:[['partie','noun','part; game, match','/paʁ.ti/',1]],
+ est:[['est','noun','east','/ɛst/',1]],
+ y:[['y','pron','there; to it/them','/i/',1]],
+ pas:[['pas','adv','not (ne…pas)','/pa/',1]],
+ avant:[['avant','prep','before','/a.vɑ̃/',0]],
+ en:[['en','pron','of it/them; from there','/ɑ̃/',0]],
+ vol:[['vol','noun','theft; robbery','/vɔl/',0]],
+ livre:[['livre','noun','pound (weight/currency)','/livʁ/',0]],
+ droit:[['droit','adj','right; straight','/dʁwa/',0]],
+ bien:[['bien','adv','well','/bjɛ̃/',0]],
+ meme:[['même','adj','same','/mɛm/',0]],
+ tout:[['tout','pron','everything; all','/tu/',0]],
+ que:[['que','pron','that; which; what','/kə/',0]],
+ ou:[['où','pron','where (relative)','/u/',0]],
+ quand:[['quand','conj','when','/kɑ̃/',0]]};
 async function bigDictSearch(q){
  /* build244 audit: strip a leading article (le café, la voiture,
-    l'école) — big-dict forms are bare, so those queries found 0 */
- let rawQ=String(q).trim();
- const stripped=rawQ.replace(/^((les|une|des|le|la|un|du|de la)\s+|(de l|l)['’])/i,'');
+    l'école) — big-dict forms are bare, so those queries found 0.
+    build252: also strip surrounding/trailing punctuation and quotes
+    (oui! / «chat» found 0 or lost exact rank) and collapse spaces. */
+ let rawQ=String(q).trim().replace(/[’‘]/g,"'")
+  .replace(/^[«"“”'(\[]+|[»"“”')\].!?؟،,;:…]+$/g,'')
+  .replace(/\s+/g,' ').trim();
+ const stripped=rawQ.replace(/^((les|une|des|le|la|un|du|de la)\s+|(de l|l)')/i,'');
  if(stripped.length>=2)rawQ=stripped;
  const fq=foldFr(rawQ).trim();
- if(fq.length<2||/[؀-ۿ]/.test(q))return null;
+ if(!fq||/[؀-ۿ]/.test(q))return null;
  if(!window.MF_BIGDICT_INDEX){if(!await loadLazy('bigdict'))return null}
  const idx=window.MF_BIGDICT_INDEX||{};
  const key=fq.replace(/[^a-z]/g,'_');
  const fqC=fq.replace(/[^a-z0-9]/g,'');
- let prefixes=[];
- for(let n=Math.min(6,key.length);n>=1;n--){const cand=key.slice(0,n);
-  if(idx[cand]){prefixes=[cand];break}}
- if(!prefixes.length){
-  prefixes=Object.keys(idx).filter(p=>p.startsWith(key));
-  /* whole short words (ça, dès) live in the key+'_' shard; without
-     this they reported "type more letters" despite existing */
-  if(prefixes.length>10&&idx[key+'_'])prefixes=[key+'_'];
-  if(prefixes.length>10)return{rows:[],total:0,short:true};
-  if(!prefixes.length)return{rows:[],total:0};
+ const exactOnly=fq.length<2; /* à / a / y: exact shard only, no flood */
+ let prefixes=[],partial=false,spanTexts=null;
+ if(exactOnly){
+  if(idx[key+'_'])prefixes=[key+'_'];
+  else if(idx[key])prefixes=[key];
+  else return{rows:[],total:0};
+ }else{
+  for(let n=Math.min(6,key.length);n>=1;n--){const cand=key.slice(0,n);
+   if(idx[cand]){prefixes=[cand];break}}
  }
- let texts;
- try{texts=await Promise.all(prefixes.map(bigDictShard))}
- catch(e){return null}
- const rows=[];let total=0;
- for(const text of texts)for(const line of text.split('\n')){
-  if(!line)continue;
-  const tab=line.indexOf('\t');
-  const form=tab<0?line:line.slice(0,tab);
-  const ff=foldFr(form);
-  /* compact match: quatre vingt / rendez vous find hyphenated forms */
-  const ffC=ff.replace(/[^a-z0-9]/g,'');
-  if(ff===fq||ff.startsWith(fq)||(fqC.length>=4&&ffC.startsWith(fqC))){
-   total++;
-   if(rows.length<400){
-    const parts=line.split('\t');
-    rows.push({form,lemma:parts[1]||'',pos:parts[2]||'',
-     gloss:parts[3]||'',ipa:parts[4]||'',exact:ff===fq,
-     /* raw-accent exact beats fold-exact: très over tres (Cuban
-        instrument), août over aout, école over ecole, après over aprés */
-     rawExact:form.toLowerCase()===rawQ.toLowerCase()});
-   }
+ if(!prefixes.length){
+  const children=Object.keys(idx).filter(p=>p.startsWith(key));
+  /* lecole/lheure: no primary shard at all, but l'école/l'heure live
+     in the l_ shard — fall through to the clitic merge below. */
+  if(!children.length&&!(idx[fq[0]+'_']&&/^[a-z]{3,}$/.test(fq)))
+   return{rows:[],total:0};
+  if(children.length<=10)prefixes=children;
+  else{
+   /* build252: orphan prefixes (cha/par/con/tra/pre/sous/entre…)
+      have no parent shard; the old key+'_' fallback returned only
+      exact-ish forms (cha→6 rows, no chat; tra→1 row; sous→"type
+      more"). Child shards are contiguous spans inside the bundles,
+      so fetch each file's span in ONE Range request when the total
+      is phone-reasonable; otherwise keep the exact shard (des). */
+   const byFile={};
+   children.forEach(p=>{const[f,o,l]=idx[p];
+    if(!byFile[f])byFile[f]=[o,o+l];
+    else{byFile[f][0]=Math.min(byFile[f][0],o);
+     byFile[f][1]=Math.max(byFile[f][1],o+l)}});
+   const spans=Object.entries(byFile)
+    .map(([f,[a,b]])=>[f,a,b-a]);
+   const spanBytes=spans.reduce((a,x)=>a+x[2],0);
+   if(key.length>=3&&spanBytes<=2200000&&spans.length<=6)
+    spanTexts=spans;
+   else if(idx[key+'_']){prefixes=[key+'_'];partial=key.length>=3}
+   else return{rows:[],total:0,short:true};
   }
  }
- rows.sort((a,b)=>(b.rawExact-a.rawExact)||(b.exact-a.exact)||
+ let texts;
+ try{texts=spanTexts
+  ?await Promise.all(spanTexts.map(([f,o,l])=>bigDictRange(f,o,l)))
+  :await Promise.all(prefixes.map(bigDictShard))}
+ catch(e){return null}
+ const rows=[];let total=0;
+ const collect=(textsIn,compactExactOnly=false)=>{
+  for(const text of textsIn)for(const line of text.split('\n')){
+   if(!line)continue;
+   const tab=line.indexOf('\t');
+   const form=tab<0?line:line.slice(0,tab);
+   const ff=foldFr(form);
+   /* compact match: quatre vingt / rendez vous find hyphenated forms */
+   const ffC=ff.replace(/[^a-z0-9]/g,'');
+   const exact=ff===fq||(fqC.length>=3&&ffC===fqC);
+   if(compactExactOnly?ffC===fqC
+      :exact||(!exactOnly&&(ff.startsWith(fq)||
+      (fqC.length>=4&&ffC.startsWith(fqC))))){
+    total++;
+    /* build252: NO 400-row alphabetical cap before sorting — it hid
+       comme/comment (com), bonjour (bon), main/maison (mai),
+       merci/mère (mer), cette/celui (ce), quel/question (que)
+       behind the first 400 alphabetical matches. The shard text is
+       already fetched; collecting all matches is cheap. */
+    if(rows.length<60000){
+     const parts=line.split('\t');
+     const r={form,lemma:parts[1]||'',pos:parts[2]||'',
+      gloss:parts[3]||'',ipa:parts[4]||'',exact,
+      rawExact:form.replace(/[’‘]/g,"'").toLowerCase()===rawQ.toLowerCase()};
+     r.glossClean=bigGlossClean(r.gloss);
+     r.quality=bigQuality(r,rawQ);
+     rows.push(r);
+    }
+   }
+  }};
+ collect(texts);
+ /* build252: joined clitics typed without apostrophe (sil, cest,
+    jai, daccord, lecole, lheure) live in the letter+'_' shard, not
+    the letter-pair shard the query routes to — fetch that small
+    shard too and merge compact matches. */
+ const clitic=/^(sil|sen|cest|nest|nen|jai|jen|daccord|dabord|dailleurs|deau|den|dy|men|ten|tes)/.test(fq);
+ if(!exactOnly&&clitic&&idx[fq[0]+'_']&&!prefixes.includes(fq[0]+'_')){
+  try{collect([await bigDictShard(fq[0]+'_')])}catch(e){}
+ }
+ /* Joined l+noun (lecole/lheure/lami/lenfant): no l'école form
+    exists — forms are bare — so search the remainder (école/heure)
+    when the joined query itself has no exact match. lune/livre have
+    exact matches and never reach here. */
+ if(!exactOnly&&fq[0]==='l'&&fq.length>=4&&fq[1]!=='l'
+    &&!rows.some(r=>r.exact)){
+  const sub=await bigDictSearch(fq.slice(1));
+  if(sub&&sub.rows.length){rows.push(...sub.rows);total+=sub.total}
+ }
+ if(BIG_OVERRIDES[fq])for(const[form,pos,gloss,ipa,boost]of BIG_OVERRIDES[fq]){
+  const r={form,lemma:'',pos,gloss,ipa,exact:true,
+   rawExact:form.toLowerCase()===rawQ.toLowerCase()};
+  r.glossClean=bigGlossClean(gloss);
+  r.quality=bigQuality(r,rawQ)+(boost?2:0);
+  rows.push(r);total++;
+ }
+ /* Dedupe: apostrophe-type duplicates (aujourd'hui/aujourd’hui,
+    s'il vous plaît variants, cafèt'/cafèt’) keep the best row;
+    identical-form sense rows and exact duplicate lines collapse. */
+ const seen=new Map(),deduped=[];
+ for(const r of rows){
+  const uni=r.form.replace(/[’‘]/g,"'");
+  const prev=seen.get(uni);
+  if(prev&&prev.form!==r.form){
+   if(r.quality>prev.quality){deduped[deduped.indexOf(prev)]=r;seen.set(uni,r)}
+   continue;
+  }
+  const dk=uni+'|'+r.pos+'|'+r.gloss;
+  if(seen.has(dk))continue;
+  seen.set(dk,r);if(!prev)seen.set(uni,r);
+  deduped.push(r);
+ }
+ /* Accented query: raw-accent exact first (très>dès-style intent:
+    dès, livré, où, là). Plain query: quality first so the standard
+    form beats variants (école>ecole, très>tres, cœur>coeur). */
+ const accented=rawQ.toLowerCase()!==fq;
+ deduped.sort((a,b)=>(b.exact-a.exact)||
+  (accented?(b.rawExact-a.rawExact):0)||
+  b.quality-a.quality||(b.rawExact-a.rawExact)||
   a.form.length-b.form.length||a.form.localeCompare(b.form,'fr'));
- return{rows:rows.slice(0,30),total};
+ return{rows:deduped.slice(0,30),total,partial};
 }
-
 function viewVocab(){main.innerHTML=`<h2 class="title">${icon('book','section-icon')} المفردات والقاموس</h2>
  <p class="muted">دوّر بالفرنساوي أو العربي في كلمات المنهج بالعربي والصوت، وبالفرنساوي في قاموس كبير فيه 2,111,644 صيغة ومدخل فرنساوي بشرح فرنسي/إنجليزي. البحث بيشتغل من غير همزات فرنساوي كمان (اكتب cafe تلاقي café).</p>
  <div class="grid c2"><input id="dictQ" type="search" maxlength="80" placeholder="ابحث: café أو قهوة" aria-label="بحث في القاموس">
@@ -2321,17 +2587,22 @@ function viewVocab(){main.innerHTML=`<h2 class="title">${icon('book','section-ic
   const more=$('#dictMore');more.hidden=current.words.length<=shown;
   if(!more.hidden)more.textContent=`عرض المزيد (${current.words.length-shown} باقية)`};
  let bigToken=0;
- const bigCard=r=>`<article class="vocab-card"><div class="vocab-head"><span class="vocab-word fr" lang="fr">${esc(r.form)}</span>${r.pos?`<span class="pill">${esc(r.pos)}</span>`:''}${r.ipa?`<span class="vocab-ipa fr" lang="fr">${esc(r.ipa)}</span>`:''}</div>${r.lemma?`<p class="muted">الصيغة الأساسية: <span class="fr" lang="fr">${esc(r.lemma)}</span></p>`:''}${r.gloss?`<p class="vocab-exar">${esc(r.gloss)}</p>`:''}<div class="vocab-audio"><span class="va-label">الكلمة</span>${speakBtn(r.form)}</div></article>`;
+ /* build252: when lemma differs, the stored IPA/gloss belong to the
+    lemma (79.9% of IPA rows: cours→courir /ku.ʁiʁ/, est→être /ɛtʁ/,
+    illimiteront→illimiter) — IPA moves to the lemma line so it is
+    never read as this form's pronunciation. POS shows Arabic. */
+ const bigCard=r=>{const lemmaIpa=r.lemma&&foldFr(r.lemma)!==foldFr(r.form);
+  return `<article class="vocab-card"><div class="vocab-head"><span class="vocab-word fr" lang="fr">${esc(r.form)}</span>${r.pos?`<span class="pill" title="${esc(r.pos)}">${esc(BIG_POS_AR[r.pos]||r.pos)}</span>`:''}${r.ipa&&!lemmaIpa?`<span class="vocab-ipa fr" lang="fr">${esc(r.ipa)}</span>`:''}</div>${r.lemma?`<p class="muted">الصيغة الأساسية: <span class="fr" lang="fr">${esc(r.lemma)}</span>${lemmaIpa&&r.ipa?` <span class="vocab-ipa fr" lang="fr" title="نطق الصيغة الأساسية">${esc(r.ipa)}</span>`:''}</p>`:''}${r.glossClean?`<p class="vocab-exar" dir="auto">${esc(r.glossClean)}</p>`:''}<div class="vocab-audio"><span class="va-label">الكلمة</span>${speakBtn(r.form)}</div></article>`};
  const renderBig=q=>{const token=++bigToken;const box=$('#dictBig');if(!box)return;
-  if(q.trim().length<2||/[؀-ۿ]/.test(q)){box.innerHTML='';return}
+  if(!q.trim()||/[؀-ۿ]/.test(q)){box.innerHTML='';return}
   box.innerHTML='<p class="muted">بيدوّر في القاموس الكبير…</p>';
   bigDictSearch(q).then(res=>{if(token!==bigToken||!$('#dictBig'))return;
    if(!res){box.innerHTML='<p class="muted">القاموس الكبير ما اتحمّلش — اتأكد من النت وجرّب تاني.</p>';return}
    box.innerHTML=res.short?'<p class="muted">اكتب حروف أكتر من الكلمة عشان القاموس الكبير يدور بدقة.</p>':res.rows.length
-    ?`<h3 class="title">القاموس الكبير (${res.total} نتيجة)</h3><div class="vocab-list">${res.rows.map(bigCard).join('')}</div>`
+    ?`<h3 class="title">القاموس الكبير (${res.total} نتيجة)</h3>${res.partial?'<p class="muted">دي نتائج الكلمة نفسها واللي بيبدأ بيها على طول — اكتب حروف أكتر عشان نتائج أوسع.</p>':''}<div class="vocab-list">${res.rows.map(bigCard).join('')}</div>`
     :'<p class="muted">مش موجودة في القاموس الكبير — اتأكد من الإملاء.</p>'}).catch(()=>{if(token===bigToken&&$('#dictBig'))box.innerHTML='<p class="muted">القاموس الكبير ما اتحمّلش — جرّب تاني.</p>'})};
  const render=()=>{shown=60;const q=$('#dictQ').value;
-  if(q.trim().length===1){current={words:[],phrases:[]};paint();$('#dictCount').textContent='اكتب حرفين على الأقل عشان البحث يبدأ.';renderBig('');return}
+  if(q.trim().length===1){current={words:[],phrases:[]};paint();$('#dictCount').textContent='بحث المنهج بيبدأ من حرفين — والقاموس الكبير بيدوّر على الكلمة دي بالظبط (زي à وy).';renderBig(q);return}
   current=dictSearch(q,$('#dictLv').value);paint();renderBig(q)};
  $('#dictMore').onclick=()=>{shown+=60;paint()};
  let deb;$('#dictQ').oninput=()=>{clearTimeout(deb);deb=setTimeout(render,120)};
