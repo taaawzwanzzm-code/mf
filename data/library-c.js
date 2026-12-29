@@ -2415,7 +2415,7 @@ window.MF_LIBRARY=window.MF_LIBRARY||{};Object.assign(window.MF_LIBRARY,{
      ],
      [
       "L'atelier devint peu à peu un lieu de récits autant que de réparations, où les gens se croisaient et, parfois, se parlaient. Une étudiante en histoire y enregistra des témoignages pour un mémoire sur le rapport au temps ; un photographe y fit une série sur les mains des horlogers. Il comprenait que son métier, en voie de disparition, racontait quelque chose d'essentiel sur notre manière d'habiter la durée.",
-      "صارت الورشة شيئًا فشيئًا مكان حكايات بقدر الإصلاحات حيث يتقاطع الناس ويتحدثون أحيانًا. سجلت طالبة تاريخ شهادات لرسالة عن العلاقة بالزمن؛ وصنع مصور سلسلة عن أيدي صانعي الساعات. فهم أن مهنته الآيلة للاختفاء تروي شيئًا أساسيًا عن طريقتنا في سكن المدة."
+      "صارت الورشة شيئًا فشيئًا مكانًا للحكايات بقدر ما هي مكان للإصلاحات، حيث يتقاطع الناس ويتحدثون أحيانًا. سجلت طالبة تاريخ فيه شهادات لرسالة عن العلاقة بالزمن؛ وصنع مصور فيه سلسلة عن أيدي صانعي الساعات. كان يفهم أن مهنته، الآيلة إلى الاختفاء، تروي شيئًا أساسيًا عن طريقتنا في سكن المدة."
      ],
      [
       "Il forma un apprenti, Théo, jeune homme impatient que les écrans avaient rendu incapable d'attendre quoi que ce soit. Les premiers mois furent rudes : Théo voulait aller vite, Samuel exigeait de démonter lentement, de nommer chaque pièce, d'écouter le tic-tac comme on écoute une respiration. Peu à peu, le jeune homme découvrit un plaisir nouveau, celui des gestes précis et du temps qui ne se laisse pas compresser. « Tu n'apprends pas un métier, lui dit Samuel un soir, tu apprends une manière d'être au monde. »",
@@ -2563,7 +2563,7 @@ window.MF_LIBRARY=window.MF_LIBRARY||{};Object.assign(window.MF_LIBRARY,{
      ],
      [
       "La maison Mame Diarra, comme on l'appela bientôt, devint un lieu reconnu, visité par des écrivains, des enseignants, des curieux de passage à Dakar. On y organisait des lectures, des débats, des ateliers d'écriture où des adolescents racontaient leur ville sans clichés. Le livre, modeste et fier, circula dans les écoles comme une preuve que les histoires d'ici méritaient d'être imprimées.",
-      "صار بيت مام ديارا كما سُمي قريبًا مكانًا معروفًا يزوره كتّاب ومعلمون وفضوليون عابرون بداكار. نُظمت فيه قراءات ونقاشات وورش كتابة يروي فيها مراهقون مدينتهم بلا كليشيهات. دار الكتاب المتواضع الفخور في المدارس دليلًا أن قصص هنا تستحق الطبع."
+      "صار بيت مام ديارا، كما سُمي سرعان ما، مكانًا معروفًا يزوره كتّاب ومعلمون وفضوليون عابرون بداكار. كانت تُنظَّم فيه قراءات ونقاشات وورش كتابة يروي فيها مراهقون مدينتهم بلا كليشيهات. دار الكتاب، المتواضع والفخور، في المدارس دليلًا على أن قصص هنا تستحق أن تُطبع."
      ],
      [
       "Sa relation avec Ibrahima, longtemps amicale, prit dans ces années une couleur nouvelle, faite de projets partagés et de silences complices. Ils se marièrent simplement, dans la cour de la maison, entourés de cousins réconciliés et d'enfants en habits de fête. Le soir, sous les bougainvilliers, quelqu'un raconta un conte ancien, et elle se dit que la saison, décidément, avait pris racine.",
@@ -3939,7 +3939,7 @@ window.MF_LIBRARY=window.MF_LIBRARY||{};Object.assign(window.MF_LIBRARY,{
      ],
      [
       "En définitive, l'énergie n'est pas seulement une question de kilowattheures, mais de civilisation au sens plein du terme. Choisir nos sources, c'est choisir nos paysages, nos emplois, nos dépendances et notre rapport au temps long. Les générations futures liront dans nos choix, comme nous lisons dans ceux de nos ancêtres, ce que nous avons jugé essentiel. Puissent-elles y trouver, plutôt qu'un empire épuisé, la preuve qu'une société peut changer de cap sans renier ce qu'elle a de meilleur : sa capacité à apprendre, à coopérer et à imaginer, ensemble, des lendemains habitables.",
-      "في النهاية الطاقة ليست مسألة كيلوواط ساعة فقط بل حضارة بالمعنى الكامل. اختيار مصادرنا اختيار مناظرنا ووظائفنا وتبعياتنا وعلاقتنا بالزمن الطويل. ستقرأ أجيال مقبلة في خياراتنا كما نقرأ في خيارات أسلافنا ما عددناه أساسيًا. لعلها تجد بدل إمبراطورية منهكة دليل أن مجتمعًا يستطيع تغيير اتجاه دون إنكار أفضل ما فيه: قدرة تعلم وتعاون وتخيل غد قابل للسكن معًا."
+      "في النهاية، الطاقة ليست مسألة كيلوواط/ساعة فقط، بل مسألة حضارة بالمعنى الكامل للمصطلح. اختيار مصادرنا هو اختيار مناظرنا ووظائفنا وتبعياتنا وعلاقتنا بالزمن الطويل. ستقرأ الأجيال المقبلة في خياراتنا، كما نقرأ في خيارات أسلافنا، ما عددناه أساسيًا. لعلها تجد فيها، بدل إمبراطورية منهكة، الدليل على أن مجتمعًا يستطيع تغيير اتجاهه دون إنكار أفضل ما فيه: قدرته على التعلم والتعاون وتخيل غد قابل للسكن، معًا."
      ]
     ],
     "vocab": [
@@ -4025,7 +4025,7 @@ window.MF_LIBRARY=window.MF_LIBRARY||{};Object.assign(window.MF_LIBRARY,{
      ],
      [
       "Paris fut, pendant quelques décennies, la capitale de ces révolutions, attirant des artistes venus d'Espagne, de Russie, d'Afrique, des Amériques et d'Asie. Picasso, Braque, Matisse, Brancusi, Modigliani y croisèrent des poètes, des marchands, des collectionneurs et des critiques qui inventaient, ensemble, un nouvel écosystème de l'art. Mais cette centralité parisienne doit être relue aujourd'hui à la lumière de ses angles morts : l'appropriation des arts africains, qualifiés alors de primitifs, la marginalisation des femmes artistes, le mépris des cultures populaires. L'histoire des avant-gardes est aussi une histoire de dettes non reconnues.",
-      "كانت باريس عقودًا عاصمة الثورات جاذبة فنانين من إسبانيا وروسيا وأفريقيا والأمريكتين وآسيا. تقاطع فيها بيكاسو وبراك وماتيس وبرانكوزي وموديلياني مع شعراء وتجار وجامعين ونقاد اخترعوا معًا نظام فن بيئي جديدًا. لكن يجب إعادة قراءة مركزية باريس اليوم بضوء زواياها العمياء: الاستيلاء على الفنون الأفريقية سُميت بدائية وتهميش فنانات واحتقار ثقافات شعبية. تاريخ الطليعيات أيضًا تاريخ ديون غير معترف بها."
+      "كانت باريس، لبضعة عقود، عاصمة هذه الثورات، جاذبة فنانين من إسبانيا وروسيا وأفريقيا والأمريكتين وآسيا. التقى فيها بيكاسو وبراك وماتيس وبرانكوزي وموديلياني بشعراء وتجار وجامعين ونقاد كانوا يخترعون معًا نظامًا بيئيًا جديدًا للفن. لكن هذه المركزية الباريسية يجب أن يُعاد قراءتها اليوم في ضوء زواياها العمياء: الاستيلاء على الفنون الأفريقية، التي سُميت آنذاك بدائية، وتهميش الفنانات، واحتقار الثقافات الشعبية. تاريخ الطليعيات هو أيضًا تاريخ ديون غير معترف بها."
      ],
      [
       "Le surréalisme, né en 1924 sous la plume d'André Breton, tenta de réconcilier l'art et la révolution, le rêve et l'action. En explorant l'inconscient, l'écriture automatique, le hasard objectif, il ouvrit des territoires que la raison seule ne cartographiait pas. Le surréalisme survécut à ses manifestes parce qu'il répondait à un besoin durable : réenchanter un monde désenchanté par la technique et la guerre.",
