@@ -45,7 +45,7 @@ function loadPublicProfile(){
      write the old profile patch into the new account's doc */
   var u=user,uid=u.uid;
   return FS().getDoc(publicRef(uid)).then(snap=>{
-    if(!user||user.uid!==uid)return null;
+    if(!user||user.uid!==uid||deletingAccount)return null;
     if(snap.exists()){publicProfile=snap.data()||{}}
     else{
       publicProfile={name:String(u.displayName||'').slice(0,100),photo:u.photoURL||'',bio:'',verified:isDev(u),developer:isDev(u)};
@@ -106,7 +106,7 @@ function boot(){
           flag('mf.customPhoto.'+prevUid,null);
           /* round-27: the 18+ declaration is per person, not per
              device — a different account must declare for itself */
-          ['mf.state','mf.pron','mf.gameBest','mf.srsDir','mf.srsDone','mf.srsDoneDay','mf.bio','mf.ageConsent18'].forEach(k=>{flag(k,null)});
+          ['mf.state','mf.pron','mf.gameBest','mf.srsDir','mf.srsDone','mf.srsDoneDay','mf.bio','mf.ageConsent18','mf.authRedirect'].forEach(k=>{flag(k,null)});
           try{window.dispatchEvent(new CustomEvent('mf:state-synced'))}catch(e){}
         }
         flag('mf.lastUid',u.uid);
@@ -258,7 +258,7 @@ function mergeState(remoteStr,localStr){
     return JSON.stringify(m);
   }catch(e){return localStr||remoteStr}
 }
-var syncQueued=false,syncTrimToast=false;
+var syncQueued=false,syncTrimToast=false,syncDirty=false,syncFailToast=false;
 function byteLen(s){return new Blob([s]).size}
 /* Round-19: mf_users.progress is capped at 900K chars by the rules
    and the whole Firestore doc at ~1MiB — a heavy SRS+writing user
@@ -296,6 +296,7 @@ function trimStateForSync(str,budget){
 }
 function syncProgress(){
   if(!user||!authMod||deletingAccount)return Promise.resolve();
+  syncDirty=true;
   if(syncing){syncQueued=true;return Promise.resolve()}
   syncing=true;
   /* round-18: capture the account — signing out/in as someone else
@@ -304,7 +305,7 @@ function syncProgress(){
   var u=user,uid=u.uid;
   var ref=FS().doc(authMod.db,'mf_users',uid);
   return FS().getDoc(ref).then(snap=>{
-    if(!user||user.uid!==uid)return null;
+    if(!user||user.uid!==uid||deletingAccount)return null;
     var data=(snap.exists()&&snap.data())||{};
     var remoteAll=data.progress||{}, local=localProgress();
     var remote={};SYNC_KEYS.forEach(k=>{
@@ -363,13 +364,19 @@ function syncProgress(){
       photo:photo,progress:up,updatedAt:Date.now()})
       .then(()=>{if(trimmed&&!syncTrimToast){syncTrimToast=true;
         toast('تقدمك كبير: النسخة المتزامنة مختصرة، والكاملة على جهازك زي ما هي')}});
-  }).then(()=>{if(!getFlag('mf.syncToastShown')){flag('mf.syncToastShown','1');toast('تقدمك اتحفظ في حسابك')}})
+  }).then(()=>{syncDirty=false;syncFailToast=false;
+      if(!getFlag('mf.syncToastShown')){flag('mf.syncToastShown','1');toast('تقدمك اتحفظ في حسابك')}})
     .catch(e=>{
-      /* A size rejection must not stay silent (offline stays quiet:
-         Firestore queues and retries those itself). */
+      /* Offline: getDoc rejects (no Firestore persistence), so the
+         write never even queues — keep syncDirty and retry on the
+         online event below instead of silently dropping the sync.
+         A size/other rejection while online must not stay silent. */
       if(e&&(e.code==='invalid-argument'||e.code==='resource-exhausted')
         &&!syncTrimToast){syncTrimToast=true;
-        toast('المزامنة ما تمتش عشان الحجم، وتقدمك محفوظ على جهازك')}})
+        toast('المزامنة ما تمتش عشان الحجم، وتقدمك محفوظ على جهازك')}
+      else if(!syncFailToast&&!(typeof navigator!=='undefined'&&navigator.onLine===false)){
+        syncFailToast=true;
+        toast('المزامنة ما تمتش، وتقدمك على جهازك وهيتزامن لما النت يرجع')}})
     .finally(()=>{syncing=false;if(syncQueued){syncQueued=false;syncProgress()}});
 }
 
@@ -463,12 +470,18 @@ var syncTimer=null,deletingAccount=false;
 function queueSync(){
   /* Stage 95: debounced upload on save while signed in. */
   if(!user||!authMod||deletingAccount)return;
+  syncDirty=true;
   clearTimeout(syncTimer);
   syncTimer=setTimeout(()=>{syncTimer=null;syncProgress()},2500);
 }
 document.addEventListener('visibilitychange',()=>{
   if(document.hidden&&syncTimer){clearTimeout(syncTimer);syncTimer=null;syncProgress()}
+  else if(!document.hidden&&syncDirty&&!syncTimer)syncProgress();
 });
+/* Offline queue: progress saved offline syncs as soon as the
+   connection returns, without waiting for the next save/reload. */
+window.addEventListener('online',()=>{
+  if(syncDirty&&user&&authMod&&!deletingAccount)syncProgress()});
 function signOut(){
   closeMenus();
   var pending=null;
@@ -993,6 +1006,8 @@ function resolveReport(id){
    them would erase the other participant's copy, so they stay (the
    profile UI says so plainly before confirming). */
 function deleteAccount(){
+  if(typeof navigator!=='undefined'&&navigator.onLine===false){
+    var off=new Error('offline');off.code='offline';return Promise.reject(off)}
   if(!authMod||!user)return boot().then(()=>{
     if(!user)throw new Error('signed-out');return deleteAccount()});
   var u=user,uid=u.uid,m=authMod;
@@ -1010,7 +1025,13 @@ function deleteAccount(){
      (deleteDoc on a missing doc succeeds, so a second run simply
      finishes the job; local progress is still on the device). */
   var gone=0;
-  return reauth.then(()=>{
+  /* An in-flight sync whose setDoc was already issued could land
+     after mf_users is deleted and recreate it (orphan progress+email
+     after deleteUser). Reauth first (popup needs the tap), then let
+     any running sync settle before deleting docs. */
+  var waitSync=()=>{return syncing
+    ?new Promise(r=>{setTimeout(r,200)}).then(waitSync):Promise.resolve()};
+  return reauth.then(waitSync).then(()=>{
     if(!user||user.uid!==uid)throw new Error('user-mismatch');
     var fs=m.fs,db=m.db;
     var del=ref=>{return fs.deleteDoc(ref).then(()=>{gone++})};
@@ -1023,7 +1044,7 @@ function deleteAccount(){
     ['mf.state','mf.pron','mf.gameBest','mf.srsDir','mf.srsDone',
      'mf.srsDoneDay','mf.bio','mf.signedIn','mf.displayName','mf.isDev',
      'mf.lastUid','mf.customPhoto.'+uid,'mf.syncToastShown','mf.lastSyncAt',
-     'mf.ageConsent18']
+     'mf.ageConsent18','mf.authRedirect']
       .forEach(k=>{flag(k,null)});
     publicProfile=null;verifyStatus=null;graduateProfile=null;user=null;
     deletingAccount=false;_renderSig='';render();

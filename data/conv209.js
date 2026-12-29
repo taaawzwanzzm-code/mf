@@ -265,14 +265,30 @@ async function analyzeWritingOnline(text){
   for(const m of (data.matches||[])){
    const wrong=String(text||'').substr(m.offset,m.length);
    const correct=(m.replacements&&m.replacements[0]&&m.replacements[0].value)||'راجع الصياغة دي';
+   if(!wrong)continue;
+   /* Apply the fix at the match's own occurrence, never the first
+      substring hit: fixed.replace(wrong,...) rewrote the "a" inside
+      "parle" when LanguageTool flagged a later standalone "a", and
+      deduping by wrong+correct left the second identical error
+      unfixed. Occurrences are boundary-filtered (a letter-edged
+      wrong must not match inside a word) and the one nearest the
+      match offset wins; local fixes may have shifted offsets. */
+   if(correct!=='راجع الصياغة دي'){
+    const isL=c=>/[\p{L}]/u.test(c||'');
+    let best=-1,bestDist=1e18;
+    for(let i=fixed.indexOf(wrong);i>=0;i=fixed.indexOf(wrong,i+1)){
+     if(isL(wrong[0])&&isL(fixed[i-1]))continue;
+     if(isL(wrong[wrong.length-1])&&isL(fixed[i+wrong.length]))continue;
+     const d=Math.abs(i-(+m.offset||0));
+     if(d<bestDist){bestDist=d;best=i}}
+    if(best>=0)fixed=fixed.slice(0,best)+correct+fixed.slice(best+wrong.length)}
    const key=ltNorm(wrong+' '+correct);
-   if(!wrong||seen.has(key))continue;
+   if(seen.has(key))continue;
    /* Skip if a local rule already covers same wrong->correct pair. */
    const nw=ltNorm(wrong);
    if(localWrongs.some(w=>w===nw||w.includes(nw)||nw.includes(w)))continue;
    seen.add(key);
    issues.push({type:'fix',msg:`«${wrong}» ← «${correct}» — ${ltArabicWhy(m)}`});
-   if(correct!=='راجع الصياغة دي'&&fixed.includes(wrong))fixed=fixed.replace(wrong,correct);
   }
   let score=100-issues.filter(i=>i.type==='fix').length*6-issues.filter(i=>i.type==='warn').length*8;
   if(local.stats.connectors>=2)score+=4;

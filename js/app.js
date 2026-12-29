@@ -1,5 +1,5 @@
 'use strict';
-const MF_BUILD=247;
+const MF_BUILD=248;
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 /* Arabic text with French verb endings (-er/-ir/-re): isolate LTR so
@@ -40,6 +40,11 @@ const _wordsStale=()=>{_allWords=null;_lvWords={};_allPhrases=null};
 const allWords=()=>_allWords||(_allWords=allUnits().flatMap(({lv,u})=>[...(u.vocab||[]).map(w=>({...w,lv,unit:u.id,topic:u.titleAr})),...deepWords(lv,u.id).map(w=>({...w,lv,unit:u.id,topic:u.titleAr}))]));
 const levelWords=lv=>_lvWords[lv]||(_lvWords[lv]=allWords().filter(w=>w.lv===lv));
 const store={get(k,d){try{const v=localStorage.getItem('mf.'+k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem('mf.'+k,JSON.stringify(v));return true}catch(e){return false}}};
+/* Settings setters must not claim a choice persisted when storage
+   refused it (quota/private mode) — it would revert on reload. */
+const AUTH_DOWN='انت مسجل دخول، بس الحساب ما وصلش دلوقتي (نت قطع أو محجوب). ';
+const signedFlag=()=>{try{return localStorage.getItem('mf.signedIn')==='1'}catch(e){return false}};
+const persistSet=(k,v)=>{if(!store.set(k,v))setTimeout(()=>toast('الاختيار مش هيتحفظ بعد قفل الصفحة'),50)};
 /* Round-9 games cap: 60 XP/day across ALL games (= two perfect games;
    a lesson pays 50, so games supplement study, never replace/farm it).
    Ledger lives in state so it syncs and resets/imports with progress. */
@@ -255,7 +260,7 @@ function fushaConvert(s){
  _fushaCache.set(s,out);return out}
 function applyExplainMode(root){
  if(siteLang==='en'||explainMode!=='fusha'||!root)return;
- if(!_fushaSorted){ensureFusha().then(ok=>{if(ok)applyExplainMode(root)});return}
+ if(!_fushaSorted){ensureFusha().then(ok=>{if(ok)applyExplainMode(root);else if(!_fushaFailToast){_fushaFailToast=true;toast('الفصحى ما اتحمّلتش — بالعامية لحد رجوع النت')}});return}
  const walker=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,{acceptNode(n){
   const p=n.parentElement;if(!p)return NodeFilter.FILTER_REJECT;
   if(p.closest('script,style,textarea,input,code,[lang="fr"],.fr,[data-no-fusha]'))return NodeFilter.FILTER_REJECT;
@@ -263,7 +268,7 @@ function applyExplainMode(root){
  const nodes=[];while(walker.nextNode())nodes.push(walker.currentNode);
  nodes.forEach(n=>{const c=fushaConvert(n.nodeValue);if(c!==n.nodeValue)n.nodeValue=c})}
 function syncExplainToggle(){$$('[data-explain]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.explain===explainMode)))}
-function setExplainMode(mode){explainMode=mode==='fusha'?'fusha':'eg';store.set('explain',explainMode);
+function setExplainMode(mode){explainMode=mode==='fusha'?'fusha':'eg';persistSet('explain',explainMode);
  syncExplainToggle();toast(explainMode==='fusha'?'الشرح بالفصحى':'الشرح بالعامية المصرية');router()}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-explain]');if(b)setExplainMode(b.dataset.explain)});
 /* Stage 149: site language — Arabic or English for the WHOLE site.
@@ -454,12 +459,12 @@ function applySiteLang(){
   if(ok)applySiteLang();
   else if(!_enFailToast){_enFailToast=true;
    toast('English could not load — check connection / تعذّر تحميل الإنجليزية')}})}
-function setSiteLang(lang){siteLang=lang==='en'?'en':'ar';store.set('sitelang',siteLang);
+function setSiteLang(lang){siteLang=lang==='en'?'en':'ar';persistSet('sitelang',siteLang);_enFailToast=false;
  applySiteLang();toast(siteLang==='en'?'Site language: English — the whole site and explanations are now in English':'لغة الموقع: العربية — الموقع كله والشرح بالعربي');
  router();applySiteLang()}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-sitelang]');if(b)setSiteLang(b.dataset.sitelang)});
 
-let _fushaObs=null,_fushaQueued=false;
+let _fushaObs=null,_fushaQueued=false,_fushaFailToast=false;
 function watchFusha(){if(_fushaObs||siteLang==='en'||explainMode!=='fusha')return;
  /* Debounced + disconnected while applying, so our own text edits
     can never retrigger a full-page reconversion loop. */
@@ -752,7 +757,7 @@ function syncTop(){const dark=document.documentElement.dataset.theme==='dark';
 let _themeFx=null;
 function setTheme(t,srcEl){const root=document.documentElement;
  const dark=t==='dark';
- store.set('theme',t);
+ persistSet('theme',t);
  {const tc=document.querySelector('meta[name="theme-color"]');if(tc)tc.setAttribute('content',dark?'#0a1122':'#f7f6f2')}
  const tb=srcEl||$('#themeBtn');
  const hb=$('#themeBtn');
@@ -815,7 +820,7 @@ function syncSettingsControls(themeArg){
 document.addEventListener('click',e=>{const b=e.target.closest('[data-theme-opt]');if(!b)return;
  setTheme(b.dataset.themeOpt,b)});
 document.addEventListener('click',e=>{const b=e.target.closest('[data-sound-opt]');if(!b)return;
- muted=b.dataset.soundOpt==='off';store.set('muted',muted);syncSettingsControls();
+ muted=b.dataset.soundOpt==='off';persistSet('muted',muted);syncSettingsControls();
  toast(muted?'أصوات التنبيه مقفولة':'أصوات التنبيه شغالة')});
 /* Settings disclosure rows (ready iOS/Android pattern): tap the
    chosen value + small chevron to reveal the other choice; picking
@@ -1217,10 +1222,11 @@ function wireWritingBox(key,taSel,countSel,savedSel,checksSel,items,opts){
   wrap.innerHTML='<p><button type="button" class="btn small gold">صحّح كتابتي</button> <span class="muted" style="font-size:.72rem;opacity:.65">عبر <a href="https://languagetool.org" target="_blank" rel="noopener">LanguageTool</a></span></p><div class="write-correct-out" role="status"></div>';
   ta.insertAdjacentElement('afterend',wrap);
   wrap.querySelector('button').onclick=async()=>{
+   const btn=wrap.querySelector('button');
+   btn.disabled=true;btn.textContent='بيصحح…';
    if(!window.MF209)await loadLazy('conv209');
    const out=wrap.querySelector('.write-correct-out');
-   if(!window.MF209){out.innerHTML='<div class="tip-box">المصحح ما اتحمّلش — اتأكد من النت وجرب تاني.</div>';return}
-   const btn=wrap.querySelector('button');btn.disabled=true;btn.textContent='بيصحح…';
+   if(!window.MF209){btn.disabled=false;btn.textContent='صحّح كتابتي';out.innerHTML='<div class="tip-box">المصحح ما اتحمّلش — اتأكد من النت وجرب تاني.</div>';return}
    const r=MF209.analyzeWritingOnline?await MF209.analyzeWritingOnline(ta.value):MF209.analyzeWriting(ta.value);
    btn.disabled=false;btn.textContent='صحّح كتابتي';
    out.innerHTML=`<div class="tip-box"><strong>تقدير تدريبي: ${r.score}/100</strong> · ${r.stats.words} كلمة · ${r.stats.sentences} جملة · ${r.stats.connectors} رابط
@@ -2961,13 +2967,13 @@ function pronRecognize(btn,out,target,onDone,scorer){
    if(!best||rank>best.rank)best={said,sc,conf,rank}}
   if(best)deliver(best.said,best.conf)};
  r.onerror=e=>{if(!finish())return;
-  out.innerHTML='<p class="feedback no">'+(e.error==='not-allowed'||e.error==='service-not-allowed'?'المتصفح منع الميكروفون — اسمح بيه من إعدادات الموقع وحاول تاني.':e.error==='no-speech'?'ما سمعناش صوت. قرّب من الميكروفون واتكلم بصوت عالي وحاول تاني.':'محصلش تعرف على الكلام، حاول تاني في مكان هادي وقرّب من الميكروفون.')+'</p>'};
+  out.innerHTML='<p class="feedback no">'+(e.error==='not-allowed'||e.error==='service-not-allowed'?'المتصفح منع الميكروفون — اسمح بيه من إعدادات الموقع وحاول تاني.':e.error==='no-speech'?'ما سمعناش صوت. قرّب من الميكروفون واتكلم بصوت عالي وحاول تاني.':e.error==='network'?'التعرف على الكلام محتاج نت — حاول تاني.':'محصلش تعرف على الكلام، حاول تاني في مكان هادي وقرّب من الميكروفون.')+'</p>'};
  r.onend=()=>{if(done)return;
   /* ended with only an interim transcript: score what was heard
      instead of leaving the listening UI up with no result */
   if(lastInterim.trim())deliver(lastInterim.trim(),0);
   else if(finish())out.innerHTML='<p class="feedback no">ما سمعناش كلام واضح. حاول تاني وقرّب من الميكروفون.</p>'};
- try{r.start()}catch(e){finish();toast('التعرف على الكلام مش جاهز دلوقتي، حاول تاني')}
+ try{r.start()}catch(e){if(finish())out.innerHTML='<p class="feedback no">التعرف على الكلام مش جاهز — حاول تاني.</p>'}
  return r}
 /* Lesson items: dialogue lines first, then grammar examples, then
    lesson words in their example sentences — the lesson's own content. */
@@ -3189,16 +3195,14 @@ function freeResultHTML(sc,said,conf,typed){
    <p class="muted pron-honest">النسبة على قد ما المتصفح فهم كلامك.</p>
   </div></div>`}
 
-function viewPronunciation(modeArg){let rec=null,chunks=[],stream=null,sr=null;
+function viewPronunciation(modeArg){let sr=null;
  /* Stage 133: free mode lives in the hash (#/pronunciation/free) so a
     re-render/reload after scoring can never bounce back to guided. */
  let pronMode=modeArg==='free'?'free':'guided';
  let level=state.placement||'A1',idx=0;
  if(!coreReady(level)){main.innerHTML='<section class="skeleton-page" role="status" aria-label="بنجهّز جمل النطق"><div class="skeleton skeleton-title"></div><div class="skeleton skeleton-card"></div><p class="muted">بنجهّز جمل النطق…</p></section>';
   const hash=location.hash;loadCore(level).then(ok=>{if(location.hash===hash&&ok)router()});return}
- onRouteCleanup(()=>{try{if(sr&&sr._mfCancel)sr._mfCancel()}catch(e){}
-  try{if(rec&&rec.state!=='inactive')rec.stop()}catch(e){}
-  try{if(stream)stream.getTracks().forEach(t=>t.stop())}catch(e){}});
+ onRouteCleanup(()=>{try{if(sr&&sr._mfCancel)sr._mfCancel()}catch(e){}});
  main.innerHTML=`<h2 class="title">${icon('mic','section-icon')} تدريب النطق</h2>
  <div class="pron-tabs" role="tablist" aria-label="وضع تدريب النطق">
   <button type="button" role="tab" id="pronTabGuided" data-pron-mode="guided" aria-controls="pronGuided" aria-selected="${pronMode==='guided'}" tabindex="${pronMode==='guided'?0:-1}">تدريب بجمل</button>
@@ -3360,11 +3364,10 @@ function profileAvatarHTML(photo,name,cls){
    loop (boot() can resolve before onAuthStateChanged fires, and the
    old race+router() spun viewProfile/viewMessages until it did). */
 function waitForAuth(A,hashPrefix){
- const signed=()=>{try{return localStorage.getItem('mf.signedIn')==='1'}catch(e){return false}};
- if(!A||!signed())return;
+ if(!A||!signedFlag())return;
  let tries=0;const iv=setInterval(()=>{
   if(!location.hash.startsWith(hashPrefix)||++tries>40
-     ||!signed()){clearInterval(iv);return}
+     ||!signedFlag()){clearInterval(iv);return}
   if(A.user()){clearInterval(iv);router()}},250);
  A.ready().catch(()=>{})}
 function viewProfile(){
@@ -3373,7 +3376,7 @@ function viewProfile(){
   main.innerHTML=`<h2 class="title">${icon('users','section-icon')} الملف الشخصي</h2>
   <div class="card profile-card profile-empty">
    <span class="profile-ava profile-ava-empty" aria-hidden="true">${icon('users')}</span>
-   <p>سجّل دخولك بحساب Google عشان تعدّل ملفك الشخصي وتقدمك يتحفظ ويكمل معاك على أي جهاز.</p>
+   <p>${signedFlag()?AUTH_DOWN+'حاول عند رجوع النت.':'سجّل دخولك بحساب Google عشان تعدّل ملفك الشخصي وتقدمك يتحفظ ويكمل معاك على أي جهاز.'}</p>
    <p><button type="button" class="btn gold" id="profileLogin">تسجيل الدخول</button></p>
   </div>`;
   const b=$('#profileLogin');if(b)b.onclick=()=>A&&A.open();
@@ -3559,6 +3562,12 @@ function viewProfile(){
      ?'اتلغى حذف الحساب'
      :e&&e.code==='permission-denied'
      ?'الحذف ما تمش — قواعد الحذف لسه ما اتنشرتش على الخادم، وحسابك زي ما هو'
+     :e&&e.code==='offline'
+     ?'الحذف محتاج نت — اتصل وحاول تاني'
+     :e&&(e.code==='auth/popup-blocked'||e.code==='auth/operation-not-supported-in-this-environment')
+     ?'المتصفح منع نافذة Google — اسمح بالنوافذ المنبثقة وحاول تاني'
+     :e&&e.code==='auth/network-request-failed'
+     ?'النت قطع أثناء الحذف. جرب تاني'
      :'الحذف ما تمش، وحسابك زي ما هو. جرب تاني')})};
  wireCertificate(main);wireGraduateOptIn(A,bio);
 }
@@ -3745,7 +3754,7 @@ function viewMessages(selectedId){
   main.innerHTML=`<h2 class="title">${icon('message','section-icon')} محادثاتي</h2>
   <div class="card profile-card profile-empty">
    <span class="profile-ava profile-ava-empty" aria-hidden="true">${icon('message')}</span>
-   <p>سجّل دخولك عشان تشوف طلبات المحادثة والفيديو مع خريجو MF وترد عليها.</p>
+   <p>${signedFlag()?AUTH_DOWN+'حاول لما الاتصال يرجع.':'سجّل دخولك عشان تشوف طلبات المحادثة والفيديو مع خريجو MF وترد عليها.'}</p>
    <p><button type="button" class="btn gold" id="messagesLogin">تسجيل الدخول</button></p></div>`;
   const b=$('#messagesLogin');if(b)b.onclick=()=>A&&A.open();
   waitForAuth(A,'#/messages');return}
@@ -3824,6 +3833,7 @@ function viewMessages(selectedId){
    else if(['failed','disconnected'].includes(pc.connectionState))
     st.textContent='الاتصال ضعف أو قطع — بعض شبكات الموبايل بتمنع مكالمات الفيديو المباشرة. جرّب واي فاي أو شبكة تانية، أو كمّلوا بالمحادثة الكتابية.'};
  }
+ const mediaErr=e=>!e?'':e.name==='NotAllowedError'||e.name==='SecurityError'?'اسمح بالكاميرا والميكروفون وحاول تاني':e.name==='NotFoundError'||e.name==='OverconstrainedError'?'مفيش كاميرا أو ميكروفون على الجهاز ده':e.name==='NotReadableError'?'الكاميرا/الميكروفون مستخدم في تطبيق تاني — اقفله وحاول':'';
  async function getMedia(gen){
   if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia)
    throw new Error('المتصفح ده مش بيدعم مكالمات الفيديو');
@@ -3852,7 +3862,7 @@ function viewMessages(selectedId){
    const ringSession=sessionId;setTimeout(()=>{if(callState==='calling'&&sessionId===ringSession&&gen===callGen){
     cleanupCall(true);toast('مافيش رد على المكالمة')}},45000);
   }catch(e){if(gen!==callGen||(e&&e.message==='left'))return;
-   cleanupCall(false);toast(e&&e.name==='NotAllowedError'?'لازم تسمح بالكاميرا والميكروفون للمكالمة':'المكالمة ما بدأتش — ممكن شبكتك بتمنع الفيديو المباشر. جرّب واي فاي أو شبكة تانية، أو استخدموا المحادثة الكتابية')}
+   cleanupCall(false);toast(mediaErr(e)||'المكالمة ما بدأتش — جرّب واي فاي أو شبكة تانية، أو المحادثة الكتابية')}
  }
  async function joinCall(){
   if(!ensureAgeConsent()){toast('مكالمة الفيديو لمن عمره 18 سنة أو أكثر فقط');return}
@@ -3873,9 +3883,15 @@ function viewMessages(selectedId){
    incoming=null;const b=$('#incomingCall');if(b)b.hidden=true;
    const st=$('#callStatus');if(st)st.textContent='بنوصل المكالمة…';
    const joinSession=sessionId;setTimeout(()=>{if(callState==='joining'&&sessionId===joinSession&&gen===callGen){
-    cleanupCall(true);toast('المكالمة ما اتوصلتش — ممكن شبكتك بتمنع الفيديو المباشر. جرّب واي فاي أو شبكة تانية، أو استخدموا المحادثة الكتابية')}},45000);
+    cleanupCall(true);toast('المكالمة ما اتوصلتش — جرّب واي فاي أو شبكة تانية، أو المحادثة الكتابية')}},45000);
   }catch(e){if(gen!==callGen||(e&&e.message==='left'))return;
-   cleanupCall(false);toast(e&&e.name==='NotAllowedError'?'لازم تسمح بالكاميرا والميكروفون للمكالمة':'المكالمة ما اتوصلتش، جرب تاني')}
+   const denied=mediaErr(e);cleanupCall(false);
+    /* Permission denial happened before joining: restore the ringing
+       offer so allowing camera/mic and tapping answer again works —
+       cleanupCall used to discard it and the caller rang into void. */
+    if(denied){incoming=offer;
+     $('#incomingCall').hidden=false}
+   toast(denied||'المكالمة ما اتوصلتش، جرب تاني')}
  }
  async function onSignal(sig){
   if(!selected||sig.createdAt<Date.now()-10*60*1000||sig.createdAt>Date.now()+5*60*1000)return; /* future-dated signal = phantom call on every visit */
@@ -3946,7 +3962,7 @@ function viewMessages(selectedId){
       <video id="remoteVideo" autoplay playsinline aria-label="فيديو الطرف التاني"></video>
       <video id="localVideo" autoplay muted playsinline aria-label="فيديوك"></video>
      </div>
-     <p class="call-status" id="callStatus" role="status">مكالمة الفيديو موافق عليها. ابدأ لما تكون جاهز، والطرف التاني يوافق من نفس المحادثة. لو المكالمة ما اتوصلتش على شبكة موبايل، جرّب واي فاي أو شبكة تانية أو كمّلوا كتابة — بعض الشبكات بتمنع الفيديو المباشر.</p>
+     <p class="call-status" id="callStatus" role="status">مكالمة الفيديو موافق عليها. ابدأ لما تكون جاهز، والطرف التاني يوافق من نفس المحادثة. لو ما اتوصلتش على شبكة موبايل، جرّب واي فاي أو كمّلوا كتابة.</p>
      <div class="incoming-call" id="incomingCall" hidden>
       <strong>${icon('video')} مكالمة فيديو واردة</strong>
       <span><button type="button" class="btn gold" id="callJoin">رد على المكالمة</button>
@@ -4454,7 +4470,7 @@ function viewDashboard(){const done=Object.keys(state.done).length;
   </section>`})()}
  <section class="block"><h3>${icon('trophy','section-icon')} الشارات</h3><p>${Object.entries(badgeNames).map(([k,v])=>`<span class="pill${state.badges.includes(k)?'':' locked'}">${v}</span>`).join(' ')}</p></section>
  <section class="block card"><h3>${icon('download','section-icon')} نسخة احتياطية من تقدمك</h3>
- <p class="muted">${(()=>{try{return localStorage.getItem('mf.signedIn')==='1'}catch(e){return false}})()
+ <p class="muted">${signedFlag()
  ?'تقدمك محفوظ على جهازك وبيتزامن مع حسابك وانت مسجل دخول، فتقدر تكمل من أي جهاز. التصدير نسخة احتياطية إضافية.'
  :'من غير تسجيل دخول تقدمك محفوظ على جهازك بس. سجّل دخول بحساب Google عشان يتزامن ويكمل معاك على أي جهاز، أو صدّره عشان تنقله بنفسك.'}</p>
  <p><button class="btn small" id="exportBtn">${icon('download')} تصدير التقدم</button>
@@ -4465,7 +4481,7 @@ function viewDashboard(){const done=Object.keys(state.done).length;
     export (2.56MB) past the import cap, so MF could not re-import
     its own backup. */
  $('#exportBtn').onclick=()=>{const blob=new Blob([JSON.stringify(
-  {mfExport:1,state,pron:pronStats(),gameBest:store.get('gameBest',{})})],
+  {mfExport:1,state,pron:pronStats(),gameBest:store.get('gameBest',{}),srsDone:store.get('srsDone',0),srsDoneDay:store.get('srsDoneDay','')})],
   {type:'application/json'});
   const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='mf-progress.json';
   document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000)};
@@ -4496,7 +4512,10 @@ function viewDashboard(){const done=Object.keys(state.done).length;
     if(parsed.gameBest&&typeof parsed.gameBest==='object'&&!Array.isArray(parsed.gameBest))
      store.set('gameBest',Object.fromEntries(Object.entries(parsed.gameBest)
       .filter(([k,v])=>/^[\w-]{1,30}$/.test(k)&&Number.isFinite(+v))
-      .map(([k,v])=>[k,Math.min(1000,Math.max(0,Math.round(+v)))])))}
+      .map(([k,v])=>[k,Math.min(1000,Math.max(0,Math.round(+v)))])));
+    if(/^\d{4}-\d{2}-\d{2}$/.test(parsed.srsDoneDay||'')&&parsed.srsDoneDay<=today()){
+     store.set('srsDoneDay',parsed.srsDoneDay);
+     store.set('srsDone',Math.min(1e4,Math.max(0,Math.round(+parsed.srsDone)||0)))}}
    save();toast('تم استيراد التقدم');viewDashboard()}).catch(()=>toast('مقدرناش نقرأ الملف'))};
  $('#resetBtn').onclick=()=>{if(confirm('متأكد؟ هيتمسح كل تقدمك.')){state=cleanState({resetAt:Date.now()});['mf.pron','mf.gameBest','mf.srsDone','mf.srsDoneDay'].forEach(k=>{try{localStorage.removeItem(k)}catch(e){}});save();viewDashboard()}}}
 

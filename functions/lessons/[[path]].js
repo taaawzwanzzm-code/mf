@@ -104,7 +104,11 @@ function applyOverride(unit, c) {
 const STYLE = `body{margin:0;background:#f7f6f2;color:#17203a;font-family:system-ui,-apple-system,"Segoe UI",Tahoma,Arial,sans-serif;line-height:1.9}header,main,footer{max-width:880px;margin:auto;padding:24px}header{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}a{color:#0b3478;font-weight:700}h1{line-height:1.45;font-size:clamp(1.8rem,5vw,3rem)}.card{background:#fff;border:1px solid #e2e0d8;border-radius:20px;padding:28px}.btn{display:inline-block;background:#b45309;color:#fff!important;text-decoration:none;padding:12px 22px;border-radius:999px}.fr{font-weight:700}li{margin:8px 0}li a{display:inline-block;padding:5px 2px}header a{padding:8px 2px}p>a:not(.btn){display:inline-block;padding:5px 2px}.theme-toggle{border:1px solid #d8d5cb;background:transparent;color:inherit;border-radius:999px;padding:8px 14px;font:inherit;cursor:pointer}html[data-theme=dark]{color-scheme:dark}html[data-theme=dark] body{background:#0a1122;color:#eef2fb}html[data-theme=dark] .card{background:#111a30;border-color:#263355}html[data-theme=dark] a{color:#93c5fd}html[data-theme=dark] .theme-toggle{border-color:#33436b}@media(max-width:640px){.card{padding:20px}}`;
 const themeScript = build => `<script src="/js/seo-theme.js${build}"></script>`;
 
-const SEC = {"content-security-policy":"default-src 'self'; script-src 'self'; style-src 'unsafe-inline'; img-src 'self' data:; base-uri 'self'; frame-ancestors 'self'","strict-transport-security":"max-age=31536000; includeSubDomains","x-content-type-options":"nosniff","referrer-policy":"strict-origin-when-cross-origin","x-frame-options":"SAMEORIGIN"};
+/* Security audit (build 247): this Function response carries
+   the full header set itself, matching _headers.
+   It needs only its inline style + seo-theme.js: everything else
+   is 'none'. */
+const SEC = {"content-security-policy":"default-src 'self'; script-src 'self'; style-src 'unsafe-inline'; img-src 'self' data:; connect-src 'none'; media-src 'none'; worker-src 'none'; manifest-src 'none'; frame-src 'none'; object-src 'none'; form-action 'none'; base-uri 'self'; frame-ancestors 'self'","strict-transport-security":"max-age=31536000; includeSubDomains","x-content-type-options":"nosniff","referrer-policy":"strict-origin-when-cross-origin","x-frame-options":"SAMEORIGIN","permissions-policy":"camera=(), microphone=(), geolocation=(), payment=(), usb=(), bluetooth=(), serial=(), hid=(), midi=(), display-capture=(), xr-spatial-tracking=()","x-permitted-cross-domain-policies":"none"};
 function notFound() {
   const body = `<!doctype html><html lang="ar" dir="rtl" data-theme="light"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
@@ -112,7 +116,7 @@ function notFound() {
 <meta name="theme-color" content="#f7f6f2"><meta name="color-scheme" content="light dark">
 <link rel="icon" href="/mf-favicon.png" type="image/png">
 <style>${STYLE}</style>
-${themeScript("?v=247")}
+${themeScript("?v=248")}
 </head><body>
 <header><a href="/">MF — تعلم الفرنسية</a></header>
 <main><article class="card">
@@ -142,7 +146,7 @@ export async function onRequest(context) {
   }
   const half = id <= 6 ? "a" : "b";
   let build = "";
-  try { const v = await fetch(new URL("/version.json", url.origin)); if (v.ok) build = "?v=" + (await v.json()).build; } catch {}
+  try { const v = await fetch(new URL("/version.json", url.origin)); if (v.ok) { const b = String((await v.json()).build); if (/^\d+$/.test(b)) build = "?v=" + b; } } catch {}
   const [res, partRes] = await Promise.all([
     fetch(new URL(`/data/${lc}.js${build}`, url.origin)),
     fetch(new URL(`/data/parts/${PART_STAGE[level]}-${lc}${half}.js${build}`, url.origin)).catch(() => null),
@@ -181,7 +185,7 @@ export async function onRequest(context) {
 <meta property="og:image:type" content="image/jpeg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="برج إيفل في باريس">
 <meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="${esc(title)}">
 <meta name="twitter:description" content="${esc(desc)}"><meta name="twitter:image" content="https://mf-french.pages.dev/assets/og-image.jpg"><meta name="twitter:image:alt" content="برج إيفل في باريس، رمز تعلم اللغة الفرنسية">
-<script type="application/ld+json">${JSON.stringify(ld)}</script>
+<script type="application/ld+json">${JSON.stringify(ld).replace(/</g, "\\u003c")}</script>
 <style>${STYLE}</style>
 ${themeScript(build)}
 </head><body>

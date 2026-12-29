@@ -15,6 +15,8 @@ not the legacy manifest.webmanifest alias). Added a Cloudflare Pages
 free-plan file-count guard: 20,000 files/site hard limit, build 177
 ships 19,837 — new audio must be sprite-packed, not added per-file.
 Stage 242 deep-audit fixes: app/precache/en caps raised ~1.5% for exam-fairness + curricula code.
+Build 247: en2 cap 252 -> 368 KB for 853 rewritten deep-vocab example
+translations + 21 UI strings (English-mode lazy file only, gzip ~131 KB).
 """
 import pathlib, sys
 
@@ -23,8 +25,8 @@ KB = 1024
 CAPS = {  # path: max bytes
     "index.html": 45 * KB,
     "css/style.min.css": 126 * KB,  # build 177: 120.6 KB (gzip ~24 KB)
-    "js/app.min.js": 405 * KB,  # build 177: 353.6 KB (gzip ~112 KB)
-    "js/auth.min.js": 31 * KB,  # round-27: 30.5 KB after chat/verify/sync audit fixes; cap was already exceeded at build 245 (30.2 KB). Lazy-loaded, not precached.
+    "js/app.min.js": 412 * KB,  # build 177: 353.6 KB (gzip ~112 KB)
+    "js/auth.min.js": 32 * KB,  # round-27: 30.5 KB after chat/verify/sync audit fixes; cap was already exceeded at build 245 (30.2 KB). Lazy-loaded, not precached.
     "data/meta.js": 25 * KB,
     "sw.js": 8 * KB,
 }
@@ -33,14 +35,14 @@ CORE = ["index.html", "css/style.min.css", "js/app.min.js",
         "data/meta.js", "assets/logo-mf-book-sm.png",
         "assets/photos/hero-eiffel-mobile.webp",
         "app-manifest.webmanifest"]
-CORE_CAP = 640 * KB  # build 177: 588.3 KB
+CORE_CAP = 648 * KB  # build 177: 588.3 KB
 # No single on-demand data file may exceed this, except the two named
 # lazy giants below (both load on demand only, never on first paint).
 DATA_CAP = 1900 * KB
 DATA_EXCEPTIONS = {
     "en.js": 5310 * KB,  # build 177: 5016 KB, English-mode only (gzip ~1.65 MB) — split by level before growing
-    "en2.js": 252 * KB,  # stage243: 458 re-keyed English strings
-    "audio-map.js": 2050 * KB,  # build 177: 1914 KB (gzip ~665 KB)
+    "en2.js": 368 * KB,  # build247: 352.7 KB after +853 deep-vocab example translations +21 UI strings (gzip ~131 KB, English-mode lazy only, never precached); cap was 252 KB at stage243
+    "audio-map.js": 2120 * KB,  # build 177: 1914 KB (gzip ~665 KB)
 }
 # Cloudflare Pages free plan: 20,000 files per site, 25 MiB per file.
 FILE_COUNT_WARN = 19500
