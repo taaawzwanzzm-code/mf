@@ -616,97 +616,242 @@ async function analyzeWritingOnline(text){
  }}
 /* ===== Stage 209: conversation training =====
    Turn-based scenarios: listen to the partner, then either pick the
-   natural reply or type your own (keyword-checked). Honest scope:
-   guided practice, not a free conversation with a human/AI. */
+   natural reply or type your own. Honest scope: guided practice, not
+   a free conversation with a human/AI, and the typed reply is checked
+   for its core meaning (accept/reject patterns below), not corrected
+   word by word.
+   Build-255 audit: the correct option used to be the uniquely longest
+   in 24/24 turns and the two distractors were gibberish fragments, so
+   length/grammar alone gave the answer away; the typed check accepted
+   any single keyword («mais mais mais», «je suis en retard») and
+   rejected natural alternatives («sans lait», «moi, c'est Karim»).
+   Options are now all grammatical and length-balanced (the correct
+   one is wrong in meaning/register for the distractors), every level
+   A1-C2 has a scenario, typed replies must match a meaning pattern
+   (accent-insensitive, synonyms allowed, negations rejected), the
+   model reply is shown with its recorded audio after answering, and
+   XP pays only for improving your best score. */
 const CONV_SCENARIOS=[
  {id:'cafe',level:'A1',title:'في الكافيه',goal:'اطلب مشروب وادفع بأدب',turns:[
-  {p:'Bonjour ! Vous désirez ?',ar:'أهلًا! حضرتك عايز إيه؟',opts:['Je voudrais un café, s\'il vous plaît.','Je suis café.','Café moi vite.'],ok:0,keys:['voudrais','café','cafe'],why:'Je voudrais = أنا عايز بأدب.'},
-  {p:'Avec du lait ou sans lait ?',ar:'بلبن ولا من غير لبن؟',opts:['Avec du lait, merci.','Je lait oui.','Lait est moi.'],ok:0,keys:['lait'],why:'Avec du lait = بلبن.'},
-  {p:'Voilà votre café. Ça fera trois euros.',ar:'اتفضل القهوة، الحساب 3 يورو.',opts:['Voici trois euros, merci beaucoup.','Je euros trois.','Donne argent.'],ok:0,keys:['voici','euros','merci'],why:'Voici = اتفضل.'},
-  {p:'Merci, bonne journée !',ar:'شكرًا، يومك سعيد!',opts:['Merci, à vous aussi !','Je journée.','Au revoir café.'],ok:0,keys:['aussi','merci','revoir'],why:'À vous aussi = وانت كمان.'}]},
+  {p:'Bonjour ! Vous désirez ?',ar:'أهلًا! حضرتك عايز إيه؟',
+   opts:["Je voudrais une chambre pour deux nuits.","Je voudrais un café, s'il vous plaît.","Je voudrais visiter un musée demain."],ok:1,
+   acc:[['voudrais|veux|prends|commande~','cafe|the|jus|eau|chocolat|croissant|expresso|cappuccino'],['cafe|the|jus|chocolat|croissant','plait']],
+   rej:[/\b(ne|n) (voudrais|veux|prends) pas\b/,/\bpas de (cafe|the|jus|chocolat)\b/],
+   why:'Je voudrais = أنا عايز بأدب.'},
+  {p:'Avec du lait ou sans lait ?',ar:'بلبن ولا من غير لبن؟',
+   opts:["Avec du lait, merci.","Je voudrais payer par carte.","Le lait est dans la cuisine."],ok:0,
+   acc:[['avec','lait'],['sans','lait'],['pas','lait'],['lait','plait|merci'],['deteste|allergique','lait']],
+   why:'Avec du lait = بلبن، وsans lait = من غير لبن — الاتنين صح حسب ذوقك.'},
+  {p:"Voilà votre café. Ça fera trois euros.",ar:'اتفضل القهوة، الحساب 3 يورو.',
+   opts:["Je voudrais encore un café, merci.","Trois euros, c'est très cher pour moi.","Voici trois euros, merci beaucoup."],ok:2,
+   acc:[['voici','euros|argent|carte'],['paie|paye|regle~','carte|especes|euros'],['carte','plait|merci'],['gardez','monnaie'],['merci','beaucoup']],
+   rej:[/\b(ne|n) (paie|paye) pas\b/,/\bpas d argent\b/],
+   why:'Voici = اتفضل، لما تدي حد حاجة.'},
+  {p:'Merci, bonne journée !',ar:'شكرًا، يومك سعيد!',
+   opts:["Merci, à vous aussi !","Bonne nuit, à demain matin !","Je suis en vacances demain."],ok:0,
+   acc:[['aussi'],['bonne','journee|soiree'],['merci'],['revoir']],
+   rej:[/\bmauvaise journee\b/],
+   why:'À vous aussi = وانت كمان.'}]},
  {id:'intro',level:'A1',title:'أول تعارف',goal:'عرّف بنفسك واسأل عن اللي قدامك',turns:[
-  {p:'Salut ! Comment tu t\'appelles ?',ar:'أهلًا! اسمك إيه؟',opts:['Je m\'appelle Karim. Et toi ?','Je Karim nom.','Appelle moi tu.'],ok:0,keys:['appelle'],why:'Je m\'appelle = اسمي.'},
-  {p:'Moi, c\'est Léa. Tu viens d\'où ?',ar:'أنا ليا. انت منين؟',opts:['Je viens d\'Égypte.','Je Égypte viens.','Moi pays.'],ok:0,keys:['viens','égypte','egypte'],why:'Je viens de/d\' = أنا من.'},
-  {p:'Tu apprends le français depuis longtemps ?',ar:'بتتعلم فرنساوي من زمان؟',opts:['Non, je commence cette année.','Je français longtemps non.','Apprendre moi.'],ok:0,keys:['commence','non','oui','depuis'],why:'Je commence = أنا ببدأ.'},
-  {p:'Enchantée ! À bientôt, Karim.',ar:'تشرفت بيك! أشوفك قريب يا كريم.',opts:['Enchanté aussi, à bientôt !','Je bientôt.','Léa merci nom.'],ok:0,keys:['enchanté','enchante','bientôt','bientot'],why:'Enchanté = تشرفت.'}]},
+  {p:"Salut ! Comment tu t'appelles ?",ar:'أهلًا! اسمك إيه؟',
+   opts:["Je m'appelle Karim. Et toi ?","Je viens d'Égypte. Et toi ?","J'apprends le français ici."],ok:0,
+   acc:[['appelle'],['moi','c'],['c','est']],
+   rej:[/\b(ne|n) (m|t|s) appelle pas\b/],
+   why:"Je m'appelle = اسمي، وMoi, c'est… صح كمان."},
+  {p:"Moi, c'est Léa. Tu viens d'où ?",ar:'أنا ليا. انت منين؟',
+   opts:["Je viens à la bibliothèque.","J'habite près de l'école.","Je viens d'Égypte."],ok:2,
+   acc:[['viens','egypte|caire|alexandrie'],['suis','egyptien|egyptienne'],['habite','egypte|caire'],['originaire','egypte|caire']],
+   rej:[/\b(ne|n) viens pas\b/],
+   why:"Je viens de/d' = أنا من."},
+  {p:'Tu apprends le français depuis longtemps ?',ar:'بتتعلم فرنساوي من زمان؟',
+   opts:["Je parle français au travail tous les jours.","Non, je commence cette année.","Je commence le travail demain."],ok:1,
+   acc:[['non','commence~'],['commence~','annee|francais|apprendre'],['depuis'],['oui'],['non','debutant|recent~'],['apprends','depuis']],
+   why:'Je commence = أنا ببدأ. ولو بتتعلم من زمان، Oui, depuis… صح برضه.'},
+  {p:'Enchantée ! À bientôt, Karim.',ar:'تشرفت بيك! أشوفك قريب يا كريم.',
+   opts:["Enchanté aussi, à bientôt !","Bonjour Léa, comment vas-tu ?","Je vais bien, merci beaucoup."],ok:0,
+   acc:[['enchante|enchantee'],['ravi|ravie'],['bientot'],['plaisir']],
+   rej:[/\bpas (enchante|ravi)\b/],
+   why:'Enchanté = تشرفت (وEnchantée لو اللي بيقولها بنت).'}]},
  {id:'directions',level:'A2',title:'اسأل عن الطريق',goal:'اسأل عن المحطة وافهم الاتجاهات',turns:[
-  {p:'Bonjour, vous cherchez quelque chose ?',ar:'أهلًا، بتدور على حاجة؟',opts:['Oui, excusez-moi, où est la gare ?','Gare où moi ?','Je cherche gare vite.'],ok:0,keys:['gare','où','ou'],why:'Où est… ? = فين؟'},
-  {p:'Allez tout droit, puis tournez à gauche.',ar:'امشِ على طول، وبعدين لف شمال.',opts:['Tout droit, puis à gauche. C\'est loin ?','Je gauche droit.','Tourne moi.'],ok:0,keys:['gauche','loin','droit'],why:'À gauche = شمال، tout droit = على طول.'},
-  {p:'Non, c\'est à cinq minutes à pied.',ar:'لا، خمس دقايق مشي.',opts:['Parfait, merci beaucoup !','Je pied cinq.','Minutes moi.'],ok:0,keys:['merci','parfait'],why:'À pied = مشي.'},
-  {p:'De rien, bon voyage !',ar:'العفو، رحلة سعيدة!',opts:['Merci, au revoir !','Voyage je.','Gare merci pied.'],ok:0,keys:['merci','revoir'],why:'Bon voyage = رحلة سعيدة.'}]},
+  {p:'Bonjour, vous cherchez quelque chose ?',ar:'أهلًا، بتدور على حاجة؟',
+   opts:["Oui, je cherche un hôtel pas cher.","Non merci, je connais bien la ville.","Oui, excusez-moi, où est la gare ?"],ok:2,
+   acc:[['gare'],['station']],
+   rej:[/\bpas la gare\b/,/\b(ne|n) cherche pas\b/],
+   why:'Où est… ? = فين؟'},
+  {p:'Allez tout droit, puis tournez à gauche.',ar:'امشِ على طول، وبعدين لف شمال.',
+   opts:["Tout droit, puis à gauche. C'est loin ?","À droite, puis tout droit. C'est loin ?","À gauche, puis tout droit, merci."],ok:0,
+   acc:[['gauche'],['loin'],['accord'],['compris'],['merci']],
+   rej:[/\bdroite\b(?!.*\bgauche\b)/,/\bgauche\b.*\bdroit\b/],
+   why:'À gauche = شمال، tout droit = على طول.'},
+  {p:"Non, c'est à cinq minutes à pied.",ar:'لا، خمس دقايق مشي.',
+   opts:["Cinq minutes, c'est trop loin pour moi.","Parfait, merci beaucoup !","Je prends le bus tous les jours."],ok:1,
+   acc:[['merci'],['parfait'],['super'],['genial'],['accord']],
+   why:'À pied = مشي.'},
+  {p:'De rien, bon voyage !',ar:'العفو، رحلة سعيدة!',
+   opts:["Je pars en voyage demain matin.","Merci, au revoir !","Je voyage en train demain."],ok:1,
+   acc:[['merci'],['revoir'],['bonne','journee|soiree']],
+   why:'Bon voyage = رحلة سعيدة — بتتقال للي مسافر، مش للي دلّك على الطريق.'}]},
  {id:'doctor',level:'B1',title:'عند الدكتور',goal:'اشرح أعراضك وافهم النصيحة',turns:[
-  {p:'Bonjour, qu\'est-ce qui vous amène ?',ar:'أهلًا، إيه اللي جابك؟',opts:['J\'ai mal à la tête depuis deux jours.','Tête moi mal.','Je docteur tête.'],ok:0,keys:['mal','tête','tete'],why:'J\'ai mal à = عندي ألم في.'},
-  {p:'Vous avez de la fièvre ?',ar:'عندك سخونية؟',opts:['Oui, un peu, surtout le soir.','Fièvre moi soir.','Je chaud oui.'],ok:0,keys:['oui','non','fièvre','fievre'],why:'Avoir de la fièvre = عنده سخونية.'},
-  {p:'Reposez-vous et buvez beaucoup d\'eau.',ar:'ارتاح واشرب ميه كتير.',opts:['D\'accord. Je dois prendre un médicament ?','Eau moi beaucoup.','Repos je.'],ok:0,keys:['médicament','medicament','accord'],why:'Je dois = لازم.'},
-  {p:'Oui, voici l\'ordonnance. Revenez si ça continue.',ar:'أيوه، اتفضل الروشتة. ارجع لو استمر.',opts:['Merci docteur, au revoir.','Ordonnance moi.','Continue je.'],ok:0,keys:['merci','revoir'],why:'Ordonnance = روشتة.'}]},
+  {p:"Bonjour, qu'est-ce qui vous amène ?",ar:'أهلًا، إيه اللي جابك؟',
+   opts:["Je viens pour un certificat de sport.","J'ai mal à la tête depuis deux jours.","Je cherche la pharmacie la plus proche."],ok:1,
+   acc:[['mal','tete|ventre|dos|gorge|dents|oreille'],['fievre'],['fatigue~'],['toux|tousse'],['rhume'],['sens','mal|malade'],['suis','malade']],
+   rej:[/\bpas mal\b/,/\b(ne|n) ai pas mal\b/],
+   why:"J'ai mal à = عندي ألم في."},
+  {p:'Vous avez de la fièvre ?',ar:'عندك سخونية؟',
+   opts:["Oui, un peu, surtout le soir.","Je prends ce médicament le soir.","Je suis fatigué surtout le soir."],ok:0,
+   acc:[['oui'],['non'],['fievre']],
+   why:'Avoir de la fièvre = عنده سخونية. والإجابة بـNon, pas du tout صح برضه.'},
+  {p:"Reposez-vous et buvez beaucoup d'eau.",ar:'ارتاح واشرب ميه كتير.',
+   opts:["D'accord. Je dois prendre un médicament ?","Je bois du café tous les matins.","Le repos, c'est pour les vacances."],ok:0,
+   acc:[['accord'],['medicament|ordonnance|traitement'],['merci','docteur'],['repose~'],['boire|bois|boirai','eau']],
+   why:'Je dois = لازم.'},
+  {p:"Oui, voici l'ordonnance. Revenez si ça continue.",ar:'أيوه، اتفضل الروشتة. ارجع لو استمر.',
+   opts:["Je reviens demain avec mon frère.","Merci docteur, au revoir.","L'ordonnance est sur la table."],ok:1,
+   acc:[['merci'],['revoir'],['accord'],['bonne','journee|soiree']],
+   why:'Ordonnance = روشتة.'}]},
  {id:'work',level:'B2',title:'مقابلة شغل',goal:'اتكلم عن خبرتك وخططك',turns:[
-  {p:'Parlez-moi de votre expérience.',ar:'كلمني عن خبرتك.',opts:['J\'ai travaillé trois ans dans le service client.','Je travail client.','Expérience moi trois.'],ok:0,keys:['travaillé','travaille','expérience','experience','ans'],why:'J\'ai travaillé = اشتغلت.'},
-  {p:'Pourquoi voulez-vous ce poste ?',ar:'ليه عايز الوظيفة دي؟',opts:['Parce que je veux évoluer et apprendre de nouvelles compétences.','Je poste veux.','Parce travail.'],ok:0,keys:['parce','veux','apprendre','évoluer','evoluer'],why:'Parce que je veux = عشان أنا عايز.'},
-  {p:'Quelles sont vos qualités ?',ar:'إيه مميزاتك؟',opts:['Je suis organisé et je travaille bien en équipe.','Je qualité équipe.','Moi organisé.'],ok:0,keys:['organisé','organise','équipe','equipe','suis'],why:'Je suis + صفة.'},
-  {p:'Merci. Nous vous répondrons la semaine prochaine.',ar:'شكرًا. هنرد عليك الأسبوع الجاي.',opts:['Merci pour votre temps. Bonne journée !','Semaine moi.','Répondre vous.'],ok:0,keys:['merci'],why:'Merci pour votre temps = شكرًا على وقتك.'}]},
+  {p:'Parlez-moi de votre expérience.',ar:'كلمني عن خبرتك.',
+   opts:["Je cherche un poste dans votre entreprise.","J'ai travaillé trois ans dans le service client.","Je voudrais travailler avec votre équipe."],ok:1,
+   acc:[['travaille|travaillent|travaillons'],['experience'],['depuis','ans|annees'],['service','client']],
+   rej:[/\bjamais travaille\b/,/\baucune experience\b/],
+   why:"J'ai travaillé = اشتغلت."},
+  {p:'Pourquoi voulez-vous ce poste ?',ar:'ليه عايز الوظيفة دي؟',
+   opts:["Parce que je veux évoluer et apprendre de nouvelles compétences.","Parce que le salaire est le seul point important pour moi.","Parce que je connais déjà tout le travail de ce poste."],ok:0,
+   acc:[['veux|voudrais','evoluer|apprendre|progresser|travailler'],['cherche','defi|opportunite|experience'],['interesse~','poste|entreprise|mission|domaine'],['aime','domaine|metier|travail|contact']],
+   why:'Parce que je veux = عشان أنا عايز. في المقابلة، ركّز على تطورك وقيمتك للشغل.'},
+  {p:'Quelles sont vos qualités ?',ar:'إيه مميزاتك؟',
+   opts:["Je suis toujours en retard le matin.","Je préfère travailler tout seul, sans équipe.","Je suis organisé et je travaille bien en équipe."],ok:2,
+   acc:[['organise~|patient|serieux|ponctuel|rigoureux|creatif|autonome|motive~|calme|precis'],['equipe'],['qualites']],
+   rej:[/\ben retard\b/,/\btout seul\b/],
+   why:'Je suis + صفة.'},
+  {p:'Merci. Nous vous répondrons la semaine prochaine.',ar:'شكرًا. هنرد عليك الأسبوع الجاي.',
+   opts:["Je vous répondrai la semaine prochaine.","Merci pour votre temps. Bonne journée !","La semaine prochaine, je suis en vacances."],ok:1,
+   acc:[['merci'],['revoir'],['bonne','journee|soiree'],['attends','reponse|nouvelles']],
+   why:'Merci pour votre temps = شكرًا على وقتك.'}]},
  {id:'debate',level:'C1',title:'نقاش رأي',goal:'عبّر عن رأيك ورد بأدب على رأي مخالف',turns:[
-  {p:'À mon avis, le télétravail rend les gens moins efficaces.',ar:'في رأيي، الشغل من البيت بيخلي الناس أقل كفاءة.',opts:['Je comprends, mais cela dépend surtout de l\'organisation.','Non, tu as tort, point.','Télétravail moi.'],ok:0,keys:['comprends','dépend','depend','mais'],why:'Je comprends, mais… = فاهم، بس…'},
-  {p:'Pourtant, la communication devient plus lente.',ar:'ومع ذلك، التواصل بيبقى أبطأ.',opts:['C\'est vrai, même si les outils numériques aident beaucoup.','Communication lente non.','Outils moi.'],ok:0,keys:['vrai','même','meme','outils'],why:'Même si = حتى لو.'},
-  {p:'Donc, vous êtes entièrement pour ?',ar:'يعني انت معاه تمامًا؟',opts:['Pas entièrement : un modèle hybride me semble plus équilibré.','Oui tout.','Hybride je.'],ok:0,keys:['hybride','équilibré','equilibre','entièrement','entierement'],why:'Modèle hybride = نموذج مختلط.'},
-  {p:'C\'est un point de vue intéressant.',ar:'دي وجهة نظر مثيرة للاهتمام.',opts:['Merci, l\'important est de rester flexible.','Point vue moi.','Flexible je.'],ok:0,keys:['merci','flexible','important'],why:'L\'important est de = المهم هو.'}]}];
+  {p:'À mon avis, le télétravail rend les gens moins efficaces.',ar:'في رأيي، الشغل من البيت بيخلي الناس أقل كفاءة.',
+   opts:["Non, vous avez complètement tort, c'est évident.","Je comprends, mais cela dépend surtout de l'organisation.","Le télétravail est interdit dans mon entreprise actuelle."],ok:1,
+   acc:[['comprends','mais|cependant|pourtant'],['accord','pas|partie'],['depend'],['nuance~'],['semble','excessif|reducteur|discutable']],
+   why:'Je comprends, mais… = فاهم، بس… — اعتراف ثم اعتراض بأدب.'},
+  {p:'Pourtant, la communication devient plus lente.',ar:'ومع ذلك، التواصل بيبقى أبطأ.',
+   opts:["C'est vrai, même si les outils numériques aident beaucoup.","La communication lente est toujours préférable au travail.","Les outils numériques rendent tout le monde paresseux."],ok:0,
+   acc:[['vrai','mais|meme|cependant'],['outils','aident|compensent|facilitent'],['convaincu','pas'],['communication','rapide|efficace|claire'],['reunions','courtes|regulieres']],
+   why:'Même si = حتى لو.'},
+  {p:'Donc, vous êtes entièrement pour ?',ar:'يعني انت معاه تمامًا؟',
+   opts:["Oui, entièrement, sans aucune limite possible.","Non, je suis entièrement contre, sans exception.","Pas entièrement : un modèle hybride me semble plus équilibré."],ok:2,
+   acc:[['hybride'],['equilibre~'],['entierement','pas'],['plutot','pour|contre'],['limites'],['partiellement'],['nuance~']],
+   why:'Modèle hybride = نموذج مختلط.'},
+  {p:"C'est un point de vue intéressant.",ar:'دي وجهة نظر مثيرة للاهتمام.',
+   opts:["Merci, l'important est de rester flexible.","Votre point de vue ne m'intéresse pas du tout.","C'est un sujet qui ne concerne que les managers."],ok:0,
+   acc:[['merci'],['flexible|souplesse'],['important','rester|garder|ecouter'],['echange','interessant|enrichissant'],['accord','vous|point']],
+   rej:[/\bpas du tout\b.*\binteresse\b/,/\bne m interesse pas\b/],
+   why:"L'important est de = المهم هو."}]},
+ {id:'negociation',level:'C2',title:'تفاوض مهني دقيق',goal:'تفاوض على شروط عقد بدقة ولباقة',turns:[
+  {p:"Vos délais nous semblent difficilement tenables en l'état.",ar:'المواعيد بتاعتكم صعب الالتزام بيها على وضعها الحالي.',
+   opts:["Vos délais sont parfaits, nous signons dès aujourd'hui.","Je l'entends ; encore faut-il distinguer ce qui relève de nos marges de manœuvre.","Encore faut-il que vous acceptiez toutes nos conditions sans discussion."],ok:1,
+   acc:[['entends','mais|faut|distinguer'],['marges','manoeuvre'],['distinguer'],['nuance~'],['compris','mais|cependant'],['revoir','delais|calendrier']],
+   why:'Je l\'entends = أنا سامعك ومتفهم اعتراضك، وبعدها بتيجي المناقشة الدقيقة.'},
+  {p:'Que proposez-vous pour sécuriser la livraison du premier lot ?',ar:'بتقترح إيه عشان نأمّن تسليم الدفعة الأولى؟',
+   opts:["Un calendrier par étapes, assorti d'une clause de révision en cas d'aléa majeur.","Une livraison immédiate de la totalité, sans aucun contrôle qualité préalable.","Nous verrons bien le moment venu, ce n'est pas notre problème principal."],ok:0,
+   acc:[['calendrier','etapes'],['clause','revision'],['etapes'],['garantie|garantir'],['penalites'],['suivi','hebdomadaire|regulier']],
+   why:'Assorti de = مصحوب بـ، وaléa = ظرف طارئ غير متوقع.'},
+  {p:'Le prix reste, à nos yeux, le principal point d\'achoppement.',ar:'السعر لسه، في نظرنا، نقطة الخلاف الرئيسية.',
+   opts:["Le prix doublera si vous continuez à poser des questions.","Nous refusons d'en discuter, le sujet est définitivement clos.","À condition d'un volume garanti, nous pourrions consentir un effort tarifaire."],ok:2,
+   acc:[['condition','volume|garanti'],['effort','tarifaire'],['volume','garanti'],['remise|rabais'],['prix','revoir|discuter|negocier']],
+   why:'Point d\'achoppement = نقطة التعثر/الخلاف، وconsentir un effort = يقدم تنازلًا محسوبًا.'},
+  {p:'Je vous propose de formaliser ces points dans un avenant.',ar:'بقترح نوثّق النقط دي في ملحق للعقد.',
+   opts:["Volontiers, sous réserve d'une relecture juridique avant signature définitive.","Inutile, un accord oral suffit toujours, même pour un contrat complexe.","Formaliser, oui, mais sans jamais relire le texte avant de le signer."],ok:0,
+   acc:[['volontiers'],['sous','reserve'],['relecture'],['avenant'],['accord','formaliser|ecrit']],
+   rej:[/\baccord oral suffit\b/,/\bsans relire\b/],
+   why:'Avenant = ملحق عقد، وsous réserve de = بشرط/رهنًا بـ.'}]}];
+const convNorm=s=>String(s||'').toLowerCase().normalize('NFD')
+ .replace(/[\u0300-\u036f]/g,'').replace(/œ/g,'oe').replace(/æ/g,'ae')
+ .replace(/[’‘`]/g,"'");
+const convTokens=s=>convNorm(s).split(/[^a-z0-9]+/).filter(Boolean);
+function convFreeGood(t,text){
+ const toks=convTokens(text);
+ if(!toks.length)return false;
+ /* keyword stuffing («mais mais mais») is not a reply */
+ if(toks.length>3&&new Set(toks).size===1)return false;
+ const joined=' '+toks.join(' ')+' ';
+ if((t.rej||[]).some(re=>re.test(joined)))return false;
+ const matchPat=(pat,tok)=>pat.split('|').some(alt=>
+  alt.endsWith('~')?tok.startsWith(alt.slice(0,-1)):tok===alt);
+ return (t.acc||[]).some(alt=>alt.every(pat=>toks.some(tok=>matchPat(pat,tok))))}
+function convShuffle(a){const r=a.slice();
+ for(let i=r.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));
+  [r[i],r[j]]=[r[j],r[i]]}return r}
 function viewConversation(id){
  const sc=CONV_SCENARIOS.find(s=>s.id===id);
+ const bestOf=s=>{try{const v=parseInt(localStorage.getItem('mf.convBest.'+s.id),10);
+   if(Number.isFinite(v))return Math.max(0,Math.min(s.turns.length,v));
+   /* legacy: completion already paid the full 15 XP whatever the score */
+   if(localStorage.getItem('mf.convDone.'+s.id))return s.turns.length}catch(e){}
+  return 0};
  if(!sc){main.innerHTML=`<h2 class="title">${icon('message','section-icon')} تدريب المحادثة</h2>
-  <p class="muted">اختار موقف واسمع الطرف التاني، وبعدين رد باختيار الرد الطبيعي أو اكتب ردك بنفسك. ده تدريب موجّه خطوة بخطوة، مش محادثة حرة مع بني آدم — والمحادثة الحقيقية مع خريجو MF موجودة في قسمهم.</p>
-  <div class="tools bento-grid">${CONV_SCENARIOS.map(s=>`<a class="tool" href="#/conversation/${s.id}"><span class="tool-icon">${icon('message')}</span><h3>${s.title} · ${s.level}</h3><p>${s.goal}</p><span class="text-link">ابدأ ←</span></a>`).join('')}</div>`;return}
- let turn=0,score=0;const doneKey='mf.convDone.'+sc.id;
+  <p class="muted">اختار موقف واسمع الطرف التاني، وبعدين رد باختيار الرد الطبيعي أو اكتب ردك بنفسك. ده تدريب موجّه خطوة بخطوة، مش محادثة حرة مع بني آدم — والمحادثة الحقيقية مع خريجو MF موجودة في قسمهم. الرد المكتوب بيتراجع بمعناه الأساسي، مش تصحيح قواعد كامل.</p>
+  <div class="tools bento-grid">${CONV_SCENARIOS.map(s=>{const b=bestOf(s);
+   return `<a class="tool" href="#/conversation/${s.id}"><span class="tool-icon">${icon('message')}</span><h3>${s.title} · ${s.level}</h3><p>${s.goal}</p>${b?`<p class="muted">أحسن نتيجة: ${b} من ${s.turns.length}</p>`:''}<span class="text-link">ابدأ ←</span></a>`}).join('')}</div>`;return}
+ let turn=0,score=0,sessionBest=bestOf(sc);
  const render=()=>{
   if(turn>=sc.turns.length){
-   const first=!localStorage.getItem(doneKey);
-   if(first){try{localStorage.setItem(doneKey,'1')}catch(e){}addXP(15,'لإكمال تدريب محادثة: '+sc.title)}
+   const n=sc.turns.length,prev=Math.max(sessionBest,bestOf(sc));
+   const award=Math.max(0,Math.round(15*score/n)-Math.round(15*prev/n));
+   sessionBest=Math.max(prev,score);
+   try{localStorage.setItem('mf.convBest.'+sc.id,String(sessionBest))}catch(e){}
+   if(award>0)addXP(award,'لتحسين نتيجتك في تدريب محادثة: '+sc.title);
+   const seq=sc.turns.flatMap(t=>[t.p,t.opts[t.ok]]);
    main.innerHTML=`<h2 class="title">${icon('trophy','section-icon')} خلصت: ${sc.title}</h2>
-    <div class="card"><p>جبت <strong>${score} من ${sc.turns.length}</strong> من أول مرة.</p>
-    <p class="muted">عيد الموقف وحاول ترد بكتابتك انت من غير اختيارات، وبعدين مثّله بصوت عالي كله على بعضه.</p>
+    <div class="card"><p>جبت <strong>${score} من ${n}</strong> في المحاولة دي. أحسن نتيجة ليك: ${sessionBest} من ${n}.</p>
+    <p class="muted">اسمع الموقف كله على بعضه، وبعدين عيده وحاول ترد بكتابتك انت من غير اختيارات، ومثّله بصوت عالي.</p>
+    <p>${H.speakBtnSeq?H.speakBtnSeq(seq):''}</p>
     <p><a class="btn gold" href="#/conversation/${sc.id}" id="convAgain">عيد الموقف</a> <a class="btn ghost" href="#/conversation">مواقف تانية</a></p></div>`;
    const ag=$('#convAgain');if(ag)ag.onclick=e=>{e.preventDefault();turn=0;score=0;render()};return}
   const t=sc.turns[turn];let answered=false;
-  const opts=shuffle(t.opts.map((o,i)=>({o,ok:i===t.ok})));
+  const opts=convShuffle(t.opts.map((o,i)=>({o,ok:i===t.ok})));
   main.innerHTML=`<h2 class="title">${icon('message','section-icon')} ${sc.title} · ${sc.level}</h2>
    <p class="muted">الهدف: ${sc.goal} · خطوة ${turn+1} من ${sc.turns.length}</p>
-   <div class="card"><div class="bubble"><span class="fr" lang="fr">${esc(t.p)}</span> ${speakBtn(t.p)}<br><span class="muted">${esc(t.ar)}</span></div>
-   <p><strong>ردك:</strong></p><div id="convOpts">${opts.map((x,i)=>`<p><button type="button" class="btn ghost conv-opt" data-ok="${x.ok?1:0}"><span class="fr" lang="fr">${esc(x.o)}</span></button></p>`).join('')}</div>
+   <div class="card"><div class="bubble"><span class="fr" lang="fr">${esc(t.p)}</span> ${speakBtn(t.p,'',t.p)}<br><span class="muted">${esc(t.ar)}</span></div>
+   <p><strong>ردك:</strong></p><div id="convOpts">${opts.map(x=>`<p><button type="button" class="btn ghost conv-opt" data-ok="${x.ok?1:0}"><span class="fr" lang="fr">${esc(x.o)}</span></button></p>`).join('')}</div>
    <p class="muted">أو اكتب ردك بنفسك:</p>
-   <p><input id="convFree" type="text" maxlength="300" placeholder="Écris ta réponse…" aria-label="اكتب ردك بالفرنساوي" style="width:100%">
+   <p><input id="convFree" type="text" dir="ltr" lang="fr" maxlength="300" placeholder="Écris ta réponse…" aria-label="اكتب ردك بالفرنساوي" style="width:100%">
    <button type="button" class="btn small" id="convFreeBtn">ابعت ردي</button></p>
    <div id="convFeed" role="status"></div></div>`;
+  const markOpts=chosen=>{main.querySelectorAll('.conv-opt').forEach(x=>{
+    x.disabled=true;x.classList.add('opt');
+    if(x.dataset.ok==='1')x.classList.add('right');
+    else if(x===chosen)x.classList.add('wrong')});
+   const inp=$('#convFree'),btn=$('#convFreeBtn');
+   if(inp)inp.disabled=true;if(btn)btn.disabled=true};
   const feed=(good,msg,kb)=>{const f=$('#convFeed');if(!f)return;
-   f.innerHTML=`<div class="tip-box">${good?'✅':'💡'} ${esc(msg)}<br><span class="muted">${esc(t.why)}</span>
+   const model=t.opts[t.ok];
+   f.innerHTML=`<div class="tip-box">${good?'✅':'💡'} ${esc(msg)}
+   <p>النموذج: <span class="fr" lang="fr">${esc(model)}</span> ${speakBtn(model,'',model)}</p>
+   <span class="muted">${esc(t.why)}</span>
    <p><button type="button" class="btn gold" id="convNext">${turn+1>=sc.turns.length?'شوف النتيجة':'الخطوة اللي بعدها'}</button></p></div>`;
    const nx=$('#convNext');
    nx.onclick=()=>{turn++;render();
     const first=main.querySelector('.conv-opt,#convAgain');if(first)first.focus()};
    if(kb)nx.focus()};
-  const lockFree=()=>{const inp=$('#convFree'),btn=$('#convFreeBtn');
-   if(inp)inp.disabled=true;if(btn)btn.disabled=true};
   main.querySelectorAll('.conv-opt').forEach(b=>b.onclick=()=>{
    if(answered)return;answered=true;
    const good=b.dataset.ok==='1';if(good)score++;
-   main.querySelectorAll('.conv-opt').forEach(x=>x.disabled=true);lockFree();
-   feed(good,good?'رد طبيعي وصح.':'الرد ده مش طبيعي — الصح: '+t.opts[t.ok],
+   markOpts(b);
+   feed(good,good?'رد طبيعي وصح.':'الرد ده مش مناسب للموقف ده.',
     b.matches(':focus-visible'))});
   const freeBtn=$('#convFreeBtn');
   $('#convFree').addEventListener('keydown',e=>{
    if(e.key==='Enter'){e.preventDefault();freeBtn.click()}});
   freeBtn.onclick=()=>{
    if(answered)return;
-   const v=($('#convFree').value||'').toLowerCase();
-   if(v.trim().split(/\s+/).filter(Boolean).length<2){toast('اكتب جملة كاملة');return}
+   const v=$('#convFree').value||'';
+   if(!convTokens(v).length){toast('اكتب ردك بالفرنساوي');return}
    answered=true;
-   /* word match, not substring: «ou» hid inside bonjour/voudrais,
-      «ans» inside dans, «non» inside oignon — all scored as correct */
-   const toks=v.split(/[^\p{L}']+/u).flatMap(w=>w.split("'")).filter(Boolean);
-   const good=t.keys.some(k=>toks.some(w=>w===k||(k.length>=4&&w.startsWith(k)))
-    &&!v.includes('pas de '+k)&&!v.includes('sans '+k));
+   const good=convFreeGood(t,v);
    if(good)score++;
-   main.querySelectorAll('.conv-opt').forEach(x=>x.disabled=true);lockFree();
-   feed(good,good?'ردك وصل المعنى صح.':'ردك مش واضح في الموقف ده — نموذج: '+t.opts[t.ok],
+   markOpts(null);
+   feed(good,good?'معنى ردك وصل صح — قارن صياغته بالنموذج.':'ردك مش واضح في الموقف ده.',
     document.activeElement===freeBtn&&freeBtn.matches(':focus-visible'))}};
  render()}
-
-window.MF209={analyzeWriting,analyzeWritingOnline,viewConversation,bankCount:()=>WB_COUNT};
+window.MF209={analyzeWriting,analyzeWritingOnline,viewConversation,bankCount:()=>WB_COUNT,convScenarios:CONV_SCENARIOS,convFreeGood};
 })();

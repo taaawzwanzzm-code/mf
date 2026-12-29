@@ -98,7 +98,7 @@ window.MF_SLANG = {
     { fr: "Tout bien pesé", ar: "بعد ما وزنّا كل حاجة / بعد تفكير", reg: "محايد", ex: "Tout bien pesé, nous avons choisi la solution la plus simple.", exAr: "بعد ما وزنّا كل حاجة، اخترنا الحل الأبسط." },
     { fr: "En tout état de cause", ar: "في كل الأحوال", reg: "رسمي", ex: "En tout état de cause, la décision sera prise demain.", exAr: "في كل الأحوال، القرار هيتاخد بكرة." },
     { fr: "Qui plus est", ar: "والأكتر من كده", reg: "رسمي", ex: "Ce texte est clair et, qui plus est, très bien écrit.", exAr: "النص ده واضح، والأكتر من كده مكتوب كويس جدًا." },
-    { fr: "Au demeurant", ar: "في المجمل / وبالمناسبة", reg: "رسمي", ex: "C'est un ouvrage exigeant, au demeurant remarquable.", exAr: "ده عمل صعب، وهو في المجمل رائع." },
+    { fr: "Au demeurant", ar: "وفوق ده كمان / وبالمناسبة", reg: "رسمي", ex: "C'est un ouvrage exigeant, au demeurant remarquable.", exAr: "ده عمل صعب، وفوق ده كمان هو رائع." },
     { fr: "Néanmoins", ar: "ومع ذلك", reg: "رسمي", ex: "Le chemin est long ; néanmoins, nous continuerons.", exAr: "الطريق طويل، ومع ذلك هنكمّل." },
     { fr: "Dès lors", ar: "ومن هنا / وبالتالي", reg: "رسمي", ex: "Dès lors, la conclusion s'impose.", exAr: "ومن هنا، النتيجة بتفرض نفسها." },
     { fr: "En l'espèce", ar: "في الحالة دي بالذات (لغة قانونية)", reg: "رسمي", ex: "En l'espèce, le contrat ne prévoit rien.", exAr: "في الحالة دي بالذات، العقد مش بينص على حاجة." },

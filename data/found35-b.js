@@ -82,7 +82,7 @@ grammar:[
 ["Ce que je préfère, c'est travailler tôt le matin.","اللي بفضّله هو إني أشتغل بدري الصبح."],
 ["Ce dont nous avons besoin, c'est de plus de temps.","اللي إحنا محتاجينه هو وقت أكتر."]
 ],quiz:{q:"___ m'inquiète le plus, c'est le retard du projet.",o:["Ce que","Ce dont","Ce qui"],a:2,why:"الحاجة اللي بتقلقني هي الفاعل بتاع inquiète، فبنستخدم ce qui مش ce que ولا ce dont."}},
-{t:"Les connecteurs de concession",ta:"التنازل والاعتراض: bien que و malgré و pourtant و cependant",ex:"أدوات التنازل بتعبّر عن فكرة عكس المتوقع: bien que وبعدها subjunctive، و malgré وبعدها اسم أو مصدر. أما pourtant و cependant فبييجوا في أول الجملة التانية أو وسطها، و cependant رسمية أكتر من pourtant. خلي بالك إن malgré ما بيجيش بعدها جملة كاملة أبداً.",examples:[
+{t:"Les connecteurs de concession",ta:"التنازل والاعتراض: bien que و malgré و pourtant و cependant",ex:"أدوات التنازل بتعبّر عن فكرة عكس المتوقع: bien que وبعدها subjunctive، و malgré وبعدها اسم أو ضمير. أما pourtant و cependant فبييجوا في أول الجملة التانية أو وسطها، و cependant رسمية أكتر من pourtant. خلي بالك إن malgré ما بيجيش بعدها جملة كاملة أبداً.",examples:[
 ["Bien qu'il soit fatigué, il continue à travailler.","رغم إنه تعبان، هو مكمل شغل."],
 ["Malgré la pluie, nous sommes sortis nous promener.","رغم المطر، خرجنا نتمشى."],
 ["Il a beaucoup travaillé ; pourtant, il n'a pas réussi l'examen.","هو اشتغل كتير؛ ومع ذلك ما نجحش في الامتحان."]

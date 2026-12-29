@@ -1658,6 +1658,7 @@ a,button{-webkit-tap-highlight-color:transparent}
 .conj-table th:nth-child(2),.conj-table td:nth-child(2){width:34%}
 .conj-table th:nth-child(3),.conj-table td:nth-child(3){width:45%}
 .conj-table td.fr{white-space:normal;overflow-wrap:break-word}
+.conj-table tr.conj-playing td{background:var(--surface-2)}
 .idiom-audio{flex:1 1 100%;max-width:100%}
 @media(max-width:560px){
   .conj-table .ac-btn{padding:.32rem .42rem;font-size:.8rem;min-height:36px}
