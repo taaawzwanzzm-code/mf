@@ -121,3 +121,26 @@ Object.assign(window.MF_EN2,{"شهادة إتمام من MF بنتيجتك في 
 
 Object.assign(window.MF_EN2,{"تثبيت MF على الشاشة":"Install MF on your home screen","ثبّت MF على شاشتك":"Install MF on your screen","افتحه بسرعة زي التطبيق، وكمّل مذاكرتك من نفس المكان.":"Open it quickly like an app and continue studying from the same place.","ثبّت التطبيق":"Install the app","مش دلوقتي":"Not now","إغلاق تنبيه التثبيت":"Close the install reminder","من Safari: دوس زر المشاركة، وبعدين «إضافة إلى الشاشة الرئيسية».":"In Safari, tap Share, then choose “Add to Home Screen”.","افتح قائمة المتصفح واختار «تثبيت التطبيق» أو «إضافة إلى الشاشة الرئيسية».":"Open your browser menu and choose “Install app” or “Add to Home Screen”."});
 Object.assign(window.MF_EN2,{"MF متثبت على جهازك":"MF is already installed on your device","لو الأيقونة اتشالت من الشاشة الرئيسية، رجّعها من قائمة المتصفح.":"If the icon was removed from your home screen, restore it from the browser menu.","رجّع الأيقونة":"Restore the icon","بيجهّز التثبيت…":"Preparing install…","بيفتح التثبيت…":"Opening install…","بيتثبت…":"Installing…","وافق على التثبيت واستنى ثواني، وهتلاقي أيقونة MF على شاشتك.":"Confirm the install and wait a few seconds — the MF icon will appear on your screen.","MF متثبت على جهازك أصلًا. لو الأيقونة مش على الشاشة الرئيسية، افتح قائمة المتصفح (⋮) واختار «إضافة إلى الشاشة الرئيسية» عشان ترجعها.":"MF is already installed on your device. If the icon is not on your home screen, open the browser menu (⋮) and choose “Add to Home Screen” to restore it.","من Safari: دوس زر المشاركة، وبعدين «إضافة إلى الشاشة الرئيسية»، وبعدين «إضافة».":"In Safari, tap Share, then “Add to Home Screen”, then “Add”.","دوس قائمة المتصفح (⋮) فوق، واختار «تثبيت التطبيق» أو «إضافة إلى الشاشة الرئيسية»، وبعدين «تثبيت». لو لقيت «فتح التطبيق» يبقى MF متثبت عندك أصلًا.":"Tap the browser menu (⋮) at the top, choose “Install app” or “Add to Home Screen”, then “Install”. If you see “Open app”, MF is already installed.","دوس أيقونة التثبيت في شريط العنوان، أو افتح قائمة المتصفح واختار «تثبيت MF».":"Click the install icon in the address bar, or open the browser menu and choose “Install MF”.","تمام، MF اتثبت على شاشتك":"Done — MF is installed on your screen"});
+
+/* Curricula deep-audit fix: honest term-order wording, scaled
+   reading labels, fixed objective wording, grammar/reading exam
+   question fragments. */
+Object.assign(window.MF_EN2,{
+"موضوعات منهجك بترتيب الترم · كلمات وقواعد وحوار بصوتها":"Your curriculum topics ordered by term · words, grammar and dialogue with audio",
+"باقي النص — اختياري":"Rest of the text — optional",
+"فقرة إضافية":"Extra paragraph",
+"امتحان وحدات الترم الأول — كلمات وقواعد وقراءة بتصحيح وشرح فوري.":"First-term unit exam — vocabulary, grammar and reading with instant correction and explanations.",
+"امتحان وحدات الترم الثاني — كلمات وقواعد وقراءة بتصحيح وشرح فوري.":"Second-term unit exam — vocabulary, grammar and reading with instant correction and explanations.",
+"أقدر أتكلم عن الفصل وأدواته بكلمات الوحدة":"I can talk about the classroom and its items using the unit words",
+"أقدر أتكلم عن المقصف وطلب الطعام بكلمات الوحدة":"I can talk about the cafeteria and ordering food using the unit words",
+"أقدر أتكلم عن فنانين أُعجب بهم بكلمات الوحدة":"I can talk about artists I admire using the unit words",
+"أقدر أتكلم عن الرياضيين والعادات الصحية بكلمات الوحدة":"I can talk about athletes and healthy habits using the unit words",
+"أقدر أتكلم عن الرياضيين: رأي وحجاج بكلمات الوحدة":"I can talk about athletes: opinions and arguments, using the unit words",
+"أقدر أتكلم عن المستكشفين والرحلات الاستكشافية بكلمات الوحدة":"I can talk about explorers and expeditions using the unit words",
+"أقدر أتكلم عن المسافرين وأحلام السفر بكلمات الوحدة":"I can talk about travellers and travel dreams using the unit words",
+"حسب النص، ما معنى":"According to the text, what does this mean:",
+"حسب نفس النص اللي فوق، ما معنى":"According to the same text above, what does this mean:",
+"حسب النص، أي جملة فرنسية معناها":"According to the text, which French sentence means:",
+"حسب نفس النص اللي فوق، أي جملة فرنسية معناها":"According to the same text above, which French sentence means:",
+"إيه الشرح الصح لقاعدة":"What is the correct explanation of the rule",
+"ما معنى جملة القاعدة":"What does the grammar sentence mean:"});

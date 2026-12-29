@@ -1,5 +1,5 @@
 'use strict';
-const MF_BUILD=241;
+const MF_BUILD=242;
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 /* Arabic text with French verb endings (-er/-ir/-re): isolate LTR so
@@ -802,14 +802,55 @@ const _reg=v=>{const id=++_exSeq;_exReg.set(id,v);
     on screen. */
  if(_exReg.size>2000)_exReg.delete(_exReg.keys().next().value);
  return id};
+/* Fairness: longest-answer cue in authored reading/library questions.
+   In the reading-comp bank the correct option was the unique longest
+   in 53-100% of questions per level (library: 42-92%), so "pick the
+   longest" beat reading the text. Runtime normalization, display
+   only (scoring is by option index, correctness untouched): when the
+   correct option is the unique longest by a clear margin, pad the
+   longest distractor(s) with neutral "according to the text" tails
+   to about the same length; sometimes pad the correct one a little
+   too, so padding itself is not a tell. Short/form options (grammar
+   forms, صح/غلط evidence pairs) never reach the thresholds. */
+const BAL_TAILS_AR=[' حسب النص',' في النص','، حسب ما النص بيقوله','، زي ما القراءة وضّحت','، وده مذكور في النص','، على حسب ما اتقال','، وده باين من التفاصيل','، زي ما الكاتب شرح','، وده اللي اتأكد بالتفصيل','، زي ما وضّحت الفقرات اللي فاتت','، وده واضح من الشرح','، زي ما اتشرح قبل كده'];
+const BAL_TAILS_FR=[' dans le texte',' selon le texte',", d'après le passage",', comme le dit le texte',', dans ce passage',", d'après ce qui est écrit",', comme indiqué dans le document',', selon ce qui est expliqué ici',", d'après l'auteur",", comme on l'a vu"];
+function padOpt(text,target,seed){let s=String(text).trim();
+ if(s.length>=target)return s;
+ const tails=/[\u0600-\u06FF]/.test(s)?BAL_TAILS_AR:BAL_TAILS_FR;
+ let end='';const m=s.match(/(\s*)([.!?…])$/);
+ if(m){end=(m[1]?' ':'')+m[2];s=s.slice(0,s.length-m[0].length).trim()}
+ const used=new Set();let guard=0;
+ while(s.length<target&&guard++<8){
+  const need=target-s.length;let best=null,bestScore=1e9;
+  tails.forEach((t,k)=>{if(used.has(k))return;
+   const MARK=/texte|passage|document|auteur|النص|القراءة|الكاتب|الفقرات/;
+   if(MARK.test(t)&&MARK.test(s))return; /* no stacked 'dans le document dans le texte' */
+   const score=Math.abs(t.length-need)+(t.length>need?6:0)+((k+seed)%3);
+   if(score<bestScore){bestScore=score;best=k}});
+  if(best===null)break;used.add(best);s+=tails[best]}
+ return s+end}
+function balanceOpts(options,answer){
+ if(!options||options.length<3||answer==null||!options[answer])return options;
+ const lens=options.map(o=>String(o).length),cl=lens[answer];
+ const sorted=[...lens].sort((a,b)=>b-a);
+ if(cl!==sorted[0]||cl-sorted[1]<6||cl<16)return options;
+ const out=options.slice();
+ const cand=options.map((o,i)=>i).filter(i=>i!==answer)
+  .sort((a,b)=>lens[b]-lens[a]);
+ const nPad=cand.length>1&&Math.random()<.65?2:1;
+ cand.slice(0,nPad).forEach((idx,k)=>{
+  out[idx]=padOpt(out[idx],cl+Math.round(Math.random()*12)-6,k*3+1)});
+ if(Math.random()<.35)out[answer]=padOpt(out[answer],cl+6+Math.random()*4,2);
+ return out}
 function exerciseHTML(ex,i){const order=ex.options?shuffle(ex.options.map((o,j)=>j)):null;
+ const disp=ex.options?((ex.skill==='reading'||ex.balanceOpts)?balanceOpts(ex.options,ex.answer):ex.options):null;
  return `<div class="exercise" data-ex="${i}"${order?` data-optid="${_reg(order)}"`:''}>${ex.skill&&SKILLS[ex.skill]?`<p class="skill-tag">${icon(SKILLS[ex.skill][1])} ${SKILLS[ex.skill][0]}${ex.lv?' · '+ex.lv:''}</p>`:''}
  ${ex.passage?`<div class="passage fr" lang="fr">${esc(ex.passage)}</div>`:''}
  ${ex.doc?`<div class="passage doc-player" style="text-align:start" data-docid="${_reg(ex.doc)}"><p><strong>${icon('headphones')} وثيقة استماع كاملة — ${ex.doc.length} جمل بصوتين</strong><br><span class="muted">زي DELF/DALF الحقيقي: هتسمع الوثيقة <strong>مرتين بس</strong>، وبعدين تجاوب الأسئلة اللي تحتها. اقرا الأسئلة الأول قبل ما تشغّل.</span></p><p><button type="button" class="btn small gold doc-play">${icon('play')} اسمع الوثيقة (المرة الأولى)</button> <span class="muted doc-status" aria-live="polite"></span></p></div>`:''}
  ${ex.docRef?`<p class="muted">${icon('headphones')} نفس وثيقة الاستماع اللي فوق — جاوب من اللي سمعته.</p>`:''}
  <p><strong>${i+1}.</strong> ${ex.q}</p>${(ex.audio||ex.audioText)?`<p>${audioCtl(`data-exaudio="${_reg({t:ex.audioText||'',a:ex.audio||''})}"`)}</p>`:''}
  ${ex.type==='input'?`<input class="ex-input" aria-label="إجابتك" placeholder="اكتب إجابتك بالفرنساوي"><p><button type="button" class="btn small ex-check">تحقق</button></p>`
- :order.map(j=>`<button type="button" class="opt">${esc(ex.options[j])}</button>`).join('')}
+ :order.map(j=>`<button type="button" class="opt">${esc(disp[j])}</button>`).join('')}
  <div class="feedback" aria-live="polite"></div></div>`}
 function wireExercises(root,exercises,onDone,opts={}){let answered=0,correct=0,done=false;
  /* Stage 78: listening document player — full multi-sentence document from
@@ -1412,11 +1453,17 @@ function skillBarsHTML(scores){return `<div class="skill-bars">${Object.entries(
 
 
 const placementExercises=()=>window.MF78F?MF78F.placementExercises():[];
+/* Fairness: a level is mastered at >=6/9 with no core skill (reading/
+   listening/grammar, the skills with 2+ questions) completely
+   collapsed. The old >=7/9 + at-least-half-of-every-skill gate let a
+   single question lose a whole level — e.g. 8/9 still failed if the
+   one writing-formulation item was missed (0/1 is under half). */
+const placementMastered=L=>L.c>=6&&Object.values(L.skills).every(v=>v.t<2||v.c>=1);
 function viewPlacement(){
  const ex=placementExercises();
  main.innerHTML=`<div class="card"><h2 class="title">${icon('target','section-icon')} اختبار تحديد المستوى</h2>
  <p>اختبار قوي على منطق <strong>CEFR وDELF/DALF</strong>: <strong>${ex.length} سؤال</strong> — 9 أسئلة من كل مستوى من A1 لحد C2: نص قراءة بأسئلة تفاصيل واستنتاج، قواعد ومفردات وصياغة في سياق، ووثيقة استماع بصوت مسجل تسمعها <strong>مرتين بس</strong> زي الامتحان الحقيقي.</p>
- <p>مفيش تصحيح أثناء الحل، وتقدر تغيّر إجابتك قبل التسليم. الوقت <strong>50 دقيقة</strong>. المستوى يتحسب متقن بس لو جبت <strong>7 من 9 على الأقل</strong> ومفيش مهارة واقعة منك، فمفيش مستوى هيتخطى بالحظ.</p>
+ <p>مفيش تصحيح أثناء الحل، وتقدر تغيّر إجابتك قبل التسليم. الوقت <strong>50 دقيقة</strong>. المستوى يتحسب متقن لو جبت <strong>6 من 9 على الأقل</strong> ومفيش مهارة أساسية (قراءة أو استماع أو قواعد) واقعة منك خالص — سؤال واحد مش هيضيّع عليك مستوى كامل، وفي نفس الوقت مفيش مستوى هيتخطى بالحظ. وكل مرة تعيد الاختبار هتلاقي أسئلة مختلفة.</p>
  <div class="skill-chips">${['listening','reading','grammar','vocab','writing'].map(k=>`<span class="pill">${icon(SKILLS[k][1])} ${SKILLS[k][0]}</span>`).join('')}</div>
  <p class="muted">الاختبار بيقيس الفهم واستخدام اللغة بدقة. الكتابة والتحدث الحر محتاجين تصحيح بشري، فالنتيجة نقطة بداية صادقة مش شهادة مستوى رسمية.</p>
  <p><button class="btn gold" id="startP">ابدأ الاختبار</button></p></div>`;
@@ -1435,8 +1482,7 @@ function viewPlacement(){
    LEVELS.forEach(l=>perLevel[l]={c:0,t:0,skills:{}});
    ex.forEach((e,i)=>{const L=perLevel[e.lv];L.t++;if(results[i])L.c++;
     const k=e.skill||'vocab';L.skills[k]=L.skills[k]||{c:0,t:0};L.skills[k].t++;if(results[i])L.skills[k].c++});
-   const masteredLv=l=>{const L=perLevel[l];
-    return L.c>=7&&Object.values(L.skills).every(v=>v.c*2>=v.t)};
+   const masteredLv=l=>placementMastered(perLevel[l]);
    const mastered=LEVELS.filter(masteredLv);
    const allMastered=mastered.length===LEVELS.length;
    const rec=LEVELS.find(l=>!masteredLv(l))||'C2';
@@ -1453,8 +1499,8 @@ function viewPlacement(){
      <span class="progress" role="progressbar" aria-label="مستوى ${l}" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${pc}"><i style="width:${pc}%"></i></span>
      <strong>${v.c}/${v.t}</strong><span class="muted">${masteredLv(l)?'متقنه':'لسه محتاج شغل'}</span></div>`}).join('')}</div>
    <p>المستوى المقترح ليك: <strong style="font-size:1.6rem">${rec}</strong>
-   ${allMastered?'— جبت 7 من 9 على الأقل في كل المستويات لحد C2 ومن غير مهارة واقعة، فابدأ من C2 وراجع اللي وقع منك. الاختبار ده مش شهادة مستوى رسمية.'
-    :mastered.length?`— أول مستوى ما أتقنتوش بمعيار 7 من 9 هو ${rec}، فهو نقطة بدايتك الحقيقية. ${mastered.some(l=>LEVELS.indexOf(l)>LEVELS.indexOf(rec))?'خد بالك: نتيجتك مش متسلسلة، فيه مستويات أعلى أحسن من مستويات أقل، فابدأ من الأقل اللي وقع منك وما تتخطاهوش.':'المستويات اللي قبله أتقنتها بمعيار الاختبار.'}`
+   ${allMastered?'— جبت 6 من 9 على الأقل في كل المستويات لحد C2 ومن غير مهارة أساسية واقعة خالص، فابدأ من C2 وراجع اللي وقع منك. الاختبار ده مش شهادة مستوى رسمية.'
+    :mastered.length?`— أول مستوى ما أتقنتوش بمعيار 6 من 9 من غير مهارة أساسية واقعة هو ${rec}، فهو نقطة بدايتك الحقيقية. ${mastered.some(l=>LEVELS.indexOf(l)>LEVELS.indexOf(rec))?'خد بالك: نتيجتك مش متسلسلة، فيه مستويات أعلى أحسن من مستويات أقل، فابدأ من الأقل اللي وقع منك وما تتخطاهوش.':'المستويات اللي قبله أتقنتها بمعيار الاختبار.'}`
     :'— ابدأ من الأساس وامشِ بالترتيب، وده طبيعي وصادق أحسن من مستوى عالي بالحظ.'}</p>
    <p class="muted">ابدأ من وحدة 1 في ${rec} وامشِ بالترتيب لحد 12، وبعدها امتحان المستوى ثم المستوى اللي بعده. نتيجتك اتسجلت في لوحتك، والإجابات الصح باينة فوق كل سؤال للمراجعة.</p>
    <p><a class="btn gold" href="#/level/${rec}">افتح خطة ${rec} بالترتيب</a>
@@ -1678,8 +1724,18 @@ function viewExam(lv){if(!D[lv])return view404();
  for(let i=0;i<6;i++)ex.push(grammarExercise(lv,usedG));
  ex.push(...listeningDocExercises(lv,2));
  ex.push(...readingDocExercises(lv,2,3));
+ /* Fairness: bespoke lesson exercises that ask about that lesson's
+    dialogue/reading («في الحوار…», «حسب القراءة…») must not enter the
+    level exam without their text — the exam shows neither, so they
+    tested memory of one lesson, not the level (12-24 such items per
+    level pool). Exclude context-dependent items from the exam pool;
+    the listening/reading document questions above already carry
+    their document/passage inside the exam. */
+ const CONTEXT_Q=/في الحوار|حسب الحوار|الحوار بيقول|في القراءة|حسب القراءة|في النص|حسب النص|من النص|النص بيقول|في الدرس|حسب الدرس|في الوحدة|حسب الوحدة/;
  const bespoke=[];D[lv].units.forEach(u=>{(u.bespokeExercises||[]).forEach(e=>{if(e.options)bespoke.push(e)})});
- sample([...new Map(bespoke.filter(e=>!e.audio&&!e.audioText).map(e=>[e.q,e])).values()],4).forEach(e=>ex.push({...e,lv,skill:'grammar'}));
+ const bespokePool=[...new Map(bespoke.filter(e=>!e.audio&&!e.audioText&&!CONTEXT_Q.test(String(e.q).replace(/<[^>]+>/g,''))).map(e=>[e.q,e])).values()];
+ sample(bespokePool,4).forEach(e=>ex.push({...e,lv,skill:'grammar',balanceOpts:true}));
+ while(ex.length<28)ex.push(grammarExercise(lv,usedG)); /* pool guard, keeps 28 */
  const prod=sample(D[lv].units,1)[0];
  const minutes={A1:25,A2:30,B1:35,B2:45,C1:50,C2:50}[lv];
  const examName=lv[0]==='C'?'DALF':'DELF';
@@ -4435,9 +4491,10 @@ function viewLibrary(lv,kind,idx){mergeLibraryExtra();
   <section class="block"><h3 class="title">${icon('star','section-icon')} كلمات مهمة من النص</h3>
   <ul class="extra-list">${(it.vocab||[]).map(v=>`<li class="extra-phrase"><div><span class="fr" lang="fr"><strong>${esc(v[0])}</strong></span> — ${esc(v[1])}</div>${speakBtn(v[0])}</li>`).join('')}</ul></section>
   <section class="block"><h3 class="title">${icon('target','section-icon')} أسئلة فهم</h3>
-  ${(it.qs||[]).map((q,qi)=>`<div class="exercise lib-q" data-q="${qi}"><p><strong>${qi+1}.</strong> <span class="fr" lang="fr">${esc(q[0])}</span></p>
-   <div class="opts">${shuffle(q[1].map((o,oi)=>oi)).map(oi=>`<button type="button" class="opt" data-oi="${oi}"><span class="fr" lang="fr">${esc(q[1][oi])}</span></button>`).join('')}</div>
-   <p class="fb" hidden></p></div>`).join('')}</section>
+  ${(it.qs||[]).map((q,qi)=>{const disp=balanceOpts(q[1],q[2]);
+   return `<div class="exercise lib-q" data-q="${qi}"><p><strong>${qi+1}.</strong> <span class="fr" lang="fr">${esc(q[0])}</span></p>
+   <div class="opts">${shuffle(q[1].map((o,oi)=>oi)).map(oi=>`<button type="button" class="opt" data-oi="${oi}"><span class="fr" lang="fr">${esc(disp[oi])}</span></button>`).join('')}</div>
+   <p class="fb" hidden></p></div>`}).join('')}</section>
   <nav class="lib-prevnext" aria-label="النص السابق والتالي">
    ${n>0?`<a class="btn ghost" href="#/library/${cur}/${kind}/${n-1}">→ النص اللي قبله</a>`:`<a class="btn ghost" href="#/library/${cur}/${kind}">كل ${LIB_KINDS[kind][0]} ${cur}</a>`}
    ${n<total-1?`<a class="btn gold" href="#/library/${cur}/${kind}/${n+1}">النص اللي بعده ←</a>`:`<a class="btn gold" href="#/library/${cur}">ارجع لرف ${cur}</a>`}
@@ -4545,15 +4602,129 @@ function viewFoundation(lv){lv=LEVELS.includes(lv)?lv:'A1';
 
 /* ===== Stages 114-115: Egyptian school curricula, book-like structure,
    original MF wording (no textbook text copied) ===== */
+/* Curricula fix (deep audit): ambiguous-option guard — a distractor
+   that is the answer with/without «ال» (كراسة/الكراسة, سبورة/السبورة)
+   or contains / is contained in the answer (درجة/درجة الحرارة) must
+   never sit beside it. Normalise Arabic (diacritics, ة/ه, ى/ي, ال-)
+   and drop such pool entries before optsFor picks distractors. */
+const currNormOpt=s=>String(s).toLowerCase().replace(/[\u064B-\u0652]/g,'')
+ .replace(/[إأآ]/g,'ا').replace(/ة/g,'ه').replace(/ى/g,'ي')
+ .replace(/[^\u0600-\u06FFa-z0-9 ]/g,' ').split(/\s+/).filter(Boolean)
+ .map(w=>w.startsWith('ال')&&w.length>3?w.slice(2):w).join(' ');
+const currAmbiguous=(a,b)=>{const x=currNormOpt(a),y=currNormOpt(b);
+ return!!x&&!!y&&(x===y||x.includes(y)||y.includes(x))};
+const currOpts=(correct,pool)=>{
+ const filtered=pool.filter(v=>v&&!currAmbiguous(correct,v));
+ /* over-sample candidates, then keep 4 options that are also not
+    duplicate-ish with each other (تفاحة/التفاحة as two distractors) */
+ const cand=optsFor(correct,filtered,Math.min(12,filtered.length)),out=[correct];
+ for(const v of[...cand,...filtered]){if(out.length>=4)break;
+  if(out.every(x=>!currAmbiguous(x,v)))out.push(v)}
+ for(let i=out.length-1;i>0;i--){const j=Math.random()*(i+1)|0;
+  [out[i],out[j]]=[out[j],out[i]]}
+ return out};
+const currPromptKey=s=>String(s).toLowerCase().replace(/[.!?…]+$/,'').replace(/\.\.\.$/,'').trim();
 function currQuiz(u,count){
- const V=u.vocab,qs=[];
- for(let i=0;i<Math.min(6,V.length);i++){const v=V[(i*2)%V.length]&&V.length>10?V[i*2%V.length]:V[i%V.length];
-  const o=optsFor(v[1],V.map(x=>x[1]));qs.push({q:`ما معنى «${v[0]}»؟`,options:o,answer:o.indexOf(v[1]),why:`«${v[0]}» معناها ${v[1]}.`})}
- for(let i=0;i<2&&u.expr&&u.expr.length;i++){const v=u.expr[i%u.expr.length],E=u.expr.length;
-  const o=optsFor(v[1],u.expr.map(x=>x[1]));qs.push({q:`ما معنى «${v[0]}»؟`,options:o,answer:o.indexOf(v[1]),why:`معناها: ${v[1]}`})}
- u.dialogue.slice(0,2).forEach((d,i)=>{const o=optsFor(d[1],[...u.dialogue.filter((x,j)=>j!==i).map(x=>x[1]),u.grammar[3]]);qs.push({q:`ترجم: «${d[0]}»`,options:o,answer:o.indexOf(d[1]),why:`الترجمة: ${d[1]}`})});
+ const V=u.vocab,qs=[],used=new Set();
+ const add=(fr,ar,pool,why)=>{if(used.has(currPromptKey(fr)))return false;
+  used.add(currPromptKey(fr));const o=currOpts(ar,pool);
+  qs.push({q:`ما معنى «${fr}»؟`,options:o,answer:o.indexOf(ar),why});return true};
+ for(let i=0;i<Math.min(6,V.length);i++){const v=V.length>10?V[i*2%V.length]:V[i%V.length];
+  add(v[0],v[1],V.map(x=>x[1]),`«${v[0]}» معناها ${v[1]}.`)}
+ /* expr/dialogue lines that repeat a vocab prompt (p4u1: comment ça
+    va / je m'appelle / enchanté) are skipped, not asked twice */
+ let ex=0;for(const v of u.expr||[]){if(ex>=2)break;
+  if(add(v[0],v[1],u.expr.map(x=>x[1]),`معناها: ${v[1]}`))ex++}
+ let di=0;for(const d of u.dialogue){if(di>=2)break;
+  if(used.has(currPromptKey(d[0])))continue;used.add(currPromptKey(d[0]));
+  const o=currOpts(d[1],[...u.dialogue.map(x=>x[1]),u.grammar[3]]);
+  qs.push({q:`ترجم: «${d[0]}»`,options:o,answer:o.indexOf(d[1]),why:`الترجمة: ${d[1]}`});di++}
+ for(let i=0;qs.length<(count||10)&&i<V.length;i++){const v=V[i];
+  add(v[0],v[1],V.map(x=>x[1]),`«${v[0]}» معناها ${v[1]}.`)}
  qs.forEach(q=>{q.options=[...new Set(q.options)].slice(0,4);
   for(const f of['لا أعرف','مش متأكد','أراجع الدرس'])if(q.options.length<4&&!q.options.includes(f))q.options.push(f)});return qs.slice(0,count||10)}
+/* Curricula fix: text length scales by grade band (was ~50-word
+   reading + 4 dialogue lines from 4th primary to 3rd secondary).
+   Generation only, so every recorded clip still matches its text:
+   primary = 3 dialogue lines + 3-sentence reading core (the rest
+   stays one tap away, and the reading audio reads the whole text);
+   middle = as authored; secondary = dialogue + 2 expression turns
+   and reading + an extension paragraph (2 expressions + the grammar
+   example, played as a sequence of their recorded clips). */
+const currBand=gid=>gid[0]==='p'?0:gid[0]==='m'?1:2;
+const currSent=s=>String(s).split(/(?<=[.!؟?])\s+/).filter(Boolean);
+function currDialogue(u,gid){const b=currBand(gid);
+ if(b===0)return u.dialogue.slice(0,3);
+ if(b===1)return u.dialogue;
+ const extra=(u.expr||[]).filter(e=>!e[0].includes('...')).slice(2,4);
+ if(extra.length<2)extra.push([u.grammar[2],u.grammar[3]]);
+ return[...u.dialogue,...extra]}
+function currReading(u,gid){const b=currBand(gid),
+ fr=currSent(u.reading[0]),ar=currSent(u.reading[1]);
+ if(b===0)return{fr:fr.slice(0,3).join(' '),ar:ar.slice(0,3).join(' '),
+  restFr:fr.slice(3).join(' '),restAr:ar.slice(3).join(' ')};
+ if(b===2){const ext=(u.expr||[]).slice(0,2).filter(e=>!e[0].includes('...'));
+  return{fr:u.reading[0],ar:u.reading[1],
+   extFr:[...ext.map(e=>e[0]),u.grammar[2]].join(' '),
+   extAr:[...ext.map(e=>e[1]),u.grammar[3]].join(' '),
+   extParts:[...ext.map(e=>e[0]),u.grammar[2]]}}
+ return{fr:u.reading[0],ar:u.reading[1]}}
+/* Curricula fix: term/full grade exams measure more than vocab —
+   exactly 20 questions (s2 full exam was 6 units × 3 = 18):
+   8 vocab + 4 grammar (meaning of the grammar example / correct
+   rule explanation, distractors from the grade's other units) +
+   4 reading (sentence meaning in the passage, both directions) +
+   4 expressions/dialogue, round-robin so every unit is covered. */
+function currExamQuiz(units,allUnits,gid){
+ const qs=[],used=new Set();
+ const vocabPool=units.flatMap(u=>u.vocab.map(v=>v[1])),
+  exprPool=units.flatMap(u=>(u.expr||[]).map(v=>v[1])),
+  dialPool=units.flatMap(u=>u.dialogue.map(d=>d[1]));
+ const push=(skill,q,correct,pool,why,passage)=>{const o=currOpts(correct,pool);
+  qs.push({skill,q,options:o,answer:o.indexOf(correct),why,...(passage?{passage}:{})})};
+ const queue=(pick)=>units.map(u=>pick(u).slice());
+ const take=(queues,turn)=>{for(let t=0;t<units.length;t++){const ui=(turn+t)%units.length;
+   while(queues[ui].length){const v=queues[ui].shift();
+    if(!used.has(currPromptKey(v[0]))){used.add(currPromptKey(v[0]));return[v,ui+1]}}}
+  return[null,turn]};
+ const vq=queue(u=>{const idx=u.vocab.map((_,i)=>i);
+  return[...idx.filter(i=>i%2===0),...idx.filter(i=>i%2===1)].map(i=>u.vocab[i])});
+ let vturn=0;const addVocab=()=>{const[v,nx]=take(vq,vturn);vturn=nx;if(!v)return false;
+  push('vocab',`ما معنى «${v[0]}»؟`,v[1],vocabPool,`«${v[0]}» معناها ${v[1]}.`);return true};
+ for(let i=0;i<8;i++)addVocab();
+ const gramVisit={};
+ for(let i=0;i<4;i++){const ui=(i+2)%units.length,u=units[ui],
+   others=allUnits.filter(x=>x!==u),
+   visit=gramVisit[u.n]=(gramVisit[u.n]||0)+1,
+   meaning=(ui%2===0)===(visit%2===1);
+  if(meaning)push('grammar',`ما معنى جملة القاعدة «${u.grammar[2]}»؟`,u.grammar[3],
+   [...others.map(x=>x.grammar[3]),...dialPool,...exprPool],`القاعدة «${u.grammar[0]}»: ${u.grammar[1]}`);
+  else push('grammar',`إيه الشرح الصح لقاعدة «${u.grammar[0]}»؟`,u.grammar[1],
+   others.map(x=>x.grammar[1]),`مثال: ${u.grammar[2]} — ${u.grammar[3]}`)}
+ const readCount={},seenPassage=new Set();
+ for(let i=0;i<4;i++){const u=units[(i+1)%units.length],r=currReading(u,gid),
+   fr=currSent(r.fr),ar=currSent(r.ar),
+   c=readCount[u.n]=(readCount[u.n]||0)+1,
+   idx=Math.min(fr.length-1,ar.length-1,c===1?1:3),
+   passage=seenPassage.has(u.n)?null:r.fr;seenPassage.add(u.n);
+  const pre=passage?'حسب النص':'حسب نفس النص اللي فوق';
+  if(i%2===0)push('reading',`${pre}، ما معنى «${fr[idx]}»؟`,ar[idx],
+   [...ar.filter((_,j)=>j!==idx),
+    ...units.filter(x=>x!==u).flatMap(x=>currSent(currReading(x,gid).ar))],
+   `في النص: ${fr[idx]} — ${ar[idx]}`,passage);
+  else push('reading',`${pre}، أي جملة فرنسية معناها «${ar[idx]}»؟`,fr[idx],
+   [...fr.filter((_,j)=>j!==idx),
+    ...units.filter(x=>x!==u).flatMap(x=>currSent(currReading(x,gid).fr))],
+   `في النص: ${fr[idx]} — ${ar[idx]}`,passage)}
+ const eq=queue(u=>u.expr||[]),dq=queue(u=>u.dialogue);
+ let eturn=0,dturn=0;
+ for(let i=0;i<4;i++){if(i%2===0){const[v,nx]=take(eq,eturn);eturn=nx;
+    if(v)push('vocab',`ما معنى «${v[0]}»؟`,v[1],[...exprPool,...vocabPool],`معناها: ${v[1]}`)}
+  else{const[d,nx]=take(dq,dturn);dturn=nx;
+    if(d)push('vocab',`ترجم: «${d[0]}»`,d[1],
+     [...dialPool,...allUnits.map(x=>x.grammar[3])],`الترجمة: ${d[1]}`)}}
+ while(qs.length<20&&addVocab()){}
+ return qs.slice(0,20)}
 const currTerm=(u,gid)=>u.term||(gid==='a1'?2:(u.n<=2?1:2));
 const MF_CURR_NOTE=g=>window.MF_CURR_NOTES?.[g]||'';
 
@@ -4576,7 +4747,7 @@ function currDetails(label,items){return `<details class="lc-units"><summary>${i
 function currTrackCardHTML(track){const m=CURR_TRACK_META[track];
  return currCard([m[1],m[0],'مناهج',track,m[2],
   `منهج ${esc(track)} من أول صف لآخر صف، وحدات مرتبة ترم ترم بشرح وصوت وتدريبات وامتحانات.`,
-  [['layers','3 صفوف بالترتيب'],['calendar','وحدات مرتبة بترتيب المنهج الرسمي'],['book','وحدات الصف بترتيب الكتاب · كلمات وقواعد وحوار بصوتها']],
+  [['layers','3 صفوف بالترتيب'],['calendar','مرتبة ترم أول وترم تاني'],['book','موضوعات منهجك بترتيب الترم · كلمات وقواعد وحوار بصوتها']],
   3,'ثلاثة صفوف بالترتيب',
   '',
   `<details class="curr-choose"><summary class="btn gold curr-enter">${icon(m[0])} ادخل واختار صفك</summary><div style="display:grid;gap:.5rem;margin-top:.6rem">${m[3].map((g,i)=>`<a class="btn ghost" style="justify-content:flex-start" href="#/curricula/${g[0]}"><b style="display:grid;place-items:center;width:26px;height:26px;border-radius:50%;color:#fff;background:linear-gradient(145deg,color-mix(in srgb,var(--c) 75%,#fff),var(--c))">${i+1}</b>${esc(g[1])}</a>`).join('')}</div></details>`])}
@@ -4584,9 +4755,9 @@ function currGradeCardHTML(g){const m=CURR_TRACK_META[g.track],vocab=g.units.red
  t1=g.units.filter(u=>currTerm(u,g.id)===1),t2=g.units.filter(u=>currTerm(u,g.id)===2);
  return currCard([m[1],m[0],g.track,g.name,m[2],
   `${t1.length?'الترم الأول: '+t1.map(u=>esc(u.ar)).join('، ')+'. ':'الترم الأول: مفيش فرنساوي رسميًا — بيبدأ الترم الثاني. '}${t2.length?'الترم الثاني: '+t2.map(u=>esc(u.ar)).join('، ')+'.':'الترم الثاني: كتابه الرسمي لسه مش مغطى هنا.'}`,
-  [['layers',g.units.length+' وحدات بالترتيب · '+(t1.length&&t2.length?'ترمين':t1.length?'ترم أول فقط':'ترم تاني فقط')],['book',vocab+' كلمة بصوتها في الصف'],['trophy',t1.length&&t2.length?'امتحان لكل ترم وامتحان صف كامل':t1.length?'امتحان الترم الأول وامتحان صف كامل':'امتحان الترم الثاني وامتحان صف كامل']],
-  g.units.length,g.units.length+' وحدات بالترتيب',
-  currDetails('وحدات الصف بالترتيب',g.units.map(u=>`<li><a href="#/curricula/${g.id}/${u.n}">الوحدة ${u.n}: ${esc(u.ar)} — ${currTermName(currTerm(u,g.id))}</a></li>`).join('')),
+  [['layers',g.units.length+' وحدات بترتيب الترم · '+(t1.length&&t2.length?'ترمين':t1.length?'ترم أول فقط':'ترم تاني فقط')],['book',vocab+' كلمة بصوتها في الصف'],['trophy',t1.length&&t2.length?'امتحان لكل ترم وامتحان صف كامل':t1.length?'امتحان الترم الأول وامتحان صف كامل':'امتحان الترم الثاني وامتحان صف كامل']],
+  g.units.length,g.units.length+' وحدات بترتيب الترم',
+  currDetails('وحدات الصف بترتيب الترم',g.units.map(u=>`<li><a href="#/curricula/${g.id}/${u.n}">الوحدة ${u.n}: ${esc(u.ar)} — ${currTermName(currTerm(u,g.id))}</a></li>`).join('')),
   `<a class="btn gold" href="#/curricula/${g.id}">افتح منهجك</a><a class="btn ghost" href="#/curricula/${g.id}/exam">امتحان الصف</a>`])}
 function viewCurricula(gid,unit){
  const data=window.MF_CURRICULA||[];
@@ -4597,9 +4768,9 @@ function viewCurricula(gid,unit){
   const term=unit==='exam'?0:+unit.slice(4);
   const units=term?grade.units.filter(u=>currTerm(u,gid)===term):grade.units;
   if(!units.length)return view404();
-  const qs=units.flatMap(u=>currQuiz(u,Math.max(1,Math.round(20/Math.max(1,units.length))))).slice(0,20);
+  const qs=currExamQuiz(units,grade.units,gid);
   main.innerHTML=`<section class="block curr-lesson"><p class="lib-hero-eyebrow">${icon(CURR_TRACK_META[grade.track][0])} ${esc(grade.name)}</p>
-   <h2 class="title big-title">${term?'امتحان '+currTermName(term):'امتحان الصف الكامل'}</h2><p class="muted">${qs.length} سؤال من ${term?(units.length===2?'وحدتي '+currTermName(term):units.length+' وحدات '+currTermName(term)):'وحدات منهجك الـ'+units.length} (${units.map(u=>'الوحدة '+u.n+': '+esc(u.ar)).join('، ')}) بتصحيح فوري وشرح.</p>
+   <h2 class="title big-title">${term?'امتحان '+currTermName(term):'امتحان الصف الكامل'}</h2><p class="muted">${qs.length} سؤال — كلمات وقواعد وقراءة وتعبيرات — من ${term?(units.length===2?'وحدتي '+currTermName(term):units.length+' وحدات '+currTermName(term)):'وحدات منهجك الـ'+units.length} (${units.map(u=>'الوحدة '+u.n+': '+esc(u.ar)).join('، ')}) بتصحيح فوري وشرح.</p>
    <div id="currQuiz">${qs.map((q,i)=>exerciseHTML(q,i)).join('')}</div>
    <p class="lib-prevnext"><a class="btn ghost" href="#/curricula/${gid}">رجوع للصف</a></p></section>`;
   const box=$('#currQuiz');wireExercises(box,qs,(c,t)=>{box.insertAdjacentHTML('beforeend',`<div class="card"><strong>نتيجتك في ${term?'امتحان '+currTermName(term):'امتحان الصف الكامل'} — ${esc(grade.name)}: ${c}/${t} (${Math.round(c/t*100)}%)</strong><p class="muted">${c/t>=.7?'ممتاز — منهجك ثابت، راجع أخطاءك بس.':'راجع الوحدات اللي غلطت فيها وعيد الامتحان.'}</p></div>`);if(c/t>=.5)addPracticeXP(25,'لامتحان منهج '+grade.name)});return}
@@ -4616,9 +4787,9 @@ function viewCurricula(gid,unit){
    <h3>${icon('blocks','section-icon')} الدرس الثاني: القاعدة — ${esc(u.grammar[0])}</h3>
    <div class="card"><p>${esc(u.grammar[1])}</p><p dir="ltr"><strong>${esc(u.grammar[2])}</strong> ${speakBtn(u.grammar[2])}</p><p class="muted">${esc(u.grammar[3])}</p></div>
    <h3>${icon('headphones','section-icon')} الدرس الثالث: حوار الوحدة</h3>
-   <div class="card">${u.dialogue.map(d=>`<p dir="ltr"><strong>${esc(d[0])}</strong> ${speakBtn(d[0])}</p><p class="muted">${esc(d[1])}</p>`).join('')}</div>
+   <div class="card">${currDialogue(u,gid).map(d=>`<p dir="ltr"><strong>${esc(d[0])}</strong> ${speakBtn(d[0])}</p><p class="muted">${esc(d[1])}</p>`).join('')}</div>
    <h3>${icon('book','section-icon')} نص قراءة واستماع</h3>
-   <div class="card"><p class="fr reading-text" dir="ltr" lang="fr">${esc(u.reading[0])}</p>${speakBtn(u.reading[0])}<p class="muted">${esc(u.reading[1])}</p></div>
+   ${(()=>{const r=currReading(u,gid);return `<div class="card"><p class="fr reading-text" dir="ltr" lang="fr">${esc(r.fr)}</p>${speakBtn(u.reading[0])}<p class="muted">${esc(r.ar)}</p>${r.restFr?`<details class="lc-units"><summary>${icon('book')} باقي النص — اختياري</summary><p class="fr reading-text" dir="ltr" lang="fr">${esc(r.restFr)}</p><p class="muted">${esc(r.restAr)}</p></details>`:''}${r.extFr?`<p><strong>فقرة إضافية</strong></p><p class="fr reading-text" dir="ltr" lang="fr">${esc(r.extFr)}</p>${speakBtnSeq(r.extParts)}<p class="muted">${esc(r.extAr)}</p>`:''}</div>`})()}
    <h3>${icon('target','section-icon')} تدريبات الوحدة (${quiz.length} أسئلة)</h3><div id="currQuiz">${quiz.map((q,i)=>exerciseHTML(q,i)).join('')}</div>
    <h3>${icon('pen','section-icon')} مهمة كتابة</h3>
    <div class="card"><p>${esc(u.writing||'')}</p><textarea class="ex-input curr-writing" id="currWrite" rows="4" maxlength="8000" aria-label="إجابتك بالفرنساوي" placeholder="اكتب إجابتك بالفرنساوي هنا، واستخدم كلمات الوحدة والقاعدة"></textarea><p class="muted">راجع كتابتك بنفسك: استخدمت كلمات الوحدة؟ طبّقت القاعدة؟ <span id="currWriteSaved">كتابتك بتتحفظ على جهازك وترجعلك لما تفتح الوحدة تاني</span></p></div>
@@ -4647,7 +4818,7 @@ function viewCurricula(gid,unit){
      [['book',u.vocab.length+' كلمة بصوتها'],['blocks',esc(u.grammar[0])],['target','تدريبات بتصحيح فوري']],
      4,'أربعة دروس داخل الوحدة','',`<a class="btn gold" href="#/curricula/${gid}/${u.n}">ادخل الوحدة ${u.n}</a>`,'4 دروس'])).join('')}
    ${tu.length?currCard(['#b45309','trophy','امتحان',currTermName(t),tu.length===2?'20 سؤال من وحدتي الترم':'20 سؤال من '+tu.length+' وحدات الترم',
-     'امتحان وحدات '+currTermName(t)+' بتصحيح وشرح فوري.',
+     'امتحان وحدات '+currTermName(t)+' — كلمات وقواعد وقراءة بتصحيح وشرح فوري.',
      [['target','20 سؤال'],['check','تصحيح وشرح فوري']],tu.length,tu.length===2?'وحدتا الترم':tu.length+' وحدات الترم','',
      `<a class="btn gold" href="#/curricula/${gid}/exam${t}">ابدأ الامتحان</a>`,tu.length===2?'وحدتان':tu.length+' وحدات']):t===1?'<div class="card"><strong>الترم الأول: مفيش فرنساوي رسميًا</strong><p class="muted">في البكالوريا الأزهرية 2026/2027 اللغة التانية بتتدرس في الترم الثاني فقط، فابدأ من وحدات الترم الثاني تحت.</p></div>':'<div class="card"><strong>الترم الثاني: كتابه الرسمي لسه مش مغطى هنا</strong><p class="muted">وحدات MF في الصف ده بتغطي كتاب الترم الأول الرسمي بس، فخلّصها وامتحنها، وكتاب الترم الثاني هيتضاف لما يبقى متاح.</p></div>'}</div>`}).join('')}
    <p class="lib-prevnext"><a class="btn gold" href="#/curricula/${gid}/exam">امتحان الصف الكامل ←</a></p></section>`;animateIn();return}
@@ -4656,7 +4827,7 @@ function viewCurricula(gid,unit){
    <img src="assets/photos/study.webp" srcset="assets/photos/study-480.webp 480w, assets/photos/study-sm.webp 800w, assets/photos/study.webp 1600w" sizes="(max-width:820px) 100vw, 55vw" alt="طالب يذاكر" width="1600" height="1202" fetchpriority="high" decoding="async">
    <div class="lib-home-in"><p class="lib-hero-eyebrow">${icon('school')} قسم المناهج</p>
    <h2>موضوعات منهج الفرنساوي في مدرستك، مشروحة هنا</h2>
-   <p>ابتدائي وإعدادي لغات وثانوي عام وأزهري، وحدات مرتبة بترتيب المنهج وامتحان لكل ترم مغطى. وحدات MF شرح أصلي، وكل صف وضعه الرسمي 2026/2027.</p></div></section>
+   <p>ابتدائي وإعدادي لغات وثانوي عام وأزهري، موضوعات منهجك بترتيب الترم وامتحان لكل ترم مغطى. وحدات MF شرح أصلي، وكل صف وضعه الرسمي 2026/2027.</p></div></section>
   ${tracks.map(t=>`<section class="block cv"><h2 class="title">${icon(CURR_TRACK_META[t][0],'section-icon')} ${esc(t)}</h2>
    <div class="level-grid curr-grid">${data.filter(g=>g.track===t).map(currGradeCardHTML).join('')}</div></section>`).join('')}`;
  animateIn()}

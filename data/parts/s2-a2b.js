@@ -21,8 +21,8 @@ vocab:{
 'tente':['/tɑ̃t/','Ils ont monté la tente avant la nuit.','نصبوا الخيمة قبل الليل.'],
 'souvenir':['/suv.niʁ/','Je rapporte un petit souvenir pour ma mère.','جايب تذكار صغير لأمي.']
 },
-grammar:{title:'Le passé composé avec être et les verbes pronominaux',titleAr:'الماضي المركّب مع être والأفعال الانعكاسية',
-when:'بنستخدمه لحكاية حدث خلص في الماضي، خصوصًا في السفر: الوصول، الرحيل، الرجوع، وروتين يوم في الأجازة (صحيت، استحميت، نزلت البحر).',
+grammar:{title:"Révision et approfondissement : le passé composé avec être et les verbes pronominaux",titleAr:"مراجعة وتعمّق: الماضي المركّب مع être والأفعال الانعكاسية",
+when:"مراجعة وتعمّق صريحة: القاعدة دي اتشرحت أول مرة في وحدة 1 من نفس المستوى، وهنا بنثبّتها ونوسّعها في سياق وتركيز جديد، مش قاعدة جديدة من الصفر — لو الأساس مش ثابت ارجع لوحدة 1 الأول. بنستخدمه لحكاية حدث خلص في الماضي، خصوصًا في السفر: الوصول، الرحيل، الرجوع، وروتين يوم في الأجازة (صحيت، استحميت، نزلت البحر).",
 form:'être في المضارع + participe passé. أفعال être المشهورة: aller, venir, partir, arriver, entrer, sortir, monter, descendre, rester, retourner, naître, mourir, tomber, passer, rentrer, revenir, devenir. وكل فعل انعكاسي بياخد être: je me suis levé, elle s’est baignée. الـ participe passé بيتفق مع الفاعل: مؤنث +e، جمع +s. النفي: je ne suis pas parti / je ne me suis pas levé.',
 examples:[
 {t:'Nous sommes partis tôt et nous sommes arrivés avant midi.',ar:'مشينا بدري ووصلنا قبل الضهر.'},
@@ -85,8 +85,8 @@ vocab:{
 'imprimante':['/ɛ̃.pʁi.mɑ̃t/','L’imprimante du bureau est en panne depuis lundi.','طابعة المكتب عطلانة من يوم الاتنين.'],
 'fichier':['/fi.ʃje/','Envoie-moi le fichier par e-mail, s’il te plaît.','ابعتلي الملف بالإيميل لو سمحت.']
 },
-grammar:{title:'L’imparfait : les habitudes d’avant et de maintenant',titleAr:'الماضي المستمر: عادات زمان ودلوقتي',
-when:'بنستخدمه للعادات اللي كانت بتتكرر زمان، وللوصف في الماضي، وللكلام عن «إزاي كانت الحاجة» قبل ما تتغير. كلمات مفتاحية: avant, quand j’étais petit, chaque jour, d’habitude, toujours, souvent.',
+grammar:{title:"Révision et approfondissement : l’imparfait : les habitudes d’avant et de maintenant",titleAr:"مراجعة وتعمّق: الماضي المستمر — عادات زمان ودلوقتي",
+when:"مراجعة وتعمّق صريحة: القاعدة دي اتشرحت أول مرة في وحدة 2 من نفس المستوى، وهنا بنثبّتها ونوسّعها في سياق وتركيز جديد، مش قاعدة جديدة من الصفر — لو الأساس مش ثابت ارجع لوحدة 2 الأول. بنستخدمه للعادات اللي كانت بتتكرر زمان، وللوصف في الماضي، وللكلام عن «إزاي كانت الحاجة» قبل ما تتغير. كلمات مفتاحية: avant, quand j’étais petit, chaque jour, d’habitude, toujours, souvent.",
 form:'خد جذر nous في المضارع (nous regardons → regard-) وزوّد: -ais, -ais, -ait, -ions, -iez, -aient. الاستثناء الوحيد être: j’étais, tu étais, il était, nous étions. للمقارنة مع دلوقتي: Avant, je lisais le journal, mais maintenant je lis les nouvelles en ligne.',
 examples:[
 {t:'Quand j’étais petit, nous regardions la télévision en famille le soir.',ar:'لما كنت صغير، كنا بنتفرج على التلفزيون مع العيلة بالليل.'},
@@ -149,8 +149,8 @@ vocab:{
 'neiger':['/ne.ʒe/','En montagne, il neige souvent en janvier.','في الجبل، بينزل تلج كتير في يناير.'],
 'brouillard':['/bʁu.jaʁ/','Ce matin, il y a du brouillard sur la route.','الصبح ده في شبورة على الطريق.']
 },
-grammar:{title:'Passé composé ou imparfait ? Raconter au passé',titleAr:'الماضي المركّب ولا المستمر؟ الحكي في الماضي',
-when:'في أي حكاية: imparfait للخلفية والوصف والعادات والحالة، وpassé composé للأحداث المتتابعة اللي حصلت وخلصت وبتحرّك القصة لقدام.',
+grammar:{title:"Révision et approfondissement : passé composé ou imparfait ? Raconter au passé",titleAr:"مراجعة وتعمّق: الماضي المركّب ولا المستمر؟ الحكي في الماضي",
+when:"مراجعة وتعمّق صريحة: القاعدة دي اتشرحت أول مرة في وحدة 3 من نفس المستوى، وهنا بنثبّتها ونوسّعها في سياق وتركيز جديد، مش قاعدة جديدة من الصفر — لو الأساس مش ثابت ارجع لوحدة 3 الأول. في أي حكاية: imparfait للخلفية والوصف والعادات والحالة، وpassé composé للأحداث المتتابعة اللي حصلت وخلصت وبتحرّك القصة لقدام.",
 form:'خلفية: Il faisait froid et le vent soufflait. حدث: Soudain, la pluie a commencé. ترتيب الأحداث: d’abord... ensuite... puis... enfin... مع pendant que: Pendant que je marchais (خلفية)، mon téléphone a sonné (حدث قطع الخلفية).',
 examples:[
 {t:'Il faisait beau et les oiseaux chantaient quand, soudain, le ciel est devenu noir.',ar:'الجو كان حلو والعصافير بتغني لما فجأة السما اسودّت.'},
@@ -213,8 +213,8 @@ vocab:{
 'tampon':['/tɑ̃.pɔ̃/','L’employé met un tampon sur le formulaire.','الموظف بيحط ختم على الاستمارة.'],
 "pièce d'identité":['/pjɛs di.dɑ̃.ti.te/','Pour retirer le colis, il faut une pièce d’identité.','عشان تستلم الطرد، لازم بطاقة إثبات شخصية.']
 },
-grammar:{title:'Le futur simple',titleAr:'المستقبل البسيط',
-when:'للوعد، والتنبؤ، والقرار، والخطط في المستقبل القريب أو البعيد، خصوصًا مع demain, la semaine prochaine, l’année prochaine, bientôt.',
+grammar:{title:"Révision et approfondissement : le futur simple",titleAr:"مراجعة وتعمّق: المستقبل البسيط في البريد والخدمات",
+when:"مراجعة وتعمّق صريحة: القاعدة دي اتشرحت أول مرة في وحدة 4 من نفس المستوى، وهنا بنثبّتها ونوسّعها في سياق وتركيز جديد، مش قاعدة جديدة من الصفر — لو الأساس مش ثابت ارجع لوحدة 4 الأول. للوعد، والتنبؤ، والقرار، والخطط في المستقبل القريب أو البعيد، خصوصًا مع demain, la semaine prochaine, l’année prochaine, bientôt.",
 form:'المصدر + النهايات: -ai, -as, -a, -ons, -ez, -ont. أفعال -re بنشيل الـ e الأخيرة: attendre → j’attendrai. أفعال شاذة: être→serai, avoir→aurai, aller→irai, faire→ferai, venir→viendrai, envoyer→enverrai, recevoir→recevrai, pouvoir→pourrai, vouloir→voudrai, voir→verrai. بعد quand + futur، وبعد si + présent.',
 examples:[
 {t:'Demain, j’irai à la poste et j’enverrai le colis à mon frère.',ar:'بكره هروح البريد وهبعت الطرد لأخويا.'},
@@ -277,8 +277,8 @@ vocab:{
 'demander un prêt':['/də.mɑ̃.de œ̃ pʁɛ/','Avant de demander un prêt, compare les taux des banques.','قبل ما تطلب قرض، قارن نسب الفايدة بين البنوك.'],
 "taux d'intérêt":['/to dɛ̃.te.ʁɛ/','Le taux d’intérêt de cette banque est plus bas que celui de l’autre.','نسبة فايدة البنك ده أقل من البنك التاني.']
 },
-grammar:{title:'Le comparatif et le superlatif',titleAr:'المقارنة والتفضيل',
-when:'للمقارنة بين حاجتين أو شخصين أو خدمتين (أرخص من، أسرع من، زي... بالظبط)، ولقول «الأفضل/الأكبر» في مجموعة.',
+grammar:{title:"Révision et approfondissement : le comparatif et le superlatif",titleAr:"مراجعة وتعمّق: المقارنة والتفضيل في البنك والفلوس",
+when:"مراجعة وتعمّق صريحة: القاعدة دي اتشرحت أول مرة في وحدة 5 من نفس المستوى، وهنا بنثبّتها ونوسّعها في سياق وتركيز جديد، مش قاعدة جديدة من الصفر — لو الأساس مش ثابت ارجع لوحدة 5 الأول. للمقارنة بين حاجتين أو شخصين أو خدمتين (أرخص من، أسرع من، زي... بالظبط)، ولقول «الأفضل/الأكبر» في مجموعة.",
 form:'plus/moins/aussi + صفة أو حال + que: Ce compte est plus simple que l’autre. كمية: plus de/moins de/autant de + اسم + que. فعل: Il dépense plus que moi. شاذ: bon→meilleur، bien→mieux، mauvais→pire (أو plus mauvais). تفضيل: le/la/les plus/moins + صفة + de + المجموعة: C’est la banque la plus proche du quartier.',
 examples:[
 {t:'Ce compte d’épargne est plus intéressant que le compte classique.',ar:'حساب التوفير ده أحسن/أفيد من الحساب العادي.'},
@@ -341,8 +341,8 @@ vocab:{
 'sonnette':['/sɔ.nɛt/','Appuie sur la sonnette, je t’ouvrirai la porte.','دوس على جرس الباب، هفتحلك الباب.'],
 'palier':['/pa.lje/','Les enfants laissent leurs chaussures sur le palier.','العيال بيسيبوا جزمهم على البسطة قدام الباب.']
 },
-grammar:{title:'Les pronoms compléments (COD et COI)',titleAr:'ضمائر المفعول به المباشر وغير المباشر',
-when:'لما الاسم معروف من الكلام ومش عايز تكرره: Je connais le propriétaire → Je le connais. وده بيخلي كلامك طبيعي ومختصر زي الفرنساويين.',
+grammar:{title:"Révision et approfondissement : les pronoms compléments (COD et COI)",titleAr:"مراجعة وتعمّق: ضمائر المفعول به مع الجيران والسكن",
+when:"مراجعة وتعمّق صريحة: القاعدة دي اتشرحت أول مرة في وحدة 6 من نفس المستوى، وهنا بنثبّتها ونوسّعها في سياق وتركيز جديد، مش قاعدة جديدة من الصفر — لو الأساس مش ثابت ارجع لوحدة 6 الأول. لما الاسم معروف من الكلام ومش عايز تكرره: Je connais le propriétaire → Je le connais. وده بيخلي كلامك طبيعي ومختصر زي الفرنساويين.",
 form:'COD (من غير à): me, te, le, la, nous, vous, les. COI (à + شخص): me, te, lui, nous, vous, leur. المكان: قبل الفعل (Je la vois / Je lui parle)، قبل المساعد في الماضي (Je l’ai vu)، قبل المصدر (Je vais lui téléphoner). أمر مثبت: بعد الفعل بشرطة وmoi/toi بدل me/te: Appelle-moi ! / Donne-lui le bail ! أمر منفي: قبل الفعل: Ne m’appelle pas !',
 examples:[
 {t:'Tu connais la nouvelle voisine ? — Oui, je la connais, je lui ai parlé hier.',ar:'تعرف الجارة الجديدة؟ — أيوه، أعرفها، كلمتها امبارح.'},

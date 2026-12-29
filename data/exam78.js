@@ -185,9 +185,10 @@ function wireOral(root,prepMin,speakMin){
    vocabulary in context, best formulation) calibrated to CEFR can-do
    descriptors, plus a recorded listening document heard twice max
    (DELF rule) with 3 questions. No feedback until submit, answers
-   changeable, 50-minute timer. A level counts as mastered only at
-   >=7/9 AND at least half of every skill, so one strong skill cannot
-   mask a collapsed one. Writing/speaking production is not auto-graded
+   changeable, 50-minute timer. A level counts as mastered at >=6/9
+   with no core skill completely collapsed (see placementMastered in
+   js/app.js — the old >=7/9 + half-of-every-skill gate let one item
+   lose a whole level). Writing/speaking production is not auto-graded
    here and the result says so honestly. */
 const PLACE_BANK={
 A1:{passage:"Bonjour ! Je m'appelle Karim. J'habite au Caire avec ma sœur. Le matin, je vais à l'université en bus. Les cours commencent à neuf heures. Le soir, je travaille dans un café de dix-huit heures à vingt-deux heures. Le vendredi, je ne travaille pas : je reste avec ma famille.",
@@ -233,12 +234,62 @@ C2:{passage:"Il y a, dans certaines œuvres tardives, une économie de moyens qu
  ["Choisissez la reformulation la plus précise : « le sens se laisse approcher ».",["Le sens est immédiatement évident.","Le sens ne se donne pas d'emblée ; on s'en approche progressivement.","Le sens est absent du texte.","Le lecteur doit inventer n'importe quel sens."],1,"إعادة صياغة تحفظ التدرج وعدم الانكشاف الفوري.",'writing'],
  ["Dans « une justesse que nulle démonstration n'aurait atteinte », le conditionnel passé exprime :",["un fait certain et accompli","une hypothèse contrefactuelle","un ordre atténué","un futur proche"],1,"فرضية مضادة للواقع: برهان لم يكن ليبلغ تلك الدقة.",'grammar']]}
 };
+/* Fairness: alternate placement form B, same shape/calibration as
+   PLACE_BANK (short passage + 2 reading, 4 language-use). Each level
+   independently draws form A or B per attempt, read/lang order is
+   shuffled, option order is shuffled at render, and the listening
+   document was already random — so a retake is not the same fixed
+   36 authored questions again. */
+const PLACE_BANK_B={
+A1:{passage:"Bonjour ! Je m'appelle Lina. J'ai vingt ans et j'habite à Alexandrie avec mon frère. Je suis étudiante en médecine. Le matin, je prends le tram pour aller à l'université. L'après-midi, je travaille à la bibliothèque. Le soir, je dîne avec mon frère et nous regardons un film. Le samedi, je vais au marché avec ma mère.",
+ read:[["Comment Lina va-t-elle à l'université ?",["En tram","En bus","À pied","En voiture"],0,"النص يقول إنها تأخذ الترام صباحًا."],
+ ["Que fait Lina le samedi ?",["Elle travaille à la bibliothèque","Elle va au marché avec sa mère","Elle regarde un film","Elle va à l'université"],1,"يوم السبت تذهب إلى السوق مع أمها."]],
+ lang:[["Tu ___ français ?",["parle","parles","parlent","parlons"],1,"مع tu نستخدم parles.",'grammar'],
+ ["Il y a ___ livre sur la table.",["un","une","des","de la"],0,"livre مذكر مفرد: un livre.",'grammar'],
+ ["Nous habitons ___ Caire.",["au","à la","aux","en"],0,"Le Caire مذكر: au Caire.",'grammar'],
+ ["Choisissez le message correct pour un professeur :",["Bonjour Monsieur, je suis absent demain. Merci.","Salut ! Demain, moi je viens pas, d'accord ?","Demain je pas venir, ok ? Tu comprends ?","Monsieur, moi absent demain, voilà, salut."],0,"هذه الصياغة المهذبة والصحيحة.",'writing']]},
+A2:{passage:"Samedi dernier, Omar a pris le train pour aller chez son cousin à Tanta. Pendant le voyage, il lisait un roman quand le contrôleur est arrivé. Omar a cherché son billet partout, mais il l'avait oublié à la maison. Heureusement, il avait une photo du billet sur son téléphone, et le contrôleur l'a acceptée. À l'arrivée, son cousin l'attendait à la gare avec un grand sourire.",
+ read:[["Pourquoi Omar a-t-il cherché son billet partout ?",["Le contrôleur voulait le voir","Il voulait changer de place","Son cousin le lui avait demandé","Il avait perdu son téléphone"],0,"المفتش وصل وطلب التذكرة."],
+ ["Comment le problème a-t-il été résolu ?",["Il a acheté un nouveau billet plein tarif","Le contrôleur a accepté la photo du billet","Son cousin a payé le billet à sa place","Il est descendu du train avant Tanta"],1,"المفتش قبل صورة التذكرة على الهاتف."]],
+ lang:[["Quand nous étions enfants, nous ___ souvent chez nos grands-parents.",["allons","allions","irons","aller"],1,"عادة في الماضي: imparfait — nous allions.",'grammar'],
+ ["Tu as vu ce film ? — Oui, je ___ ai vu hier.",["l'","y","en","lui"],0,"l' تعود على ce film: je l'ai vu.",'grammar'],
+ ["Elle téléphone à sa mère tous les jours. Elle ___ téléphone le soir.",["lui","la","le","y"],0,"téléphoner à quelqu'un: ضميرها lui.",'grammar'],
+ ["Choisissez la phrase qui raconte correctement un souvenir :",["Quand j'étais petit, je jouais dans la rue avec mes amis.","Quand j'étais petit, je jouerai dans la rue demain.","Petit, je joue hier dans la rue avec mes amis.","Je suis petit et je jouais demain dans la rue."],0,"imparfait لعادة في الماضي: je jouais.",'writing']]},
+B1:{passage:"De plus en plus de jeunes choisissent de travailler à l'étranger pendant un an avant de commencer leurs études. Selon une enquête récente, ils cherchent surtout à améliorer leur niveau de langue et à découvrir une autre culture. Cependant, certains reviennent déçus : le travail est parfois fatigant et le salaire permet à peine de vivre. Les spécialistes conseillent donc de bien préparer son départ et de garder un objectif précis.",
+ read:[["Pourquoi beaucoup de jeunes partent-ils travailler à l'étranger ?",["Pour gagner beaucoup d'argent rapidement","Pour améliorer leur langue et découvrir une culture","Pour éviter de faire des études ensuite","Pour travailler moins que dans leur pays"],1,"هدفهم تحسين اللغة واكتشاف ثقافة أخرى."],
+ ["Que conseillent les spécialistes ?",["De ne jamais partir travailler à l'étranger","De préparer son départ et d'avoir un objectif précis","De choisir uniquement le travail le mieux payé","De partir sans aucun plan et de voir sur place"],1,"ينصحون بتحضير السفر وهدف واضح."]],
+ lang:[["Le projet ___ nous travaillons sera présenté vendredi.",["que","qui","sur lequel","dont"],2,"travailler sur un projet: sur lequel.",'grammar'],
+ ["Il est possible qu'elle ___ en retard.",["est","soit","sera","était hier"],1,"بعد il est possible que يأتي subjonctif: soit.",'grammar'],
+ ["Si tu étudiais régulièrement, tu ___ de meilleurs résultats.",["auras","aurais","as eu","aies"],1,"si + imparfait يقابله conditionnel: tu aurais.",'grammar'],
+ ["Choisissez la formulation la plus claire pour exprimer un désaccord poli :",["Je ne suis pas tout à fait d'accord, car les chiffres montrent autre chose.","Tu as tort, c'est tout, pas besoin d'expliquer.","Moi je dis non, voilà, et c'est comme ça.","C'est faux parce que je le dis, tout simplement."],0,"اختلاف مهذب مع تعليل واضح.",'writing']]},
+B2:{passage:"Les villes qui ont développé les pistes cyclables constatent une baisse sensible de la pollution, mais le débat reste vif. Les commerçants craignent de perdre des clients si les places de stationnement disparaissent, tandis que les associations de cyclistes réclament des itinéraires continus et sûrs. En réalité, les études montrent que les clients à vélo dépensent autant que les automobilistes, simplement plus souvent. Le vrai enjeu est donc de repenser le partage de l'espace public plutôt que d'opposer les usagers.",
+ read:[["Que craignent les commerçants ?",["De perdre des clients si le stationnement disparaît","De voir la pollution augmenter dans la ville","Que les cyclistes dépensent trop d'argent","Que les pistes cyclables soient trop sûres"],0,"يخشون فقدان الزبائن مع اختفاء أماكن الانتظار."],
+ ["Selon les études citées, les clients à vélo…",["dépensent moins que les automobilistes","dépensent autant, mais plus souvent","ne font presque jamais d'achats en ville","viennent toujours de quartiers très éloignés"],1,"ينفقون المبلغ نفسه لكن على مرات أكثر."]],
+ lang:[["Il est essentiel que les pistes ___ reliées entre elles.",["sont","soient","seront","étaient"],1,"بعد il est essentiel que يأتي subjonctif: soient.",'grammar'],
+ ["Dans « une baisse sensible », l'adjectif « sensible » signifie :",["fragile et très émotive","nette et clairement perceptible","interdite par la loi","temporaire et sans importance"],1,"هنا sensible تعني واضحة وملحوظة.",'vocab'],
+ ["___ les commerçants protestent, la municipalité maintient son plan.",["Même si","Afin que","Pour que","Avant que"],0,"même si + indicatif للتنازل الواقعي.",'grammar'],
+ ["Choisissez la reformulation la plus fidèle : « Repenser le partage de l'espace public. »",["Réorganiser la façon dont l'espace de la ville est partagé entre tous.","Supprimer complètement l'espace public des villes.","Réserver tout l'espace de la ville aux voitures.","Interdire les vélos dans le centre des villes."],0,"إعادة تنظيم تقاسم فضاء المدينة بين الجميع.",'writing']]},
+C1:{passage:"On présente souvent l'intelligence artificielle comme une menace pour l'emploi, mais cette lecture binaire masque une réalité plus nuancée. Certes, certaines tâches répétitives disparaissent ; toutefois, de nouveaux métiers émergent, qui exigent jugement, créativité et relation humaine. Le risque principal n'est donc pas la disparition du travail, mais une transition mal accompagnée, où les salariés les moins qualifiés supporteraient seuls le coût du changement. Encore faut-il que les politiques de formation soient à la hauteur de cette mutation.",
+ read:[["Quelle est la thèse de l'auteur ?",["L'intelligence artificielle va supprimer tout le travail","Le danger est une transition mal accompagnée, pas la fin du travail","Les nouveaux métiers sont inutiles et sans avenir","La formation des salariés ne sert strictement à rien"],1,"الخطر انتقال غير مصحوب جيدًا لا نهاية العمل."],
+ ["Qui risque de supporter seul le coût du changement ?",["Les dirigeants des grandes entreprises","Les salariés les moins qualifiés","Les créateurs de logiciels d'IA","Les clients des entreprises concernées"],1,"الموظفون الأقل تأهيلًا هم الأكثر عرضة."]],
+ lang:[["Si la formation avait été financée plus tôt, la transition ___ plus douce.",["serait","aurait été","sera","est hier"],1,"شرط في الماضي: conditionnel passé.",'grammar'],
+ ["Les salariés, ___ beaucoup craignent pour leur poste, demandent des garanties.",["dont","desquels","auxquels","par lesquels hier"],0,"dont beaucoup تركيب صحيح.",'grammar'],
+ ["Dans le texte, « à la hauteur de cette mutation » signifie :",["au niveau exigé par cette mutation","physiquement au-dessus de cette mutation","en retard sur cette mutation","à côté de cette mutation, sans lien"],0,"أي في مستوى ما يتطلبه هذا التحول.",'vocab'],
+ ["Choisissez la phrase au registre le plus soutenu et correcte :",["Il serait illusoire de réduire cette mutation à une simple question d'outils.","Faut pas croire que la technique, ça règle tout.","La technique c'est bien, point final, voilà.","On change plein de trucs et ça suffit, non ?"],0,"صياغة رفيعة وصحيحة.",'writing']]},
+C2:{passage:"Il est des silences qui en disent plus long que les discours. Dans le roman, le personnage central se tait au moment même où l'on attendrait une confession, et ce refus de parler devient le véritable événement du récit. L'auteur ne cherche pas à ménager un effet de suspense ; il suggère plutôt que certaines vérités ne se laissent pas formuler sans être trahies. Le lecteur, privé d'explication, doit alors habiter cette incertitude et y découvrir, paradoxalement, la forme la plus juste de la compréhension.",
+ read:[["Pourquoi le personnage se tait-il, selon l'analyse ?",["Pour créer un effet de suspense facile","Parce que certaines vérités seraient trahies en étant formulées","Parce qu'il a oublié ce qu'il devait dire","Pour punir le lecteur de sa curiosité"],1,"بعض الحقائق تُخان إذا صيغت بالكلمات."],
+ ["Que doit accepter le lecteur selon le texte ?",["Une explication complète et définitive","L'incertitude comme voie de compréhension","L'absence totale de récit et de sens","Une confession finale du personnage"],1,"قبول عدم اليقين طريقًا للفهم."]],
+ lang:[["Bien qu'il ___ la vérité, il préféra se taire.",["eût compris","comprendra","comprend hier","a compris demain"],0,"subjonctif plus-que-parfait في سجل أدبي رفيع.",'grammar'],
+ ["« Ménager un effet de suspense » signifie ici :",["préparer habilement un effet d'attente","économiser de l'argent sur un effet","éviter complètement tout effet de récit","répéter le même effet plusieurs fois"],0,"ménager هنا: تهيئة الأثر بمهارة.",'vocab'],
+ ["Choisissez la reformulation la plus précise : « elles ne se laissent pas formuler sans être trahies ».",["Toute formulation les déformerait inévitablement.","Elles sont faciles à dire clairement et simplement.","Elles n'existent pas vraiment dans le récit.","Il faut les répéter souvent pour les comprendre."],0,"أي صياغة ستشوّهها حتمًا.",'writing'],
+ ["Dans le texte, « paradoxalement » signale :",["une opposition apparente qui révèle une vérité","une certitude mathématique et démontrée","un ordre atténué adressé au lecteur","une simple répétition de la même idée"],0,"تعارض ظاهري يكشف حقيقة.",'vocab']]}
+};
 function placementExercises(){
  const ex=[];
  LEVELS.forEach(lv=>{
-  const b=PLACE_BANK[lv];
-  b.read.forEach((r,i)=>ex.push({q:`<span class="fr" lang="fr">${esc(r[0])}</span>`,options:r[1],answer:r[2],why:r[3],lv,skill:'reading',...(i===0?{passage:b.passage}:{})}));
-  b.lang.forEach(r=>ex.push({q:`<span class="fr" lang="fr">${esc(r[0])}</span>`,options:r[1],answer:r[2],why:r[3],lv,skill:r[4]}));
+  const b=Math.random()<.5?PLACE_BANK[lv]:PLACE_BANK_B[lv];
+  shuffle(b.read.slice()).forEach((r,i)=>ex.push({q:(i?'<span class="muted">نفس النص اللي فوق.</span><br>':'')+`<span class="fr" lang="fr">${esc(r[0])}</span>`,options:r[1],answer:r[2],why:r[3],lv,skill:'reading',...(i===0?{passage:b.passage}:{})}));
+  shuffle(b.lang.slice()).forEach(r=>ex.push({q:`<span class="fr" lang="fr">${esc(r[0])}</span>`,options:r[1],answer:r[2],why:r[3],lv,skill:r[4]}));
   ex.push(...listeningDocExercises(lv,1));
  });
  return ex}

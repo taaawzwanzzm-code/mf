@@ -424,9 +424,9 @@ window.MF_STAGE4=Object.assign(window.MF_STAGE4||{},{
    ]
   },
   "grammar": {
-   "title": "Le subjonctif figé : proverbes, souhaits et formules consacrées",
-   "titleAr": "الـsubjonctif المتجمد: الأمثال والتمنيات والصيغ المأثورة",
-   "when": "فيه صيغ subjonctif عايشة لوحدها من غير que ومن غير فعل رئيسي، لأنها اتجمدت في اللغة: تمني ودعاء (Vive le roi !، Dieu vous garde !، Ainsi soit-il)، وقبول واستسلام (Soit ! = ليكن، موافق)، وتنازل متجمد (advienne que pourra = ليحدث ما يحدث، coûte que coûte = مهما كلف الأمر، vaille que vaille = كيفما كان الحال). دي مش قواعد تولّدها بحرية، دي صيغ تحفظها كما هي وتستخدمها في سياقها، وبتدي كلامك نكهة أدبية أو شعبية أصيلة.",
+   "title": "Révision et approfondissement : le subjonctif figé : proverbes, souhaits et formules consacrées",
+   "titleAr": "تعمّق تطبيقي: الـsubjonctif المتجمد — الأمثال والتمنيات والصيغ المأثورة",
+   "when": "مراجعة وتعمّق صريحة: القاعدة دي اتشرحت أول مرة في وحدة 1 من نفس المستوى، وهنا بنثبّتها ونوسّعها في سياق وتركيز جديد، مش قاعدة جديدة من الصفر — لو الأساس مش ثابت ارجع لوحدة 1 الأول. فيه صيغ subjonctif عايشة لوحدها من غير que ومن غير فعل رئيسي، لأنها اتجمدت في اللغة: تمني ودعاء (Vive le roi !، Dieu vous garde !، Ainsi soit-il)، وقبول واستسلام (Soit ! = ليكن، موافق)، وتنازل متجمد (advienne que pourra = ليحدث ما يحدث، coûte que coûte = مهما كلف الأمر، vaille que vaille = كيفما كان الحال). دي مش قواعد تولّدها بحرية، دي صيغ تحفظها كما هي وتستخدمها في سياقها، وبتدي كلامك نكهة أدبية أو شعبية أصيلة.",
    "form": "الصيغ الأساسية: Vive + اسم (invariable: Vive les vacances !)؛ Soit ! لوحدها للقبول، وsoit... soit... للاختيار؛ Advienne que pourra (من advenir)؛ Coûte que coûte؛ Vaille que vaille (من valoir)؛ Plaise à Dieu que + subjonctif؛ Fasse le ciel que + subjonctif؛ Que + subjonctif للتمني: Que la fête commence !؛ وAinsi soit-il ختام دعاء. لاحظ غياب الفاعل الضميري وغياب que في أغلبها.",
    "examples": [
     {
@@ -768,9 +768,9 @@ window.MF_STAGE4=Object.assign(window.MF_STAGE4||{},{
    ]
   },
   "grammar": {
-   "title": "Le passé simple et le passé antérieur (approfondissement)",
-   "titleAr": "الماضي البسيط والماضي الأسبق بعمق: الدقة القضائية والتاريخية",
-   "when": "الـpassé simple زمن السرد المكتوب المنقطع عن الحاضر: أحداث متتابعة مكتملة في رواية أو تأريخ أو حيثيات حكم قديم (il entra, il plaida, la cour rendit sa sentence). والـimparfait للخلفية والوصف. أما الـpassé antérieur فبيعبّر عن حدث خلص مباشرة قبل حدث تاني في الـpassé simple، وبييجي بعد quand, lorsque, dès que, aussitôt que, après que: Quand le greffier eut achevé le procès-verbal, le procureur prit la parole. في الكلام اليومي بيحل الـpassé composé محل الاتنين، لكن قراءة الأدب والقضاء والتاريخ مستحيلة من غيرهم.",
+   "title": "Révision et approfondissement : le passé simple et le passé antérieur",
+   "titleAr": "مراجعة وتعمّق: الماضي البسيط والماضي الأسبق — الدقة القضائية والتاريخية",
+   "when": "مراجعة وتعمّق صريحة: القاعدة دي اتشرحت أول مرة في وحدة 2 من نفس المستوى، وهنا بنثبّتها ونوسّعها في سياق وتركيز جديد، مش قاعدة جديدة من الصفر — لو الأساس مش ثابت ارجع لوحدة 2 الأول. الـpassé simple زمن السرد المكتوب المنقطع عن الحاضر: أحداث متتابعة مكتملة في رواية أو تأريخ أو حيثيات حكم قديم (il entra, il plaida, la cour rendit sa sentence). والـimparfait للخلفية والوصف. أما الـpassé antérieur فبيعبّر عن حدث خلص مباشرة قبل حدث تاني في الـpassé simple، وبييجي بعد quand, lorsque, dès que, aussitôt que, après que: Quand le greffier eut achevé le procès-verbal, le procureur prit la parole. في الكلام اليومي بيحل الـpassé composé محل الاتنين، لكن قراءة الأدب والقضاء والتاريخ مستحيلة من غيرهم.",
    "form": "passé simple: أفعال -er على -ai/-as/-a/-âmes/-âtes/-èrent (plaida, rendirent من rendre على -is/-it/-irent)، وشواذ تحفظ: être→fut, avoir→eut, faire→fit, venir→vint, tenir→tint, devoir→dut, pouvoir→put, savoir→sut, voir→vit, dire→dit, écrire→écrivit. passé antérieur = passé simple من avoir/être + participe passé: il eut signé, elle fut partie. وبعد après que دايمًا indicatif، مش subjonctif.",
    "examples": [
     {
@@ -1107,9 +1107,9 @@ window.MF_STAGE4=Object.assign(window.MF_STAGE4||{},{
    ]
   },
   "grammar": {
-   "title": "L’inversion stylistique (approfondissement)",
-   "titleAr": "القلب الأسلوبي بعمق: الأسلوب الافتتاحي",
-   "when": "القلب بعد ظروف معينة في أول الجملة علامة أسلوب مكتوب رصين، خصوصًا في الافتتاحيات: Peut-être le gouvernement reculera-t-il. / Sans doute faudra-t-il vérifier. / À peine l’édition spéciale avait-elle commencé que le démenti tombait. / Ainsi s’achève le battage médiatique. / Aussi convient-il de rester prudent (aussi = donc هنا). وكمان قلب الإسناد في الحوار المنقول: « C’est faux, affirme le lanceur d’alerte. » وفي الجمل النسبية والأسلوب الأدبي بييجي الفاعل بعد الفعل لإيقاع معين. في الكلام العادي، peut-être que + ترتيب طبيعي هو الشائع.",
+   "title": "Révision et approfondissement : l’inversion stylistique",
+   "titleAr": "مراجعة وتعمّق: القلب الأسلوبي — الأسلوب الافتتاحي",
+   "when": "مراجعة وتعمّق صريحة: القاعدة دي اتشرحت أول مرة في وحدة 3 من نفس المستوى، وهنا بنثبّتها ونوسّعها في سياق وتركيز جديد، مش قاعدة جديدة من الصفر — لو الأساس مش ثابت ارجع لوحدة 3 الأول. القلب بعد ظروف معينة في أول الجملة علامة أسلوب مكتوب رصين، خصوصًا في الافتتاحيات: Peut-être le gouvernement reculera-t-il. / Sans doute faudra-t-il vérifier. / À peine l’édition spéciale avait-elle commencé que le démenti tombait. / Ainsi s’achève le battage médiatique. / Aussi convient-il de rester prudent (aussi = donc هنا). وكمان قلب الإسناد في الحوار المنقول: « C’est faux, affirme le lanceur d’alerte. » وفي الجمل النسبية والأسلوب الأدبي بييجي الفاعل بعد الفعل لإيقاع معين. في الكلام العادي، peut-être que + ترتيب طبيعي هو الشائع.",
    "form": "قلب بسيط: ظرف + فعل + ضمير فاعل بشرطة (peut-être viendra-t-il ?، مع -t- بين صوتين متحركين). قلب مركّب: ظرف + اسم فاعل + فعل + ضمير (peut-être le ministre viendra-t-il). ظروف تفرضه أو تفضّله: peut-être, sans doute, à peine... que, aussi (=donc), ainsi, en vain, du moins, toujours est-il que. ولاحظ: à peine + plus-que-parfait مقلوب + que + passé simple/composé. وpeut-être que ما بيجيش بعدها قلب.",
    "examples": [
     {
@@ -1448,9 +1448,9 @@ window.MF_STAGE4=Object.assign(window.MF_STAGE4||{},{
    ]
   },
   "grammar": {
-   "title": "Les phrases nominales (approfondissement)",
-   "titleAr": "الجمل الاسمية بعمق: التكثيف والعناوين والأسلوب البرقي",
-   "when": "الجملة الاسمية بتستغنى عن الفعل المصرّف وبتقدّم صورة أو حكمًا مكثفًا: Silence absolu. Nuit profonde, étoiles innombrables. في العناوين الصحفية: « Victoire éclatante des Bleus », « Hausse historique des prix ». وفي الأسلوب البرقي والملاحظات: « Arrivée demain. Réunion reportée. » وفي الأدب، بتقطع الإيقاع وبتفرض صورة: « Un cri. Puis le silence. » قوتها في الحذف: القارئ بيكمّل الفعل بنفسه، فبيشارك في المعنى. خطرها الغموض لو كترت أو غاب السياق.",
+   "title": "Révision et approfondissement : les phrases nominales",
+   "titleAr": "مراجعة وتعمّق: الجمل الاسمية — التكثيف والعناوين والأسلوب البرقي",
+   "when": "مراجعة وتعمّق صريحة: القاعدة دي اتشرحت أول مرة في وحدة 4 من نفس المستوى، وهنا بنثبّتها ونوسّعها في سياق وتركيز جديد، مش قاعدة جديدة من الصفر — لو الأساس مش ثابت ارجع لوحدة 4 الأول. الجملة الاسمية بتستغنى عن الفعل المصرّف وبتقدّم صورة أو حكمًا مكثفًا: Silence absolu. Nuit profonde, étoiles innombrables. في العناوين الصحفية: « Victoire éclatante des Bleus », « Hausse historique des prix ». وفي الأسلوب البرقي والملاحظات: « Arrivée demain. Réunion reportée. » وفي الأدب، بتقطع الإيقاع وبتفرض صورة: « Un cri. Puis le silence. » قوتها في الحذف: القارئ بيكمّل الفعل بنفسه، فبيشارك في المعنى. خطرها الغموض لو كترت أو غاب السياق.",
    "form": "البنية: اسم (+ صفة/مضاف) من غير فعل مصرّف، وغالبًا بنقطة مستقلة. صورها: عنوان (Chute brutale des températures)، تعجب اسمي (Quelle pulchritude !)، تعداد صوري (Des livres, des lettres, des souvenirs)، مصدر في العناوين والتعليمات (Ne pas obscurcir le débat)، واسم مفعول/صفة خبرية في البرقيات (Réunion annulée). التسمية (nominalisation) قريبتها: تحويل الفعل لاسم (la chute des prix بدل les prix chutent) لتكثيف رسمي.",
    "examples": [
     {
@@ -1789,9 +1789,9 @@ window.MF_STAGE4=Object.assign(window.MF_STAGE4||{},{
    ]
   },
   "grammar": {
-   "title": "La négation littéraire et le ne explétif (approfondissement)",
-   "titleAr": "النفي الأدبي والـne الزائدة بعمق",
-   "when": "النفي الأدبي بيستبدل pas بأدوات أدق: ne...point نفي قوي قديم (je ne sais point)، ne...guère يعني بالكاد/قليلًا جدًا (il ne reste guère de foin = ما فاضلش غير قليل)، ne...nullement إطلاقًا وبأسلوب رصين، ne...nul/aucun + اسم (nulle brebis ne manquait)، وne لوحدها في صيغ محفوظة (je ne sais, n’importe, si je ne me trompe, je ne puis). أما الـne explétif فبيظهر بعد craindre que, de peur que, avant que, à moins que, empêcher que — وهو ما بينفيش أصلًا، بل علامة أسلوب رصين: Je crains que le sanglier ne revienne (خايف إنه يرجع). حذفه في الكلام العادي مقبول، ووجوده في المكتوب الرصين متوقع.",
+   "title": "Révision et approfondissement : la négation littéraire et le ne explétif",
+   "titleAr": "مراجعة وتعمّق: النفي الأدبي والـne الزائدة",
+   "when": "مراجعة وتعمّق صريحة: القاعدة دي اتشرحت أول مرة في وحدة 5 من نفس المستوى، وهنا بنثبّتها ونوسّعها في سياق وتركيز جديد، مش قاعدة جديدة من الصفر — لو الأساس مش ثابت ارجع لوحدة 5 الأول. النفي الأدبي بيستبدل pas بأدوات أدق: ne...point نفي قوي قديم (je ne sais point)، ne...guère يعني بالكاد/قليلًا جدًا (il ne reste guère de foin = ما فاضلش غير قليل)، ne...nullement إطلاقًا وبأسلوب رصين، ne...nul/aucun + اسم (nulle brebis ne manquait)، وne لوحدها في صيغ محفوظة (je ne sais, n’importe, si je ne me trompe, je ne puis). أما الـne explétif فبيظهر بعد craindre que, de peur que, avant que, à moins que, empêcher que — وهو ما بينفيش أصلًا، بل علامة أسلوب رصين: Je crains que le sanglier ne revienne (خايف إنه يرجع). حذفه في الكلام العادي مقبول، ووجوده في المكتوب الرصين متوقع.",
    "form": "ne...point (أقوى/أقدم من pas)؛ ne...guère = presque pas؛ ne...nullement = pas du tout (رصين)؛ ne...nul(le)/aucun(e) + اسم؛ ne...que حصر مش نفي (il ne reste que deux brebis = فاضل نعجتين بس). ne explétif: craindre que + ne + subjonctif، avant que + ne + subjonctif، à moins que + ne + subjonctif، de peur que + ne + subjonctif — والمعنى إيجابي رغم ne. ولو عايز تنفي فعلًا بعد craindre، لازم pas: je crains qu’il ne vienne pas (خايف إنه ما يجيش).",
    "examples": [
     {

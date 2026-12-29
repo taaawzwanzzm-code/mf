@@ -98,9 +98,9 @@ window.MF_STAGE3=Object.assign(window.MF_STAGE3||{},{
 "chef-d’œuvre":["/ʃɛ dœvʁ/","Ce film est un chef-d’œuvre du cinéma égyptien.","الفيلم ده تحفة من تحف السينما المصرية."]
 },
 "grammar":{
-"title":"Le conditionnel présent (approfondissement)",
-"titleAr":"الشرطي الحاضر بعمق: اقتراح ونصيحة وتمنّي وخبر غير مؤكد",
-"when":"بنستخدمه للاقتراح المهذب (On pourrait visiter ce musée ?)، والنصيحة (Tu devrais lire ce roman)، والتمنّي (J’aimerais voir cette pièce)، والعتاب الخفيف (Tu pourrais faire attention !)، وفي الصحافة لمعلومة غير مؤكدة (Le musée fermerait en août = يُقال إنه هيقفل). وبعد si + imparfait في النتيجة الافتراضية.",
+"title":"Révision et approfondissement : le conditionnel présent",
+"titleAr":"مراجعة وتعمّق: الشرطي الحاضر — اقتراح ونصيحة وخبر غير مؤكد",
+"when":"مراجعة وتعمّق صريحة: القاعدة دي اتشرحت أول مرة في وحدة 1 من نفس المستوى، وهنا بنثبّتها ونوسّعها في سياق وتركيز جديد، مش قاعدة جديدة من الصفر — لو الأساس مش ثابت ارجع لوحدة 1 الأول. بنستخدمه للاقتراح المهذب (On pourrait visiter ce musée ?)، والنصيحة (Tu devrais lire ce roman)، والتمنّي (J’aimerais voir cette pièce)، والعتاب الخفيف (Tu pourrais faire attention !)، وفي الصحافة لمعلومة غير مؤكدة (Le musée fermerait en août = يُقال إنه هيقفل). وبعد si + imparfait في النتيجة الافتراضية.",
 "form":"أساس المستقبل (المصدر، والشاذ: être → ser-، avoir → aur-، aller → ir-، faire → fer-، pouvoir → pourr-، vouloir → voudr-، devoir → devr-، savoir → saur-، venir → viendr-، voir → verr-) + نهايات imparfait: je -ais، tu -ais، il -ait، nous -ions، vous -iez، ils -aient. مثال: visiter → je visiterais / pouvoir → nous pourrions.",
 "examples":[
 {"t":"On pourrait aller voir l’exposition samedi, si tu es libre.","ar":"ممكن نروح نشوف المعرض يوم السبت، لو إنت فاضي."},
@@ -175,9 +175,9 @@ window.MF_STAGE3=Object.assign(window.MF_STAGE3||{},{
 "explorer":["/ɛks.plɔ.ʁe/","Nous avons exploré les ruelles de la vieille ville.","استكشفنا أزقة المدينة القديمة."]
 },
 "grammar":{
-"title":"Les hypothèses avec si (approfondissement)",
-"titleAr":"الفرضيات بـ si بعمق: الأنواع التلاتة وروابط الشرط",
-"when":"النوع الأول فرضية حقيقية ممكنة: Si tu réserves tôt, tu paieras moins cher. النوع التاني خيالي أو غير واقعي دلوقتي: Si j’étais riche, je voyagerais partout. النوع التالت ندم على الماضي: Si j’avais pris ce vol, je serais arrivé hier. وروابط تانية: au cas où + conditionnel (احتياطًا لو)، sauf si + indicatif (إلا لو)، à condition que + subjonctif (بشرط إن).",
+"title":"Révision et approfondissement : les hypothèses avec si",
+"titleAr":"مراجعة وتعمّق: الفرضيات بـ si — الأنواع التلاتة وروابط الشرط",
+"when":"مراجعة وتعمّق صريحة: القاعدة دي اتشرحت أول مرة في وحدة 2 من نفس المستوى، وهنا بنثبّتها ونوسّعها في سياق وتركيز جديد، مش قاعدة جديدة من الصفر — لو الأساس مش ثابت ارجع لوحدة 2 الأول. النوع الأول فرضية حقيقية ممكنة: Si tu réserves tôt, tu paieras moins cher. النوع التاني خيالي أو غير واقعي دلوقتي: Si j’étais riche, je voyagerais partout. النوع التالت ندم على الماضي: Si j’avais pris ce vol, je serais arrivé hier. وروابط تانية: au cas où + conditionnel (احتياطًا لو)، sauf si + indicatif (إلا لو)، à condition que + subjonctif (بشرط إن).",
 "form":"1) Si + présent → futur / impératif / présent. 2) Si + imparfait → conditionnel présent. 3) Si + plus-que-parfait (avait/était + participe passé) → conditionnel passé (aurais/serais + participe passé). au cas où + conditionnel: Au cas où tu serais en retard, appelle-moi. sauf si + indicatif: Je pars demain, sauf s’il pleut. à condition que + subjonctif: Tu peux venir, à condition que tu réserves ton billet.",
 "examples":[
 {"t":"Si l’avion décolle à l’heure, nous arriverons avant la nuit.","ar":"لو الطيارة أقلعت في معادها، هنوصل قبل الليل."},
@@ -252,9 +252,9 @@ window.MF_STAGE3=Object.assign(window.MF_STAGE3||{},{
 "volonté":["/vɔ.lɔ̃.te/","Avec de la volonté, tout devient possible.","بالإرادة، كل حاجة بتبقى ممكنة."]
 },
 "grammar":{
-"title":"Le subjonctif (approfondissement)",
-"titleAr":"الـ subjonctif بعمق: الهدف والوقت والتنازل والشرط",
-"when":"بنستخدمه بعد روابط: pour que / afin que (هدف، فاعلين مختلفين)، avant que (قبل ما)، bien que / quoique (رغم إن)، jusqu’à ce que (لحد ما)، à condition que (بشرط إن)، sans que (من غير ما). لكن بعد espérer que بنستخدم indicatif/futur لأنه أمل واقعي: J’espère que tu viendras.",
+"title":"Révision et approfondissement : le subjonctif",
+"titleAr":"مراجعة وتعمّق: الـ subjonctif — الهدف والوقت والتنازل والشرط",
+"when":"مراجعة وتعمّق صريحة: القاعدة دي اتشرحت أول مرة في وحدة 3 من نفس المستوى، وهنا بنثبّتها ونوسّعها في سياق وتركيز جديد، مش قاعدة جديدة من الصفر — لو الأساس مش ثابت ارجع لوحدة 3 الأول. بنستخدمه بعد روابط: pour que / afin que (هدف، فاعلين مختلفين)، avant que (قبل ما)، bien que / quoique (رغم إن)، jusqu’à ce que (لحد ما)، à condition que (بشرط إن)، sans que (من غير ما). لكن بعد espérer que بنستخدم indicatif/futur لأنه أمل واقعي: J’espère que tu viendras.",
 "form":"من جذر ils في المضارع + e / es / e / ions / iez / ent: parler → que je parle, que nous parlions. الشاذ المهم: être → que je sois، avoir → que j’aie، faire → que je fasse، pouvoir → que je puisse، savoir → que je sache، aller → que j’aille، vouloir → que je veuille. نفس الفاعل: pour / afin de + مصدر، وavant de + مصدر.",
 "examples":[
 {"t":"Je mets de l’argent de côté pour que mes enfants puissent étudier.","ar":"بحوّش فلوس عشان ولادي يقدروا يدرسوا."},
@@ -329,9 +329,9 @@ window.MF_STAGE3=Object.assign(window.MF_STAGE3||{},{
 "visite du logement":["/vi.zit dy lɔʒ.mɑ̃/","La visite du logement aura lieu samedi à dix heures.","معاينة الشقة هتبقى يوم السبت الساعة عشرة."]
 },
 "grammar":{
-"title":"Les pronoms relatifs composés (approfondissement)",
-"titleAr":"الضمائر النسبية المركبة بعمق: lequel وce qui / ce que / ce dont",
-"when":"بعد حرف جر + شيء بنستخدم lequel / laquelle / lesquels / lesquelles حسب جنس وعدد الاسم: le bureau sur lequel...، la chaise sur laquelle... ومع الأشخاص بعد حرف جر بنفضّل qui: la personne avec qui je vis. وdont بتعوّض de + اسم: le logement dont je parle. وce qui (فاعل)، ce que (مفعول)، ce dont (مع de)، ce à quoi (مع à).",
+"title":"Révision et approfondissement : les pronoms relatifs composés",
+"titleAr":"مراجعة وتعمّق: الضمائر النسبية المركبة — lequel وce qui / ce que / ce dont",
+"when":"مراجعة وتعمّق صريحة: القاعدة دي اتشرحت أول مرة في وحدة 4 من نفس المستوى، وهنا بنثبّتها ونوسّعها في سياق وتركيز جديد، مش قاعدة جديدة من الصفر — لو الأساس مش ثابت ارجع لوحدة 4 الأول. بعد حرف جر + شيء بنستخدم lequel / laquelle / lesquels / lesquelles حسب جنس وعدد الاسم: le bureau sur lequel...، la chaise sur laquelle... ومع الأشخاص بعد حرف جر بنفضّل qui: la personne avec qui je vis. وdont بتعوّض de + اسم: le logement dont je parle. وce qui (فاعل)، ce que (مفعول)، ce dont (مع de)، ce à quoi (مع à).",
 "form":"lequel (مذكر مفرد)، laquelle (مؤنث مفرد)، lesquels (مذكر جمع)، lesquelles (مؤنث جمع). اندماجات: à + lequel = auquel، à laquelle، auxquels، auxquelles. de + lequel = duquel، de laquelle، desquels، desquelles. أمثلة: l’appartement dans lequel je vis / la ville à laquelle je pense / ce dont j’ai besoin, c’est de calme.",
 "examples":[
 {"t":"L’immeuble dans lequel nous habitons est très calme.","ar":"العمارة اللي ساكنين فيها هادية جدًا."},
@@ -406,9 +406,9 @@ window.MF_STAGE3=Object.assign(window.MF_STAGE3||{},{
 "carte vitale":["/kaʁt vi.tal/","Présentez votre carte vitale chez le médecin.","قدّم بطاقة التأمين الصحي عند الدكتور."]
 },
 "grammar":{
-"title":"Le discours rapporté (approfondissement)",
-"titleAr":"الكلام المنقول بعمق: أسئلة وأوامر ومؤشرات زمن",
-"when":"بننقل كلام حد تاني: الخبر بـ que، والسؤال بنعم/لا بـ si، وأسئلة qu’est-ce que / qu’est-ce qui بتبقى ce que / ce qui، وأسئلة où / quand / comment بتفضل زي ما هي من غير قلب ترتيب، والأمر بـ de + مصدر (de ne pas + مصدر للنفي). لو فعل النقل في الحاضر، الأزمنة مبتتغيرش.",
+"title":"Révision et approfondissement : le discours rapporté",
+"titleAr":"مراجعة وتعمّق: الكلام المنقول — أسئلة وأوامر ومؤشرات زمن",
+"when":"مراجعة وتعمّق صريحة: القاعدة دي اتشرحت أول مرة في وحدة 5 من نفس المستوى، وهنا بنثبّتها ونوسّعها في سياق وتركيز جديد، مش قاعدة جديدة من الصفر — لو الأساس مش ثابت ارجع لوحدة 5 الأول. بننقل كلام حد تاني: الخبر بـ que، والسؤال بنعم/لا بـ si، وأسئلة qu’est-ce que / qu’est-ce qui بتبقى ce que / ce qui، وأسئلة où / quand / comment بتفضل زي ما هي من غير قلب ترتيب، والأمر بـ de + مصدر (de ne pas + مصدر للنفي). لو فعل النقل في الحاضر، الأزمنة مبتتغيرش.",
 "form":"فعل نقل في الماضي → présent يبقى imparfait، passé composé يبقى plus-que-parfait، futur يبقى conditionnel. مؤشرات الزمن: aujourd’hui → ce jour-là، demain → le lendemain، hier → la veille، maintenant → à ce moment-là، ici → là. مثال: «Viens demain !» → Il m’a dit de venir le lendemain. / «Tu as ton passeport ?» → Il m’a demandé si j’avais mon passeport.",
 "examples":[
 {"t":"Le fonctionnaire m’a demandé si mon dossier était complet.","ar":"الموظف سألني إذا كان ملفي كامل."},

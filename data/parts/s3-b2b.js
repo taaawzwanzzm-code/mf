@@ -420,9 +420,9 @@ window.MF_STAGE3=Object.assign(window.MF_STAGE3||{},{
    ]
   },
   "grammar": {
-   "title": "Le subjonctif passé (approfondissement)",
-   "titleAr": "الـsubjonctif الماضي بعمق: النقد والتفضيل",
-   "when": "بنستخدمه لما المشاعر أو الشك أو الحكم الشخصي يتكلم عن حدث خلص قبل لحظة الكلام: je doute qu’il ait compris (شك في فهم حصل)، je regrette que le narrateur soit mort. وكمان بعد صيغة التفضيل أو le seul / le premier + que لما الحكم ذوقي شخصي: le plus beau roman que j’aie lu. لو بتقرر حقيقة مؤكدة، الـindicatif ممكن، لكن في النقد الأدبي الـsubjonctif هو المتوقع في الامتحان.",
+   "title": "Révision et approfondissement : le subjonctif passé",
+   "titleAr": "مراجعة وتعمّق: الـsubjonctif الماضي — النقد والتفضيل",
+   "when": "مراجعة وتعمّق صريحة: القاعدة دي اتشرحت أول مرة في وحدة 1 من نفس المستوى، وهنا بنثبّتها ونوسّعها في سياق وتركيز جديد، مش قاعدة جديدة من الصفر — لو الأساس مش ثابت ارجع لوحدة 1 الأول. بنستخدمه لما المشاعر أو الشك أو الحكم الشخصي يتكلم عن حدث خلص قبل لحظة الكلام: je doute qu’il ait compris (شك في فهم حصل)، je regrette que le narrateur soit mort. وكمان بعد صيغة التفضيل أو le seul / le premier + que لما الحكم ذوقي شخصي: le plus beau roman que j’aie lu. لو بتقرر حقيقة مؤكدة، الـindicatif ممكن، لكن في النقد الأدبي الـsubjonctif هو المتوقع في الامتحان.",
    "form": "subjonctif présent من avoir أو être + participe passé: que j’aie lu، que tu aies compris، qu’elle soit partie، que nous soyons arrivés. اختيار المساعد زي الـpassé composé بالظبط، ومع être الـparticipe بيتوافق مع الفاعل: qu’elles soient venues. أزمنة الـsubjonctif من avoir: aie, aies, ait, ayons, ayez, aient؛ ومن être: sois, sois, soit, soyons, soyez, soient.",
    "examples": [
     {
@@ -759,9 +759,9 @@ window.MF_STAGE3=Object.assign(window.MF_STAGE3||{},{
    ]
   },
   "grammar": {
-   "title": "Le conditionnel passé (approfondissement)",
-   "titleAr": "الشرطي الماضي بعمق: فرضية فاتت وخبر غير مؤكد وندم",
-   "when": "ثلاث وظائف: (١) فرضية مستحيلة في الماضي: si + plus-que-parfait → conditionnel passé (لو كنت عرفت، كنت جيت). (٢) خبر غير مؤكد في الصحافة: le satellite aurait détecté... يعني «حسب مصادر، يُقال». (٣) ندم ولوم: j’aurais dû vérifier (كان لازم أتحقق)، tu aurais pu m’aider (كان ممكن تساعدني) — reproche مهذب بس حاد.",
+   "title": "Révision et approfondissement : le conditionnel passé",
+   "titleAr": "مراجعة وتعمّق: الشرطي الماضي — فرضية فاتت وخبر غير مؤكد وندم",
+   "when": "مراجعة وتعمّق صريحة: القاعدة دي اتشرحت أول مرة في وحدة 2 من نفس المستوى، وهنا بنثبّتها ونوسّعها في سياق وتركيز جديد، مش قاعدة جديدة من الصفر — لو الأساس مش ثابت ارجع لوحدة 2 الأول. ثلاث وظائف: (١) فرضية مستحيلة في الماضي: si + plus-que-parfait → conditionnel passé (لو كنت عرفت، كنت جيت). (٢) خبر غير مؤكد في الصحافة: le satellite aurait détecté... يعني «حسب مصادر، يُقال». (٣) ندم ولوم: j’aurais dû vérifier (كان لازم أتحقق)، tu aurais pu m’aider (كان ممكن تساعدني) — reproche مهذب بس حاد.",
    "form": "conditionnel présent من avoir أو être + participe passé: j’aurais fini، elle serait venue. المساعد والتوافق زي الـpassé composé. تركيبة الفرضية: Si + plus-que-parfait (j’avais su)، conditionnel passé (je serais venu). وبعد si ممنوع الـconditionnel تمامًا. للندم: j’aurais aimé / voulu + مصدر، وللّوم: tu aurais dû / pu + مصدر.",
    "examples": [
     {
@@ -1098,9 +1098,9 @@ window.MF_STAGE3=Object.assign(window.MF_STAGE3||{},{
    ]
   },
   "grammar": {
-   "title": "La concordance des temps (approfondissement)",
-   "titleAr": "توافق الأزمنة بعمق: الشرط بأنواعه ونقل الحجج",
-   "when": "في الحجاج لازم زمن النتيجة يناسب زمن الشرط، ولازم تنقل كلام غيرك من غير ما تكسّر التسلسل الزمني. الأنواع: حقيقة/احتمال حقيقي (si + présent → futur أو présent)، فرضية حالية غير حقيقية (si + imparfait → conditionnel présent)، فرضية ماضية مستحيلة (si + plus-que-parfait → conditionnel passé)، ومختلطة: سبب ماضي ونتيجة حاضرة (si + plus-que-parfait → conditionnel présent).",
+   "title": "Révision et approfondissement : la concordance des temps",
+   "titleAr": "مراجعة وتعمّق: توافق الأزمنة — الشرط بأنواعه ونقل الحجج",
+   "when": "مراجعة وتعمّق صريحة: القاعدة دي اتشرحت أول مرة في وحدة 3 من نفس المستوى، وهنا بنثبّتها ونوسّعها في سياق وتركيز جديد، مش قاعدة جديدة من الصفر — لو الأساس مش ثابت ارجع لوحدة 3 الأول. في الحجاج لازم زمن النتيجة يناسب زمن الشرط، ولازم تنقل كلام غيرك من غير ما تكسّر التسلسل الزمني. الأنواع: حقيقة/احتمال حقيقي (si + présent → futur أو présent)، فرضية حالية غير حقيقية (si + imparfait → conditionnel présent)، فرضية ماضية مستحيلة (si + plus-que-parfait → conditionnel passé)، ومختلطة: سبب ماضي ونتيجة حاضرة (si + plus-que-parfait → conditionnel présent).",
    "form": "Si tu travailles, tu réussiras. Si tu travaillais, tu réussirais. Si tu avais travaillé, tu aurais réussi. Si tu avais travaillé hier, tu serais prêt aujourd’hui. وفي النقل بعد فعل ماضي: présent → imparfait، futur → conditionnel présent، passé composé → plus-que-parfait: Il a affirmé qu’il viendrait et qu’il avait déjà réfuté l’objection. والظروف بتتغيّر: demain → le lendemain، hier → la veille.",
    "examples": [
     {
@@ -1436,9 +1436,9 @@ window.MF_STAGE3=Object.assign(window.MF_STAGE3||{},{
    ]
   },
   "grammar": {
-   "title": "Le discours rapporté au passé (approfondissement)",
-   "titleAr": "الكلام المنقول في الماضي بعمق: أسلوب الصحافة",
-   "when": "الصحفي بينقل التصريحات من غير ما يتبناها: بيختار فعل التقديم حسب موقفه — affirmer (تأكيد)، estimer (تقدير/رأي)، reconnaître (اعتراف بنقطة)، prétendre (زعم مشكوك فيه)، annoncer، promettre، avertir. وselon / d’après + مصدر بينسبوا المعلومة لصاحبها وبيحموا الصحفي من تأكيدها.",
+   "title": "Révision et approfondissement : le discours rapporté au passé",
+   "titleAr": "مراجعة وتعمّق: الكلام المنقول في الماضي — أسلوب الصحافة",
+   "when": "مراجعة وتعمّق صريحة: القاعدة دي اتشرحت أول مرة في وحدة 4 من نفس المستوى، وهنا بنثبّتها ونوسّعها في سياق وتركيز جديد، مش قاعدة جديدة من الصفر — لو الأساس مش ثابت ارجع لوحدة 4 الأول. الصحفي بينقل التصريحات من غير ما يتبناها: بيختار فعل التقديم حسب موقفه — affirmer (تأكيد)، estimer (تقدير/رأي)، reconnaître (اعتراف بنقطة)، prétendre (زعم مشكوك فيه)، annoncer، promettre، avertir. وselon / d’après + مصدر بينسبوا المعلومة لصاحبها وبيحموا الصحفي من تأكيدها.",
    "form": "بعد فعل نقل في الماضي: présent → imparfait، passé composé → plus-que-parfait، futur → conditionnel présent. سؤال نعم/لا → si + جملة خبرية، وسؤال بـqui/quand/où بيحتفظ بكلمة السؤال من غير قلب. الأمر → de + مصدر. الظروف: aujourd’hui → ce jour-là، demain → le lendemain، hier → la veille، ici → là، ce matin → ce matin-là. selon/d’après + اسم، ومفيش تغيير زمن بعدهم لأن مفيش فعل منقول.",
    "examples": [
     {
@@ -1776,9 +1776,9 @@ window.MF_STAGE3=Object.assign(window.MF_STAGE3||{},{
    ]
   },
   "grammar": {
-   "title": "La voix passive (approfondissement)",
-   "titleAr": "المبني للمجهول بعمق: الأسلوب المهني وتنويعاته",
-   "when": "في الكتابة المهنية بنستخدم المبني للمجهول لما الحدث أو النتيجة أهم من الفاعل، أو الفاعل مجهول/بديهي: les candidatures ont été examinées. وتنويعات راقية: se voir + مصدر (il s’est vu confier le projet = اتعهّد إليه بالمشروع)، وêtre en train d’être + participe لحدث جاري تحويله (les dossiers sont en train d’être traités)، وبدائل نشطة أخف: on a examiné les candidatures، أو صيغة انعكاسية: ce poste se pourvoit en interne.",
+   "title": "Révision et approfondissement : la voix passive",
+   "titleAr": "مراجعة وتعمّق: المبني للمجهول — الأسلوب المهني وتنويعاته",
+   "when": "مراجعة وتعمّق صريحة: القاعدة دي اتشرحت أول مرة في وحدة 5 من نفس المستوى، وهنا بنثبّتها ونوسّعها في سياق وتركيز جديد، مش قاعدة جديدة من الصفر — لو الأساس مش ثابت ارجع لوحدة 5 الأول. في الكتابة المهنية بنستخدم المبني للمجهول لما الحدث أو النتيجة أهم من الفاعل، أو الفاعل مجهول/بديهي: les candidatures ont été examinées. وتنويعات راقية: se voir + مصدر (il s’est vu confier le projet = اتعهّد إليه بالمشروع)، وêtre en train d’être + participe لحدث جاري تحويله (les dossiers sont en train d’être traités)، وبدائل نشطة أخف: on a examiné les candidatures، أو صيغة انعكاسية: ce poste se pourvoit en interne.",
    "form": "être (في الزمن المطلوب) + participe passé متوافق مع الفاعل الجديد + par/de + الفاعل الأصلي لو ذُكر. par للفاعل اللي عمل الحدث فعلًا، وde مع المشاعر والوصف الثابت: elle est estimée de ses collègues. se voir + مصدر دايمًا بصيغة المصدر بعد voir: elle s’est vu proposer un poste. وêtre en train d’être + participe: le contrat est en train d’être rédigé.",
    "examples": [
     {

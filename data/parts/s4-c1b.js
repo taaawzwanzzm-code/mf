@@ -429,9 +429,9 @@ window.MF_STAGE4=Object.assign(window.MF_STAGE4||{},{
    ]
   },
   "grammar": {
-   "title": "Le subjonctif littéraire et la concordance des temps",
-   "titleAr": "الـsubjonctif الأدبي وتوافق الأزمنة في السرد التاريخي",
-   "when": "في السرد التاريخي والأدبي، الـsubjonctif مش بس présent: لو الحدث المطلوب/المفترض حصل قبل الحدث الرئيسي بنستخدم subjonctif passé (qu’il ait régné, qu’elle se soit effondrée). وفي النصوص الأدبية والتاريخية الراقية بنلاقي subjonctif imparfait وplus-que-parfait (qu’il fût, qu’ils eussent vaincu) لما الفعل الرئيسي في الماضي. روابط بتفرضه: avant que, jusqu’à ce que, bien que, quoique, pour que, sans que, à condition que, de peur que.",
+   "title": "Révision et approfondissement : le subjonctif littéraire et la concordance des temps",
+   "titleAr": "مراجعة وتعمّق: الـsubjonctif الأدبي وتوافق الأزمنة في السرد التاريخي",
+   "when": "مراجعة وتعمّق صريحة: القاعدة دي اتشرحت أول مرة في وحدة 1 من نفس المستوى، وهنا بنثبّتها ونوسّعها في سياق وتركيز جديد، مش قاعدة جديدة من الصفر — لو الأساس مش ثابت ارجع لوحدة 1 الأول. في السرد التاريخي والأدبي، الـsubjonctif مش بس présent: لو الحدث المطلوب/المفترض حصل قبل الحدث الرئيسي بنستخدم subjonctif passé (qu’il ait régné, qu’elle se soit effondrée). وفي النصوص الأدبية والتاريخية الراقية بنلاقي subjonctif imparfait وplus-que-parfait (qu’il fût, qu’ils eussent vaincu) لما الفعل الرئيسي في الماضي. روابط بتفرضه: avant que, jusqu’à ce que, bien que, quoique, pour que, sans que, à condition que, de peur que.",
    "form": "الحاضر: que l’empire s’effondre. الماضي: que l’empire se soit effondré (avoir/être au subjonctif présent + participe passé). الأدبي الناقص: qu’il fût / qu’il régnât / qu’ils vinssent (من passé simple). الأدبي الأسبق: qu’il eût régné. avant que + subjonctif، وفي الأسلوب الراقي ممكن ne زائدة: avant qu’il ne parte. jusqu’à ce que + subjonctif دايمًا. لكن après que + indicatif لأن الحدث وقع فعلًا: après que la république a été proclamée. ونفس الفاعل: avant de + infinitif (avant de conquérir...).",
    "examples": [
     {
@@ -776,9 +776,9 @@ window.MF_STAGE4=Object.assign(window.MF_STAGE4||{},{
    ]
   },
   "grammar": {
-   "title": "Le conditionnel journalistique : l’information non confirmée",
-   "titleAr": "الـconditionnel الصحفي: الخبر غير المؤكد",
-   "when": "في الصحافة الفرنسية، الـconditionnel مش بس للفرضيات: بيُستخدم لنقل معلومة غير مؤكدة أو منسوبة لمصدر من غير ما الصحفي يتحمّل مسؤوليتها. «Le ministre aurait démissionné» معناها: يُقال إنه استقال، لسه مش مؤكد. ده اسمه conditionnel journalistique أو conditionnel de l’information incertaine، وبيظهر مع selon, d’après, aux dires de.",
+   "title": "Révision et approfondissement : le conditionnel journalistique : l’information non confirmée",
+   "titleAr": "مراجعة وتعمّق: الـconditionnel الصحفي — الخبر غير المؤكد",
+   "when": "مراجعة وتعمّق صريحة: القاعدة دي اتشرحت أول مرة في وحدة 2 من نفس المستوى، وهنا بنثبّتها ونوسّعها في سياق وتركيز جديد، مش قاعدة جديدة من الصفر — لو الأساس مش ثابت ارجع لوحدة 2 الأول. في الصحافة الفرنسية، الـconditionnel مش بس للفرضيات: بيُستخدم لنقل معلومة غير مؤكدة أو منسوبة لمصدر من غير ما الصحفي يتحمّل مسؤوليتها. «Le ministre aurait démissionné» معناها: يُقال إنه استقال، لسه مش مؤكد. ده اسمه conditionnel journalistique أو conditionnel de l’information incertaine، وبيظهر مع selon, d’après, aux dires de.",
    "form": "معلومة حالية/مستقبلية غير مؤكدة: conditionnel présent (il serait en fuite, les négociations reprendraient demain). معلومة ماضية غير مؤكدة: conditionnel passé (il aurait été arrêté, elle aurait quitté le pays). أول ما الخبر يتأكد رسميًا، بنرجع للـindicatif: le ministre a démissionné. واحذر الخلط مع الفرضية: Si j’avais le temps, je traduirais ce proverbe (شرط + نتيجة). وفي الشرط ممنوع conditionnel بعد si: si j’aurais غلط دايمًا.",
    "examples": [
     {
@@ -1125,9 +1125,9 @@ window.MF_STAGE4=Object.assign(window.MF_STAGE4||{},{
    ]
   },
   "grammar": {
-   "title": "La mise en relief : c’est... qui/que, ce qui/ce que... c’est",
-   "titleAr": "إبراز العنصر في الجملة: mise en relief",
-   "when": "الـmise en relief بتسلّط الضوء على عنصر واحد في الجملة: الفاعل، المفعول، المكان، الزمان، أو السبب. بدل ما تقول جملة عادية مسطّحة، بتقدّم اللي يهمك: Ce n’est pas le hasard, c’est son inventivité qui a tout changé. أساسية في الحجاج والعروض والكتابة الراقية.",
+   "title": "Révision et approfondissement : la mise en relief : c’est... qui/que, ce qui/ce que... c’est",
+   "titleAr": "مراجعة وتعمّق: إبراز العنصر في الجملة — mise en relief",
+   "when": "مراجعة وتعمّق صريحة: القاعدة دي اتشرحت أول مرة في وحدة 3 من نفس المستوى، وهنا بنثبّتها ونوسّعها في سياق وتركيز جديد، مش قاعدة جديدة من الصفر — لو الأساس مش ثابت ارجع لوحدة 3 الأول. الـmise en relief بتسلّط الضوء على عنصر واحد في الجملة: الفاعل، المفعول، المكان، الزمان، أو السبب. بدل ما تقول جملة عادية مسطّحة، بتقدّم اللي يهمك: Ce n’est pas le hasard, c’est son inventivité qui a tout changé. أساسية في الحجاج والعروض والكتابة الراقية.",
    "form": "فاعل: c’est + اسم/ضمير + qui + فعل (C’est elle qui a inventé ce système). مفعول/ظرف: c’est + عنصر + que + جملة (C’est ce prototype que nous testons ; C’est hier que tout a basculé). تقديم الفكرة: ce qui + فعل... c’est + اسم (Ce qui compte, c’est l’originalité)؛ ce que + جملة... c’est (Ce que je cherche, c’est un renouveau)؛ ce dont + جملة... c’est (Ce dont nous avons besoin, c’est d’un brevet). وفصل/تأكيد: quant à + اسم (Quant à la conception, elle reste à revoir)؛ وdislocation: Ce prototype, il fonctionne enfin.",
    "examples": [
     {
@@ -1472,9 +1472,9 @@ window.MF_STAGE4=Object.assign(window.MF_STAGE4||{},{
    ]
   },
   "grammar": {
-   "title": "La nominalisation : transformer verbes et adjectifs en noms",
-   "titleAr": "الاسمية: تحويل الأفعال والصفات إلى أسماء",
-   "when": "الـnominalisation سمة الأسلوب الأكاديمي والإداري والصحفي الراقي: بدل جملة فعلية طويلة، بنحوّل الفعل أو الصفة لاسم، فالجملة بتختصر وتبقى أثقل وأرسمى: Les relations se détériorent → La détérioration des relations inquiète les observateurs. مفيدة في العناوين والملخصات والحجاج، بس الإفراط فيها بيخلي النص جامد وغامض الفاعل.",
+   "title": "Révision et approfondissement : la nominalisation : transformer verbes et adjectifs en noms",
+   "titleAr": "مراجعة وتعمّق: الاسمية — تحويل الأفعال والصفات إلى أسماء",
+   "when": "مراجعة وتعمّق صريحة: القاعدة دي اتشرحت أول مرة في وحدة 4 من نفس المستوى، وهنا بنثبّتها ونوسّعها في سياق وتركيز جديد، مش قاعدة جديدة من الصفر — لو الأساس مش ثابت ارجع لوحدة 4 الأول. الـnominalisation سمة الأسلوب الأكاديمي والإداري والصحفي الراقي: بدل جملة فعلية طويلة، بنحوّل الفعل أو الصفة لاسم، فالجملة بتختصر وتبقى أثقل وأرسمى: Les relations se détériorent → La détérioration des relations inquiète les observateurs. مفيدة في العناوين والملخصات والحجاج، بس الإفراط فيها بيخلي النص جامد وغامض الفاعل.",
    "form": "لواحق شائعة: -tion (détériorer → détérioration، atténuer → atténuation)، -ité (ambigu → ambiguïté، subtil → subtilité، plausible → plausibilité)، -ence/-ance (cohérent → cohérence، réticent → réticence)، -eur (profond → profondeur)، -ment، -age. بعد الاسم: de + مفعول/فاعل (la détérioration des relations، l’atténuation des effets). الصفة بتبقى اسم + صفة جديدة: un argument cohérent → la cohérence de l’argument. واحذر الأسماء الشاذة: profond → profondeur مش profondité، وfastidieux ما ليهاش اسم شائع فنقول le caractère fastidieux de...",
    "examples": [
     {
@@ -1819,9 +1819,9 @@ window.MF_STAGE4=Object.assign(window.MF_STAGE4||{},{
    ]
   },
   "grammar": {
-   "title": "La concession approfondie : reconnaître pour mieux argumenter",
-   "titleAr": "التنازل المتقدم: تعترف بحجة الخصم عشان ترد أقوى",
-   "when": "التنازل (concession) هو قلب الحجاج الراقي: تعترف بنقطة صح عند الطرف التاني، وبعدين تقلب الاستنتاج. في قضايا عالمية زي البيئة، ده بيخليك مقنع مش متعصب: Certes, l’énergie coûte cher, mais détruire les marais coûtera plus cher encore.",
+   "title": "Révision et approfondissement : la concession approfondie : reconnaître pour mieux argumenter",
+   "titleAr": "مراجعة وتعمّق: التنازل المتقدم — تعترف بحجة الخصم عشان ترد أقوى",
+   "when": "مراجعة وتعمّق صريحة: القاعدة دي اتشرحت أول مرة في وحدة 5 من نفس المستوى، وهنا بنثبّتها ونوسّعها في سياق وتركيز جديد، مش قاعدة جديدة من الصفر — لو الأساس مش ثابت ارجع لوحدة 5 الأول. التنازل (concession) هو قلب الحجاج الراقي: تعترف بنقطة صح عند الطرف التاني، وبعدين تقلب الاستنتاج. في قضايا عالمية زي البيئة، ده بيخليك مقنع مش متعصب: Certes, l’énergie coûte cher, mais détruire les marais coûtera plus cher encore.",
    "form": "تراكيب أساسية: bien que / quoique / encore que (راقية) + subjonctif؛ malgré / en dépit de + اسم؛ même si + indicatif/conditionnel (مش subjonctif)؛ avoir beau + infinitif (Ils ont beau alerter, rien ne change)؛ si + صفة + que + subjonctif (si fragile que soit cet écosystème)؛ quel que soit + اسم + subjonctif (quel que soit le continent)؛ quoi qu’il arrive. وبنية خطابية: certes / il est vrai que... mais / néanmoins / pour autant. وtout en + gérondif لتنازل متزامن: tout en reconnaissant les coûts, il faut agir.",
    "examples": [
     {
