@@ -2485,6 +2485,14 @@ label:has(>#importFile:focus-visible){outline:3px solid var(--gold);outline-offs
 .lvl-row{display:flex;align-items:center;gap:.85rem;min-height:52px;padding:.5rem .6rem;
   border-radius:13px;color:var(--ink);text-decoration:none}
 .lvl-row:hover{background:var(--surface-2)}
+.lvl-row a,.lvl-row strong,.lvl-row small{text-decoration:none!important}
+.lvl-enter{flex:none;min-height:38px;padding:.42rem 1.05rem;border-radius:999px;
+  color:#fff!important;font-weight:800;font-size:.92rem;line-height:1;text-decoration:none!important;
+  background:linear-gradient(145deg,color-mix(in srgb,var(--c,var(--blue)) 72%,var(--navy)),var(--c,var(--blue)));
+  box-shadow:0 6px 14px color-mix(in srgb,var(--c,var(--blue)) 32%,transparent),
+    inset 0 1px 0 rgba(255,255,255,.35)}
+.lvl-enter:hover{text-decoration:none!important;filter:brightness(1.07)}
+.lvl-enter:active{transform:scale(.97)}
 .lvl-row-num{flex:none;display:grid;place-items:center;width:38px;height:38px;border-radius:50%;
   background:var(--navy);color:#f3c96b;font-family:Fraunces,Georgia,serif;font-weight:700}
 .lvl-row.is-done .lvl-row-num{background:var(--ok);color:#fff}

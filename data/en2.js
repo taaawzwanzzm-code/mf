@@ -2795,4 +2795,4 @@ Object.assign(window.MF_EN2,{
 "حوار الموقف بصوته — اسمع وكرر":"The situation dialogue with audio — listen and repeat",
 "النصوص والقراءة":"Texts and reading",
 "نص قراءة كل وحدة بصوته وترجمته":"Each unit's reading text with audio and translation",
-"ابدأ من هنا":"Start here"});
+"دخول":"Enter"});

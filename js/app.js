@@ -1,5 +1,5 @@
 'use strict';
-const MF_BUILD=308;
+const MF_BUILD=309;
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 /* Arabic text with French verb endings (-er/-ir/-re): isolate LTR so
@@ -1334,17 +1334,17 @@ function viewLevel(lv){const L=D[lv];if(!L)return view404();
     alone, audio/listening alone, texts/reading alone. Each row
     opens that exact section of that unit's lesson. */
  const row=(u,href,label,sub)=>{const done=state.done[lv+'-'+u.id];
-  return `<li><a class="lvl-row${done?' is-done':''}" href="${href}">
+  return `<li><div class="lvl-row${done?' is-done':''}">
    <span class="lvl-row-num" aria-hidden="true">${done?icon('check'):u.id}</span>
    <span class="lvl-row-main"><strong>${label}</strong>${sub?`<small>${sub}</small>`:''}</span>
-   <span class="lvl-row-chev" aria-hidden="true">‹</span></a></li>`};
+   <a class="btn small lvl-enter" href="${href}" aria-label="دخول ${label.replace(/<[^>]*>/g,'')}">دخول</a></div></li>`};
  const sec=(title,ic,desc,rows,open)=>`<details class="lvl-sec" style="--c:${L.color}"${open?' open':''}>
    <summary><span class="lvl-sec-icon" aria-hidden="true">${icon(ic)}</span>
    <span class="lvl-sec-titles"><strong>${title}</strong><small>${desc}</small></span></summary>
    <ol class="lvl-rows">${rows}</ol></details>`;
  const unitRows=L.units.map(u=>row(u,`#/lesson/${lv}/${u.id}`,
    `وحدة ${u.id}: ${esc(u.titleAr)}`,
-   state.done[lv+'-'+u.id]?`مكتملة — نتيجتك ${state.done[lv+'-'+u.id]}%`:(first&&u.id===first.id?'ابدأ من هنا':`القاعدة: ${escAr(u.grammar.titleAr)}`))).join('');
+   state.done[lv+'-'+u.id]?`مكتملة — نتيجتك ${state.done[lv+'-'+u.id]}%`:`القاعدة: ${escAr(u.grammar.titleAr)}`)).join('');
  const vocabRows=L.units.map(u=>row(u,`#/lesson/${lv}/${u.id}/step-vocab`,
    `وحدة ${u.id}: ${esc(u.titleAr)}`,'15 كلمة أساسية بصوتها ومعناها ومثالها')).join('');
  const grammarRows=L.units.map(u=>row(u,`#/lesson/${lv}/${u.id}/step-grammar`,
