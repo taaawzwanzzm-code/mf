@@ -1,5 +1,5 @@
 'use strict';
-const MF_BUILD=272;
+const MF_BUILD=273;
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 /* Arabic text with French verb endings (-er/-ir/-re): isolate LTR so
@@ -2460,7 +2460,15 @@ function allPhrases(){if(_allPhrases)return _allPhrases;const out=[];
    salut/pardon C1 senses). Small curated core entries injected
    into the search index only (allWords/SRS/games untouched, not
    counted in the dictionary word total), exact-match boosted.
-   [fr, ar, ipa, part-of-speech label] */
+   build272 search audit: 25 more basics whose search returned
+   example-sentence garbage (âge/vie/monde/gens/chose/problème/
+   arabe/ensemble/partie/début/futur/passé/peut-être/façon/sorte/
+   cas/type/groupe/milieu/prochain/passer/sentir/devenir/sembler/
+   paraître); optional 4th field = gender for the noun rows.
+   Audio: audio:'' like every core row — resolveAudio finds the
+   recorded clip by text when one exists (arabe/ensemble/partie/
+   futur/peut-être/prochain/devenir), TTS fallback otherwise.
+   [fr, ar, ipa, gender?] */
 const CORE_WORDS=`merci|شكرًا|/mɛʁ.si/
 bonjour|صباح الخير / أهلًا|/bɔ̃.ʒuʁ/
 bonsoir|مساء الخير|/bɔ̃.swaʁ/
@@ -2611,13 +2619,38 @@ nul|ولا واحد|/nyl/
 aucun|ولا واحد / لا أي|/o.kœ̃/
 tel|زي / مثل|/tɛl/
 plusieurs|كذا / عدة|/ply.zjœʁ/
-quelques|شوية / بعض|/kɛl.kə/`.split('\n').map(l=>l.split('|'));
+quelques|شوية / بعض|/kɛl.kə/
+âge|عمر / السن|/ɑʒ/|مذكر
+vie|الحياة|/vi/|مؤنث
+monde|العالم / الدنيا|/mɔ̃d/|مذكر
+gens|الناس|/ʒɑ̃/|جمع
+chose|حاجة / شيء|/ʃoz/|مؤنث
+problème|مشكلة|/pʁɔ.blɛm/|مذكر
+arabe|عربي / اللغة العربية|/a.ʁab/|مذكر/مؤنث
+ensemble|مع بعض / سوا|/ɑ̃.sɑ̃bl/
+partie|جزء / حتة|/paʁ.ti/|مؤنث
+début|بداية / الأول|/de.by/|مذكر
+futur|المستقبل|/fy.tyʁ/|مذكر
+passé|الماضي|/pa.se/|مذكر
+peut-être|يمكن / ربما|/pø.tɛtʁ/
+façon|طريقة / شكل|/fa.sɔ̃/|مؤنث
+sorte|نوع|/sɔʁt/|مؤنث
+cas|حالة|/ka/|مذكر
+type|نوع / صنف|/tip/|مذكر
+groupe|مجموعة|/ɡʁup/|مذكر
+milieu|وسط|/mi.ljø/|مذكر
+prochain|الجاي / القادم|/pʁɔ.ʃɛ̃/
+passer|يعدّي / يمر|/pa.se/
+sentir|يحس / يشم|/sɑ̃.tiʁ/
+devenir|يبقى / يصبح|/də.və.niʁ/
+sembler|يبان / يبدو|/sɑ̃.ble/
+paraître|يظهر / يبدو|/pa.ʁɛtʁ/`.split('\n').map(l=>l.split('|'));
 /* build256: Fusha/Egyptian Arabic synonyms keyed by folded base —
    ماء/خبز/يد/منزل/الآن found nothing or junk because meanings are
    Egyptian-only (المية/العيش/الإيد/البيت/دلوقتي). */
 const AR_SYN={voiture:'سياره',train:'قطار',eau:'ماء',pain:'خبز',main:'يد',
  maison:'منزل',maintenant:'الان',travail:'عمل',ami:'صديق',enfant:'طفل',
- femme:'امراه',homme:'رجل',matin:'صباح',soir:'مساء',ville:'مدينه',
+ femme:'امراه ست',homme:'رجل',matin:'صباح',soir:'مساء',ville:'مدينه',
  ecole:'مدرسه',cafe:'قهوه',argent:'فلوس نقود',prix:'سعر ثمن',
  grand:'كبير',petit:'صغير',beau:'جميل حلو',bon:'جيد',mauvais:'سيئ وحش',
  nouveau:'جديد',vieux:'قديم عجوز',jeune:'شاب صغير',chaud:'سخن حار',
@@ -2630,7 +2663,9 @@ const AR_SYN={voiture:'سياره',train:'قطار',eau:'ماء',pain:'خبز',m
  savoir:'عرف',connaitre:'عرف',travailler:'اشتغل عمل',etudier:'ذاكر درس',
  apprendre:'اتعلم تعلم',comprendre:'فهم',demander:'سال طلب',repondre:'رد جاوب',
  ouvrir:'فتح',fermer:'قفل اغلق',commencer:'بدا بدايه',finir:'خلص انتهي',
- jouer:'لعب',courir:'جري ركض',marcher:'مشي',voyager:'سافر سفر'};
+ jouer:'لعب',courir:'جري ركض',marcher:'مشي',voyager:'سافر سفر',
+ /* build272: طقس ranked rite above météo, ست/فوق found no femme/sur */
+ meteo:'طقس',sur:'فوق'};
 /* build256: core English synonyms keyed by folded base, always on —
    English queries in Arabic mode (cat/eat/book/dog) matched French
    prefixes/substrings (catalyse, théâtre, surbooking, dogmatique)
@@ -2690,7 +2725,10 @@ const EN_SYN={chat:'cat',chien:'dog',manger:'eat',maison:'house/home',
  telephone:'phone/telephone',
  ordinateur:'computer',train:'train',avion:'plane/airplane',
  velo:'bike/bicycle',bus:'bus',pays:'country',
- langue:'language/tongue',francais:'french',arabe:'arabic',anglais:'english'};
+ langue:'language/tongue',francais:'french',arabe:'arabic',anglais:'english',
+ /* build272: arabic was zero results (no arabe row to key on);
+    life/world/age likewise once vie/monde/âge are core rows */
+ vie:'life',monde:'world',age:'age'};
 /* build256: digit queries (80 / ٨٠ / 100) find the number word. */
 const NUM_SYN={zero:'0',un:'1',deux:'2',trois:'3',quatre:'4',cinq:'5',
  six:'6',sept:'7',huit:'8',neuf:'9',dix:'10',onze:'11',douze:'12',
@@ -2755,7 +2793,10 @@ function dictIndex(){const words=allWords(),phrases=allPhrases(),en=enDict();
   /* build244 audit: compact form (no space/apostrophe/hyphen) so
      aujourdhui / quatre vingt / rendez vous / sil vous plait match */
   _frC:foldFr(o.fr).replace(/[^a-z0-9]/g,''),_baseC:baseF.replace(/[^a-z0-9]/g,''),
-  _ar:foldAr(o.ar),_arSyn:AR_SYN[baseF]||'',_exAr:foldAr(o.exAr||''),_ex:foldFr(o.ex||''),
+  /* build272: syn keys are folded, so sûr stole sur's فوق and
+     ranked above it on فوق — the one homograph collision here */
+  _ar:foldAr(o.ar),_arSyn:(o.base==='sûr'?'':AR_SYN[baseF]||''),
+  _exAr:foldAr(o.exAr||''),_ex:foldFr(o.ex||''),
   _num:NUM_SYN[baseF]||'',
   _toks:new Set((foldFr(o.fr)+' '+baseF+' '+foldAr(o.ar))
    .split(/[^a-z0-9\u0600-\u06FF]+/).filter(Boolean)
@@ -2767,8 +2808,8 @@ function dictIndex(){const words=allWords(),phrases=allPhrases(),en=enDict();
   _enSeg:[...(EN_SYN[baseF]?EN_SYN[baseF].split('/'):[]),
    ...(en?foldFr(en[o.ar]||'').replace(/\.$/,'').split('/')
      .map(x=>x.trim().replace(/^(to|a|an|the) /,'')).filter(Boolean):[])]}};
- const core=CORE_WORDS.map(([fr,ar,ipa])=>prep(
-  {fr,base:fr,ar,ipa,gender:'',lv:'A1',unit:0,topic:'أساسيات',ex:'',exAr:'',audio:'',_core:true},'كلمة'));
+ const core=CORE_WORDS.map(([fr,ar,ipa,gender])=>prep(
+  {fr,base:fr,ar,ipa,gender:gender||'',lv:'A1',unit:0,topic:'أساسيات',ex:'',exAr:'',audio:'',_core:true},'كلمة'));
  const wordRows=[...words.map(w=>prep(w,'كلمة')),...core];
  const phraseRows=phrases.map(p=>prep(p));
  /* did-you-mean candidates: unique folded base -> display form,
@@ -2807,31 +2848,47 @@ function dictSearch(q,lv){const fq0=foldQ(q).replace(/^[«"“”'(\[]+|[»"“�
   :fq.startsWith('لل')&&fq.length>=5&&fq!=='لله'?fq.slice(2):fq;
  const fqEn=fq.replace(/^(the|to|a|an) /,'');
  const fqC=fq.replace(/[^a-z0-9]/g,'');
+ /* build272 accent tie-break: folded exact ties put là above la
+    and où above ou even for the unaccented query (level/length
+    order). The raw typed form, accents kept, wins the tie. */
+ const rawQ=String(q??'').toLowerCase().replace(/[’‘`]/g,"'")
+  .replace(/^[«"“”'(\[]+|[»"“”')\].!?؟،,;:…]+$/g,'').replace(/\s+/g,' ').trim();
  const short=fq.length<=2;
  /* build256: plural/feminine/conjugated variants (cafés, maisons,
     chats, grande, bonne, première, mangeons, parlons) resolve to
     the dictionary base form, verified against the index so junk
-    stems never boost. */
- const vars=new Set();
+    stems never boost.
+    build272: feminine PLURALS never resolved (grandes/bonnes/
+    petites/chaudes/froides/premières returned example junk) —
+    the suffix rules only saw the -s form. Run them on the
+    singular too. A direct plural strip (portes->porte) scores
+    98, above the verb reading (porter, 97), so the noun wins. */
+ const vars=new Set(),varsS=new Set();
  if(/^[a-z][a-z'-]*$/.test(fq)){
   if(FORM_LEMMA[fq])vars.add(FORM_LEMMA[fq]);
+  /* belles/nouvelles/vieilles: irregular feminine lemma, plural */
+  if(fq.endsWith('s')&&FORM_LEMMA[fq.slice(0,-1)])
+   vars.add(FORM_LEMMA[fq.slice(0,-1)]);
   vars.add(fq+'s'); /* quatre-vingt -> quatre-vingts */
-  if(fq.length>=4&&/[sx]$/.test(fq))vars.add(fq.slice(0,-1));
-  if(fq.endsWith('aux'))vars.add(fq.slice(0,-3)+'al');
-  if(fq.endsWith('eaux'))vars.add(fq.slice(0,-1));
-  if(fq.endsWith('euse'))vars.add(fq.slice(0,-4)+'eux');
-  if(fq.endsWith('ive'))vars.add(fq.slice(0,-3)+'if');
-  if(fq.endsWith('ere'))vars.add(fq.slice(0,-3)+'er');
-  if(fq.endsWith('enne'))vars.add(fq.slice(0,-4)+'en');
-  if(fq.endsWith('onne'))vars.add(fq.slice(0,-4)+'on');
-  if(fq.length>=5&&fq.endsWith('e'))vars.add(fq.slice(0,-1));
-  for(const[re,rep]of[[/ons$/,'er'],[/ons$/,'r'],[/ons$/,'re'],
-    [/ez$/,'er'],[/ez$/,'r'],[/ez$/,'re'],[/ent$/,'er'],[/ent$/,'r'],
-    [/ent$/,'re'],[/es$/,'er'],[/es$/,'r'],[/e$/,'er'],[/e$/,'r'],
-    [/issons$/,'ir'],[/issez$/,'ir'],[/issent$/,'ir'],[/is$/,'ir'],
-    [/it$/,'ir'],[/is$/,'re'],[/it$/,'re']])
-   if(re.test(fq))vars.add(fq.replace(re,rep));
+  if(fq.length>=4&&/[sx]$/.test(fq))varsS.add(fq.slice(0,-1));
+  const forms=fq.endsWith('s')&&fq.length>=4?[fq,fq.slice(0,-1)]:[fq];
+  for(const f of forms){
+   if(f.endsWith('aux'))vars.add(f.slice(0,-3)+'al');
+   if(f.endsWith('eaux'))vars.add(f.slice(0,-1));
+   if(f.endsWith('euse'))vars.add(f.slice(0,-4)+'eux');
+   if(f.endsWith('ive'))vars.add(f.slice(0,-3)+'if');
+   if(f.endsWith('ere'))vars.add(f.slice(0,-3)+'er');
+   if(f.endsWith('enne'))vars.add(f.slice(0,-4)+'en');
+   if(f.endsWith('onne'))vars.add(f.slice(0,-4)+'on');
+   if(f.length>=5&&f.endsWith('e'))vars.add(f.slice(0,-1));
+   for(const[re,rep]of[[/ons$/,'er'],[/ons$/,'r'],[/ons$/,'re'],
+     [/ez$/,'er'],[/ez$/,'r'],[/ez$/,'re'],[/ent$/,'er'],[/ent$/,'r'],
+     [/ent$/,'re'],[/es$/,'er'],[/es$/,'r'],[/e$/,'er'],[/e$/,'r'],
+     [/issons$/,'ir'],[/issez$/,'ir'],[/issent$/,'ir'],[/is$/,'ir'],
+     [/it$/,'ir'],[/is$/,'re'],[/it$/,'re']])
+    if(re.test(f))vars.add(f.replace(re,rep));}
   for(const v of[...vars])if(v===fq||!bases.has(v))vars.delete(v);
+  for(const v of[...varsS])if(v===fq||!bases.has(v))varsS.delete(v);
  }
  const tokens=fq.split(/[\s-]+/).filter(t=>t.length>=2&&!STOP.has(t))
   .map(t=>t.length>=4&&t.startsWith('ال')?t.slice(2):t);
@@ -2839,8 +2896,11 @@ function dictSearch(q,lv){const fq0=foldQ(q).replace(/^[«"“”'(\[]+|[»"“�
     compact-prefix junk (délabré) is not a result. */
  if(fq.includes(' ')&&!tokens.length)return{words:[],phrases:[],top:0};
  const score=o=>{if(!fq)return 1;
-  if(o._base===fq||o._fr===fq)return o._core?101:100;
+  if(o._base===fq||o._fr===fq)return (o._core?101:100)
+   +(((o.base||o.fr).toLowerCase().replace(/[’‘]/g,"'")===rawQ
+     ||o.fr.toLowerCase().replace(/[’‘]/g,"'")===rawQ)?2:0);
   if(fqC&&(o._baseC===fqC||o._frC===fqC))return 99;
+  if(varsS.has(o._base))return 98;
   if(vars.has(o._base))return 97;
   if(o._ar===fq)return 96; /* exact Arabic beats article-stripped */
   if(o._num&&o._num===fq)return 96;
@@ -2871,20 +2931,38 @@ function dictSearch(q,lv){const fq0=foldQ(q).replace(/^[«"“”'(\[]+|[»"“�
   const m=tokens.filter(t=>o._toks.has(t)
    ||(t.length>=4&&[...o._toks].some(x=>x.startsWith(t)))).length;
   return all?(m===tokens.length?88:0):(m?44+4*m:0)};
- const run=(list,isPhrase,wTop)=>{const rows=list.filter(o=>(!lv||o.lv===lv))
+ const run=(list,isPhrase,wTop,wFunc)=>{const rows=list.filter(o=>(!lv||o.lv===lv))
    .map(o=>[score(o),o]);
   if(tokens.length>=2){rows.forEach(r=>{r[0]=Math.max(r[0],tokenHit(r[1],true))});
    if(!rows.some(r=>r[0]>=88))rows.forEach(r=>{r[0]=Math.max(r[0],tokenHit(r[1],false))})}
   /* build256: with a strong hit present, example-sentence-only
-     rows (bon/amer under café, dire under bonjour) are noise. */
+     rows (bon/amer under café, dire under bonjour) are noise.
+     build272 floods: des 173 / par 121 / على 339 results — a
+     3-letter core exact (des/par/est/que/sur/âge/vie/cas) or an
+     Arabic preposition (على/في/من/مع/إلى/عن/عند, folded) now
+     raises the floor to 90, dropping prefix/example tiers;
+     Arabic keeps the other core prepositions whose gloss carries
+     the word as a token (من -> de/du/des/sans/depuis, في ->
+     en/à/dans/chez). Longer/content queries keep floor 70, so
+     café/maison/travail compounds and Arabic بيت/أكل stay. */
   const maxS=rows.reduce((m,r)=>Math.max(m,r[0]),0);
-  const floor=fq.length<=2&&maxS>=100?90:maxS>=78?70:0;
+  const coreHit=rows.some(r=>r[1]._core&&r[0]>=101);
+  /* core prepositions kept under each Arabic preposition (78 tier);
+     explicit list — qui (مين / مَن) is not من, bonne nuit is not على */
+  const arKeep={علي:[],في:['a','dans','chez'],
+   من:['du','des','sans','depuis'],مع:['ensemble'],
+   الي:['a','au revoir'],عن:['par'],عند:['chez']}[fq];
+  const arFunc=!!arKeep&&rows.some(r=>r[1]._core&&r[0]>=78);
+  const floor=(fq.length<=3&&coreHit)||arFunc||(isPhrase&&wFunc)?90:maxS>=78?70:0;
   const seen=new Set();
   /* build256: short function-word queries (le/la/est/que) flooded
      the phrases section with example sentences containing them;
-     idioms/slang/culture phrases stay. */
-  const dropSent=isPhrase&&fq.length<=3&&(wTop||0)>=100;
-  const out=rows.filter(x=>x[0]>0&&x[0]>=floor
+     idioms/slang/culture phrases stay. build272: على/في/من/مع
+     (word top 96) flooded it the same way (على 107 phrases). */
+  const dropSent=isPhrase&&fq.length<=3&&(wTop||0)>=96;
+  const out=rows.filter(x=>x[0]>0
+   &&(x[0]>=floor||(arFunc&&x[1]._core&&x[0]>=78
+     &&arKeep.includes(x[1]._base)))
    &&!(dropSent&&x[1].kind==='عبارة'&&x[0]<88))
    .sort((a,b)=>b[0]-a[0]
     ||(!fq?(LEVELS.indexOf(a[1].lv)-LEVELS.indexOf(b[1].lv)
@@ -2896,8 +2974,9 @@ function dictSearch(q,lv){const fq0=foldQ(q).replace(/^[«"“”'(\[]+|[»"“�
    .filter(o=>{if(!fq)return true;
     const k=foldFr(o.fr)+'|'+foldAr(o.ar); /* l'allergie dup (’ vs ') */
     if(seen.has(k))return false;seen.add(k);return true});
-  out._top=rows.reduce((m,r)=>Math.max(m,r[0]),0);return out};
- const w=run(words),p=fq?run(phrases,true,w._top):[];
+  out._top=rows.reduce((m,r)=>Math.max(m,r[0]),0);
+  out._func=(fq.length<=3&&coreHit)||arFunc;return out};
+ const w=run(words),p=fq?run(phrases,true,w._top,w._func):[];
  return{words:w,phrases:p,top:Math.max(w._top||0,p._top||0)}}
 /* build256: did-you-mean for typo queries (bonjor→bonjour,
    mercy→merci, maizn→maison, قهوت→قهوة) — bounded edit distance

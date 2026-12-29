@@ -45,6 +45,14 @@ Build260 grammar/conjugation/account audit: en2 cap 552 -> 560 KB for
 grammar+conjugation English re-keys (lazy English only, gzip ~170 KB).
 Build272 search-gloss audit: en cap 5310 -> 5311 KB for 6 dual-gloss
 English keys (lazy English only).
+Build272 search audit (unbumped): app.min cap 476 -> 479 KB and
+precache cap 702 -> 705 KB for 25 missing core words
+(age/vie/monde/gens/chose/probleme/arabe/ensemble/partie/debut/
+futur/passe/peut-etre/facon/sorte/cas/type/groupe/milieu/prochain/
+passer/sentir/devenir/sembler/paraitre), Arabic/English synonyms,
+feminine-plural lemma resolution, accent tie-break and
+function-word flood floors. app.min 475.9 -> 477.8 KB raw,
+gzip 156,559 -> 157,302 bytes.
 """
 import pathlib, sys
 
@@ -53,7 +61,7 @@ KB = 1024
 CAPS = {  # path: max bytes
     "index.html": 45 * KB,
     "css/style.min.css": 126 * KB,  # build 177: 120.6 KB (gzip ~24 KB)
-    "js/app.min.js": 476 * KB,  # build257 search/placement/plan audit (cap was 448 KB, gzip ~154 KB)
+    "js/app.min.js": 479 * KB,  # build272 search audit: 477.8 KB (cap was 476 KB, gzip ~154 KB)
     "js/auth.min.js": 32 * KB,  # round-27: 30.5 KB after chat/verify/sync audit fixes; cap was already exceeded at build 245 (30.2 KB). Lazy-loaded, not precached.
     "data/meta.js": 25 * KB,
     "sw.js": 8 * KB,
@@ -65,7 +73,7 @@ CORE = ["index.html", "css/style.min.css", "js/app.min.js",
         "data/meta.js", "assets/logo-mf-book-sm.png",
         "assets/photos/hero-eiffel-mobile.webp",
         "app-manifest.webmanifest"]
-CORE_CAP = 702 * KB  # build258: boot scripts counted in CORE (cap was 696 KB)
+CORE_CAP = 705 * KB  # build272 search audit: 700.7 KB (cap was 702 KB)
 # No single on-demand data file may exceed this, except the two named
 # lazy giants below (both load on demand only, never on first paint).
 DATA_CAP = 1900 * KB

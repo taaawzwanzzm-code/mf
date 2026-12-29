@@ -1690,7 +1690,8 @@ window.MF_LIBRARY=window.MF_LIBRARY||{};Object.assign(window.MF_LIBRARY,{
      [
       "fécond",
       "خصب / مثمر"
-     ]
+     ],
+     ["le bonheur", "السعادة"]
     ],
     "qs": [
      [
@@ -1912,7 +1913,8 @@ window.MF_LIBRARY=window.MF_LIBRARY||{};Object.assign(window.MF_LIBRARY,{
      [
       "le droit d'auteur",
       "حقوق المؤلف"
-     ]
+     ],
+     ["l'imprimerie", "الطباعة"]
     ],
     "qs": [
      [
@@ -2419,7 +2421,8 @@ window.MF_LIBRARY=window.MF_LIBRARY||{};Object.assign(window.MF_LIBRARY,{
      [
       "un registre",
       "سجل"
-     ]
+     ],
+     ["une horloge", "الساعة"]
     ],
     "qs": [
      [
@@ -3759,7 +3762,8 @@ window.MF_LIBRARY=window.MF_LIBRARY||{};Object.assign(window.MF_LIBRARY,{
      [
       "la dignité",
       "الكرامة"
-     ]
+     ],
+     ["la conscience", "الوعي"]
     ],
     "qs": [
      [
@@ -4091,7 +4095,8 @@ window.MF_LIBRARY=window.MF_LIBRARY||{};Object.assign(window.MF_LIBRARY,{
      [
       "un imaginaire",
       "مخيال"
-     ]
+     ],
+     ["la littérature", "الأدب"]
     ],
     "qs": [
      [
