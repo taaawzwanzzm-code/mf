@@ -414,14 +414,14 @@ function extraWritingIssues(fixed,issues){
   (m,art,n,a)=>art+' '+n+' sont '+SING2FEMPL[a.toLowerCase()],(m,cap)=>'الصفة جمع مؤنث: '+cap);
  apply(new RegExp('(?<![\\p{L}])(les|des|ces|mes|tes|ses|nos|vos|leurs) ('+plMascAlt+') sont ('+adjSingAlt+')(?![-\\p{L}])','giu'),
   (m,art,n,a)=>art+' '+n+' sont '+SING2MASCPL[a.toLowerCase()],(m,cap)=>'الصفة جمع مذكر: '+cap);
- apply(new RegExp('\\belle est ('+adjFemAlt+') et ('+adjAlt+')(?![-\\p{L}])','giu'),
+ apply(new RegExp('\\belle est ('+adjFemAlt+') et ('+adjAlt+')(?![-\\p{L}])(?!\\s+à\\s+petit\\b)','giu'), /* stage296: petit à petit is adverbial */
   (m,a,b)=>'elle est '+a+' et '+ADJ[b.toLowerCase()][0],(m,cap)=>'الصفة التانية مؤنث: '+cap);
- apply(new RegExp('\\b(ils sont|nous sommes) ('+adjMascPlAlt+') et ('+adjAlt+')(?![-\\p{L}])','giu'),
+ apply(new RegExp('\\b(ils sont|nous sommes) ('+adjMascPlAlt+') et ('+adjAlt+')(?![-\\p{L}])(?!\\s+à\\s+petit\\b)','giu'),
   (m,s,a,b)=>s+' '+a+' et '+ADJ[b.toLowerCase()][1],(m,cap)=>'الصفة التانية جمع: '+cap);
  apply(/\b(je|il|elle|on) travail\b/gi,'$1 travaille','الفعل travaille مش الاسم travail');
  apply(/\btu travail\b/gi,'tu travailles','مع tu الفعل travailles');
  apply(/(?<![\p{L}])à (école|université|église|île|entrée|arrivée)(?![\p{L}])/giu,"à l'$1",'هنا بنستخدم à l’ + الاسم');
- apply(/\b(je|tu|il|elle|on|nous|vous|ils|elles) (sais|sait|peux|peut|veux|veut|vais|va|suis|est|sont|ai|a|connais|comprends|parle|mange|travaille) pas\b/gi,
+ apply(/\b(je|tu|il|elle|on|nous|vous|ils|elles) (sais|sait|peux|peut|veux|veut|vais|va|suis|est|sont|ai|a|connais|comprends|parle|mange|travaille) pas\b(?!\s+(?:mal|à\s+pas)\b)/gi, /* stage296: pas mal / pas à pas are not negation */
   (m,s,v)=>s+' '+(/^[aeiouyàâéèêîôùûh]/i.test(v)?"n'":'ne ')+v+' pas','النفي المكتوب ne…pas حوالين الفعل');
  if(/\bhier\b[^.!?]*\b(je vais|tu vas|il va|elle va|nous allons|vous allez|ils vont|elles vont|je suis|je parle|je mange|je travaille)\b/i.test(fixed)
   &&!/(suis|es|est|sommes|êtes|sont) (allé|allée|allés|allées)/i.test(fixed))

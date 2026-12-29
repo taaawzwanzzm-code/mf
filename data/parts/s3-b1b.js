@@ -119,7 +119,7 @@ window.MF_STAGE3=Object.assign(window.MF_STAGE3||{},{
 {"w":"Le ministre viendrait demain, c’est sûr et certain.","r":"Le ministre viendrait demain, selon la presse.","why":"الصيغة الشرطية الصحفية معناه خبر غير مؤكد، فمينفعش نقول بعده إنه أكيد مية في المية."}
 ],
 "quiz":[
-{"q":"___ -tu m’aider à choisir un roman ? (pouvoir — demande polie)","o":["Peux", "Pourrais", "Pourras", "Pourrait"],"a":1,"why":"الطلب المهذب بالصيغة الشرطية: Pourrais-tu...؟"},
+{"q":"___ -tu m’aider à choisir un roman ? (pouvoir — demande polie)","o":["Pourrait", "Pourrais", "Pourras", "Pourrons"],"a":1,"why":"الطلب المهذب بالصيغة الشرطية: Pourrais-tu...؟"},
 {"q":"Si nous avions des billets, nous ___ au spectacle.","o":["irons", "allions", "irions", "iriez"],"a":2,"why":"si + imparfait → نتيجة بالصيغة الشرطية: nous irions."}
 ,{"q":"Téléphone-moi avant que je ___.","o":["pars","partirai","parte","parti"],"a":2,"why":"avant que + subjonctif: avant que je parte."}]
 },

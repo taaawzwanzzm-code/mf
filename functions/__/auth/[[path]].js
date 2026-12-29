@@ -31,6 +31,8 @@ export async function onRequest(context) {
   headers.set('x-content-type-options', 'nosniff');
   headers.set('referrer-policy', 'strict-origin-when-cross-origin');
   headers.set('x-frame-options', 'SAMEORIGIN');
+  headers.set('permissions-policy', 'camera=(), microphone=(), geolocation=(), payment=(), usb=(), bluetooth=(), serial=(), hid=(), midi=(), display-capture=(), xr-spatial-tracking=(), browsing-topics=(), attribution-reporting=()');
+  headers.set('x-permitted-cross-domain-policies', 'none');
   headers.append('content-security-policy', "frame-ancestors 'self'");
   const loc = headers.get('location');
   if (loc && loc.startsWith('https://mf-french.firebaseapp.com/')) {

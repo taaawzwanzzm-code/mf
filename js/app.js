@@ -1,5 +1,5 @@
 'use strict';
-const MF_BUILD=295;
+const MF_BUILD=296;
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 /* Arabic text with French verb endings (-er/-ir/-re): isolate LTR so
@@ -500,7 +500,7 @@ function enTranslateText(raw,depth){
  const res=out===null?raw:lead+out+trail;
  if(_enCache.size>6000)_enCache.clear();
  _enCache.set(raw,res);return res}
-const EN_SKIP='script,style,noscript,textarea,input,code,.tt-name,.user-ava,[lang="fr"],.fr,[data-no-translate],.msg-bubble,.msg-intro,.tt-bio,.settings-dev-name,.msg-item-main strong,.msg-head-main strong';
+const EN_SKIP='script,style,noscript,textarea,input,code,.tt-name,.user-ava,[lang="fr"],.fr,[data-no-translate],.msg-bubble,.msg-intro,.tt-bio,.settings-dev-name,.msg-item-main strong,.msg-head-main strong,.grad-name,.grad-bio,.grad-tip-box,.phero h1'; /* stage296: user-written names/bios stay as written */
 function translateRootEn(root){
  if(!root||siteLang!=='en'||!_enMain)return;
  const walker=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,{acceptNode(n){
@@ -1410,14 +1410,15 @@ function wireWritingBox(key,taSel,countSel,savedSel,checksSel,items,opts){
    if(!window.MF209)await loadLazy('conv209');
    const out=wrap.querySelector('.write-correct-out');
    if(!window.MF209){btn.disabled=false;btn.textContent='صحّح كتابتي';out.innerHTML='<div class="tip-box">المصحح ما اتحمّلش — اتأكد من النت وجرب تاني.</div>';return}
-   const r=MF209.analyzeWritingOnline?await MF209.analyzeWritingOnline(ta.value):MF209.analyzeWriting(ta.value);
+   const srcAtStart=ta.value; /* stage296: never overwrite edits made during/after analysis */
+   const r=MF209.analyzeWritingOnline?await MF209.analyzeWritingOnline(srcAtStart):MF209.analyzeWriting(srcAtStart);
    btn.disabled=false;btn.textContent='صحّح كتابتي';
    out.innerHTML=`<div class="tip-box"><strong>تقدير تدريبي: ${r.score}/100</strong> · ${r.stats.words} كلمة · ${r.stats.sentences} جملة · ${r.stats.connectors} رابط
    ${r.notice?'<p>⚠️ '+esc(r.notice)+'</p>':''}
    ${r.issues.length?'<ul>'+r.issues.map(i=>`<li>${i.type==='fix'?'✏️':i.type==='warn'?'⚠️':'💡'} ${esc(i.msg)}</li>`).join('')+'</ul>':'<p>مافيش أخطاء واضحة من اللي بنراجعها — راجع المعنى والاتفاق بنفسك برضه.</p>'}
    ${r.fixed!==ta.value?'<p><button type="button" class="btn small" data-apply-fix>طبّق التصحيحات الآمنة</button></p><p class="fr" lang="fr">'+esc(r.fixed)+'</p>':''}</div>`;
    const ap=out.querySelector('[data-apply-fix]');
-   if(ap)ap.onclick=()=>{ta.value=r.fixed;ta.dispatchEvent(new Event('input',{bubbles:true}));toast('اتطبقت التصحيحات الآمنة — راجعها قبل ما تكمل')}}}
+   if(ap)ap.onclick=()=>{if(ta.value!==srcAtStart){toast('غيّرت النص — صحّح تاني عشان تعديلك ما يضيعش');return}ta.value=r.fixed;ta.dispatchEvent(new Event('input',{bubbles:true}));toast('اتطبقت التصحيحات الآمنة — راجعها قبل ما تكمل')}}}
  let debounce;ta.addEventListener('input',()=>{xpCheck();
   const el=$(savedSel);if(el)el.textContent='بيتحفظ…';
   clearTimeout(debounce);debounce=setTimeout(persist,500)});
@@ -1895,7 +1896,7 @@ function viewPlacement(){
     const bar=$('#pBar');if(bar){bar.style.width=Math.round(a/t*100)+'%';
      bar.parentElement.setAttribute('aria-valuenow',String(Math.round(a/t*100)))}}});
   const timer=setInterval(()=>{if(submitted){clearInterval(timer);return}
-   const left=Math.round((end-Date.now())/1e3),el=$('#pTimer');
+   const left=Math.max(0,Math.ceil((end-Date.now())/1e3)),el=$('#pTimer'); /* stage296: no -1:-1 flash, no early submit */
    if(el)el.textContent=String(Math.floor(left/60)).padStart(2,'0')+':'+String(left%60).padStart(2,'0');
    if(left<=0){clearInterval(timer);toast('خلص الوقت — اتسلّم الاختبار تلقائيًا');wired.finishAll()}},1000);
   onRouteCleanup(()=>clearInterval(timer));
@@ -1908,7 +1909,7 @@ function viewTest(lv,id){id=+id;const u=D[lv]?.units.find(x=>x.id===id);if(!u)re
  const gram=sample(u.grammar.quiz||[],2).map(q=>({q:`<span class="fr" lang="fr">${esc(q.q)}</span>`,options:q.o,answer:q.a,why:q.why,lv,skill:'grammar'}));
  const genderW=sample(u.vocab.filter(w=>w.gender==='مذكر'||w.gender==='مؤنث'),3);
  const gender=genderW.map(w=>{
-   const bare=w.fr.replace(/^(le |la |les |l['’])/,'');
+   const bare=w.fr.replace(/^(le |la |les |un |une |l['’])/,''); /* stage296: un/une leaked the gender answer */
    return{q:`<span class="fr" lang="fr"><strong>${esc(bare)}</strong></span> (${esc(w.ar)}) — مذكر ولا مؤنث؟`,
     options:['مذكر (le)','مؤنث (la)'],answer:w.gender==='مذكر'?0:1,
     why:`الصواب: «${w.fr}» — ${w.gender}.`,lv,skill:'vocab'}});
@@ -4365,6 +4366,10 @@ function pronScore(target,said){
     merge (two target words heard as one liaison token) and split
     (one target word heard as two) operations. */
  const m=T.length,n=S.length,NEG=-1e9;
+ /* stage296: dropped ne/il soft credit only when most of the rest was
+    actually spoken — one word alone scored 43-57% and earned XP */
+ const _ct=T.filter(t=>t!=='ne'&&t!=='n');
+ const softOK=_ct.length>0&&_ct.filter(t=>S.some(s=>simOf(t,s)>=.55)).length/_ct.length>.5;
  const dp=Array.from({length:m+1},()=>Array(n+1).fill(NEG));
  const bk=Array.from({length:m+1},()=>Array(n+1).fill(null));
  dp[0][0]=0;
@@ -4376,7 +4381,7 @@ function pronScore(target,said){
      before faut / y a — native-like, so a missing one costs a
      fraction of a word, not the whole word. But an empty/Arabic
      transcript (S empty) must score 0, not 14-23% of soft credit. */
-  if(i<m){const soft=(S.length&&(T[i]==='ne'||T[i]==='n'
+  if(i<m){const soft=(softOK&&(T[i]==='ne'||T[i]==='n'
     ||(T[i]==='il'&&['faut','fallait','faudra','y'].includes(T[i+1]))))?0.7:0;
    go(i+1,j,cur+soft,{t:'miss',credit:soft})}
   if(j<n)go(i,j+1,cur-.25,{t:'extra'});
@@ -4500,7 +4505,7 @@ function pronRecognize(btn,out,target,onDone,scorer){
    if(!said)continue;
    const conf=finals.reduce((a,res)=>a+(res[Math.min(i,res.length-1)].confidence||0),0)/finals.length;
    const sc=target?pronScore(target,said):null;
-   const rank=target?sc.pct+Math.min(conf,1):(scorer?scorer(said)*.6:0)+Math.min(conf,1)*40;
+   const rank=target?sc.pct+Math.min(conf,1):(scorer?scorer(said)+Math.min(conf,1)*5:Math.min(conf,1)*100); /* stage296: confidence is a tiebreak, not 40 points */
    if(!best||rank>best.rank)best={said,sc,conf,rank}}
   if(best)deliver(best.said,best.conf)};
  r.onerror=e=>{if(!finish())return;

@@ -96,6 +96,8 @@ function-word flood floors. app.min 475.9 -> 477.8 KB raw,
 gzip 156,559 -> 157,302 bytes.
 Stage295: app.min cap 479 -> 480 KB for phonetic free-pronunciation
 near-miss ranking (sound-sequence similarity) + welcome EU line.
+Stage296: auth.min cap 32 -> 33 KB for placement-merge fix + English
+welcome (lazy-loaded, never precached; gzip grows ~60 bytes).
 """
 import pathlib, sys
 
@@ -105,7 +107,7 @@ CAPS = {  # path: max bytes
     "index.html": 45 * KB,
     "css/style.min.css": 126 * KB,  # build 177: 120.6 KB (gzip ~24 KB)
     "js/app.min.js": 480 * KB,  # stage295 phonetic free-pronunciation ranking
-    "js/auth.min.js": 32 * KB,  # round-27: 30.5 KB after chat/verify/sync audit fixes; cap was already exceeded at build 245 (30.2 KB). Lazy-loaded, not precached.
+    "js/auth.min.js": 33 * KB,  # round-27: 30.5 KB after chat/verify/sync audit fixes; cap was already exceeded at build 245 (30.2 KB). Lazy-loaded, not precached.
     "data/meta.js": 25 * KB,
     "sw.js": 8 * KB,
 }

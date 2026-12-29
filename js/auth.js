@@ -344,7 +344,7 @@ function mergeState(remoteStr,localStr){
        result — max-merging the score paired an old 80% with a new
        recommendation, and a stale device overwrote a newer plan */
     /* newer side wins, unless it has no placement at all */
-    var pw=((+l.placementAt||0)>=(+r.placementAt||0))===!!l.placement?l:r;
+    var pw=l.placement&&(+l.placementAt||0)>=(+r.placementAt||0)?l:(r.placement?r:l); /* stage296: empty guest side must not erase a saved placement */
     m.placement=pw.placement||'';
     m.placementAt=+pw.placementAt||0;
     var ps=(pw.tests||{}).placement;
@@ -642,8 +642,9 @@ function render(){
      the site; guests keep the plain welcome. */
   var wh=document.querySelector('.phero h1');
   if(wh){var wn=user?displayName():(getFlag('mf.signedIn')==='1'?(getFlag('mf.displayName')||''):'');
-    wh.innerHTML=wn?('مرحبًا بك '+esc(wn)+'<br>في <span class="phero-brand" dir="ltr">MF</span> لتعلم اللغة الفرنسية')
-                   :'مرحبًا بك في <span class="phero-brand" dir="ltr">MF</span><br>لتعلم اللغة الفرنسية';}
+    var enW=getFlag('mf.sitelang')==='\"en\"',brand='<span class="phero-brand" dir="ltr">MF</span>'; /* stage296: keep English welcome English */
+    wh.innerHTML=(enW?(wn?'Welcome, '+esc(wn)+',<br>to ':'Welcome to '):(wn?'مرحبًا بك '+esc(wn)+'<br>في ':'مرحبًا بك في '))
+      +brand+(enW?(wn?' — learn French':'<br>learn French'):(wn?' لتعلم اللغة الفرنسية':'<br>لتعلم اللغة الفرنسية'));}
 }
 function focusables(m){
   return Array.prototype.filter.call(

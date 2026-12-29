@@ -106,7 +106,7 @@ grammar:[
 ["C'est le meilleur film que j'aie jamais vu.","ده أحسن فيلم شفته في حياتي."],
 ["C'est la seule personne qui puisse nous aider.","ده الشخص الوحيد اللي يقدر يساعدنا."],
 ["C'est le plus grand défi que nous ayons relevé.","ده أكبر تحدي واجهناه."]
-],quiz:{q:"C'est le seul train qui ___ encore ce soir vers Lyon.",o:["parte","partes","part"],a:0,why:"بعد le seul بنستخدم subjonctif لما بنبرز إنه الوحيد، فبنقول parte مش part."}}
+],quiz:{q:"C'est le seul train qui ___ encore ce soir vers Lyon.",o:["parte","partes","partirait"],a:0,why:"بعد le seul بنستخدم subjonctif لما بنبرز إنه الوحيد: qui parte."}}
 ],
 conversation:{title:"مناظرة: التكنولوجيا والبيئة",lines:[
 ["Elle","Force est de constater que la technologie pollue de plus en plus.","لازم نعترف إن التكنولوجيا بتلوث أكتر وأكتر."],
