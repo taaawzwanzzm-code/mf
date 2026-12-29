@@ -317,7 +317,7 @@ C1:[
        {q:"Les résultats sont bons ; ___, les coûts augmentent.",o:["parce que","en revanche","afin que","dès que"],a:1,why:"en revanche للتقابل مع ما سبق."}]}
 ],
 C2:[
-{t:"Les temps rares : passé surcomposé, subjonctif plus-que-parfait",ta:"الأزمنة النادرة: الماضي المركب المضاعف",
+{t:"Les temps rares : passé surcomposé, subjonctif plus-que-parfait (rappel de C1)",ta:"الأزمنة النادرة: الماضي المركب المضاعف",
  when:"الماضي المركب المضاعف (quand il a eu fini) بيعبّر عن حدث خلص قبل حدث تاني في الماضي المركب، وهتسمعه في الكلام وبعض اللهجات والأدب. أما subjonctif plus-que-parfait (qu'il eût fini) فهو صيغة أدبية خالصة بتقابل الشرطي الماضي بصيغته التانية، ومطلوب تعرفها وانت بتقرا بس.",
  form:"passé surcomposé : avoir/être au passé composé + participe passé · subjonctif plus-que-parfait : que + eût/fût + participe passé",
  ex:[["Quand il a eu terminé son discours, tout le monde a applaudi.","لما خلّص خطابه، كل الناس سقفت."],

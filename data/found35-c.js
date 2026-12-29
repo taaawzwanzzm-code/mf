@@ -81,7 +81,7 @@ grammar:[
 ["Dès qu'elle fut arrivée, la réunion commença.","أول ما وصلت، الاجتماع بدأ."],
 ["Après qu'ils eurent signé, tout le monde applaudit.","بعد ما مضوا، الكل سقّف."]
 ],quiz:{q:"Dans un récit : « Quand elle ___ la lettre, elle sourit. »",o:["lit","lira","eut lu"],a:2,why:"القراءة خلصت قبل الابتسامة في سرد أدبي، فبنستخدم passé antérieur وهو eut lu."}},
-{t:"Le subjonctif imparfait : le reconnaître",ta:"الـ subjonctif imparfait: تعرفه في النصوص",ex:"دي صيغة أدبية قديمة للـ subjonctif في الماضي، هتشوفها في النصوص الكلاسيكية بعد أفعال في الماضي. في الفرنساوي الحديث بنستخدم subjonctif présent مكانها، فمطلوب منك تعرفها وانت بتقرا بس.",examples:[
+{t:"Le subjonctif imparfait (rappel de C1) : le reconnaître",ta:"الـ subjonctif imparfait: تعرفه في النصوص",ex:"دي صيغة أدبية قديمة للـ subjonctif في الماضي، هتشوفها في النصوص الكلاسيكية بعد أفعال في الماضي. في الفرنساوي الحديث بنستخدم subjonctif présent مكانها، فمطلوب منك تعرفها وانت بتقرا بس.",examples:[
 ["Il fallait qu'il vînt sans tarder.","كان لازم ييجي من غير تأخير."],
 ["Bien qu'elle fût fatiguée, elle continua.","رغم إنها كانت تعبانة، كمّلت."],
 ["Je voulais qu'ils sussent la vérité.","كنت عايزهم يعرفوا الحقيقة."]

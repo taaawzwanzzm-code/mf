@@ -1,5 +1,5 @@
 'use strict';
-const MF_BUILD=251;
+const MF_BUILD=252;
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 /* Arabic text with French verb endings (-er/-ir/-re): isolate LTR so
@@ -14,10 +14,10 @@ if(window.applyStage4)applyStage4();
 const allUnits=()=>LEVELS.flatMap(lv=>(D[lv]?.units||[]).map(u=>({lv,u})));
 const LEVEL_SPEC={A1:{cumHours:'100',cumWords:1000,topics:'التحية والتعارف والأسرة والأرقام والوقت والأكل والسكن والشراء والاتجاهات',grammar:'المذكر والمؤنث والجمع · أدوات التعريف والتنكير والتجزئة · être وavoir وأفعال ‎-er‎ والأفعال الشائعة · صفات الملكية والإشارة · النفي ne…pas · الأسئلة · حروف المكان · المستقبل القريب · الأمر البسيط · بداية الماضي المركب · النطق: الأبجدية والحركات الأنفية والحروف الصامتة والربط liaison · c\u2019est / il est / il y a · الضمائر المؤكدة moi/toi · البلاد والمواصلات à/en/au/aux · أفعال ‎-ir‎ و‎-re‎'},
 A2:{cumHours:'250',cumWords:2000,topics:'الروتين والسفر والصحة والشغل والدراسة والهوايات والطقس والذكريات',grammar:'passé composé مع avoir وêtre · imparfait · passé récent · الأفعال الضميرية · ضمائر COD وCOI وy وen · المقارنة والتفضيل · futur simple · الشرطي للتهذيب · si + présent · الضمائر الموصولة qui وque وoù · النفي jamais/plus/rien/personne/que · مدة الزمن depuis/pendant/il y a · tout/chaque/plusieurs · en train de وvenir de وil faut'},
-B1:{cumHours:'400',cumWords:3000,topics:'التجارب والمشاريع والإعلام والبيئة والمجتمع وإبداء الرأي وحل مشكلة في السفر',grammar:'الفرق بين passé composé وimparfait · plus-que-parfait · conditionnel présent · subjonctif présent الأساسي · si + imparfait · dont · الضمائر المزدوجة · gérondif · المبني للمجهول · الكلام المنقول في المضارع · روابط السبب والنتيجة والهدف · ضمائر الملكية والإشارة le mien/celui-ci · indicatif ولا subjonctif بعد que · avant de/après avoir · التوكيد c\u2019est… qui/que'},
-B2:{cumHours:'600',cumWords:5000,topics:'المناظرة والمقالات والاقتصاد والتكنولوجيا والثقافة والرسائل الرسمية وعرض رأي بحجج',grammar:'subjonctif présent وpassé · conditionnel passé · si + plus-que-parfait · الضمائر الموصولة المركبة lequel وauquel وduquel · الكلام المنقول في الماضي وتوافق الأزمنة · futur antérieur · infinitif passé · التحويل للمصادر nominalisation · روابط المعارضة والتنازل · التوكيد ce qui / ce que · السببية faire + infinitif · الأفعال وحروف جرها · au cas où وsi seulement · التراكيب غير الشخصية il s\u2019agit de'},
-C1:{cumHours:'800',cumWords:8000,topics:'نصوص أكاديمية ومهنية طويلة ومحاضرات وتلخيص وتركيب synthèse ومقال حجاجي ومستويات الأسلوب',grammar:'كل ما سبق بدقة · التعرف على passé simple · ne explétif · حالات subjonctif المتقدمة · اتفاق اسم المفعول في الحالات الصعبة · تنويع تركيب الجملة · الروابط المتقدمة quoique وnéanmoins وor وdès lors · الجملة الحالية participiale · avoir beau وà force de وfaute de · التحفظ il se peut que/soi-disant · القلب بعد peut-être/à peine/ainsi'},
-C2:{cumHours:'1000–1200',cumWords:10000,topics:'الأدب والصحافة المتخصصة والتعبيرات الاصطلاحية والسخرية والتلميح واللهجات الفرنكوفونية وإعادة الصياغة والإقناع بدقة عالية',grammar:'التمكن الكامل · passé antérieur والأزمنة الأدبية · subjonctif imparfait للفهم · الفروق الأسلوبية الدقيقة · الأزمنة النادرة passé surcomposé · لغة القانون attendu que/nonobstant · الصور البلاغية litote/hyperbole/chiasme · الأفعال الناقصة ci-gît/ouï dire'}};
+B1:{cumHours:'400',cumWords:3000,topics:'التجارب والمشاريع والإعلام والبيئة والمجتمع وإبداء الرأي وحل مشكلة في السفر',grammar:'الفرق بين passé composé وimparfait · plus-que-parfait · conditionnel présent · subjonctif présent الأساسي · si + imparfait · dont · الضمائر الموصولة المركبة lequel/auquel/duquel (تقديم مبكر في B1 وبيتثبّت في وحدة 11، ومناهج تانية بتأجّله لـB2) · futur antérieur (تقديم في B1 وبيتثبّت في B2 قدام conditionnel passé) · الضمائر المزدوجة · gérondif · المبني للمجهول · الكلام المنقول في المضارع · روابط السبب والنتيجة والهدف · ضمائر الملكية والإشارة le mien/celui-ci · indicatif ولا subjonctif بعد que · avant de/après avoir · التوكيد c\u2019est… qui/que'},
+B2:{cumHours:'600',cumWords:5000,topics:'المناظرة والمقالات والاقتصاد والتكنولوجيا والثقافة والرسائل الرسمية وعرض رأي بحجج',grammar:'subjonctif présent وpassé · conditionnel passé · si + plus-que-parfait · الكلام المنقول في الماضي وتوافق الأزمنة · تثبيت futur antérieur (اتقدّم في B1) قدام conditionnel passé · infinitif passé · التحويل للمصادر nominalisation · روابط المعارضة والتنازل · التوكيد ce qui / ce que · السببية faire + infinitif · الأفعال وحروف جرها · au cas où وsi seulement · التراكيب غير الشخصية il s\u2019agit de'},
+C1:{cumHours:'800',cumWords:8000,topics:'نصوص أكاديمية ومهنية طويلة ومحاضرات وتلخيص وتركيب synthèse ومقال حجاجي ومستويات الأسلوب',grammar:'كل ما سبق بدقة · التعرف على passé simple · ne explétif · التعرّف على subjonctif littéraire (imparfait وplus-que-parfait) لفهم الأدب، من غير مطالبة بإنتاجه في الكلام اليومي · اتفاق اسم المفعول في الحالات الصعبة · تنويع تركيب الجملة · الروابط المتقدمة quoique وnéanmoins وor وdès lors · الجملة الحالية participiale · avoir beau وà force de وfaute de · التحفظ il se peut que/soi-disant · القلب بعد peut-être/à peine/ainsi'},
+C2:{cumHours:'1000–1200',cumWords:10000,topics:'الأدب والصحافة المتخصصة والتعبيرات الاصطلاحية والسخرية والتلميح واللهجات الفرنكوفونية وإعادة الصياغة والإقناع بدقة عالية',grammar:'التمكن الكامل · passé antérieur والأزمنة الأدبية · الاختيار الأسلوبي بين صيغ subjonctif الأربع وإتقان الصيغ الأدبية (اتعرّفت عليها في C1) · الفروق الأسلوبية الدقيقة · الأزمنة النادرة passé surcomposé · لغة القانون attendu que/nonobstant · الصور البلاغية litote/hyperbole/chiasme · الأفعال الناقصة ci-gît/ouï dire'}};
 const LEVEL_HOURS=Object.fromEntries(LEVELS.map(lv=>[lv,`حوالي <bdi dir="ltr">${LEVEL_SPEC[lv].cumHours}</bdi> ساعة تراكمية من الصفر (تقدير شائع) · هدف الكلمات التراكمي <bdi dir="ltr">${LEVEL_SPEC[lv].cumWords.toLocaleString('en-US')}</bdi> كلمة · كلمات الموقع لحد المستوى ده <bdi dir="ltr">${[1050,2130,3111,5068,8654,10831][LEVELS.indexOf(lv)]}</bdi> كلمة فريدة بصوتها، والباقي بيتبني من المكتبة والقراءة والممارسة`]));
 const deepUnit=(lv,id)=>((window.MF_DEEP||{})[lv]||{})[id]||null;
 /* Stage 94: gender backfill for l'/les nouns (article hides gender) +
@@ -963,38 +963,43 @@ function exerciseHTML(ex,i){const order=ex.options?shuffle(ex.options.map((o,j)=
  const disp=ex.options?((ex.skill==='reading'||ex.balanceOpts)?balanceOpts(ex.options,ex.answer,ex.skill!=='reading'):ex.options):null;
  return `<div class="exercise" data-ex="${i}"${order?` data-optid="${_reg(order)}"`:''}>${ex.skill&&SKILLS[ex.skill]?`<p class="skill-tag">${icon(SKILLS[ex.skill][1])} ${SKILLS[ex.skill][0]}${ex.lv?' · '+ex.lv:''}</p>`:''}
  ${ex.passage?`<div class="passage fr" lang="fr">${esc(ex.passage)}</div>`:''}
- ${ex.doc?`<div class="passage doc-player" style="text-align:start" data-docid="${_reg(ex.doc)}"><p><strong>${icon('headphones')} وثيقة استماع كاملة — ${ex.doc.length} جمل بصوتين</strong><br><span class="muted">زي DELF/DALF الحقيقي: هتسمع الوثيقة <strong>مرتين بس</strong>، وبعدين تجاوب الأسئلة اللي تحتها. اقرا الأسئلة الأول قبل ما تشغّل.</span></p><p><button type="button" class="btn small gold doc-play">${icon('play')} اسمع الوثيقة (المرة الأولى)</button> <span class="muted doc-status" aria-live="polite"></span></p></div>`:''}
- ${ex.docRef?`<p class="muted">${icon('headphones')} نفس وثيقة الاستماع اللي فوق — جاوب من اللي سمعته.</p>`:''}
+ ${ex.doc?`<div class="passage doc-player" style="text-align:start" data-docid="${_reg({lines:ex.doc,audio:ex.docAudio||[],plays:ex.docPlays||2})}"><p><strong>${icon('headphones')} ${ex.docKind==='long'?'وثيقة استماع طويلة':ex.docKind==='short'?'وثيقة استماع قصيرة':'وثيقة استماع كاملة'}${ex.docTitle?' — '+esc(ex.docTitle):''} (${ex.doc.length} جمل)</strong><br><span class="muted">زي DELF/DALF الحقيقي: هتسمع الوثيقة <strong>${(ex.docPlays||2)===1?'مرة واحدة بس':'مرتين بس'}</strong>، وبعدين تجاوب الأسئلة اللي تحتها. اقرا الأسئلة الأول قبل ما تشغّل.</span></p><p><button type="button" class="btn small gold doc-play">${icon('play')} اسمع الوثيقة (${(ex.docPlays||2)===1?'المرة الوحيدة':'المرة الأولى'})</button> <span class="muted doc-status" aria-live="polite"></span></p></div>`:''}
+ ${ex.docRef?`<p class="muted">${icon('headphones')} نفس وثيقة الاستماع اللي فوق${ex.docPlays===1?' (اتسمعت مرة واحدة بس)':''} — جاوب من اللي سمعته.</p>`:''}
  <p><strong>${i+1}.</strong> ${ex.q}</p>${(ex.audio||ex.audioText)?`<p>${audioCtl(`data-exaudio="${_reg({t:ex.audioText||'',a:ex.audio||''})}"`)}</p>`:''}
  ${ex.type==='input'?`<input class="ex-input" aria-label="إجابتك" placeholder="اكتب إجابتك بالفرنساوي"><p><button type="button" class="btn small ex-check">تحقق</button></p>`
  :order.map(j=>`<button type="button" class="opt" dir="auto">${esc(disp[j])}</button>`).join('')}
  <div class="feedback" aria-live="polite"></div></div>`}
 function wireExercises(root,exercises,onDone,opts={}){let answered=0,correct=0,done=false;
  /* Stage 78: listening document player — full multi-sentence document from
-    existing recorded dialogue lines, heard at most twice (DELF/DALF rule).
-    A play is counted when it STARTS, so stopping cannot farm replays. */
+    recorded lines. Build252 once/twice rule (DELF/DALF): long documents
+    are heard twice, short B2/C1 documents once only; A1-B1/C2 dialogue
+    documents twice. A play is counted when it STARTS, so stopping
+    cannot farm replays. Authored docs carry sprite refs (docAudio);
+    generated docs resolve through the audio map. */
  root.querySelectorAll('.doc-player').forEach(box=>{
-  const lines=_exReg.get(+box.dataset.docid)||[];
+  const reg=_exReg.get(+box.dataset.docid)||{};
+  const lines=Array.isArray(reg)?reg:(reg.lines||[]),docAudio=reg.audio||[],maxPlays=reg.plays||2;
   let plays=0,playing=false,token=0;
   const btn=box.querySelector('.doc-play'),st=box.querySelector('.doc-status');
   const settle=msg=>{playing=false;
-   if(plays>=2){btn.disabled=true;btn.innerHTML=icon('check')+' خلصت مرتين الاستماع';
-    st.textContent=msg||'زي الامتحان الحقيقي: مفيش مرة تالتة. جاوب من اللي سمعته.'}
+   if(plays>=maxPlays){btn.disabled=true;
+    btn.innerHTML=icon('check')+(maxPlays===1?' خلصت مرة الاستماع الوحيدة':' خلصت مرتين الاستماع');
+    st.textContent=msg||(maxPlays===1?'زي الامتحان الحقيقي: الوثيقة القصيرة بتتسمع مرة واحدة بس. جاوب من اللي سمعته.':'زي الامتحان الحقيقي: مفيش مرة تالتة. جاوب من اللي سمعته.')}
    else{btn.innerHTML=icon('play')+' اسمع الوثيقة (المرة التانية والأخيرة)';
     st.textContent=msg||'خلصت المرة الأولى. راجع الأسئلة، وبعدين اسمع مرة تانية أخيرة.'}};
   btn.onclick=async()=>{
    if(playing){token++;stopAudio();settle('وقفت الوثيقة، والمرة دي اتحسبت عليك زي الامتحان الحقيقي.');return}
-   if(plays>=2||!lines.length)return;
+   if(plays>=maxPlays||!lines.length)return;
    /* round-18: claim the play before the await — a double-tap while
       the map loaded counted BOTH listens for one hearing */
    plays++;playing=true;const my=++token;let i=0;
-   if(!window.MF_AUDIO_MAP)await loadLazy('audio');
+   if(!docAudio.length&&!window.MF_AUDIO_MAP)await loadLazy('audio');
    if(my!==token)return;
    btn.innerHTML=icon('stop')+' وقّف الوثيقة';
-   st.textContent=`بيتشغل دلوقتي: المرة ${plays} من 2 — ركّز في التفاصيل والترتيب ومين قال إيه.`;
+   st.textContent=`بيتشغل دلوقتي: المرة ${plays} من ${maxPlays} — ركّز في التفاصيل والترتيب ومين قال إيه.`;
    const next=()=>{if(my!==token)return;
     if(i>=lines.length){settle();return}
-    const file=resolveAudio(lines[i]);
+    const file=docAudio[i]||resolveAudio(lines[i]);
     if(!file){i++;next();return}
     playFile(file,false,()=>{i++;setTimeout(next,350)},()=>{i++;next()})};
    next()}});
@@ -1606,7 +1611,7 @@ const placementMastered=L=>L.c>=6&&Object.values(L.skills).every(v=>v.t<2||v.c>=
 function viewPlacement(){
  const ex=placementExercises();
  main.innerHTML=`<div class="card"><h2 class="title">${icon('target','section-icon')} اختبار تحديد المستوى</h2>
- <p>اختبار قوي على منطق <strong>CEFR وDELF/DALF</strong>: <strong>${ex.length} سؤال</strong> — 9 أسئلة من كل مستوى من A1 لحد C2: نص قراءة بأسئلة تفاصيل واستنتاج، قواعد ومفردات وصياغة في سياق، ووثيقة استماع بصوت مسجل تسمعها <strong>مرتين بس</strong> زي الامتحان الحقيقي.</p>
+ <p>اختبار قوي على منطق <strong>CEFR وDELF/DALF</strong>: <strong>${ex.length} سؤال</strong> — 9 أسئلة من كل مستوى من A1 لحد C2: نص قراءة بأسئلة تفاصيل واستنتاج، قواعد ومفردات وصياغة في سياق، ووثيقة استماع بصوت مسجل: في A1 لحد B1 وC2 تسمعها <strong>مرتين بس</strong>، وفي B2 وC1 وثيقة قصيرة تسمعها <strong>مرة واحدة بس</strong> — زي قاعدة الوثائق القصيرة في الامتحان الحقيقي.</p>
  <p>مفيش تصحيح أثناء الحل، وتقدر تغيّر إجابتك قبل التسليم. الوقت <strong>50 دقيقة</strong>. المستوى يتحسب متقن لو جبت <strong>6 من 9 على الأقل</strong> ومفيش مهارة أساسية (قراءة أو استماع أو قواعد) واقعة منك خالص — سؤال واحد مش هيضيّع عليك مستوى كامل، وفي نفس الوقت مفيش مستوى هيتخطى بالحظ. وكل مرة تعيد الاختبار الأسئلة بتتغير بالسحب العشوائي.</p>
  <div class="skill-chips">${['listening','reading','grammar','vocab'].map(k=>`<span class="pill">${icon(SKILLS[k][1])} ${SKILLS[k][0]}</span>`).join('')}</div>
  <p class="muted">الاختبار بيقيس الفهم واستخدام اللغة بدقة. الكتابة والتحدث الحر محتاجين تصحيح بشري، فالنتيجة نقطة بداية صادقة مش شهادة مستوى رسمية.</p>
@@ -1906,10 +1911,19 @@ function viewExam(lv){if(!D[lv])return view404();
  const prod=sample(D[lv].units,1)[0];
  const minutes={A1:25,A2:30,B1:35,B2:45,C1:50,C2:50}[lv];
  const examName=lv[0]==='C'?'DALF':'DELF';
+ /* Build252 document-length audit: state MF document lengths against
+    the real DELF/DALF ones per level, and the once/twice rule that
+    applies in this exam (B2/C1 long twice + short once; others twice). */
+ const docNote={
+  A1:'استماع على <strong>وثيقتين قصيرتين</strong> (4 جمل، حوالي 25 كلمة للوثيقة) كل واحدة تتسمع <strong>مرتين بس</strong>، و3 أسئلة عليها — في الحقيقي 3 أو 4 وثائق قصيرة جدًا (حوالي 45–50 كلمة) تتسمع مرتين. وقراءة على <strong>نصين</strong> (120–142 كلمة) — في الحقيقي 4 أو 5 وثائق قصيرة من الحياة اليومية.',
+  A2:'استماع على <strong>وثيقتين قصيرتين</strong> (5 جمل، حوالي 33 كلمة للوثيقة) كل واحدة تتسمع <strong>مرتين بس</strong>، و3 أسئلة عليها — في الحقيقي 3 أو 4 وثائق قصيرة تتسمع مرتين، منها رسالة صوتية 70–80 كلمة، فاستماع MF أقصر. وقراءة على <strong>نصين</strong> (120–133 كلمة) — في الحقيقي 3 أو 4 وثائق قصيرة من الحياة اليومية.',
+  B1:'استماع على <strong>وثيقتين</strong> (6 جمل، حوالي 55 كلمة للوثيقة) كل واحدة تتسمع <strong>مرتين بس</strong>، و3 أسئلة عليها — في الحقيقي 3 وثائق حوالي دقيقتين للواحدة تتسمع مرتين، فاستماع MF أقصر بكتير وده تدريب على الفكرة مش على الطول. وقراءة على <strong>نصين</strong> (161–179 كلمة) — في الحقيقي نصين 300–350 كلمة ووثائق قصيرة للمقارنة، فقراءة MF أقصر كمان.',
+  B2:'استماع على <strong>وثيقة طويلة</strong> (369–422 كلمة، حوالي دقيقتين وربع لدقيقتين ونص) تتسمع <strong>مرتين بس</strong>، و<strong>وثيقة قصيرة</strong> (125–128 كلمة، حوالي 45 ثانية) تتسمع <strong>مرة واحدة بس</strong>، و3 أسئلة على كل واحدة — زي قاعدة الحقيقي: وثيقتين طوال مرتين و3 وثائق قصيرة مرة واحدة، وMF بتاخد واحدة من كل نوع. وقراءة على <strong>نصين طوال</strong> (416–426 كلمة) — في الحقيقي نصين 425–450 كلمة وتمرين توصيل آراء بأصحابها.',
+  C1:'استماع على <strong>وثيقة طويلة</strong> (560–651 كلمة، حوالي 3.4–3.8 دقيقة) تتسمع <strong>مرتين بس</strong>، و<strong>وثيقة قصيرة</strong> (121–135 كلمة، حوالي 45 ثانية) تتسمع <strong>مرة واحدة بس</strong>، و3 أسئلة على كل واحدة — في الحقيقي الوثيقة الطويلة حوالي 6–8 دقائق مرتين وبعدها وثائق قصيرة مرة واحدة، فطويلة MF أقصر من الحقيقية. وقراءة على <strong>نصين</strong> (483–564 كلمة، مجموعهم قريب من 1000 كلمة) — في الحقيقي نص واحد حوالي 1000 كلمة، وMF مقسماه على نصين.',
+  C2:'استماع على <strong>وثيقتين</strong> (8 جمل، حوالي 65 كلمة للوثيقة) كل واحدة تتسمع <strong>مرتين بس</strong>، و3 أسئلة عليها — في الحقيقي الاستماع تسجيل حوالي 15 دقيقة يتسمع مرتين في الورقة الشفهية، فمحاكاة MF أقصر بكتير. وقراءة على <strong>نصين</strong> (241–264 كلمة) — في الحقيقي ملف حوالي 2000 كلمة بتكتب منه.'}[lv];
  main.innerHTML=`<div class="card"><h2 class="title">${icon('grad','section-icon')} امتحان نهاية مستوى ${lv}</h2>
  <p>محاكاة على نمط ${examName}: <strong>${ex.length} سؤال محسوب</strong> في مفردات وقواعد واستماع وقراءة — مفردات وقواعد،
- واستماع على <strong>وثيقتين كاملتين</strong> (${DOC_LINES[lv]} جمل بصوتين، كل وثيقة تتسمع <strong>مرتين بس</strong> زي الحقيقي، و3 أسئلة عليها: تفاصيل وترتيب وصح/غلط مع التبرير)،
- وقراءة على <strong>نصين طوال</strong> بأسئلة فهم وصح/غلط مع التبرير وتوصيل —
+ و${docNote} أسئلة الاستماع والقراءة فهم وتفاصيل ومواقف، —
  وبعدها إنتاج كتابي وشفهي على صيغة ${examName} بتقييم ذاتي ومش داخلين في النسبة. بصراحة: دي محاكاة تدريبية أقصر من الامتحان الحقيقي — وثائقها أقصر، وقسما المفردات والقواعد تدريب MF مش ورقتين رسميتين، والكتابة والشفهي من غير مصحّح. الوقت: <strong>${minutes} دقيقة</strong>، ولما يخلص الامتحان هيتسلم لوحده.
  مافيش تصحيح فوري أثناء الامتحان — هتعرف الصح والغلط بعد التسليم بس، وتقدر تغيّر إجابتك قبل ما تسلّم. النجاح في المحاكاة من 50% في المجموع، وبشرط ما تنزلش عن 20% في أي قسم محسوب، على نفس مبدأ الامتحان الحقيقي (50/100 وحد أدنى لكل قسم). <strong>وبوابة الانتقال في MF أعلى: 70% على الأقل</strong> عشان نرشّح لك المستوى اللي بعده.</p>
  <div class="skill-chips">${['vocab','grammar','listening','reading','writing','speaking'].map(k=>`<span class="pill">${icon(SKILLS[k][1])} ${SKILLS[k][0]}</span>`).join('')}</div>
@@ -2002,10 +2016,22 @@ function viewExam(lv){if(!D[lv])return view404();
 const SECTION_EXAMS={
  vocab:{name:'امتحان المفردات',icon:'book',n:20,desc:'20 سؤال من كلمات المستوى كلها، بأسئلة متغيرة بالسحب العشوائي.'},
  grammar:{name:'امتحان القواعد',icon:'blocks',n:20,desc:'20 سؤال من قواعد وحدات المستوى الاثنتاشر.'},
- listening:{name:'امتحان الاستماع',icon:'headphones',n:15,desc:'5 وثائق استماع كاملة بصوتين، كل وثيقة تتسمع مرتين بس زي DELF/DALF، و3 أسئلة عليها.'},
- reading:{name:'امتحان القراءة والفهم',icon:'book',n:15,desc:'3 نصوص طوال (120–267 كلمة) بأسئلة فهم وصح/غلط مع التبرير وتوصيل جمل.'},
+ listening:{name:'امتحان الاستماع',icon:'headphones',n:15,desc:'5 وثائق استماع، و3 أسئلة على كل وثيقة.'},
+ reading:{name:'امتحان القراءة والفهم',icon:'book',n:15,desc:'3 نصوص بأسئلة فهم وصح/غلط مع التبرير.'},
  conjugation:{name:'امتحان التصريف',icon:'repeat',n:20,desc:'20 سؤال تصريف أفعال في الأزمنة المناسبة لمستواك.'},
  mixed:{name:'امتحان شامل مصغر',icon:'grad',n:30,desc:'30 سؤال من المهارات الأربع بوثائق استماع ونصوص قراءة كاملة، تدريب قبل امتحان نهاية المستوى.'}};
+/* Build252: section-exam document lengths/rules by level (see docNote
+   in viewExam) — B2/C1 authored long/short docs, others generated. */
+function sectionDesc(lv,kind){
+ if(kind==='listening'){
+  if(lv==='B2')return '5 وثائق: وثيقتين طوال (369–422 كلمة) تتسمع كل واحدة مرتين بس، ووثيقتين قصيرتين (125–128 كلمة) مرة واحدة بس، ووثيقة حوار قصيرة مرتين، و3 أسئلة على كل وثيقة — زي قاعدة DELF B2: الطويل مرتين والقصير مرة واحدة.';
+  if(lv==='C1')return '5 وثائق: وثيقتين طوال (560–651 كلمة، أقصر من وثيقة DALF الطويلة 6–8 دقائق) تتسمع كل واحدة مرتين بس، ووثيقتين قصيرتين (121–135 كلمة) مرة واحدة بس، ووثيقة حوار قصيرة مرتين، و3 أسئلة على كل وثيقة.';
+  return `5 وثائق استماع قصيرة (${DOC_LINES[lv]} جمل للوثيقة) كل واحدة تتسمع مرتين بس زي ${lv[0]==='C'?'DALF':'DELF'}، و3 أسئلة عليها — وثائق الحقيقي أطول، فده تدريب على الفكرة والقاعدة مش على الطول.`}
+ if(kind==='reading'){
+  if(lv==='B2')return 'نصين طوال (416–426 كلمة، قريب من نصي DELF B2 اللي 425–450 كلمة) ونص تالت أقصر، بأسئلة فهم وصح/غلط مع التبرير.';
+  if(lv==='C1')return 'نصين (483–564 كلمة، مجموعهم قريب من نص DALF الواحد اللي حوالي 1000 كلمة) ونص تالت أقصر، بأسئلة فهم وصح/غلط مع التبرير.';
+  return '3 نصوص (120–267 كلمة حسب المستوى) بأسئلة فهم وصح/غلط مع التبرير وتوصيل جمل — نصوص الامتحان الحقيقي في B1 وC2 أطول من كده.'}
+ return SECTION_EXAMS[kind].desc}
 function dedupeEx(list,n){const seen=new Set(),out=[];
  for(const ex of list){const k=(ex.q+'|'+(ex.audioText||'')+'|'+(ex.passage||'').slice(0,80)).replace(/<[^>]+>/g,'');
   if(seen.has(k))continue;seen.add(k);out.push(ex);if(out.length>=n)break}
@@ -2013,8 +2039,8 @@ function dedupeEx(list,n){const seen=new Set(),out=[];
 function conjugationExercise(lv){const verbs=Object.keys(VERBS);
  const maxTense={A1:['present','imperatif'],
   A2:['present','imperatif','passe','imparfait','futur'],
-  B1:['present','imperatif','passe','imparfait','futur','conditionnel','subjonctif','plusque'],
-  B2:['present','imperatif','passe','imparfait','futur','conditionnel','subjonctif','plusque','futurant','condpasse'],
+  B1:['present','imperatif','passe','imparfait','futur','conditionnel','subjonctif','plusque','futurant'],
+  B2:['present','imperatif','passe','imparfait','futur','conditionnel','subjonctif','plusque','futurant','condpasse','subjpasse'],
   C1:['present','imperatif','passe','imparfait','futur','conditionnel','subjonctif','plusque','futurant','condpasse','subjpasse'],
   C2:['present','imperatif','passe','imparfait','futur','conditionnel','subjonctif','plusque','futurant','condpasse','subjpasse']}[lv];
  for(let attempt=0;attempt<30;attempt++){
@@ -2049,7 +2075,7 @@ function viewExams(lv,kind){
   <div class="tools bento-grid">${Object.entries(SECTION_EXAMS).map(([k,m])=>{
    const sc=state.tests[`sec-${lv}-${k}`];
    return `<a class="tool" href="#/exams/${lv}/${k}"><span class="tool-icon">${icon(m.icon)}</span>
-   <h3>${m.name} ${lv}</h3><p>${m.desc}</p>
+   <h3>${m.name} ${lv}</h3><p>${sectionDesc(lv,k)}</p>
    ${sc!=null?`<span class="pill">${icon('check')} أحسن نتيجة: ${sc}%</span>`:''}
    <span class="text-link">ابدأ الامتحان ←</span></a>`}).join('')}
    <a class="tool" href="#/pronunciation"><span class="tool-icon">${icon('mic')}</span>
@@ -2102,7 +2128,7 @@ function viewExams(lv,kind){
   return}
  const meta=SECTION_EXAMS[kind],ex=sectionExamQuestions(lv,kind);
  main.innerHTML=`<h2 class="title">${icon(meta.icon,'section-icon')} ${meta.name} — ${lv}</h2>
- <p class="muted">${meta.desc} النجاح من 70%، والنتيجة بتتحفظ في لوحتك. مفيش تصحيح أثناء الحل — تقدر تغيّر إجابتك، والشرح بيظهر بعد التسليم.</p>${pills}
+ <p class="muted">${sectionDesc(lv,kind)} النجاح من 70%، والنتيجة بتتحفظ في لوحتك. مفيش تصحيح أثناء الحل — تقدر تغيّر إجابتك، والشرح بيظهر بعد التسليم.</p>${pills}
  <div class="exam-bar"><span id="secProgress">جاوبت 0 من ${ex.length}</span>
  <span class="progress" role="progressbar" aria-label="تقدم الامتحان" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i id="secBar" style="width:0%"></i></span>
  <button type="button" class="btn small gold" id="secSubmit">${siteLang==='en'?'Submit':'سلّم الامتحان'}</button></div>
@@ -2547,9 +2573,9 @@ const TENSES={present:['المضارع','Présent','A1','للحاضر والعا
  conditionnel:['الشرطي','Conditionnel présent','B1','للطلب المؤدب والافتراض: جذر المستقبل + نهايات الماضي الناقص. Je voudrais = عايز من فضلك.'],
  subjonctif:['المنصوب','Subjonctif présent','B1','بعد il faut que و je veux que والتعبير عن ضرورة أو رغبة أو شك: جذر ils في المضارع + نهايات -e, -es, -e, -ions, -iez, -ent.'],
  plusque:['الماضي التام','Plus-que-parfait','B1','لحدث حصل قبل حدث تاني في الماضي: avoir/être في الماضي الناقص + اسم المفعول. J’avais déjà mangé quand il est arrivé.'],
- futurant:['المستقبل التام','Futur antérieur','B2','لحدث هيكون خلص قبل لحظة في المستقبل: avoir/être في المستقبل + اسم المفعول. Quand tu arriveras, j’aurai fini.'],
+ futurant:['المستقبل التام','Futur antérieur','B1','لحدث هيكون خلص قبل لحظة في المستقبل: avoir/être في المستقبل + اسم المفعول. Quand tu arriveras, j’aurai fini. (تقديم في B1 وبيتثبّت في B2.)'],
  condpasse:['الشرطي الماضي','Conditionnel passé','B2','للندم والافتراض في الماضي: avoir/être في الشرطي + اسم المفعول. J’aurais voulu venir = كنت عايز آجي (وما حصلش).'],
- subjpasse:['المنصوب الماضي','Subjonctif passé','C1','بعد il faut que لما الحدث خلص قبل الكلام: avoir/être في المنصوب + اسم المفعول، وبيظهر أكتر في الكتابة الرسمية. Je suis content que tu sois venu.']};
+ subjpasse:['المنصوب الماضي','Subjonctif passé','B2','بعد il faut que لما الحدث خلص قبل الكلام: avoir/être في المنصوب + اسم المفعول، وبيظهر أكتر في الكتابة الرسمية. Je suis content que tu sois venu.']};
 const PERSONS=['je','tu','il/elle','nous','vous','ils/elles'];
 function viewConjugation(){const verbs=Object.keys(VERBS);let tense='present';
  main.innerHTML=`<h2 class="title">${icon('type','section-icon')} مدرب التصريف</h2><div class="card">

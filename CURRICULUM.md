@@ -64,14 +64,14 @@ content level by level to this standard; the A1 Unit 1 sample lesson
 1. العمل والمقابلات → conditionnel présent → polite requests, wishes, job interview
 2. الإعلام والأخبار → hypothèses (si…) → conditions and consequences
 3. العلاقات والمشاعر → subjonctif (nécessité/volonté) → feelings, obligation
-4. التعليم والجامعة → pronoms relatifs composés → study life, precise reference
+4. التعليم والجامعة → pronoms relatifs composés *(early presentation in B1, consolidated in B1-11; other syllabi defer it to B2 — it is not revisited in MF's B2 units, so B2 must not claim it)* → study life, precise reference
 5. البيئة والمجتمع → discours rapporté → report what others said
-6. الصحة النفسية والجسدية → futur antérieur → wellbeing, completed future actions
+6. الصحة النفسية والجسدية → futur antérieur *(presentation in B1; consolidated in B2 against conditionnel passé — foundation pack + study plan, not a B2 unit)* → wellbeing, completed future actions
 7. التكنولوجيا والإنترنت → y / en → digital life, replacing complements
 8. الثقافة والفن → conditionnel (deepening) → cultural opinions, suggestions
 9. السفر العميق → hypothèses (deepening) → independent travel problems/solutions
 10. الأهداف والمستقبل → subjonctif (deepening) → goals, hopes, requirements
-11. السكن والإيجار → relatifs composés (deepening) → renting, contracts basics
+11. السكن والإيجار → relatifs composés (revision/deepening of B1-4, explicitly labelled as such in the lesson) → renting, contracts basics
 12. الخدمات العامة والإدارة → discours rapporté (deepening) → administration, procedures
 
 ### B2 — الطلاقة (argument, abstraction, fluency)
@@ -89,32 +89,49 @@ content level by level to this standard; the A1 Unit 1 sample lesson
 12. سوق العمل الحديث → passive (deepening) → professional communication
 
 ### C1 — الإتقان (academic/professional flexibility, implicit meaning)
-1. الخطاب الأكاديمي → subjonctif littéraire → academic register
+1. الخطاب الأكاديمي → subjonctif littéraire *(recognition only: imparfait/plus-que-parfait du subjonctif for reading literature; production in everyday speech is not required at C1 — stylistic choice/mastery is C2-1)* → academic register
 2. الأدب والنقد → conditionnel journalistique → unconfirmed information, critique
 3. الفكر والفلسفة → mise en relief → emphasis and information structure
 4. الدقة العلمية → nominalisation → scientific/academic style
 5. الدبلوماسية والمفاوضات → concession complexe → negotiation, nuance
 6. الإعلام المتقدم → style indirect libre → narrative voice, media analysis
 7. علم النفس → registres de langue → register shifting
-8. التاريخ والحضارة → subjonctif littéraire (deepening) → historical discourse
+8. التاريخ والحضارة → subjonctif littéraire (revision/deepening of C1-1, explicitly labelled) → historical discourse
 9. اللغة والمجتمع → conditionnel journalistique (deepening) → sociolinguistics
 10. الإبداع والابتكار → mise en relief (deepening) → creative expression
 11. أساسيات متقدمة → nominalisation (deepening) → precision review
 12. العالم والطبيعة → concession (deepening) → global issues argument
 
 ### C2 — التمكّن (precision, style, finer shades of meaning)
-1. الإتقان الأسلوبي → subjonctif (all forms) → stylistic mastery
+1. الإتقان الأسلوبي → subjonctif: stylistic choice among the four forms *(mastery of the literary forms only recognised in C1-1 — progression, not a repeat)* → stylistic mastery
 2. الفكر النقدي العميق → passé simple → literary narration, critical reading
 3. اللغة الأدبية الرفيعة → inversion stylistique → literary syntax
 4. الخطاب السياسي الرفيع → phrases nominales/elliptiques → rhetoric, headlines, proverbs
 5. الفلسفة الوجودية → négation littéraire (point, guère, ne explétif) → philosophical nuance
 6. العلم المتقدم → concordance complète → precise reported discourse
-7. السخرية والفكاهة → registres extrêmes → irony, humour, register contrast
-8. التراث والأمثال → subjonctif (deepening) → heritage, idioms, proverbs
+7. السخرية والفكاهة → registres extrêmes *(contrast in full texts, building on C1-7's register map)* → irony, humour, register contrast
+8. التراث والأمثال → subjonctif figé (revision/deepening of C2-1: fixed formulas, explicitly labelled) → heritage, idioms, proverbs
 9. الدقة القانونية → passé simple (deepening) → legal precision
 10. الإعلام والرأي العام → inversion (deepening) → editorial style
 11. أساسيات الإتقان → phrases nominales (deepening) → precision review
 12. العالم الحي → négation littéraire (deepening) → fine shades of negation
+
+### Placement honesty (grammar spine vs level spec)
+- Early presentation is labelled as such, never sold as CEFR-core for that
+  level: relatifs composés and futur antérieur are presented in B1
+  (units 4/6, relatifs consolidated in B1-11) although many syllabi place
+  them in B2; futur antérieur is then consolidated in B2, relatifs
+  composés is not revisited in B2 and the B2 spec does not claim it.
+- Recognition precedes mastery: subjonctif littéraire is recognition-only
+  in C1-1 (reading literature), and C2-1 is the stylistic choice among
+  the four subjonctif forms. The same progression applies to registres
+  (C1-7 map → C2-7 extremes in full texts) and passé simple
+  (C1 recognition → C2-2/9 narration).
+- Units 8–12 of each level are revision/deepening of units 1–7 topics
+  in new contexts and say so in the lesson («مراجعة وتعمّق صريحة»);
+  they are not new grammar. Conjugation-trainer level tags and the
+  conjugation section exam follow the unit placement above
+  (futur antérieur B1, subjonctif passé B2).
 
 ## Lesson depth standard (every unit, hand-written in later stages)
 1. **Objective** stated as a CEFR can-do («هتقدر…»), not a topic label.

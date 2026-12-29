@@ -21,8 +21,8 @@ window.MF_STAGE4=Object.assign(window.MF_STAGE4||{},{
    "concision": ["/kɔ̃.si.zjɔ̃/", "La concision n’exclut ni la nuance ni l’élégance.", "الإيجاز مش بيستبعد لا الدقة ولا الأناقة."]
   },
   "grammar": {
-   "title": "Le subjonctif dans toutes ses formes",
-   "titleAr": "الـsubjonctif بكل صيغه: اختيار زمني وأسلوبي",
+   "title": "Le subjonctif : choix stylistique entre les quatre formes",
+   "titleAr": "الـsubjonctif: اختيار أسلوبي بين الصيغ الأربع (إتقان ما تعرّفت عليه في C1)",
    "when": "في C2 مش بس تعرف إمتى الـsubjonctif واجب (إرادة، شك، مشاعر، حكم، روابط زي bien que وpour que)، لازم تختار صيغته: présent لحدث متزامن أو لاحق، passé لحدث سابق على لحظة الحكم، وimparfait وplus-que-parfait في السرد الأدبي لما الفعل الرئيسي في الماضي ولما عايز مستوى كلاسيكي رفيع. في الكلام اليومي والصحافة الحديثة، الصيغتين الأخيرتين بيتراجعوا لصالح présent/passé حتى مع ماضٍ رئيسي، وده اختيار أسلوبي مش غلطة.",
    "form": "présent: que je parle, que nous parlions. passé: subjonctif présent من avoir/être + participe passé: que j’aie parlé, qu’elle soit partie. imparfait: من جذع passé simple للضمير tu + نهايات -sse: que je parlasse, qu’il fût, que nous fussions, qu’ils eussent. plus-que-parfait: subjonctif imparfait من avoir/être + participe passé: que j’eusse parlé, qu’elle fût partie. توافق الأزمنة الأدبي: Il voulait que je vinsse (متزامن) / que je fusse venu (سابق). أما الحديث: Il voulait que je vienne / que je sois venu.",
    "examples": [

@@ -234,6 +234,10 @@ function analyzeWriting(text){
  let score=100-issues.filter(i=>i.type==='fix').length*6-issues.filter(i=>i.type==='warn').length*8;
  if(conn>=2)score+=4;if(uniq/Math.max(words.length,1)>.55)score+=4;
  score=Math.max(10,Math.min(100,score));
+ /* Regression audit: an empty box scored 92/100 (no errors found in
+    nothing). No text = no score; a fragment cannot score like a
+    finished piece of writing. */
+ if(!words.length)score=0;else if(words.length<5)score=Math.min(score,50);
  const model=nearestModel(fixed);if(model&&model.score>=98)issues.push({type:'tip',msg:'جملتك مطابقة لنموذج صحيح في بنك الجمل ('+model.level+').'});else if(model)issues.push({type:'tip',msg:'أقرب نموذج صحيح من بنك الجمل ('+model.level+'): «'+model.sentence+'» — قارن تركيبها بجملتك.'});
  return{issues,fixed,score,model,stats:{words:words.length,sentences:sentences.length,connectors:conn,bank:WB_COUNT}}}
 /* Stage 216: LanguageTool online check, only when the student presses

@@ -20,6 +20,11 @@ translations + 21 UI strings (English-mode lazy file only, gzip ~131 KB).
 Build 248 CEFR/curricula audit: en2 cap 368 -> 412 KB for 206 complete
 English entries (can-do/mediation, exam-format notes, gram75 audit
 rules, corrected library Arabic; English-mode lazy only).
+Build252 document-length audit: app.min cap 412 -> 416 KB for the
+per-level document-length labelling + once/twice player; en2 cap
+412 -> 460 KB for 295 English
+entries (authored B2/C1 long listening/reading questions, options,
+explanations, titles, once/twice UI; English-mode lazy only).
 """
 import pathlib, sys
 
@@ -28,7 +33,7 @@ KB = 1024
 CAPS = {  # path: max bytes
     "index.html": 45 * KB,
     "css/style.min.css": 126 * KB,  # build 177: 120.6 KB (gzip ~24 KB)
-    "js/app.min.js": 412 * KB,  # build 177: 353.6 KB (gzip ~112 KB)
+    "js/app.min.js": 416 * KB,  # build252: 413.6 KB after document-length labelling + once/twice player (cap was 412 KB)
     "js/auth.min.js": 32 * KB,  # round-27: 30.5 KB after chat/verify/sync audit fixes; cap was already exceeded at build 245 (30.2 KB). Lazy-loaded, not precached.
     "data/meta.js": 25 * KB,
     "sw.js": 8 * KB,
@@ -44,7 +49,7 @@ CORE_CAP = 648 * KB  # build 177: 588.3 KB
 DATA_CAP = 1900 * KB
 DATA_EXCEPTIONS = {
     "en.js": 5310 * KB,  # build 177: 5016 KB, English-mode only (gzip ~1.65 MB) — split by level before growing
-    "en2.js": 412 * KB,  # build248 audit: 408.9 KB after +206 can-do/mediation/exam-format/gram75 English entries (English-mode lazy only, never precached); cap was 368 KB at build247
+    "en2.js": 460 * KB,  # build252 audit: 455.7 KB after +295 B2/C1 long-document English entries (English-mode lazy only, never precached); cap was 412 KB at build248
     "audio-map.js": 2120 * KB,  # build 177: 1914 KB (gzip ~665 KB)
 }
 # Cloudflare Pages free plan: 20,000 files per site, 25 MiB per file.

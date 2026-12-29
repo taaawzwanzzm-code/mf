@@ -21,8 +21,8 @@ window.MF_STAGE4=Object.assign(window.MF_STAGE4||{},{
    "archives": ["/aʁ.ʃiv/", "Les archives départementales conservent les registres depuis le XVIIIe siècle.", "أرشيف المحافظة بيحفظ السجلات من القرن التمنتاشر."]
   },
   "grammar": {
-   "title": "Le subjonctif littéraire : imparfait et plus-que-parfait",
-   "titleAr": "الـsubjonctif الأدبي: الماضي الناقص والماضي التام",
+   "title": "Le subjonctif littéraire (reconnaissance) : imparfait et plus-que-parfait",
+   "titleAr": "الـsubjonctif الأدبي: تعرّف وفهم الماضي الناقص والماضي التام",
    "when": "في الأدب والكتابة الرسمية جدًا، لما الفعل الرئيسي في الماضي، الـsubjonctif بياخد صيغة أدبية: imparfait du subjonctif لحدث متزامن أو لاحق (il fallait qu’il vînt)، وplus-que-parfait du subjonctif لحدث سابق (il regrettait qu’elle fût partie). في الكلام الحديث بنقول il fallait qu’il vienne وil regrettait qu’elle soit partie، فالمطلوب C1 إنك تفهم الصيغة الأدبية وتتعرف عليها، وتعرف تستخدمها في كتابة رسمية لو اخترت الأسلوب ده.",
    "form": "Imparfait du subjonctif: من passé simple + نهايات -sse, -sses, -^t, -ssions, -ssiez, -ssent: que je parlasse, que tu parlasses, qu’il parlât, que nous parlassions. أفعال مهمة: être → que je fusse, qu’il fût؛ avoir → que j’eusse, qu’il eût؛ faire → qu’il fît؛ venir → qu’il vînt؛ pouvoir → qu’il pût. Plus-que-parfait du subjonctif: imparfait du subjonctif من avoir/être + participe passé: qu’il eût fini, qu’elle fût partie. وتنبيه: qu’il eût fini ممكن تيجي بمعنى conditionnel passé أدبي: s’il eût su = s’il avait su.",
    "examples": [

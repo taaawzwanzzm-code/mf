@@ -92,7 +92,7 @@ grammar:[
 ["L'augmentation des prix inquiète beaucoup de familles.","زيادة الأسعار مقلقة أسر كتير."],
 ["Sa fierté l'empêche de demander de l'aide.","كبرياؤه بيمنعه يطلب مساعدة."]
 ],quiz:{q:"La ___ de ce projet ambitieux a pris presque deux ans.",o:["réaliser","réalisation","réalisé"],a:1,why:"بعد la محتاجين اسم، فبنحوّل الفعل réaliser لاسم وهو réalisation، وبعدها de ce projet."}},
-{t:"Futur antérieur ou conditionnel passé ?",ta:"الفرق بين futur antérieur و conditionnel passé",ex:"الـ futur antérieur بيعبّر عن حدث هيكون خلص قبل لحظة تانية في المستقبل، زي quand tu auras fini. أما الـ conditionnel passé فبيعبّر عن حاجة كانت ممكن تحصل في الماضي وما حصلتش، وغالباً بييجي مع si والـ plus-que-parfait. الاتنين تركيبهم فعل مساعد وبعده participe passé، والفرق في زمن الفعل المساعد والمعنى.",examples:[
+{t:"Futur antérieur (révision de B1) ou conditionnel passé ?",ta:"الفرق بين futur antérieur و conditionnel passé",ex:"الـ futur antérieur بيعبّر عن حدث هيكون خلص قبل لحظة تانية في المستقبل، زي quand tu auras fini. أما الـ conditionnel passé فبيعبّر عن حاجة كانت ممكن تحصل في الماضي وما حصلتش، وغالباً بييجي مع si والـ plus-que-parfait. الاتنين تركيبهم فعل مساعد وبعده participe passé، والفرق في زمن الفعل المساعد والمعنى.",examples:[
 ["Quand tu auras fini ton travail, appelle-moi.","لما تكون خلصت شغلك، كلمني."],
 ["Si j'avais su, je serais venu plus tôt.","لو كنت عرفت، كنت جيت بدري."],
 ["À cette heure-ci, ils seront déjà arrivés chez eux.","على الوقت ده، هيكونوا وصلوا بيتهم خلاص."]
