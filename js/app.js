@@ -6671,12 +6671,28 @@ const currNormOpt=s=>String(s).toLowerCase().replace(/[\u064B-\u0652]/g,'')
  .map(w=>w.startsWith('ال')&&w.length>3?w.slice(2):w).join(' ');
 const currAmbiguous=(a,b)=>{const x=currNormOpt(a),y=currNormOpt(b);
  return!!x&&!!y&&(x===y||x.includes(y)||y.includes(x))};
-const currOpts=(correct,pool)=>{
+const currOpts=(correct,pool,rankBalance)=>{
  const filtered=pool.filter(v=>v&&!currAmbiguous(correct,v));
  /* over-sample candidates, then keep 4 options that are also not
     duplicate-ish with each other (تفاحة/التفاحة as two distractors) */
  const cand=optsFor(correct,filtered,Math.min(12,filtered.length)),out=[correct];
- for(const v of[...cand,...filtered]){if(out.length>=4)break;
+ /* Curricula audit: grammar-example meaning was the unique longest
+    option in ~50% of exam questions (its translation is a full
+    sentence beside short dialogue/expression translations, and
+    optsFor's length jitter is too wide to balance it). For those,
+    choose how many distractors are longer than the answer uniformly
+    (0-3) from the closest-length candidates on each side, so the
+    answer's length rank is uniform instead of usually longest. */
+ let ordered=[...cand,...filtered];
+ if(rankBalance){const cl=String(correct).length,
+   byClose=a=>a.sort((x,y)=>(Math.abs(String(x).length-cl)+Math.random()*8)
+     -(Math.abs(String(y).length-cl)+Math.random()*8)),
+   longer=byClose(filtered.filter(v=>String(v).length>cl)),
+   shorter=byClose(filtered.filter(v=>String(v).length<=cl)),
+   wantLong=Math.floor(Math.random()*4);
+  ordered=[...longer.slice(0,wantLong),...shorter.slice(0,3-wantLong),
+   ...longer.slice(wantLong),...shorter.slice(3-wantLong)]}
+ for(const v of ordered){if(out.length>=4)break;
   if(out.every(x=>!currAmbiguous(x,v)))out.push(v)}
  for(let i=out.length-1;i>0;i--){const j=Math.random()*(i+1)|0;
   [out[i],out[j]]=[out[j],out[i]]}
@@ -6688,17 +6704,18 @@ function currQuiz(u,count){
   used.add(currPromptKey(fr));const o=currOpts(ar,pool);
   qs.push({q:`ما معنى «${fr}»؟`,options:o,answer:o.indexOf(ar),why});return true};
  for(let i=0;i<Math.min(6,V.length);i++){const v=V.length>10?V[i*2%V.length]:V[i%V.length];
-  add(v[0],v[1],V.map(x=>x[1]),`«${v[0]}» معناها ${v[1]}.`)}
+  add(v[0],v[1],V.filter(x=>currPromptKey(x[0])!==currPromptKey(v[0])).map(x=>x[1]),`«${v[0]}» معناها ${v[1]}.`)}
  /* expr/dialogue lines that repeat a vocab prompt (p4u1: comment ça
     va / je m'appelle / enchanté) are skipped, not asked twice */
  let ex=0;for(const v of u.expr||[]){if(ex>=2)break;
-  if(add(v[0],v[1],u.expr.map(x=>x[1]),`معناها: ${v[1]}`))ex++}
+  if(add(v[0],v[1],u.expr.filter(x=>currPromptKey(x[0])!==currPromptKey(v[0])).map(x=>x[1]),`معناها: ${v[1]}`))ex++}
  let di=0;for(const d of u.dialogue){if(di>=2)break;
   if(used.has(currPromptKey(d[0])))continue;used.add(currPromptKey(d[0]));
-  const o=currOpts(d[1],[...u.dialogue.map(x=>x[1]),u.grammar[3]]);
+  const o=currOpts(d[1],[...u.dialogue.filter(x=>currPromptKey(x[0])!==currPromptKey(d[0])).map(x=>x[1]),
+   ...(currPromptKey(u.grammar[2])!==currPromptKey(d[0])?[u.grammar[3]]:[])]);
   qs.push({q:`ترجم: «${d[0]}»`,options:o,answer:o.indexOf(d[1]),why:`الترجمة: ${d[1]}`});di++}
  for(let i=0;qs.length<(count||10)&&i<V.length;i++){const v=V[i];
-  add(v[0],v[1],V.map(x=>x[1]),`«${v[0]}» معناها ${v[1]}.`)}
+  add(v[0],v[1],V.filter(x=>currPromptKey(x[0])!==currPromptKey(v[0])).map(x=>x[1]),`«${v[0]}» معناها ${v[1]}.`)}
  qs.forEach(q=>{q.options=[...new Set(q.options)].slice(0,4);
   for(const f of['لا أعرف','مش متأكد','أراجع الدرس'])if(q.options.length<4&&!q.options.includes(f))q.options.push(f)});return qs.slice(0,count||10)}
 /* Curricula fix: text length scales by grade band (was ~50-word
@@ -6735,10 +6752,16 @@ function currReading(u,gid){const b=currBand(gid),
    4 expressions/dialogue, round-robin so every unit is covered. */
 function currExamQuiz(units,allUnits,gid){
  const qs=[],used=new Set();
- const vocabPool=units.flatMap(u=>u.vocab.map(v=>v[1])),
-  exprPool=units.flatMap(u=>(u.expr||[]).map(v=>v[1])),
-  dialPool=units.flatMap(u=>u.dialogue.map(d=>d[1]));
- const push=(skill,q,correct,pool,why,passage)=>{const o=currOpts(correct,pool);
+ const vocabItems=units.flatMap(u=>u.vocab),
+  exprItems=units.flatMap(u=>u.expr||[]),
+  dialItems=units.flatMap(u=>u.dialogue),
+  /* Curricula audit: pools were bare Arabic strings, so another
+     translation of the very sentence asked (p5u2 grammar example
+     «J'ai mal à la tête» = عندي صداع beside its expression
+     translation رأسي يؤلمني) could sit as a second correct answer.
+     Keep the French source and drop same-prompt entries. */
+  poolFor=(items,fr)=>items.filter(x=>currPromptKey(x[0])!==currPromptKey(fr)).map(x=>x[1]);
+ const push=(skill,q,correct,pool,why,passage,rankBalance)=>{const o=currOpts(correct,pool,rankBalance);
   qs.push({skill,q,options:o,answer:o.indexOf(correct),why,...(passage?{passage}:{})})};
  /* Exam audit: selection was fully deterministic — every retake of a
     term/full exam asked the identical 20 prompts (only option order
@@ -6752,15 +6775,20 @@ function currExamQuiz(units,allUnits,gid){
  const rndUnit=()=>Math.floor(Math.random()*units.length);
  const vq=queue(u=>u.vocab);
  let vturn=rndUnit();const addVocab=()=>{const[v,nx]=take(vq,vturn);vturn=nx;if(!v)return false;
-  push('vocab',`ما معنى «${v[0]}»؟`,v[1],vocabPool,`«${v[0]}» معناها ${v[1]}.`);return true};
+  push('vocab',`ما معنى «${v[0]}»؟`,v[1],poolFor(vocabItems,v[0]),`«${v[0]}» معناها ${v[1]}.`);return true};
  for(let i=0;i<8;i++)addVocab();
  const gramStart=rndUnit(),gramType={};
  for(let i=0;i<4;i++){const ui=(gramStart+i)%units.length,u=units[ui],
    others=allUnits.filter(x=>x!==u),
    /* a revisited unit (2-unit term) flips question type, never repeats */
    meaning=u.n in gramType?!gramType[u.n]:(gramType[u.n]=Math.random()<.5);
-  if(meaning)push('grammar',`ما معنى جملة القاعدة «${u.grammar[2]}»؟`,u.grammar[3],
-   [...others.map(x=>x.grammar[3]),...dialPool,...exprPool],`القاعدة «${u.grammar[0]}»: ${u.grammar[1]}`);
+  /* same sentence already asked as vocab: ask the rule instead,
+     and mark it used so expr/dialogue cannot ask it again below */
+  if(meaning&&used.has(currPromptKey(u.grammar[2])))meaning=false;
+  if(meaning){used.add(currPromptKey(u.grammar[2]));
+   push('grammar',`ما معنى جملة القاعدة «${u.grammar[2]}»؟`,u.grammar[3],
+   poolFor([...others.map(x=>[x.grammar[2],x.grammar[3]]),...dialItems,...exprItems],u.grammar[2]),
+   `القاعدة «${u.grammar[0]}»: ${u.grammar[1]}`,null,true)}
   else push('grammar',`إيه الشرح الصح لقاعدة «${u.grammar[0]}»؟`,u.grammar[1],
    others.map(x=>x.grammar[1]),`مثال: ${u.grammar[2]} — ${u.grammar[3]}`)}
  const readUsedIdx={},seenPassage=new Set(),readStart=rndUnit();
@@ -6768,9 +6796,10 @@ function currExamQuiz(units,allUnits,gid){
    fr=currSent(r.fr),ar=currSent(r.ar),
    maxIdx=Math.min(fr.length,ar.length)-1,
    usedIdx=readUsedIdx[u.n]=readUsedIdx[u.n]||new Set(),
-   candIdx=shuffle([...Array(maxIdx+1).keys()].filter(j=>j>0&&!usedIdx.has(j))),
+   candIdx=shuffle([...Array(maxIdx+1).keys()].filter(j=>j>0&&!usedIdx.has(j)&&!used.has(currPromptKey(fr[j])))),
    idx=candIdx.length?candIdx[0]:Math.min(1,maxIdx),
    passage=seenPassage.has(u.n)?null:r.fr;seenPassage.add(u.n);usedIdx.add(idx);
+  used.add(currPromptKey(fr[idx])); /* expr/dialogue below must not re-ask this sentence */
   const pre=passage?'حسب النص':'حسب نفس النص اللي فوق';
   if(i%2===0)push('reading',`${pre}، ما معنى «${fr[idx]}»؟`,ar[idx],
    [...ar.filter((_,j)=>j!==idx),
@@ -6783,10 +6812,10 @@ function currExamQuiz(units,allUnits,gid){
  const eq=queue(u=>u.expr||[]),dq=queue(u=>u.dialogue);
  let eturn=rndUnit(),dturn=rndUnit();
  for(let i=0;i<4;i++){if(i%2===0){const[v,nx]=take(eq,eturn);eturn=nx;
-    if(v)push('vocab',`ما معنى «${v[0]}»؟`,v[1],[...exprPool,...vocabPool],`معناها: ${v[1]}`)}
+    if(v)push('vocab',`ما معنى «${v[0]}»؟`,v[1],poolFor([...exprItems,...vocabItems],v[0]),`معناها: ${v[1]}`)}
   else{const[d,nx]=take(dq,dturn);dturn=nx;
     if(d)push('vocab',`ترجم: «${d[0]}»`,d[1],
-     [...dialPool,...allUnits.map(x=>x.grammar[3])],`الترجمة: ${d[1]}`)}}
+     poolFor([...dialItems,...allUnits.map(x=>[x.grammar[2],x.grammar[3]])],d[0]),`الترجمة: ${d[1]}`)}}
  while(qs.length<20&&addVocab()){}
  return qs.slice(0,20)}
 const currTerm=(u,gid)=>u.term||(gid==='a1'?2:(u.n<=2?1:2));

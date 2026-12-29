@@ -387,7 +387,7 @@ window.MF_LIBRARY=window.MF_LIBRARY||{};Object.assign(window.MF_LIBRARY,{
      [
       "Quel compromis est trouvé ?",
       [
-       "Marek quitte la gare",
+       "Marek quitte la gare et ne joue plus jamais",
        "Un espace dédié et le quai une fois par semaine",
        "Il joue la nuit",
        "Il joue sans violoncelle"
@@ -499,7 +499,7 @@ window.MF_LIBRARY=window.MF_LIBRARY||{};Object.assign(window.MF_LIBRARY,{
       [
        "Vendre vite",
        "Dormir une nuit dans la maison avant de vendre",
-       "La donner à Julien",
+       "La donner à Julien sans réfléchir davantage",
        "La louer"
       ],
       1,
@@ -521,7 +521,7 @@ window.MF_LIBRARY=window.MF_LIBRARY||{};Object.assign(window.MF_LIBRARY,{
       [
        "Tout quitter",
        "Trois semaines au village, une en ville",
-       "Un an à l'étranger",
+       "Un an à l'étranger pour changer complètement de vie",
        "Ne plus travailler"
       ],
       1,
@@ -640,7 +640,7 @@ window.MF_LIBRARY=window.MF_LIBRARY||{};Object.assign(window.MF_LIBRARY,{
      [
       "Que reproche le syndic ?",
       [
-       "Les roses",
+       "Les roses plantées le long du mur de la cour",
        "La privatisation de la cour commune",
        "Le bruit",
        "Les enfants"
@@ -651,7 +651,7 @@ window.MF_LIBRARY=window.MF_LIBRARY||{};Object.assign(window.MF_LIBRARY,{
      [
       "Que devient le jardin ?",
       [
-       "Un parking",
+       "Un parking pour les voitures des habitants voisins",
        "Un espace vert partagé",
        "Un café",
        "Il est fermé"
@@ -741,8 +741,7 @@ window.MF_LIBRARY=window.MF_LIBRARY||{};Object.assign(window.MF_LIBRARY,{
       "غير قابل للقسمة"
      ],
      [
-      "un promoteur",
-      "مطوّر عقاري"
+      "notaire","موثّق (كاتب العدل)"
      ],
      [
       "un charpentier",
@@ -783,7 +782,7 @@ window.MF_LIBRARY=window.MF_LIBRARY||{};Object.assign(window.MF_LIBRARY,{
      [
       "Que devient le moulin ?",
       [
-       "Un hôtel de charme",
+       "Un hôtel de charme avec piscine et restaurant",
        "Un musée",
        "Une coopérative avec meunerie et ateliers",
        "Un parking"
@@ -922,7 +921,7 @@ window.MF_LIBRARY=window.MF_LIBRARY||{};Object.assign(window.MF_LIBRARY,{
      [
       "Quelle question pose-t-il à la fin ?",
       [
-       "Le salaire",
+       "Le salaire proposé et les avantages du poste",
        "Comment on mesure la réussite",
        "Les congés",
        "Le bureau"
@@ -1185,7 +1184,7 @@ window.MF_LIBRARY=window.MF_LIBRARY||{};Object.assign(window.MF_LIBRARY,{
      [
       "Où se sent-il à sa place ?",
       [
-       "Dans un tribunal",
+       "Dans un tribunal, devant les juges et les avocats",
        "Dans une association d'alphabétisation",
        "En entreprise",
        "Au laboratoire"
@@ -1198,7 +1197,7 @@ window.MF_LIBRARY=window.MF_LIBRARY||{};Object.assign(window.MF_LIBRARY,{
       [
        "C'est une prison",
        "Ce n'est pas une prison, il y a des passerelles",
-       "Il faut redoubler",
+       "Il faut redoubler et recommencer toute l'année",
        "Il faut abandonner"
       ],
       1,
@@ -1333,7 +1332,7 @@ window.MF_LIBRARY=window.MF_LIBRARY||{};Object.assign(window.MF_LIBRARY,{
      [
       "Quel progrès fait le visiteur ?",
       [
-       "Il achète l'œuvre",
+       "Il achète l'œuvre et l'emporte chez lui le soir",
        "De l'indifférence à la curiosité",
        "Il part",
        "Il devient artiste"
@@ -1470,7 +1469,7 @@ window.MF_LIBRARY=window.MF_LIBRARY||{};Object.assign(window.MF_LIBRARY,{
      [
       "Que rapporte la prévention ?",
       [
-       "Elle coûte toujours plus",
+       "Elle coûte toujours plus cher que les réparations",
        "Elle économise en santé et réparations",
        "Rien",
        "Des parkings"
@@ -1587,7 +1586,7 @@ window.MF_LIBRARY=window.MF_LIBRARY||{};Object.assign(window.MF_LIBRARY,{
       [
        "Ils sont courts",
        "La distribution favorise les grosses productions",
-       "Ils n'ont pas de festivals",
+       "Ils n'ont pas de festivals pour montrer leurs films",
        "Ils sont muets"
       ],
       1,
@@ -1682,8 +1681,7 @@ window.MF_LIBRARY=window.MF_LIBRARY||{};Object.assign(window.MF_LIBRARY,{
       "الازدهار الشخصي"
      ],
      [
-      "l'attachement",
-      "التعلق"
+      "renoncer à","يتخلّى عن"
      ],
      [
       "la gratitude",
@@ -1698,7 +1696,7 @@ window.MF_LIBRARY=window.MF_LIBRARY||{};Object.assign(window.MF_LIBRARY,{
      [
       "Pour Aristote, le bonheur est…",
       [
-       "Un sentiment passager",
+       "Un sentiment passager qui disparaît très vite",
        "L'accomplissement d'une vie vertueuse",
        "La richesse",
        "La célébrité"
@@ -1720,7 +1718,7 @@ window.MF_LIBRARY=window.MF_LIBRARY||{};Object.assign(window.MF_LIBRARY,{
      [
       "À quoi ressemble la vie heureuse en conclusion ?",
       [
-       "Une fête permanente",
+       "Une fête permanente avec des amis tous les soirs",
        "Une performance",
        "Un jardin entretenu avec patience",
        "Un marché"
@@ -1920,7 +1918,7 @@ window.MF_LIBRARY=window.MF_LIBRARY||{};Object.assign(window.MF_LIBRARY,{
      [
       "Qu'a combiné Gutenberg ?",
       [
-       "Papier et bois",
+       "Papier et bois gravé à la main lentement",
        "Encre grasse, presse à vis et caractères réutilisables",
        "Écran et clavier",
        "Pierre et marbre"
@@ -1931,7 +1929,7 @@ window.MF_LIBRARY=window.MF_LIBRARY||{};Object.assign(window.MF_LIBRARY,{
      [
       "Quel effet sur les langues ?",
       [
-       "Il les a supprimées",
+       "Il les a supprimées au profit d'une seule langue",
        "Il a fixé orthographe et grammaire",
        "Il a imposé le latin",
        "Aucun"
@@ -1954,7 +1952,7 @@ window.MF_LIBRARY=window.MF_LIBRARY||{};Object.assign(window.MF_LIBRARY,{
    },
    {
     "t": "La Francophonie, une langue en partage",
-    "ta": "الفرنكوفونية، لغة في تقاسم",
+    "ta": "الفرنكوفونية، لغة مشتركة",
     "paras": [
      [
       "Le français est parlé, à des degrés divers, par plus de trois cents millions de personnes sur les cinq continents, ce qui en fait une langue véritablement mondiale. On le parle à Dakar et à Montréal, à Beyrouth et à Bruxelles, à Hanoï et à Port-au-Prince, avec des accents, des mots et des imaginaires différents. La Francophonie désigne à la fois cet espace linguistique et les institutions qui tentent de le faire vivre.",
@@ -1995,12 +1993,10 @@ window.MF_LIBRARY=window.MF_LIBRARY||{};Object.assign(window.MF_LIBRARY,{
     ],
     "vocab": [
      [
-      "une appropriation",
-      "تملّك / استيعاب"
+      "fragile","هشّ"
      ],
      [
-      "vernaculaire",
-      "محلي / عامي"
+      "un accent","لهجة"
      ],
      [
       "un butin",
@@ -2056,7 +2052,7 @@ window.MF_LIBRARY=window.MF_LIBRARY||{};Object.assign(window.MF_LIBRARY,{
        "Rester figée",
        "Accepter d'être transformée par ses locuteurs",
        "Être interdite",
-       "Être parlée à Paris seulement"
+       "Être parlée à Paris seulement, par les Parisiens"
       ],
       1,
       "قبول تحويل متحدثيها لها."
@@ -2131,7 +2127,7 @@ window.MF_LIBRARY=window.MF_LIBRARY||{};Object.assign(window.MF_LIBRARY,{
      [
       "Que révèle le vieil homme à Karim ?",
       [
-       "La neutralité absolue",
+       "La neutralité absolue de l'interprète en toutes circonstances",
        "Traduire, c'est aussi porter et cela laisse des traces",
        "Il faut refuser les procès",
        "Le silence ne compte pas"
@@ -2142,7 +2138,7 @@ window.MF_LIBRARY=window.MF_LIBRARY||{};Object.assign(window.MF_LIBRARY,{
      [
       "Que dit Karim aux jeunes interprètes ?",
       [
-       "Remplissez les silences",
+       "Remplissez les silences avec des mots rassurants",
        "Le silence se traduit mais ne se remplit pas",
        "Parlez vite",
        "Évitez les larmes"
@@ -2174,8 +2170,7 @@ window.MF_LIBRARY=window.MF_LIBRARY||{};Object.assign(window.MF_LIBRARY,{
       "ملزم"
      ],
      [
-      "un funambule",
-      "بهلوان على حبل"
+      "une hésitation","تردّد"
      ],
      [
       "la lucidité",
@@ -2299,7 +2294,7 @@ window.MF_LIBRARY=window.MF_LIBRARY||{};Object.assign(window.MF_LIBRARY,{
      [
       "Pourquoi refuse-t-elle la compagnie pétrolière ?",
       [
-       "Le salaire est bas",
+       "Le salaire est bas pour un travail aussi long",
        "Ses cartes serviraient à extraire et brûler",
        "Elle est fatiguée",
        "Elle déteste les cartes"
@@ -2311,7 +2306,7 @@ window.MF_LIBRARY=window.MF_LIBRARY||{};Object.assign(window.MF_LIBRARY,{
       "Que montre l'atlas ?",
       [
        "Les mers anciennes en douze planches",
-       "Les routes",
+       "Les routes anciennes des caravanes du désert",
        "Les villes",
        "Les montagnes seules"
       ],
@@ -2323,7 +2318,7 @@ window.MF_LIBRARY=window.MF_LIBRARY||{};Object.assign(window.MF_LIBRARY,{
       [
        "Une boussole",
        "Le coquillage fossile de ses douze ans",
-       "Un atlas ancien",
+       "Un atlas ancien offert par son grand-père marin",
        "Une pierre"
       ],
       1,
@@ -2411,8 +2406,7 @@ window.MF_LIBRARY=window.MF_LIBRARY||{};Object.assign(window.MF_LIBRARY,{
       "قلادة"
      ],
      [
-      "la pudeur",
-      "الحياء"
+      "un deuil","حداد"
      ],
      [
       "un apprenti",
@@ -2434,7 +2428,7 @@ window.MF_LIBRARY=window.MF_LIBRARY||{};Object.assign(window.MF_LIBRARY,{
        "Le prix",
        "Où ils en sont depuis l'arrêt",
        "L'âge",
-       "La marque"
+       "La marque et l'année de fabrication de l'horloge"
       ],
       1,
       "يسأل أين وصلوا منذ التوقف."
@@ -2551,8 +2545,7 @@ window.MF_LIBRARY=window.MF_LIBRARY||{};Object.assign(window.MF_LIBRARY,{
       "إنذار أخير"
      ],
      [
-      "une anthologie",
-      "مختارات"
+      "une bibliothèque","مكتبة"
      ],
      [
       "un bougainvillier",
@@ -2563,7 +2556,7 @@ window.MF_LIBRARY=window.MF_LIBRARY||{};Object.assign(window.MF_LIBRARY,{
      [
       "Pourquoi Awa revient-elle à Dakar ?",
       [
-       "Pour des vacances",
+       "Pour des vacances en famille au bord de la mer",
        "Pour la succession de sa grand-mère et la maison familiale",
        "Pour un poste",
        "Pour se marier"
@@ -2574,7 +2567,7 @@ window.MF_LIBRARY=window.MF_LIBRARY||{};Object.assign(window.MF_LIBRARY,{
      [
       "Que demande la fillette ?",
       [
-       "Un livre",
+       "Un livre de contes pour le lire à sa petite sœur",
        "Si Awa va rester, car les livres ont besoin de quelqu'un",
        "Du bissap",
        "Une photo"
@@ -2585,7 +2578,7 @@ window.MF_LIBRARY=window.MF_LIBRARY||{};Object.assign(window.MF_LIBRARY,{
      [
       "Que devient la maison ?",
       [
-       "Elle est vendue",
+       "Elle est vendue à un hôtelier de la capitale",
        "Une bibliothèque et centre culturel",
        "Un hôtel",
        "Elle est démolie"
@@ -2695,7 +2688,7 @@ window.MF_LIBRARY=window.MF_LIBRARY||{};Object.assign(window.MF_LIBRARY,{
      [
       "Pourquoi le théâtre va-t-il fermer ?",
       [
-       "Un incendie",
+       "Un incendie qui a détruit la scène et les décors",
        "Manque de subventions et de public",
        "Hélène part",
        "La pièce est interdite"
@@ -2706,7 +2699,7 @@ window.MF_LIBRARY=window.MF_LIBRARY||{};Object.assign(window.MF_LIBRARY,{
      [
       "Que transmet Hélène à Lina ?",
       [
-       "Des costumes",
+       "Des costumes anciens et des accessoires de scène",
        "Respirer, écouter le silence, ne pas jouer pour soi",
        "Des affiches",
        "Un contrat"
@@ -2835,7 +2828,7 @@ window.MF_LIBRARY=window.MF_LIBRARY||{};Object.assign(window.MF_LIBRARY,{
      [
       "Que découvre Luc après la tempête ?",
       [
-       "Un trésor d'or",
+       "Un trésor d'or caché sous les rochers de la côte",
        "Une cache avec lettres, cartes et carnet de bord",
        "Un bateau",
        "Une cave vide"
@@ -2857,7 +2850,7 @@ window.MF_LIBRARY=window.MF_LIBRARY||{};Object.assign(window.MF_LIBRARY,{
      [
       "Que devient la maison de granit ?",
       [
-       "Elle est vendue",
+       "Elle est vendue à une famille venue de la ville",
        "Une maison partagée et archives vivantes",
        "Un hôtel",
        "Un musée figé"
@@ -2974,7 +2967,7 @@ window.MF_LIBRARY=window.MF_LIBRARY||{};Object.assign(window.MF_LIBRARY,{
      [
       "Que faut-il réguler selon la chercheuse ?",
       [
-       "Les outils",
+       "Les outils eux-mêmes, sans regarder leurs usages",
        "Les usages et les risques",
        "Les chercheurs",
        "Rien"
@@ -3250,7 +3243,7 @@ window.MF_LIBRARY=window.MF_LIBRARY||{};Object.assign(window.MF_LIBRARY,{
       [
        "Savoir à l'avance ce qui sera utile",
        "Le laser",
-       "Les budgets",
+       "Les budgets toujours trop petits pour les laboratoires",
        "L'évaluation"
       ],
       0,
@@ -3259,7 +3252,7 @@ window.MF_LIBRARY=window.MF_LIBRARY||{};Object.assign(window.MF_LIBRARY,{
      [
       "Quel équilibre propose l'économiste ?",
       [
-       "Tout appliqué",
+       "Tout appliqué, sans aucune recherche fondamentale",
        "Socle fondamental et appels ciblés",
        "Tout fondamental",
        "Aucun financement"
@@ -3385,7 +3378,7 @@ window.MF_LIBRARY=window.MF_LIBRARY||{};Object.assign(window.MF_LIBRARY,{
      [
       "Quel est le vrai danger ?",
       [
-       "L'anglais",
+       "L'anglais qui envahit les chansons et les écrans",
        "Figer la langue au nom de sa pureté",
        "Les accents",
        "Les romans"
@@ -3407,7 +3400,7 @@ window.MF_LIBRARY=window.MF_LIBRARY||{};Object.assign(window.MF_LIBRARY,{
      [
       "À quelle condition le français vivra-t-il ?",
       [
-       "Rester pur",
+       "Rester pur et ne jamais changer de vocabulaire",
        "Être parlé par d'autres, autrement, avec joie",
        "Être réservé à Paris",
        "Éviter le numérique"
@@ -3535,7 +3528,7 @@ window.MF_LIBRARY=window.MF_LIBRARY||{};Object.assign(window.MF_LIBRARY,{
       [
        "Démolir",
        "Réhabiliter plutôt que démolir",
-       "Construire haut",
+       "Construire toujours plus haut dans les centres-villes",
        "Imiter"
       ],
       1,
@@ -3544,7 +3537,7 @@ window.MF_LIBRARY=window.MF_LIBRARY||{};Object.assign(window.MF_LIBRARY,{
      [
       "Quelle image finale ?",
       [
-       "Un musée",
+       "Un musée fermé au milieu de la vieille ville",
        "La ville comme palimpseste",
        "Une pyramide",
        "Un concours"
@@ -3672,7 +3665,7 @@ window.MF_LIBRARY=window.MF_LIBRARY||{};Object.assign(window.MF_LIBRARY,{
       [
        "Tout interdire",
        "Trier innovation sincère et verdissement d'image",
-       "Fixer les prix des outils",
+       "Fixer les prix des outils dans tous les magasins",
        "Supprimer les ateliers"
       ],
       1,
@@ -3681,7 +3674,7 @@ window.MF_LIBRARY=window.MF_LIBRARY||{};Object.assign(window.MF_LIBRARY,{
      [
       "Qu'est-ce que la circularité en conclusion ?",
       [
-       "Une technique",
+       "Une technique de tri des déchets ménagers",
        "Une manière de décider ce que nous voulons faire durer",
        "Un slogan",
        "Un recyclage"
@@ -3772,7 +3765,7 @@ window.MF_LIBRARY=window.MF_LIBRARY||{};Object.assign(window.MF_LIBRARY,{
      [
       "Qu'a nommé Chalmers ?",
       [
-       "Le problème facile",
+       "Le problème facile des mécanismes du cerveau",
        "Le problème difficile de la conscience",
        "Les qualia",
        "L'imagerie"
@@ -3859,8 +3852,7 @@ window.MF_LIBRARY=window.MF_LIBRARY||{};Object.assign(window.MF_LIBRARY,{
       "ينقل التكلفة للخارج"
      ],
      [
-      "intermittence",
-      "تقطع"
+      "franchir","يجتاز"
      ],
      [
       "un mix électrique",
@@ -3886,7 +3878,7 @@ window.MF_LIBRARY=window.MF_LIBRARY||{};Object.assign(window.MF_LIBRARY,{
        "Un hasard",
        "La facture différée d'une énergie trop bon marché",
        "Une invention",
-       "Un cycle sans cause"
+       "Un cycle naturel sans cause humaine connue"
       ],
       1,
       "فاتورة مؤجلة لطاقة رخيصة."
@@ -3894,7 +3886,7 @@ window.MF_LIBRARY=window.MF_LIBRARY||{};Object.assign(window.MF_LIBRARY,{
      [
       "Que suppose la sobriété réussie ?",
       [
-       "L'héroïsme individuel",
+       "L'héroïsme individuel de quelques citoyens motivés",
        "Des infrastructures qui rendent le choix facile",
        "La privation",
        "Moins de services"
@@ -3905,7 +3897,7 @@ window.MF_LIBRARY=window.MF_LIBRARY||{};Object.assign(window.MF_LIBRARY,{
      [
       "Que révèle l'énergie ?",
       [
-       "Les prix",
+       "Les prix du pétrole sur les marchés mondiaux",
        "L'état de nos solidarités",
        "La météo",
        "Les frontières"
@@ -4007,7 +3999,7 @@ window.MF_LIBRARY=window.MF_LIBRARY||{};Object.assign(window.MF_LIBRARY,{
       [
        "Les prix",
        "Appropriation des arts africains et marginalisation des femmes",
-       "Les musées",
+       "Les musées parisiens et leurs collections permanentes",
        "Les affiches"
       ],
       1,
@@ -4028,7 +4020,7 @@ window.MF_LIBRARY=window.MF_LIBRARY||{};Object.assign(window.MF_LIBRARY,{
    },
    {
     "t": "Une littérature-monde en français",
-    "ta": "أدب عالم بالفرنسية",
+    "ta": "أدب عالمي بالفرنسية",
     "paras": [
      [
       "Longtemps, la littérature en français a été racontée comme une histoire centrée sur Paris, ses éditeurs, ses prix, ses académies. Les écrivains venus d'ailleurs, du Québec, du Maghreb, des Antilles, d'Afrique subsaharienne ou du Liban, y occupaient une place ambiguë, célébrés comme des voix de la diversité, mais rarement comme des centres de gravité. Le manifeste « Pour une littérature-monde en français », publié en 2007 par une quarantaine d'écrivains, a contesté cette géographie héritée de l'empire colonial. Il réclamait que la langue française soit reconnue comme l'affaire de tous ceux qui l'écrivent, où qu'ils vivent, et que les littératures francophones cessent d'être traitées en périphérie.",
@@ -4128,7 +4120,7 @@ window.MF_LIBRARY=window.MF_LIBRARY||{};Object.assign(window.MF_LIBRARY,{
       "Que demande la littérature-monde ?",
       [
        "Des institutions justes, enseignants, traducteurs reconnus",
-       "Un seul éditeur",
+       "Un seul éditeur parisien pour tous les auteurs",
        "Fermer les écoles",
        "Éviter le numérique"
       ],

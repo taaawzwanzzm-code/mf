@@ -109,14 +109,18 @@ const themeScript = build => `<script src="/js/seo-theme.js${build}"></script>`;
    It needs only its inline style + seo-theme.js: everything else
    is 'none'. */
 const SEC = {"content-security-policy":"default-src 'self'; script-src 'self'; style-src 'unsafe-inline'; img-src 'self' data:; connect-src 'none'; media-src 'none'; worker-src 'none'; manifest-src 'none'; frame-src 'none'; object-src 'none'; form-action 'none'; base-uri 'self'; frame-ancestors 'self'","strict-transport-security":"max-age=31536000; includeSubDomains","x-content-type-options":"nosniff","referrer-policy":"strict-origin-when-cross-origin","x-frame-options":"SAMEORIGIN","permissions-policy":"camera=(), microphone=(), geolocation=(), payment=(), usb=(), bluetooth=(), serial=(), hid=(), midi=(), display-capture=(), xr-spatial-tracking=()","x-permitted-cross-domain-policies":"none"};
-function notFound() {
+async function buildStamp(url) {
+  try { const v = await fetch(new URL("/version.json", url.origin)); if (v.ok) { const b = String((await v.json()).build); if (/^\d+$/.test(b)) return "?v=" + b; } } catch {}
+  return "";
+}
+function notFound(build = "") {
   const body = `<!doctype html><html lang="ar" dir="rtl" data-theme="light"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>الدرس غير موجود | MF</title><meta name="robots" content="noindex,follow">
 <meta name="theme-color" content="#f7f6f2"><meta name="color-scheme" content="light dark">
 <link rel="icon" href="/mf-favicon.png" type="image/png">
 <style>${STYLE}</style>
-${themeScript("?v=258")}
+${themeScript(build)}
 </head><body>
 <header><a href="/">MF — تعلم الفرنسية</a></header>
 <main><article class="card">
@@ -132,33 +136,35 @@ ${themeScript("?v=258")}
 
 export async function onRequest(context) {
   const url = new URL(context.request.url);
+  if (context.request.method !== "GET" && context.request.method !== "HEAD") {
+    return new Response("الطريقة غير مسموحة", { status: 405, headers: { "content-type": "text/plain; charset=utf-8", allow: "GET, HEAD", ...SEC } });
+  }
   const parts = url.pathname.split("/").filter(Boolean); // ["lessons","a1","1"]
   const level = (parts[1] || "").toUpperCase();
   const id = Number(parts[2]);
   if (!LEVELS.includes(level) || !Number.isInteger(id) || id < 1 || id > 12 || parts.length !== 3) {
-    return notFound();
+    return notFound(await buildStamp(url));
   }
   const lc = level.toLowerCase();
   /* One canonical URL per lesson: /lessons/A1/1, /lessons/a1/01/ and the
      no-trailing-slash form all redirect to /lessons/a1/1/. */
   if (url.pathname !== `/lessons/${lc}/${id}/`) {
-    return Response.redirect(`${url.origin}/lessons/${lc}/${id}/`, 301);
+    return new Response(null, { status: 301, headers: { location: `${url.origin}/lessons/${lc}/${id}/`, ...SEC } });
   }
   const half = id <= 6 ? "a" : "b";
-  let build = "";
-  try { const v = await fetch(new URL("/version.json", url.origin)); if (v.ok) { const b = String((await v.json()).build); if (/^\d+$/.test(b)) build = "?v=" + b; } } catch {}
+  const build = await buildStamp(url);
   const [res, partRes] = await Promise.all([
     fetch(new URL(`/data/${lc}.js${build}`, url.origin)),
     fetch(new URL(`/data/parts/${PART_STAGE[level]}-${lc}${half}.js${build}`, url.origin)).catch(() => null),
   ]);
-  if (!res.ok) return new Response("تعذر تحميل الدرس", { status: 502 });
+  if (!res.ok) return new Response("تعذر تحميل الدرس", { status: 502, headers: { "content-type": "text/plain; charset=utf-8", "x-robots-tag": "noindex", ...SEC } });
   const text = await res.text();
   // data files assign window.MF_DATA.A1={...}; take object after last '='
   const objText = text.slice(text.lastIndexOf("={") + 1).replace(/;\s*$/, "");
   let data;
-  try { data = JSON.parse(objText); } catch { return new Response("تعذر قراءة الدرس", { status: 502 }); }
+  try { data = JSON.parse(objText); } catch { return new Response("تعذر قراءة الدرس", { status: 502, headers: { "content-type": "text/plain; charset=utf-8", "x-robots-tag": "noindex", ...SEC } }); }
   let unit = (data.units || []).find((u) => u.id === id);
-  if (!unit) return notFound();
+  if (!unit) return notFound(build);
   if (partRes && partRes.ok) {
     try { unit = applyOverride(unit, parseParts(await partRes.text())[`${level}-${id}`]); } catch { /* base unit still renders */ }
   }
@@ -170,22 +176,31 @@ export async function onRequest(context) {
   const vocab = unit.vocab || [];
   const examples = unit.grammar?.examples || [];
   const dialogue = unit.dialogue || [];
-  const prev = id > 1 ? `<a href="/lessons/${lc}/${id - 1}/">الدرس السابق</a>` : "";
-  const next = id < 12 ? `<a href="/lessons/${lc}/${id + 1}/">الدرس التالي</a>` : "";
-  const ld = { "@context": "https://schema.org", "@type": "LearningResource", name: title, description: desc, url: canonical, inLanguage: ["ar", "fr"], educationalLevel: level, isPartOf: { "@id": "https://mf-french.pages.dev/#course" }, provider: { "@type": "Person", name: "Mahmoud Essam Salah" } };
+  const li = LEVELS.indexOf(level);
+  const prev = id > 1 ? `<a href="/lessons/${lc}/${id - 1}/">الدرس السابق</a>`
+    : li > 0 ? `<a href="/lessons/${LEVELS[li - 1].toLowerCase()}/12/">الدرس السابق (${LEVELS[li - 1]} 12)</a>` : "";
+  const next = id < 12 ? `<a href="/lessons/${lc}/${id + 1}/">الدرس التالي</a>`
+    : li < LEVELS.length - 1 ? `<a href="/lessons/${LEVELS[li + 1].toLowerCase()}/1/">الدرس التالي (${LEVELS[li + 1]} 1)</a>` : "";
+  const ld = { "@context": "https://schema.org", "@graph": [
+    { "@type": "LearningResource", "@id": canonical + "#lesson", name: title, description: desc, url: canonical, inLanguage: ["ar", "fr"], educationalLevel: level, isPartOf: { "@id": "https://mf-french.pages.dev/#course" }, provider: { "@id": "https://mf-french.pages.dev/#author" }, breadcrumb: { "@id": canonical + "#breadcrumb" } },
+    { "@type": "BreadcrumbList", "@id": canonical + "#breadcrumb", itemListElement: [
+      { "@type": "ListItem", position: 1, name: "MF — تعلم الفرنسية", item: "https://mf-french.pages.dev/" },
+      { "@type": "ListItem", position: 2, name: `مستوى ${level}`, item: `https://mf-french.pages.dev/learn-french-${lc}/` },
+      { "@type": "ListItem", position: 3, name: title, item: canonical } ] } ] };
   const body = `<!doctype html><html lang="ar" dir="rtl" data-theme="light"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>${esc(title)}</title><meta name="description" content="${esc(desc)}">
 <meta name="robots" content="index,follow,max-snippet:-1,max-image-preview:large">
 <meta name="theme-color" content="#f7f6f2"><meta name="color-scheme" content="light dark">
-<link rel="canonical" href="${canonical}"><link rel="icon" href="/mf-favicon.png" type="image/png"><link rel="apple-touch-icon" href="/mf-icon-180.png">
+<meta name="author" content="Mahmoud Essam Salah">
+<link rel="canonical" href="${canonical}"><link rel="alternate" hreflang="ar" href="${canonical}"><link rel="alternate" hreflang="x-default" href="${canonical}"><link rel="icon" href="/mf-favicon.png" type="image/png"><link rel="apple-touch-icon" href="/mf-icon-180.png">
 <meta property="og:type" content="article"><meta property="og:site_name" content="MF — تعلم الفرنسية">
 <meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(desc)}">
 <meta property="og:url" content="${canonical}"><meta property="og:image" content="https://mf-french.pages.dev/assets/og-image.jpg">
-<meta property="og:image:type" content="image/jpeg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="برج إيفل في باريس">
+<meta property="og:image:type" content="image/jpeg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="برج إيفل في باريس"><meta property="og:locale" content="ar_EG">
 <meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="${esc(title)}">
 <meta name="twitter:description" content="${esc(desc)}"><meta name="twitter:image" content="https://mf-french.pages.dev/assets/og-image.jpg"><meta name="twitter:image:alt" content="برج إيفل في باريس، رمز تعلم اللغة الفرنسية">
-<script type="application/ld+json">${JSON.stringify(ld).replace(/</g, "\\u003c")}</script>
+<script type="application/ld+json">${JSON.stringify(ld).replace(/</g, "\\u003c").replace(/\u2028/g, "\\u2028").replace(/\u2029/g, "\\u2029")}</script>
 <style>${STYLE}</style>
 ${themeScript(build)}
 </head><body>
