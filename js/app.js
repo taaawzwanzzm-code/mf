@@ -1,5 +1,5 @@
 'use strict';
-const MF_BUILD=264;
+const MF_BUILD=265;
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 /* Arabic text with French verb endings (-er/-ir/-re): isolate LTR so
@@ -23,14 +23,18 @@ const deepUnit=(lv,id)=>((window.MF_DEEP||{})[lv]||{})[id]||null;
 /* Stage 94: gender backfill for l'/les nouns (article hides gender) +
    head-noun gender for phrases; verified vs site le/la cross-refs and
    standard dictionary gender. Keyed by base form. */
-const GENDER_FIX={};[['مذكر',"œuf,ordinateur,enfant,étudiant,œil,après-midi,ovale,escalier,aspirateur,ascenseur,estomac,infirmier,employé,entretien,horaire,ingénieur,avion,expéditeur,immeuble,entretien d’embauche,avenir,état des lieux,accusé,asile,algorithme,absurde,échantillon,écart,ambassadeur,animateur,inconscient,empire,empereur,examen minutieux,oxymore,implicite,amalgame,esprit critique,azur,abîme,orateur,être,huissier,audimat,emballement médiatique,intérim,héritage culturel"],['مؤنث',"orange,école,écharpe,armoire,avenue,adresse,entreprise,eau minérale,imprimante,enveloppe,expérience professionnelle,enquête,opinion publique,amitié,agence immobilière,éthique,intrigue,urne,image professionnelle,antithèse,orthographe,expression idiomatique,ellipse,anaphore,hyperbole,onde,angoisse,astrophysique,édition spéciale"],['جمع مذكر',"yeux,médias,déchets,meubles,revenus,congés payés,faits divers,frais d’inscription,bagages,travaux de rénovation,horaires d’ouverture,impôts,droits civiques,droits de l’homme,gros titres,préjugés,résultats officiels,travailleurs indépendants,horaires flexibles,pourparlers,réseaux sociaux,médias de masse"],['جمع مؤنث',"bottes,vacances,compétences,heures supplémentaires,énergies renouvelables,boissons sucrées,données personnelles,traditions locales,charges comprises,charges,démarches administratives,élections,données,fausses nouvelles,plateformes sociales,valeurs,racines culturelles,nouvelles technologies,données massives,élections municipales,compétences recherchées,compétences numériques,compétences relationnelles,archives,racines"]]
+const GENDER_FIX={};[['مذكر',"œuf,ordinateur,étudiant,œil,ovale,escalier,aspirateur,ascenseur,estomac,infirmier,employé,entretien,horaire,ingénieur,avion,expéditeur,immeuble,entretien d’embauche,avenir,état des lieux,accusé,asile,algorithme,absurde,échantillon,écart,ambassadeur,animateur,inconscient,empire,empereur,examen minutieux,oxymore,implicite,amalgame,esprit critique,azur,abîme,orateur,être,huissier,audimat,emballement médiatique,intérim,héritage culturel"],['مؤنث',"orange,école,écharpe,armoire,avenue,adresse,entreprise,eau minérale,imprimante,enveloppe,expérience professionnelle,enquête,opinion publique,amitié,agence immobilière,éthique,intrigue,urne,image professionnelle,antithèse,orthographe,expression idiomatique,ellipse,anaphore,hyperbole,onde,angoisse,astrophysique,édition spéciale"],['جمع مذكر',"yeux,médias,déchets,meubles,revenus,congés payés,faits divers,frais d’inscription,bagages,travaux de rénovation,horaires d’ouverture,impôts,droits civiques,droits de l’homme,gros titres,préjugés,résultats officiels,travailleurs indépendants,horaires flexibles,pourparlers,réseaux sociaux,médias de masse"],['جمع مؤنث',"bottes,vacances,compétences,heures supplémentaires,énergies renouvelables,boissons sucrées,données personnelles,traditions locales,charges comprises,charges,démarches administratives,élections,données,fausses nouvelles,plateformes sociales,valeurs,racines culturelles,nouvelles technologies,données massives,élections municipales,compétences recherchées,compétences numériques,compétences relationnelles,archives,racines"]]
  .forEach(([g,list])=>list.split(',').forEach(b=>GENDER_FIX[b]=g));
 const genderOf=w=>(w.gender==='—'||w.gender==='جمع'||!w.gender)?(GENDER_FIX[w.base]||w.gender):w.gender;
 const fixGender=w=>{w.gender=genderOf(w);return w};
+/* Common-gender (épicène) entries store one article (le journaliste);
+   cards must teach both: le/la, un/une. l' forms stay (badge says
+   مذكر/مؤنث). Data marks 140 entries مذكر/مؤنث after the gender sweep. */
+const frOf=w=>w.gender==='مذكر/مؤنث'?w.fr.replace(/^(le|la) /,'le/la ').replace(/^(un|une) /,'un/une '):w.fr;
 /* Multiword entries often carry head-word-only IPA: mark it with … */
 const ipaOf=w=>{const ipa=w.ipa||'';return(ipa&&w.base&&w.base.includes(' ')&&!ipa.includes(' '))?ipa.replace(/\/$/,'…/'):ipa};
 const deepWords=(lv,id)=>{const d=deepUnit(lv,id);return d?(d.vocab||[]).map(w=>fixGender({fr:w[0],base:w[1],ar:w[2],gender:w[3],ipa:w[4],ex:w[5],exAr:w[6],audio:w[7]||'',exAudio:w[8]||''})):[]};
-const vocabCardHTML=w=>`<article class="vocab-card"><div class="vocab-head"><span class="vocab-word fr" lang="fr">${esc(w.fr)}</span><span class="gender ${(w.gender||'').includes('مؤنث')?'f':'m'}">${esc(genderOf(w))}</span><span class="vocab-ipa fr" lang="fr">${esc(ipaOf(w))}</span></div><p class="vocab-ar">${esc(w.ar)}</p><p class="vocab-ex fr" lang="fr">${esc(w.ex)}</p><p class="vocab-exar muted">${esc(w.exAr)}</p><div class="vocab-audio"><span class="va-label">الكلمة</span>${speakBtn(w.base,w.audio)}<span class="va-label">الجملة</span>${speakBtn(w.ex,w.exAudio)}</div></article>`;
+const vocabCardHTML=w=>`<article class="vocab-card"><div class="vocab-head"><span class="vocab-word fr" lang="fr">${esc(frOf(w))}</span><span class="gender ${(w.gender||'').includes('مؤنث')?'f':'m'}">${esc(genderOf(w))}</span><span class="vocab-ipa fr" lang="fr">${esc(ipaOf(w))}</span></div><p class="vocab-ar">${esc(w.ar)}</p><p class="vocab-ex fr" lang="fr">${esc(w.ex)}</p><p class="vocab-exar muted">${esc(w.exAr)}</p><div class="vocab-audio"><span class="va-label">الكلمة</span>${speakBtn(w.base,w.audio)}<span class="va-label">الجملة</span>${speakBtn(w.ex,w.exAudio)}</div></article>`;
 /* Round-21: allWords rebuilt ~11.4k word objects on EVERY vocab
    question / dictionary keystroke (2.5–5.3ms each on desktop, far
    worse on a low-end phone). Cache it (+ per-level lists + phrases);
@@ -1428,7 +1432,7 @@ function viewLesson(lv,id,stepId){const L=D[lv],u=L?.units.find(x=>x.id===+id);
  steps.push(['المفردات الأساسية (15 كلمة)','book','step-vocab',
   `<p class="muted">اسمع كل كلمة وكررها، وخد بالك من نوعها (مذكر/مؤنث) والمثال اللي جت فيه.</p>
    <div class="vocab-list">
-   ${u.vocab.map(w=>`<article class="vocab-card"><div class="vocab-head"><span class="vocab-word fr" lang="fr">${esc(w.fr)}</span><span class="gender ${(w.gender||'').includes('مؤنث')?'f':'m'}">${esc(genderOf(w))}</span><span class="vocab-ipa fr" lang="fr" title="النطق الصوتي${w.base&&w.base.includes(' ')&&!(w.ipa||'').includes(' ')?' للكلمة الأولى بس':''}">${esc(ipaOf(w))}</span></div>
+   ${u.vocab.map(w=>`<article class="vocab-card"><div class="vocab-head"><span class="vocab-word fr" lang="fr">${esc(frOf(w))}</span><span class="gender ${(w.gender||'').includes('مؤنث')?'f':'m'}">${esc(genderOf(w))}</span><span class="vocab-ipa fr" lang="fr" title="النطق الصوتي${w.base&&w.base.includes(' ')&&!(w.ipa||'').includes(' ')?' للكلمة الأولى بس':''}">${esc(ipaOf(w))}</span></div>
    <p class="vocab-ar">${esc(w.ar)}</p><p class="vocab-ex fr" lang="fr">${esc(w.ex)}</p><p class="vocab-exar muted">${esc(w.exAr)}</p>
    <div class="vocab-audio"><span class="va-label">الكلمة</span>${speakBtn(w.base,w.audio)}<span class="va-label">الجملة</span>${speakBtn(w.ex)}</div></article>`).join('')}
    </div><p><button class="btn small" id="addSrs">${icon('plus')} ضيف كلمات الوحدة للمراجعة الذكية</button></p>`]);
@@ -2008,7 +2012,7 @@ function drawCertificate(lv,pct,name){
    x.textBaseline='middle';x.fillText(txt,W/2,y)};
   const fit=(txt,maxW,weight,size,family)=>{let s=size;
    x.font=`${weight} ${s}px ${family}`;
-   while(x.measureText(txt).width>maxW&&s>18){s-=2;x.font=`${weight} ${s}px ${family}`}return x.font};
+   while(x.measureText(txt).width>maxW&&s>12){s-=2;x.font=`${weight} ${s}px ${family}`}return x.font};
   const finish=logo=>{
    if(logo){const lh=170,lw=lh*logo.width/logo.height;x.drawImage(logo,(W-lw)/2,78,lw,lh)}
    const serif='"Playfair Display", "Cormorant Garamond", Georgia, serif';
@@ -2040,8 +2044,13 @@ function drawCertificate(lv,pct,name){
    document.fonts.load('700 76px "Playfair Display"'),
    document.fonts.load('italic 600 44px "Playfair Display"'),
    document.fonts.load('600 48px "Playfair Display"')]).catch(()=>{}):Promise.resolve());
-  const img=new Image();
-  img.onload=()=>ready.then(()=>finish(img));img.onerror=()=>ready.then(()=>finish(null));
+  const img=new Image();let im,done;
+  const fin=o=>{done||(done=true,finish(o))};
+  /* a hung logo/font request must not leave the button disabled
+     forever — after 4s draw with whatever arrived (serif fallback) */
+  img.onload=()=>{im=img;ready.then(()=>fin(img))};
+  img.onerror=()=>ready.then(()=>fin());
+  setTimeout(()=>fin(im),4000);
   img.src='assets/logo-mf-book.png?v='+MF_BUILD})}
 function wireCertificate(root){
  if(!root)return;
@@ -2071,9 +2080,9 @@ function wireCertificate(root){
   const{lv,pct,name}=get(btn);saveName(lv,name);
   btn.disabled=true;const old=btn.innerHTML;btn.textContent='بنجهّز الشهادة…';
   let blob=null;
+  const text=`J'ai achevé le niveau ${lv} de français sur MF avec un résultat de ${pct} %.`;
   drawCertificate(lv,pct,name).then(async b=>{blob=b;
    const file=new File([blob],`MF-certificate-${lv}.png`,{type:'image/png'});
-   const text=`J'ai achevé le niveau ${lv} de français sur MF avec un résultat de ${pct} %.`;
    if(navigator.canShare&&navigator.canShare({files:[file]}))
     await navigator.share({files:[file],title:`Certificat d'accomplissement ${lv} — MF`,text});
    /* no file-share here: a text-only share looked like the
@@ -2085,7 +2094,9 @@ function wireCertificate(root){
   .catch(e=>{if(e&&e.name==='AbortError')return;
    /* share can also fail after the async canvas render outlives
       the tap's activation window (Safari) — fall back to download */
-   if(blob){downloadBlob(lv,blob);toast('نزّلنا الشهادة كصورة — شاركها من جهازك')}
+   if(blob){downloadBlob(lv,blob);
+    try{navigator.clipboard.writeText(text).catch(()=>{})}catch(_){}
+    toast('نزّلنا الشهادة كصورة — شاركها من جهازك')}
    else toast('المشاركة ما تمتش، نزّل الشهادة وشاركها بنفسك')})
   .finally(()=>{btn.disabled=false;btn.innerHTML=old})})}
 function viewExam(lv){if(!D[lv])return view404();
@@ -3208,7 +3219,7 @@ function viewVocab(initialQ){main.innerHTML=`<h2 class="title">${icon('book','se
  <div id="dictPhrases"></div><div id="dictBig"></div>
  <p style="text-align:center;margin-top:1rem"><button class="btn ghost" id="dictMore" hidden>عرض المزيد</button></p>`;
  let shown=60,current={words:[],phrases:[]};
- const wordCard=w=>`<article class="vocab-card"><div class="vocab-head"><span class="vocab-word fr" lang="fr">${esc(w.fr)}</span><span class="gender ${(w.gender||'').includes('مؤنث')?'f':'m'}">${esc(genderOf(w))}</span><span class="vocab-ipa fr" lang="fr" title="النطق الصوتي${w.base&&w.base.includes(' ')&&!(w.ipa||'').includes(' ')?' للكلمة الأولى بس':''}">${esc(ipaOf(w))}</span><span class="pill">${w.lv}</span></div><p class="vocab-ar">${esc(w.ar)}</p>${w.ex?`<p class="vocab-ex fr" lang="fr">${esc(w.ex)}</p><p class="vocab-exar muted">${esc(w.exAr||'')}</p>`:``}${w.unit?`<p class="muted"><a href="#/lesson/${w.lv}/${w.unit}">${w.lv} · وحدة ${w.unit}: ${esc(w.topic||'')}</a></p>`:`<p class="muted">${w.lv} · أساسيات</p>`}<div class="vocab-audio"><span class="va-label">الكلمة</span>${speakBtn(w.base,w.audio)}${w.ex?`<span class="va-label">الجملة</span>${speakBtn(w.ex,w.exAudio)}`:``}</div></article>`;
+ const wordCard=w=>`<article class="vocab-card"><div class="vocab-head"><span class="vocab-word fr" lang="fr">${esc(frOf(w))}</span><span class="gender ${(w.gender||'').includes('مؤنث')?'f':'m'}">${esc(genderOf(w))}</span><span class="vocab-ipa fr" lang="fr" title="النطق الصوتي${w.base&&w.base.includes(' ')&&!(w.ipa||'').includes(' ')?' للكلمة الأولى بس':''}">${esc(ipaOf(w))}</span><span class="pill">${w.lv}</span></div><p class="vocab-ar">${esc(w.ar)}</p>${w.ex?`<p class="vocab-ex fr" lang="fr">${esc(w.ex)}</p><p class="vocab-exar muted">${esc(w.exAr||'')}</p>`:``}${w.unit?`<p class="muted"><a href="#/lesson/${w.lv}/${w.unit}">${w.lv} · وحدة ${w.unit}: ${esc(w.topic||'')}</a></p>`:`<p class="muted">${w.lv} · أساسيات</p>`}<div class="vocab-audio"><span class="va-label">الكلمة</span>${speakBtn(w.base,w.audio)}${w.ex?`<span class="va-label">الجملة</span>${speakBtn(w.ex,w.exAudio)}`:``}</div></article>`;
  const phraseCard=p=>`<article class="vocab-card"><div class="vocab-head"><span class="pill">${esc(p.kind)}</span>${p.reg?`<span class="pill gold">${esc(p.reg)}</span>`:''}<span class="pill">${p.lv}</span></div><p class="vocab-ex fr" lang="fr">${esc(p.fr)}</p><p class="vocab-ar">${esc(p.ar)}</p>${p.ex?`<p class="vocab-ex fr" lang="fr">${esc(p.ex)}</p>`:``}${p.exAr?`<p class="vocab-exar muted">${esc(p.exAr)}</p>`:``}${p.unit?`<p class="muted"><a href="#/lesson/${p.lv}/${p.unit}">${p.lv} · وحدة ${p.unit}</a></p>`:`<p class="muted"><a href="#/culture/${p.lv}">تعبيرات وثقافة ${p.lv}</a></p>`}<div class="vocab-audio"><span class="va-label">اسمعها</span>${speakBtn(p.fr)}${p.ex?`<span class="va-label">المثال</span>${speakBtn(p.ex)}`:``}</div></article>`;
  const paint=()=>{const rows=current.words.slice(0,shown);
   const idx=dictIndex();
@@ -5929,14 +5940,16 @@ function viewGames(){let level=state.placement||'A1';
   $('#listenBox').innerHTML=ex.map(exerciseHTML).join('');
   wireExercises($('#listenBox'),ex,c=>addGameXP(c*3,'للعبة السمع'))};
  /* Games audit: single-word nouns only (B2 was 63% phrases whose
-    agreeing adjective gives the gender away), no epicene person
-    nouns (une élève/artiste/juge is equally correct), and a
-    balanced 5+5 deal — pools skew up to 60% masculine (A2), so
-    always answering مذكر paid ~18 XP/game with zero knowledge. */
- /* après-midi takes le or la (both accepted); holorime's entry is
-    the phrase «la rime holorime», whose bare form is two words and
-    rime gives the gender away — require bare===base below. */
- const GENDER_SKIP=new Set(['élève','artiste','touriste','collègue','partenaire','adulte','juge','ministre','journaliste','secrétaire','enfant','membre','violet','argenté','implicite','après-midi']);
+    agreeing adjective gives the gender away), and a balanced 5+5
+    deal — pools skew up to 60% masculine (A2), so always answering
+    مذكر paid ~18 XP/game with zero knowledge. Épicène person nouns
+    (élève/artiste/juge/ministre…) and après-midi are marked
+    مذكر/مؤنث in data, so the exact-gender filter below excludes
+    them; only implicite (adjective/noun) still needs a skip.
+    holorime's entry is the phrase «la rime holorime», whose bare
+    form is two words and rime gives the gender away — require
+    bare===base below. */
+ const GENDER_SKIP=new Set(['implicite']);
  $('#genderBtn').onclick=()=>{if(gamesLoading){toast('كلمات المستوى ده لسه بتتحمّل — استنى لحظة وجرّب تاني');return}
   const gw=pool().filter(w=>(w.gender==='مذكر'||w.gender==='مؤنث')
    &&w.base&&!w.base.includes(' ')&&!GENDER_SKIP.has(w.base.toLowerCase())
@@ -6415,7 +6428,7 @@ function viewSearch(initialQ){main.innerHTML=`<div class="narrow-page"><h2 class
   const more=(n,shown)=>n>shown?` <span class="muted">(عرض أول ${shown} — اكتب أكتر عشان تضيّق النتائج)</span>`:'';
   const LIB_SHORT={stories:'قصة',conversations:'محادثة',readings:'قراءة'};
   $('#searchOut').innerHTML=`
-  ${words.length?`<h3>كلمات (${words.length})${more(words.length,30)}</h3>${words.slice(0,30).map(w=>`<p class="search-hit"><span class="fr" lang="fr"><strong>${esc(w.fr)}</strong></span> <span class="fr" lang="fr">${esc(w.ipa||'')}</span> — ${esc(w.ar)} <span class="pill">${w.lv}</span> ${w.unit?`<a href="#/lesson/${w.lv}/${w.unit}">وحدة ${w.unit}</a>`:'<span class="pill">أساسيات</span>'} ${speakBtn(w.base,w.audio,w.fr)}</p>`).join('')}`:''}
+  ${words.length?`<h3>كلمات (${words.length})${more(words.length,30)}</h3>${words.slice(0,30).map(w=>`<p class="search-hit"><span class="fr" lang="fr"><strong>${esc(frOf(w))}</strong></span> <span class="fr" lang="fr">${esc(w.ipa||'')}</span> — ${esc(w.ar)} <span class="pill">${w.lv}</span> ${w.unit?`<a href="#/lesson/${w.lv}/${w.unit}">وحدة ${w.unit}</a>`:'<span class="pill">أساسيات</span>'} ${speakBtn(w.base,w.audio,w.fr)}</p>`).join('')}`:''}
   ${phrases.length?`<h3>عبارات وتعبيرات وعامية وثقافة (${phrases.length})${more(phrases.length,20)}</h3>${phrases.slice(0,20).map(p=>`<p class="search-hit"><span class="pill">${esc(p.kind)}</span>${p.reg?` <span class="pill gold">${esc(p.reg)}</span>`:''} <span class="fr" lang="fr"><strong>${esc(p.fr)}</strong></span> — ${esc(p.ar)} <span class="pill">${p.lv}</span> ${speakBtn(p.fr,'',p.fr)}</p>`).join('')}`:''}
   ${libHits.length?`<h3>من المكتبة (${libHits.length})${more(libHits.length,20)}</h3>${libHits.slice(0,20).map(h=>`<p><span class="pill">${h.lv}</span> <span class="pill">${LIB_SHORT[h.kind]}</span> <a href="${h.href}"><span class="fr" lang="fr"><strong>${esc(h.t)}</strong></span> — ${esc(h.ta)}</a></p>`).join('')}`:''}
   ${ug.length?`<h3>وحدات وقواعد (${ug.length})${more(ug.length,20)}</h3>${ug.slice(0,20).map(x=>x.html).join('')}`:''}`};
@@ -6448,10 +6461,10 @@ function viewAbout(){main.innerHTML=`<div class="card narrow-card"><h2 class="ti
 function viewPrivacy(){main.innerHTML=`<div class="card narrow-card"><h2 class="title">الخصوصية</h2>
  <p>تقدر تستخدم MF بالكامل من غير حساب، ومفيش إعلانات. بنستخدم Google Analytics عشان نعرف عدد الزوار والصفحات الأكثر استخدامًا ونحسّن الموقع.</p>
  <ul><li>من غير تسجيل دخول: تقدمك (XP، الوحدات، بطاقات المراجعة) محفوظ في متصفحك بس عبر localStorage، ومش بيغادر جهازك.</li>
- <li>تسجيل الدخول بحساب Google اختياري: لو سجّلت، تقدمك بيتحفظ في حسابك الخاص عشان تكمل من أي جهاز ومش بيظهر لحد. اسمك وصورتك ونبذتك اللي تختارها ظاهرة للزوار في ملفك العام، وإيميلك مش بيظهر أبدًا لأي حد.</li>
- <li>مصحح الكتابة: النص مش بيتبعت أثناء الكتابة. عند الضغط على «صحّح كتابتي» بس، النص بيتبعت إلى خدمة <a href="https://languagetool.org" target="_blank" rel="noopener">LanguageTool</a> عشان ترجع ملاحظات التصحيح، وMF مش بيحفظ نسخة من النص ده. لو مفيش نت أو الخدمة رفضت، الفحص بيكمل بالقواعد المحلية وبيظهر تنبيه إن الفحص محدود.</li>
- <li>تدريب النطق بيستخدم خدمة التعرف على الكلام في متصفحك (في كروم الصوت بيتبعت لخوادم Google عشان يتحول لنص) — MF نفسه مش بيحفظ أي تسجيل صوتي.</li>
-<li>لو استخدمت خريجو MF: اسمك وصورتك وبايو وطلبات المحادثة والرسائل والبلاغات بتتحفظ في حسابك على Firebase عشان التواصل يشتغل، ومكالمة الفيديو نفسها مباشرة بينك وبين الطرف التاني ومش بتتسجل، وإشارات بدء المكالمة بتعدي على Firebase وخدمة STUN من Google بتساعد المتصفحين يوصلوا لبعض. إدارة MF تقدر تراجع المحادثات والبلاغات عند الحاجة للحماية والإشراف.</li>
+ <li>تسجيل الدخول بحساب Google اختياري: لو سجّلت، تقدمك بيتحفظ في حسابك الخاص عشان تكمل من أي جهاز ومش بيظهر لحد. اسمك وصورتك من Google (أو اختيارك) ونبذتك ظاهرة للزوار في ملفك العام، وإيميلك مش بيظهر أبدًا لأي حد.</li>
+ <li>مصحح الكتابة: النص مش بيتبعت أثناء الكتابة. عند الضغط على «صحّح كتابتي» بس، النص بيتبعت إلى خدمة <a href="https://languagetool.org" target="_blank" rel="noopener">LanguageTool</a> عشان ترجع ملاحظات التصحيح، ونصك محفوظ ضمن تقدمك (جهازك/حسابك). لو مفيش نت أو الخدمة رفضت، الفحص بيكمل بالقواعد المحلية وبيظهر تنبيه إن الفحص محدود.</li>
+ <li>تدريب النطق بيستخدم خدمة التعرف على الكلام في متصفحك (في كروم الصوت بيتبعت لخوادم Google عشان يتحول لنص) — MF نفسه مش بيحفظ أي تسجيل صوتي. ولو ملف صوت فشل، صوت متصفحك بينطق النص.</li>
+<li>لو استخدمت خريجو MF: اسمك وصورتك وبايو وطلبات المحادثة والرسائل والبلاغات بتتحفظ في حسابك على Firebase عشان التواصل يشتغل، ومكالمة الفيديو نفسها مباشرة بينك وبين الطرف التاني ومش بتتسجل، وIP جهازك بيظهر للطرف التاني، وإشارات بدء المكالمة بتعدي على Firebase وخدمة STUN من Google بتساعد المتصفحين يوصلوا لبعض. إدارة MF تقدر تراجع المحادثات والبلاغات عند الحاجة للحماية والإشراف.</li>
  <li>تقدر تصدّر تقدمك أو تمسحه في أي وقت من <a href="#/dashboard">لوحة التقدم</a>، وتقدر تحذف حسابك نهائيًا من ملفك الشخصي — بيتمسح ملفك العام وتقدمك المتزامن، والرسائل اللي بعتها بتفضل عند الطرف التاني.</li>
  <li>إحصائيات الزيارة: Google Analytics بيجمع بيانات زي الصفحات اللي زرتها، مصدر الزيارة، نوع الجهاز والمتصفح، ومدة الاستخدام، وبيستخدم ملفات تعريف ارتباط (Cookies). MF مش بيبعت اسمك أو إيميلك أو تقدمك التعليمي إلى Google Analytics. تقدر تمنع ملفات تعريف الارتباط من إعدادات متصفحك، وسياسة Google موجودة هنا: <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">سياسة خصوصية Google</a>.</li>
  <li>الخطوط بتتحمل من Google Fonts عند توفر الإنترنت، والموقع يشتغل من غيرها.</li></ul></div>`}
@@ -6460,8 +6473,8 @@ function viewCredits(){main.innerHTML=`<div class="card narrow-card credits-card
  <tr><td>المحتوى التعليمي (مفردات، قواعد، حوارات)</td><td>محتوى أصلي مكتوب لموقع MF</td><td>أصلي</td></tr>
  <tr><td>الصوت الفرنسي — الكلمات والجمل والقراءة والمتحدثة الأولى في الحوارات</td><td>Piper TTS — صوت fr_FR-siwis (مدوّنة SIWIS، جامعة إدنبرة)</td><td>CC BY 4.0 (بيانات الصوت)</td></tr>
  <tr><td>الصوت الفرنسي — المتحدث الثاني في الحوارات</td><td>Piper TTS — صوت fr_FR-gilles (CSS10 / LibriVox، قراءة Gilles G. Le Blanc)</td><td>CC0 (بيانات الصوت)</td></tr>
- <tr><td>محرك توليد الصوت</td><td>Piper (استُخدم محليًا لتوليد الملفات، ولا يُشحن مع الموقع)</td><td>GPL-3.0</td></tr>
- <tr><td>قاموس النطق الحر (70,000 كلمة فرنسية)</td><td>Lexique 3.83 — New, Pallier, Brysbaert &amp; Ferrand (lexique.org)، قائمة مشتقة من أكثر الصيغ تكرارًا</td><td>CC BY-SA 4.0</td></tr>
+ <tr><td>محرك توليد الصوت</td><td>Piper (استُخدم محليًا لتوليد الملفات، ولا يُشحن مع الموقع)</td><td>MIT</td></tr>
+ <tr><td>قاموس النطق الحر (70,000 صيغة فرنسية)</td><td>Lexique 3.83 — New, Pallier, Brysbaert &amp; Ferrand (lexique.org)، قائمة مشتقة من أكثر الصيغ تكرارًا</td><td>CC BY-SA 4.0</td></tr>
  <tr><td>القاموس الكبير (2,111,644 صيغة ومدخل فرنساوي)</td><td>ويكشنري الفرنسي Wiktionnaire ومساهموه، واستخراج kaikki.org/wiktextract من Wiktionary، وLexique 3.83 — قائمة مشتقة ومدمجة</td><td>CC BY-SA 4.0</td></tr>
  <tr><td>تصحيح الكتابة عند الضغط على الزرار</td><td>LanguageTool (languagetool.org) — خدمة خارجية مجانية</td><td>خدمة خارجية</td></tr>
  <tr><td>إحصائيات الزيارة</td><td>Google Analytics — خدمة خارجية مجانية</td><td>خدمة خارجية</td></tr>
@@ -7556,7 +7569,7 @@ function viewHome(){const done=Object.keys(state.done).length;const due=srsDueCo
   <div class="lib-home-in">
    <p class="lib-hero-eyebrow">${icon('book')} مكتبة MF</p>
    <h2>عندنا مكتبة فرنسية كاملة</h2>
-   <p>270 نصًا من A1 لحد C2، بصوت مسجل وترجمة وأسئلة فهم.</p>
+   <p>270 نصًا من A1 لحد C2، بصوت مولّد وترجمة وأسئلة فهم.</p>
    <div class="hero-cta"><a class="btn gold big" href="#/library">ادخل المكتبة</a></div>
   </div>
  </section>
@@ -7575,7 +7588,7 @@ function viewHome(){const done=Object.keys(state.done).length;const due=srsDueCo
    ${[['#/pronunciation','مدرب النطق','نتيجتك بالنسبة المئوية، كلمة كلمة.','mic'],
       ['#/exams','امتحانات الأقسام','امتحان لكل مهارة في كل مستوى.','grad'],
       ['#/review','المراجعة الذكية','بطاقات قبل ما تنسى.','refresh'],
-      ['#/conjugation','مدرب التصريف','30 فعلًا في 11 زمنًا بصوت مسجل.','repeat'],
+      ['#/conjugation','مدرب التصريف','30 فعلًا في 11 زمنًا بصوت مولّد.','repeat'],
       ['#/search','بحث وقاموس','دور على أي كلمة واسمعها.','search'],
       ['#/games','ألعاب مفردات','ذاكرة وإملاء وتحدي سرعة.','game'],
       ['#/conversation','تدريب المحادثة','مواقف حقيقية خطوة بخطوة.','message']]
