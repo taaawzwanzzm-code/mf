@@ -17,7 +17,7 @@ vocab:{
 "ministre":["/mi.nistʁ/","La ministre de l’Éducation a présenté son plan hier.","وزيرة التعليم قدّمت خطتها امبارح."],
 "mandat":["/mɑ̃.da/","Le mandat du président dure cinq ans.","مدة ولاية الرئيس خمس سنين."],
 "réforme":["/ʁe.fɔʁm/","Cette réforme des retraites provoque de vives protestations.","إصلاح المعاشات ده بيسبب احتجاجات قوية."],
-"référendum":["/ʁe.fe.ʁɑ̃.dɔm/","Le gouvernement organisera un référendum sur la constitution.","الحكومة هتنظّم استفتاء على الدستور."],
+"référendum":["/ʁe.fe.ʁɛ̃.dɔm/","Le gouvernement organisera un référendum sur la constitution.","الحكومة هتنظّم استفتاء على الدستور."],
 "constitution":["/kɔ̃s.ti.ty.sjɔ̃/","La constitution garantit la liberté d’expression.","الدستور بيضمن حرية التعبير."],
 "opposition":["/ɔ.pɔ.zi.sjɔ̃/","L’opposition critique vivement la politique du gouvernement.","المعارضة بتنتقد سياسة الحكومة بشدة."],
 "majorité":["/ma.ʒɔ.ʁi.te/","La majorité a voté la loi malgré les débats.","الأغلبية صوّتت على القانون رغم المناقشات."],
@@ -77,7 +77,7 @@ exercises:[
 {q:"أي رابط يعبّر عن التنازل (رغم ذلك) في نقاش سياسي؟",options:["par conséquent","néanmoins","d’abord","en effet"],answer:1,why:"néanmoins معناها «ومع ذلك / رغم ذلك» وبتفيد التنازل."},
 {q:"ما الفرق الدقيق بين <span class=\"fr\" lang=\"fr\">les élections</span> و<span class=\"fr\" lang=\"fr\">le scrutin</span>؟",options:["مفيش فرق خالص","les élections هي العملية الانتخابية كلها، وle scrutin هو عملية التصويت نفسها في يومها","le scrutin معناه الحملة الانتخابية","les élections معناها فرز الأصوات بس"],answer:1,why:"élections أعمّ (الانتخابات كحدث)، وscrutin هو الاقتراع/التصويت نفسه."},
 {q:"<span class=\"fr\" lang=\"fr\">Il faut que tu ___ ton discours avant demain. (finir)</span>",options:["aies fini","as fini","finissait"],answer:0,why:"وجوب + إنجاز قبل موعد: il faut que tu aies fini، وaies هي صورة tu."},
-{type:"input",q:"اكتب بالفرنساوي كلمة معناها «الاستفتاء» (من غير أداة التعريف):",accept:["référendum","referendum","un référendum"],why:"الإجابة: un référendum /ʁe.fe.ʁɑ̃.dɔm/."},
+{type:"input",q:"اكتب بالفرنساوي كلمة معناها «الاستفتاء» (من غير أداة التعريف):",accept:["référendum","referendum","un référendum"],why:"الإجابة: un référendum /ʁe.fe.ʁɛ̃.dɔm/."},
 {type:"input",q:"كمّل: <span class=\"fr\" lang=\"fr\">Je suis content qu’elle ___ arrivée à l’heure.</span> — اكتب المساعد بس:",accept:["soit"],why:"arriver مع être في الـ subjonctif: qu’elle soit arrivée."},
 {q:"اسمع واختر الكلمة اللي سمعتها:",options:["le scrutin","le scrutinage","le secret","le syndicat"],answer:0,why:"الكلمة هي le scrutin ومعناها الاقتراع.",audioBase:"scrutin"}
 ]

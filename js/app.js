@@ -1,5 +1,5 @@
 'use strict';
-const MF_BUILD=297;
+const MF_BUILD=298;
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 /* Arabic text with French verb endings (-er/-ir/-re): isolate LTR so
@@ -1064,8 +1064,7 @@ function padOpt(text,target,seed,neutral){let s=String(text).trim();
 function balanceOpts(options,answer,neutral){
  if(!options||options.length<3||answer==null||!options[answer])return options;
  const lens=options.map(o=>String(o).length),cl=lens[answer];
- const sorted=[...lens].sort((a,b)=>b-a);
- if(cl!==sorted[0]||cl-sorted[1]<3||cl<20)return options;
+ if(cl<20)return options;
  const out=options.slice();
  const cand=options.map((o,i)=>i).filter(i=>i!==answer)
   .sort((a,b)=>lens[b]-lens[a]);
@@ -1088,10 +1087,23 @@ function balanceOpts(options,answer,neutral){
  /* Stage297 audit: padding exactly 2 distractors to cl..cl+6 made the
     correct option 3rd-longest ~60% of reading items. Randomise how
     many distractors pad (1-3) and targets below/above cl. */
- const nPad=1+Math.floor(Math.random()*Math.min(3,cand.length));
- cand.slice(0,nPad).forEach((idx,k)=>{
-  out[idx]=padOpt(out[idx],cl-4+Math.round(Math.random()*14),k*3+1,neutral)});
- if(Math.random()<.5)out[answer]=padOpt(out[answer],cl-4+Math.random()*6,2,neutral);
+ /* Stage298 audit: padding 1-3 distractors to cl-4..cl+10 left the
+    correct option 2nd-longest in 39-54% of reading/library items
+    (simulation on 1,044 authored sets) — a new cue replacing the old.
+    Choose the correct option's length rank uniformly at random and
+    pad distractors above it, or pad the correct option above the
+    distractors it must pass, so every rank is ~equally likely
+    (simulated 26.5/26.2/24.7/22.6 vs 15.2/46.9/24.1/13.8 before). */
+ const rank=1+lens.filter((l,i)=>i!==answer&&l>cl).length;
+ const target=1+Math.floor(Math.random()*options.length);
+ if(target>rank){
+  const pool=shuffle(cand.filter(i=>lens[i]<=cl));
+  pool.slice(0,target-rank).forEach((idx,k)=>{
+   out[idx]=padOpt(out[idx],cl+2+Math.floor(Math.random()*7),k*3+1,neutral)});}
+ else if(target<rank){
+  const dl=lens.filter((l,i)=>i!==answer).sort((a,b)=>b-a);
+  const lo=dl[target-1]+1,hi=target>=2?dl[target-2]:lo+8;
+  if(hi>lo)out[answer]=padOpt(out[answer],Math.min(lo+Math.floor(Math.random()*Math.max(1,hi-lo)),hi-1),2,neutral);}
  return out}
 function exerciseHTML(ex,i){const order=ex.options?shuffle(ex.options.map((o,j)=>j)):null;
  /* Lesson-exercise audit: balance every MC set, not only reading —
@@ -1911,7 +1923,7 @@ function viewPlacement(){
   onRouteCleanup(()=>clearInterval(timer));
   $('#submitP').onclick=()=>{
    const a=wired.answered();
-   if(a<ex.length&&!confirm(`لسه ما جاوبتش على ${ex.length-a} سؤال. تسلّم كده؟ اللي ما اتجاوبش هيتحسب غلط.`))return;
+   if(a<ex.length&&!confirm(siteLang==='en'?`You still have ${ex.length-a} unanswered question(s). Submit anyway? Unanswered questions count as wrong.`:`لسه ما جاوبتش على ${ex.length-a} سؤال. تسلّم كده؟ اللي ما اتجاوبش هيتحسب غلط.`))return;
    wired.finishAll()}}}
 
 function viewTest(lv,id){id=+id;const u=D[lv]?.units.find(x=>x.id===id);if(!u)return view404();
@@ -2291,7 +2303,7 @@ function viewExam(lv){if(!D[lv])return view404();
     if(remain<=0){clearInterval(timer);if(!submitted){toast('خلص الوقت — اتسلم الامتحان');ctl.finishAll()}}},250);
   onRouteCleanup(()=>clearInterval(timer));
   $('#examSubmit').onclick=()=>{if(examLock)examLock.graceUntil=Date.now()+3000;
-   if(confirm('تسلم الامتحان دلوقتي؟ الأسئلة اللي ما اتجاوبتش هتتحسب غلط.'))ctl.finishAll();
+   if(confirm(siteLang==='en'?'Submit the exam now? Unanswered questions will count as wrong.':'تسلم الامتحان دلوقتي؟ الأسئلة اللي ما اتجاوبتش هتتحسب غلط.'))ctl.finishAll();
    else if(examLock)examLock.graceUntil=Date.now()+1200}}}
 
 
@@ -2458,7 +2470,7 @@ function viewExams(lv,kind,p){
    const bar=$('#secBar');if(bar){bar.style.width=Math.round(a/t*100)+'%';
     bar.parentElement.setAttribute('aria-valuenow',String(Math.round(a/t*100)))}}});
  $('#secSubmit').onclick=()=>{const a=secCtl.answered();
-  if(a<ex.length&&!confirm(`لسه ما جاوبتش على ${ex.length-a} سؤال. تسلّم كده؟ اللي ما اتجاوبش هيتحسب غلط.`))return;
+  if(a<ex.length&&!confirm(siteLang==='en'?`You still have ${ex.length-a} unanswered question(s). Submit anyway? Unanswered questions count as wrong.`:`لسه ما جاوبتش على ${ex.length-a} سؤال. تسلّم كده؟ اللي ما اتجاوبش هيتحسب غلط.`))return;
   secCtl.finishAll()}}
 
 /* ===== Dictionary/search: ALL vocab + phrases + idioms/slang/culture =====
@@ -5167,7 +5179,7 @@ function viewProfile(){
     A.approveVerification(btn.dataset.uid).then(()=>router())
      .catch(()=>{btn.disabled=false;btn.textContent='وافق ووثّق';toast('التوثيق ما تمش، جرب تاني')})});
    box.querySelectorAll('.tt-reject').forEach(btn=>btn.onclick=()=>{
-    if(!confirm('تلغي طلب توثيق «'+btn.dataset.name+'»؟ هيتشال من القائمة ويقدر يبعت طلب جديد بعدين.'))return;
+    if(!confirm(siteLang==='en'?'Cancel the verification request from “'+btn.dataset.name+'”? It will be removed from the list and they can send a new request later.':'تلغي طلب توثيق «'+btn.dataset.name+'»؟ هيتشال من القائمة ويقدر يبعت طلب جديد بعدين.'))return;
     btn.disabled=true;btn.textContent='بيتلغي…';
     A.rejectVerification(btn.dataset.uid).then(()=>router())
      .catch(()=>{btn.disabled=false;btn.textContent='إلغاء الطلب';toast('الطلب ما اتلغاش، جرب تاني')})});
@@ -5205,7 +5217,7 @@ function viewProfile(){
     A.approveGraduate(btn.dataset.uid).then(()=>router())
      .catch(()=>{btn.disabled=false;btn.textContent='وافق كمرشد';toast('الموافقة ما تمتش، جرب تاني')})});
    box.querySelectorAll('.tt-reject').forEach(btn=>btn.onclick=()=>{
-    if(!confirm('تلغي طلب خريج «'+btn.dataset.name+'»؟'))return;
+    if(!confirm(siteLang==='en'?'Cancel the graduate request from “'+btn.dataset.name+'”?':'تلغي طلب خريج «'+btn.dataset.name+'»؟'))return;
     btn.disabled=true;btn.textContent='بيتلغي…';
     A.rejectGraduate(btn.dataset.uid).then(()=>router())
      .catch(()=>{btn.disabled=false;btn.textContent='إلغاء الطلب';toast('الطلب ما اتلغاش، جرب تاني')})});
@@ -5326,7 +5338,7 @@ function wireGraduateOptIn(A,bio){
    .catch(e=>toast(e&&e.message==='not-verified'?'لازم حسابك يكون موثّق الأول':e&&e.message==='contact'?'رابط التواصل لازم يكون واتساب أو إنستجرام أو تيليجرام أو تيك توك ويبدأ بـ https':'ما اتنشرش، اتأكد إن قواعد Firestore الجديدة منشورة وجرب تاني'))
    .finally(()=>{pub.disabled=false;if(pub.textContent==='بيتنشر…')pub.textContent=old})};
  unpub.onclick=()=>{
-  if(!confirm('تشيل نفسك من قسم «خريجو MF»؟ بياناتك هتتشال من القسم فورًا.'))return;
+  if(!confirm(siteLang==='en'?'Remove yourself from the MF Graduates section? Your details will be removed from the section immediately.':'تشيل نفسك من قسم «خريجو MF»؟ بياناتك هتتشال من القسم فورًا.'))return;
   unpub.disabled=true;
   A.unpublishGraduate().then(()=>{unpub.hidden=true;consent.checked=false;pub.textContent='ابعت طلب الظهور للإدارة';
    status.textContent='اتشلت من «خريجو MF». تقدر ترجع تظهر أي وقت بموافقتك.'})
@@ -5674,7 +5686,7 @@ function viewMessages(selectedId){
   decide('#contactCancelReq','cancelled');
   const block=$('#msgBlock');
   if(block)block.onclick=()=>{
-   if(!confirm('تحظر «'+o.name+'»؟ المحادثة هتتقفل ومش هيقدر يبعتلك طلبات تانية.'))return;
+   if(!confirm(siteLang==='en'?'Block “'+o.name+'”? The chat will close and they will not be able to send you more requests.':'تحظر «'+o.name+'»؟ المحادثة هتتقفل ومش هيقدر يبعتلك طلبات تانية.'))return;
    cleanupCall(true);block.disabled=true;
    A.blockUser(o.uid,c.id).catch(()=>{block.disabled=false;toast('الحظر ما تمش، جرب تاني')})};
   const report=$('#msgReport'),form=$('#reportForm');
@@ -6401,7 +6413,7 @@ function viewDashboard(){const done=Object.keys(state.done).length;
      syncSettingsControls();syncExplainToggle()}}
    save();toast('تم استيراد التقدم');viewDashboard();
    applyExplainMode(main);applySiteLang()}).catch(()=>toast('مقدرناش نقرأ الملف'))};
- $('#resetBtn').onclick=()=>{if(confirm('متأكد؟ هيتمسح كل تقدمك.')){state=cleanState({resetAt:Date.now()});['mf.pron','mf.gameBest','mf.srsDone','mf.srsDoneDay'].forEach(k=>{try{localStorage.removeItem(k)}catch(e){}});save();viewDashboard()}}}
+ $('#resetBtn').onclick=()=>{if(confirm(siteLang==='en'?'Are you sure? All your progress will be erased.':'متأكد؟ هيتمسح كل تقدمك.')){state=cleanState({resetAt:Date.now()});['mf.pron','mf.gameBest','mf.srsDone','mf.srsDoneDay'].forEach(k=>{try{localStorage.removeItem(k)}catch(e){}});save();viewDashboard()}}}
 
 /* Study plan generated from current level + target + minutes/day (CEFR hours). */
 const LEVEL_HOURS_NUM={A1:100,A2:150,B1:150,B2:200,C1:200,C2:300}; /* per-level hours; cumulative 100/250/400/600/800/1100 (CECRL spec) */
