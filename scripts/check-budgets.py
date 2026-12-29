@@ -43,6 +43,8 @@ cap 696 -> 702 KB and CORE now lists the four boot scripts sw.js
 actually precaches (offline theme/language/install capture).
 Build260 grammar/conjugation/account audit: en2 cap 552 -> 560 KB for
 grammar+conjugation English re-keys (lazy English only, gzip ~170 KB).
+Build272 search-gloss audit: en cap 5310 -> 5311 KB for 6 dual-gloss
+English keys (lazy English only).
 """
 import pathlib, sys
 
@@ -68,7 +70,7 @@ CORE_CAP = 702 * KB  # build258: boot scripts counted in CORE (cap was 696 KB)
 # lazy giants below (both load on demand only, never on first paint).
 DATA_CAP = 1900 * KB
 DATA_EXCEPTIONS = {
-    "en.js": 5310 * KB,  # build 177: 5016 KB, English-mode only (gzip ~1.65 MB) — split by level before growing
+    "en.js": 5311 * KB,  # build 177: 5016 KB, English-mode only (gzip ~1.65 MB) — split by level before growing
     "en2.js": 560 * KB,  # build260 grammar/conjugation English re-keys (English-mode lazy only, never precached); cap was 552 KB
     "audio-map.js": 2120 * KB,  # build 177: 1914 KB (gzip ~665 KB)
 }

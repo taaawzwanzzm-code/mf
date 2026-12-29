@@ -65,7 +65,7 @@ window.MF_STAGE3=Object.assign(window.MF_STAGE3||{},{
 "model":"J’utilise Internet tous les jours pour apprendre le français et parler avec ma famille. Je me connecte à plusieurs sites web, et j’y passe parfois trop de temps. Pour protéger mon compte, je choisis des mots de passe compliqués et je les change souvent. Je ne partage jamais mes données personnelles avec des inconnus. Je suis quelques influenceurs, mais je ne crois pas tout ce qu’ils disent. À mon avis, il faut profiter d’Internet sans oublier sa vie privée."
 },
 "exercises":[
-{"q":"ما معنى <span class=\"fr\" lang=\"fr\">le piratage</span>؟","options":["التحديث","الاختراق","الحذف","التعليق"],"answer":1,"why":"le piratage معناها الاختراق، زي اختراق حساب أو موقع."},
+{"q":"ما معنى <span class=\"fr\" lang=\"fr\">le piratage</span>؟","options":["الاحتيال","الاختراق","الحذف","التعليق"],"answer":1,"why":"le piratage معناها الاختراق، زي اختراق حساب أو موقع."},
 {"q":"إزاي تقول «الخصوصية» بالفرنساوي؟","options":["les données personnelles","la vie privée","le commentaire","le dossier"],"answer":1,"why":"الخصوصية هي la vie privée، أما البيانات الشخصية فهي les données personnelles."},
 {"q":"<span class=\"fr\" lang=\"fr\">Tu vas à la bibliothèque ? — Oui, j’___ vais après le cours.</span>","options":["en","y","la"],"answer":1,"why":"à la bibliothèque مكان، فبنعوّضه بـ y: j’y vais."},
 {"q":"<span class=\"fr\" lang=\"fr\">Tu veux du café ? — Oui, j’___ veux bien une tasse.</span>","options":["y","en","le"],"answer":1,"why":"كمية من شيء (du café) بتتعوّض بـ en: j’en veux bien."},
@@ -219,7 +219,7 @@ window.MF_STAGE3=Object.assign(window.MF_STAGE3||{},{
 "model":"Si j’avais assez d’argent, je voyagerais seul pendant un mois en Asie. Je préparerais un itinéraire simple, avec quelques villes seulement. Si je réserve tôt, je paierai les billets moins cher. Je dormirai en auberge de jeunesse pour rencontrer d’autres voyageurs. Au cas où je me perdrais, je prendrai une carte hors ligne. Si j’avais commencé plus jeune, j’aurais déjà exploré la moitié du monde !"
 },
 "exercises":[
-{"q":"ما معنى <span class=\"fr\" lang=\"fr\">une escale</span>؟","options":["إقلاع","توقف في النص","هبوط","شنط"],"answer":1,"why":"une escale هي توقف الطيارة في مدينة في النص قبل الوصول النهائي."},
+{"q":"ما معنى <span class=\"fr\" lang=\"fr\">une escale</span>؟","options":["إقلاع","توقف في النص","هبوط اضطراري","شنط"],"answer":1,"why":"une escale هي توقف الطيارة في مدينة في النص قبل الوصول النهائي."},
 {"q":"إزاي تقول «فرق التوقيت» بالفرنساوي؟","options":["l’itinéraire","le décalage horaire","l’aventure","le guide touristique"],"answer":1,"why":"فرق التوقيت هو le décalage horaire."},
 {"q":"<span class=\"fr\" lang=\"fr\">Si tu pars demain, tu ___ le train de huit heures.</span>","options":["prendrais","prendras","aurais pris"],"answer":1,"why":"فرضية حقيقية: si + présent → futur: tu prendras."},
 {"q":"<span class=\"fr\" lang=\"fr\">Si j’étais pilote, je ___ dans le monde entier.</span>","options":["voyagerait","voyagerais","voyage"],"answer":1,"why":"خيالي دلوقتي: si + imparfait → شرطي: je voyagerais."},
@@ -296,7 +296,7 @@ window.MF_STAGE3=Object.assign(window.MF_STAGE3||{},{
 "model":"Mon objectif principal est de parler français couramment. J’ai l’intention de pratiquer chaque jour, même quinze minutes. Je mets de l’argent de côté pour pouvoir faire un voyage en France. Bien que ce soit parfois difficile, je ne veux pas abandonner. Ma famille m’encourage et je progresse lentement mais sûrement. J’espère que je réussirai à passer l’examen B1 l’année prochaine."
 },
 "exercises":[
-{"q":"ما معنى <span class=\"fr\" lang=\"fr\">la persévérance</span>؟","options":["الإرادة","المثابرة","النجاح","التحدي"],"answer":1,"why":"la persévérance هي المثابرة وعدم الاستسلام."},
+{"q":"ما معنى <span class=\"fr\" lang=\"fr\">la persévérance</span>؟","options":["الإرادة","المثابرة","النجاح","التحديات"],"answer":1,"why":"la persévérance هي المثابرة وعدم الاستسلام."},
 {"q":"إزاي تقول «أنا ناوي» بالفرنساوي؟","options":["je décide de","j’ai l’intention de","je prévois de côté","je change complètement de vie"],"answer":1,"why":"avoir l’intention de + مصدر معناها ناوي يعمل حاجة."},
 {"q":"<span class=\"fr\" lang=\"fr\">Je t’explique pour que tu ___ . (comprendre)</span>","options":["comprends","comprennes","comprendras"],"answer":1,"why":"pour que + subjonctif: pour que tu comprennes."},
 {"q":"<span class=\"fr\" lang=\"fr\">J’espère que vous ___ demain. (venir)</span>","options":["veniez","viendrez","soyez venus"],"answer":1,"why":"espérer que + futur: j’espère que vous viendrez."},
@@ -373,7 +373,7 @@ window.MF_STAGE3=Object.assign(window.MF_STAGE3||{},{
 "model":"Je rêve d’un appartement lumineux dans un quartier calme. Le logement dont je parle aurait une grande cuisine et un balcon. La rue dans laquelle il se trouverait serait pleine d’arbres. Ce dont j’ai le plus besoin, c’est de silence pour travailler. Je vivrais en colocation avec un ami pour payer moins cher. Et chaque mois, je garderais précieusement ma quittance de loyer."
 },
 "exercises":[
-{"q":"ما معنى <span class=\"fr\" lang=\"fr\">l’état des lieux</span>؟","options":["إيصال الإيجار","محضر معاينة الشقة","مبلغ التأمين","إخطار المغادرة"],"answer":1,"why":"l’état des lieux هو محضر معاينة حالة الشقة عند الدخول والخروج."},
+{"q":"ما معنى <span class=\"fr\" lang=\"fr\">l’état des lieux</span>؟","options":["إيصال دفع الإيجار","محضر معاينة الشقة","مبلغ التأمين","إخطار المغادرة"],"answer":1,"why":"l’état des lieux هو محضر معاينة حالة الشقة عند الدخول والخروج."},
 {"q":"إزاي تقول «شامل المصاريف» بالفرنساوي؟","options":["charges comprises","dépôt de garantie","logement social","préavis"],"answer":0,"why":"charges comprises معناها الإيجار شامل المصاريف."},
 {"q":"<span class=\"fr\" lang=\"fr\">Le quartier ___ j’habite est très vivant. (habiter dans)</span>","options":["dans lesquels","dans lequel","que"],"answer":1,"why":"habiter dans + مكان → dans lequel: le quartier dans lequel j’habite."},
 {"q":"<span class=\"fr\" lang=\"fr\">C’est le colocataire ___ je t’ai parlé. (parler de)</span>","options":["que","dont","desquels"],"answer":1,"why":"parler de + شخص/شيء → dont: le colocataire dont je t’ai parlé."},
@@ -459,7 +459,7 @@ window.MF_STAGE3=Object.assign(window.MF_STAGE3||{},{
 {"q":"حسب القراءة، إيه اللي بيحصل أحيانًا في الإجراءات؟","options":["بنخلص في دقيقة","لازم نرجع تاني يوم عشان ورقة ناقصة","الموظفون مش بيشرحوا حاجة","مفيش مواعيد"],"answer":1,"why":"النص بيقول: on doit revenir le lendemain parce qu’il manque un papier."},
 {"q":"أي جملة صح؟","options":["Il m’a demandé qu’est-ce que je voulais.","Il m’a demandé ce que je voulais.","Il m’a demandé que je voulais quoi."],"answer":1,"why":"qu’est-ce que منقولة بتبقى ce que."},
 {"q":"<span class=\"fr\" lang=\"fr\">«Je viendrai demain.» → Il a dit qu’il ___ le lendemain.</span>","options":["viendront","viendrait","venait"],"answer":1,"why":"futur بعد فعل نقل ماضي يبقى conditionnel: il viendrait."},
-{"q":"إيه معنى <span class=\"fr\" lang=\"fr\">expiré</span>؟","options":["مختوم","منتهي الصلاحية","كامل","رسمي"],"answer":1,"why":"expiré معناها منتهي، زي جواز سفر منتهي."},
+{"q":"إيه معنى <span class=\"fr\" lang=\"fr\">expiré</span>؟","options":["مختوم","منتهي الصلاحية","صالح للاستعمال","رسمي"],"answer":1,"why":"expiré معناها منتهي، زي جواز سفر منتهي."},
 {"q":"<span class=\"fr\" lang=\"fr\">«Où est la mairie ?» → Elle m’a demandé où ___ la mairie.</span>","options":["est-ce","était","sera"],"answer":1,"why":"سؤال où بيحتفظ بأداته والزمن يرجع imparfait: où était la mairie."},
 {"q":"مين اللي بيشتغل في المصلحة الحكومية؟","options":["le fonctionnaire","le garant du prêt","le colocataire","l’influenceur"],"answer":0,"why":"الموظف الحكومي هو le fonctionnaire."},
 {"type":"input","q":"اكتب بالفرنساوي كلمة معناها «ختم» (من غير أداة التعريف):","accept":["cachet","le cachet","un cachet"],"why":"الإجابة: le cachet /ka.ʃɛ/."},

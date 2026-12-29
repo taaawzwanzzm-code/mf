@@ -1,5 +1,5 @@
 'use strict';
-const MF_BUILD=271;
+const MF_BUILD=272;
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 /* Arabic text with French verb endings (-er/-ir/-re): isolate LTR so
@@ -997,9 +997,7 @@ const optsFor=(correct,pool,n=3)=>{const out=[correct];
    if(!seen.has(v)&&!optAmbiguous(correct,v)){seen.add(v);out.push(v)}}
   if(out.length<=n)for(const v of pool){if(out.length>n)break;
    if(!seen.has(v)){seen.add(v);out.push(v)}}}
- for(let i=out.length-1;i>0;i--){const j=Math.random()*(i+1)|0;
-  [out[i],out[j]]=[out[j],out[i]]}
- return out};
+ return shuffle(out)};
 const pickUnused=(pool,used,key)=>{const fresh=pool.filter(x=>!used.has(key(x)));const w=sample(fresh.length?fresh:pool,1)[0];if(w)used.add(key(w));return w};
 /* exercise engine */
 const SKILLS={vocab:['مفردات','book'],grammar:['قواعد','blocks'],listening:['استماع','headphones'],reading:['قراءة وفهم','read' in ICON_PATHS?'read':'book'],writing:['كتابة','pen'],speaking:['تحدث','mic']};
@@ -1360,8 +1358,18 @@ function wireWritingBox(key,taSel,countSel,savedSel,checksSel,items,opts){
  const ta=$(taSel);if(!ta)return;
  const saved=state.writing[key]||{text:'',checks:[]};
  if(ta.value!==saved.text&&saved.text)ta.value=saved.text;
- const count=()=>{const n=ta.value.trim()?ta.value.trim().split(/\s+/).filter(w=>/[\p{L}\p{N}]/u.test(w)).length:0;
-  const el=$(countSel);if(el)el.textContent=n+' كلمة'};
+ const count=()=>{const t=ta.value.trim(),n=t?t.split(/\s+/).filter(w=>/[\p{L}\p{N}]/u.test(w)).length:0;
+  const el=$(countSel);if(el)el.textContent=n+' كلمة';return n};
+ /* Audit: XP was only checked on checkbox toggle, so ticking every
+    box before reaching the word minimum (opts.min, lesson 5) and
+    then writing past it never paid until a box was re-toggled.
+    xpCheck now also runs on text input; xpDone prevents double-pay,
+    and the length guard stops a stale shorter checks array (older
+    checklist) paying before every current box is ticked. */
+ const xpCheck=()=>{const cur=state.writing[key],n=count();
+  if(cur?.checks?.length>=items.length&&cur.checks.every(Boolean)
+   &&!cur.xpDone&&n>=(opts?.min||5))
+   {cur.xpDone=true;save();addXP(10,'لإكمال تقييم الكتابة الذاتي')}};
  const persist=()=>{state.writing[key]={text:ta.value.slice(0,8000),
    checks:(state.writing[key]?.checks||saved.checks||[]),
    /* round-18: dropping xpDone here let blur+recheck refarm the +10 */
@@ -1386,7 +1394,7 @@ function wireWritingBox(key,taSel,countSel,savedSel,checksSel,items,opts){
    ${r.fixed!==ta.value?'<p><button type="button" class="btn small" data-apply-fix>طبّق التصحيحات الآمنة</button></p><p class="fr" lang="fr">'+esc(r.fixed)+'</p>':''}</div>`;
    const ap=out.querySelector('[data-apply-fix]');
    if(ap)ap.onclick=()=>{ta.value=r.fixed;ta.dispatchEvent(new Event('input',{bubbles:true}));toast('اتطبقت التصحيحات الآمنة — راجعها قبل ما تكمل')}}}
- let debounce;ta.addEventListener('input',()=>{count();
+ let debounce;ta.addEventListener('input',()=>{xpCheck();
   const el=$(savedSel);if(el)el.textContent='بيتحفظ…';
   clearTimeout(debounce);debounce=setTimeout(persist,500)});
  ta.addEventListener('blur',persist);
@@ -1399,14 +1407,10 @@ function wireWritingBox(key,taSel,countSel,savedSel,checksSel,items,opts){
    const el=document.getElementById(checksSel.slice(1)+'Score');
    if(el)el.textContent=`— عملت ${done} من ${items.length}`};
   box.querySelectorAll('input[type="checkbox"]').forEach(cb=>cb.onchange=()=>{
-   const cur=state.writing[key]||{text:ta.value,checks:[]};
+   const cur=state.writing[key]||{};
    cur.checks=items.map((_,i)=>!!box.querySelector(`input[data-check="${i}"]`).checked);
    cur.text=ta.value.slice(0,8000);cur.updated=new Date().toISOString();
-   state.writing[key]=cur;save();score();
-   /* audit: exam writing XP needed only 5 words vs the stated
-      DELF/DALF minimum — opts.min carries that minimum (lesson
-      writing keeps 5, matching its checklist) */
-   if(cur.checks.every(Boolean)&&!cur.xpDone&&ta.value.trim().split(/\s+/).filter(w=>/[\p{L}\p{N}]/u.test(w)).length>=(opts?.min||5)){cur.xpDone=true;save();addXP(10,'لإكمال تقييم الكتابة الذاتي')}});
+   state.writing[key]=cur;save();score();xpCheck()});
   score()}}
 /* Stage 209 bridge to lazy data/conv209.js (writing correction +
    conversation training) — keeps app.min within budget. */
@@ -3720,20 +3724,36 @@ const PERSONS=['je','tu','il/elle','nous','vous','ils/elles'];
    plusque/futurant B1; condpasse B2), so slice it to the exam level
    (trainer passes no lv: the tense's own level applies). */
 function conjOptions(v,tense,i,lv){
- const d=VERBS[v],forms=d[tense],correct=forms[i];
+ const d=VERBS[v],forms=d[tense],correct=forms[i],
+  others=forms.filter((_,j)=>j!==i);
  let pool;
  if(tense==='imperatif')
-  pool=forms.filter((_,j)=>j!==i).concat(sample(Object.keys(VERBS)
+  pool=others.concat(sample(Object.keys(VERBS)
    .filter(x=>x!==v&&VERBS[x].imperatif),6).map(x=>VERBS[x].imperatif[i]));
- else if(tense==='subjonctif'||tense==='subjpasse')
-  pool=forms.filter((_,j)=>j!==i)
-   .concat(d[tense==='subjonctif'?'subjpasse':'subjonctif'][i]);
+ else if(tense.startsWith('subj'))
+  pool=others.concat(d[tense==='subjonctif'?'subjpasse':'subjonctif'][i]);
  else
-  pool=['present','passe','imparfait','futur','conditionnel','plusque','futurant','condpasse']
+  pool='present passe imparfait futur conditionnel plusque futurant condpasse'.split(' ')
    .slice(0,{A1:1,A2:4,B1:7}[lv||TENSES[tense][2]]||8)
-   .filter(t=>t!==tense).map(t=>d[t][i])
-   .concat(forms.filter((_,j)=>j!==i));
- return optsFor(correct,[...new Set(pool)].filter(x=>x!==correct))}
+   .filter(t=>t!==tense).map(t=>d[t][i]).concat(others);
+ /* Audit: optsFor's wide length jitter picked near-uniformly from
+    this pool, so in B1+ présent questions the correct form (the
+    shortest tense, beside longer compound distractors) was the
+    shortest option often enough that a shortest-picker won 41-44%
+    (20k/level simulation), and a longest-picker won ~48% on
+    conditionnel passé. Pick the 3 distractors closest in length
+    instead (jitter <1 only breaks ties), with a half-char target
+    shift for the two extreme tenses (présent distractors skew
+    longer, cond. passé skew shorter): every tense's shortest- and
+    longest-picker then sits at or below the 25% guessing rate.
+    Pool construction above is unchanged, so level-appropriateness
+    (stage 271) is preserved; optAmbiguous also drops the correct
+    form itself and containment pairs (j'ai beside j'ai eu). */
+ pool=[...new Set(pool)].filter(x=>!optAmbiguous(correct,x));
+ const off={present:.5,condpasse:-.5}[tense]||0;
+ return shuffle([correct,...pool
+  .map(x=>[Math.abs(x.length-correct.length+off)+Math.random(),x])
+  .sort((a,b)=>a[0]-b[0]).slice(0,3).map(x=>x[1])])}
 function viewConjugation(){const verbs=Object.keys(VERBS);let tense='present';
  main.innerHTML=`<h2 class="title">${icon('type','section-icon')} مدرب التصريف</h2><div class="card">
  <p class="muted">${verbs.length} فعلًا أساسيًا في 11 زمنًا وصيغة: المضارع والأمر والماضي المركب والماضي الناقص والمستقبل والشرطي والمنصوب، وزودنا الماضي التام والمستقبل التام والشرطي الماضي والمنصوب الماضي — وكل صيغة بصوت فرنسي مسجل. اختر الفعل والزمن، اسمع وكرر، وبعدين اختبر نفسك تحت.</p>

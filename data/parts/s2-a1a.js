@@ -36,7 +36,7 @@ dialogue:[
 reading:{fr:"Le matin, Karim mange un œuf avec du fromage et du beurre. À midi, il mange du riz avec du poulet et une salade. Il aime aussi la soupe et le poisson. Le soir, il boit un thé avec du sucre et il mange une pomme. Karim aime la bonne nourriture.",ar:"الصبح، كريم بياكل بيضة مع جبنة وزبدة. الضهر، بياكل رز مع فراخ وسلطة. هو بيحب الشوربة والسمك كمان. بالليل، بيشرب شاي بسكر وبياكل تفاحة. كريم بيحب الأكل الحلو."},
 writing:{prompt:"اكتب 5 جمل عن أكلك: إنت بتاكل إيه الصبح والضهر وبالليل، وإيه الأكل اللي بتحبه. استخدم أفعال -er زي manger وaimer.",model:"Le matin, je mange un œuf et du fromage. À midi, je mange du riz avec du poulet. J'aime la soupe et la salade. Le soir, je bois un thé avec du sucre. J'aime beaucoup les pommes et les bananes."},
 exercises:[
-{q:"إيه معنى «la soupe»؟",options:["الشوربة","السلطة","الجبنة","الزبدة"],answer:0,why:"soupe يعني شوربة، وبتتنطق «سوب»."},
+{q:"إيه معنى «la soupe»؟",options:["الشوربة","السلطات","الجبنة","الزبدة"],answer:0,why:"soupe يعني شوربة، وبتتنطق «سوب»."},
 {q:"إزاي تقول «أنا باكل رز» بالفرنساوي؟",options:["Je mange du riz.","Je mangons du riz.","Je mangez du riz."],answer:0,why:"مع je من فعل manger بنقول je mange."},
 {q:"كمّل: Nous ___ du poisson.",options:["mange","mangeons","mangeait"],answer:1,why:"مع nous النهاية -ons، وفعل manger بيحتفظ بـe: nous mangeons."},
 {q:"«le fromage» مذكر ولا مؤنث؟",options:["مذكر","مؤنث"],answer:0,why:"بنقول le fromage، فهو مذكر."},
@@ -104,7 +104,7 @@ dialogue:[{fr:"— Qui est cette femme avec le bébé ?",ar:"— مين الست
 reading:{fr:"Karim est étudiant à l'université. Son professeur est une femme gentille avec les yeux bleus. Karim a un collègue très drôle, mais le patron du café où il travaille le soir est strict. Le week-end, Karim joue au football et il a souvent mal à la jambe. Sa mère lui dit toujours de faire attention à ses pieds.",ar:"كريم طالب في الجامعة. المدرّسة بتاعته ست طيبة وعينيها زرقا. كريم عنده زميل دمه خفيف أوي، بس مدير الكافيه اللي بيشتغل فيه بالليل صارم. في الويك إند كريم بيلعب كورة ورجله بتوجعه كتير. أمه دايمًا بتقوله يخلي باله من رجليه."},
 writing:{prompt:"اكتب 5 جمل تعرّف فيهم 3 أشخاص حواليك (جار، زميل، مدرس...) وتقول حاجة عن شكلهم أو جسمهم، واستخدم le/la/un/une صح.",model:"Mon voisin s'appelle Omar et il est très gentil. Sa femme est professeur dans une école. J'ai un collègue drôle au bureau. Le patron est sérieux, mais il aide les étudiants. Ma sœur a les yeux verts et les mains fines."},
 exercises:[
-{q:"إيه معنى «le voisin»؟",options:["الزميل","الجار","المدير","الطالب"],answer:1,why:"voisin يعني جار، وجارته voisine."},
+{q:"إيه معنى «le voisin»؟",options:["صديقه","الجار","المدير","الطالب"],answer:1,why:"voisin يعني جار، وجارته voisine."},
 {q:"إزاي تقول «دي مدرّسة» بالفرنساوي؟",options:["C'est une professeures.","C'est une professeure.","C'est la professeurs."],answer:1,why:"للمؤنث بنقول une professeure، والأداة une بتوضح إنها ست."},
 {q:"كمّل: ___ yeux de ma mère sont noirs.",options:["Leur","La","Les"],answer:2,why:"yeux جمع، فالأداة les."},
 {q:"«la jambe» مذكر ولا مؤنث؟",options:["مذكر","مؤنث"],answer:1,why:"بنقول la jambe، فهي مؤنث."},
@@ -138,7 +138,7 @@ dialogue:[{fr:"— Excusez-moi, il y a une banque près d'ici ?",ar:"— لو س
 reading:{fr:"Alexandrie est une ville au bord de la mer. Il y a des magasins, des cinémas et un grand parc pour les familles. L'université n'est pas loin du centre. En été, les gens vont à la plage le matin et au cinéma le soir. Ce n'est pas une ville calme, mais elle est très vivante.",ar:"إسكندرية مدينة على البحر. فيها محلات وسينمات وحديقة كبيرة للعائلات. الجامعة مش بعيدة عن الوسط. في الصيف الناس بتروح الشاطئ الصبح والسينما بالليل. هي مش مدينة هادية، بس حيوية أوي."},
 writing:{prompt:"اكتب 5 جمل عن مدينتك أو قريتك: إيه الأماكن الموجودة، وإيه اللي مش موجود، واستخدم النفي ne…pas مرة على الأقل.",model:"J'habite dans une petite ville près de la mer. Il y a une école, un parc et des magasins. Il n'y a pas de cinéma dans ma ville. Le week-end, je vais à la plage avec ma famille. Ma ville n'est pas grande, mais elle est agréable."},
 exercises:[
-{q:"إيه معنى «la pharmacie»؟",options:["البنك","الصيدلية","المدرسة","المحل"],answer:1,why:"pharmacie يعني صيدلية."},
+{q:"إيه معنى «la pharmacie»؟",options:["البنك","الصيدلية","المستشفى","المحل"],answer:1,why:"pharmacie يعني صيدلية."},
 {q:"إزاي تقول «أنا مش بشتغل يوم الجمعة»؟",options:["Je pas travaille le vendredi.","Je ne travaille pas le vendredi.","Je travaille ne pas le vendredi."],answer:1,why:"ne قبل الفعل وpas بعده: je ne travaille pas."},
 {q:"كمّل: Il ___ aime pas la montagne.",options:["ne","n'","pas"],answer:1,why:"aime بتبدأ بحرف متحرك، فـne بتبقى n'."},
 {q:"«le musée» مذكر ولا مؤنث؟",options:["مذكر","مؤنث"],answer:0,why:"بنقول le musée، فهو مذكر رغم آخره ée."},
@@ -213,7 +213,7 @@ exercises:[
 {q:"في الحوار، الإجمالي كان كام؟",options:["50 يورو","42 يورو","27 يورو"],answer:1,why:"البائع قال: Ça fait quarante-deux euros en tout."},
 {q:"صح ولا غلط: «vingt» آخرها t بتتنطق دايمًا.",options:["صح","غلط"],answer:1,why:"غلط، الـt ساكتة لوحدها وبتظهر بس في liaison."},
 {q:"اختار الجملة الصح:",options:["Ils paient cinquante euros.","Ils paie cinquante euros.","Ils payons cinquante euros."],answer:0,why:"مع ils النهاية -ent: ils paient."},
-{q:"إيه معنى «dix-huit heures»؟",options:["الساعة تمانية الصبح","الساعة ستة بالليل","الساعة تمانية بالليل"],answer:1,why:"dix-huit يعني تمنتاشر، يعني ستة بالليل بنظام 24 ساعة."},
+{q:"إيه معنى «dix-huit heures»؟",options:["الساعة سبعة الصبح","الساعة ستة بالليل","الساعة تمانية بالليل"],answer:1,why:"dix-huit يعني تمنتاشر، يعني ستة بالليل بنظام 24 ساعة."},
 {q:"كمّل: Tu ___ combien pour le livre ? (payer)",options:["paies","payez","paie"],answer:0,why:"مع tu النهاية -es: tu paies."},
 {type:'input',q:"اكتب الرقم 30 بالفرنساوي.",accept:["trente"],why:"تلاتين يعني trente، وبتتنطق /tʁɑ̃t/."},
 {type:'input',q:"كمّل: Je ___ un cahier à douze euros. (acheter)",accept:["achète","achete"],why:"acheter مع je بتبقى j'achète."},
