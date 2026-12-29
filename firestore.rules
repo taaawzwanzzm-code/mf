@@ -78,7 +78,11 @@ service cloud.firestore {
       allow delete: if isOwner(uid) || isAdmin();
     }
     match /mf_public/{uid} {
-      allow read: if true;
+      // Round-27: a public profile is readable by uid (profile page),
+      // but the whole collection must not be listable/scrapable —
+      // the only list query in the client is the developer lookup.
+      allow get: if true;
+      allow list: if resource.data.get('developer', false) == true;
       allow create: if publicOk() && (isAdmin()
         || (isOwner(uid)
             && request.resource.data.get('verified', false) == false
@@ -124,9 +128,12 @@ service cloud.firestore {
     // only admin approval (status approved) makes them public mentors.
     // Any owner edit resets to pending. Email is never stored here.
     match /mf_graduates/{uid} {
-      allow read: if resource.data.status == 'approved'
-        || (request.auth != null && request.auth.uid == uid)
-        || isAdmin();
+      // Round-27: owner/admin first (|| short-circuits) — reading
+      // resource.data first errored on a not-yet-created own doc
+      // before the owner branch could allow the empty result.
+      allow read: if (request.auth != null && request.auth.uid == uid)
+        || isAdmin()
+        || resource.data.status == 'approved';
       allow create, update: if request.resource.data.keys()
           .hasOnly(['name', 'photo', 'level', 'pct', 'bio', 'contact', 'consent', 'status', 'tip', 'acceptChat', 'acceptVideo', 'updatedAt', 'approvedAt'])
         && request.resource.data.consent == true
@@ -239,6 +246,21 @@ service cloud.firestore {
         && request.resource.data.get('readBy', {}).size() == 0
         && gradDoc(request.resource.data.graduateUid).status == 'approved'
         && gradDoc(request.resource.data.graduateUid).consent == true
+        // Round-27: the names/photos shown to the other side must be
+        // the real public/graduate ones — before, a requester could
+        // put any name/photo (e.g. the developer's) on a request.
+        && (request.resource.data.graduateName
+              == gradDoc(request.resource.data.graduateUid).get('name', '')
+            || (gradDoc(request.resource.data.graduateUid).get('name', '') == ''
+                && request.resource.data.graduateName == 'طالب MF'))
+        && request.resource.data.graduatePhoto
+             == gradDoc(request.resource.data.graduateUid).get('photo', '')
+        && (request.resource.data.requesterName
+              == get(/databases/$(database)/documents/mf_public/$(request.resource.data.requesterUid)).data.get('name', '')
+            || (get(/databases/$(database)/documents/mf_public/$(request.resource.data.requesterUid)).data.get('name', '') == ''
+                && request.resource.data.requesterName == 'طالب MF'))
+        && request.resource.data.requesterPhoto
+             == get(/databases/$(database)/documents/mf_public/$(request.resource.data.requesterUid)).data.get('photo', '')
         && (request.resource.data.type == 'chat'
             ? gradDoc(request.resource.data.graduateUid).get('acceptChat', true) == true
             : gradDoc(request.resource.data.graduateUid).get('acceptVideo', true) == true)
@@ -253,7 +275,14 @@ service cloud.firestore {
                  .hasOnly(['status', 'updatedAt', 'decidedAt'])
             && ((resource.data.status == 'pending'
                  && request.auth.uid == resource.data.graduateUid
-                 && request.resource.data.status in ['approved', 'rejected'])
+                 && request.resource.data.status in ['approved', 'rejected']
+                 // Round-27: approving must not resurrect a blocked
+                 // pair (block doc exists but the status stamp was
+                 // denied/never landed) — messages would stay denied
+                 // inside an "approved" conversation.
+                 && (request.resource.data.status != 'approved'
+                     || !blockedEither(resource.data.requesterUid,
+                                        resource.data.graduateUid)))
                 || (request.auth.uid == resource.data.requesterUid
                     && resource.data.status in ['pending', 'approved']
                     && request.resource.data.status == 'cancelled')
@@ -266,6 +295,10 @@ service cloud.firestore {
         || (request.auth != null
             && request.auth.uid in resource.data.participants
             && resource.data.status == 'approved'
+            // Round-27: a blocked pair's inbox is frozen too — no
+            // fake last-message preview/read stamps after a block.
+            && !blockedEither(resource.data.requesterUid,
+                               resource.data.graduateUid)
             && request.resource.data.status == resource.data.status
             && (request.resource.data.get('lastMessageBy', '')
                   == resource.data.get('lastMessageBy', '')

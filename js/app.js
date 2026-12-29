@@ -1,5 +1,5 @@
 'use strict';
-const MF_BUILD=245;
+const MF_BUILD=246;
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 /* Arabic text with French verb endings (-er/-ir/-re): isolate LTR so
@@ -56,7 +56,7 @@ const SRS_XP_DAILY_CAP=40,SRS_NEW_DAILY_CAP=20;
    the conjugation answer sits in the table above its quiz, so +5
    every ~2s farmed badges; a lesson pays 50, cap is 60/day. */
 const PRACTICE_XP_DAILY_CAP=60;
-const DEFSTATE={xp:0,done:{},tests:{},gates:{},certificates:{},srs:{},streak:0,lastDay:'',gameXpDay:'',gameXpToday:0,pronXpDay:'',pronXpToday:0,srsXpDay:'',srsXpToday:0,srsNewDay:'',srsNewToday:0,practiceXpDay:'',practiceXpToday:0,badges:[],plan:null,placement:'',writing:{},lessonDone:{},resetAt:0};
+const DEFSTATE={xp:0,done:{},tests:{},gates:{},certificates:{},srs:{},streak:0,lastDay:'',gameXpDay:'',gameXpToday:0,pronXpDay:'',pronXpToday:0,srsXpDay:'',srsXpToday:0,srsNewDay:'',srsNewToday:0,practiceXpDay:'',practiceXpToday:0,badges:[],plan:null,placement:'',placementAt:0,writing:{},lessonDone:{},resetAt:0};
 function cleanState(v){const o=(v&&typeof v==='object'&&!Array.isArray(v))?v:{};
  const obj=x=>(x&&typeof x==='object'&&!Array.isArray(x))?x:{};
  const num=(x,lo,hi)=>Number.isFinite(+x)?Math.min(hi,Math.max(lo,+x)):lo;
@@ -66,7 +66,10 @@ function cleanState(v){const o=(v&&typeof v==='object'&&!Array.isArray(v))?v:{};
  const gates={};LEVELS.forEach(l=>{if(typeof obj(o.gates)[l]==='boolean')gates[l]=o.gates[l]});
  const certificates={};LEVELS.forEach(l=>{const c=obj(obj(o.certificates)[l]);
   if(Number.isFinite(+c.pct)&&+c.pct>=50)certificates[l]={pct:Math.round(num(c.pct,0,100)),
-   date:dateOk(c.date)&&c.date<=today()?c.date:today(),name:typeof c.name==='string'?c.name.slice(0,60):''}});
+   date:dateOk(c.date)&&c.date<=today()?c.date:today(),name:typeof c.name==='string'?c.name.slice(0,60):'',
+   /* when the printed name was last edited (sync merge picks the
+      newer name; nameAt>0 with name:'' = deliberately cleared) */
+   nameAt:Math.round(num(c.nameAt,0,4102444800000))}});
  const srs={};let srsN=0;Object.entries(obj(o.srs)).forEach(([k,c])=>{c=obj(c);
   if(srsN<12000&&typeof c.fr==='string'&&c.fr&&typeof c.ar==='string'){srsN++;srs[String(k).slice(0,120)]={fr:c.fr.slice(0,200),ar:c.ar.slice(0,200),
    ipa:typeof c.ipa==='string'?c.ipa.slice(0,60):'',audio:typeof c.audio==='string'&&/^(sprite:)?audio\/(?!.*\.\.)[\w./-]+\.mp3(#[\d.]+-[\d.]+)?$/.test(c.audio)?c.audio:'',
@@ -102,8 +105,11 @@ function cleanState(v){const o=(v&&typeof v==='object'&&!Array.isArray(v))?v:{};
       plans saved before this field existed (pace falls back) */
    baselineDone:typeof pl.baselineDone==='number'&&Number.isFinite(pl.baselineDone)
     ?Math.round(num(pl.baselineDone,0,72)):null,
-   finish:dateOk(pl.finish)?pl.finish:''}})():null,
+   finish:dateOk(pl.finish)?pl.finish:'',
+   /* when this plan was created/edited (sync merge recency) */
+   updated:Math.round(num(pl.updated,0,4102444800000))}})():null,
  placement:typeof o.placement==='string'&&LEVELS.includes(o.placement)?o.placement:'',
+ placementAt:Math.round(num(o.placementAt,0,4102444800000)),
  writing:Object.fromEntries(Object.entries(obj(o.writing))
   .filter(([k,v])=>/^[\w-]{1,40}$/.test(k)&&v&&typeof v==='object').slice(0,600)
   .map(([k,v])=>[k,{text:typeof v.text==='string'?v.text.slice(0,8000):'',
@@ -130,7 +136,7 @@ function addDaysLocal(n){const d=new Date();d.setDate(d.getDate()+n);return fmtD
 /* A streak is only alive if last activity was today or yesterday;
    older (or undated) values are history, not a current streak. */
 function currentStreak(){return(state.lastDay===today()||state.lastDay===addDaysLocal(-1))?state.streak:0}
-function touchStreak(){const t=today();if(state.lastDay<t){state.streak=state.lastDay===addDaysLocal(-1)?state.streak+1:1;state.lastDay=t;save()}}
+function touchStreak(){const t=today();if(state.lastDay<t){state.streak=state.lastDay===addDaysLocal(-1)?state.streak+1:1;state.lastDay=t;checkBadges();save()}}
 function addXP(n,why){if(n>0){state.xp+=n;touchStreak();checkBadges();save();toast(`+${n} XP ${why||''}`)}}
 const gameXpUsedToday=()=>state.gameXpDay===today()?Math.min(GAME_XP_DAILY_CAP,Math.max(0,state.gameXpToday||0)):0;
 const gameXpStatusText=()=>{const used=gameXpUsedToday();
@@ -1036,7 +1042,16 @@ function generatedLessonExercises(lv,u){const v=u.vocab,ex=[];
  return ex.slice(0,12)}
 /* views */
 const main=$('#main');
-function nextUnit(){for(const lv of LEVELS){const u=(D[lv]?.units||[]).find(u=>!state.done[lv+'-'+u.id]);if(u)return{lv,u}}return null}
+/* Next unit follows the learner's entry point: a placement result
+   means lower levels are assumed mastered, so finishing B1-1 must
+   continue to B1-2, not bounce back to A1-1. Levels below the
+   placement are only offered once everything at/above it is done
+   (so "all done" is never claimed while units remain). An explicit
+   range (study plan) is searched first, then the same fallback. */
+function nextUnit(range){const findIn=lvs=>{for(const lv of lvs){const u=(D[lv]?.units||[]).find(u=>!state.done[lv+'-'+u.id]);if(u)return{lv,u}}return null};
+ if(range&&range.length)return findIn(range)||nextUnit();
+ const start=LEVELS.includes(state.placement)?LEVELS.indexOf(state.placement):0;
+ return findIn(LEVELS.slice(start))||findIn(LEVELS.slice(0,start))}
 function addUnitToSrs(lv,u){let added=0,n=Object.keys(state.srs).length;[...u.vocab,...deepWords(lv,u.id)].forEach(w=>{const k=lv+'-'+u.id+'-'+w.fr;
  if(!state.srs[k]&&n<12000){state.srs[k]={fr:w.fr,ar:w.ar,ipa:w.ipa,audio:w.audio,due:today(),step:0};added++;n++}});return added}
 function levelProgress(lv){const us=D[lv]?.units||[];if(!us.length)return 0;const d=us.filter(u=>state.done[lv+'-'+u.id]).length;return Math.round(d/us.length*100)}
@@ -1590,7 +1605,7 @@ function viewPlacement(){
    const rec=LEVELS.find(l=>!masteredLv(l))||'C2';
    const first=state.tests.placement==null;
    /* New calibrated standard replaces any old easy-test result. */
-   state.tests.placement=pct;state.placement=rec;save();
+   state.tests.placement=pct;state.placement=rec;state.placementAt=Date.now();save();
    $('#submitP').disabled=true;
    $('#qResult').innerHTML=`<div class="card"><div class="celebrate" style="text-align:center">${icon(pct>=60?'trophy':'heart')}</div>
    <h3 style="text-align:center">نتيجتك ${c}/${t} (${pct}%)</h3>
@@ -1606,7 +1621,7 @@ function viewPlacement(){
     :'— ابدأ من الأساس وامشِ بالترتيب، وده طبيعي وصادق أحسن من مستوى عالي بالحظ.'}</p>
    <p class="muted">ابدأ من وحدة 1 في ${rec} وامشِ بالترتيب لحد 12، وبعدها امتحان المستوى ثم المستوى اللي بعده. نتيجتك اتسجلت في لوحتك، والإجابات الصح باينة فوق كل سؤال للمراجعة.</p>
    <p><a class="btn gold" href="#/level/${rec}">افتح خطة ${rec} بالترتيب</a>
-   <a class="btn ghost" href="#/plan">اعمل خطة دراسة على قد وقتك</a></p></div>`;
+   <a class="btn ghost" href="#/plan/${rec}">اعمل خطة دراسة على قد وقتك</a></p></div>`;
    $('#qResult').scrollIntoView({behavior:'smooth',block:'start'});
    if(first)addXP(20,'لاختبار المستوى');else addPracticeXP(5,'لاختبار المستوى')},
   {exam:true,onProgress:(a,t)=>{const el=$('#pProgress');if(el)el.textContent=`جاوبت ${a} من ${t}`;
@@ -1751,7 +1766,7 @@ function certificateHTML(lv,pct){
   <p class="muted">شهادة إتمام من MF بنتيجتك في امتحان المستوى.</p>
   <label class="cert-name-label" for="certName-${lv}">الاسم اللي يظهر على الشهادة</label>
   <input id="certName-${lv}" class="cert-name" type="text" maxlength="60" autocomplete="name"
-   value="${esc(cert.name||certificateName())}" placeholder="اكتب اسمك">
+   value="${esc(cert.nameAt?cert.name:(cert.name||certificateName()))}" placeholder="اكتب اسمك">
   <p class="cert-actions">
    <button type="button" class="btn gold" data-cert-download="${lv}" data-pct="${pct}">${icon('download')} نزّل الشهادة</button>
    <button type="button" class="btn ghost" data-cert-share="${lv}" data-pct="${pct}">${icon('share')} شاركها</button>
@@ -1787,10 +1802,17 @@ function drawCertificate(lv,pct,name){
    center(`Délivré le ${date}`,852,'600 38px '+serif,muted);
    center('MF FRANÇAIS',1012,'700 36px '+serif,navy);
    cv.toBlob(b=>b?resolve(b):reject(new Error('blob')),'image/png')};
-  const ready=(document.fonts&&document.fonts.load)?Promise.all([
+  /* perf audit: Playfair is certificate-only, so its stylesheet is
+     injected here instead of blocking first paint for every visitor
+     (removed from the entry Google Fonts URL in index.html). */
+  const fontCss=new Promise(res=>{if(document.querySelector('link[data-mf-cert-font]'))return res();
+   const l=document.createElement('link');l.rel='stylesheet';l.dataset.mfCertFont='1';
+   l.href='https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap';
+   l.onload=l.onerror=()=>res();setTimeout(res,3000);document.head.appendChild(l)});
+  const ready=fontCss.then(()=>(document.fonts&&document.fonts.load)?Promise.all([
    document.fonts.load('700 76px "Playfair Display"'),
    document.fonts.load('italic 600 44px "Playfair Display"'),
-   document.fonts.load('600 48px "Playfair Display"')]).catch(()=>{}):Promise.resolve();
+   document.fonts.load('600 48px "Playfair Display"')]).catch(()=>{}):Promise.resolve());
   const img=new Image();
   img.onload=()=>ready.then(()=>finish(img));img.onerror=()=>ready.then(()=>finish(null));
   img.src='assets/logo-mf-book.png?v='+MF_BUILD})}
@@ -1800,7 +1822,7 @@ function wireCertificate(root){
   const input=root.querySelector('#certName-'+lv);
   return{lv,pct:+btn.dataset.pct||0,name:input?input.value.trim():''}};
  const saveName=(lv,name)=>{state.certificates=state.certificates||{};
-  const c=state.certificates[lv];if(c&&name){c.name=name;save()}};
+  const c=state.certificates[lv];if(c&&c.name!==name){c.name=name;c.nameAt=Date.now();save()}};
  root.querySelectorAll('[data-cert-download]').forEach(btn=>btn.onclick=()=>{
   const{lv,pct,name}=get(btn);saveName(lv,name);
   btn.disabled=true;const old=btn.innerHTML;btn.textContent='بنجهّز الشهادة…';
@@ -1891,13 +1913,18 @@ function viewExam(lv){if(!D[lv])return view404();
     const weak=Object.entries(scores).filter(([,v])=>v.t&&v.c/v.t<.2);
     const pass=pct>=50&&!weak.length;const gate=pct>=70&&!weak.length;const nextLv=LEVELS[LEVELS.indexOf(lv)+1];
     const prevExam=bestTest('exam-'+lv,pct);
+    /* a high earlier score can still be a FAIL (weak section), so
+       first-pass XP keys on having passed before (= certificate),
+       not on the best score clearing the pass threshold */
+    const hadCert=!!(state.certificates&&state.certificates[lv]);
     state.gates=state.gates||{};state.gates[lv]=!!(state.gates[lv]||gate);
     if(pass){state.certificates=state.certificates||{};
      const oldCert=state.certificates[lv];
      if(!oldCert||pct>=oldCert.pct)state.certificates[lv]={pct,date:today(),
-      name:(oldCert&&oldCert.name)||certificateName()}}
+      name:oldCert?(oldCert.nameAt?oldCert.name:(oldCert.name||certificateName())):certificateName(),
+      nameAt:(oldCert&&oldCert.nameAt)||0}}
     save();
-    if(pass)xpAward(prevExam,100,50,'لامتحان المستوى');
+    if(pass)xpAward(hadCert?prevExam:null,100,50,'لامتحان المستوى');
     const bank=examBank(lv);
     const wp=bank?sample(bank.writing,1)[0]:null;
     const writeKey='exam-'+lv+'-'+(wp?Math.abs([...JSON.stringify(wp)].reduce((h,c)=>(h*31+c.charCodeAt(0))|0,7))%100000:0),wr=state.writing[writeKey]||{text:'',checks:[]};
@@ -3476,7 +3503,7 @@ function viewProfile(){
       <small>${esc(r.details||'من غير تفاصيل')} · ${adminDate(r.createdAt)}<br>
       المُبلِّغ: <bdi dir="ltr">${adminProfileLink(r.reporterUid)}</bdi><br>
       المُبلَّغ عنه: <bdi dir="ltr">${adminProfileLink(r.reportedUid)}</bdi><br>
-      رقم الطلب (requestId): <bdi dir="ltr">${esc(r.requestId||'—')}</bdi></small></span>
+      رقم الطلب (requestId): <bdi dir="ltr">${r.requestId?`<a href="#/messages/${esc(r.requestId)}">${esc(r.requestId)}</a>`:'—'}</bdi> · افتحه عشان تراجع المحادثة قبل ما تقفل البلاغ</small></span>
      <span class="tt-request-actions"><button type="button" class="btn gold tt-resolve" data-id="${esc(r.id)}">تمت المراجعة</button></span></div>`).join('')
     :'<p class="muted">مافيش بلاغات مستنية.</p>');
    box.querySelectorAll('.tt-resolve').forEach(btn=>btn.onclick=()=>{
@@ -3562,6 +3589,11 @@ function wireGraduateOptIn(A,bio){
  if(A.myGraduate)A.myGraduate().then(showListed).catch(()=>{});
  pub.onclick=()=>{
   if(!consent.checked){toast('علّم على الموافقة الأول');consent.focus();return}
+  /* round-27: accepting chat/video or publishing an external
+     contact link is contact too — same 18+ declaration */
+  if((!acceptChat||acceptChat.checked||!acceptVideo||acceptVideo.checked
+      ||contact.value.trim())&&!ensureAgeConsent()){
+   toast('قبول المحادثة أو الفيديو أو نشر رابط تواصل لمن عمره 18 سنة أو أكثر فقط');return}
   pub.disabled=true;const old=pub.textContent;pub.textContent='بيتنشر…';
   A.publishGraduate({level:top.lv,pct:top.pct,bio:bio||'',contact:contact.value.trim(),tip:tip?tip.value.trim():'',acceptChat:!acceptChat||acceptChat.checked,acceptVideo:!acceptVideo||acceptVideo.checked})
    .then(g=>{showListed(g)})
@@ -3629,12 +3661,17 @@ function viewGraduates(){
      <p><span class="mentor-pill">${icon('grad')} مرشد MF</span></p>
      ${g.tip?`<blockquote class="grad-tip-box"><strong>نصيحة مثبتة:</strong> ${esc(g.tip)}</blockquote>`:''}
      ${g.bio?`<p class="muted grad-bio">${esc(g.bio)}</p>`:''}
-     ${g.contact&&/^https:\/\/(wa\.me|api\.whatsapp\.com|www\.instagram\.com|instagram\.com|t\.me|www\.tiktok\.com)\//.test(g.contact)?`<p><a class="btn ghost" href="${esc(g.contact)}" target="_blank" rel="noopener noreferrer">رابط تواصل الخريج</a></p>`:''}
+     ${g.contact&&/^https:\/\/(wa\.me|api\.whatsapp\.com|www\.instagram\.com|instagram\.com|t\.me|www\.tiktok\.com)\//.test(g.contact)?`<p><a class="btn ghost grad-contact-link" href="${esc(g.contact)}" target="_blank" rel="noopener noreferrer">رابط تواصل الخريج</a></p>`:''}
      <p class="cert-actions"><a class="btn ghost" href="#/u/${esc(g.uid)}">ملفه</a>
      ${me&&me.uid===g.uid?'<span class="pill">ده أنت</span>':`
      <button type="button" class="btn gold grad-ask" data-type="chat" data-uid="${esc(g.uid)}" ${g.acceptChat===false?'disabled title="الخريج مش بيقبل محادثات دلوقتي"':''}>${icon('message')} اطلب محادثة</button>
      <button type="button" class="btn ghost grad-ask" data-type="video" data-uid="${esc(g.uid)}" ${g.acceptVideo===false?'disabled title="الخريج مش بيقبل مكالمات فيديو دلوقتي"':''}>${icon('video')} اطلب فيديو</button>`}</p>
     </article>`).join('')}</div>`;
+   /* round-27: the external contact link must not bypass the 18+
+      declaration that in-site chat/video require */
+   box().querySelectorAll('.grad-contact-link').forEach(a=>a.onclick=e=>{
+    if(!ensureAgeConsent()){e.preventDefault();
+     toast('التواصل مع الخريجين لمن عمره 18 سنة أو أكثر فقط')}});
    box().querySelectorAll('.grad-ask').forEach(btn=>btn.onclick=()=>{
     const g=list.find(x=>x.uid===btn.dataset.uid);if(!g)return;
     const u=A.user&&A.user();
@@ -3692,6 +3729,7 @@ function viewMessages(selectedId){
   </section>
  </div>`;
  let contacts=[],selected=null,detailSig='',msgUnsub=null,signalUnsub=null,detailFor='',stageObs=null;
+ let adminContact=null,adminFetchFor=''; /* round-27 report review */
  let pc=null,localStream=null,sessionId='',incoming=null,pendingIce=[],callState='idle',callGen=0;const endedSessions=new Set();
  /* Round-24 call fixes: answering never left 'calling', so the 45s
     ring timer killed CONNECTED outgoing calls; joining had no
@@ -3841,14 +3879,19 @@ function viewMessages(selectedId){
   const draft=c&&detailFor===c.id?($('#msgInput')||{}).value||'':'';detailFor=c?c.id:'';
   if(!c){el.innerHTML=`<div class="msg-empty">${icon('message')}<p>اختار طلب أو محادثة من القائمة.</p></div>`;return}
   const o=contactOther(c,u.uid),incomingReq=c.status==='pending'&&c.graduateUid===u.uid;
+  /* round-27: admin opening a reported conversation they are not
+     part of gets a read-only review — no composer/call/block/
+     report-as-participant (rules deny those writes anyway, and
+     the call box would open the camera before failing) */
+  const readOnly=!(c.participants||[]).includes(u.uid);
   el.innerHTML=`
    <header class="msg-head">
     ${profileAvatarHTML(o.photo,o.name,'msg-ava')}
-    <span class="msg-head-main"><strong>${esc(o.name)}</strong><small>${esc(o.role)} · ${esc(contactStatusAr(c,u.uid))}</small></span>
-    <span class="msg-head-actions">
+    <span class="msg-head-main"><strong>${readOnly?esc(c.requesterName||'طالب MF')+' ↔ '+esc(c.graduateName||'خريج MF'):esc(o.name)}</strong><small>${readOnly?'مراجعة إدارة · للقراءة فقط':esc(o.role)} · ${esc(contactStatusAr(c,u.uid))}</small></span>
+    ${readOnly?'':`<span class="msg-head-actions">
      <button type="button" class="btn ghost msg-safety-btn msg-report-btn" id="msgReport">${icon('flag')} إبلاغ</button>
      <button type="button" class="btn ghost danger msg-safety-btn msg-block-btn" id="msgBlock">${icon('ban')} حظر</button>
-    </span>
+    </span>`}
    </header>
    <form class="msg-report" id="reportForm" hidden>
     <label>سبب البلاغ <select id="reportReason">
@@ -3866,7 +3909,7 @@ function viewMessages(selectedId){
      <button type="button" class="btn ghost" id="contactReject">أرفض الطلب</button></p></div>`:''}
    ${c.status==='pending'&&c.requesterUid===u.uid?`<div class="msg-decide"><p>طلبك مستني موافقة الخريج.</p>
      <p class="cert-actions"><button type="button" class="btn ghost" id="contactCancelReq">إلغاء الطلب</button></p></div>`:''}
-   ${c.status==='approved'&&c.type==='video'?`<section class="call-box">
+   ${!readOnly&&c.status==='approved'&&c.type==='video'?`<section class="call-box">
      <div class="call-stage" id="callStage" hidden>
       <video id="remoteVideo" autoplay playsinline aria-label="فيديو الطرف التاني"></video>
       <video id="localVideo" autoplay muted playsinline aria-label="فيديوك"></video>
@@ -3883,9 +3926,9 @@ function viewMessages(selectedId){
      <button type="button" class="btn ghost danger" id="callEnd" hidden>إنهاء المكالمة</button></p>
     </section>`:''}
    <div class="msg-thread" id="msgThread" aria-live="polite">
-    <p class="muted">${c.status==='approved'?'بنحمّل الرسائل…':'الرسائل هتتفتح بعد موافقة الخريج.'}</p>
+    <p class="muted">${c.status==='approved'||readOnly?'بنحمّل الرسائل…':'الرسائل هتتفتح بعد موافقة الخريج.'}</p>
    </div>
-   ${c.status==='approved'?`<form class="msg-composer" id="msgComposer">
+   ${!readOnly&&c.status==='approved'?`<form class="msg-composer" id="msgComposer">
      <textarea id="msgInput" rows="1" maxlength="1000" placeholder="اكتب رسالتك…" aria-label="رسالتك">${esc(draft)}</textarea>
      <button type="submit" class="btn gold" aria-label="ابعت">${icon('send')}</button>
     </form>`:''}`;
@@ -3939,33 +3982,47 @@ function viewMessages(selectedId){
   if(end)end.onclick=()=>cleanupCall(true);
   if(msgUnsub)msgUnsub();msgUnsub=null;
   if(signalUnsub)signalUnsub();signalUnsub=null;
-  if(c.status==='approved'){
+  if(c.status==='approved'||readOnly){
    msgUnsub=A.watchMessages(c.id,msgs=>{
     const thread=$('#msgThread');if(!thread||!selected||selected.id!==c.id)return;
     const nearBottom=thread.scrollHeight-thread.scrollTop-thread.clientHeight<140;
     thread.innerHTML=msgs.length?msgs.map(m=>
      `<div class="msg-bubble${m.senderUid===u.uid?' mine':''}"><p>${esc(m.text)}</p><small>${fmtTime(m.createdAt)}</small></div>`).join('')
-     :'<p class="muted msg-none">لسه مافيش رسائل. ابدأ بسؤالك.</p>';
+     :`<p class="muted msg-none">${readOnly?'مافيش رسائل في المحادثة دي.':'لسه مافيش رسائل. ابدأ بسؤالك.'}</p>`;
     if(nearBottom||(msgs.length&&msgs[msgs.length-1].senderUid===u.uid))
      thread.scrollTop=thread.scrollHeight;
    },()=>{const thread=$('#msgThread');
     if(thread){thread.innerHTML='<p class="muted">الرسائل ما اتحمّلتش. اتأكد من النت وحاول تاني.</p><p><button type="button" class="btn gold" id="msgRetry">حاول تاني</button></p>';
      const rb=$('#msgRetry');if(rb)rb.onclick=()=>router()}});
-   if(c.type==='video')signalUnsub=A.watchSignals(c.id,onSignal,()=>{});
+   if(!readOnly&&c.type==='video')signalUnsub=A.watchSignals(c.id,onSignal,()=>{});
   }
  }
  const contactsUnsub=A.watchContacts(list=>{
   contacts=list;
-  selected=selectedId?contacts.find(c=>c.id===selectedId)||null
+  selected=selectedId?contacts.find(c=>c.id===selectedId)
+    ||(adminContact&&adminContact.id===selectedId?adminContact:null)
    :contacts.find(c=>c.status==='pending'&&c.graduateUid===u.uid)||contacts[0]||null;
+  /* round-27: admin report review — a reported conversation the
+     admin is not part of never appears in watchContacts */
+  if(selectedId&&!selected&&A.isDev(u)&&A.getContact&&adminFetchFor!==selectedId){
+   adminFetchFor=selectedId;
+   A.getContact(selectedId).then(c=>{
+    if(location.hash!=='#/messages/'+selectedId)return;
+    if(c){adminContact=c;selected=c;
+     detailSig=c.id+'|'+c.status+'|'+c.type;renderDetail(c)}
+    else{const el=detailEl();
+     if(el)el.innerHTML=`<div class="msg-empty">${icon('message')}<p>المحادثة دي مش موجودة أو مش متاحة ليك.</p><a class="btn gold" href="#/messages">ارجع لمحادثاتي</a></div>`}
+   }).catch(()=>{})}
   renderList();
   if(selected&&selected.status==='approved'&&contactUnread(selected,u.uid)
+     &&(selected.participants||[]).includes(u.uid)
      &&A.markContactRead)A.markContactRead(selected.id);
   const sig=selected?selected.id+'|'+selected.status+'|'+selected.type
    :selectedId?'missing:'+selectedId:'none';
   if(sig!==detailSig){detailSig=sig;cleanupCall(true,detailFor||undefined);
    if(!selected&&selectedId){const el=detailEl();
-    if(el)el.innerHTML=`<div class="msg-empty">${icon('message')}<p>المحادثة دي مش موجودة أو مش متاحة ليك.</p><a class="btn gold" href="#/messages">ارجع لمحادثاتي</a></div>`}
+    /* admin fetch above may still resolve into this pane */
+    if(el&&!(A.isDev(u)&&A.getContact))el.innerHTML=`<div class="msg-empty">${icon('message')}<p>المحادثة دي مش موجودة أو مش متاحة ليك.</p><a class="btn gold" href="#/messages">ارجع لمحادثاتي</a></div>`}
    else renderDetail(selected)}
  },()=>{
   const el=listEl();if(el){el.innerHTML='<p class="muted">المحادثات ما اتحمّلتش. اتأكد من النت وحاول تاني.</p><p><button type="button" class="btn gold" id="msgListRetry">حاول تاني</button></p>';
@@ -4175,6 +4232,8 @@ function viewReview(){const{heldNew}=srsTodayQueue();const due=srsTodayQueue().d
   c.due=g===0?addDaysLocal(1):addDaysLocal(days[c.step]);
   _srsRequeue=srsRequeue().filter(k=>k!==card._k);
   if(g===0)_srsRequeue.push(card._k); /* back later this session */
+  touchStreak(); /* reviewing counts as a study day at ANY grade —
+     forgotten/hard cards used to break the streak despite studying */
   save();
   store.set('srsDoneDay',today());store.set('srsDone',doneToday+1);
   if(g===2)addSrsXP(2,'للمراجعة');viewReview()};
@@ -4318,17 +4377,18 @@ function viewDashboard(){const done=Object.keys(state.done).length;
   const pace=expected==null?'':pl.doneUnits>=expected
    ?` وانت ماشي على الخطة (خلّصت ${sincePlan} وحدة من بداية الخطة، والمتوقع لحد دلوقتي ${Math.max(0,expected-baseline)}).`
    :` وانت متأخر شوية عن الخطة (خلّصت ${sincePlan} وحدة من بداية الخطة، والمتوقع لحد دلوقتي ${Math.max(0,expected-baseline)}) — زوّد دقايقك أو عدّل الخطة.`;
-  return `خطتك الحالية: من ${pl.level} لحد ${pl.target} بـ${state.plan.minutes} دقيقة في اليوم، ${state.plan.daysPerWeek||6} أيام في الأسبوع، فاضل ${pl.remainingUnits} وحدة والوصول المتوقع ${pl.finish}.${pace}`})()
+  return `خطتك الحالية: من ${pl.level} لحد ${pl.target} بـ${state.plan.minutes||60} دقيقة في اليوم، ${state.plan.daysPerWeek||6} أيام في الأسبوع، ${pl.remainingUnits?`فاضل ${pl.remainingUnits} وحدة والوصول المتوقع ${pl.finish}`:'وخلّصت كل وحداتها'}.${pace}`})()
  :'لسه ما عملتش خطة دراسة على قد وقتك.'}</p>
  <p><a class="btn small" href="#/plan">${state.plan&&state.plan.level?'عدّل خطتي':'اعمل خطة دراسة'}</a></p></section>
- ${(()=>{const testVals=Object.values(state.tests);
+ ${(()=>{const testVals=Object.entries(state.tests).filter(([k])=>k!=='placement').map(([,v])=>v);
   const avg=testVals.length?Math.round(testVals.reduce((a,b)=>a+b,0)/testVals.length):null;
   const weak=Object.entries(state.tests).filter(([k,v])=>/^(A1|A2|B1|B2|C1|C2)-\d+$/.test(k)&&v<70)
    .sort((a,b)=>a[1]-b[1]).slice(0,3);
   const fc=srsForecast(7);const mastered=Object.values(state.srs).filter(c=>c.step>=4).length;
-  /* 75 words/unit (15 core + 60 deep) — fixed count, deep files lazy-load
-     and are usually absent on the dashboard, which undercounted before. */
-  const wordsSeen=Object.keys(state.done).reduce((n,k)=>n+({A1:88,A2:97,B1:90,B2:175,C1:311,C2:191}[k.split('-')[0]]||75),0);
+  /* per-unit share of the level's fixed word total (deep files lazy-load
+     and are usually absent on the dashboard, which undercounted before);
+     all 72 units done sums to exactly the advertised 11,408 */
+  const wordsSeen=Math.round(Object.keys(state.done).reduce((n,k)=>n+(LEVEL_VOCAB[k.split('-')[0]]||900)/12,0));
   const leeches=leechCards().length,totalCards=Object.keys(state.srs).length;
   const rec=due?`عندك ${due} بطاقة مراجعة مستحقة — دي أهم خطوة النهاردة قبل أي درس جديد.`
    :leeches?`عندك ${leeches} كلمة بتتنسي كتير — افتح المراجعة الذكية وأعد تعلّمها في جمل من عندك.`
@@ -4454,9 +4514,13 @@ function buildPlan(level,target,minutes,daysPerWeek,anchorFinish){
   /* fractional on purpose (0.4/week is a real pace); 3 decimals so a
      very slow plan does not collapse to 0 */
   unitsPerWeek:weeks?Math.round(remainingUnits/weeks*1000)/1000:0,split}}
-function viewPlan(){
+function viewPlan(preset){
  const cur=state.plan||{};
- const startLevel=cur.level||state.placement||'A1';
+ /* #/plan/<lv> (from the placement result) prefills that level even
+    when an older saved plan starts elsewhere — the saved plan itself
+    is only replaced when the form is submitted */
+ const presetLv=LEVELS.includes(preset)?preset:'';
+ const startLevel=presetLv||cur.level||state.placement||'A1';
  /* a saved/legacy target below the current level clamps up to it */
  const targetLevel=LEVELS[Math.max(LEVELS.indexOf(startLevel),
   LEVELS.indexOf(cur.target||'B2'))];
@@ -4494,16 +4558,16 @@ function viewPlan(){
     level,target,minutes,daysPerWeek,finish:plan.finish,
     /* baseline: units done BEFORE this plan, so dashboard pace only
        counts progress made since the plan was created */
-    baselineDone:plan.doneUnits};
+    baselineDone:plan.doneUnits,updated:Date.now()};
    save();if(firstPlan)addXP(5,'لعمل خطة دراسة')}
-  const nxt=nextUnit();
+  const nxt=nextUnit(plan.levels);
   $('#planOut').innerHTML=`<div class="plan-result">
    <h3>خطتك من ${level} لحد ${target}</h3>
    ${clamped?`<p class="muted">الهدف اللي اخترته أقل من مستواك الحالي، فعدّلناه لـ${target} — الهدف لازم يكون مستواك الحالي أو أعلى.</p>`:''}
    <div class="grid c3">
     <div class="card"><div class="stat">${plan.hours}</div>ساعة دراسة فاضلة تقريبًا (تقدير)</div>
     <div class="card"><div class="stat">${plan.weeks} أسبوع</div>بـ${minutes} دقيقة × ${daysPerWeek} أيام/أسبوع</div>
-    <div class="card"><div class="stat">${plan.finish}</div>تاريخ الوصول المتوقع</div>
+    <div class="card"><div class="stat">${plan.remainingUnits?plan.finish:'خلّصتها'}</div>تاريخ الوصول المتوقع</div>
    </div>
    ${plan.remainingUnits?`<p><strong>${plan.remainingUnits} وحدة فاضلة</strong> من ${plan.units} في ${plan.levels.join(' ← ')}${plan.doneUnits?` (خلّصت ${plan.doneUnits} منهم، والخطة محسوبة على اللي فاضل بس)`:''}، يعني حوالي
    <strong>${plan.unitsPerWeek>=.5?(Math.round(plan.unitsPerWeek*100)/100)+' وحدة في الأسبوع':'وحدة كل '+Math.round(1/Math.max(plan.unitsPerWeek,.001))+' أسابيع تقريبًا (الوحدة موسّعة وبتتذاكر على أيام)'}</strong>،
@@ -4523,11 +4587,11 @@ function viewPlan(){
   </div>`};
  $('#planForm').onsubmit=e=>{e.preventDefault();
   render($('#planLevel').value,$('#planTarget').value,+$('#planMinutes').value,+$('#planDays').value,true)};
- if(cur.level&&cur.minutes)render(cur.level,cur.target||'B2',cur.minutes,cur.daysPerWeek||6,false);renderHours110(startLevel)}
+ if(cur.level&&cur.minutes&&!presetLv)render(cur.level,cur.target||'B2',cur.minutes,cur.daysPerWeek||6,false);renderHours110(startLevel)}
 
 /* Stage 110: guided-hours program — weekly routine + 12-week milestones
    per level, hours summed from timed sessions (data/hours110.js). */
-function renderHours110(lv){
+function renderHours110(lv){lv=LEVELS.includes(lv)?lv:'A1';
  const box=$('#hours110');if(!box)return;
  const H=window.MF_HOURS110;
  if(!H){box.innerHTML='<section class="block"><p class="muted" data-load-wait-soft>برنامج الساعات الموجهة بيتحمل…</p></section>';return}
@@ -4803,7 +4867,7 @@ function viewPractice(lv){lv=LEVELS.includes(lv)?lv:(state.placement||'A1');
 
 
 /* ===== Stage 35: per-level completion pack (missing grammar/conversation/audio) ===== */
-function viewFoundation(lv){lv=LEVELS.includes(lv)?lv:'A1';
+function viewFoundation(lv){lv=LEVELS.includes(lv)?lv:(state.placement||'A1');
  const F=(window.MF_FOUND35||{})[lv];
  const pills=`<nav class="filter-pills lib-pills" aria-label="اختر المستوى">${LEVELS.map(l=>`<a class="btn small ${l===lv?'gold':'ghost'}" href="#/foundation/${l}" ${l===lv?'aria-current="page"':''}>${icon(LEVEL_META[l].icon)} ${l}</a>`).join('')}</nav>`;
  if(!F){main.innerHTML=`<h2 class="title">${icon('blocks','section-icon')} إكمال مستوى ${lv}</h2>${pills}<p class="muted" data-load-wait>المحتوى بيتحمل…</p>`;return}
@@ -5141,6 +5205,13 @@ function renderBreadcrumbs(parts){const el=$('#breadcrumbs');if(!el)return;const
    (never mid-exam: state refresh only, exam DOM untouched). */
 addEventListener('mf:state-synced',()=>{state=cleanState(store.get('state',DEFSTATE));
  if(!examLock&&!_userEngaged&&typeof router==='function'){_preserveScroll=scrollY;router()}});
+/* Round-27: public profile/verify status landed after the profile
+   (or graduates "ده أنت") page rendered — refresh once, unless the
+   user already started interacting with the page. */
+addEventListener('mf:profile-loaded',()=>{
+ if((location.hash==='#/profile'||location.hash==='#/graduates')
+   &&!_userEngaged&&!_userTouched&&typeof router==='function'){
+  _preserveScroll=scrollY;router()}});
 let _userTouched=false,_userEngaged=false,_preserveScroll=null,_authWait={hash:'',n:0},_pendingBuild=0;
 document.addEventListener('click',e=>{if(e.target.closest('.opt,.ex-check,[data-grade],.lesson-row,[data-finish-step],[data-lesson-menu],#startP'))_userEngaged=true});
 document.addEventListener('input',e=>{if(e.target.closest('main input,main textarea'))_userEngaged=true});
@@ -5201,7 +5272,7 @@ function router(){
  /* Round-33: an invalid level/kind/mode id used to silently fall
     back to A1/placement/landing — a shared typo looked like the
     wrong page with no explanation. Honest 404 with recovery. */
- const badId=(['culture','practice','foundation','exams','library'].includes(page)&&a&&!LEVELS.includes(a))
+ const badId=(['culture','practice','foundation','exams','library','plan'].includes(page)&&a&&!LEVELS.includes(a))
   ||(page==='exams'&&b&&!SECTION_EXAMS[b]&&b!=='writing'&&b!=='speaking')
   ||(page==='pronunciation'&&a&&a!=='free')
   ||(page==='u'&&!a);
@@ -5216,7 +5287,7 @@ function router(){
   ({home:viewHome,levels:viewLevels,level:()=>viewLevel(a),lesson:()=>viewLesson(a,b,parts[3]),
     placement:viewPlacement,test:()=>viewTest(a,b),exam:()=>viewExam(a),vocab:viewVocab,
     grammar:viewGrammar,conjugation:viewConjugation,pronunciation:()=>viewPronunciation(a),sounds:viewSounds,
-    review:viewReview,games:viewGames,dashboard:viewDashboard,plan:viewPlan,search:viewSearch,
+    review:viewReview,games:viewGames,dashboard:viewDashboard,plan:()=>viewPlan(a),search:viewSearch,
     conversation:()=>viewConversation(a),culture:()=>viewCulture(a),practice:()=>viewPractice(a),foundation:()=>viewFoundation(a),exams:()=>viewExams(a,b),library:()=>viewLibrary(a,b,parts[3]),curricula:()=>viewCurricula(a,b),profile:viewProfile,graduates:viewGraduates,messages:()=>viewMessages(a),u:()=>viewPublicProfile(a),developer:viewDeveloper,settings:viewSettings,about:viewAbout,privacy:viewPrivacy,credits:viewCredits}[page]||view404)();
   if(!main.innerHTML.trim())throw new Error('empty view: '+page);
  }catch(err){
@@ -5267,7 +5338,7 @@ router();
    "restore the icon" state. */
 let _installEvent=window.__mfInstallEvent||null,_installEl=null,_installTimer=0,_installShown=false,_installBusy=false,_installChecked=!navigator.getInstalledRelatedApps;
 const _installStandalone=()=>matchMedia('(display-mode: standalone)').matches||matchMedia('(display-mode: fullscreen)').matches||matchMedia('(display-mode: minimal-ui)').matches||navigator.standalone===true;
-const _installTouchDevice=()=>matchMedia('(pointer: coarse)').matches||((navigator.maxTouchPoints||0)>0&&Math.min(screen.width||innerWidth,innerHeight)<=1180);
+const _installTouchDevice=()=>matchMedia('(pointer: coarse)').matches||((navigator.maxTouchPoints||0)>0&&!matchMedia('(hover: hover)').matches&&Math.min(screen.width||innerWidth,innerHeight)<=1180); /* perf audit: a touch laptop (fine pointer + hover) is desktop — 10s hide, not persistent */
 const _installIos=()=>/iPad|iPhone|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&(navigator.maxTouchPoints||0)>1);
 /* Stage 231: installed means done for good on this device. The done
    flag is never cleared by a later browser visit. */
@@ -5282,8 +5353,15 @@ function _installCanShow(){if(!_installChecked)return false;
  try{if(+localStorage.getItem('mf.installPromptSnooze2')>Date.now())return false}catch(e){}
  return true}
 function _installSteps(){
+ /* perf audit: inside WhatsApp/Facebook/Instagram/TikTok/Telegram the
+    browser menu has no install entry — the only path is opening MF in
+    a real browser first. Firefox desktop likewise cannot install PWAs. */
+ if(/WhatsApp|FBAN|FBAV|Instagram|TikTok|Telegram/i.test(navigator.userAgent))
+  return _installIos()?'انت فاتح MF من داخل تطبيق، والتثبيت مش متاح هنا. دوس ⋯ أو زر المشاركة واختار «فتح في Safari»، وبعدين دوس زر المشاركة و«إضافة إلى الشاشة الرئيسية».'
+   :'انت فاتح MF من داخل تطبيق، والتثبيت مش متاح هنا. دوس ⋮ فوق واختار «فتح في Chrome» أو «فتح في المتصفح»، وبعدين دوس «ثبّت التطبيق» من هناك.';
  if(_installIos())return 'من Safari: دوس زر المشاركة، وبعدين «إضافة إلى الشاشة الرئيسية»، وبعدين «إضافة».';
  if(_installTouchDevice())return 'دوس قائمة المتصفح (⋮) فوق، واختار «تثبيت التطبيق» أو «إضافة إلى الشاشة الرئيسية»، وبعدين «تثبيت». لو لقيت «فتح التطبيق» يبقى MF متثبت عندك أصلًا.';
+ if(/Firefox/i.test(navigator.userAgent))return 'متصفح Firefox على الكمبيوتر مش بيدعم تثبيت التطبيقات. افتح MF في Chrome أو Edge ودوس أيقونة التثبيت في شريط العنوان، أو اعمل علامة مرجعية للصفحة دي.';
  return 'دوس أيقونة التثبيت في شريط العنوان، أو افتح قائمة المتصفح واختار «تثبيت MF».'}
 function _installHelp(msg){if(!_installEl)return;const h=_installEl.querySelector('.install-help');
  if(h){h.hidden=false;h.textContent=msg}applySiteLang()}
@@ -5325,6 +5403,7 @@ function _installShow(){if(_installShown||_installEl||!_installCanShow())return;
  el.querySelector('.install-later').onclick=snooze;
  _installSyncUi();
  go.onclick=async()=>{if(_installBusy)return;
+  clearTimeout(_installTimer); /* tapped: never auto-hide/snooze under the native prompt or the help text */
   _installBusy=true;
   try{
    if(!_installEvent&&!_installIos()){
@@ -5517,7 +5596,7 @@ setTimeout(checkUpdate,2500);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)checkUpdate()});
 
 /* ===== Stage 11: homepage order — welcome, levels, curricula, library, graduates, tools (real photography, proven landing patterns) ===== */
-function viewHome(){const done=Object.keys(state.done).length;const due=dueCards().length;
+function viewHome(){const done=Object.keys(state.done).length;const due=srsTodayQueue().due.length;
  const nxt=nextUnit(),streak=currentStreak();
  const returning=!!(done||due||state.placement||state.xp>0||streak);
  /* CTA follows the learner, not the brochure: review first when due,

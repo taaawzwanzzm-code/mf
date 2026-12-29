@@ -1,4 +1,4 @@
-const CACHE='mf-v245';
+const CACHE='mf-v246';
 const ASSETS='mf-assets-v1'; /* Stage 135: ?v= stamped files immutable — survive build bumps, no cold start each build */
 const MEDIA='mf-media-v2'; /* audio/video/images survive version bumps */
 /* Stage 92 perf: precache ONLY the minimal shell. Version-stamped
@@ -6,7 +6,7 @@ const MEDIA='mf-media-v2'; /* audio/video/images survive version bumps */
    longer waits on the network for CSS/JS/data it already has. HTML
    stays network-first (fresh updates) but with a 2.5s timeout falling
    back to cache, so a slow network can never freeze entry. */
-const CORE=['./','index.html','css/style.min.css?v=245','js/app.min.js?v=245','data/meta.js?v=245','assets/logo-mf-book-sm.png?v=245','assets/photos/hero-eiffel-mobile.webp','app-manifest.webmanifest','version.json'];
+const CORE=['./','index.html','css/style.min.css?v=246','js/app.min.js?v=246','data/meta.js?v=246','assets/logo-mf-book-sm.png?v=246','assets/photos/hero-eiffel-mobile.webp','app-manifest.webmanifest'] /* perf audit: version.json not precached — a stale copy could answer the update check offline */;
 self.addEventListener('install',e=>{e.waitUntil(caches.open(CACHE)
  .then(c=>Promise.allSettled(CORE.map(u=>Promise.race([c.add(u),
   new Promise((_,rej)=>setTimeout(()=>rej(new Error('slow')),4000))]))))
@@ -44,7 +44,7 @@ self.addEventListener('fetch',e=>{
     const len=+res.headers.get('content-length')||0;
     if(res.status===200&&!e.request.headers.get('range')&&len<=10485760){
      const copy=res.clone();caches.open(stamped?ASSETS:MEDIA).then(async c=>{await c.put(e.request,copy);
-      {const ks=await c.keys();const cap=stamped?120:400;for(let i=0;i<ks.length-cap;i++)await c.delete(ks[i])}}).catch(()=>{})}
+      {const ks=await c.keys();const cap=stamped?120:400;let over=ks.length-cap;/* perf audit: FIFO eviction could delete the current shell JS/CSS (or hero) after many data/audio files, breaking offline entry — evict oldest non-shell first */const keep=/\/(app\.min\.js|auth\.min\.js|auth-config\.js|boot-[a-z]+\.js|style\.min\.css|meta\.js|logo-mf-book-sm\.png|hero-eiffel[^/]*\.webp)$/;for(const r of ks){if(over<=0)break;if(keep.test(new URL(r.url).pathname))continue;await c.delete(r);over--}}}).catch(()=>{})}
     return res});
    if(stamped&&/\.(js|css)$/i.test(url.pathname)){
     /* Entry hang guard: exact-build JS/CSS on a slow network falls

@@ -104,12 +104,19 @@ function boot(){
           /* round-26: also drop the previous account's cached photo
              (signOut already did; a direct switch did not) */
           flag('mf.customPhoto.'+prevUid,null);
-          ['mf.state','mf.pron','mf.gameBest','mf.srsDir','mf.srsDone','mf.srsDoneDay','mf.bio'].forEach(k=>{flag(k,null)});
+          /* round-27: the 18+ declaration is per person, not per
+             device — a different account must declare for itself */
+          ['mf.state','mf.pron','mf.gameBest','mf.srsDir','mf.srsDone','mf.srsDoneDay','mf.bio','mf.ageConsent18'].forEach(k=>{flag(k,null)});
           try{window.dispatchEvent(new CustomEvent('mf:state-synced'))}catch(e){}
         }
         flag('mf.lastUid',u.uid);
       }
-      user=u;publicProfile=null;verifyStatus=null;graduateProfile=null;flag('mf.signedIn',u?'1':null);flag('mf.isDev',u&&isDev(u)?'1':null);flag('mf.displayName',u&&u.displayName?u.displayName:null);render();if(u){loadPublicProfile().then(loadVerifyStatus);syncProgress()}});
+      user=u;publicProfile=null;verifyStatus=null;graduateProfile=null;flag('mf.signedIn',u?'1':null);flag('mf.isDev',u&&isDev(u)?'1':null);flag('mf.displayName',u&&u.displayName?u.displayName:null);render();if(u){/* round-27: profile page rendered before the public
+       profile/verify status landed stayed "unverified" until the
+       next navigation — tell the app to refresh it (guarded there) */
+      loadPublicProfile().then(loadVerifyStatus).then(()=>{
+        try{window.dispatchEvent(new CustomEvent('mf:profile-loaded'))}catch(e){}});
+      syncProgress()}});
     /* Complete a redirect sign-in (iOS / popup-blocked fallback).
        getRedirectResult surfaces errors (e.g. unauthorized domain)
        that onAuthStateChanged alone would swallow. */
@@ -179,6 +186,12 @@ function mergeState(remoteStr,localStr){
       return rDay>lDay?[rDay,rv]:[lDay,lv]};
     var sp=dayPair(r.lastDay,r.streak,l.lastDay,l.streak,0);
     m.lastDay=sp[0];m.streak=sp[1];
+    /* streak union: activity on consecutive days across devices is
+       one chain — yesterday's 5 on one device + today on the other
+       is 6, not the later device's restarted 1 */
+    if(r.lastDay&&l.lastDay&&sp[1]>=1
+      &&Math.abs((Date.parse(r.lastDay)-Date.parse(l.lastDay))/864e5)===1)
+      m.streak=Math.max(sp[1],+(r.lastDay>l.lastDay?l:r).streak+1||1);
     var gp=dayPair(r.gameXpDay,r.gameXpToday,l.gameXpDay,l.gameXpToday,60);
     m.gameXpDay=gp[0];m.gameXpToday=gp[1];
     var pp=dayPair(r.pronXpDay,r.pronXpToday,l.pronXpDay,l.pronXpToday,30);
@@ -204,7 +217,14 @@ function mergeState(remoteStr,localStr){
       if(!m.srs[k].audio&&o.audio)m.srs[k].audio=o.audio});
     m.certificates=Object.assign({},r.certificates||{});
     Object.keys(l.certificates||{}).forEach(k=>{var a=m.certificates[k],b=l.certificates[k];
-      if(!a||(+b.pct||0)>(+a.pct||0))m.certificates[k]=b});
+      if(!a){m.certificates[k]=b;return}
+      /* pct/date from the better result; the printed name from the
+         newer name edit — equal-pct merges used to drop a just-edited
+         (or cleared) name and resurrect the remote one */
+      var base=(+b.pct||0)>(+a.pct||0)?b:a,na=+a.nameAt||0,nb=+b.nameAt||0;
+      var ns=nb>na?b:na>nb?a:(b.name?b:a);
+      m.certificates[k]=Object.assign({},base===b?a:b,base,
+        {name:ns.name||'',nameAt:ns===b?nb:na})});
     m.writing=Object.assign({},r.writing||{});
     Object.keys(l.writing||{}).forEach(k=>{var a=m.writing[k],b=l.writing[k];
       if(!a){m.writing[k]=b;return}
@@ -221,10 +241,20 @@ function mergeState(remoteStr,localStr){
         m.lessonDone[k]=Array.from(new Set([].concat(m.lessonDone[k]||[],src[k]||[])))})});
     m.badges=Array.from(new Set([].concat(r.badges||[],l.badges||[])));
     m.gates=Object.assign({},r.gates||{});
-    Object.keys(l.gates||{}).forEach(k=>{m.gates[k]=!!(m.gates[k]||l.gates[k])});
+    for(var k in l.gates)m.gates[k]=!!(m.gates[k]||l.gates[k]);
     m.resetAt=Math.max(+r.resetAt||0,+l.resetAt||0);
-    if(!m.placement)m.placement=r.placement||'';
-    if(!m.plan)m.plan=r.plan||null;
+    /* placement + plan follow the NEWER edit (placementAt /
+       plan.updated), and the placement score travels with its own
+       result — max-merging the score paired an old 80% with a new
+       recommendation, and a stale device overwrote a newer plan */
+    /* newer side wins, unless it has no placement at all */
+    var pw=((+l.placementAt||0)>=(+r.placementAt||0))===!!l.placement?l:r;
+    m.placement=pw.placement||'';
+    m.placementAt=+pw.placementAt||0;
+    var ps=(pw.tests||{}).placement;
+    if(ps==null)delete m.tests.placement;else m.tests.placement=ps;
+    m.plan=r.plan&&l.plan?((+l.plan.updated||0)>=(+r.plan.updated||0)?l.plan:r.plan)
+      :(l.plan||r.plan);
     return JSON.stringify(m);
   }catch(e){return localStr||remoteStr}
 }
@@ -295,7 +325,10 @@ function syncProgress(){
       /* srsDone+day are a pair (JSON strings compare lexicographically):
          later day wins whole, same day takes the max count */
       var rDay=remote['mf.srsDoneDay']||'',lDay=local['mf.srsDoneDay']||'';
-      if(rDay>lDay){merged['mf.srsDoneDay']=rDay;merged['mf.srsDone']=remote['mf.srsDone']}
+      /* round-27: a missing count on the winning side must not pair
+         the other side's stale count with the newer day */
+      if(rDay>lDay){merged['mf.srsDoneDay']=rDay;merged['mf.srsDone']=remote['mf.srsDone']||'0'}
+      else if(lDay>rDay){merged['mf.srsDoneDay']=lDay;merged['mf.srsDone']=local['mf.srsDone']||'0'}
       else if(rDay&&rDay===lDay)
         merged['mf.srsDone']=String(Math.max(parseInt(remote['mf.srsDone'])||0,
           parseInt(local['mf.srsDone'])||0))
@@ -612,14 +645,22 @@ function requestVerification(){
     if(!user)throw new Error('signed-out');
     if(isVerified(user))return 'verified';
     if(verifyStatus==='pending')return 'pending';
-    return FS().getDoc(FS().doc(authMod.db,'mf_verify_requests',user.uid))
+    var ref=FS().doc(authMod.db,'mf_verify_requests',user.uid);
+    return FS().getDoc(ref)
      .then(snap=>{
        if(snap.exists()){var st=snap.data().status;
          if(st==='approved'){verifyStatus=null;return 'verified'}
-         if(st==='pending'){verifyStatus='pending';return 'pending'}}
-       return FS().setDoc(FS().doc(authMod.db,'mf_verify_requests',user.uid),
-        {uid:user.uid,name:String(user.displayName||'').slice(0,200),photo:currentPhoto(),status:'pending',createdAt:Date.now()},{merge:true})
-        .then(()=>{verifyStatus='pending';toast('طلب التوثيق اتبعت');return 'pending'});
+         if(st==='pending'){verifyStatus='pending';return 'pending'}
+         /* round-27: a legacy/manual 'rejected' doc could never be
+            re-requested — rules only let the owner update a pending
+            doc, and merge kept the stale approvedAt. Delete first
+            (owner delete is allowed), then create fresh. */
+         return FS().deleteDoc(ref).then(()=>{return create()})}
+       return create();
+       function create(){
+         return FS().setDoc(ref,
+          {uid:user.uid,name:String(user.displayName||'').slice(0,200),photo:currentPhoto(),status:'pending',createdAt:Date.now()})
+          .then(()=>{verifyStatus='pending';toast('طلب التوثيق اتبعت');return 'pending'})}
      });
   });
 }
@@ -695,12 +736,16 @@ function unpublishGraduate(){
   });
 }
 function myGraduate(){
-  if(graduateProfile&&graduateProfile.status==='approved')return Promise.resolve(graduateProfile);
+  /* round-27: an approved cache hid admin removal/unpublish on
+     another device for the whole session — always re-read, keep
+     the cache only as an offline fallback */
   return boot().then(()=>{
     if(!user)return null;
-    return FS().getDoc(gradRef(user.uid)).then(snap=>{
+    var uid=user.uid;
+    return FS().getDoc(gradRef(uid)).then(snap=>{
+      if(!user||user.uid!==uid)return null;
       graduateProfile=snap.exists()?snap.data():null;return graduateProfile});
-  }).catch(()=>{return null});
+  }).catch(()=>{return graduateProfile});
 }
 function listGraduates(){
   return boot().then(()=>{
@@ -763,16 +808,32 @@ function requestContact(g,type,intro){
     var u=requireUser();
     if(!g||!g.uid||g.uid===u.uid)throw new Error('graduate');
     type=type==='video'?'video':'chat';
-    var now=Date.now();
-    var doc={requesterUid:u.uid,graduateUid:g.uid,participants:[u.uid,g.uid],
-      type:type,status:'pending',intro:String(intro||'').trim().slice(0,500),
-      requesterName:String(u.displayName||'طالب MF').slice(0,100),
-      requesterPhoto:currentPhoto().slice(0,200000),
-      graduateName:String(g.name||'خريج MF').slice(0,100),
-      graduatePhoto:String(g.photo||'').slice(0,200000),
-      createdAt:now,updatedAt:now};
-    return FS().addDoc(FS().collection(authMod.db,'mf_contact_requests'),doc)
-      .then(ref=>{toast('طلبك اتبعت للخريج للموافقة');return Object.assign({id:ref.id},doc)});
+    /* round-27: rules pin requesterName/Photo to the public profile
+       (anti-impersonation) — load it first so the values match
+       even when the request is sent right after sign-in */
+    return loadPublicProfile().then(()=>{
+      if(!user||user.uid!==u.uid)throw new Error('signed-out');
+      var now=Date.now();
+      var doc={requesterUid:u.uid,graduateUid:g.uid,participants:[u.uid,g.uid],
+        type:type,status:'pending',intro:String(intro||'').trim().slice(0,500),
+        requesterName:String((publicProfile&&publicProfile.name)||u.displayName||'طالب MF').slice(0,100),
+        requesterPhoto:String((publicProfile&&publicProfile.photo)||currentPhoto()).slice(0,200000),
+        graduateName:String(g.name||'طالب MF').slice(0,100),
+        graduatePhoto:String(g.photo||'').slice(0,200000),
+        createdAt:now,updatedAt:now};
+      return FS().addDoc(FS().collection(authMod.db,'mf_contact_requests'),doc)
+        .then(ref=>{toast('طلبك اتبعت للخريج للموافقة');return Object.assign({id:ref.id},doc)});
+    });
+  });
+}
+function getContact(id){
+  /* round-27: admin report review — rules already let the admin
+     read a reported conversation; the UI had no way to open one
+     that the admin is not a participant in. */
+  return boot().then(()=>{
+    if(!isDev(user))throw new Error('not-admin');
+    return FS().getDoc(contactRef(id)).then(snap=>{
+      return snap.exists()?Object.assign({id:snap.id},snap.data()):null});
   });
 }
 function watchContacts(cb,errCb){
@@ -904,7 +965,10 @@ function listReports(){
   return boot().then(()=>{
     if(!isDev(user))throw new Error('not-admin');
     var q=FS().query(FS().collection(authMod.db,'mf_reports'),
-      FS().where('status','==','pending'),FS().limit(50));
+      /* round-27: no orderBy (would need a composite index), so a
+         small limit could hide the newest reports behind arbitrary
+         older ones — fetch a wider pending set, sort client-side */
+      FS().where('status','==','pending'),FS().limit(200));
     return FS().getDocs(q).then(snap=>{
       var out=[];snap.forEach(d=>{out.push(Object.assign({id:d.id},d.data()))});
       return out.sort((a,b)=>{return (b.createdAt||0)-(a.createdAt||0)})});
@@ -958,7 +1022,8 @@ function deleteAccount(){
   }).then(()=>{
     ['mf.state','mf.pron','mf.gameBest','mf.srsDir','mf.srsDone',
      'mf.srsDoneDay','mf.bio','mf.signedIn','mf.displayName','mf.isDev',
-     'mf.lastUid','mf.customPhoto.'+uid,'mf.syncToastShown','mf.lastSyncAt']
+     'mf.lastUid','mf.customPhoto.'+uid,'mf.syncToastShown','mf.lastSyncAt',
+     'mf.ageConsent18']
       .forEach(k=>{flag(k,null)});
     publicProfile=null;verifyStatus=null;graduateProfile=null;user=null;
     deletingAccount=false;_renderSig='';render();
@@ -994,7 +1059,7 @@ window.MF_AUTH={open:openModal,close:closeModal,queueSync:queueSync,user:()=>{re
   requestVerification:requestVerification,verifyStatus:()=>{return verifyStatus},
   refreshVerify:loadVerifyStatus,listVerifyRequests:listVerifyRequests,
   approveVerification:approveVerification,rejectVerification:rejectVerification,
-  publicProfile:fetchPublicProfile,publishGraduate:publishGraduate,unpublishGraduate:unpublishGraduate,myGraduate:myGraduate,listGraduates:listGraduates,listGraduateRequests:listGraduateRequests,approveGraduate:approveGraduate,rejectGraduate:rejectGraduate,isMentor:isMentor,requestContact:requestContact,watchContacts:watchContacts,decideContact:decideContact,watchMessages:watchMessages,sendMessage:sendMessage,markContactRead:markContactRead,sendSignal:sendSignal,watchSignals:watchSignals,blockUser:blockUser,reportUser:reportUser,listReports:listReports,resolveReport:resolveReport,
+  publicProfile:fetchPublicProfile,publishGraduate:publishGraduate,unpublishGraduate:unpublishGraduate,myGraduate:myGraduate,listGraduates:listGraduates,listGraduateRequests:listGraduateRequests,approveGraduate:approveGraduate,rejectGraduate:rejectGraduate,isMentor:isMentor,requestContact:requestContact,getContact:getContact,watchContacts:watchContacts,decideContact:decideContact,watchMessages:watchMessages,sendMessage:sendMessage,markContactRead:markContactRead,sendSignal:sendSignal,watchSignals:watchSignals,blockUser:blockUser,reportUser:reportUser,listReports:listReports,resolveReport:resolveReport,
   deleteAccount:deleteAccount,
   ready:()=>{return boot()}};
 })();
