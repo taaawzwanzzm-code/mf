@@ -341,23 +341,38 @@ function viewConversation(id){
    <p><input id="convFree" type="text" maxlength="300" placeholder="Écris ta réponse…" aria-label="اكتب ردك بالفرنساوي" style="width:100%">
    <button type="button" class="btn small" id="convFreeBtn">ابعت ردي</button></p>
    <div id="convFeed" role="status"></div></div>`;
-  const feed=(good,msg)=>{const f=$('#convFeed');if(!f)return;
+  const feed=(good,msg,kb)=>{const f=$('#convFeed');if(!f)return;
    f.innerHTML=`<div class="tip-box">${good?'✅':'💡'} ${esc(msg)}<br><span class="muted">${esc(t.why)}</span>
    <p><button type="button" class="btn gold" id="convNext">${turn+1>=sc.turns.length?'شوف النتيجة':'الخطوة اللي بعدها'}</button></p></div>`;
-   $('#convNext').onclick=()=>{turn++;render()}};
+   const nx=$('#convNext');
+   nx.onclick=()=>{turn++;render();
+    const first=main.querySelector('.conv-opt,#convAgain');if(first)first.focus()};
+   if(kb)nx.focus()};
+  const lockFree=()=>{const inp=$('#convFree'),btn=$('#convFreeBtn');
+   if(inp)inp.disabled=true;if(btn)btn.disabled=true};
   main.querySelectorAll('.conv-opt').forEach(b=>b.onclick=()=>{
    if(answered)return;answered=true;
    const good=b.dataset.ok==='1';if(good)score++;
-   main.querySelectorAll('.conv-opt').forEach(x=>x.disabled=true);
-   feed(good,good?'رد طبيعي وصح.':'الرد ده مش طبيعي — الصح: '+t.opts[t.ok])});
-  $('#convFreeBtn').onclick=()=>{
+   main.querySelectorAll('.conv-opt').forEach(x=>x.disabled=true);lockFree();
+   feed(good,good?'رد طبيعي وصح.':'الرد ده مش طبيعي — الصح: '+t.opts[t.ok],
+    b.matches(':focus-visible'))});
+  const freeBtn=$('#convFreeBtn');
+  $('#convFree').addEventListener('keydown',e=>{
+   if(e.key==='Enter'){e.preventDefault();freeBtn.click()}});
+  freeBtn.onclick=()=>{
+   if(answered)return;
    const v=($('#convFree').value||'').toLowerCase();
-   if(v.trim().split(/\s+/).length<2){toast('اكتب جملة كاملة');return}
-   if(answered)return;answered=true;
-   const good=t.keys.some(k=>v.includes(k));
+   if(v.trim().split(/\s+/).filter(Boolean).length<2){toast('اكتب جملة كاملة');return}
+   answered=true;
+   /* word match, not substring: «ou» hid inside bonjour/voudrais,
+      «ans» inside dans, «non» inside oignon — all scored as correct */
+   const toks=v.split(/[^\p{L}']+/u).flatMap(w=>w.split("'")).filter(Boolean);
+   const good=t.keys.some(k=>toks.some(w=>w===k||(k.length>=4&&w.startsWith(k)))
+    &&!v.includes('pas de '+k)&&!v.includes('sans '+k));
    if(good)score++;
-   main.querySelectorAll('.conv-opt').forEach(x=>x.disabled=true);
-   feed(good,good?'ردك وصل المعنى صح.':'ردك مش واضح في الموقف ده — نموذج: '+t.opts[t.ok])}};
+   main.querySelectorAll('.conv-opt').forEach(x=>x.disabled=true);lockFree();
+   feed(good,good?'ردك وصل المعنى صح.':'ردك مش واضح في الموقف ده — نموذج: '+t.opts[t.ok],
+    document.activeElement===freeBtn&&freeBtn.matches(':focus-visible'))}};
  render()}
 
 window.MF209={analyzeWriting,analyzeWritingOnline,viewConversation,bankCount:()=>WB_COUNT};

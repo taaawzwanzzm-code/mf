@@ -359,6 +359,19 @@ details[open] summary{margin-bottom:.5rem}
   .nav a{padding:.48rem .45rem;font-size:.9rem}
   .nav .nav-icon{display:none}
 }
+/* Visual audit build246: brand+9 nav links+actions need ~1080px;
+   at 901-1080 the actions (login/theme/gear) were pushed off-screen.
+   Hide the nav there like tablet — header stays one clean row. */
+@media(max-width:1080px){
+  .nav{display:none}
+  .top-actions{margin-inline-start:auto}
+}
+/* English nav labels are wider: they need ~1340px before the
+   actions fit, so EN keeps the clean tablet header below that. */
+@media(max-width:1339px){
+  html[lang=en] .nav{display:none}
+  html[lang=en] .top-actions{margin-inline-start:auto}
+}
 @media(max-width:900px){
   .nav{display:none}
   .top-actions{margin-inline-start:auto}
@@ -1625,6 +1638,11 @@ a,button{-webkit-tap-highlight-color:transparent}
 .search-examples .chip{min-height:40px;padding:.35rem .95rem;border:1.5px solid var(--line);
   border-radius:999px;background:var(--surface);color:var(--ink);font:inherit;font-weight:700;cursor:pointer}
 .search-examples .chip:hover{border-color:var(--gold-bright)}
+/* Visual audit build246: search hits were bare paragraphs running
+   together; give each row a divider and keep «وحدة N» unsplit. */
+.search-hit{margin:0;padding:.6rem 0;border-bottom:1px solid var(--line);line-height:1.9}
+.search-hit a{white-space:nowrap}
+.search-hit .audio-ctl{margin-inline-start:.35rem}
 /* Vocab audio rows keep label next to its own buttons */
 .vocab-audio{justify-content:flex-start}
 .va-label{font-weight:700;color:var(--muted);font-size:.88rem}
@@ -2388,7 +2406,7 @@ main{min-height:60vh}
 /* Stage 228/229: gentle PWA install prompt at the TOP of the screen (user order) */
 .install-prompt{position:fixed;z-index:80;inset-inline:0;top:calc(14px + env(safe-area-inset-top));
  width:min(620px,calc(100% - 24px));margin-inline:auto;display:flex;align-items:center;gap:.85rem;
- padding-block:.85rem;padding-inline:.95rem 3.35rem;background:color-mix(in srgb,var(--surface) 97%,transparent);
+ padding-block:.85rem;padding-inline:.95rem 3.35rem;background:var(--surface);
  color:var(--ink);border:1px solid color-mix(in srgb,var(--gold-bright) 34%,var(--line));
  border-radius:20px;box-shadow:var(--shadow-lift);opacity:0;transform:translateY(-18px) scale(.985);
  pointer-events:none;transition:opacity .38s var(--ease),transform .38s var(--ease)}
@@ -2409,10 +2427,16 @@ main{min-height:60vh}
  display:grid;place-items:center;border:0;border-radius:11px;background:transparent;color:var(--muted)}
 .install-close:hover{background:var(--surface-2);color:var(--ink)}
 .install-close .icon{width:18px;height:18px;vertical-align:0}
-@media(max-width:560px){.install-prompt{align-items:flex-start;gap:.7rem;padding-block:.8rem;padding-inline:.8rem 3.2rem}
- .install-logo{width:46px;height:46px}.install-copy strong{font-size:.98rem}
- .install-copy span{font-size:.88rem}.install-actions{align-self:center}
- .install-go{padding:.5rem .75rem;font-size:.92rem}}
+@media(max-width:560px){.install-prompt{align-items:flex-start;flex-wrap:wrap;gap:.7rem;padding-block:.8rem;padding-inline:.8rem}
+ .install-logo{width:46px;height:46px}.install-copy{flex:1 1 calc(100% - 60px);padding-inline-end:2.2rem}
+ .install-copy strong{font-size:.98rem}
+ .install-copy span{font-size:.88rem}
+ /* Visual audit build246: actions get their own full-width row on
+    phones — the copy column was squeezed to a word per line at 320px. */
+ .install-actions{flex:1 1 100%;flex-direction:row;align-items:center}
+ .install-go{flex:1;min-height:46px;padding:.5rem .75rem;font-size:.95rem}
+ .install-later{min-height:42px;padding:.25rem 1rem}
+ .install-close{width:40px;height:40px}}
 @media(prefers-reduced-motion:reduce){.install-prompt{transition:none}}
 
 /* Graduates chat/video safety: report/block always clear */
