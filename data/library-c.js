@@ -623,6 +623,10 @@ window.MF_LIBRARY=window.MF_LIBRARY||{};Object.assign(window.MF_LIBRARY,{
      [
       "une graine",
       "بذرة"
+     ],
+     [
+      "le jardin",
+      "الحديقة"
      ]
     ],
     "qs": [
@@ -754,6 +758,10 @@ window.MF_LIBRARY=window.MF_LIBRARY||{};Object.assign(window.MF_LIBRARY,{
      [
       "une meunerie",
       "مطحنة / طحن"
+     ],
+     [
+      "le vent",
+      "الرياح"
      ]
     ],
     "qs": [
@@ -2023,6 +2031,10 @@ window.MF_LIBRARY=window.MF_LIBRARY||{};Object.assign(window.MF_LIBRARY,{
      [
       "légitime",
       "مشروع"
+     ],
+     [
+      "la francophonie",
+      "الفرنكوفونية"
      ]
     ],
     "qs": [
@@ -2685,6 +2697,10 @@ window.MF_LIBRARY=window.MF_LIBRARY||{};Object.assign(window.MF_LIBRARY,{
      [
       "une metteuse en scène",
       "مخرجة"
+     ],
+     [
+      "la répétition",
+      "البروفة المسرحية"
      ]
     ],
     "qs": [
@@ -2825,6 +2841,10 @@ window.MF_LIBRARY=window.MF_LIBRARY||{};Object.assign(window.MF_LIBRARY,{
      [
       "une reconversion",
       "تحول مهني"
+     ],
+     [
+      "la marée",
+      "المد والجزر"
      ]
     ],
     "qs": [
@@ -3873,6 +3893,10 @@ window.MF_LIBRARY=window.MF_LIBRARY||{};Object.assign(window.MF_LIBRARY,{
      [
       "un cap",
       "اتجاه"
+     ],
+     [
+      "l’énergie",
+      "الطاقة"
      ]
     ],
     "qs": [
@@ -3984,6 +4008,10 @@ window.MF_LIBRARY=window.MF_LIBRARY||{};Object.assign(window.MF_LIBRARY,{
      [
       "poreux",
       "مسامي"
+     ],
+     [
+      "l’art",
+      "الفن"
      ]
     ],
     "qs": [

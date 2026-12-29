@@ -1,5 +1,5 @@
 'use strict';
-const MF_BUILD=273;
+const MF_BUILD=274;
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 /* Arabic text with French verb endings (-er/-ir/-re): isolate LTR so
@@ -986,17 +986,20 @@ const optNormAmb=s=>String(s).toLowerCase().normalize('NFD')
 const optAmbiguous=(a,b)=>{const x=optNormAmb(a),y=optNormAmb(b);
  return!!x&&!!y&&(x===y||(' '+x+' ').includes(' '+y+' ')||(' '+y+' ').includes(' '+x+' '))};
 const optsFor=(correct,pool,n=3)=>{const out=[correct];
- if(pool.length){const seen=new Set([correct]),cand=[];
+ /* seen is keyed by normalised text: exact-only dedupe dealt twin
+    distractors (العكاز beside عكاز) as two options in games/exams */
+ if(pool.length){const seen=new Set([optNormAmb(correct)]),cand=[];
   const tries=pool.length<=24?pool.length:72;
-  for(let i=0;i<tries&&cand.length<24;i++){const v=pool.length<=24?pool[i]:pool[Math.random()*pool.length|0];
-   if(seen.has(v)||optAmbiguous(correct,v))continue;seen.add(v);cand.push(v)}
+  for(let i=0;i<tries&&cand.length<24;i++){const v=pool.length<=24?pool[i]:pool[Math.random()*pool.length|0],
+    nv=optNormAmb(v);
+   if(seen.has(nv)||optAmbiguous(correct,v))continue;seen.add(nv);cand.push(v)}
   const cl=String(correct).length;
   cand.map(v=>[Math.abs(String(v).length-cl)+Math.random()*(8+cl*2),v])
    .sort((a,b)=>a[0]-b[0]).slice(0,n).forEach(x=>out.push(x[1]));
   if(out.length<=n)for(const v of pool){if(out.length>n)break;
-   if(!seen.has(v)&&!optAmbiguous(correct,v)){seen.add(v);out.push(v)}}
+   if(!seen.has(optNormAmb(v))&&!optAmbiguous(correct,v)){seen.add(optNormAmb(v));out.push(v)}}
   if(out.length<=n)for(const v of pool){if(out.length>n)break;
-   if(!seen.has(v)){seen.add(v);out.push(v)}}}
+   if(!seen.has(optNormAmb(v))){seen.add(optNormAmb(v));out.push(v)}}}
  return shuffle(out)};
 const pickUnused=(pool,used,key)=>{const fresh=pool.filter(x=>!used.has(key(x)));const w=sample(fresh.length?fresh:pool,1)[0];if(w)used.add(key(w));return w};
 /* exercise engine */
@@ -1209,9 +1212,16 @@ function nextUnit(range){const findIn=lvs=>{for(const lv of lvs){const u=(D[lv]?
 function addUnitToSrs(lv,u){let added=0,n=Object.keys(state.srs).length;
  /* identical fr+ar already carded from another unit (237 such
     repeats across the 72 units) must not become a second card:
-    it double-reviewed forever and ate new-card allowance */
- const have=new Set(Object.values(state.srs).map(c=>c.fr+'|'+c.ar));
- [...u.vocab,...deepWords(lv,u.id)].forEach(w=>{const k=lv+'-'+u.id+'-'+w.fr,fa=w.fr+'|'+w.ar;
+    it double-reviewed forever and ate new-card allowance.
+    Games/SRS audit: exact-text dedupe still carded 96 twins whose
+    fr differed only by apostrophe/article (l'aéroport/l’aéroport,
+    la/une dissertation) or ar only by ال/ة — same word, same
+    meaning, double review. Key on normalised fr (no article) +
+    normalised ar; a different meaning wording still cards. */
+ const nk=(fr,ar)=>String(fr).toLowerCase().replace(/[’‘]/g,"'")
+  .replace(/^(le |la |les |l'|un |une |des )/,'')+'|'+optNormAmb(ar);
+ const have=new Set(Object.values(state.srs).map(c=>nk(c.fr,c.ar)));
+ [...u.vocab,...deepWords(lv,u.id)].forEach(w=>{const k=lv+'-'+u.id+'-'+w.fr,fa=nk(w.fr,w.ar);
  if(!state.srs[k]&&!have.has(fa)&&n<12000){state.srs[k]={fr:w.fr,ar:w.ar,ipa:w.ipa,audio:w.audio,due:today(),step:0};have.add(fa);added++;n++}});
  /* lesson/test pages render before the deep file lands; passing the
     exercises in that window used to add only the core words and the
@@ -5818,29 +5828,37 @@ function srsTodayQueue(){const all=dueCards(),t=today();
    queue + same-session requeue. Home/dashboard used to omit the
    requeue, so they said "0 due" while review still held cards. */
 const srsDueCount=()=>srsTodayQueue().due.length+srsRequeue().length;
-/* Projected forecast, consistent with the queue: today = actionable
-   due + requeue (held new cards are NOT due today); future days =
-   started cards scheduled that day + held/future new cards
-   introduced at the 20/day cap + the returns of cards presented
-   inside the window. Counting only stored due dates understated
-   the next 30 days by 12-52% in simulation (a new card graded
-   today returns in 3 days, then 14, ...). Returns use a mixed
-   grade model per presented card: 8% forgotten (same-session
-   requeue, then back at step 2 in 3d), 17% hard (step+1, cap 5),
-   75% good (step+2, cap 6) — within ~6% of simulated actuals.
+/* Projected forecast of presentations (not the due count): today =
+   actionable due + requeue + held new cards that unlock as the
+   overdue backlog clears during the session (up to the unused
+   new-card allowance) + expected same-session requeues, like
+   future days; future days = started cards scheduled that day +
+   held/future new cards introduced at the 20/day cap + the returns
+   of cards presented inside the window. Counting only stored due
+   dates understated the next 30 days by 12-52% in simulation (a
+   new card graded today returns in 3 days, then 14, ...). Returns
+   use a mixed grade model per presented card: 8% forgotten
+   (same-session requeue, then back at step 2 in 3d), 17% hard
+   (step+1, cap 5), 75% good (step+2, cap 6). Games/SRS audit:
+   omitting today's requeues/unlocking understated the 7-day
+   forecast by ~12% under this model on backlog decks (31-day
+   stayed within ~4%); weaker real grades understate more.
    Requeue cards (stored due tomorrow, presented today) are
    excluded from tomorrow and enter today at step 0. */
 function srsForecast(days=7){const q=srsTodayQueue(),rq=new Set(srsRequeue()),
  D=[0,1,3,7,14,30,60],B=Array.from({length:days},()=>Array(7).fill(0));
  let pool=q.heldNew;
  q.due.forEach(c=>B[0][c.step||0]++);B[0][0]+=rq.size;
+ const unlock=Math.min(pool,Math.max(0,SRS_NEW_DAILY_CAP
+  -srsNewUsedToday()-q.due.filter(c=>!c.reps).length));
+ B[0][0]+=unlock;pool-=unlock;
  for(let i=1;i<days;i++){const d=addDaysLocal(i);
   Object.entries(state.srs).forEach(([k,c])=>{if(c.due!==d)return;
    if(c.reps){if(!rq.has(k))B[i][c.step||0]++}else pool++});
   const n=Math.min(SRS_NEW_DAILY_CAP,pool);pool-=n;B[i][0]+=n}
  /* map visits days in order, so returns added to future buckets
     are counted when their day is reached */
- return B.map((b,i)=>{let t=0;b.forEach((n,s)=>{t+=i?n*1.08:n;
+ return B.map((b,i)=>{let t=0;b.forEach((n,s)=>{t+=n*1.08;
   const P=(f,ns)=>{const j=i+D[ns];if(j<days)B[j][ns]+=n*f};
   P(.08,2);P(.17,Math.min(s+1,5));P(.75,Math.min(s+2,6))});
   return{day:addDaysLocal(i),n:Math.round(t)}})}
@@ -6115,7 +6133,7 @@ function viewGames(){let level=state.placement||'A1';
    showDictBest();addGameXP(c*3,'للعبة الإملاء')})};
  $('#speedBtn').onclick=()=>{if(!gameReady(10))return;const ex=quizFromWords(pool(),10);const t0=Date.now();
   $('#speedBox').innerHTML=ex.map(exerciseHTML).join('');
-  wireExercises($('#speedBox'),ex,(c,t)=>{const sec=Math.round((Date.now()-t0)/1000);
+  wireExercises($('#speedBox'),ex,(c,t)=>{const sec=Math.max(0,Math.round((Date.now()-t0)/1000)); /* clock set back mid-game showed negative seconds */
    $('#speedBox').insertAdjacentHTML('beforeend',`<div class="card" style="text-align:center"><h3>${c}/${t} في ${sec} ثانية</h3></div>`);
    addGameXP(c*3,'لتحدي السرعة')})}}
 function viewDashboard(){const done=Object.keys(state.done).length;
