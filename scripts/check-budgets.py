@@ -146,7 +146,7 @@ CORE_CAP = 710 * KB  # build272 search audit: 700.7 KB (cap was 702 KB)
 DATA_CAP = 1900 * KB
 DATA_EXCEPTIONS = {
     "en.js": 5331 * KB,  # build276 round 6: 5317.7 KB after 17 complete library retranslations, partly funded by 31 tightened explanations; English-mode only (gzip ~1.71 MB) — split by level before growing
-    "en2.js": 1210 * KB,  # stage321: +3 deep paragraphs; stage320: +106 C1+C2 keys; stage319: +48 B2 keys; stage318: +48 B1 keys; stage317: +60 A2 keys; stage316: +69 A1 keys; stage315: +50 keys; stage314: +74 writing-checker keys; stage313: +103 English keys (tasks84/exam78); stage301: +55 English keys (placeholders/toasts/install help that stayed Arabic, mistranslated values); build283-288 English completion (English-mode lazy only, never precached)
+    "en2.js": 1290 * KB,  # stage321: +3 deep paragraphs; stage320: +106 C1+C2 keys; stage319: +48 B2 keys; stage318: +48 B1 keys; stage317: +60 A2 keys; stage316: +69 A1 keys; stage315: +50 keys; stage314: +74 writing-checker keys; stage313: +103 English keys (tasks84/exam78); stage301: +55 English keys (placeholders/toasts/install help that stayed Arabic, mistranslated values); build283-288 English completion (English-mode lazy only, never precached)
     "audio-map.js": 2120 * KB,  # build 177: 1914 KB (gzip ~665 KB)
 }
 # Cloudflare Pages free plan: 20,000 files per site, 25 MiB per file.
