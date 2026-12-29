@@ -95,6 +95,10 @@ window.MF_LIBRARY=window.MF_LIBRARY||{};Object.assign(window.MF_LIBRARY,{
      [
       "renoncer",
       "يستسلم / يتخلى"
+     ],
+     [
+      "la lumière",
+      "الضوء"
      ]
     ],
     "qs": [
@@ -1316,6 +1320,10 @@ window.MF_LIBRARY=window.MF_LIBRARY||{};Object.assign(window.MF_LIBRARY,{
      [
       "l'indifférence",
       "اللامبالاة"
+     ],
+     [
+      "l'art",
+      "الفن"
      ]
     ],
     "qs": [
@@ -1590,6 +1598,10 @@ window.MF_LIBRARY=window.MF_LIBRARY||{};Object.assign(window.MF_LIBRARY,{
      [
       "un programmateur",
       "مبرمج عروض"
+     ],
+     [
+      "le cinéma",
+      "السينما"
      ]
     ],
     "qs": [
@@ -2213,6 +2225,10 @@ window.MF_LIBRARY=window.MF_LIBRARY||{};Object.assign(window.MF_LIBRARY,{
      [
       "blasé",
       "شبع / ملّ"
+     ],
+     [
+      "le silence",
+      "الصمت"
      ]
     ]
    },
@@ -2577,6 +2593,10 @@ window.MF_LIBRARY=window.MF_LIBRARY||{};Object.assign(window.MF_LIBRARY,{
      [
       "un bougainvillier",
       "جهنمية"
+     ],
+     [
+      "une saison",
+      "فصل من السنة"
      ]
     ],
     "qs": [

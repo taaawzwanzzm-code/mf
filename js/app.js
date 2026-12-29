@@ -1,5 +1,5 @@
 'use strict';
-const MF_BUILD=275;
+const MF_BUILD=276;
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 /* Arabic text with French verb endings (-er/-ir/-re): isolate LTR so
@@ -994,10 +994,18 @@ const optsFor=(correct,pool,n=3)=>{const out=[correct];
     nv=optNormAmb(v);
    if(seen.has(nv)||optAmbiguous(correct,v))continue;seen.add(nv);cand.push(v)}
   const cl=String(correct).length;
+  /* Curricula/unit-test audit: containment was only checked against
+     the answer, so two distractors could contain each other
+     (الطفل beside الطفل الرضيع, الضهر beside بعد الضهر). Greedy-pick
+     in length-closeness order, skipping any candidate ambiguous
+     with an already-chosen option; the pool fallback below keeps
+     the same check, and only the last-resort fill may break it
+     (a full option set beats a missing option). */
   cand.map(v=>[Math.abs(String(v).length-cl)+Math.random()*(8+cl*2),v])
-   .sort((a,b)=>a[0]-b[0]).slice(0,n).forEach(x=>out.push(x[1]));
+   .sort((a,b)=>a[0]-b[0])
+   .forEach(x=>{if(out.length<=n&&out.every(y=>!optAmbiguous(y,x[1])))out.push(x[1])});
   if(out.length<=n)for(const v of pool){if(out.length>n)break;
-   if(!seen.has(optNormAmb(v))&&!optAmbiguous(correct,v)){seen.add(optNormAmb(v));out.push(v)}}
+   if(!seen.has(optNormAmb(v))&&out.every(y=>!optAmbiguous(y,v))){seen.add(optNormAmb(v));out.push(v)}}
   if(out.length<=n)for(const v of pool){if(out.length>n)break;
    if(!seen.has(optNormAmb(v))){seen.add(optNormAmb(v));out.push(v)}}}
  return shuffle(out)};
@@ -1080,8 +1088,14 @@ function exerciseHTML(ex,i){const order=ex.options?shuffle(ex.options.map((o,j)=
  /* Lesson-exercise audit: balance every MC set, not only reading —
     main dialogue/reading/difference items had the correct option
     unique-longest by >=6 chars in 13.7% (B2 21.8%); balanceOpts
-    itself guards short form options (cl<20 / margin<3 untouched). */
- const disp=ex.options?balanceOpts(ex.options,ex.answer,ex.skill!=='reading'):null;
+    itself guards short form options (cl<20 / margin<3 untouched).
+    Curricula-exam audit: rank-balanced expression/dialogue items
+    opt out (noBalance) — their length rank is already uniformised
+    at generation, and padding short Arabic translations with
+    neutral tails (فعلًا/بجد) is both unnatural and re-skews the
+    rank the generator just balanced. */
+ const disp=ex.options?(ex.noBalance?ex.options
+  :balanceOpts(ex.options,ex.answer,ex.skill!=='reading')):null;
  return `<div class="exercise" data-ex="${i}"${order?` data-optid="${_reg(order)}"`:''}>${ex.skill&&SKILLS[ex.skill]?`<p class="skill-tag">${icon(SKILLS[ex.skill][1])} ${SKILLS[ex.skill][0]}${ex.lv?' · '+ex.lv:''}</p>`:''}
  ${ex.passage?`<div class="passage fr" lang="fr">${esc(ex.passage)}</div>`:''}
  ${ex.doc?`<div class="passage doc-player" style="text-align:start" data-docid="${_reg({lines:ex.doc,audio:ex.docAudio||[],plays:ex.docPlays||2})}"><p><strong>${icon('headphones')} ${ex.docKind==='long'?'وثيقة استماع طويلة':ex.docKind==='short'?'وثيقة استماع قصيرة':'وثيقة استماع كاملة'}${ex.docTitle?' — '+esc(ex.docTitle):''} (${ex.doc.length} جمل)</strong><br><span class="muted">زي DELF/DALF الحقيقي: هتسمع الوثيقة <strong>${(ex.docPlays||2)===1?'مرة واحدة بس':'مرتين بس'}</strong>، وبعدين تجاوب الأسئلة اللي تحتها. اقرا الأسئلة الأول قبل ما تشغّل.</span></p><p><button type="button" class="btn small gold doc-play">${icon('play')} اسمع الوثيقة (${(ex.docPlays||2)===1?'المرة الوحيدة':'المرة الأولى'})</button> <span class="muted doc-status" aria-live="polite"></span></p></div>`:''}
@@ -6914,24 +6928,42 @@ const currOpts=(correct,pool,rankBalance)=>{
  const filtered=pool.filter(v=>v&&!currAmbiguous(correct,v));
  /* over-sample candidates, then keep 4 options that are also not
     duplicate-ish with each other (تفاحة/التفاحة as two distractors) */
- const cand=optsFor(correct,filtered,Math.min(12,filtered.length)),out=[correct];
+ const cand=rankBalance?[]:optsFor(correct,filtered,Math.min(12,filtered.length)),out=[correct];
  /* Curricula audit: grammar-example meaning was the unique longest
     option in ~50% of exam questions (its translation is a full
     sentence beside short dialogue/expression translations, and
     optsFor's length jitter is too wide to balance it). For those,
     choose how many distractors are longer than the answer uniformly
     (0-3) from the closest-length candidates on each side, so the
-    answer's length rank is uniform instead of usually longest. */
- let ordered=[...cand,...filtered];
+    answer's length rank is uniform instead of usually longest.
+    Exam audit (build 275): expression/dialogue items now rank-
+    balance too, but equal-length candidates counted as "shorter"
+    made the answer tied-shortest far too often (dialogue
+    shortest-picker 32% with rankBalance alone). Split equal-length
+    candidates randomly between the sides and take each side's
+    quota skipping ambiguous candidates within that side first,
+    so a rejected candidate cannot silently shift the rank; a side
+    that runs out of clean candidates fills from the other. */
  if(rankBalance){const cl=String(correct).length,
    byClose=a=>a.sort((x,y)=>(Math.abs(String(x).length-cl)+Math.random()*8)
      -(Math.abs(String(y).length-cl)+Math.random()*8)),
-   longer=byClose(filtered.filter(v=>String(v).length>cl)),
-   shorter=byClose(filtered.filter(v=>String(v).length<=cl)),
-   wantLong=Math.floor(Math.random()*4);
-  ordered=[...longer.slice(0,wantLong),...shorter.slice(0,3-wantLong),
-   ...longer.slice(wantLong),...shorter.slice(3-wantLong)]}
- for(const v of ordered){if(out.length>=4)break;
+   longer=[],shorter=[];
+  for(const v of filtered){const l=String(v).length;
+   (l>cl||(l===cl&&Math.random()<.5)?longer:shorter).push(v)}
+  byClose(longer);byClose(shorter);
+  /* numeric rankBalance = wantLong span >4: dialogue's longer
+     quota under-achieves (equal-length dilution + containment
+     blocks, achieved longer-count 35/29/23/12), so requesting
+     3-longer a little oftener lands the achieved rank uniform */
+  const wantLong=Math.min(3,Math.floor(Math.random()
+   *(rankBalance>4?rankBalance:4))),
+   takeFrom=(list,n)=>{for(const v of list){if(n<=0)break;
+     if(out.every(x=>!currAmbiguous(x,v))){out.push(v);n--}}return n},
+   needL=takeFrom(longer,wantLong),needS=takeFrom(shorter,3-wantLong);
+  if(needL)takeFrom(shorter,needL);
+  if(needS)takeFrom(longer,needS);
+  if(out.length<4)takeFrom(byClose(filtered.slice()),4-out.length)}
+ else for(const v of[...cand,...filtered]){if(out.length>=4)break;
   if(out.every(x=>!currAmbiguous(x,v)))out.push(v)}
  for(let i=out.length-1;i>0;i--){const j=Math.random()*(i+1)|0;
   [out[i],out[j]]=[out[j],out[i]]}
@@ -6990,7 +7022,7 @@ function currReading(u,gid){const b=currBand(gid),
    4 reading (sentence meaning in the passage, both directions) +
    4 expressions/dialogue, round-robin so every unit is covered. */
 function currExamQuiz(units,allUnits,gid){
- const qs=[],used=new Set();
+ const qs=[],used=new Set(),usedAns=new Set();
  const vocabItems=units.flatMap(u=>u.vocab),
   exprItems=units.flatMap(u=>u.expr||[]),
   dialItems=units.flatMap(u=>u.dialogue),
@@ -7000,8 +7032,22 @@ function currExamQuiz(units,allUnits,gid){
      translation رأسي يؤلمني) could sit as a second correct answer.
      Keep the French source and drop same-prompt entries. */
   poolFor=(items,fr)=>items.filter(x=>currPromptKey(x[0])!==currPromptKey(fr)).map(x=>x[1]);
- const push=(skill,q,correct,pool,why,passage,rankBalance)=>{const o=currOpts(correct,pool,rankBalance);
-  qs.push({skill,q,options:o,answer:o.indexOf(correct),why,...(passage?{passage}:{})})};
+ /* Exam audit (build 275): the same correct-answer text could be
+    dealt twice in one exam (p4 un livre=كتاب beside le livre=الكتاب,
+    m1 Quel âge as-tu / Tu as quel âge both كم عمرك؟ — 172/1500 p4
+    exams). push() now refuses a normalised answer already used in
+    this exam and returns false; every section below retries with
+    another item/type/direction, so composition stays 8+4+4+4.
+    noBal marks rank-balanced expression/dialogue items whose
+    options exerciseHTML must not pad (see there). */
+ const push=(skill,q,correct,pool,why,passage,rankBalance,noBal)=>{
+  const ak=currNormOpt(correct);
+  if(usedAns.has(ak))return false;
+  usedAns.add(ak);
+  const o=currOpts(correct,pool,rankBalance);
+  qs.push({skill,q,options:o,answer:o.indexOf(correct),why,
+   ...(passage?{passage}:{}),...(noBal?{noBalance:true}:{})});
+  return true};
  /* Exam audit: selection was fully deterministic — every retake of a
     term/full exam asked the identical 20 prompts (only option order
     changed), so answers could be memorised. Shuffle each unit queue
@@ -7013,48 +7059,83 @@ function currExamQuiz(units,allUnits,gid){
   return[null,turn]};
  const rndUnit=()=>Math.floor(Math.random()*units.length);
  const vq=queue(u=>u.vocab);
- let vturn=rndUnit();const addVocab=()=>{const[v,nx]=take(vq,vturn);vturn=nx;if(!v)return false;
-  push('vocab',`ما معنى «${v[0]}»؟`,v[1],poolFor(vocabItems,v[0]),`«${v[0]}» معناها ${v[1]}.`);return true};
+ let vturn=rndUnit();const addVocab=()=>{for(;;){const[v,nx]=take(vq,vturn);vturn=nx;
+   if(!v)return false;
+   if(push('vocab',`ما معنى «${v[0]}»؟`,v[1],poolFor(vocabItems,v[0]),`«${v[0]}» معناها ${v[1]}.`))return true}};
  for(let i=0;i<8;i++)addVocab();
- const gramStart=rndUnit(),gramType={};
- for(let i=0;i<4;i++){const ui=(gramStart+i)%units.length,u=units[ui],
-   others=allUnits.filter(x=>x!==u),
+ const gramStart=rndUnit(),gramType={},gramUsed=new Set();
+ for(let i=0;i<4;i++){const ui0=(gramStart+i)%units.length,u0=units[ui0],
    /* a revisited unit (2-unit term) flips question type, never repeats */
-   meaning=u.n in gramType?!gramType[u.n]:(gramType[u.n]=Math.random()<.5);
-  /* same sentence already asked as vocab: ask the rule instead,
-     and mark it used so expr/dialogue cannot ask it again below */
-  if(meaning&&used.has(currPromptKey(u.grammar[2])))meaning=false;
-  if(meaning){used.add(currPromptKey(u.grammar[2]));
-   push('grammar',`ما معنى جملة القاعدة «${u.grammar[2]}»؟`,u.grammar[3],
-   poolFor([...others.map(x=>[x.grammar[2],x.grammar[3]]),...dialItems,...exprItems],u.grammar[2]),
-   `القاعدة «${u.grammar[0]}»: ${u.grammar[1]}`,null,true)}
-  else push('grammar',`إيه الشرح الصح لقاعدة «${u.grammar[0]}»؟`,u.grammar[1],
-   others.map(x=>x.grammar[1]),`مثال: ${u.grammar[2]} — ${u.grammar[3]}`)}
+   pref=u0.n in gramType?!gramType[u0.n]:(gramType[u0.n]=Math.random()<.5),
+   tries=[[ui0,pref],[ui0,!pref]];
+  for(let k=1;k<units.length;k++)
+   tries.push([(ui0+k)%units.length,true],[(ui0+k)%units.length,false]);
+  for(const[ui,meaning0]of tries){const u=units[ui],
+    others=allUnits.filter(x=>x!==u);
+   let meaning=meaning0;
+   /* same sentence already asked as vocab: ask the rule instead,
+      and mark it used so expr/dialogue cannot ask it again below */
+   if(meaning&&used.has(currPromptKey(u.grammar[2])))meaning=false;
+   const gk=ui+(meaning?'m':'r');
+   if(gramUsed.has(gk))continue;
+   gramUsed.add(gk);
+   if(meaning){used.add(currPromptKey(u.grammar[2]));
+    if(push('grammar',`ما معنى جملة القاعدة «${u.grammar[2]}»؟`,u.grammar[3],
+     poolFor([...others.map(x=>[x.grammar[2],x.grammar[3]]),...dialItems,...exprItems],u.grammar[2]),
+     `القاعدة «${u.grammar[0]}»: ${u.grammar[1]}`,null,true))break}
+   else if(push('grammar',`إيه الشرح الصح لقاعدة «${u.grammar[0]}»؟`,u.grammar[1],
+     others.map(x=>x.grammar[1]),`مثال: ${u.grammar[2]} — ${u.grammar[3]}`))break}}
  const readUsedIdx={},seenPassage=new Set(),readStart=rndUnit();
- for(let i=0;i<4;i++){const u=units[(readStart+i)%units.length],r=currReading(u,gid),
-   fr=currSent(r.fr),ar=currSent(r.ar),
-   maxIdx=Math.min(fr.length,ar.length)-1,
-   usedIdx=readUsedIdx[u.n]=readUsedIdx[u.n]||new Set(),
-   candIdx=shuffle([...Array(maxIdx+1).keys()].filter(j=>j>0&&!usedIdx.has(j)&&!used.has(currPromptKey(fr[j])))),
-   idx=candIdx.length?candIdx[0]:Math.min(1,maxIdx),
-   passage=seenPassage.has(u.n)?null:r.fr;seenPassage.add(u.n);usedIdx.add(idx);
-  used.add(currPromptKey(fr[idx])); /* expr/dialogue below must not re-ask this sentence */
-  const pre=passage?'حسب النص':'حسب نفس النص اللي فوق';
-  if(i%2===0)push('reading',`${pre}، ما معنى «${fr[idx]}»؟`,ar[idx],
-   [...ar.filter((_,j)=>j!==idx),
-    ...units.filter(x=>x!==u).flatMap(x=>currSent(currReading(x,gid).ar))],
-   `في النص: ${fr[idx]} — ${ar[idx]}`,passage);
-  else push('reading',`${pre}، أي جملة فرنسية معناها «${ar[idx]}»؟`,fr[idx],
-   [...fr.filter((_,j)=>j!==idx),
-    ...units.filter(x=>x!==u).flatMap(x=>currSent(currReading(x,gid).fr))],
-   `في النص: ${fr[idx]} — ${ar[idx]}`,passage)}
+ for(let i=0;i<4;i++){let done=false;
+  for(let att=0;att<units.length&&!done;att++){
+   const u=units[(readStart+i+att)%units.length],r=currReading(u,gid),
+    fr=currSent(r.fr),ar=currSent(r.ar),
+    maxIdx=Math.min(fr.length,ar.length)-1,
+    usedIdx=readUsedIdx[u.n]=readUsedIdx[u.n]||new Set(),
+    candIdx=shuffle([...Array(maxIdx+1).keys()]
+     .filter(j=>j>0&&!usedIdx.has(j)&&!used.has(currPromptKey(fr[j]))));
+   if(!candIdx.length)candIdx.push(Math.min(1,maxIdx));
+   for(const idx of candIdx){
+    if(usedIdx.has(idx))continue;
+    /* preferred direction first; on a duplicate answer flip
+       direction, then sentence, then unit (passage/used marks
+       only land on the question actually pushed) */
+    for(const toAr of[i%2===0,i%2!==0]){
+     const passage=seenPassage.has(u.n)?null:r.fr,
+      pre=passage?'حسب النص':'حسب نفس النص اللي فوق',
+      ok=toAr?push('reading',`${pre}، ما معنى «${fr[idx]}»؟`,ar[idx],
+        [...ar.filter((_,j)=>j!==idx),
+         ...units.filter(x=>x!==u).flatMap(x=>currSent(currReading(x,gid).ar))],
+        `في النص: ${fr[idx]} — ${ar[idx]}`,passage)
+       :push('reading',`${pre}، أي جملة فرنسية معناها «${ar[idx]}»؟`,fr[idx],
+        [...fr.filter((_,j)=>j!==idx),
+         ...units.filter(x=>x!==u).flatMap(x=>currSent(currReading(x,gid).fr))],
+        `في النص: ${fr[idx]} — ${ar[idx]}`,passage);
+     if(ok){seenPassage.add(u.n);usedIdx.add(idx);
+      used.add(currPromptKey(fr[idx])); /* expr/dialogue below must not re-ask this sentence */
+      done=true;break}}
+    if(done)break}}}
+ /* Exam audit (build 275): expression answers are sentence-length
+    beside short vocab distractors (longest-picker 37.8%, p4 55%),
+    dialogue answers are short beside long grammar examples
+    (shortest-picker 29.1%). Rank-balance both, with length-aware
+    pools: expressions draw only expression translations (longer
+    candidates exist, same register); dialogue draws dialogue +
+    expressions + vocab + grammar examples (shorter candidates
+    exist; closest-length picking keeps vocab words out unless
+    nothing sentence-like is near). noBal: no tail padding on top. */
  const eq=queue(u=>u.expr||[]),dq=queue(u=>u.dialogue);
  let eturn=rndUnit(),dturn=rndUnit();
- for(let i=0;i<4;i++){if(i%2===0){const[v,nx]=take(eq,eturn);eturn=nx;
-    if(v)push('vocab',`ما معنى «${v[0]}»؟`,v[1],poolFor([...exprItems,...vocabItems],v[0]),`معناها: ${v[1]}`)}
-  else{const[d,nx]=take(dq,dturn);dturn=nx;
-    if(d)push('vocab',`ترجم: «${d[0]}»`,d[1],
-     poolFor([...dialItems,...allUnits.map(x=>[x.grammar[2],x.grammar[3]])],d[0]),`الترجمة: ${d[1]}`)}}
+ for(let i=0;i<4;i++){if(i%2===0){let ok=false;
+    while(!ok){const[v,nx]=take(eq,eturn);eturn=nx;if(!v)break;
+     ok=push('vocab',`ما معنى «${v[0]}»؟`,v[1],poolFor(exprItems,v[0]),
+      `معناها: ${v[1]}`,null,true,true)}}
+  else{let ok=false;
+    while(!ok){const[d,nx]=take(dq,dturn);dturn=nx;if(!d)break;
+     ok=push('vocab',`ترجم: «${d[0]}»`,d[1],
+      poolFor([...dialItems,...exprItems,...vocabItems,
+       ...allUnits.map(x=>[x.grammar[2],x.grammar[3]])],d[0]),
+      `الترجمة: ${d[1]}`,null,4.3,true)}}}
  while(qs.length<20&&addVocab()){}
  return qs.slice(0,20)}
 /* Person nouns in curricula teach both genders: common-gender as
