@@ -70,6 +70,10 @@ curricula; remaining measured: exam78 54, a few singletons.
 Build285 English completion misc: en2 cap 990 -> 1000 KB for 65
 exam/grammar/task strings (lazy English only). Long-string gap
 closed in every measured data file except 2 template fragments.
+Build286 English completion short strings: en2 cap 1000 -> 1040 KB
+for 735 short dialogue/quiz/gloss strings A1-C2 (lazy English only).
+English mode now covers long and short content strings in all stage
+units and curricula.
 Build276 broken-English round 6 (unbumped): en cap 5312 -> 5318 KB
 (+6 KB, the authorised maximum) for 17 complete retranslations of
 truncated 908-1100-char library texts; 31 long trap/grammar
@@ -109,7 +113,7 @@ CORE_CAP = 705 * KB  # build272 search audit: 700.7 KB (cap was 702 KB)
 DATA_CAP = 1900 * KB
 DATA_EXCEPTIONS = {
     "en.js": 5323 * KB,  # build276 round 6: 5317.7 KB after 17 complete library retranslations, partly funded by 31 tightened explanations; English-mode only (gzip ~1.71 MB) — split by level before growing
-    "en2.js": 1000 * KB,  # build283-285 English completion; build282 re-keys; build260 grammar/conjugation English re-keys (English-mode lazy only, never precached); cap was 552 KB
+    "en2.js": 1040 * KB,  # build283-286 English completion; build282 re-keys; build260 grammar/conjugation English re-keys (English-mode lazy only, never precached); cap was 552 KB
     "audio-map.js": 2120 * KB,  # build 177: 1914 KB (gzip ~665 KB)
 }
 # Cloudflare Pages free plan: 20,000 files per site, 25 MiB per file.
