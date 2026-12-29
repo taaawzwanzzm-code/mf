@@ -1,5 +1,5 @@
 'use strict';
-const MF_BUILD=268;
+const MF_BUILD=269;
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 /* Arabic text with French verb endings (-er/-ir/-re): isolate LTR so
@@ -6925,10 +6925,11 @@ function currExamQuiz(units,allUnits,gid){
      poolFor([...dialItems,...allUnits.map(x=>[x.grammar[2],x.grammar[3]])],d[0]),`الترجمة: ${d[1]}`)}}
  while(qs.length<20&&addVocab()){}
  return qs.slice(0,20)}
-/* Common-gender curricula nouns are written «le/la médecin» /
-   «un/une artiste» so both articles are learned; the vocab speaker
-   strips to the masculine form, the one with a recorded clip.
-   Exams ask meaning only, and currAmbiguous drops any masc/fem-only
+/* Person nouns in curricula teach both genders: common-gender as
+   «le/la médecin» / «un/une artiste», professions as a pair
+   «le directeur / la directrice». The vocab speaker strips either
+   form to the masculine, the one with a recorded clip. Exams ask
+   meaning only, and currAmbiguous drops any masc/fem-only
    distractor beside the combined answer. */
 const currTerm=(u,gid)=>u.term||(gid==='a1'?2:(u.n<=2?1:2));
 const MF_CURR_NOTE=g=>window.MF_CURR_NOTES?.[g]||'';
@@ -6986,7 +6987,7 @@ function viewCurricula(gid,unit){
    <h2 class="title big-title" dir="ltr">${esc(u.fr)}</h2><p class="muted">${esc(u.ar)} — بشرح أصلي من MF وصوت وامتحانات.</p>
    <div class="card curr-objectives"><h3>${icon('target','section-icon')} أهداف الوحدة</h3><ul>${(u.objectives||[]).map(o=>`<li>${esc(o)}</li>`).join('')}</ul></div>
    <h3>${icon('book','section-icon')} الدرس الأول: كلمات الوحدة (${u.vocab.length} كلمة)</h3>
-   <div class="curr-vocab">${u.vocab.map(v=>`<div class="curr-word"><strong dir="ltr">${esc(v[0])}</strong><span>${esc(v[1])}</span>${speakBtn(v[0].replace(/^(le|un)\/(?:la|une) /,'$1 '))}</div>`).join('')}</div>
+   <div class="curr-vocab">${u.vocab.map(v=>`<div class="curr-word"><strong dir="ltr">${esc(v[0])}</strong><span>${esc(v[1])}</span>${speakBtn(v[0].replace(/\/(?:la|une) | \/ .+$/g,' ').trim())}</div>`).join('')}</div>
    <h3>${icon('message','section-icon')} تعبيرات مهمة</h3>
    <div class="card">${(u.expr||[]).map(v=>`<p dir="ltr"><strong>${esc(v[0])}</strong> ${speakBtn(v[0])}</p><p class="muted">${esc(v[1])}</p>`).join('')}</div>
    <h3>${icon('blocks','section-icon')} الدرس الثاني: القاعدة — ${esc(u.grammar[0])}</h3>
