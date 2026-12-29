@@ -1,5 +1,5 @@
 'use strict';
-const MF_BUILD=262;
+const MF_BUILD=263;
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 /* Arabic text with French verb endings (-er/-ir/-re): isolate LTR so
@@ -2910,19 +2910,9 @@ function bigDictShard(prefix){
 /* build252 audit (sample 1,999 entries across all 368 shards + full
    corpus counts): raw POS codes (flex-verb/N/NP/LocN…) meant nothing
    to an Arabic learner — show Arabic labels, keep the code in title. */
-const BIG_POS_AR={noun:'اسم',N:'اسم',verb:'فعل',V:'فعل',adj:'صفة',Adj:'صفة',
- adv:'ظرف',Adv:'ظرف',prep:'حرف جر','prép':'حرف جر',prep_phrase:'عبارة بحرف جر',
- pron:'ضمير','pronom-pers':'ضمير شخصي','pronom-int':'ضمير استفهام',
- 'pronom-pos':'ضمير ملكية','loc-pronom':'عبارة ضميرية',det:'أداة تحديد',
- conj:'حرف ربط','loc-conj':'عبارة ربط',intj:'تعجب',interj:'تعجب',
- 'loc-interj':'عبارة تعجب',num:'عدد','adj-num':'عدد',article:'أداة تعريف',
- contraction:'صيغة مختصرة',particle:'أداة',phrase:'عبارة','loc-phr':'عبارة',
- loc:'عبارة',LocN:'عبارة اسمية',LocV:'عبارة فعلية',LocAdj:'عبارة وصفية',
- LocAdv:'عبارة ظرفية',name:'اسم علم',NP:'اسم علم',proverb:'مثل',
- prefix:'بادئة',suffix:'لاحقة','flex-suf':'لاحقة',infix:'حشو',
- interfix:'حشو',character:'حرف',symbol:'رمز',postp:'حرف جر لاحق',
- 'flex-verb':'صيغة فعل','flex-nom':'صيغة اسم','flex-adj':'صيغة صفة',
- 'flex-interj':'صيغة تعجب'};
+const BIG_POS_AR={};
+'noun,N=اسم;verb,V=فعل;adj,Adj=صفة;adv,Adv=ظرف;prep,prép=حرف جر;prep_phrase=عبارة بحرف جر;pron=ضمير;pronom-pers=ضمير شخصي;pronom-int=ضمير استفهام;loc-pronom=عبارة ضميرية;det=أداة تحديد;conj=حرف ربط;loc-conj=عبارة ربط;intj,interj,loc-interj=تعجب;num=عدد;article=أداة تعريف;contraction=صيغة مختصرة;particle=أداة;phrase,loc-phr,loc=عبارة;LocN=عبارة اسمية;LocV=عبارة فعلية;LocAdj=عبارة وصفية;LocAdv=عبارة ظرفية;name,NP=اسم علم;proverb=مثل;prefix=بادئة;suffix=لاحقة;character=حرف;flex-verb=صيغة فعل;flex-nom=صيغة اسم;flex-adj=صيغة صفة'
+ .split(';').forEach(x=>{const[k,v]=x.split('=');k.split(',').forEach(k2=>BIG_POS_AR[k2]=v)});
 /* build252: glosses are capped at 70 chars in the data (30.6% of all
    entries, 28.5% cut mid-word with no ellipsis), 6,171 contain raw
    HTML/entities (<ref></ref>, &rsquo;) that esc() showed literally,
@@ -2930,7 +2920,7 @@ const BIG_POS_AR={noun:'اسم',N:'اسم',verb:'فعل',V:'فعل',adj:'صفة'
 function bigGlossClean(g){
  if(!g)return '';
  let s=g.replace(/<ref[^>]*>.*?<\/ref>/gi,'').replace(/<[^>]+>/g,'')
-  .replace(/&rsquo;|&lsquo;|&#0?39;|&apos;/gi,"'")
+  .replace(/&[lr]squo;|&#0?39;|&apos;/gi,"'")
   .replace(/&quot;/gi,'"').replace(/&nbsp;/gi,' ')
   .replace(/&lt;/gi,'<').replace(/&gt;/gi,'>').replace(/&amp;/gi,'&')
   .replace(/^\(\s*['’]\s*\)\s*,\s*/,'').replace(/\s+/g,' ').trim();
@@ -2951,7 +2941,7 @@ function bigQuality(r,rawQ){
  let s=0;
  if(r.ipa)s+=3;
  if(r.pos)s+=2;
- const func=/^(pron|det|prep|prép|conj|article|particle|contraction|pronom)/.test(r.pos);
+ const func=/^(pron|det|prep|prép|conj|article|particle|contraction)/.test(r.pos);
  if(func&&r.exact)s+=5; /* exact le/la/des/ce beat lé/là/dés/cé */
  else if(func||/^(noun|N|verb|V|adj|Adj|adv|Adv|intj|num)$/.test(r.pos))s+=3;
  if(r.pos==='name'||r.pos==='NP')s-= /^[A-ZÀ-Þ]/.test(rawQ)?0:4;
@@ -2960,8 +2950,8 @@ function bigQuality(r,rawQ){
  if(!r.pos&&!r.ipa)s-=3;
  if(r.lemma&&!func)s-=2; /* inflection/variant: gloss+IPA are lemma's */
  if(!r.glossClean)s-=4;
- if(/^(Pluriel|Féminin|Masculin|Participe|Première|Deuxième|Troisième|Variante|Forme|Orthographe|plural of|feminine( singular| plural)? of|masculine( singular| plural)? of|inflection of|past participle of|present participle of)/i.test(r.gloss))s-=2;
- if(/obsolete spelling|misspelling|nonstandard|non-standard|Mauvaise orthographe|Graphie souvent|alternative spelling|alternative form/i.test(r.gloss))s-=5;
+ if(/^(plur|fémin|mascul|participe|première|deuxième|troisième|variante|forme|orthographe|feminine|masculine|inflection of|past participle|present participle)/i.test(r.gloss))s-=2;
+ if(/spelling|non-?standard|orthographe|graphie souvent|alternative form/i.test(r.gloss))s-=5;
  if(/commune|Nom de famille|Habitant/i.test(r.gloss))s-=3;
  if(/^[A-ZÀ-Þ]{2,}$/.test(r.form))s-=4; /* CHAT, DES, EST… */
  else if(/^[A-ZÀ-Þ]/.test(r.form)&&!/^[A-ZÀ-Þ]/.test(rawQ))s-=2;
@@ -2976,45 +2966,88 @@ function bigQuality(r,rawQ){
    The curriculum dictionary above covers these in Arabic, but the
    big-dictionary card must not teach the wrong sense/IPA. Small
    curated overrides in app code (data itself is not regenerated);
-   [form,pos,gloss,ipa,primarySenseBoost]. */
-const BIG_OVERRIDES={
- plus:[['plus','adv','more; (ne…plus) no longer','/plys/',1]],
- mais:[['mais','conj','but','/mɛ/',1]],
- fils:[['fils','noun','son','/fis/',1]],
- cours:[['cours','noun','lesson; course; class','/kuʁ/',1]],
- son:[['son','det','his/her/its (masculine singular)','/sɔ̃/',1]],
- le:[['le','article','the (masculine singular)','/lə/',1]],
- a:[['à','prep','to; at; in','/a/',1],
-    ['a','verb','has (il/elle a, from avoir)','/a/',1]],
- mon:[['mon','det','my (masculine singular)','/mɔ̃/',1]],
- mes:[['mes','det','my (plural)','/me/',1]],
- vers:[['vers','prep','towards; around (time)','/vɛʁ/',1]],
- pendant:[['pendant','prep','during; for','/pɑ̃.dɑ̃/',1]],
- partie:[['partie','noun','part; game, match','/paʁ.ti/',1]],
- est:[['est','verb','is (il/elle est, from être)','/ɛ/',1],
-    ['est','noun','east','/ɛst/',0]],
- y:[['y','pron','there; to it/them','/i/',1]],
- pas:[['pas','adv','not (ne…pas)','/pa/',1]],
- avant:[['avant','prep','before','/a.vɑ̃/',0]],
- en:[['en','pron','of it/them; from there','/ɑ̃/',0]],
- vol:[['vol','noun','theft; robbery','/vɔl/',0]],
- livre:[['livre','noun','pound (weight/currency)','/livʁ/',0]],
- droit:[['droit','adj','right; straight','/dʁwa/',0]],
- bien:[['bien','adv','well','/bjɛ̃/',0]],
- meme:[['même','adj','same','/mɛm/',1]],
- tout:[['tout','pron','everything; all','/tu/',0]],
- que:[['que','pron','that; which; what','/kə/',0]],
- ou:[['où','pron','where (relative)','/u/',0]],
- quand:[['quand','conj','when','/kɑ̃/',0]],
- /* build256: lès beat les, nous glossed 'I', ils glossed 'he',
-    ton glossed 'you', leur only 'they' in the merged data. */
- les:[['les','article','the (plural)','/le/',1]],
- nous:[['nous','pron','we; us','/nu/',1]],
- ils:[['ils','pron','they (masculine/mixed)','/il/',1]],
- ton:[['ton','det','your (masculine singular)','/tɔ̃/',1],
-      ['ton','noun','tone; pitch','/tɔ̃/',0]],
- leur:[['leur','det','their','/lœʁ/',1],
-       ['leur','pron','to them','/lœʁ/',0]]};
+   Lines: key|+pos|gloss|ipa (+ primary, - added sense;
+   form:pos when the form differs from the folded key).
+   build262 sample audit (493 core + 269 random-shard forms +
+   173 verb forms): vous=tu 'you singular', elles='she',
+   tes→tan, notre/votre=pronoun glosses, sa/ses IPA of son,
+   des/dès (dès gloss empty), va='version anglaise', lis/lu,
+   ayant→absenter, sens/somme/devant/mieux/partir ('to share'),
+   porte/marché=verb forms, midi=Midi region, seconde, con
+   (vulgar gloss first), devoir/argent/prix primary senses and
+   tour/manche/mode/poste/grève/baie/vase/été missing senses
+   were the egregious cases; one row per form in the data
+   (2,111,644 unique forms) drops every other sense. */
+const BIG_OVERRIDES=`plus|+adv|more; no longer|/plys/
+mais|+conj|but|/mɛ/
+fils|+noun|son|/fis/
+cours|+noun|lesson; course|/kuʁ/
+son|+det|his/her/its (m. sg.)|/sɔ̃/
+le|+article|the (m. sg.)|/lə/
+a|+à:prep|to; at; in|/a/
+a|+verb|has (from avoir)|/a/
+mon|+det|my (m. sg.)|/mɔ̃/
+mes|+det|my (plural)|/me/
+vers|+prep|towards; around|/vɛʁ/
+pendant|+prep|during; for|/pɑ̃.dɑ̃/
+partie|+noun|part; game|/paʁ.ti/
+est|+verb|is (from être)|/ɛ/
+est|-noun|east|/ɛst/
+y|+pron|there; to it/them|/i/
+pas|+adv|not (ne…pas)|/pa/
+avant|-prep|before|/a.vɑ̃/
+en|-pron|of it/them|/ɑ̃/
+vol|-noun|theft; robbery|/vɔl/
+livre|-noun|pound|/livʁ/
+droit|-adj|right; straight|/dʁwa/
+bien|-adv|well|/bjɛ̃/
+meme|+même:adj|same|/mɛm/
+tout|-pron|everything; all|/tu/
+que|-pron|that; which; what|/kə/
+ou|-où:pron|where (relative)|/u/
+quand|-conj|when|/kɑ̃/
+les|+article|the (plural)|/le/
+nous|+pron|we; us|/nu/
+ils|+pron|they (m./mixed)|/il/
+ton|+det|your (m. sg.)|/tɔ̃/
+ton|-noun|tone; pitch|/tɔ̃/
+leur|+det|their|/lœʁ/
+leur|-pron|to them|/lœʁ/
+vous|+pron|you (pl./formal)|/vu/
+elles|+pron|they (f.)|/ɛl/
+tes|+det|your (plural)|/te/
+notre|+det|our|/nɔtʁ/
+votre|+det|your (pl./formal)|/vɔtʁ/
+sa|+det|his/her/its (f. sg.)|/sa/
+ses|+det|his/her/its (plural)|/se/
+des|+article|some; of the (plural)|/de/
+des|+dès:prep|from; since|/dɛ/
+va|+verb|goes (from aller)|/va/
+lis|+verb|read (lire)|/li/
+lu|+verb|read (past part. of lire)|/ly/
+ayant|+verb|having|/ɛ.jɑ̃/
+sens|+noun|meaning; direction|/sɑ̃s/
+somme|+noun|sum; amount|/sɔm/
+devant|+prep|in front of|/də.vɑ̃/
+mieux|+adv|better|/mjø/
+partir|+verb|to leave|/paʁ.tiʁ/
+porte|+noun|door; gate|/pɔʁt/
+marche|+marché:noun|market|/maʁ.ʃe/
+midi|+noun|noon; midday|/mi.di/
+seconde|+noun|second (time)|/sə.ɡɔ̃d/
+question|+noun|question|/kɛs.tjɔ̃/
+con|+adj|stupid (vulgar)|/kɔ̃/
+devoir|+verb|must|/də.vwaʁ/
+argent|+noun|money; silver|/aʁ.ʒɑ̃/
+prix|+noun|price; prize|/pʁi/
+tour|-noun|turn; tour|/tuʁ/
+manche|-noun|handle (le manche)|/mɑ̃ʃ/
+mode|-noun|way; method|/mɔd/
+poste|-noun|job; post|/pɔst/
+greve|+grève:noun|strike|/ɡʁɛv/
+baie|+noun|bay; berry|/bɛ/
+vase|+noun|vase (le vase)|/vaz/
+ete|-été:verb|been (être)|/e.te/`;
 async function bigDictSearch(q){
  /* build244 audit: strip a leading article (le café, la voiture,
     l'école) — big-dict forms are bare, so those queries found 0.
@@ -3122,11 +3155,15 @@ async function bigDictSearch(q){
   const sub=await bigDictSearch(fq.slice(1));
   if(sub&&sub.rows.length){rows.push(...sub.rows);total+=sub.total}
  }
- if(BIG_OVERRIDES[fq])for(const[form,pos,gloss,ipa,boost]of BIG_OVERRIDES[fq]){
+ for(const l of BIG_OVERRIDES.split('\n')){
+  if(!l.startsWith(fq+'|'))continue;
+  const[pp,gloss,ipa]=l.slice(fq.length+1).split('|');
+  const[form,pos]=pp.slice(1).includes(':')
+   ?pp.slice(1).split(':'):[fq,pp.slice(1)];
   const r={form,lemma:'',pos,gloss,ipa,exact:true,
    rawExact:form.toLowerCase()===rawQ.toLowerCase()};
   r.glossClean=bigGlossClean(gloss);
-  r.quality=bigQuality(r,rawQ)+(boost?2:0);
+  r.quality=bigQuality(r,rawQ)+(pp[0]==='+'?3:0);
   rows.push(r);total++;
  }
  /* Dedupe: apostrophe-type duplicates (aujourd'hui/aujourd’hui,
@@ -3815,6 +3852,7 @@ function pronDigitWords(w){
  const hm=/^(\d{1,2})h(\d{1,2})?$/.exec(w);
  if(hm)return[...pronDigitWords(hm[1]),'heures',
   ...(hm[2]&&+hm[2]?pronDigitWords(String(+hm[2])):[])];
+ if(/^0\d/.test(w))return[...w].flatMap(pronDigitWords); /* phone: 06 = zéro six */
  const om=/^(\d+)(er|re|e|eme)$/.exec(w);
  if(om&&PRON_ORD[+om[1]])return PRON_ORD[+om[1]].split(' ');
  if(!/^\d+$/.test(w))return[w];
@@ -3826,19 +3864,21 @@ function pronDigitWords(w){
   return[...PRON_NUM[t].split(' '),...(u===1?['et','un']:[PRON_NUM[u]])]}
  if(n>100&&n<1000){const h=Math.floor(n/100),r=n%100;
   return[...(h>1?[PRON_NUM[h]]:[]),'cent',...(r?pronDigitWords(String(r)):[])]}
- if(n>=1000&&n<10000){const th=Math.floor(n/1000),r=n%1000; /* years: 2026 */
-  return[...(th>1?[PRON_NUM[th]]:[]),'mille',...(r?pronDigitWords(String(r)):[])]}
+ if(n>=1000&&n<1000000){const th=Math.floor(n/1000),r=n%1000; /* years, dix mille */
+  return[...(th>1?pronDigitWords(String(th)):[]),'mille',...(r?pronDigitWords(String(r)):[])]}
  return[w]}
 /* build244 audit: recognizer contractions of whole phrases
    (est-ce que -> "esque", il y a -> "ilya", je suis -> "jsuis")
    scored 50-89% despite being understood perfectly */
 const PRON_CONTRACT={esque:['est','ce','que'],ilya:['il','y','a'],
  jsuis:['je','suis'],quess:['qu','est','ce'],chais:['je','sais'],
+ silvousplait:['s','il','vous','plait'],jmappelle:['je','m','appelle'],
  keske:['qu','est','ce','que'],kes:['qu','est','ce']};
 const pronWords=x=>pronNorm(String(x||'')
   .replace(/(\d+),(\d+)\s*(?:€|euros?\b)/gi,'$1 euros $2') /* 2,50 € = deux euros cinquante */
   .replace(/(\d)[.,](\d)/g,'$1 virgule $2') /* 38,5 = trente-huit virgule cinq */
   .replace(/%/g,' pour cent ').replace(/€/g,' euros '))
+ .replace(/([a-z])(\d)/g,'$1 $2') /* B2 = b deux */
  .split(' ').filter(Boolean)
  .flatMap(w=>w.split("'").filter(Boolean))
  .flatMap(w=>PRON_CONTRACT[w]||[w]).flatMap(pronDigitWords);
@@ -3856,28 +3896,29 @@ function pronTokens(x){const out=[];
 /* Stage 59 accuracy: homophones the recognizer legitimately swaps, elision
    contractions (je suis heard as "jsuis"), and liaison merges (les amis
    heard as one token "lezami") must not be punished as wrong words. */
-const PRON_HOMO={a:'a',as:'a',est:'est',es:'est',son:'son',sont:'son',
- ce:'se',se:'se',ces:'ses',ses:'ses',cest:'ses',mais:'me',mes:'me',met:'me',
- ou:'ou',on:'on',ont:'on',peu:'pe',peut:'pe',
- la:'la',las:'la',leur:'leur',leurs:'leur',quand:'kan',quant:'kan',
- sans:'san',cent:'san',cents:'san',sang:'san',ver:'ver',vers:'ver',vert:'ver',verre:'ver',
+const PRON_HOMO={as:'a',es:'est',ai:'est',et:'est',sont:'son',
+ ce:'se',ces:'ses',cest:'ses',mes:'mais',met:'mais',
+ ont:'on',peut:'peu',
+ las:'la',leurs:'leur',quant:'quand',
+ quelle:'quel',quels:'quel',quelles:'quel',cette:'cet',sept:'cet',
+ cent:'sans',cents:'sans',sang:'sans',vert:'vers',verre:'vers',
  /* build244: vingt/vingts, cent/cents identical spoken (digit
     expansion yields vingts/cent, targets may write the other) */
- vingt:'vingt',vingts:'vingt',
+ vingts:'vingt',
  /* build254 audit (200-case simulation): common homophone swaps the
     recognizer makes that still cost a full word */
- veux:'veu',veut:'veu',peux:'pe',sais:'se2',sait:'se2',
- connais:'conne',connait:'conne',dans:'dan',dent:'dan',
- temps:'tan',tant:'tan',pret:'pre',pres:'pre',
- voix:'voi',voie:'voi',voit:'voi',fois:'foi',foie:'foi',foi:'foi',
- moi:'moi',mois:'moi',toi:'toi',toit:'toi',
- mer:'mer',mere:'mer',maire:'mer',pere:'pere',paire:'pere',pair:'pere',
- cours:'cour',court:'cour',cour:'cour',lit:'li',lis:'li',dit:'di',dis:'di',
- fait:'fet',fete:'fet',
+ veut:'veux',peux:'peu',sait:'sais',
+ connait:'connais',dent:'dans',
+ tant:'temps',pres:'pret',
+ voie:'voix',voit:'voix',foie:'fois',
+ mois:'moi',toit:'toi',
+ maire:'mere',paire:'pere',pair:'pere',
+ court:'cours',lis:'lit',dis:'dit',
+ fete:'fait',
  /* elided pronoun/article heard un-elided or vice versa
     (t'as for tu as, je aime for j'aime) */
- j:'je',je:'je',t:'tu',tu:'tu',m:'me',me:'me',s:'se',
- l:'le',le:'le',d:'de',de:'de',n:'ne',ne:'ne',qu:'que',que:'que',c:'se'};
+ j:'je',t:'tu',m:'me',s:'se',
+ l:'le',d:'de',n:'ne',qu:'que',c:'se'};
 const pronCanon=w=>PRON_HOMO[w]||w;
 function pronLev(a,b){const m=a.length,n=b.length;if(!m)return n;if(!n)return m;
  let prev=Array.from({length:n+1},(_,j)=>j);
@@ -3886,7 +3927,7 @@ function pronLev(a,b){const m=a.length,n=b.length;if(!m)return n;if(!n)return m;
   prev=cur}return prev[n]}
 function pronSim(w,sw){if(w===sw||pronCanon(w)===pronCanon(sw))return 1;
  /* silent final letters: petit/petite-style endings heard without them */
- const strip=x=>x.replace(/(e|es|s|t|d|x|ent)$/,'');
+ const strip=x=>x.replace(/(e|es|s|t|d|x|ent)+$/,'');
  if(strip(w)===strip(sw)&&strip(w).length>2)return .92;
  /* build254 audit: verb endings that sound alike — -er/-ez/-é
     (parler/parlez/parlé, accent already stripped to parle),
@@ -4027,6 +4068,12 @@ function pronSoundUnits(word){
  const take=(n,sound)=>{units.push({g:w.slice(i,i+n),s:sound});i+=n};
  while(i<w.length){
   const r=rest(),last=i===w.length-1;
+  /* verb 3pl -ent is silent (étaient, passent, mettent, viennent,
+     soient) — teaching it as nasal /ɑ̃/ was wrong in feedback+chips;
+     noun/adverb -ment and argent/présent keep the nasal below */
+  if(r==='ent'&&/(aient|[stn]{2}ent)$|^soient$/.test(w)){take(3,'/∅/');continue}
+  if(r==='ds'){take(2,'/∅/');continue} /* comprends, prends, poids */
+  if(r==='er'&&units.length>1&&!/^(super|hiver)$/.test(w)){take(2,'/e/');continue}
   if(r.startsWith('eau')){take(3,'/o/');continue}
   if(r.startsWith('oeu')){take(3,'/ø/');continue}
   if(/^(ain|ein|aim|eim)(?![aeiouyàâéèêîôùû])/.test(r)){take(3,'/ɛ̃/');continue}
@@ -4059,8 +4106,9 @@ function pronSoundUnits(word){
   const two=r.slice(0,2),after=r[2]||'';
   /* doubled consonant = one sound (bonne, terre, pomme, poisson);
      cc stays /ks/ via the single-letter rules (accès) */
-  if(two[0]===two[1]&&'bcdfglmnprstz'.includes(two[0])&&two!=='cc'){
-   take(2,{b:'/b/',d:'/d/',f:'/f/',g:'/g/',l:'/l/',m:'/m/',n:'/n/',
+  if(two[0]===two[1]&&'bcdfglmnprstz'.includes(two[0])
+   &&(two!=='cc'||!/[eiéèy]/.test(after))){
+   take(2,{b:'/b/',c:'/k/',d:'/d/',f:'/f/',g:'/g/',l:'/l/',m:'/m/',n:'/n/',
     p:'/p/',r:'/ʁ/',s:'/s/',t:'/t/',z:'/z/'}[two[0]]);continue}
   /* doubled n/m (bonne, femme, année) is oral, never nasal */
   const oralNext=/[aeiouyàâéèêîôùû]/.test(after)||after===two[1];
@@ -4094,6 +4142,9 @@ function pronSoundUnits(word){
   /* build254 audit: non-final x = /ks/ (texte, luxe, excellent) and
      q without u = /k/ (cinq, coq) — both fell through to a bare
      /x/ /q/ unit with no tip */
+  /* e in a closed syllable = /ɛ/ (merci, service, cette, question),
+     not the weak /ə/ of le/de/petit (consonant+liquid stays /ə/) */
+  if(c==='e'&&/^[bcdfglmnprstvzç]([bcdfghlmnpstvzç]|$)/.test(r.slice(1))){take(1,'/ɛ/');continue}
   if(c==='x'){take(1,'/ks/');continue}
   if(c==='q'){take(1,'/k/');continue}
   const single={a:'/a/',à:'/a/',â:'/a/',e:'/ə/',é:'/e/',è:'/ɛ/',ê:'/ɛ/',ë:'/ɛ/',
@@ -4102,7 +4153,7 @@ function pronSoundUnits(word){
   if(single){take(1,single);continue}
   take(1,'/'+c+'/')}
  return units.filter(u=>u.g!=="'")}
-const pronSoundEq=(a,b)=>a===b||([' /e/','/ɛ/','/ə/'].includes(' '+a)&&['/e/','/ɛ/','/ə/','/∅/'].includes(b));
+const pronSoundEq=(a,b)=>a===b||('/e/ /ɛ/ /ə/'.includes(a)&&'/e/ /ɛ/ /ə/ /∅/'.includes(b));
 function pronSoundHTML(target,said){
  const T=pronSoundUnits(target),S=pronSoundUnits(said||'');
  if(!T.length)return'';
@@ -4217,17 +4268,17 @@ function pronSaveScore(pct){const st=pronStats();st.attempts++;st.sum+=pct;
    save, lazy data, profile load) restores it instead of wiping the
    page back to "nothing happened" seconds after scoring. */
 const _lastPronResult={free:'',guidedKey:'',guided:'',lessonKey:'',lesson:''};
+const pronRingHTML=(pct,label)=>`<div class="pron-ring" role="img" aria-label="${label} ${pct} في المية">
+   <svg viewBox="0 0 84 84" aria-hidden="true"><circle class="pron-ring-bg" cx="42" cy="42" r="34"/>
+   <circle class="pron-ring-fg ${pct>=75?'is-good':pct>=50?'is-mid':'is-low'}" cx="42" cy="42" r="34"
+    stroke-dasharray="213.6" stroke-dashoffset="${(213.6*(1-pct/100)).toFixed(1)}"/></svg>
+   <strong>${pct}%</strong></div>`;
 function pronResultHTML(sc,said,conf){
  const{pct,words,missed,extra}=sc;
  const confNote=conf&&conf<0.5?' (سمعتك بصعوبة، قرّب من الميكروفون عشان النتيجة تبقى أدق)':'';
  const grade=pct>=90?'نطق ممتاز، واضح جدًا!':pct>=75?'نطق كويس قوي، قربت من الإتقان':pct>=55?'مفهوم، بس في كلمات محتاجة تدريب':pct>=35?'لسه صعب يتفهم — اسمع ببطء وكرر كلمة كلمة':'اسمع الجملة ببطء الأول وكررها حتة حتة';
- const ring=2*Math.PI*34;
  return `<div class="pron-result">
-  <div class="pron-ring" role="img" aria-label="نتيجة نطقك ${pct} في المية">
-   <svg viewBox="0 0 84 84" aria-hidden="true"><circle class="pron-ring-bg" cx="42" cy="42" r="34"/>
-   <circle class="pron-ring-fg ${pct>=75?'is-good':pct>=50?'is-mid':'is-low'}" cx="42" cy="42" r="34"
-    stroke-dasharray="${ring.toFixed(1)}" stroke-dashoffset="${(ring*(1-pct/100)).toFixed(1)}"/></svg>
-   <strong>${pct}%</strong></div>
+  ${pronRingHTML(pct,'نتيجة نطقك')}
   <div class="pron-detail"><h3>${grade}</h3>
    <p class="muted">سمعتك بتقول:${confNote}  <span class="fr" lang="fr">${esc(said)}</span></p>
    <p class="pron-words" lang="fr">${words.map((x,i)=>`${i&&!/[’'\-]$/.test(words[i-1].o||'')?' ':''}<span class="pron-word ${x.credit>=0.98?'is-ok':x.credit>0?'is-near':'is-miss'}" title="${x.credit>=0.98?'اتقالت صح':x.said?'اتسمعت: '+esc(x.said):'ما اتسمعتش'}">${esc(x.o||x.w)}</span>`).join('')}</p>
@@ -4306,6 +4357,7 @@ function lessonPronItems(lv,u){
    their accents (pronWords). Now: rarest/hardest first, examples
    keep accents, regexes exclude the false friends (oui, oin,
    bien/chien, ville/mille, oignon, orchestre/technique, bus/tous). */
+const PRON_LIA=/\b(les|des|nous|vous|ils|elles|mes|tes|ses|ces|deux|trois|mon|ton|son|un|en|on|grand|petit|très|trop|quand|comment|vingt|cent|plus)\s+([aeiouyàâéèêîôùûh][A-Za-zÀ-ÿœŒ'’-]*)/i;
 function lessonSounds(lv,u){
  const deep=deepUnit(lv,u.id);
  const lines=[...(u.dialogue||[]).map(d=>d.fr),
@@ -4331,7 +4383,7 @@ function lessonSounds(lv,u){
  defs.forEach(([name,re,tip,skip])=>{const w=has(re,skip);
   if(w)found[name]={name,tip,
    ex:w.replace(/[’'-]+$/,'').replace(/^./,c=>c.toLowerCase())}});
- const lia=lines.map(fr=>/\b(les|des|nous|vous|ils|elles|mes|tes|ses|ces|deux|trois|mon|ton|son|un|en|on)\s+([aeiouyàâéèêîôùûh][A-Za-zÀ-ÿœŒ'’-]*)/i.exec(fr)).find(Boolean);
+ const lia=lines.map(fr=>PRON_LIA.exec(fr)).find(Boolean);
  if(lia)found['ربط liaison']={name:'ربط liaison',
   tip:'آخر حرف صامت بيتنطق مع الكلمة اللي بعدها',
   ex:lia[1].toLowerCase()+' '+lia[2].toLowerCase()};
@@ -4350,15 +4402,15 @@ function lessonSounds(lv,u){
  return out.slice(0,5)}
 /* Difficult sounds in one guided sentence, for the focus chips. */
 function pronFocusSounds(fr){
- const want=['/ɲ/','/wɛ̃/','/œ̃/','/ɛ̃/','/ɑ̃/','/ɔ̃/','/y/','/ʒ/','/ʃ/',
-  '/wa/','/ɥ/','/ø/','/œ/','/sjɔ̃/','/ʁ/'];
+ const want=['/ɲ/','/ij/','/aj/','/ɛj/','/wɛ̃/','/œ̃/','/ɛ̃/','/ɑ̃/','/ɔ̃/','/y/','/ʒ/','/ʃ/',
+  '/wa/','/ɥi/','/ɥ/','/ø/','/œ/','/sjɔ̃/','/ʁ/','/e/','/ɛ/'];
  const found=new Map();
  for(const w of String(fr||'').split(/[^A-Za-zÀ-ÿœŒ'’-]+/).filter(Boolean))
   for(const u of pronSoundUnits(w))
    if(want.includes(u.s)&&!found.has(u.s))found.set(u.s,w.replace(/[’'-]+$/,''));
  const out=want.filter(s=>found.has(s)).slice(0,3)
   .map(s=>({name:s,tip:PRON_SOUND_TIPS[s]||'',ex:found.get(s)}));
- const lia=/\b(les|des|nous|vous|ils|elles|mes|tes|ses|ces|deux|trois|mon|ton|son|un|en|on)\s+([aeiouyàâéèêîôùûh][A-Za-zÀ-ÿœŒ'’-]*)/i.exec(fr||'');
+ const lia=PRON_LIA.exec(fr||'');
  if(lia)out.unshift({name:'ربط liaison',tip:'آخر حرف صامت بيتنطق مع الكلمة اللي بعدها',
   ex:lia[1].toLowerCase()+' '+lia[2].toLowerCase()});
  return out.slice(0,3)}
@@ -4540,14 +4592,9 @@ function freeResultHTML(sc,said,conf,typed){
  const ok=words.filter(x=>x.credit>=.98),near=words.filter(x=>x.credit>0&&x.credit<.98),
   unknown=words.filter(x=>!x.credit);
  const grade=pct>=90?'مفهوم وواضح جدًا':pct>=75?'مفهوم كويس':pct>=55?'جزء كبير اتفهم':pct>=35?'اتكلم أبطأ وقرّب من الميكروفون':'جرّب جملة قصيرة بصوت عالي';
- const ring=2*Math.PI*34;
  const chip=x=>`<span class="pron-focus-chip"><span class="fr" lang="fr">${esc(x.near||x.fr||x.w)}</span>${x.ar?`<small>${esc(x.ar)}</small>`:''}<button type="button" class="ac-btn pron-focus-play" data-act="play" data-speak="${esc(x.near||x.fr||x.w)}" aria-label="اسمع ${esc(x.near||x.fr||x.w)}" title="اسمع النطق الصح">${icon('play')}</button></span>`;
  return `<div class="pron-result">
-  <div class="pron-ring" role="img" aria-label="نسبة الكلمات المفهومة ${pct} في المية">
-   <svg viewBox="0 0 84 84" aria-hidden="true"><circle class="pron-ring-bg" cx="42" cy="42" r="34"/>
-   <circle class="pron-ring-fg ${pct>=75?'is-good':pct>=50?'is-mid':'is-low'}" cx="42" cy="42" r="34"
-    stroke-dasharray="${ring.toFixed(1)}" stroke-dashoffset="${(ring*(1-pct/100)).toFixed(1)}"/></svg>
-   <strong>${pct}%</strong></div>
+  ${pronRingHTML(pct,'نسبة الكلمات المفهومة')}
   <div class="pron-detail"><h3>${grade}</h3>
    <p class="muted">${typed?'كتبت':'سمعتك'}:${!typed&&conf&&conf<0.5?' (بصعوبة — قرّب من الميكروفون)':''}  <span class="fr" lang="fr">${esc(said)}</span></p>
    <p class="pron-words" lang="fr">${words.map(x=>`<span class="pron-word ${x.credit>=.98?'is-ok':x.credit>0?'is-near':'is-miss'}" title="${x.credit>=.98?'كلمة فرنساوي مفهومة':x.near?'قريبة من: '+esc(x.near):'مش موجودة في قاموس الموقع'}">${esc(x.w)}</span>`).join(' ')}</p>
@@ -4558,6 +4605,7 @@ function freeResultHTML(sc,said,conf,typed){
    <p class="muted pron-honest">النسبة على قد ما المتصفح فهم كلامك.</p>
   </div></div>`}
 
+const PRON_SKEL='<section class="skeleton-page" role="status" aria-label="بنجهّز جمل النطق"><div class="skeleton skeleton-title"></div><div class="skeleton skeleton-card"></div><p class="muted">بنجهّز جمل النطق…</p></section>';
 function viewPronunciation(modeArg){let sr=null;
  /* Stage 133: free mode lives in the hash (#/pronunciation/free) so a
     re-render/reload after scoring can never bounce back to guided. */
@@ -4577,9 +4625,9 @@ function viewPronunciation(modeArg){let sr=null;
   if(coreOk&&!deepOk)_pronDeepFailed[lv]=true;
   return coreOk};
  if(pronMode==='guided'&&!pronReady(level)){
-  main.innerHTML='<section class="skeleton-page" role="status" aria-label="بنجهّز جمل النطق"><div class="skeleton skeleton-title"></div><div class="skeleton skeleton-card"></div><p class="muted">بنجهّز جمل النطق…</p></section>';
+  main.innerHTML=PRON_SKEL;
   const hash=location.hash;pronLoad(level).then(ok=>{if(location.hash===hash&&ok)router()});return}
- if(!coreReady(level)){main.innerHTML='<section class="skeleton-page" role="status" aria-label="بنجهّز جمل النطق"><div class="skeleton skeleton-title"></div><div class="skeleton skeleton-card"></div><p class="muted">بنجهّز جمل النطق…</p></section>';
+ if(!coreReady(level)){main.innerHTML=PRON_SKEL;
   const hash=location.hash;loadCore(level).then(ok=>{if(location.hash===hash&&ok)router()});return}
  onRouteCleanup(()=>{try{if(sr&&sr._mfCancel)sr._mfCancel()}catch(e){}});
  main.innerHTML=`<h2 class="title">${icon('mic','section-icon')} تدريب النطق</h2>
