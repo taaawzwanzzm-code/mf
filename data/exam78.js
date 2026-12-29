@@ -7,7 +7,7 @@ window.MF_EXAM78={"A1": {"writing": [{"titleAr": "بطاقة دعوة", "promptF
 /* Stage 78 exam logic, lazy-loaded on exam routes only (see js/app.js
    bridge window.MF78). Document builders + production prompt/timer UI. */
 (function(){const{D,LEVELS,deepUnit,sample,shuffle,optsFor:optsFor78,esc,icon,DOC_LINES,
- listeningExercise,readingExercise,onRouteCleanup,beep,toast}=window.MF78||{};
+ listeningExercise,readingExercise,onRouteCleanup,beep,toast,currOpts}=window.MF78||{};
 const optsFor=optsFor78||((c,pool)=>shuffle([c,...sample([...new Set(pool)].filter(x=>x!==c),3)])); /* round29 length-similar distractors */
 const $=s=>document.querySelector(s);
 /* ===== Stage 78: DELF/DALF document-based listening + reading =====
@@ -121,15 +121,15 @@ function generatedListeningDocExercises(lv,docs){
   const i1=Math.floor(Math.random()*doc.length);
   const docAr=new Set(doc.map(l=>l[2]));
   const pool=[...new Set(otherLines.map(l=>l[2]))].filter(v=>!docAr.has(v));
-  const o1=optsFor(doc[i1][2],pool);
+  const o1=currOpts?currOpts(doc[i1][2],pool,true):optsFor(doc[i1][2],pool); /* stage308 rank-balanced */
   out.push({q:'اسمع الوثيقة كلها الأول، وبعدين اختار: إيه اللي اتقال فيها فعلًا؟',
-   options:o1,answer:o1.indexOf(doc[i1][2]),
+   options:o1,answer:o1.indexOf(doc[i1][2]),noBalance:!!currOpts,
    why:`اتقالت الجملة: «${doc[i1][1]}» ومعناها: ${doc[i1][2]}`,
    lv,skill:'listening',doc:doc.map(l=>l[1]),docPlays:2});
   const first=Math.random()<.5,target=first?doc[0]:doc[doc.length-1];
-  const o2=optsFor(target[1],[...new Set(doc.map(l=>l[1]))]);
+  const o2=currOpts?currOpts(target[1],[...new Set(doc.map(l=>l[1]))],true):optsFor(target[1],[...new Set(doc.map(l=>l[1]))]);
   out.push({q:`إيه ${first?'أول':'آخر'} جملة اتقالت في الوثيقة؟`,
-   options:o2,answer:o2.indexOf(target[1]),
+   options:o2,answer:o2.indexOf(target[1]),noBalance:!!currOpts,
    why:`${first?'أول':'آخر'} جملة كانت: «${target[1]}» (${target[2]})`,
    lv,skill:'listening',docRef:true,docPlays:2});
   const line=sample(doc,1)[0];

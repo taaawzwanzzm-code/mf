@@ -1,5 +1,5 @@
 'use strict';
-const MF_BUILD=307;
+const MF_BUILD=308;
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 /* Arabic text with French verb endings (-er/-ir/-re): isolate LTR so
@@ -1104,8 +1104,14 @@ function balanceOpts(options,answer,neutral){
  const target=1+Math.floor(Math.random()*options.length);
  if(target>rank){
   const pool=shuffle(cand.filter(i=>lens[i]<=cl));
+  /* Stage308: gentler distractor targets (cl..cl+2, was cl+2..cl+8)
+     — the old targets overcorrected authored listening (raw correct
+     longest 37%) into a shortest cue (27%); simulated on 72 authored
+     listening + 120 reading + 235 grammar + 828 bespoke + 216
+     reading-comp items, max picker 27.0% -> 26.3%, listening
+     shortest 27.0% -> 23.1%. */
   pool.slice(0,target-rank).forEach((idx,k)=>{
-   out[idx]=padOpt(out[idx],cl+2+Math.floor(Math.random()*7),k*3+1,neutral)});}
+   out[idx]=padOpt(out[idx],cl+Math.floor(Math.random()*3),k*3+1,neutral)});}
  else if(target<rank){
   const dl=lens.filter((l,i)=>i!==answer).sort((a,b)=>b-a);
   const lo=dl[target-1]+1,hi=target>=2?dl[target-2]:lo+8;
@@ -1851,9 +1857,13 @@ function listeningExercise(lv,used){const units=D[lv].units.filter(u=>{const d=d
  const all=units.flatMap(u=>deepUnit(lv,u.id).dialogue);
  const line=used?pickUnused(all,used,x=>x[1]):sample(all,1)[0];
  if(!line)return vocabExercise(lv);
- const opts=optsFor(line[2],all.map(d=>d[2]));
+ /* Stage308: rank-balanced options like vocab — optsFor+padding
+    left the correct meaning shortest often enough that a
+    shortest-picker scored 27-28% on listening (simulated section/
+    mixed/placement papers) vs 25% guessing. */
+ const opts=currOpts(line[2],all.map(d=>d[2]),true);
  return{q:'اسمع الجملة من غير ما تقراها، واختار معناها الصح:',options:opts,answer:opts.indexOf(line[2]),
-  why:`الجملة كانت: «${line[1]}» ومعناها: ${line[2]}`,lv,skill:'listening',audioText:line[1]}}
+  why:`الجملة كانت: «${line[1]}» ومعناها: ${line[2]}`,lv,skill:'listening',audioText:line[1],noBalance:true}}
 function readingExercise(lv,used){const u=used?pickUnused(D[lv].units,used,x=>x.id):sample(D[lv].units,1)[0];
  const deep=deepUnit(lv,u.id);
  const passage=(deep&&deep.reading&&deep.reading.t)||u.reading.fr;
@@ -2212,7 +2222,7 @@ function viewExam(lv){if(!D[lv])return view404();
     the listening/reading document questions above already carry
     their document/passage inside the exam. */
  const CONTEXT_Q=/في الحوار|حسب الحوار|الحوار بيقول|في القراءة|حسب القراءة|في النص|حسب النص|من النص|النص بيقول|في الدرس|حسب الدرس|في الوحدة|حسب الوحدة/;
- const bespoke=[];D[lv].units.forEach(u=>{(u.bespokeExercises||[]).forEach(e=>{if(e.options)bespoke.push(e)})});
+ const bespoke=[];D[lv].units.forEach(u=>{(u.bespokeExercises||[]).forEach(e=>{if(e.options&&e.options.length>=3)bespoke.push(e)})}); /* stage308: no 2-option true/false in the level exam (50% guess) */
  /* Exam audit: dedupe by prompt alone collapsed every generic
     «أي جملة صح؟» item (up to 34) into the last unit's one, shrinking
     the pool 96-120 -> 84-117 and biasing it. Dedupe by prompt+options,
@@ -7078,6 +7088,7 @@ const currOpts=(correct,pool,rankBalance)=>{
  for(let i=out.length-1;i>0;i--){const j=Math.random()*(i+1)|0;
   [out[i],out[j]]=[out[j],out[i]]}
  return out};
+if(window.MF78)window.MF78.currOpts=currOpts; /* stage308: exam78 rank-balances listening options */
 const currPromptKey=s=>String(s).toLowerCase().replace(/[.!?…]+$/,'').replace(/\.\.\.$/,'').trim();
 function currQuiz(u,count){
  const V=u.vocab,qs=[],used=new Set();
