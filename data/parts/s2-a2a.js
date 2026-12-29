@@ -100,7 +100,7 @@ exercises:[
 {q:'إزاي تقول «الاجتماع» بالفرنساوي؟',options:['le contrat','la réunion','le projet','l’horaire'],answer:1,why:'الاجتماع la réunion، أما العقد فهو le contrat.'},
 {q:'<span class="fr" lang="fr">Pendant que je ___, le directeur est entré.</span>',options:['travaillais','travaillait','travaille hier'],answer:0,why:'خلفية مستمرة: je travaillais، والحدث المفاجئ est entré.'},
 {q:'<span class="fr" lang="fr">Soudain, un client important ___.</span>',options:['téléphonait','a téléphoné','téléphonait toujours'],answer:1,why:'soudain حدث مفاجئ خلص: il a téléphoné.'},
-{q:'كلمة <span class="fr" lang="fr">ingénieur</span> مذكر ولا مؤنث؟',options:['مذكر','مؤنث'],answer:0,why:'بنقول l’ingénieur وأصله le، فهو مذكر.'},
+{q:'كلمة <span class="fr" lang="fr">ingénieur</span> مذكر ولا مؤنث؟',options:['مذكر','مؤنث'],answer:0,why:'بنقول un ingénieur للمذكر، وللمؤنث une ingénieure.'},
 {q:'في الحوار، العقد المعروض مدته قد إيه؟',options:['ست شهور','سنة','سنتين','تلات سنين'],answer:1,why:'قال: ils m’ont proposé un contrat d’un an.'},
 {q:'حسب القراءة، يوسف كان بيروح الشغل إزاي زمان؟',options:['بالعربية','مشي','بالأتوبيس','بالمترو'],answer:2,why:'النص بيقول: il prenait le bus كل يوم الصبح.'},
 {q:'أي جملة صح لحكاية عادة زمان؟',options:['Chaque matin, je arrivais à neuf heure.','Chaque matin, j’arrivais à neuf heures.','Chaque matin, j’arrive hier à neuf heures.'],answer:1,why:'عادة متكررة في الماضي بالـimparfait: j’arrivais.'},
