@@ -106,7 +106,8 @@ Stage296: auth.min cap 32 -> 33 KB for placement-merge fix + English
 welcome (lazy-loaded, never precached; gzip grows ~60 bytes).
 Stage301 strict audit: en2 cap 1060 -> 1070 KB for 55 English keys
 (placeholders/toasts/install help + mistranslated values).
-Stage313 English completion: en2 cap 1070 -> 1090 KB for 103 keys
+Stage314 English completion: en2 cap 1090 -> 1100 KB for 74 writing-
+checker keys (conv209 notes/warnings). Stage313: en2 cap 1070 -> 1090 KB for 103 keys
 (production-task objectives/UI + exam-format/timer texts that stayed
 Arabic in English mode; English-mode lazy only, never precached).
 Stage308 organised level sections: css cap 126 -> 128 KB, app.min
@@ -138,7 +139,7 @@ CORE_CAP = 710 * KB  # build272 search audit: 700.7 KB (cap was 702 KB)
 DATA_CAP = 1900 * KB
 DATA_EXCEPTIONS = {
     "en.js": 5331 * KB,  # build276 round 6: 5317.7 KB after 17 complete library retranslations, partly funded by 31 tightened explanations; English-mode only (gzip ~1.71 MB) — split by level before growing
-    "en2.js": 1090 * KB,  # stage313: +103 English keys (tasks84/exam78); stage301: +55 English keys (placeholders/toasts/install help that stayed Arabic, mistranslated values); build283-288 English completion (English-mode lazy only, never precached)
+    "en2.js": 1100 * KB,  # stage314: +74 writing-checker keys; stage313: +103 English keys (tasks84/exam78); stage301: +55 English keys (placeholders/toasts/install help that stayed Arabic, mistranslated values); build283-288 English completion (English-mode lazy only, never precached)
     "audio-map.js": 2120 * KB,  # build 177: 1914 KB (gzip ~665 KB)
 }
 # Cloudflare Pages free plan: 20,000 files per site, 25 MiB per file.
