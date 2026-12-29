@@ -212,7 +212,7 @@ window.MF_STAGE3=Object.assign(window.MF_STAGE3||{},{
 ],
 "reading":{
 "fr":"Voyager seul fait peur à beaucoup de gens, mais c’est souvent la plus belle des aventures. Quand on prépare son itinéraire, on apprend déjà la géographie et les traditions locales du pays. Sur place, on doit s’orienter, demander son chemin et parfois changer ses plans. Si le train est en retard, on découvre un village qu’on n’aurait jamais visité. Le décalage horaire fatigue le corps, mais l’esprit, lui, se réveille. Et au retour, on raconte des histoires que personne d’autre n’aurait pu vivre à notre place. Chaque voyage nous change un peu et nous rend plus ouverts.",
-"ar":"السفر لوحدك بيخوف ناس كتير، لكنه غالبًا أجمل مغامرة. لما بنجهز خط سيرنا، بنتعلم من بدري جغرافية البلد وتقاليدها المحلية. على الأرض، لازم نعرف طريقنا ونسأل عن الاتجاهات وأحيانًا نغيّر خططنا. لو القطر اتأخر، بنكتشف قرية عمرنا ما كنا هنزورها. فرق التوقيت بيتعب الجسم، لكن العقل بيصحى. وعند الرجوع، بنحكي حكايات محدش غيرنا كان يقدر يعيشها مكاننا. كل رحلة بتغيّرنا شوية وبتخلينا أكثر انفتاحًا."
+"ar":"السفر لوحدك بيخوف ناس كتير، لكنه غالبًا أجمل مغامرة. لما بنجهز خط سيرنا، بنتعلم من بدري جغرافية البلد وتقاليدها المحلية. ولما نوصل هناك، لازم نعرف طريقنا ونسأل عن الاتجاهات وأحيانًا نغيّر خططنا. لو القطر اتأخر، بنكتشف قرية عمرنا ما كنا هنزورها. فرق التوقيت بيتعب الجسم، لكن العقل بيصحى. وعند الرجوع، بنحكي حكايات محدش غيرنا كان يقدر يعيشها مكاننا. كل رحلة بتغيّرنا شوية وبتخلينا أكثر انفتاحًا."
 },
 "writing":{
 "prompt":"اكتب ٦ جمل بالفرنساوي عن رحلة نفسك تعملها لوحدك: هتروح فين، هتنام فين، وإيه اللي هيحصل لو الطيارة اتأخرت. استخدم أنواع si التلاتة أو اتنين منها على الأقل.",
@@ -366,7 +366,7 @@ window.MF_STAGE3=Object.assign(window.MF_STAGE3||{},{
 ],
 "reading":{
 "fr":"Trouver un logement dans une grande ville est souvent un parcours difficile. Les agences immobilières demandent beaucoup de documents : bulletins de salaire, garant, et un dépôt de garantie d’un mois de loyer. Pour les jeunes, la colocation est une bonne solution : on partage le loyer et les charges, et on ne vit pas seul. Avant de signer, il faut bien lire le contrat et faire l’état des lieux avec attention. Ce dont il faut se souvenir, c’est que chaque détail compte le jour du départ. Un logement, ce n’est pas seulement des murs : c’est le lieu où l’on construit sa vie.",
-"ar":"إيجاد سكن في مدينة كبيرة غالبًا رحلة صعبة. وكالات العقارات بتطلب مستندات كتير: مفردات مرتب، وضامن، ومبلغ تأمين بإيجار شهر. بالنسبة للشباب، السكن المشترك حل كويس: بنتقاسم الإيجار والمصاريف، ومبنعيشش لوحدنا. قبل التوقيع، لازم نقرأ العقد كويس ونعمل محضر المعاينة بانتباه. اللي لازم نفتكره إن كل تفصيلة بتفرق يوم المغادرة. السكن مش مجرد حيطان: ده المكان اللي بنبني فيه حياتنا."
+"ar":"إيجاد سكن في مدينة كبيرة غالبًا مشوار صعب. وكالات العقارات بتطلب مستندات كتير: مفردات مرتب، وضامن، ومبلغ تأمين بإيجار شهر. بالنسبة للشباب، السكن المشترك حل كويس: بنتقاسم الإيجار والمصاريف، ومبنعيشش لوحدنا. قبل التوقيع، لازم نقرأ العقد كويس ونعمل محضر المعاينة بانتباه. اللي لازم نفتكره إن كل تفصيلة بتفرق يوم المغادرة. السكن مش مجرد حيطان: ده المكان اللي بنبني فيه حياتنا."
 },
 "writing":{
 "prompt":"اكتب ٦ جمل بالفرنساوي عن السكن اللي بتحلم بيه أو سكنك الحالي: المساحة، الحي، والمميزات. استخدم dont وdans lequel / dans laquelle وce dont.",
