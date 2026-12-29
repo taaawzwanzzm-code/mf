@@ -1,7 +1,7 @@
 window.MF_FOUND35=window.MF_FOUND35||{};window.MF_FOUND35.C1={
 introTitle:"عبارات أكاديمية راقية",
 intro:[
-["Il convient de souligner que ce phénomène reste complexe.","لازم نأكّد إن الظاهرة دي لسه معقّدة."],
+["Il convient de souligner que ce phénomène reste complexe.","من المهم نأكّد إن الظاهرة دي لسه معقّدة."],
 ["Dans un premier temps, nous examinerons les causes du problème.","في الأول، هنبحث أسباب المشكلة."],
 ["En revanche, cette solution présente plusieurs limites.","في المقابل، الحل ده ليه حدود كتير."],
 ["Il est indéniable que les résultats ont progressé.","ما ينفعش ننكر إن النتائج اتحسّنت."],
@@ -9,7 +9,7 @@ intro:[
 ["Force est de constater que la situation a changé.","لازم نلاحظ إن الوضع اتغيّر."],
 ["Autrement dit, il faut repenser notre méthode.","بمعنى تاني، لازم نعيد التفكير في طريقتنا."],
 ["De surcroît, cette approche coûte moins cher.","وزيادة على كده، الطريقة دي تكلفتها أقل."],
-["En somme, les avantages l'emportent sur les inconvénients.","الخلاصة، المزايا أكتر من العيوب."],
+["En somme, les avantages l'emportent sur les inconvénients.","الخلاصة، كفة المزايا أرجح من العيوب."],
 ["Il s'agit moins d'un échec que d'un avertissement.","الموضوع مش فشل قد ما هو تحذير."],
 ["Cette hypothèse mérite d'être nuancée.","الفرضية دي محتاجة شوية تدقيق وتخفيف."],
 ["Tout bien considéré, la décision paraît justifiée.","بعد ما نفكّر في كل حاجة، القرار يبان مبرَّر."]
@@ -43,18 +43,18 @@ grammar:[
 {t:"Changer de registre : formel et familier (révision)",ta:"تبديل الأسلوب: رسمي وكلام صحاب",ex:"نفس المعنى ممكن يتقال برسمية شديدة في جواب رسمي، أو بخفة بين الصحاب، والغلط في الاختيار بيبان فورًا. راقب الضمير vous ولا tu، والكلمات زي veuillez في الرسمي وça te dit في كلام الصحاب.",examples:[
 ["Je vous prie d'agréer l'expression de mes salutations distinguées.","أرجو قبول خالص تحياتي. (خاتمة رسمية جدًا)"],
 ["Ça te dit, un café après le cours ?","إيه رأيك في قهوة بعد المحاضرة؟ (كلام صحاب)"],
-["Veuillez patienter un instant, s'il vous plaît.","من فضلك استنى لحظة. (رسمي ومهذّب)"]
+["Veuillez patienter un instant, s'il vous plaît.","يُرجى الانتظار لحظة. (رسمي ومهذّب)"]
 ],quiz:{q:"Dans un e-mail officiel, on écrit : « ___ »",o:["Salut, ça va ?","À plus !","Je vous remercie de votre réponse."],a:2,why:"الإيميل الرسمي محتاج vous وصياغة مهذّبة، أما salut وà plus فدول كلام صحاب ما ينفعوش هنا."}}
 ],
 conversation:{title:"نقاش أكاديمي عن الذكاء الاصطناعي في الجامعة",lines:[
-["Elle","Faut-il autoriser l'intelligence artificielle dans les travaux universitaires ?","هل لازم نسمح بالذكاء الاصطناعي في الشغل الجامعي؟"],
+["Elle","Faut-il autoriser l'intelligence artificielle dans les travaux universitaires ?","هل المفروض نسمح بالذكاء الاصطناعي في الشغل الجامعي؟"],
 ["Lui","À mon sens, l'interdire purement et simplement serait illusoire.","في رأيي، منعه تمامًا هيبقى وهم."],
-["Elle","Encore faut-il distinguer l'aide à la recherche de la rédaction déléguée.","بس لازم نفرّق بين المساعدة في البحث وبين إنك تسيب الكتابة كلها ليه."],
+["Elle","Encore faut-il distinguer l'aide à la recherche de la rédaction déléguée.","بس لازم نفرّق بين المساعدة في البحث وبين إن الكتابة تتساب كلها ليه."],
 ["Lui","Précisément : l'étudiant doit rester l'auteur de son raisonnement.","بالظبط: الطالب لازم يفضل هو صاحب التفكير."],
 ["Elle","Or, évaluer ce raisonnement devient difficile si l'outil masque les étapes.","لكن تقييم التفكير ده بيبقى صعب لو الأداة بتخفي الخطوات."],
-["Lui","Dès lors, il faudrait exiger une déclaration des usages et des brouillons.","يبقى لازم نطلب تصريح بالاستخدام والمسودات."],
+["Lui","Dès lors, il faudrait exiger une déclaration des usages et des brouillons.","يبقى لازم نطلب إقرارًا بالاستخدام والمسودات."],
 ["Elle","Cela étant, la transparence ne suffit pas sans formation à l'esprit critique.","ومع كده، الشفافية لوحدها ما تكفيش من غير تدريب على التفكير النقدي."],
-["Lui","Je vous l'accorde, quoique les programmes soient déjà surchargés.","أوافقك، رغم إن المناهج أصلًا مليانة على آخرها."],
+["Lui","Je vous l'accorde, quoique les programmes soient déjà surchargés.","أوافق حضرتك، رغم إن المناهج أصلًا مليانة على آخرها."],
 ["Elle","En somme, il s'agit moins d'interdire que d'encadrer.","الخلاصة، الموضوع مش منع قد ما هو تنظيم."],
 ["Lui","Tout bien considéré, voilà une position que je peux défendre.","بعد التفكير في كل حاجة، ده موقف أقدر أدافع عنه."]
 ]}
@@ -109,14 +109,14 @@ grammar:[
 ],
 conversation:{title:"مناظرة أدبية وسياسية بسخرية خفيفة",lines:[
 ["Elle","Interdire ce roman au nom de la morale, quelle belle preuve de confiance dans les lecteurs !","منع الرواية دي باسم الأخلاق، يا سلام على الثقة في القرّاء! (سخرية)"],
-["Lui","Vous confondez, me semble-t-il, protection du public et censure.","يبدو لي إنك بتخلطي بين حماية الجمهور والرقابة."],
+["Lui","Vous confondez, me semble-t-il, protection du public et censure.","يبدو لي إن حضرتك بتخلطي بين حماية الجمهور والرقابة."],
 ["Elle","À vrai dire, la frontière est commode : elle se déplace selon le pouvoir du moment.","بصراحة، الحد ده مريح: بيتحرك حسب السلطة اللي موجودة."],
 ["Lui","Reste à savoir si toute limite est pour autant illégitime.","لسه السؤال: هل أي حد يبقى بالضرورة غير مشروع؟"],
 ["Elle","Certes non, mais c'est là que le bât blesse : qui décide, et selon quels critères ?","أكيد لأ، بس هي دي نقطة الوجع: مين بيقرر وبأي معايير؟"],
 ["Lui","Le Parlement, en tout état de cause, plutôt que la rumeur des réseaux.","البرلمان، في كل الأحوال، أحسن من إشاعات السوشيال ميديا."],
 ["Elle","Voilà qui nous rassure : les débats y sont toujours d'une sérénité exemplaire.","ده بيطمنا فعلًا: النقاشات هناك دايمًا هادية بشكل مثالي. (سخرية)"],
-["Lui","Votre ironie est charmante, mais elle ne tient pas lieu d'argument.","سخريتك لطيفة، بس ما تحلّش محل الحُجّة."],
-["Elle","Autrement dit, vous préférez un argument sans esprit à un esprit sans argument.","بمعنى أدق، انت بتفضّل حُجّة من غير روح على روح من غير حُجّة."],
-["Lui","Ce n'est pas exactement ce que j'ai dit, et votre sourire en dit long sur votre mauvaise foi.","ده مش بالظبط اللي قلته، وابتسامتك دي بتقول كتير عن سوء نيتك."]
+["Lui","Votre ironie est charmante, mais elle ne tient pas lieu d'argument.","سخرية حضرتك لطيفة، بس ما تحلّش محل الحُجّة."],
+["Elle","Autrement dit, vous préférez un argument sans esprit à un esprit sans argument.","بمعنى أدق، حضرتك بتفضّل حُجّة من غير روح على روح من غير حُجّة."],
+["Lui","Ce n'est pas exactement ce que j'ai dit, et votre sourire en dit long sur votre mauvaise foi.","ده مش بالظبط اللي قلته، وابتسامة حضرتك بتقول كتير عن سوء النية."]
 ]}
 };

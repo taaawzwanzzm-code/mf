@@ -53,6 +53,16 @@ Build281 vocab/dialogue gloss corrections: en cap 5318 -> 5319 KB
 (lazy English only).
 Build282 dialogue/vocab alignment re-keys: en2 cap 561 -> 562 KB
 (20 bytes over after 67 Arabic key corrections; lazy English only).
+Build283 English completion B2: en2 cap 562 -> 655 KB for 430 complete
+translations of B2 stage-unit strings that showed Arabic in English
+mode (lazy English only, never precached; gzip grows ~30 KB).
+Build283 English completion C1: en2 cap 655 -> 750 KB for 433 more
+complete translations (C1 stage units; lazy English only).
+Build283 English completion C2: en2 cap 750 -> 850 KB for 464 more
+complete translations (C2 stage units; lazy English only). B2-C2
+stage-unit English gap closed: 1327 strings.
+Build283 library alignment re-keys: en cap 5319 -> 5323 KB (247 keys
+lengthened by Arabic corrections; lazy English only).
 Build276 broken-English round 6 (unbumped): en cap 5312 -> 5318 KB
 (+6 KB, the authorised maximum) for 17 complete retranslations of
 truncated 908-1100-char library texts; 31 long trap/grammar
@@ -91,8 +101,8 @@ CORE_CAP = 705 * KB  # build272 search audit: 700.7 KB (cap was 702 KB)
 # lazy giants below (both load on demand only, never on first paint).
 DATA_CAP = 1900 * KB
 DATA_EXCEPTIONS = {
-    "en.js": 5319 * KB,  # build276 round 6: 5317.7 KB after 17 complete library retranslations, partly funded by 31 tightened explanations; English-mode only (gzip ~1.71 MB) — split by level before growing
-    "en2.js": 562 * KB,  # build282 re-keys; build260 grammar/conjugation English re-keys (English-mode lazy only, never precached); cap was 552 KB
+    "en.js": 5323 * KB,  # build276 round 6: 5317.7 KB after 17 complete library retranslations, partly funded by 31 tightened explanations; English-mode only (gzip ~1.71 MB) — split by level before growing
+    "en2.js": 850 * KB,  # build283 B2+C1+C2 English completion; build282 re-keys; build260 grammar/conjugation English re-keys (English-mode lazy only, never precached); cap was 552 KB
     "audio-map.js": 2120 * KB,  # build 177: 1914 KB (gzip ~665 KB)
 }
 # Cloudflare Pages free plan: 20,000 files per site, 25 MiB per file.

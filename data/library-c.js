@@ -148,7 +148,7 @@ window.MF_LIBRARY=window.MF_LIBRARY||{};Object.assign(window.MF_LIBRARY,{
      ],
      [
       "Depuis quarante ans, elle disposait les nouveautés près de la vitrine, les classiques au fond, et les livres de poésie sur une table basse où la lumière du matin tombait en oblique. Les enfants du quartier y faisaient leurs devoirs, les étudiants y cherchaient un refuge, et les retraités y commentaient l'actualité sans jamais élever la voix.",
-      "منذ أربعين عامًا، كانت تضع الإصدارات الجديدة قرب الواجهة، والكلاسيكيات في العمق، وكتب الشعر على طاولة منخفضة يسقط عليها ضوء الصباح مائلًا. كان أطفال الحي يؤدون واجباتهم هناك، والطلاب يبحثون عن ملاذ، والمتقاعدون يعلّقون على الأخبار دون رفع أصواتهم أبدًا."
+      "منذ أربعين عامًا، كانت تضع الإصدارات الجديدة قرب الواجهة، والالكلاسيكيات في الخلف، وكتب الشعر على طاولة منخفضة يسقط عليها ضوء الصباح مائلًا. كان أطفال الحي يؤدون واجباتهم هناك، والطلاب يبحثون عن ملاذ، والمتقاعدون يعلّقون على الأخبار دون رفع أصواتهم أبدًا."
      ],
      [
       "Un jour de septembre, un jeune homme entra avec un manuscrit sous le bras et demanda, d'une voix mal assurée, si Madame Roche acceptait de le lire. Il s'appelait Sami, travaillait la nuit dans un entrepôt et écrivait le jour des histoires inspirées des voyageurs qu'il croisait à la gare.",
@@ -156,7 +156,7 @@ window.MF_LIBRARY=window.MF_LIBRARY||{};Object.assign(window.MF_LIBRARY,{
      ],
      [
       "Elle aurait pu refuser poliment, comme le font les libraires débordés, mais elle aperçut sur la première page une phrase qui la retint : « Ma mère gardait les clés des maisons que nous avions quittées. » Elle promit une réponse avant la fin du mois, sans rien garantir d'autre que son attention.",
-      "كان بوسعها أن ترفض بلطف كما يفعل بائعو الكتب المثقلون، لكنها لمحت في الصفحة الأولى جملة أوقفتها: «كانت أمي تحتفظ بمفاتيح البيوت التي غادرناها». وعدت برد قبل نهاية الشهر، دون أن تضمن شيئًا سوى انتباهها."
+      "كان بوسعها أن ترفض بلطف كما يفعل بائعو الكتب المثقلون، لكنها لمحت في الصفحة الأولى جملة استوقفتها: «كانت أمي تحتفظ بمفاتيح البيوت التي غادرناها». وعدت برد قبل نهاية الشهر، دون أن تضمن شيئًا سوى انتباهها."
      ],
      [
       "Le manuscrit racontait l'exil, les langues apprises à moitié, les repas où l'on rit trop fort pour ne pas pleurer. Madame Roche le lut en trois nuits, annotant les marges au crayon, tantôt émue, tantôt agacée par des longueurs qu'un écrivain plus expérimenté aurait évitées.",
@@ -168,7 +168,7 @@ window.MF_LIBRARY=window.MF_LIBRARY||{};Object.assign(window.MF_LIBRARY,{
      ],
      [
       "Pendant tout l'automne, ils se retrouvèrent le mardi après la fermeture, entre les piles de romans et l'odeur du papier. Elle lui apprit la patience des virgules, il lui fit découvrir des poètes qu'elle ignorait, et chacun, sans le dire, réparait une solitude ancienne.",
-      "طوال الخريف، التقيا كل ثلاثاء بعد الإغلاق، بين أكوام الروايات ورائحة الورق. علّمته صبر الفواصل، وعرّفها بشعراء كانت تجهلهم، وكان كل منهما، دون أن يقول، يرمّم وحدة قديمة."
+      "طوال الخريف، التقيا كل ثلاثاء بعد الإغلاق، بين أكوام الروايات ورائحة الورق. علّمته صبر وضع الفواصل، وعرّفها بشعراء كانت تجهلهم، وكان كل منهما، دون أن يقول، يرمّم وحدة قديمة."
      ],
      [
       "Au printemps, une petite maison d'édition accepta le manuscrit, à condition de changer le titre, jugé trop mélancolique. Sami hésita, puis choisit « Les clés de ma mère », titre que Madame Roche trouva simple, juste et impossible à oublier une fois entendu.",
@@ -712,7 +712,7 @@ window.MF_LIBRARY=window.MF_LIBRARY||{};Object.assign(window.MF_LIBRARY,{
      ],
      [
       "Ils commencèrent par le toit, sous la direction d'un charpentier du village qui avait connu leur grand-père et qui racontait, en travaillant, l'histoire des meuniers Kerbrat. Maël, qui n'avait pas tenu un marteau depuis vingt ans, découvrit une satisfaction étrange à réparer quelque chose de ses mains. Peu à peu, le moulin cessait d'être un problème pour redevenir une maison.",
-      "بدؤوا بالسقف بإشراف نجار من القرية عرف جدهم وكان يروي أثناء العمل تاريخ طحّاني كيربرا. اكتشف مائيل، الذي لم يمسك مطرقة منذ عشرين عامًا، رضًا غريبًا في إصلاح شيء بيديه. شيئًا فشيئًا كفّت الطاحونة عن كونها مشكلة لتعود بيتًا."
+      "بدؤوا بالسقف بإشراف نجار من القرية عرف جدهم وكان يروي أثناء العمل تاريخ طحّاني كيربرا. اكتشف مائيل، الذي لم يمسك مطرقة منذ عشرين عامًا، رضا غريبًا في إصلاح شيء بيديه. شيئًا فشيئًا كفّت الطاحونة عن كونها مشكلة لتعود بيتًا."
      ],
      [
       "Un soir de juillet, la fille de Maël, Lise, arriva avec un sac à dos et des questions plein la tête. Elle avait seize ans, l'âge des vérités qui dérangent, et elle demanda à son père pourquoi il ne parlait jamais de son enfance. Maël resta longtemps silencieux, puis raconta la peur des tempêtes, la fierté de voir les ailes tourner, et le jour où son père lui avait confié, sans un mot, la clé du moulin. Lise écouta, puis dit simplement : « Alors ce n'est pas qu'une charge, papa. » Cette phrase, venue d'une adolescente, fit plus que toutes les disputes de l'été.",
@@ -724,7 +724,7 @@ window.MF_LIBRARY=window.MF_LIBRARY||{};Object.assign(window.MF_LIBRARY,{
      ],
      [
       "Au milieu du mois d'août, une tempête d'une violence rare s'abattit sur la côte, arrachant des tuiles dans tout le village et couchant les blés mûrs. Les trois enfants veillèrent toute la nuit dans le moulin, écoutant les ailes gémir et les pierres tenir bon, comme leurs ancêtres l'avaient fait avant eux. Personne ne lui demanda ce qu'il voulait dire ; tous avaient compris que le moulin, une fois de plus, avait décidé pour eux, ou plutôt avec eux.",
-      "في منتصف أغسطس ضربت عاصفة نادرة العنف الساحل، مقتلعة قرميد القرية كلها ومُضجعة القمح الناضج. سهر الأبناء الثلاثة الليل كله في الطاحونة مصغين إلى الأجنحة تئن والحجارة تصمد كما فعل أسلافهم قبلهم. لم يسأله أحد ماذا يعني؛ فهم الجميع أن الطاحونة قررت مرة أخرى عنهم، أو بالأحرى معهم."
+      "في منتصف أغسطس ضربت عاصفة نادرة العنف الساحل، مقتلعةً قرميد القرية كله ومُضجعةً القمح الناضج. سهر الأبناء الثلاثة الليل كله في الطاحونة مصغين إلى الأجنحة تئن والحجارة تصمد كما فعل أسلافهم قبلهم. لم يسأله أحد ماذا يعني؛ فهم الجميع أن الطاحونة قررت مرة أخرى عنهم، أو بالأحرى معهم."
      ],
      [
       "La décision fut prise un soir de fin août, autour de la table de la cuisine, sans notaire ni discours. Le moulin deviendrait une coopérative : meunerie artisanale, ateliers pour les enfants, une petite salle où les anciens raconteraient l'histoire du village, et deux chambres pour les artistes de passage, parce que Soizic tenait à son rêve, même réduit. Ils signèrent le pacte sur une page de cahier, comme des enfants, puis ils burent un cidre à la mémoire de leur père, qui n'avait jamais su dire les choses autrement qu'en plantant, en réparant, en tenant bon.",
@@ -1367,7 +1367,7 @@ window.MF_LIBRARY=window.MF_LIBRARY||{};Object.assign(window.MF_LIBRARY,{
        "Ils détestaient le public"
       ],
       1,
-      "رموزهم احتاجت رمزًا متعلمًا."
+      "احتاجت رموزهم إلى مفتاح يُتعلَّم."
      ],
      [
       "Quel progrès fait le visiteur ?",
@@ -2010,7 +2010,7 @@ window.MF_LIBRARY=window.MF_LIBRARY||{};Object.assign(window.MF_LIBRARY,{
     "paras": [
      [
       "Le français est parlé, à des degrés divers, par plus de trois cents millions de personnes sur les cinq continents, ce qui en fait une langue véritablement mondiale. On le parle à Dakar et à Montréal, à Beyrouth et à Bruxelles, à Hanoï et à Port-au-Prince, avec des accents, des mots et des imaginaires différents. La Francophonie désigne à la fois cet espace linguistique et les institutions qui tentent de le faire vivre.",
-      "تُتحدث الفرنسية بدرجات مختلفة من أكثر من ثلاثمئة مليون شخص في القارات الخمس، ما يجعلها لغة عالمية حقًا. تُتحدث في داكار ومونتريال وبيروت وبروكسل وهانوي وبورت أو برانس بلهجات وكلمات ومخيالات مختلفة. تدل الفرنكوفونية في آن على هذا الفضاء اللغوي والمؤسسات التي تحاول إحياءه."
+      "يتحدث بالفرنسية بدرجات مختلفة أكثر من ثلاثمئة مليون شخص في القارات الخمس، ما يجعلها لغة عالمية حقًا. ويُتحدث بها في داكار ومونتريال وبيروت وبروكسل وهانوي وبورت أو برانس بلهجات وكلمات ومخيالات مختلفة. تدل الفرنكوفونية في آن على هذا الفضاء اللغوي والمؤسسات التي تحاول إحياءه."
      ],
      [
       "Le mot lui-même, inventé au dix-neuvième siècle par le géographe Onésime Reclus, a pris une dimension politique avec la création, en 1970, de l'Agence de coopération culturelle et technique, ancêtre de l'Organisation internationale de la Francophonie. Des chefs d'État et de gouvernement s'y retrouvent pour parler éducation, démocratie, économie et culture. Elle est moins un sommet qu'une multitude de liens, parfois fragiles, souvent joyeux.",
@@ -2275,7 +2275,7 @@ window.MF_LIBRARY=window.MF_LIBRARY||{};Object.assign(window.MF_LIBRARY,{
      ],
      [
       "Un jour, une compagnie pétrolière lui proposa une somme considérable pour cartographier un bassin sédimentaire prometteur. Elle refusa sans hésiter, non par posture, mais parce qu'elle savait ce que ses cartes serviraient à extraire et à brûler. Le refus fit quelque bruit dans son université, où certains la jugèrent naïve et d'autres, plus silencieusement, la remercièrent. Elle répondit aux journalistes par une phrase devenue célèbre : « Je dessine des mers disparues pour que les nôtres ne disparaissent pas. »",
-      "ذات يوم عرضت عليها شركة نفط مبلغًا معتبرًا لرسم حوض رسوبي واعد. رفضت دون تردد لا تظاهرًا بل لأنها عرفت ما ستخدم خرائطها لاستخراجه وحرقه. أثار الرفض ضجة في جامعتها حيث عدّها بعضهم ساذجة وشكرها آخرون بصمت أكثر. ردت على الصحفيين بجملة صارت شهيرة: «أرسم بحارًا مختفية كي لا تختفي بحارنا»."
+      "ذات يوم عرضت عليها شركة نفط مبلغًا معتبرًا لرسم حوض رسوبي واعد. رفضت دون تردد لا تظاهرًا بل لأنها عرفت ما ستُستخدَم خرائطها لاستخراجه وحرقه. أثار الرفض ضجة في جامعتها حيث عدّها بعضهم ساذجة وشكرها آخرون بصمت أكثر. ردت على الصحفيين بجملة صارت شهيرة: «أرسم بحارًا مختفية كي لا تختفي بحارنا»."
      ],
      [
       "Ce refus la conduisit, presque malgré elle, vers les débats publics sur le climat, où sa voix calme tranchait avec les polémiques. Elle y expliquait que la Terre avait déjà connu des mondes plus chauds, mais jamais un changement aussi rapide provoqué par une seule espèce. On l'écoutait parce qu'elle ne criait pas, et parce que ses cartes donnaient à voir ce que les chiffres seuls ne font pas ressentir.",
@@ -2366,7 +2366,7 @@ window.MF_LIBRARY=window.MF_LIBRARY||{};Object.assign(window.MF_LIBRARY,{
        "Elle déteste les cartes"
       ],
       1,
-      "ستخدم خرائطها للاستخراج والحرق."
+      "ستُستخدَم خرائطها للاستخراج والحرق."
      ],
      [
       "Que montre l'atlas ?",
@@ -2399,7 +2399,7 @@ window.MF_LIBRARY=window.MF_LIBRARY||{};Object.assign(window.MF_LIBRARY,{
     "paras": [
      [
       "Dans une ruelle de Besançon, capitale historique de l'horlogerie française, l'atelier de Samuel Weiss ne ressemblait à aucun autre. On n'y réparait pas les montres pour les faire repartir, du moins pas seulement ; on y accueillait les horloges arrêtées, celles que les familles apportaient après un deuil, un déménagement ou une rupture, en demandant, gênées, ce qu'il fallait en faire. Samuel écoutait, notait l'heure figée sur les aiguilles, puis demandait toujours : « Et vous, où en êtes-vous, depuis ? »",
-      "في زقاق ببيزانسون، عاصمة صناعة الساعات الفرنسية التاريخية، لم تشبه ورشة صموئيل فايس أي ورشة أخرى. لم تُصلح فيها الساعات لتعمل فقط؛ استُقبلت الساعات المتوقفة التي تجلبها العائلات بعد حداد أو انتقال أو انفصال سائلة بحرج ما يجب فعله بها. أصغى صموئيل ودوّن الساعة المجمدة على العقارب ثم سأل دائمًا: «وأنتم، أين وصلتم منذئذ؟»"
+      "في زقاق ببيزانسون، عاصمة صناعة الساعات الفرنسية التاريخية، لم تشبه ورشة صموئيل فايس أي ورشة أخرى. لم يكن إصلاح الساعات فيها لتعمل من جديد فحسب؛ استُقبلت الساعات المتوقفة التي تجلبها العائلات بعد حداد أو انتقال أو انفصال سائلة بحرج ما يجب فعله بها. أصغى صموئيل ودوّن الساعة المجمدة على العقارب ثم سأل دائمًا: «وأنتم، أين وصلتم منذئذ؟»"
      ],
      [
       "Il avait hérité l'atelier de son grand-père, horloger venu de Pologne entre les deux guerres, qui disait que le temps est la seule matière que l'on ne peut ni acheter ni revendre. Samuel, formé à la mécanique de précision, avait d'abord voulu moderniser, informatiser, rationaliser. Il avait gardé cette horloge telle quelle, pendant un an, avant de comprendre qu'il ne s'agissait pas de la réparer, mais de traverser ce qu'elle marquait.",
@@ -2407,7 +2407,7 @@ window.MF_LIBRARY=window.MF_LIBRARY||{};Object.assign(window.MF_LIBRARY,{
      ],
      [
       "Les clients arrivaient avec des objets chargés d'histoires : une montre de gousset ayant traversé deux guerres, un réveil d'enfant, une pendule de notaire qui avait sonné les heures d'un siècle de contrats. Samuel démontait, nettoyait, diagnostiquait, mais il ne remettait en marche qu'avec l'accord explicite des propriétaires. Cette lenteur, incongrue dans une époque pressée, attirait une clientèle fidèle et reconnaissante.",
-      "وصل الزبائن بأشياء مشحونة بالقصص: ساعة جيب عبرت حربين ومنبه طفل وساعة موثّق دقت ساعات قرن عقود. فكك صموئيل ونظف وشخّص لكنه لم يعيد التشغيل إلا بموافقة صريحة من المالكين. جذب هذا البطء الغريب في عصر متعجل زبائن أوفياء ممتنين."
+      "وصل الزبائن بأشياء مشحونة بالقصص: ساعة جيب عبرت حربين ومنبه طفل وساعة موثّق دقت ساعات قرن عقود. فكك صموئيل ونظف وشخّص لكنه لم يُعِد التشغيل إلا بموافقة صريحة من المالكين. جذب هذا البطء الغريب في عصر متعجل زبائن أوفياء ممتنين."
      ],
      [
       "Un matin, une femme d'une cinquantaine d'années apporta une montre-bracelet d'homme, arrêtée à 17 h 42. « C'est l'heure où il est parti, dit-elle simplement, sans préciser s'il s'agissait d'une mort ou d'un départ. » Samuel posa la montre sur un velours, l'examina longuement, puis proposa de la transformer en pendentif, aiguilles figées, mécanisme retiré et conservé à part. Elle pleura, puis rit, surprise de trouver, dans cette idée, une forme de liberté.",
@@ -2531,7 +2531,7 @@ window.MF_LIBRARY=window.MF_LIBRARY||{};Object.assign(window.MF_LIBRARY,{
     "paras": [
      [
       "Lorsque Awa revint à Dakar après dix ans passés à Paris, la ville lui sembla à la fois familière et étrangère, comme un visage aimé que le temps aurait redessiné. Les cars rapides peints de couleurs vives, l'odeur du poisson grillé près du port, la lumière crue sur les façades ocre : tout lui parlait, mais dans une langue qu'elle devait réapprendre. Elle était revenue pour une saison, disait-elle, le temps de régler la succession de sa grand-mère et de décider de la maison familiale du Plateau. Elle ignorait encore que certaines saisons durent toute une vie.",
-      "حين عادت آوا إلى داكار بعد عشر سنوات في باريس بدت المدينة مألوفة وغريبة معًا كوجه محبوب أعاد الزمن رسمه. الحافلات السريعة الملونة ورائحة السمك المشوي قرب الميناء والضوء القاسي على الواجهات المغرة: كل شيء خاطبها بلغة يجب إعادة تعلمها. عادت لموسم كما قالت، وقت تسوية تركة جدتها وقرار بيت العائلة في الهضبة. لم تعرف بعد أن بعض المواسم تدوم حياة كاملة."
+      "حين عادت آوا إلى داكار بعد عشر سنوات في باريس بدت المدينة مألوفة وغريبة معًا كوجه محبوب أعاد الزمن رسمه. الحافلات السريعة الملونة ورائحة السمك المشوي قرب الميناء والضوء القاسي على الواجهات المغرة: كل شيء خاطبها بلغة يجب إعادة تعلمها. عادت لموسم كما قالت، ريثما تسوّي تركة جدتها وتبتّ في أمر بيت العائلة في الهضبة. لم تعرف بعد أن بعض المواسم تدوم حياة كاملة."
      ],
      [
       "Sa grand-mère, Mame Diarra, avait été une figure du quartier, institutrice puis directrice d'école, connue pour sa bibliothèque ouverte à tous les enfants de la rue. La maison, vaste et un peu délabrée, sentait encore les livres, le thé à la menthe et la cire des meubles anciens. Elle comprit que vendre cette maison ne serait pas une simple transaction, mais une manière de rompre, ou de continuer, une histoire.",
@@ -2547,7 +2547,7 @@ window.MF_LIBRARY=window.MF_LIBRARY||{};Object.assign(window.MF_LIBRARY,{
      ],
      [
       "Un après-midi, des enfants du quartier frappèrent à la porte, demandant si la bibliothèque de Mame Diarra était encore ouverte. Awa, prise de court, les fit entrer, leur servit du jus de bissap et les regarda choisir des livres avec un sérieux qui la bouleversa. L'un d'eux, une fillette de neuf ans, lui demanda si elle allait rester, « parce que les livres ont besoin de quelqu'un ». Cette phrase, simple et redoutable, la poursuivit toute la nuit, bien plus que les arguments des cousins et les estimations des agents immobiliers.",
-      "ذات بعد ظهر طرق أطفال الحي الباب سائلين إن كانت مكتبة مام ديارا مفتوحة بعد. أدخلتهم آوا المفاجأة وقدّمت عصير كركديه وراقبتهم يختارون كتبًا بجدية هزّتها. سألتها طفلة في التاسعة إن كانت ستبقى «لأن الكتب تحتاج أحدًا». طاردتها الجملة البسيطة المخيفة الليل كله أكثر من حجج الأقارب وتقديرات الوكلاء."
+      "ذات يوم بعد الظهر طرق أطفال الحي الباب سائلين إن كانت مكتبة مام ديارا ما تزال مفتوحة. أدخلتهم آوا متفاجئة وقدّمت عصير كركديه وراقبتهم يختارون كتبًا بجدية هزّتها. سألتها طفلة في التاسعة إن كانت ستبقى «لأن الكتب تحتاج إلى أحد». ظلت تلك الجملة البسيطة المهيبة تطاردها الليل كله، أكثر من حجج الأقارب وتقديرات وكلاء العقارات."
      ],
      [
       "Elle décida de rouvrir la bibliothèque, d'abord deux après-midi par semaine, avec l'aide de bénévoles et d'une association de jeunes du quartier. Les livres anciens côtoyèrent des albums neufs, des manuels scolaires, des romans africains contemporains qu'elle fit venir de Paris. Awa découvrit que transmettre, dans sa propre langue d'enfance, lui procurait une joie qu'elle avait oubliée.",
@@ -2666,7 +2666,7 @@ window.MF_LIBRARY=window.MF_LIBRARY||{};Object.assign(window.MF_LIBRARY,{
     "paras": [
      [
       "Le théâtre des Amandiers allait fermer, et tout le monde le savait, sauf peut-être les affiches qui continuaient de promettre une saison prochaine. Faute de subventions, faute de public, faute, disait le directeur, d'une époque qui sache encore s'asseoir deux heures dans le noir pour écouter des mots. Hélène, la doyenne, âgée de soixante-dix-huit ans, y tenait le rôle principal avec une obstination qui forçait le respect.",
-      "كان مسرح اللوزيات سيغلق وعرف الجميع إلا ربما الملصقات التي واصلت وعد موسم مقبل. لقلة إعانات وجمهور وقلة عصر يعرف الجلوس ساعتين في الظلام لسماع كلمات كما قال المدير. أدت هيلين العميدة في الثامنة والسبعين الدور الرئيسي بعناد فرض الاحترام."
+      "كان مسرح اللوزيات سيغلق وعرف الجميع إلا ربما الملصقات التي واصلت الوعد بموسم مقبل. لقلة إعانات وجمهور وقلة عصر يعرف الجلوس ساعتين في الظلام لسماع كلمات كما قال المدير. أدت هيلين، العميدة البالغة ثمانية وسبعين عامًا الدور الرئيسي بعناد فرض الاحترام."
      ],
      [
       "Hélène avait débuté sur cette scène à dix-sept ans, dans un rôle de servante qu'elle jouait avec un accent que le metteur en scène avait mis des mois à corriger. Depuis, elle avait tout joué : les reines et les mendiantes, les amoureuses et les folles, en français, parfois en italien, une fois même en silence, dans une pièce sans paroles qui avait fait pleurer la critique. Elle répétait donc, chaque jour, avec une rigueur de jeune première.",
@@ -2802,7 +2802,7 @@ window.MF_LIBRARY=window.MF_LIBRARY||{};Object.assign(window.MF_LIBRARY,{
     "paras": [
      [
       "On l'appelait l'empire des marées, non par goût de la grandeur, mais parce que son territoire changeait deux fois par jour. À marée basse, la baie de Saint-Malo découvrait des kilomètres de sable et de rochers, des parcs à huîtres, des épaves anciennes et des chemins que seuls les initiés connaissaient. C'est dans cet empire instable que la famille Le Goff vivait depuis quatre générations, entre une maison de granit, un bateau de pêche et des secrets que la mer, parfois, rendait.",
-      "سُمي إمبراطورية المد والجزر لا حبًا بالعظمة بل لأن أرضه تغيرت مرتين يوميًا. عند الجزر كشف خليج سان مالو كيلومترات رمل وصخور ومزارع محار وحطامًا قديمًا ودروبًا يعرفها المطلعون فقط. في هذه الإمبراطورية غير المستقرة عاشت عائلة لو غوف منذ أربعة أجيال بين بيت غرانيت وقارب صيد وأسرار يعيدها البحر أحيانًا."
+      "سُمي إمبراطورية المد والجزر لا حبًا بالعظمة بل لأن أرضه تغيرت مرتين يوميًا. عند الجزر كشف خليج سان مالو كيلومترات من الرمل والصخور ومزارع محار وحطامًا قديمًا ودروبًا يعرفها المطلعون فقط. في هذه الإمبراطورية غير المستقرة عاشت عائلة لو غوف منذ أربعة أجيال بين بيت من الغرانيت وقارب صيد وأسرار يعيدها البحر أحيانًا."
      ],
      [
       "Le patriarche, Joseph Le Goff, quatre-vingt-dix ans, avait été pêcheur, sauveteur en mer, et, disait-on, contrebandier dans sa jeunesse, ce qu'il ne confirmait ni ne démentait jamais. Sa femme, Anna, tenait la maison et les comptes avec une rigueur qui avait traversé les crises, les tempêtes et les deuils. Leurs enfants s'étaient dispersés : Marie, médecin à Paris ; Paul, ingénieur à Nantes ; et Luc, le cadet, resté au village, pêcheur comme son père, mais dans un monde où le poisson se faisait rare et les normes, nombreuses. Le dimanche, lorsqu'ils se retrouvaient tous autour de la grande table, l'empire des marées semblait tenir encore, par la seule force des habitudes.",
@@ -2814,7 +2814,7 @@ window.MF_LIBRARY=window.MF_LIBRARY||{};Object.assign(window.MF_LIBRARY,{
      ],
      [
       "Le carnet racontait, d'une écriture serrée, des traversées nocturnes entre la Bretagne et les îles anglo-normandes, des passagers clandestins, des messages codés et des rendez-vous manqués. Joseph, alors âgé de vingt ans, avait fait passer des résistants, des aviateurs alliés, et aussi, semble-t-il, des marchandises moins avouables qui finançaient ces traversées. Les lettres, signées d'une main inconnue, parlaient d'une femme, Claire, restée à Jersey, et d'un enfant dont on ne savait presque rien. Marie lut ces pages à voix haute, un soir, pendant que la marée montait et que Joseph, les yeux fermés, écoutait son passé revenir comme une vague.",
-      "روى الدفتر بخط ضيق عبورات ليلية بين بريتاني وجزر القنال ومسافرين سريين ورسائل مشفرة ومواعيد فائتة. هرّب يوسف في العشرين مقاومين وطيارين حلفاء وأيضًا بضائع أقل قابلية للاعتراف موّلت العبورات. تحدثت الرسائل الموقعة بيد مجهولة عن امرأة كلير بقيت في جيرسي وطفل لا يُعرف عنه شيء تقريبًا. قرأت ماري الصفحات بصوت مرتفع ذات مساء بينما صعد المد وأصغى يوسف مغمض العينين لماضيه يعود كموجة."
+      "روى الدفتر بخط متقارب الحروف رحلات عبور ليلية بين بريتاني وجزر القنال ومسافرين سريين ورسائل مشفرة ومواعيد فائتة. كان يوسف، وهو في العشرين من عمره، قد هرّب مقاومين وطيارين حلفاء وأيضًا بضائع أقل قابلية للإعلان عنها كانت تموّل رحلات العبور. تحدثت الرسائل الموقعة بيد مجهولة عن امرأة اسمها كلير بقيت في جيرسي وطفل لا يُعرف عنه شيء تقريبًا. قرأت ماري الصفحات بصوت مرتفع ذات مساء بينما صعد المد وأصغى يوسف مغمض العينين إلى ماضيه وهو يعود كموجة."
      ],
      [
       "« Je n'ai pas été un héros, dit enfin Joseph, j'ai été un passeur. Parfois je sauvais, parfois je gagnais de l'argent, et souvent je ne savais pas moi-même où finissait l'un et où commençait l'autre. » Anna posa sa main sur la sienne, geste qui résumait soixante-dix ans de vie commune, et ajouta que Claire avait existé, qu'elle l'avait su dès le début, et qu'elle avait choisi, en connaissance de cause, de construire leur famille sans effacer cette histoire. Les enfants, stupéfaits, découvrirent que le silence de leurs parents n'était pas un mensonge, mais une manière de porter, ensemble, une vérité trop lourde pour les récits simples.",
@@ -2830,7 +2830,7 @@ window.MF_LIBRARY=window.MF_LIBRARY||{};Object.assign(window.MF_LIBRARY,{
      ],
      [
       "Joseph, malgré son âge, insista pour faire la traversée, lui qui n'avait pas pris la mer depuis dix ans. Le ferry, moderne et confortable, n'avait rien des bateaux de sa jeunesse, mais l'odeur du large, le vent et les cris des goélands lui rendirent, un instant, ses vingt ans. À l'arrivée, Margaret attendait sur le quai, tenant une photographie ancienne où l'on voyait Claire, jeune, souriant à côté d'un marin que personne, dans la famille, n'avait jamais vu sourire ainsi.",
-      "أصر يوسف رغم عمره على العبور هو الذي لم يركب البحر منذ عشر سنوات. لم تشبه العبارة الحديثة المريحة قوارب شبابه لكن رائحة العرض والريح وصيحات النوارس أعادت إليه لحظة عشرينه. عند الوصول انتظرت مارغريت على الرصيف ممسكة صورة قديمة تظهر كلير شابة تبتسم بجانب بحار لم يره أحد في العائلة يبتسم هكذا."
+      "أصر يوسف رغم عمره على القيام بالعبور، هو الذي لم يبحر منذ عشر سنوات. لم تشبه العبارة الحديثة المريحة قوارب شبابه لكن رائحة عرض البحر والريح وصيحات النوارس أعادت إليه للحظة شبابَه العشريني. عند الوصول انتظرت مارغريت على الرصيف ممسكة بصورة قديمة تظهر فيها كلير شابة تبتسم بجانب بحار لم يره أحد في العائلة يبتسم هكذا."
      ],
      [
       "La rencontre, dans une maison de pierre face au port, dura tout un après-midi, entre thé, photographies et récits croisés. Margaret raconta sa mère, couturière, résistante à sa manière, qui avait élevé seule son enfant en refusant la honte que l'époque voulait lui imposer. Anna, avec une dignité qui impressionna Margaret, dit que les vies ne se jugent pas à un seul matin, mais à ce que l'on construit ensuite, sans oublier. Les deux femmes, que tout aurait pu opposer, se prirent les mains par-dessus la table, et le silence qui suivit ressembla à une réconciliation.",
@@ -2858,7 +2858,7 @@ window.MF_LIBRARY=window.MF_LIBRARY||{};Object.assign(window.MF_LIBRARY,{
      ],
      [
       "Des années plus tard, une tempête semblable à celle qui avait révélé la cache frappa de nouveau la côte, arrachant des tuiles et inondant des caves. Luc, devenu grand-père à son tour, regarda la mer monter avec ses petits-enfants, sans peur excessive, en leur racontant l'histoire du passeur, de Claire, d'Anna et de Margaret. Il leur dit que l'empire des marées n'appartenait à personne, mais qu'il nous confiait, à chaque marée, une responsabilité : celle de transmettre ce que nous avons reçu, y compris les vérités inconfortables. Les enfants écoutaient, les bottes dans l'eau, et la mer, fidèle à son rythme, commençait déjà à se retirer, découvrant de nouveaux chemins.",
-      "بعد سنوات ضربت عاصفة تشبه التي كشفت المخبأ الساحل مجددًا مقتلعة قرميد ومغرقة أقبية. نظر لوك الذي صار جدًا بدوره البحر يصعد مع أحفاده دون خوف مفرط راويًا قصة مهرب العبور وكلير وآنا ومارغريت. قال إن إمبراطورية المد والجزر لا تخص أحدًا لكنها تئتمننا عند كل مد مسؤولية نقل ما تلقينا بما فيه حقائق مزعجة. أصغى الأطفال بأحذية في الماء وبدأ البحر الوفي لإيقاعه ينسحب كاشفًا دروبًا جديدة."
+      "بعد سنوات ضربت عاصفة تشبه تلك التي كشفت المخبأ الساحل مجددًا مقتلعةً قرميدًا ومغرقةً أقبية. نظر لوك، الذي صار جدًا بدوره، إلى البحر وهو يصعد، مع أحفاده دون خوف مفرط راويًا قصة مهرب العبور وكلير وآنا ومارغريت. قال إن إمبراطورية المد والجزر لا تخص أحدًا لكنها تأتمننا عند كل مد على مسؤولية نقل ما تلقيناه، بما فيه الحقائق المزعجة. أصغى الأطفال وأحذيتهم في الماء، وبدأ البحر، الوفي لإيقاعه، ينسحب كاشفًا دروبًا جديدة."
      ],
      [
       "Ainsi s'achève, sans vraiment s'achever, l'histoire des Le Goff et de leur empire instable. On continue, dans le village, de raconter les traversées nocturnes, mais on y ajoute désormais le nom de Claire, celui d'Anna, celui de Margaret, comme on ajoute des noms sur une carte que l'on corrige enfin. Les marées, elles, poursuivent leur œuvre indifférente et magnifique, couvrant et découvrant, reprenant et rendant. Et ceux qui vivent sur ces rivages savent, mieux que d'autres peut-être, que la fidélité ne consiste pas à empêcher la mer de monter, mais à savoir, lorsque l'eau se retire, quels chemins emprunter pour continuer, ensemble, vers l'autre rive.",
@@ -3099,7 +3099,7 @@ window.MF_LIBRARY=window.MF_LIBRARY||{};Object.assign(window.MF_LIBRARY,{
      [
       "Artiste",
       "Je me méfie du mot « instrument ». Un film ou un roman ne sert pas un drapeau, il le questionne parfois.",
-      "أحذر كلمة «أداة». فيلم أو رواية لا يخدم علمًا بل يسائله أحيانًا."
+      "أحذر كلمة «أداة». فيلم أو رواية لا يخدم رايةً بل يسائلها أحيانًا."
      ],
      [
       "Diplomate",
@@ -3114,12 +3114,12 @@ window.MF_LIBRARY=window.MF_LIBRARY||{};Object.assign(window.MF_LIBRARY,{
      [
       "Artiste",
       "Plus que jamais, comme lieux de rencontre réelle, à condition de ne pas y exporter seulement la capitale.",
-      "أكثر من أي وقت أماكن لقاء حقيقي بشرط عدم تصدير العاصمة فقط."
+      "أكثر من أي وقت، بوصفها أماكن لقاء حقيقي، بشرط ألا نصدّر إليها العاصمة فقط."
      ],
      [
       "Diplomate",
       "Nous apprenons à co-créer avec les scènes locales plutôt qu'à diffuser un catalogue.",
-      "نتعلم الإبداع المشترك مع المشاهد المحلية بدل نشر كتالوج."
+      "نتعلم الإبداع المشترك مع الساحات الفنية المحلية بدل نشر كتالوج."
      ],
      [
       "Animateur",
@@ -3129,17 +3129,17 @@ window.MF_LIBRARY=window.MF_LIBRARY||{};Object.assign(window.MF_LIBRARY,{
      [
       "Diplomate",
       "Elle est un lien, pas une propriété. Le français appartient à tous ceux qui le parlent.",
-      "رابط لا ملكية. الفرنسية تخص كل متحدثيها."
+      "هي رابط لا ملكية. الفرنسية تخص كل متحدثيها."
      ],
      [
       "Artiste",
       "À condition d'accepter ses accents, ses métissages, ses réinventions loin de Paris.",
-      "بشرط قبول لهجاتها واختلاطاتها وإعادة اختراعها بعيدًا عن باريس."
+      "بشرط قبول لهجاتها وتمازجها وإعادة اختراعها بعيدًا عن باريس."
      ],
      [
       "Animateur",
       "Le risque d'instrumentalisation demeure pourtant.",
-      "يبقى خطر التوظيف مع ذلك."
+      "يبقى خطر التوظيف الأداتي مع ذلك."
      ],
      [
       "Artiste",
@@ -3197,7 +3197,7 @@ window.MF_LIBRARY=window.MF_LIBRARY||{};Object.assign(window.MF_LIBRARY,{
        "Le drapeau"
       ],
       1,
-      "حريتها."
+      "ما يجعل الثقافة جذابة هو حريتها."
      ],
      [
       "Que faut-il co-créer ?",
@@ -3208,7 +3208,7 @@ window.MF_LIBRARY=window.MF_LIBRARY||{};Object.assign(window.MF_LIBRARY,{
        "Sans artistes"
       ],
       0,
-      "مع المشاهد المحلية."
+      "مع الساحات الفنية المحلية."
      ],
      [
       "Quelle diplomatie en conclusion ?",
@@ -3219,7 +3219,7 @@ window.MF_LIBRARY=window.MF_LIBRARY||{};Object.assign(window.MF_LIBRARY,{
        "De la force"
       ],
       1,
-      "دبلوماسية إصغاء."
+      "دبلوماسية تقوم على الإصغاء."
      ]
     ]
    },
@@ -3527,7 +3527,7 @@ window.MF_LIBRARY=window.MF_LIBRARY||{};Object.assign(window.MF_LIBRARY,{
      [
       "Architecte",
       "Respecter ne signifie pas imiter. Le pastiche est une forme de mensonge.",
-      "الاحترام لا يعني التقليد. المحاكاة شكل كذب."
+      "الاحترام لا يعني التقليد. المحاكاة شكل من الكذب."
      ],
      [
       "Journaliste",
@@ -3577,7 +3577,7 @@ window.MF_LIBRARY=window.MF_LIBRARY||{};Object.assign(window.MF_LIBRARY,{
      [
       "Journaliste",
       "La ville comme palimpseste, où chaque époque écrit sans raturer les précédentes.",
-      "المدينة كرقّ مخطوط تكتب فيه كل حقبة دون شطب السابقات."
+      "المدينة كلوح أُعيدت الكتابة عليه تكتب فيه كل حقبة دون شطب السابقات."
      ]
     ],
     "vocab": [
@@ -3620,7 +3620,7 @@ window.MF_LIBRARY=window.MF_LIBRARY||{};Object.assign(window.MF_LIBRARY,{
        "C'est moderne"
       ],
       1,
-      "المحاكاة شكل كذب."
+      "المحاكاة شكل من الكذب."
      ],
      [
       "Que devient un impératif écologique ?",
@@ -3642,7 +3642,7 @@ window.MF_LIBRARY=window.MF_LIBRARY||{};Object.assign(window.MF_LIBRARY,{
        "Un concours"
       ],
       1,
-      "المدينة كرقّ مخطوط."
+      "المدينة كلوح أُعيدت الكتابة عليه."
      ]
     ]
    },
@@ -3718,7 +3718,7 @@ window.MF_LIBRARY=window.MF_LIBRARY||{};Object.assign(window.MF_LIBRARY,{
      [
       "Ingénieure",
       "La circularité n'est pas une technique, c'est une manière de décider ce que nous voulons faire durer.",
-      "الدائرية ليست تقنية بل طريقة قرار ما نريد إدامته."
+      "الدائرية ليست تقنية بل طريقة لاتخاذ قرار بشأن ما نريد إدامته."
      ]
     ],
     "vocab": [
@@ -3783,7 +3783,7 @@ window.MF_LIBRARY=window.MF_LIBRARY||{};Object.assign(window.MF_LIBRARY,{
        "Un recyclage"
       ],
       1,
-      "طريقة قرار ما نريد إدامته."
+      "طريقة لاتخاذ قرار بشأن ما نريد إدامته."
      ]
     ]
    }
@@ -3795,7 +3795,7 @@ window.MF_LIBRARY=window.MF_LIBRARY||{};Object.assign(window.MF_LIBRARY,{
     "paras": [
      [
       "Rien ne nous est plus familier que notre propre conscience, et rien, pourtant, ne résiste davantage à l'explication. Je sais, sans avoir à le vérifier, ce que cela fait d'entendre une mélodie, de goûter un café, de redouter un examen. On peut cartographier des neurones, mesurer des influx, prédire des comportements, sans jamais, semble-t-il, toucher à ce que l'expérience a de subjectif. C'est ce fossé, entre le mécanisme et le vécu, que le philosophe David Chalmers a nommé le problème difficile de la conscience.",
-      "لا شيء أكثر ألفة من وعينا ولا شيء يقاوم الشرح أكثر. أعرف دون تحقق ما يعنيه سماع لحن وتذوق قهوة وخشية امتحان. يمكن رسم عصبونات وقياس تدفقات وتوقع سلوكيات دون لمس ما في التجربة من ذاتية. هذه الهوة بين الآلية والمعيش سماها الفيلسوف ديفيد تشالمرز مشكلة الوعي الصعبة."
+      "لا شيء أكثر ألفة من وعينا ولا شيء يقاوم الشرح أكثر. أعرف دون تحقق ما يعنيه سماع لحن وتذوق قهوة وخشية امتحان. يمكن رسم خريطة للعصبونات وقياس تدفقات وتوقع سلوكيات دون لمس ما في التجربة من ذاتية. هذه الهوة بين الآلية والتجربة المعيشة سماها الفيلسوف ديفيد تشالمرز مشكلة الوعي الصعبة."
      ],
      [
       "Les sciences cognitives, loin de renoncer, ont multiplié les approches pour apprivoiser ce mystère. L'imagerie cérébrale révèle des corrélations robustes entre certains états mentaux et l'activité de réseaux neuronaux précis. D'autres modèles insistent sur l'intégration de l'information, ou sur le rôle du corps et de l'environnement dans la cognition. Aucun, pourtant, ne fait encore consensus, et chacun éclaire une facette du phénomène sans l'épuiser.",
@@ -3907,7 +3907,7 @@ window.MF_LIBRARY=window.MF_LIBRARY||{};Object.assign(window.MF_LIBRARY,{
     "paras": [
      [
       "Toute civilisation est, au fond, une manière de capter, de transformer et de dépenser de l'énergie. Le feu, apprivoisé il y a des centaines de milliers d'années, a permis de cuire, de se chauffer, de fondre les métaux et de raconter des histoires le soir. Chaque transition énergétique a redessiné les rapports de pouvoir, les paysages et les imaginaires, bien au-delà de la seule technique. Comprendre l'énergie, c'est donc comprendre une part essentielle de l'histoire humaine.",
-      "كل حضارة في العمق طريقة التقاط طاقة وتحويلها وإنفاقها. سمحت النار المروضة منذ مئات آلاف السنين بالطهي والتدفئة وصهر المعادن ورواية قصص مساء. أعادت كل انتقالة طاقية رسم علاقات قوة ومناظر ومخيالات بعيدًا عن التقنية وحدها. فهم الطاقة إذن فهم جزء أساسي من التاريخ البشري."
+      "كل حضارة في العمق طريقة لالتقاط الطاقة وتحويلها وإنفاقها. سمحت النار المروضة منذ مئات آلاف السنين بالطهي والتدفئة وصهر المعادن ورواية قصص مساء. أعادت كل تحوّل طاقي رسم علاقات القوة والمناظر الطبيعية والمخيالات بعيدًا عن التقنية وحدها. فهم الطاقة إذن فهم جزء أساسي من التاريخ البشري."
      ],
      [
       "La révolution industrielle a franchi un seuil en puisant dans les stocks fossiles, charbon puis pétrole et gaz, accumulés pendant des millions d'années. En deux siècles, l'humanité a libéré une puissance sans précédent, multipliant la production, les transports et l'espérance de vie. Mais cette abondance a reposé sur un malentendu : traiter comme un revenu ce qui n'était qu'un capital, et rejeter dans l'atmosphère le dioxyde de carbone correspondant. Le changement climatique est, en ce sens, la facture différée d'une énergie trop bon marché, dont les coûts ont été externalisés vers l'avenir et vers les plus pauvres.",
@@ -3927,7 +3927,7 @@ window.MF_LIBRARY=window.MF_LIBRARY||{};Object.assign(window.MF_LIBRARY,{
      ],
      [
       "Les pays du Sud, qui ont le moins contribué au réchauffement, en subissent déjà les effets les plus rudes et réclament, à juste titre, les moyens de leur propre développement. Leur donner accès à une énergie propre et abordable n'est pas une charité, mais une condition de justice et de stabilité mondiale. Les transferts de technologie, les financements climatiques et l'annulation de certaines dettes font partie de cette équation. À l'inverse, imposer des normes sans moyens reviendrait à punir deux fois ceux qui ont le moins profité de l'ère fossile. L'énergie révèle ainsi, crûment, l'état de nos solidarités.",
-      "تتحمل بلدان الجنوب الأقل مساهمة في الاحترار أصلًا آثاره الأقسى وتطالب بحق بوسائل تنميتها. منحها طاقة نظيفة ميسورة ليس صدقة بل شرط عدالة واستقرار عالمي. نقل تقنية وتمويلات مناخ وإلغاء ديون معينة جزء معادلة. بالمقابل فرض معايير بلا وسائل عقاب مضاعف لمن استفادوا أقل من العصر الأحفوري. تكشف الطاقة هكذا بفظاظة حال تضامناتنا."
+      "تتحمل بلدان الجنوب الأقل مساهمة في الاحترار أصلًا آثاره الأقسى وتطالب بحق بوسائل تنميتها. منحها طاقة نظيفة ميسورة ليس صدقة بل شرط عدالة واستقرار عالمي. نقل تقنية وتمويلات مناخ وإلغاء ديون معينة جزء معادلة. بالمقابل فرض معايير بلا وسائل عقاب مضاعف لمن استفادوا أقل من العصر الأحفوري. تكشف الطاقة هكذا بفظاظة حال تضامننا."
      ],
      [
       "L'histoire des transitions énergétiques invite cependant à la patience autant qu'à l'urgence. Le charbon a mis un siècle à détrôner le bois, le pétrole plusieurs décennies à s'imposer, et les infrastructures d'aujourd'hui engagent des choix pour longtemps. Mais l'urgence climatique, elle, se compte en années, et chaque retard rend l'effort plus coûteux et plus injuste. Tenir ensemble ces deux temporalités, celle des systèmes et celle du climat, est le défi propre à notre génération. Il exige des dirigeants capables de penser au-delà des cycles électoraux, et des citoyens capables de soutenir des efforts dont ils ne verront pas tous les fruits.",
@@ -4011,7 +4011,7 @@ window.MF_LIBRARY=window.MF_LIBRARY||{};Object.assign(window.MF_LIBRARY,{
        "Les frontières"
       ],
       1,
-      "حال تضامناتنا."
+      "حال تضامننا."
      ]
     ]
    },
@@ -4021,11 +4021,11 @@ window.MF_LIBRARY=window.MF_LIBRARY||{};Object.assign(window.MF_LIBRARY,{
     "paras": [
      [
       "Au début du vingtième siècle, l'art européen connut une série de ruptures si rapides que les contemporains eurent le sentiment d'assister à la fin d'un monde. Le fauvisme libéra la couleur, le cubisme fractura la perspective, l'abstraction renonça à représenter, et Dada, né de l'horreur de la guerre, proclama l'absurdité de toutes les valeurs établies. Ces avant-gardes, terme militaire devenu esthétique, partageaient une conviction : l'art ne devait plus décorer le monde, mais le transformer, ou du moins le révéler. Leur violence formelle répondait à la violence réelle d'une époque de machines, de colonies et de massacres industriels.",
-      "في بداية القرن العشرين عرف الفن الأوروبي سلسلة قطيعات سريعة شعر معها المعاصرون بحضور نهاية عالم. حررت الوحشية اللون وكسرت التكعيبية المنظور وتخلت التجريدية عن التمثيل وأعلنت دادا المولودة من رعب الحرب عبث كل القيم القائمة. تقاسمت الطليعيات، مصطلح عسكري صار جماليًا، اقتناعًا: يجب ألا يزين الفن العالم بل يحوّله أو يكشفه على الأقل. رد عنفها الشكلي على عنف عصر آلات ومستعمرات ومذابح صناعية الحقيقي."
+      "في بداية القرن العشرين عرف الفن الأوروبي سلسلة من القطائع السريعة شعر معاصروها معها بأنهم يشهدون نهاية عالم. حررت الوحشية اللون وكسرت التكعيبية المنظور وتخلت التجريدية عن التمثيل وأعلنت دادا المولودة من رعب الحرب عبث كل القيم القائمة. تقاسمت الطليعيات، وهي مصطلح عسكري أصبح جماليًا، قناعةً: يجب ألا يزين الفن العالم بل يحوّله أو يكشفه على الأقل. وكان عنفها الشكلي ردًا على العنف الحقيقي لعصر الآلات والمستعمرات والمذابح الصناعية."
      ],
      [
       "Paris fut, pendant quelques décennies, la capitale de ces révolutions, attirant des artistes venus d'Espagne, de Russie, d'Afrique, des Amériques et d'Asie. Picasso, Braque, Matisse, Brancusi, Modigliani y croisèrent des poètes, des marchands, des collectionneurs et des critiques qui inventaient, ensemble, un nouvel écosystème de l'art. Mais cette centralité parisienne doit être relue aujourd'hui à la lumière de ses angles morts : l'appropriation des arts africains, qualifiés alors de primitifs, la marginalisation des femmes artistes, le mépris des cultures populaires. L'histoire des avant-gardes est aussi une histoire de dettes non reconnues.",
-      "كانت باريس عقودًا عاصمة الثورات جاذبة فنانين من إسبانيا وروسيا وأفريقيا والأمريكتين وآسيا. تقاطع فيها بيكاسو وبراك وماتيس وبرانكوزي وموديلياني مع شعراء وتجار وجامعين ونقاد اخترعوا معًا نظام فن بيئي جديدًا. لكن يجب إعادة قراءة مركزية باريس اليوم بضوء زواياها العمياء: تملك فنون أفريقية سُميت بدائية وتهميش فنانات واحتقار ثقافات شعبية. تاريخ الطليعيات أيضًا تاريخ ديون غير معترف بها."
+      "كانت باريس عقودًا عاصمة الثورات جاذبة فنانين من إسبانيا وروسيا وأفريقيا والأمريكتين وآسيا. تقاطع فيها بيكاسو وبراك وماتيس وبرانكوزي وموديلياني مع شعراء وتجار وجامعين ونقاد اخترعوا معًا نظام فن بيئي جديدًا. لكن يجب إعادة قراءة مركزية باريس اليوم بضوء زواياها العمياء: الاستيلاء على الفنون الأفريقية سُميت بدائية وتهميش فنانات واحتقار ثقافات شعبية. تاريخ الطليعيات أيضًا تاريخ ديون غير معترف بها."
      ],
      [
       "Le surréalisme, né en 1924 sous la plume d'André Breton, tenta de réconcilier l'art et la révolution, le rêve et l'action. En explorant l'inconscient, l'écriture automatique, le hasard objectif, il ouvrit des territoires que la raison seule ne cartographiait pas. Le surréalisme survécut à ses manifestes parce qu'il répondait à un besoin durable : réenchanter un monde désenchanté par la technique et la guerre.",
@@ -4037,7 +4037,7 @@ window.MF_LIBRARY=window.MF_LIBRARY||{};Object.assign(window.MF_LIBRARY,{
      ],
      [
       "Les avant-gardes des années soixante et soixante-dix déplacèrent encore les frontières, en sortant des musées, en impliquant le corps, la rue, le politique. L'art conceptuel, la performance, le land art, les pratiques féministes contestèrent l'objet, l'auteur, le spectateur passif. Ils posèrent aussi une question qui nous hante encore : à force de tout contester, l'avant-garde ne devient-elle pas une institution comme les autres, avec ses codes, ses prix et ses exclusions ?",
-      "نقلت طليعيات الستينيات والسبعينيات الحدود مجددًا بالخروج من المتاحف وإشراك الجسد والشارع والسياسة. نازع الفن المفاهيمي والأداء وفن الأرض والممارسات النسوية الشيء والمؤلف والمشاهد السلبي. طرحت أيضًا سؤالًا يطاردنا: بكثرة منازعة كل شيء ألا تصبح الطليعة مؤسسة كغيرها برموزها وجوائزها وإقصاءاتها؟"
+      "نقلت طليعيات الستينيات والسبعينيات الحدود مجددًا بالخروج من المتاحف وإشراك الجسد والشارع والسياسة. اعترض الفن المفاهيمي والأداء وفن الأرض والممارسات النسوية على الشيء الفني والمؤلف والمشاهد السلبي. طرحت أيضًا سؤالًا يطاردنا: من فرط الاعتراض على كل شيء، ألا تصبح الطليعة مؤسسة كغيرها، بقواعدها وجوائزها وإقصاءاتها؟"
      ],
      [
       "Aujourd'hui, l'art contemporain est mondial, polycentrique, et traversé par des questions que les avant-gardes historiques n'avaient qu'effleurées : décolonisation des musées, restitution des œuvres pillées, place des artistes du Sud, art et climat, art et intelligence artificielle. Les biennales, de Dakar à Sharjah, de São Paulo à Gwangju, dessinent une cartographie où Paris et New York ne sont plus que deux nœuds parmi d'autres. Cette pluralité est une chance, à condition qu'elle ne se réduise pas à une diversification de façade du même marché. Le défi est de construire des institutions, des critiques et des publics dans chaque contexte, sans renoncer au dialogue entre eux.",
@@ -4115,7 +4115,7 @@ window.MF_LIBRARY=window.MF_LIBRARY||{};Object.assign(window.MF_LIBRARY,{
        "Les affiches"
       ],
       1,
-      "تملك فنون أفريقية وتهميش نساء."
+      "الاستيلاء على الفنون الأفريقية وتهميش نساء."
      ],
      [
       "Que lèguent les avant-gardes ?",
@@ -4136,7 +4136,7 @@ window.MF_LIBRARY=window.MF_LIBRARY||{};Object.assign(window.MF_LIBRARY,{
     "paras": [
      [
       "Longtemps, la littérature en français a été racontée comme une histoire centrée sur Paris, ses éditeurs, ses prix, ses académies. Les écrivains venus d'ailleurs, du Québec, du Maghreb, des Antilles, d'Afrique subsaharienne ou du Liban, y occupaient une place ambiguë, célébrés comme des voix de la diversité, mais rarement comme des centres de gravité. Le manifeste « Pour une littérature-monde en français », publié en 2007 par une quarantaine d'écrivains, a contesté cette géographie héritée de l'empire colonial. Il réclamait que la langue française soit reconnue comme l'affaire de tous ceux qui l'écrivent, où qu'ils vivent, et que les littératures francophones cessent d'être traitées en périphérie.",
-      "رُوي الأدب بالفرنسية طويلًا قصة متمركزة حول باريس وناشريها وجوائزها وأكاديمياتها. احتل كتّاب من أماكن أخرى كيبيك والمغرب والأنتيل وأفريقيا جنوب الصحراء ولبنان مكانًا ملتبسًا محتفلًا بهم أصوات تنوع نادرًا مراكز ثقل. نازع بيان «من أجل أدب عالم بالفرنسية» المنشور 2007 من نحو أربعين كاتبًا جغرافيا موروثة عن إمبراطورية استعمارية. طالب الاعتراف بالفرنسية شأن كل كاتبيها أينما عاشوا وتوقف معاملة آداب فرنكوفونية طرفًا."
+      "رُويت حكاية الأدب بالفرنسية طويلًا بوصفها قصة متمركزة حول باريس وناشريها وجوائزها وأكاديمياتها. احتل كتّاب قادمون من أماكن أخرى: كيبيك والمغرب والأنتيل وأفريقيا جنوب الصحراء ولبنان مكانًا ملتبسًا محتفلًا بهم أصوات تنوع نادرًا مراكز ثقل. نازع بيان «من أجل أدب عالم بالفرنسية» المنشور 2007 من نحو أربعين كاتبًا جغرافيا موروثة عن إمبراطورية استعمارية. طالب الاعتراف بالفرنسية شأن كل كاتبيها أينما عاشوا وتوقف معاملة آداب فرنكوفونية طرفًا."
      ],
      [
       "Ce manifeste a suscité des débats passionnés, car il touchait à des intérêts concrets : qui publie, qui critique, qui traduit, qui enseigne ? Les maisons d'édition parisiennes concentrent encore une part considérable du pouvoir de consécration, même si des éditeurs dynamiques existent à Dakar, Montréal, Beyrouth, Abidjan ou Bruxelles. Les prix littéraires, les médias, les programmes scolaires reproduisent souvent, sans le vouloir, une hiérarchie ancienne. Changer cette géographie suppose des investissements, des réseaux de distribution, des critiques formés aux littératures du monde, et du temps, beaucoup de temps.",

@@ -21,7 +21,7 @@ grammar:[
 ["Elle m'a dit qu'elle avait déjà visité Paris deux fois.","قالت لي إنها كانت زارت باريس مرتين قبل كده."],
 ["Nous avions réservé l'hôtel avant de quitter la maison.","كنا حجزنا الفندق قبل ما نسيب البيت."]
 ],quiz:{q:"Quand nous sommes arrivés au cinéma, le film ___ déjà commencé.",o:["avait","aura","est en train de"],a:0,why:"الفيلم بدأ قبل ما نوصل، فده حدث أسبق في الماضي، عشان كده بنستخدم avait مع participe passé وهو commencé."}},
-{t:"La voix passive (introduction)",ta:"المبني للمجهول: لما الفاعل مش مهم أو مش معروف",ex:"بنستخدم المبني للمجهول لما نهتم بالحاجة اللي حصلت أكتر من مين عملها. التركيب: être في الزمن اللي إحنا عايزينه وبعده participe passé بيطابق الفاعل في النوع والعدد. ولو عايزين نذكر مين عمل الفعل، بنحط par قبل الفاعل.",examples:[
+{t:"La voix passive (introduction)",ta:"المبني للمجهول: لما الفاعل مش مهم أو مش معروف",ex:"بنستخدم المبني للمجهول لما نهتم بالحاجة اللي حصلت أكتر من مين عملها. التركيب: être في الزمن اللي إحنا عايزينه وبعده participe passé بيطابق اسم الجملة (اللي وقع عليه الفعل) في النوع والعدد. ولو عايزين نذكر مين عمل الفعل، بنحط par قبل الفاعل.",examples:[
 ["Ce pont a été construit en 1900.","الكوبري ده اتبنى سنة 1900."],
 ["Ce livre est lu par beaucoup d'étudiants.","الكتاب ده بيقراه طلبة كتير."],
 ["La réunion sera reportée à demain matin.","الاجتماع هيتأجل لبكرة الصبح."]
@@ -63,7 +63,7 @@ conversation:{title:"مشكلة في السفر وحلّها بهدوء",lines:[
 window.MF_FOUND35.B2={
 introTitle:"ناقش وجادل بأسلوب راقي ورسمي",
 intro:[
-["Il convient de souligner que ce problème concerne tout le monde.","لازم نأكد إن المشكلة دي تخص كل الناس."],
+["Il convient de souligner que ce problème concerne tout le monde.","من المهم نأكد إن المشكلة دي تخص كل الناس."],
 ["Force est de constater que la situation ne s'améliore pas.","لازم نعترف إن الوضع مش بيتحسن."],
 ["D'une part, cette solution est rapide ; d'autre part, elle coûte cher.","من ناحية، الحل ده سريع؛ ومن ناحية تانية، هو غالي."],
 ["En revanche, ses avantages à long terme sont évidents.","في المقابل، مزاياه على المدى الطويل واضحة."],
@@ -118,6 +118,6 @@ conversation:{title:"مناظرة: التكنولوجيا والبيئة",lines:
 ["Elle","Malgré les discours officiels, il n'en reste pas moins que les actes tardent.","رغم الكلام الرسمي، لسه الأفعال متأخرة."],
 ["Lui","C'est le plus grand défi que notre génération ait à relever, je suis d'accord.","ده أكبر تحدي جيلنا لازم يواجهه، أنا موافق."],
 ["Elle","En somme, ce dont nous avons besoin, c'est d'une vraie volonté politique.","الخلاصة، اللي إحنا محتاجينه هو إرادة سياسية حقيقية."],
-["Lui","Et il incombe à chacun, à son niveau, de faire sa part.","وعلى كل واحد، على قد مستواه، إنه يعمل اللي عليه."]
+["Lui","Et il incombe à chacun, à son niveau, de faire sa part.","وعلى كل واحد، في مكانه، إنه يعمل اللي عليه."]
 ]}
 };
