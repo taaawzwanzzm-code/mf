@@ -6,7 +6,7 @@ const MEDIA='mf-media-v2'; /* audio/video/images survive version bumps */
    longer waits on the network for CSS/JS/data it already has. HTML
    stays network-first (fresh updates) but with a 2.5s timeout falling
    back to cache, so a slow network can never freeze entry. */
-const CORE=['./','index.html','css/style.min.css?v=258','js/app.min.js?v=258','js/boot-head.js?v=258','js/boot-auth.js?v=258','js/boot-route.js?v=258','js/boot-welcome.js?v=258','data/meta.js?v=258','assets/logo-mf-book-sm.png?v=258','assets/photos/hero-eiffel-mobile.webp','app-manifest.webmanifest'] /* perf audit: version.json not precached — a stale copy could answer the update check offline */;
+const CORE=['./','index.html','css/style.min.css?v=259','js/app.min.js?v=259','js/boot-head.js?v=259','js/boot-auth.js?v=259','js/boot-route.js?v=259','js/boot-welcome.js?v=259','data/meta.js?v=259','assets/logo-mf-book-sm.png?v=259','assets/photos/hero-eiffel-mobile.webp','app-manifest.webmanifest'] /* perf audit: version.json not precached — a stale copy could answer the update check offline */;
 self.addEventListener('install',e=>{e.waitUntil(caches.open(CACHE)
  .then(c=>Promise.allSettled(CORE.map(u=>Promise.race([c.add(u),
   new Promise((_,rej)=>setTimeout(()=>rej(new Error('slow')),4000))]))))

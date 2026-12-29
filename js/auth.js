@@ -123,6 +123,40 @@ function authError(e){
   else if(e.code==='auth/network-request-failed')toast('النت قطع أثناء الدخول، جرب تاني');
   else toast('حصلت مشكلة في الدخول، جرب تاني');
 }
+/* Stage 259: apply a signed-in user the moment sign-in resolves.
+   The credential/popup promise carries the user, but the code used
+   to discard it and wait for onAuthStateChanged — on a slow phone
+   the header/profile kept saying "not signed in" for a few seconds
+   after a successful login, then the account suddenly appeared.
+   One shared applier for the observer AND every sign-in result;
+   the observer's duplicate call for the same uid is a no-op beyond
+   refreshing the user object (no profile reset, no double sync). */
+var authStateKnown=false;
+function applyAuthUser(u){
+  if(u&&user&&user.uid===u.uid){user=u;render();return}
+  if(!u&&!user&&authStateKnown){render();return}
+  authStateKnown=true;
+  /* Stage 95 partition: a different uid on this device must not
+     inherit/merge the previous user's local progress. */
+  if(u){var prevUid=getFlag('mf.lastUid');
+    if(prevUid&&prevUid!==u.uid){
+      flag('mf.customPhoto.'+prevUid,null);
+      ['mf.state','mf.pron','mf.gameBest','mf.srsDir','mf.srsDone','mf.srsDoneDay','mf.bio','mf.displayName','mf.ageConsent18','mf.authRedirect'].forEach(k=>{flag(k,null)});
+      try{window.dispatchEvent(new CustomEvent('mf:state-synced'))}catch(e){}
+    }
+    flag('mf.lastUid',u.uid);
+  }
+  user=u;publicProfile=null;verifyStatus=null;graduateProfile=null;
+  flag('mf.signedIn',u?'1':null);flag('mf.isDev',u&&isDev(u)?'1':null);
+  flag('mf.displayName',u&&u.displayName?u.displayName:(u?getFlag('mf.displayName'):null));
+  render();
+  try{window.dispatchEvent(new CustomEvent('mf:auth-changed'))}catch(e){}
+  if(u){
+    loadPublicProfile().then(()=>{return loadVerifyStatus()}).then(()=>{
+      try{window.dispatchEvent(new CustomEvent('mf:profile-loaded'))}catch(e){}});
+    syncProgress();
+  }
+}
 function boot(){
   if(bootP)return bootP;
   bootP=Promise.all([
@@ -133,34 +167,14 @@ function boot(){
     var app=m[0].initializeApp(window.MF_FIREBASE);
     authMod={a:m[1],auth:m[1].getAuth(app),fs:m[2],db:m[2].getFirestore(app)};
     authMod.auth.languageCode='ar';
-    m[1].onAuthStateChanged(authMod.auth,u=>{
-      /* Stage 95 partition: a different uid on this device must not
-         inherit/merge the previous user's local progress. */
-      if(u){var prevUid=getFlag('mf.lastUid');
-        if(prevUid&&prevUid!==u.uid){
-          /* round-26: also drop the previous account's cached photo
-             (signOut already did; a direct switch did not) */
-          flag('mf.customPhoto.'+prevUid,null);
-          /* round-27: the 18+ declaration is per person, not per
-             device — a different account must declare for itself */
-          ['mf.state','mf.pron','mf.gameBest','mf.srsDir','mf.srsDone','mf.srsDoneDay','mf.bio','mf.displayName','mf.ageConsent18','mf.authRedirect'].forEach(k=>{flag(k,null)});
-          try{window.dispatchEvent(new CustomEvent('mf:state-synced'))}catch(e){}
-        }
-        flag('mf.lastUid',u.uid);
-      }
-      user=u;publicProfile=null;verifyStatus=null;graduateProfile=null;flag('mf.signedIn',u?'1':null);flag('mf.isDev',u&&isDev(u)?'1':null);flag('mf.displayName',u&&u.displayName?u.displayName:(u?getFlag('mf.displayName'):null));render();if(u){/* round-27: profile page rendered before the public
-       profile/verify status landed stayed "unverified" until the
-       next navigation — tell the app to refresh it (guarded there) */
-      loadPublicProfile().then(()=>{return loadVerifyStatus()}).then(()=>{
-        try{window.dispatchEvent(new CustomEvent('mf:profile-loaded'))}catch(e){}});
-      syncProgress()}});
+    m[1].onAuthStateChanged(authMod.auth,applyAuthUser);
     /* Complete a redirect sign-in (iOS / popup-blocked fallback).
        getRedirectResult surfaces errors (e.g. unauthorized domain)
        that onAuthStateChanged alone would swallow. */
     if(getFlag('mf.authRedirect')){
       flag('mf.authRedirect',null);
       m[1].getRedirectResult(authMod.auth).then(r=>{
-        if(r&&r.user){closeModal();toast('أهلًا بيك في MF')}
+        if(r&&r.user){applyAuthUser(r.user);closeModal();toast('أهلًا بيك في MF')}
       }).catch(authError);
     }
     return authMod;
@@ -429,7 +443,8 @@ function gisCredential(resp){
   boot().then(m=>{
     var cred=m.a.GoogleAuthProvider.credential(resp.credential);
     return m.a.signInWithCredential(m.auth,cred);
-  }).then(()=>{
+  }).then(r=>{
+    if(r&&r.user)applyAuthUser(r.user);
     closeModal();toast('أهلًا بيك في MF');
     setTimeout(()=>{var chip=$('#authSlot .user-chip');if(chip)chip.focus()},350);
   }).catch(authError);
@@ -491,7 +506,8 @@ function signIn(){
      allow popups tied directly to the user gesture, an awaited import
      first is what got the popup blocked and forced the old redirect. */
   var attempt=authMod?popupSignIn(authMod):boot().then(popupSignIn);
-  attempt.then(()=>{
+  attempt.then(r=>{
+    if(r&&r.user)applyAuthUser(r.user);
     closeModal();toast('أهلًا بيك في MF');
     setTimeout(()=>{var chip=$('#authSlot .user-chip');if(chip)chip.focus()},350);
   }).catch(e=>{

@@ -1,5 +1,5 @@
 'use strict';
-const MF_BUILD=258;
+const MF_BUILD=259;
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 /* Arabic text with French verb endings (-er/-ir/-re): isolate LTR so
@@ -44,6 +44,18 @@ const store={get(k,d){try{const v=localStorage.getItem('mf.'+k);return v?JSON.pa
    refused it (quota/private mode) — it would revert on reload. */
 const AUTH_DOWN='انت مسجل دخول، بس الحساب ما وصلش دلوقتي (نت قطع أو محجوب). ';
 const signedFlag=()=>{try{return localStorage.getItem('mf.signedIn')==='1'}catch(e){return false}};
+/* Stage 259: a returning signed-in user whose Firebase session is
+   still restoring is WAITING, not signed out — profile/messages
+   used to flash "not signed in / account did not arrive" for a few
+   seconds, then the account appeared. Show an opening state for
+   up to 10s; only after that (or a cleared flag) show the down /
+   login state. Polling continues to 30s so a late session still
+   lands on its own. */
+let _authWaitUntil=0,_authWaitHash='',_authWaitToken=0;
+const authWaiting=()=>signedFlag()&&Date.now()<_authWaitUntil;
+const beginAuthWait=hash=>{if(!signedFlag())return false;const now=Date.now();
+ if(_authWaitHash!==hash||now>_authWaitUntil+30000){_authWaitHash=hash;_authWaitUntil=now+10000}
+ return authWaiting()};
 const persistSet=(k,v)=>{if(!store.set(k,v))setTimeout(()=>toast('الاختيار مش هيتحفظ بعد قفل الصفحة'),50)};
 /* Round-9 games cap: 60 XP/day across ALL games (= two perfect games;
    a lesson pays 50, so games supplement study, never replace/farm it).
@@ -4722,19 +4734,23 @@ function profileAvatarHTML(photo,name,cls){
    old race+router() spun viewProfile/viewMessages until it did). */
 function waitForAuth(A,hashPrefix){
  if(!A||!signedFlag())return;
- let tries=0;const iv=setInterval(()=>{
-  if(!location.hash.startsWith(hashPrefix)||++tries>40
-     ||!signedFlag()){clearInterval(iv);return}
-  if(A.user()){clearInterval(iv);router()}},250);
+ const token=++_authWaitToken;
+ let tries=0,downShown=!authWaiting();
+ const iv=setInterval(()=>{
+  if(token!==_authWaitToken||!location.hash.startsWith(hashPrefix)){clearInterval(iv);return}
+  if(A.user()||!signedFlag()){clearInterval(iv);router();return}
+  if(++tries>120){clearInterval(iv);return}
+  if(!downShown&&!authWaiting()){downShown=true;router()}},250);
  A.ready().catch(()=>{})}
 function viewProfile(){
  const A=window.MF_AUTH,u=A&&A.user();
  if(!u){
+  const waiting=beginAuthWait('#/profile');
   main.innerHTML=`<h2 class="title">${icon('users','section-icon')} الملف الشخصي</h2>
   <div class="card profile-card profile-empty">
    <span class="profile-ava profile-ava-empty" aria-hidden="true">${icon('users')}</span>
-   <p>${signedFlag()?AUTH_DOWN+'حاول عند رجوع النت.':'سجّل دخولك بحساب Google عشان تعدّل ملفك الشخصي وتقدمك يتحفظ ويكمل معاك على أي جهاز.'}</p>
-   <p><button type="button" class="btn gold" id="profileLogin">تسجيل الدخول</button></p>
+   <p role="status">${waiting?(siteLang==='en'?'Opening your account…':'بنفتح حسابك… ثواني ويظهر.'):signedFlag()?AUTH_DOWN+'حاول عند رجوع النت.':'سجّل دخولك بحساب Google عشان تعدّل ملفك الشخصي وتقدمك يتحفظ ويكمل معاك على أي جهاز.'}</p>
+   ${waiting?'':'<p><button type="button" class="btn gold" id="profileLogin">تسجيل الدخول</button></p>'}
   </div>`;
   const b=$('#profileLogin');if(b)b.onclick=()=>A&&A.open();
   waitForAuth(A,'#/profile');return}
@@ -5119,11 +5135,12 @@ function viewGraduates(){
 function viewMessages(selectedId){
  const A=window.MF_AUTH,u=A&&A.user();
  if(!u){
+  const waiting=beginAuthWait('#/messages');
   main.innerHTML=`<h2 class="title">${icon('message','section-icon')} محادثاتي</h2>
   <div class="card profile-card profile-empty">
    <span class="profile-ava profile-ava-empty" aria-hidden="true">${icon('message')}</span>
-   <p>${signedFlag()?AUTH_DOWN+'حاول لما الاتصال يرجع.':'سجّل دخولك عشان تشوف طلبات المحادثة والفيديو مع خريجو MF وترد عليها.'}</p>
-   <p><button type="button" class="btn gold" id="messagesLogin">تسجيل الدخول</button></p></div>`;
+   <p role="status">${waiting?(siteLang==='en'?'Opening your account…':'بنفتح حسابك… ثواني ويظهر.'):signedFlag()?AUTH_DOWN+'حاول لما الاتصال يرجع.':'سجّل دخولك عشان تشوف طلبات المحادثة والفيديو مع خريجو MF وترد عليها.'}</p>
+   ${waiting?'':'<p><button type="button" class="btn gold" id="messagesLogin">تسجيل الدخول</button></p>'}</div>`;
   const b=$('#messagesLogin');if(b)b.onclick=()=>A&&A.open();
   waitForAuth(A,'#/messages');return}
  main.innerHTML=`<h2 class="title">${icon('message','section-icon')} محادثاتي</h2>
@@ -6933,6 +6950,12 @@ addEventListener('mf:state-synced',()=>{state=cleanState(store.get('state',DEFST
 /* Round-27: public profile/verify status landed after the profile
    (or graduates "ده أنت") page rendered — refresh once, unless the
    user already started interacting with the page. */
+/* Stage 259: sign-in/out lands immediately (auth.js applies the
+   credential result without waiting for the observer) — refresh
+   the account pages at once instead of leaving the empty state. */
+addEventListener('mf:auth-changed',()=>{
+ if((location.hash==='#/profile'||location.hash.startsWith('#/messages'))
+   &&typeof router==='function'){_preserveScroll=scrollY;router()}});
 addEventListener('mf:profile-loaded',()=>{
  if((location.hash==='#/profile'||location.hash==='#/graduates')
    &&!_userEngaged&&!_userTouched&&typeof router==='function'){
