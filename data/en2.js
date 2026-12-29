@@ -2796,3 +2796,7 @@ Object.assign(window.MF_EN2,{
 "النصوص والقراءة":"Texts and reading",
 "نص قراءة كل وحدة بصوته وترجمته":"Each unit's reading text with audio and translation",
 "دخول":"Enter"});
+
+/* Stage 312: deep vocab meanings/examples that had no English entry
+   (found by full deep-vs-EN coverage scan) — hand-translated. */
+Object.assign(window.MF_EN2,{"العينة الممثلة": "The representative sample", "عبء الإثبات": "The burden of proof", "العنوان الجذاب": "The catchy headline", "تنازل في الحجاج / إقرار جزئي": "A concession in argument / partial admission", "انحياز التأكيد": "Confirmation bias", "التقليد الشفهي": "Oral tradition", "تسريب الوثائق": "The leaking of documents", "أبدي متكرر بلا نهاية": "Everlasting, endlessly recurring", "تحديد تسلسل الحمض النووي بياخد كام ساعة.": "DNA sequencing takes a few hours.", "جلسة النطق بالحكم العلنية بتبدأ الساعة تسعة.": "The public sentencing hearing starts at nine o'clock.", "تهكّمه وفقدانه الثقة في نوايا الناس بيضايقوا كل اللي حواليه.": "His cynicism and loss of trust in people's intentions annoy everyone around him.", "تورّطه في القضية لسه محتاج إثبات.": "His involvement in the case still needs to be proven.", "غالبًا بنقلّل من أهمية التردد في النقاش ده.": "We often underestimate the importance of hesitation in this debate.", "اللقاء الصدفي الحاسم بيغير مجرى حياته.": "The decisive chance encounter changes the course of his life.", "تكرار نفس العبارة في آخر جمل متتالية بيربط الأفكار وبيأكدها.": "Repeating the same phrase at the end of successive sentences links the ideas and reinforces them."});
