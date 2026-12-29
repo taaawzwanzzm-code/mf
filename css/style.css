@@ -746,6 +746,51 @@ h2.h3like{font-size:1.12rem}
 .lc-units{border:1px solid var(--line);border-radius:14px;padding:.15rem .95rem;background:var(--bg)}
 .lc-units summary{font-weight:800;min-height:44px;display:flex;align-items:center;gap:.5rem;cursor:pointer}
 .lc-units summary .icon{color:var(--c,var(--link))}
+/* Stage 299: sub-levels (A1.1/A1.2/A1.3 …) — flat calm grouping,
+   same level colour, no shine/gradients beyond the existing path */
+.sub-code{display:inline-flex;align-items:center;justify-content:center;min-width:52px;
+  padding:.18rem .6rem;border-radius:999px;font-weight:900;letter-spacing:.02em;
+  color:color-mix(in srgb,var(--c,var(--blue)) 78%,#000);
+  background:color-mix(in srgb,var(--c,var(--blue)) 12%,var(--surface));
+  border:1px solid color-mix(in srgb,var(--c,var(--blue)) 38%,var(--line))}
+[data-theme=dark] .sub-code{color:color-mix(in srgb,var(--c,var(--blue)) 45%,#fff)}
+.lc-sub{padding:.55rem 0 .35rem;border-top:1px dashed var(--line)}
+.lc-sub:first-child{border-top:none}
+.lc-sub-head{display:flex;align-items:center;gap:.55rem;margin:.15rem 0 .3rem;font-weight:800}
+.lc-sub-prog{margin-inline-start:auto;color:var(--muted);font-size:.9rem}
+.lc-sub-exam{margin:.25rem 0 .45rem}
+.lc-sub-exam a{display:inline-flex;align-items:center;gap:.4rem;min-height:44px;
+  font-weight:800;color:var(--link)}
+.lc-sub-exam .icon{width:18px;height:18px}
+.sub-strip{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.7rem;margin:1rem 0 .55rem}
+.sub-card{display:grid;gap:.35rem;align-content:start;padding:.85rem .95rem;border-radius:16px;
+  border:1px solid var(--line);background:var(--surface)}
+.sub-card.is-current{border-color:var(--gold-bright);box-shadow:var(--shadow-lift)}
+.sub-card.is-done{border-color:color-mix(in srgb,var(--ok) 55%,var(--line))}
+.sub-card .sub-code{justify-self:start}
+.sub-range{font-weight:800}
+.sub-bar{display:block;height:8px;border-radius:99px;background:var(--surface-2);
+  border:1px solid var(--line);overflow:hidden}
+.sub-bar i{display:block;height:100%;border-radius:99px;
+  background:color-mix(in srgb,var(--c,var(--blue)) 72%,var(--gold-bright))}
+.sub-state{color:var(--muted);font-weight:700;font-size:.92rem}
+.sub-card.is-done .sub-state{color:var(--ok)}
+.sub-card.is-current .sub-state{color:var(--gold)}
+.sub-exam-link{display:inline-flex;align-items:center;gap:.4rem;min-height:44px;
+  font-weight:800;color:var(--link)}
+.sub-exam-link .icon{width:18px;height:18px}
+.sub-note{margin:.2rem 0 .8rem}
+.sub-head{position:relative;display:flex;align-items:center;gap:.85rem;flex-wrap:wrap;
+  padding:.8rem 1rem;border-radius:16px;border:1px solid var(--line);
+  background:color-mix(in srgb,var(--c,var(--blue)) 6%,var(--surface))}
+.sub-head.is-current{border-color:var(--gold-bright)}
+.sub-head.is-done{border-color:color-mix(in srgb,var(--ok) 55%,var(--line))}
+.sub-head-main{display:grid;gap:.05rem;min-width:0}
+.sub-head-main small{color:var(--muted);font-weight:700}
+.sub-head .sub-state{margin-inline-start:auto;display:inline-flex;align-items:center;gap:.35rem}
+.sub-head .sub-state .icon{width:16px;height:16px}
+@media(max-width:640px){.sub-strip{grid-template-columns:minmax(0,1fr)}
+  .sub-head .sub-state{margin-inline-start:0}}
 .lc-actions{display:flex;gap:.55rem;flex-wrap:wrap;margin-top:auto}
 .lc-actions .btn{flex:1 1 126px;min-height:48px;padding-inline:.55rem;font-size:.96rem}
 
