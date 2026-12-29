@@ -1,5 +1,5 @@
 'use strict';
-const MF_BUILD=248;
+const MF_BUILD=249;
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 /* Arabic text with French verb endings (-er/-ir/-re): isolate LTR so
@@ -5719,7 +5719,6 @@ function viewHome(){const done=Object.keys(state.done).length;const due=srsToday
   <div class="phero-shade"></div>
   <div class="phero-in">
    <h1>${enHome?(welcomeName?`Welcome, ${esc(welcomeName)},<br>to <span class="phero-brand" dir="ltr">MF</span> — learn French`:'Welcome to <span class="phero-brand" dir="ltr">MF</span><br>learn French'):(welcomeName?`مرحبًا بك ${esc(welcomeName)}<br>في <span class="phero-brand" dir="ltr">MF</span> لتعلم اللغة الفرنسية`:'مرحبًا بك في <span class="phero-brand" dir="ltr">MF</span><br>لتعلم اللغة الفرنسية')}</h1>
-   <p class="phero-sub">منهج كامل على إطار CEFR الأوروبي، مشروح بالعربي، بصوت فرنسي مسجل وتمارين وامتحانات.</p>
    <div class="hero-cta">${cta}</div>
    ${returning&&nextParts.length?`<p class="phero-next">${enHome?'Welcome back —':'أهلًا بيك من جديد —'} ${nextParts.join(' · ')}.</p>`:''}
   </div>
