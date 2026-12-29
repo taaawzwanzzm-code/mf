@@ -1,5 +1,5 @@
 'use strict';
-const MF_BUILD=250;
+const MF_BUILD=251;
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 /* Arabic text with French verb endings (-er/-ir/-re): isolate LTR so
@@ -2911,6 +2911,11 @@ function pronSaveScore(pct){const st=pronStats();st.attempts++;st.sum+=pct;
    (near-miss = partial credit with the closest dictionary word);
    a word missing from the dictionary is labelled as such, never
    claimed "wrong French". */
+/* Stage 251: keep the last pronunciation result in memory so any
+   background re-render (account sync landing ~2.5s after the XP
+   save, lazy data, profile load) restores it instead of wiping the
+   page back to "nothing happened" seconds after scoring. */
+const _lastPronResult={free:'',guidedKey:'',guided:'',lessonKey:'',lesson:''};
 function pronResultHTML(sc,said,conf){
  const{pct,words,missed,extra}=sc;
  const confNote=conf&&conf<0.5?' (سمعتك بصعوبة، قرّب من الميكروفون عشان النتيجة تبقى أدق)':'';
@@ -3035,13 +3040,15 @@ function wireLessonPron(lv,u){
   $('#lpMeta').textContent=cur.kind;
   $('#lpCount').textContent=`${idx+1} من ${items.length}`;
   $('#lpCtl').innerHTML=speakBtn(cur.fr,cur.audio,cur.fr);
-  $('#lpOut').innerHTML=''};
+  $('#lpOut').innerHTML=_lastPronResult.lessonKey===lv+'/'+u.id+'/'+idx?_lastPronResult.lesson:''};
  show();
- $('#lpNext').onclick=()=>{if(sr&&sr._mfCancel)sr._mfCancel();idx=(idx+1)%items.length;stopAudio();show()};
- $('#lpPrev').onclick=()=>{if(sr&&sr._mfCancel)sr._mfCancel();idx=(idx-1+items.length)%items.length;stopAudio();show()};
- btn.onclick=()=>{if(sr&&sr._mfCancel)sr._mfCancel();sr=pronRecognize(btn,$('#lpOut'),items[idx].fr,best=>{
+ $('#lpNext').onclick=()=>{if(sr&&sr._mfCancel)sr._mfCancel();_lastPronResult.lesson='';_lastPronResult.lessonKey='';idx=(idx+1)%items.length;stopAudio();show()};
+ $('#lpPrev').onclick=()=>{if(sr&&sr._mfCancel)sr._mfCancel();_lastPronResult.lesson='';_lastPronResult.lessonKey='';idx=(idx-1+items.length)%items.length;stopAudio();show()};
+ btn.onclick=()=>{if(sr&&sr._mfCancel)sr._mfCancel();_lastPronResult.lesson='';_lastPronResult.lessonKey='';sr=pronRecognize(btn,$('#lpOut'),items[idx].fr,best=>{
   pronSaveScore(best.sc.pct);
-  $('#lpOut').innerHTML=pronResultHTML(best.sc,best.said,best.conf);
+  _lastPronResult.lessonKey=lv+'/'+u.id+'/'+idx;
+  _lastPronResult.lesson=pronResultHTML(best.sc,best.said,best.conf);
+  $('#lpOut').innerHTML=_lastPronResult.lesson;
   if(best.sc.pct>=75)addPronXP(10,'لنطق واضح '+best.sc.pct+'%');
   else if(best.sc.pct>=50)addPronXP(5,'لتدريب نطق الدرس')})}}
 /* ===== Free pronunciation: any French, checked vs site dictionary ===== */
@@ -3253,18 +3260,21 @@ function viewPronunciation(modeArg){let sr=null;
   $('#pronMeta').textContent=level==='base'?'جمل الأساسيات':`${level} · ${cur.unit}`;
   $('#pronCount').textContent=`${idx+1} من ${list.length}`;
   $('#pronCtl').innerHTML=speakBtn(cur.fr,cur.audio,cur.fr);
-  const out=$('#srOut');if(out)out.innerHTML=''};
+  const out=$('#srOut');if(out)out.innerHTML=_lastPronResult.guidedKey===level+'/'+idx?_lastPronResult.guided:''};
  show();
- $$('[data-pron-lv]').forEach(btn=>btn.onclick=async()=>{cancelSr();level=btn.dataset.pronLv;idx=0;
+ if(_lastPronResult.free)$('#freeOut').innerHTML=_lastPronResult.free;
+ $$('[data-pron-lv]').forEach(btn=>btn.onclick=async()=>{cancelSr();_lastPronResult.guided='';_lastPronResult.guidedKey='';level=btn.dataset.pronLv;idx=0;
   $$('[data-pron-lv]').forEach(x=>x.setAttribute('aria-pressed',String(x===btn)));stopAudio();
   if(level!=='base'&&!coreReady(level)){toast('بنجهّز جمل '+level+'…');
    if(!await loadCore(level)){toast('جمل المستوى ده ما اتحمّلتش — جرّب تاني');return}}
   if(location.hash.startsWith('#/pronunciation'))show()});
- $('#pronNext').onclick=()=>{const n=pronSentences(level).length;if(!n)return;cancelSr();idx=(idx+1)%n;stopAudio();show()};
- $('#pronPrev').onclick=()=>{const n=pronSentences(level).length;if(!n)return;cancelSr();idx=(idx-1+n)%n;stopAudio();show()};
- $('#srBtn').onclick=()=>{const cur=current();if(!cur)return;cancelSr();sr=pronRecognize($('#srBtn'),$('#srOut'),cur.fr,best=>{
+ $('#pronNext').onclick=()=>{const n=pronSentences(level).length;if(!n)return;cancelSr();_lastPronResult.guided='';_lastPronResult.guidedKey='';idx=(idx+1)%n;stopAudio();show()};
+ $('#pronPrev').onclick=()=>{const n=pronSentences(level).length;if(!n)return;cancelSr();_lastPronResult.guided='';_lastPronResult.guidedKey='';idx=(idx-1+n)%n;stopAudio();show()};
+ $('#srBtn').onclick=()=>{const cur=current();if(!cur)return;cancelSr();_lastPronResult.guided='';_lastPronResult.guidedKey='';sr=pronRecognize($('#srBtn'),$('#srOut'),cur.fr,best=>{
   pronSaveScore(best.sc.pct);
-  $('#srOut').innerHTML=pronResultHTML(best.sc,best.said,best.conf);
+  _lastPronResult.guidedKey=level+'/'+idx;
+  _lastPronResult.guided=pronResultHTML(best.sc,best.said,best.conf);
+  $('#srOut').innerHTML=_lastPronResult.guided;
   if(best.sc.pct>=75)addPronXP(10,'لنطق واضح '+best.sc.pct+'%');
   else if(best.sc.pct>=50)addPronXP(5,'لتدريب النطق')})};
  /* Stage 109: free mode — dictionary cached on device after the
@@ -3309,12 +3319,14 @@ function viewPronunciation(modeArg){let sr=null;
    $('#freeTextBtn').disabled=false;
    if(!freeReady)return} /* round-18: no fake 0% from an empty dict */
   const sc=freeScore(text);
-  $('#freeOut').innerHTML='<p class="feedback">فحص كلمات مكتوبة، مش تقييم نطق.</p>'
-   +freeResultHTML(sc,text,1,true)};
- $('#freeBtn').onclick=()=>{if(!freeReady){freeLoadUI().then(()=>{if(freeReady)toast('القاموس جاهز — دوس «اتكلم دلوقتي»')});return}cancelSr();sr=pronRecognize($('#freeBtn'),$('#freeOut'),null,best=>{
+  _lastPronResult.free='<p class="feedback">فحص كلمات مكتوبة، مش تقييم نطق.</p>'
+   +freeResultHTML(sc,text,1,true);
+  $('#freeOut').innerHTML=_lastPronResult.free};
+ $('#freeBtn').onclick=()=>{if(!freeReady){freeLoadUI().then(()=>{if(freeReady)toast('القاموس جاهز — دوس «اتكلم دلوقتي»')});return}cancelSr();_lastPronResult.free='';sr=pronRecognize($('#freeBtn'),$('#freeOut'),null,best=>{
   const sc=freeScore(best.said);
   pronSaveScore(sc.pct);
-  $('#freeOut').innerHTML=freeResultHTML(sc,best.said,best.conf);
+  _lastPronResult.free=freeResultHTML(sc,best.said,best.conf);
+  $('#freeOut').innerHTML=_lastPronResult.free;
   if(sc.pct>=75)addPronXP(10,'لنطق حر واضح '+sc.pct+'%');
   else if(sc.pct>=50)addPronXP(5,'لتدريب النطق الحر')},said=>freeScore(said).pct)}}
 
@@ -5295,7 +5307,12 @@ function renderBreadcrumbs(parts){const el=$('#breadcrumbs');if(!el)return;const
 /* Stage 95: after a sync merge, refresh in-memory state + re-render
    (never mid-exam: state refresh only, exam DOM untouched). */
 addEventListener('mf:state-synced',()=>{state=cleanState(store.get('state',DEFSTATE));
- if(!examLock&&!_userEngaged&&typeof router==='function'){_preserveScroll=scrollY;router()}});
+ /* Stage 251: the sync that follows a pronunciation XP save lands
+    ~2.5s after scoring; re-rendering here wiped the result (and a
+    sync landing mid-recording cancelled it). Pronunciation keeps
+    its screen; synced state is already refreshed in memory above. */
+ if(!examLock&&!_userEngaged&&!location.hash.startsWith('#/pronunciation')
+   &&typeof router==='function'){_preserveScroll=scrollY;router()}});
 /* Round-27: public profile/verify status landed after the profile
    (or graduates "ده أنت") page rendered — refresh once, unless the
    user already started interacting with the page. */
@@ -5304,7 +5321,7 @@ addEventListener('mf:profile-loaded',()=>{
    &&!_userEngaged&&!_userTouched&&typeof router==='function'){
   _preserveScroll=scrollY;router()}});
 let _userTouched=false,_userEngaged=false,_preserveScroll=null,_authWait={hash:'',n:0},_pendingBuild=0;
-document.addEventListener('click',e=>{if(e.target.closest('.opt,.ex-check,[data-grade],.lesson-row,[data-finish-step],[data-lesson-menu],#startP'))_userEngaged=true});
+document.addEventListener('click',e=>{if(e.target.closest('.opt,.ex-check,[data-grade],.lesson-row,[data-finish-step],[data-lesson-menu],#startP,.pron-mic,#freeTextBtn,[data-pron-mode],[data-pron-lv],#pronNext,#pronPrev,#lpNext,#lpPrev'))_userEngaged=true});
 document.addEventListener('input',e=>{if(e.target.closest('main input,main textarea'))_userEngaged=true});
 document.addEventListener('pointerdown',()=>{_userTouched=true},{passive:true});
 document.addEventListener('keydown',()=>{_userTouched=true});
@@ -5681,7 +5698,10 @@ function checkUpdate(){
  fetch('version.json?t='+Date.now(),{cache:'no-store',signal:ctl?ctl.signal:undefined})
   .then(r=>r.json()).then(v=>{clearTimeout(kill);
   if(!v||!(v.build>MF_BUILD))return;
-  if(examLock||_userEngaged||document.hidden){_pendingBuild=v.build;return}
+  /* Stage 251: never auto-reload over a pronunciation recording or
+     its result; the update applies on the next navigation instead. */
+  if(examLock||_userEngaged||document.hidden
+    ||location.hash.startsWith('#/pronunciation')){_pendingBuild=v.build;return}
   reloadForBuild(v.build)}).catch(()=>clearTimeout(kill))}
 setTimeout(checkUpdate,2500);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)checkUpdate()});
