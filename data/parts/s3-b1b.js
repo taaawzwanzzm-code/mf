@@ -351,7 +351,7 @@ window.MF_STAGE3=Object.assign(window.MF_STAGE3||{},{
 ],
 "quiz":[
 {"q":"L’appartement ___ je rêve est au centre-ville. (rêver de)","o":["que", "dont", "qui", "où"],"a":1,"why":"rêver de + اسم → dont: l’appartement dont je rêve."},
-{"q":"Les voisins avec ___ nous parlons sont sympathiques.","o":["lesquels", "qui", "dont", "auxquels"],"a":1,"why":"بعد حرف جر مع أشخاص بنفضّل qui: avec qui."}
+{"q":"Les voisins avec ___ nous parlons sont sympathiques.","o":["lequel", "qui", "dont", "auxquels"],"a":1,"why":"بعد حرف جر مع أشخاص بنفضّل qui: avec qui."}
 ,{"q":"C'est la clé ___ je cherche.","o":["qui","que","dont","où"],"a":1,"why":"المفتاح مفعول chercher، يبقى que."}]
 },
 "dialogue":[

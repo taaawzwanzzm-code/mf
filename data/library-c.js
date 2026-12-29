@@ -491,6 +491,10 @@ window.MF_LIBRARY=window.MF_LIBRARY||{};Object.assign(window.MF_LIBRARY,{
      [
       "la gelée",
       "الصقيع"
+     ],
+     [
+      "la maison",
+      "البيت"
      ]
     ],
     "qs": [
@@ -1810,6 +1814,10 @@ window.MF_LIBRARY=window.MF_LIBRARY||{};Object.assign(window.MF_LIBRARY,{
      [
       "la haute mer",
       "أعالي البحار"
+     ],
+     [
+      "un océan",
+      "محيط"
      ]
     ],
     "qs": [
@@ -2302,6 +2310,10 @@ window.MF_LIBRARY=window.MF_LIBRARY||{};Object.assign(window.MF_LIBRARY,{
      [
       "un curseur",
       "مؤشر"
+     ],
+     [
+      "une carte",
+      "خريطة"
      ]
     ],
     "qs": [

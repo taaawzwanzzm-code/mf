@@ -45,6 +45,8 @@ Build260 grammar/conjugation/account audit: en2 cap 552 -> 560 KB for
 grammar+conjugation English re-keys (lazy English only, gzip ~170 KB).
 Build272 search-gloss audit: en cap 5310 -> 5311 KB for 6 dual-gloss
 English keys (lazy English only).
+Build275 library/curricula gloss audit: en cap 5311 -> 5312 KB for 12
+English keys (lazy English only).
 Build272 search audit (unbumped): app.min cap 476 -> 479 KB and
 precache cap 702 -> 705 KB for 25 missing core words
 (age/vie/monde/gens/chose/probleme/arabe/ensemble/partie/debut/
@@ -78,7 +80,7 @@ CORE_CAP = 705 * KB  # build272 search audit: 700.7 KB (cap was 702 KB)
 # lazy giants below (both load on demand only, never on first paint).
 DATA_CAP = 1900 * KB
 DATA_EXCEPTIONS = {
-    "en.js": 5311 * KB,  # build 177: 5016 KB, English-mode only (gzip ~1.65 MB) — split by level before growing
+    "en.js": 5312 * KB,  # build 177: 5016 KB, English-mode only (gzip ~1.65 MB) — split by level before growing
     "en2.js": 560 * KB,  # build260 grammar/conjugation English re-keys (English-mode lazy only, never precached); cap was 552 KB
     "audio-map.js": 2120 * KB,  # build 177: 1914 KB (gzip ~665 KB)
 }

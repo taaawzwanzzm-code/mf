@@ -1,5 +1,5 @@
 'use strict';
-const MF_BUILD=274;
+const MF_BUILD=275;
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 /* Arabic text with French verb endings (-er/-ir/-re): isolate LTR so
@@ -1891,8 +1891,9 @@ function viewPlacement(){
    wired.finishAll()}}}
 
 function viewTest(lv,id){id=+id;const u=D[lv]?.units.find(x=>x.id===id);if(!u)return view404();
- const gram=(u.grammar.quiz||[]).map(q=>({q:`<span class="fr" lang="fr">${esc(q.q)}</span>`,options:q.o,answer:q.a,why:q.why,lv,skill:'grammar'}));
- const gender=sample(u.vocab.filter(w=>w.gender==='مذكر'||w.gender==='مؤنث'),3).map(w=>{
+ const gram=sample(u.grammar.quiz||[],2).map(q=>({q:`<span class="fr" lang="fr">${esc(q.q)}</span>`,options:q.o,answer:q.a,why:q.why,lv,skill:'grammar'}));
+ const genderW=sample(u.vocab.filter(w=>w.gender==='مذكر'||w.gender==='مؤنث'),3);
+ const gender=genderW.map(w=>{
    const bare=w.fr.replace(/^(le |la |les |l['’])/,'');
    return{q:`<span class="fr" lang="fr"><strong>${esc(bare)}</strong></span> (${esc(w.ar)}) — مذكر ولا مؤنث؟`,
     options:['مذكر (le)','مؤنث (la)'],answer:w.gender==='مذكر'?0:1,
@@ -1900,7 +1901,7 @@ function viewTest(lv,id){id=+id;const u=D[lv]?.units.find(x=>x.id===id);if(!u)re
  /* Exam audit: units with no gendered nouns (A1 numbers/verbs/
     adjectives) silently shrank to 12 questions vs 15 elsewhere, so
     the 70% gate weighed each question differently. Top vocab up. */
- const ex=[...quizFromWords(u.vocab.map(w=>({...w,lv})),
+ const ex=[...quizFromWords(u.vocab.filter(w=>!genderW.includes(w)).map(w=>({...w,lv})),
    Math.max(10,15-gram.length-gender.length)),...gram,...gender];
  runQuiz(`اختبار وحدة ${id} — ${esc(u.titleAr)} (${lv})`,ex,(c,t,pct,extra)=>{
   const prevUnit=bestTest(lv+'-'+id,pct);let added=0;
