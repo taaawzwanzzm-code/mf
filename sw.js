@@ -1,4 +1,4 @@
-const CACHE='mf-v278';
+const CACHE='mf-v279';
 const ASSETS='mf-assets-v1'; /* Stage 135: ?v= stamped files immutable — survive build bumps, no cold start each build */
 const MEDIA='mf-media-v2'; /* audio/video/images survive version bumps */
 /* Stage 92 perf: precache ONLY the minimal shell. Version-stamped
@@ -6,7 +6,7 @@ const MEDIA='mf-media-v2'; /* audio/video/images survive version bumps */
    longer waits on the network for CSS/JS/data it already has. HTML
    stays network-first (fresh updates) but with a 2.5s timeout falling
    back to cache, so a slow network can never freeze entry. */
-const CORE=['./','index.html','css/style.min.css?v=278','js/app.min.js?v=278','js/boot-head.js?v=278','js/boot-auth.js?v=278','js/boot-route.js?v=278','js/boot-welcome.js?v=278','data/meta.js?v=278','assets/logo-mf-book-sm.png?v=278','assets/photos/hero-eiffel-mobile.webp','app-manifest.webmanifest'] /* perf audit: version.json not precached — a stale copy could answer the update check offline */;
+const CORE=['./','index.html','css/style.min.css?v=279','js/app.min.js?v=279','js/boot-head.js?v=279','js/boot-auth.js?v=279','js/boot-route.js?v=279','js/boot-welcome.js?v=279','data/meta.js?v=279','assets/logo-mf-book-sm.png?v=279','assets/photos/hero-eiffel-mobile.webp','app-manifest.webmanifest'] /* perf audit: version.json not precached — a stale copy could answer the update check offline */;
 self.addEventListener('install',e=>{e.waitUntil(caches.open(CACHE)
  .then(c=>Promise.allSettled(CORE.map(u=>Promise.race([c.add(u),
   new Promise((_,rej)=>setTimeout(()=>rej(new Error('slow')),4000))]))))
@@ -64,8 +64,13 @@ self.addEventListener('fetch',e=>{
        The update check is loop-proof, so this cannot spin refreshes. */
     return Promise.race([net,new Promise(res=>setTimeout(()=>res(null),2500))])
      .then(async res=>res||await caches.match(e.request,{ignoreSearch:true})||net)
-     .catch(()=>new Response('',{status:504,statusText:'Offline'}))}
-   return net.catch(()=>new Response('',{status:504,statusText:'Offline'}))}));
+     /* offline rejects fast, before the 2.5s race: same previous-build
+        fallback, or a fresh index + uncached new app.js = blank app */
+     .catch(async()=>await caches.match(e.request,{ignoreSearch:true})
+      ||new Response('',{status:504,statusText:'Offline'}))}
+   return net.catch(async()=>stamped
+    ?await caches.match(e.request,{ignoreSearch:true})||new Response('',{status:504,statusText:'Offline'})
+    :new Response('',{status:504,statusText:'Offline'}))}));
   return;
  }
  /* network-first with timeout: HTML/version fresh when online,

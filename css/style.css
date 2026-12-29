@@ -2451,3 +2451,9 @@ main{min-height:60vh}
 .msg-safety-btn{min-height:40px;padding:.5rem .9rem;font-weight:800;border:1.5px solid var(--line)}
 .msg-report-btn{color:var(--gold);border-color:color-mix(in srgb,var(--gold) 55%,var(--line))}
 .msg-block-btn{color:#c0392b;border-color:color-mix(in srgb,#c0392b 55%,var(--line))}
+
+/* a11y: progress-import file input was [hidden] inside its label —
+   unreachable by keyboard. Visually hidden but focusable; the label
+   shows the focus ring. */
+#importFile{position:absolute;width:1px;height:1px;opacity:0;overflow:hidden}
+label:has(>#importFile:focus-visible){outline:3px solid var(--gold);outline-offset:2px}

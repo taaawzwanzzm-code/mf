@@ -1,5 +1,5 @@
 'use strict';
-const MF_BUILD=278;
+const MF_BUILD=279;
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 /* Arabic text with French verb endings (-er/-ir/-re): isolate LTR so
@@ -5023,7 +5023,7 @@ function viewProfile(){
     <span class="tt-ava-edit" aria-hidden="true">${icon('pen')}</span>
     <input type="file" id="profilePhoto" accept="image/*" aria-label="غيّر صورتك" style="position:absolute;inset:0;opacity:0;cursor:pointer">
    </label>
-   <h1 class="tt-name">${esc(profileName||'طالب MF')}${verified?' <span class="verified-badge" title="حساب موثّق" aria-label="حساب موثّق"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#1d9bf0" d="M12 1.7l2.5 2 3.1-.5 1 3 3 1-.5 3.1 2 2.5-2 2.5.5 3.1-3 1-1 3-3.1-.5-2.5 2-2.5-2-3.1.5-1-3-3-1 .5-3.1-2-2.5 2-2.5-.5-3.1 3-1 1-3 3.1.5z"/><path fill="#fff" d="m10.6 15.6-3-3 1.4-1.4 1.6 1.6 4.4-4.4 1.4 1.4z"/></svg></span>':''}</h1>
+   <h1 class="tt-name">${esc(profileName||'طالب MF')}${verified?' <span class="verified-badge" role="img" aria-label="حساب موثّق"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#1d9bf0" d="M12 1.7l2.5 2 3.1-.5 1 3 3 1-.5 3.1 2 2.5-2 2.5.5 3.1-3 1-1 3-3.1-.5-2.5 2-2.5-2-3.1.5-1-3-3-1 .5-3.1-2-2.5 2-2.5-.5-3.1 3-1 1-3 3.1.5z"/><path fill="#fff" d="m10.6 15.6-3-3 1.4-1.4 1.6 1.6 4.4-4.4 1.4 1.4z"/></svg></span>':''}</h1>
    ${dev?`<p class="dev-pill-row">${devPillHTML()}</p>`:''}
    ${bio?`<div class="profile-bio-card"><p class="tt-bio">${esc(bio)}</p></div>`:''}
    <div class="tt-stats" aria-label="ملخص تقدمك">
@@ -5456,7 +5456,7 @@ function viewMessages(selectedId){
     ${profileAvatarHTML(o.photo,o.name,'msg-ava')}
     <span class="msg-item-main"><strong>${esc(o.name)}</strong>
     <small>${icon(c.type==='video'?'video':'message')} ${esc(contactStatusAr(c,u.uid))}${c.lastMessageAt?' · '+esc(fmtTime(c.lastMessageAt)):''}</small>${preview}</span>
-    ${unread?'<span class="msg-dot" aria-label="غير مقروءة"></span>':''}
+    ${unread?'<span class="msg-dot" aria-hidden="true"></span>':''}
    </a>`}).join('');
  }
  async function setupPeer(gen){
@@ -5788,8 +5788,8 @@ function viewDeveloper(){
   if(location.hash!=='#/developer')return;
   const name=(p&&p.name)||'محمود عصام صلاح',photo=(p&&p.photo)||'',bio=(p&&p.bio)||'';
   main.innerHTML=`<div class="tt-profile"><div class="tt-head">
-   <span class="tt-ava-wrap">${profileAvatarHTML(photo,name,'tt-ava')}<span class="dev-crown dev-crown-lg" title="المطوّر" aria-label="المطوّر">${DEV_CROWN}</span></span>
-   <h1 class="tt-name">${esc(name)} <span class="verified-badge" title="حساب موثّق" aria-label="حساب موثّق"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#1d9bf0" d="M12 1.7l2.5 2 3.1-.5 1 3 3 1-.5 3.1 2 2.5-2 2.5.5 3.1-3 1-1 3-3.1-.5-2.5 2-2.5-2-3.1.5-1-3-3-1 .5-3.1-2-2.5 2-2.5-.5-3.1 3-1 1-3 3.1.5z"/><path fill="#fff" d="m10.6 15.6-3-3 1.4-1.4 1.6 1.6 4.4-4.4 1.4 1.4z"/></svg></span></h1>
+   <span class="tt-ava-wrap">${profileAvatarHTML(photo,name,'tt-ava')}<span class="dev-crown dev-crown-lg" role="img" aria-label="المطوّر">${DEV_CROWN}</span></span>
+   <h1 class="tt-name">${esc(name)} <span class="verified-badge" role="img" aria-label="حساب موثّق"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#1d9bf0" d="M12 1.7l2.5 2 3.1-.5 1 3 3 1-.5 3.1 2 2.5-2 2.5.5 3.1-3 1-1 3-3.1-.5-2.5 2-2.5-2-3.1.5-1-3-3-1 .5-3.1-2-2.5 2-2.5-.5-3.1 3-1 1-3 3.1.5z"/><path fill="#fff" d="m10.6 15.6-3-3 1.4-1.4 1.6 1.6 4.4-4.4 1.4 1.4z"/></svg></span></h1>
    <p class="dev-pill-row">${devPillHTML()}</p>
    <div class="profile-bio-card profile-bio-card--dev"><p class="tt-bio">${esc(bio||(siteLang==='en'?'Developer of the MF French-learning website.':'مطوّر موقع MF لتعلم اللغة الفرنسية.'))}</p></div>
    ${socials}
@@ -5814,8 +5814,8 @@ function viewPublicProfile(uid){
   if(!p){main.innerHTML='<div class="card"><h1 class="title">ملف طالب</h1><p>الملف ده مش موجود.</p><p><a class="btn gold" href="#/home">ارجع للرئيسية</a></p></div>';return}
   /* Public: name + photo + badge ONLY — no email, no progress. */
   main.innerHTML=`<div class="tt-profile">
-   <div class="tt-head"><span class="tt-ava-wrap">${profileAvatarHTML(p.photo,p.name,'tt-ava')}${p.developer?`<span class="dev-crown dev-crown-lg" title="المطوّر" aria-label="المطوّر">${DEV_CROWN}</span>`:''}</span>
-   <h1 class="tt-name">${esc(p.name)}${p.verified?' <span class="verified-badge" title="حساب موثّق" aria-label="حساب موثّق"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#1d9bf0" d="M12 1.7l2.5 2 3.1-.5 1 3 3 1-.5 3.1 2 2.5-2 2.5.5 3.1-3 1-1 3-3.1-.5-2.5 2-2.5-2-3.1.5-1-3-3-1 .5-3.1-2-2.5 2-2.5-.5-3.1 3-1 1-3 3.1.5z"/><path fill="#fff" d="m10.6 15.6-3-3 1.4-1.4 1.6 1.6 4.4-4.4 1.4 1.4z"/></svg></span>':''}</h1>
+   <div class="tt-head"><span class="tt-ava-wrap">${profileAvatarHTML(p.photo,p.name,'tt-ava')}${p.developer?`<span class="dev-crown dev-crown-lg" role="img" aria-label="المطوّر">${DEV_CROWN}</span>`:''}</span>
+   <h1 class="tt-name">${esc(p.name)}${p.verified?' <span class="verified-badge" role="img" aria-label="حساب موثّق"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#1d9bf0" d="M12 1.7l2.5 2 3.1-.5 1 3 3 1-.5 3.1 2 2.5-2 2.5.5 3.1-3 1-1 3-3.1-.5-2.5 2-2.5-2-3.1.5-1-3-3-1 .5-3.1-2-2.5 2-2.5-.5-3.1 3-1 1-3 3.1.5z"/><path fill="#fff" d="m10.6 15.6-3-3 1.4-1.4 1.6 1.6 4.4-4.4 1.4 1.4z"/></svg></span>':''}</h1>
    ${p.developer?`<p class="dev-pill-row">${devPillHTML()}</p>`:''}
    <p class="dev-pill-row" id="mentorPill" hidden></p>
    ${p.bio?`<div class="profile-bio-card"><p class="tt-bio">${esc(p.bio)}</p></div>`:''}
@@ -5945,10 +5945,10 @@ function viewReview(){const q=srsTodayQueue(),heldNew=q.heldNew,due=q.due;
   ?Math.min(100000,Math.max(0,Math.round(+doneRaw))):0;
  const dir=dirPref==='mix'?(doneToday%2?'ar':'fr'):dirPref;
  const sessionTotal=doneToday+due.length+rq.length;
- const front=dir==='fr'?`<div class="fr serif flash-fr" lang="fr">${esc(card.fr)}</div><p class="fr">${esc(card.ipa||'')}</p><p>افتكر المعنى الأول، وبعدين دوس عشان تقلب البطاقة</p>`
+ const front=dir==='fr'?`<div class="fr serif flash-fr" lang="fr">${esc(card.fr)}</div><p class="fr" lang="fr">${esc(card.ipa||'')}</p><p>افتكر المعنى الأول، وبعدين دوس عشان تقلب البطاقة</p>`
   :`<div class="flash-ar">${esc(card.ar)}</div><p>قول الكلمة بالفرنساوي بصوت عالي، وبعدين دوس عشان تقلب البطاقة</p>`;
  const back=dir==='fr'?`<div class="flash-ar">${esc(card.ar)}</div><p class="fr" lang="fr">${esc(card.fr)}</p>`
-  :`<div class="fr serif flash-fr" lang="fr">${esc(card.fr)}</div><p class="fr">${esc(card.ipa||'')}</p>`;
+  :`<div class="fr serif flash-fr" lang="fr">${esc(card.fr)}</div><p class="fr" lang="fr">${esc(card.ipa||'')}</p>`;
  main.innerHTML=`<h2 class="title">${icon('refresh','section-icon')} المراجعة الذكية</h2>
  <div class="filter-pills" role="group" aria-label="اتجاه المراجعة">
   <button type="button" data-dir="fr" aria-pressed="${dirPref==='fr'}">فرنساوي ← عربي</button>
@@ -6282,7 +6282,7 @@ function viewDashboard(){const done=Object.keys(state.done).length;
  ?'تقدمك محفوظ على جهازك وبيتزامن مع حسابك وانت مسجل دخول، فتقدر تكمل من أي جهاز. التصدير نسخة احتياطية إضافية.'
  :'من غير تسجيل دخول تقدمك محفوظ على جهازك بس. سجّل دخول بحساب Google عشان يتزامن ويكمل معاك على أي جهاز، أو صدّره عشان تنقله بنفسك.'}</p>
  <p><button class="btn small" id="exportBtn">${icon('download')} تصدير التقدم</button>
- <label class="btn small ghost" style="cursor:pointer">استيراد<input type="file" id="importFile" accept=".json,application/json" hidden></label>
+ <label class="btn small ghost" style="cursor:pointer">استيراد<input type="file" id="importFile" accept=".json,application/json"></label>
  <button class="btn small" id="resetBtn" style="background:var(--bad)">تصفير التقدم</button></p></section>
  <nav class="dash-small" aria-label="روابط الموقع"><a href="#/about">عن الموقع</a><a href="#/privacy">الخصوصية</a><a href="#/credits">المصادر والتراخيص</a></nav>`;
  /* Round-24: compact export — pretty-printing pushed a full-SRS
