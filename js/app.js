@@ -1,5 +1,5 @@
 'use strict';
-const MF_BUILD=304;
+const MF_BUILD=305;
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 /* Arabic text with French verb endings (-er/-ir/-re): isolate LTR so
@@ -1352,7 +1352,7 @@ function levelCardHTML(lv,opts={}){const L=D[lv],m=LEVEL_META[lv],pc=levelProgre
   ${opts.units?`<details class="lc-units"><summary>${icon('layers')} وحدات المستوى بالترتيب</summary>
    <div class="lc-subs">${subGroups(lv).map(g=>`<div class="lc-sub"><p class="lc-sub-head"><span class="sub-code" lang="fr">${g.code}</span><span>${en?'Units':'الوحدات'} ${g.from}–${g.to}</span><span class="lc-sub-prog">${subDone(lv,g)}/4</span></p><ol class="level-units" start="${g.from}">${g.units.map(u=>`<li class="${state.done[lv+'-'+u.id]?'is-done':''}"><a href="#/lesson/${lv}/${u.id}">${esc(u.titleAr)}</a>${state.done[lv+'-'+u.id]?icon('check','done-check'):''}</li>`).join('')}</ol><p class="lc-sub-exam"><a href="#/exams/${lv}/sub${g.n}">${icon('grad')} ${en?'Sub-level exam':'امتحان المرحلة الفرعية'} <bdi dir="ltr">${g.code}</bdi>${state.tests['sub-'+lv+'-'+g.n]!=null?' · '+state.tests['sub-'+lv+'-'+g.n]+'%':''}</a></p></div>`).join('')}</div></details>`:''}
   <div class="lc-actions">
-   <a class="btn gold" href="#/level/${lv}">${en?'Start '+lv:'ابدأ '+lv}</a>
+   <a class="btn gold" href="#/level/${lv}">${en?'Enter '+lv+' and choose your sub-level':'ادخل '+lv+' واختر مرحلتك الفرعية'}</a>
   </div>
  </article>`}
 function viewLevels(){const nxt=nextUnit();
