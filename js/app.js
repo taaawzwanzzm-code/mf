@@ -1,5 +1,5 @@
 'use strict';
-const MF_BUILD=324;
+const MF_BUILD=325;
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 /* Arabic text with French verb endings (-er/-ir/-re): isolate LTR so
@@ -34,7 +34,7 @@ const frOf=w=>w.gender==='مذكر/مؤنث'?w.fr.replace(/^(le|la) /,'le/la ').
 /* Multiword entries often carry head-word-only IPA: mark it with … */
 const ipaOf=w=>{const ipa=w.ipa||'';return(ipa&&w.base&&w.base.includes(' ')&&!ipa.includes(' '))?ipa.replace(/\/$/,'…/'):ipa};
 const deepWords=(lv,id)=>{const d=deepUnit(lv,id);return d?(d.vocab||[]).map(w=>fixGender({fr:w[0],base:w[1],ar:w[2],gender:w[3],ipa:w[4],ex:w[5],exAr:w[6],audio:w[7]||'',exAudio:w[8]||''})):[]};
-const vocabCardHTML=w=>`<article class="vocab-card"><div class="vocab-head"><span class="vocab-word fr" lang="fr">${esc(frOf(w))}</span><span class="gender ${(w.gender||'').includes('مؤنث')?'f':'m'}">${esc(genderOf(w))}</span><span class="vocab-ipa fr" lang="fr">${esc(ipaOf(w))}</span></div><p class="vocab-ar">${esc(w.ar)}</p><p class="vocab-ex fr" lang="fr">${esc(w.ex)}</p><p class="vocab-exar muted">${esc(w.exAr)}</p><div class="vocab-audio"><span class="va-label">الكلمة</span>${speakBtn(w.base,w.audio)}<span class="va-label">الجملة</span>${speakBtn(w.ex,w.exAudio)}</div></article>`;
+const vocabCardHTML=w=>{const ve=vocabExample(w);return `<article class="vocab-card"><div class="vocab-head"><span class="vocab-word fr" lang="fr">${esc(frOf(w))}</span><span class="gender ${(w.gender||'').includes('مؤنث')?'f':'m'}">${esc(genderOf(w))}</span><span class="vocab-ipa fr" lang="fr">${esc(ipaOf(w))}</span></div><p class="vocab-ar">${esc(w.ar)}</p>${ve?`<p class="vocab-ex fr" lang="fr">${esc(ve.ex)}</p><p class="vocab-exar muted">${esc(ve.exAr)}</p>`:''}<div class="vocab-audio"><span class="va-label">الكلمة</span>${speakBtn(w.base,w.audio)}${ve?`<span class="va-label">الجملة</span>${speakBtn(ve.ex,ve.exAudio)}`:''}</div></article>`};
 /* Round-21: allWords rebuilt ~11.4k word objects on EVERY vocab
    question / dictionary keystroke (2.5–5.3ms each on desktop, far
    worse on a low-end phone). Cache it (+ per-level lists + phrases);
@@ -742,6 +742,52 @@ function resolveAudio(text,audioFile){
     if(b&&w.audio){const n=normAudioKey(b);
      if(n&&!_baseAudio[n])_baseAudio[n]=w.audio}})}
   return (_baseAudio&&_baseAudio[normAudioKey(text)])||''}catch(e){return''}}
+/* build325 audit (core/grammar template examples): an example sentence
+   with NO resolvable recorded clip must not be presented as recorded
+   content (its button would silently fall back to browser TTS).
+   recordedAudio: true = explicit clip or audio-map hit, false = map
+   loaded and no clip exists, null = map not loaded yet (unknown; keep
+   the sentence, speak() lazy-loads the map before deciding). Verified
+   at build324: every effective core vocab example (1080/1080) and
+   grammar example (216/216, parts overrides applied) resolves to a
+   recorded clip, so nothing is hidden in the normal path; the guard
+   covers unrecorded template/fallback examples (e.g. the 164 raw
+   base-grammar examples the parts overrides replace). */
+function recordedAudio(text,audioFile){
+ if(audioFile)return true;
+ if(!text||!window.MF_AUDIO_MAP)return null;
+ return !!resolveAudio(text,'')}
+const _deepExCache=new Map();
+function deepExampleFor(w){
+ /* Real deep-data example for the same word (exact base match),
+    preferring same level+unit, then same level, then nearest level;
+    only when that example itself has a recorded clip. */
+ const base=normAudioKey(w.base||w.fr||'');if(!base)return null;
+ const ck=base+'|'+(w.lv||'')+'|'+(w.unit||0)+'|'+(w.ex||'');
+ if(_deepExCache.has(ck))return _deepExCache.get(ck);
+ let best=null,bestScore=1e9;
+ for(const lv of LEVELS){const units=(window.MF_DEEP||{})[lv]||{};
+  for(const id in units)for(const d of units[id].vocab||[]){
+   if(!d[5]||d[5]===w.ex||normAudioKey(d[1])!==base)continue;
+   if(recordedAudio(d[5],d[8]||'')===false)continue;
+   const score=(lv===w.lv?(+id===(w.unit||0)?0:1)
+     :10+Math.abs(LEVELS.indexOf(lv)-Math.max(0,LEVELS.indexOf(w.lv))));
+   if(score<bestScore){bestScore=score;
+    best={ex:d[5],exAr:d[6]||'',exAudio:d[8]||''}}}}
+ _deepExCache.set(ck,best);return best}
+function vocabExample(w){
+ /* The example to show for a vocab word: its own when recorded (or
+    not yet known), else a real deep example for the same word, else
+    null = hide the template sentence and its button entirely. */
+ if(!w||!w.ex)return null;
+ if(recordedAudio(w.ex,w.exAudio)!==false)
+  return{ex:w.ex,exAr:w.exAr||'',exAudio:w.exAudio||''};
+ return deepExampleFor(w)}
+function exSpeakBtn(text,audio='',label=''){
+ /* Grammar/example audio button: hidden when no recorded clip
+    exists (the sentence itself stays — it is the teaching content);
+    shown while the audio map is still loading. */
+ return recordedAudio(text,audio)===false?'':speakBtn(text,audio,label)}
 /* Round-34 slow network: sentence audio first loads the audio map
    (665 KB gzip) — the tap used to show nothing for seconds. */
 function setCtlLoading(ctl,on){if(!ctl)return;ctl.classList.toggle('loading',on);
@@ -1526,9 +1572,9 @@ function viewLesson(lv,id,stepId){const L=D[lv],u=L?.units.find(x=>x.id===+id);
  steps.push(['المفردات الأساسية (15 كلمة)','book','step-vocab',
   `<p class="muted">اسمع كل كلمة وكررها، وخد بالك من نوعها (مذكر/مؤنث) والمثال اللي جت فيه.</p>
    <div class="vocab-list">
-   ${u.vocab.map(w=>`<article class="vocab-card"><div class="vocab-head"><span class="vocab-word fr" lang="fr">${esc(frOf(w))}</span><span class="gender ${(w.gender||'').includes('مؤنث')?'f':'m'}">${esc(genderOf(w))}</span><span class="vocab-ipa fr" lang="fr" title="النطق الصوتي${w.base&&w.base.includes(' ')&&!(w.ipa||'').includes(' ')?' للكلمة الأولى بس':''}">${esc(ipaOf(w))}</span></div>
-   <p class="vocab-ar">${esc(w.ar)}</p><p class="vocab-ex fr" lang="fr">${esc(w.ex)}</p><p class="vocab-exar muted">${esc(w.exAr)}</p>
-   <div class="vocab-audio"><span class="va-label">الكلمة</span>${speakBtn(w.base,w.audio)}<span class="va-label">الجملة</span>${speakBtn(w.ex)}</div></article>`).join('')}
+   ${u.vocab.map(w=>{const ve=vocabExample({...w,lv,unit:u.id});return `<article class="vocab-card"><div class="vocab-head"><span class="vocab-word fr" lang="fr">${esc(frOf(w))}</span><span class="gender ${(w.gender||'').includes('مؤنث')?'f':'m'}">${esc(genderOf(w))}</span><span class="vocab-ipa fr" lang="fr" title="النطق الصوتي${w.base&&w.base.includes(' ')&&!(w.ipa||'').includes(' ')?' للكلمة الأولى بس':''}">${esc(ipaOf(w))}</span></div>
+   <p class="vocab-ar">${esc(w.ar)}</p>${ve?`<p class="vocab-ex fr" lang="fr">${esc(ve.ex)}</p><p class="vocab-exar muted">${esc(ve.exAr)}</p>`:''}
+   <div class="vocab-audio"><span class="va-label">الكلمة</span>${speakBtn(w.base,w.audio)}${ve?`<span class="va-label">الجملة</span>${speakBtn(ve.ex,ve.exAudio)}`:''}</div></article>`}).join('')}
    </div><p><button class="btn small" id="addSrs">${icon('plus')} ضيف كلمات الوحدة للمراجعة الذكية</button></p>`]);
  steps.push([`القاعدة: ${escAr(g.titleAr)}`,'blocks','step-grammar',
   `<p class="grammar-fr fr" lang="fr">${esc(g.title)}</p>
@@ -1537,7 +1583,7 @@ function viewLesson(lv,id,stepId){const L=D[lv],u=L?.units.find(x=>x.id===+id);
    ${formParts.length>1?`<ul class="grammar-form">${formParts.map(f=>`<li>${esc(f)}</li>`).join('')}</ul>`
                         :`<p class="grammar-form">${esc(g.form)}</p>`}</div>
    <div class="grammar-part"><h3>٣ · أمثلة</h3>
-   ${g.examples.map(e=>`<p class="grammar-ex"><span class="fr" lang="fr">${esc(e.t)}</span> ${speakBtn(e.t)}<br><span class="muted">${esc(e.ar)}</span></p>`).join('')}</div>
+   ${g.examples.map(e=>`<p class="grammar-ex"><span class="fr" lang="fr">${esc(e.t)}</span> ${exSpeakBtn(e.t)}<br><span class="muted">${esc(e.ar)}</span></p>`).join('')}</div>
    ${(g.mistakes||[]).length?`<div class="grammar-part"><h3>٤ · أخطاء شائعة عند العرب</h3>
    ${g.mistakes.map(m=>`<p class="mistake">${icon('alert')} <span class="fr" lang="fr"><s>${esc(m.w)}</s> → <strong>${esc(m.r)}</strong></span><br><span class="muted">${esc(m.why)}</span></p>`).join('')}</div>`:''}`]);
  if(showBase)steps.push(['الحوار والاستماع والتحدث','message','step-dialogue',
@@ -3410,7 +3456,7 @@ function viewVocab(initialQ){main.innerHTML=`<h2 class="title">${icon('book','se
  <div id="dictPhrases"></div><div id="dictBig"></div>
  <p style="text-align:center;margin-top:1rem"><button class="btn ghost" id="dictMore" hidden>عرض المزيد</button></p>`;
  let shown=60,current={words:[],phrases:[]};
- const wordCard=w=>`<article class="vocab-card"><div class="vocab-head"><span class="vocab-word fr" lang="fr">${esc(frOf(w))}</span><span class="gender ${(w.gender||'').includes('مؤنث')?'f':'m'}">${esc(genderOf(w))}</span><span class="vocab-ipa fr" lang="fr" title="النطق الصوتي${w.base&&w.base.includes(' ')&&!(w.ipa||'').includes(' ')?' للكلمة الأولى بس':''}">${esc(ipaOf(w))}</span><span class="pill">${w.lv}</span></div><p class="vocab-ar">${esc(w.ar)}</p>${w.ex?`<p class="vocab-ex fr" lang="fr">${esc(w.ex)}</p><p class="vocab-exar muted">${esc(w.exAr||'')}</p>`:``}${w.unit?`<p class="muted"><a href="#/lesson/${w.lv}/${w.unit}">${w.lv} · وحدة ${w.unit}: ${esc(w.topic||'')}</a></p>`:`<p class="muted">${w.lv} · أساسيات</p>`}<div class="vocab-audio"><span class="va-label">الكلمة</span>${speakBtn(w.base,w.audio)}${w.ex?`<span class="va-label">الجملة</span>${speakBtn(w.ex,w.exAudio)}`:``}</div></article>`;
+ const wordCard=w=>{const ve=vocabExample(w);return `<article class="vocab-card"><div class="vocab-head"><span class="vocab-word fr" lang="fr">${esc(frOf(w))}</span><span class="gender ${(w.gender||'').includes('مؤنث')?'f':'m'}">${esc(genderOf(w))}</span><span class="vocab-ipa fr" lang="fr" title="النطق الصوتي${w.base&&w.base.includes(' ')&&!(w.ipa||'').includes(' ')?' للكلمة الأولى بس':''}">${esc(ipaOf(w))}</span><span class="pill">${w.lv}</span></div><p class="vocab-ar">${esc(w.ar)}</p>${ve?`<p class="vocab-ex fr" lang="fr">${esc(ve.ex)}</p><p class="vocab-exar muted">${esc(ve.exAr||'')}</p>`:``}${w.unit?`<p class="muted"><a href="#/lesson/${w.lv}/${w.unit}">${w.lv} · وحدة ${w.unit}: ${esc(w.topic||'')}</a></p>`:`<p class="muted">${w.lv} · أساسيات</p>`}<div class="vocab-audio"><span class="va-label">الكلمة</span>${speakBtn(w.base,w.audio)}${ve?`<span class="va-label">الجملة</span>${speakBtn(ve.ex,ve.exAudio)}`:``}</div></article>`};
  const phraseCard=p=>`<article class="vocab-card"><div class="vocab-head"><span class="pill">${esc(p.kind)}</span>${p.reg?`<span class="pill gold">${esc(p.reg)}</span>`:''}<span class="pill">${p.lv}</span></div><p class="vocab-ex fr" lang="fr">${esc(p.fr)}</p><p class="vocab-ar">${esc(p.ar)}</p>${p.ex?`<p class="vocab-ex fr" lang="fr">${esc(p.ex)}</p>`:``}${p.exAr?`<p class="vocab-exar muted">${esc(p.exAr)}</p>`:``}${p.unit?`<p class="muted"><a href="#/lesson/${p.lv}/${p.unit}">${p.lv} · وحدة ${p.unit}</a></p>`:`<p class="muted"><a href="#/culture/${p.lv}">تعبيرات وثقافة ${p.lv}</a></p>`}<div class="vocab-audio"><span class="va-label">اسمعها</span>${speakBtn(p.fr)}${p.ex?`<span class="va-label">المثال</span>${speakBtn(p.ex)}`:``}</div></article>`;
  const paint=()=>{const rows=current.words.slice(0,shown);
   const idx=dictIndex();
@@ -3634,9 +3680,9 @@ function viewGrammar(){
   <div class="grammar-part"><h3>إمتى تستخدمها؟</h3><p>${escAr(g.when)}</p></div>
   ${g.form?`<div class="grammar-part"><h3>التركيب</h3><p class="grammar-form">${esc(g.form)}</p></div>`:''}
   <div class="grammar-part"><h3>أمثلة</h3>
-  ${g.examples.map(e=>`<p class="grammar-ex"><span class="fr" lang="fr">${esc(e.t)}</span> ${speakBtn(e.t)}<br><span class="muted">${esc(e.ar)}</span></p>`).join('')}</div>
+  ${g.examples.map(e=>`<p class="grammar-ex"><span class="fr" lang="fr">${esc(e.t)}</span> ${exSpeakBtn(e.t)}<br><span class="muted">${esc(e.ar)}</span></p>`).join('')}</div>
   ${(g.mistakes||[]).length?`<div class="grammar-part"><h3>أخطاء شائعة عند العرب</h3>
-  ${g.mistakes.map(m=>`<p class="mistake">${icon('alert')} <span class="fr" lang="fr"><s>${esc(m.w)}</s> → <strong>${esc(m.r)}</strong></span> ${speakBtn(m.r)}<br><span class="muted">${esc(m.why)}</span></p>`).join('')}</div>`:''}
+  ${g.mistakes.map(m=>`<p class="mistake">${icon('alert')} <span class="fr" lang="fr"><s>${esc(m.w)}</s> → <strong>${esc(m.r)}</strong></span> ${exSpeakBtn(m.r)}<br><span class="muted">${esc(m.why)}</span></p>`).join('')}</div>`:''}
   ${(g.quiz||[]).length?`<div class="grammar-part"><h3>اختبر القاعدة</h3><div class="gram-quiz"></div></div>`:''}
   <p><a class="text-link" href="${unit?`#/lesson/${lv}/${unit}`:`#/foundation/${lv}`}">${unit?`ادرسها في وحدة ${unit}`:`ادرسها في إكمال مستوى ${lv}`} ←</a></p>`;
   const box=acc.querySelector('.gram-quiz');
@@ -4050,7 +4096,11 @@ function pronSentences(lv){
   return (u.dialogue||[]).map((d,i)=>({fr:d.fr,ar:d.ar,
   unit:`وحدة ${u.id} — ${u.titleAr}`,
   audio:dialogueAudio(lv,u.id,i+1)}))})
-  .filter(s=>s.fr&&!seen.has(s.fr)&&seen.add(s.fr))}
+  /* build325: trainer sentences must have a recorded clip to
+     imitate — drop any template/unrecorded line once the audio
+     map is known (all deep/base dialogue lines resolve today). */
+  .filter(s=>s.fr&&recordedAudio(s.fr,s.audio)!==false
+   &&!seen.has(s.fr)&&seen.add(s.fr))}
 /* Stage 56: honest pronunciation scoring. The % is how much of the target
    sentence the browser's French speech recognizer understood, aligned
    word-by-word (exact=1, near-miss partial credit by edit distance,
@@ -4591,11 +4641,18 @@ function pronRecognize(btn,out,target,onDone,scorer){
 function lessonPronItems(lv,u){
  const items=[];const deepP=deepUnit(lv,u.id);
  if(deepP&&deepP.dialogue&&deepP.dialogue.length&&!(lv==='A1'&&u.id===1))
-  deepP.dialogue.slice(0,6).forEach(d=>items.push({fr:d[1],ar:d[2],kind:'من حوار الدرس',audio:''}));
+  deepP.dialogue.slice(0,6).forEach(d=>{if(recordedAudio(d[1],'')!==false)
+   items.push({fr:d[1],ar:d[2],kind:'من حوار الدرس',audio:''})});
  else (u.dialogue||[]).forEach((d,i)=>items.push({fr:d.fr,ar:d.ar,kind:'من حوار الدرس',
   audio:dialogueAudio(lv,u.id,i+1)}));
- (u.grammar?.examples||[]).forEach(e=>items.push({fr:e.t,ar:e.ar,kind:'من أمثلة القاعدة',audio:''}));
- (u.vocab||[]).slice(0,6).forEach(w=>items.push({fr:w.ex,ar:w.exAr,kind:'كلمة الدرس: '+w.fr,audio:''}));
+ /* build325: no template/unrecorded example in the trainer — a
+    grammar example needs its recorded clip, a vocab word uses its
+    recorded example (or the real deep example for the same word),
+    and is dropped when neither exists. */
+ (u.grammar?.examples||[]).forEach(e=>{if(recordedAudio(e.t,'')!==false)
+  items.push({fr:e.t,ar:e.ar,kind:'من أمثلة القاعدة',audio:''})});
+ (u.vocab||[]).slice(0,6).forEach(w=>{const ve=vocabExample({...w,lv,unit:u.id});
+  if(ve)items.push({fr:ve.ex,ar:ve.exAr,kind:'كلمة الدرس: '+w.fr,audio:ve.exAudio||''})});
  const seen=new Set();
  return items.filter(x=>x.fr&&!seen.has(x.fr)&&seen.add(x.fr))}
 /* Tricky sounds actually present in this lesson's words.
@@ -6977,9 +7034,9 @@ function viewFoundation(lv){lv=LEVELS.includes(lv)?lv:(state.placement||'A1');
   <div class="grammar-part"><h3>إمتى تستخدمها؟</h3><p>${escAr(g.when)}</p></div>
   <div class="grammar-part"><h3>التركيب</h3><p class="grammar-form">${esc(g.form)}</p></div>
   <div class="grammar-part"><h3>أمثلة</h3>
-  ${g.ex.map(x=>`<p class="grammar-ex"><span class="fr" lang="fr">${esc(x[0])}</span> ${speakBtn(x[0],'',x[0])}<br><span class="muted">${esc(x[1])}</span></p>`).join('')}</div>
+  ${g.ex.map(x=>`<p class="grammar-ex"><span class="fr" lang="fr">${esc(x[0])}</span> ${exSpeakBtn(x[0],'',x[0])}<br><span class="muted">${esc(x[1])}</span></p>`).join('')}</div>
   <div class="grammar-part"><h3>أخطاء شائعة عند العرب</h3>
-  ${g.mis.map(m=>`<p class="mistake">${icon('alert')} <span class="fr" lang="fr"><s>${esc(m[0])}</s> → <strong>${esc(m[1])}</strong></span> ${speakBtn(m[1],'',m[1])}<br><span class="muted">${esc(m[2])}</span></p>`).join('')}</div>
+  ${g.mis.map(m=>`<p class="mistake">${icon('alert')} <span class="fr" lang="fr"><s>${esc(m[0])}</s> → <strong>${esc(m[1])}</strong></span> ${exSpeakBtn(m[1],'',m[1])}<br><span class="muted">${esc(m[2])}</span></p>`).join('')}</div>
   <div class="grammar-part"><h3>اختبر القاعدة (${g.quiz.length} أسئلة)</h3>
   <div class="gram75-quiz" data-i="${i}">${g75Quizzes[i].map(exerciseHTML).join('')}</div>
   <div class="gram75-result" data-i="${i}"></div></div></article>`).join('')}
@@ -6991,7 +7048,7 @@ function viewFoundation(lv){lv=LEVELS.includes(lv)?lv:(state.placement||'A1');
  <section class="block"><h3 class="title">${icon('blocks','section-icon')} قواعد الإكمال (${F.grammar.length})</h3>
  ${F.grammar.map((g,i)=>`<article class="card practice-task"><h3>${icon('blocks')} ${escAr(g.ta)} — <span class="fr" lang="fr">${esc(g.t)}</span></h3>
   <p>${esc(g.ex)}</p>
-  <ul class="extra-list">${g.examples.map(x=>`<li class="extra-phrase"><div><span class="fr" lang="fr"><strong>${esc(x[0])}</strong></span><br><span class="muted">${esc(x[1])}</span></div>${speakBtn(x[0],'',x[0])}</li>`).join('')}</ul>
+  <ul class="extra-list">${g.examples.map(x=>`<li class="extra-phrase"><div><span class="fr" lang="fr"><strong>${esc(x[0])}</strong></span><br><span class="muted">${esc(x[1])}</span></div>${exSpeakBtn(x[0],'',x[0])}</li>`).join('')}</ul>
   <div class="found-quiz" data-i="${i}">${exerciseHTML(quizzes[i],0)}</div></article>`).join('')}
  <div id="foundResult"></div></section>
  <div id="gram75Box">${g75HTML(G75,g75Quizzes)}</div>
