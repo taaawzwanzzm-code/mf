@@ -1,5 +1,5 @@
 'use strict';
-const MF_BUILD=267;
+const MF_BUILD=268;
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 /* Arabic text with French verb endings (-er/-ir/-re): isolate LTR so
@@ -1050,7 +1050,7 @@ function balanceOpts(options,answer,neutral){
  if(!options||options.length<3||answer==null||!options[answer])return options;
  const lens=options.map(o=>String(o).length),cl=lens[answer];
  const sorted=[...lens].sort((a,b)=>b-a);
- if(cl!==sorted[0]||cl-sorted[1]<6||cl<16)return options;
+ if(cl!==sorted[0]||cl-sorted[1]<3||cl<20)return options;
  const out=options.slice();
  const cand=options.map((o,i)=>i).filter(i=>i!==answer)
   .sort((a,b)=>lens[b]-lens[a]);
@@ -1060,18 +1060,26 @@ function balanceOpts(options,answer,neutral){
     past the distractors: level-exam simulation (1000/level) showed
     the old targets left the correct option uniquely longest in
     32-50% of reading questions (longest-picker 30-42% overall vs
-    ~28% guessing); distractors now reach cl..cl+10 and the correct
-    one at most cl+4, so neither cue pays. */
+    ~28% guessing); distractors now reach cl..cl+6 and the correct
+    one at most cl+4, so neither cue pays.
+    Balance audit (build 267): margin<6 almost never fired on the
+    author-balanced listening options (correct longest by 3-5 chars),
+    so a longest-picker scored 37% on placement listening and 43%
+    on level-exam listening. All-surface simulation (unit/section/
+    level/placement/curricula/library/games) chose margin>=3 with
+    cl>=20 and the gentler cl..cl+6 target: listening picker drops
+    to 25-29%, short options stay untouched, and stacked/absurd
+    padding falls on every surface vs the old constants. */
  const nPad=Math.min(2,cand.length);
  cand.slice(0,nPad).forEach((idx,k)=>{
-  out[idx]=padOpt(out[idx],cl+Math.round(Math.random()*10),k*3+1,neutral)});
+  out[idx]=padOpt(out[idx],cl+Math.round(Math.random()*6),k*3+1,neutral)});
  if(Math.random()<.5)out[answer]=padOpt(out[answer],cl+Math.random()*4,2,neutral);
  return out}
 function exerciseHTML(ex,i){const order=ex.options?shuffle(ex.options.map((o,j)=>j)):null;
  /* Lesson-exercise audit: balance every MC set, not only reading —
     main dialogue/reading/difference items had the correct option
     unique-longest by >=6 chars in 13.7% (B2 21.8%); balanceOpts
-    itself guards short form options (cl<16 / margin<6 untouched). */
+    itself guards short form options (cl<20 / margin<3 untouched). */
  const disp=ex.options?balanceOpts(ex.options,ex.answer,ex.skill!=='reading'):null;
  return `<div class="exercise" data-ex="${i}"${order?` data-optid="${_reg(order)}"`:''}>${ex.skill&&SKILLS[ex.skill]?`<p class="skill-tag">${icon(SKILLS[ex.skill][1])} ${SKILLS[ex.skill][0]}${ex.lv?' · '+ex.lv:''}</p>`:''}
  ${ex.passage?`<div class="passage fr" lang="fr">${esc(ex.passage)}</div>`:''}
@@ -6917,6 +6925,11 @@ function currExamQuiz(units,allUnits,gid){
      poolFor([...dialItems,...allUnits.map(x=>[x.grammar[2],x.grammar[3]])],d[0]),`الترجمة: ${d[1]}`)}}
  while(qs.length<20&&addVocab()){}
  return qs.slice(0,20)}
+/* Common-gender curricula nouns are written «le/la médecin» /
+   «un/une artiste» so both articles are learned; the vocab speaker
+   strips to the masculine form, the one with a recorded clip.
+   Exams ask meaning only, and currAmbiguous drops any masc/fem-only
+   distractor beside the combined answer. */
 const currTerm=(u,gid)=>u.term||(gid==='a1'?2:(u.n<=2?1:2));
 const MF_CURR_NOTE=g=>window.MF_CURR_NOTES?.[g]||'';
 
@@ -6973,7 +6986,7 @@ function viewCurricula(gid,unit){
    <h2 class="title big-title" dir="ltr">${esc(u.fr)}</h2><p class="muted">${esc(u.ar)} — بشرح أصلي من MF وصوت وامتحانات.</p>
    <div class="card curr-objectives"><h3>${icon('target','section-icon')} أهداف الوحدة</h3><ul>${(u.objectives||[]).map(o=>`<li>${esc(o)}</li>`).join('')}</ul></div>
    <h3>${icon('book','section-icon')} الدرس الأول: كلمات الوحدة (${u.vocab.length} كلمة)</h3>
-   <div class="curr-vocab">${u.vocab.map(v=>`<div class="curr-word"><strong dir="ltr">${esc(v[0])}</strong><span>${esc(v[1])}</span>${speakBtn(v[0])}</div>`).join('')}</div>
+   <div class="curr-vocab">${u.vocab.map(v=>`<div class="curr-word"><strong dir="ltr">${esc(v[0])}</strong><span>${esc(v[1])}</span>${speakBtn(v[0].replace(/^(le|un)\/(?:la|une) /,'$1 '))}</div>`).join('')}</div>
    <h3>${icon('message','section-icon')} تعبيرات مهمة</h3>
    <div class="card">${(u.expr||[]).map(v=>`<p dir="ltr"><strong>${esc(v[0])}</strong> ${speakBtn(v[0])}</p><p class="muted">${esc(v[1])}</p>`).join('')}</div>
    <h3>${icon('blocks','section-icon')} الدرس الثاني: القاعدة — ${esc(u.grammar[0])}</h3>
