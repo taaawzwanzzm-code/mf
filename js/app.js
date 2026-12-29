@@ -1,5 +1,5 @@
 'use strict';
-const MF_BUILD=302;
+const MF_BUILD=303;
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 /* Arabic text with French verb endings (-er/-ir/-re): isolate LTR so
@@ -1352,9 +1352,7 @@ function levelCardHTML(lv,opts={}){const L=D[lv],m=LEVEL_META[lv],pc=levelProgre
   ${opts.units?`<details class="lc-units"><summary>${icon('layers')} وحدات المستوى بالترتيب</summary>
    <div class="lc-subs">${subGroups(lv).map(g=>`<div class="lc-sub"><p class="lc-sub-head"><span class="sub-code" lang="fr">${g.code}</span><span>${en?'Units':'الوحدات'} ${g.from}–${g.to}</span><span class="lc-sub-prog">${subDone(lv,g)}/4</span></p><ol class="level-units" start="${g.from}">${g.units.map(u=>`<li class="${state.done[lv+'-'+u.id]?'is-done':''}"><a href="#/lesson/${lv}/${u.id}">${esc(u.titleAr)}</a>${state.done[lv+'-'+u.id]?icon('check','done-check'):''}</li>`).join('')}</ol><p class="lc-sub-exam"><a href="#/exams/${lv}/sub${g.n}">${icon('grad')} ${en?'Sub-level exam':'امتحان المرحلة الفرعية'} <bdi dir="ltr">${g.code}</bdi>${state.tests['sub-'+lv+'-'+g.n]!=null?' · '+state.tests['sub-'+lv+'-'+g.n]+'%':''}</a></p></div>`).join('')}</div></details>`:''}
   <div class="lc-actions">
-   ${first?`<a class="btn gold" href="#/lesson/${lv}/${first.id}">${pc?'كمّل':'ابدأ'} ${subCode(lv,first.id)} · وحدة ${first.id}</a>`
-          :`<a class="btn gold" href="#/exam/${lv}">${icon('grad')} امتحان ${lv}</a>`}
-   <a class="btn ghost" href="#/level/${lv}">خطة ${lv} بالترتيب</a>
+   <a class="btn gold" href="#/level/${lv}">${en?'Enter '+lv+' and choose your sub-level':'ادخل '+lv+' واختر مرحلتك الفرعية'}</a>
   </div>
  </article>`}
 function viewLevels(){const nxt=nextUnit();
@@ -1394,15 +1392,11 @@ function viewLevel(lv){const L=D[lv];if(!L)return view404();
   ${segProgressHTML(lv)}
   <p class="lh-progress-note">تقدمك ${pc}% — خلّصت ${doneN} من 12 وحدة</p>
   <div class="lc-actions">
-   ${first?`<a class="btn gold" href="#/lesson/${lv}/${first.id}">${pc?'كمّل':'ابدأ'} وحدة ${first.id}</a>`
-          :`<a class="btn gold" href="#/exam/${lv}">${icon('grad')} اعمل امتحان المستوى</a>`}
-   <a class="btn glass" href="#/levels">كل المستويات</a>
+   <button type="button" class="btn gold" data-choose-sub>${en?'Choose your sub-level':'اختر مرحلتك الفرعية'}</button>
+   <a class="btn glass" href="#/levels">${en?'All levels':'كل المستويات'}</a>
   </div>
  </section>
- <div class="card roadmap-card"><h3>طريقك في المستوى ده</h3>
- <p>امشِ على الوحدات <strong>بالترتيب من 1 لحد 12</strong>، ومتدخلش وحدة جديدة قبل ما تخلّص تمارين واختبار اللي قبلها — كل وحدة بتستخدم كلمات وقواعد اللي قبلها.
- ${first?`نقطة بدايتك دلوقتي: <strong>وحدة ${first.id} — ${esc(first.titleAr)}</strong>.`:'خلّصت وحدات المستوى كله، اعمل امتحان المستوى تحت.'}</p>
-
+ <div class="card roadmap-card" id="subChoose"><h3>${en?'Choose your sub-level':'اختر مرحلتك الفرعية'}</h3>
  <div class="sub-strip" role="list" aria-label="${en?'Sub-levels of this level':'المراحل الفرعية للمستوى'}">
  ${subGroups(lv).map(g=>{const d=subDone(lv,g),cur=first&&subCode(lv,first.id)===g.code;
   return `<div class="sub-card${d===4?' is-done':cur?' is-current':''}" role="listitem" style="--c:${L.color}">
@@ -1414,6 +1408,11 @@ function viewLevel(lv){const L=D[lv];if(!L)return view404();
   <button type="button" class="btn small ${state.startSub===g.code?'gold':'ghost'}" data-start-sub="${g.code}">${state.startSub===g.code?(en?'Your start point':'نقطة بدايتك'):(en?'Start from here':'ابدأ من هنا')}</button></div>`}).join('')}
  </div>
  <p class="muted sub-note">${en?'MF organises each CEFR level into three sub-levels of four units ('+lv+'.1, '+lv+'.2, '+lv+'.3), each ending with its own exam, so progress is easier to follow. The CEFR itself runs from A1 to C2.':'تقسيم <bdi dir="ltr">'+lv+'.1 · '+lv+'.2 · '+lv+'.3</bdi> تنظيم من MF داخل المستوى عشان تتابع تقدمك خطوة خطوة، وكل مرحلة فرعية 4 وحدات وفي آخرها امتحانها. إطار CEFR الأوروبي نفسه مستوياته من A1 إلى C2.'}</p>
+ </div>
+ <div class="card roadmap-card"><h3>طريقك في المستوى ده</h3>
+ <p>امشِ على الوحدات <strong>بالترتيب من 1 لحد 12</strong>، ومتدخلش وحدة جديدة قبل ما تخلّص تمارين واختبار اللي قبلها — كل وحدة بتستخدم كلمات وقواعد اللي قبلها.
+ ${first?`نقطة بدايتك دلوقتي: <strong>وحدة ${first.id} — ${esc(first.titleAr)}</strong>.`:'خلّصت وحدات المستوى كله، اعمل امتحان المستوى تحت.'}</p>
+
  <p class="muted">مدة المستوى الواقعية (تقديرات مدارس اللغة الفرنسية؛ إطار CECRL بيوصف «أقدر أعمل إيه» ومش بيحدد ساعات): <strong>${LEVEL_HOURS[lv]}</strong> — امشِ وحدة وحدة ومتستعجلش، المستوى الحقيقي بيتبني بالتكرار والمراجعة.</p>
  <p><strong>وصف CEFR ${lv} — فهم / إنتاج / تفاعل / وساطة:</strong> ${{A1:'أفهم عبارات مألوفة ببطء، أقدّم نفسي وأسأل وأجاوب ببساطة، وأنقل معلومة بسيطة لغيري',A2:'أفهم جملًا عن العيلة والشغل والشراء، أتعامل في مهام يومية بسيطة، وألخّص معلومة قصيرة',B1:'أفهم النقط الأساسية في كلام واضح مألوف، أسافر وأكتب نصًا مترابطًا وأقول رأيي بسبب، وأنقل فكرة نص لزميل',B2:'أفهم نصوصًا معقدة وأتفاعل بطلاقة مع ناطقين، أدافع عن وجهة نظري بحجج، وأقارن مواقف من مصادر',C1:'أفهم نصوصًا طويلة صعبة ومعاني ضمنية، أعبّر بمرونة أكاديميًا ومهنيًا، وأركّب synthèse من مصادر',C2:'أفهم تقريبًا كل ما أسمعه وأقرأه، أعبّر بدقة عن فروق المعنى الدقيقة، وأعيد صياغة حجج معقدة بأمانة'}[lv]}.</p>
  <p><strong>موضوعات المستوى:</strong> ${LEVEL_SPEC[lv].topics}.</p>
@@ -1453,6 +1452,8 @@ function viewLevel(lv){const L=D[lv];if(!L)return view404();
  <section class="block"><h3 class="title">${icon('globe','section-icon')} تعبيرات وثقافة — مستوى ${lv}</h3>
  <p class="muted">32 تعبيرًا اصطلاحيًا و16 تعبير عامية وسجلات كلام و8 ملاحظات ثقافية عن فرنسا والعالم الناطق بالفرنساوي، كلها بصوتها المولّد وعلى قد مستواك.</p>
  <p><a class="btn" href="#/culture/${lv}">افتح تعبيرات وثقافة ${lv}</a></p></section>`;
+ const cs=main.querySelector('[data-choose-sub]');
+ if(cs)cs.onclick=()=>{const t=document.getElementById('subChoose');if(t)t.scrollIntoView({behavior:'smooth',block:'start'})};
  main.querySelectorAll('[data-start-sub]').forEach(b=>b.onclick=()=>{
   chooseStartSub(b.dataset.startSub);viewLevel(lv)});
  wireCertificate(main)}
