@@ -104,16 +104,8 @@ Stage298 strict audit: app.min cap 481 -> 482 KB and precache cap
 dialogs (8 were Arabic-only in English mode).
 Stage296: auth.min cap 32 -> 33 KB for placement-merge fix + English
 welcome (lazy-loaded, never precached; gzip grows ~60 bytes).
-Stage299 sub-levels: app.min cap 482 -> 494 KB, css cap 126 -> 128 KB
-and precache cap 706 -> 720 KB for the A1.1/A1.2/A1.3 grouping in
-every level plus a 20-question exam per sub-level (18 exams, drawn
-only from each sub-level's 4 units).
 Stage301 strict audit: en2 cap 1060 -> 1070 KB for 55 English keys
 (placeholders/toasts/install help + mistranslated values).
-Stage302: app.min cap 494 -> 502 KB and precache cap 720 -> 728 KB
-for the 60-question DELF-style sub-level exams (18 papers, full
-4-unit coverage), free start-sub-level choice and per-sub-level
-study plans.
 """
 import pathlib, sys
 
@@ -121,8 +113,8 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 KB = 1024
 CAPS = {  # path: max bytes
     "index.html": 45 * KB,
-    "css/style.min.css": 128 * KB,  # build 177: 120.6 KB (gzip ~24 KB)
-    "js/app.min.js": 502 * KB,  # stage297 phonetic free-pronunciation ranking
+    "css/style.min.css": 126 * KB,  # build 177: 120.6 KB (gzip ~24 KB)
+    "js/app.min.js": 482 * KB,  # stage297 phonetic free-pronunciation ranking
     "js/auth.min.js": 33 * KB,  # round-27: 30.5 KB after chat/verify/sync audit fixes; cap was already exceeded at build 245 (30.2 KB). Lazy-loaded, not precached.
     "data/meta.js": 25 * KB,
     "sw.js": 8 * KB,
@@ -134,7 +126,7 @@ CORE = ["index.html", "css/style.min.css", "js/app.min.js",
         "data/meta.js", "assets/logo-mf-book-sm.png",
         "assets/photos/hero-eiffel-mobile.webp",
         "app-manifest.webmanifest"]
-CORE_CAP = 728 * KB  # build272 search audit: 700.7 KB (cap was 702 KB)
+CORE_CAP = 706 * KB  # build272 search audit: 700.7 KB (cap was 702 KB)
 # No single on-demand data file may exceed this, except the two named
 # lazy giants below (both load on demand only, never on first paint).
 DATA_CAP = 1900 * KB

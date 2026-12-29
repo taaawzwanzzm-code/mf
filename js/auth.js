@@ -347,7 +347,6 @@ function mergeState(remoteStr,localStr){
     var pw=l.placement&&(+l.placementAt||0)>=(+r.placementAt||0)?l:(r.placement?r:l); /* stage296: empty guest side must not erase a saved placement */
     m.placement=pw.placement||'';
     m.placementAt=+pw.placementAt||0;
-    m.startSub=/^(A1|A2|B1|B2|C1|C2)\.[123]$/.test(pw.startSub||'')?pw.startSub:'';
     var ps=(pw.tests||{}).placement;
     if(ps==null)delete m.tests.placement;else m.tests.placement=ps;
     m.plan=r.plan&&l.plan?((+l.plan.updated||0)>=(+r.plan.updated||0)?l.plan:r.plan)
