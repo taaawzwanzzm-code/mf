@@ -60,7 +60,7 @@ window.MF_SLANG = {
     { fr: "Ça craint", ar: "الوضع وحش / يخوّف", reg: "عامية", ex: "Il n'y a plus de trains ce soir, ça craint.", exAr: "مفيش قطارات تاني الليلة، الوضع وحش." },
     { fr: "Avoir la flemme", ar: "مكسّل / معندوش مزاج يعمل حاجة", reg: "عامية", ex: "J'ai la flemme de sortir ce soir.", exAr: "أنا مكسّل أخرج الليلة." },
     { fr: "Se débrouiller", ar: "يتصرّف / يدبّر حاله", reg: "محايد", ex: "Ne t'inquiète pas, il sait se débrouiller tout seul.", exAr: "متقلقش، هو بيعرف يدبّر حاله لوحده." },
-    { fr: "Petit à petit", ar: "شوية بشوية / واحدة واحدة", reg: "محايد", ex: "Petit à petit, les bonnes habitudes s’installent.", exAr: "شوية بشوية، العادات الكويسة بتثبت." },
+    { fr: "Petit à petit", ar: "شوية بشوية / واحدة واحدة", reg: "محايد", ex: "Petit à petit, les bonnes habitudes s'installent.", exAr: "شوية بشوية، العادات الكويسة بتثبت." },
     { fr: "En revanche", ar: "في المقابل", reg: "رسمي", ex: "Ce quartier est calme ; en revanche, il est loin du centre.", exAr: "الحي ده هادي؛ في المقابل، هو بعيد عن وسط البلد." },
     { fr: "D'ailleurs", ar: "على فكرة / وكمان", reg: "محايد", ex: "D'ailleurs, je voulais te parler de ce projet.", exAr: "على فكرة، كنت عايز أكلمك عن المشروع ده." },
     { fr: "bosser", ar: "يشتغل (عامية)", reg: "عامية", ex: "Il bosse dans un café le week-end.", exAr: "هو بيشتغل في قهوة في الويك إند." },

@@ -14,6 +14,7 @@
 var FBV='10.12.2', bootP=null, user=null, authMod=null, lastFocus=null, syncing=false;
 var DEV_EMAIL='mohamedmosha142@gmail.com'; /* Stage 62: ONLY the developer's login email is verified */
 var publicProfile=null, verifyStatus=null, graduateProfile=null;
+var profileEditSeq=0,profileDirty=null,profileDirtyUid=null,profileDirtyAt=0;
 function FS(){return authMod.fs}
 function isDev(u){return !!(u&&u.email&&u.emailVerified&&u.email.toLowerCase()===DEV_EMAIL)}
 function isVerified(u){return isDev(u)||!!(publicProfile&&publicProfile.verified)}
@@ -44,18 +45,27 @@ function currentPhoto(){
   return safePhoto((user&&user.photoURL)||'');
 }
 function publicRef(uid){return FS().doc(authMod.db,'mf_public',uid)}
+function verifyRef(uid){return FS().doc(authMod.db,'mf_verify_requests',uid)}
 function loadPublicProfile(){
   if(!user||!authMod)return Promise.resolve(null);
   /* round-18: capture the account — a switch mid-flight must not
      write the old profile patch into the new account's doc */
-  var u=user,uid=u.uid;
+  var u=user,uid=u.uid,loadAt=Date.now();
   return FS().getDoc(publicRef(uid)).then(snap=>{
     if(!user||user.uid!==uid||deletingAccount)return null;
     if(snap.exists()){publicProfile=snap.data()||{}}
-    else{
-      publicProfile={name:String(u.displayName||'').slice(0,100),photo:u.photoURL||'',bio:'',verified:isDev(u),developer:isDev(u)};
+    else publicProfile={name:String(u.displayName||'').slice(0,100),photo:u.photoURL||'',bio:'',verified:isDev(u),developer:isDev(u)};
+    /* An edit made while this load was in flight (or whose write had
+       not landed when the snapshot was taken) is newer than the
+       snapshot — overlay it so a stale load cannot revert the
+       name/bio/photo locally or via the patch below. A load that
+       starts after the edit settled is authoritative and clears it. */
+    if(profileDirty&&profileDirtyUid===uid){
+      if(!profileDirtyAt||loadAt<=profileDirtyAt)
+        Object.assign(publicProfile,profileDirty);
+      else profileDirty=null}
+    if(!snap.exists())
       return FS().setDoc(publicRef(uid),publicProfile,{merge:true}).then(()=>{return publicProfile});
-    }
     /* Never email. Dev stays verified. A custom photo (data:) is
        never overwritten by the Google one; if this device has it
        cached but the doc lost it, restore it. The public name is
@@ -98,7 +108,7 @@ function ensureVerified(){
   if(isVerified(user)){verifyStatus=null;return Promise.resolve('verified')}
   var uid=user.uid;
   return loadPublicProfile().then(()=>{
-    if(!user||user.uid!==uid)throw new Error('signed-out');
+    requireUid(uid);
     if(isVerified(user)){verifyStatus=null;return 'verified'}
     return FS().setDoc(publicRef(uid),{verified:true},{merge:true})
       .then(()=>{if(publicProfile)publicProfile.verified=true;
@@ -109,7 +119,7 @@ function ensureVerified(){
 function loadVerifyStatus(recheck){
   if(!user||!authMod||isVerified(user))return Promise.resolve(verifyStatus);
   var uid=user.uid;
-  return FS().getDoc(FS().doc(authMod.db,'mf_verify_requests',uid))
+  return FS().getDoc(verifyRef(uid))
     .then(snap=>{if(!user||user.uid!==uid)return verifyStatus;
       verifyStatus=snap.exists()?(snap.data().status||'pending'):null;
       if(verifyStatus==='approved')
@@ -148,10 +158,11 @@ function applyAuthUser(u){
   authStateKnown=true;
   /* Account audit: signing out must not leave the 18+ declaration,
      bio or custom photo for the next person on this device (guest
-     progress itself stays, as designed). Initial signed-out load
-     has no `user`, so a guest's own declaration survives reloads. */
-  if(!u&&user){flag('mf.ageConsent18',null);flag('mf.bio',null);
-    flag('mf.customPhoto.'+user.uid,null)}
+     progress itself stays, as designed). A dead session on fresh
+     load (mf.signedIn set, no user) clears them too; a guest with
+     no prior session keeps their own declaration across reloads. */
+  if(!u&&(user||getFlag('mf.signedIn'))){flag('mf.ageConsent18',null);flag('mf.bio',null);
+    flag('mf.customPhoto.'+((user&&user.uid)||getFlag('mf.lastUid')||''),null)}
   /* Stage 95 partition: a different uid on this device must not
      inherit/merge the previous user's local progress. */
   if(u){var prevUid=getFlag('mf.lastUid');
@@ -162,7 +173,7 @@ function applyAuthUser(u){
     }
     flag('mf.lastUid',u.uid);
   }
-  user=u;publicProfile=null;verifyStatus=null;graduateProfile=null;
+  user=u;publicProfile=null;verifyStatus=null;graduateProfile=null;profileDirty=null;
   flag('mf.signedIn',u?'1':null);flag('mf.isDev',u&&isDev(u)?'1':null);
   flag('mf.displayName',u?(getFlag('mf.displayName')||u.displayName||null):null);
   render();
@@ -214,7 +225,7 @@ function mergePron(rStr,lStr){
   /* Account audit: a corrupt local copy must never overwrite the
      good remote one (the old catch returned localStr). */
   var r=parseObj(rStr),l=parseObj(lStr);
-  if(!r)return lStr||rStr;if(!l)return rStr;
+  if(!r)return l?lStr:'{}';if(!l)return rStr;
   try{
     var n=(o,k,h)=>{var v=o&&+o[k];return Number.isFinite(v)?Math.min(h,Math.max(0,Math.round(v))):0};
     var ra=n(r,'attempts',1e6),la=n(l,'attempts',1e6),w=la>=ra?l:r;
@@ -224,7 +235,7 @@ function mergePron(rStr,lStr){
 }
 function mergeGameBest(rStr,lStr){
   var rp=parseObj(rStr),lp=parseObj(lStr);
-  if(!rp)return lStr||rStr;if(!lp)return rStr;
+  if(!rp)return lp?lStr:'{}';if(!lp)return rStr;
   try{var o={};
     [rp,lp].forEach(src=>{
       if(src&&typeof src==='object'&&!Array.isArray(src))Object.keys(src).forEach(k=>{
@@ -249,7 +260,7 @@ function mergeState(remoteStr,localStr){
      Other mf.* keys: local (this device) wins. */
   try{
     var r=parseObj(remoteStr), l=parseObj(localStr);
-    if(!l)return r?remoteStr:localStr;
+    if(!l)return r?remoteStr:'{}';
     if(!r)return localStr;
     /* null/wrong-typed sub-maps (legacy/manual docs) used to crash
        the merge into the local-only fallback, dropping remote XP */
@@ -261,7 +272,7 @@ function mergeState(remoteStr,localStr){
     if((+l.resetAt||0)>(+r.resetAt||0))return localStr;
     if((+r.resetAt||0)>(+l.resetAt||0))return remoteStr;
     var maxMap=(a,b)=>{var o={};var val=v=>{return v===true?100:(+v||0)};Object.keys(a||{}).forEach(k=>{o[k]=val(a[k])});Object.keys(b||{}).forEach(k=>{o[k]=Math.max(o[k]||0,val(b[k]))});return o};
-    var m=Object.assign({},r,l);
+    var m={}; /* known fields only below: unknown/corrupt keys from either side must not poison every future merge */
     m.xp=Math.max(+r.xp||0,+l.xp||0);
     var dayPair=(rDay,rVal,lDay,lVal,cap)=>{
       rDay=typeof rDay==='string'?rDay:'';lDay=typeof lDay==='string'?lDay:'';
@@ -419,6 +430,11 @@ function syncProgress(){
         merged['mf.srsDone']=String(Math.max(parseInt(remote['mf.srsDone'])||0,
           parseInt(local['mf.srsDone'])||0))
     }
+    /* Reset branch took one side whole — run it through the merge
+       with itself so unknown/corrupt top-level keys are dropped
+       there too instead of poisoning local + cloud. */
+    if(merged['mf.state']&&lReset!==rReset)
+      merged['mf.state']=mergeState(merged['mf.state'],merged['mf.state']);
     Object.keys(merged).forEach(k=>{if(merged[k]==null)delete merged[k]});
     var stateBefore=null;try{stateBefore=localStorage.getItem('mf.state')}catch(e){}
     SYNC_KEYS.forEach(k=>{try{
@@ -433,6 +449,11 @@ function syncProgress(){
     /* Round-19: upload copy may be trimmed to fit the doc ceiling;
        `merged` above already landed in localStorage complete. */
     var photo=currentPhoto(),up=Object.assign({},merged),trimmed=false;
+    /* Rules caps for the small progress keys: a corrupt/huge local
+       copy must not block the whole sync write forever. */
+    [['mf.pron',10000],['mf.gameBest',10000],['mf.srsDone',100],['mf.srsDoneDay',100]]
+      .forEach(p=>{if(up[p[0]]&&up[p[0]].length>p[1])
+        up[p[0]]=p[1]>100?'{}':up[p[0]].slice(0,100)});
     if(up['mf.state']){
       var other=0;SYNC_KEYS.forEach(k=>{
         if(k!=='mf.state'&&up[k])other+=byteLen(up[k])});
@@ -711,45 +732,70 @@ function updateProfileFields(name,bio,tried){
       publicProfile&&publicProfile.name&&name===user.displayName
         ?publicProfile.name:name,bio,1)});
   if(bio!=null)bio=String(bio).trim().slice(0,300);
+  var uid=user&&user.uid,seq=++profileEditSeq,
+    prev={name:publicProfile&&publicProfile.name,bio:publicProfile&&publicProfile.bio,
+      fn:getFlag('mf.displayName'),fb:getFlag('mf.bio')};
+  profileDirty=Object.assign({},profileDirtyUid===uid?profileDirty:null,{name:name});
+  if(bio!=null)profileDirty.bio=bio;
+  profileDirtyUid=uid;profileDirtyAt=0;
   if(publicProfile){publicProfile.name=name;
     if(bio!=null)publicProfile.bio=bio}
   flag('mf.displayName',name);if(bio!=null)flag('mf.bio',bio||null);render();
   return boot().then(m=>{
-    if(!user)throw new Error('signed-out');
+    if(uid)requireUid(uid);else requireUser();
     /* the public doc is authoritative; the Auth displayName is a
        secondary copy — its failure alone must not report the
        (already saved) profile edit as failed */
     var authP=m.a.updateProfile(user,{displayName:name}).catch(()=>{});
     var patch={name:name};if(bio!=null)patch.bio=bio;
     var pub=FS().setDoc(publicRef(user.uid),patch,{merge:true});
-    return withTimeout(pub.then(()=>{return authP})).then(r=>{render();return r});
-  });
+    return withTimeout(pub.then(()=>{return authP}))
+      .then(r=>{if(profileEditSeq===seq)profileDirtyAt=Date.now();render();return r});
+  }).catch(e=>{
+    /* A denied write must not leave the unsaved name/bio showing
+       as saved (profile + flags) until the next load. */
+    if(profileEditSeq===seq&&user&&user.uid===uid){
+      profileDirty=null;
+      if(publicProfile){publicProfile.name=prev.name;
+        if(bio!=null)publicProfile.bio=prev.bio}
+      flag('mf.displayName',prev.fn);if(bio!=null)flag('mf.bio',prev.fb);render()}
+    throw e});
 }
 function updateName(name){return updateProfileFields(name)}
 function updatePhoto(dataUrl){
-  if(!dataUrl||dataUrl.length>180000||!/^data:image\/(jpeg|png|webp);base64,/.test(dataUrl))return Promise.reject(new Error('photo-size'));
+  if(!dataUrl||dataUrl.length>180000||!/^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+/=]+$/.test(dataUrl))return Promise.reject(new Error('photo-size'));
+  var uid=user&&user.uid,seq=++profileEditSeq,
+    prev={photo:publicProfile&&publicProfile.photo,cache:uid?cachedPhoto(uid):''};
+  profileDirty=Object.assign({},profileDirtyUid===uid?profileDirty:null,{photo:dataUrl});
+  profileDirtyUid=uid;profileDirtyAt=0;
   if(!publicProfile)publicProfile={name:displayName(),verified:isDev(user)};
   publicProfile.photo=dataUrl;
   if(user)cachePhoto(user.uid,dataUrl);
   render(); /* instant preview everywhere, upload continues behind */
   return boot().then(()=>{
-    if(!user)throw new Error('signed-out');
+    if(uid)requireUid(uid);else requireUser();
     cachePhoto(user.uid,dataUrl);
     return withTimeout(FS().setDoc(publicRef(user.uid),
       {photo:dataUrl},{merge:true}))
-      .then(r=>{toast(r==='queued'?'صورتك اتحفظت وهتتزامن لما النت يرجع':'صورتك اتحدّثت');return dataUrl});
-  });
+      .then(r=>{if(profileEditSeq===seq)profileDirtyAt=Date.now();
+        toast(r==='queued'?'صورتك اتحفظت وهتتزامن لما النت يرجع':'صورتك اتحدّثت');return dataUrl});
+  }).catch(e=>{
+    if(profileEditSeq===seq&&user&&user.uid===uid){
+      profileDirty=null;
+      if(publicProfile)publicProfile.photo=prev.photo;
+      flag('mf.customPhoto.'+uid,prev.cache||null);render()}
+    throw e});
 }
 function requestVerification(){
   return boot().then(()=>{
-    if(!user)throw new Error('signed-out');
+    requireUser();
     if(isVerified(user))return 'verified';
     if(verifyStatus==='pending')return 'pending';
     /* the admin reviews the name/photo the public actually sees */
     return loadPublicProfile().then(()=>{
-    if(!user)throw new Error('signed-out');
+    requireUser();
     if(isVerified(user))return 'verified';
-    var ref=FS().doc(authMod.db,'mf_verify_requests',user.uid);
+    var ref=verifyRef(user.uid);
     return FS().getDoc(ref)
      .then(snap=>{
        if(snap.exists()){var st=snap.data().status;
@@ -771,7 +817,7 @@ function requestVerification(){
 }
 function listVerifyRequests(){
   return boot().then(()=>{
-    if(!isDev(user))throw new Error('not-admin');
+    requireAdmin();
     var q=FS().query(FS().collection(authMod.db,'mf_verify_requests'),
       FS().where('status','==','pending'),FS().limit(200));
     return FS().getDocs(q).then(snap=>{
@@ -782,20 +828,20 @@ function listVerifyRequests(){
 }
 function approveVerification(uid){
   return boot().then(()=>{
-    if(!isDev(user))throw new Error('not-admin');
+    requireAdmin();
     return FS().setDoc(publicRef(uid),{verified:true},{merge:true}).then(()=>{
-      return FS().setDoc(FS().doc(authMod.db,'mf_verify_requests',uid),
+      return FS().setDoc(verifyRef(uid),
         {status:'approved',approvedAt:Date.now()},{merge:true});
     }).then(()=>{toast('الحساب بقى موثّق');return true});
   });
 }
 function rejectVerification(uid){
   return boot().then(()=>{
-    if(!isDev(user))throw new Error('not-admin');
+    requireAdmin();
     /* Rules already allow admin delete on mf_verify_requests, so no
        rules republish is needed. Deleting (not status:'rejected')
        lets the user send a fresh request later. */
-    return FS().deleteDoc(FS().doc(authMod.db,'mf_verify_requests',uid))
+    return FS().deleteDoc(verifyRef(uid))
       .then(()=>{toast('طلب التوثيق اتلغى');return true});
   });
 }
@@ -811,12 +857,12 @@ function cleanContact(v){
 }
 function publishGraduate(d){
   return boot().then(()=>{
-    if(!user)throw new Error('signed-out');
+    requireUser();
     /* Account audit: publishing before the public profile loaded
        used a stale name and wiped the graduate bio with '' */
     var pre=publicProfile?Promise.resolve():loadPublicProfile();
     return pre.then(()=>{
-    if(!user)throw new Error('signed-out');
+    requireUser();
     if(!isVerified(user))throw new Error('not-verified');
     var level=['B2','C1','C2'].includes(d&&d.level)?d.level:'';
     var pct=Math.round(Math.min(100,Math.max(0,+(d&&d.pct)||0)));
@@ -833,7 +879,7 @@ function publishGraduate(d){
 }
 function unpublishGraduate(){
   return boot().then(()=>{
-    if(!user)throw new Error('signed-out');
+    requireUser();
     return FS().deleteDoc(gradRef(user.uid)).then(()=>{
       graduateProfile=null;toast('اتشلت من خريجو MF');return true});
   });
@@ -866,9 +912,9 @@ function listGraduates(){
 }
 function listGraduateRequests(){
   return boot().then(()=>{
-    if(!isDev(user))throw new Error('not-admin');
+    requireAdmin();
     var q=FS().query(FS().collection(authMod.db,'mf_graduates'),
-      FS().where('status','==','pending'));
+      FS().where('status','==','pending'),FS().limit(200));
     return FS().getDocs(q).then(snap=>{
       var out=[];snap.forEach(d=>{var v=d.data()||{};
         out.push({uid:d.id,name:v.name||'طالب MF',photo:v.photo||'',level:v.level||'',
@@ -880,14 +926,14 @@ function listGraduateRequests(){
 }
 function approveGraduate(uid){
   return boot().then(()=>{
-    if(!isDev(user))throw new Error('not-admin');
+    requireAdmin();
     return FS().setDoc(gradRef(uid),{status:'approved',approvedAt:Date.now()},{merge:true})
       .then(()=>{toast('الخريج بقى ظاهر ومرشد MF');return true});
   });
 }
 function rejectGraduate(uid){
   return boot().then(()=>{
-    if(!isDev(user))throw new Error('not-admin');
+    requireAdmin();
     return FS().deleteDoc(gradRef(uid))
       .then(()=>{toast('طلب الخريج اتلغى');return true});
   });
@@ -906,6 +952,8 @@ function isMentor(uid){
    Block/report are first-class safety actions. */
 function contactRef(id){return FS().doc(authMod.db,'mf_contact_requests',id)}
 function requireUser(){if(!user)throw new Error('signed-out');return user}
+function requireAdmin(){if(!isDev(user))throw new Error('not-admin')}
+function requireUid(uid){if(!user||user.uid!==uid)throw new Error('signed-out')}
 function requestContact(g,type,intro){
   return boot().then(()=>{
     var u=requireUser();
@@ -915,12 +963,12 @@ function requestContact(g,type,intro){
        (anti-impersonation) — load it first so the values match
        even when the request is sent right after sign-in */
     return loadPublicProfile().then(()=>{
-      if(!user||user.uid!==u.uid)throw new Error('signed-out');
+      requireUid(u.uid);
       /* Re-read the doc itself: the in-memory profile may carry a
          cached photo whose patch write was denied/offline, and the
          rules pin these fields to the stored doc exactly. */
       return FS().getDoc(publicRef(u.uid)).then(snap=>{
-      if(!user||user.uid!==u.uid)throw new Error('signed-out');
+      requireUid(u.uid);
       var pd=snap.exists()?(snap.data()||{}):{};
       var now=Date.now();
       var doc={requesterUid:u.uid,graduateUid:g.uid,participants:[u.uid,g.uid],
@@ -941,7 +989,7 @@ function getContact(id){
      read a reported conversation; the UI had no way to open one
      that the admin is not a participant in. */
   return boot().then(()=>{
-    if(!isDev(user))throw new Error('not-admin');
+    requireAdmin();
     return FS().getDoc(contactRef(id)).then(snap=>{
       return snap.exists()?Object.assign({id:snap.id},snap.data()):null});
   });
@@ -1073,7 +1121,7 @@ function reportUser(otherUid,requestId,reason,details){
 }
 function listReports(){
   return boot().then(()=>{
-    if(!isDev(user))throw new Error('not-admin');
+    requireAdmin();
     var q=FS().query(FS().collection(authMod.db,'mf_reports'),
       /* round-27: no orderBy (would need a composite index), so a
          small limit could hide the newest reports behind arbitrary
@@ -1086,7 +1134,7 @@ function listReports(){
 }
 function resolveReport(id){
   return boot().then(()=>{
-    if(!isDev(user))throw new Error('not-admin');
+    requireAdmin();
     return FS().setDoc(FS().doc(authMod.db,'mf_reports',id),
       {status:'resolved',resolvedAt:Date.now()},{merge:true})
       .then(()=>{toast('البلاغ اتقفل');return true});
@@ -1106,7 +1154,7 @@ function deleteAccount(){
   if(typeof navigator!=='undefined'&&navigator.onLine===false){
     var off=new Error('offline');off.code='offline';return Promise.reject(off)}
   if(!authMod||!user)return boot().then(()=>{
-    if(!user)throw new Error('signed-out');return deleteAccount()});
+    requireUser();return deleteAccount()});
   var u=user,uid=u.uid,m=authMod;
   deletingAccount=true;
   if(syncTimer){clearTimeout(syncTimer);syncTimer=null}

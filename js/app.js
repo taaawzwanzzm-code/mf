@@ -1,5 +1,5 @@
 'use strict';
-const MF_BUILD=279;
+const MF_BUILD=280;
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 /* Arabic text with French verb endings (-er/-ir/-re): isolate LTR so
@@ -5275,7 +5275,7 @@ function wireGraduateOptIn(A,bio){
       ||contact.value.trim())&&!ensureAgeConsent()){
    toast('قبول المحادثة أو الفيديو أو نشر رابط تواصل لمن عمره 18 سنة أو أكثر فقط');return}
   pub.disabled=true;const old=pub.textContent;pub.textContent='بيتنشر…';
-  A.publishGraduate({level:top.lv,pct:top.pct,bio:bio||'',contact:contact.value.trim(),tip:tip?tip.value.trim():'',acceptChat:!acceptChat||acceptChat.checked,acceptVideo:!acceptVideo||acceptVideo.checked})
+  A.publishGraduate({level:top.lv,pct:top.pct,bio:bio,contact:contact.value.trim(),tip:tip?tip.value.trim():'',acceptChat:!acceptChat||acceptChat.checked,acceptVideo:!acceptVideo||acceptVideo.checked})
    .then(g=>{showListed(g)})
    .catch(e=>toast(e&&e.message==='not-verified'?'لازم حسابك يكون موثّق الأول':e&&e.message==='contact'?'رابط التواصل لازم يكون واتساب أو إنستجرام أو تيليجرام أو تيك توك ويبدأ بـ https':'ما اتنشرش، اتأكد إن قواعد Firestore الجديدة منشورة وجرب تاني'))
    .finally(()=>{pub.disabled=false;if(pub.textContent==='بيتنشر…')pub.textContent=old})};

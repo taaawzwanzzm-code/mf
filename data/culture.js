@@ -270,7 +270,7 @@ window.MF_CULTURE={
     "prendre rendez-vous",
     "ياخد معاد",
     "Je prends rendez-vous chez le médecin.",
-    "هاخد معاد عند الدكتور."
+    "باخد معاد عند الدكتور."
    ],
    [
     "se lever tôt",
