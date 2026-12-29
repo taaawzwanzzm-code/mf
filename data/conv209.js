@@ -8,16 +8,26 @@
    so. Never wired into exam writing boxes (that would be cheating). */
 const FR_SAFE_FIXES=[
  [/\bparceque\b/gi,'parce que','parce que كلمتين'],
- [/\best ce que\b/gi,'est-ce que','est-ce que بشرطات'],
+ /* c'est ce que is correct French; only the question form needs hyphens */
+ [/(?<!\bc['’])\best ce que\b/gi,'est-ce que','est-ce que بشرطات'],
  [/\baujourd hui\b/gi,"aujourd'hui","aujourd'hui بفاصلة علوية"],
  [/\bd accord\b/gi,"d'accord","d'accord بفاصلة علوية"],
  [/\bs il vous pla[iî]t\b/gi,"s'il vous plaît","s'il vous plaît"],
- [/\btres\b/gi,'très','très عليها accent grave'],
- [/\bdeja\b/gi,'déjà','déjà عليها accents'],
- [/\bfrancais\b/gi,'français','français فيها ç'],
- [/\bfrancaise\b/gi,'française','française فيها ç'],
- [/\bapres\b/gi,'après','après عليها accent grave'],
- [/\btres bien\b/gi,'très bien','très bien'],
+ [/\btres bien\b/gi,'très bien','très bien عليها accent grave',4],
+ [/\btres\b/gi,'très','très عليها accent grave',4],
+ [/\bdeja\b/gi,'déjà','déjà عليها accents',4],
+ [/\bfrancais\b/gi,'français','français فيها ç',4],
+ [/\bfrancaise\b/gi,'française','française فيها ç',4],
+ [/\bapres\b/gi,'après','après عليها accent grave',4],
+ [/\betudiante\b/gi,'étudiante','étudiante عليها accent',4],
+ [/\betudiant\b/gi,'étudiant','étudiant عليها accent',4],
+ [/\beleve\b/gi,'élève','élève عليها accents',4],
+ [/\becole\b/gi,'école','école عليها accent',4],
+ [/\buniversite\b/gi,'université','université عليها accent',4],
+ [/\bbibliotheque\b/gi,'bibliothèque','bibliothèque عليها accent',4],
+ [/\bhopital\b/gi,'hôpital','hôpital عليها accent',4],
+ [/\binteressant\b/gi,'intéressant','intéressant عليها accent',4],
+ [/\binteressante\b/gi,'intéressante','intéressante عليها accent',4],
  [/\bje suis aller\b/gi,'je suis allé','مع être بنستخدم اسم المفعول allé'],
  [/\btu es aller\b/gi,'tu es allé','مع être بنستخدم اسم المفعول allé'],
  [/\bil est aller\b/gi,'il est allé','مع être بنستخدم اسم المفعول allé'],
@@ -30,12 +40,12 @@ const FR_SAFE_FIXES=[
  [/\ble ecole\b/gi,"l'école","l'école — حذف e قبل حرف متحرك"],
  [/\bla ecole\b/gi,"l'école","l'école — حذف e قبل حرف متحرك"],
  [/\bcest\b/gi,"c'est","c'est بفاصلة علوية"],
- [/(?<![\p{L}])(à|en|de|pour|vers) paris(?![\p{L}])/giu,'$1 Paris','Paris اسم مدينة بحرف كبير'],
- [/\bfrance\b/g,'France','France اسم بلد بحرف كبير'],
- [/\begypte\b/gi,'Égypte','Égypte اسم بلد بحرف كبير وaccent'],
+ [/(?<![\p{L}])(à|À|en|En|de|De|pour|Pour|vers|Vers) paris(?![\p{L}])/gu,'$1 Paris','Paris اسم مدينة بحرف كبير',2],
+ [/\bfrance\b/g,'France','France اسم بلد بحرف كبير',2],
+ [/\begypte\b/gi,'Égypte','Égypte اسم بلد بحرف كبير وaccent',2],
  [/\bje suis (\d+) ans\b/gi,"j'ai $1 ans",'العمر بـavoir مش être: j\'ai … ans'],
  [/\bil a allé(?![\p{L}])/giu,'il est allé','فعل aller بيتصرف مع être في الماضي: il est allé'],
- [/\belle a allée\b/gi,'elle est allée','فعل aller بيتصرف مع être في الماضي: elle est allée'],
+ [/\belle a allée(?![\p{L}])/giu,'elle est allée','فعل aller بيتصرف مع être في الماضي: elle est allée'],
  [/(?<![\p{L}])[aà] le école(?![\p{L}])/giu,"à l'école",'قبل حرف متحرك le بتبقى l\' : à l\'école'],
  [/(?<![\p{L}])[aà] le marché(?![\p{L}])/giu,'au marché','à + le بتندمج وتبقى au: au marché'],
  [/(?<![\p{L}])[aà] les amis(?![\p{L}])/giu,'aux amis','à + les بتندمج وتبقى aux: aux amis'],
@@ -159,49 +169,291 @@ function nearestModel(text){
  let score=exact?100:55+(si>=0?10:0)+(pli>=0||tmi>=0?15:0)+(trig||conn||opin||modal?10:0);
  return{level,sentence,score:exact?100:Math.min(97,score)}}
 /* Extra high-frequency learner-error rules (stage 213). */
-const WB_NOUNS_M='marché bureau parc café journal texte dialogue projet article exercice vocabulaire film matin soir travail cours examen problème voyage pays monde temps jour mois an'.split(' ');
-const WB_NOUNS_F='école maison classe bibliothèque université leçon question histoire chanson lettre méthode culture littérature prononciation grammaire ville gare pharmacie boulangerie'.split(' ');
-const WB_PLURALS='amis livres questions exercices textes enfants étudiants professeurs parents voisins collègues résultats problèmes idées phrases mots'.split(' ');
+/* livre is deliberately absent: la livre (a pound) is correct French,
+   so gender rules must not "correct" it to le livre. */
+const WB_NOUNS_M='marché bureau parc café journal texte dialogue projet article exercice vocabulaire film matin soir travail cours examen problème voyage pays monde temps jour mois an chat chien bus train cinéma restaurant magasin théâtre musée jardin village centre lycée collège cahier papier métier dîner déjeuner sourire pouvoir savoir devoir ami enfant étudiant professeur voisin collègue résultat mot'.split(' ');
+const WB_NOUNS_F='école maison classe bibliothèque université leçon question histoire chanson lettre méthode culture littérature prononciation grammaire ville gare pharmacie boulangerie voiture table chaise porte fenêtre chambre cuisine salle rue place montagne mer plage musique langue réponse phrase idée chose personne famille semaine année journée nuit vie santé liberté'.split(' ');
+const WB_PLURALS='amis livres questions exercices textes enfants étudiants professeurs parents voisins collègues résultats problèmes idées phrases mots maisons voitures tables chaises portes fenêtres chambres rues places langues réponses familles semaines années journées nuits vies écoles classes leçons histoires chansons lettres méthodes villes gares marchés bureaux parcs cafés journaux dialogues projets articles films matins soirs examens voyages jours chats chiens trains cinémas restaurants magasins théâtres musées jardins villages lycées collèges cahiers papiers métiers'.split(' ');
+/* One fix rule, applied per occurrence: case is preserved occurrence by
+   occurrence (a sentence-initial "Elle est grand" must not capitalise a
+   later mid-sentence "elle est grand"), identity replacements are not
+   errors (à Paris -> à Paris), and repeats are counted (n) so ten copies
+   of the same error do not score like one. w = severity weight. */
+function applyFix(fixed,issues,re,to,why,w){
+ let count=0,first=null;
+ const out=fixed.replace(re,(...args)=>{
+  const m=args[0];let shown;
+  if(typeof to==='function')shown=to(...args);
+  else shown=to.replace(/\$(\$|&|\d+)/g,(s,g)=>g==='$'?'$':g==='&'?m:(args[+g]||''));
+  shown=String(shown);
+  const cap=/^[A-ZÀ-Ö]/.test(m)&&/^[a-zà-ö]/.test(shown)?shown.charAt(0).toUpperCase()+shown.slice(1):shown;
+  if(cap===m)return m;
+  count++;if(!first)first={m,cap};return cap});
+ if(count&&first)issues.push({type:'fix',w:w||6,n:count,
+  msg:`«${first.m}» ← «${first.cap}»${count>1?' ×'+count:''} — ${typeof why==='function'?why(first.m,first.cap):why}`});
+ return out}
+/* Training score, shared by the local and LanguageTool paths so the two
+   cannot disagree about the same text. Penalty is density-aware (one
+   accent in a long text is not one accent in a six-word sentence),
+   bonuses can never mask an error back to 100, a short correct sentence
+   is capped for lack of evidence instead of halved, and empty is 0. */
+function writingScore(issues,wordCount,connectors,uniqRatio){
+ if(!wordCount)return 0;
+ const weightOf=i=>(i.w!=null?i.w:i.type==='fix'?6:i.type==='warn'?4:0)*(i.n||1);
+ const weight=issues.reduce((a,i)=>a+weightOf(i),0);
+ /* Tips (style suggestions, model sentences) are not errors: they may
+    nudge the score but never trigger the error caps below. */
+ const errorWeight=issues.filter(i=>i.type!=='tip').reduce((a,i)=>a+weightOf(i),0);
+ const scale=wordCount<=15?1:Math.sqrt(15/wordCount);
+ let score=100-weight*scale;
+ if(wordCount>=20){if(connectors>=2)score+=2;if(uniqRatio>.55)score+=2}
+ /* An error can never bonus its way back to 100, but the ceiling is
+    proportional: one typography slip caps at 98, not 96. */
+ if(errorWeight>0)score=Math.min(score,100-Math.min(4,errorWeight*scale));
+ /* The short-text cap is a ceiling for correct text; errors still
+    subtract below it, so a short wrong sentence never ties a short
+    correct one. */
+ const cap=wordCount===1?70:wordCount===2?78:wordCount<5?86:100;
+ score=Math.min(score,cap-errorWeight*scale);
+ return Math.max(10,Math.min(100,Math.round(score)))}
 function extraWritingIssues(fixed,issues){
- const apply=(re,to,why)=>{const m=fixed.match(re);if(m){const shown=m[0].replace(re,to);
-  const cap=/^[A-ZÀ-Ö]/.test(m[0])&&typeof shown==='string'?shown.charAt(0).toUpperCase()+shown.slice(1):shown;issues.push({type:'fix',msg:`«${m[0]}» ← «${cap}» — ${why}`});fixed=fixed.replace(re,typeof to==='function'?cap:cap)}};
- apply(/\bje suis (faim|soif|chaud|peur|raison|tort)\b/gi,"j'ai $1",'الحالات دي بـavoir: j’ai faim/soif/peur…');
+ const apply=(re,to,why,w)=>{fixed=applyFix(fixed,issues,re,to,why,w)};
+ /* je suis chaud (= je suis partant) is correct French with a different
+    meaning from j'ai chaud, so chaud is not in this list. */
+ apply(/\bje suis (faim|soif|peur|raison|tort)\b/gi,"j'ai $1",'الحالات دي بـavoir: j’ai faim/soif/peur…');
  apply(/\btu es (faim|soif|peur|raison|tort)\b/gi,'tu as $1','الحالات دي بـavoir مش être');
  apply(/\bil est (faim|soif|peur|raison|tort)\b/gi,'il a $1','الحالات دي بـavoir مش être');
  apply(/\belle est (faim|soif|peur|raison|tort)\b/gi,'elle a $1','الحالات دي بـavoir مش être');
- apply(/\bje suis besoin de\b/gi,"j'ai besoin de",'avoir besoin de = محتاج');
- apply(/\bje suis envie de\b/gi,"j'ai envie de",'avoir envie de = نفسي في');
- for(const n of WB_NOUNS_M){apply(new RegExp('(?<![\\p{L}])à le '+n+'(?![\\p{L}])','giu'),'au '+n,'à + le = au');
-  apply(new RegExp('(?<![\\p{L}])de le '+n+'(?![\\p{L}])','giu'),'du '+n,'de + le = du');
-  apply(new RegExp('(?<![\\p{L}])la '+n+'(?![\\p{L}])','giu'),'le '+n,n+' مذكر: le '+n)}
- for(const n of WB_NOUNS_F){const art=/^[aeiouyàâéèêëîïôùûh]/i.test(n)?"l'":'la ';
-  apply(new RegExp('(?<![\\p{L}])à le '+n+'(?![\\p{L}])','giu'),'à '+art+n,'راجع أداة التعريف: à '+art+n);
-  apply(new RegExp('(?<![\\p{L}])le '+n+'(?![\\p{L}])','giu'),art+n,n+' مؤنث: '+art+n)}
- for(const n of WB_PLURALS){apply(new RegExp('(?<![\\p{L}])à les '+n+'(?![\\p{L}])','giu'),'aux '+n,'à + les = aux');
-  apply(new RegExp('(?<![\\p{L}])de les '+n+'(?![\\p{L}])','giu'),'des '+n,'de + les = des')}
+ apply(/\bje suis (besoin|envie) (de|d['’])/gi,"j'ai $1 $2",'avoir besoin/envie de = محتاج/نفسي في');
+ apply(/\bnous sommes (faim|soif|peur|raison|tort)\b/gi,'nous avons $1','الحالات دي بـavoir مش être');
+ apply(/\bvous êtes (faim|soif|peur|raison|tort)\b/gi,'vous avez $1','الحالات دي بـavoir مش être');
+ apply(/\bils sont (faim|soif|peur|raison|tort)\b/gi,'ils ont $1','الحالات دي بـavoir مش être');
+ apply(/\belles sont (faim|soif|peur|raison|tort)\b/gi,'elles ont $1','الحالات دي بـavoir مش être');
+ apply(/\b(tu es|il est|elle est|nous sommes|vous êtes|ils sont|elles sont) (besoin|envie) (de|d['’])/gi,
+  (m,s,n,d)=>({ 'tu es':'tu as','il est':'il a','elle est':'elle a','nous sommes':'nous avons','vous êtes':'vous avez','ils sont':'ils ont','elles sont':'elles ont'}[s.toLowerCase()]||s)+' '+n+' '+d,
+  'avoir besoin/envie de بـavoir مش être');
+ /* Alternations, not one regex per noun: the per-noun loops compiled
+    thousands of patterns and made the first press take ~0.8s. */
+ const alt=list=>list.slice().sort((a,b)=>b.length-a.length).join('|');
+ apply(new RegExp('(?<![\\p{L}])à le ('+alt(WB_NOUNS_M)+')(?![\\p{L}])','giu'),'au $1','à + le = au');
+ apply(new RegExp('(?<![\\p{L}])de le ('+alt(WB_NOUNS_M)+')(?![\\p{L}])','giu'),'du $1','de + le = du');
+ apply(new RegExp('(?<![\\p{L}])la ('+alt(WB_NOUNS_M)+')(?![\\p{L}])','giu'),'le $1',
+  (m,cap)=>cap.slice(3)+' مذكر: '+cap);
+ const femArt=n=>/^[aeiouyàâéèêëîïôùûh]/i.test(n)?"l'":'la ';
+ apply(new RegExp('(?<![\\p{L}])à le ('+alt(WB_NOUNS_F)+')(?![\\p{L}])','giu'),
+  (m,n)=>'à '+femArt(n)+n,(m,cap)=>'راجع أداة التعريف: '+cap);
+ apply(new RegExp('(?<![\\p{L}])le ('+alt(WB_NOUNS_F)+')(?![\\p{L}])','giu'),
+  (m,n)=>femArt(n)+n,(m,cap)=>cap.replace(/^(la |l')/,'')+' مؤنث: '+cap);
+ apply(new RegExp('(?<![\\p{L}])à les ('+alt(WB_PLURALS)+')(?![\\p{L}])','giu'),'aux $1','à + les = aux');
+ apply(new RegExp('(?<![\\p{L}])de les ('+alt(WB_PLURALS)+')(?![\\p{L}])','giu'),'des $1','de + les = des');
  apply(/\bje vais à (parler|étudier|lire|écrire|apprendre|faire|prendre|voir|manger|travailler|venir)\b/gi,'je vais $1','بعد aller + مصدر من غير à لما المعنى مستقبل قريب');
  apply(/\bje peux (parle|étudie|lis|écris|apprends|fais|prends|vois|mange|travaille)\b/gi,(m,v)=>'je peux '+({parle:'parler','étudie':'étudier',lis:'lire','écris':'écrire',apprends:'apprendre',fais:'faire',prends:'prendre',vois:'voir',mange:'manger',travaille:'travailler'}[v.toLowerCase()]||v),'بعد pouvoir بنستخدم المصدر');
  apply(/\bil faut (parle|étudie|lis|écris|apprends|fais|prends|vois)\b/gi,(m,v)=>'il faut '+({parle:'parler','étudie':'étudier',lis:'lire','écris':'écrire',apprends:'apprendre',fais:'faire',prends:'prendre',vois:'voir'}[v.toLowerCase()]||v),'il faut + مصدر');
- apply(/\belle est grand\b/gi,'elle est grande','المؤنث grande');
- apply(/\belle est petit\b/gi,'elle est petite','المؤنث petite');
- apply(/\bils sont grand\b/gi,'ils sont grands','الجمع grands');
- apply(/\belles sont grand\b/gi,'elles sont grandes','جمع المؤنث grandes');
+ /* (?![-\p{L}]) keeps grand-mère / grand-mères correct: grand is
+    invariable in those compounds and must not become grande(s)-mère(s). */
+ const ADJ={grand:['grande','grands'],petit:['petite','petits'],content:['contente','contents'],
+  'fatigué':['fatiguée','fatigués'],'prêt':['prête','prêts'],intelligent:['intelligente','intelligents'],
+  'français':['française','français'],heureux:['heureuse','heureux'],nouveau:['nouvelle','nouveaux'],
+  beau:['belle','beaux'],bon:['bonne','bons'],premier:['première','premiers'],dernier:['dernière','derniers']};
+ const adjAlt=Object.keys(ADJ).sort((a,b)=>b.length-a.length).join('|');
+ apply(new RegExp('\\belle est ('+adjAlt+')(?![-\\p{L}])','giu'),
+  (m,a)=>'elle est '+ADJ[a.toLowerCase()][0],(m,cap)=>'المؤنث '+cap.split(' ').pop());
+ apply(new RegExp('\\b(ils sont|nous sommes) ('+adjAlt+')(?![-\\p{L}])','giu'),
+  (m,s,a)=>s+' '+ADJ[a.toLowerCase()][1],(m,cap)=>'الجمع '+cap.split(' ').pop());
+ apply(new RegExp('\\belles sont ('+adjAlt+')(?![-\\p{L}])','giu'),
+  (m,a)=>'elles sont '+ADJ[a.toLowerCase()][0]+'s',(m,cap)=>'جمع المؤنث '+cap.split(' ').pop());
  apply(/\bje ne sais pas rien\b/gi,'je ne sais rien','نفي واحد: ne…rien');
  apply(/\bplus meilleur\b/gi,'meilleur','meilleur لوحدها من غير plus');
  apply(/\btrès beaucoup\b/gi,'beaucoup','beaucoup لوحدها من غير très');
  apply(/(?<![\p{L}])dépendre à(?![\p{L}])/giu,'dépendre de','dépendre de = يعتمد على');
- apply(/\bpenser de (toi|moi|lui|elle|nous|vous|eux)\b/gi,'penser à $1','penser à + شخص = يفكر فيه');
- apply(/\bhabiter en Paris\b/gi,'habiter à Paris','المدينة بـà: à Paris');
- apply(/\baller en Paris\b/gi,'aller à Paris','المدينة بـà: à Paris');
- apply(/\b(vais|vas|va|allons|allez|vont|aller) à France\b/gi,'$1 en France','البلد المؤنث بـen: en France');
- apply(/\bje suis de Égypte\b/gi,"je suis d'Égypte",'de قبل حرف متحرك بتبقى d’');
- // subject-verb mismatches generated from the bank verb table
- for(const[inf,forms]of WB_VERBS){
-  /* nous/vous excluded: they are also object pronouns (elle nous parle, je vous parle are correct) */
-  const wrong={je:[forms[3],forms[5]],tu:[forms[0]],ils:[forms[2]],elles:[forms[2]]};
-  for(const[subj,pi]of WB_SUBJ){for(const w of (wrong[subj]||[])){
-   if(!w||w===forms[pi])continue;
-   apply(new RegExp('\\b'+subj+' '+w+'\\b','gi'),wbJe(subj,forms[pi]),'تصريف '+inf+' مع '+subj+': '+wbJe(subj,forms[pi]))}}}
+ /* penser de + person (tu penses de moi = your opinion of me) is
+    correct French, so there is deliberately no penser de -> à rule. */
+ apply(/\b(habiter|habite|habites|habitons|habitez|habitent|aller|vais|vas|va|allons|allez|vont|vivre|vis|vit|vivons|vivez|vivent|partir|pars|part|partons|partez|partent) en (Paris|Lyon|Marseille|Lille|Nantes|Bordeaux|Toulouse|Nice)\b/gi,'$1 à $2','المدينة بـà مش en');
+ apply(/\b(habiter|habite|habites|habitons|habitez|habitent|aller|vais|vas|va|allons|allez|vont|vivre|vis|vit|vivons|vivez|vivent|partir|pars|part|partons|partez|partent) à (France|Égypte|Italie|Espagne|Allemagne|Belgique|Suisse)\b/gi,'$1 en $2','البلد المؤنث بـen');
+ apply(/(?<![\p{L}])de (Égypte|Egypte|Italie|Espagne|Allemagne)(?![\p{L}])/giu,(m,c)=>"d'"+(c==='Egypte'?'Égypte':c),'de قبل حرف متحرك بتبقى d’');
+ /* --- high-frequency learner errors the first audit missed --- */
+ const pluralOf=n=>({journal:'journaux',travail:'travaux',cheval:'chevaux'}[n]||
+  (/[sxz]$/.test(n)?n:/eau$/.test(n)?n+'x':n+'s'));
+ const vowelStart=n=>/^[aeiouyàâéèêëîïôùûh]/i.test(n);
+ const mVow=WB_NOUNS_M.filter(vowelStart),mCon=WB_NOUNS_M.filter(n=>!vowelStart(n));
+ const fVow=WB_NOUNS_F.filter(vowelStart),fCon=WB_NOUNS_F.filter(n=>!vowelStart(n));
+ apply(new RegExp('(?<![\\p{L}])(ma|ta|sa) ('+alt(WB_NOUNS_M)+')(?![\\p{L}])','giu'),
+  (m,p,n)=>({ma:'mon',ta:'ton',sa:'son'}[p.toLowerCase()])+' '+n,(m,cap)=>'المذكر: '+cap);
+ apply(new RegExp('(?<![\\p{L}])cette ('+alt(WB_NOUNS_M)+')(?![\\p{L}])','giu'),
+  (m,n)=>(vowelStart(n)?'cet ':'ce ')+n,(m,cap)=>'المذكر: '+cap);
+ apply(new RegExp('(?<![\\p{L}])ce ('+alt(mVow)+')(?![\\p{L}])','giu'),'cet $1',
+  (m,cap)=>'قبل حرف متحرك ce بتبقى cet: '+cap);
+ apply(new RegExp('(?<![\\p{L}])cet ('+alt(mCon)+')(?![\\p{L}])','giu'),'ce $1',
+  (m,cap)=>'المذكر بيبدأ بساكن: '+cap);
+ apply(new RegExp('(?<![\\p{L}])(ma|ta|sa) ('+alt(fVow)+')(?![\\p{L}])','giu'),
+  (m,p,n)=>({ma:'mon',ta:'ton',sa:'son'}[p.toLowerCase()])+' '+n,
+  (m,cap)=>'قبل حرف متحرك ma بتبقى mon: '+cap);
+ apply(new RegExp('(?<![\\p{L}])(ce|cet) ('+alt(WB_NOUNS_F)+')(?![\\p{L}])','giu'),'cette $2',
+  (m,cap)=>'المؤنث: '+cap);
+ apply(new RegExp('(?<![\\p{L}])(mon|ton|son) ('+alt(fCon)+')(?![\\p{L}])','giu'),
+  (m,p,n)=>({mon:'ma',ton:'ta',son:'sa'}[p.toLowerCase()])+' '+n,(m,cap)=>'المؤنث: '+cap);
+ /* livre joins only here: mes/ces/deux livre is wrong whatever its
+    gender, while la/ma/cette livre (a pound) is correct. */
+ const SING_PL=[...WB_NOUNS_M,...WB_NOUNS_F,'livre','pièce'].filter(n=>pluralOf(n)!==n);
+ apply(new RegExp('(?<![\\p{L}])(mes|tes|ses|ces) ('+alt(SING_PL)+')(?![\\p{L}])','giu'),
+  (m,p,n)=>p+' '+pluralOf(n.toLowerCase()),(m,cap)=>'بعد mes/ces الاسم جمع: '+cap);
+ apply(new RegExp('\\b(deux|trois|quatre|cinq|six|sept|huit|neuf|dix|onze|douze|treize|quatorze|quinze|seize|vingt|trente|quarante|cinquante|soixante|cent|mille) ('+alt(SING_PL)+')(?![\\p{L}])','giu'),
+  (m,p,n)=>p+' '+pluralOf(n.toLowerCase()),(m,cap)=>'بعد العدد الاسم جمع: '+cap);
+ /* Generic contractions, but never à/de le + infinitive (prêt à le
+    faire, avant de le voir are correct: le is a pronoun there). */
+ const INF_SET=new Set([...WB_VERBS.map(v=>v[0]),'manger','travailler','venir','partir','arriver','rester','tomber','rentrer','retourner','monter','descendre','devenir','revenir','naître','mourir','dire','mettre','savoir','dormir','courir','ouvrir','offrir','recevoir']);
+ const NOUN_ER=new Set(['cahier','papier','métier','dîner','déjeuner','goûter','sourire','rire','pouvoir','savoir','devoir','premier','dernier']);
+ const contraction=(prep,art)=>apply(new RegExp('(?<![\\p{L}])'+prep+' le ([\\p{L}][\\p{L}\'-]*)(?![\\p{L}])','giu'),
+  (m,n)=>{const low=n.toLowerCase();
+   if(!NOUN_ER.has(low)&&(INF_SET.has(low)||/(er|ir|re|oir)$/.test(low)))return m;
+   return art+' '+n},prep+' + le = '+art);
+ contraction('à','au');contraction('de','du');
+ apply(/(?<![\p{L}])à les ([\p{L}]+[sxz])(?![\p{L}])/giu,'aux $1','à + les = aux');
+ apply(/(?<![\p{L}])de les ([\p{L}]+[sxz])(?![\p{L}])/giu,'des $1','de + les = des');
+ /* Age is avoir at every person, digits or spelled out. */
+ apply(/\b(je suis|tu es|il est|elle est) (\d+|dix|onze|douze|treize|quatorze|quinze|seize|dix-sept|dix-huit|dix-neuf|vingt|trente|quarante|cinquante|soixante) ans\b/gi,
+  (m,s,n)=>({'je suis':"j'ai",'tu es':'tu as','il est':'il a','elle est':'elle a'}[s.toLowerCase()])+' '+n+' ans',
+  'العمر بـavoir مش être');
+ /* aller in the passé composé takes être, not avoir. */
+ /* (?![\p{L}]), not \b: JS \b does not fire after é, so allé\b never
+    matched before a space and j'ai allé slipped through. */
+ apply(/\b(j['’]ai|tu as|il a|elle a|nous avons|vous avez|ils ont|elles ont) (allé|allée|allés|allées)(?![\p{L}])/giu,
+  (m,s,p)=>{const map={"j'ai":'je suis','tu as':'tu es','il a':'il est','elle a':'elle est','nous avons':'nous sommes','vous avez':'vous êtes','ils ont':'ils sont','elles ont':'elles sont'};
+   const part=s.toLowerCase()==='elle a'?'allée':s.toLowerCase()==='ils ont'?'allés':s.toLowerCase()==='elles ont'?'allées':p;
+   return map[s.toLowerCase().replace('’',"'")]+' '+part},
+  'فعل aller بيتصرف مع être في الماضي');
+ /* être + infinitive of an être-verb is a passé composé with the
+    infinitive instead of the participle; other infinitives only warn. */
+ const ETRE_PART={aller:'allé',venir:'venu',partir:'parti',arriver:'arrivé',rester:'resté',tomber:'tombé',rentrer:'rentré',retourner:'retourné',monter:'monté',descendre:'descendu',devenir:'devenu',revenir:'revenu','naître':'né',mourir:'mort'};
+ apply(/\b(je suis|tu es|il est|elle est|nous sommes|vous êtes|ils sont|elles sont) (aller|venir|partir|arriver|rester|tomber|rentrer|retourner|monter|descendre|devenir|revenir|naître|mourir)\b/gi,
+  (m,s,inf)=>{let part=ETRE_PART[inf.toLowerCase()];
+   if(/^(elle|elles)\b/i.test(s))part+='e';
+   if(/^(ils|elles|nous)\b/i.test(s))part+='s';
+   return s+' '+part},'في الماضي بنستخدم اسم المفعول مش المصدر');
+ if(/(?<![\p{L}'’])(suis|es|est|sommes|êtes|sont) (manger|parler|étudier|lire|écrire|apprendre|faire|prendre|voir|travailler|regarder|écouter|acheter|chercher|aimer|préparer|visiter|dormir)\b/i.test(fixed))
+  issues.push({type:'warn',w:4,msg:'راجع être + مصدر: غالبًا قصدك الماضي (j’ai mangé) أو المستقبل القريب (je vais manger).'});
+ /* Modal + conjugated verb, and aller à + infinitive, at every person. */
+ const CONJ2INF={};WB_VERBS.forEach(([inf,forms])=>forms.forEach(f=>{if(f!==inf)CONJ2INF[f]=inf}));
+ Object.assign(CONJ2INF,{mange:'manger',manges:'manger',mangeons:'manger',mangez:'manger',mangent:'manger',
+  travaille:'travailler',travailles:'travailler',travaillons:'travailler',travaillez:'travailler',travaillent:'travailler',
+  viens:'venir',vient:'venir',venons:'venir',venez:'venir',viennent:'venir',
+  pars:'partir',part:'partir',partons:'partir',partez:'partir',partent:'partir',
+  dis:'dire',dit:'dire',disons:'dire',dites:'dire',disent:'dire',
+  mets:'mettre',met:'mettre',mettons:'mettre',mettez:'mettre',mettent:'mettre',
+  sais:'savoir',sait:'savoir',savons:'savoir',savez:'savoir',savent:'savoir'});
+ apply(new RegExp('\\b(peux|peut|pouvons|pouvez|peuvent|veux|veut|voulons|voulez|veulent|dois|doit|devons|devez|doivent|faut) ('+
+   Object.keys(CONJ2INF).sort((a,b)=>b.length-a.length).join('|')+')\\b','gi'),
+  (m,modal,v)=>modal+' '+CONJ2INF[v.toLowerCase()],'بعد pouvoir/vouloir/devoir/il faut بنستخدم المصدر');
+ apply(/\b(vais|vas|va|allons|allez|vont) à (parler|étudier|lire|écrire|apprendre|faire|prendre|voir|manger|travailler|venir|partir|regarder|écouter|acheter|chercher|aimer|préparer|visiter|dormir)\b/gi,
+  '$1 $2','بعد aller + مصدر من غير à لما المعنى مستقبل قريب');
+ /* Negation word order and double negation. */
+ apply(/\b(ne|n['’]) pas (parle|parles|parlent|parlons|parlez|mange|manges|mangent|aime|aimes|aiment|étudie|étudies|étudient|travaille|travailles|travaillent|sais|sait|veux|veut|peux|peut|vais|vas|va|suis|es|est|regarde|regardes|regardent|écoute|écoutes|écoutent|lis|lit|comprends|comprend)\b/gi,
+  (m,ne,v)=>((/^[aeiouyàâéèêëîïôùûh]/i.test(v)?"n'":'ne ')+v+' pas'),'النفي ne + فعل + pas');
+ apply(/\b(ne|n['’]) ([\p{L}]+) pas (rien|personne|jamais)\b/giu,'$1 $2 $3','نفي واحد: ne…rien/personne/jamais من غير pas');
+ /* Sentence-initial si + conditionnel is the classic hypothesis error;
+    mid-sentence si (dis-moi si tu serais…) is correct and untouched. */
+ apply(/(^|[.!?…]\s+)([Ss]i) (je|tu|il|elle|nous|vous|ils|elles) (serais|serait|serions|seriez|seraient)\b/g,
+  (m,pre,si,subj,cond)=>{const imp={serais:'étais',serait:'était',serions:'étions',seriez:'étiez',seraient:'étaient'}[cond];
+   return pre+si+' '+(subj==='je'?"j'"+imp:subj+' '+imp)},
+  'بعد si في الفرضية بنستخدم imparfait: si j’étais…');
+ /* après de + infinitive; avant de + infinitive stays correct. */
+ const PART_OF={};WB_VERBS.forEach(([inf,,part])=>PART_OF[inf]=part);Object.assign(PART_OF,ETRE_PART,
+  {manger:'mangé',travailler:'travaillé',dormir:'dormi',dire:'dit',mettre:'mis',savoir:'su'});
+ apply(new RegExp('\\baprès de ('+Object.keys(PART_OF).join('|')+')\\b','gi'),
+  (m,inf)=>'après '+(ETRE_PART[inf.toLowerCase()]?'être ':'avoir ')+PART_OF[inf.toLowerCase()],
+  'après + avoir/être + اسم مفعول: après avoir mangé');
+ apply(/\b(veux|veut|voulons|voulez|veulent|ai|as|a|avons|avez|ont|cherche|cherches|cherchons|cherchez|cherchent) (beaucoup|trop|assez|un peu) des ([\p{L}]+)/giu,
+  (m,v,q,n)=>v+' '+q+' '+(vowelStart(n)?"d'":'de ')+n,'بعد beaucoup/trop/assez بنستخدم de مش des');
+ apply(/\b(mange|manges|mangeons|mangez|mangent|veux|veut|voulons|voulez|veulent) de (pain|fromage|riz|poulet|gâteau|sucre|sel)\b/gi,
+  '$1 du $2','هنا بنستخدم du: je mange du pain');
+ apply(/\b(mange|manges|mangeons|mangez|mangent|veux|veut|voulons|voulez|veulent) de (viande|salade|soupe|confiture)\b/gi,
+  '$1 de la $2','هنا بنستخدم de la: je mange de la viande');
+ apply(/\bje m['’]appelle est\b/gi,"je m'appelle",'je m’appelle لوحدها من غير est');
+ apply(/\btu t['’]appelles est\b/gi,"tu t'appelles",'tu t’appelles لوحدها من غير est');
+ apply(/\b(il|elle) s['’]appelle est\b/gi,'$1 s\'appelle','il/elle s’appelle لوحدها من غير est');
+ apply(/\b(un|le|au|du) cafe\b/gi,'$1 café','café عليها accent',4);
+ apply(/\bje ecoute\b/gi,"j'écoute",'j’écoute — حذف e وaccent',4);
+ apply(/\bje (aime|habite|arrive|adore|écoute|étudie|espère|invite|utilise|apprends|écris)\b/gi,"j'$1",'je قبل حرف متحرك بتبقى j’');
+ apply(/\betudi(e|es|ons|ez|ent)\b/gi,'étudi$1','étudier عليها accent',4);
+ apply(/\becout(e|es|ons|ez|ent)\b/gi,'écout$1','écouter عليها accent',4);
+ apply(/\bprepar(e|es|ons|ez|ent)\b/gi,'prépar$1','préparer عليها accent',4);
+ apply(/\bprefere(s|nt)?\b/gi,(m,e)=>'préfère'+(e||''),'préférer عليها accents',4);
+ apply(/\bpreferons\b/gi,'préférons','préférer عليها accents',4);
+ apply(/\bpreferez\b/gi,'préférez','préférer عليها accents',4);
+ apply(/\brepetez\b/gi,'répétez','répéter عليها accents',4);
+ /* a for à after aller/être; il a la maison (avoir) is untouched. */
+ apply(/\b(vais|vas|va|allons|allez|vont|suis|es|est|sommes|êtes|sont|rentre|rentres|rentrons|rentrez|rentrent) a (la|le|les|l['’]|Paris|France)\b/gi,
+  '$1 à $2','à عليها accent لما تكون حرف جر',4);
+ apply(/\b(parle|parles|parlent|parlons|parlez|apprends|apprend|étudie|étudies|étudient) (Français|Anglais|Arabe|Espagnol|Allemand|Italien)\b/g,
+  (m,v,l)=>v+' '+l.toLowerCase(),'اسم اللغة بحرف صغير: je parle français',2);
+ apply(/\b(en|En|le|Le|chaque|Chaque) (Janvier|Février|Mars|Avril|Mai|Juin|Juillet|Août|Septembre|Octobre|Novembre|Décembre|Lundi|Mardi|Mercredi|Jeudi|Vendredi|Samedi|Dimanche)\b/g,
+  (m,p,n)=>p+' '+n.toLowerCase(),'الشهور وأيام الأسبوع بحرف صغير',2);
+ /* tu/il/elle suis + predicate is être; tu suis le professeur (suivre)
+    has an object, not a predicate, and stays correct. */
+ apply(/\b(tu|il|elle) suis (étudiant|étudiante|professeur|élève|grand|grande|petit|petite|content|contente|fatigué|fatiguée|prêt|prête|malade|français|française|heureux|heureuse|jeune|vieux|vieille|nouveau|nouvelle|premier|première|dernier|dernière)(?![\p{L}])/giu,
+  (m,s,p)=>({tu:'tu es',il:'il est',elle:'elle est'}[s.toLowerCase()])+' '+p,'هنا être: tu es / il est / elle est');
+ /* Plural subject + singular bank-verb form; singular subject + sont/ont. */
+ const PL_VERB={};
+ [...WB_VERBS.map(v=>[v[0],v[1]]),
+  ['jouer',['joue','joues','joue','jouons','jouez','jouent']],
+  ['manger',['mange','manges','mange','mangeons','mangez','mangent']],
+  ['travailler',['travaille','travailles','travaille','travaillons','travaillez','travaillent']],
+  ['habiter',['habite','habites','habite','habitons','habitez','habitent']],
+  ['danser',['danse','danses','danse','dansons','dansez','dansent']],
+  ['chanter',['chante','chantes','chante','chantons','chantez','chantent']],
+  ['rester',['reste','restes','reste','restons','restez','restent']],
+  ['arriver',['arrive','arrives','arrive','arrivons','arrivez','arrivent']]
+ ].forEach(([inf,forms])=>{if(forms[2]!==forms[5])PL_VERB[forms[2]]=forms[5]});
+ apply(new RegExp('\\b(les|des|ces|mes|tes|ses) ([\\p{L}]+[sxz]) ('+alt(Object.keys(PL_VERB))+')\\b','giu'),
+  (m,p,n,v)=>p+' '+n+' '+PL_VERB[v.toLowerCase()],(m,cap)=>'بعد الجمع الفعل جمع: '+cap.split(' ').pop());
+ apply(new RegExp('(?<![\\p{L}])(le|la|l[\'’]) ?('+alt([...WB_NOUNS_M,...WB_NOUNS_F])+') (sont|ont)\\b','giu'),
+  (m,art,n,v)=>art+(art.toLowerCase().startsWith('l')?'':' ')+n+' '+(v.toLowerCase()==='sont'?'est':'a'),
+  'المفرد بياخد est/a مش sont/ont');
+ apply(/\b(ils|elles) est\b/gi,'$1 sont','الجمع بياخد sont');
+ apply(/\b(il|elle) sont\b/gi,'$1 est','المفرد بياخد est');
+ apply(/\b(il|elle) ont\b/gi,'$1 a','المفرد بياخد a');
+ /* Subject-verb mismatches generated from the bank verb table plus the
+    core verbs (être/avoir/aller/pouvoir/…). Every wrong present form is
+    covered for je/tu/il/elle/ils/elles. nous/vous are only corrected at
+    the start of a sentence: mid-sentence they are usually object
+    pronouns (elle nous parle, je vous parle are correct). */
+ const CORE_VERBS=[
+  ['être',['suis','es','est','sommes','êtes','sont']],
+  ['avoir',['ai','as','a','avons','avez','ont']],
+  ['aller',['vais','vas','va','allons','allez','vont']],
+  ['pouvoir',['peux','peux','peut','pouvons','pouvez','peuvent']],
+  ['vouloir',['veux','veux','veut','voulons','voulez','veulent']],
+  ['devoir',['dois','dois','doit','devons','devez','doivent']],
+  ['savoir',['sais','sais','sait','savons','savez','savent']],
+  ['venir',['viens','viens','vient','venons','venez','viennent']],
+  ['partir',['pars','pars','part','partons','partez','partent']],
+  ['mettre',['mets','mets','met','mettons','mettez','mettent']],
+  ['dire',['dis','dis','dit','disons','dites','disent']],
+  ['jouer',['joue','joues','joue','jouons','jouez','jouent']],
+  ['manger',['mange','manges','mange','mangeons','mangez','mangent']],
+  ['travailler',['travaille','travailles','travaille','travaillons','travaillez','travaillent']],
+  ['habiter',['habite','habites','habite','habitons','habitez','habitent']],
+  ['danser',['danse','danses','danse','dansons','dansez','dansent']],
+  ['chanter',['chante','chantes','chante','chantons','chantez','chantent']],
+  ['nager',['nage','nages','nage','nageons','nagez','nagent']],
+  ['marcher',['marche','marches','marche','marchons','marchez','marchent']],
+  ['rester',['reste','restes','reste','restons','restez','restent']],
+  ['arriver',['arrive','arrives','arrive','arrivons','arrivez','arrivent']],
+  ['rentrer',['rentre','rentres','rentre','rentrons','rentrez','rentrent']],
+  ['dormir',['dors','dors','dort','dormons','dormez','dorment']],
+  ['courir',['cours','cours','court','courons','courez','courent']],
+  ['ouvrir',['ouvre','ouvres','ouvre','ouvrons','ouvrez','ouvrent']],
+  ['recevoir',['reçois','reçois','reçoit','recevons','recevez','reçoivent']]];
+ for(const[inf,forms]of[...WB_VERBS.map(v=>[v[0],v[1]]),...CORE_VERBS]){
+  for(const[subj,pi]of WB_SUBJ){
+   const wrongForms=[...new Set(forms)].filter(f=>f!==forms[pi]&&!(inf==='être'&&f==='suis'));
+   if(!wrongForms.length)continue;
+   const wrongAlt=wrongForms.sort((a,b)=>b.length-a.length).join('|');
+   if(subj==='nous'||subj==='vous'){
+    apply(new RegExp('(^|[.!?…]\\s+)('+subj+'|'+subj[0].toUpperCase()+subj.slice(1)+') ('+wrongAlt+')(?![\\p{L}])','gu'),
+     (m,pre,s)=>pre+s+' '+forms[pi],'تصريف '+inf+' مع '+subj+': '+subj+' '+forms[pi])}
+   else apply(new RegExp('\\b'+subj+' ('+wrongAlt+')(?![\\p{L}])','giu'),
+    wbJe(subj,forms[pi]),'تصريف '+inf+' مع '+subj+': '+wbJe(subj,forms[pi]))}}
  return fixed}
 
 function analyzeWriting(text){
@@ -209,36 +461,50 @@ function analyzeWriting(text){
  const words=(fixed.match(/[\p{L}\p{N}][\p{L}\p{N}'-]*/gu)||[]);
  if(words.length<5)issues.push({type:'tip',msg:'اكتب جملة أطول شوية عشان المراجعة تبقى أدق.'});
  fixed=extraWritingIssues(fixed,issues);
- for(const[re,to,why]of FR_SAFE_FIXES){if(!why)continue;
-  const m=fixed.match(re);if(m){const shown=m[0].replace(re,to);const cap=/^[A-ZÀ-Ö]/.test(m[0])&&typeof shown==='string'?shown.charAt(0).toUpperCase()+shown.slice(1):shown;issues.push({type:'fix',msg:`«${m[0]}» ← «${cap}» — ${why}`});fixed=fixed.replace(re,typeof to==='function'?cap:cap)}}
- if(/ {2,}/.test(fixed)){issues.push({type:'fix',msg:'مسافات مزدوجة اتشالت.'});fixed=fixed.replace(/ {2,}/g,' ')}
- if(/\s+[,.]/.test(fixed)){issues.push({type:'fix',msg:'مافيش مسافة قبل النقطة أو الفاصلة في الفرنساوي.'});fixed=fixed.replace(/\s+([,.])/g,'$1')}
+ for(const[re,to,why,w]of FR_SAFE_FIXES){if(!why)continue;
+  fixed=applyFix(fixed,issues,re,to,why,w)}
+ /* Typography weighs less than grammar (w:2, not a full fix). */
+ if(/ {2,}/.test(fixed)){issues.push({type:'fix',w:2,msg:'مسافات مزدوجة اتشالت.'});fixed=fixed.replace(/ {2,}/g,' ')}
+ if(/\s+[,.]/.test(fixed)){issues.push({type:'fix',w:2,msg:'مافيش مسافة قبل النقطة أو الفاصلة في الفرنساوي.'});fixed=fixed.replace(/\s+([,.])/g,'$1')}
  const punctFix=fixed.replace(/([^\s])([?!;:])/g,(m,a,b,off,str)=>(b===':'&&((/\d/.test(a)&&/\d/.test(str[off+2]||''))||str.startsWith('//',off+2)))?m:a+' '+b);
- if(punctFix!==fixed){issues.push({type:'fix',msg:'في الفرنساوي بنسيب مسافة قبل ? ! ; : — اتضافت.'});fixed=punctFix}
- const capFix=fixed.replace(/(^\s*[a-zàâäéèêëîïôöùûüç])|([.!?]\s+[a-zàâäéèêëîïôöùûüç])/g,s=>s.toUpperCase());
- if(capFix!==fixed){issues.push({type:'fix',msg:'كل جملة بتبدأ بحرف كبير.'});fixed=capFix}
- if(!/[.!?…]\s*$/.test(fixed.trim())){issues.push({type:'warn',msg:'آخر جملة مش منتهية بنقطة أو علامة استفهام.'})}
+ if(punctFix!==fixed){issues.push({type:'fix',w:2,msg:'في الفرنساوي بنسيب مسافة قبل ? ! ; : — اتضافت.'});fixed=punctFix}
+ /* Abbreviations (p. ex., etc., cf.) and ellipses do not start a new
+    sentence, so the word after them stays lowercase. */
+ const capFix=fixed.replace(/(^\s*[a-zàâäéèêëîïôöùûüç])|([.!?]\s+[a-zàâäéèêëîïôöùûüç])/g,
+  (s,head,tail,off,str)=>{
+   if(tail&&/(?:^|\s)(?:p|ex|etc|cf|env|approx)\.$/i.test(str.slice(0,off+1)))return s;
+   if(tail&&str[off-1]==='.')return s;
+   return s.toUpperCase()});
+ if(capFix!==fixed){issues.push({type:'fix',w:2,msg:'كل جملة بتبدأ بحرف كبير.'});fixed=capFix}
+ if(words.length&&!/[.!?…]\s*$/.test(fixed.trim()))issues.push({type:'warn',w:2,msg:'آخر جملة مش منتهية بنقطة أو علامة استفهام.'});
+ /* Emphatic repeats (si si, non non, merci merci, allez allez) and
+    reflexive nous/vous are correct French, not typos. */
  const rep=fixed.match(/\b([\p{L}']{2,})\s+\1\b/iu);
- if(rep&&!['nous','vous','très'].includes(rep[1].toLowerCase()))issues.push({type:'warn',msg:`كلمة «${rep[1]}» متكررة ورا بعض — قصدك كده؟`});
- if(/\b(les|des|mes|tes|ses|ces)\s+[\p{L}]+[^sxz]\s+(est|a)\b/iu.test(fixed))
-  issues.push({type:'warn',msg:'راجع الجمع: بعد les/des الاسم والفعل غالبًا جمع (sont/ont مش est/a).'});
- if(/\bje\s+[aeiouyàâéèêëîïôùûh]/i.test(fixed))
-  issues.push({type:'warn',msg:'راجع je قبل حرف متحرك: غالبًا بتبقى j\' (زي j\'aime).'});
- if(/\b(a|à)\s+(le|la|les)\b/i.test(fixed)&&/\b(je|tu|il|elle|nous|vous|ils|elles)\s+(vais|vas|va|allons|allez|vont)\s+a\b/i.test(fixed))
-  issues.push({type:'warn',msg:'راجع à (حرف جر) مقابل a (فعل avoir).'});
+ if(rep&&!['nous','vous','très','oui','non','si','merci','allez','bon','bravo','pardon'].includes(rep[1].toLowerCase()))
+  issues.push({type:'warn',w:4,msg:`كلمة «${rep[1]}» متكررة ورا بعض — قصدك كده؟`});
+ if(/\b(les|des|mes|tes|ses|ces)\s+[\p{L}]+[^sxz]\s+(est|a)\b/iu.test(fixed)||
+    /\b(les|des|mes|tes|ses|ces)\s+[\p{L}]+[sxz]\s+(est|a)\b/iu.test(fixed))
+  issues.push({type:'warn',w:4,msg:'راجع الجمع: بعد les/des الاسم والفعل غالبًا جمع (sont/ont مش est/a، وراجع à لو قصدك حرف جر).'});
+ /* h is excluded: je hurle / je hais (h aspiré) are correct, and the
+    common h muet verbs (j'habite, j'écoute) have their own fixes. */
+ if(/\bje\s+[aeiouyàâéèêëîïôùû]/i.test(fixed))
+  issues.push({type:'warn',w:4,msg:'راجع je قبل حرف متحرك: غالبًا بتبقى j\' (زي j\'aime).'});
+ /* Missing pas: je ne parle le français. Literary ne without pas
+    (je ne sais, je ne peux) and ne…que are deliberately not flagged. */
+ if(/\b(ne|n['’])\s+(parle|parles|parlent|mange|manges|mangent|regarde|regardes|regardent|écoute|écoutes|écoutent|étudie|étudies|étudient|travaille|travailles|travaillent|aime|aimes|aiment|visite|visites|visitent)\s+(le|la|les|un|une|du|des)\b/iu.test(fixed))
+  issues.push({type:'warn',w:4,msg:'راجع النفي: غالبًا ناقص pas بعد الفعل (je ne parle pas…).'});
  const sentences=fixed.split(/[.!?…]+/).map(s=>s.trim()).filter(Boolean);
  const conn=(fixed.toLowerCase().match(/\b(et|mais|parce que|donc|alors|ensuite|d'abord|enfin|cependant|pourtant|par exemple|en plus)\b/g)||[]).length;
  if(sentences.length>=3&&conn===0)issues.push({type:'tip',msg:'جرّب روابط بين الجمل: et, mais, parce que, ensuite, enfin.'});
  if(words.length>=40&&sentences.length<3)issues.push({type:'tip',msg:'النص طويل في جمل قليلة — قسّمه جمل أقصر أوضح.'});
  const uniq=new Set(words.map(w=>w.toLowerCase())).size;
- let score=100-issues.filter(i=>i.type==='fix').length*6-issues.filter(i=>i.type==='warn').length*8;
- if(conn>=2)score+=4;if(uniq/Math.max(words.length,1)>.55)score+=4;
- score=Math.max(10,Math.min(100,score));
- /* Regression audit: an empty box scored 92/100 (no errors found in
-    nothing). No text = no score; a fragment cannot score like a
-    finished piece of writing. */
- if(!words.length)score=0;else if(words.length<5)score=Math.min(score,50);
- const model=nearestModel(fixed);if(model&&model.score>=98)issues.push({type:'tip',msg:'جملتك مطابقة لنموذج صحيح في بنك الجمل ('+model.level+').'});else if(model)issues.push({type:'tip',msg:'أقرب نموذج صحيح من بنك الجمل ('+model.level+'): «'+model.sentence+'» — قارن تركيبها بجملتك.'});
+ const score=writingScore(issues,words.length,conn,uniq/Math.max(words.length,1));
+ /* A nearest model is only shown when it matches exactly or when there
+    is an error to compare against; showing it for a correct but
+    different sentence implies the student's sentence is wrong. */
+ const model=nearestModel(fixed);
+ if(model&&model.score>=98)issues.push({type:'tip',msg:'جملتك مطابقة لنموذج صحيح في بنك الجمل ('+model.level+').'});
+ else if(model&&issues.some(i=>i.type!=='tip'))issues.push({type:'tip',msg:'أقرب نموذج صحيح من بنك الجمل ('+model.level+'): «'+model.sentence+'» — قارن تركيبها بجملتك.'});
  return{issues,fixed,score,model,stats:{words:words.length,sentences:sentences.length,connectors:conn,bank:WB_COUNT}}}
 /* Stage 216: LanguageTool online check, only when the student presses
    «صحّح كتابتي». Local bank/rules remain the fallback and are merged
@@ -258,45 +524,92 @@ async function analyzeWritingOnline(text){
  const local=analyzeWriting(text);
  try{
   const ctl=new AbortController();const timer=setTimeout(()=>ctl.abort(),12000);
-  let res;
-  try{res=await fetch('https://api.languagetool.org/v2/check',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:new URLSearchParams({text:String(text||''),language:'fr'}),signal:ctl.signal})}
-  finally{clearTimeout(timer)}
-  if(!res.ok)throw new Error('LanguageTool '+res.status);
-  const data=await res.json();
-  const issues=[...local.issues];let fixed=local.fixed;
-  const seen=new Set(issues.map(i=>ltNorm(i.msg)));
-  const localWrongs=local.issues.map(i=>{const m=i.msg.match(/«([^»]+)»/);return m?ltNorm(m[1]):''}).filter(Boolean);
-  for(const m of (data.matches||[])){
-   const wrong=String(text||'').substr(m.offset,m.length);
-   const correct=(m.replacements&&m.replacements[0]&&m.replacements[0].value)||'راجع الصياغة دي';
+  let data;
+  try{
+   const res=await fetch('https://api.languagetool.org/v2/check',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:new URLSearchParams({text:String(text||''),language:'fr'}),signal:ctl.signal});
+   if(!res.ok)throw new Error('LanguageTool '+res.status);
+   data=await res.json();
+  }finally{clearTimeout(timer)}
+  if(!data||!Array.isArray(data.matches))throw new Error('LanguageTool bad response');
+  const src=String(text||'');
+  const issues=local.issues.map(i=>({...i}));let fixed=local.fixed;
+  /* How many occurrences of each wrong form the local rules already
+     fixed. A LanguageTool match for one of those occurrences is a
+     duplicate and must be skipped BEFORE applying anything: applying
+     first rewrote a later, correct standalone "a" (avoir) into "à"
+     because the local rule had already fixed the erroneous one. A
+     further identical error beyond the local count still proceeds. */
+  const localCover=new Map();
+  for(const i of local.issues){
+   if(i.type!=='fix')continue;
+   const mm=i.msg.match(/«([^»]+)»/);if(!mm)continue;
+   const k=ltNorm(mm[1]);if(k)localCover.set(k,Math.max(localCover.get(k)||0,i.n||1))}
+  const coveredSeen=new Map(),ltSeen=new Map();
+  const bump=issue=>{issue.n=(issue.n||1)+1;
+   issue.msg=issue.msg.replace(/ ×\d+(?= —)/,'').replace(' —',' ×'+issue.n+' —')};
+  for(const m of data.matches){
+   const wrong=src.substr(+m.offset||0,+m.length||0);
    if(!wrong)continue;
+   const correct=(m.replacements&&m.replacements[0]&&typeof m.replacements[0].value==='string')
+    ?m.replacements[0].value:null;
+   if(correct!==null&&correct===wrong)continue; /* identity is not an error */
+   const ruleId=(((m.rule&&m.rule.id)||'')+' '+((m.rule&&m.rule.category&&m.rule.category.id)||'')).toUpperCase();
+   const isStyle=/STYLE|REDUNDANCY|COLLOCATION|REGISTER/.test(ruleId);
+   const isTypo=/PUNCT|SPACE|CASE|TYPOGRAPHY/.test(ruleId);
+   const isSpell=/SPELL|TYPO|ORTHO|MORFOLOGIK/.test(ruleId);
+   /* A capitalised unknown word mid-sentence is usually a proper name
+      (Mahmoud, Fatima), not a spelling error to auto-apply. */
+   const properName=isSpell&&/^[A-ZÀ-Ö][\p{L}'-]+$/u.test(wrong)&&
+    (+m.offset||0)>0&&!/[.!?…]\s*$/.test(src.slice(0,+m.offset||0));
+   const nw=ltNorm(wrong);
+   let cover=0;
+   for(const[lw,count]of localCover)
+    if(lw===nw||(' '+lw+' ').includes(' '+nw+' '))cover=Math.max(cover,count);
+   const already=coveredSeen.get(nw)||0;
+   if(cover>already){coveredSeen.set(nw,already+1);continue}
+   const shown=correct===''?'حذفها':correct;
+   if(correct===null||isStyle||properName){
+    /* No replacement, a style preference, or a possible proper name:
+       advice only. Never applied to the "safe fixes" text and never
+       scored like a grammar error. */
+    const key=nw+'|'+ltNorm(correct||ruleId);
+    if(ltSeen.has(key)){bump(ltSeen.get(key));continue}
+    const issue=correct===null
+     ?{type:'warn',w:3,n:1,msg:`«${wrong}» — ${ltArabicWhy(m)}`}
+     :{type:'tip',w:properName?0:1,n:1,msg:properName
+       ?`«${wrong}» ← «${shown}» — لو ده اسم علم سيبه زي ما هو، ولو كلمة عادية راجع إملاءها.`
+       :`«${wrong}» ← «${shown}» — اقتراح أسلوبي من LanguageTool، مش غلطة قواعد.`};
+    ltSeen.set(key,issue);issues.push(issue);continue}
    /* Apply the fix at the match's own occurrence, never the first
       substring hit: fixed.replace(wrong,...) rewrote the "a" inside
-      "parle" when LanguageTool flagged a later standalone "a", and
-      deduping by wrong+correct left the second identical error
-      unfixed. Occurrences are boundary-filtered (a letter-edged
-      wrong must not match inside a word) and the one nearest the
-      match offset wins; local fixes may have shifted offsets. */
-   if(correct!=='راجع الصياغة دي'){
-    const isL=c=>/[\p{L}]/u.test(c||'');
-    let best=-1,bestDist=1e18;
-    for(let i=fixed.indexOf(wrong);i>=0;i=fixed.indexOf(wrong,i+1)){
-     if(isL(wrong[0])&&isL(fixed[i-1]))continue;
-     if(isL(wrong[wrong.length-1])&&isL(fixed[i+wrong.length]))continue;
-     const d=Math.abs(i-(+m.offset||0));
-     if(d<bestDist){bestDist=d;best=i}}
-    if(best>=0)fixed=fixed.slice(0,best)+correct+fixed.slice(best+wrong.length)}
-   const key=ltNorm(wrong+' '+correct);
-   if(seen.has(key))continue;
-   /* Skip if a local rule already covers same wrong->correct pair. */
-   const nw=ltNorm(wrong);
-   if(localWrongs.some(w=>w===nw||w.includes(nw)||nw.includes(w)))continue;
-   seen.add(key);
-   issues.push({type:'fix',msg:`«${wrong}» ← «${correct}» — ${ltArabicWhy(m)}`});
+      "parle" when LanguageTool flagged a later standalone "a".
+      Occurrences are boundary-filtered (a letter-edged wrong must not
+      match inside a word) and the one nearest the match offset wins;
+      local fixes may have shifted offsets. */
+   const isL=c=>/[\p{L}]/u.test(c||'');
+   let best=-1,bestDist=1e18;
+   for(let i=fixed.indexOf(wrong);i>=0;i=fixed.indexOf(wrong,i+1)){
+    if(isL(wrong[0])&&isL(fixed[i-1]))continue;
+    if(isL(wrong[wrong.length-1])&&isL(fixed[i+wrong.length]))continue;
+    const d=Math.abs(i-(+m.offset||0));
+    if(d<bestDist){bestDist=d;best=i}}
+   if(best>=0)fixed=fixed.slice(0,best)+correct+fixed.slice(best+wrong.length);
+   const key=nw+'|'+ltNorm(correct);
+   if(ltSeen.has(key)){bump(ltSeen.get(key));continue}
+   const issue={type:'fix',w:isTypo?2:isSpell?4:6,n:1,
+    msg:`«${wrong}» ← «${shown}» — ${ltArabicWhy(m)}`};
+   ltSeen.set(key,issue);issues.push(issue);
   }
-  let score=100-issues.filter(i=>i.type==='fix').length*6-issues.filter(i=>i.type==='warn').length*8;
-  if(local.stats.connectors>=2)score+=4;
-  score=Math.max(10,Math.min(100,score));
+  /* Fixes first, then warnings, then tips (the model tip was last
+     locally, so LanguageTool fixes used to land after it). */
+  const rank={fix:0,warn:1,tip:2};
+  issues.sort((a,b)=>rank[a.type]-rank[b.type]);
+  /* Same scoring function as the local path: empty stays 0 and a short
+     correct sentence keeps its cap instead of jumping to 92/100. */
+  const words=(src.match(/[\p{L}\p{N}][\p{L}\p{N}'-]*/gu)||[]);
+  const uniq=new Set(words.map(w=>w.toLowerCase())).size;
+  const score=writingScore(issues,local.stats.words,local.stats.connectors,
+   uniq/Math.max(words.length,1));
   return{...local,issues,fixed,score,online:true,limited:false};
  }catch(e){
   return{...local,online:false,limited:true,notice:'الفحص محدود دلوقتي: مفيش نت أو خدمة LanguageTool رفضت الطلب، فاشتغلنا بالقواعد المحلية بس.'};

@@ -1,5 +1,5 @@
 'use strict';
-const MF_BUILD=253;
+const MF_BUILD=254;
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 /* Arabic text with French verb endings (-er/-ir/-re): isolate LTR so
@@ -79,7 +79,12 @@ function cleanState(v){const o=(v&&typeof v==='object'&&!Array.isArray(v))?v:{};
   if(srsN<12000&&typeof c.fr==='string'&&c.fr&&typeof c.ar==='string'){srsN++;srs[String(k).slice(0,120)]={fr:c.fr.slice(0,200),ar:c.ar.slice(0,200),
    ipa:typeof c.ipa==='string'?c.ipa.slice(0,60):'',audio:typeof c.audio==='string'&&/^(sprite:)?audio\/(?!.*\.\.)[\w./-]+\.mp3(#[\d.]+-[\d.]+)?$/.test(c.audio)?c.audio:'',
    due:dateOk(c.due)?c.due:today(),step:Math.round(num(c.step,0,6)),
-   lapses:Math.round(num(c.lapses,0,999)),reps:Math.round(num(c.reps,0,9999))}}});
+   lapses:Math.round(num(c.lapses,0,999)),reps:Math.round(num(c.reps,0,9999)),
+   /* n = day first graded (YYYYMMDD); lets the new-card allowance
+      be re-derived from the card union after a sync merge, where
+      the ledger alone max-merges and undercounts two devices that
+      each introduced different new cards the same day */
+   ...(Number.isInteger(c.n)&&/^\d{8}$/.test(c.n)&&dateOk(String(c.n).replace(/(\d{4})(\d{2})(\d{2})/,'$1-$2-$3'))?{n:c.n}:{})}}});
  const badges=['first','ten','half','all','xp500','xp2000','streak7'];
  /* day+amount are a pair; a future day (clock skew/import) clamps to
     today — otherwise lastDay in the future froze the streak forever
@@ -88,8 +93,11 @@ function cleanState(v){const o=(v&&typeof v==='object'&&!Array.isArray(v))?v:{};
  const gp=pair(o.gameXpDay,o.gameXpToday,GAME_XP_DAILY_CAP),
   pp=pair(o.pronXpDay,o.pronXpToday,PRON_XP_DAILY_CAP),
   sp=pair(o.srsXpDay,o.srsXpToday,SRS_XP_DAILY_CAP),
-  np=pair(o.srsNewDay,o.srsNewToday,SRS_NEW_DAILY_CAP),
   xp3=pair(o.practiceXpDay,o.practiceXpToday,PRACTICE_XP_DAILY_CAP);
+ let np=pair(o.srsNewDay,o.srsNewToday,SRS_NEW_DAILY_CAP);
+ const seenToday=Object.values(srs).filter(c=>c.n===+tdy.replace(/-/g,'')).length;
+ if(seenToday)np=[tdy,Math.min(SRS_NEW_DAILY_CAP,
+  Math.max(np[0]===tdy?np[1]:0,seenToday))];
  return{xp:Math.round(num(o.xp,0,1000000)),done:scores,tests,gates,certificates,srs,
  streak:Math.round(num(o.streak,0,3650)),
  lastDay:dateOk(o.lastDay)?(o.lastDay>tdy?tdy:o.lastDay):'',
@@ -1138,7 +1146,14 @@ function nextUnit(range){const findIn=lvs=>{for(const lv of lvs){const u=(D[lv]?
  const start=LEVELS.includes(state.placement)?LEVELS.indexOf(state.placement):0;
  return findIn(LEVELS.slice(start))||findIn(LEVELS.slice(0,start))}
 function addUnitToSrs(lv,u){let added=0,n=Object.keys(state.srs).length;[...u.vocab,...deepWords(lv,u.id)].forEach(w=>{const k=lv+'-'+u.id+'-'+w.fr;
- if(!state.srs[k]&&n<12000){state.srs[k]={fr:w.fr,ar:w.ar,ipa:w.ipa,audio:w.audio,due:today(),step:0};added++;n++}});return added}
+ if(!state.srs[k]&&n<12000){state.srs[k]={fr:w.fr,ar:w.ar,ipa:w.ipa,audio:w.audio,due:today(),step:0};added++;n++}});
+ /* lesson/test pages render before the deep file lands; passing the
+    exercises in that window used to add only the core words and the
+    deep words silently never entered SRS. Complete the add when the
+    deep file arrives (unless progress was reset/imported meanwhile). */
+ if(!lazyReady('deep'+lv)){const r=state.resetAt||0;
+  loadLazy('deep'+lv).then(ok=>{if(ok&&(state.resetAt||0)===r&&addUnitToSrs(lv,u))save()})}
+ return added}
 function levelProgress(lv){const us=D[lv]?.units||[];if(!us.length)return 0;const d=us.filter(u=>state.done[lv+'-'+u.id]).length;return Math.round(d/us.length*100)}
 /* Level design: premium course-card pattern (Coursera-style card grid +
    namethatui badge / segmented progress bar / accordion), adult not childish.
@@ -1258,11 +1273,14 @@ function extraSectionHTML(lv,u){
  const phrases=Array.isArray(raw)?raw:(raw.phrases||raw.items||[]);
  const tip=Array.isArray(raw)?'':(raw.tip||raw.tipAr||raw.note||'');
  const rows=(Array.isArray(phrases)?phrases:[]).map(ph=>{
-  const fr=typeof ph==='string'?ph:(ph.fr||ph.text||ph.phrase||'');
-  const ar=typeof ph==='string'?'':(ph.ar||ph.meaning||ph.translation||'');
+  /* data/extra.js phrases are [fr,ar] pairs (all 72 units) — the
+     object-only read below dropped every phrase, leaving only the
+     tip in step-extra. */
+  const fr=typeof ph==='string'?ph:Array.isArray(ph)?(ph[0]||''):(ph.fr||ph.text||ph.phrase||'');
+  const ar=typeof ph==='string'?'':Array.isArray(ph)?(ph[1]||''):(ph.ar||ph.meaning||ph.translation||'');
   if(!fr)return'';
   return `<li class="extra-phrase"><div><span class="fr" lang="fr"><strong>${esc(fr)}</strong></span>
-   ${ar?`<br><span class="muted">${esc(ar)}</span>`:''}</div>${speakBtn(fr,typeof ph==='object'?(ph.audio||''):'')}</li>`}).join('');
+   ${ar?`<br><span class="muted">${esc(ar)}</span>`:''}</div>${speakBtn(fr,ph&&typeof ph==='object'&&!Array.isArray(ph)?(ph.audio||''):'')}</li>`}).join('');
  if(!rows&&!tip)return'';
  return `${rows?`<p class="muted">عبارات جاهزة من موضوع الوحدة — اسمعها وكررها بصوت عالي لحد ما تبقى طبيعية على لسانك.</p>
  <ul class="extra-list">${rows}</ul>`:''}
@@ -1334,8 +1352,18 @@ const tasks84HTML=(lv,u,deep)=>window.MF84F?MF84F.html(lv,u,deep):'';
 const canDoHTML=(lv,u)=>window.MF84F&&MF84F.canDo?MF84F.canDo(lv,u):'';
 const mediationHTML=(lv,u)=>window.MF84F&&MF84F.mediation?MF84F.mediation(lv,u):'';
 const wireTasks84=(lv,u)=>{if(window.MF84F){MF84F.wire(lv,u);if(MF84F.wireMediation)MF84F.wireMediation(lv,u)}};
-function viewLesson(lv,id,stepId){const L=D[lv],u=L?.units.find(x=>x.id===+id);if(!u)return view404();
+function viewLesson(lv,id,stepId){const L=D[lv],u=L?.units.find(x=>x.id===+id);
+ /* canonical unit id only: 01 / 1.0 / 1e1 used to open a unit under a
+    non-canonical hash (breadcrumbs/title showed the raw segment) */
+ if(!u||String(id)!==String(u.id))return view404();
  const deep0=deepUnit(lv,u.id);const hasDeep=!!(deep0&&deep0.dialogue&&deep0.dialogue.length&&deep0.reading);const isSample=lv==='A1'&&u.id===1;
+ /* Base dialogue/reading are template content, hidden when the deep
+    dialogue/reading exist (stage 161) — but before the deep file
+    lands hasDeep is false, so both rows showed, then vanished on
+    the lazy re-render (and opening one kicked the learner to 404
+    when its step disappeared). Show them only once deep is known
+    absent (loaded, or its load failed), or for the sample lesson. */
+ const showBase=isSample||(!hasDeep&&(lazyReady('deep'+lv)||(window._mfDeepFailed||{})[lv]));
  const ex=lessonExercises(lv,u);
  const extraHTML=extraSectionHTML(lv,u);
  const g=u.grammar;
@@ -1361,7 +1389,7 @@ function viewLesson(lv,id,stepId){const L=D[lv],u=L?.units.find(x=>x.id===+id);i
    ${g.examples.map(e=>`<p class="grammar-ex"><span class="fr" lang="fr">${esc(e.t)}</span> ${speakBtn(e.t)}<br><span class="muted">${esc(e.ar)}</span></p>`).join('')}</div>
    ${(g.mistakes||[]).length?`<div class="grammar-part"><h3>٤ · أخطاء شائعة عند العرب</h3>
    ${g.mistakes.map(m=>`<p class="mistake">${icon('alert')} <span class="fr" lang="fr"><s>${esc(m.w)}</s> → <strong>${esc(m.r)}</strong></span><br><span class="muted">${esc(m.why)}</span></p>`).join('')}</div>`:''}`]);
- if(!hasDeep||isSample)steps.push(['الحوار والاستماع والتحدث','message','step-dialogue',
+ if(showBase)steps.push(['الحوار والاستماع والتحدث','message','step-dialogue',
   `<p class="muted">اسمع الحوار كله الأول من غير ما تقرأ، وبعدين اسمع كل سطر لوحده وكرره.</p>
    <p class="dialogue-controls"><button class="btn small" id="listenAll">${icon('play')} شغّل الحوار كله</button>
    <button class="btn small ghost" id="listenSlow">${icon('gauge')} ببطء</button>
@@ -1374,7 +1402,7 @@ function viewLesson(lv,id,stepId){const L=D[lv],u=L?.units.find(x=>x.id===+id);i
    <p class="fr" lang="fr"><strong>${esc(u.dialogue[1].fr)}</strong></p>
    <a class="btn small" href="#/pronunciation">افتح مدرب النطق</a></div>`]);
  steps.push(['تدريب النطق على الدرس','mic','step-pron',lessonPronHTML(lv,u)]);
- if(!hasDeep||isSample)steps.push(['القراءة','read' in ICON_PATHS?'read':'book','step-reading',
+ if(showBase)steps.push(['القراءة','read' in ICON_PATHS?'read':'book','step-reading',
   `<p class="fr reading-text" lang="fr">${esc(u.reading.fr)}</p>${speakBtn(u.reading.fr)}
    <details><summary>الترجمة بالعربي</summary><p>${esc(u.reading.ar)}</p></details>`]);
  steps.push(['الكتابة','pen','step-writing',
@@ -1418,10 +1446,20 @@ function viewLesson(lv,id,stepId){const L=D[lv],u=L?.units.find(x=>x.id===+id);i
  if(extraHTML)steps.push(['عبارات إضافية ونصيحة','sparkle' in ICON_PATHS?'sparkle':'star','step-extra',extraHTML]);
  const prevLesson=u.id>1?{lv,id:u.id-1}:(LEVELS.indexOf(lv)>0?{lv:LEVELS[LEVELS.indexOf(lv)-1],id:12}:null);
  const mastery=state.done[lv+'-'+u.id];
- const doneSteps=new Set((state.lessonDone||{})[lv+'-'+u.id]||[]);
+ /* Checkmarks also derive from work already recorded elsewhere:
+    passing the exercises (state.done), finishing the production
+    challenge and completing the writing self-check used to leave
+    their sections unchecked if the learner left via a result link
+    instead of the finish button. */
+ const getDoneSteps=()=>{const s=new Set((state.lessonDone||{})[lv+'-'+u.id]||[]);
+  if(state.done[lv+'-'+u.id])s.add('step-exercises');
+  if((state.writing[lv+'-'+u.id+'-t84-done']||{}).text==='done')s.add('step-tasks84');
+  if((state.writing[lv+'-'+u.id]||{}).xpDone)s.add('step-writing');
+  return s};
+ const doneSteps=getDoneSteps();
  const doneCount=steps.filter(st=>doneSteps.has(st[2])).length;
  main.innerHTML=`<a href="#/level/${lv}">← خطة مستوى ${lv} بالترتيب</a>
- <h2 class="title">وحدة ${u.id}: ${esc(u.titleAr)} <span class="pill">${lv}</span> <span class="pill">${mastery?`إتقانك ${mastery}%`:'لسه ما خلّصتش الوحدة'}</span></h2>
+ <h2 class="title">وحدة ${u.id}: ${esc(u.titleAr)} <span class="pill">${lv}</span> <span class="pill" id="masteryPill">${mastery?`إتقانك ${mastery}%`:'لسه ما خلّصتش الوحدة'}</span></h2>
  <div class="lesson-menu" id="lessonMenu">
   <div class="lesson-progress"><span id="lessonProgText" tabindex="-1">خلصت: ${doneCount} / ${steps.length} قسم</span>
    <div class="lp-bar" aria-hidden="true"><i id="lessonProgBar" style="width:${steps.length?Math.round(doneCount/steps.length*100):0}%"></i></div></div>
@@ -1450,7 +1488,7 @@ function viewLesson(lv,id,stepId){const L=D[lv],u=L?.units.find(x=>x.id===+id);i
  const menuEl=$('#lessonMenu');
  const sectionEls=steps.map(st=>document.getElementById(st[2]));
  const refreshMenu=()=>{
-  const done=new Set((state.lessonDone||{})[lv+'-'+u.id]||[]);
+  const done=getDoneSteps();
   const n=steps.filter(st=>done.has(st[2])).length;
   const t=$('#lessonProgText');if(t)t.textContent=`خلصت: ${n} / ${steps.length} قسم`;
   const bar=$('#lessonProgBar');if(bar)bar.style.width=(steps.length?Math.round(n/steps.length*100):0)+'%';
@@ -1466,9 +1504,17 @@ function viewLesson(lv,id,stepId){const L=D[lv],u=L?.units.find(x=>x.id===+id);i
  const lessonHash='#/lesson/'+lv+'/'+u.id;
  let curStep=null;
  const showStep=(i,push=true,focusIt=false)=>{
+  /* a stale/forged mfStep past the section list hid the menu AND
+     every section — blank lesson. Out of range means menu. */
+  if(i!==null&&(!Number.isInteger(i)||i<0||i>=steps.length))i=null;
   curStep=i;
   window._lessonStepBack=i!==null?()=>{
-   if(history.state&&history.state.mfDeep){refreshMenu();showStep(null)}
+   if(history.state&&history.state.mfDeep){
+    /* deep-link entry: rewrite this entry as the menu, so the URL
+       matches the screen and browser-back from a section opened
+       next returns here, not to the deep-linked section */
+    history.replaceState({mfStep:null},'',lessonHash);
+    refreshMenu();showStep(null)}
    else history.back()}:null;
   menuEl.hidden=i!==null;
   sectionEls.forEach((el,k)=>{if(el)el.hidden=k!==i});
@@ -1479,8 +1525,17 @@ function viewLesson(lv,id,stepId){const L=D[lv],u=L?.units.find(x=>x.id===+id);i
      (keyboard activation only, detail===0; mouse/touch untouched). */
   if(focusIt){const t=i===null?$('#lessonProgText')
     :(sectionEls[i]&&sectionEls[i].querySelector('h2'));
-   if(t)t.focus({preventScroll:true})}};
- const onPop=()=>{if(!location.hash.startsWith(lessonHash))return;
+   if(t)t.focus({preventScroll:true})}
+  /* Lazy sections landed while the learner was working inside a
+     section: the re-render was deferred (router) so answers were
+     not wiped — apply it now that they are back at the menu. */
+  if(i===null&&window._mfLessonPending===lessonHash){
+   window._mfLessonPending='';
+   queueMicrotask(()=>{if(location.hash===lessonHash){router();
+    if(focusIt){const t=$('#lessonProgText');if(t)t.focus({preventScroll:true})}}})}};
+ const onPop=()=>{
+  /* exact segment match: '#/lesson/A1/1' is a prefix of A1/10–12 */
+  if(location.hash!==lessonHash&&!location.hash.startsWith(lessonHash+'/'))return;
   const st=history.state;
   refreshMenu();showStep(st&&typeof st.mfStep==='number'?st.mfStep:null,false)};
  addEventListener('popstate',onPop);
@@ -1494,9 +1549,20 @@ function viewLesson(lv,id,stepId){const L=D[lv],u=L?.units.find(x=>x.id===+id);i
   const arr=state.lessonDone[key]||(state.lessonDone[key]=[]);
   if(!arr.includes(steps[i][2]))arr.push(steps[i][2]);
   save();refreshMenu();
-  if(i<steps.length-1)showStep(i+1,true,e.detail===0);else{showStep(null,true,e.detail===0);toast('خلصت أقسام الدرس كلها، أحسنت!')}});
+  if(i<steps.length-1)showStep(i+1,true,e.detail===0);
+  else{showStep(null,true,e.detail===0);
+   /* jumping straight to the last section used to claim the whole
+      lesson was done at e.g. 1/17 */
+   if(steps.every(st=>getDoneSteps().has(st[2])))toast('خلصت أقسام الدرس كلها، أحسنت!')}});
  if(stepId){const si=steps.findIndex(st=>st[2]===stepId);
-  if(si>=0){history.replaceState({mfStep:si,mfDeep:1},'',location.hash);showStep(si,false)}
+  if(si>=0){
+   /* Re-renders (lazy data / sync) land here too: an entry the
+      learner reached from the menu already carries mfStep — keep
+      it, or in-app back stops using history and the URL/screen
+      diverge. Only a true deep-link entry gets mfDeep. */
+   if(!(history.state&&history.state.mfStep===si))
+    history.replaceState({mfStep:si,mfDeep:1},'',location.hash);
+   showStep(si,false)}
   /* deep/extra sections appear only after lazy data lands and the
      router re-renders — 404 only once everything has loaded */
   else if(['deep'+lv,'extra','tasks84','rc'].every(lazyReady))return view404()}
@@ -1540,6 +1606,8 @@ function viewLesson(lv,id,stepId){const L=D[lv],u=L?.units.find(x=>x.id===+id);i
    $('#step-exercises')?.scrollIntoView({behavior:'smooth',block:'start'})};
   if(pct>=70){celebrate();const wasDone=!!state.done[lv+'-'+u.id];
    if(!wasDone||pct>state.done[lv+'-'+u.id])state.done[lv+'-'+u.id]=pct;
+   const pill=$('#masteryPill');if(pill)pill.textContent=`إتقانك ${state.done[lv+'-'+u.id]}%`;
+   refreshMenu();
    if(!lessonXpDone){lessonXpDone=true;if(wasDone)addPracticeXP(5,'للمراجعة');else addXP(50,'لإكمال الوحدة')}}save()});
  wireLessonEx();
  const deepL=deepUnit(lv,u.id);
@@ -3330,7 +3398,11 @@ function lessonPronHTML(lv,u){
   <div id="lpOut" aria-live="polite"></div></div>`}
 function wireLessonPron(lv,u){
  const btn=$('#lpBtn');if(!btn)return;
- const items=lessonPronItems(lv,u);let idx=0,sr=null;
+ const items=lessonPronItems(lv,u);
+ /* a lazy/sync re-render reset to item 1, hiding the saved result
+    for the item the learner was on (stage 251 kept the result) */
+ const _lk=_lastPronResult.lessonKey.split('/');
+ let idx=(_lk[0]===lv&&+_lk[1]===u.id&&+_lk[2]<items.length)?+_lk[2]:0,sr=null;
  onRouteCleanup(()=>{try{if(sr&&sr._mfCancel)sr._mfCancel()}catch(e){}});
  const show=()=>{const cur=items[idx];
   $('#lpText').textContent=cur.fr;$('#lpAr').textContent=cur.ar||'';
@@ -4505,52 +4577,95 @@ function dueCards(){const t=today();return Object.entries(state.srs).filter(([,c
 /* Round-14: a forgotten card returns later in the SAME session
    (after the other due cards), not only tomorrow. In-memory only;
    its stored due stays tomorrow so leaving mid-session is safe. */
-let _srsRequeue=[],_srsRequeueDay='',_srsRequeueReset=-1;
+let _srsRequeue=[],_srsRequeueDay='',_srsRequeueReset=-1,_srsGradesSinceRq=0;
 function srsRequeue(){if(_srsRequeueDay!==today()||_srsRequeueReset!==(state.resetAt||0)){
-  _srsRequeue=[];_srsRequeueDay=today();_srsRequeueReset=state.resetAt||0}
+  _srsRequeue=[];_srsRequeueDay=today();_srsRequeueReset=state.resetAt||0;_srsGradesSinceRq=0}
  _srsRequeue=_srsRequeue.filter(k=>state.srs[k]&&state.srs[k].due>today());
  return _srsRequeue}
-const leechCards=()=>Object.entries(state.srs).filter(([,c])=>(c.lapses||0)>=3)
+/* A leech is a card that is STILL struggling: lifetime lapses alone
+   kept a step-6 card forgotten 3x months ago listed forever, and
+   the reset button would have destroyed its progress. */
+const leechCards=()=>Object.entries(state.srs)
+ .filter(([,c])=>(c.lapses||0)>=3&&(c.step||0)<=2)
  .map(([k,c])=>({...c,_k:k})).sort((a,b)=>b.lapses-a.lapses)
-function srsForecast(days=7){const out=[];
- for(let i=0;i<days;i++){const d=addDaysLocal(i);
-  out.push({day:d,n:Object.values(state.srs).filter(c=>i===0?c.due<=d:c.due===d).length})}
- return out}
 /* Round-15: today's actionable queue — started cards first (oldest
    due first), then brand-new cards up to today's remaining new-card
-   allowance; the rest are held for tomorrow instead of flooding. */
-function srsTodayQueue(){const all=dueCards();
+   allowance; the rest are held for tomorrow instead of flooding.
+   Audit (90-day sim): after a 14-day absence the return queue was
+   ~360 started cards AND 20 new ones on top. New cards now also
+   yield to an overdue backlog: allowance shrinks 1-for-1 as overdue
+   started cards pass 50, so the due count never jumps back up when
+   the backlog clears mid-session. */
+function srsTodayQueue(){const all=dueCards(),t=today();
  const started=all.filter(c=>c.reps),fresh=all.filter(c=>!c.reps);
- const allowance=Math.max(0,SRS_NEW_DAILY_CAP-srsNewUsedToday());
+ const backlog=started.filter(c=>c.due<t).length;
+ const allowance=Math.max(0,Math.min(
+  SRS_NEW_DAILY_CAP-srsNewUsedToday(),50-backlog));
  return{due:[...started,...fresh.slice(0,allowance)],
-  heldNew:Math.max(0,fresh.length-allowance),newToday:fresh.length}}
-function viewReview(){const{heldNew}=srsTodayQueue();const due=srsTodayQueue().due;
+  heldNew:Math.max(0,fresh.length-allowance),newToday:fresh.length,
+  allowance,backlog}}
+/* One due count everywhere (home/dashboard/review): actionable
+   queue + same-session requeue. Home/dashboard used to omit the
+   requeue, so they said "0 due" while review still held cards. */
+const srsDueCount=()=>srsTodayQueue().due.length+srsRequeue().length;
+/* Projected forecast, consistent with the queue: today = actionable
+   due + requeue (held new cards are NOT due today); future days =
+   started cards scheduled that day + held/future new cards
+   introduced at the 20/day cap. The raw due-date count showed e.g.
+   300 "due today" beside a 20-card queue, and never carried the
+   held cards into the following days. Requeue cards (stored due
+   tomorrow, presented today) are excluded from tomorrow. */
+function srsForecast(days=7){const q=srsTodayQueue(),rq=new Set(srsRequeue());
+ const out=[{day:today(),n:q.due.length+rq.size}];
+ let pool=q.heldNew;
+ for(let i=1;i<days;i++){const d=addDaysLocal(i);let startedDue=0;
+  Object.entries(state.srs).forEach(([k,c])=>{if(c.due!==d)return;
+   if(c.reps){if(!rq.has(k))startedDue++}else pool++});
+  const introduced=Math.min(SRS_NEW_DAILY_CAP,pool);pool-=introduced;
+  out.push({day:d,n:startedDue+introduced})}
+ return out}
+function viewReview(){const q=srsTodayQueue(),heldNew=q.heldNew,due=q.due;
+ const heldWhy=q.backlog>=50
+  ?`محفوظة لحد ما تخلّص البطاقات المتأخرة (${q.backlog} متأخرة)`
+  :`محفوظة لبكرة (حد البطاقات الجديدة ${SRS_NEW_DAILY_CAP} في اليوم)`;
  const total=Object.keys(state.srs).length;
  const forecast=srsForecast(7);
- const leeches=leechCards(),overdue=Object.values(state.srs).filter(c=>c.due<today()).length;
- const next30=Object.values(state.srs).filter(c=>c.due<=addDaysLocal(30)).length;
+ const leeches=leechCards(),leechShown=leeches.slice(0,8);
+ /* overdue = started cards past their date; held new cards are
+    deliberately not introduced yet, not "late". next30 follows the
+    projected forecast (new cards at 20/day), not raw due dates. */
+ const overdue=q.backlog;
+ const next30=srsForecast(31).reduce((a,f)=>a+f.n,0);
  const forecastHTML=total?`<section class="block"><h3>${icon('calendar','section-icon')} مراجعاتك الجاية</h3>
  <div class="forecast">${forecast.map((f,i)=>`<div class="forecast-day"><span>${i===0?'النهاردة':i===1?'بكرة':f.day.slice(5)}</span><span class="progress" role="progressbar" aria-label="${f.n} بطاقة" aria-valuemin="0" aria-valuemax="${Math.max(1,...forecast.map(x=>x.n))}" aria-valuenow="${f.n}"><i style="width:${Math.round(f.n/Math.max(1,...forecast.map(x=>x.n))*100)}%"></i></span><strong>${f.n}</strong></div>`).join('')}</div>
- <p class="muted">بطاقات في مراحل متقدمة (خطوة 4 أو أكتر من 6): ${Object.values(state.srs).filter(c=>c.step>=4).length} من ${total} (${Math.round(Object.values(state.srs).filter(c=>c.step>=4).length/total*100)}%)${overdue?` · منها <strong>${overdue} متأخرة</strong> عن معادها`:''} · مجموع المستحق لحد 30 يوم جايين: ${next30} بطاقة.</p>
+ <p class="muted">بطاقات في مراحل متقدمة (خطوة 4 أو أكتر من 6): ${Object.values(state.srs).filter(c=>c.step>=4).length} من ${total} (${Math.round(Object.values(state.srs).filter(c=>c.step>=4).length/total*100)}%)${overdue?` · وعندك <strong>${overdue} بطاقة متأخرة</strong> عن معادها`:''} · مجموع اللي هيتقدّملك لحد 30 يوم جايين: ${next30} بطاقة.</p>
  ${leeches.length?`<h3>${icon('alert','section-icon')} كلمات بتتنسي كتير (${leeches.length})</h3>
- <p class="muted">دي بطاقات نسيتها 3 مرات أو أكتر — إعادة تعلّمها من الأول أنفع من تكرارها بنفس الطريقة. اكتب كل كلمة في جملة من عندك، وبعدين دوس الزر:</p>
- <ul class="score-list">${leeches.slice(0,8).map(c=>`<li><span><span class="fr" lang="fr"><strong>${esc(c.fr)}</strong></span> — ${esc(c.ar)}</span><strong>نسيتها ${c.lapses} مرات</strong></li>`).join('')}</ul>
- <p><button type="button" class="btn small gold" id="leechReset">أعد تعلّم الكلمات دي من الأول</button></p>`:''}</section>`:'';
- const wireLeech=()=>{const b=$('#leechReset');if(b)b.onclick=()=>{leeches.forEach(c=>{const x=state.srs[c._k];
-  if(x){x.step=0;x.lapses=0;x.due=today()}});
-  _srsRequeue=srsRequeue().filter(k=>!leeches.some(c=>c._k===k));
+ <p class="muted">دي بطاقات نسيتها 3 مرات أو أكتر ولسه في خطوات بدائية — إعادة تعلّمها من الأول أنفع من تكرارها بنفس الطريقة. اكتب كل كلمة في جملة من عندك، وبعدين دوس الزر:</p>
+ <ul class="score-list">${leechShown.map(c=>`<li><span><span class="fr" lang="fr"><strong>${esc(c.fr)}</strong></span> — ${esc(c.ar)}</span><strong>نسيتها ${c.lapses} مرات</strong></li>`).join('')}</ul>
+ <p><button type="button" class="btn small gold" id="leechReset">أعد تعلّم ${leeches.length>8?'أول 8 كلمات دي':'الكلمات دي'} من الأول</button></p>`:''}</section>`:'';
+ /* Reset only the shown batch (was: every leech at once — 100+ cards
+    dumped due today, bypassing the new-card cap). reps+1 makes the
+    reset win the sync merge, which picks the higher-reps copy; an
+    un-bumped reset (earlier due, equal reps) was undone by sync. */
+ const wireLeech=()=>{const b=$('#leechReset');if(b)b.onclick=()=>{leechShown.forEach(c=>{const x=state.srs[c._k];
+  if(x){x.step=0;x.lapses=0;x.due=today();x.reps=Math.min(9999,(x.reps||0)+1)}});
+  _srsRequeue=srsRequeue().filter(k=>!leechShown.some(c=>c._k===k));
   save();toast('رجعت الكلمات الصعبة لأول المراجعة');viewReview()}};
  if(!total){main.innerHTML=`<div class="card narrow-card"><h2 class="title">${icon('refresh','section-icon')} المراجعة الذكية</h2>
  <p>لسه مفيش بطاقات. افتح أي درس ودوس «ضيف كلمات الوحدة للمراجعة»، أو ضيف أول وحدة A1 دلوقتي:</p>
  <button type="button" class="btn gold" id="seedSrs">ضيف كلمات أول وحدة</button></div>`;
-  $('#seedSrs').onclick=async e=>{e.target.disabled=true;e.target.textContent='بنجهّز الكلمات…';if(!await loadCore('A1')){toast('ما قدرناش نحمّل الكلمات — جرّب تاني');e.target.disabled=false;return}D.A1.units[0].vocab.forEach(w=>{if(!state.srs['A1-1-'+w.fr])state.srs['A1-1-'+w.fr]={fr:w.fr,ar:w.ar,ipa:w.ipa,audio:w.audio,due:today(),step:0}});save();viewReview()};return}
+  $('#seedSrs').onclick=async e=>{e.target.disabled=true;e.target.textContent='بنجهّز الكلمات…';if(!await loadCore('A1')){toast('ما قدرناش نحمّل الكلمات — جرّب تاني');e.target.disabled=false;return}addUnitToSrs('A1',D.A1.units[0]);save();viewReview()};return}
  if(!due.length&&!srsRequeue().length){main.innerHTML=`<div class="card" style="text-align:center"><div class="celebrate">${icon('trophy')}</div>
- <h2>خلصت مراجعة النهاردة!</h2><p>عندك ${total} بطاقة في المجموع.${heldNew?` فاضل ${heldNew} بطاقة جديدة محفوظة لبكرة — بنقدّم ${SRS_NEW_DAILY_CAP} بطاقة جديدة بس في اليوم عشان ما تتراكمش عليك المراجعات.`:' ارجع بكرة.'}</p>
+ <h2>خلصت مراجعة النهاردة!</h2><p>عندك ${total} بطاقة في المجموع.${heldNew?` فاضل ${heldNew} بطاقة جديدة ${heldWhy} عشان ما تتراكمش عليك المراجعات.`:' ارجع بكرة.'}</p>
  <a class="btn" href="#/levels">كمّل دروس جديدة</a></div>${forecastHTML}`;wireLeech();return}
  const dirRaw=store.get('srsDir','fr');
  const dirPref=['fr','ar','mix'].includes(dirRaw)?dirRaw:'fr';
  const rq=srsRequeue();
- const card=due[0]||{...state.srs[rq[0]],_k:rq[0]};
+ /* A forgotten card returns after ~10 other cards, not after the
+    whole queue — with a big backlog "later this session" meant
+    hundreds of cards later (or never, if the session was left). */
+ const useRq=rq.length&&(!due.length||_srsGradesSinceRq>=10);
+ const card=useRq?{...state.srs[rq[0]],_k:rq[0]}:due[0];
  const doneRaw=store.get('srsDone',0);
  const doneToday=store.get('srsDoneDay','')===today()&&Number.isFinite(+doneRaw)
   ?Math.min(100000,Math.max(0,Math.round(+doneRaw))):0;
@@ -4566,7 +4681,7 @@ function viewReview(){const{heldNew}=srsTodayQueue();const due=srsTodayQueue().d
   <button type="button" data-dir="ar" aria-pressed="${dirPref==='ar'}">عربي ← فرنساوي</button>
   <button type="button" data-dir="mix" aria-pressed="${dirPref==='mix'}">مخلوط (يبدّل كل بطاقة)</button>
  </div>
- <p class="muted">بطاقة ${doneToday+1} من ${sessionTotal} النهاردة · ${due.length+rq.length} مستحقة دلوقتي${!due.length&&rq.length?' (بطاقات نسيتها ورجعتلك في نفس الجلسة)':''} · XP المراجعة النهاردة ${srsXpUsedToday()}/${SRS_XP_DAILY_CAP}${heldNew?` · ${heldNew} بطاقة جديدة محفوظة لبكرة (حد البطاقات الجديدة ${SRS_NEW_DAILY_CAP} في اليوم)`:''}</p>
+ <p class="muted">بطاقة ${doneToday+1} من ${sessionTotal} النهاردة · ${due.length+rq.length} مستحقة دلوقتي${useRq?' (بطاقة نسيتها ورجعتلك في نفس الجلسة)':''} · XP المراجعة النهاردة ${srsXpUsedToday()}/${SRS_XP_DAILY_CAP}${heldNew?` · ${heldNew} بطاقة جديدة ${heldWhy}`:''}</p>
  <p><span class="progress" role="progressbar" aria-label="تقدم جلسة المراجعة" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${Math.round(doneToday/Math.max(1,sessionTotal)*100)}" style="display:block"><i style="width:${Math.round(doneToday/Math.max(1,sessionTotal)*100)}%"></i></span></p>
  <div class="flash" id="flash" role="button" tabindex="0" aria-expanded="false" aria-label="بطاقة مراجعة — دوس أو اضغط مسافة أو Enter عشان تقلبها"><div class="flash-inner">
  <div class="face" id="flashFront"><div>${front}</div></div>
@@ -4593,12 +4708,20 @@ function viewReview(){const{heldNew}=srsTodayQueue();const due=srsTodayQueue().d
  let graded=false;
  const grade=(g,kb)=>{if(!flipped||graded)return;graded=true;
   const c=state.srs[card._k]||card;const days=[0,1,3,7,14,30,60];
-  if(!c.reps){const nu=srsNewUsedToday();state.srsNewDay=today();state.srsNewToday=nu+1}
-  c.reps=Math.min(9999,(c.reps||0)+1);if(g===0)c.lapses=Math.min(999,(c.lapses||0)+1);
-  c.step=g===0?0:Math.min(c.step+g,days.length-1);
+  if(!c.reps){const nu=srsNewUsedToday();state.srsNewDay=today();
+   state.srsNewToday=nu+1;c.n=+today().replace(/-/g,'')}
+  c.reps=Math.min(9999,(c.reps||0)+1);
+  /* one lapse per card per day: failing the same-session requeue
+     again used to add another lapse, so a brand-new card could
+     become a "leech" inside its first session */
+  if(g===0&&!useRq)c.lapses=Math.min(999,(c.lapses||0)+1);
+  /* hard caps at step 5 (30d): hard at step 5/6 used to land on the
+     same 60d as good, so "hard" stopped meaning anything at the top */
+  c.step=g===0?0:g===1?Math.min(c.step+1,5):Math.min(c.step+2,days.length-1);
   c.due=g===0?addDaysLocal(1):addDaysLocal(days[c.step]);
   _srsRequeue=srsRequeue().filter(k=>k!==card._k);
   if(g===0)_srsRequeue.push(card._k); /* back later this session */
+  _srsGradesSinceRq=g===0?0:_srsGradesSinceRq+1;
   touchStreak(); /* reviewing counts as a study day at ANY grade —
      forgotten/hard cards used to break the streak despite studying */
   save();
@@ -4701,7 +4824,7 @@ function viewDashboard(){const done=Object.keys(state.done).length;
  const _badgesBefore=(state.badges||[]).join(',');checkBadges();
  if((state.badges||[]).join(',')!==_badgesBefore)save(); /* persist earned badges */
  const badgeNames={first:'أول وحدة',ten:'10 وحدات',half:'نص الطريق',all:'C2 كامل',xp500:'500 XP',xp2000:'2000 XP',streak7:'أسبوع متواصل'};
- const nxt=nextUnit(),due=srsTodayQueue().due.length;
+ const nxt=nextUnit(),due=srsDueCount();
  const scoreRows=[];
  if(state.tests.placement!=null)scoreRows.push(['اختبار تحديد المستوى'+(state.placement?` — المقترح ${state.placement}`:''),state.tests.placement,'#/placement']);
  LEVELS.forEach(lv=>{if(state.tests['exam-'+lv]!=null)scoreRows.push([`امتحان نهاية مستوى ${lv}`,state.tests['exam-'+lv],'#/exam/'+lv])});
@@ -5618,7 +5741,7 @@ addEventListener('mf:profile-loaded',()=>{
    &&!_userEngaged&&!_userTouched&&typeof router==='function'){
   _preserveScroll=scrollY;router()}});
 let _userTouched=false,_userEngaged=false,_preserveScroll=null,_authWait={hash:'',n:0},_pendingBuild=0;
-document.addEventListener('click',e=>{if(e.target.closest('.opt,.ex-check,[data-grade],.lesson-row,[data-finish-step],[data-lesson-menu],#startP,.pron-mic,#freeTextBtn,[data-pron-mode],[data-pron-lv],#pronNext,#pronPrev,#lpNext,#lpPrev'))_userEngaged=true});
+document.addEventListener('click',e=>{if(e.target.closest('.opt,.ex-check,[data-grade],.lesson-row,[data-finish-step],[data-lesson-menu],#startP,.pron-mic,#freeTextBtn,[data-pron-mode],[data-pron-lv],#pronNext,#pronPrev,#lpNext,#lpPrev,#deepVocabMore,#addSrs,#listenAll,#listenSlow,.dict-check,#t84Done,#retryEx'))_userEngaged=true});
 document.addEventListener('input',e=>{if(e.target.closest('main input,main textarea'))_userEngaged=true});
 document.addEventListener('pointerdown',()=>{_userTouched=true},{passive:true});
 document.addEventListener('keydown',()=>{_userTouched=true});
@@ -5631,11 +5754,17 @@ function router(){
   examRestoring=true;location.hash=examLock.hash;showExamLeaveConfirm(intended);return}
  if(location.hash==='#main'){main.focus();return}
  runRouteCleanups();stopAudio();
- const curHash=location.hash&&location.hash.startsWith('#/')?location.hash:'#/home';
+ const parts=(location.hash.replace(/^#\//,'')||'home').split('/');
+ /* Lesson sections pushState their own hash without a hashchange,
+    but lazy/sync re-renders call router() while a section is open —
+    stacking the step hash made in-app back from the menu land on
+    the section (or nowhere) instead of leaving the lesson. The
+    stack tracks lessons at menu level; sections use history. */
+ const curHash=parts[0]==='lesson'&&parts[1]&&parts[2]?'#/lesson/'+parts[1]+'/'+parts[2]
+  :location.hash&&location.hash.startsWith('#/')?location.hash:'#/home';
  if(navStack[navStack.length-1]!==curHash){
   if(navStack.length>1&&navStack[navStack.length-2]===curHash)navStack.pop();
   else{navStack.push(curHash);if(navStack.length>60)navStack.splice(0,navStack.length-60)}}
- const parts=(location.hash.replace(/^#\//,'')||'home').split('/');
  const backBar=$('#backBar');if(backBar)backBar.hidden=(parts[0]==='home'||!parts[0]);renderBreadcrumbs(parts);
  const isHome=(parts[0]==='home'||!parts[0]);
  const foot=$('#siteFooter');if(foot)foot.hidden=!isHome;
@@ -5680,6 +5809,8 @@ function router(){
  const badId=(['culture','practice','foundation','exams','library','plan'].includes(page)&&a&&!LEVELS.includes(a))
   ||(page==='exams'&&b&&!SECTION_EXAMS[b]&&b!=='writing'&&b!=='speaking')
   ||(page==='pronunciation'&&a&&a!=='free')
+  /* #/lesson/A1/1/step-vocab/junk silently opened the section */
+  ||(page==='lesson'&&parts.slice(4).some(Boolean))
   ||(page==='u'&&!a);
  if(badId){document.title='الصفحة مش موجودة — MF';view404();
   applyExplainMode(main);applySiteLang();return}
@@ -5704,10 +5835,42 @@ function router(){
    [...h.attributes].forEach(at=>h1.setAttribute(at.name,at.value));h1.innerHTML=h.innerHTML;h.replaceWith(h1)}}
  if(page!=='home'&&!main.querySelector('h2'))main.querySelectorAll('h3').forEach(h=>{const n=document.createElement('h2');
    [...h.attributes].forEach(at=>n.setAttribute(at.name,at.value));n.classList.add('h3like');n.innerHTML=h.innerHTML;h.replaceWith(n)});
- const need=page==='curricula'?['curricula']:page==='lesson'&&LEVELS.includes(a)?['extra','rc','tasks84','conv209','deep'+a]:page==='culture'?['culture','slang']:page==='library'?['libA','libB','libC','libX','lib31a','lib31b','lib51','lib73','lib110']:page==='practice'?['practice']:page==='plan'?['hours110']:page==='foundation'?[{A1:'foundA',A2:'foundA',B1:'foundB',B2:'foundB',C1:'foundC',C2:'foundC'}[a]||'foundA','gram75']:page==='grammar'?['foundA','foundB','foundC','gram75']:page==='placement'?[...LEVELS.map(l=>'deep'+l),'rc','exam78']:(page==='exam'||page==='exams')&&LEVELS.includes(a)?['deep'+a,'rc','exam78']:[];
+ /* conv209 is NOT a lesson need: the writing corrector lazy-loads
+    it on demand, and including it re-rendered (wiping answers)
+    when it landed after the sections were already complete. */
+ const need=page==='curricula'?['curricula']:page==='lesson'&&LEVELS.includes(a)?['extra','rc','tasks84','deep'+a]:page==='culture'?['culture','slang']:page==='library'?['libA','libB','libC','libX','lib31a','lib31b','lib51','lib73','lib110']:page==='practice'?['practice']:page==='plan'?['hours110']:page==='foundation'?[{A1:'foundA',A2:'foundA',B1:'foundB',B2:'foundB',C1:'foundC',C2:'foundC'}[a]||'foundA','gram75']:page==='grammar'?['foundA','foundB','foundC','gram75']:page==='placement'?[...LEVELS.map(l=>'deep'+l),'rc','exam78']:(page==='exam'||page==='exams')&&LEVELS.includes(a)?['deep'+a,'rc','exam78']:[];
+ if(page==='lesson'&&need.every(lazyReady)&&window._mfLessonPending==='#/lesson/'+a+'/'+b)
+  window._mfLessonPending='';
  if(need.length&&need.some(n=>!lazyReady(n))){const hash=location.hash;
-  Promise.all(need.map(loadLazy)).then(oks=>{if(location.hash!==hash||examLock)return;if(_userEngaged&&page!=='lesson')return;
-   if(oks.every(Boolean)){_preserveScroll=scrollY;router()}
+  Promise.all(need.map(loadLazy)).then(oks=>{
+   /* Opening a lesson section pushStates a step hash, so the exact
+      -hash guard bailed whenever the learner clicked a section
+      before lazy data landed: deep sections never appeared that
+      visit and progress stayed over the partial list. Same lesson
+      (menu or any section) still counts as here. */
+   const lessonHash=page==='lesson'?'#/lesson/'+a+'/'+b:'';
+   const here=page==='lesson'
+    ?(location.hash===lessonHash||location.hash.startsWith(lessonHash+'/'))
+    :location.hash===hash;
+   if(!here||examLock)return;
+   if(_userEngaged&&page!=='lesson')return;
+   if(oks.every(Boolean)){
+    /* Engaged inside a section: defer the re-render until the
+       learner returns to the menu (showStep) instead of wiping
+       in-progress answers; at the menu it is safe now. */
+    if(page==='lesson'&&_userEngaged&&location.hash.startsWith(lessonHash+'/step-')){
+     window._mfLessonPending=lessonHash;return}
+    _preserveScroll=scrollY;router()}
+   else if(page==='lesson'&&!oks[need.indexOf('deep'+a)]
+    &&!(window._mfDeepFailed||{})[a]){
+    /* Deep file failed: re-render once with the base dialogue/
+       reading as fallback (showBase) instead of a lesson silently
+       missing its deep sections; the retry this triggers toasts
+       on a second failure via the branch below. */
+    window._mfDeepFailed=window._mfDeepFailed||{};window._mfDeepFailed[a]=true;
+    if(_userEngaged&&location.hash.startsWith(lessonHash+'/step-')){
+     window._mfLessonPending=lessonHash;return}
+    _preserveScroll=scrollY;router()}
    else if(main.querySelector('.skeleton-page,[data-load-wait]')){
     /* Round-33: offline lazy-load failure left skeleton/"loading"
        placeholders forever with only a toast. Full error state. */
@@ -5928,7 +6091,7 @@ function grammarExplainerHTML(){const verbs={parler:'parl',manger:'mang',regarde
  <div class="verb-switch" role="group" aria-label="اختر فعل">${Object.keys(verbs).map((v,i)=>`<button data-verb="${v}" aria-pressed="${i===0}">${v}</button>`).join('')}</div>
  <div class="grammar-anim" lang="fr">${ends.map(([p,e])=>`<div class="row"><span class="pron">${p}</span><span><span class="stem">parl</span><span class="end">${e}</span></span></div>`).join('')}</div>
  <p class="muted">ملحوظة نطق: نهايات je/tu/il/ils بتتنطق زي بعض تقريبًا، و-ent ساكتة. وmanger مع nous بتبقى <span class="fr" lang="fr"><strong>mangeons</strong></span>.</p></section>`}
-function injectGrammar(){if(location.hash!=='#/lesson/A1/1'||$('#grammarAnim'))return;
+function injectGrammar(){if(!['#/lesson/A1/1','#/lesson/A1/1/step-grammar'].includes(location.hash)||$('#grammarAnim'))return;
  const g=$('#step-grammar');
  if(g){g.insertAdjacentHTML('beforeend',grammarExplainerHTML());
   const stems={parler:'parl',manger:'mang',regarder:'regard',écouter:'écout'};
@@ -6004,7 +6167,7 @@ setTimeout(checkUpdate,2500);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)checkUpdate()});
 
 /* ===== Stage 11: homepage order — welcome, levels, curricula, library, graduates, tools (real photography, proven landing patterns) ===== */
-function viewHome(){const done=Object.keys(state.done).length;const due=srsTodayQueue().due.length;
+function viewHome(){const done=Object.keys(state.done).length;const due=srsDueCount();
  const nxt=nextUnit(),streak=currentStreak();
  const returning=!!(done||due||state.placement||state.xp>0||streak);
  /* CTA follows the learner, not the brochure: review first when due,

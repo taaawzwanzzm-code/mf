@@ -26,16 +26,23 @@ function wire(lv,u){
   const saved=state.writing[key]||{text:''};if(saved.text)ta.value=saved.text;
   const count=()=>{const n=ta.value.trim()?ta.value.trim().split(/\s+/).filter(w=>/[\p{L}\p{N}]/u.test(w)).length:0;
    const el=document.querySelector(`[data-t84-count="${k}"]`);if(el)el.textContent=n+' كلمة'};
+  /* fresh state on every save: a sync merge replaces the app state
+     object, and writing into the captured one was silently lost;
+     blur persists at once instead of only after the debounce */
+  const persist=()=>{const st=B.getState(),cur=st.writing[key]||{};
+   cur.text=ta.value.slice(0,8000);cur.updated=new Date().toISOString();
+   st.writing[key]=cur;save();
+   const el=document.querySelector(`[data-t84-saved="${k}"]`);
+   if(el)el.textContent='محفوظ على جهازك ✓'};
   let deb;ta.addEventListener('input',()=>{count();
    const el=document.querySelector(`[data-t84-saved="${k}"]`);if(el)el.textContent='بيتحفظ…';
-   clearTimeout(deb);deb=setTimeout(()=>{const cur=state.writing[key]||{};
-    cur.text=ta.value.slice(0,8000);cur.updated=new Date().toISOString();
-    state.writing[key]=cur;save();if(el)el.textContent='محفوظ على جهازك ✓'},500)});
+   clearTimeout(deb);deb=setTimeout(persist,500)});
+  ta.addEventListener('blur',()=>{clearTimeout(deb);persist()});
   count()});
  const btn=document.getElementById('t84Done');if(!btn)return;
  const doneKey=lv+'-'+u.id+'-t84-done';
- const mark=()=>{const r=document.getElementById('t84Result');
-  if(state.writing[doneKey]&&state.writing[doneKey].text==='done'){
+ const mark=()=>{const r=document.getElementById('t84Result'),st=B.getState();
+  if(st.writing[doneKey]&&st.writing[doneKey].text==='done'){
    btn.disabled=true;btn.textContent='تحدي الإنتاج مكتمل ✓';
    if(r)r.innerHTML='<div class="card" style="text-align:center"><h3>أحسنت! خلّصت تحدي إنتاج الوحدة دي</h3><p class="muted">ارجع قارن إجاباتك بالنموذج بعد كام يوم، وعدّلها بنفسك — دي أقوى طريقة تثبيت.</p></div>'}};
  btn.onclick=()=>{const norm=s=>s.toLowerCase().replace(/[^\p{L}\p{N} ]/gu,' ').split(/\s+/).filter(Boolean);
@@ -45,7 +52,7 @@ function wire(lv,u){
   if(copied){toast('إجابتك نسخة من النموذج — اكتبها بكلماتك إنت عشان التحدي يتحسب');return}
   const filled=boxes.filter(b=>norm(b.value).length>=3).length;
   if(filled<3){toast('اكتب إجابة حقيقية في المهام التلاتة الأول (3 كلمات على الأقل في كل واحدة)');return}
-  state.writing[doneKey]={text:'done',updated:new Date().toISOString()};save();
+  B.getState().writing[doneKey]={text:'done',updated:new Date().toISOString()};save();
   addXP(15,'لتحدي إنتاج الوحدة');mark()};
  mark()}
 
@@ -81,11 +88,15 @@ function wireMediation(lv,u){const state=B.getState(),ta=document.querySelector(
  if(saved.text)ta.value=saved.text;
  const count=()=>{const n=ta.value.trim()?ta.value.trim().split(/\s+/).filter(w=>/[\p{L}\p{N}]/u.test(w)).length:0;
   const el=document.querySelector('[data-med-count]');if(el)el.textContent=n+' كلمة'};
+ const persist=()=>{const st=B.getState(),cur=st.writing[key]||{};
+  cur.text=ta.value.slice(0,8000);cur.updated=new Date().toISOString();
+  st.writing[key]=cur;save();
+  const el=document.querySelector('[data-med-saved]');
+  if(el)el.textContent='محفوظ على جهازك ✓'};
  let deb;ta.addEventListener('input',()=>{count();
   const el=document.querySelector('[data-med-saved]');if(el)el.textContent='بيتحفظ…';
-  clearTimeout(deb);deb=setTimeout(()=>{const cur=state.writing[key]||{};
-   cur.text=ta.value.slice(0,8000);cur.updated=new Date().toISOString();
-   state.writing[key]=cur;save();if(el)el.textContent='محفوظ على جهازك ✓'},500)});
+  clearTimeout(deb);deb=setTimeout(persist,500)});
+ ta.addEventListener('blur',()=>{clearTimeout(deb);persist()});
  count()}
 
 return{html,wire,canDo,mediation,wireMediation}})();
