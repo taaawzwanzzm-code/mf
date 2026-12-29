@@ -1,5 +1,5 @@
 'use strict';
-const MF_BUILD=306;
+const MF_BUILD=307;
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 /* Arabic text with French verb endings (-er/-ir/-re): isolate LTR so
@@ -1303,9 +1303,7 @@ function levelCardHTML(lv,opts={}){const L=D[lv],m=LEVEL_META[lv],pc=levelProgre
   ${opts.units?`<details class="lc-units"><summary>${icon('layers')} وحدات المستوى بالترتيب</summary>
    <ol class="level-units">${L.units.map(u=>`<li class="${state.done[lv+'-'+u.id]?'is-done':''}"><a href="#/lesson/${lv}/${u.id}">${esc(u.titleAr)}</a>${state.done[lv+'-'+u.id]?icon('check','done-check'):''}</li>`).join('')}</ol></details>`:''}
   <div class="lc-actions">
-   ${first?`<a class="btn gold" href="#/lesson/${lv}/${first.id}">${pc?'كمّل':'ابدأ'} ${lv} · وحدة ${first.id}</a>`
-          :`<a class="btn gold" href="#/exam/${lv}">${icon('grad')} امتحان ${lv}</a>`}
-   <a class="btn ghost" href="#/level/${lv}">خطة ${lv} بالترتيب</a>
+   <a class="btn gold lc-level-btn" href="#/level/${lv}" aria-label="ادخل مستوى ${lv}"><span lang="fr">${lv}</span></a>
   </div>
  </article>`}
 function viewLevels(){const nxt=nextUnit();
@@ -1325,6 +1323,34 @@ function viewLevels(){const nxt=nextUnit();
 function viewLevel(lv){const L=D[lv];if(!L)return view404();
  const first=L.units.find(u=>!state.done[lv+'-'+u.id]);
  const m=LEVEL_META[lv],pc=levelProgress(lv),doneN=L.units.filter(u=>state.done[lv+'-'+u.id]).length;
+ /* Stage 307 (mo's order): inside a level everything is separated
+    and organised — units in order, then vocabulary alone, grammar
+    alone, audio/listening alone, texts/reading alone. Each row
+    opens that exact section of that unit's lesson. */
+ const row=(u,href,label,sub)=>{const done=state.done[lv+'-'+u.id];
+  return `<li><a class="lvl-row${done?' is-done':''}" href="${href}">
+   <span class="lvl-row-num" aria-hidden="true">${done?icon('check'):u.id}</span>
+   <span class="lvl-row-main"><strong>${label}</strong>${sub?`<small>${sub}</small>`:''}</span>
+   <span class="lvl-row-chev" aria-hidden="true">‹</span></a></li>`};
+ const sec=(title,ic,desc,rows,open)=>`<details class="lvl-sec" style="--c:${L.color}"${open?' open':''}>
+   <summary><span class="lvl-sec-icon" aria-hidden="true">${icon(ic)}</span>
+   <span class="lvl-sec-titles"><strong>${title}</strong><small>${desc}</small></span></summary>
+   <ol class="lvl-rows">${rows}</ol></details>`;
+ const unitRows=L.units.map(u=>row(u,`#/lesson/${lv}/${u.id}`,
+   `وحدة ${u.id}: ${esc(u.titleAr)}`,
+   state.done[lv+'-'+u.id]?`مكتملة — نتيجتك ${state.done[lv+'-'+u.id]}%`:(first&&u.id===first.id?'ابدأ من هنا':`القاعدة: ${escAr(u.grammar.titleAr)}`))).join('');
+ const vocabRows=L.units.map(u=>row(u,`#/lesson/${lv}/${u.id}/step-vocab`,
+   `وحدة ${u.id}: ${esc(u.titleAr)}`,'15 كلمة أساسية بصوتها ومعناها ومثالها')).join('');
+ const grammarRows=L.units.map(u=>row(u,`#/lesson/${lv}/${u.id}/step-grammar`,
+   escAr(u.grammar.titleAr),`وحدة ${u.id}: ${esc(u.titleAr)}`)).join('');
+ const audioRows=L.units.map(u=>row(u,`#/lesson/${lv}/${u.id}/step-deep-dialogue`,
+   `وحدة ${u.id}: ${esc(u.titleAr)}`,'حوار الموقف بصوته — اسمع وكرر')).join('');
+ const textRows=L.units.map(u=>row(u,`#/lesson/${lv}/${u.id}/step-deep-reading`,
+   `وحدة ${u.id}: ${esc(u.titleAr)}`,'نص قراءة بصوته وترجمته')).join('');
+ const gateHTML=(()=>{const i=LEVELS.indexOf(lv);if(!i)return'';const prev=LEVELS[i-1],sc=state.tests['exam-'+prev],gate=state.gates&&state.gates[prev];
+   return sc==null?`<p class="feedback">تنبيه ترتيب: لسه ما عملتش امتحان ${prev}. الأفضل تخلّصه وتجيب 70% على الأقل من غير مهارة تحت 20% قبل ما تبدأ ${lv} بجد — بس تقدر تتصفح الوحدات عادي.</p>`
+   :gate===true||(gate==null&&sc>=70)?`<p class="feedback ok">عدّيت بوابة ${prev} (70% على الأقل ومن غير مهارة تحت 20%) — أحسن نتيجة ${sc}%. كمّل في ${lv} بثقة.</p>`
+   :`<p class="feedback no">لسه ما عدّيتش بوابة ${prev}: أحسن نتيجة ${sc}%، والبوابة محتاجة 70% على الأقل ومن غير أي مهارة تحت 20%. راجع ${prev} وأعد الامتحان قبل ما تكمل في ${lv}، عشان ما تبنيش على أساس ناقص.</p>`})();
  main.innerHTML=`<section class="level-hero" style="--c:${L.color}">
   <div class="lh-head"><span class="lc-icon lh-icon" aria-hidden="true">${icon(m.icon)}</span>
    <div class="lc-titles"><h2 class="lh-title"><span class="lc-code" lang="fr">${lv}</span> ${L.nameAr}</h2>
@@ -1338,40 +1364,32 @@ function viewLevel(lv){const L=D[lv];if(!L)return view404();
   </ul>
   ${segProgressHTML(lv)}
   <p class="lh-progress-note">تقدمك ${pc}% — خلّصت ${doneN} من 12 وحدة</p>
-  <div class="lc-actions">
-   ${first?`<a class="btn gold" href="#/lesson/${lv}/${first.id}">${pc?'كمّل':'ابدأ'} وحدة ${first.id}</a>`
-          :`<a class="btn gold" href="#/exam/${lv}">${icon('grad')} اعمل امتحان المستوى</a>`}
-   <a class="btn glass" href="#/levels">كل المستويات</a>
+ </section>
+ ${gateHTML}
+ <section class="block lvl-organised" aria-label="أقسام مستوى ${lv}">
+  <h3 class="title">${icon('layers','section-icon')} وحدات ${lv} منظمة</h3>
+  <p class="muted">كل حاجة لوحدها: الوحدات بالترتيب، وبعدين الكلمات لوحدها، والقواعد لوحدها، والصوتيات لوحدها، والنصوص لوحدها.</p>
+  ${sec('الوحدات بالترتيب','layers','12 وحدة من 1 لحد 12، امشِ عليها بالترتيب',unitRows,true)}
+  ${sec('الكلمات','type','كلمات كل وحدة لوحدها بصوتها ومعناها',vocabRows,false)}
+  ${sec('القواعد','blocks','قاعدة كل وحدة لوحدها بشرحها وأمثلتها',grammarRows,false)}
+  ${sec('الصوتيات والاستماع','headphones','حوار كل وحدة بصوته — اسمع وكرر',audioRows,false)}
+  ${sec('النصوص والقراءة','notebook','نص قراءة كل وحدة بصوته وترجمته',textRows,false)}
+  <div class="lvl-exam" style="--c:${L.color}">
+   <span class="lvl-sec-icon" aria-hidden="true">${icon('grad')}</span>
+   <div class="lvl-row-main"><strong>امتحان نهاية مستوى ${lv}</strong>
+   <small>على نمط ${lv[0]==='C'?'DALF':'DELF'} — اعمله بعد ما تخلّص الوحدة 12.${state.tests['exam-'+lv]!=null?` أحسن نتيجة: ${state.tests['exam-'+lv]}%${state.gates&&state.gates[lv]?' · عدّيت البوابة':''}`:''}</small></div>
+   <a class="btn small gold" href="#/exam/${lv}">ابدأ الامتحان</a>
   </div>
  </section>
- <div class="card roadmap-card"><h3>طريقك في المستوى ده</h3>
- <p>امشِ على الوحدات <strong>بالترتيب من 1 لحد 12</strong>، ومتدخلش وحدة جديدة قبل ما تخلّص تمارين واختبار اللي قبلها — كل وحدة بتستخدم كلمات وقواعد اللي قبلها.
- ${first?`نقطة بدايتك دلوقتي: <strong>وحدة ${first.id} — ${esc(first.titleAr)}</strong>.`:'خلّصت وحدات المستوى كله، اعمل امتحان المستوى تحت.'}</p>
- <p class="muted">مدة المستوى الواقعية (تقديرات مدارس اللغة الفرنسية؛ إطار CECRL بيوصف «أقدر أعمل إيه» ومش بيحدد ساعات): <strong>${LEVEL_HOURS[lv]}</strong> — امشِ وحدة وحدة ومتستعجلش، المستوى الحقيقي بيتبني بالتكرار والمراجعة.</p>
- <p><strong>وصف CEFR ${lv} — فهم / إنتاج / تفاعل / وساطة:</strong> ${{A1:'أفهم عبارات مألوفة ببطء، أقدّم نفسي وأسأل وأجاوب ببساطة، وأنقل معلومة بسيطة لغيري',A2:'أفهم جملًا عن العيلة والشغل والشراء، أتعامل في مهام يومية بسيطة، وألخّص معلومة قصيرة',B1:'أفهم النقط الأساسية في كلام واضح مألوف، أسافر وأكتب نصًا مترابطًا وأقول رأيي بسبب، وأنقل فكرة نص لزميل',B2:'أفهم نصوصًا معقدة وأتفاعل بطلاقة مع ناطقين، أدافع عن وجهة نظري بحجج، وأقارن مواقف من مصادر',C1:'أفهم نصوصًا طويلة صعبة ومعاني ضمنية، أعبّر بمرونة أكاديميًا ومهنيًا، وأركّب synthèse من مصادر',C2:'أفهم تقريبًا كل ما أسمعه وأقرأه، أعبّر بدقة عن فروق المعنى الدقيقة، وأعيد صياغة حجج معقدة بأمانة'}[lv]}.</p>
- <p><strong>موضوعات المستوى:</strong> ${LEVEL_SPEC[lv].topics}.</p>
- <p><strong>قواعد المستوى:</strong> ${LEVEL_SPEC[lv].grammar}.</p>
- <p class="muted">كل وحدة فيها: هدف «أقدر أعمل كذا»، مفردات، قاعدة، نطق، استماع، قراءة، محادثة، كتابة، تمارين بتصحيح، تحدي إنتاج (3 مهام: كتابة موجهة وتحويل جملة وتحدث)، وخطوة وساطة تنقل فيها معنى النص لغيرك، ومراجعة بالتكرار المتباعد. وفي نهاية المستوى امتحان على نمط ${lv[0]==='C'?'DALF':'DELF'} للمهارات الأربع — <strong>بوابة الانتقال في MF: 70% على الأقل</strong> قبل ما نرشّح لك المستوى اللي بعده.</p>
- ${(()=>{const i=LEVELS.indexOf(lv);if(!i)return'';const prev=LEVELS[i-1],sc=state.tests['exam-'+prev],gate=state.gates&&state.gates[prev];
-   return sc==null?`<p class="feedback">تنبيه ترتيب: لسه ما عملتش امتحان ${prev}. الأفضل تخلّصه وتجيب 70% على الأقل من غير مهارة تحت 20% قبل ما تبدأ ${lv} بجد — بس تقدر تتصفح الوحدات عادي.</p>`
-   :gate===true||(gate==null&&sc>=70)?`<p class="feedback ok">عدّيت بوابة ${prev} (70% على الأقل ومن غير مهارة تحت 20%) — أحسن نتيجة ${sc}%. كمّل في ${lv} بثقة.</p>`
-   :`<p class="feedback no">لسه ما عدّيتش بوابة ${prev}: أحسن نتيجة ${sc}%، والبوابة محتاجة 70% على الأقل ومن غير أي مهارة تحت 20%. راجع ${prev} وأعد الامتحان قبل ما تكمل في ${lv}، عشان ما تبنيش على أساس ناقص.</p>`})()}
- </div>
- <ol class="unit-path">
- ${L.units.map(u=>{const done=state.done[lv+'-'+u.id];const isNext=first&&u.id===first.id;
-  return `<li class="unit-step${done?' is-done':''}${isNext?' is-next':''}" style="--c:${L.color}">
-   <span class="unit-num" aria-hidden="true">${done?icon('check'):u.id}</span>
-   <div class="unit-body"><h3><a href="#/lesson/${lv}/${u.id}">وحدة ${u.id}: ${esc(u.titleAr)}</a></h3>
-   <p class="muted">القاعدة: ${escAr(u.grammar.titleAr)} · حوالي ${{A1:88,A2:97,B1:90,B2:174,C1:311,C2:191}[lv]} مدخل كلمة بصوتها وبجملها · حوار وقراءة وكتابة وتمارين وتحدي إنتاج (3 مهام)</p>
-   <p class="unit-status"><span class="status-pill ${done?'is-done':isNext?'is-next':''}">${done?icon('check')+` مكتملة — نتيجتك ${done}%`:isNext?icon('play')+' ابدأ من هنا':'بعد ما تخلّص اللي قبلها'}</span></p></div>
-   <a class="btn small ${isNext?'gold':'ghost'}" href="#/lesson/${lv}/${u.id}">${done?'راجع الدرس':isNext?'ابدأ الدرس':'افتح الدرس'}</a>
-  </li>`}).join('')}
- <li class="unit-step is-exam" style="--c:${L.color}"><span class="unit-num" aria-hidden="true">${icon('grad')}</span>
-  <div class="unit-body"><h3>امتحان نهاية مستوى ${lv}</h3>
-  <p class="muted">على نمط ${lv[0]==='C'?'DALF':'DELF'} — اعمله بعد ما تخلّص الوحدة 12.</p>
-  ${state.tests['exam-'+lv]!=null?`<p class="unit-status">أحسن نتيجة: ${state.tests['exam-'+lv]}%${state.gates&&state.gates[lv]?' · عدّيت البوابة':''}</p>`:''}</div>
-  <a class="btn small gold" href="#/exam/${lv}">ابدأ الامتحان</a></li>
- </ol>
+ <details class="card lvl-about"><summary>عن مستوى ${lv} ووصف CEFR</summary>
+  <p>امشِ على الوحدات <strong>بالترتيب من 1 لحد 12</strong>، ومتدخلش وحدة جديدة قبل ما تخلّص تمارين واختبار اللي قبلها — كل وحدة بتستخدم كلمات وقواعد اللي قبلها.
+  ${first?`نقطة بدايتك دلوقتي: <strong>وحدة ${first.id} — ${esc(first.titleAr)}</strong>.`:'خلّصت وحدات المستوى كله، اعمل امتحان المستوى فوق.'}</p>
+  <p class="muted">مدة المستوى الواقعية (تقديرات مدارس اللغة الفرنسية؛ إطار CECRL بيوصف «أقدر أعمل إيه» ومش بيحدد ساعات): <strong>${LEVEL_HOURS[lv]}</strong> — امشِ وحدة وحدة ومتستعجلش، المستوى الحقيقي بيتبني بالتكرار والمراجعة.</p>
+  <p><strong>وصف CEFR ${lv} — فهم / إنتاج / تفاعل / وساطة:</strong> ${{A1:'أفهم عبارات مألوفة ببطء، أقدّم نفسي وأسأل وأجاوب ببساطة، وأنقل معلومة بسيطة لغيري',A2:'أفهم جملًا عن العيلة والشغل والشراء، أتعامل في مهام يومية بسيطة، وألخّص معلومة قصيرة',B1:'أفهم النقط الأساسية في كلام واضح مألوف، أسافر وأكتب نصًا مترابطًا وأقول رأيي بسبب، وأنقل فكرة نص لزميل',B2:'أفهم نصوصًا معقدة وأتفاعل بطلاقة مع ناطقين، أدافع عن وجهة نظري بحجج، وأقارن مواقف من مصادر',C1:'أفهم نصوصًا طويلة صعبة ومعاني ضمنية، أعبّر بمرونة أكاديميًا ومهنيًا، وأركّب synthèse من مصادر',C2:'أفهم تقريبًا كل ما أسمعه وأقرأه، أعبّر بدقة عن فروق المعنى الدقيقة، وأعيد صياغة حجج معقدة بأمانة'}[lv]}.</p>
+  <p><strong>موضوعات المستوى:</strong> ${LEVEL_SPEC[lv].topics}.</p>
+  <p><strong>قواعد المستوى:</strong> ${LEVEL_SPEC[lv].grammar}.</p>
+  <p class="muted">كل وحدة فيها: هدف «أقدر أعمل كذا»، مفردات، قاعدة، نطق، استماع، قراءة، محادثة، كتابة، تمارين بتصحيح، تحدي إنتاج (3 مهام: كتابة موجهة وتحويل جملة وتحدث)، وخطوة وساطة تنقل فيها معنى النص لغيرك، ومراجعة بالتكرار المتباعد. وفي نهاية المستوى امتحان على نمط ${lv[0]==='C'?'DALF':'DELF'} للمهارات الأربع — <strong>بوابة الانتقال في MF: 70% على الأقل</strong> قبل ما نرشّح لك المستوى اللي بعده.</p>
+ </details>
  ${(state.certificates||{})[lv]?`<section class="card">${certificateHTML(lv,state.certificates[lv].pct)}</section>`:''}
  <section class="block"><h3 class="title">${icon('target','section-icon')} تدريب ومكتبة مستوى ${lv}</h3>
  <div class="tools bento-grid">

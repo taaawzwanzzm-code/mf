@@ -2457,3 +2457,47 @@ main{min-height:60vh}
    shows the focus ring. */
 #importFile{position:absolute;width:1px;height:1px;opacity:0;overflow:hidden}
 label:has(>#importFile:focus-visible){outline:3px solid var(--gold);outline-offset:2px}
+
+/* Stage 307: level button is just the level name; inside a level,
+   units/vocabulary/grammar/audio/texts are separated organised
+   accordion sections (phone-settings style rows). */
+.lc-level-btn{font-family:Fraunces,Georgia,serif;font-size:1.25rem;font-weight:700;letter-spacing:.06em}
+.lvl-organised{display:grid;gap:.8rem}
+.lvl-organised .title{margin-bottom:0}
+.lvl-organised>.muted{margin:0}
+.lvl-sec{background:var(--surface);border:1px solid var(--line);border-radius:18px;
+  box-shadow:var(--shadow);overflow:hidden}
+.lvl-sec>summary{display:flex;align-items:center;gap:.9rem;min-height:64px;
+  padding:.85rem 1.1rem;cursor:pointer;list-style:none}
+.lvl-sec>summary::-webkit-details-marker{display:none}
+.lvl-sec-icon{flex:none;display:grid;place-items:center;width:46px;height:46px;border-radius:14px;
+  color:#fff;background:linear-gradient(145deg,
+    color-mix(in srgb,var(--c,var(--blue)) 72%,var(--navy)),var(--c,var(--blue)))}
+.lvl-sec-icon .icon{width:23px;height:23px}
+.lvl-sec-titles{flex:1;min-width:0;display:grid;gap:.1rem}
+.lvl-sec-titles strong{font-size:1.08rem}
+.lvl-sec-titles small,.lvl-row-main small{color:var(--muted);line-height:1.6}
+.lvl-sec-chev,.lvl-row-chev{flex:none;color:var(--muted);font-size:1.5rem;line-height:1;
+  transition:transform .18s var(--ease)}
+.lvl-sec[open]>summary .lvl-sec-chev{transform:rotate(-90deg)}
+.lvl-rows{list-style:none;margin:0;padding:.35rem .6rem .7rem;display:grid;gap:.15rem;
+  border-top:1px solid var(--line)}
+.lvl-row{display:flex;align-items:center;gap:.85rem;min-height:52px;padding:.5rem .6rem;
+  border-radius:13px;color:var(--ink);text-decoration:none}
+.lvl-row:hover{background:var(--surface-2)}
+.lvl-row-num{flex:none;display:grid;place-items:center;width:38px;height:38px;border-radius:50%;
+  background:var(--navy);color:#f3c96b;font-family:Fraunces,Georgia,serif;font-weight:700}
+.lvl-row.is-done .lvl-row-num{background:var(--ok);color:#fff}
+[data-theme=dark] .lvl-row.is-done .lvl-row-num{color:#06281c}
+.lvl-row-num .icon{width:18px;height:18px}
+.lvl-row-main{flex:1;min-width:0;display:grid;gap:.05rem}
+.lvl-exam{display:flex;align-items:center;gap:.9rem;flex-wrap:wrap;background:var(--surface);
+  border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow);padding:1rem 1.1rem}
+.lvl-exam .btn{min-height:48px}
+.lvl-about>summary{font-weight:800;min-height:44px;display:flex;align-items:center;cursor:pointer}
+@media(max-width:520px){
+  .lvl-sec>summary{padding:.8rem .9rem;gap:.7rem}
+  .lvl-sec-icon{width:42px;height:42px}
+  .lvl-row{gap:.65rem;padding-inline:.35rem}
+}
+@media(prefers-reduced-motion:reduce){.lvl-sec-chev{transition:none}}

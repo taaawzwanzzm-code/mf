@@ -106,6 +106,9 @@ Stage296: auth.min cap 32 -> 33 KB for placement-merge fix + English
 welcome (lazy-loaded, never precached; gzip grows ~60 bytes).
 Stage301 strict audit: en2 cap 1060 -> 1070 KB for 55 English keys
 (placeholders/toasts/install help + mistranslated values).
+Stage308 organised level sections: css cap 126 -> 128 KB, app.min
+cap 482 -> 484 KB, precache cap 706 -> 710 KB (level button is just
+the level name; units/vocabulary/grammar/audio/texts separated).
 """
 import pathlib, sys
 
@@ -113,8 +116,8 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 KB = 1024
 CAPS = {  # path: max bytes
     "index.html": 45 * KB,
-    "css/style.min.css": 126 * KB,  # build 177: 120.6 KB (gzip ~24 KB)
-    "js/app.min.js": 482 * KB,  # stage297 phonetic free-pronunciation ranking
+    "css/style.min.css": 128 * KB,  # build 177: 120.6 KB (gzip ~24 KB)
+    "js/app.min.js": 484 * KB,  # stage297 phonetic free-pronunciation ranking
     "js/auth.min.js": 33 * KB,  # round-27: 30.5 KB after chat/verify/sync audit fixes; cap was already exceeded at build 245 (30.2 KB). Lazy-loaded, not precached.
     "data/meta.js": 25 * KB,
     "sw.js": 8 * KB,
@@ -126,7 +129,7 @@ CORE = ["index.html", "css/style.min.css", "js/app.min.js",
         "data/meta.js", "assets/logo-mf-book-sm.png",
         "assets/photos/hero-eiffel-mobile.webp",
         "app-manifest.webmanifest"]
-CORE_CAP = 706 * KB  # build272 search audit: 700.7 KB (cap was 702 KB)
+CORE_CAP = 710 * KB  # build272 search audit: 700.7 KB (cap was 702 KB)
 # No single on-demand data file may exceed this, except the two named
 # lazy giants below (both load on demand only, never on first paint).
 DATA_CAP = 1900 * KB
