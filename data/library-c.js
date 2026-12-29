@@ -180,7 +180,7 @@ window.MF_LIBRARY=window.MF_LIBRARY||{};Object.assign(window.MF_LIBRARY,{
      ],
      [
       "Sami eut alors une idée qu'il présenta d'abord comme une plaisanterie : organiser, le soir du lancement de son livre, une lecture collective où chaque client lirait une page du roman qui avait changé sa vie. L'événement attirerait la presse locale et rappellerait que la librairie appartenait au quartier.",
-      "خطرت لسامي عندئذ فكرة قدّمها أولًا كممازحة: تنظيم قراءة جماعية مساء إطلاق كتابه، يقرأ فيها كل زبون صفحة من الرواية التي غيّرت حياته. سيجذب الحدث الصحافة المحلية ويذكّر بأن المكتبة تخص الحي."
+      "خطرت لسامي عندئذ فكرة قدّمها أولًا بوصفها مزحة: تنظيم قراءة جماعية مساء إطلاق كتابه، يقرأ فيها كل زبون صفحة من الرواية التي غيّرت حياته. سيجذب الحدث الصحافة المحلية، ويذكّر بأن المكتبة تخص الحي."
      ],
      [
       "Le soir venu, la rue des Lilas se remplit de chaises empruntées, de thermos de café et de voisins qui ne s'étaient pas parlé depuis des années. Une infirmière lut un passage sur le deuil, un lycéen fit rire tout le monde, et Madame Roche, émue, dut s'asseoir entre deux rayonnages.",
@@ -440,7 +440,7 @@ window.MF_LIBRARY=window.MF_LIBRARY||{};Object.assign(window.MF_LIBRARY,{
      ],
      [
       "Le troisième soir, Nadia ouvrit enfin la lettre de son père, assise à la table de la cuisine où tant de repas avaient commencé par une dispute et fini par un rire. Il y parlait de ses regrets, de sa fierté maladroite, et d'un verger qu'il avait planté pour elle sans jamais le lui dire.",
-      "في المساء الثالث، فتحت نادية أخيرًا رسالة والدها جالسة إلى طاولة المطبخ حيث بدأت وجبات كثيرة بخلاف وانتهت بضحك. تحدث فيها عن ندمه وفخره الأخرق وبستان زرعه لها دون أن يخبرها أبدًا."
+      "في المساء الثالث، فتحت نادية أخيرًا رسالة والدها، جالسة إلى طاولة المطبخ حيث بدأت وجبات كثيرة بخلاف وانتهت بضحك. تحدث فيها عن ندمه، وفخره الأخرق، وبستان زرعه لها دون أن يخبرها أبدًا."
      ],
      [
       "Elle pleura sans bruit, puis sortit dans la nuit tiède et marcha jusqu'au verger, derrière la grange. Les jeunes arbres, alignés avec soin, portaient déjà quelques fruits ; son père, qui ne savait pas dire « je t'aime », avait trouvé le langage des racines et des saisons.",
@@ -560,7 +560,7 @@ window.MF_LIBRARY=window.MF_LIBRARY||{};Object.assign(window.MF_LIBRARY,{
      ],
      [
       "Un jour, elle découvrit des traces de pas entre les rangées de laitues et un ballon crevé près du rosier. Au lieu de se fâcher, elle laissa un mot sur le banc : « Qui que tu sois, les fraises sont pour toi, mais épargne les laitues, elles ont encore des projets. »",
-      "ذات يوم اكتشفت آثار أقدام بين صفوف الخس وكرة مثقوبة قرب شجيرة الورد. وبدل أن تغضب، تركت رسالة على المقعد: «من كنت، الفراولة لك، لكن اترك الخس، فما زالت لديه مشاريع»."
+      "ذات يوم، اكتشفت آثار أقدام بين صفوف الخس وكرة مثقوبة قرب شجيرة الورد. وبدل أن تغضب، تركت رسالة على المقعد: «من كنت، الفراولة لك، لكن اترك الخس، فما زالت لديه مشاريع»."
      ],
      [
       "Le lendemain, une réponse maladroite l'attendait, écrite au crayon sur un bout de cahier : « Pardon madame. Je m'appelle Léo, j'ai neuf ans, je me cache ici quand mes parents se disputent. » Madame Aubert relut le mot deux fois, puis prépara un second arrosoir, plus petit.",
@@ -1672,7 +1672,7 @@ window.MF_LIBRARY=window.MF_LIBRARY||{};Object.assign(window.MF_LIBRARY,{
     "paras": [
      [
       "Depuis l'Antiquité, les philosophes se demandent ce qu'est une vie heureuse, et leurs réponses dessinent encore nos débats contemporains. Pour Aristote, le bonheur n'est pas un sentiment passager, mais l'accomplissement d'une vie vertueuse, menée en accord avec la raison et en compagnie d'amis. Elle nous rappelle que le bonheur se construit plus qu'il ne se consomme.",
-      "منذ العصور القديمة يتساءل الفلاسفة ما الحياة السعيدة، وما تزال إجاباتهم ترسم نقاشاتنا المعاصرة. عند أرسطو، السعادة ليست شعورًا عابرًا بل تحقق حياة فاضلة تُعاش وفق العقل وبصحبة أصدقاء. ويذكّرنا بأن السعادة تُبنى أكثر مما تُستهلك."
+      "منذ العصور القديمة، يتساءل الفلاسفة ما الحياة السعيدة، وما تزال إجاباتهم ترسم نقاشاتنا المعاصرة. عند أرسطو، السعادة ليست شعورًا عابرًا، بل تحقّق حياة فاضلة تُعاش وفق العقل وبصحبة أصدقاء. ويذكّرنا بأن السعادة تُبنى أكثر مما تُستهلك."
      ],
      [
       "Épicure, en revanche, invite à distinguer les désirs nécessaires des désirs vains, source de troubles sans fin. Le sage, selon lui, se contente d'une nourriture simple, d'un abri, et surtout de l'amitié, ce bien qu'aucun marché ne peut vendre. Cette sobriété heureuse résonne étrangement avec nos inquiétudes écologiques : consommer moins pourrait libérer du temps, de l'attention et des liens. Mais elle suppose aussi de renoncer à des ambitions que notre société célèbre sans relâche.",
@@ -1680,7 +1680,7 @@ window.MF_LIBRARY=window.MF_LIBRARY||{};Object.assign(window.MF_LIBRARY,{
      ],
      [
       "Les stoïciens ajoutent une leçon de liberté intérieure : certaines choses dépendent de nous, d'autres non, et la sagesse consiste à ne pas confondre les deux. Épictète, ancien esclave devenu maître, enseignait que ce ne sont pas les événements qui nous troublent, mais les jugements que nous portons sur eux. Elle promet seulement de ne pas ajouter, à la douleur réelle, la souffrance imaginaire de nos révoltes inutiles.",
-      "يضيف الرواقيون درسًا في الحرية الداخلية: بعض الأشياء تعتمد علينا وبعضها لا، والحكمة ألا نخلط بينهما. علّم إبكتيتوس، العبد السابق الذي صار معلمًا، أن ما يزعجنا ليس الأحداث بل أحكامنا عليها. تعد فقط بألا نضيف إلى الألم الحقيقي معاناة متخيلة من ثوراتنا غير المجدية."
+      "يضيف الرواقيون درسًا في الحرية الداخلية: بعض الأشياء تعتمد علينا، وبعضها لا، والحكمة ألا نخلط بينهما. كان إبكتيتوس، العبد السابق الذي صار معلمًا، يعلّم أن ما يزعجنا ليس الأحداث، بل الأحكام التي نصدرها عليها. تعد فقط بألا نضيف، إلى الألم الحقيقي، المعاناة المتخيلة الناتجة عن ثوراتنا غير المجدية."
      ],
      [
       "La modernité, elle, a souvent identifié le bonheur au progrès matériel et à la satisfaction des préférences individuelles. Les économistes mesurent le revenu, les psychologues interrogent le bien-être déclaré, et les gouvernements publient des indices de bonheur national. Ces mesures ont leur utilité, car la pauvreté, la maladie et l'insécurité détruisent réellement les vies. Mais elles peinent à saisir ce qui donne sens à une existence : la reconnaissance, la transmission, le sentiment d'appartenir à une histoire plus grande que soi.",
@@ -2130,11 +2130,11 @@ window.MF_LIBRARY=window.MF_LIBRARY||{};Object.assign(window.MF_LIBRARY,{
      ],
      [
       "Ce matin-là, dans une salle sans fenêtres d'un palais des congrès genevois, deux délégations s'affrontaient sur un mot. Le texte parlait de « garanties », l'une voulait « engagements contraignants », l'autre « assurances de bonne foi », et entre ces formules se jouait, en réalité, la confiance que des peuples entiers accorderaient ou non à un accord fragile. Il sentait, sous les phrases officielles, la fatigue et la peur des hommes assis autour de la table.",
-      "في ذلك الصباح، في قاعة بلا نوافذ بقصر مؤتمرات في جنيف، تواجه وفدان حول كلمة. تحدث النص عن «ضمانات»، وأراد أحدهما «التزامات ملزمة» والآخر «تأكيدات حسن نية»، وبين هذه الصيغ كانت تُلعب في الواقع ثقة شعوب كاملة باتفاق هش أو عدمها. شعر تحت الجمل الرسمية بتعب الرجال الجالسين حول الطاولة وخوفهم."
+      "في ذلك الصباح، في قاعة بلا نوافذ في قصر مؤتمرات في جنيف، تواجه وفدان حول كلمة. تحدث النص عن «ضمانات»، وأراد أحدهما «التزامات ملزمة» والآخر «تأكيدات حسن نية»، وبين هذه الصيغ كانت تُلعب، في الواقع، الثقة التي ستمنحها شعوب كاملة لاتفاق هش أو تحجبها عنه. شعر، تحت الجمل الرسمية، بتعب الرجال الجالسين حول الطاولة وخوفهم."
      ],
      [
       "À la pause, une jeune déléguée l'aborda près de la machine à café, les yeux cernés par des nuits de préparation. « Vous avez traduit mon hésitation mieux que moi-même », dit-elle, mi-reconnaissante, mi-inquiète. On ne transporte jamais une pensée intacte d'une langue à l'autre ; on la reconstruit, avec d'autres pierres, en espérant que la maison tiendra.",
-      "عند الاستراحة اقتربت منه مندوبة شابة قرب آلة القهوة، عيناها محاطتان بهالات ليالي إعداد. قالت نصف ممتنة نصف قلقة: «ترجمت ترددي أفضل مني». لا ننقل فكرة سليمة أبدًا من لغة إلى أخرى؛ نعيد بناءها بحجارة أخرى آملين أن يصمد البيت."
+      "عند الاستراحة، اقتربت منه مندوبة شابة قرب آلة القهوة، عيناها محاطتان بهالات ليالي الإعداد. قالت، نصف ممتنة ونصف قلقة: «ترجمتَ ترددي أفضل مني». لا ننقل أبدًا فكرة سليمة من لغة إلى أخرى؛ بل نعيد بناءها بحجارة أخرى، آملين أن يصمد البيت."
      ],
      [
       "Il avait appris les langues dans les rues d'Alger, où son père, libraire, recevait des voyageurs de tous les horizons. Enfant, il traduisait pour les clients, pour les voisins, parfois pour ses parents eux-mêmes, qui se disputaient dans des idiomes différents. Cette lucidité précoce avait fait de lui un excellent interprète, et un homme perpétuellement en exil entre ses propres phrases.",
@@ -2166,7 +2166,7 @@ window.MF_LIBRARY=window.MF_LIBRARY||{};Object.assign(window.MF_LIBRARY,{
      ],
      [
       "Il fonda, avec d'anciens collègues, une petite école d'interprétation où l'on enseignait les langues autant que l'éthique. Les étudiants y apprenaient la simultanée, bien sûr, mais aussi l'histoire des peuples dont ils porteraient les voix, et l'art délicat de ne pas trahir en traduisant. Karim y donnait un cours qu'il avait intitulé « Traduire le silence », dont les anciens élèves parlaient comme d'une expérience fondatrice. On y apprenait que l'écoute est une forme de respect, et que le respect, parfois, vaut mieux qu'un mot juste.",
-      "أسس مع زملاء سابقين مدرسة ترجمة صغيرة تُعلَّم فيها اللغات والأخلاق معًا. تعلّم الطلاب الترجمة الفورية طبعًا لكن أيضًا تاريخ الشعوب التي سيحملون أصواتها وفن عدم الخيانة أثناء الترجمة الدقيق. أعطى كريم درسًا سماه «ترجمة الصمت» تحدث عنه الطلاب السابقون كتجربة مؤسسة. تعلّموا فيه أن الإصغاء شكل احترام وأن الاحترام أحيانًا أفضل من كلمة صائبة."
+      "أسس، مع زملاء سابقين، مدرسة ترجمة صغيرة تُعلَّم فيها اللغات بقدر ما تُعلَّم الأخلاق. كان الطلاب يتعلّمون فيها الترجمة الفورية، طبعًا، لكن أيضًا تاريخ الشعوب التي سيحملون أصواتها، وفن عدم الخيانة أثناء الترجمة الدقيق. كان كريم يعطي فيها درسًا سماه «ترجمة الصمت»، تحدث عنه الطلاب السابقون بوصفه تجربة مؤسِّسة. كان يُتعلَّم فيه أن الإصغاء شكل من أشكال الاحترام، وأن الاحترام، أحيانًا، أفضل من كلمة صائبة."
      ],
      [
       "Des années plus tard, lors d'une conférence sur la paix, on l'invita à prononcer, pour une fois, un discours en son propre nom. Il hésita longtemps, lui qui avait passé sa vie dans la cabine de verre, puis accepta, à condition de parler sans notes. La salle, composée de diplomates blasés, se leva pour l'applaudir, et il comprit que sa voix, enfin, ne tremblait plus.",
@@ -2403,7 +2403,7 @@ window.MF_LIBRARY=window.MF_LIBRARY||{};Object.assign(window.MF_LIBRARY,{
      ],
      [
       "Il avait hérité l'atelier de son grand-père, horloger venu de Pologne entre les deux guerres, qui disait que le temps est la seule matière que l'on ne peut ni acheter ni revendre. Samuel, formé à la mécanique de précision, avait d'abord voulu moderniser, informatiser, rationaliser. Il avait gardé cette horloge telle quelle, pendant un an, avant de comprendre qu'il ne s'agissait pas de la réparer, mais de traverser ce qu'elle marquait.",
-      "ورث الورشة عن جده صانع الساعات القادم من بولندا بين الحربين، الذي قال إن الزمن المادة الوحيدة التي لا تُشترى ولا تُباع. أراد صموئيل المتدرب على الميكانيكا الدقيقة أولًا التحديث والحوسبة والترشيد. احتفظ بالساعة كما هي عامًا قبل فهم أن الأمر ليس إصلاحها بل عبور ما تشير إليه."
+      "ورث الورشة عن جده، صانع الساعات القادم من بولندا بين الحربين، الذي كان يقول إن الزمن هو المادة الوحيدة التي لا يمكن شراؤها ولا إعادة بيعها. صموئيل، المدرَّب على الميكانيكا الدقيقة، أراد أولًا التحديث والحوسبة والترشيد. احتفظ بتلك الساعة كما هي عامًا كاملًا، قبل أن يفهم أن الأمر لا يتعلق بإصلاحها، بل بعبور ما كانت تشير إليه."
      ],
      [
       "Les clients arrivaient avec des objets chargés d'histoires : une montre de gousset ayant traversé deux guerres, un réveil d'enfant, une pendule de notaire qui avait sonné les heures d'un siècle de contrats. Samuel démontait, nettoyait, diagnostiquait, mais il ne remettait en marche qu'avec l'accord explicite des propriétaires. Cette lenteur, incongrue dans une époque pressée, attirait une clientèle fidèle et reconnaissante.",
@@ -2435,7 +2435,7 @@ window.MF_LIBRARY=window.MF_LIBRARY||{};Object.assign(window.MF_LIBRARY,{
      ],
      [
       "Lorsque Samuel prit sa retraite, le village organisa une fête dans la ruelle, avec des horloges prêtées par les familles, toutes remises à l'heure, sonnant ensemble à midi. Le concert de sonneries, imparfait et magnifique, fit rire et pleurer l'assistance. Théo, désormais maître de l'atelier, prononça un discours bref où il remercia son maître de lui avoir appris la patience. Samuel, ému, répondit que la patience n'est pas l'attente, mais l'attention portée à ce qui se transforme lentement.",
-      "حين تقاعد صموئيل نظمت القرية حفلًا في الزقاق بساعات أعارتها العائلات، مضبوطة كلها على الوقت، تدق معًا عند الظهر. أضحك حفل الدقات، الناقص والرائع، الحضورَ وأبكاهم. ألقى تيو، سيد الورشة الآن، خطابًا قصيرًا شكر فيه معلمه على تعليمه الصبر. رد صموئيل، المتأثر، بأن الصبر ليس الانتظار بل الانتباه إلى ما يتحول ببطء."
+      "حين تقاعد صموئيل، نظمت القرية حفلًا في الزقاق، بساعات أعارتها العائلات، مضبوطة كلها على الوقت، تدق معًا عند الظهر. حفل الدقات، الناقص والرائع، أضحك الحضور وأبكاهم. ألقى تيو، الذي صار سيد الورشة، خطابًا قصيرًا شكر فيه معلمه على أن علّمه الصبر. رد صموئيل، متأثرًا، بأن الصبر ليس الانتظار، بل الانتباه إلى ما يتحول ببطء."
      ],
      [
       "Il continua de passer à l'atelier chaque jeudi, non pour travailler, mais pour boire un café et écouter les histoires des nouveaux clients. Théo avait ajouté une corde à l'arc du lieu : des ateliers de réparation partagée, où chacun apprenait à entretenir sa montre au lieu de la jeter. Samuel observait, satisfait, cette relève qu'il n'avait pas osé espérer.",
@@ -2551,7 +2551,7 @@ window.MF_LIBRARY=window.MF_LIBRARY||{};Object.assign(window.MF_LIBRARY,{
      ],
      [
       "Elle décida de rouvrir la bibliothèque, d'abord deux après-midi par semaine, avec l'aide de bénévoles et d'une association de jeunes du quartier. Les livres anciens côtoyèrent des albums neufs, des manuels scolaires, des romans africains contemporains qu'elle fit venir de Paris. Awa découvrit que transmettre, dans sa propre langue d'enfance, lui procurait une joie qu'elle avait oubliée.",
-      "قررت إعادة فتح المكتبة، أولًا بعد ظهرين في الأسبوع بمساعدة متطوعين وجمعية شباب الحي. جاورت الكتب القديمة ألبومات جديدة وكتبًا مدرسية وروايات أفريقية معاصرة جلبتها من باريس. اكتشفت آوا أن نقل المعرفة بلغة طفولتها نفسها منحها فرحًا كانت قد نسيته."
+      "قررت إعادة فتح المكتبة، أولًا بعد ظهرين في الأسبوع، بمساعدة متطوعين وجمعية شباب الحي. جاورت الكتب القديمة ألبومات جديدة، وكتبًا مدرسية، وروايات أفريقية معاصرة جلبتها من باريس. اكتشفت آوا أن نقل المعرفة بلغة طفولتها نفسها كان يمنحها فرحًا كانت قد نسيته."
      ],
      [
       "Mais les difficultés ne tardèrent pas : toiture à réparer, factures, voisins partagés entre fierté et crainte du bruit, cousins inquiets de voir la succession s'enliser. Awa dut apprendre la gestion, les demandes de subvention, les compromis diplomatiques en famille. Le projet, présenté lors d'une réunion familiale mémorable, finit par rallier presque tout le monde.",
@@ -2571,7 +2571,7 @@ window.MF_LIBRARY=window.MF_LIBRARY||{};Object.assign(window.MF_LIBRARY,{
      ],
      [
       "Elle retourna à Paris, bien sûr, pour des salons du livre, des amis, des hivers qu'elle redécouvrait avec tendresse. Mais elle y allait désormais en visiteuse, comme on rend visite à une partie de soi que l'on n'habite plus. Cette double appartenance, qu'elle avait longtemps vécue comme une déchirure, devint une richesse qu'elle apprit à raconter aux jeunes de la bibliothèque. « On peut avoir deux maisons, leur disait-elle, à condition de ne pas laisser les livres prendre la poussière dans aucune. »",
-      "عادت إلى باريس طبعًا لمعارض كتاب وأصدقاء وشتاءات أعادت اكتشافها بحنان. لكنها صارت تذهب الآن زائرة، كما يزور المرء جزءًا منه لم يعد يسكنه. صار هذا الانتماء المزدوج، الذي عاشته طويلًا بوصفه تمزقًا، ثراءً تعلّمت أن ترويه لشباب المكتبة. قالت لهم: «يمكن أن يكون لنا بيتان بشرط ألا نترك الكتب يعلوها الغبار في أي منهما»."
+      "عادت إلى باريس، طبعًا، لمعارض الكتب والأصدقاء وشتاءات أعادت اكتشافها بحنان. لكنها صارت تذهب إليها الآن زائرة، كما يزور المرء جزءًا منه لم يعد يسكنه. صار هذا الانتماء المزدوج، الذي عاشته طويلًا بوصفه تمزقًا، ثراءً تعلّمت أن ترويه لشباب المكتبة. قالت لهم: «يمكن أن يكون لنا بيتان، بشرط ألا نترك الكتب يعلوها الغبار في أي منهما»."
      ],
      [
       "Des années plus tard, la fillette au bissap, devenue enseignante, prit la direction de la bibliothèque, et Awa put enfin souffler, écrire, voyager. Elle écrivit un roman inspiré de cette saison qui n'en finissait pas, et le dédia à Mame Diarra, « qui savait que les maisons, comme les livres, ne meurent que si on cesse de les ouvrir ». Awa, elle, continuait de marcher le long de la corniche, reconnaissante envers cette ville qui l'avait reprise sans la retenir prisonnière.",
@@ -2579,7 +2579,7 @@ window.MF_LIBRARY=window.MF_LIBRARY||{};Object.assign(window.MF_LIBRARY,{
      ],
      [
       "Un soir, un enfant lui demanda pourquoi elle était restée, alors qu'elle aurait pu vivre ailleurs, plus facilement. Awa chercha une réponse simple et trouva celle-ci : « Parce qu'ici, quelqu'un m'attendait sans le savoir, et que j'avais quelque chose à transmettre. » L'enfant hocha la tête, satisfait, et retourna à son livre. Au-dessus de la cour, le ciel de Dakar prenait ses couleurs du soir, ocre, rose et or, et la maison, pleine de voix, semblait respirer comme un être vivant. La saison continuait, et c'était très bien ainsi.",
-      "ذات مساء سألها طفل لماذا بقيت بينما استطاعت العيش في مكان آخر بسهولة أكبر. بحثت آوا عن جواب بسيط ووجدت: «لأن أحدًا هنا انتظرني دون أن يعرف، وكان لدي شيء أنقله». هز الطفل رأسه راضيًا وعاد إلى كتابه. فوق الفناء أخذت سماء داكار ألوان المساء مغرة ووردية وذهبية وبدا البيت المليء أصواتًا يتنفس ككائن حي. واصل الموسم وكان ذلك جيدًا جدًا."
+      "ذات مساء، سألها طفل لماذا بقيت، بينما كان بإمكانها العيش في مكان آخر بسهولة أكبر. بحثت آوا عن جواب بسيط ووجدت هذا الجواب: «لأن أحدًا هنا كان ينتظرني دون أن يعرف، ولأن كان لديّ شيء أنقله». هز الطفل رأسه، راضيًا، وعاد إلى كتابه. فوق الفناء، أخذت سماء داكار ألوان المساء، مغرة ووردية وذهبية، وبدا البيت، المليء بالأصوات، يتنفس ككائن حي. واصل الموسم، وكان ذلك جيدًا جدًا هكذا."
      ],
      [
       "On dit encore, dans le quartier, que la maison Mame Diarra ne dort jamais tout à fait, car il y a toujours une lampe allumée pour un lecteur attardé. Awa sourit quand on le lui rapporte, sachant ce que ces lampes coûtent en électricité et en patience. C'est pour cette lumière, au fond, qu'elle était revenue une saison, et qu'elle n'était jamais repartie.",
@@ -2686,7 +2686,7 @@ window.MF_LIBRARY=window.MF_LIBRARY||{};Object.assign(window.MF_LIBRARY,{
      ],
      [
       "La petite-fille de la pièce était jouée par Lina, dix-neuf ans, étudiante en théâtre, qui regardait Hélène comme on regarde un phare. Entre elles, sur scène et en coulisses, naquit une relation de transmission très réelle, faite de conseils, de silences et de fous rires. Hélène lui apprenait à respirer avant une tirade, à écouter le silence du public, à ne jamais jouer pour soi. Lina, en retour, lui apprenait les réseaux sociaux, les séries dont tout le monde parlait, et cette confiance tranquille des générations qui n'ont pas peur de l'avenir.",
-      "أدت حفيدة المسرحية لينا في التاسعة عشرة طالبة مسرح نظرت إلى هيلين كمن ينظر إلى منارة. وُلدت بينهما على المسرح وفي الكواليس علاقة نقل حقيقية جدًا من نصائح وصمت وضحك. علّمتها هيلين التنفس قبل خطبة وسماع صمت الجمهور وألا تمثل لنفسها أبدًا. علّمتها لينا بالمقابل الشبكات والمسلسلات التي يتحدث عنها الجميع وثقة الأجيال الهادئة التي لا تخاف المستقبل."
+      "أدت دور حفيدة المسرحية لينا، في التاسعة عشرة من عمرها، طالبة المسرح التي كانت تنظر إلى هيلين كمن ينظر إلى منارة. وُلدت بينهما، على المسرح وفي الكواليس، علاقة نقل حقيقية جدًا، مصنوعة من نصائح وصمت وضحكات صاخبة. كانت هيلين تعلّمها أن تتنفس قبل خطبة، وأن تسمع صمت الجمهور، وألا تمثّل لنفسها أبدًا. كانت لينا تعلّمها بالمقابل الشبكات الاجتماعية، والمسلسلات التي يتحدث عنها الجميع، وثقة الأجيال الهادئة التي لا تخاف المستقبل."
      ],
      [
       "À une semaine de la première, Hélène tomba malade, une bronchite qui la cloua au lit et fit trembler toute la troupe. Le médecin exigea du repos, Karim envisagea de reporter, le directeur calcula ce qu'un report coûterait en billets remboursés. « Si je ne peux pas jouer, dit-elle, tu joueras mon rôle et le tien, et le théâtre comprendra. » Lina pleura, puis se mit au travail avec une détermination nouvelle.",
@@ -2834,7 +2834,7 @@ window.MF_LIBRARY=window.MF_LIBRARY||{};Object.assign(window.MF_LIBRARY,{
      ],
      [
       "La rencontre, dans une maison de pierre face au port, dura tout un après-midi, entre thé, photographies et récits croisés. Margaret raconta sa mère, couturière, résistante à sa manière, qui avait élevé seule son enfant en refusant la honte que l'époque voulait lui imposer. Anna, avec une dignité qui impressionna Margaret, dit que les vies ne se jugent pas à un seul matin, mais à ce que l'on construit ensuite, sans oublier. Les deux femmes, que tout aurait pu opposer, se prirent les mains par-dessus la table, et le silence qui suivit ressembla à une réconciliation.",
-      "دام اللقاء في بيت حجري أمام الميناء بعد ظهر كامل بين شاي وصور وروايات متقاطعة. روت مارغريت أمها الخياطة المقاومة بطريقتها التي ربّت طفلها وحدها رافضة خجلًا أراد العصر فرضه. قالت آنا بكرامة أثرت في مارغريت إن الحيوات لا تُحكم بصباح واحد بل بما نبنيه بعد دون نسيان. أمسكت المرأتان اللتان كان كل شيء قد يعارضهما أيديهما فوق الطاولة وبدا الصمت التالي مصالحة."
+      "دام اللقاء، في بيت حجري أمام الميناء، بعد ظهر كامل، بين شاي وصور وروايات متقاطعة. روت مارغريت قصة أمها، الخياطة، المقاومة بطريقتها، التي ربّت طفلها وحدها رافضة الخجل الذي أراد العصر فرضه عليها. قالت آنا، بكرامة أثّرت في مارغريت، إن الحيوات لا يُحكم عليها من صباح واحد، بل مما نبنيه بعد ذلك، دون أن ننسى. أمسكت المرأتان، اللتان كان كل شيء قد يفرّق بينهما، بأيدي بعضهما فوق الطاولة، وبدا الصمت الذي تلا ذلك مصالحة."
      ],
      [
       "De retour en Bretagne, la famille décida de ne plus cacher le carnet ni les lettres, mais de les confier aux archives départementales, avec un récit complet, sans héroïsation ni honte. Un historien local les aida à contextualiser ces traversées, entre résistance, survie et trafics, dans une Bretagne occupée où les frontières morales étaient souvent brouillées par la faim et la peur. Le document, publié en ligne, fut lu par des milliers de personnes, dont des descendants d'aviateurs sauvés, qui écrivirent à Joseph des lettres de gratitude tardives et bouleversantes.",
@@ -4033,7 +4033,7 @@ window.MF_LIBRARY=window.MF_LIBRARY||{};Object.assign(window.MF_LIBRARY,{
      ],
      [
       "Après la Seconde Guerre mondiale, le centre de gravité de l'art contemporain se déplaça vers New York, avec l'expressionnisme abstrait, puis le pop art. Cette translation, soutenue par la puissance économique et culturelle américaine, n'effaça pas les scènes européennes, mais elle changea les règles du marché et de la reconnaissance. L'art devint, plus ouvertement, une industrie culturelle, avec ses foires, ses cotes, ses stars et ses spéculations. La question, déjà posée par Duchamp avec son urinoir renversé, devint centrale : qu'est-ce qui fait qu'un objet est une œuvre, et qui en décide ?",
-      "بعد الحرب العالمية الثانية انتقل مركز ثقل الفن المعاصر إلى نيويورك مع التعبيرية التجريدية ثم فن البوب. لم تمح الترجمة المدعومة بالقوة الاقتصادية والثقافية الأمريكية المشاهد الأوروبية لكن غيّرت قواعد السوق والاعتراف. صار الفن علنًا أكثر صناعة ثقافية بمعارضه وأسعاره ونجومه ومضارباته. صار السؤال المطروح أصلًا بدوشامب ومبوله المقلوبة مركزيًا: ما يجعل شيئًا عملًا ومن يقرر؟"
+      "بعد الحرب العالمية الثانية، انتقل مركز ثقل الفن المعاصر إلى نيويورك، مع التعبيرية التجريدية ثم فن البوب. هذا الانتقال، المدعوم بالقوة الاقتصادية والثقافية الأمريكية، لم يمحُ المشاهد الأوروبية، لكنه غيّر قواعد السوق والاعتراف. صار الفن، بشكل أكثر علنية، صناعة ثقافية، بمعارضه وأسعاره ونجومه ومضارباته. صار السؤال، الذي طرحه أصلًا دوشامب بمبوله المقلوبة، مركزيًا: ما الذي يجعل شيئًا ما عملًا فنيًا، ومن يقرر ذلك؟"
      ],
      [
       "Les avant-gardes des années soixante et soixante-dix déplacèrent encore les frontières, en sortant des musées, en impliquant le corps, la rue, le politique. L'art conceptuel, la performance, le land art, les pratiques féministes contestèrent l'objet, l'auteur, le spectateur passif. Ils posèrent aussi une question qui nous hante encore : à force de tout contester, l'avant-garde ne devient-elle pas une institution comme les autres, avec ses codes, ses prix et ses exclusions ?",
@@ -4136,7 +4136,7 @@ window.MF_LIBRARY=window.MF_LIBRARY||{};Object.assign(window.MF_LIBRARY,{
     "paras": [
      [
       "Longtemps, la littérature en français a été racontée comme une histoire centrée sur Paris, ses éditeurs, ses prix, ses académies. Les écrivains venus d'ailleurs, du Québec, du Maghreb, des Antilles, d'Afrique subsaharienne ou du Liban, y occupaient une place ambiguë, célébrés comme des voix de la diversité, mais rarement comme des centres de gravité. Le manifeste « Pour une littérature-monde en français », publié en 2007 par une quarantaine d'écrivains, a contesté cette géographie héritée de l'empire colonial. Il réclamait que la langue française soit reconnue comme l'affaire de tous ceux qui l'écrivent, où qu'ils vivent, et que les littératures francophones cessent d'être traitées en périphérie.",
-      "رُويت حكاية الأدب بالفرنسية طويلًا بوصفها قصة متمركزة حول باريس وناشريها وجوائزها وأكاديمياتها. احتل كتّاب قادمون من أماكن أخرى: كيبيك والمغرب والأنتيل وأفريقيا جنوب الصحراء ولبنان مكانًا ملتبسًا محتفلًا بهم أصوات تنوع نادرًا مراكز ثقل. نازع بيان «من أجل أدب عالم بالفرنسية» المنشور 2007 من نحو أربعين كاتبًا جغرافيا موروثة عن إمبراطورية استعمارية. طالب الاعتراف بالفرنسية شأن كل كاتبيها أينما عاشوا وتوقف معاملة آداب فرنكوفونية طرفًا."
+      "طويلًا، رُوي الأدب بالفرنسية بوصفه قصة متمركزة حول باريس، وناشريها، وجوائزها، وأكاديمياتها. أما الكتّاب القادمون من أماكن أخرى، من كيبيك والمغرب والأنتيل وأفريقيا جنوب الصحراء ولبنان، فقد احتلوا فيها مكانًا ملتبسًا، يُحتفى بهم بوصفهم أصوات تنوع، ونادرًا ما يُعاملون بوصفهم مراكز ثقل. نازع بيان «من أجل أدب عالم بالفرنسية»، المنشور عام 2007 من نحو أربعين كاتبًا، هذه الجغرافيا الموروثة عن الإمبراطورية الاستعمارية. طالب بأن تُعترف اللغة الفرنسية بوصفها شأن كل من يكتبها، أينما عاشوا، وبأن تتوقف معاملة الآداب الفرنكوفونية بوصفها طرفًا."
      ],
      [
       "Ce manifeste a suscité des débats passionnés, car il touchait à des intérêts concrets : qui publie, qui critique, qui traduit, qui enseigne ? Les maisons d'édition parisiennes concentrent encore une part considérable du pouvoir de consécration, même si des éditeurs dynamiques existent à Dakar, Montréal, Beyrouth, Abidjan ou Bruxelles. Les prix littéraires, les médias, les programmes scolaires reproduisent souvent, sans le vouloir, une hiérarchie ancienne. Changer cette géographie suppose des investissements, des réseaux de distribution, des critiques formés aux littératures du monde, et du temps, beaucoup de temps.",
