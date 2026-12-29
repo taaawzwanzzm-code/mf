@@ -74,8 +74,12 @@ main{width:100%;max-width:var(--wrap);margin:0 auto;padding:clamp(1.1rem,3vw,2.2
   transition:opacity .35s var(--ease),transform .35s var(--ease)}
 section.block,.block{margin:2.2rem 0}
 .reveal{opacity:0;transform:translateY(18px)}
-/* Stage 79: below-fold home sections skip offscreen rendering work */
-.cv{content-visibility:auto;contain-intrinsic-size:auto 640px}
+/* Design/load audit (build 323): NO content-visibility on large
+   sections (.cv/.block/.level-grid). Reserved 480-640px vs real
+   500-2600px made the footer overlap the tools cards, obscured
+   footer links (Lighthouse target-size) and lied about page
+   height/scrollbar until each section rendered. Small repeated
+   cards below keep it (reserved size close to real). */
 .reveal.shown{opacity:1;transform:none;transition:opacity .55s var(--ease),transform .55s var(--ease)}
 
 /* ---------- Type scale (capped — never huge, never jumbled) ---------- */
@@ -1231,8 +1235,7 @@ input[type="search"]:focus,input[type="text"]:focus,textarea:focus,select:focus{
 
 /* ===== Stage 41: instant entry, no hang ===== */
 main{min-height:72vh}
-.block,.lib-home,.level-grid{content-visibility:auto;contain-intrinsic-size:auto 480px}
-.phero{content-visibility:visible}
+/* (large-section content-visibility removed — see .cv note above) */
 /* footer stays out of first paint until the app has rendered (no jump) */
 body:not(.app-ready) .footer{visibility:hidden}
 

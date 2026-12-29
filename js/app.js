@@ -1,5 +1,5 @@
 'use strict';
-const MF_BUILD=323;
+const MF_BUILD=324;
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 /* Arabic text with French verb endings (-er/-ir/-re): isolate LTR so
@@ -5857,7 +5857,7 @@ function viewSettings(){
     ${seg('data-sound-opt',muted?'off':'on',[['on',t('شغالة','On')],['off',t('مقفولة','Off')]],t('أصوات التنبيه','Alert sounds'))}
    </div>
   </div>
-  <a class="settings-group settings-dev-row" id="settingsDev" href="#/developer" aria-label="${t('عن المطوّر — افتح ملف المطوّر','About the developer — open the developer profile')}">
+  <a class="settings-group settings-dev-row" id="settingsDev" href="#/developer">
    <span class="settings-row-text"><strong>${t('عن المطوّر','About the developer')}</strong></span>
    <span class="settings-dev-chev" aria-hidden="true">${en?'›':'‹'}</span>
   </a>
@@ -7591,7 +7591,11 @@ const backBtnEl=$('#backBtn');if(backBtnEl)backBtnEl.onclick=goBack;
 /* Stage 241: top colored scroll progress bar removed entirely (user order);
    scroll handler keeps only the header shadow. */
 {const onScroll=()=>document.body.classList.toggle('scrolled',window.scrollY>8);
- addEventListener('scroll',onScroll,{passive:true});onScroll()}
+ addEventListener('scroll',onScroll,{passive:true});
+ /* audit build323: reading scrollY synchronously right after the
+    first router() render forced a full reflow (Lighthouse
+    forced-reflow ~126ms throttled); defer the initial check. */
+ requestAnimationFrame(onScroll)}
 window.addEventListener('hashchange',()=>{_userTouched=false;_userEngaged=false;router()});
 router();
 
