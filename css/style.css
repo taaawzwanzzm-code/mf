@@ -658,7 +658,7 @@ label.btn{min-height:44px}
 .forecast-day>span:first-child{min-width:74px;font-weight:700}
 .forecast-day .progress{flex:1}
 .forecast-day strong{min-width:2ch;text-align:center}
-#gramQ{width:100%;min-height:48px;margin:.4rem 0 .2rem}
+#gramQ,#libQ{width:100%;min-height:48px;margin:.4rem 0 .2rem}
 .gram-quiz .exercise{margin:.6rem 0}
 @media(max-width:480px){.forecast-day>span:first-child{min-width:58px}}
 

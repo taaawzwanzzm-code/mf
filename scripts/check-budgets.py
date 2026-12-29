@@ -32,6 +32,11 @@ entries (authored A1/A2/B1/C2 listening/reading questions, options,
 explanations, titles, label chunks; English-mode lazy only, gzip
 well under the raw size). New audio is one sprite file, so the
 Cloudflare file count grows by exactly one.
+Build257 search/placement/plan audit: app.min cap 448 -> 476 KB and
+precache cap 668 -> 696 KB for search correctness (core-word index,
+plural/conjugation/Arabic/English matching, library+grammar search,
+did-you-mean), placement retake fairness and study-plan/dashboard
+fixes. app.min gzip is ~154 KB; precache gzip grows far less than raw.
 """
 import pathlib, sys
 
@@ -40,7 +45,7 @@ KB = 1024
 CAPS = {  # path: max bytes
     "index.html": 45 * KB,
     "css/style.min.css": 126 * KB,  # build 177: 120.6 KB (gzip ~24 KB)
-    "js/app.min.js": 448 * KB,  # doc-length extension A1/A2/B1/C2 labels on build252 (cap was 416 KB)
+    "js/app.min.js": 476 * KB,  # build257 search/placement/plan audit (cap was 448 KB, gzip ~154 KB)
     "js/auth.min.js": 32 * KB,  # round-27: 30.5 KB after chat/verify/sync audit fixes; cap was already exceeded at build 245 (30.2 KB). Lazy-loaded, not precached.
     "data/meta.js": 25 * KB,
     "sw.js": 8 * KB,
@@ -50,13 +55,13 @@ CORE = ["index.html", "css/style.min.css", "js/app.min.js",
         "data/meta.js", "assets/logo-mf-book-sm.png",
         "assets/photos/hero-eiffel-mobile.webp",
         "app-manifest.webmanifest"]
-CORE_CAP = 668 * KB  # build 177: 588.3 KB
+CORE_CAP = 696 * KB  # build257 search/placement/plan audit (cap was 668 KB)
 # No single on-demand data file may exceed this, except the two named
 # lazy giants below (both load on demand only, never on first paint).
 DATA_CAP = 1900 * KB
 DATA_EXCEPTIONS = {
     "en.js": 5310 * KB,  # build 177: 5016 KB, English-mode only (gzip ~1.65 MB) — split by level before growing
-    "en2.js": 535 * KB,  # doc-length extension: +600 A1/A2/B1/C2 long-document English entries on build252 (English-mode lazy only, never precached); cap was 460 KB
+    "en2.js": 545 * KB,  # build256 audit: study-plan/hours/dashboard + exam English entries (English-mode lazy only, never precached); cap was 535 KB
     "audio-map.js": 2120 * KB,  # build 177: 1914 KB (gzip ~665 KB)
 }
 # Cloudflare Pages free plan: 20,000 files per site, 25 MiB per file.
