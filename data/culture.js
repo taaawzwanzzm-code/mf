@@ -1220,9 +1220,9 @@ window.MF_CULTURE={
    ],
    [
     "au demeurant",
-    "مع ذلك / على كل حال",
+    "في المجمل / وبالمناسبة (أسلوب راقي)",
     "Au demeurant, le texte est clair.",
-    "مع ذلك، النص واضح."
+    "في المجمل، النص واضح."
    ],
    [
     "en proie à",
@@ -1262,9 +1262,9 @@ window.MF_CULTURE={
    ],
    [
     "faire long feu",
-    "ما يطولش / يفشل بسرعة",
+    "يفشل وما يحققش هدفه (وبالنفي ne pas faire long feu: ما يطولش)",
     "Ce projet a fait long feu.",
-    "المشروع ده ما طولش وفشل بسرعة."
+    "المشروع ده فشل وما كمّلش."
    ],
    [
     "à corps perdu",

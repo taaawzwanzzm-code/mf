@@ -15,6 +15,30 @@
   Cache-Control: public, max-age=2592000
 /*.html
   Cache-Control: no-cache
+/learn-french/
+  Cache-Control: no-cache
+/learn-french-a1/
+  Cache-Control: no-cache
+/learn-french-a2/
+  Cache-Control: no-cache
+/learn-french-b1/
+  Cache-Control: no-cache
+/learn-french-b2/
+  Cache-Control: no-cache
+/learn-french-c1/
+  Cache-Control: no-cache
+/learn-french-c2/
+  Cache-Control: no-cache
+/french-grammar/
+  Cache-Control: no-cache
+/french-vocabulary/
+  Cache-Control: no-cache
+/french-pronunciation/
+  Cache-Control: no-cache
+/french-library/
+  Cache-Control: no-cache
+/delf-dalf/
+  Cache-Control: no-cache
 /
   Cache-Control: no-cache
 /data/bigdict/*

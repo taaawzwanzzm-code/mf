@@ -101,7 +101,7 @@ function applyOverride(unit, c) {
   return unit;
 }
 
-const STYLE = `body{margin:0;background:#f7f6f2;color:#17203a;font-family:system-ui,-apple-system,"Segoe UI",Tahoma,Arial,sans-serif;line-height:1.9}header,main,footer{max-width:880px;margin:auto;padding:24px}header{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}a{color:#0b3478;font-weight:700}h1{line-height:1.45;font-size:clamp(1.8rem,5vw,3rem)}.card{background:#fff;border:1px solid #e2e0d8;border-radius:20px;padding:28px}.btn{display:inline-block;background:#b45309;color:#fff!important;text-decoration:none;padding:12px 22px;border-radius:999px}.fr{font-weight:700}li{margin:8px 0}.theme-toggle{border:1px solid #d8d5cb;background:transparent;color:inherit;border-radius:999px;padding:8px 14px;font:inherit;cursor:pointer}html[data-theme=dark]{color-scheme:dark}html[data-theme=dark] body{background:#0a1122;color:#eef2fb}html[data-theme=dark] .card{background:#111a30;border-color:#263355}html[data-theme=dark] a{color:#93c5fd}html[data-theme=dark] .theme-toggle{border-color:#33436b}@media(max-width:640px){.card{padding:20px}}`;
+const STYLE = `body{margin:0;background:#f7f6f2;color:#17203a;font-family:system-ui,-apple-system,"Segoe UI",Tahoma,Arial,sans-serif;line-height:1.9}header,main,footer{max-width:880px;margin:auto;padding:24px}header{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}a{color:#0b3478;font-weight:700}h1{line-height:1.45;font-size:clamp(1.8rem,5vw,3rem)}.card{background:#fff;border:1px solid #e2e0d8;border-radius:20px;padding:28px}.btn{display:inline-block;background:#b45309;color:#fff!important;text-decoration:none;padding:12px 22px;border-radius:999px}.fr{font-weight:700}li{margin:8px 0}li a{display:inline-block;padding:5px 2px}header a{padding:8px 2px}p>a:not(.btn){display:inline-block;padding:5px 2px}.theme-toggle{border:1px solid #d8d5cb;background:transparent;color:inherit;border-radius:999px;padding:8px 14px;font:inherit;cursor:pointer}html[data-theme=dark]{color-scheme:dark}html[data-theme=dark] body{background:#0a1122;color:#eef2fb}html[data-theme=dark] .card{background:#111a30;border-color:#263355}html[data-theme=dark] a{color:#93c5fd}html[data-theme=dark] .theme-toggle{border-color:#33436b}@media(max-width:640px){.card{padding:20px}}`;
 const themeScript = build => `<script src="/js/seo-theme.js${build}"></script>`;
 
 const SEC = {"content-security-policy":"default-src 'self'; script-src 'self'; style-src 'unsafe-inline'; img-src 'self' data:; base-uri 'self'; frame-ancestors 'self'","strict-transport-security":"max-age=31536000; includeSubDomains","x-content-type-options":"nosniff","referrer-policy":"strict-origin-when-cross-origin","x-frame-options":"SAMEORIGIN"};
@@ -112,7 +112,7 @@ function notFound() {
 <meta name="theme-color" content="#f7f6f2"><meta name="color-scheme" content="light dark">
 <link rel="icon" href="/mf-favicon.png" type="image/png">
 <style>${STYLE}</style>
-${themeScript("?v=243")}
+${themeScript("?v=244")}
 </head><body>
 <header><a href="/">MF — تعلم الفرنسية</a></header>
 <main><article class="card">
@@ -158,9 +158,11 @@ export async function onRequest(context) {
   if (partRes && partRes.ok) {
     try { unit = applyOverride(unit, parseParts(await partRes.text())[`${level}-${id}`]); } catch { /* base unit still renders */ }
   }
+  if (level === "A1" && id === 1) unit.titleAr = "في المقهى: الأكل والشرب"; // applySampleLesson title in app.js
   const canonical = `https://mf-french.pages.dev/lessons/${lc}/${id}/`;
   const title = `درس الفرنسية ${level} ${id}: ${unit.titleAr} | MF`;
-  const desc = (unit.objective || `درس ${unit.titleAr} في مستوى ${level} بالعربية مع المفردات والقواعد والأمثلة.`).slice(0, 180);
+  const descFull = unit.objective || `درس ${unit.titleAr} في مستوى ${level} بالعربية مع المفردات والقواعد والأمثلة.`;
+  const desc = descFull.length <= 180 ? descFull : descFull.slice(0, 179).replace(/\s+\S*$/, "") + "…";
   const vocab = unit.vocab || [];
   const examples = unit.grammar?.examples || [];
   const dialogue = unit.dialogue || [];
@@ -172,13 +174,13 @@ export async function onRequest(context) {
 <title>${esc(title)}</title><meta name="description" content="${esc(desc)}">
 <meta name="robots" content="index,follow,max-snippet:-1,max-image-preview:large">
 <meta name="theme-color" content="#f7f6f2"><meta name="color-scheme" content="light dark">
-<link rel="canonical" href="${canonical}"><link rel="icon" href="/mf-favicon.png" type="image/png">
+<link rel="canonical" href="${canonical}"><link rel="icon" href="/mf-favicon.png" type="image/png"><link rel="apple-touch-icon" href="/mf-icon-180.png">
 <meta property="og:type" content="article"><meta property="og:site_name" content="MF — تعلم الفرنسية">
 <meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(desc)}">
 <meta property="og:url" content="${canonical}"><meta property="og:image" content="https://mf-french.pages.dev/assets/og-image.jpg">
-<meta property="og:image:type" content="image/jpeg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:image:type" content="image/jpeg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="برج إيفل في باريس">
 <meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="${esc(title)}">
-<meta name="twitter:description" content="${esc(desc)}"><meta name="twitter:image" content="https://mf-french.pages.dev/assets/og-image.jpg">
+<meta name="twitter:description" content="${esc(desc)}"><meta name="twitter:image" content="https://mf-french.pages.dev/assets/og-image.jpg"><meta name="twitter:image:alt" content="برج إيفل في باريس، رمز تعلم اللغة الفرنسية">
 <script type="application/ld+json">${JSON.stringify(ld)}</script>
 <style>${STYLE}</style>
 ${themeScript(build)}
@@ -199,5 +201,5 @@ ${unit.reading?.fr ? `<h2>قراءة</h2><p lang="fr" dir="ltr">${esc(unit.readi
 </article></main>
 <footer lang="en" dir="ltr">Developed by <strong>Mahmoud Essam Salah</strong></footer>
 </body></html>`;
-  return new Response(body, { headers: { "content-type": "text/html; charset=utf-8", "cache-control": "public, max-age=3600", ...SEC } });
+  return new Response(body, { headers: { "content-type": "text/html; charset=utf-8", "cache-control": "public, max-age=3600, stale-while-revalidate=86400", ...SEC } });
 }

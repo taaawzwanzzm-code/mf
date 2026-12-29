@@ -20,5 +20,6 @@ export async function onRequest(context) {
   const headers = new Headers(res.headers);
   headers.delete('content-encoding');
   headers.delete('content-length');
+  headers.set('x-robots-tag', 'noindex, nofollow');
   return new Response(res.body, { status: res.status, headers });
 }

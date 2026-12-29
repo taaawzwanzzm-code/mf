@@ -18,7 +18,6 @@ const FR_SAFE_FIXES=[
  [/\bfrancaise\b/gi,'française','française فيها ç'],
  [/\bapres\b/gi,'après','après عليها accent grave'],
  [/\btres bien\b/gi,'très bien','très bien'],
- [/\bbeaucoup des\b/gi,'beaucoup de','بعد beaucoup بنقول de مش des'],
  [/\bje suis aller\b/gi,'je suis allé','مع être بنستخدم اسم المفعول allé'],
  [/\btu es aller\b/gi,'tu es allé','مع être بنستخدم اسم المفعول allé'],
  [/\bil est aller\b/gi,'il est allé','مع être بنستخدم اسم المفعول allé'],
@@ -31,7 +30,7 @@ const FR_SAFE_FIXES=[
  [/\ble ecole\b/gi,"l'école","l'école — حذف e قبل حرف متحرك"],
  [/\bla ecole\b/gi,"l'école","l'école — حذف e قبل حرف متحرك"],
  [/\bcest\b/gi,"c'est","c'est بفاصلة علوية"],
- [/\bparis\b/g,'Paris','Paris اسم مدينة بحرف كبير'],
+ [/(?<![\p{L}])(à|en|de|pour|vers) paris(?![\p{L}])/giu,'$1 Paris','Paris اسم مدينة بحرف كبير'],
  [/\bfrance\b/g,'France','France اسم بلد بحرف كبير'],
  [/\begypte\b/gi,'Égypte','Égypte اسم بلد بحرف كبير وaccent'],
  [/\bje suis (\d+) ans\b/gi,"j'ai $1 ans",'العمر بـavoir مش être: j\'ai … ans'],
@@ -141,9 +140,9 @@ function nearestModel(text){
  const modal=Object.keys(WB_MODALS).find(m=>WB_MODALS[m].some(f=>toks.includes(wbNorm(f))));
  if(norm.includes('pour etudier')&&WB_ALLER.some(f=>toks.includes(f))){level='A2';sentence=wbJe(subj,WB_ALLER[pi])+' '+place+' '+time+' pour étudier '+obj}
  else if(!WB_SUBJ.some(([x])=>toks.includes(x))&&toks[0]===wbNorm(forms[4])){level='A2';sentence=forms[4]+' '+obj+' '+place+' !'}
- else if(trig&&WB_SUBJONCTIF[inf]){level='B2';sentence=trig+' '+wbJe(subj,WB_SUBJONCTIF[inf][pi])+' '+obj+' avec attention'}
+ else if(trig&&WB_SUBJONCTIF[inf]){level='B2';sentence=(trig==='pour que'&&subj==='je')?'pour '+inf+' '+obj+' avec attention':(trig==='je veux que'&&subj==='je')?'je veux '+inf+' '+obj:trig+' '+wbJe(subj,WB_SUBJONCTIF[inf][pi])+' '+obj+' avec attention'}
  else if(conn&&oi<20){level=pi<3?'C1':'C2';sentence=conn+', '+pres+' '+obj+' afin de développer une expression plus précise et nuancée'}
- else if(opin&&oi<20){level='C1';sentence=opin+' '+pres+' '+obj+' constitue un moyen efficace de progresser durablement'}
+ else if(opin&&oi<20){level='C1';sentence=opin+' '+obj+' constitue un moyen efficace de progresser durablement'}
  else if(norm.startsWith('est ce que')){level='A1';sentence='est-ce que '+(subj==='je'&&/^[aeiouyàâéèêëîïôùûh]/i.test(forms[pi])?"j'"+forms[pi]:pres)+' '+obj+' '+time+' ?'}
  else if(/\bne\b|\bn'/.test(first.toLowerCase())||toks.includes('pas')){level='A2';const neg=/^[aeiouyàâéèêëîïôùûh]/i.test(forms[pi])?"n'"+forms[pi]+' pas':'ne '+forms[pi]+' pas';sentence=subj+' '+neg+' '+obj+' '+place}
  else if(modal){level='A2';sentence=wbJe(subj,WB_MODALS[modal][pi])+' '+inf+' '+obj}
@@ -160,27 +159,27 @@ function nearestModel(text){
  let score=exact?100:55+(si>=0?10:0)+(pli>=0||tmi>=0?15:0)+(trig||conn||opin||modal?10:0);
  return{level,sentence,score:exact?100:Math.min(97,score)}}
 /* Extra high-frequency learner-error rules (stage 213). */
-const WB_NOUNS_M='marché bureau parc café livre journal texte dialogue projet article exercice vocabulaire film matin soir travail cours examen problème voyage pays monde temps jour mois an'.split(' ');
+const WB_NOUNS_M='marché bureau parc café journal texte dialogue projet article exercice vocabulaire film matin soir travail cours examen problème voyage pays monde temps jour mois an'.split(' ');
 const WB_NOUNS_F='école maison classe bibliothèque université leçon question histoire chanson lettre méthode culture littérature prononciation grammaire ville gare pharmacie boulangerie'.split(' ');
 const WB_PLURALS='amis livres questions exercices textes enfants étudiants professeurs parents voisins collègues résultats problèmes idées phrases mots'.split(' ');
 function extraWritingIssues(fixed,issues){
  const apply=(re,to,why)=>{const m=fixed.match(re);if(m){const shown=m[0].replace(re,to);
   const cap=/^[A-ZÀ-Ö]/.test(m[0])&&typeof shown==='string'?shown.charAt(0).toUpperCase()+shown.slice(1):shown;issues.push({type:'fix',msg:`«${m[0]}» ← «${cap}» — ${why}`});fixed=fixed.replace(re,typeof to==='function'?cap:cap)}};
- apply(/\bje suis (faim|soif|chaud|froid|peur|raison|tort)\b/gi,"j'ai $1",'الحالات دي بـavoir: j’ai faim/soif/peur…');
+ apply(/\bje suis (faim|soif|chaud|peur|raison|tort)\b/gi,"j'ai $1",'الحالات دي بـavoir: j’ai faim/soif/peur…');
  apply(/\btu es (faim|soif|peur|raison|tort)\b/gi,'tu as $1','الحالات دي بـavoir مش être');
  apply(/\bil est (faim|soif|peur|raison|tort)\b/gi,'il a $1','الحالات دي بـavoir مش être');
  apply(/\belle est (faim|soif|peur|raison|tort)\b/gi,'elle a $1','الحالات دي بـavoir مش être');
  apply(/\bje suis besoin de\b/gi,"j'ai besoin de",'avoir besoin de = محتاج');
  apply(/\bje suis envie de\b/gi,"j'ai envie de",'avoir envie de = نفسي في');
- for(const n of WB_NOUNS_M){apply(new RegExp('\\bà le '+n+'\\b','gi'),'au '+n,'à + le = au');
-  apply(new RegExp('\\bde le '+n+'\\b','gi'),'du '+n,'de + le = du');
-  apply(new RegExp('\\bla '+n+'\\b','gi'),'le '+n,n+' مذكر: le '+n)}
+ for(const n of WB_NOUNS_M){apply(new RegExp('(?<![\\p{L}])à le '+n+'(?![\\p{L}])','giu'),'au '+n,'à + le = au');
+  apply(new RegExp('(?<![\\p{L}])de le '+n+'(?![\\p{L}])','giu'),'du '+n,'de + le = du');
+  apply(new RegExp('(?<![\\p{L}])la '+n+'(?![\\p{L}])','giu'),'le '+n,n+' مذكر: le '+n)}
  for(const n of WB_NOUNS_F){const art=/^[aeiouyàâéèêëîïôùûh]/i.test(n)?"l'":'la ';
-  apply(new RegExp('\\bà le '+n+'\\b','gi'),'à '+art+n,'راجع أداة التعريف: à '+art+n);
-  apply(new RegExp('\\ble '+n+'\\b','gi',),art+n,n+' مؤنث: '+art+n)}
- for(const n of WB_PLURALS){apply(new RegExp('\\bà les '+n+'\\b','gi'),'aux '+n,'à + les = aux');
-  apply(new RegExp('\\bde les '+n+'\\b','gi'),'des '+n,'de + les = des')}
- apply(/\bje vais à (parler|étudier|lire|écrire|apprendre|faire|prendre|voir|manger|travailler|partir|venir)\b/gi,'je vais $1','بعد aller + مصدر من غير à لما المعنى مستقبل قريب');
+  apply(new RegExp('(?<![\\p{L}])à le '+n+'(?![\\p{L}])','giu'),'à '+art+n,'راجع أداة التعريف: à '+art+n);
+  apply(new RegExp('(?<![\\p{L}])le '+n+'(?![\\p{L}])','giu'),art+n,n+' مؤنث: '+art+n)}
+ for(const n of WB_PLURALS){apply(new RegExp('(?<![\\p{L}])à les '+n+'(?![\\p{L}])','giu'),'aux '+n,'à + les = aux');
+  apply(new RegExp('(?<![\\p{L}])de les '+n+'(?![\\p{L}])','giu'),'des '+n,'de + les = des')}
+ apply(/\bje vais à (parler|étudier|lire|écrire|apprendre|faire|prendre|voir|manger|travailler|venir)\b/gi,'je vais $1','بعد aller + مصدر من غير à لما المعنى مستقبل قريب');
  apply(/\bje peux (parle|étudie|lis|écris|apprends|fais|prends|vois|mange|travaille)\b/gi,(m,v)=>'je peux '+({parle:'parler','étudie':'étudier',lis:'lire','écris':'écrire',apprends:'apprendre',fais:'faire',prends:'prendre',vois:'voir',mange:'manger',travaille:'travailler'}[v.toLowerCase()]||v),'بعد pouvoir بنستخدم المصدر');
  apply(/\bil faut (parle|étudie|lis|écris|apprends|fais|prends|vois)\b/gi,(m,v)=>'il faut '+({parle:'parler','étudie':'étudier',lis:'lire','écris':'écrire',apprends:'apprendre',fais:'faire',prends:'prendre',vois:'voir'}[v.toLowerCase()]||v),'il faut + مصدر');
  apply(/\belle est grand\b/gi,'elle est grande','المؤنث grande');
@@ -188,11 +187,9 @@ function extraWritingIssues(fixed,issues){
  apply(/\bils sont grand\b/gi,'ils sont grands','الجمع grands');
  apply(/\belles sont grand\b/gi,'elles sont grandes','جمع المؤنث grandes');
  apply(/\bje ne sais pas rien\b/gi,'je ne sais rien','نفي واحد: ne…rien');
- apply(/\bje n'ai pas de temps\b/gi,"je n'ai pas le temps",'التعبير الصح: je n’ai pas le temps');
  apply(/\bplus meilleur\b/gi,'meilleur','meilleur لوحدها من غير plus');
  apply(/\btrès beaucoup\b/gi,'beaucoup','beaucoup لوحدها من غير très');
- apply(/\bje suis en retard de\b/gi,'je suis en retard à cause de','en retard à cause de = متأخر بسبب');
- apply(/\bdépendre à\b/gi,'dépendre de','dépendre de = يعتمد على');
+ apply(/(?<![\p{L}])dépendre à(?![\p{L}])/giu,'dépendre de','dépendre de = يعتمد على');
  apply(/\bpenser de (toi|moi|lui|elle|nous|vous|eux)\b/gi,'penser à $1','penser à + شخص = يفكر فيه');
  apply(/\bhabiter en Paris\b/gi,'habiter à Paris','المدينة بـà: à Paris');
  apply(/\baller en Paris\b/gi,'aller à Paris','المدينة بـà: à Paris');
@@ -200,7 +197,8 @@ function extraWritingIssues(fixed,issues){
  apply(/\bje suis de Égypte\b/gi,"je suis d'Égypte",'de قبل حرف متحرك بتبقى d’');
  // subject-verb mismatches generated from the bank verb table
  for(const[inf,forms]of WB_VERBS){
-  const wrong={je:[forms[3],forms[5]],tu:[forms[0]],nous:[forms[0],forms[2]],vous:[forms[0]],ils:[forms[2]],elles:[forms[2]]};
+  /* nous/vous excluded: they are also object pronouns (elle nous parle, je vous parle are correct) */
+  const wrong={je:[forms[3],forms[5]],tu:[forms[0]],ils:[forms[2]],elles:[forms[2]]};
   for(const[subj,pi]of WB_SUBJ){for(const w of (wrong[subj]||[])){
    if(!w||w===forms[pi])continue;
    apply(new RegExp('\\b'+subj+' '+w+'\\b','gi'),wbJe(subj,forms[pi]),'تصريف '+inf+' مع '+subj+': '+wbJe(subj,forms[pi]))}}}
@@ -215,12 +213,13 @@ function analyzeWriting(text){
   const m=fixed.match(re);if(m){const shown=m[0].replace(re,to);const cap=/^[A-ZÀ-Ö]/.test(m[0])&&typeof shown==='string'?shown.charAt(0).toUpperCase()+shown.slice(1):shown;issues.push({type:'fix',msg:`«${m[0]}» ← «${cap}» — ${why}`});fixed=fixed.replace(re,typeof to==='function'?cap:cap)}}
  if(/ {2,}/.test(fixed)){issues.push({type:'fix',msg:'مسافات مزدوجة اتشالت.'});fixed=fixed.replace(/ {2,}/g,' ')}
  if(/\s+[,.]/.test(fixed)){issues.push({type:'fix',msg:'مافيش مسافة قبل النقطة أو الفاصلة في الفرنساوي.'});fixed=fixed.replace(/\s+([,.])/g,'$1')}
- if(/[^ \n][?!;:]/.test(fixed)){issues.push({type:'fix',msg:'في الفرنساوي بنسيب مسافة قبل ? ! ; : — اتضافت.'});fixed=fixed.replace(/([^\s])([?!;:])/g,'$1 $2')}
+ const punctFix=fixed.replace(/([^\s])([?!;:])/g,(m,a,b,off,str)=>(b===':'&&((/\d/.test(a)&&/\d/.test(str[off+2]||''))||str.startsWith('//',off+2)))?m:a+' '+b);
+ if(punctFix!==fixed){issues.push({type:'fix',msg:'في الفرنساوي بنسيب مسافة قبل ? ! ; : — اتضافت.'});fixed=punctFix}
  const capFix=fixed.replace(/(^\s*[a-zàâäéèêëîïôöùûüç])|([.!?]\s+[a-zàâäéèêëîïôöùûüç])/g,s=>s.toUpperCase());
  if(capFix!==fixed){issues.push({type:'fix',msg:'كل جملة بتبدأ بحرف كبير.'});fixed=capFix}
  if(!/[.!?…]\s*$/.test(fixed.trim())){issues.push({type:'warn',msg:'آخر جملة مش منتهية بنقطة أو علامة استفهام.'})}
  const rep=fixed.match(/\b([\p{L}']{2,})\s+\1\b/iu);
- if(rep)issues.push({type:'warn',msg:`كلمة «${rep[1]}» متكررة ورا بعض — قصدك كده؟`});
+ if(rep&&!['nous','vous','très'].includes(rep[1].toLowerCase()))issues.push({type:'warn',msg:`كلمة «${rep[1]}» متكررة ورا بعض — قصدك كده؟`});
  if(/\b(les|des|mes|tes|ses|ces)\s+[\p{L}]+[^sxz]\s+(est|a)\b/iu.test(fixed))
   issues.push({type:'warn',msg:'راجع الجمع: بعد les/des الاسم والفعل غالبًا جمع (sont/ont مش est/a).'});
  if(/\bje\s+[aeiouyàâéèêëîïôùûh]/i.test(fixed))
@@ -332,7 +331,7 @@ function viewConversation(id){
     <p class="muted">عيد الموقف وحاول ترد بكتابتك انت من غير اختيارات، وبعدين مثّله بصوت عالي كله على بعضه.</p>
     <p><a class="btn gold" href="#/conversation/${sc.id}" id="convAgain">عيد الموقف</a> <a class="btn ghost" href="#/conversation">مواقف تانية</a></p></div>`;
    const ag=$('#convAgain');if(ag)ag.onclick=e=>{e.preventDefault();turn=0;score=0;render()};return}
-  const t=sc.turns[turn];
+  const t=sc.turns[turn];let answered=false;
   const opts=shuffle(t.opts.map((o,i)=>({o,ok:i===t.ok})));
   main.innerHTML=`<h2 class="title">${icon('message','section-icon')} ${sc.title} · ${sc.level}</h2>
    <p class="muted">الهدف: ${sc.goal} · خطوة ${turn+1} من ${sc.turns.length}</p>
@@ -347,12 +346,14 @@ function viewConversation(id){
    <p><button type="button" class="btn gold" id="convNext">${turn+1>=sc.turns.length?'شوف النتيجة':'الخطوة اللي بعدها'}</button></p></div>`;
    $('#convNext').onclick=()=>{turn++;render()}};
   main.querySelectorAll('.conv-opt').forEach(b=>b.onclick=()=>{
+   if(answered)return;answered=true;
    const good=b.dataset.ok==='1';if(good)score++;
    main.querySelectorAll('.conv-opt').forEach(x=>x.disabled=true);
    feed(good,good?'رد طبيعي وصح.':'الرد ده مش طبيعي — الصح: '+t.opts[t.ok])});
   $('#convFreeBtn').onclick=()=>{
    const v=($('#convFree').value||'').toLowerCase();
    if(v.trim().split(/\s+/).length<2){toast('اكتب جملة كاملة');return}
+   if(answered)return;answered=true;
    const good=t.keys.some(k=>v.includes(k));
    if(good)score++;
    main.querySelectorAll('.conv-opt').forEach(x=>x.disabled=true);

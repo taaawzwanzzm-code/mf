@@ -1,5 +1,5 @@
 'use strict';
-const MF_BUILD=243;
+const MF_BUILD=244;
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 /* Arabic text with French verb endings (-er/-ir/-re): isolate LTR so
@@ -1122,7 +1122,7 @@ function viewConversation(id){
  if(window.MF209)return MF209.viewConversation(id);
  main.innerHTML=SKEL('بنجهّز تدريب المحادثة…');
  loadLazy('conv209').then(ok=>{if(!location.hash.startsWith('#/conversation'))return;
-  if(ok&&window.MF209)MF209.viewConversation(id);else main.innerHTML=LOAD_FAIL})}
+  if(ok&&window.MF209){MF209.viewConversation(id);const h=main.querySelector('h2.title');if(h&&!main.querySelector('h1')){const n=document.createElement('h1');n.className=h.className;n.innerHTML=h.innerHTML;h.replaceWith(n);main.querySelectorAll('.tool h3').forEach(c=>{const m=document.createElement('h2');m.innerHTML=c.innerHTML;c.replaceWith(m)})}}else main.innerHTML=LOAD_FAIL})}
 /* Stage 84: production challenge (216 tasks) logic lives in lazy
    data/tasks84.js (MF84F), like exam78, to keep app.min in budget. */
 window.MF84={esc,icon,speakBtn,save,addXP,toast,$$,getState:()=>state};
@@ -3361,7 +3361,7 @@ function viewGraduates(){
  <div id="gradList" role="status"><p class="muted">بنحمّل الخريجين…</p></div>`;
  const A=window.MF_AUTH,box=()=>$('#gradList');
  const empty=(msg,failed)=>{const b=box();if(b&&location.hash==='#/graduates'){
-  b.innerHTML=`<section class="empty-state"><span class="empty-icon">${icon('grad')}</span><h3>${failed?'الخريجين ما اتحمّلوش':'لسه مافيش خريجين ظاهرين'}</h3><p class="muted">${msg}</p><p>${failed?'<button type="button" class="btn gold" id="gradRetry">حاول تاني</button> ':''}<a class="btn ${failed?'ghost':'gold'}" href="#/levels">ابدأ مستواك</a></p></section>`;
+  b.innerHTML=`<section class="empty-state"><span class="empty-icon">${icon('grad')}</span><h2 class="title">${failed?'الخريجين ما اتحمّلوش':'لسه مافيش خريجين ظاهرين'}</h2><p class="muted">${msg}</p><p>${failed?'<button type="button" class="btn gold" id="gradRetry">حاول تاني</button> ':''}<a class="btn ${failed?'ghost':'gold'}" href="#/levels">ابدأ مستواك</a></p></section>`;
   const rb=$('#gradRetry');if(rb)rb.onclick=()=>router()}};
  if(!A||!A.listGraduates){empty('القسم بيتم تجهيزه دلوقتي.');return}
  Promise.race([A.listGraduates(),new Promise((_,rej)=>setTimeout(()=>rej(new Error('timeout')),10000))])
@@ -3957,7 +3957,7 @@ function viewGames(){let level=state.placement||'A1';
  <div class="card" style="margin-top:1rem"><h3>${icon('zap','section-icon')} تحدي السرعة</h3><p>10 أسئلة مفردات، جاوب بسرعة ودقة.</p>
  <button class="btn gold" id="speedBtn">ابدأ التحدي</button><div id="speedBox"></div></div>`;
  const pool=()=>[...new Map(levelWords(level).map(w=>[w.fr,w])).values()]; /* dedupe twin fr: memory pairs/questions */
- const startMemory=()=>{const words=sample(pool(),6);
+ const startMemory=()=>{const words=sample([...new Map(pool().map(w=>[w.ar,w])).values()],6); /* distinct meanings */
   const cards=shuffle(words.flatMap((w,wi)=>[{t:w.fr,k:wi},{t:w.ar,k:wi}])); /* pair by index: homonyms share fr */
   $('#memScore').textContent='0';
   $('#memGrid').innerHTML=cards.map((c,i)=>`<button class="opt mem-cell" data-k="${esc(c.k)}" data-i="${i}">؟</button>`).join('');
@@ -3985,7 +3985,7 @@ function viewGames(){let level=state.placement||'A1';
   $('#listenBox').innerHTML=ex.map(exerciseHTML).join('');
   wireExercises($('#listenBox'),ex,c=>addGameXP(c*3,'للعبة السمع'))};
  $('#genderBtn').onclick=()=>{const words=sample(pool().filter(w=>w.gender==='مذكر'||w.gender==='مؤنث'),10);
-  const ex=words.map(w=>{const bare=w.fr.replace(/^(le |la |les |l['’])/,'' );
+  const ex=words.map(w=>{const bare=w.fr.replace(/^(le |la |les |l['’]|un |une |des )/,'' );
    return{q:`<span class="fr" lang="fr"><strong>${esc(bare)}</strong></span> (${esc(w.ar)}) — مذكر ولا مؤنث؟ ${speakBtn(w.base,w.audio)}`,
     options:['مذكر (le)','مؤنث (la)'],answer:w.gender==='مذكر'?0:1,
     why:`الصواب: «${w.fr}» — ${w.gender}. احفظ الكلمة دايمًا مع أداتها.`}});
@@ -4535,13 +4535,13 @@ function viewPractice(lv){lv=LEVELS.includes(lv)?lv:(state.placement||'A1');
  <section class="block"><h3 class="title">${icon('blocks','section-icon')} تدريبات قواعد ومفردات (${drills.length})</h3>
  <div id="practiceBox">${drills.map(exerciseHTML).join('')}</div><div id="practiceResult"></div></section>
  <section class="block"><h3 class="title">${icon('pen','section-icon')} مهام كتابة (${(P.writingTasks||[]).length})</h3>
- ${(P.writingTasks||[]).map((t,i)=>`<article class="card practice-task"><h4>${icon('pen')} ${esc(t.titleAr)} <span class="pill">${esc(t.words||'')} كلمة</span></h4>
+ ${(P.writingTasks||[]).map((t,i)=>`<article class="card practice-task"><h3>${icon('pen')} ${esc(t.titleAr)} <span class="pill">${esc(t.words||'')} كلمة</span></h3>
   <p class="fr" lang="fr">${esc(t.promptFr)}</p><p class="muted">${esc(t.promptAr)}</p>
   <ul>${(t.checklist||[]).map(c=>`<li>${icon('check')} ${esc(c)}</li>`).join('')}</ul>
   <details class="lc-units"><summary>${icon('book')} نموذج إجابة — بص عليه بعد ما تكتب</summary>
   <p class="fr reading-text" lang="fr">${esc(t.model)}</p>${t.noAudio?'<p class="muted">نموذج للقراءة والمقارنة بعد كتابتك.</p>':speakBtn(t.model)}</details></article>`).join('')}</section>
  <section class="block"><h3 class="title">${icon('mic','section-icon')} مهام تحدث (${(P.speakingTasks||[]).length})</h3>
- ${(P.speakingTasks||[]).map(t=>`<article class="card practice-task"><h4>${icon('mic')} ${esc(t.titleAr)}</h4>
+ ${(P.speakingTasks||[]).map(t=>`<article class="card practice-task"><h3>${icon('mic')} ${esc(t.titleAr)}</h3>
   <p class="fr" lang="fr">${esc(t.promptFr)}</p><p class="muted">${esc(t.promptAr)}</p>
   <ul class="extra-list">${(t.phrases||[]).map(ph=>`<li class="extra-phrase"><span class="fr" lang="fr"><strong>${esc(ph)}</strong></span>${speakBtn(ph)}</li>`).join('')}</ul></article>`).join('')}</section>`;
  wireExercises($('#practiceBox'),drills,(c,t)=>{const r=$('#practiceResult');
@@ -4564,14 +4564,14 @@ function viewFoundation(lv){lv=LEVELS.includes(lv)?lv:'A1';
  <section class="block"><h3 class="title">${icon('languages','section-icon')} ${esc(F.introTitle||'أساسيات المستوى')}</h3>
  <ul class="extra-list">${F.intro.map(x=>`<li class="extra-phrase"><div><span class="fr" lang="fr"><strong>${esc(x[0])}</strong></span><br><span class="muted">${esc(x[1])}</span></div>${speakBtn(x[0])}</li>`).join('')}</ul></section>
  <section class="block"><h3 class="title">${icon('blocks','section-icon')} قواعد الإكمال (${F.grammar.length})</h3>
- ${F.grammar.map((g,i)=>`<article class="card practice-task"><h4>${icon('blocks')} ${escAr(g.ta)} — <span class="fr" lang="fr">${esc(g.t)}</span></h4>
+ ${F.grammar.map((g,i)=>`<article class="card practice-task"><h3>${icon('blocks')} ${escAr(g.ta)} — <span class="fr" lang="fr">${esc(g.t)}</span></h3>
   <p>${esc(g.ex)}</p>
   <ul class="extra-list">${g.examples.map(x=>`<li class="extra-phrase"><div><span class="fr" lang="fr"><strong>${esc(x[0])}</strong></span><br><span class="muted">${esc(x[1])}</span></div>${speakBtn(x[0])}</li>`).join('')}</ul>
   <div class="found-quiz" data-i="${i}">${exerciseHTML(quizzes[i],0)}</div></article>`).join('')}
  <div id="foundResult"></div></section>
  ${G75.length?`<section class="block"><h3 class="title">${icon('blocks','section-icon')} قواعد إكمال إضافية (${G75.length})</h3>
  <p class="muted">أربع قواعد تانية كانت ناقصة في منهج ${lv}، كل واحدة بإمتى تستخدمها وتركيبها وأمثلة بصوتها المسجل وأخطاء شائعة عند العرب و3 أسئلة اختبار.</p>
- ${G75.map((g,i)=>`<article class="card practice-task"><h4>${icon('blocks')} ${escAr(g.ta)} — <span class="fr" lang="fr">${esc(g.t)}</span></h4>
+ ${G75.map((g,i)=>`<article class="card practice-task"><h3>${icon('blocks')} ${escAr(g.ta)} — <span class="fr" lang="fr">${esc(g.t)}</span></h3>
   <div class="grammar-part"><h3>إمتى تستخدمها؟</h3><p>${escAr(g.when)}</p></div>
   <div class="grammar-part"><h3>التركيب</h3><p class="grammar-form">${esc(g.form)}</p></div>
   <div class="grammar-part"><h3>أمثلة</h3>
@@ -4833,7 +4833,7 @@ function viewCurricula(gid,unit){
  animateIn()}
 
 function view404(){document.title='الصفحة مش موجودة — MF';main.innerHTML=`<section class="empty-state"><span class="empty-icon">${icon('compass')}</span>
- <h2>الصفحة دي مش موجودة</h2><p>يمكن الرابط اتغيّر أو الصفحة اتنقلت. ارجع للرئيسية أو كمّل من المستويات، وتقدمك محفوظ زي ما هو.</p>
+ <h1 class="title">الصفحة دي مش موجودة</h1><p>يمكن الرابط اتغيّر أو الصفحة اتنقلت. ارجع للرئيسية أو كمّل من المستويات، وتقدمك محفوظ زي ما هو.</p>
  <div class="hero-cta"><a class="btn gold" href="#/home">ارجع للرئيسية</a><a class="btn ghost" href="#/levels">تصفح المستويات</a></div></section>`}
 const navStack=[];
 function backFallback(parts){const[page,a,b]=parts;
