@@ -1,5 +1,5 @@
 'use strict';
-const MF_BUILD=310;
+const MF_BUILD=311;
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 /* Arabic text with French verb endings (-er/-ir/-re): isolate LTR so
@@ -201,16 +201,16 @@ function addGameXP(n,why,winMsg){n=Math.max(0,Math.round(n||0));
    device clock +1d/-1d in-session used to reset every daily cap
    (and the SRS new-card allowance) for unlimited farming, while a
    reload clamped the future day to today and kept the amount. */
-function addCappedXP(dayF,todayF,cap,label,verb,n,why){
+function addCappedXP(dayF,todayF,cap,label,verb,n,why,silentCap){
  n=Math.max(0,Math.round(n||0));if(!n)return 0;
  const used=usedToday(dayF,todayF,cap),award=Math.min(n,cap-used),
   m='وصلت لحد XP '+label+' النهاردة ('+cap+')';
  if(state[dayF]<today())state[dayF]=today();state[todayF]=used+award;save();
- if(award>0)addXP(award,why+(award<n?' — '+m:''));
+ if(award>0)addXP(award,why+(award<n&&!silentCap?' — '+m:''));
  else{touchStreak();save();
-  toast(m+' — كمّل '+verb+'، وXP '+label+' يرجع بكرة')}
+  if(!silentCap)toast(m+' — كمّل '+verb+'، وXP '+label+' يرجع بكرة')}
  return award}
-const addPronXP=(n,why)=>addCappedXP('pronXpDay','pronXpToday',PRON_XP_DAILY_CAP,'النطق','تدريب',n,why);
+const addPronXP=(n,why)=>addCappedXP('pronXpDay','pronXpToday',PRON_XP_DAILY_CAP,'النطق','تدريب',n,why,true); /* stage311: no pronunciation-cap toast (owner order) */
 const addPracticeXP=(n,why)=>addCappedXP('practiceXpDay','practiceXpToday',PRACTICE_XP_DAILY_CAP,'التدريب','مذاكرة',n,why);
 const srsXpUsedToday=()=>usedToday('srsXpDay','srsXpToday',SRS_XP_DAILY_CAP);
 const srsNewUsedToday=()=>usedToday('srsNewDay','srsNewToday',SRS_NEW_DAILY_CAP);
