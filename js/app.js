@@ -510,8 +510,14 @@ function translateRootEn(root){
  const nodes=[];while(walker.nextNode())nodes.push(walker.currentNode);
  nodes.forEach(n=>{if(n.__ar===undefined)n.__ar=n.nodeValue;
   const c=enTranslateText(n.__ar);if(c!==n.nodeValue)n.nodeValue=c});
+ /* Stage301: EN_SKIP contains textarea,input to protect typed text,
+    but that also skipped their placeholder/aria-label attributes, so
+    every Arabic placeholder stayed Arabic in English mode. Skip only
+    user-content ancestors here, not the field itself. */
  root.querySelectorAll('[aria-label],[title],[placeholder],[alt]').forEach(el=>{
-  if(el.closest(EN_SKIP))return;
+  const skipEl=el.closest(EN_SKIP);
+  if(skipEl&&skipEl!==el)return;
+  if(skipEl===el&&el.tagName!=='INPUT'&&el.tagName!=='TEXTAREA')return;
   ['aria-label','title','placeholder','alt'].forEach(at=>{
    const v=el.getAttribute(at);if(!v||!/[\u0600-\u06FF]/.test(v))return;
    const k='__ar_'+at;if(el[k]===undefined)el[k]=v;
@@ -1799,8 +1805,12 @@ function viewLesson(lv,id,stepId){const L=D[lv],u=L?.units.find(x=>x.id===+id);
    el.querySelector('.dict-input').addEventListener('keydown',e=>{if(e.key==='Enter')check()})})}}
 function quizFromWords(words,n){const uniq=[...new Map(words.map(w=>[w.fr,w])).values()];
  return sample(uniq,n).map(w=>{
- const opts=optsFor(w.ar,uniq.map(x=>x.ar));
- return{q:`ما معنى <span class="fr" lang="fr">${esc(w.fr)}</span>؟`,options:opts,answer:opts.indexOf(w.ar),why:`«${w.fr}» معناها «${w.ar}».`,lv:w.lv}})}
+ /* Stage301: exclude same-base twins (une/la concession) whose meaning
+    is a second defensible answer, and rank-balance option lengths
+    (shortest-picker scored 32% on C2 vocab vs 25% guessing). */
+ const poolQ=uniq.filter(x=>x.fr!==w.fr&&(x.base||x.fr)!==(w.base||w.fr)).map(x=>x.ar);
+ const opts=currOpts(w.ar,poolQ.length>300?sample(poolQ,300):poolQ,true);
+ return{q:`ما معنى <span class="fr" lang="fr">${esc(w.fr)}</span>؟`,options:opts,answer:opts.indexOf(w.ar),why:`«${w.fr}» معناها «${w.ar}».`,lv:w.lv,noBalance:true}})}
 function runQuiz(title,exercises,onDone){main.innerHTML=`<h2 class="title">${title}</h2><div id="qBox">${exercises.map(exerciseHTML).join('')}</div><div id="qResult"></div>`;
  wireExercises($('#qBox'),exercises,(c,t)=>{const pct=Math.round(c/t*100);
   $('#qResult').innerHTML=`<div class="card" style="text-align:center"><div class="celebrate">${icon(pct>=60?'trophy':'heart')}</div><h3>${c}/${t} (${pct}%)</h3><div id="qExtra"></div></div>`;
@@ -1809,9 +1819,12 @@ function runQuiz(title,exercises,onDone){main.innerHTML=`<h2 class="title">${tit
 /* ===== Stage 19: multi-skill question builders (recorded audio only) ===== */
 function vocabExercise(lv,used){const words=levelWords(lv);
  const w=used?pickUnused(words,used,x=>x.fr):sample(words,1)[0];
- const opts=optsFor(w.ar,words.filter(x=>x.fr!==w.fr).map(x=>x.ar)); /* twin entry, same fr other ar = also correct */
+ /* twin entry (same fr or same base, e.g. une/la concession) has a
+    second defensible meaning; rank-balance lengths (see quizFromWords) */
+ const poolV=words.filter(x=>x.fr!==w.fr&&(x.base||x.fr)!==(w.base||w.fr)).map(x=>x.ar);
+ const opts=currOpts(w.ar,poolV.length>300?sample(poolV,300):poolV,true); /* sampled pool: rank balance needs length variety, not all ~2k meanings */
  return{q:`ما معنى <span class="fr" lang="fr">${esc(w.fr)}</span>؟`,options:opts,answer:opts.indexOf(w.ar),
-  why:`«${w.fr}» معناها «${w.ar}».`,lv,skill:'vocab'}}
+  why:`«${w.fr}» معناها «${w.ar}».`,lv,skill:'vocab',noBalance:true}}
 function grammarExercise(lv,used){const pool=D[lv].units.flatMap(u=>u.grammar.quiz||[]);
  const q=used?pickUnused(pool,used,x=>x.q):sample(pool,1)[0];
  if(!q)return vocabExercise(lv);
@@ -2220,7 +2233,7 @@ function viewExam(lv){if(!D[lv])return view404();
  <p>محاكاة على نمط ${examName}: <strong>${ex.length} سؤال محسوب</strong> في مفردات وقواعد واستماع وقراءة وأسئلة متنوعة،
  و${docNote} أسئلة الاستماع والقراءة فهم وتفاصيل ومواقف، —
  وبعدها إنتاج كتابي وشفهي على صيغة ${examName} بتقييم ذاتي ومش داخلين في النسبة. بصراحة: دي محاكاة تدريبية أقصر من الامتحان الحقيقي — وثائقها أقصر، وقسما المفردات والقواعد تدريب MF مش ورقتين رسميتين، والكتابة والشفهي من غير مصحّح. الوقت: <strong>${minutes} دقيقة</strong>، ولما يخلص الامتحان هيتسلم لوحده.
- مافيش تصحيح فوري أثناء الامتحان — هتعرف الصح والغلط بعد التسليم بس، وتقدر تغيّر إجابتك قبل ما تسلّم. النجاح في المحاكاة من 50% في المجموع، وبشرط ما تنزلش عن 20% في أي قسم محسوب، على نفس مبدأ الامتحان الحقيقي (50/100 وحد أدنى لكل قسم). <strong>وبوابة الانتقال في MF أعلى: 70% على الأقل</strong> عشان نرشّح لك المستوى اللي بعده.</p>
+ مافيش تصحيح فوري أثناء الامتحان — هتعرف الصح والغلط بعد التسليم بس، وتقدر تغيّر إجابتك قبل ما تسلّم. النجاح في المحاكاة من 50% في المجموع، وبشرط ما تنزلش عن 20% في أي قسم من أقسام المهارات الأربعة (مفردات وقواعد واستماع وقراءة)، والأسئلة المتنوعة داخلة في المجموع، على نفس مبدأ الامتحان الحقيقي (50/100 وحد أدنى لكل قسم). <strong>وبوابة الانتقال في MF أعلى: 70% على الأقل</strong> عشان نرشّح لك المستوى اللي بعده.</p>
  <div class="skill-chips">${['vocab','grammar','listening','reading','writing','speaking'].map(k=>`<span class="pill">${icon(SKILLS[k][1])} ${SKILLS[k][0]}</span>`).join('')}</div>
  <div class="exam-security">${icon('shield','section-icon')}<div><strong>قواعد محاولة الامتحان — اقرا قبل ما تبدأ:</strong>
  <ul><li>أول ما الامتحان يبدأ، ما تخرجش منه وما تبدّلش التبويب أو التطبيق وما تقفلش الصفحة.</li>
@@ -7050,22 +7063,31 @@ const currOpts=(correct,pool,rankBalance)=>{
 const currPromptKey=s=>String(s).toLowerCase().replace(/[.!?…]+$/,'').replace(/\.\.\.$/,'').trim();
 function currQuiz(u,count){
  const V=u.vocab,qs=[],used=new Set();
- const add=(fr,ar,pool,why,noBal)=>{if(used.has(currPromptKey(fr)))return false;
-  used.add(currPromptKey(fr));const o=currOpts(ar,pool);
-  qs.push({q:`ما معنى «${fr}»؟`,options:o,answer:o.indexOf(ar),why,...(noBal?{noBalance:true}:{})});return true};
+ /* Stage301: distractor pool widened with expression meanings — a
+    12-word unit pool often has no candidate longer than the answer
+    (p4u1 answer 19 chars vs next 12), so rank balancing alone could
+    not stop the longest-picker there. */
+ const widePool=[...V.map(x=>x[1]),...(u.expr||[]).map(x=>x[1])];
+ /* Stage301: unit drills now rank-balance like curricula exams —
+    without it, longest/shortest-picker scored 35-44% in 8 of 50 units
+    (10,000 simulated drills) vs 25% guessing. noBalance stops
+    exerciseHTML padding from re-skewing the balanced rank. */
+ const add=(fr,ar,pool,why)=>{if(used.has(currPromptKey(fr)))return false;
+  used.add(currPromptKey(fr));const o=currOpts(ar,pool,true);
+  qs.push({q:`ما معنى «${fr}»؟`,options:o,answer:o.indexOf(ar),why,noBalance:true});return true};
  for(let i=0;i<Math.min(6,V.length);i++){const v=V.length>10?V[i*2%V.length]:V[i%V.length];
-  add(v[0],v[1],V.filter(x=>currPromptKey(x[0])!==currPromptKey(v[0])).map(x=>x[1]),`«${v[0]}» معناها ${v[1]}.`)}
+  add(v[0],v[1],widePool,`«${v[0]}» معناها ${v[1]}.`)}
  /* expr/dialogue lines that repeat a vocab prompt (p4u1: comment ça
     va / je m'appelle / enchanté) are skipped, not asked twice */
  let ex=0;for(const v of u.expr||[]){if(ex>=2)break;
-  if(add(v[0],v[1],u.expr.filter(x=>currPromptKey(x[0])!==currPromptKey(v[0])).map(x=>x[1]),`معناها: ${v[1]}`,true))ex++}
+  if(add(v[0],v[1],widePool,`معناها: ${v[1]}`))ex++}
  let di=0;for(const d of u.dialogue){if(di>=2)break;
   if(used.has(currPromptKey(d[0])))continue;used.add(currPromptKey(d[0]));
   const o=currOpts(d[1],[...u.dialogue.filter(x=>currPromptKey(x[0])!==currPromptKey(d[0])).map(x=>x[1]),
-   ...(currPromptKey(u.grammar[2])!==currPromptKey(d[0])?[u.grammar[3]]:[])]);
+   ...(currPromptKey(u.grammar[2])!==currPromptKey(d[0])?[u.grammar[3]]:[])],true);
   qs.push({q:`ترجم: «${d[0]}»`,options:o,answer:o.indexOf(d[1]),why:`الترجمة: ${d[1]}`,noBalance:true});di++}
  for(let i=0;qs.length<(count||10)&&i<V.length;i++){const v=V[i];
-  add(v[0],v[1],V.filter(x=>currPromptKey(x[0])!==currPromptKey(v[0])).map(x=>x[1]),`«${v[0]}» معناها ${v[1]}.`)}
+  add(v[0],v[1],widePool,`«${v[0]}» معناها ${v[1]}.`)}
  qs.forEach(q=>{q.options=[...new Set(q.options)].slice(0,4);
   for(const f of['لا أعرف','مش متأكد','أراجع الدرس'])if(q.options.length<4&&!q.options.includes(f))q.options.push(f)});return qs.slice(0,count||10)}
 /* Curricula fix: text length scales by grade band (was ~50-word

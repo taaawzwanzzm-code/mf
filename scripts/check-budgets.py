@@ -104,6 +104,8 @@ Stage298 strict audit: app.min cap 481 -> 482 KB and precache cap
 dialogs (8 were Arabic-only in English mode).
 Stage296: auth.min cap 32 -> 33 KB for placement-merge fix + English
 welcome (lazy-loaded, never precached; gzip grows ~60 bytes).
+Stage301 strict audit: en2 cap 1060 -> 1070 KB for 55 English keys
+(placeholders/toasts/install help + mistranslated values).
 """
 import pathlib, sys
 
@@ -130,7 +132,7 @@ CORE_CAP = 706 * KB  # build272 search audit: 700.7 KB (cap was 702 KB)
 DATA_CAP = 1900 * KB
 DATA_EXCEPTIONS = {
     "en.js": 5331 * KB,  # build276 round 6: 5317.7 KB after 17 complete library retranslations, partly funded by 31 tightened explanations; English-mode only (gzip ~1.71 MB) — split by level before growing
-    "en2.js": 1060 * KB,  # build283-288 English completion; build282 re-keys; build260 grammar/conjugation English re-keys (English-mode lazy only, never precached); cap was 552 KB
+    "en2.js": 1070 * KB,  # stage301: +55 English keys (placeholders/toasts/install help that stayed Arabic, mistranslated values); build283-288 English completion (English-mode lazy only, never precached)
     "audio-map.js": 2120 * KB,  # build 177: 1914 KB (gzip ~665 KB)
 }
 # Cloudflare Pages free plan: 20,000 files per site, 25 MiB per file.
