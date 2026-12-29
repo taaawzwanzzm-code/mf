@@ -1,5 +1,5 @@
 'use strict';
-const MF_BUILD=261;
+const MF_BUILD=262;
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 /* Arabic text with French verb endings (-er/-ir/-re): isolate LTR so
@@ -167,56 +167,59 @@ function today(){return fmtDay(new Date())}
 function addDaysLocal(n){const d=new Date();d.setDate(d.getDate()+n);return fmtDay(d)}
 /* A streak is only alive if last activity was today or yesterday;
    older (or undated) values are history, not a current streak. */
-function currentStreak(){return(state.lastDay===today()||state.lastDay===addDaysLocal(-1))?state.streak:0}
+function currentStreak(){return(state.lastDay>=today()||state.lastDay===addDaysLocal(-1))?state.streak:0}
 function touchStreak(){const t=today();if(state.lastDay<t){state.streak=state.lastDay===addDaysLocal(-1)?state.streak+1:1;state.lastDay=t;checkBadges();save()}}
 function addXP(n,why){if(n>0){state.xp+=n;touchStreak();checkBadges();save();toast(`+${n} XP ${why||''}`)}}
-const gameXpUsedToday=()=>state.gameXpDay===today()?Math.min(GAME_XP_DAILY_CAP,Math.max(0,state.gameXpToday||0)):0;
-const gameXpStatusText=()=>{const used=gameXpUsedToday();
+const usedToday=(d,v,cap)=>state[d]>=today()?Math.min(cap,Math.max(0,state[v]||0)):0;
+const gameXpUsedToday=()=>usedToday('gameXpDay','gameXpToday',GAME_XP_DAILY_CAP);
+const gameXpStatusText=()=>{const used=gameXpUsedToday(),
+ p=`XP الألعاب النهاردة: ${used}/${GAME_XP_DAILY_CAP} — `;
  return used>=GAME_XP_DAILY_CAP
-  ?`XP الألعاب النهاردة: ${used}/${GAME_XP_DAILY_CAP} — وصلت للحد اليومي، العب براحتك وXP الألعاب يرجع بكرة.`
-  :`XP الألعاب النهاردة: ${used}/${GAME_XP_DAILY_CAP} — فاضل ${GAME_XP_DAILY_CAP-used} XP من الألعاب النهاردة.`};
+  ?p+'وصلت للحد اليومي، العب براحتك وXP الألعاب يرجع بكرة.'
+  :p+`فاضل ${GAME_XP_DAILY_CAP-used} XP من الألعاب النهاردة.`};
 /* Partial award at the cap boundary; capped play still counts as a
    study day for the streak, and score/best handling stays with caller. */
 function addGameXP(n,why,winMsg){n=Math.max(0,Math.round(n||0));
  const used=gameXpUsedToday(),award=Math.min(n,GAME_XP_DAILY_CAP-used);
- state.gameXpDay=today();state.gameXpToday=used+award;save();
+ if(state.gameXpDay<today())state.gameXpDay=today();state.gameXpToday=used+award;save();
  if(award>0){addXP(award,why);
   if(award<n)toast(`+${award} XP ${why||''} — ${winMsg?winMsg+' ':''}وصلت لحد ألعاب النهاردة (${GAME_XP_DAILY_CAP} XP)، والباقي يرجع بكرة`);
   else if(winMsg)toast(winMsg)}
- else if(n>0){touchStreak();save();
-  toast(`${winMsg?winMsg+' ':''}وصلت لحد XP الألعاب النهاردة (${GAME_XP_DAILY_CAP}) — العب براحتك، وXP الألعاب يرجع بكرة`)}
+ else{touchStreak();save();
+  if(n>0)toast(`${winMsg?winMsg+' ':''}وصلت لحد XP الألعاب النهاردة (${GAME_XP_DAILY_CAP}) — العب براحتك، وXP الألعاب يرجع بكرة`)}
  const el=$('#gameXpStatus');if(el)el.textContent=gameXpStatusText();
  return award}
 /* Round-14: pronunciation XP capped per day (30 = three clear
    attempts); practice/scoring itself stays unlimited. */
 /* One capped-XP ledger for pron/SRS/practice (round-18): partial
-   award at the boundary, capped work still counts as a study day. */
+   award at the boundary, capped work still counts as a study day.
+   Ledger day compares >= and never moves backwards: toggling the
+   device clock +1d/-1d in-session used to reset every daily cap
+   (and the SRS new-card allowance) for unlimited farming, while a
+   reload clamped the future day to today and kept the amount. */
 function addCappedXP(dayF,todayF,cap,label,verb,n,why){
  n=Math.max(0,Math.round(n||0));if(!n)return 0;
- const used=state[dayF]===today()?Math.min(cap,Math.max(0,state[todayF]||0)):0;
- const award=Math.min(n,cap-used);
- state[dayF]=today();state[todayF]=used+award;save();
- if(award>0)addXP(award,why+(award<n?' — وصلت لحد XP '+label+' النهاردة ('+cap+')':''));
+ const used=usedToday(dayF,todayF,cap),award=Math.min(n,cap-used),
+  m='وصلت لحد XP '+label+' النهاردة ('+cap+')';
+ if(state[dayF]<today())state[dayF]=today();state[todayF]=used+award;save();
+ if(award>0)addXP(award,why+(award<n?' — '+m:''));
  else{touchStreak();save();
-  toast('وصلت لحد XP '+label+' النهاردة ('+cap+') — كمّل '+verb+'، وXP '+label+' يرجع بكرة')}
+  toast(m+' — كمّل '+verb+'، وXP '+label+' يرجع بكرة')}
  return award}
 const addPronXP=(n,why)=>addCappedXP('pronXpDay','pronXpToday',PRON_XP_DAILY_CAP,'النطق','تدريب',n,why);
 const addPracticeXP=(n,why)=>addCappedXP('practiceXpDay','practiceXpToday',PRACTICE_XP_DAILY_CAP,'التدريب','مذاكرة',n,why);
-const srsXpUsedToday=()=>state.srsXpDay===today()
- ?Math.min(SRS_XP_DAILY_CAP,Math.max(0,state.srsXpToday||0)):0;
-const srsNewUsedToday=()=>state.srsNewDay===today()
- ?Math.min(SRS_NEW_DAILY_CAP,Math.max(0,state.srsNewToday||0)):0;
+const srsXpUsedToday=()=>usedToday('srsXpDay','srsXpToday',SRS_XP_DAILY_CAP);
+const srsNewUsedToday=()=>usedToday('srsNewDay','srsNewToday',SRS_NEW_DAILY_CAP);
 const addSrsXP=(n,why)=>addCappedXP('srsXpDay','srsXpToday',SRS_XP_DAILY_CAP,'المراجعة','مراجعة',n,why);
 /* Stage 93: best score is kept; XP full on first pass, small on repeats. */
 const bestTest=(k,pct)=>{const prev=state.tests[k];if(prev==null||pct>prev)state.tests[k]=pct;return prev};
-const xpRepeat=(prev,full,threshold=70)=>(prev==null||prev<threshold)?full:Math.max(1,Math.round(full/10));
 /* round-20: repeat-pass XP joins the practice cap (was farmable uncapped) */
-const xpAward=(prev,full,thr,why)=>(prev==null||prev<thr)?addXP(full,why):addPracticeXP(xpRepeat(prev,full,thr),why);
+const xpAward=(prev,full,thr,why)=>(prev==null||prev<thr)?addXP(full,why):addPracticeXP(Math.max(1,Math.round(full/10)),why);
 /* streak7 reads the recorded streak length, not currentStreak():
    a 7+ streak that ended before this check (import/sync/restore)
    is still earned, like the done/XP badges beside it. */
-function checkBadges(){const done=Object.keys(state.done).length;const b=[['first','أول وحدة',done>=1],['ten','10 وحدات',done>=10],['half','نص الطريق',done>=36],['all','C2 كامل',done>=72],['xp500','500 XP',state.xp>=500],['xp2000','2000 XP',state.xp>=2000],['streak7','أسبوع متواصل',state.streak>=7]];
- state.badges=[...new Set([...(state.badges||[]),...b.filter(x=>x[2]).map(x=>x[0])])];}
+function checkBadges(){const done=Object.keys(state.done).length;const b=[['first',done>=1],['ten',done>=10],['half',done>=36],['all',done>=72],['xp500',state.xp>=500],['xp2000',state.xp>=2000],['streak7',state.streak>=7]];
+ state.badges=[...new Set([...state.badges,...b.filter(x=>x[1]).map(x=>x[0])])];}
 let toastT;function toast(m){const t=$('#toast');
  /* build252: toasts live outside <main>, so Fusha mode never reached
     them — convert here once the lexicon is loaded (fushaConvert and
@@ -1047,12 +1050,16 @@ function balanceOpts(options,answer,neutral){
   .sort((a,b)=>lens[b]-lens[a]);
  /* Exam audit: padded options were correct only ~17% of the time
     (correct padded 35% vs ~1.65 distractors), so "has a tail" itself
-    predicted wrong. Pad the correct one half the time and let
-    distractors overshoot a little more, keeping both cues weak. */
- const nPad=cand.length>1&&Math.random()<.65?2:1;
+    predicted wrong. Pad the correct one half the time, but no longer
+    past the distractors: level-exam simulation (1000/level) showed
+    the old targets left the correct option uniquely longest in
+    32-50% of reading questions (longest-picker 30-42% overall vs
+    ~28% guessing); distractors now reach cl..cl+10 and the correct
+    one at most cl+4, so neither cue pays. */
+ const nPad=Math.min(2,cand.length);
  cand.slice(0,nPad).forEach((idx,k)=>{
-  out[idx]=padOpt(out[idx],cl+Math.round(Math.random()*14)-4,k*3+1,neutral)});
- if(Math.random()<.5)out[answer]=padOpt(out[answer],cl+6+Math.random()*4,2,neutral);
+  out[idx]=padOpt(out[idx],cl+Math.round(Math.random()*10),k*3+1,neutral)});
+ if(Math.random()<.5)out[answer]=padOpt(out[answer],cl+Math.random()*4,2,neutral);
  return out}
 function exerciseHTML(ex,i){const order=ex.options?shuffle(ex.options.map((o,j)=>j)):null;
  /* Lesson-exercise audit: balance every MC set, not only reading —
@@ -1186,8 +1193,13 @@ function nextUnit(range){const findIn=lvs=>{for(const lv of lvs){const u=(D[lv]?
  if(range&&range.length)return findIn(range)||nextUnit();
  const start=LEVELS.includes(state.placement)?LEVELS.indexOf(state.placement):0;
  return findIn(LEVELS.slice(start))||findIn(LEVELS.slice(0,start))}
-function addUnitToSrs(lv,u){let added=0,n=Object.keys(state.srs).length;[...u.vocab,...deepWords(lv,u.id)].forEach(w=>{const k=lv+'-'+u.id+'-'+w.fr;
- if(!state.srs[k]&&n<12000){state.srs[k]={fr:w.fr,ar:w.ar,ipa:w.ipa,audio:w.audio,due:today(),step:0};added++;n++}});
+function addUnitToSrs(lv,u){let added=0,n=Object.keys(state.srs).length;
+ /* identical fr+ar already carded from another unit (237 such
+    repeats across the 72 units) must not become a second card:
+    it double-reviewed forever and ate new-card allowance */
+ const have=new Set(Object.values(state.srs).map(c=>c.fr+'|'+c.ar));
+ [...u.vocab,...deepWords(lv,u.id)].forEach(w=>{const k=lv+'-'+u.id+'-'+w.fr,fa=w.fr+'|'+w.ar;
+ if(!state.srs[k]&&!have.has(fa)&&n<12000){state.srs[k]={fr:w.fr,ar:w.ar,ipa:w.ipa,audio:w.audio,due:today(),step:0};have.add(fa);added++;n++}});
  /* lesson/test pages render before the deep file lands; passing the
     exercises in that window used to add only the core words and the
     deep words silently never entered SRS. Complete the add when the
@@ -1914,7 +1926,7 @@ function invalidateExam(reason,navigateTo){if(!examLock)return;const lv=examLock
   <p>${why}، فالمحاولة دي <strong>مش هتتحسب</strong> ومفيش نتيجة اتسجلت منها.
   زي منصات الامتحانات التعليمية: الخروج أثناء الامتحان يلغي المحاولة،
   ولو عايز تكمل تبدأ الامتحان <strong>من الأول</strong>.</p>
-  <p><button type="button" class="btn gold" id="examRestart">ابدأ امتحان ${lv} من الأول</button>
+  <p><button class="btn gold" id="examRestart">ابدأ امتحان ${lv} من الأول</button>
   <a class="btn ghost" href="#/level/${lv}">ارجع لخطة ${lv}</a></p></div>`;
  const r=$('#examRestart');if(r){r.onclick=()=>viewExam(lv);r.focus({preventScroll:true})}
  window.scrollTo({top:0})}
@@ -1922,8 +1934,8 @@ function showExamLeaveConfirm(intended){if(!examLock||$('#examGuard'))return;
  const ov=examOverlay(`<h2>${icon('shield','section-icon')} انت جوه امتحان شغال</h2>
   <p>الخروج دلوقتي <strong>هيلغي المحاولة ومش هتتحسب</strong>، ولو رجعت هتبدأ من الأول.
   متأكد إنك عايز تخرج؟</p>
-  <p><button type="button" class="btn gold" id="examStay">لا، كمّل الامتحان</button>
-  <button type="button" class="btn ghost" id="examLeave">أيوه، اخرج والغي المحاولة</button></p>`);
+  <p><button class="btn gold" id="examStay">لا، كمّل الامتحان</button>
+  <button class="btn ghost" id="examLeave">أيوه، اخرج والغي المحاولة</button></p>`);
  ov.querySelector('#examStay').onclick=()=>closeExamOverlay();
  ov.querySelector('#examLeave').onclick=()=>{closeExamOverlay();invalidateExam('route',intended)}}
 function examStrike(){if(!examLock)return;examLock.strikes++;
@@ -1931,7 +1943,7 @@ function examStrike(){if(!examLock)return;examLock.strikes++;
  const ov=examOverlay(`<h2>${icon('alert','section-icon')} تحذير أمان الامتحان</h2>
   <p>نافذة الامتحان فقدت التركيز. ده <strong>تحذير أول وأخير</strong>:
   لو حصل تاني، أو بدّلت التبويب/التطبيق، المحاولة هتتلغي ومش هتتحسب وهتبدأ من الأول.</p>
-  <p><button type="button" class="btn gold" id="examContinue">فهمت، كمّل الامتحان</button></p>`);
+  <p><button class="btn gold" id="examContinue">فهمت، كمّل الامتحان</button></p>`);
  ov.querySelector('#examContinue').onclick=()=>{closeExamOverlay();
   if(examLock)examLock.graceUntil=Date.now()+1200}}
 function startExamLock(lv,onInvalidate,fsWanted){releaseExamLock();
@@ -2098,11 +2110,16 @@ function viewExam(lv){if(!D[lv])return view404();
     then sample preferring distinct prompt texts in one exam. */
  const bespokePool=[...new Map(bespoke.filter(e=>!e.audio&&!e.audioText&&!CONTEXT_Q.test(String(e.q).replace(/<[^>]+>/g,'')))
   .map(e=>[e.q+'|'+e.options.join('|'),e])).values()];
- const bespokePick=[],seenPrompt=new Set();
+ /* seed with the prompts already in the exam (tags stripped):
+    bespoke items repeat grammar-quiz and vocab prompts verbatim
+    (one B1 item, plus «ما معنى…؟» items), so an exam could ask
+    the same question twice (~2-8 per 1000 simulated exams) */
+ const bespokePick=[],seenPrompt=new Set(ex.map(e=>e.q.replace(/<[^>]+>/g,'')));
  for(const e of shuffle(bespokePool.slice())){
   if(bespokePick.length>=4)break;
-  if(seenPrompt.has(e.q))continue;
-  seenPrompt.add(e.q);bespokePick.push(e)}
+  const pq=e.q.replace(/<[^>]+>/g,'');
+  if(seenPrompt.has(pq))continue;
+  seenPrompt.add(pq);bespokePick.push(e)}
  for(const e of bespokePool){if(bespokePick.length>=4)break;
   if(!bespokePick.includes(e))bespokePick.push(e)}
  bespokePick.forEach(e=>ex.push({...e,lv,skill:'grammar',balanceOpts:true}));
@@ -2143,7 +2160,7 @@ function viewExam(lv){if(!D[lv])return view404();
    <span class="exam-lock-badge">${icon('shield')} وضع الامتحان شغال — الخروج يلغي المحاولة</span>
    <span id="examProgress">جاوبت 0 من ${ex.length}</span>
    <span class="progress" role="progressbar" aria-label="تقدم الامتحان" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i id="examBar" style="width:0%"></i></span>
-   <button type="button" class="btn small ghost" id="examSubmit">سلّم دلوقتي</button></div>
+   <button class="btn small ghost" id="examSubmit">سلّم دلوقتي</button></div>
   <div id="qBox">${ex.map(exerciseHTML).join('')}</div><div id="qResult"></div>`;
   let submitted=false;const deadline=Date.now()+minutes*60000;let warned=false;
   startExamLock(lv,()=>{submitted=true;clearInterval(timer)},fsWanted);
@@ -5580,22 +5597,22 @@ function viewPublicProfile(uid){
 }
 
 function dueCards(){const t=today();return Object.entries(state.srs).filter(([,c])=>c&&c.due<=t)
- .map(([k,c])=>({...c,_k:k})).sort((a,b)=>a.due<b.due?-1:a.due>b.due?1:
+ .map(([k,c])=>({...c,_k:k})).sort((a,b)=>(a.due>b.due)-(a.due<b.due)||
   /* same due date: started cards before brand-new ones, then leeches */
-  ((a.reps?0:1)-(b.reps?0:1))||((b.lapses||0)-(a.lapses||0)))}
+  (a.reps?0:1)-(b.reps?0:1)||(b.lapses||0)-(a.lapses||0))}
 /* Round-14: a forgotten card returns later in the SAME session
    (after the other due cards), not only tomorrow. In-memory only;
    its stored due stays tomorrow so leaving mid-session is safe. */
 let _srsRequeue=[],_srsRequeueDay='',_srsRequeueReset=-1,_srsGradesSinceRq=0;
 function srsRequeue(){if(_srsRequeueDay!==today()||_srsRequeueReset!==(state.resetAt||0)){
   _srsRequeue=[];_srsRequeueDay=today();_srsRequeueReset=state.resetAt||0;_srsGradesSinceRq=0}
- _srsRequeue=_srsRequeue.filter(k=>state.srs[k]&&state.srs[k].due>today());
+ _srsRequeue=_srsRequeue.filter(k=>state.srs[k]?.due>today());
  return _srsRequeue}
 /* A leech is a card that is STILL struggling: lifetime lapses alone
    kept a step-6 card forgotten 3x months ago listed forever, and
    the reset button would have destroyed its progress. */
 const leechCards=()=>Object.entries(state.srs)
- .filter(([,c])=>(c.lapses||0)>=3&&(c.step||0)<=2)
+ .filter(([,c])=>c.lapses>=3&&!(c.step>2))
  .map(([k,c])=>({...c,_k:k})).sort((a,b)=>b.lapses-a.lapses)
 /* Round-15: today's actionable queue — started cards first (oldest
    due first), then brand-new cards up to today's remaining new-card
@@ -5611,8 +5628,7 @@ function srsTodayQueue(){const all=dueCards(),t=today();
  const allowance=Math.max(0,Math.min(
   SRS_NEW_DAILY_CAP-srsNewUsedToday(),50-backlog));
  return{due:[...started,...fresh.slice(0,allowance)],
-  heldNew:Math.max(0,fresh.length-allowance),newToday:fresh.length,
-  allowance,backlog}}
+  heldNew:Math.max(0,fresh.length-allowance),backlog}}
 /* One due count everywhere (home/dashboard/review): actionable
    queue + same-session requeue. Home/dashboard used to omit the
    requeue, so they said "0 due" while review still held cards. */
@@ -5620,34 +5636,44 @@ const srsDueCount=()=>srsTodayQueue().due.length+srsRequeue().length;
 /* Projected forecast, consistent with the queue: today = actionable
    due + requeue (held new cards are NOT due today); future days =
    started cards scheduled that day + held/future new cards
-   introduced at the 20/day cap. The raw due-date count showed e.g.
-   300 "due today" beside a 20-card queue, and never carried the
-   held cards into the following days. Requeue cards (stored due
-   tomorrow, presented today) are excluded from tomorrow. */
-function srsForecast(days=7){const q=srsTodayQueue(),rq=new Set(srsRequeue());
- const out=[{day:today(),n:q.due.length+rq.size}];
+   introduced at the 20/day cap + the returns of cards presented
+   inside the window. Counting only stored due dates understated
+   the next 30 days by 12-52% in simulation (a new card graded
+   today returns in 3 days, then 14, ...). Returns use a mixed
+   grade model per presented card: 8% forgotten (same-session
+   requeue, then back at step 2 in 3d), 17% hard (step+1, cap 5),
+   75% good (step+2, cap 6) — within ~6% of simulated actuals.
+   Requeue cards (stored due tomorrow, presented today) are
+   excluded from tomorrow and enter today at step 0. */
+function srsForecast(days=7){const q=srsTodayQueue(),rq=new Set(srsRequeue()),
+ D=[0,1,3,7,14,30,60],B=Array.from({length:days},()=>Array(7).fill(0));
  let pool=q.heldNew;
- for(let i=1;i<days;i++){const d=addDaysLocal(i);let startedDue=0;
+ q.due.forEach(c=>B[0][c.step||0]++);B[0][0]+=rq.size;
+ for(let i=1;i<days;i++){const d=addDaysLocal(i);
   Object.entries(state.srs).forEach(([k,c])=>{if(c.due!==d)return;
-   if(c.reps){if(!rq.has(k))startedDue++}else pool++});
-  const introduced=Math.min(SRS_NEW_DAILY_CAP,pool);pool-=introduced;
-  out.push({day:d,n:startedDue+introduced})}
- return out}
+   if(c.reps){if(!rq.has(k))B[i][c.step||0]++}else pool++});
+  const n=Math.min(SRS_NEW_DAILY_CAP,pool);pool-=n;B[i][0]+=n}
+ /* map visits days in order, so returns added to future buckets
+    are counted when their day is reached */
+ return B.map((b,i)=>{let t=0;b.forEach((n,s)=>{t+=i?n*1.08:n;
+  const P=(f,ns)=>{const j=i+D[ns];if(j<days)B[j][ns]+=n*f};
+  P(.08,2);P(.17,Math.min(s+1,5));P(.75,Math.min(s+2,6))});
+  return{day:addDaysLocal(i),n:Math.round(t)}})}
 function viewReview(){const q=srsTodayQueue(),heldNew=q.heldNew,due=q.due;
  const heldWhy=q.backlog>=50
   ?`محفوظة لحد ما تخلّص البطاقات المتأخرة (${q.backlog} متأخرة)`
   :`محفوظة لبكرة (حد البطاقات الجديدة ${SRS_NEW_DAILY_CAP} في اليوم)`;
  const total=Object.keys(state.srs).length;
- const forecast=srsForecast(7);
- const leeches=leechCards(),leechShown=leeches.slice(0,8);
+ const f31=srsForecast(31),forecast=f31.slice(0,7);
+ const leeches=leechCards(),leechShown=leeches.slice(0,8),
+  adv=Object.values(state.srs).filter(c=>c.step>=4).length;
  /* overdue = started cards past their date; held new cards are
     deliberately not introduced yet, not "late". next30 follows the
     projected forecast (new cards at 20/day), not raw due dates. */
- const overdue=q.backlog;
- const next30=srsForecast(31).reduce((a,f)=>a+f.n,0);
+ const next30=f31.reduce((a,f)=>a+f.n,0),fMax=Math.max(1,...forecast.map(x=>x.n));
  const forecastHTML=total?`<section class="block"><h3>${icon('calendar','section-icon')} مراجعاتك الجاية</h3>
- <div class="forecast">${forecast.map((f,i)=>`<div class="forecast-day"><span>${i===0?'النهاردة':i===1?'بكرة':f.day.slice(5)}</span><span class="progress" role="progressbar" aria-label="${f.n} بطاقة" aria-valuemin="0" aria-valuemax="${Math.max(1,...forecast.map(x=>x.n))}" aria-valuenow="${f.n}"><i style="width:${Math.round(f.n/Math.max(1,...forecast.map(x=>x.n))*100)}%"></i></span><strong>${f.n}</strong></div>`).join('')}</div>
- <p class="muted">بطاقات في مراحل متقدمة (خطوة 4 أو أكتر من 6): ${Object.values(state.srs).filter(c=>c.step>=4).length} من ${total} (${Math.round(Object.values(state.srs).filter(c=>c.step>=4).length/total*100)}%)${overdue?` · وعندك <strong>${overdue} بطاقة متأخرة</strong> عن معادها`:''} · مجموع اللي هيتقدّملك لحد 30 يوم جايين: ${next30} بطاقة.</p>
+ <div class="forecast">${forecast.map((f,i)=>`<div class="forecast-day"><span>${i===0?'النهاردة':i===1?'بكرة':f.day.slice(5)}</span><span class="progress" role="progressbar" aria-label="${f.n} بطاقة" aria-valuemin="0" aria-valuemax="${fMax}" aria-valuenow="${f.n}"><i style="width:${Math.round(f.n/fMax*100)}%"></i></span><strong>${f.n}</strong></div>`).join('')}</div>
+ <p class="muted">بطاقات في مراحل متقدمة (خطوة 4 أو أكتر من 6): ${adv} من ${total} (${Math.round(adv/total*100)}%)${q.backlog?` · وعندك <strong>${q.backlog} بطاقة متأخرة</strong> عن معادها`:''} · مجموع اللي هيتقدّملك لحد 30 يوم جايين: ${next30} بطاقة.</p>
  ${leeches.length?`<h3>${icon('alert','section-icon')} كلمات بتتنسي كتير (${leeches.length})</h3>
  <p class="muted">دي بطاقات نسيتها 3 مرات أو أكتر ولسه في خطوات بدائية — إعادة تعلّمها من الأول أنفع من تكرارها بنفس الطريقة. اكتب كل كلمة في جملة من عندك، وبعدين دوس الزر:</p>
  <ul class="score-list">${leechShown.map(c=>`<li><span><span class="fr" lang="fr"><strong>${esc(c.fr)}</strong></span> — ${esc(c.ar)}</span><strong>نسيتها ${c.lapses} مرات</strong></li>`).join('')}</ul>
@@ -5717,7 +5743,7 @@ function viewReview(){const q=srsTodayQueue(),heldNew=q.heldNew,due=q.due;
  let graded=false;
  const grade=(g,kb)=>{if(!flipped||graded)return;graded=true;
   const c=state.srs[card._k]||card;const days=[0,1,3,7,14,30,60];
-  if(!c.reps){const nu=srsNewUsedToday();state.srsNewDay=today();
+  if(!c.reps){const nu=srsNewUsedToday();if(state.srsNewDay<today())state.srsNewDay=today();
    state.srsNewToday=nu+1;c.n=+today().replace(/-/g,'')}
   c.reps=Math.min(9999,(c.reps||0)+1);
   /* one lapse per card per day: failing the same-session requeue
