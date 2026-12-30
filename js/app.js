@@ -1,5 +1,5 @@
 'use strict';
-const MF_BUILD=336;
+const MF_BUILD=337;
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 /* Arabic text with French verb endings (-er/-ir/-re): isolate LTR so
@@ -6822,7 +6822,7 @@ const CURR_TRACK_META={
  'ابتدائي لغات':['backpack','#2563eb','Primaire — langues',[['p4','الرابع الابتدائي لغات'],['p5','الخامس الابتدائي لغات'],['p6','السادس الابتدائي لغات']]],
  'إعدادي لغات':['notebook','#0891b2','Collège — langues',[['m1','الأول الإعدادي لغات'],['m2','الثاني الإعدادي لغات'],['m3','الثالث الإعدادي لغات']]],
  'ثانوي عام وبكالوريا':['school','#7c3aed','Lycée général',[['s1','الأول الثانوي عام وبكالوريا'],['s2','الثاني الثانوي عام وبكالوريا'],['s3','الثالث الثانوي عام']]],
- 'ثانوي أزهري':['dome','#b45309','Lycée azhari',[['a1','الأول الثانوي أزهري'],['a2','الثاني الثانوي أزهري'],['a3','الثالث الثانوي أزهري']]]};
+ 'ثانوي أزهري':['dome','#047857','Lycée azhari',[['a1','الأول الثانوي أزهري'],['a2','الثاني الثانوي أزهري'],['a3','الثالث الثانوي أزهري']]]};
 function currCard(c){return `<article class="level-card curr-card reveal" style="--c:${c[0]}">
  <div class="lc-head"><span class="lc-icon" aria-hidden="true">${icon(c[1])}</span>
   <div class="lc-titles"><h3><span class="lc-code">${esc(c[2])}</span> ${esc(c[3])}</h3>
@@ -7158,10 +7158,16 @@ let _installEvent=window.__mfInstallEvent||null,_installEl=null,_installTimer=0,
 const _installStandalone=()=>matchMedia('(display-mode: standalone)').matches||matchMedia('(display-mode: fullscreen)').matches||matchMedia('(display-mode: minimal-ui)').matches||navigator.standalone===true;
 const _installTouchDevice=()=>matchMedia('(pointer: coarse)').matches||((navigator.maxTouchPoints||0)>0&&!matchMedia('(hover: hover)').matches&&Math.min(screen.width||innerWidth,innerHeight)<=1180); /* perf audit: a touch laptop (fine pointer + hover) is desktop — 10s hide, not persistent */
 const _installIos=()=>/iPad|iPhone|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&(navigator.maxTouchPoints||0)>1);
-/* Stage 231: installed means done for good on this device. The done
-   flag is never cleared by a later browser visit. */
+/* Stage 231: installed means done on this device — no second
+   "restore the icon" state. Stage 337 (owner order): if the app is
+   later uninstalled, the prompt must come back. beforeinstallprompt
+   only fires when Chrome considers the site installable (not
+   installed), and an empty getInstalledRelatedApps result proves the
+   same, so either signal clears the done flag. A "not now" snooze is
+   still respected. */
 try{localStorage.removeItem('mf.installPromptDone');localStorage.removeItem('mf.installPromptSnooze')}catch(e){}
 function _installMarkDone(){try{localStorage.setItem('mf.installPromptDone2','1');localStorage.removeItem('mf.installPromptSnooze2')}catch(e){}}
+function _installClearDone(){try{localStorage.removeItem('mf.installPromptDone2')}catch(e){}}
 function _installHide(snoozeDays){if(_installEl&&_installEl.contains(document.activeElement)){const m=$('#main');if(m)m.focus({preventScroll:true})}
  if(_installEl)_installEl.classList.remove('show');clearTimeout(_installTimer);
  if(snoozeDays){try{localStorage.setItem('mf.installPromptSnooze2',String(Date.now()+snoozeDays*864e5))}catch(e){}}
@@ -7193,6 +7199,7 @@ function _installSyncUi(){if(!_installEl||_installBusy)return;
  go.textContent='ثبّت التطبيق'
  go.disabled=false;applySiteLang()}
 function _installSetEvent(e){_installEvent=e;window.__mfInstallEvent=e;
+ _installClearDone(); /* installable again = uninstalled since */
  _installSyncUi();setTimeout(_installShow,300)}
 function _installWaitEvent(ms){if(_installEvent)return Promise.resolve(_installEvent);
  return new Promise(res=>{const done=()=>{removeEventListener('mf-install-ready',done);
@@ -7250,7 +7257,8 @@ if(navigator.getInstalledRelatedApps)Promise.race([
  new Promise(res=>setTimeout(()=>res(null),2500))]).then(apps=>{
  _installChecked=true;
  if(apps&&apps.length){_installMarkDone();_installHide(0)}
- else setTimeout(_installShow,300)}).catch(()=>{_installChecked=true;setTimeout(_installShow,300)});
+ else{if(apps)_installClearDone(); /* checked: not installed anymore */
+  setTimeout(_installShow,300)}}).catch(()=>{_installChecked=true;setTimeout(_installShow,300)});
 setTimeout(_installShow,1400);
 
 /* Stage 53: idle preload capped to ~155KB small files (see idlePreload);
