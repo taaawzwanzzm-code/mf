@@ -1,5 +1,5 @@
 'use strict';
-const MF_BUILD=361;
+const MF_BUILD=362;
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 {const b=$('#buildNumber');if(b)b.textContent='رقم النسخة · Build '+MF_BUILD}
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -371,7 +371,7 @@ function applyExplainMode(root){
     if(v&&/[\u0600-\u06FF]/.test(v)){const c=fushaConvert(v);if(c!==v)el.setAttribute(a,c)}}})}}
 function syncExplainToggle(){$$('[data-explain]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.explain===explainMode)))}
 function setExplainMode(mode){explainMode=mode==='fusha'?'fusha':'eg';persistSet('explain',explainMode);
- syncExplainToggle();toast(explainMode==='fusha'?'الشرح بالفصحى':'الشرح بالعامية المصرية');router()}
+ syncExplainToggle();router()}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-explain]');if(b)setExplainMode(b.dataset.explain)});
 /* Stage 149: site language — Arabic or English for the WHOLE site.
    Choosing English turns the interface, lesson explanations, vocab
@@ -477,6 +477,7 @@ function enTranslateText(raw,depth){
       if(!AR_LETTER.test(c)){ct+=c;return}
       const ck=c.trim();
       let cv=UI_EN[ck]||dict[ck];
+      if(!cv&&/^\(.+\)$/.test(ck)){const inner=ck.slice(1,-1).trim();const iv=UI_EN[inner]||dict[inner];if(iv)cv='('+iv+')'}
       if(!cv&&arWords(ck)<=6){const fv=enFragment(ck,dict);
        if(fv!==ck&&!AR_LETTER.test(fv))cv=fv}
       if(cv){
@@ -570,7 +571,7 @@ function applySiteLang(){
   else if(!_enFailToast){_enFailToast=true;
    toast('English could not load — check connection / تعذّر تحميل الإنجليزية')}})}
 function setSiteLang(lang){siteLang=lang==='en'?'en':'ar';persistSet('sitelang',siteLang);_enFailToast=false;
- applySiteLang();toast(siteLang==='en'?'Site language: English — the whole site and explanations are now in English':'لغة الموقع: العربية — الموقع كله والشرح بالعربي');
+ applySiteLang();
  router();applySiteLang()}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-sitelang]');if(b)setSiteLang(b.dataset.sitelang)});
 
@@ -1060,8 +1061,7 @@ function syncSettingsControls(themeArg){
 document.addEventListener('click',e=>{const b=e.target.closest('[data-theme-opt]');if(!b)return;
  setTheme(b.dataset.themeOpt,b)});
 document.addEventListener('click',e=>{const b=e.target.closest('[data-sound-opt]');if(!b)return;
- muted=b.dataset.soundOpt==='off';persistSet('muted',muted);syncSettingsControls();
- toast(muted?'أصوات التنبيه مقفولة':'أصوات التنبيه شغالة')});
+ muted=b.dataset.soundOpt==='off';persistSet('muted',muted);syncSettingsControls()});
 /* Settings disclosure rows (ready iOS/Android pattern): tap the
    chosen value + small chevron to reveal the other choice; picking
    one collapses the row back to just the chosen value. */
@@ -7706,7 +7706,7 @@ function viewPreA1Lesson(mi,li){const us=prea1Units();
    const frOrder=prea1Shuf(z.pairs.map((x,i)=>i),prea1Rng(key+'mf'));
    const arOrder=prea1Shuf(z.pairs.map((x,i)=>i),prea1Rng(key+'ma'));
    body=`<div class="prea1-match">
-    <div class="prea1-match-col">${frOrder.map(i=>`<button type="button" class="opt prea1-match-btn" data-side="fr" data-i="${i}"><span class="fr" lang="fr">${esc(z.pairs[i].fr)}</span></button>`).join('')}</div>
+    <div class="prea1-match-col">${frOrder.map(i=>`<button type="button" class="opt prea1-match-btn" data-side="fr" data-i="${i}"><span class="${/[\u0600-\u06FF]/.test(z.pairs[i].fr)?'':'fr'}" lang="${/[\u0600-\u06FF]/.test(z.pairs[i].fr)?'ar':'fr'}">${esc(z.pairs[i].fr)}</span></button>`).join('')}</div>
     <div class="prea1-match-col">${arOrder.map(i=>`<button type="button" class="opt prea1-match-btn" data-side="ar" data-i="${i}">${esc(z.pairs[i].ar)}</button>`).join('')}</div>
    </div>`}
   else if(z.kind==='arrange')body=`<p class="prea1-built fr" lang="fr" aria-live="polite">…</p>
@@ -7726,7 +7726,7 @@ function viewPreA1Lesson(mi,li){const us=prea1Units();
  <p class="muted">اسمع كل عنصر وكرره بصوت عالٍ. زرار «بطيء» في أدوات الصوت بيبطّأ النطق عشان تلقطه حتة حتة.</p>
  <div class="vocab-grid">${items.map(x=>`<article class="vocab-card"><div class="vocab-head">
   ${x.emoji?`<span class="prea1-emoji" aria-hidden="true">${esc(x.emoji)}</span>`:''}
-  <span class="vocab-word fr" lang="fr">${esc(x.fr)}</span>${x.ipa?`<span class="vocab-ipa fr" lang="fr">${esc(x.ipa)}</span>`:''}</div>
+  <span class="vocab-word${/[\u0600-\u06FF]/.test(x.fr)?'':' fr'}" lang="${/[\u0600-\u06FF]/.test(x.fr)?'ar':'fr'}">${esc(x.fr)}</span>${x.ipa?`<span class="vocab-ipa fr" lang="fr">${esc(x.ipa)}</span>`:''}</div>
   <p class="vocab-ar">${esc(x.ar)}</p>
   ${x.ex&&x.ex!==(x.speak||x.fr)?`<p class="vocab-ex fr" lang="fr">${esc(x.ex)}</p><p class="vocab-exar muted">${esc(x.exAr||'')}</p>`:''}
   <div class="vocab-audio"><span class="va-label">اسمع وكرر</span>${speakBtn(x.speak||x.fr,'',x.speak||x.fr,/^[A-Z] [a-z]$/.test(String(x.fr||'').trim()))}</div>
