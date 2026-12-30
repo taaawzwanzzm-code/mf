@@ -1,5 +1,5 @@
 'use strict';
-const MF_BUILD=333;
+const MF_BUILD=334;
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 /* Arabic text with French verb endings (-er/-ir/-re): isolate LTR so
@@ -77,7 +77,7 @@ const SRS_XP_DAILY_CAP=40,SRS_NEW_DAILY_CAP=20;
    the conjugation answer sits in the table above its quiz, so +5
    every ~2s farmed badges; a lesson pays 50, cap is 60/day. */
 const PRACTICE_XP_DAILY_CAP=60;
-const DEFSTATE={xp:0,done:{},tests:{},gates:{},certificates:{},srs:{},streak:0,lastDay:'',gameXpDay:'',gameXpToday:0,pronXpDay:'',pronXpToday:0,srsXpDay:'',srsXpToday:0,srsNewDay:'',srsNewToday:0,practiceXpDay:'',practiceXpToday:0,badges:[],plan:null,placement:'',placementAt:0,writing:{},lessonDone:{},resetAt:0};
+const DEFSTATE={xp:0,done:{},tests:{},gates:{},certificates:{},srs:{},streak:0,lastDay:'',gameXpDay:'',gameXpToday:0,pronXpDay:'',pronXpToday:0,srsXpDay:'',srsXpToday:0,srsNewDay:'',srsNewToday:0,practiceXpDay:'',practiceXpToday:0,badges:[],plan:null,placement:'',placementAt:0,writing:{},lessonDone:{},prea1:{done:{},exam:0,weak:[]},resetAt:0};
 function cleanState(v){const o=(v&&typeof v==='object'&&!Array.isArray(v))?v:{};
  const obj=x=>(x&&typeof x==='object'&&!Array.isArray(x))?x:{};
  const num=(x,lo,hi)=>Number.isFinite(+x)?Math.min(hi,Math.max(lo,+x)):lo;
@@ -154,8 +154,14 @@ function cleanState(v){const o=(v&&typeof v==='object'&&!Array.isArray(v))?v:{};
  lessonDone:Object.fromEntries(Object.entries(obj(o.lessonDone))
   .filter(([k,v])=>/^(A1|A2|B1|B2|C1|C2)-(1[0-2]|[1-9])$/.test(k)&&Array.isArray(v)).slice(0,72)
   .map(([k,v])=>[k,[...new Set(v.filter(x=>typeof x==='string'&&/^step-[a-z0-9-]{1,30}$/.test(x)))].slice(0,24)])),
+ prea1:(()=>{const pr=obj(o.prea1),dn={};
+  Object.entries(obj(pr.done)).forEach(([k,v])=>{if(/^(1[0-7]|[1-9])-[1-3]$/.test(k))dn[k]=Math.round(num(v,0,100))});
+  return{done:dn,exam:Math.round(num(pr.exam,0,100)),
+   weak:Array.isArray(pr.weak)?[...new Set(pr.weak.filter(x=>Number.isInteger(x)&&x>=1&&x<=17))]:[]}})(),
  resetAt:Math.round(num(o.resetAt,0,4102444800000))}}
 let state=cleanState(store.get('state',DEFSTATE));
+const prea1State=()=>{if(!state.prea1||typeof state.prea1!=='object')state.prea1={done:{},exam:0,weak:[]};return state.prea1};
+const prea1DoneCount=()=>Object.keys(prea1State().done||{}).length;
 /* Round-24: a quota/private-mode save failure was silent — XP/plan
    toasts said success and a reload lost everything. Warn once per
    session (export still works from memory); a later good save re-arms. */
@@ -648,7 +654,7 @@ let muted=store.get('muted',false)===true;
    audio map ≈1.9MB) loads after first paint / on demand, not upfront.
    The service worker still precaches it in the background for offline. */
 const MF_LAZY={en2:'data/en2.js',audio:'data/audio-map.js',audioCommon:'data/audio-map-common.js',audioA1:'data/audio-map-a1.js',audioA2:'data/audio-map-a2.js',audioB1:'data/audio-map-b1.js',audioB2:'data/audio-map-b2.js',audioC1:'data/audio-map-c1.js',audioC2:'data/audio-map-c2.js',extra:'data/extra.js',culture:'data/culture.js',rc:'data/reading-comp.js',
- libA:'data/library-a.js',libX:'data/library-extra.js',slang:'data/slang.js',libB:'data/library-b.js',libC:'data/library-c.js',lib31a:'data/library31-a.js',lib31b:'data/library31-b.js',lib51:'data/library51.js',lib73:'data/library73.js',practice:'data/practice31.js',foundA:'data/found35-a.js',foundB:'data/found35-b.js',foundC:'data/found35-c.js',deepA1:'data/deep-a1.js',deepA2:'data/deep-a2.js',deepB1:'data/deep-b1.js',deepB2:'data/deep-b2.js',deepC1:'data/deep-c1.js',deepC2:'data/deep-c2.js',freedict:'data/free-dict.js',gram75:'data/gram75.js',exam78:'data/exam78.js',tasks84:'data/tasks84.js',hours110:'data/hours110.js',lib110:'data/library110.js',curricula:'data/curricula114.js',conv209:'data/conv209.js',bigdict:'data/bigdict/index.js',argloss:'data/arabic-glosses.js'};
+ libA:'data/library-a.js',libX:'data/library-extra.js',slang:'data/slang.js',libB:'data/library-b.js',libC:'data/library-c.js',lib31a:'data/library31-a.js',lib31b:'data/library31-b.js',lib51:'data/library51.js',lib73:'data/library73.js',practice:'data/practice31.js',foundA:'data/found35-a.js',foundB:'data/found35-b.js',foundC:'data/found35-c.js',deepA1:'data/deep-a1.js',deepA2:'data/deep-a2.js',deepB1:'data/deep-b1.js',deepB2:'data/deep-b2.js',deepC1:'data/deep-c1.js',deepC2:'data/deep-c2.js',freedict:'data/free-dict.js',gram75:'data/gram75.js',exam78:'data/exam78.js',tasks84:'data/tasks84.js',hours110:'data/hours110.js',lib110:'data/library110.js',curricula:'data/curricula114.js',conv209:'data/conv209.js',bigdict:'data/bigdict/index.js',argloss:'data/arabic-glosses.js',prea1:'data/prea1.js'};
 const _lazyDone={},_lazyLoaded={};
 /* Stage 53 load safeguards: every dynamic script gets a 20s timeout and
    one retry; failure resolves false (never hangs, never loops) and the
@@ -1285,10 +1291,10 @@ function levelCardHTML(lv,opts={}){const L=D[lv],m=LEVEL_META[lv],pc=levelProgre
   </div>
  </article>`}
 function viewLevels(){const nxt=nextUnit();
- main.innerHTML=`<h2 class="title">${icon('layers','section-icon')} المستويات من A1 إلى C2</h2>
+ main.innerHTML=`<h2 class="title">${icon('layers','section-icon')} المستويات من التمهيدي إلى C2</h2>
  <div class="card roadmap-card"><h3>خريطة الطريق — ابدأ من هنا وامشِ بالترتيب</h3>
  <ol class="roadmap">
-  <li><b>١</b><div><strong>حدّد نقطة بدايتك:</strong> لو صفر خالص ابدأ من <a href="#/foundation/A1">البداية الصح A1</a> (الحروف والأرقام والتحية والتعارف) وبعدين A1 وحدة 1. لو درست فرنساوي قبل كده، اعمل <a href="#/placement">اختبار المستوى</a> الأول وهو هيقولك تبدأ منين.</div></li>
+  <li><b>١</b><div><strong>حدّد نقطة بدايتك:</strong> لو صفر خالص ابدأ من <a href="#/prea1">المستوى التمهيدي Pré-A1</a> (17 وحدة: حروف ونطق وأرقام وتحية وتعارف) وبعد امتحانه ادخل A1 وحدة 1. لو درست فرنساوي قبل كده، اعمل <a href="#/placement">اختبار المستوى</a> الأول وهو هيقولك تبدأ منين.</div></li>
   <li><b>٢</b><div><strong>امشِ وحدة وحدة بالترتيب</strong> جوه كل مستوى (1 ← 12)، ومتقفزش لوحدة بعدها قبل ما تخلّص اللي قبلها — كل وحدة مبنية على اللي قبلها.</div></li>
   <li><b>٣</b><div><strong>بعد كل درس:</strong> حلّ التمارين واختبار الوحدة، وكلمات الوحدة هتدخل <a href="#/review">المراجعة الذكية</a> لوحدها عشان متنساهاش.</div></li>
   <li><b>٤</b><div><strong>في نهاية كل مستوى</strong> اعمل امتحان المستوى (على نمط DELF/DALF)، ولو جبت 70% على الأقل ومن غير قسم تحت 20% اطلع للمستوى اللي بعده: A1 ← A2 ← B1 ← B2 ← C1 ← C2.</div></li>
@@ -1297,7 +1303,7 @@ function viewLevels(){const nxt=nextUnit();
       :`<p><strong>خلّصت كل الوحدات!</strong> راجع من <a href="#/review">المراجعة الذكية</a> أو أعد امتحانات المستويات.</p>`}
  </div>
  <div class="level-grid">
- ${LEVELS.map(lv=>levelCardHTML(lv,{units:true})).join('')}</div>`}
+ ${prea1CardHTML()}${LEVELS.map(lv=>levelCardHTML(lv,{units:true})).join('')}</div>`}
 function viewLevel(lv){const L=D[lv];if(!L)return view404();
  const first=L.units.find(u=>!state.done[lv+'-'+u.id]);
  const m=LEVEL_META[lv],pc=levelProgress(lv),doneN=L.units.filter(u=>state.done[lv+'-'+u.id]).length;
@@ -6944,9 +6950,9 @@ const ROUTE_TITLES={home:'MF — تعلّم الفرنسية من الصفر إ�
  test:'اختبار الوحدة — MF',exam:'امتحان المستوى — MF',vocab:'المفردات والقاموس — MF',
  grammar:'مرجع القواعد — MF',conjugation:'مدرب التصريف — MF',pronunciation:'تدريب النطق — MF',sounds:'الأصوات والربط والإملاء — MF',
  review:'المراجعة الذكية — MF',games:'الألعاب — MF',dashboard:'لوحة تقدمي — MF',
- plan:'خطة الدراسة — MF',search:'البحث — MF',culture:'تعبيرات وثقافة — MF',library:'مكتبة MF — قصص ومحادثات وقراءة',practice:'تدريب المستوى — MF',foundation:'إكمال المستوى — MF',exams:'امتحانات الأقسام — MF',curricula:'مناهج الفرنساوي في مصر — MF',about:'عن MF',privacy:'الخصوصية — MF',credits:'المصادر والتراخيص — MF',profile:'الملف الشخصي — MF',u:'ملف طالب — MF',developer:'عن المطوّر — MF',settings:'الإعدادات — MF',conversation:'تدريب المحادثة — MF'};
+ plan:'خطة الدراسة — MF',search:'البحث — MF',culture:'تعبيرات وثقافة — MF',library:'مكتبة MF — قصص ومحادثات وقراءة',practice:'تدريب المستوى — MF',foundation:'إكمال المستوى — MF',exams:'امتحانات الأقسام — MF',curricula:'مناهج الفرنساوي في مصر — MF',about:'عن MF',privacy:'الخصوصية — MF',credits:'المصادر والتراخيص — MF',profile:'الملف الشخصي — MF',u:'ملف طالب — MF',developer:'عن المطوّر — MF',settings:'الإعدادات — MF',conversation:'تدريب المحادثة — MF',prea1:'المستوى التمهيدي Pré-A1 — MF'};
 function renderBreadcrumbs(parts){const el=$('#breadcrumbs');if(!el)return;const[page,a,b]=parts;
- const names={levels:'المستويات',level:'خطة المستوى',lesson:'الدرس',placement:'اختبار المستوى',test:'اختبار الوحدة',exam:'امتحان المستوى',vocab:'المفردات والقاموس',grammar:'القواعد',conjugation:'التصريف',pronunciation:'النطق',sounds:'الأصوات',review:'المراجعة',games:'الألعاب',dashboard:'لوحة تقدمي',plan:'خطة الدراسة',search:'البحث',culture:'تعبيرات وثقافة',library:'المكتبة',practice:'تدريب مكثف',foundation:'إكمال المستوى',exams:'امتحانات الأقسام',curricula:'المناهج',about:'عن الموقع',privacy:'الخصوصية',credits:'المصادر والتراخيص',profile:'الملف الشخصي',u:'ملف طالب',developer:'عن المطوّر',settings:'الإعدادات'};
+ const names={levels:'المستويات',level:'خطة المستوى',lesson:'الدرس',placement:'اختبار المستوى',test:'اختبار الوحدة',exam:'امتحان المستوى',vocab:'المفردات والقاموس',grammar:'القواعد',conjugation:'التصريف',pronunciation:'النطق',sounds:'الأصوات',review:'المراجعة',games:'الألعاب',dashboard:'لوحة تقدمي',plan:'خطة الدراسة',search:'البحث',culture:'تعبيرات وثقافة',library:'المكتبة',practice:'تدريب مكثف',foundation:'إكمال المستوى',exams:'امتحانات الأقسام',curricula:'المناهج',about:'عن الموقع',privacy:'الخصوصية',credits:'المصادر والتراخيص',profile:'الملف الشخصي',u:'ملف طالب',developer:'عن المطوّر',settings:'الإعدادات',prea1:'المستوى التمهيدي'};
  const crumbs=[['الرئيسية','#/home']];
  if(page==='level'&&a)crumbs.push(['المستويات','#/levels'],['مستوى '+a,'']);
  else if((page==='lesson'||page==='test')&&a)crumbs.push(['المستويات','#/levels'],['مستوى '+a,'#/level/'+a],[(page==='lesson'?'وحدة ':'اختبار وحدة ')+(b||''),'']);
@@ -7048,7 +7054,8 @@ function router(){
   ||(page==='pronunciation'&&a&&a!=='free'&&!LEVELS.includes(a))
   /* #/lesson/A1/1/step-vocab/junk silently opened the section */
   ||(page==='lesson'&&parts.slice(4).some(Boolean))
-  ||(page==='u'&&!a);
+  ||(page==='u'&&!a)
+  ||(page==='prea1'&&a&&a!=='exam'&&!(+a>=1&&+a<=17&&+b>=1&&+b<=3));
  if(badId){document.title='الصفحة مش موجودة — MF';view404();
   applyExplainMode(main);applySiteLang();return}
  document.title=((page==='lesson'||page==='test'||page==='level'||page==='exam')&&a&&!LEVELS.includes(a))?'الصفحة مش موجودة — MF'
@@ -7061,7 +7068,7 @@ function router(){
     placement:viewPlacement,test:()=>viewTest(a,b),exam:()=>viewExam(a),vocab:()=>viewVocab(decQ(a)),
     grammar:viewGrammar,conjugation:viewConjugation,pronunciation:()=>viewPronunciation(a),sounds:viewSounds,
     review:viewReview,games:viewGames,dashboard:viewDashboard,plan:()=>viewPlan(a),search:()=>viewSearch(decQ(a)),
-    conversation:()=>viewConversation(a),culture:()=>viewCulture(a),practice:()=>viewPractice(a),foundation:()=>viewFoundation(a),exams:()=>viewExams(a,b),library:()=>viewLibrary(a,b,parts[3]),curricula:()=>viewCurricula(a,b),profile:viewProfile,u:()=>viewPublicProfile(a),developer:viewDeveloper,settings:viewSettings,about:viewAbout,privacy:viewPrivacy,credits:viewCredits}[page]||view404)();
+    conversation:()=>viewConversation(a),prea1:()=>a==='exam'?viewPreA1Exam():(a?viewPreA1Lesson(+a,+b):viewPreA1()),culture:()=>viewCulture(a),practice:()=>viewPractice(a),foundation:()=>viewFoundation(a),exams:()=>viewExams(a,b),library:()=>viewLibrary(a,b,parts[3]),curricula:()=>viewCurricula(a,b),profile:viewProfile,u:()=>viewPublicProfile(a),developer:viewDeveloper,settings:viewSettings,about:viewAbout,privacy:viewPrivacy,credits:viewCredits}[page]||view404)();
   if(!main.innerHTML.trim())throw new Error('empty view: '+page);
  }catch(err){
   console.error('MF router error',err);
@@ -7075,7 +7082,7 @@ function router(){
  /* conv209 is NOT a lesson need: the writing corrector lazy-loads
     it on demand, and including it re-rendered (wiping answers)
     when it landed after the sections were already complete. */
- const need=page==='curricula'?['curricula']:page==='lesson'&&LEVELS.includes(a)?['extra','rc','tasks84','deep'+a]:page==='culture'?['culture','slang']:page==='library'?['libA','libB','libC','libX','lib31a','lib31b','lib51','lib73','lib110']:page==='practice'?['practice']:page==='plan'?['hours110']:page==='foundation'?[{A1:'foundA',A2:'foundA',B1:'foundB',B2:'foundB',C1:'foundC',C2:'foundC'}[a]||'foundA','gram75']:page==='grammar'?['foundA','foundB','foundC','gram75']:page==='placement'?[...LEVELS.map(l=>'deep'+l),'rc','exam78']:(page==='exam'||page==='exams')&&LEVELS.includes(a)?['deep'+a,'rc','exam78']:[];
+ const need=page==='prea1'?['prea1']:page==='curricula'?['curricula']:page==='lesson'&&LEVELS.includes(a)?['extra','rc','tasks84','deep'+a]:page==='culture'?['culture','slang']:page==='library'?['libA','libB','libC','libX','lib31a','lib31b','lib51','lib73','lib110']:page==='practice'?['practice']:page==='plan'?['hours110']:page==='foundation'?[{A1:'foundA',A2:'foundA',B1:'foundB',B2:'foundB',C1:'foundC',C2:'foundC'}[a]||'foundA','gram75']:page==='grammar'?['foundA','foundB','foundC','gram75']:page==='placement'?[...LEVELS.map(l=>'deep'+l),'rc','exam78']:(page==='exam'||page==='exams')&&LEVELS.includes(a)?['deep'+a,'rc','exam78']:[];
  if(page==='lesson'&&need.every(lazyReady)&&window._mfLessonPending==='#/lesson/'+a+'/'+b)
   window._mfLessonPending='';
  if(need.length&&need.some(n=>!lazyReady(n))){const hash=location.hash;
@@ -7413,6 +7420,165 @@ setTimeout(checkUpdate,2500);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)checkUpdate()});
 
 /* ===== Stage 11: homepage order — welcome, levels, curricula, library, tools (real photography, proven landing patterns) ===== */
+/* Stage334: Pre-A1 preparatory level (17 modules, 51 lessons) before A1.
+   Progress lives in state.prea1 (synced like other progress); existing
+   A1-C2 routes, accounts and progress are untouched. */
+function prea1CardHTML(){const done=prea1DoneCount(),exam=prea1State().exam||0;
+ return `<article class="level-card prea1-card" style="--c:#b8860b">
+  <div class="lc-head"><span class="lc-icon" aria-hidden="true">${icon('sprout')}</span>
+   <div class="lc-titles"><h3><span class="lc-code" lang="fr">Pré-A1</span> المستوى التمهيدي</h3>
+   <p class="lc-fr fr" lang="fr">Niveau préparatoire — avant le A1</p></div></div>
+  <p class="lc-desc">من الصفر خالص: الحروف والنطق والأرقام والتحية والتعارف، لحد ما تدخل A1 بثقة. مرحلة تحضيرية قبل A1 على إطار CEFR، مش مستوى رسمي لوحده.</p>
+  <ul class="lc-meta">
+   <li>${icon('layers')}<span>17 وحدة · 51 درسًا بالترتيب</span></li>
+   <li>${icon('book')}<span>421 عنصرًا بصوته ومعناه ومثاله</span></li>
+   <li>${icon('grad')}<span>امتحان نهائي شامل${exam?` — أحسن نتيجة ${exam}%`:''}</span></li>
+  </ul>
+  <div class="lc-progress"><div class="seg-progress" role="progressbar" aria-label="تقدم المستوى التمهيدي: ${done} من 51 درسًا" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${Math.round(done/51*100)}">${Array.from({length:17},(_,i)=>`<i class="${[1,2,3].every(j=>prea1State().done[(i+1)+'-'+j])?'on':''}"></i>`).join('')}</div><span class="lc-pct">${Math.round(done/51*100)}%</span></div>
+  <div class="lc-actions"><a class="btn gold lc-level-btn" href="#/prea1" aria-label="ادخل المستوى التمهيدي Pré-A1"><span lang="fr">Pré-A1</span></a></div>
+ </article>`}
+function viewPreA1(){const P=window.MF_PREA1;if(!P){main.innerHTML=SKEL('بنجهّز المستوى التمهيدي…');return}
+ const done=prea1DoneCount(),exam=prea1State().exam||0;
+ main.innerHTML=`<section class="level-hero" style="--c:#b8860b">
+  <div class="lh-head"><span class="lc-icon lh-icon" aria-hidden="true">${icon('sprout')}</span>
+   <div class="lc-titles"><h2 class="lh-title"><span class="lc-code" lang="fr">Pré-A1</span> المستوى التمهيدي</h2>
+   <p class="lc-fr fr" lang="fr">Niveau préparatoire — avant le A1</p></div></div>
+  <p class="lh-desc">لو صفر خالص، ابدأ من هنا: حروف ونطق وأرقام وتحية وتعارف وأساسيات، في 17 وحدة و51 درسًا بالترتيب. ده تحضير قبل A1 على واصفات Pré-A1 في إطار CEFR الأوروبي، ونجاحك فيه بيجهّزك لـA1 ومش شهادة A1 لوحده.</p>
+  <ul class="lc-meta lh-meta"><li>${icon('layers')}<span>17 وحدة · 51 درسًا</span></li>
+  <li>${icon('book')}<span>421 عنصرًا بصوته</span></li>
+  <li>${icon('grad')}<span>امتحان نهائي 34 سؤالًا</span></li></ul>
+  <p class="lh-progress-note">تقدمك ${Math.round(done/51*100)}% — خلّصت ${done} من 51 درسًا${exam?` · أحسن نتيجة امتحان ${exam}%`:''}</p>
+  <p><a class="btn gold" href="#/prea1/exam">الامتحان النهائي للمستوى التمهيدي</a>
+  ${exam>=70?'<a class="btn" href="#/level/A1">جاهز؟ ادخل A1</a>':''}</p>
+ </section>
+ <section class="block lvl-organised" aria-label="وحدات المستوى التمهيدي">
+  <h3 class="title">${icon('layers','section-icon')} الوحدات بالترتيب</h3>
+  ${P.modules.map((m,mi)=>`<details class="lvl-sec" style="--c:#b8860b"${mi===0?' open':''}>
+   <summary><span class="lvl-sec-icon" aria-hidden="true">${icon(m.icon)}</span>
+   <span class="lvl-sec-titles"><strong>وحدة ${mi+1}: ${esc(m.ar)} <span class="fr" lang="fr">${esc(m.fr)}</span></strong><small>${esc(m.desc)}</small></span></summary>
+   <ol class="lvl-rows">${m.lessons.map((l,li)=>{const k=(mi+1)+'-'+(li+1),d=prea1State().done[k];
+    return `<li><div class="lvl-row${d?' is-done':''}"><span class="lvl-row-num" aria-hidden="true">${d?icon('check'):li+1}</span>
+    <span class="lvl-row-main"><strong>${esc(l.ar)}</strong><small><span class="fr" lang="fr">${esc(l.fr)}</span>${d?` · نتيجتك ${d}%`:''}</small></span>
+    <a class="btn small lvl-enter" href="#/prea1/${mi+1}/${li+1}" aria-label="دخول درس ${esc(l.ar)}">دخول</a></div></li>`}).join('')}</ol>
+  </details>`).join('')}
+ </section>`}
+function prea1Exercises(m,l){const qs=[];
+ l.quiz.forEach((z,zi)=>{const order=z[1].map((o,i)=>[((i+2)*(zi+3)*2654435761)%997,o,i]).sort((x,y)=>x[0]-y[0]);
+  qs.push({type:'اختر الصح',q:z[0],opts:order.map(x=>x[1]),ans:order.findIndex(x=>x[2]===z[2]),why:z[3]})});
+ const items=l.items.filter(x=>x[0]&&x[1]);
+ const pick=(arr,n,seed)=>{const c=[...arr];let s=seed;const rnd=()=>{s=(s*1103515245+12345)%2147483648;return s/2147483648};
+  for(let i=c.length-1;i>0;i--){const j=Math.floor(rnd()*(i+1));[c[i],c[j]]=[c[j],c[i]]}return c.slice(0,n)};
+ if(items.length>=4){const t=items[0],ds=pick(items.slice(1),3,7);
+  const opts=pick([t[1],...ds.map(x=>x[1])],4,11);
+  qs.push({type:'طابق المعنى',q:`إيه معنى «${t[0]}»؟`,opts,ans:opts.indexOf(t[1]),why:`${t[0]} يعني ${t[1]}.`});
+  const t2=items[1]||items[0],ds2=pick(items.filter(x=>x!==t2),3,13);
+  const opts2=pick([t2[1],...ds2.map(x=>x[1])],4,17);
+  qs.push({type:'اسمع واختار',q:'اسمع الصوت واختار المعنى الصح:',speak:t2[3]||t2[0],opts:opts2,ans:opts2.indexOf(t2[1]),why:`سمعت «${t2[3]||t2[0]}» ومعناها ${t2[1]}.`});
+  const w=items.map(x=>x[0].replace(/^(le |la |les |l'|un |une |des )/,'')).find(x=>/^[A-Za-zÀ-ÿ]{4,}$/.test(x));
+  if(w){const i=1+Math.floor(w.length/2),miss=w[i];
+   const opts=pick([...new Set([miss,'a','e','i','o','u','r','s','t','n'].filter(c=>c.toLowerCase()!==miss.toLowerCase()))].slice(0,3).concat(miss),4,19);
+   qs.push({type:'كمّل الحرف الناقص',q:`كمّل الكلمة: ${w.slice(0,i)}_${w.slice(i+1)}`,opts,ans:opts.indexOf(miss),why:`الكلمة كاملة: ${w}.`})}
+  const sent=items.find(x=>x[3]&&x[3].trim().split(/\s+/).length>=3);
+  if(sent){const words=sent[3].replace(/[.!?]$/,'').split(/\s+/);
+   const wrong1=[...words].reverse().join(' '),wrong2=words.slice(1).concat(words[0]).join(' ');
+   const opts=pick([...new Set([sent[3],wrong1,wrong2])],3,23);
+   qs.push({type:'رتّب الجملة',q:'اختار ترتيب الجملة الصح:',opts,ans:opts.indexOf(sent[3]),why:`الترتيب الصح: ${sent[3]} — ${sent[4]||sent[1]}`})}
+  const tw=items.find(x=>/^[A-Za-zÀ-ÿ' -]{2,20}$/.test(x[0]));
+  if(tw)qs.push({type:'اكتب بالفرنساوي',q:`اكتب بالفرنساوي: ${tw[1]}`,typing:tw[0].replace(/^(le |la |les |l'|un |une |des )/,''),
+   why:`الصح: ${tw[0]}.`});
+ }
+ return qs}
+function viewPreA1Lesson(mi,li){const P=window.MF_PREA1;if(!P){main.innerHTML=SKEL('بنجهّز الدرس…');return}
+ const m=P.modules[mi-1],l=m&&m.lessons[li-1];if(!l)return view404();
+ const key=mi+'-'+li,qs=prea1Exercises(m,l);
+ main.innerHTML=`<p><a href="#/prea1">← المستوى التمهيدي Pré-A1</a></p>
+ <section class="block"><h2 class="title">${icon(m.icon,'section-icon')} وحدة ${mi}: ${esc(m.ar)} — درس ${li}: ${esc(l.ar)}</h2>
+ <p class="lc-fr fr" lang="fr">${esc(l.fr)}</p>
+ <p><strong>هدف الدرس:</strong> ${esc(l.obj)}</p>
+ <p>${esc(l.exp)}</p></section>
+ <section class="block"><h3 class="title">${icon('book','section-icon')} الكلمات والتعبيرات بصوتها</h3>
+ <div class="vocab-grid">${l.items.map(x=>`<article class="vocab-card"><div class="vocab-head">
+  <span class="vocab-word fr" lang="fr">${esc(x[0])}</span>${x[2]?`<span class="vocab-ipa fr" lang="fr">${esc(x[2])}</span>`:''}</div>
+  <p class="vocab-ar">${esc(x[1])}</p>
+  ${x[3]?`<p class="vocab-ex fr" lang="fr">${esc(x[3])}</p><p class="vocab-exar muted">${esc(x[4]||'')}</p>`:''}
+  <div class="vocab-audio"><span class="va-label">اسمع</span>${speakBtn(x[3]||x[0])}</div></article>`).join('')}</div></section>
+ <section class="block"><h3 class="title">${icon('target','section-icon')} تدريب الدرس</h3>
+ <p class="muted">جاوب على كل سؤال، وهتعرف الصح وسببه على طول. خلّص التدريب عشان الدرس يتحسب مكتمل.</p>
+ <div id="prea1Qs">${qs.map((z,qi)=>`<div class="card prea1-q" data-qi="${qi}">
+   <p><strong>${qi+1}. ${esc(z.type)}:</strong> ${esc(z.q)} ${z.speak?speakBtn(z.speak):''}</p>
+   ${z.typing?`<p><input type="text" class="prea1-type" lang="fr" dir="ltr" autocomplete="off" aria-label="اكتب إجابتك بالفرنساوي">
+    <button type="button" class="btn small prea1-check">صحّح</button></p>`
+   :`<div class="opts">${z.opts.map((o,oi)=>`<button type="button" class="opt" data-oi="${oi}"><span lang="${/[\u0600-\u06FF]/.test(o)?'ar':'fr'}">${esc(o)}</span></button>`).join('')}</div>`}
+   <p class="feedback" hidden></p></div>`).join('')}</div>
+ <div id="prea1Result"></div>
+ <p>${li<3?`<a class="btn ghost" href="#/prea1/${mi}/${li+1}">الدرس اللي بعده ←</a>`
+   :mi<17?`<a class="btn ghost" href="#/prea1/${mi+1}/1">الوحدة اللي بعدها ←</a>`
+   :'<a class="btn gold" href="#/prea1/exam">الامتحان النهائي ←</a>'}
+ <a class="btn ghost" href="#/prea1">قائمة الوحدات</a></p></section>`;
+ let answered=0,correct=0;const doneQ=new Set();
+ const finish=()=>{if(doneQ.size<qs.length)return;
+  const pct=Math.round(correct/qs.length*100),prev=prea1State().done[key]||0;
+  if(pct>prev)prea1State().done[key]=pct;
+  save();
+  if(!prev&&pct>=60)addPracticeXP(20,'درس تمهيدي');
+  $('#prea1Result').innerHTML=`<div class="card" style="text-align:center"><div class="celebrate">${icon(pct>=70?'trophy':'heart')}</div>
+   <h3>نتيجتك ${correct}/${qs.length} (${pct}%)</h3>
+   <p>${pct>=70?'أحسنت! الدرس اتحسب مكتمل. كمّل للي بعده.':'الدرس اتسجل، بس راجع الشرح وحاول تاني عشان تثبّت.'}</p></div>`};
+ $$('#prea1Qs .prea1-q').forEach(card=>{const z=qs[+card.dataset.qi],fb=card.querySelector('.feedback');
+  const mark=ok=>{if(doneQ.has(card.dataset.qi))return;doneQ.add(card.dataset.qi);answered++;
+   if(ok)correct++;fb.hidden=false;fb.className='feedback '+(ok?'ok':'no');
+   fb.textContent=(ok?'صح! ':'مش صح. ')+z.why;finish()};
+  card.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{const ok=+b.dataset.oi===z.ans;
+   card.querySelectorAll('.opt').forEach(x=>{x.disabled=true;
+    if(+x.dataset.oi===z.ans)x.classList.add('correct');else if(x===b)x.classList.add('wrong')});
+   mark(ok)});
+  const chk=card.querySelector('.prea1-check');
+  if(chk)chk.onclick=()=>{const v=card.querySelector('.prea1-type').value.trim().toLowerCase()
+    .replace(/[’‘]/g,"'").replace(/\s+/g,' ');
+   const ok=v===z.typing.toLowerCase().replace(/[’‘]/g,"'");
+   chk.disabled=true;card.querySelector('.prea1-type').disabled=true;mark(ok)}})}
+function viewPreA1Exam(){const P=window.MF_PREA1;if(!P){main.innerHTML=SKEL('بنجهّز الامتحان…');return}
+ const qs=[];
+ P.modules.forEach((m,mi)=>{const pool=[];
+  m.lessons.forEach(l=>{l.quiz.forEach(z=>pool.push({q:z[0],opts:z[1],ans:z[2],why:z[3]}));
+   const it=l.items[0];if(it)pool.push({q:`إيه معنى «${it[0]}»؟`,opts:null,ansText:it[1],why:`${it[0]} يعني ${it[1]}.`,item:it})});
+  const shuffled=pool.map((x,i)=>[((i+1)*(mi+3)*2654435761)%997,x]).sort((a,b)=>a[0]-b[0]).map(x=>x[1]);
+  shuffled.slice(0,2).forEach(z=>{if(!z.opts){const others=P.modules.flatMap(mm=>mm.lessons.flatMap(ll=>ll.items))
+    .filter(x=>x[1]!==z.ansText).slice(mi*7,mi*7+3).map(x=>x[1]);
+    z.opts=[z.ansText,...others].sort((a,b)=>a.length-b.length||a.localeCompare(b));
+    z.ans=z.opts.indexOf(z.ansText)}
+   const order=z.opts.map((o,i)=>[((i+2)*(qs.length+3)*2654435761)%997,o,i]).sort((x,y)=>x[0]-y[0]);
+   qs.push({...z,opts:order.map(x=>x[1]),ans:order.findIndex(x=>x[2]===z.ans),module:mi+1,moduleAr:m.ar})})});
+ main.innerHTML=`<p><a href="#/prea1">← المستوى التمهيدي Pré-A1</a></p>
+ <section class="block"><h2 class="title">${icon('grad','section-icon')} الامتحان النهائي للمستوى التمهيدي</h2>
+ <p>${qs.length} سؤالًا من الوحدات الـ17 كلها: حروف ونطق وأرقام وتحية وتعارف وتاريخ ووقت وألوان وعائلة وأشياء وأكل وحيوانات وجسم وأماكن وقواعد وقراءة واستماع. النجاح من 70%، وبعده تدخل A1 بثقة. فتح الدروس لوحده مش كفاية — النتيجة هي الحكم.</p>
+ <div id="prea1ExamQs">${qs.map((z,qi)=>`<div class="card prea1-q" data-qi="${qi}">
+  <p><strong>${qi+1}.</strong> ${esc(z.q)}</p>
+  <div class="opts">${z.opts.map((o,oi)=>`<label class="opt"><input type="radio" name="pq${qi}" value="${oi}"> <span lang="${/[\u0600-\u06FF]/.test(o)?'ar':'fr'}">${esc(o)}</span></label>`).join('')}</div>
+ </div>`).join('')}</div>
+ <p><button type="button" class="btn gold" id="prea1Submit">سلّم الامتحان</button></p>
+ <div id="prea1ExamResult"></div></section>`;
+ $('#prea1Submit').onclick=()=>{let correct=0;const per={};
+  qs.forEach((z,qi)=>{const sel=document.querySelector(`input[name="pq${qi}"]:checked`);
+   const ok=sel&&+sel.value===z.ans;if(ok)correct++;
+   per[z.module]=per[z.module]||{c:0,t:0,ar:z.moduleAr};per[z.module].t++;if(ok)per[z.module].c++;
+   const card=document.querySelector(`#prea1ExamQs [data-qi="${qi}"]`);
+   card.querySelectorAll('.opt').forEach((el,oi)=>{if(oi===z.ans)el.classList.add('correct');
+    else if(sel&&oi===+sel.value)el.classList.add('wrong')});
+   card.insertAdjacentHTML('beforeend',`<p class="feedback ${ok?'ok':'no'}">${ok?'صح! ':'مش صح. '}${esc(z.why)}</p>`)});
+  const pct=Math.round(correct/qs.length*100);
+  const weak=Object.entries(per).filter(([,v])=>v.c<v.t).map(([k,v])=>({module:+k,ar:v.ar}));
+  const st=prea1State();if(pct>(st.exam||0))st.exam=pct;st.weak=weak.map(w=>w.module);save();
+  $('#prea1Submit').disabled=true;
+  $('#prea1ExamResult').innerHTML=`<div class="card" style="text-align:center">
+   <div class="celebrate">${icon(pct>=70?'trophy':'heart')}</div>
+   <h3>نتيجتك ${correct}/${qs.length} (${pct}%)</h3>
+   <p>${pct>=70?'نجحت! إنت جاهز تدخل A1 بثقة.':'لسه ما وصلتش 70%. راجع الوحدات الضعيفة تحت وأعد الامتحان.'}</p>
+   ${weak.length?`<p>وحدات تراجعها: ${weak.map(w=>`<a href="#/prea1/${w.module}/1">وحدة ${w.module}: ${esc(w.ar)}</a>`).join(' · ')}</p>`:''}
+   <p>${pct>=70?'<a class="btn gold" href="#/level/A1">ادخل مستوى A1</a>':'<a class="btn gold" href="#/prea1">راجع الوحدات</a>'}
+   <a class="btn ghost" href="#/prea1/exam">أعد الامتحان</a></p></div>`;
+  $('#prea1ExamResult').scrollIntoView({behavior:'smooth'})}}
+
 function viewHome(){const done=Object.keys(state.done).length;const due=srsDueCount();
  const nxt=nextUnit(),streak=currentStreak();
  const returning=!!(done||due||state.placement||state.xp>0||streak);
@@ -7456,8 +7622,8 @@ function viewHome(){const done=Object.keys(state.done).length;const due=srsDueCo
   </div>
  </section>
  <section class="block reveal">
-   <h2 class="title big-title">${icon('layers','section-icon')} المستويات من A1 لحد C2</h2>
-   <div class="level-grid home-levels">${LEVELS.map(lv=>levelCardHTML(lv)).join('')}</div>
+   <h2 class="title big-title">${icon('layers','section-icon')} المستويات من التمهيدي لحد C2</h2>
+   <div class="level-grid home-levels">${prea1CardHTML()}${LEVELS.map(lv=>levelCardHTML(lv)).join('')}</div>
  </section>
  <section class="block reveal cv">
    <h2 class="title big-title">${icon('school','section-icon')} مناهج المدرسة في مصر</h2>

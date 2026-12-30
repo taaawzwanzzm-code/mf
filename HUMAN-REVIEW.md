@@ -105,3 +105,8 @@ Status: [ ] human review pending for every item below. Automated checks do not r
 - [ ] Production rubrics surfaced in lessons and practice (`PROD_RUBRICS` in `js/app.js`), same criteria as exam rubrics; teacher-limit note included.
 - [ ] New Arabic UI text: chat/video closure notices, graduates display-only text, beta label, report-a-mistake, install-after-lesson behaviour, C1 core/optional vocabulary headings, adaptive placement text.
 - [ ] New synthetic Piper audio (siwis/gilles) for grammar examples, rewritten examples, placement listening lines, and C1/C2 reading-extension paragraphs. Human listening check pending; voices are synthetic, not human recordings.
+
+## Stage 334 — Pre-A1 (unsigned, needs human review)
+- New original French/Arabic curriculum in data/prea1.js: 17 modules, 51 lessons, 421 items with IPA/examples, 102 authored quiz questions with explanations.
+- New UI strings in js/app.js: Pre-A1 card, level page, lesson exercises, final exam, weak-module recommendations.
+- Reviewer should check: French accuracy, Arabic explanations, IPA, gender/articles, CEFR Pre-A1 alignment.

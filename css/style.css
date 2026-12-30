@@ -2412,3 +2412,6 @@ label:has(>#importFile:focus-visible){outline:3px solid var(--gold);outline-offs
   .lvl-row{gap:.65rem;padding-inline:.35rem}
 }
 @media(prefers-reduced-motion:reduce){.lvl-sec-chev{transition:none}}
+
+/* stage334 Pre-A1 */
+.prea1-q{margin:12px 0}.prea1-q .opts{display:grid;gap:8px;margin-top:8px}.prea1-q .opt{text-align:start}.prea1-q .opt.correct{border-color:#1a7f37;background:rgba(26,127,55,.12)}.prea1-q .opt.wrong{border-color:#c0392b;background:rgba(192,57,43,.12)}.prea1-type{padding:10px;border:1px solid var(--border,#ccc);border-radius:10px;min-width:min(260px,70vw);font-size:1rem}

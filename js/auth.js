@@ -333,6 +333,9 @@ function mergeState(remoteStr,localStr){
     m.lessonDone={};[r.lessonDone||{},l.lessonDone||{}].forEach(src=>{
       Object.keys(src).forEach(k=>{
         m.lessonDone[k]=Array.from(new Set([].concat(m.lessonDone[k]||[],src[k]||[])))})});
+    m.prea1={done:maxMap((r.prea1||{}).done,(l.prea1||{}).done),
+      exam:Math.max(+(r.prea1||{}).exam||0,+(l.prea1||{}).exam||0),
+      weak:Array.from(new Set([].concat((r.prea1||{}).weak||[],(l.prea1||{}).weak||[])))};
     m.badges=Array.from(new Set([].concat(r.badges||[],l.badges||[])));
     m.gates=Object.assign({},r.gates||{});
     for(var k in l.gates)m.gates[k]=!!(m.gates[k]||l.gates[k]);
