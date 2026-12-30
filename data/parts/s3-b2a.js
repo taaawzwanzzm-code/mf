@@ -44,7 +44,7 @@ mistakes:[
 quiz:[
 {q:"Je suis heureux que nous ___ le débat avant le vote. (gagner)",o:["avons gagné", "ayons gagné", "gagnerons", "ayez gagné"],a:1,why:"مشاعر + حدث خلص قبلها: subjonctif passé، وnous بتاخد ayons."},
 {q:"Avant que la loi ___ votée, l’opposition veut être entendue. (être)",o:["est", "soit", "était", "soient"],a:1,why:"avant que بيفرض الـ subjonctif: avant que la loi soit votée."}
-,{"q":"Je vais ___ repeindre l'appartement.","o":["fais","fait","faire","faisant"],"a":2,"why":"aller + مصدر، والتركيب faire repeindre."},{"q":"Si tu m'avais téléphoné, je ___ t'aider.","o":["pourrais","aurais pu","pourrai","pouvais hier"],"a":1,"why":"نتيجة ماضٍ افتراضية: j'aurais pu."}]
+,{"q":"Je vais ___ repeindre l'appartement.","o":["fais","fait","faire","faisant"],"a":2,"why":"aller + مصدر، والتركيب faire repeindre."},{"q":"Si tu m'avais téléphoné, je ___ t'aider.","o":["pourrais","aurais pu","pourrai","pouvais"],"a":1,"why":"نتيجة ماضٍ افتراضية: j'aurais pu."}]
 },
 dialogue:[
 {fr:"Tu as suivi les résultats du scrutin hier soir ?",ar:"تابعت نتايج الاقتراع امبارح بالليل؟"},
@@ -149,7 +149,7 @@ exercises:[
 {q:"كلمة <span class=\"fr\" lang=\"fr\">inflation</span> مذكر ولا مؤنث؟",options:["مذكر","مؤنث"],answer:1,why:"بنقول l’inflation وهي مؤنث: une inflation élevée."},
 {q:"في الحوار، ليه المتكلم مش هيوظّف ناس جداد؟",options:["لأن الربح قلّ جدًا السنة دي","لأن المصنع قفل","لأن الضرايب اتلغت","لأن الإنتاج زاد"],answer:0,why:"قال: j’aurais aimé recruter, mais notre profit a fondu."},
 {q:"حسب القراءة، أي قطاع لسه بيصدّر وبيكسب؟",options:["الصناعة","النقل","الزراعة","الطاقة"],answer:2,why:"النص: l’agriculture continue d’exporter et de réaliser des profits."},
-{q:"أي جملة صح؟",options:["Si j’aurais investi, je serais riche.","Si j’avais investi, je serais riche aujourd’hui.","Si j’investirais, je serais riche hier."],answer:1,why:"شرط ماضٍ ونتيجة حاضرة: si + plus-que-parfait ثم conditionnel présent (je serais riche aujourd’hui)."},
+{q:"أي جملة صح؟",options:["Si j’aurais investi, je serais riche.","Si j’avais investi, je serais riche aujourd’hui.","Si j’investirais, je serais riche."],answer:1,why:"شرط ماضٍ ونتيجة حاضرة: si + plus-que-parfait ثم conditionnel présent (je serais riche aujourd’hui)."},
 {q:"<span class=\"fr\" lang=\"fr\">La ___ des ménages soutient la croissance.</span> — كلمة معناها «الاستهلاك»:",options:["production","consommation","concurrence","investissement"],answer:1,why:"la consommation هي الاستهلاك، وعكسها تقريبًا la production الإنتاج."},
 {q:"أي تعبير يعبّر عن الندم؟",options:["J’aimerais partir demain matin.","J’aurais aimé partir hier.","Je partirai demain.","Je pars demain."],answer:1,why:"j’aurais aimé + infinitif ماضٍ = كنت أتمنى لكن ما حصلش، وهو الندم."},
 {q:"ما معنى <span class=\"fr\" lang=\"fr\">recruter</span> في سياق الشركات؟",options:["يفصل موظفين","يوظّف موظفين جداد","يوقّع عقد","يقلل المرتبات"],answer:1,why:"recruter في الشغل يعني يوظّف/يستقطب موظفين جداد."},

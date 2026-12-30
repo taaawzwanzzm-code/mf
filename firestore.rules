@@ -135,292 +135,74 @@ service cloud.firestore {
             && request.resource.data.get('status', '') == 'pending'));
       allow delete: if isAdmin() || isOwner(uid);
     }
-    // Stage 138/139: MF graduates — verified B2+ users request listing
-    // (explicit consent, graduate-chosen contact link, pinned tip);
-    // only admin approval (status approved) makes them public mentors.
+    // Stage330: MF graduates — display-only listing (name/photo/
+    // level/bio/pinned tip). Chat/video contact is DISABLED
+    // completely: no contact link, no accept flags, and no
+    // client-supplied pct (it was never server proof of passing).
+    // Only admin approval (status approved) makes them public.
     // Any owner edit resets to pending. Email is never stored here.
     match /mf_graduates/{uid} {
-      // Round-27: owner/admin first (|| short-circuits) — reading
-      // resource.data first errored on a not-yet-created own doc
-      // before the owner branch could allow the empty result.
       allow read: if (request.auth != null && request.auth.uid == uid)
         || isAdmin()
         || resource.data.status == 'approved';
-      allow create, update: if request.resource.data.keys()
-          .hasOnly(['name', 'photo', 'level', 'pct', 'bio', 'contact', 'consent', 'status', 'tip', 'acceptChat', 'acceptVideo', 'updatedAt', 'approvedAt'])
-        && request.resource.data.consent == true
-        && request.resource.data.level in ['B2', 'C1', 'C2']
-        && request.resource.data.pct is number
-        && request.resource.data.pct >= 50
-        && request.resource.data.pct <= 100
-        && request.resource.data.get('name', '') is string
-        && request.resource.data.get('name', '').size() <= 100
-        && photoOk(request.resource.data.get('photo', ''))
-        && request.resource.data.get('photo', '').size() <= 200000
-        && request.resource.data.get('status', '') in ['pending', 'approved', 'rejected']
-        && request.resource.data.get('bio', '') is string
-        && request.resource.data.get('bio', '').size() <= 300
-        && request.resource.data.get('tip', '') is string
-        && request.resource.data.get('tip', '').size() <= 300
-        && notFuture(request.resource.data.get('updatedAt', 0))
-        && notFuture(request.resource.data.get('approvedAt', 0))
-        && request.resource.data.get('acceptChat', true) is bool
-        && request.resource.data.get('acceptVideo', true) is bool
-        && request.resource.data.get('contact', '') is string
-        && request.resource.data.get('contact', '').size() <= 200
-        && (request.resource.data.get('contact', '') == ''
-            || request.resource.data.contact.matches(
-                 'https://(wa[.]me|api[.]whatsapp[.]com|www[.]instagram[.]com|instagram[.]com|t[.]me|www[.]tiktok[.]com)/.*'))
-        && (isAdmin()
-            || (isOwner(uid)
-                && request.resource.data.status == 'pending'
-                && get(/databases/$(database)/documents/mf_public/$(uid)).data.get('verified', false) == true));
+      function gradOk() {
+        return request.resource.data.keys()
+            .hasOnly(['name', 'photo', 'level', 'bio', 'consent',
+                      'status', 'tip', 'updatedAt', 'approvedAt'])
+          && request.resource.data.consent == true
+          && request.resource.data.level in ['B2', 'C1', 'C2']
+          && request.resource.data.get('name', '') is string
+          && request.resource.data.get('name', '').size() <= 100
+          && photoOk(request.resource.data.get('photo', ''))
+          && request.resource.data.get('photo', '').size() <= 200000
+          && request.resource.data.get('status', '') in ['pending', 'approved', 'rejected']
+          && request.resource.data.get('bio', '') is string
+          && request.resource.data.get('bio', '').size() <= 300
+          && request.resource.data.get('tip', '') is string
+          && request.resource.data.get('tip', '').size() <= 300
+          && notFuture(request.resource.data.get('updatedAt', 0))
+          && notFuture(request.resource.data.get('approvedAt', 0));
+      }
+      allow create: if gradOk() && isOwner(uid)
+        && request.resource.data.status == 'pending'
+        && get(/databases/$(database)/documents/mf_public/$(uid)).data.get('verified', false) == true;
+      // Owner edits reset to pending and must drop any legacy
+      // pct/contact/accept fields (gradOk allowlist). Admin may
+      // only flip status/approvedAt (approval/rejection), including
+      // on legacy docs that still carry the old fields.
+      allow update: if (gradOk() && isOwner(uid)
+            && request.resource.data.status == 'pending'
+            && get(/databases/$(database)/documents/mf_public/$(uid)).data.get('verified', false) == true)
+        || (isAdmin()
+            && request.resource.data.diff(resource.data).affectedKeys()
+                 .hasOnly(['status', 'approvedAt'])
+            && request.resource.data.get('status', '') in ['pending', 'approved', 'rejected']);
       allow delete: if isAdmin() || isOwner(uid);
     }
 
-    // Stage 140: in-site graduate chat + video. A student may only
-    // REQUEST contact; messages/video signaling unlock solely after
-    // the approved graduate accepts. Participants-only reads, block
-    // checks both ways, reports for admin moderation. No email here.
-    function gradDoc(uid) {
-      return get(/databases/$(database)/documents/mf_graduates/$(uid)).data;
-    }
-    function blockedEither(a, b) {
-      return exists(/databases/$(database)/documents/mf_blocks/$(a + '_' + b))
-        || exists(/databases/$(database)/documents/mf_blocks/$(b + '_' + a));
-    }
-    function contactOk() {
-      return request.resource.data.keys().hasOnly([
-          'requesterUid', 'graduateUid', 'participants', 'type', 'status',
-          'intro', 'requesterName', 'requesterPhoto', 'graduateName',
-          'graduatePhoto', 'createdAt', 'updatedAt', 'decidedAt',
-          'lastMessageAt', 'lastMessageBy', 'lastMessageText', 'readBy'])
-        && request.resource.data.requesterUid is string
-        && request.resource.data.graduateUid is string
-        && request.resource.data.participants is list
-        && request.resource.data.participants.size() == 2
-        && request.resource.data.participants[0] == request.resource.data.requesterUid
-        && request.resource.data.participants[1] == request.resource.data.graduateUid
-        && request.resource.data.type in ['chat', 'video']
-        && request.resource.data.status in ['pending', 'approved', 'rejected', 'cancelled', 'blocked', 'ended']
-        && request.resource.data.get('intro', '') is string
-        && request.resource.data.get('intro', '').size() <= 500
-        && request.resource.data.get('requesterName', '') is string
-        && request.resource.data.get('requesterName', '').size() <= 100
-        && request.resource.data.get('graduateName', '') is string
-        && request.resource.data.get('graduateName', '').size() <= 100
-        && photoOk(request.resource.data.get('requesterPhoto', ''))
-        && request.resource.data.get('requesterPhoto', '').size() <= 200000
-        && photoOk(request.resource.data.get('graduatePhoto', ''))
-        && request.resource.data.get('graduatePhoto', '').size() <= 200000
-        && notFuture(request.resource.data.createdAt)
-        && notFuture(request.resource.data.updatedAt)
-        && notFuture(request.resource.data.get('decidedAt', 0))
-        && notFuture(request.resource.data.get('lastMessageAt', 0))
-        && request.resource.data.get('lastMessageBy', '') is string
-        && request.resource.data.get('lastMessageText', '') is string
-        && request.resource.data.get('lastMessageText', '').size() <= 120
-        && request.resource.data.get('readBy', {}) is map
-        && request.resource.data.get('readBy', {}).keys().hasOnly(
-             [request.resource.data.requesterUid,
-              request.resource.data.graduateUid])
-        && notFuture(request.resource.data.get('readBy', {})
-             .get(request.resource.data.requesterUid, 0))
-        && notFuture(request.resource.data.get('readBy', {})
-             .get(request.resource.data.graduateUid, 0));
-    }
-    function contactCoreSame() {
-      return request.resource.data.requesterUid == resource.data.requesterUid
-        && request.resource.data.graduateUid == resource.data.graduateUid
-        && request.resource.data.participants == resource.data.participants
-        && request.resource.data.type == resource.data.type
-        && request.resource.data.intro == resource.data.intro
-        && request.resource.data.requesterName == resource.data.requesterName
-        && request.resource.data.requesterPhoto == resource.data.requesterPhoto
-        && request.resource.data.graduateName == resource.data.graduateName
-        && request.resource.data.graduatePhoto == resource.data.graduatePhoto
-        && request.resource.data.createdAt == resource.data.createdAt;
-    }
+    // Stage330: chat/video contact collections are closed. No new
+    // contact requests, messages, WebRTC signals, blocks or chat
+    // reports can be created or updated by anyone; existing records
+    // are admin-read/delete only for moderation and cleanup.
     match /mf_contact_requests/{requestId} {
-      allow read: if isAdmin()
-        || (request.auth != null && request.auth.uid in resource.data.participants);
-      allow create: if contactOk()
-        && request.auth != null
-        && request.resource.data.requesterUid == request.auth.uid
-        && request.resource.data.graduateUid != request.auth.uid
-        && request.resource.data.status == 'pending'
-        && request.resource.data.get('lastMessageAt', 0) == 0
-        && request.resource.data.get('lastMessageBy', '') == ''
-        // Round-18: preview/decidedAt were presettable on create —
-        // a fake last-message preview showed before any message
-        && request.resource.data.get('lastMessageText', '') == ''
-        && request.resource.data.get('decidedAt', 0) == 0
-        && request.resource.data.get('readBy', {}).size() == 0
-        && gradDoc(request.resource.data.graduateUid).status == 'approved'
-        && gradDoc(request.resource.data.graduateUid).consent == true
-        // Round-27: the names/photos shown to the other side must be
-        // the real public/graduate ones — before, a requester could
-        // put any name/photo (e.g. the developer's) on a request.
-        && (request.resource.data.graduateName
-              == gradDoc(request.resource.data.graduateUid).get('name', '')
-            || (gradDoc(request.resource.data.graduateUid).get('name', '') == ''
-                && request.resource.data.graduateName == 'طالب MF'))
-        && request.resource.data.graduatePhoto
-             == gradDoc(request.resource.data.graduateUid).get('photo', '')
-        && (request.resource.data.requesterName
-              == get(/databases/$(database)/documents/mf_public/$(request.resource.data.requesterUid)).data.get('name', '')
-            || (get(/databases/$(database)/documents/mf_public/$(request.resource.data.requesterUid)).data.get('name', '') == ''
-                && request.resource.data.requesterName == 'طالب MF'))
-        && request.resource.data.requesterPhoto
-             == get(/databases/$(database)/documents/mf_public/$(request.resource.data.requesterUid)).data.get('photo', '')
-        && (request.resource.data.type == 'chat'
-            ? gradDoc(request.resource.data.graduateUid).get('acceptChat', true) == true
-            : gradDoc(request.resource.data.graduateUid).get('acceptVideo', true) == true)
-        && !blockedEither(request.resource.data.requesterUid,
-                           request.resource.data.graduateUid);
-      allow update: if contactOk() && contactCoreSame() && (isAdmin()
-        // Round-17: a status transition may touch ONLY the decision
-        // fields — before, it could also rewrite inbox metadata
-        // (fake last-message preview / read stamps) in the same write.
-        || (request.auth != null
-            && request.resource.data.diff(resource.data).affectedKeys()
-                 .hasOnly(['status', 'updatedAt', 'decidedAt'])
-            && ((resource.data.status == 'pending'
-                 && request.auth.uid == resource.data.graduateUid
-                 && request.resource.data.status in ['approved', 'rejected']
-                 // Round-27: approving must not resurrect a blocked
-                 // pair (block doc exists but the status stamp was
-                 // denied/never landed) — messages would stay denied
-                 // inside an "approved" conversation.
-                 && (request.resource.data.status != 'approved'
-                     || !blockedEither(resource.data.requesterUid,
-                                        resource.data.graduateUid)))
-                || (request.auth.uid == resource.data.requesterUid
-                    && resource.data.status in ['pending', 'approved']
-                    && request.resource.data.status == 'cancelled')
-                || (request.auth.uid in resource.data.participants
-                    && resource.data.status in ['pending', 'approved']
-                    && request.resource.data.status in ['blocked', 'ended'])))
-        // Round-15 inbox metadata: a participant may stamp
-        // last-message/read markers on an approved conversation
-        // without changing its status; the stamp must name them.
-        || (request.auth != null
-            && request.auth.uid in resource.data.participants
-            && resource.data.status == 'approved'
-            // Round-27: a blocked pair's inbox is frozen too — no
-            // fake last-message preview/read stamps after a block.
-            && !blockedEither(resource.data.requesterUid,
-                               resource.data.graduateUid)
-            && request.resource.data.status == resource.data.status
-            && (request.resource.data.get('lastMessageBy', '')
-                  == resource.data.get('lastMessageBy', '')
-                || request.resource.data.get('lastMessageBy', '')
-                  == request.auth.uid)
-            && request.resource.data.diff(resource.data).affectedKeys()
-                .hasOnly(['lastMessageAt', 'lastMessageBy',
-                          'lastMessageText', 'readBy', 'updatedAt'])
-            // Round-17: only MY read stamp may move, and only forward;
-            // lastMessageAt cannot go backwards either.
-            && request.resource.data.get('readBy', {})
-                 .diff(resource.data.get('readBy', {})).affectedKeys()
-                 .hasOnly([request.auth.uid])
-            && request.resource.data.get('readBy', {})
-                 .get(request.auth.uid, 0)
-               >= resource.data.get('readBy', {})
-                 .get(request.auth.uid, 0)
-            && request.resource.data.get('lastMessageAt', 0)
-               >= resource.data.get('lastMessageAt', 0)));
-      allow delete: if isAdmin();
-
+      allow read, delete: if isAdmin();
+      allow create, update: if false;
       match /messages/{messageId} {
-        allow read: if isAdmin()
-          || (request.auth != null
-              && request.auth.uid in get(/databases/$(database)/documents/mf_contact_requests/$(requestId)).data.participants);
-        allow create: if request.auth != null
-          && request.resource.data.keys().hasOnly(['senderUid', 'text', 'createdAt'])
-          && request.resource.data.senderUid == request.auth.uid
-          && request.resource.data.text is string
-          && request.resource.data.text.size() >= 1
-          && request.resource.data.text.size() <= 1000
-          && notFuture(request.resource.data.createdAt)
-          && get(/databases/$(database)/documents/mf_contact_requests/$(requestId)).data.status == 'approved'
-          && request.auth.uid in get(/databases/$(database)/documents/mf_contact_requests/$(requestId)).data.participants
-          && !blockedEither(
-               get(/databases/$(database)/documents/mf_contact_requests/$(requestId)).data.requesterUid,
-               get(/databases/$(database)/documents/mf_contact_requests/$(requestId)).data.graduateUid);
-        allow update: if false;
-        allow delete: if isAdmin();
+        allow read, delete: if isAdmin();
+        allow create, update: if false;
       }
-      // WebRTC signaling (offer/answer/ICE/end) — approved video only.
       match /signals/{signalId} {
-        allow read: if request.auth != null
-          && request.auth.uid in get(/databases/$(database)/documents/mf_contact_requests/$(requestId)).data.participants;
-        allow create: if request.auth != null
-          && request.resource.data.keys().hasOnly(['senderUid', 'sessionId', 'kind', 'payload', 'createdAt'])
-          && request.resource.data.senderUid == request.auth.uid
-          && request.resource.data.sessionId is string
-          && request.resource.data.sessionId.size() <= 80
-          && request.resource.data.kind in ['offer', 'answer', 'ice', 'end']
-          && request.resource.data.payload is string
-          && request.resource.data.payload.size() <= 30000
-          && notFuture(request.resource.data.createdAt)
-          && get(/databases/$(database)/documents/mf_contact_requests/$(requestId)).data.status == 'approved'
-          && get(/databases/$(database)/documents/mf_contact_requests/$(requestId)).data.type == 'video'
-          && request.auth.uid in get(/databases/$(database)/documents/mf_contact_requests/$(requestId)).data.participants
-          && !blockedEither(
-               get(/databases/$(database)/documents/mf_contact_requests/$(requestId)).data.requesterUid,
-               get(/databases/$(database)/documents/mf_contact_requests/$(requestId)).data.graduateUid);
-        allow update: if false;
-        allow delete: if isAdmin()
-          || (request.auth != null && request.auth.uid == resource.data.senderUid);
+        allow read, delete: if isAdmin();
+        allow create, update: if false;
       }
     }
     match /mf_blocks/{blockId} {
-      allow read: if isAdmin()
-        || (request.auth != null && request.auth.uid == resource.data.blockerUid);
-      allow create: if request.auth != null
-        && request.resource.data.keys().hasOnly(['blockerUid', 'blockedUid', 'createdAt'])
-        && request.resource.data.blockerUid == request.auth.uid
-        && request.resource.data.blockedUid is string
-        && request.resource.data.blockedUid.size() <= 128
-        && request.resource.data.blockedUid != request.auth.uid
-        && blockId == request.resource.data.blockerUid + '_' + request.resource.data.blockedUid
-        && notFuture(request.resource.data.createdAt);
-      allow update: if false;
-      allow delete: if isAdmin()
-        || (request.auth != null && request.auth.uid == resource.data.blockerUid);
+      allow read, delete: if isAdmin();
+      allow create, update: if false;
     }
     match /mf_reports/{reportId} {
-      allow read: if isAdmin()
-        || (request.auth != null && request.auth.uid == resource.data.reporterUid);
-      allow create: if request.auth != null
-        && request.resource.data.keys().hasOnly([
-             'reporterUid', 'reportedUid', 'requestId', 'reason',
-             'details', 'status', 'createdAt'])
-        && request.resource.data.reporterUid == request.auth.uid
-        && request.resource.data.reportedUid is string
-        && request.resource.data.reportedUid.size() <= 128
-        && request.resource.data.reportedUid != request.auth.uid
-        && request.resource.data.requestId is string
-        && request.resource.data.requestId.size() <= 128
-        && request.resource.data.reason in ['spam', 'harassment', 'inappropriate', 'scam', 'other']
-        && request.resource.data.get('details', '') is string
-        && request.resource.data.get('details', '').size() <= 1000
-        && request.resource.data.status == 'pending'
-        && notFuture(request.resource.data.createdAt)
-        && request.auth.uid in get(/databases/$(database)/documents/mf_contact_requests/$(request.resource.data.requestId)).data.participants
-        && request.resource.data.reportedUid in get(/databases/$(database)/documents/mf_contact_requests/$(request.resource.data.requestId)).data.participants;
-      // Round-26: resolving a report may touch ONLY status/resolvedAt
-      // (before, an admin write could rewrite reporter/reason/details).
-      allow update: if isAdmin()
-        && request.resource.data.keys().hasOnly([
-             'reporterUid', 'reportedUid', 'requestId', 'reason',
-             'details', 'status', 'createdAt', 'resolvedAt'])
-        && request.resource.data.status in ['pending', 'resolved']
-        && request.resource.data.diff(resource.data).affectedKeys()
-             .hasOnly(['status', 'resolvedAt'])
-        && notFuture(request.resource.data.get('resolvedAt', 0));
-      allow delete: if isAdmin();
+      allow read, delete: if isAdmin();
+      allow create, update: if false;
     }
     match /{document=**} {
       allow read, write: if false;

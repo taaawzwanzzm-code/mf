@@ -1,5 +1,5 @@
 'use strict';
-const MF_BUILD=329;
+const MF_BUILD=330;
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 /* Arabic text with French verb endings (-er/-ir/-re): isolate LTR so
@@ -647,7 +647,7 @@ let muted=store.get('muted',false)===true;
 /* Stage 22: heavy data (deep vocab, culture, reading-comp, extra phrases,
    audio map ≈1.9MB) loads after first paint / on demand, not upfront.
    The service worker still precaches it in the background for offline. */
-const MF_LAZY={en2:'data/en2.js',audio:'data/audio-map.js',extra:'data/extra.js',culture:'data/culture.js',rc:'data/reading-comp.js',
+const MF_LAZY={en2:'data/en2.js',audio:'data/audio-map.js',audioCommon:'data/audio-map-common.js',audioA1:'data/audio-map-a1.js',audioA2:'data/audio-map-a2.js',audioB1:'data/audio-map-b1.js',audioB2:'data/audio-map-b2.js',audioC1:'data/audio-map-c1.js',audioC2:'data/audio-map-c2.js',extra:'data/extra.js',culture:'data/culture.js',rc:'data/reading-comp.js',
  libA:'data/library-a.js',libX:'data/library-extra.js',slang:'data/slang.js',libB:'data/library-b.js',libC:'data/library-c.js',lib31a:'data/library31-a.js',lib31b:'data/library31-b.js',lib51:'data/library51.js',lib73:'data/library73.js',practice:'data/practice31.js',foundA:'data/found35-a.js',foundB:'data/found35-b.js',foundC:'data/found35-c.js',deepA1:'data/deep-a1.js',deepA2:'data/deep-a2.js',deepB1:'data/deep-b1.js',deepB2:'data/deep-b2.js',deepC1:'data/deep-c1.js',deepC2:'data/deep-c2.js',freedict:'data/free-dict.js',gram75:'data/gram75.js',exam78:'data/exam78.js',tasks84:'data/tasks84.js',hours110:'data/hours110.js',lib110:'data/library110.js',curricula:'data/curricula114.js',conv209:'data/conv209.js',bigdict:'data/bigdict/index.js',argloss:'data/arabic-glosses.js'};
 const _lazyDone={},_lazyLoaded={};
 /* Stage 53 load safeguards: every dynamic script gets a 20s timeout and
@@ -665,6 +665,16 @@ function loadLazy(name){if(!MF_LAZY[name])return Promise.resolve(false);if(_lazy
  _lazyDone[name]=loadScriptRetry(MF_LAZY[name]+'?v='+MF_BUILD).then(ok=>{if(ok){_lazyLoaded[name]=true;_wordsStale()}else delete _lazyDone[name];return ok});
  return _lazyDone[name]}
 const lazyReady=name=>!!_lazyLoaded[name];
+/* Stage330: audio map split by level (common + A1-C2 shards merging
+   into MF_AUDIO_MAP). A tap loads common + the route level shard;
+   an unresolved tap loads the remaining shards before TTS fallback,
+   so no recorded clip is ever missed because of the split. */
+const AUDIO_SHARDS=['audioCommon','audioA1','audioA2','audioB1','audioB2','audioC1','audioC2'];
+const audioAllLoaded=()=>AUDIO_SHARDS.every(n=>_lazyLoaded[n]);
+function loadAudioMap(all=false){
+ const m=/(A1|A2|B1|B2|C1|C2)/.exec(location.hash||'');
+ const want=all?AUDIO_SHARDS:['audioCommon',...(m?['audio'+m[1]]:[])];
+ return Promise.all(want.map(n=>loadLazy(n))).then(r=>r.every(Boolean))}
 /* Stage 36: full level data (base + hand-written parts) loads on demand;
    data/meta.js stubs keep home/levels/dashboard instant. */
 const MF_CORE_FILES={A1:['data/a1.js','data/parts/s2-a1a.js','data/parts/s2-a1b.js','data/stage2-loader.js'],
@@ -705,7 +715,7 @@ let curAudio=null,curCtl=null,curSlow=false,curSeq=null,_audioPendingCtl=null,_a
 const normAudioKey=t=>String(t??'').toLowerCase().replace(/[\u2019\u2018`]/g,"'")
  .replace(/[«»"\u201c\u201d]/g,'').replace(/\s+/g,' ').replace(/\s+([.,!?;:])/g,'$1')
  .trim().replace(/[.!?…]+$/,'').trim();
-let _audioNorm=null;
+let _audioNorm=null,_audioNormSize=0;
 /* Report fix: 576 base-dialogue clips packed into 6 level sprites
    (audio/sprite/dialogue-*.mp3, 0.35s gap after each line) to free
    Cloudflare file slots; originals backed up outside the site.
@@ -722,7 +732,8 @@ function resolveAudio(text,audioFile){
  if(map[text])return map[text];
  /* round-18: building the norm index before the map loads poisoned
     it empty for the whole session (normalized lookups fell to TTS) */
- if(!_audioNorm&&Object.keys(map).length){_audioNorm={};Object.keys(map).forEach(k=>{const n=normAudioKey(k);if(n&&!_audioNorm[n])_audioNorm[n]=map[k]})}
+ const _ms=Object.keys(map).length;
+ if(_ms&&_ms!==_audioNormSize){_audioNormSize=_ms;_audioNorm={};Object.keys(map).forEach(k=>{const n=normAudioKey(k);if(n&&!_audioNorm[n])_audioNorm[n]=map[k]})}
  const hit=_audioNorm?_audioNorm[normAudioKey(text)]:'';
  if(hit)return hit;
  /* Stage297 library audit: 130 library vocab buttons (une orange,
@@ -756,7 +767,8 @@ function resolveAudio(text,audioFile){
 function recordedAudio(text,audioFile){
  if(audioFile)return true;
  if(!text||!window.MF_AUDIO_MAP)return null;
- return !!resolveAudio(text,'')}
+ if(resolveAudio(text,''))return true;
+ return audioAllLoaded()?false:null}
 const _deepExCache=new Map();
 function deepExampleFor(w){
  /* Real deep-data example for the same word (exact base match),
@@ -820,9 +832,10 @@ function playFile(file,slow,onended,onerror){
  if(a.readyState>=1)seek();else a.addEventListener('loadedmetadata',seek,{once:true});
  return a}
 function speakSeq(parts,slow=false,ctl=null,full=''){
- if(!window.MF_AUDIO_MAP){if(ctl&&_audioPendingCtl===ctl)return;_audioPendingCtl=ctl;setCtlLoading(ctl,true);
+ if(!audioAllLoaded()&&!(full&&window.MF_AUDIO_MAP&&window.MF_AUDIO_MAP[full])&&parts.some(p=>!resolveAudio(p,''))){
+  if(ctl&&_audioPendingCtl===ctl)return;_audioPendingCtl=ctl;setCtlLoading(ctl,true);
   const tok=++_audioPendingToken;
-  loadLazy('audio').then(ok=>{if(tok!==_audioPendingToken)return;_audioPendingCtl=null;setCtlLoading(ctl,false);if(ok)speakSeq(parts,slow,ctl,full);else speakTTS(parts.join(' '),slow)});return}
+  loadAudioMap(true).then(ok=>{if(tok!==_audioPendingToken)return;_audioPendingCtl=null;setCtlLoading(ctl,false);if(ok)speakSeq(parts,slow,ctl,full);else speakTTS(parts.join(' '),slow)});return}
  /* Conjugation audit: 144 compound forms (passé composé of the first
     24 verbs) have a full-form recording, but the trainer always split
     them into auxiliary+participe clips, losing the liaison/prosody
@@ -847,9 +860,11 @@ function speakSeq(parts,slow=false,ctl=null,full=''){
  step()}
 function speak(text,slow=false,audioFile='',ctl=null){
  const file=resolveAudio(text,audioFile);
- if(!file&&!audioFile&&!window.MF_AUDIO_MAP){if(ctl&&_audioPendingCtl===ctl)return;_audioPendingCtl=ctl;setCtlLoading(ctl,true);
+ if(!file&&!audioFile&&!audioAllLoaded()){if(ctl&&_audioPendingCtl===ctl)return;_audioPendingCtl=ctl;setCtlLoading(ctl,true);
   const tok=++_audioPendingToken;
-  loadLazy('audio').then(ok=>{if(tok!==_audioPendingToken)return;_audioPendingCtl=null;setCtlLoading(ctl,false);if(ok)speak(text,slow,audioFile,ctl);else speakTTS(text,slow)});return}
+  loadAudioMap(!window.MF_AUDIO_MAP?false:true).then(ok=>{if(tok!==_audioPendingToken)return;
+   if(!resolveAudio(text,'')&&!audioAllLoaded()){loadAudioMap(true).then(ok2=>{if(tok!==_audioPendingToken)return;_audioPendingCtl=null;setCtlLoading(ctl,false);if(ok2)speak(text,slow,audioFile,ctl);else speakTTS(text,slow)});return}
+   _audioPendingCtl=null;setCtlLoading(ctl,false);if(ok)speak(text,slow,audioFile,ctl);else speakTTS(text,slow)});return}
  if(!file){stopAudio();speakTTS(text,slow);return}
  if(ctl&&curCtl===ctl&&curAudio&&!curAudio.ended){
   if(slow===curSlow){ /* same speed: toggle pause/resume */
@@ -1080,101 +1095,12 @@ const _reg=v=>{const id=++_exSeq;_exReg.set(id,v);
     on screen. */
  if(_exReg.size>2000)_exReg.delete(_exReg.keys().next().value);
  return id};
-/* Fairness: longest-answer cue in authored reading/library questions.
-   In the reading-comp bank the correct option was the unique longest
-   in 53-100% of questions per level (library: 42-92%), so "pick the
-   longest" beat reading the text. Runtime normalization, display
-   only (scoring is by option index, correctness untouched): when the
-   correct option is the unique longest by a clear margin, pad the
-   longest distractor(s) with neutral "according to the text" tails
-   to about the same length; sometimes pad the correct one a little
-   too, so padding itself is not a tell. Short/form options (grammar
-   forms, صح/غلط evidence pairs) never reach the thresholds. */
-const BAL_TAILS_AR=[' حسب النص',' في النص','، حسب ما النص بيقوله','، زي ما القراءة وضّحت','، وده مذكور في النص','، على حسب ما اتقال','، وده باين من التفاصيل','، زي ما الكاتب شرح','، وده اللي اتأكد بالتفصيل','، زي ما وضّحت الفقرات اللي فاتت','، وده واضح من الشرح','، زي ما اتشرح قبل كده'];
-const BAL_TAILS_FR=[' dans le texte',' selon le texte',", d'après le passage",', comme le dit le texte',', dans ce passage',", d'après ce qui est écrit",', comme indiqué dans le document',', selon ce qui est expliqué ici',", d'après l'auteur",", comme on l'a vu"];
-/* Exam audit: non-reading items (bespoke sentence choice, placement
-   formulation) were padded with "selon le texte" tails although no
-   text is shown — nonsense, and a tell. Neutral tails for those. */
-const BAL_TAILS_AR_N=[' فعلًا',' بجد',' في الحقيقة',' ببساطة',' من غير شك',' على طول',' زي ما هو واضح',' من غير لف ودوران'];
-const BAL_TAILS_FR_N=[' vraiment',' bien sûr',' en fait',' tout simplement',' sans aucun doute',' à vrai dire',' de toute évidence',' en toute logique'];
-function padOpt(text,target,seed,neutral){let s=String(text).trim();
- if(s.length>=target)return s;
- const tails=/[\u0600-\u06FF]/.test(s)?(neutral?BAL_TAILS_AR_N:BAL_TAILS_AR)
-  :(neutral?BAL_TAILS_FR_N:BAL_TAILS_FR);
- let end='';const m=s.match(/(\s*)([.!?…])$/);
- if(m){end=(m[1]?' ':'')+m[2];s=s.slice(0,s.length-m[0].length).trim()}
- const used=new Set();let guard=0;
- while(s.length<target&&guard++<8){
-  const need=target-s.length;let best=null,bestScore=1e9;
-  tails.forEach((t,k)=>{if(used.has(k))return;
-   const MARK=/texte|passage|document|auteur|النص|القراءة|الكاتب|الفقرات/;
-   if(MARK.test(t)&&MARK.test(s))return; /* no stacked 'dans le document dans le texte' */
-   const score=Math.abs(t.length-need)+(t.length>need?6:0)+((k+seed)%3);
-   if(score<bestScore){bestScore=score;best=k}});
-  if(best===null)break;used.add(best);s+=tails[best]}
- return s+end}
-function balanceOpts(options,answer,neutral){
- if(!options||options.length<3||answer==null||!options[answer])return options;
- const lens=options.map(o=>String(o).length),cl=lens[answer];
- if(cl<20)return options;
- const out=options.slice();
- const cand=options.map((o,i)=>i).filter(i=>i!==answer)
-  .sort((a,b)=>lens[b]-lens[a]);
- /* Exam audit: padded options were correct only ~17% of the time
-    (correct padded 35% vs ~1.65 distractors), so "has a tail" itself
-    predicted wrong. Pad the correct one half the time, but no longer
-    past the distractors: level-exam simulation (1000/level) showed
-    the old targets left the correct option uniquely longest in
-    32-50% of reading questions (longest-picker 30-42% overall vs
-    ~28% guessing); distractors now reach cl..cl+6 and the correct
-    one at most cl+4, so neither cue pays.
-    Balance audit (build 267): margin<6 almost never fired on the
-    author-balanced listening options (correct longest by 3-5 chars),
-    so a longest-picker scored 37% on placement listening and 43%
-    on level-exam listening. All-surface simulation (unit/section/
-    level/placement/curricula/library/games) chose margin>=3 with
-    cl>=20 and the gentler cl..cl+6 target: listening picker drops
-    to 25-29%, short options stay untouched, and stacked/absurd
-    padding falls on every surface vs the old constants. */
- /* Stage297 audit: padding exactly 2 distractors to cl..cl+6 made the
-    correct option 3rd-longest ~60% of reading items. Randomise how
-    many distractors pad (1-3) and targets below/above cl. */
- /* Stage298 audit: padding 1-3 distractors to cl-4..cl+10 left the
-    correct option 2nd-longest in 39-54% of reading/library items
-    (simulation on 1,044 authored sets) — a new cue replacing the old.
-    Choose the correct option's length rank uniformly at random and
-    pad distractors above it, or pad the correct option above the
-    distractors it must pass, so every rank is ~equally likely
-    (simulated 26.5/26.2/24.7/22.6 vs 15.2/46.9/24.1/13.8 before). */
- const rank=1+lens.filter((l,i)=>i!==answer&&l>cl).length;
- const target=1+Math.floor(Math.random()*options.length);
- if(target>rank){
-  const pool=shuffle(cand.filter(i=>lens[i]<=cl));
-  /* Stage308: gentler distractor targets (cl..cl+2, was cl+2..cl+8)
-     — the old targets overcorrected authored listening (raw correct
-     longest 37%) into a shortest cue (27%); simulated on 72 authored
-     listening + 120 reading + 235 grammar + 828 bespoke + 216
-     reading-comp items, max picker 27.0% -> 26.3%, listening
-     shortest 27.0% -> 23.1%. */
-  pool.slice(0,target-rank).forEach((idx,k)=>{
-   out[idx]=padOpt(out[idx],cl+Math.floor(Math.random()*3),k*3+1,neutral)});}
- else if(target<rank){
-  const dl=lens.filter((l,i)=>i!==answer).sort((a,b)=>b-a);
-  const lo=dl[target-1]+1,hi=target>=2?dl[target-2]:lo+8;
-  if(hi>lo)out[answer]=padOpt(out[answer],Math.min(lo+Math.floor(Math.random()*Math.max(1,hi-lo)),hi-1),2,neutral);}
- return out}
+/* Stage330: option-padding removed. Distractors are hand-rewritten in
+   the data (reading-comp, exam docs, library, placement) so raw
+   longest/shortest-picker rates stay under 40% per level/skill;
+   generated items choose real same-class meanings. No filler tails. */
 function exerciseHTML(ex,i){const order=ex.options?shuffle(ex.options.map((o,j)=>j)):null;
- /* Lesson-exercise audit: balance every MC set, not only reading —
-    main dialogue/reading/difference items had the correct option
-    unique-longest by >=6 chars in 13.7% (B2 21.8%); balanceOpts
-    itself guards short form options (cl<20 / margin<3 untouched).
-    Curricula-exam audit: rank-balanced expression/dialogue items
-    opt out (noBalance) — their length rank is already uniformised
-    at generation, and padding short Arabic translations with
-    neutral tails (فعلًا/بجد) is both unnatural and re-skews the
-    rank the generator just balanced. */
- const disp=ex.options?(ex.noBalance?ex.options
-  :balanceOpts(ex.options,ex.answer,ex.skill!=='reading')):null;
+ const disp=ex.options||null;
  return `<div class="exercise" data-ex="${i}"${order?` data-optid="${_reg(order)}"`:''}>${ex.skill&&SKILLS[ex.skill]?`<p class="skill-tag">${icon(SKILLS[ex.skill][1])} ${SKILLS[ex.skill][0]}${ex.lv?' · '+ex.lv:''}</p>`:''}
  ${ex.passage?`<div class="passage fr" lang="fr">${esc(ex.passage)}</div>`:''}
  ${ex.doc?`<div class="passage doc-player" style="text-align:start" data-docid="${_reg({lines:ex.doc,audio:ex.docAudio||[],plays:ex.docPlays||2})}"><p><strong>${icon('headphones')} ${ex.docKind==='long'?'وثيقة استماع طويلة':ex.docKind==='short'?'وثيقة استماع قصيرة':'وثيقة استماع كاملة'}${ex.docTitle?' — '+esc(ex.docTitle):''} (${ex.doc.length} جمل)</strong><br><span class="muted">زي DELF/DALF الحقيقي: هتسمع الوثيقة <strong>${(ex.docPlays||2)===1?'مرة واحدة بس':'مرتين بس'}</strong>، وبعدين تجاوب الأسئلة اللي تحتها. اقرا الأسئلة الأول قبل ما تشغّل.</span></p><p><button type="button" class="btn small gold doc-play">${icon('play')} اسمع الوثيقة (${(ex.docPlays||2)===1?'المرة الوحيدة':'المرة الأولى'})</button> <span class="muted doc-status" aria-live="polite"></span></p></div>`:''}
@@ -1208,7 +1134,7 @@ function wireExercises(root,exercises,onDone,opts={}){let answered=0,correct=0,d
    /* round-18: claim the play before the await — a double-tap while
       the map loaded counted BOTH listens for one hearing */
    plays++;playing=true;const my=++token;let i=0;
-   if(!docAudio.length&&!window.MF_AUDIO_MAP)await loadLazy('audio');
+   if(!docAudio.length&&!audioAllLoaded())await loadAudioMap(true);
    if(my!==token)return;
    btn.innerHTML=icon('stop')+' وقّف الوثيقة';
    st.textContent=`بيتشغل دلوقتي: المرة ${plays} من ${maxPlays} — ركّز في التفاصيل والترتيب ومين قال إيه.`;
@@ -1474,6 +1400,22 @@ function extraSectionHTML(lv,u){
  ${tip?`<div class="tip-box"><strong>نصيحة:</strong> ${esc(typeof tip==='string'?tip:(tip.ar||tip.text||''))}</div>`:''}`}
 
 /* ===== Stage 19: writing practice saved locally + self-check checklist ===== */
+/* Stage330: production rubrics shown in lessons + practice too
+   (full rubric+model also on exam routes via exam78). Self-score
+   each criterion 0/1/2 = /10. Training support only — the site
+   does not replace a teacher/examiner, especially C1/C2. */
+const PROD_RUBRICS={
+A1:{w:['جاوبت على كل المطلوب بجمل بسيطة','رتبت الرسالة: تحية ثم معلومات ثم ختام','استخدمت كلمات يومية صح','الأفعال الأساسية والاتفاق مفهومين','بدأت الجمل بحروف كبيرة وحطيت نقط'],o:['قدمت نفسك وجاوبت على الأسئلة البسيطة','اتكلمت بجمل قصيرة من غير توقف طويل','استخدمت كلمات التحية والتعارف','التراكيب الأساسية مفهومة','النطق واضح حتى لو فيه أخطاء']},
+A2:{w:['حكيت الحدث كله بالترتيب','استخدمت روابط زمنية: d’abord, ensuite, enfin','وصفت الأشخاص والأماكن بكلمات مناسبة','فرّقت بين passé composé وimparfait في أغلب المواضع','راجعت الاتفاق والإملاء وعلامات الترقيم'],o:['حكيت موقفًا كاملًا من غير قراءة','ربطت الأحداث بترتيب واضح','وصفت وعبّرت عن رأي بسيط','استخدمت الماضي والحاضر بشكل مفهوم','نطقك وإيقاعك يسمحان بفهمك من أول مرة']},
+B1:{w:['عبّرت عن رأي واضح وبررته بأسباب وأمثلة','نظمت النص في مقدمة وتطوير وخاتمة','استخدمت روابط رأي وسبب ونتيجة','استخدمت الشرط والرأي والزمن المناسب بدقة مقبولة','الأسلوب مفهوم والأخطاء لا تمنع الفهم'],o:['عرضت رأيك ودافعت عنه بأسباب','تفاعلت مع موقف يومي من غير تحضير طويل','استخدمت أمثلة وروابط متنوعة','القواعد كافية للمعنى رغم بعض الأخطاء','الكلام متصل والنطق واضح']},
+B2:{w:['بنيت حجة متوازنة: موقف واعتراض ورد وخاتمة','طوّرت كل فكرة بمثال أو دليل','استخدمت مفردات دقيقة وروابط حجاجية متنوعة','نوّعت التراكيب والضمائر والـsubjonctif عند الحاجة','السجل رسمي ومتسق والأخطاء قليلة'],o:['عرضت إشكالية ودافعت عن موقف متماسك','رددت على اعتراضات من غير ما تفقد الخيط','استخدمت أمثلة وروابط حجاجية دقيقة','القواعد متنوعة والأخطاء لا تعطل المعنى','الطلاقة والنطق والتنغيم مناسبون لنقاش حقيقي']},
+C1:{w:['لخّصت الوثائق بأمانة من غير نسخ أو رأي شخصي في الـsynthèse','واجهت الآراء ورتبتها في إشكالية واضحة','طوّرت مقالًا حجاجيًا بأمثلة وحدود للرأي','استخدمت مفردات مجردة وسجلًا أكاديميًا دقيقًا','التراكيب معقدة ومتحكم فيها والربط بين الفقرات محكم'],o:['عرضت ملفًا معقدًا بترتيب وإشكالية واضحين','ناقشت واعترضت وعدّلت موقفك عند الحاجة','استخدمت مفردات دقيقة وفروقًا دلالية','القواعد والسجل في مستوى أكاديمي ثابت','الطلاقة والتنغيم يخدمان الحجة لا يشتتانها']},
+C2:{w:['أعدت بناء ملف طويل في نص منظم ومكثف من غير تشويه','ميّزت بين عرض المصادر وتطويرك الشخصي النقدي','حللت الفروق الدقيقة والضمنيات والسجل','الأسلوب رفيع وطبيعي والمفردات شديدة الدقة','التحكم النحوي والربط شبه كاملين على طول النص'],o:['لخّصت مصدرًا صوتيًا طويلًا ثم طوّرت موقفًا شخصيًا','ناظرت بعمق وردّدت على الاعتراضات الدقيقة','استخدمت سجلًا رفيعًا وفروقًا دلالية دقيقة','القواعد متحكم فيها حتى في التراكيب المعقدة','الحضور والطلاقة والنطق في مستوى مناظرة حقيقية']}};
+const rubricBoxHTML=(lv,kind)=>{const r=PROD_RUBRICS[lv];if(!r)return'';
+ const items=kind==='w'?r.w:r.o,high=lv==='C1'||lv==='C2';
+ return `<details class="rubric-box"><summary>معايير التقييم الذاتي ${lv} — قيّم كل معيار: 0 لسه، 1 جزئيًا، 2 ثابت (المجموع من 10)</summary>
+ <ol>${items.map(x=>`<li>${esc(x)}</li>`).join('')}</ol>
+ <p class="muted">دي معايير تدريب ذاتي، مش درجة مصحّح رسمي. الموقع بيدعمك ويدربك، لكنه ما بيغنيش عن معلم أو مصحح بشري${high?'، وفي C1 وC2 بالذات لازم مراجعة بشرية لكتابتك ومناقشة شفهية':''}.</p></details>`};
 const WRITING_CHECKS=['استخدمت 5 كلمات على الأقل من الوحدة','راجعت الاتفاق (مذكر/مؤنث وجمع)','راجعت تصريف الأفعال مع كل فاعل','استخدمت روابط بين الجمل (et, mais, parce que…)','كل جملة بتبدأ بحرف كبير وبتنتهي بنقطة','قرأت اللي كتبته بصوت عالي وصلحت اللي وقفت عنده'];
 function wireWritingBox(key,taSel,countSel,savedSel,checksSel,items,opts){
  const ta=$(taSel);if(!ta)return;
@@ -1607,7 +1549,8 @@ function viewLesson(lv,id,stepId){const L=D[lv],u=L?.units.find(x=>x.id===+id);
    <textarea id="writeBox" rows="5" maxlength="8000" aria-label="اكتب إجابتك" placeholder="Écris ici…"></textarea>
    <p class="muted"><span id="wordCount">0 كلمة</span> · <span id="writeSaved">بيتحفظ لوحده على جهازك وانت بتكتب، ويرجعلك لما تفتح الدرس تاني</span></p>
    <div class="check-list" id="writeChecks"></div>
-   <details><summary>نموذج إجابة للمقارنة</summary><p class="fr" lang="fr">${esc(u.writing.model)}</p></details>`]);
+   <details><summary>نموذج إجابة للمقارنة</summary><p class="fr" lang="fr">${esc(u.writing.model)}</p></details>
+   ${rubricBoxHTML(lv,'w')}`]);
  steps.push([`التمارين (${ex.length})`,'file','step-exercises',
   `<p class="muted">جاوب على كل التمارين، ولو جبت 70% أو أكتر الوحدة هتتسجل مكتملة وكلماتها هتدخل المراجعة الذكية لوحدها.</p>
    <div id="exBox">${ex.map(exerciseHTML).join('')}</div><div id="lessonResult"></div>`]);
@@ -1615,7 +1558,8 @@ function viewLesson(lv,id,stepId){const L=D[lv],u=L?.units.find(x=>x.id===+id);
  if(deep){
   const dw=deepWords(lv,u.id);
   steps.push([`مفردات موسّعة (${dw.length} كلمة)`,'book','step-deep-vocab',
-   `<p class="muted">دي كلمات الوحدة الكاملة — ادرسها على كذا يوم، مش في قعدة واحدة، وارجع لها في المراجعة الذكية. أول ${Math.min(80,dw.length)} كلمة هي الأساسية الموسّعة، والباقي اختياري للتوسّع.</p><div class="vocab-list" id="deepVocabList">
+   `<p class="muted">دي كلمات الوحدة الكاملة (${dw.length} كلمة) مقسومة بوضوح: <strong>الأساسية الموسّعة</strong> أول ${Math.min(80,dw.length)} كلمة — دي اللي تركز عليها الأول. ${dw.length>80?`والباقي (${dw.length-80} كلمة) <strong>اختياري للتوسّع</strong> على مجموعات، مش مطلوب لإكمال الوحدة.`:'مفيش كلمات اختيارية زيادة في الوحدة دي.'} ادرسها على كذا يوم وارجع لها في المراجعة الذكية.</p>
+   <h3 class="title">الأساسية الموسّعة (${Math.min(80,dw.length)} كلمة)</h3><div class="vocab-list" id="deepVocabList">
    ${dw.slice(0,80).map(vocabCardHTML).join('')}</div>${dw.length>80?`<p style="text-align:center"><button type="button" class="btn ghost" id="deepVocabMore">اعرض الكلمات الاختيارية (${dw.length-80} باقية)</button></p>`:''}`]);
   window.__mfDeepDw=dw;
   if(deep.dialogue&&deep.dialogue.length)steps.push(['حوار موقف كامل','message','step-deep-dialogue',
@@ -1624,8 +1568,8 @@ function viewLesson(lv,id,stepId){const L=D[lv],u=L?.units.find(x=>x.id===+id);
   if(deep.dialogue&&deep.dialogue.length>=6)steps.push(['تدريب استماع','volume','step-listening',
    `<p class="muted">اسمع الجملة من غير ما تقرأها، واختار معناها الصح. ده تدريب ودنك على الفرنساوي الحقيقي — عيد الصوت وبطّئه لو احتجت.</p><div id="listenBox"></div><div id="listenResult"></div>`]);
   if(deep.reading)steps.push(['قراءة موسّعة','book','step-deep-reading',
-   `<p class="fr reading-text" lang="fr">${esc(deep.reading.t)}</p>${speakBtn(deep.reading.t)}
-    <details><summary>الترجمة بالعربي</summary><p>${esc(deep.reading.ar)}</p></details>`]);
+   `${deep.reading.t.split(/\n{2,}/).map(para=>`<p class="fr reading-text" lang="fr">${esc(para)}</p>${speakBtn(para)}`).join('')}
+    <details><summary>الترجمة بالعربي</summary><p class="reading-text">${esc(deep.reading.ar)}</p></details>`]);
   const rc=((window.MF_RC||{})[lv]||{})[u.id];
   if(rc&&rc.length)steps.push(['أسئلة فهم القراءة','target','step-reading-comp',
    `<p class="muted">جاوب من النص اللي قريته فوق من غير ما تبص على الترجمة الأول. كل إجابة معاها شرح من النص.</p><div id="rcBox"></div><div id="rcResult"></div>`]);
@@ -1768,9 +1712,10 @@ function viewLesson(lv,id,stepId){const L=D[lv],u=L?.units.find(x=>x.id===+id);
  const dvm=$('#deepVocabMore');
  if(dvm){let shown=80;const dwAll=window.__mfDeepDw||[];
   dvm.onclick=()=>{const list=$('#deepVocabList');if(!list)return;
-   list.insertAdjacentHTML('beforeend',dwAll.slice(shown,shown+80).map(vocabCardHTML).join(''));
+   const grp=Math.floor((shown-80)/80)+1;
+   list.insertAdjacentHTML('beforeend',`<h3 class="title" style="grid-column:1/-1">اختياري للتوسّع — مجموعة ${grp} (${Math.min(80,dwAll.length-shown)} كلمة)</h3>`+dwAll.slice(shown,shown+80).map(vocabCardHTML).join(''));
    shown+=80;const left=dwAll.length-shown;
-   if(left<=0)dvm.remove();else dvm.textContent=`اعرض كلمات أكتر (${left} باقية)`}}
+   if(left<=0)dvm.remove();else dvm.textContent=`اعرض مجموعة اختيارية كمان (${left} باقية)`}}
  let playToken=0;
  const stopDialogue=()=>{playToken++;stopAudio()};
  onRouteCleanup(stopDialogue);
@@ -1805,14 +1750,15 @@ function viewLesson(lv,id,stepId){const L=D[lv],u=L?.units.find(x=>x.id===+id);
    if(!wasDone||pct>state.done[lv+'-'+u.id])state.done[lv+'-'+u.id]=pct;
    const pill=$('#masteryPill');if(pill)pill.textContent=`إتقانك ${state.done[lv+'-'+u.id]}%`;
    refreshMenu();
-   if(!lessonXpDone){lessonXpDone=true;if(wasDone)addPracticeXP(5,'للمراجعة');else addXP(50,'لإكمال الوحدة')}}save()});
+   if(!lessonXpDone){lessonXpDone=true;if(wasDone)addPracticeXP(5,'للمراجعة');else addXP(50,'لإكمال الوحدة')}
+   setTimeout(()=>{try{_installShow()}catch(e){}},1200)}save()});
  wireLessonEx();
  const deepL=deepUnit(lv,u.id);
  if(deepL&&deepL.dialogue&&deepL.dialogue.length>=6&&$('#listenBox')){
   const lines=deepL.dialogue;
   const picks=[0,2,4,6,8].filter(i=>i<lines.length);
   const lex=picks.map(i=>{const line=lines[i];
-   const opts=optsFor(line[2],lines.map(d=>d[2]));
+   const opts=currOpts(line[2],[...new Set(lines.map(d=>d[2]))],true);
    return{q:'اسمع الجملة واختار معناها الصح:',options:opts,answer:opts.indexOf(line[2]),
     why:`الجملة كانت: «${line[1]}» ومعناها: ${line[2]}`,audioText:line[1]}});
   $('#listenBox').innerHTML=lex.map(exerciseHTML).join('');
@@ -1878,9 +1824,15 @@ function quizFromWords(words,n){const uniq=[...new Map(words.map(w=>[w.fr,w])).v
  /* Stage301: exclude same-base twins (une/la concession) whose meaning
     is a second defensible answer, and rank-balance option lengths
     (shortest-picker scored 32% on C2 vocab vs 25% guessing). */
- const poolQ=uniq.filter(x=>x.fr!==w.fr&&(x.base||x.fr)!==(w.base||w.fr)).map(x=>x.ar);
+ const posQ=x=>{if(x.gender&&x.gender!=='—')return 'noun';
+  const b=String(x.base||x.fr||'').toLowerCase();
+  if(/^(se |s')/.test(b)||/(er|ir|re|oir)$/.test(b))return 'verb';
+  if(/(ment|emment|amment)$/.test(b))return 'adv';return 'other'};
+ const poolAll=uniq.filter(x=>x.fr!==w.fr&&(x.base||x.fr)!==(w.base||w.fr));
+ const poolSame=poolAll.filter(x=>posQ(x)===posQ(w));
+ const poolQ=(poolSame.length>=12?poolSame:poolAll).map(x=>x.ar);
  const opts=currOpts(w.ar,poolQ.length>300?sample(poolQ,300):poolQ,true);
- return{q:`ما معنى <span class="fr" lang="fr">${esc(w.fr)}</span>؟`,options:opts,answer:opts.indexOf(w.ar),why:`«${w.fr}» معناها «${w.ar}».`,lv:w.lv,noBalance:true}})}
+ return{q:`ما معنى <span class="fr" lang="fr">${esc(w.fr)}</span>؟`,options:opts,answer:opts.indexOf(w.ar),why:`«${w.fr}» معناها «${w.ar}».`,lv:w.lv}})}
 function runQuiz(title,exercises,onDone){main.innerHTML=`<h2 class="title">${title}</h2><div id="qBox">${exercises.map(exerciseHTML).join('')}</div><div id="qResult"></div>`;
  wireExercises($('#qBox'),exercises,(c,t,results)=>{const pct=Math.round(c/t*100);
   $('#qResult').innerHTML=`<div class="card" style="text-align:center"><div class="celebrate">${icon(pct>=60?'trophy':'heart')}</div><h3>${c}/${t} (${pct}%)</h3><div id="qExtra"></div></div>`;
@@ -1891,10 +1843,16 @@ function vocabExercise(lv,used){const words=levelWords(lv);
  const w=used?pickUnused(words,used,x=>x.fr):sample(words,1)[0];
  /* twin entry (same fr or same base, e.g. une/la concession) has a
     second defensible meaning; rank-balance lengths (see quizFromWords) */
- const nounish=x=>x.gender&&x.gender!=='—';const sameClass=words.filter(x=>nounish(x)===nounish(w));const poolV=(sameClass.length>50?sameClass:words).filter(x=>x.fr!==w.fr&&(x.base||x.fr)!==(w.base||w.fr)).map(x=>x.ar);
+ const posClass=x=>{if(x.gender&&x.gender!=='—')return 'noun';
+  const b=String(x.base||x.fr||'').toLowerCase();
+  if(/^(se |s')/.test(b)||/(er|ir|re|oir)$/.test(b))return 'verb';
+  if(/(ment|emment|amment)$/.test(b))return 'adv';
+  return 'other'};
+ const sameClass=words.filter(x=>posClass(x)===posClass(w));
+ const poolV=(sameClass.length>50?sameClass:words.filter(x=>(x.gender&&x.gender!=='—')===(w.gender&&w.gender!=='—'))).filter(x=>x.fr!==w.fr&&(x.base||x.fr)!==(w.base||w.fr)).map(x=>x.ar);
  const opts=currOpts(w.ar,poolV.length>300?sample(poolV,300):poolV,true); /* sampled pool: rank balance needs length variety, not all ~2k meanings */
  return{q:`ما معنى <span class="fr" lang="fr">${esc(w.fr)}</span>؟`,options:opts,answer:opts.indexOf(w.ar),
-  why:`«${w.fr}» معناها «${w.ar}».`,lv,skill:'vocab',noBalance:true}}
+  why:`«${w.fr}» معناها «${w.ar}».`,lv,skill:'vocab'}}
 function grammarExercise(lv,used){const pool=D[lv].units.flatMap(u=>u.grammar.quiz||[]);
  const q=used?pickUnused(pool,used,x=>x.q):sample(pool,1)[0];
  if(!q)return vocabExercise(lv);
@@ -1909,11 +1867,11 @@ function listeningExercise(lv,used){const units=D[lv].units.filter(u=>{const d=d
     mixed/placement papers) vs 25% guessing. */
  const opts=currOpts(line[2],all.map(d=>d[2]),true);
  return{q:'اسمع الجملة من غير ما تقراها، واختار معناها الصح:',options:opts,answer:opts.indexOf(line[2]),
-  why:`الجملة كانت: «${line[1]}» ومعناها: ${line[2]}`,lv,skill:'listening',audioText:line[1],noBalance:true}}
+  why:`الجملة كانت: «${line[1]}» ومعناها: ${line[2]}`,lv,skill:'listening',audioText:line[1]}}
 function readingExercise(lv,used){const u=used?pickUnused(D[lv].units,used,x=>x.id):sample(D[lv].units,1)[0];
  const deep=deepUnit(lv,u.id);
  const passage=(deep&&deep.reading&&deep.reading.t)||u.reading.fr;
- const opts=optsFor(u.titleAr,D[lv].units.map(x=>x.titleAr));
+ const opts=currOpts(u.titleAr,D[lv].units.map(x=>x.titleAr),true);
  return{q:'اقرأ النص واختار: النص ده بيتكلم أساسًا عن إيه؟',passage,options:opts,answer:opts.indexOf(u.titleAr),
   why:`النص من وحدة «${u.titleAr}» وموضوعه الأساسي هو ده.`,lv,skill:'reading'}}
 /* Stage 78 logic (document builders, production prompts/timer) lives in
@@ -1951,67 +1909,92 @@ const placementExercises=()=>window.MF78F?MF78F.placementExercises():[];
    one writing-formulation item was missed (0/1 is under half). */
 const placementMastered=L=>L.c>=6&&Object.values(L.skills).every(v=>v.t<2||v.c>=1);
 function viewPlacement(){
- const ex=placementExercises();
+ const exAll=placementExercises();
  main.innerHTML=`<div class="card"><h2 class="title">${icon('target','section-icon')} اختبار تحديد المستوى</h2>
- <p>اختبار قوي على منطق <strong>CEFR وDELF/DALF</strong>: <strong>${ex.length} سؤال</strong> — 9 أسئلة من كل مستوى من A1 لحد C2: نص قراءة بأسئلة تفاصيل واستنتاج، قواعد وصياغة في سياق ومفردات من B2، ووثيقة استماع بصوت مولّد: في A1 لحد B1 وC2 تسمعها <strong>مرتين بس</strong>، وفي B2 وC1 وثيقة قصيرة تسمعها <strong>مرة واحدة بس</strong> — زي قاعدة الوثائق القصيرة في الامتحان الحقيقي.</p>
- <p>مفيش تصحيح أثناء الحل، وتقدر تغيّر إجابتك قبل التسليم. الوقت <strong>50 دقيقة</strong>. المستوى يتحسب متقن لو جبت <strong>6 من 9 على الأقل</strong> ومفيش مهارة أساسية (قراءة أو استماع أو قواعد) واقعة منك خالص — سؤال واحد مش هيضيّع عليك مستوى كامل، وفي نفس الوقت مفيش مستوى هيتخطى بالحظ. وإعادة الاختبار بتقلبك لنموذج مختلف.</p>
+ <p>اختبار متكيّف على منطق <strong>CEFR وDELF/DALF</strong>: بيبدأ من A1 ويطلع مستوى مستوى، 9 أسئلة في كل مستوى: نص قراءة، قواعد وصياغة ومفردات، ووثيقة استماع بصوت مولّد. في A1 لحد B1 وC2 تسمع الوثيقة <strong>مرتين بس</strong>، وفي B2 وC1 وثيقة قصيرة تسمعها <strong>مرة واحدة بس</strong>.</p>
+ <p>مفيش تصحيح أثناء حل المستوى، وتقدر تغيّر إجابتك قبل ما تسلّمه. الوقت الكلي <strong>50 دقيقة</strong>. المستوى يتحسب متقن لو جبت <strong>6 من 9 على الأقل</strong> ومفيش مهارة أساسية واقعة منك خالص. الاختبار بيقف لوحده بعد <strong>مستويين ما أتقنتهمش</strong>، عشان ما يضيّعش وقتك في أسئلة أعلى من مستواك بكتير. بنك الأسئلة أكبر من الاختبار بكتير، فإعادة الاختبار بتجيب أسئلة مختلفة.</p>
  <div class="skill-chips">${['listening','reading','grammar','vocab'].map(k=>`<span class="pill">${icon(SKILLS[k][1])} ${SKILLS[k][0]}</span>`).join('')}</div>
  <p class="muted">الاختبار بيقيس الفهم واستخدام اللغة بدقة. الكتابة والتحدث الحر محتاجين تصحيح بشري، فالنتيجة نقطة بداية صادقة.</p>
  <p><button class="btn gold" id="startP">ابدأ الاختبار</button></p></div>`;
  $('#startP').onclick=()=>{
-  main.innerHTML=`<h2 class="title">${icon('target','section-icon')} اختبار تحديد المستوى</h2>
-  <div class="exam-bar"><span id="pProgress">جاوبت 0 من ${ex.length}</span>
-  <span class="progress" role="progressbar" aria-label="تقدم الاختبار" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i id="pBar" style="width:0%"></i></span>
-  <strong id="pTimer" aria-label="الوقت المتبقي">50:00</strong></div>
-  <div id="qBox">${ex.map(exerciseHTML).join('')}</div>
-  <p><button class="btn gold big" id="submitP">سلّم الاختبار وشوف نتيجتك</button></p><div id="qResult"></div>`;
-  /* Deadline-based: a decrementing counter pauses under background
-     tab throttling (1 tick/min), silently stretching 50 min. */
-  let submitted=false;const end=Date.now()+3e6;
-  const wired=wireExercises($('#qBox'),ex,(c,t,results)=>{
-   submitted=true;clearInterval(timer);
-   const pct=Math.round(c/t*100);
-   const perLevel={},perSkill=skillScores(ex,results);
+  const end=Date.now()+3e6;let timer=null,finished=false;
+  const attempted=[],resultsAll=[],exDone=[];
+  let failed=0,li=0;
+  const finishTest=()=>{
+   if(finished)return;finished=true;clearInterval(timer);
+   const ex=exDone,c=resultsAll.filter(Boolean).length,t=ex.length;
+   const pct=t?Math.round(c/t*100):0;
+   const perLevel={},perSkill=skillScores(ex,resultsAll);
    LEVELS.forEach(l=>perLevel[l]={c:0,t:0,skills:{}});
-   ex.forEach((e,i)=>{const L=perLevel[e.lv];L.t++;if(results[i])L.c++;
-    const k=e.skill||'vocab';L.skills[k]=L.skills[k]||{c:0,t:0};L.skills[k].t++;if(results[i])L.skills[k].c++});
-   const masteredLv=l=>placementMastered(perLevel[l]);
-   const mastered=LEVELS.filter(masteredLv);
-   const allMastered=mastered.length===LEVELS.length;
-   const rec=LEVELS.find(l=>!masteredLv(l))||'C2';
+   ex.forEach((e,i)=>{const L=perLevel[e.lv];L.t++;if(resultsAll[i])L.c++;
+    const k=e.skill||'vocab';L.skills[k]=L.skills[k]||{c:0,t:0};L.skills[k].t++;if(resultsAll[i])L.skills[k].c++});
+   const masteredLv=l=>perLevel[l].t>0&&placementMastered(perLevel[l]);
+   const mastered=attempted.filter(masteredLv);
+   const allMastered=attempted.length===LEVELS.length&&mastered.length===LEVELS.length;
+   const rec=attempted.find(l=>!masteredLv(l))||'C2';
    const first=state.tests.placement==null;
-   /* New calibrated standard replaces any old easy-test result. */
    state.tests.placement=pct;state.placement=rec;state.placementAt=Date.now();save();
-   $('#submitP').disabled=true;
+   const unattempted=LEVELS.filter(l=>!attempted.includes(l));
    $('#qResult').innerHTML=`<div class="card"><div class="celebrate" style="text-align:center">${icon(pct>=60?'trophy':'heart')}</div>
-   <h3 style="text-align:center">نتيجتك ${c}/${t} (${pct}%)</h3>
+   <h3 style="text-align:center">نتيجتك ${c}/${t} (${pct}%) في المستويات اللي وصلتها</h3>
    <h4>نتيجتك في كل مهارة</h4>${skillBarsHTML(perSkill)}
    <h2 class="h3like">نتيجتك في كل مستوى</h2>
-   <div class="skill-bars">${LEVELS.map(l=>{const v=perLevel[l],pc=Math.round(v.c/v.t*100);
+   <div class="skill-bars">${LEVELS.map(l=>{const v=perLevel[l];
+     if(!v.t)return `<div class="skill-row"><span class="skill-name"><strong>${l}</strong></span><span class="muted">ما اتقاسش — الاختبار وقف قبل ما يوصله</span></div>`;
+     const pc=Math.round(v.c/v.t*100);
      return `<div class="skill-row"><span class="skill-name"><strong>${l}</strong></span>
      <span class="progress" role="progressbar" aria-label="مستوى ${l}" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${pc}"><i style="width:${pc}%"></i></span>
      <strong>${v.c}/${v.t}</strong><span class="muted">${masteredLv(l)?'متقنه':'لسه محتاج شغل'}</span></div>`}).join('')}</div>
    <p>المستوى المقترح ليك: <strong style="font-size:1.6rem">${rec}</strong>
    ${allMastered?'— جبت 6 من 9 على الأقل في كل المستويات لحد C2 ومن غير مهارة أساسية واقعة خالص، فابدأ من C2 وراجع اللي وقع منك.'
-    :mastered.length?`— أول مستوى ما أتقنتوش بمعيار 6 من 9 من غير مهارة أساسية واقعة هو ${rec}، فهو نقطة بدايتك الحقيقية. ${mastered.some(l=>LEVELS.indexOf(l)>LEVELS.indexOf(rec))?'خد بالك: نتيجتك مش متسلسلة، فيه مستويات أعلى أحسن من مستويات أقل، فابدأ من الأقل اللي وقع منك وما تتخطاهوش.':'المستويات اللي قبله أتقنتها بمعيار الاختبار.'}`
+    :mastered.length?`— أول مستوى ما أتقنتوش بمعيار 6 من 9 من غير مهارة أساسية واقعة هو ${rec}، فهو نقطة بدايتك الحقيقية.`
     :'— ابدأ من الأساس وامشِ بالترتيب، وده طبيعي وصادق أحسن من مستوى عالي بالحظ.'}</p>
-   <p class="muted">ابدأ من وحدة 1 في ${rec} وامشِ بالترتيب لحد 12، وبعدها امتحان المستوى ثم المستوى اللي بعده. نتيجتك اتسجلت في لوحتك، والإجابات الصح باينة فوق كل سؤال للمراجعة.</p>
+   ${unattempted.length?`<p class="muted">المستويات ${unattempted.join('، ')} ما اتقاستش لأن الاختبار وقف بعد مستويين ما أتقنتهمش.</p>`:''}
+   <p class="muted">ابدأ من وحدة 1 في ${rec} وامشِ بالترتيب لحد 12، وبعدها امتحان المستوى ثم المستوى اللي بعده. نتيجتك اتسجلت في لوحتك، والإجابات الصح باينة فوق كل سؤال جاوبته للمراجعة.</p>
    <p><a class="btn gold" href="#/level/${rec}">افتح خطة ${rec} بالترتيب</a>
    <a class="btn ghost" href="#/plan/${rec}">اعمل خطة دراسة على قد وقتك</a></p></div>`;
    $('#qResult').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'});
-   if(first)addXP(20,'لاختبار المستوى');else addPracticeXP(5,'لاختبار المستوى')},
-  {exam:true,onProgress:(a,t)=>{const el=$('#pProgress');if(el)el.textContent=`جاوبت ${a} من ${t}`;
-    const bar=$('#pBar');if(bar){bar.style.width=Math.round(a/t*100)+'%';
-     bar.parentElement.setAttribute('aria-valuenow',String(Math.round(a/t*100)))}}});
-  const timer=setInterval(()=>{if(submitted){clearInterval(timer);return}
-   const left=Math.max(0,Math.ceil((end-Date.now())/1e3)),el=$('#pTimer'); /* stage296: no -1:-1 flash, no early submit */
+   if(first)addXP(20,'لاختبار المستوى');else addPracticeXP(5,'لاختبار المستوى')};
+  const runLevel=()=>{
+   const lv=LEVELS[li],ex=exAll.filter(e=>e.lv===lv);
+   main.innerHTML=`<h2 class="title">${icon('target','section-icon')} اختبار تحديد المستوى — ${lv}</h2>
+   <div class="exam-bar"><span id="pProgress">جاوبت 0 من ${ex.length} في ${lv}</span>
+   <span class="progress" role="progressbar" aria-label="تقدم الاختبار" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i id="pBar" style="width:0%"></i></span>
+   <strong id="pTimer" aria-label="الوقت المتبقي">50:00</strong></div>
+   <div id="qBox">${ex.map(exerciseHTML).join('')}</div>
+   <p><button class="btn gold big" id="submitP">سلّم مستوى ${lv}</button></p><div id="qResult"></div>`;
+   let levelDone=false;
+   const wired=wireExercises($('#qBox'),ex,(c,t,results)=>{
+    if(levelDone)return;levelDone=true;
+    attempted.push(lv);exDone.push(...ex);resultsAll.push(...results);
+    const L={c,t,skills:{}};
+    ex.forEach((e,i)=>{const k=e.skill||'vocab';L.skills[k]=L.skills[k]||{c:0,t:0};L.skills[k].t++;if(results[i])L.skills[k].c++});
+    const mastered=placementMastered(L);
+    if(!mastered)failed++;
+    li++;
+    const stop=failed>=2||li>=LEVELS.length||Date.now()>=end;
+    const btn=$('#submitP');
+    if(stop){btn.disabled=true;finishTest();return}
+    btn.textContent=`كمّل لمستوى ${LEVELS[li]}`;
+    btn.onclick=()=>runLevel();
+    $('#qResult').innerHTML=`<div class="card"><p>خلصت مستوى ${lv}: ${c}/${t}. ${mastered?'أتقنته بمعيار الاختبار.':'لسه محتاج شغل.'} راجع إجاباتك فوق، وبعدين كمّل.</p></div>`;
+    btn.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'center'});
+   },{exam:true,onProgress:(a,t)=>{const el=$('#pProgress');if(el)el.textContent=`جاوبت ${a} من ${t} في ${lv}`;
+     const bar=$('#pBar');if(bar){bar.style.width=Math.round(a/t*100)+'%';
+      bar.parentElement.setAttribute('aria-valuenow',String(Math.round(a/t*100)))}}});
+   $('#submitP').onclick=()=>{
+    const a=wired.answered();
+    if(a<ex.length&&!confirm(siteLang==='en'?`You still have ${ex.length-a} unanswered question(s) in ${lv}. Submit anyway? Unanswered questions count as wrong.`:`لسه ما جاوبتش على ${ex.length-a} سؤال في ${lv}. تسلّم كده؟ اللي ما اتجاوبش هيتحسب غلط.`))return;
+    wired.finishAll()};
+   window._placeWired=wired;
+  };
+  timer=setInterval(()=>{
+   const left=Math.max(0,Math.ceil((end-Date.now())/1e3)),el=$('#pTimer');
    if(el)el.textContent=String(Math.floor(left/60)).padStart(2,'0')+':'+String(left%60).padStart(2,'0');
-   if(left<=0){clearInterval(timer);toast('خلص الوقت — اتسلّم الاختبار تلقائيًا');wired.finishAll()}},1000);
+   if(left<=0){clearInterval(timer);toast('خلص الوقت — اتسلّم الاختبار تلقائيًا');
+    if(window._placeWired)window._placeWired.finishAll()}},1000);
   onRouteCleanup(()=>clearInterval(timer));
-  $('#submitP').onclick=()=>{
-   const a=wired.answered();
-   if(a<ex.length&&!confirm(siteLang==='en'?`You still have ${ex.length-a} unanswered question(s). Submit anyway? Unanswered questions count as wrong.`:`لسه ما جاوبتش على ${ex.length-a} سؤال. تسلّم كده؟ اللي ما اتجاوبش هيتحسب غلط.`))return;
-   wired.finishAll()}}}
+  runLevel()}}
 
 function viewTest(lv,id){id=+id;const u=D[lv]?.units.find(x=>x.id===id);if(!u)return view404();
  /* Stage326: unit test was 10 vocab+2 grammar, passable with 0 grammar.
@@ -2300,7 +2283,7 @@ function viewExam(lv){if(!D[lv])return view404();
   seenPrompt.add(pq);bespokePick.push(e)}
  for(const e of bespokePool){if(bespokePick.length>=4)break;
   if(!bespokePick.includes(e))bespokePick.push(e)}
- bespokePick.forEach(e=>ex.push({...e,lv,skill:'mixed',balanceOpts:true}));
+ bespokePick.forEach(e=>ex.push({...e,lv,skill:'mixed'}));
  while(ex.length<28)ex.push(grammarExercise(lv,usedG)); /* pool guard, keeps 28 */
  const prod=sample(D[lv].units,1)[0];
  const minutes={A1:25,A2:30,B1:35,B2:45,C1:50,C2:50}[lv];
@@ -4046,7 +4029,7 @@ function viewConjugation(){const verbs=Object.keys(VERBS);let tense='present';
  const playAll=async(forms,parts)=>{
   if(playing){stopChain();return}
   const tok=++playTok;playing=true;setAllBtn();
-  if(!window.MF_AUDIO_MAP)await loadLazy('audio');
+  if(!audioAllLoaded())await loadAudioMap(true);
   if(tok!==playTok||location.hash!=='#/conjugation')return;
   const step=i=>{
    if(tok!==playTok)return;
@@ -5237,9 +5220,8 @@ function viewProfile(){
    </div>
   </div>
   ${profileCertificatesHTML()}
-  <section class="card tt-edit"><h3 class="title">${icon('message','section-icon')} محادثاتي مع خريجو MF</h3>
-   <p class="muted">طلبات المحادثة والفيديو والمحادثات الموافق عليها كلها هنا. مافيش رسالة أو مكالمة بتبدأ إلا بموافقة الخريج.</p>
-   <p><a class="btn gold" href="#/messages">افتح محادثاتي</a></p></section>
+  <section class="card tt-edit"><h3 class="title">${icon('shield','section-icon')} التواصل المباشر مقفول</h3>
+   <p class="muted">المحادثة ومكالمات الفيديو بين الطلاب والخريجين مقفولة تمامًا في MF لحماية الطلاب الصغيرين. قسم «خريجو MF» للعرض والنصائح المثبتة بس، من غير أي تواصل.</p></section>
   ${graduateOptInHTML(verified)}
   <section class="card tt-edit">
    <h3 class="title">تعديل الملف الشخصي</h3>
@@ -5259,13 +5241,13 @@ function viewProfile(){
       :vstat==='approved'?'<p class="tt-verify-status">طلب التوثيق اتوافق عليه.</p><button type="button" class="btn gold" id="requestVerify">إكمال التوثيق</button>'
       :'<button type="button" class="btn gold" id="requestVerify">طلب توثيق</button>'}
     </div>`}
-   ${dev?'<div id="adminReports"><h3 class="title">بلاغات المحادثات</h3><p class="muted">بنحمّل البلاغات…</p></div><div id="adminVerify"><h3 class="title">طلبات التوثيق</h3><p class="muted">بنحمّل الطلبات…</p></div><div id="adminGrads"><h3 class="title">طلبات خريجو MF</h3><p class="muted">بنحمّل الطلبات…</p></div>':''}
+   ${dev?'<div id="adminVerify"><h3 class="title">طلبات التوثيق</h3><p class="muted">بنحمّل الطلبات…</p></div><div id="adminGrads"><h3 class="title">طلبات خريجو MF</h3><p class="muted">بنحمّل الطلبات…</p></div>':''}
    <p class="profile-actions"><button type="button" class="btn ghost profile-signout" id="profileSignOut">تسجيل الخروج</button></p>
   </section>
   ${dev?`<section class="card tt-edit dev-links-card" aria-label="روابط المطوّر">${devSocialsHTML()}</section>`:''}
   ${dev?'':`<section class="card tt-edit danger-zone">
    <h3 class="title">حذف الحساب</h3>
-   <p class="muted">حذف حسابك نهائي ومش بيتراجع: هيتمسح ملفك العام وتقدمك المتزامن وظهورك في «خريجو MF» وطلب التوثيق، وتقدمك المحفوظ على الجهاز ده. الرسائل اللي بعتها قبل كده هتفضل ظاهرة عند الطرف التاني — دي نسخته ومش بتتمسح بحذف حسابك. لو عايز تحتفظ بتقدمك، صدّره الأول من <a href="#/dashboard">لوحة التقدم</a>.</p>
+   <p class="muted">حذف حسابك نهائي ومش بيتراجع: هيتمسح ملفك العام وتقدمك المتزامن وظهورك في «خريجو MF» وطلب التوثيق، وتقدمك المحفوظ على الجهاز ده. لو عايز تحتفظ بتقدمك، صدّره الأول من <a href="#/dashboard">لوحة التقدم</a>.</p>
    <p class="profile-actions"><button type="button" class="btn ghost danger" id="deleteAccount">حذف حسابي نهائيًا</button></p>
   </section>`}
  </div>`;
@@ -5334,19 +5316,12 @@ function viewProfile(){
  if(dev&&A.listGraduateRequests){
   A.listGraduateRequests().then(list=>{
    const box=$('#adminGrads');if(!box)return;
-   const contactHTML=c=>{c=String(c||'').trim();if(!c)return 'من غير رابط تواصل';
-    /* only the https hosts publishGraduate accepts become links */
-    return /^https:\/\/(wa\.me|api\.whatsapp\.com|www\.instagram\.com|instagram\.com|t\.me|www\.tiktok\.com)\//.test(c)
-     ?`<a href="${esc(c)}" target="_blank" rel="noopener"><bdi dir="ltr">${esc(c)}</bdi></a>`
-     :`<bdi dir="ltr">${esc(c)}</bdi>`};
    box.innerHTML='<h3 class="title">طلبات خريجو MF</h3>'+(list.length?list.map(r=>
     `<div class="tt-request">${profileAvatarHTML(r.photo,r.name,'tt-request-ava')}
      <span style="${adminMetaStyle}"><strong>${esc(r.name)}</strong><br>
-      <small>${esc(r.level)} · ${r.pct}٪ · UID: <bdi dir="ltr">${adminProfileLink(r.uid)}</bdi>${r.updatedAt?' · '+adminDate(r.updatedAt):''}<br>
-      النبذة: ${esc(r.bio||'من غير نبذة')}<br>
-      التواصل: ${contactHTML(r.contact)}<br>
-      يقبل محادثة: ${r.acceptChat===false?'لا':'أيوه'} · يقبل فيديو: ${r.acceptVideo===false?'لا':'أيوه'}${r.tip?'<br>نصيحة للطلاب: '+esc(r.tip):''}<br>
-      <strong>تنبيه:</strong> المستوى والنسبة جايين من جهاز المستخدم ومش متوثقين من الخادم — راجع ملفه بنفسك قبل الموافقة.</small>
+      <small>${esc(r.level)} · UID: <bdi dir="ltr">${adminProfileLink(r.uid)}</bdi>${r.updatedAt?' · '+adminDate(r.updatedAt):''}<br>
+      النبذة: ${esc(r.bio||'من غير نبذة')}${r.tip?'<br>نصيحة للطلاب: '+esc(r.tip):''}<br>
+      <strong>تنبيه:</strong> المستوى جاي من جهاز المستخدم ومش متوثق من الخادم، ومفيش نسبة معروضة كإثبات — راجع ملفه بنفسك قبل الموافقة.</small>
       <label class="grad-consent"><input type="checkbox" class="tt-reviewed" data-uid="${esc(r.uid)}"> راجعت ملفه بنفسي واتأكدت قبل الموافقة</label></span>
      <span class="tt-request-actions">
       <button type="button" class="btn gold tt-approve" data-uid="${esc(r.uid)}" disabled title="علّم على مراجعة الملف الأول">وافق كمرشد</button>
@@ -5369,23 +5344,6 @@ function viewProfile(){
      .catch(()=>{btn.disabled=false;btn.textContent='إلغاء الطلب';toast('الطلب ما اتلغاش، جرب تاني')})});
   }).catch(()=>{const box=$('#adminGrads');
    if(box)box.innerHTML='<h3 class="title">طلبات خريجو MF</h3><p class="muted">الطلبات ما اتحمّلتش. اتأكد إن قواعد Firestore الجديدة منشورة.</p>'})}
- if(dev&&A.listReports){
-  A.listReports().then(list=>{
-   const box=$('#adminReports');if(!box)return;
-   const reasons={spam:'سبام',harassment:'مضايقة',inappropriate:'محتوى غير لائق',scam:'احتيال',other:'سبب آخر'};
-   box.innerHTML='<h3 class="title">بلاغات المحادثات</h3>'+(list.length?list.map(r=>
-    `<div class="tt-request"><span style="${adminMetaStyle}"><strong>${esc(reasons[r.reason]||r.reason)}</strong><br>
-      <small>${esc(r.details||'من غير تفاصيل')} · ${adminDate(r.createdAt)}<br>
-      المُبلِّغ: <bdi dir="ltr">${adminProfileLink(r.reporterUid)}</bdi><br>
-      المُبلَّغ عنه: <bdi dir="ltr">${adminProfileLink(r.reportedUid)}</bdi><br>
-      رقم الطلب (requestId): <bdi dir="ltr">${r.requestId?`<a href="#/messages/${esc(r.requestId)}">${esc(r.requestId)}</a>`:'—'}</bdi> · افتحه عشان تراجع المحادثة قبل ما تقفل البلاغ</small></span>
-     <span class="tt-request-actions"><button type="button" class="btn gold tt-resolve" data-id="${esc(r.id)}">تمت المراجعة</button></span></div>`).join('')
-    :'<p class="muted">مافيش بلاغات مستنية.</p>');
-   box.querySelectorAll('.tt-resolve').forEach(btn=>btn.onclick=()=>{
-    btn.disabled=true;A.resolveReport(btn.dataset.id).then(()=>router())
-     .catch(()=>{btn.disabled=false;toast('البلاغ ما اتقفلش، جرب تاني')})});
-  }).catch(()=>{const box=$('#adminReports');
-   if(box)box.innerHTML='<h3 class="title">بلاغات المحادثات</h3><p class="muted">البلاغات ما اتحمّلتش. اتأكد إن قواعد Firestore الجديدة منشورة.</p>'})}
  const so=$('#profileSignOut');
  if(so)so.onclick=()=>{A.signOut();setTimeout(()=>{if(location.hash==='#/profile')router()},600)};
  const del=$('#deleteAccount');
@@ -5438,18 +5396,14 @@ function profileCertificatesHTML(){
 function graduateOptInHTML(verified){
  const top=highestCert(3); /* B2 index 3 */
  if(!top)return `<section class="card tt-edit"><h3 class="title">${icon('grad','section-icon')} خريجو MF</h3>
-  <p class="muted">لما توصل لمستوى B2 أو أعلى وتنجح في امتحانه، هتقدر تظهر في قسم «خريجو MF» عشان الطلاب الجداد يسألوك ويستفيدوا من خبرتك.</p>
+  <p class="muted">لما توصل لمستوى B2 أو أعلى وتنجح في امتحانه، هتقدر تظهر في قسم «خريجو MF» عشان الطلاب الجداد يستفيدوا من خبرتك ونصيحتك المثبتة.</p>
   <p><a class="btn ghost" href="#/graduates">شوف خريجو MF</a></p></section>`;
  return `<section class="card tt-edit" id="gradOptIn"><h3 class="title">${icon('grad','section-icon')} خريجو MF</h3>
-  <p>أنت واصل لمستوى <strong dir="ltr">${top.lv}</strong> بنتيجة ${top.pct}٪. تقدر تطلب الظهور في قسم «خريجو MF» كمرشد للطلاب الجداد.</p>
+  <p>أنت واصل لمستوى <strong dir="ltr">${top.lv}</strong>. تقدر تطلب الظهور في قسم «خريجو MF» كمرشد للطلاب الجداد.</p>
   ${verified?'<p class="muted">حسابك موثّق. طلبك هيتراجع من الإدارة، وبعد الموافقة هتظهر بشارة «مرشد MF» ونصيحتك هتتثبت في كارتك.</p>':'<p class="muted"><strong>لازم حسابك يكون موثّق الأول</strong> عشان تطلب الظهور كخريج. اطلب التوثيق من تحت، وبعد ما يتوافق عليك ارجع هنا.</p>'}
-  <p class="muted">اللي هيظهر بس: اسمك وصورتك ومستواك ونتيجتك ونبذتك، ورابط تواصل تختاره أنت لو حبيت. إيميل حسابك مش هيظهر أبدًا، وتقدر تشيل نفسك في أي وقت.</p>
-  <label class="grad-contact-label" for="gradContact">رابط تواصل اختياري (واتساب أو إنستجرام أو تيليجرام أو تيك توك)</label>
-  <input id="gradContact" class="cert-name grad-contact" type="url" dir="ltr" maxlength="200" placeholder="https://wa.me/2010..." autocomplete="url" ${verified?'':'disabled'}>
+  <p class="muted">اللي هيظهر بس: اسمك وصورتك ومستواك ونبذتك ونصيحتك. مفيش محادثة ولا فيديو ولا روابط تواصل، وإيميل حسابك مش هيظهر أبدًا، وتقدر تشيل نفسك في أي وقت.</p>
   <label class="grad-contact-label" for="gradTip">نصيحة مثبتة للطلاب الجداد (اختياري)</label>
   <textarea id="gradTip" class="grad-tip" rows="2" maxlength="300" placeholder="أهم نصيحة من تجربتك في تعلم الفرنساوي…" ${verified?'':'disabled'}></textarea>
-  <label class="grad-consent"><input type="checkbox" id="gradAcceptChat" checked> أقبل طلبات محادثة جوه MF بعد موافقتي على كل طلب</label>
-  <label class="grad-consent"><input type="checkbox" id="gradAcceptVideo" checked> أقبل طلبات مكالمة فيديو جوه MF بعد موافقتي على كل طلب</label>
   <label class="grad-consent"><input type="checkbox" id="gradConsent" ${verified?'':'disabled'}> موافق أظهر في قسم «خريجو MF» بالبيانات دي، وأقدر ألغي ظهوري أي وقت</label>
   <p class="cert-actions"><button type="button" class="btn gold" id="gradPublish" ${verified?'':'disabled'}>ابعت طلب الظهور للإدارة</button>
   <button type="button" class="btn ghost" id="gradUnpublish" hidden>شيلني من خريجو MF</button>
@@ -5458,30 +5412,21 @@ function graduateOptInHTML(verified){
 function wireGraduateOptIn(A,bio){
  const box=$('#gradOptIn');if(!box||!A||!A.publishGraduate)return;
  const top=highestCert(3);if(!top)return;
- const pub=$('#gradPublish'),unpub=$('#gradUnpublish'),status=$('#gradStatus'),contact=$('#gradContact'),consent=$('#gradConsent'),tip=$('#gradTip'),acceptChat=$('#gradAcceptChat'),acceptVideo=$('#gradAcceptVideo');
+ const pub=$('#gradPublish'),unpub=$('#gradUnpublish'),status=$('#gradStatus'),consent=$('#gradConsent'),tip=$('#gradTip');
  const showListed=g=>{if(!g)return;
   /* a slow myGraduate() must not overwrite what the user just typed */
-  if(!contact.value)contact.value=g.contact||'';
   if(tip&&!tip.value)tip.value=g.tip||'';
-  if(acceptChat&&!acceptChat.dataset.dirty)acceptChat.checked=g.acceptChat!==false;
-  if(acceptVideo&&!acceptVideo.dataset.dirty)acceptVideo.checked=g.acceptVideo!==false;
   consent.checked=true;unpub.hidden=false;
   pub.textContent='حدّث طلبي';
   status.textContent=g.status==='approved'?'أنت ظاهر دلوقتي في «خريجو MF» كمرشد بمستوى '+g.level+'. أي تعديل هيحتاج موافقة الإدارة من جديد.'
    :'طلبك قيد مراجعة الإدارة. هتظهر في «خريجو MF» بعد الموافقة.'};
- [acceptChat,acceptVideo].forEach(x=>{if(x)x.addEventListener('change',()=>x.dataset.dirty='1')});
  if(A.myGraduate)A.myGraduate().then(showListed).catch(()=>{});
  pub.onclick=()=>{
   if(!consent.checked){toast('علّم على الموافقة الأول');consent.focus();return}
-  /* round-27: accepting chat/video or publishing an external
-     contact link is contact too — same 18+ declaration */
-  if((!acceptChat||acceptChat.checked||!acceptVideo||acceptVideo.checked
-      ||contact.value.trim())&&!ensureAgeConsent()){
-   toast('قبول المحادثة أو الفيديو أو نشر رابط تواصل لمن عمره 18 سنة أو أكثر فقط');return}
   pub.disabled=true;const old=pub.textContent;pub.textContent='بيتنشر…';
-  A.publishGraduate({level:top.lv,pct:top.pct,bio:bio,contact:contact.value.trim(),tip:tip?tip.value.trim():'',acceptChat:!acceptChat||acceptChat.checked,acceptVideo:!acceptVideo||acceptVideo.checked})
+  A.publishGraduate({level:top.lv,bio:bio,tip:tip?tip.value.trim():''})
    .then(g=>{showListed(g)})
-   .catch(e=>toast(e&&e.message==='not-verified'?'لازم حسابك يكون موثّق الأول':e&&e.message==='contact'?'رابط التواصل لازم يكون واتساب أو إنستجرام أو تيليجرام أو تيك توك ويبدأ بـ https':'ما اتنشرش، اتأكد إن قواعد Firestore الجديدة منشورة وجرب تاني'))
+   .catch(e=>toast(e&&e.message==='not-verified'?'لازم حسابك يكون موثّق الأول':'ما اتنشرش، اتأكد إن قواعد Firestore الجديدة منشورة وجرب تاني'))
    .finally(()=>{pub.disabled=false;if(pub.textContent==='بيتنشر…')pub.textContent=old})};
  unpub.onclick=()=>{
   if(!confirm(siteLang==='en'?'Remove yourself from the MF Graduates section? Your details will be removed from the section immediately.':'تشيل نفسك من قسم «خريجو MF»؟ بياناتك هتتشال من القسم فورًا.'))return;
@@ -5490,43 +5435,12 @@ function wireGraduateOptIn(A,bio){
    status.textContent='اتشلت من «خريجو MF». تقدر ترجع تظهر أي وقت بموافقتك.'})
    .catch(()=>toast('ما اتشالش، جرب تاني')).finally(()=>{unpub.disabled=false})};
 }
-/* Stage 140: graduate contact is request-first. Ready messaging
-   pattern (inbox list + conversation pane + bubbles + composer),
-   adapted to MF identity. Chat/video unlock only after the graduate
-   approves; block/report live in every conversation. */
-function contactOther(c,uid){
- const grad=c.graduateUid!==uid;
- return{name:grad?c.graduateName:c.requesterName,
-  photo:grad?c.graduatePhoto:c.requesterPhoto,
-  uid:grad?c.graduateUid:c.requesterUid,role:grad?'مرشد MF':'طالب MF'}}
-function contactStatusAr(c,uid){
- if(c.status==='pending')return c.graduateUid===uid?'طلب جديد مستني موافقتك':'مستني موافقة الخريج';
- return{approved:c.type==='video'?'مكالمة فيديو موافق عليها':'محادثة مفتوحة',
-  rejected:'الطلب اترفض',cancelled:'الطلب اتلغى',blocked:'محادثة محظورة',ended:'المحادثة انتهت'}[c.status]||c.status}
-/* Round-15 unread: a conversation is unread when the other side's
-   last message is newer than my read stamp; an incoming pending
-   request counts too. Legacy contacts without stamps are read. */
-function contactUnread(c,uid){
- if(c.status==='pending'&&c.graduateUid===uid)return true;
- /* Round-17: cap a (poisoned/legacy) future lastMessageAt — with a
-    far-future stamp the read marker (now) could never catch up and
-    the conversation stayed unread forever. Rules now bound it too. */
- return c.status==='approved'&&!!c.lastMessageBy&&c.lastMessageBy!==uid
-  &&Math.min(c.lastMessageAt||0,Date.now()+300000)>((c.readBy||{})[uid]||0)}
-/* Report fix (age safeguard): chat/video contact needs an explicit
-   18+ only declaration (new key ageConsent18, so anyone who agreed
-   under the old parental-consent wording is asked again). */
-function ageConsentOK(){return store.get('ageConsent18',false)===true}
-function ensureAgeConsent(){
- if(ageConsentOK())return true;
- const ok=confirm(siteLang==='en'?'Chat and video contact is only for people aged 18 or over.\n\nBy pressing OK you declare that you are 18 or over. If you are under 18, press Cancel and keep learning in the lessons.':'التواصل بالمحادثة أو الفيديو متاح فقط لمن عمره 18 سنة أو أكثر.\n\nبالضغط على «موافق» أنت بتقر إن عمرك 18 سنة أو أكثر. لو عمرك أقل من 18، اضغط «إلغاء» وكمّل تعلمك في الدروس عادي.');
- if(ok)store.set('ageConsent18',true);
- return ok}
+/* Stage330: chat/video contact disabled completely (child safety).
+   Graduates section is display-only: name/photo/level/bio/pinned tip.
+   No ask buttons, no external contact links, no messages route UI. */
 function viewGraduates(){
  main.innerHTML=`<h2 class="title">${icon('grad','section-icon')} خريجو MF</h2>
- <p class="muted">مرشدون موثّقون بمستوى B2 أو أعلى على MF، راجعت الإدارة طلباتهم ووافقت على ظهورهم هنا. التواصل لمن عمره 18 سنة أو أكثر: ابعت طلب محادثة أو مكالمة فيديو، والخريج يوافق أو يرفض قبل ما أي تواصل يبدأ.</p>
- <p class="cert-actions"><a class="btn gold" href="#/messages">${icon('message')} محادثاتي وطلباتي</a></p>
- <section class="card contact-request" id="contactRequest" hidden aria-live="polite"></section>
+ <p class="muted">مرشدون موثّقون بمستوى B2 أو أعلى على MF، راجعت الإدارة طلباتهم ووافقت على ظهورهم هنا. القسم للعرض والنصائح المثبتة بس: المحادثة ومكالمات الفيديو والتواصل المباشر مقفولة تمامًا لحماية الطلاب الصغيرين.</p>
  <div id="gradList" role="status"><p class="muted">بنحمّل الخريجين…</p></div>`;
  const A=window.MF_AUTH,box=()=>$('#gradList');
  const empty=(msg,failed)=>{const b=box();if(b&&location.hash==='#/graduates'){
@@ -5545,389 +5459,22 @@ function viewGraduates(){
      <p><span class="mentor-pill">${icon('grad')} مرشد MF</span></p>
      ${g.tip?`<blockquote class="grad-tip-box"><strong>نصيحة مثبتة:</strong> ${esc(g.tip)}</blockquote>`:''}
      ${g.bio?`<p class="muted grad-bio">${esc(g.bio)}</p>`:''}
-     ${g.contact&&/^https:\/\/(wa\.me|api\.whatsapp\.com|www\.instagram\.com|instagram\.com|t\.me|www\.tiktok\.com)\//.test(g.contact)?`<p><a class="btn ghost grad-contact-link" href="${esc(g.contact)}" target="_blank" rel="noopener noreferrer">رابط تواصل الخريج</a></p>`:''}
      <p class="cert-actions"><a class="btn ghost" href="#/u/${esc(g.uid)}">ملفه</a>
-     ${me&&me.uid===g.uid?'<span class="pill">ده أنت</span>':`
-     <button type="button" class="btn gold grad-ask" data-type="chat" data-uid="${esc(g.uid)}" ${g.acceptChat===false?'disabled title="الخريج مش بيقبل محادثات دلوقتي"':''}>${icon('message')} اطلب محادثة</button>
-     <button type="button" class="btn ghost grad-ask" data-type="video" data-uid="${esc(g.uid)}" ${g.acceptVideo===false?'disabled title="الخريج مش بيقبل مكالمات فيديو دلوقتي"':''}>${icon('video')} اطلب فيديو</button>`}</p>
-    </article>`).join('')}</div>`;
-   /* round-27: the external contact link must not bypass the 18+
-      declaration that in-site chat/video require */
-   box().querySelectorAll('.grad-contact-link').forEach(a=>a.onclick=e=>{
-    if(!ensureAgeConsent()){e.preventDefault();
-     toast('التواصل مع الخريجين لمن عمره 18 سنة أو أكثر فقط')}});
-   box().querySelectorAll('.grad-ask').forEach(btn=>btn.onclick=()=>{
-    const g=list.find(x=>x.uid===btn.dataset.uid);if(!g)return;
-    const u=A.user&&A.user();
-    if(!u){toast('سجّل دخولك الأول عشان تبعت طلب');A.open&&A.open();return}
-    const panel=$('#contactRequest'),type=btn.dataset.type;
-    panel.hidden=false;
-    panel.innerHTML=`<h3 class="title">${icon(type==='video'?'video':'message','section-icon')} طلب ${type==='video'?'مكالمة فيديو':'محادثة'} مع ${esc(g.name)}</h3>
-     <p class="muted">الطلب هيوصل للخريج، ومافيش ${type==='video'?'مكالمة':'رسائل'} هتبدأ إلا لو وافق. اكتب تعريف قصير وسؤالك.</p>
-     <label class="grad-contact-label" for="contactIntro">رسالة التعريف</label>
-     <textarea id="contactIntro" class="grad-tip" rows="3" maxlength="500" placeholder="أهلًا، أنا بتعلم فرنساوي وعايز أسألك عن…"></textarea>
-     <label class="grad-consent"><input type="checkbox" id="contactAgeConsent" ${ageConsentOK()?'checked':''}> عمري 18 سنة أو أكثر</label>
-     <p class="cert-actions"><button type="button" class="btn gold" id="contactSend">${icon('send')} ابعت الطلب</button>
-     <button type="button" class="btn ghost" id="contactCancel">إلغاء</button></p>`;
-    panel.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'center'});
-    $('#contactCancel').onclick=()=>{panel.hidden=true;panel.innerHTML=''};
-    $('#contactSend').onclick=async()=>{
-     if(!$('#contactAgeConsent').checked){toast('المحادثة والفيديو لمن عمره 18 سنة أو أكثر فقط');$('#contactAgeConsent').focus();return}
-     store.set('ageConsent18',true);
-     const send=$('#contactSend');send.disabled=true;send.textContent='بيتبعت…';
-     try{
-      const existing=await new Promise((resolve,reject)=>{
-       let done=false;const un=A.watchContacts(cs=>{if(done)return;done=true;un&&un();resolve(cs)},
-        e=>{if(!done){done=true;un&&un();reject(e)}});
-       setTimeout(()=>{if(!done){done=true;un&&un();reject(new Error('timeout'))}},5000)});
-      const dup=existing.find(c=>c.graduateUid===g.uid&&c.type===type&&['pending','approved'].includes(c.status));
-      if(dup){toast('عندك طلب أو محادثة مفتوحة مع الخريج ده');location.hash='#/messages/'+dup.id;return}
-      const req=await A.requestContact(g,type,$('#contactIntro').value);
-      location.hash='#/messages/'+req.id;
-     }catch(e){send.disabled=false;send.textContent='ابعت الطلب';
-      toast('الطلب ما اتبعتش. اتأكد إن قواعد Firestore الجديدة منشورة وجرب تاني')}};
-   });
-  })
+     ${me&&me.uid===g.uid?'<span class="pill">ده أنت</span>':''}</p>
+    </article>`).join('')}</div>`})
   .catch(()=>empty('شكل الاتصال قطع. تقدمك ودروسك شغالين عادي، وحاول تاني لما النت يرجع.',true));
 }
-
-function viewMessages(selectedId){
- const A=window.MF_AUTH,u=A&&A.user();
- if(!u){
-  const waiting=beginAuthWait('#/messages');
-  main.innerHTML=`<h2 class="title">${icon('message','section-icon')} محادثاتي</h2>
-  <div class="card profile-card profile-empty">
-   <span class="profile-ava profile-ava-empty" aria-hidden="true">${icon('message')}</span>
-   <p role="status">${waiting?(siteLang==='en'?'Opening your account…':'بنفتح حسابك… ثواني ويظهر.'):signedFlag()?AUTH_DOWN+'حاول لما الاتصال يرجع.':'سجّل دخولك عشان تشوف طلبات المحادثة والفيديو مع خريجو MF وترد عليها.'}</p>
-   ${waiting?'':'<p><button type="button" class="btn gold" id="messagesLogin">تسجيل الدخول</button></p>'}</div>`;
-  const b=$('#messagesLogin');if(b)b.onclick=()=>A&&A.open();
-  waitForAuth(A,'#/messages');return}
- main.innerHTML=`<h2 class="title">${icon('message','section-icon')} محادثاتي</h2>
- <p class="muted">طلبات خريجو MF والمحادثات الموافق عليها. أي محادثة أو مكالمة بتبدأ بموافقة الخريج، وتقدر تحظر أو تبلّغ في أي وقت.</p>
- <div class="msg-shell${selectedId?' has-detail':''}">
-  <aside class="msg-list card" aria-label="قائمة المحادثات">
-   <div class="msg-list-head"><strong id="msgListHead">الطلبات والمحادثات</strong><a class="btn small ghost" href="#/graduates">خريجو MF</a></div>
-   <div id="msgList" role="status"><p class="muted">بنحمّل…</p></div>
-  </aside>
-  <section class="msg-detail card" id="msgDetail" aria-label="المحادثة">
-   <div class="msg-empty">${icon('message')}<p>${selectedId?'بنفتح المحادثة…':'اختار طلب أو محادثة من القائمة.'}</p></div>
-  </section>
- </div>`;
- let contacts=[],selected=null,detailSig='',msgUnsub=null,signalUnsub=null,detailFor='',stageObs=null;
- let adminContact=null,adminFetchFor=''; /* round-27 report review */
- let pc=null,localStream=null,sessionId='',incoming=null,pendingIce=[],callState='idle',callGen=0;const endedSessions=new Set();
- /* Round-24 call fixes: answering never left 'calling', so the 45s
-    ring timer killed CONNECTED outgoing calls; joining had no
-    timeout; ICE arriving before its offer (clock skew/glare) was
-    dropped; a second offer during a call rang forever. callGen
-    invalidates stale async start/join attempts (glare, navigate). */
- const listEl=()=>$('#msgList'),detailEl=()=>$('#msgDetail');
- const fmtTime=t=>Number.isFinite(+t)&&+t>0?new Date(+t).toLocaleString(siteLang==='en'?'en-GB':'ar-EG',{day:'numeric',month:'short',hour:'numeric',minute:'2-digit'}):'';
- function cleanupCall(sendEnd,targetId){
-  callGen++;
-  const tid=targetId||(selected&&selected.id);
-  if(sendEnd&&tid&&sessionId&&A.sendSignal)
-   A.sendSignal(tid,sessionId,'end',{}).catch(()=>{});
-  if(localStream)localStream.getTracks().forEach(t=>t.stop());
-  if(pc)pc.close();
-  pc=null;localStream=null;sessionId='';incoming=null;pendingIce=[];callState='idle';
-  const stage=$('#callStage');if(stage)stage.hidden=true;
-  const inc=$('#incomingCall');if(inc)inc.hidden=true;
-  const join=$('#callJoin');if(join){join.disabled=false;join.textContent='رد على المكالمة'}
-  const start=$('#callStart');if(start){start.disabled=false;start.innerHTML=icon('video')+' ابدأ مكالمة فيديو'}
- }
- async function drainIce(sid){
-  const mine=pendingIce.filter(x=>x.sid===sid);
-  pendingIce=pendingIce.filter(x=>x.sid!==sid);
-  for(const x of mine)await pc.addIceCandidate(new RTCIceCandidate(x.c)).catch(()=>{})}
- onRouteCleanup(()=>{cleanupCall(true);if(msgUnsub)msgUnsub();if(signalUnsub)signalUnsub()});
- function renderList(){
-  const el=listEl();if(!el)return;
-  if(!contacts.length){el.innerHTML=`<div class="msg-empty">${icon('users')}<p>لسه مافيش طلبات. شوف خريجو MF وابعت طلب محادثة أو فيديو.</p><a class="btn gold" href="#/graduates">شوف الخريجين</a></div>`;return}
-  /* Round-15 order: requests waiting on me first, then unread, then
-     the rest by last activity (watchContacts already sorts by it). */
-  const rank=c=>(c.status==='pending'&&c.graduateUid===u.uid)?0
-   :contactUnread(c,u.uid)?1:2;
-  const ordered=[...contacts].sort((a,b)=>rank(a)-rank(b));
-  const unreadN=contacts.filter(c=>contactUnread(c,u.uid)).length;
-  const head=$('#msgListHead');
-  if(head)head.textContent='الطلبات والمحادثات'+(unreadN?` (${unreadN} غير مقروءة)`:'');
-  el.innerHTML=ordered.map(c=>{const o=contactOther(c,u.uid);
-   const unread=contactUnread(c,u.uid);
-   const preview=c.status==='approved'&&c.lastMessageText
-    ?`<small class="msg-preview">${c.lastMessageBy===u.uid?'أنت: ':''}${esc(c.lastMessageText)}</small>`:'';
-   return `<a class="msg-item${selected&&selected.id===c.id?' active':''}${unread?' unread':''}" href="#/messages/${esc(c.id)}" ${unread?'aria-label="'+esc(o.name)+' — غير مقروءة"':''}>
-    ${profileAvatarHTML(o.photo,o.name,'msg-ava')}
-    <span class="msg-item-main"><strong>${esc(o.name)}</strong>
-    <small>${icon(c.type==='video'?'video':'message')} ${esc(contactStatusAr(c,u.uid))}${c.lastMessageAt?' · '+esc(fmtTime(c.lastMessageAt)):''}</small>${preview}</span>
-    ${unread?'<span class="msg-dot" aria-hidden="true"></span>':''}
-   </a>`}).join('');
- }
- async function setupPeer(gen){
-  pc=new RTCPeerConnection({iceServers:[{urls:'stun:stun.l.google.com:19302'}]});
-  localStream.getTracks().forEach(t=>pc.addTrack(t,localStream));
-  pc.ontrack=e=>{if(gen!==callGen)return;callState='connected';
-   const v=$('#remoteVideo');if(v&&e.streams[0])v.srcObject=e.streams[0];
-   const st=$('#callStatus');if(st)st.textContent='المكالمة شغالة'};
-  pc.onicecandidate=e=>{if(e.candidate&&selected&&sessionId&&gen===callGen)
-   A.sendSignal(selected.id,sessionId,'ice',e.candidate.toJSON()).catch(()=>{})};
-  pc.onconnectionstatechange=()=>{
-   const st=$('#callStatus');if(!st||!pc||gen!==callGen)return;
-   if(pc.connectionState==='connected'){callState='connected';st.textContent='المكالمة شغالة'}
-   else if(['failed','disconnected'].includes(pc.connectionState))
-    st.textContent='الاتصال ضعف أو قطع — بعض شبكات الموبايل بتمنع مكالمات الفيديو المباشرة. جرّب واي فاي أو شبكة تانية، أو كمّلوا بالمحادثة الكتابية.'};
- }
- const mediaErr=e=>!e?'':e.name==='NotAllowedError'||e.name==='SecurityError'?'اسمح بالكاميرا والميكروفون وحاول تاني':e.name==='NotFoundError'||e.name==='OverconstrainedError'?'مفيش كاميرا أو ميكروفون على الجهاز ده':e.name==='NotReadableError'?'الكاميرا/الميكروفون مستخدم في تطبيق تاني — اقفله وحاول':'';
- async function getMedia(gen){
-  if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia)
-   throw new Error('المتصفح ده مش بيدعم مكالمات الفيديو');
-  const stream=await navigator.mediaDevices.getUserMedia({video:true,audio:true});
-  if(gen!==callGen||!location.hash.startsWith('#/messages')){
-   stream.getTracks().forEach(t=>t.stop());throw new Error('left')}
-  localStream=stream;
-  const stage=$('#callStage');if(stage)stage.hidden=false;
-  const lv=$('#localVideo');if(lv)lv.srcObject=localStream;
- }
- async function startCall(){
-  if(!ensureAgeConsent()){toast('مكالمة الفيديو لمن عمره 18 سنة أو أكثر فقط');return}
-  if(callState!=='idle')return;
-  if(!selected||selected.status!=='approved'||selected.type!=='video')return;
-  const btn=$('#callStart');if(btn){btn.disabled=true;btn.textContent='بنجهّز الكاميرا…'}
-  const callFor=selected.id,gen=++callGen;
-  try{
-   sessionId='s'+Date.now().toString(36)+Math.random().toString(36).slice(2,10);
-   callState='calling';await getMedia(gen);
-   if(gen!==callGen||!selected||selected.id!==callFor)throw new Error('left');
-   await setupPeer(gen);
-   const offer=await pc.createOffer();await pc.setLocalDescription(offer);
-   if(gen!==callGen)throw new Error('left');
-   await A.sendSignal(selected.id,sessionId,'offer',offer);
-   const st=$('#callStatus');if(st)st.textContent='بنرن على الطرف التاني… خليه يفتح المحادثة دي ويوافق على المكالمة.';
-   const ringSession=sessionId;setTimeout(()=>{if(callState==='calling'&&sessionId===ringSession&&gen===callGen){
-    cleanupCall(true);toast('مافيش رد على المكالمة')}},45000);
-  }catch(e){if(gen!==callGen||(e&&e.message==='left'))return;
-   cleanupCall(false);toast(mediaErr(e)||'المكالمة ما بدأتش — جرّب واي فاي أو شبكة تانية، أو المحادثة الكتابية')}
- }
- async function joinCall(){
-  if(!ensureAgeConsent()){toast('مكالمة الفيديو لمن عمره 18 سنة أو أكثر فقط');return}
-  if(callState!=='idle'&&callState!=='calling')return;
-  if(!incoming||!selected)return;
-  const btn=$('#callJoin');if(btn){btn.disabled=true;btn.textContent='بنوصل…'}
-  const callFor=selected.id,gen=++callGen,offer=incoming;
-  try{
-   sessionId=offer.sessionId;callState='joining';
-   await getMedia(gen);
-   if(gen!==callGen||!selected||selected.id!==callFor)throw new Error('left');
-   await setupPeer(gen);
-   await pc.setRemoteDescription(new RTCSessionDescription(offer.payload));
-   await drainIce(sessionId);
-   const answer=await pc.createAnswer();await pc.setLocalDescription(answer);
-   if(gen!==callGen)throw new Error('left');
-   await A.sendSignal(selected.id,sessionId,'answer',answer);
-   incoming=null;const b=$('#incomingCall');if(b)b.hidden=true;
-   const st=$('#callStatus');if(st)st.textContent='بنوصل المكالمة…';
-   const joinSession=sessionId;setTimeout(()=>{if(callState==='joining'&&sessionId===joinSession&&gen===callGen){
-    cleanupCall(true);toast('المكالمة ما اتوصلتش — جرّب واي فاي أو شبكة تانية، أو المحادثة الكتابية')}},45000);
-  }catch(e){if(gen!==callGen||(e&&e.message==='left'))return;
-   const denied=mediaErr(e);cleanupCall(false);
-    /* Permission denial happened before joining: restore the ringing
-       offer so allowing camera/mic and tapping answer again works —
-       cleanupCall used to discard it and the caller rang into void. */
-    if(denied){incoming=offer;
-     $('#incomingCall').hidden=false}
-   toast(denied||'المكالمة ما اتوصلتش، جرب تاني')}
- }
- async function onSignal(sig){
-  if(!selected||sig.createdAt<Date.now()-10*60*1000||sig.createdAt>Date.now()+5*60*1000)return; /* future-dated signal = phantom call on every visit */
-  if(sig.kind==='offer'&&!endedSessions.has(sig.sessionId)&&sig.sessionId!==sessionId){
-   if(callState==='calling'){
-    if(u.uid<sig.senderUid){cleanupCall(false);incoming=sig;joinCall()}return}
-   if(callState==='idle'){
-    incoming=sig;const b=$('#incomingCall');if(b)b.hidden=false;
-    const st=$('#callStatus');if(st)st.textContent='في مكالمة فيديو واردة.';return}
-   /* busy in another call: decline at once instead of ringing out */
-   endedSessions.add(sig.sessionId);
-   A.sendSignal(selected.id,sig.sessionId,'end',{}).catch(()=>{});return}
-  if(sig.kind==='answer'&&pc&&sig.sessionId===sessionId){
-   await pc.setRemoteDescription(new RTCSessionDescription(sig.payload)).catch(()=>{});
-   callState='connected'; /* peer accepted: ring timer must not kill it */
-   await drainIce(sessionId);
-  }else if(sig.kind==='ice'){
-   if(endedSessions.has(sig.sessionId))return;
-   if(pc&&pc.remoteDescription&&sig.sessionId===sessionId)
-    await pc.addIceCandidate(new RTCIceCandidate(sig.payload)).catch(()=>{});
-   else if(pendingIce.length<100)pendingIce.push({sid:sig.sessionId,c:sig.payload});
-  }else if(sig.kind==='end'){
-   endedSessions.add(sig.sessionId);
-   pendingIce=pendingIce.filter(x=>x.sid!==sig.sessionId);
-   if(incoming&&sig.sessionId===incoming.sessionId){incoming=null;const b=$('#incomingCall');if(b)b.hidden=true}
-   if(sig.sessionId===sessionId){cleanupCall(false);toast('المكالمة انتهت')}
-  }
- }
- function renderDetail(c){
-  const el=detailEl();if(!el)return;
-  /* round-18: a draft typed for one conversation must never appear
-     (and be sendable) in another */
-  const draft=c&&detailFor===c.id?($('#msgInput')||{}).value||'':'';detailFor=c?c.id:'';
-  if(!c){el.innerHTML=`<div class="msg-empty">${icon('message')}<p>اختار طلب أو محادثة من القائمة.</p></div>`;return}
-  const o=contactOther(c,u.uid),incomingReq=c.status==='pending'&&c.graduateUid===u.uid;
-  /* round-27: admin opening a reported conversation they are not
-     part of gets a read-only review — no composer/call/block/
-     report-as-participant (rules deny those writes anyway, and
-     the call box would open the camera before failing) */
-  const readOnly=!(c.participants||[]).includes(u.uid);
-  el.innerHTML=`
-   <header class="msg-head">
-    ${profileAvatarHTML(o.photo,o.name,'msg-ava')}
-    <span class="msg-head-main"><strong>${readOnly?esc(c.requesterName||'طالب MF')+' ↔ '+esc(c.graduateName||'خريج MF'):esc(o.name)}</strong><small>${readOnly?'مراجعة إدارة · للقراءة فقط':esc(o.role)} · ${esc(contactStatusAr(c,u.uid))}</small></span>
-    ${readOnly?'':`<span class="msg-head-actions">
-     <button type="button" class="btn ghost msg-safety-btn msg-report-btn" id="msgReport">${icon('flag')} إبلاغ</button>
-     <button type="button" class="btn ghost danger msg-safety-btn msg-block-btn" id="msgBlock">${icon('ban')} حظر</button>
-    </span>`}
-   </header>
-   <form class="msg-report" id="reportForm" hidden>
-    <label>سبب البلاغ <select id="reportReason">
-     <option value="spam">سبام</option><option value="harassment">مضايقة</option>
-     <option value="inappropriate">محتوى غير لائق</option><option value="scam">احتيال</option>
-     <option value="other">سبب آخر</option></select></label>
-    <textarea id="reportDetails" rows="2" maxlength="1000" aria-label="تفاصيل البلاغ (اختياري)" placeholder="تفاصيل تساعد الإدارة (اختياري)"></textarea>
-    <p class="cert-actions"><button type="submit" class="btn gold">ابعت البلاغ للإدارة</button>
-    <button type="button" class="btn ghost" id="reportCancel">إلغاء</button></p>
-   </form>
-   ${c.intro?`<div class="msg-intro"><strong>رسالة الطلب:</strong> ${esc(c.intro)}</div>`:''}
-   ${incomingReq?`<div class="msg-decide">
-     <p><strong>طلب ${c.type==='video'?'مكالمة فيديو':'محادثة'} جديد.</strong> لو وافقت هيتفتح التواصل جوه MF، ولو رفضت مش هيوصلك منه حاجة.</p>
-     <p class="cert-actions"><button type="button" class="btn gold" id="contactApprove">أوافق</button>
-     <button type="button" class="btn ghost" id="contactReject">أرفض الطلب</button></p></div>`:''}
-   ${c.status==='pending'&&c.requesterUid===u.uid?`<div class="msg-decide"><p>طلبك مستني موافقة الخريج.</p>
-     <p class="cert-actions"><button type="button" class="btn ghost" id="contactCancelReq">إلغاء الطلب</button></p></div>`:''}
-   ${!readOnly&&c.status==='approved'&&c.type==='video'?`<section class="call-box">
-     <div class="call-stage" id="callStage" hidden>
-      <video id="remoteVideo" autoplay playsinline aria-label="فيديو الطرف التاني"></video>
-      <video id="localVideo" autoplay muted playsinline aria-label="فيديوك"></video>
-     </div>
-     <p class="call-status" id="callStatus" role="status">مكالمة الفيديو موافق عليها. ابدأ لما تكون جاهز، والطرف التاني يوافق من نفس المحادثة. لو ما اتوصلتش على شبكة موبايل، جرّب واي فاي أو كمّلوا كتابة.</p>
-     <div class="incoming-call" id="incomingCall" hidden>
-      <strong>${icon('video')} مكالمة فيديو واردة</strong>
-      <span><button type="button" class="btn gold" id="callJoin">رد على المكالمة</button>
-      <button type="button" class="btn ghost" id="callDecline">مش دلوقتي</button></span>
-     </div>
-     <p class="cert-actions"><button type="button" class="btn gold" id="callStart">${icon('video')} ابدأ مكالمة فيديو</button>
-     <button type="button" class="btn ghost" id="callMute" hidden>كتم الصوت</button>
-     <button type="button" class="btn ghost" id="callCam" hidden>إيقاف الكاميرا</button>
-     <button type="button" class="btn ghost danger" id="callEnd" hidden>إنهاء المكالمة</button></p>
-    </section>`:''}
-   <div class="msg-thread" id="msgThread" aria-live="polite">
-    <p class="muted">${c.status!=='pending'||readOnly?'بنحمّل الرسائل…':'الرسائل هتتفتح بعد موافقة الخريج.'}</p>
-   </div>
-   ${!readOnly&&c.status==='approved'?`<form class="msg-composer" id="msgComposer">
-     <textarea id="msgInput" rows="1" maxlength="1000" placeholder="اكتب رسالتك…" aria-label="رسالتك">${esc(draft)}</textarea>
-     <button type="submit" class="btn gold" aria-label="ابعت">${icon('send')}</button>
-    </form>`:''}`;
-  const decide=(id,status)=>{const b=$(id);if(b)b.onclick=()=>{
-   if(status==='approved'&&!ensureAgeConsent()){toast('الموافقة على التواصل لمن عمره 18 سنة أو أكثر فقط');return}
-   b.disabled=true;A.decideContact(c.id,status).catch(()=>{b.disabled=false;
-    toast('القرار ما اتحفظش. اتأكد إن قواعد Firestore الجديدة منشورة')})}};
-  decide('#contactApprove','approved');decide('#contactReject','rejected');
-  decide('#contactCancelReq','cancelled');
-  const block=$('#msgBlock');
-  if(block)block.onclick=()=>{
-   if(!confirm(siteLang==='en'?'Block “'+o.name+'”? The chat will close and they will not be able to send you more requests.':'تحظر «'+o.name+'»؟ المحادثة هتتقفل ومش هيقدر يبعتلك طلبات تانية.'))return;
-   cleanupCall(true);block.disabled=true;
-   A.blockUser(o.uid,c.id).catch(()=>{block.disabled=false;toast('الحظر ما تمش، جرب تاني')})};
-  const report=$('#msgReport'),form=$('#reportForm');
-  if(report&&form)report.onclick=()=>{form.hidden=!form.hidden};
-  const rc=$('#reportCancel');if(rc)rc.onclick=()=>{form.hidden=true};
-  if(form)form.onsubmit=e=>{e.preventDefault();
-   const sb=form.querySelector('[type=submit]');if(sb&&sb.disabled)return;
-   if(sb)sb.disabled=true;
-   A.reportUser(o.uid,c.id,$('#reportReason').value,$('#reportDetails').value)
-    .then(()=>{form.hidden=true;form.reset()})
-    .catch(()=>toast('البلاغ ما اتبعتش، جرب تاني'))
-    .finally(()=>{if(sb)sb.disabled=false})};
-  const composer=$('#msgComposer');
-  if(composer){const input=$('#msgInput');
-   if(input)input.addEventListener('keydown',e=>{
-    if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();composer.requestSubmit()}});
-   composer.onsubmit=e=>{e.preventDefault();
-    if(!ensureAgeConsent()){toast('إرسال الرسائل لمن عمره 18 سنة أو أكثر فقط');return}
-    const text=input.value.trim();if(!text)return;
-    input.value='';A.sendMessage(c.id,text).catch(()=>{
-     if(!input.value)input.value=text; /* don't clobber a newer draft */
-     toast('الرسالة ما اتبعتش، جرب تاني')})}}
-  const start=$('#callStart');if(start)start.onclick=startCall;
-  const join=$('#callJoin');if(join)join.onclick=joinCall;
-  const decline=$('#callDecline');if(decline)decline.onclick=()=>{
-   if(incoming&&selected&&A.sendSignal){endedSessions.add(incoming.sessionId);
-    A.sendSignal(selected.id,incoming.sessionId,'end',{}).catch(()=>{})}
-   incoming=null;$('#incomingCall').hidden=true;
-   const st=$('#callStatus');if(st)st.textContent='رفضت المكالمة دي.'};
-  const mute=$('#callMute'),cam=$('#callCam'),end=$('#callEnd');
-  const showControls=()=>{[mute,cam,end].forEach(b=>{if(b)b.hidden=!localStream})};
-  if(stageObs)clearInterval(stageObs); /* round-18: one observer, not one per render */
-  stageObs=setInterval(()=>{showControls();if(!document.body.contains(el))clearInterval(stageObs)},800);
-  onRouteCleanup(()=>clearInterval(stageObs));
-  if(mute)mute.onclick=()=>{const t=localStream&&localStream.getAudioTracks()[0];
-   if(t){t.enabled=!t.enabled;mute.textContent=t.enabled?'كتم الصوت':'تشغيل الصوت'}};
-  if(cam)cam.onclick=()=>{const t=localStream&&localStream.getVideoTracks()[0];
-   if(t){t.enabled=!t.enabled;cam.textContent=t.enabled?'إيقاف الكاميرا':'تشغيل الكاميرا'}};
-  if(end)end.onclick=()=>cleanupCall(true);
-  if(msgUnsub)msgUnsub();msgUnsub=null;
-  if(signalUnsub)signalUnsub();signalUnsub=null;
-  if(c.status!=='pending'||readOnly){
-   msgUnsub=A.watchMessages(c.id,msgs=>{
-    const thread=$('#msgThread');if(!thread||!selected||selected.id!==c.id)return;
-    const nearBottom=thread.scrollHeight-thread.scrollTop-thread.clientHeight<140;
-    thread.innerHTML=msgs.length?msgs.map(m=>
-     `<div class="msg-bubble${m.senderUid===u.uid?' mine':''}"><p>${esc(m.text)}</p><small>${fmtTime(m.createdAt)}</small></div>`).join('')
-     :`<p class="muted msg-none">${readOnly?'مافيش رسائل في المحادثة دي.':'لسه مافيش رسائل. ابدأ بسؤالك.'}</p>`;
-    if(nearBottom||(msgs.length&&msgs[msgs.length-1].senderUid===u.uid))
-     thread.scrollTop=thread.scrollHeight;
-   },()=>{const thread=$('#msgThread');
-    if(thread){thread.innerHTML='<p class="muted">الرسائل ما اتحمّلتش. اتأكد من النت وحاول تاني.</p><p><button type="button" class="btn gold" id="msgRetry">حاول تاني</button></p>';
-     const rb=$('#msgRetry');if(rb)rb.onclick=()=>router()}});
-   if(!readOnly&&c.type==='video')signalUnsub=A.watchSignals(c.id,onSignal,()=>{});
-  }
- }
- const contactsUnsub=A.watchContacts(list=>{
-  contacts=list;
-  selected=selectedId?contacts.find(c=>c.id===selectedId)
-    ||(adminContact&&adminContact.id===selectedId?adminContact:null)
-   :contacts.find(c=>c.status==='pending'&&c.graduateUid===u.uid)||contacts[0]||null;
-  /* round-27: admin report review — a reported conversation the
-     admin is not part of never appears in watchContacts */
-  if(selectedId&&!selected&&A.isDev(u)&&A.getContact&&adminFetchFor!==selectedId){
-   adminFetchFor=selectedId;
-   A.getContact(selectedId).then(c=>{
-    if(location.hash!=='#/messages/'+selectedId)return;
-    if(c){adminContact=c;selected=c;
-     detailSig=c.id+'|'+c.status+'|'+c.type;renderDetail(c)}
-    else{const el=detailEl();
-     if(el)el.innerHTML=`<div class="msg-empty">${icon('message')}<p>المحادثة دي مش موجودة أو مش متاحة ليك.</p><a class="btn gold" href="#/messages">ارجع لمحادثاتي</a></div>`}
-   }).catch(()=>{})}
-  renderList();
-  if(selected&&selected.status==='approved'&&contactUnread(selected,u.uid)
-     &&(selected.participants||[]).includes(u.uid)
-     &&A.markContactRead)A.markContactRead(selected.id);
-  const sig=selected?selected.id+'|'+selected.status+'|'+selected.type
-   :selectedId?'missing:'+selectedId:'none';
-  if(sig!==detailSig){detailSig=sig;cleanupCall(true,detailFor||undefined);
-   if(!selected&&selectedId){const el=detailEl();
-    /* admin fetch above may still resolve into this pane */
-    if(el&&!(A.isDev(u)&&A.getContact))el.innerHTML=`<div class="msg-empty">${icon('message')}<p>المحادثة دي مش موجودة أو مش متاحة ليك.</p><a class="btn gold" href="#/messages">ارجع لمحادثاتي</a></div>`}
-   else renderDetail(selected)}
- },()=>{
-  const el=listEl();if(el){el.innerHTML='<p class="muted">المحادثات ما اتحمّلتش. اتأكد من النت وحاول تاني.</p><p><button type="button" class="btn gold" id="msgListRetry">حاول تاني</button></p>';
-   const rb=$('#msgListRetry');if(rb)rb.onclick=()=>router()}
- });
- onRouteCleanup(()=>contactsUnsub&&contactsUnsub());
+function viewMessages(){
+ main.innerHTML=`<h2 class="title">${icon('shield','section-icon')} التواصل المباشر مقفول</h2>
+ <section class="card"><p>المحادثة ومكالمات الفيديو بين الطلاب والخريجين مقفولة تمامًا في MF لحماية الطلاب الصغيرين، ومفيش أي طريقة تواصل مباشر جوه الموقع.</p>
+ <p><a class="btn gold" href="#/graduates">شوف خريجو MF ونصائحهم</a> <a class="btn ghost" href="#/levels">كمّل مذاكرتك</a></p></section>`;
 }
-
-/* Stage 151: full settings page (ready pattern: iOS/Material grouped
-   settings list) — site settings ONLY, no main-menu items: site
-   language, explanation language, theme, alert sounds; then the
-   عن المطوّر section (whole card opens the developer profile),
-   social logos and the English credit at the very bottom. */
+function reportMistakeHref(){
+ const where=location.hash||'#/home';
+ const txt=siteLang==='en'
+  ?'Hello, I found a mistake in MF. Page: '+where+' — the mistake is: '
+  :'أهلًا، لقيت خطأ في MF. الصفحة: '+where+' — الخطأ هو: ';
+ return 'https://wa.me/201094328190?text='+encodeURIComponent(txt)}
 function viewSettings(){
  const en=siteLang==='en',t=(ar,enT)=>en?enT:ar;
  /* dataset.theme swaps mid-animation: opening settings right after
@@ -5966,6 +5513,11 @@ function viewSettings(){
    <span class="settings-row-text"><strong>${t('عن المطوّر','About the developer')}</strong></span>
    <span class="settings-dev-chev" aria-hidden="true">${en?'›':'‹'}</span>
   </a>
+  <a class="settings-group settings-dev-row" href="${reportMistakeHref()}" target="_blank" rel="noopener">
+   <span class="settings-row-text"><strong>${t('بلّغ عن خطأ','Report a mistake')}</strong><span>${t('لقيت خطأ في درس أو سؤال؟ ابعته واتساب على طول','Found an error in a lesson or question? Send it on WhatsApp')}</span></span>
+   <span class="settings-dev-chev" aria-hidden="true">${en?'›':'‹'}</span>
+  </a>
+  <p class="muted" style="text-align:center">${t('MF لسه نسخة تجريبية (بيتا) — بنصلّح وبنطوّر على طول، وبلاغك بيفرق.','MF is still in beta — we keep fixing and improving, and your report helps.')}</p>
   <div class="settings-socials">${devSocialsHTML()}</div>
   <p class="settings-credit" lang="en" dir="ltr">Developed by <strong>Mahmoud Essam Salah</strong></p>
  </section>`;
@@ -6848,7 +6400,7 @@ function viewPrivacy(){main.innerHTML=`<div class="card narrow-card"><h2 class="
  <li>تسجيل الدخول بحساب Google اختياري: لو سجّلت، تقدمك بيتحفظ في حسابك الخاص عشان تكمل من أي جهاز ومش بيظهر لحد. اسمك وصورتك من Google (أو اختيارك) ونبذتك ظاهرة للزوار في ملفك العام، وإيميلك مش بيظهر أبدًا لأي حد.</li>
  <li>مصحح الكتابة: النص مش بيتبعت أثناء الكتابة. عند الضغط على «صحّح كتابتي» بس، النص بيتبعت إلى خدمة <a href="https://languagetool.org" target="_blank" rel="noopener">LanguageTool</a> عشان ترجع ملاحظات التصحيح، ونصك محفوظ ضمن تقدمك (جهازك/حسابك). لو مفيش نت أو الخدمة رفضت، الفحص بيكمل بالقواعد المحلية وبيظهر تنبيه إن الفحص محدود.</li>
  <li>تدريب النطق بيستخدم خدمة التعرف على الكلام في متصفحك (في كروم الصوت بيتبعت لخوادم Google عشان يتحول لنص) — MF نفسه مش بيحفظ أي تسجيل صوتي. ولو ملف صوت فشل، صوت متصفحك بينطق النص.</li>
-<li>لو استخدمت خريجو MF: اسمك وصورتك وبايو وطلبات المحادثة والرسائل والبلاغات بتتحفظ في حسابك على Firebase عشان التواصل يشتغل، ومكالمة الفيديو نفسها مباشرة بينك وبين الطرف التاني ومش بتتسجل، وIP جهازك بيظهر للطرف التاني، وإشارات بدء المكالمة بتعدي على Firebase وخدمة STUN من Google بتساعد المتصفحين يوصلوا لبعض. إدارة MF تقدر تراجع المحادثات والبلاغات عند الحاجة للحماية والإشراف.</li>
+<li>قسم خريجو MF للعرض بس: اسمك وصورتك ونبذتك ونصيحتك المثبتة لو طلبت الظهور ووافقت الإدارة. المحادثة ومكالمات الفيديو والتواصل المباشر مقفولة تمامًا في MF.</li>
  <li>تقدر تصدّر تقدمك أو تمسحه في أي وقت من <a href="#/dashboard">لوحة التقدم</a>، وتقدر تحذف حسابك نهائيًا من ملفك الشخصي — بيتمسح ملفك العام وتقدمك المتزامن، والرسائل اللي بعتها بتفضل عند الطرف التاني.</li>
  <li>إحصائيات الزيارة: Google Analytics بيجمع بيانات زي الصفحات اللي زرتها، مصدر الزيارة، نوع الجهاز والمتصفح، ومدة الاستخدام، وبيستخدم ملفات تعريف ارتباط (Cookies). MF مش بيبعت اسمك أو إيميلك أو تقدمك التعليمي إلى Google Analytics. تقدر تمنع ملفات تعريف الارتباط من إعدادات متصفحك، وسياسة Google موجودة هنا: <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">سياسة خصوصية Google</a>.</li>
  <li>الخطوط بتتحمل من Google Fonts عند توفر الإنترنت، والموقع يشتغل من غيرها.</li></ul></div>`}
@@ -7007,7 +6559,7 @@ function viewLibrary(lv,kind,idx){mergeLibraryExtra();
   <section class="block"><h3 class="title">${icon('star','section-icon')} كلمات مهمة من النص</h3>
   <ul class="extra-list">${(it.vocab||[]).map(v=>`<li class="extra-phrase"><div><span class="fr" lang="fr"><strong>${esc(v[0])}</strong></span> — ${esc(v[1])}</div>${speakBtn(v[0])}</li>`).join('')}</ul></section>
   <section class="block"><h3 class="title">${icon('target','section-icon')} أسئلة فهم</h3>
-  ${(it.qs||[]).map((q,qi)=>{const disp=balanceOpts(q[1],q[2]);
+  ${(it.qs||[]).map((q,qi)=>{const disp=q[1];
    return `<div class="exercise lib-q" data-q="${qi}"><p><strong>${qi+1}.</strong> <span class="fr" lang="fr">${esc(q[0])}</span></p>
    <div class="opts">${shuffle(q[1].map((o,oi)=>oi)).map(oi=>`<button type="button" class="opt" dir="auto" data-oi="${oi}"><span class="fr" lang="fr">${esc(disp[oi])}</span></button>`).join('')}</div>
    <p class="fb" hidden aria-live="polite" tabindex="-1"></p></div>`}).join('')}</section>
@@ -7052,12 +6604,14 @@ function viewPractice(lv){lv=LEVELS.includes(lv)?lv:(state.placement||'A1');
  <section class="block"><h3 class="title">${icon('blocks','section-icon')} تدريبات قواعد ومفردات (${drills.length})</h3>
  <div id="practiceBox">${drills.map(exerciseHTML).join('')}</div><div id="practiceResult"></div></section>
  <section class="block"><h3 class="title">${icon('pen','section-icon')} مهام كتابة (${(P.writingTasks||[]).length})</h3>
+ ${rubricBoxHTML(lv,'w')}
  ${(P.writingTasks||[]).map((t,i)=>`<article class="card practice-task"><h3>${icon('pen')} ${esc(t.titleAr)} <span class="pill">${esc(t.words||'')} كلمة</span></h3>
   <p class="fr" lang="fr">${esc(t.promptFr)}</p><p class="muted">${esc(t.promptAr)}</p>
   <ul>${(t.checklist||[]).map(c=>`<li>${icon('check')} ${esc(c)}</li>`).join('')}</ul>
   <details class="lc-units"><summary>${icon('book')} نموذج إجابة — بص عليه بعد ما تكتب</summary>
   <p class="fr reading-text" lang="fr">${esc(t.model)}</p>${t.noAudio?'<p class="muted">نموذج للقراءة والمقارنة بعد كتابتك.</p>':speakBtn(t.model)}</details></article>`).join('')}</section>
  <section class="block"><h3 class="title">${icon('mic','section-icon')} مهام تحدث (${(P.speakingTasks||[]).length})</h3>
+ ${rubricBoxHTML(lv,'o')}
  ${(P.speakingTasks||[]).map(t=>`<article class="card practice-task"><h3>${icon('mic')} ${esc(t.titleAr)}</h3>
   <p class="fr" lang="fr">${esc(t.promptFr)}</p><p class="muted">${esc(t.promptAr)}</p>
   <ul class="extra-list">${(t.phrases||[]).map(ph=>`<li class="extra-phrase"><span class="fr" lang="fr"><strong>${esc(ph)}</strong></span>${speakBtn(ph)}</li>`).join('')}</ul></article>`).join('')}</section>`;
@@ -7202,13 +6756,10 @@ function currQuiz(u,count){
     (p4u1 answer 19 chars vs next 12), so rank balancing alone could
     not stop the longest-picker there. */
  const widePool=[...V.map(x=>x[1]),...(u.expr||[]).map(x=>x[1])];
- /* Stage301: unit drills now rank-balance like curricula exams —
-    without it, longest/shortest-picker scored 35-44% in 8 of 50 units
-    (10,000 simulated drills) vs 25% guessing. noBalance stops
-    exerciseHTML padding from re-skewing the balanced rank. */
+ /* Stage301/330: unit drills rank-balance by choosing real meanings of varied length; no padding. */
  const add=(fr,ar,pool,why)=>{if(used.has(currPromptKey(fr)))return false;
   used.add(currPromptKey(fr));const o=currOpts(ar,pool,true);
-  qs.push({q:`ما معنى «${fr}»؟`,options:o,answer:o.indexOf(ar),why,noBalance:true});return true};
+  qs.push({q:`ما معنى «${fr}»؟`,options:o,answer:o.indexOf(ar),why});return true};
  for(let i=0;i<Math.min(6,V.length);i++){const v=V.length>10?V[i*2%V.length]:V[i%V.length];
   add(v[0],v[1],widePool,`«${v[0]}» معناها ${v[1]}.`)}
  /* expr/dialogue lines that repeat a vocab prompt (p4u1: comment ça
@@ -7219,7 +6770,7 @@ function currQuiz(u,count){
   if(used.has(currPromptKey(d[0])))continue;used.add(currPromptKey(d[0]));
   const o=currOpts(d[1],[...u.dialogue.filter(x=>currPromptKey(x[0])!==currPromptKey(d[0])).map(x=>x[1]),
    ...(currPromptKey(u.grammar[2])!==currPromptKey(d[0])?[u.grammar[3]]:[])],true);
-  qs.push({q:`ترجم: «${d[0]}»`,options:o,answer:o.indexOf(d[1]),why:`الترجمة: ${d[1]}`,noBalance:true});di++}
+  qs.push({q:`ترجم: «${d[0]}»`,options:o,answer:o.indexOf(d[1]),why:`الترجمة: ${d[1]}`});di++}
  for(let i=0;qs.length<(count||10)&&i<V.length;i++){const v=V[i];
   add(v[0],v[1],widePool,`«${v[0]}» معناها ${v[1]}.`)}
  qs.forEach(q=>{q.options=[...new Set(q.options)].slice(0,4);
@@ -7281,7 +6832,7 @@ function currExamQuiz(units,allUnits,gid){
   usedAns.add(ak);
   const o=currOpts(correct,pool,rankBalance);
   qs.push({skill,q,options:o,answer:o.indexOf(correct),why,
-   ...(passage?{passage}:{}),...(noBal?{noBalance:true}:{})});
+   ...(passage?{passage}:{})});
   return true};
  /* Exam audit: selection was fully deterministic — every retake of a
     term/full exam asked the identical 20 prompts (only option order
@@ -7517,9 +7068,9 @@ const ROUTE_TITLES={home:'MF — تعلّم الفرنسية من الصفر إ�
  test:'اختبار الوحدة — MF',exam:'امتحان المستوى — MF',vocab:'المفردات والقاموس — MF',
  grammar:'مرجع القواعد — MF',conjugation:'مدرب التصريف — MF',pronunciation:'تدريب النطق — MF',sounds:'الأصوات والربط والإملاء — MF',
  review:'المراجعة الذكية — MF',games:'الألعاب — MF',dashboard:'لوحة تقدمي — MF',
- plan:'خطة الدراسة — MF',search:'البحث — MF',culture:'تعبيرات وثقافة — MF',library:'مكتبة MF — قصص ومحادثات وقراءة',practice:'تدريب المستوى — MF',foundation:'إكمال المستوى — MF',exams:'امتحانات الأقسام — MF',curricula:'مناهج الفرنساوي في مصر — MF',about:'عن MF',privacy:'الخصوصية — MF',credits:'المصادر والتراخيص — MF',profile:'الملف الشخصي — MF',graduates:'خريجو MF',messages:'محادثاتي — MF',u:'ملف طالب — MF',developer:'عن المطوّر — MF',settings:'الإعدادات — MF',conversation:'تدريب المحادثة — MF'};
+ plan:'خطة الدراسة — MF',search:'البحث — MF',culture:'تعبيرات وثقافة — MF',library:'مكتبة MF — قصص ومحادثات وقراءة',practice:'تدريب المستوى — MF',foundation:'إكمال المستوى — MF',exams:'امتحانات الأقسام — MF',curricula:'مناهج الفرنساوي في مصر — MF',about:'عن MF',privacy:'الخصوصية — MF',credits:'المصادر والتراخيص — MF',profile:'الملف الشخصي — MF',graduates:'خريجو MF',messages:'التواصل المباشر مقفول — MF',u:'ملف طالب — MF',developer:'عن المطوّر — MF',settings:'الإعدادات — MF',conversation:'تدريب المحادثة — MF'};
 function renderBreadcrumbs(parts){const el=$('#breadcrumbs');if(!el)return;const[page,a,b]=parts;
- const names={levels:'المستويات',level:'خطة المستوى',lesson:'الدرس',placement:'اختبار المستوى',test:'اختبار الوحدة',exam:'امتحان المستوى',vocab:'المفردات والقاموس',grammar:'القواعد',conjugation:'التصريف',pronunciation:'النطق',sounds:'الأصوات',review:'المراجعة',games:'الألعاب',dashboard:'لوحة تقدمي',plan:'خطة الدراسة',search:'البحث',culture:'تعبيرات وثقافة',library:'المكتبة',practice:'تدريب مكثف',foundation:'إكمال المستوى',exams:'امتحانات الأقسام',curricula:'المناهج',about:'عن الموقع',privacy:'الخصوصية',credits:'المصادر والتراخيص',profile:'الملف الشخصي',graduates:'خريجو MF',messages:'محادثاتي',u:'ملف طالب',developer:'عن المطوّر',settings:'الإعدادات'};
+ const names={levels:'المستويات',level:'خطة المستوى',lesson:'الدرس',placement:'اختبار المستوى',test:'اختبار الوحدة',exam:'امتحان المستوى',vocab:'المفردات والقاموس',grammar:'القواعد',conjugation:'التصريف',pronunciation:'النطق',sounds:'الأصوات',review:'المراجعة',games:'الألعاب',dashboard:'لوحة تقدمي',plan:'خطة الدراسة',search:'البحث',culture:'تعبيرات وثقافة',library:'المكتبة',practice:'تدريب مكثف',foundation:'إكمال المستوى',exams:'امتحانات الأقسام',curricula:'المناهج',about:'عن الموقع',privacy:'الخصوصية',credits:'المصادر والتراخيص',profile:'الملف الشخصي',graduates:'خريجو MF',messages:'التواصل مقفول',u:'ملف طالب',developer:'عن المطوّر',settings:'الإعدادات'};
  const crumbs=[['الرئيسية','#/home']];
  if(page==='level'&&a)crumbs.push(['المستويات','#/levels'],['مستوى '+a,'']);
  else if((page==='lesson'||page==='test')&&a)crumbs.push(['المستويات','#/levels'],['مستوى '+a,'#/level/'+a],[(page==='lesson'?'وحدة ':'اختبار وحدة ')+(b||''),'']);
@@ -7701,7 +7252,9 @@ const backBtnEl=$('#backBtn');if(backBtnEl)backBtnEl.onclick=goBack;
     first router() render forced a full reflow (Lighthouse
     forced-reflow ~126ms throttled); defer the initial check. */
  requestAnimationFrame(onScroll)}
-window.addEventListener('hashchange',()=>{_userTouched=false;_userEngaged=false;router()});
+window.addEventListener('hashchange',()=>{_userTouched=false;_userEngaged=false;
+ const rm=document.getElementById('reportMistake');if(rm)rm.href=reportMistakeHref();
+ router()});
 router();
 
 /* Stage 228: gentle PWA install prompt. Phone/tablet: stays on screen
@@ -7731,6 +7284,9 @@ function _installHide(snoozeDays){if(_installEl&&_installEl.contains(document.ac
  if(snoozeDays){try{localStorage.setItem('mf.installPromptSnooze2',String(Date.now()+snoozeDays*864e5))}catch(e){}}
  setTimeout(()=>{if(_installEl){_installEl.remove();_installEl=null}},450)}
 function _installCanShow(){if(!_installChecked)return false;
+ /* Stage330 (owner order): bottom banner, only after the first
+    completed lesson — never on a first visit before learning. */
+ if(!Object.keys(state.done||{}).length)return false;
  if(_installStandalone()){_installMarkDone();return false}
  try{if(localStorage.getItem('mf.installPromptDone2')==='1')return false}catch(e){}
  try{if(+localStorage.getItem('mf.installPromptSnooze2')>Date.now())return false}catch(e){}
@@ -7764,7 +7320,7 @@ function _installWaitEvent(ms){if(_installEvent)return Promise.resolve(_installE
   const t=setTimeout(done,ms);addEventListener('mf-install-ready',done)})}
 function _installShow(){if(_installShown||_installEl||!_installCanShow())return;
  if(document.hidden||examLock||($('#loginModal')&&!$('#loginModal').hidden)){setTimeout(_installShow,2500);return}
- /* Stage 240: big prompt at the TOP as before (user order). */
+ /* Stage330: big prompt at the BOTTOM (owner order), after first lesson. */
  _installShown=true;
  const touch=_installTouchDevice();
  const el=document.createElement('aside');el.className='install-prompt';el.id='installPrompt';
@@ -8050,7 +7606,7 @@ function viewHome(){const done=Object.keys(state.done).length;const due=srsDueCo
   <div class="grad-home-main">
    <p class="grad-home-eyebrow">مرشدون موثّقون</p>
    <h2 id="gradHomeTitle">خريجو MF</h2>
-   <p>اسأل طالبًا موثّقًا وصل B2 أو أعلى، بمحادثة أو فيديو بموافقته — التواصل لمن عمره 18 سنة أو أكثر.</p>
+   <p>طلاب موثّقون وصلوا B2 أو أعلى، ونصائحهم المثبتة للطلاب الجداد — من غير أي تواصل مباشر.</p>
   </div>
   <a class="btn gold grad-home-cta" href="#/graduates">شوف الخريجين</a>
  </section>

@@ -88,3 +88,20 @@ Not verified (needs real account/devices, cannot be claimed from here):
 - Real Google sign-in with a real account, progress appearing on a second device, second-account isolation on one device, published Firestore rules matching the repo file.
 - Speech-recognition accuracy and microphone behaviour on real Android and iPhone; real-device audio playback (including iOS sprite Range behaviour).
 - Human listening review of all audio and human French/Arabic review of items above.
+
+## Stage 330 — literal fix list (2026-12-30)
+
+Status: [ ] human review pending for every item below. Automated checks do not replace that review.
+
+- [ ] Reading-comprehension options/questions rewritten: 216 items (36/level) in `data/reading-comp.js`; B2-C2 questions and options in French.
+- [ ] Authored listening/reading exam questions rewritten: listenLong/listenShort/read for A1-C2 in `data/exam78.js` (`LONG_DOCS`); B2-C2 in French; no audio sentence in question/options before submission.
+- [ ] Library comprehension options rewritten: 828 items (A1/A2/B1 126 each, B2/C1/C2 150 each) in `data/library*.js`.
+- [ ] 33 new grammar lessons replacing repeated revision units: A1 units 6-12 (partitives, possessives, demonstratives, aller/faire/venir, futur proche, reflexive verbs, imperative), A2 units 7-12, B1/B2/C1/C2 units 8-12. Titles in `data/meta.js`, lessons appended in `data/parts/s*-*b.js`. Each: explanation, form, 3 examples, 3 realistic mistakes, 3 quiz items.
+- [ ] B1 unit 6 corrections: realistic futur-antérieur mistake replacing `Dès que tu finiras fini`; quiz item 3 replaced with futur-antérieur item.
+- [ ] Absurd hier/demain distractors replaced with realistic learner mistakes (about 31 options across parts/deep files); legitimate reported-speech/register uses kept.
+- [ ] Templated example sentences rewritten: 83 in A2 deep vocab, 38 in C1 deep vocab, including `fragmenter` (Arabic gloss now verb form يفتّت / يجزّئ, conjugated example).
+- [ ] C1/C2 deep readings extended: 24 texts, each now 838-884 French words, with Arabic translation of the continuation in `data/deep-c1.js` / `data/deep-c2.js`.
+- [ ] Placement bank expansion: per level +2 reading passages (4 questions), +4 language items, +1 listening document (3 questions) in `data/exam78.js` (`PLACE_EXTRA`); B2-C2 comprehension in French.
+- [ ] Production rubrics surfaced in lessons and practice (`PROD_RUBRICS` in `js/app.js`), same criteria as exam rubrics; teacher-limit note included.
+- [ ] New Arabic UI text: chat/video closure notices, graduates display-only text, beta label, report-a-mistake, install-after-lesson behaviour, C1 core/optional vocabulary headings, adaptive placement text.
+- [ ] New synthetic Piper audio (siwis/gilles) for grammar examples, rewritten examples, placement listening lines, and C1/C2 reading-extension paragraphs. Human listening check pending; voices are synthetic, not human recordings.

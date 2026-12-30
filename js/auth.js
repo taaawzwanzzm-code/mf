@@ -161,14 +161,14 @@ function applyAuthUser(u){
      progress itself stays, as designed). A dead session on fresh
      load (mf.signedIn set, no user) clears them too; a guest with
      no prior session keeps their own declaration across reloads. */
-  if(!u&&(user||getFlag('mf.signedIn'))){flag('mf.ageConsent18',null);flag('mf.bio',null);
+  if(!u&&(user||getFlag('mf.signedIn'))){flag(null);flag('mf.bio',null);
     flag('mf.customPhoto.'+((user&&user.uid)||getFlag('mf.lastUid')||''),null)}
   /* Stage 95 partition: a different uid on this device must not
      inherit/merge the previous user's local progress. */
   if(u){var prevUid=getFlag('mf.lastUid');
     if(prevUid&&prevUid!==u.uid){
       flag('mf.customPhoto.'+prevUid,null);
-      ['mf.state','mf.pron','mf.gameBest','mf.srsDir','mf.srsDone','mf.srsDoneDay','mf.bio','mf.displayName','mf.ageConsent18','mf.authRedirect'].forEach(k=>{flag(k,null)});
+      ['mf.state','mf.pron','mf.gameBest','mf.srsDir','mf.srsDone','mf.srsDoneDay','mf.bio','mf.displayName','mf.authRedirect'].forEach(k=>{flag(k,null)});
       try{window.dispatchEvent(new CustomEvent('mf:state-synced'))}catch(e){}
     }
     flag('mf.lastUid',u.uid);
@@ -850,12 +850,6 @@ function rejectVerification(uid){
    Consent is explicit; contact is a link the graduate chooses to
    publish (never the account email). Removing consent deletes doc. */
 function gradRef(uid){return FS().doc(authMod.db,'mf_graduates',uid)}
-function cleanContact(v){
-  v=String(v||'').trim().slice(0,200);
-  if(!v)return '';
-  if(!/^https:\/\/(wa\.me|api\.whatsapp\.com|www\.instagram\.com|instagram\.com|t\.me|www\.tiktok\.com)\//.test(v))throw new Error('contact');
-  return v;
-}
 function publishGraduate(d){
   return boot().then(()=>{
     requireUser();
@@ -866,13 +860,14 @@ function publishGraduate(d){
     requireUser();
     if(!isVerified(user))throw new Error('not-verified');
     var level=['B2','C1','C2'].includes(d&&d.level)?d.level:'';
-    var pct=Math.round(Math.min(100,Math.max(0,+(d&&d.pct)||0)));
-    if(!level||pct<50)throw new Error('level');
+    if(!level)throw new Error('level');
+    /* Stage330: no client pct/contact/accept fields — pct was never
+       server proof, and chat/video contact is disabled completely. */
     var doc={name:String(displayName()||'طالب MF').slice(0,100),
-      photo:currentPhoto().slice(0,200000),level:level,pct:pct,
+      photo:currentPhoto().slice(0,200000),level:level,
       bio:String(d&&d.bio!=null?d.bio:(publicProfile&&publicProfile.bio)||'').trim().slice(0,300),
-      contact:cleanContact(d&&d.contact),consent:true,status:'pending',
-      tip:String((d&&d.tip)||'').trim().slice(0,300),acceptChat:!(d&&d.acceptChat===false),acceptVideo:!(d&&d.acceptVideo===false),updatedAt:Date.now()};
+      consent:true,status:'pending',
+      tip:String((d&&d.tip)||'').trim().slice(0,300),updatedAt:Date.now()};
     return withTimeout(FS().setDoc(gradRef(user.uid),doc)).then(r=>{
       graduateProfile=doc;toast(r==='queued'?'اتحفظ وهيتزامن لما النت يرجع':'طلبك اتبعت للإدارة للمراجعة');return doc});
     });
@@ -905,9 +900,9 @@ function listGraduates(){
       var out=[];snap.forEach(d=>{var v=d.data()||{};
         if(v.consent===true&&v.status==='approved'&&['B2','C1','C2'].includes(v.level))
           out.push({uid:d.id,name:v.name||'طالب MF',photo:v.photo||'',level:v.level,
-            pct:Math.round(+v.pct||0),bio:v.bio||'',contact:v.contact||'',tip:v.tip||'',acceptChat:v.acceptChat!==false,acceptVideo:v.acceptVideo!==false})});
+            bio:v.bio||'',tip:v.tip||''})});
       var rank={C2:3,C1:2,B2:1};
-      return out.sort((a,b)=>{return rank[b.level]-rank[a.level]||b.pct-a.pct});
+      return out.sort((a,b)=>{return rank[b.level]-rank[a.level]||String(a.name).localeCompare(String(b.name))});
     });
   });
 }
@@ -919,9 +914,7 @@ function listGraduateRequests(){
     return FS().getDocs(q).then(snap=>{
       var out=[];snap.forEach(d=>{var v=d.data()||{};
         out.push({uid:d.id,name:v.name||'طالب MF',photo:v.photo||'',level:v.level||'',
-          pct:Math.round(+v.pct||0),bio:v.bio||'',contact:v.contact||'',tip:v.tip||'',
-          acceptChat:v.acceptChat!==false,acceptVideo:v.acceptVideo!==false,
-          updatedAt:v.updatedAt||0})});
+          bio:v.bio||'',tip:v.tip||'',updatedAt:v.updatedAt||0})});
       return out});
   });
 }
@@ -947,200 +940,11 @@ function isMentor(uid){
   }).catch(()=>{return ''});
 }
 
-/* Stage 140: in-site graduate chat + video. Contact starts as a
-   REQUEST; the graduate approves/rejects before any message or
-   WebRTC signal can be written (enforced again in Firestore rules).
-   Block/report are first-class safety actions. */
-function contactRef(id){return FS().doc(authMod.db,'mf_contact_requests',id)}
+/* Stage330: chat/video contact disabled completely (child safety).
+   No request/message/signal/block/report functions exist anymore. */
 function requireUser(){if(!user)throw new Error('signed-out');return user}
 function requireAdmin(){if(!isDev(user))throw new Error('not-admin')}
 function requireUid(uid){if(!user||user.uid!==uid)throw new Error('signed-out')}
-function requestContact(g,type,intro){
-  return boot().then(()=>{
-    var u=requireUser();
-    if(!g||!g.uid||g.uid===u.uid)throw new Error('graduate');
-    type=type==='video'?'video':'chat';
-    /* round-27: rules pin requesterName/Photo to the public profile
-       (anti-impersonation) — load it first so the values match
-       even when the request is sent right after sign-in */
-    return loadPublicProfile().then(()=>{
-      requireUid(u.uid);
-      /* Re-read the doc itself: the in-memory profile may carry a
-         cached photo whose patch write was denied/offline, and the
-         rules pin these fields to the stored doc exactly. */
-      return FS().getDoc(publicRef(u.uid)).then(snap=>{
-      requireUid(u.uid);
-      var pd=snap.exists()?(snap.data()||{}):{};
-      var now=Date.now();
-      var doc={requesterUid:u.uid,graduateUid:g.uid,participants:[u.uid,g.uid],
-        type:type,status:'pending',intro:String(intro||'').trim().slice(0,500),
-        requesterName:String(pd.name||'طالب MF').slice(0,100),
-        requesterPhoto:String(pd.photo||'').slice(0,200000),
-        graduateName:String(g.name||'طالب MF').slice(0,100),
-        graduatePhoto:String(g.photo||'').slice(0,200000),
-        createdAt:now,updatedAt:now};
-      return FS().addDoc(FS().collection(authMod.db,'mf_contact_requests'),doc)
-        .then(ref=>{toast('طلبك اتبعت للخريج للموافقة');return Object.assign({id:ref.id},doc)});
-      });
-    });
-  });
-}
-function getContact(id){
-  /* round-27: admin report review — rules already let the admin
-     read a reported conversation; the UI had no way to open one
-     that the admin is not a participant in. */
-  return boot().then(()=>{
-    requireAdmin();
-    return FS().getDoc(contactRef(id)).then(snap=>{
-      return snap.exists()?Object.assign({id:snap.id},snap.data()):null});
-  });
-}
-function watchContacts(cb,errCb){
-  var unsub=null,cancelled=false;
-  boot().then(()=>{
-    if(cancelled||!user){if(cb)cb([]);return}
-    var q=FS().query(FS().collection(authMod.db,'mf_contact_requests'),
-      FS().where('participants','array-contains',user.uid),FS().limit(100));
-    unsub=FS().onSnapshot(q,snap=>{
-      var out=[];snap.forEach(d=>{out.push(Object.assign({id:d.id},d.data()))});
-      /* Round-15: order by last ACTIVITY — a new message bumps the
-         conversation (sendMessage stamps lastMessageAt), not only
-         request decisions. */
-      var cap=Date.now()+300000,act=c=>{return Math.min(cap,
-        Math.max(c.lastMessageAt||0,c.updatedAt||0,c.createdAt||0))};
-      out.sort((a,b)=>{return act(b)-act(a)});
-      if(cb)cb(out);
-    },e=>{if(errCb)errCb(e)});
-  }).catch(e=>{if(errCb)errCb(e)});
-  return ()=>{cancelled=true;if(unsub)unsub()};
-}
-function decideContact(id,status){
-  return boot().then(()=>{
-    requireUser();
-    if(!['approved','rejected','cancelled','blocked','ended'].includes(status))throw new Error('status');
-    return FS().setDoc(contactRef(id),
-      {status:status,updatedAt:Date.now(),decidedAt:Date.now()},{merge:true})
-      .then(()=>{toast(status==='approved'?'وافقت على الطلب':status==='rejected'?'رفضت الطلب':'اتحدثت المحادثة');return true});
-  });
-}
-function watchMessages(id,cb,errCb){
-  var unsub=null,cancelled=false;
-  boot().then(()=>{
-    if(cancelled||!user)return;
-    var q=FS().query(FS().collection(authMod.db,'mf_contact_requests',id,'messages'),
-      FS().orderBy('createdAt','desc'),FS().limit(200));
-    unsub=FS().onSnapshot(q,snap=>{
-      var out=[];snap.forEach(d=>{out.push(Object.assign({id:d.id},d.data()))});out.reverse();
-      if(cb)cb(out);
-    },e=>{if(errCb)errCb(e)});
-  }).catch(e=>{if(errCb)errCb(e)});
-  return ()=>{cancelled=true;if(unsub)unsub()};
-}
-function sendMessage(id,text){
-  return boot().then(()=>{
-    var u=requireUser();text=String(text||'').trim().slice(0,1000);
-    if(!text)throw new Error('empty');
-    var now=Date.now();
-    return FS().addDoc(FS().collection(authMod.db,'mf_contact_requests',id,'messages'),
-      {senderUid:u.uid,text:text,createdAt:now}).then(ref=>{
-      /* Round-15 inbox metadata: last-message stamp/preview drives
-         list order + unread. Best-effort — if the updated Firestore
-         rules are not published yet this write is denied, and the
-         message itself must still count as sent. */
-      var readBy={};readBy[u.uid]=now;
-      return FS().setDoc(contactRef(id),
-        {lastMessageAt:now,lastMessageBy:u.uid,
-         lastMessageText:text.slice(0,120),updatedAt:now,readBy:readBy},
-        {merge:true}).catch(()=>{}).then(()=>{return ref});
-    });
-  });
-}
-function markContactRead(id){
-  return boot().then(()=>{
-    var u=requireUser();var readBy={};readBy[u.uid]=Date.now();
-    /* best-effort like sendMessage's stamp (rules may lag deploy) */
-    return FS().setDoc(contactRef(id),{readBy:readBy},{merge:true})
-      .catch(()=>{});
-  }).catch(()=>{});
-}
-function sendSignal(id,sessionId,kind,payload){
-  return boot().then(()=>{
-    var u=requireUser();
-    return FS().addDoc(FS().collection(authMod.db,'mf_contact_requests',id,'signals'),
-      {senderUid:u.uid,sessionId:String(sessionId).slice(0,80),kind:kind,
-       payload:JSON.stringify(payload||{}).slice(0,30000),createdAt:Date.now()});
-  });
-}
-function watchSignals(id,cb,errCb){
-  var unsub=null,cancelled=false,seen={};
-  boot().then(()=>{
-    if(cancelled||!user)return;
-    var q=FS().query(FS().collection(authMod.db,'mf_contact_requests',id,'signals'),
-      FS().orderBy('createdAt','desc'),FS().limit(200));
-    unsub=FS().onSnapshot(q,snap=>{
-      snap.docChanges().slice().reverse().forEach(ch=>{
-        if(ch.type!=='added'||seen[ch.doc.id])return;seen[ch.doc.id]=1;
-        var v=ch.doc.data()||{};if(v.senderUid===user.uid)return;
-        var payload={};try{payload=JSON.parse(v.payload||'{}')}catch(e){}
-        if(cb)cb({id:ch.doc.id,senderUid:v.senderUid,sessionId:v.sessionId,
-          kind:v.kind,payload:payload,createdAt:v.createdAt});
-      });
-    },e=>{if(errCb)errCb(e)});
-  }).catch(e=>{if(errCb)errCb(e)});
-  return ()=>{cancelled=true;if(unsub)unsub()};
-}
-function blockUser(otherUid,requestId){
-  return boot().then(()=>{
-    var u=requireUser();
-    var ref=FS().doc(authMod.db,'mf_blocks',u.uid+'_'+otherUid);
-    /* re-blocking: the block doc may already exist and rules deny
-       update, so check first (a missing doc may read-deny = absent) */
-    return FS().getDoc(ref).catch(()=>{return null})
-      .then(snap=>{
-        if(snap&&snap.exists())return null;
-        return FS().setDoc(ref,{blockerUid:u.uid,blockedUid:otherUid,createdAt:Date.now()});
-      })
-      .then(()=>{
-        /* round-24: the block doc alone already stops messages/signals
-           in the rules; a failed status stamp must not report the
-           block itself as failed. */
-        if(requestId)return FS().setDoc(contactRef(requestId),
-          {status:'blocked',updatedAt:Date.now(),decidedAt:Date.now()},{merge:true})
-          .catch(()=>null);
-      }).then(()=>{toast('اتحظر المستخدم ومش هيقدر يتواصل معاك');return true});
-  });
-}
-function reportUser(otherUid,requestId,reason,details){
-  return boot().then(()=>{
-    var u=requireUser();
-    if(!['spam','harassment','inappropriate','scam','other'].includes(reason))reason='other';
-    return FS().addDoc(FS().collection(authMod.db,'mf_reports'),
-      {reporterUid:u.uid,reportedUid:otherUid,requestId:requestId,reason:reason,
-       details:String(details||'').trim().slice(0,1000),status:'pending',createdAt:Date.now()})
-      .then(()=>{toast('بلاغك وصل للإدارة للمراجعة');return true});
-  });
-}
-function listReports(){
-  return boot().then(()=>{
-    requireAdmin();
-    var q=FS().query(FS().collection(authMod.db,'mf_reports'),
-      /* round-27: no orderBy (would need a composite index), so a
-         small limit could hide the newest reports behind arbitrary
-         older ones — fetch a wider pending set, sort client-side */
-      FS().where('status','==','pending'),FS().limit(200));
-    return FS().getDocs(q).then(snap=>{
-      var out=[];snap.forEach(d=>{out.push(Object.assign({id:d.id},d.data()))});
-      return out.sort((a,b)=>{return (b.createdAt||0)-(a.createdAt||0)})});
-  });
-}
-function resolveReport(id){
-  return boot().then(()=>{
-    requireAdmin();
-    return FS().setDoc(FS().doc(authMod.db,'mf_reports',id),
-      {status:'resolved',resolvedAt:Date.now()},{merge:true})
-      .then(()=>{toast('البلاغ اتقفل');return true});
-  });
-}
 /* Round-15 account deletion. Order matters: reauthenticate first
    (Firebase requires a recent login for deleteUser, and picking a
    different Google account fails as user-mismatch), then delete the
@@ -1190,7 +994,7 @@ function deleteAccount(){
     ['mf.state','mf.pron','mf.gameBest','mf.srsDir','mf.srsDone',
      'mf.srsDoneDay','mf.bio','mf.signedIn','mf.displayName','mf.isDev',
      'mf.lastUid','mf.customPhoto.'+uid,'mf.syncToastShown','mf.lastSyncAt',
-     'mf.ageConsent18','mf.authRedirect']
+     'mf.authRedirect']
       .forEach(k=>{flag(k,null)});
     publicProfile=null;verifyStatus=null;graduateProfile=null;user=null;
     deletingAccount=false;_renderSig='';render();
@@ -1226,7 +1030,7 @@ window.MF_AUTH={open:openModal,close:closeModal,queueSync:queueSync,user:()=>{re
   requestVerification:requestVerification,verifyStatus:()=>{return verifyStatus},
   refreshVerify:()=>{return loadVerifyStatus(true)},listVerifyRequests:listVerifyRequests,
   approveVerification:approveVerification,rejectVerification:rejectVerification,
-  publicProfile:fetchPublicProfile,publishGraduate:publishGraduate,unpublishGraduate:unpublishGraduate,myGraduate:myGraduate,listGraduates:listGraduates,listGraduateRequests:listGraduateRequests,approveGraduate:approveGraduate,rejectGraduate:rejectGraduate,isMentor:isMentor,requestContact:requestContact,getContact:getContact,watchContacts:watchContacts,decideContact:decideContact,watchMessages:watchMessages,sendMessage:sendMessage,markContactRead:markContactRead,sendSignal:sendSignal,watchSignals:watchSignals,blockUser:blockUser,reportUser:reportUser,listReports:listReports,resolveReport:resolveReport,
+  publicProfile:fetchPublicProfile,publishGraduate:publishGraduate,unpublishGraduate:unpublishGraduate,myGraduate:myGraduate,listGraduates:listGraduates,listGraduateRequests:listGraduateRequests,approveGraduate:approveGraduate,rejectGraduate:rejectGraduate,isMentor:isMentor,
   deleteAccount:deleteAccount,
   ready:()=>{return boot()}};
 })();
