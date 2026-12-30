@@ -2401,18 +2401,23 @@ main>p>a[href="#/prea1"]{display:inline-flex;align-items:center;min-height:44px}
 }
 
 /* Stage 365: Paris Word Catcher game */
-.catch-card{border:2px solid rgba(201,162,39,.55)}
+.catch-card{border:2px solid rgba(201,162,39,.65);background:linear-gradient(160deg,rgba(16,29,66,.06),rgba(201,162,39,.10));box-shadow:0 18px 44px rgba(16,29,66,.18)}
 .catch-head{display:flex;gap:.9rem;align-items:flex-start}
 .catch-head img{flex:0 0 auto}
 .catch-head h3{margin:.1rem 0 .35rem}
-.catch-hud{display:flex;flex-wrap:wrap;gap:.6rem 1rem;align-items:center;margin:.9rem 0 .4rem;font-weight:700}
+.catch-hud{display:flex;flex-wrap:wrap;gap:.6rem 1rem;align-items:center;margin:.9rem 0 .4rem;font-weight:800;background:linear-gradient(90deg,rgba(16,29,66,.10),rgba(201,162,39,.14));border:1px solid rgba(201,162,39,.35);border-radius:14px;padding:.55rem .8rem}
 .catch-hud .btn{margin-inline-start:auto}
 .catch-heart{display:inline-flex;color:#e5484d;vertical-align:middle}
 .catch-heart .icon{width:20px;height:20px}
 .catch-heart.lost{color:var(--muted,#8a93a6);opacity:.35}
 .catch-target{font-size:1.12rem;margin:.35rem 0 .6rem}
 .catch-target strong{color:var(--gold,#a8841c)}
-#catchCanvas{display:block;width:100%;height:auto;border-radius:16px;touch-action:none;outline-offset:3px;background:#101d42}
+.catch-wrap{position:relative;border-radius:18px;overflow:hidden;box-shadow:0 22px 50px rgba(8,14,40,.38),0 0 0 2px rgba(201,162,39,.55),0 0 34px rgba(80,120,255,.25)}
+.catch-wrap:fullscreen{display:flex;align-items:center;background:#070d24}
+.catch-wrap:fullscreen #catchCanvas{width:100%;max-height:100vh;object-fit:contain}
+.catch-full{position:absolute;top:10px;inset-inline-end:10px;width:44px;height:44px;border:1px solid rgba(255,255,255,.45);border-radius:12px;background:rgba(10,18,46,.55);color:#fff;font-size:22px;cursor:pointer;backdrop-filter:blur(6px);z-index:2}
+.catch-full:active{transform:scale(.94)}
+#catchCanvas{display:block;width:100%;height:auto;touch-action:none;outline-offset:3px;background:#101d42}
 .catch-hint{text-align:center;margin:.45rem 0 0}
 .catch-end{text-align:center;margin-top:.8rem}
 .catch-rank{margin:.7rem 0 .35rem}
