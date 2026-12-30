@@ -2313,11 +2313,11 @@ main{min-height:60vh}
 
 
 /* Stage 228/229: gentle PWA install prompt at the TOP of the screen (user order) */
-.install-prompt{position:fixed;z-index:80;inset-inline:0;bottom:calc(14px + env(safe-area-inset-bottom));
+.install-prompt{position:fixed;z-index:80;inset-inline:0;top:calc(14px + env(safe-area-inset-top));
  width:min(620px,calc(100% - 24px));margin-inline:auto;display:flex;align-items:center;gap:.85rem;
  padding-block:.85rem;padding-inline:.95rem 3.35rem;background:var(--surface);
  color:var(--ink);border:1px solid color-mix(in srgb,var(--gold-bright) 34%,var(--line));
- border-radius:20px;box-shadow:var(--shadow-lift);opacity:0;transform:translateY(18px) scale(.985);
+ border-radius:20px;box-shadow:var(--shadow-lift);opacity:0;transform:translateY(-18px) scale(.985);
  pointer-events:none;transition:opacity .38s var(--ease),transform .38s var(--ease)}
 .install-prompt.show{opacity:1;transform:none;pointer-events:auto}
 .install-logo{width:52px;height:52px;flex:none;object-fit:contain;border-radius:14px;

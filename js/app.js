@@ -1,5 +1,5 @@
 'use strict';
-const MF_BUILD=331;
+const MF_BUILD=332;
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 /* Arabic text with French verb endings (-er/-ir/-re): isolate LTR so
@@ -1750,8 +1750,7 @@ function viewLesson(lv,id,stepId){const L=D[lv],u=L?.units.find(x=>x.id===+id);
    if(!wasDone||pct>state.done[lv+'-'+u.id])state.done[lv+'-'+u.id]=pct;
    const pill=$('#masteryPill');if(pill)pill.textContent=`إتقانك ${state.done[lv+'-'+u.id]}%`;
    refreshMenu();
-   if(!lessonXpDone){lessonXpDone=true;if(wasDone)addPracticeXP(5,'للمراجعة');else addXP(50,'لإكمال الوحدة')}
-   setTimeout(()=>{try{_installShow()}catch(e){}},1200)}save()});
+   if(!lessonXpDone){lessonXpDone=true;if(wasDone)addPracticeXP(5,'للمراجعة');else addXP(50,'لإكمال الوحدة')}}save()});
  wireLessonEx();
  const deepL=deepUnit(lv,u.id);
  if(deepL&&deepL.dialogue&&deepL.dialogue.length>=6&&$('#listenBox')){
@@ -7161,9 +7160,6 @@ function _installHide(snoozeDays){if(_installEl&&_installEl.contains(document.ac
  if(snoozeDays){try{localStorage.setItem('mf.installPromptSnooze2',String(Date.now()+snoozeDays*864e5))}catch(e){}}
  setTimeout(()=>{if(_installEl){_installEl.remove();_installEl=null}},450)}
 function _installCanShow(){if(!_installChecked)return false;
- /* Stage330 (owner order): bottom banner, only after the first
-    completed lesson — never on a first visit before learning. */
- if(!Object.keys(state.done||{}).length)return false;
  if(_installStandalone()){_installMarkDone();return false}
  try{if(localStorage.getItem('mf.installPromptDone2')==='1')return false}catch(e){}
  try{if(+localStorage.getItem('mf.installPromptSnooze2')>Date.now())return false}catch(e){}
@@ -7197,7 +7193,7 @@ function _installWaitEvent(ms){if(_installEvent)return Promise.resolve(_installE
   const t=setTimeout(done,ms);addEventListener('mf-install-ready',done)})}
 function _installShow(){if(_installShown||_installEl||!_installCanShow())return;
  if(document.hidden||examLock||($('#loginModal')&&!$('#loginModal').hidden)){setTimeout(_installShow,2500);return}
- /* Stage330: big prompt at the BOTTOM (owner order), after first lesson. */
+ /* Stage332: big prompt back at the TOP as before (owner order, reversing Stage330). */
  _installShown=true;
  const touch=_installTouchDevice();
  const el=document.createElement('aside');el.className='install-prompt';el.id='installPrompt';
