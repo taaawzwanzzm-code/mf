@@ -420,7 +420,7 @@ details[open] summary{margin-bottom:.5rem}
 .ac-btn:hover{background:var(--surface-2)}
 .ac-btn:active{transform:scale(.97)}
 .ac-play{background:var(--blue);color:#fff;padding-inline:.95rem}
-.ac-play:hover{background:var(--navy);color:#fff}
+.ac-play:hover{background:#2563eb;color:#fff}
 [data-theme=dark] .ac-play:hover{background:#1e40af}
 .ac-slow{color:var(--muted)}
 .ac-slow:hover{color:var(--ink)}
@@ -2451,6 +2451,7 @@ label:has(>#importFile:focus-visible){outline:3px solid var(--gold);outline-offs
 @media(max-width:400px){.prea1-alpha{grid-template-columns:repeat(2,minmax(0,1fr))}}
 
 /* stage342 Pre-A1 letter buttons: never turn dark on press (sticky touch hover) */
+.prea1-letter .ac-play{min-height:44px}
 .prea1-letter .ac-play,.audio-ctl-plain .ac-play{-webkit-tap-highlight-color:transparent}
 .prea1-letter .ac-play:hover,.prea1-letter .ac-play:active,.prea1-letter .ac-play:focus,
 .audio-ctl-plain .ac-play:hover,.audio-ctl-plain .ac-play:active,.audio-ctl-plain .ac-play:focus,
