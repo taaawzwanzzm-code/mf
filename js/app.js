@@ -1,5 +1,5 @@
 'use strict';
-const MF_BUILD=362;
+const MF_BUILD=363;
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 {const b=$('#buildNumber');if(b)b.textContent='رقم النسخة · Build '+MF_BUILD}
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -508,6 +508,10 @@ function enTranslateText(raw,depth){
  const res=out===null?raw:lead+out+trail;
  if(_enCache.size>6000)_enCache.clear();
  _enCache.set(raw,res);return res}
+/* Stage363: generated prompts embed a meaning; in English mode the
+   meaning itself must be English (dictionary), not Arabic in an
+   English sentence. Falls back to the Arabic only if untranslated. */
+const enM=t=>siteLang==='en'?enTranslateText(String(t)):t;
 const EN_SKIP='script,style,noscript,textarea,input,code,.tt-name,.user-ava,[lang="fr"],.fr,[data-no-translate],.msg-bubble,.msg-intro,.tt-bio,.settings-dev-name,.msg-item-main strong,.msg-head-main strong,.grad-name,.grad-bio,.grad-tip-box,.phero h1'; /* stage296: user-written names/bios stay as written */
 function translateRootEn(root){
  if(!root||siteLang!=='en'||!_enMain)return;
@@ -525,7 +529,10 @@ function translateRootEn(root){
  root.querySelectorAll('[aria-label],[title],[placeholder],[alt]').forEach(el=>{
   const skipEl=el.closest(EN_SKIP);
   if(skipEl&&skipEl!==el)return;
-  if(skipEl===el&&el.tagName!=='INPUT'&&el.tagName!=='TEXTAREA')return;
+  /* Stage363: a French span's own title/aria-label is UI text
+     (e.g. IPA tooltip), not French content — translate it. */
+  if(skipEl===el&&el.tagName!=='INPUT'&&el.tagName!=='TEXTAREA'
+     &&!el.matches('.fr,[lang="fr"]'))return;
   ['aria-label','title','placeholder','alt'].forEach(at=>{
    const v=el.getAttribute(at);if(!v||!/[\u0600-\u06FF]/.test(v))return;
    const k='__ar_'+at;if(el[k]===undefined)el[k]=v;
@@ -1272,7 +1279,7 @@ function generatedLessonExercises(lv,u){const v=u.vocab,ex=[];
  (u.grammar.quiz||[]).slice(0,2).forEach(q=>mk(`<span class="fr" lang="fr">${esc(q.q)}</span>`,q.o,q.a,q.why));
  const gw=v.find(w=>w.gender==='مذكر'||w.gender==='مؤنث');
  if(gw)mk(`كلمة <span class="fr" lang="fr">${esc(gw.base)}</span> مذكر ولا مؤنث؟`,['مذكر','مؤنث'],gw.gender==='مؤنث'?1:0,`الصواب: ${gw.fr} (${gw.gender}).`);
- ex.push({type:'input',q:`اكتب بالفرنساوي كلمة معناها «${esc(v[5].ar)}» (من غير أداة التعريف):`,accept:[v[5].base,v[5].fr],why:`الإجابة: ${v[5].fr}.`});
+ ex.push({type:'input',q:siteLang==='en'?`Write in French a word meaning “${esc(enM(v[5].ar))}” (without the article):`:`اكتب بالفرنساوي كلمة معناها «${esc(v[5].ar)}» (من غير أداة التعريف):`,accept:[v[5].base,v[5].fr],why:siteLang==='en'?`The answer: ${v[5].fr}.`:`الإجابة: ${v[5].fr}.`});
  const dw=v[7],dopts=optsFor(dw.ar,v.map(x=>x.ar));
  mk(`في الحوار والقراءة، كلمة <span class="fr" lang="fr">${esc(dw.base)}</span> معناها إيه؟`,dopts,dopts.indexOf(dw.ar),`معناها «${dw.ar}».`);
  const tf=v[9],tfWrong=v.find(x=>x!==tf&&x.ar!==tf.ar);
@@ -2093,8 +2100,8 @@ function viewTest(lv,id){id=+id;const u=D[lv]?.units.find(x=>x.id===id);if(!u)re
     the 70% gate weighed each question differently. Top vocab up. */
  const typedW=sample(u.vocab.filter(w=>!genderW.includes(w)),2);
  const typed=typedW.map(w=>{const bare=w.fr.replace(/^(le |la |les |un |une |l['’])/,'');
-  return{q:`اكتب بالفرنساوي: «${esc(w.ar)}»`,type:'input',accept:[bare,w.fr,w.base].filter(Boolean),
-   why:`الإجابة: ${w.fr} ${w.ipa}.`,lv,skill:'vocab'}});
+  return{q:siteLang==='en'?`Write in French: “${esc(enM(w.ar))}”`:`اكتب بالفرنساوي: «${esc(w.ar)}»`,type:'input',accept:[bare,w.fr,w.base].filter(Boolean),
+   why:siteLang==='en'?`The answer: ${w.fr} ${w.ipa}.`:`الإجابة: ${w.fr} ${w.ipa}.`,lv,skill:'vocab'}});
  const vocabN=Math.max(0,15-gram.length-gender.length-typed.length);
  const ex=shuffle([...quizFromWords(u.vocab.filter(w=>!genderW.includes(w)&&!typedW.includes(w)).map(w=>({...w,lv})),vocabN),...gram,...gender,...typed]);
  runQuiz(`اختبار وحدة ${id} — ${esc(u.titleAr)} (${lv})`,ex,(c,t,pct,extra,results)=>{
@@ -3829,17 +3836,18 @@ function viewGrammar(){
      :a.dataset.ord-b.dataset.ord)
     .forEach(acc=>sec.appendChild(acc));
    sec.hidden=secShown===0});
+  const _en=siteLang==='en';
   $('#gramCount').textContent=q||gLv
-   ?(shown?`${shown} قاعدة مطابقة${qRaw?' لـ«'+qRaw+'»':''}`:'مفيش قواعد مطابقة')
-   :`${totalRules} قاعدة في المستويات الستة`;
+   ?(shown?(_en?`${shown} matching rule${shown===1?'':'s'}${qRaw?' for “'+qRaw+'”':''}`:`${shown} قاعدة مطابقة${qRaw?' لـ«'+qRaw+'»':''}`):(_en?'No matching rules':'مفيش قواعد مطابقة'))
+   :(_en?`${totalRules} rules across the six levels`:`${totalRules} قاعدة في المستويات الستة`);
   const empty=$('#gramEmpty');
   if(empty)empty.innerHTML=(q||gLv)&&!shown?`<section class="empty-state">
    <span class="empty-icon">${icon('search')}</span>
-   <h3>مفيش قواعد عن «${esc(qRaw)}»${gLv?' في مستوى '+gLv:''}</h3>
-   ${gLv&&shownAll?`<p class="muted">فيه ${shownAll} قاعدة مطابقة في مستويات تانية.</p>
-    <p><button type="button" class="btn ghost" id="gramClearLv">ابحث في كل المستويات</button></p>`
-    :`<p class="muted">جرّب اسم القاعدة بالفرنساوي أو العربي، أو كلمة أقصر.</p>
-    <div class="search-examples"><span class="muted">جرّب:</span>${['subjonctif','الماضي','النفي','الضمائر','المستقبل'].map(x=>`<button type="button" class="chip" data-gq="${x}">${x}</button>`).join('')}</div>`}
+   <h3>${_en?'No rules for “'+esc(qRaw)+'”'+(gLv?' in level '+gLv:''):'مفيش قواعد عن «'+esc(qRaw)+'»'+(gLv?' في مستوى '+gLv:'')}</h3>
+   ${gLv&&shownAll?`<p class="muted">${_en?shownAll+' matching rule'+(shownAll===1?'':'s')+' in other levels.':'فيه '+shownAll+' قاعدة مطابقة في مستويات تانية.'}</p>
+    <p><button type="button" class="btn ghost" id="gramClearLv">${_en?'Search all levels':'ابحث في كل المستويات'}</button></p>`
+    :`<p class="muted">${_en?'Try the rule name in French, or a shorter word.':'جرّب اسم القاعدة بالفرنساوي أو العربي، أو كلمة أقصر.'}</p>
+    <div class="search-examples"><span class="muted">${_en?'Try:':'جرّب:'}</span>${(_en?['subjonctif','passé composé','imparfait','pronoms','futur']:['subjonctif','الماضي','النفي','الضمائر','المستقبل']).map(x=>`<button type="button" class="chip" data-gq="${x}">${x}</button>`).join('')}</div>`}
    </section>`:'';
   $$('#gramEmpty [data-gq]').forEach(b=>b.onclick=()=>{
    $('#gramQ').value=b.dataset.gq;applyGramFilter();$('#gramQ').focus()});
@@ -6311,19 +6319,19 @@ function viewSearch(initialQ){main.innerHTML=`<div class="narrow-page"><h2 class
    /* build256: no false empty state while data is still loading */
    if(!dictDataReady()){status('بيحمّل بيانات البحث');
     $('#searchOut').innerHTML='<p class="muted">بيحمّل بيانات البحث…</p>';return}
-   status('مفيش نتائج عن '+q);
+   status(siteLang==='en'?'No results for '+q:'مفيش نتائج عن '+q);
    const sug=dictSuggest(q);
    $('#searchOut').innerHTML=`<section class="empty-state"><span class="empty-icon">${icon('search')}</span>
-   <h3>مفيش نتائج عن «${esc(q)}»</h3>
-   ${sug.length?`<p class="muted">قصدك:</p><div class="search-examples">${sug.map(x=>`<button type="button" class="chip" data-q="${esc(x)}">${esc(x)}</button>`).join('')}</div>`:''}
-   <p class="muted">جرّب كلمة أقصر، أو من غير همزات، أو بالعربي بدل الفرنساوي (والعكس).</p>
-   <p><a class="btn gold" href="#/vocab/${encodeURIComponent(q)}">دوّر عنها في القاموس الكبير</a></p></section>`;
+   <h3>${siteLang==='en'?'No results for “'+esc(q)+'”':'مفيش نتائج عن «'+esc(q)+'»'}</h3>
+   ${sug.length?`<p class="muted">${siteLang==='en'?'Did you mean:':'قصدك:'}</p><div class="search-examples">${sug.map(x=>`<button type="button" class="chip" data-q="${esc(x)}">${esc(x)}</button>`).join('')}</div>`:''}
+   <p class="muted">${siteLang==='en'?'Try a shorter word, without accents, or in French instead of English (and vice versa).':'جرّب كلمة أقصر، أو من غير همزات، أو بالعربي بدل الفرنساوي (والعكس).'}</p>
+   <p><a class="btn gold" href="#/vocab/${encodeURIComponent(q)}">${siteLang==='en'?'Look it up in the big dictionary':'دوّر عنها في القاموس الكبير'}</a></p></section>`;
    $$('#searchOut [data-q]').forEach(b=>b.onclick=()=>{
     $('#siteQ').value=b.dataset.q;run();$('#siteQ').focus()});
    return}
   /* cap every section — hundreds of tab stops otherwise */
-  status(`نتائج البحث عن ${q}: ${words.length} كلمة و${phrases.length} عبارة و${libHits.length} من المكتبة و${ug.length} وحدة وقاعدة`);
-  const more=(n,shown)=>n>shown?` <span class="muted">(عرض أول ${shown} — اكتب أكتر عشان تضيّق النتائج)</span>`:'';
+  status(siteLang==='en'?`Search results for ${q}: ${words.length} words, ${phrases.length} phrases, ${libHits.length} from the library, ${ug.length} units and rules`:`نتائج البحث عن ${q}: ${words.length} كلمة و${phrases.length} عبارة و${libHits.length} من المكتبة و${ug.length} وحدة وقاعدة`);
+  const more=(n,shown)=>n>shown?` <span class="muted">${siteLang==='en'?'(showing first '+shown+' — type more to narrow the results)':'(عرض أول '+shown+' — اكتب أكتر عشان تضيّق النتائج)'}</span>`:'';
   const LIB_SHORT={stories:'قصة',conversations:'محادثة',readings:'قراءة'};
   $('#searchOut').innerHTML=`
   ${words.length?`<h3>كلمات (${words.length})${more(words.length,30)}</h3>${words.slice(0,30).map(w=>`<p class="search-hit"><span class="fr" lang="fr"><strong>${esc(frOf(w))}</strong></span> <span class="fr" lang="fr">${esc(w.ipa||'')}</span> — ${esc(w.ar)} <span class="pill">${w.lv}</span> ${w.unit?`<a href="#/lesson/${w.lv}/${w.unit}">وحدة ${w.unit}</a>`:'<span class="pill">أساسيات</span>'} ${speakBtn(w.base,w.audio,w.fr)}</p>`).join('')}`:''}
@@ -6490,14 +6498,14 @@ function viewLibrary(lv,kind,idx){mergeLibraryExtra();
    if(!q){out.innerHTML='';$('#libCount').textContent='';return}
    const hits=libSearch(q);
    $('#libCount').textContent=hits.length
-    ?`${hits.length} نص مطابق${hits.length>24?' — عرض أول 24، اكتب أكتر عشان تضيّق النتائج':''}`
-    :'مفيش نصوص مطابقة';
+    ?(siteLang==='en'?`${hits.length} matching text${hits.length===1?'':'s'}${hits.length>24?' — showing first 24, type more to narrow the results':''}`:`${hits.length} نص مطابق${hits.length>24?' — عرض أول 24، اكتب أكتر عشان تضيّق النتائج':''}`)
+    :(siteLang==='en'?'No matching texts':'مفيش نصوص مطابقة');
    out.innerHTML=hits.length
     ?`<div class="lib-grid">${hits.slice(0,24).map(h=>libBookHTML(h.lv,h.kind,h.it,h.i)).join('')}</div>`
     :`<section class="empty-state"><span class="empty-icon">${icon('search')}</span>
-     <h3>مفيش نصوص عن «${esc(q)}»</h3>
-     <p class="muted">جرّب كلمة من عنوان النص بالفرنساوي أو العربي، أو موضوع عام زي سفر أو بحر أو عيلة.</p>
-     <div class="search-examples"><span class="muted">جرّب:</span>${['café','voyage','سفر','بحر','famille'].map(x=>`<button type="button" class="chip" data-lq="${x}">${x}</button>`).join('')}</div>
+     <h3>${siteLang==='en'?'No texts for “'+esc(q)+'”':'مفيش نصوص عن «'+esc(q)+'»'}</h3>
+     <p class="muted">${siteLang==='en'?'Try a word from a text title in French, or a general topic like travel, sea or family.':'جرّب كلمة من عنوان النص بالفرنساوي أو العربي، أو موضوع عام زي سفر أو بحر أو عيلة.'}</p>
+     <div class="search-examples"><span class="muted">${siteLang==='en'?'Try:':'جرّب:'}</span>${(siteLang==='en'?['café','voyage','mer','ville','famille']:['café','voyage','سفر','بحر','famille']).map(x=>`<button type="button" class="chip" data-lq="${x}">${x}</button>`).join('')}</div>
      </section>`;
    $$('#libOut [data-lq]').forEach(b=>b.onclick=()=>{
     $('#libQ').value=b.dataset.lq;libRun();$('#libQ').focus()})};
@@ -6849,15 +6857,16 @@ function currExamQuiz(units,allUnits,gid){
        only land on the question actually pushed) */
     for(const toAr of[i%2===0,i%2!==0]){
      const passage=seenPassage.has(u.n)?null:r.fr,
-      pre=passage?'حسب النص':'حسب نفس النص اللي فوق',
-      ok=toAr?push('reading',`${pre}، ما معنى «${fr[idx]}»؟`,ar[idx],
-        [...ar.filter((_,j)=>j!==idx),
-         ...units.filter(x=>x!==u).flatMap(x=>currSent(currReading(x,gid).ar))],
-        `في النص: ${fr[idx]} — ${ar[idx]}`,passage)
-       :push('reading',`${pre}، أي جملة فرنسية معناها «${ar[idx]}»؟`,fr[idx],
+      _en=siteLang==='en',arEn=ar.map(enM),
+      pre=_en?(passage?'According to the text':'According to the same text above'):(passage?'حسب النص':'حسب نفس النص اللي فوق'),
+      ok=toAr?push('reading',_en?`${pre}, what does “${fr[idx]}” mean?`:`${pre}، ما معنى «${fr[idx]}»؟`,arEn[idx],
+        [...arEn.filter((_,j)=>j!==idx),
+         ...units.filter(x=>x!==u).flatMap(x=>currSent(currReading(x,gid).ar).map(enM))],
+        _en?`In the text: ${fr[idx]} — ${arEn[idx]}`:`في النص: ${fr[idx]} — ${ar[idx]}`,passage)
+       :push('reading',_en?`${pre}, which French sentence means “${arEn[idx]}”?`:`${pre}، أي جملة فرنسية معناها «${ar[idx]}»؟`,fr[idx],
         [...fr.filter((_,j)=>j!==idx),
          ...units.filter(x=>x!==u).flatMap(x=>currSent(currReading(x,gid).fr))],
-        `في النص: ${fr[idx]} — ${ar[idx]}`,passage);
+        _en?`In the text: ${fr[idx]} — ${arEn[idx]}`:`في النص: ${fr[idx]} — ${ar[idx]}`,passage);
      if(ok){seenPassage.add(u.n);usedIdx.add(idx);
       used.add(currPromptKey(fr[idx])); /* expr/dialogue below must not re-ask this sentence */
       done=true;break}}
@@ -7686,8 +7695,8 @@ function prea1Review(m,l,mi,li){
    if(/^[A-Za-zÀ-ÿ]{4,}$/.test(w)){const i=1+Math.floor(w.length/2),miss=w[i];
     const pool=/[aeiouyàâéèêëîïôöùûü]/i.test(miss)?'aeiouyéèêà':'bcdfglmnprstvz';
     const o=prea1Opts(miss,[...pool],rnd);
-    push({type:'مراجعة الدرس',q:`كمّل الحرف الناقص: ${w.slice(0,i)}_${w.slice(i+1)} (${t.ar})`,...o,
-     why:`الكلمة كاملة: «${w}» ومعناها: ${t.ar}.`})}}
+    push({type:'مراجعة الدرس',q:siteLang==='en'?`Complete the missing letter: ${w.slice(0,i)}_${w.slice(i+1)} (${enM(t.ar)})`:`كمّل الحرف الناقص: ${w.slice(0,i)}_${w.slice(i+1)} (${t.ar})`,...o,
+     why:siteLang==='en'?`The full word: “${w}”, meaning: ${enM(t.ar)}.`:`الكلمة كاملة: «${w}» ومعناها: ${t.ar}.`})}}
  }
  return qs}
 
@@ -7870,8 +7879,8 @@ function prea1ExamQuestions(){const us=prea1Units(),all=[];
   if(sec==='spelling'){const w=prea1Bare(x.fr),i=1+Math.floor(w.length/2),miss=w[i];
    const pool=/[aeiouyàâéèêëîïôöùûü]/i.test(miss)?'aeiouyéèêà':'bcdfglmnprstvz';
    const o=prea1Opts(miss,[...pool],rnd);
-   return{...base,q:`كمّل الحرف الناقص: ${w.slice(0,i)}_${w.slice(i+1)} (${x.ar})`,...o,
-    why:`الكلمة كاملة: «${w}» ${x.ipa} ومعناها: ${x.ar}.`}}
+   return{...base,q:siteLang==='en'?`Complete the missing letter: ${w.slice(0,i)}_${w.slice(i+1)} (${enM(x.ar)})`:`كمّل الحرف الناقص: ${w.slice(0,i)}_${w.slice(i+1)} (${x.ar})`,...o,
+    why:siteLang==='en'?`The full word: “${w}” ${x.ipa}, meaning: ${enM(x.ar)}.`:`الكلمة كاملة: «${w}» ${x.ipa} ومعناها: ${x.ar}.`}}
   const fr=x.phrase?x.fr:x.ex,ar=x.phrase?x.ar:x.exAr;
   const o=prea1Opts(ar,pools.phrases.map(y=>y.phrase?y.ar:y.exAr)
    .filter(t=>t&&t!==ar),rnd);
