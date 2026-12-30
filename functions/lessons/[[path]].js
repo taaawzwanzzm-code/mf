@@ -172,7 +172,7 @@ export async function onRequest(context) {
   const canonical = `https://mf-french.pages.dev/lessons/${lc}/${id}/`;
   const title = `درس الفرنسية ${level} ${id}: ${unit.titleAr} | MF`;
   const descFull = unit.objective || `درس ${unit.titleAr} في مستوى ${level} بالعربية مع المفردات والقواعد والأمثلة.`;
-  const desc = descFull.length <= 180 ? descFull : descFull.slice(0, 179).replace(/\s+\S*$/, "") + "…";
+  const desc = descFull.length <= 160 ? descFull : descFull.slice(0, 159).replace(/\s+\S*$/, "") + "…";
   const vocab = unit.vocab || [];
   const examples = unit.grammar?.examples || [];
   const dialogue = unit.dialogue || [];
