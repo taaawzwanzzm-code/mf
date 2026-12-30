@@ -1,4 +1,4 @@
-const CACHE='mf-cache-369';
+const CACHE='mf-cache-370';
 const ASSETS='mf-assets-v1'; /* Stage 135: ?v= stamped files immutable — survive build bumps, no cold start each build */
 const MEDIA='mf-media-v2'; /* audio/video/images survive version bumps */
 /* Stage 92 perf: precache ONLY the minimal shell. Version-stamped
@@ -6,11 +6,13 @@ const MEDIA='mf-media-v2'; /* audio/video/images survive version bumps */
    longer waits on the network for CSS/JS/data it already has. HTML
    stays network-first (fresh updates) but with a 2.5s timeout falling
    back to cache, so a slow network can never freeze entry. */
-const CORE=['index.html' /* stage351: './' duplicated index.html in precache; navigate fallback already serves index.html */,'css/style.min.css?v=369','js/app.min.js?v=369','js/boot-head.js?v=369','js/boot-auth.js?v=369','js/boot-route.js?v=369','data/meta.js?v=369','assets/logo-mf-book-xs.png?v=369','assets/photos/hero-eiffel-mobile-480.webp','app-manifest.webmanifest'] /* perf audit: version.json not precached — a stale copy could answer the update check offline */;
-self.addEventListener('install',e=>{e.waitUntil(caches.open(CACHE)
- .then(c=>Promise.allSettled(CORE.map(u=>Promise.race([c.add(u),
-  new Promise((_,rej)=>setTimeout(()=>rej(new Error('slow')),4000))]))))
- .then(()=>self.skipWaiting()))});
+const CORE=['index.html' /* stage351: './' duplicated index.html in precache; navigate fallback already serves index.html */,'css/style.min.css?v=370','js/app.min.js?v=370','js/boot-head.js?v=370','js/boot-auth.js?v=370','js/boot-route.js?v=370','data/meta.js?v=370','assets/logo-mf-book-xs.png?v=370','assets/photos/hero-eiffel-mobile-480.webp','app-manifest.webmanifest'] /* perf audit: version.json not precached — a stale copy could answer the update check offline */;
+self.addEventListener('install',e=>{e.waitUntil(caches.open(CACHE).then(async c=>{
+ /* Stage370: critical shell must cache before activation; failure keeps previous consistent SW. */
+ const critical=CORE.filter(u=>/^(index\.html|css\/style\.min\.css|js\/(app\.min|boot-head|boot-auth|boot-route)\.js|data\/meta\.js)/.test(u));
+ await Promise.all(critical.map(u=>c.add(new Request(u,{cache:'reload'}))));
+ await Promise.allSettled(CORE.filter(u=>!critical.includes(u)).map(u=>c.add(u)));
+}).then(()=>self.skipWaiting()))});
 self.addEventListener('activate',e=>{e.waitUntil((self.registration.navigationPreload?self.registration.navigationPreload.enable():Promise.resolve()).then(()=>caches.keys().then(ks=>Promise.all(ks.filter(k=>k.startsWith('mf-')&&k!==CACHE&&k!==MEDIA&&k!==ASSETS&&k!=='mf-freedict').map(k=>caches.delete(k))))).then(()=>Promise.all([caches.open(MEDIA),caches.open(ASSETS)])).then(async cs=>{for(const c of cs){const ks=await c.keys();await Promise.all(ks.filter(r=>/(logo|favicon|icon|mf-francais)[^/]*\.(png|ico)$/.test(new URL(r.url).pathname)).map(r=>c.delete(r)))}}).then(()=>self.clients.claim()))});
 self.addEventListener('fetch',e=>{
  if(e.request.method!=='GET')return;
@@ -58,15 +60,8 @@ self.addEventListener('fetch',e=>{
       {const ks=await c.keys();const cap=stamped?120:400;let over=ks.length-cap;/* perf audit: FIFO eviction could delete the current shell JS/CSS (or hero) after many data/audio files, breaking offline entry — evict oldest non-shell first */const keep=/\/(app\.min\.js|auth\.min\.js|auth-config\.js|boot-[a-z]+\.js|style\.min\.css|meta\.js|logo-mf-book-sm\.png|hero-eiffel[^/]*\.webp)$/;for(const r of ks){if(over<=0)break;if(keep.test(new URL(r.url).pathname))continue;await c.delete(r);over--}}}).catch(()=>{})}
     return res});
    if(stamped&&/\.(js|css)$/i.test(url.pathname)){
-    /* Entry hang guard: exact-build JS/CSS on a slow network falls
-       back to the previous cached build of the same file after 2.5s;
-       the exact build keeps downloading and is cached for next entry.
-       The update check is loop-proof, so this cannot spin refreshes. */
-    return Promise.race([net,new Promise(res=>setTimeout(()=>res(null),2500))])
-     .then(async res=>res||await caches.match(e.request,{ignoreSearch:true})||net)
-     /* offline rejects fast, before the 2.5s race: same previous-build
-        fallback, or a fresh index + uncached new app.js = blank app */
-     .catch(async()=>await caches.match(e.request,{ignoreSearch:true})
+    /* Stage370: never mix builds on slow network; old fallback is offline-only. */
+    return net.catch(async()=>await caches.match(e.request,{ignoreSearch:true})
       ||new Response('',{status:504,statusText:'Offline'}))}
    return net.catch(async()=>stamped
     ?await caches.match(e.request,{ignoreSearch:true})||new Response('',{status:504,statusText:'Offline'})

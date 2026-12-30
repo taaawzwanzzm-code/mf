@@ -1,5 +1,5 @@
 'use strict';
-const MF_BUILD=369;
+const MF_BUILD=370;
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 {const b=$('#buildNumber');if(b)b.textContent='رقم النسخة · Build '+MF_BUILD}
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -5882,6 +5882,31 @@ function viewGames(){let level=state.placement||'A1';
   $$('[data-catch-stage]').forEach(b=>b.onclick=()=>{catchStage=+b.dataset.catchStage;
    store.set('catchStage',catchStage);showCatchBest()})};
  showCatchBest();
+ /* Stage370: animated attract preview, same RAF slot as play. */
+ const startCatchPreview=()=>{stopCatcher();const box=$('#catchBox');if(!box)return;
+  box.innerHTML=`<div class="catch-wrap"><canvas id="catchCanvas" width="720" height="480" aria-label="Paris Word Catcher"></canvas></div>`;
+  const cv=$('#catchCanvas'),ctx=cv.getContext('2d'),P={preview:true};catchState=P;
+  const words=['bonjour','merci','maison','soleil','amour','Paris','école','chat'];
+  const items=words.map((w,i)=>({w,x:55+(i%4)*165,y:-30-Math.floor(i/4)*190-Math.random()*70,vy:58+Math.random()*35,ph:i}));
+  const tick=now=>{if(catchState!==P||!cv.isConnected)return;
+   const sky=ctx.createLinearGradient(0,0,0,480);sky.addColorStop(0,'#101d42');sky.addColorStop(1,'#7a4a7e');
+   ctx.fillStyle=sky;ctx.fillRect(0,0,720,480);
+   for(let i=0;i<36;i++){ctx.globalAlpha=.3+.65*Math.abs(Math.sin(now/700+i));ctx.fillStyle='#fff';ctx.fillRect((i*167)%720,(i*89)%260,2.4,2.4)}
+   ctx.globalAlpha=1;ctx.strokeStyle='rgba(8,14,36,.95)';ctx.lineWidth=8;ctx.lineCap='round';ctx.beginPath();
+   ctx.moveTo(86,438);ctx.quadraticCurveTo(112,300,128,190);ctx.moveTo(202,438);ctx.quadraticCurveTo(176,300,160,190);
+   ctx.moveTo(128,190);ctx.lineTo(144,112);ctx.lineTo(160,190);ctx.moveTo(104,356);ctx.lineTo(184,356);ctx.stroke();
+   ctx.textAlign='center';ctx.textBaseline='middle';
+   items.forEach(it=>{it.y+=it.vy/60;if(it.y>500){it.y=-45;it.x=45+Math.random()*560}
+    ctx.save();ctx.translate(it.x+62,it.y);ctx.rotate(Math.sin(now/380+it.ph)*.05);
+    ctx.shadowBlur=14;ctx.fillStyle='#fff';ctx.beginPath();ctx.roundRect(-62,-21,124,42,21);ctx.fill();
+    ctx.shadowBlur=0;ctx.strokeStyle='#c9a227';ctx.lineWidth=2.5;ctx.stroke();ctx.fillStyle='#14204a';ctx.font='800 23px system-ui,sans-serif';ctx.fillText(it.w,0,1);ctx.restore()});
+   const bx=360+Math.sin(now/850)*210;ctx.save();ctx.translate(bx,438);ctx.rotate(Math.cos(now/850)*.08);
+   ctx.shadowBlur=18;ctx.fillStyle='#c9a227';ctx.beginPath();
+   ctx.moveTo(-58,-18);ctx.lineTo(58,-18);ctx.lineTo(44,24);ctx.lineTo(-44,24);ctx.closePath();ctx.fill();
+   ctx.fillStyle='#a8841c';ctx.fillRect(-62,-28,124,14);ctx.shadowBlur=0;ctx.fillStyle='#14204a';ctx.font='900 24px system-ui,sans-serif';ctx.fillText('MF',0,5);ctx.restore();
+   catchRAF=requestAnimationFrame(tick)};
+  catchRAF=requestAnimationFrame(tick)};
+ startCatchPreview();
  $('#catchBtn').onclick=()=>{if(!gameReady(12))return;stopCatcher();
   const en=siteLang==='en',words=pool().filter(w=>w.base&&w.ar&&w.base.length<=16);
   if(words.length<12){toast(en?'Words are still loading — try again in a moment':'كلمات المستوى ده لسه بتتحمّل — استنى لحظة وجرّب تاني');return}
@@ -6092,7 +6117,7 @@ function viewGames(){let level=state.placement||'A1';
   gamesLoading=true;
   $$('[data-game-lv]').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));
   $('#memGrid').innerHTML='<p class="muted">كلمات المستوى ده بتتحمّل…</p>';
-  $('#listenBox').innerHTML='';$('#genderBox').innerHTML='';$('#speedBox').innerHTML='';stopCatcher();$('#catchBox').innerHTML='';showCatchBest();
+  $('#listenBox').innerHTML='';$('#genderBox').innerHTML='';$('#speedBox').innerHTML='';stopCatcher();$('#catchBox').innerHTML='';showCatchBest();startCatchPreview();
   $('#dictBox').innerHTML='';showDictBest();
   const oks=await Promise.all([loadCore(lv),loadLazy('deep'+lv)]); /* chosen level core+deep */
   if(level!==lv||location.hash!=='#/games')return; /* round-18: rapid level taps raced */
