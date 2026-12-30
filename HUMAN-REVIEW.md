@@ -110,3 +110,7 @@ Status: [ ] human review pending for every item below. Automated checks do not r
 - New original French/Arabic curriculum in data/prea1.js: 17 modules, 51 lessons, 421 items with IPA/examples, 102 authored quiz questions with explanations.
 - New UI strings in js/app.js: Pre-A1 card, level page, lesson exercises, final exam, weak-module recommendations.
 - Reviewer should check: French accuracy, Arabic explanations, IPA, gender/articles, CEFR Pre-A1 alignment.
+
+## Stage 336 — Pre-A1 A-Z section (unsigned, needs human review)
+- A-Z letter section on the Pre-A1 page: French letter names, IPA, one word per letter, audio plays the word only.
+- Letter example words changed to recorded-clip words: avion, bois, enfant, kayak, orange, usine, voiture, wifi (Arabic glosses in data/prea1.js).

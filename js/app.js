@@ -1,5 +1,5 @@
 'use strict';
-const MF_BUILD=335;
+const MF_BUILD=336;
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 /* Arabic text with French verb endings (-er/-ir/-re): isolate LTR so
@@ -7438,7 +7438,9 @@ function prea1CardHTML(){const done=prea1DoneCount(),exam=prea1State().exam||0;
   <div class="lc-actions"><a class="btn gold lc-level-btn" href="#/prea1" aria-label="ادخل المستوى التمهيدي Pré-A1"><span lang="fr">Pré-A1</span></a></div>
  </article>`}
 function viewPreA1(){const P=window.MF_PREA1;if(!P){main.innerHTML=SKEL('بنجهّز المستوى التمهيدي…');return}
+ loadAudioMap(false); /* Stage336: common shard holds every A-Z word clip, so letter buttons play at once */
  const done=prea1DoneCount(),exam=prea1State().exam||0;
+ const letters=[...P.modules[0].lessons[0].items,...P.modules[0].lessons[1].items];
  main.innerHTML=`<section class="level-hero" style="--c:#b8860b">
   <div class="lh-head"><span class="lc-icon lh-icon" aria-hidden="true">${icon('sprout')}</span>
    <div class="lc-titles"><h2 class="lh-title"><span class="lc-code" lang="fr">Pré-A1</span> المستوى التمهيدي</h2>
@@ -7450,6 +7452,15 @@ function viewPreA1(){const P=window.MF_PREA1;if(!P){main.innerHTML=SKEL('بنج�
   <p class="lh-progress-note">تقدمك ${Math.round(done/51*100)}% — خلّصت ${done} من 51 درسًا${exam?` · أحسن نتيجة امتحان ${exam}%`:''}</p>
   <p><a class="btn gold" href="#/prea1/exam">الامتحان النهائي للمستوى التمهيدي</a>
   ${exam>=70?'<a class="btn" href="#/level/A1">جاهز؟ ادخل A1</a>':''}</p>
+ </section>
+ <section class="block" aria-label="الحروف الفرنسية من A إلى Z">
+  <h3 class="title">${icon('type','section-icon')} الحروف من <span lang="fr">A</span> إلى <span lang="fr">Z</span></h3>
+  <p class="muted">كل حرف باسمه الفرنسي وكلمة واحدة عليه. زرار الصوت بيقول الكلمة بس.</p>
+  <div class="prea1-alpha">${letters.map(x=>`<article class="prea1-letter">
+   <span class="prea1-letter-big fr" lang="fr">${esc(x[0])}</span>
+   <span class="fr" lang="fr"><strong>${esc((x[1].split('اسمه: ')[1]||'').trim())}</strong> <span class="vocab-ipa">${esc(x[2]||'')}</span></span>
+   <span class="fr" lang="fr">${esc(x[3])}</span><small>${esc(x[4]||'')}</small>
+   <span class="vocab-audio"><span class="va-label">الكلمة بس</span>${speakBtn(x[3],'',x[3])}</span></article>`).join('')}</div>
  </section>
  <section class="block lvl-organised" aria-label="وحدات المستوى التمهيدي">
   <h3 class="title">${icon('layers','section-icon')} الوحدات بالترتيب</h3>
@@ -7489,6 +7500,7 @@ function prea1Exercises(m,l){const qs=[];
  }
  return qs}
 function viewPreA1Lesson(mi,li){const P=window.MF_PREA1;if(!P){main.innerHTML=SKEL('بنجهّز الدرس…');return}
+ loadAudioMap(false);
  const m=P.modules[mi-1],l=m&&m.lessons[li-1];if(!l)return view404();
  const key=mi+'-'+li,qs=prea1Exercises(m,l);
  main.innerHTML=`<p><a href="#/prea1">← المستوى التمهيدي Pré-A1</a></p>
@@ -7501,7 +7513,7 @@ function viewPreA1Lesson(mi,li){const P=window.MF_PREA1;if(!P){main.innerHTML=SK
   <span class="vocab-word fr" lang="fr">${esc(x[0])}</span>${x[2]?`<span class="vocab-ipa fr" lang="fr">${esc(x[2])}</span>`:''}</div>
   <p class="vocab-ar">${esc(x[1])}</p>
   ${x[3]?`<p class="vocab-ex fr" lang="fr">${esc(x[3])}</p><p class="vocab-exar muted">${esc(x[4]||'')}</p>`:''}
-  <div class="vocab-audio"><span class="va-label">اسمع</span>${speakBtn(x[3]||x[0])}</div></article>`).join('')}</div></section>
+  <div class="vocab-audio"><span class="va-label">${mi===1&&li<3?'الكلمة بس':'اسمع'}</span>${speakBtn(x[3]||x[0],'',x[3]||x[0])}</div></article>`).join('')}</div></section>
  <section class="block"><h3 class="title">${icon('target','section-icon')} تدريب الدرس</h3>
  <p class="muted">جاوب على كل سؤال، وهتعرف الصح وسببه على طول. خلّص التدريب عشان الدرس يتحسب مكتمل.</p>
  <div id="prea1Qs">${qs.map((z,qi)=>`<div class="card prea1-q" data-qi="${qi}">

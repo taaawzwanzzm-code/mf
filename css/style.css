@@ -2415,3 +2415,6 @@ label:has(>#importFile:focus-visible){outline:3px solid var(--gold);outline-offs
 
 /* stage334 Pre-A1 */
 .prea1-q{margin:12px 0}.prea1-q .opts{display:grid;gap:8px;margin-top:8px}.prea1-q .opt{text-align:start}.prea1-q .opt.correct{border-color:#1a7f37;background:rgba(26,127,55,.12)}.prea1-q .opt.wrong{border-color:#c0392b;background:rgba(192,57,43,.12)}.prea1-type{padding:10px;border:1px solid var(--border,#ccc);border-radius:10px;min-width:min(260px,70vw);font-size:1rem}
+
+/* stage336 Pre-A1 A-Z letters */
+.prea1-alpha{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}.prea1-letter{display:flex;flex-direction:column;gap:3px;padding:12px;border:1px solid var(--border,#ddd);border-radius:14px;background:var(--card,#fff)}.prea1-letter-big{font-size:1.7rem;font-weight:800;color:#b8860b;line-height:1.1}.prea1-letter .vocab-audio{display:flex;margin-top:auto;padding-top:6px;flex-direction:column;gap:4px;align-items:flex-start}.prea1-letter .audio-ctl{max-width:100%}.prea1-letter .ac-btn{padding:.35rem .3rem;min-height:34px}.prea1-letter .ac-slow-label{display:none}.prea1-letter .va-label{white-space:nowrap}
