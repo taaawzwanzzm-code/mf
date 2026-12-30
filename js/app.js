@@ -1,5 +1,5 @@
 'use strict';
-const MF_BUILD=355;
+const MF_BUILD=356;
 /* Stage 353: rank tiers by points — spaced so each step takes real
    study (a unit is 50 XP): neither instant nor out of reach. */
 const RANKS=[[0,'برونزي','Bronze','#cd7f32'],[250,'فضي','Silver','#c7d0dc'],[700,'ذهبي','Gold','#f3c96b'],[1400,'بلاتيني','Platinum','#7ee0d2'],[2400,'ماسي','Diamond','#7ecbff'],[3800,'خبير','Expert','#b18cff'],[5500,'أسطوري','Legendary','#ff6ec7']];
@@ -7952,13 +7952,13 @@ function viewHome(){const done=Object.keys(state.done).length;const due=srsDueCo
   <div class="phero-in">
    <h1>${enHome?(welcomeName?`Welcome, ${esc(welcomeName)},<br>to <span class="phero-brand" dir="ltr">MF</span> — learn French`:'Welcome to <span class="phero-brand" dir="ltr">MF</span><br>learn French'):(welcomeName?`مرحبًا بك ${esc(welcomeName)}<br>في <span class="phero-brand" dir="ltr">MF</span> لتعلم اللغة الفرنسية`:'مرحبًا بك في <span class="phero-brand" dir="ltr">MF</span><br>لتعلم اللغة الفرنسية')}</h1>
    <p class="phero-sub">${enHome?'A complete curriculum based on the European CEFR framework.':'منهج كامل على إطار CEFR الأوروبي.'}</p>
+  </div>
+ </section>
    <div class="hero-stats">
     <div class="hero-stat streak"><span class="hero-stat-icon flame">${FLAME_SVG}</span><strong>${streak}</strong><span>${enHome?'day streak':(streak===2?'يومين متتاليين':'يوم متتالي')}</span></div>
     <div class="hero-stat rank" style="--rank:${rankOf(state.xp)[3]}"><span class="hero-stat-icon rank">${CRYSTAL_SVG}</span><strong class="hero-rank-name">${enHome?rankOf(state.xp)[2]:rankOf(state.xp)[1]}</strong><span>${enHome?'rank':'التصنيف'}</span></div>
     <div class="hero-stat points"><span class="hero-stat-icon points">${icon('star')}</span><strong>${state.xp}</strong><span>${enHome?'points':'نقطة'}</span></div>
    </div>
-  </div>
- </section>
  <section class="block">
    <h2 class="title big-title">${icon('layers','section-icon')} المستويات من التمهيدي لحد C2</h2>
    <div class="level-grid home-levels">${prea1CardHTML()}${LEVELS.map(lv=>levelCardHTML(lv)).join('')}</div>
