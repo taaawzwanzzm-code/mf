@@ -1,5 +1,5 @@
 'use strict';
-const MF_BUILD=346;
+const MF_BUILD=347;
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 {const b=$('#buildNumber');if(b)b.textContent='رقم النسخة · Build '+MF_BUILD}
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -7590,11 +7590,8 @@ function viewPreA1(){const us=prea1Units();
   <div class="lh-head"><span class="lc-icon lh-icon" aria-hidden="true">${icon('sprout')}</span>
    <div class="lc-titles"><h2 class="lh-title"><span class="lc-code" lang="fr">Pré-A1</span> المستوى التمهيدي</h2>
    <p class="lc-fr fr" lang="fr">Niveau préparatoire — avant le A1</p></div></div>
-  <p class="lh-desc">لو صفر خالص، ابدأ من هنا: حروف ونطق وأرقام وتحية وتعارف وأساسيات، في ${st.units} وحدة و${st.lessons} درسًا بالترتيب. ده تحضير قبل A1 على واصفات Pré-A1 في إطار CEFR الأوروبي، ونجاحك فيه بيجهّزك لـA1 ومش شهادة A1 لوحده.</p>
-  <ul class="lc-meta lh-meta"><li>${icon('layers')}<span>${st.units} وحدة · ${st.lessons} درسًا</span></li>
-  <li>${icon('book')}<span>${st.items} عنصرًا بصوته</span></li>
-  <li>${icon('grad')}<span>امتحان نهائي ${prea1ExamTotal()} سؤالًا</span></li></ul>
-  <p class="lh-progress-note">تقدمك ${st.pct}% — خلّصت ${st.done} من ${st.lessons} درسًا${exam?` · أحسن نتيجة امتحان ${exam}%`:''}</p>
+  <p class="lh-desc">تحضير قبل A1، مبني على وصف Pre-A1 في الإطار الأوروبي CEFR.</p>
+  <p class="lh-progress-note">${st.units} وحدة · ${st.lessons} درسًا · تقدمك ${st.pct}%${exam?` · أحسن نتيجة امتحان ${exam}%`:''}</p>
   <p><a class="btn gold" href="#/prea1/exam">الامتحان النهائي للمستوى التمهيدي</a>
   ${exam>=70?'<a class="btn" href="#/level/A1">جاهز؟ ادخل A1</a>':''}</p>
  </section>
@@ -7602,7 +7599,7 @@ function viewPreA1(){const us=prea1Units();
   <h3 class="title">${icon('layers','section-icon')} الوحدات بالترتيب</h3>
   ${us.map((m,mi)=>`<details class="lvl-sec" style="--c:#b8860b"${mi===0?' open':''}>
    <summary><span class="lvl-sec-icon" aria-hidden="true">${icon(m.icon||'layers')}</span>
-   <span class="lvl-sec-titles"><strong>وحدة ${mi+1}: ${esc(m.ar||'')} <span class="fr" lang="fr">${esc(m.fr||'')}</span></strong><small>${esc(m.desc||'')} · ${m.lessons.length} درس</small></span></summary>
+   <span class="lvl-sec-titles"><strong>وحدة ${mi+1}: ${esc(m.ar||'')} <span class="fr" lang="fr">${esc(m.fr||'')}</span></strong><small>${m.lessons.length} دروس</small></span></summary>
    <ol class="lvl-rows">${m.lessons.map((l,li)=>{const k=(mi+1)+'-'+(li+1),d=prea1State().done[k];
     return `<li><div class="lvl-row${d?' is-done':''}"><span class="lvl-row-num" aria-hidden="true">${d?icon('check'):li+1}</span>
     <span class="lvl-row-main"><strong>${esc(l.ar||'')}</strong><small><span class="fr" lang="fr">${esc(l.fr||'')}</span>${d?` · نتيجتك ${d}%`:''}</small></span>
