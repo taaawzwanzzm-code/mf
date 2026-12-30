@@ -2449,3 +2449,9 @@ label:has(>#importFile:focus-visible){outline:3px solid var(--gold);outline-offs
 .vocab-card{min-width:0}
 .vocab-card .audio-ctl{max-width:100%}
 @media(max-width:400px){.prea1-alpha{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* stage342 Pre-A1 letter buttons: never turn dark on press (sticky touch hover) */
+.prea1-letter .ac-play,.audio-ctl-plain .ac-play{-webkit-tap-highlight-color:transparent}
+.prea1-letter .ac-play:hover,.prea1-letter .ac-play:active,.prea1-letter .ac-play:focus,
+.audio-ctl-plain .ac-play:hover,.audio-ctl-plain .ac-play:active,.audio-ctl-plain .ac-play:focus,
+.audio-ctl-plain.playing .ac-play{background:var(--blue);color:#fff;filter:none}
