@@ -239,12 +239,12 @@ a.card{color:var(--ink);display:block;transition:transform .2s var(--ease),box-s
 .phero-brand{color:#f3c96b;font-weight:900;letter-spacing:.02em;text-shadow:0 2px 18px rgba(243,201,107,.35)}
 .phero-sub{font-size:1.05rem;line-height:1.85;color:#e8edf8;margin:0;max-width:580px}
 .hero-cta{display:flex;flex-wrap:wrap;gap:.65rem}
-/* Stage 357: animated mini HUD pills inside the welcome card, at its
+/* Stage 358: animated mini HUD pills, slightly bigger inside the welcome card, at its
    bottom, arranged right to left (streak, rank, points).
    Ready pattern: game HUD pill with rotating conic border + shine sweep. */
 @property --stat-a{syntax:"<angle>";initial-value:0deg;inherits:false}
-.hero-stats{direction:rtl;display:flex;justify-content:flex-start;align-items:center;gap:.32rem;flex-wrap:wrap;width:fit-content;max-width:100%;margin:0}
-.hero-stat{--tile:#f3c96b;direction:rtl;flex:none;box-sizing:border-box;position:relative;isolation:isolate;overflow:hidden;display:flex;align-items:center;gap:.3rem;height:34px;padding:0 .55rem 0 .4rem;border-radius:999px;border:1.5px solid var(--tile);background:var(--surface);color:var(--ink);box-shadow:0 4px 14px rgba(11,30,75,.13);animation:statFloat 3.4s ease-in-out infinite}
+.hero-stats{direction:rtl;display:flex;justify-content:flex-start;align-items:center;gap:.36rem;flex-wrap:wrap;width:fit-content;max-width:100%;margin:0}
+.hero-stat{--tile:#f3c96b;direction:rtl;flex:none;box-sizing:border-box;position:relative;isolation:isolate;overflow:hidden;display:flex;align-items:center;gap:.32rem;height:36px;padding:0 .58rem 0 .42rem;border-radius:999px;border:1.5px solid var(--tile);background:var(--surface);color:var(--ink);box-shadow:0 4px 14px rgba(11,30,75,.13);animation:statFloat 3.4s ease-in-out infinite}
 .hero-stat:nth-child(2){animation-delay:.45s}.hero-stat:nth-child(3){animation-delay:.9s}
 .hero-stat::before{content:"";position:absolute;inset:0;border-radius:inherit;padding:1.5px;background:conic-gradient(from var(--stat-a),transparent 0 62%,var(--tile) 82%,#fff 92%,transparent 100%);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);mask-composite:exclude;animation:statBorderSpin 2.8s linear infinite;pointer-events:none}
 .hero-stat::after{content:"";position:absolute;top:0;bottom:0;width:45%;left:-60%;background:linear-gradient(105deg,transparent,rgba(255,255,255,.55),transparent);transform:skewX(-18deg);animation:statShine 3.4s ease-in-out infinite;pointer-events:none}
@@ -255,27 +255,27 @@ a.card{color:var(--ink);display:block;transition:transform .2s var(--ease),box-s
 .hero-stat.streak{--tile:#ff7a1a}
 .hero-stat.rank{--tile:var(--rank,#cd7f32)}
 .hero-stat.points{--tile:#e3a008}
-.hero-stat strong{font-size:.8rem;line-height:1;font-variant-numeric:tabular-nums}
-.hero-stat>span:last-child{font-size:.6rem;line-height:1;font-weight:800;color:var(--muted);white-space:nowrap}
-.hero-stat-icon{display:grid;place-items:center;width:21px;height:21px;flex:none;border-radius:50%;background:color-mix(in srgb,var(--tile) 16%,var(--surface))}
-.hero-stat-icon .icon{width:15px;height:15px}
+.hero-stat strong{font-size:.84rem;line-height:1;font-variant-numeric:tabular-nums}
+.hero-stat>span:last-child{font-size:.63rem;line-height:1;font-weight:800;color:var(--muted);white-space:nowrap}
+.hero-stat-icon{display:grid;place-items:center;width:22px;height:22px;flex:none;border-radius:50%;background:color-mix(in srgb,var(--tile) 16%,var(--surface))}
+.hero-stat-icon .icon{width:16px;height:16px}
 .hero-stat-icon.points{color:#e3a008}
 .hero-stat-icon.points .icon{animation:statStar 2.6s ease-in-out infinite}
 @keyframes statStar{0%,100%{transform:scale(1) rotate(0deg)}50%{transform:scale(1.22) rotate(18deg)}}
-.flame-svg{width:17px;height:17px;overflow:visible;filter:drop-shadow(0 0 5px rgba(255,140,40,.75));transform-origin:50% 92%;animation:flameFlicker 1.15s ease-in-out infinite}
+.flame-svg{width:19px;height:19px;overflow:visible;filter:drop-shadow(0 0 5px rgba(255,140,40,.75));transform-origin:50% 92%;animation:flameFlicker 1.15s ease-in-out infinite}
 .flame-outer{fill:#ff6a00}.flame-mid{fill:#ffa31a;transform-origin:50% 92%;animation:flameFlicker .85s ease-in-out infinite reverse}.flame-inner{fill:#ffe08a;transform-origin:50% 92%;animation:flameFlicker .65s ease-in-out infinite}
 @keyframes flameFlicker{0%,100%{transform:scale(1,1) skewX(0deg)}25%{transform:scale(.96,1.06) skewX(-2.5deg)}55%{transform:scale(1.04,.97) skewX(2deg)}80%{transform:scale(.98,1.03) skewX(-1deg)}}
-.crystal-svg{width:17px;height:17px;overflow:visible;color:var(--rank,#cd7f32);filter:drop-shadow(0 0 5px var(--rank,#cd7f32));animation:crystalFloat 2.6s ease-in-out infinite}
+.crystal-svg{width:19px;height:19px;overflow:visible;color:var(--rank,#cd7f32);filter:drop-shadow(0 0 5px var(--rank,#cd7f32));animation:crystalFloat 2.6s ease-in-out infinite}
 .crystal-a{fill:currentColor;opacity:.55}.crystal-b{fill:currentColor;opacity:.8}.crystal-c{fill:currentColor;opacity:.65}.crystal-d{fill:#fff;opacity:.75}
 .crystal-shine{fill:#fff;opacity:0;animation:crystalShine 2.6s ease-in-out infinite}
 @keyframes crystalFloat{0%,100%{transform:translateY(0) rotate(0deg)}50%{transform:translateY(-2px) rotate(2deg)}}
 @keyframes crystalShine{0%,55%,100%{opacity:0}70%{opacity:.85}85%{opacity:0}}
-.hero-rank-name{font-size:.72rem!important;line-height:1!important}
+.hero-rank-name{font-size:.75rem!important;line-height:1!important}
 @media(max-width:359px){.hero-stat{height:31px;padding:0 .42rem 0 .32rem;gap:.22rem}.hero-stat-icon{width:18px;height:18px}.hero-stat strong{font-size:.72rem}.hero-stat>span:last-child{font-size:.54rem}.hero-rank-name{font-size:.64rem!important}}
 /* Stage 357: smaller pills on phones so all three stay in one row
    inside the welcome card, right to left, even at 320px. */
-@media(max-width:430px){.hero-stats{gap:.22rem}.hero-stat{height:30px;padding:0 .42rem 0 .3rem;gap:.22rem}.hero-stat-icon{width:17px;height:17px}.hero-stat-icon .icon,.flame-svg,.crystal-svg{width:13px;height:13px}.hero-stat strong{font-size:.68rem}.hero-stat>span:last-child{font-size:.52rem}.hero-rank-name{font-size:.62rem!important}}
-@media(max-width:359px){.hero-stats{gap:.18rem}.hero-stat{height:27px;padding:0 .34rem 0 .24rem;gap:.18rem}.hero-stat-icon{width:15px;height:15px}.hero-stat strong{font-size:.62rem}.hero-stat>span:last-child{font-size:.48rem}.hero-rank-name{font-size:.56rem!important}}
+@media(max-width:430px){.hero-stats{gap:.24rem}.hero-stat{height:32px;padding:0 .44rem 0 .32rem;gap:.23rem}.hero-stat-icon{width:18px;height:18px}.hero-stat-icon .icon,.flame-svg,.crystal-svg{width:14px;height:14px}.hero-stat strong{font-size:.72rem}.hero-stat>span:last-child{font-size:.55rem}.hero-rank-name{font-size:.65rem!important}}
+@media(max-width:359px){.hero-stats{gap:.2rem}.hero-stat{height:29px;padding:0 .36rem 0 .26rem;gap:.19rem}.hero-stat-icon{width:16px;height:16px}.hero-stat strong{font-size:.66rem}.hero-stat>span:last-child{font-size:.51rem}.hero-rank-name{font-size:.59rem!important}}
 @media(prefers-reduced-motion:reduce){.hero-stat,.hero-stat::before,.hero-stat::after,.hero-stat-icon.points .icon,.flame-svg,.flame-mid,.flame-inner,.crystal-svg,.crystal-shine{animation:none}}
 
 .tools{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(250px,100%),1fr));gap:1.1rem}
