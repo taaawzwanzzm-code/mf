@@ -1,5 +1,5 @@
 'use strict';
-const MF_BUILD=350;
+const MF_BUILD=351;
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 {const b=$('#buildNumber');if(b)b.textContent='رقم النسخة · Build '+MF_BUILD}
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -7973,7 +7973,7 @@ function viewHome(){const done=Object.keys(state.done).length;const due=srsDueCo
    ${returning&&nextParts.length?`<p class="phero-next">${enHome?'Welcome back —':'أهلًا بيك من جديد —'} ${nextParts.join(' · ')}.</p>`:''}
   </div>
  </section>
- <section class="block reveal">
+ <section class="block">
    <h2 class="title big-title">${icon('layers','section-icon')} المستويات من التمهيدي لحد C2</h2>
    <div class="level-grid home-levels">${prea1CardHTML()}${LEVELS.map(lv=>levelCardHTML(lv)).join('')}</div>
  </section>

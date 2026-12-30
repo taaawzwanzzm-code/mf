@@ -146,8 +146,8 @@ CAPS = {  # path: max bytes
 CORE = ["index.html", "css/style.min.css", "js/app.min.js",
         "js/boot-head.js", "js/boot-auth.js", "js/boot-route.js",
         "js/boot-welcome.js",
-        "data/meta.js", "assets/logo-mf-book-sm.png",
-        "assets/photos/hero-eiffel-mobile.webp",
+        "data/meta.js", "assets/logo-mf-book-xs.png",
+        "assets/photos/hero-eiffel-mobile-480.webp",
         "app-manifest.webmanifest"]
 CORE_CAP = 714 * KB  # stage328: app.min growth above
 # No single on-demand data file may exceed this, except the two named
