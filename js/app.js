@@ -1,5 +1,11 @@
 'use strict';
-const MF_BUILD=353;
+const MF_BUILD=354;
+/* Stage 353: rank tiers by points — spaced so each step takes real
+   study (a unit is 50 XP): neither instant nor out of reach. */
+const RANKS=[[0,'برونزي','Bronze','#cd7f32'],[250,'فضي','Silver','#c7d0dc'],[700,'ذهبي','Gold','#f3c96b'],[1400,'بلاتيني','Platinum','#7ee0d2'],[2400,'ماسي','Diamond','#7ecbff'],[3800,'خبير','Expert','#b18cff'],[5500,'أسطوري','Legendary','#ff6ec7']];
+function rankOf(xp){let r=RANKS[0];for(const t of RANKS)if(xp>=t[0])r=t;return r}
+const FLAME_SVG='<svg class="flame-svg" viewBox="0 0 24 24" aria-hidden="true"><path class="flame-outer" d="M12 22c4.2 0 7-2.9 7-7 0-3.2-2-5.7-3.6-7.4C14.1 6.2 13.2 4.6 13 2c-3.1 2-5.1 5-5.1 8.2-1-.5-1.8-1.4-2.1-2.7C4.6 9.3 5 11.2 5 15c0 4.1 2.8 7 7 7z"/><path class="flame-mid" d="M12 21c2.7 0 4.6-1.9 4.6-4.6 0-2.1-1.3-3.8-2.4-5C13.3 10.3 12.7 9.2 12.6 7.5c-2 1.4-3.3 3.4-3.3 5.5-.7-.3-1.2-.9-1.4-1.8-.8 1.2-1.5 2.7-1.5 5.2C6.4 19.1 8.7 21 12 21z"/><path class="flame-inner" d="M12 20c1.5 0 2.6-1.1 2.6-2.7 0-1.3-.8-2.3-1.5-3.1-.5-.6-.9-1.3-1-2.3-1.2.9-2 2.1-2 3.4-.4-.2-.7-.6-.9-1.1-.4.8-.8 1.8-.8 3.1C8.4 18.9 9.9 20 12 20z"/></svg>';
+const CRYSTAL_SVG='<svg class="crystal-svg" viewBox="0 0 24 24" aria-hidden="true"><path class="crystal-a" d="M7 3h10l4 6-9 12L3 9z"/><path class="crystal-b" d="M7 3l5 18L3 9z"/><path class="crystal-c" d="M17 3l-5 18 9-12z"/><path class="crystal-d" d="M7 3h10l-5 6z"/><path class="crystal-shine" d="M8.5 4.5L11 8l-2.6 8.5L5.8 9.6z"/></svg>';
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 {const b=$('#buildNumber');if(b)b.textContent='رقم النسخة · Build '+MF_BUILD}
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -7931,12 +7937,6 @@ function viewPreA1Exam(){const us=prea1Units();
    <a class="btn ghost" href="#/prea1/exam">أعد الامتحان</a></p></div>`;
   $('#prea1ExamResult').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})}}
 
-/* Stage 353: rank tiers by points — spaced so each step takes real
-   study (a unit is 50 XP): neither instant nor out of reach. */
-const RANKS=[[0,'برونزي','Bronze','#cd7f32'],[250,'فضي','Silver','#c7d0dc'],[700,'ذهبي','Gold','#f3c96b'],[1400,'بلاتيني','Platinum','#7ee0d2'],[2400,'ماسي','Diamond','#7ecbff'],[3800,'خبير','Expert','#b18cff'],[5500,'أسطوري','Legendary','#ff6ec7']];
-function rankOf(xp){let r=RANKS[0];for(const t of RANKS)if(xp>=t[0])r=t;return r}
-const FLAME_SVG='<svg class="flame-svg" viewBox="0 0 24 24" aria-hidden="true"><path class="flame-outer" d="M12 22c4.2 0 7-2.9 7-7 0-3.2-2-5.7-3.6-7.4C14.1 6.2 13.2 4.6 13 2c-3.1 2-5.1 5-5.1 8.2-1-.5-1.8-1.4-2.1-2.7C4.6 9.3 5 11.2 5 15c0 4.1 2.8 7 7 7z"/><path class="flame-mid" d="M12 21c2.7 0 4.6-1.9 4.6-4.6 0-2.1-1.3-3.8-2.4-5C13.3 10.3 12.7 9.2 12.6 7.5c-2 1.4-3.3 3.4-3.3 5.5-.7-.3-1.2-.9-1.4-1.8-.8 1.2-1.5 2.7-1.5 5.2C6.4 19.1 8.7 21 12 21z"/><path class="flame-inner" d="M12 20c1.5 0 2.6-1.1 2.6-2.7 0-1.3-.8-2.3-1.5-3.1-.5-.6-.9-1.3-1-2.3-1.2.9-2 2.1-2 3.4-.4-.2-.7-.6-.9-1.1-.4.8-.8 1.8-.8 3.1C8.4 18.9 9.9 20 12 20z"/></svg>';
-const CRYSTAL_SVG='<svg class="crystal-svg" viewBox="0 0 24 24" aria-hidden="true"><path class="crystal-a" d="M7 3h10l4 6-9 12L3 9z"/><path class="crystal-b" d="M7 3l5 18L3 9z"/><path class="crystal-c" d="M17 3l-5 18 9-12z"/><path class="crystal-d" d="M7 3h10l-5 6z"/><path class="crystal-shine" d="M8.5 4.5L11 8l-2.6 8.5L5.8 9.6z"/></svg>';
 function viewHome(){const done=Object.keys(state.done).length;const due=srsDueCount();
  const nxt=nextUnit(),streak=currentStreak();
  const returning=!!(done||due||state.placement||state.xp>0||streak);
@@ -7953,9 +7953,9 @@ function viewHome(){const done=Object.keys(state.done).length;const due=srsDueCo
    <h1>${enHome?(welcomeName?`Welcome, ${esc(welcomeName)},<br>to <span class="phero-brand" dir="ltr">MF</span> — learn French`:'Welcome to <span class="phero-brand" dir="ltr">MF</span><br>learn French'):(welcomeName?`مرحبًا بك ${esc(welcomeName)}<br>في <span class="phero-brand" dir="ltr">MF</span> لتعلم اللغة الفرنسية`:'مرحبًا بك في <span class="phero-brand" dir="ltr">MF</span><br>لتعلم اللغة الفرنسية')}</h1>
    <p class="phero-sub">${enHome?'A complete curriculum based on the European CEFR framework.':'منهج كامل على إطار CEFR الأوروبي.'}</p>
    <div class="hero-stats">
-    <div class="hero-stat"><span class="hero-stat-icon flame">${FLAME_SVG}</span><strong>${streak}</strong><span>${enHome?'day streak':(streak===2?'يومين متتاليين':'يوم متتالي')}</span></div>
-    <div class="hero-stat" style="--rank:${rankOf(state.xp)[3]}"><span class="hero-stat-icon rank">${CRYSTAL_SVG}</span><strong class="hero-rank-name">${enHome?rankOf(state.xp)[2]:rankOf(state.xp)[1]}</strong><span>${enHome?'rank':'التصنيف'}</span></div>
-    <div class="hero-stat"><span class="hero-stat-icon points">${icon('star')}</span><strong>${state.xp}</strong><span>${enHome?'points':'نقطة'}</span></div>
+    <div class="hero-stat streak"><span class="hero-stat-icon flame">${FLAME_SVG}</span><strong>${streak}</strong><span>${enHome?'day streak':(streak===2?'يومين متتاليين':'يوم متتالي')}</span></div>
+    <div class="hero-stat rank" style="--rank:${rankOf(state.xp)[3]}"><span class="hero-stat-icon rank">${CRYSTAL_SVG}</span><strong class="hero-rank-name">${enHome?rankOf(state.xp)[2]:rankOf(state.xp)[1]}</strong><span>${enHome?'rank':'التصنيف'}</span></div>
+    <div class="hero-stat points"><span class="hero-stat-icon points">${icon('star')}</span><strong>${state.xp}</strong><span>${enHome?'points':'نقطة'}</span></div>
    </div>
   </div>
  </section>
