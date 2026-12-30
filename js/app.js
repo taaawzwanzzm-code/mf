@@ -1,5 +1,5 @@
 'use strict';
-const MF_BUILD=340;
+const MF_BUILD=341;
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 {const b=$('#buildNumber');if(b)b.textContent='رقم النسخة · Build '+MF_BUILD}
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -963,9 +963,9 @@ function speak(text,slow=false,audioFile='',ctl=null){
  if(sprPlay)sprPlay();else a.play().catch(fallback)}
 /* labelText only where the French is already visible on screen —
    listening/dictation controls must never name the hidden answer. */
-const audioCtl=(attrs,labelText='')=>`<span class="audio-ctl" role="group" aria-label="أدوات الصوت"><button type="button" class="ac-btn ac-play" data-act="play" ${attrs} aria-label="${labelText?'تشغيل الصوت: '+esc(labelText):'تشغيل الصوت'}" title="اسمع النطق">${icon('play')}<span class="ac-play-label">اسمع</span></button><button type="button" class="ac-btn ac-stop" data-act="stop" aria-label="إيقاف الصوت" title="إيقاف">${icon('stop')}</button><button type="button" class="ac-btn ac-slow" data-act="slow" ${attrs} aria-label="${labelText?'نطق بطيء: '+esc(labelText):'نطق بطيء'}" title="ببطء">${icon('gauge')}<span class="ac-slow-label">بطيء</span></button></span>`;
+const audioCtl=(attrs,labelText='',plain=false)=>`<span class="audio-ctl${plain?' audio-ctl-plain':''}" role="group" aria-label="أدوات الصوت"><button type="button" class="ac-btn ac-play" data-act="play" ${attrs} aria-label="${labelText?'تشغيل الصوت: '+esc(labelText):'تشغيل الصوت'}" title="اسمع النطق">${icon('play')}<span class="ac-play-label">اسمع</span></button>${plain?'':`<button type="button" class="ac-btn ac-stop" data-act="stop" aria-label="إيقاف الصوت" title="إيقاف">${icon('stop')}</button><button type="button" class="ac-btn ac-slow" data-act="slow" ${attrs} aria-label="${labelText?'نطق بطيء: '+esc(labelText):'نطق بطيء'}" title="ببطء">${icon('gauge')}<span class="ac-slow-label">بطيء</span></button>`}</span>`;
 const speakBtnSeq=(parts,labelText='',full='')=>audioCtl(`data-seq="${esc(JSON.stringify(full?{p:parts,f:full}:parts))}"`,labelText);
-const speakBtn=(text,audio='',labelText='')=>audioCtl(`data-speak="${esc(text)}" data-audio="${esc(audio)}"`,labelText);
+const speakBtn=(text,audio='',labelText='',plain=false)=>audioCtl(`data-speak="${esc(text)}" data-audio="${esc(audio)}"`,labelText,plain);
 document.addEventListener('click',e=>{
  const stop=e.target.closest('[data-act="stop"]');
  if(stop){stopAudio();return}
@@ -7601,7 +7601,7 @@ function viewPreA1(){const us=prea1Units();
    <span class="prea1-letter-big fr" lang="fr" dir="ltr">${esc(x.fr)}</span>
    <span class="prea1-letter-name fr" lang="fr" dir="ltr"><strong>${esc(nm)}</strong> <span class="vocab-ipa">${esc(x.ipa||'')}</span></span>
    ${approx?`<small class="prea1-letter-approx">تقريب عربي: ${esc(approx)}</small>`:''}
-   <span class="vocab-audio"><span class="va-label">اسم الحرف بس</span>${speakBtn(x.speak||nm,'',nm)}</span></article>`}).join('')}</div>
+   <span class="vocab-audio"><span class="va-label">اسم الحرف بس</span>${speakBtn(x.speak||nm,'',nm,true)}</span></article>`}).join('')}</div>
  </section>`:''}
  <section class="block lvl-organised" aria-label="وحدات المستوى التمهيدي">
   <h3 class="title">${icon('layers','section-icon')} الوحدات بالترتيب</h3>
@@ -7735,7 +7735,7 @@ function viewPreA1Lesson(mi,li){const us=prea1Units();
   <span class="vocab-word fr" lang="fr">${esc(x.fr)}</span>${x.ipa?`<span class="vocab-ipa fr" lang="fr">${esc(x.ipa)}</span>`:''}</div>
   <p class="vocab-ar">${esc(x.ar)}</p>
   ${x.ex&&x.ex!==(x.speak||x.fr)?`<p class="vocab-ex fr" lang="fr">${esc(x.ex)}</p><p class="vocab-exar muted">${esc(x.exAr||'')}</p>`:''}
-  <div class="vocab-audio"><span class="va-label">اسمع وكرر</span>${speakBtn(x.speak||x.fr,'',x.speak||x.fr)}</div>
+  <div class="vocab-audio"><span class="va-label">اسمع وكرر</span>${speakBtn(x.speak||x.fr,'',x.speak||x.fr,/^[A-Z] [a-z]$/.test(String(x.fr||'').trim()))}</div>
   ${x.ex&&x.ex!==x.fr&&x.ex!==(x.speak||x.fr)?`<div class="vocab-audio"><span class="va-label">المثال</span>${speakBtn(x.ex,'',x.ex)}</div>`:''}
   </article>`).join('')}</div></section>
  <section class="block"><h3 class="title">${icon('target','section-icon')} تدريب تفاعلي</h3>
