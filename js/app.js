@@ -1,5 +1,5 @@
 'use strict';
-const MF_BUILD=359;
+const MF_BUILD=360;
 /* Stage 353: rank tiers by points — spaced so each step takes real
    study (a unit is 50 XP): neither instant nor out of reach. */
 const RANKS=[[0,'برونزي','Bronze','#cd7f32'],[250,'فضي','Silver','#c7d0dc'],[700,'ذهبي','Gold','#f3c96b'],[1400,'بلاتيني','Platinum','#7ee0d2'],[2400,'ماسي','Diamond','#7ecbff'],[3800,'خبير','Expert','#b18cff'],[5500,'أسطوري','Legendary','#ff6ec7']];
@@ -7953,9 +7953,9 @@ function viewHome(){const done=Object.keys(state.done).length;const due=srsDueCo
    <h1>${enHome?(welcomeName?`Welcome, ${esc(welcomeName)},<br>to <span class="phero-brand" dir="ltr">MF</span> — learn French`:'Welcome to <span class="phero-brand" dir="ltr">MF</span><br>learn French'):(welcomeName?`مرحبًا بك ${esc(welcomeName)}<br>في <span class="phero-brand" dir="ltr">MF</span> لتعلم اللغة الفرنسية`:'مرحبًا بك في <span class="phero-brand" dir="ltr">MF</span><br>لتعلم اللغة الفرنسية')}</h1>
    <p class="phero-sub">${enHome?'A complete curriculum based on the European CEFR framework.':'منهج كامل على إطار CEFR الأوروبي.'}</p>
 <div class="hero-stats">
-    <div class="hero-stat streak"><span class="hero-stat-icon flame">${FLAME_SVG}</span><strong>${streak}</strong><span>${enHome?'day streak':(streak===2?'يومين متتاليين':'يوم متتالي')}</span></div>
+    <div class="hero-stat streak" title="${streak}"><span class="hero-stat-icon flame">${FLAME_SVG}</span><strong class="num${Math.min(5,String(streak).length)}">${streak}</strong><span>${enHome?(streak>=100?'days':'day streak'):(streak===2?'يومين متتاليين':streak>=100?'يوم':'يوم متتالي')}</span></div>
     <div class="hero-stat rank" style="--rank:${rankOf(state.xp)[3]}"><span class="hero-stat-icon rank">${CRYSTAL_SVG}</span><strong class="hero-rank-name">${enHome?rankOf(state.xp)[2]:rankOf(state.xp)[1]}</strong><span>${enHome?'rank':'التصنيف'}</span></div>
-    <div class="hero-stat points"><span class="hero-stat-icon points">${icon('star')}</span><strong>${state.xp}</strong><span>${enHome?'points':'نقطة'}</span></div>
+    <div class="hero-stat points" title="${state.xp}"><span class="hero-stat-icon points">${icon('star')}</span><strong class="num${Math.min(5,String(state.xp>=10000?Math.round(state.xp/1000)+'K':state.xp).length)}">${state.xp>=10000?Math.round(state.xp/1000)+'K':state.xp}</strong><span>${enHome?'points':'نقطة'}</span></div>
    </div>
   </div>
  </section>

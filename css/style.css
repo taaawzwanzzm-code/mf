@@ -245,8 +245,9 @@ a.card{color:var(--ink);display:block;transition:transform .2s var(--ease),box-s
    crystal with facet shine + sparkle, star with glow pulse. Pills stay
    put (no float-up); only light and icons move. */
 @property --stat-a{syntax:"<angle>";initial-value:0deg;inherits:false}
-.hero-stats{direction:rtl;display:flex;justify-content:flex-start;align-items:center;gap:.45rem;flex-wrap:wrap;width:fit-content;max-width:100%;margin:1rem 0 0}
-.hero-stat{--tile:#f3c96b;direction:rtl;flex:none;box-sizing:border-box;position:relative;isolation:isolate;overflow:hidden;display:flex;align-items:center;gap:.4rem;height:44px;padding:0 .72rem 0 .52rem;border-radius:999px;border:1.5px solid var(--tile);background:linear-gradient(180deg,color-mix(in srgb,var(--tile) 9%,var(--surface)),var(--surface) 55%);color:var(--ink);box-shadow:0 6px 18px rgba(11,30,75,.16),inset 0 1px 0 rgba(255,255,255,.65);animation:statGlow 3.6s ease-in-out infinite}
+/* Stage 360: pills share the row equally and never wrap/overlap, even at 500 days / large points */
+.hero-stats{direction:rtl;display:flex;justify-content:flex-start;align-items:center;gap:.45rem;flex-wrap:nowrap;width:min(500px,100%);margin:1rem 0 0}
+.hero-stat{--tile:#f3c96b;direction:rtl;flex:1 1 0;min-width:0;justify-content:center;box-sizing:border-box;position:relative;isolation:isolate;overflow:hidden;display:flex;align-items:center;gap:.4rem;height:44px;padding:0 .72rem 0 .52rem;border-radius:999px;border:1.5px solid var(--tile);background:linear-gradient(180deg,color-mix(in srgb,var(--tile) 9%,var(--surface)),var(--surface) 55%);color:var(--ink);box-shadow:0 6px 18px rgba(11,30,75,.16),inset 0 1px 0 rgba(255,255,255,.65);animation:statGlow 3.6s ease-in-out infinite}
 .hero-stat:nth-child(2){animation-delay:.5s}.hero-stat:nth-child(3){animation-delay:1s}
 .hero-stat::before{content:"";position:absolute;inset:0;border-radius:inherit;padding:1.5px;background:conic-gradient(from var(--stat-a),transparent 0 58%,var(--tile) 80%,#fff 91%,transparent 100%);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);mask-composite:exclude;animation:statBorderSpin 3.2s linear infinite;pointer-events:none}
 .hero-stat::after{content:"";position:absolute;top:0;bottom:0;width:42%;left:-60%;background:linear-gradient(105deg,transparent,rgba(255,255,255,.6),transparent);transform:skewX(-18deg);animation:statShine 3.6s ease-in-out infinite;pointer-events:none}
@@ -254,11 +255,12 @@ a.card{color:var(--ink);display:block;transition:transform .2s var(--ease),box-s
 @keyframes statBorderSpin{to{--stat-a:360deg}}
 @keyframes statShine{0%,55%{left:-60%}85%,100%{left:125%}}
 @keyframes statGlow{0%,100%{box-shadow:0 6px 18px rgba(11,30,75,.16),0 0 0 rgba(0,0,0,0),inset 0 1px 0 rgba(255,255,255,.65)}50%{box-shadow:0 6px 18px rgba(11,30,75,.16),0 0 14px color-mix(in srgb,var(--tile) 45%,transparent),inset 0 1px 0 rgba(255,255,255,.65)}}
-.hero-stat.streak{--tile:#ff7a1a}
-.hero-stat.rank{--tile:var(--rank,#cd7f32)}
-.hero-stat.points{--tile:#e3a008}
-.hero-stat strong{font-size:1rem;line-height:1;font-variant-numeric:tabular-nums}
-.hero-stat>span:last-child{font-size:.74rem;line-height:1;font-weight:800;color:var(--muted);white-space:nowrap}
+.hero-stat.streak{--tile:#ff7a1a;flex-grow:.85}
+.hero-stat.rank{--tile:var(--rank,#cd7f32);flex-grow:1.15}
+.hero-stat.points{--tile:#e3a008;flex-grow:1.1}
+.hero-stat strong{font-size:1rem;line-height:1;font-variant-numeric:tabular-nums;white-space:nowrap;min-width:0}
+.hero-stat strong.num3{font-size:.92rem}.hero-stat strong.num4{font-size:.82rem}.hero-stat strong.num5{font-size:.72rem}
+.hero-stat>span:last-child{font-size:.74rem;line-height:1;font-weight:800;color:var(--muted);white-space:nowrap;min-width:0;overflow:hidden;text-overflow:ellipsis}
 .hero-stat-icon{position:relative;display:grid;place-items:center;width:28px;height:28px;flex:none;border-radius:50%;background:radial-gradient(circle at 50% 65%,color-mix(in srgb,var(--tile) 34%,var(--surface)),color-mix(in srgb,var(--tile) 12%,var(--surface)) 70%)}
 .hero-stat-icon .icon{width:19px;height:19px}
 .hero-stat-icon.points{color:#e3a008}
@@ -286,8 +288,8 @@ a.card{color:var(--ink);display:block;transition:transform .2s var(--ease),box-s
 @keyframes crystalShine{0%,52%,100%{opacity:0;transform:translateX(-2px)}68%{opacity:.9}84%{opacity:0;transform:translateX(3px)}}
 @keyframes crystalSpark{0%,60%,100%{opacity:0;transform:scale(.3) rotate(0deg)}74%{opacity:1;transform:scale(1.15) rotate(35deg)}88%{opacity:0;transform:scale(.4) rotate(70deg)}}
 .hero-rank-name{font-size:.9rem!important;line-height:1!important}
-@media(max-width:430px){.hero-stats{gap:.28rem}.hero-stat{height:37px;padding:0 .5rem 0 .38rem;gap:.28rem}.hero-stat-icon{width:22px;height:22px}.hero-stat-icon .icon{width:16px;height:16px}.flame-svg,.crystal-svg{width:18px;height:18px}.hero-stat strong{font-size:.82rem}.hero-stat>span:last-child{font-size:.61rem}.hero-rank-name{font-size:.74rem!important}}
-@media(max-width:359px){.hero-stats{gap:.2rem}.hero-stat{height:34px;padding:0 .38rem 0 .28rem;gap:.2rem}.hero-stat-icon{width:20px;height:20px}.hero-stat-icon .icon{width:14px;height:14px}.flame-svg,.crystal-svg{width:16px;height:16px}.hero-stat strong{font-size:.74rem}.hero-stat>span:last-child{font-size:.55rem}.hero-rank-name{font-size:.65rem!important}}
+@media(max-width:430px){.hero-stats{gap:.28rem}.hero-stat{height:37px;padding:0 .42rem 0 .3rem;gap:.22rem}.hero-stat-icon{width:20px;height:20px}.hero-stat-icon .icon{width:15px;height:15px}.flame-svg,.crystal-svg{width:17px;height:17px}.hero-stat strong{font-size:.78rem}.hero-stat strong.num3{font-size:.7rem}.hero-stat strong.num4{font-size:.64rem}.hero-stat strong.num5{font-size:.58rem}.hero-stat>span:last-child{font-size:.55rem}.hero-rank-name{font-size:.68rem!important}.hero-stat.rank>span:last-child{display:none}}
+@media(max-width:359px){.hero-stats{gap:.2rem}.hero-stat{height:34px;padding:0 .3rem 0 .22rem;gap:.15rem}.hero-stat-icon{width:18px;height:18px}.hero-stat-icon .icon{width:14px;height:14px}.flame-svg,.crystal-svg{width:16px;height:16px}.hero-stat strong{font-size:.74rem}.hero-stat strong.num3{font-size:.64rem}.hero-stat strong.num4{font-size:.58rem}.hero-stat strong.num5{font-size:.52rem}.hero-stat>span:last-child{font-size:.5rem}.hero-rank-name{font-size:.6rem!important}}
 @media(prefers-reduced-motion:reduce){.hero-stat,.hero-stat::before,.hero-stat::after,.hero-stat-icon.points .icon,.hero-stat-icon.flame::before,.hero-stat-icon.flame::after,.flame-svg,.flame-outer,.flame-mid,.flame-inner,.flame-core,.crystal-svg,.crystal-shine,.crystal-spark{animation:none}}
 
 .tools{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(250px,100%),1fr));gap:1.1rem}
