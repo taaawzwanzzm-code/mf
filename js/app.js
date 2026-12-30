@@ -1,5 +1,5 @@
 'use strict';
-const MF_BUILD=325;
+const MF_BUILD=326;
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 /* Arabic text with French verb endings (-er/-ir/-re): isolate LTR so
@@ -1181,7 +1181,7 @@ function exerciseHTML(ex,i){const order=ex.options?shuffle(ex.options.map((o,j)=
  ${ex.docRef?`<p class="muted">${icon('headphones')} نفس وثيقة الاستماع اللي فوق${ex.docPlays===1?' (اتسمعت مرة واحدة بس)':''} — جاوب من اللي سمعته.</p>`:''}
  <p><strong>${i+1}.</strong> ${ex.q}</p>${(ex.audio||ex.audioText)?`<p>${audioCtl(`data-exaudio="${_reg({t:ex.audioText||'',a:ex.audio||''})}"`)}</p>`:''}
  ${ex.type==='input'?`<input class="ex-input" aria-label="إجابتك" placeholder="اكتب إجابتك بالفرنساوي"><p><button type="button" class="btn small ex-check">تحقق</button></p>`
- :order.map(j=>`<button type="button" class="opt" dir="auto"${/[A-Za-zÀ-ÖØ-öø-ÿ]/.test(disp[j])&&!/[\u0600-\u06FF]/.test(disp[j])?' lang="fr"':''}>${esc(disp[j])}</button>`).join('')}
+ :order.map(j=>`<button type="button" class="opt" dir="auto"${/[A-Za-zÀ-ÖØ-öø-ÿ]/.test(disp[j])&&!/[\u0600-\u06FF]/.test(disp[j])?' lang="fr"':''}>${esc(disp[j])}</button>`).join('')+(ex.dk?'<button type="button" class="opt dk-opt" dir="auto">لا أعرف</button>':'')}
  <div class="feedback" aria-live="polite"></div></div>`}
 function wireExercises(root,exercises,onDone,opts={}){let answered=0,correct=0,done=false;
  /* Stage 78: listening document player — full multi-sentence document from
@@ -1256,7 +1256,7 @@ function wireExercises(root,exercises,onDone,opts={}){let answered=0,correct=0,d
    btn.addEventListener('keydown',e=>{if(e.key!=='ArrowDown'&&e.key!=='ArrowUp')return;
     const bs=[...el.querySelectorAll('.opt:not(:disabled)')],i=bs.indexOf(btn);if(i<0)return;
     e.preventDefault();bs[(i+(e.key==='ArrowDown'?1:-1)+bs.length)%bs.length].focus()});
-   btn.onclick=()=>{const j=(_exReg.get(+el.dataset.optid)||[])[bi];
+   btn.onclick=()=>{const j=btn.classList.contains('dk-opt')?-1:(_exReg.get(+el.dataset.optid)||[])[bi];
    if(opts.exam){/* exam validity: no right/wrong feedback until submit; answer changeable */
     const first=results[+el.dataset.ex]===null;
     el.querySelectorAll('.opt').forEach(x=>{x.classList.remove('selected');x.setAttribute('aria-pressed','false')});
@@ -1615,8 +1615,8 @@ function viewLesson(lv,id,stepId){const L=D[lv],u=L?.units.find(x=>x.id===+id);
  if(deep){
   const dw=deepWords(lv,u.id);
   steps.push([`مفردات موسّعة (${dw.length} كلمة)`,'book','step-deep-vocab',
-   `<p class="muted">دي كلمات الوحدة الكاملة — ادرسها على كذا يوم، مش في قعدة واحدة، وارجع لها في المراجعة الذكية.</p><div class="vocab-list" id="deepVocabList">
-   ${dw.slice(0,80).map(vocabCardHTML).join('')}</div>${dw.length>80?`<p style="text-align:center"><button type="button" class="btn ghost" id="deepVocabMore">اعرض كلمات أكتر (${dw.length-80} باقية)</button></p>`:''}`]);
+   `<p class="muted">دي كلمات الوحدة الكاملة — ادرسها على كذا يوم، مش في قعدة واحدة، وارجع لها في المراجعة الذكية. أول ${Math.min(80,dw.length)} كلمة هي الأساسية الموسّعة، والباقي اختياري للتوسّع.</p><div class="vocab-list" id="deepVocabList">
+   ${dw.slice(0,80).map(vocabCardHTML).join('')}</div>${dw.length>80?`<p style="text-align:center"><button type="button" class="btn ghost" id="deepVocabMore">اعرض الكلمات الاختيارية (${dw.length-80} باقية)</button></p>`:''}`]);
   window.__mfDeepDw=dw;
   if(deep.dialogue&&deep.dialogue.length)steps.push(['حوار موقف كامل','message','step-deep-dialogue',
    `<p class="muted">موقف حقيقي كامل — اسمع كل سطر وكرره، وبعدين مثّل الحوار بصوت عالي لوحدك.</p><div class="dialogue">
@@ -1882,16 +1882,16 @@ function quizFromWords(words,n){const uniq=[...new Map(words.map(w=>[w.fr,w])).v
  const opts=currOpts(w.ar,poolQ.length>300?sample(poolQ,300):poolQ,true);
  return{q:`ما معنى <span class="fr" lang="fr">${esc(w.fr)}</span>؟`,options:opts,answer:opts.indexOf(w.ar),why:`«${w.fr}» معناها «${w.ar}».`,lv:w.lv,noBalance:true}})}
 function runQuiz(title,exercises,onDone){main.innerHTML=`<h2 class="title">${title}</h2><div id="qBox">${exercises.map(exerciseHTML).join('')}</div><div id="qResult"></div>`;
- wireExercises($('#qBox'),exercises,(c,t)=>{const pct=Math.round(c/t*100);
+ wireExercises($('#qBox'),exercises,(c,t,results)=>{const pct=Math.round(c/t*100);
   $('#qResult').innerHTML=`<div class="card" style="text-align:center"><div class="celebrate">${icon(pct>=60?'trophy':'heart')}</div><h3>${c}/${t} (${pct}%)</h3><div id="qExtra"></div></div>`;
-  onDone&&onDone(c,t,pct,$('#qExtra'))})}
+  onDone&&onDone(c,t,pct,$('#qExtra'),results)})}
 
 /* ===== Stage 19: multi-skill question builders (recorded audio only) ===== */
 function vocabExercise(lv,used){const words=levelWords(lv);
  const w=used?pickUnused(words,used,x=>x.fr):sample(words,1)[0];
  /* twin entry (same fr or same base, e.g. une/la concession) has a
     second defensible meaning; rank-balance lengths (see quizFromWords) */
- const poolV=words.filter(x=>x.fr!==w.fr&&(x.base||x.fr)!==(w.base||w.fr)).map(x=>x.ar);
+ const nounish=x=>x.gender&&x.gender!=='—';const sameClass=words.filter(x=>nounish(x)===nounish(w));const poolV=(sameClass.length>50?sameClass:words).filter(x=>x.fr!==w.fr&&(x.base||x.fr)!==(w.base||w.fr)).map(x=>x.ar);
  const opts=currOpts(w.ar,poolV.length>300?sample(poolV,300):poolV,true); /* sampled pool: rank balance needs length variety, not all ~2k meanings */
  return{q:`ما معنى <span class="fr" lang="fr">${esc(w.fr)}</span>؟`,options:opts,answer:opts.indexOf(w.ar),
   why:`«${w.fr}» معناها «${w.ar}».`,lv,skill:'vocab',noBalance:true}}
@@ -2014,7 +2014,12 @@ function viewPlacement(){
    wired.finishAll()}}}
 
 function viewTest(lv,id){id=+id;const u=D[lv]?.units.find(x=>x.id===id);if(!u)return view404();
- const gram=sample(u.grammar.quiz||[],2).map(q=>({q:`<span class="fr" lang="fr">${esc(q.q)}</span>`,options:q.o,answer:q.a,why:q.why,lv,skill:'grammar'}));
+ /* Stage326: unit test was 10 vocab+2 grammar, passable with 0 grammar.
+    Now 6 grammar (unit pool first, topped from level), 2 typed recall,
+    grammar minimum 50% on top of 70% overall. */
+ const unitGram=shuffle((u.grammar.quiz||[]).slice());
+ const levelGram=shuffle(D[lv].units.filter(x=>x.id!==id).flatMap(x=>x.grammar.quiz||[]));
+ const gram=[...unitGram,...levelGram].slice(0,6).map(q=>({q:`<span class="fr" lang="fr">${esc(q.q)}</span>`,options:q.o,answer:q.a,why:q.why,lv,skill:'grammar'}));
  const genderW=sample(u.vocab.filter(w=>w.gender==='مذكر'||w.gender==='مؤنث'),3);
  const gender=genderW.map(w=>{
    const bare=w.fr.replace(/^(le |la |les |un |une |l['’])/,''); /* stage296: un/une leaked the gender answer */
@@ -2024,15 +2029,23 @@ function viewTest(lv,id){id=+id;const u=D[lv]?.units.find(x=>x.id===id);if(!u)re
  /* Exam audit: units with no gendered nouns (A1 numbers/verbs/
     adjectives) silently shrank to 12 questions vs 15 elsewhere, so
     the 70% gate weighed each question differently. Top vocab up. */
- const ex=[...quizFromWords(u.vocab.filter(w=>!genderW.includes(w)).map(w=>({...w,lv})),
-   Math.max(10,15-gram.length-gender.length)),...gram,...gender];
- runQuiz(`اختبار وحدة ${id} — ${esc(u.titleAr)} (${lv})`,ex,(c,t,pct,extra)=>{
+ const typedW=sample(u.vocab.filter(w=>!genderW.includes(w)),2);
+ const typed=typedW.map(w=>{const bare=w.fr.replace(/^(le |la |les |un |une |l['’])/,'');
+  return{q:`اكتب بالفرنساوي: «${esc(w.ar)}»`,type:'input',accept:[bare,w.fr,w.base].filter(Boolean),
+   why:`الإجابة: ${w.fr} ${w.ipa}.`,lv,skill:'vocab'}});
+ const vocabN=Math.max(0,15-gram.length-gender.length-typed.length);
+ const ex=shuffle([...quizFromWords(u.vocab.filter(w=>!genderW.includes(w)&&!typedW.includes(w)).map(w=>({...w,lv})),vocabN),...gram,...gender,...typed]);
+ runQuiz(`اختبار وحدة ${id} — ${esc(u.titleAr)} (${lv})`,ex,(c,t,pct,extra,results)=>{
+  const gIdx=ex.map((e,i)=>e.skill==='grammar'?i:-1).filter(i=>i>=0);
+  const gOk=gIdx.filter(i=>results&&results[i]).length;
+  const gramPass=!gIdx.length||gOk/gIdx.length>=.5;
+  const passed=pct>=70&&gramPass;
   const prevUnit=bestTest(lv+'-'+id,pct);let added=0;
-  if(pct>=70){if(!state.done[lv+'-'+id]||pct>state.done[lv+'-'+id])state.done[lv+'-'+id]=pct;added=addUnitToSrs(lv,u)}
-  save();if(pct>=70)xpAward(prevUnit,30,70,'لاختبار الوحدة');
-  extra.innerHTML=`<p>${pct>=70?'ناجح! الوحدة اتسجلت مكتملة'+(added?` واتضافت ${added} بطاقة للمراجعة.`:'')+' كمّل للوحدة اللي بعدها بالترتيب.':'أقل من 70% — راجع الدرس وحاول تاني.'}</p>
+  if(passed){if(!state.done[lv+'-'+id]||pct>state.done[lv+'-'+id])state.done[lv+'-'+id]=pct;added=addUnitToSrs(lv,u)}
+  save();if(passed)xpAward(prevUnit,30,70,'لاختبار الوحدة');
+  extra.innerHTML=`<p>${passed?'ناجح! الوحدة اتسجلت مكتملة'+(added?` واتضافت ${added} بطاقة للمراجعة.`:'')+' كمّل للوحدة اللي بعدها بالترتيب.':(!gramPass?`القواعد ${gOk} من ${gIdx.length} — لازم 50% على الأقل في القواعد لوحدها. راجع قاعدة الوحدة وحاول تاني.`:'أقل من 70% — راجع الدرس وحاول تاني.')}</p>
   <a class="btn" href="#/lesson/${lv}/${id}">ارجع للدرس</a>
-  ${pct>=70&&+id<12?`<a class="btn gold" href="#/lesson/${lv}/${+id+1}">الوحدة اللي بعدها</a>`:''}`})}
+  ${passed&&+id<12?`<a class="btn gold" href="#/lesson/${lv}/${+id+1}">الوحدة اللي بعدها</a>`:''}`})}
 
 
 /* ===== Stage 34: DELF/DALF exam security lock (educational-platform style) =====
@@ -2307,7 +2320,7 @@ function viewExam(lv){if(!D[lv])return view404();
  <p>محاكاة على نمط ${examName}: <strong>${ex.length} سؤال محسوب</strong> في مفردات وقواعد واستماع وقراءة وأسئلة متنوعة،
  و${docNote} أسئلة الاستماع والقراءة فهم وتفاصيل ومواقف، —
  وبعدها إنتاج كتابي وشفهي على صيغة ${examName} بتقييم ذاتي ومش داخلين في النسبة. بصراحة: دي محاكاة تدريبية أقصر من الامتحان الحقيقي — وثائقها أقصر، وقسما المفردات والقواعد تدريب MF مش ورقتين رسميتين، والكتابة والشفهي من غير مصحّح. الوقت: <strong>${minutes} دقيقة</strong>، ولما يخلص الامتحان هيتسلم لوحده.
- مافيش تصحيح فوري أثناء الامتحان — هتعرف الصح والغلط بعد التسليم بس، وتقدر تغيّر إجابتك قبل ما تسلّم. النجاح في المحاكاة من 50% في المجموع، وبشرط ما تنزلش عن 20% في أي قسم من أقسام المهارات الأربعة (مفردات وقواعد واستماع وقراءة)، والأسئلة المتنوعة داخلة في المجموع، على نفس مبدأ الامتحان الحقيقي (50/100 وحد أدنى لكل قسم). <strong>وبوابة الانتقال في MF أعلى: 70% على الأقل</strong> عشان نرشّح لك المستوى اللي بعده.</p>
+ مافيش تصحيح فوري أثناء الامتحان — هتعرف الصح والغلط بعد التسليم بس، وتقدر تغيّر إجابتك قبل ما تسلّم. النجاح والشهادة في المحاكاة من 70% في المجموع، وبشرط ما تنزلش عن 20% في أي قسم من أقسام المهارات الأربعة (مفردات وقواعد واستماع وقراءة)، والأسئلة المتنوعة داخلة في المجموع، وبشرط حد أدنى لكل قسم. <strong>وبوابة الانتقال في MF هي نفس حد النجاح: 70% على الأقل</strong> عشان نرشّح لك المستوى اللي بعده.</p>
  <div class="skill-chips">${['vocab','grammar','listening','reading','writing','speaking'].map(k=>`<span class="pill">${icon(SKILLS[k][1])} ${SKILLS[k][0]}</span>`).join('')}</div>
  <div class="exam-security">${icon('shield','section-icon')}<div><strong>قواعد محاولة الامتحان — اقرا قبل ما تبدأ:</strong>
  <ul><li>أول ما الامتحان يبدأ، ما تخرجش منه وما تبدّلش التبويب أو التطبيق وما تقفلش الصفحة.</li>
@@ -2334,7 +2347,7 @@ function viewExam(lv){if(!D[lv])return view404();
     submitted=true;clearInterval(timer);releaseExamLock();
     const pct=Math.round(c/t*100),scores=skillScores(ex,results);
     const weak=Object.entries(scores).filter(([k,v])=>k!=='mixed'&&v.t&&v.c/v.t<.2);
-    const pass=pct>=50&&!weak.length;const gate=pct>=70&&!weak.length;const nextLv=LEVELS[LEVELS.indexOf(lv)+1];
+    const pass=pct>=70&&!weak.length;const gate=pass;const nextLv=LEVELS[LEVELS.indexOf(lv)+1];
     const prevExam=bestTest('exam-'+lv,pct);
     /* a high earlier score can still be a FAIL (weak section), so
        first-pass XP keys on having passed before (= certificate),
@@ -2349,7 +2362,7 @@ function viewExam(lv){if(!D[lv])return view404();
       name:oldCert?(oldCert.nameAt?oldCert.name:(oldCert.name||certificateName())):certificateName(),
       nameAt:(oldCert&&oldCert.nameAt)||0}}
     save();
-    if(pass)xpAward(hadCert?prevExam:null,100,50,'لامتحان المستوى');
+    if(pass)xpAward(hadCert?prevExam:null,100,70,'لامتحان المستوى');
     const bank=examBank(lv);
     const wp=bank?sample(bank.writing,1)[0]:null;
     const writeKey='exam-'+lv+'-'+(wp?Math.abs([...JSON.stringify(wp)].reduce((h,c)=>(h*31+c.charCodeAt(0))|0,7))%100000:0),wr=state.writing[writeKey]||{text:'',checks:[]};
@@ -2358,9 +2371,9 @@ function viewExam(lv){if(!D[lv])return view404();
     <h3 style="text-align:center">${pass?'ناجح في محاكاة MF!':'لسه ما نجحتش في المحاكاة'} — ${c}/${t} (${pct}%)</h3>
     <h4>نتيجتك في كل قسم محسوب (مقارنة تقريبية بـ25 زي ${examName}؛ الكتابة والشفهي تقييم ذاتي بره النسبة)</h4>${skillBarsHTML(scores)}
     ${weak.length?`<p class="feedback no">قسم محسوب نزل عن 20%: ${weak.map(([k])=>SKILLS[k][0]).join('، ')} — في الامتحان الحقيقي ده معناه رسوب حتى لو المجموع عالي. ركّز عليها وارجع.</p>`:''}
-    ${pct<50?`<p class="muted">المجموع أقل من 50% — راجع وحدات ${lv} بالترتيب وحاول تاني.</p>`:''}
+    ${pct<70?`<p class="muted">المجموع أقل من 70% — راجع وحدات ${lv} بالترتيب وحاول تاني.</p>`:''}
     ${gate?`<p class="feedback ok">عدّيت بوابة الانتقال (70% على الأقل)${nextLv?` — جاهز تطلع لمستوى ${nextLv}`:' — ده أعلى مستوى، كمّل قراءة وممارسة'}.</p>`
-      :pass?`<p class="feedback">نجحت في المحاكاة، بس لسه ما عدّيتش بوابة الانتقال 70% — راجع أضعف مهاراتك وأعد الامتحان قبل ما تطلع للمستوى اللي بعده.</p>`:''}
+      :''}
     ${pass?certificateHTML(lv,Math.max(pct,(state.certificates[lv]||{}).pct||0)):''}
     <div style="text-align:start"><h3>${icon('pen','section-icon')} إنتاج كتابي (زي ${examName})</h3>
     ${wp?writingPromptHTML(lv,wp):`<p>${esc(prod.writing?.prompt||'')}</p>`}
@@ -5383,7 +5396,7 @@ function highestCert(minIdx=0){
 function profileCertificatesHTML(){
  const certs=LEVELS.filter(lv=>(state.certificates||{})[lv]);
  if(!certs.length)return `<section class="card tt-edit"><h3 class="title">${icon('trophy','section-icon')} شهاداتك</h3>
-  <p class="muted">لسه مافيش شهادة. انجح في امتحان نهاية أي مستوى (50% على الأقل ومن غير قسم تحت 20%) وشهادتك هتتحفظ هنا في ملفك تقدر تنزّلها أو تشاركها أي وقت.</p>
+  <p class="muted">لسه مافيش شهادة. انجح في امتحان نهاية أي مستوى (70% على الأقل ومن غير قسم تحت 20%) وشهادتك هتتحفظ هنا في ملفك تقدر تنزّلها أو تشاركها أي وقت.</p>
   <p><a class="btn ghost" href="#/levels">روح للمستويات</a></p></section>`;
  return `<section class="card tt-edit"><h3 class="title">${icon('trophy','section-icon')} شهاداتك (${certs.length})</h3>
   ${certs.map(lv=>certificateHTML(lv,state.certificates[lv].pct)).join('')}</section>`}
@@ -5493,7 +5506,7 @@ function viewGraduates(){
    box().innerHTML=`<div class="grad-grid">${list.map(g=>`<article class="card grad-card">
      ${profileAvatarHTML(g.photo,g.name,'grad-ava')}
      <h3 class="grad-name">${esc(g.name)}</h3>
-     <p class="grad-level"><span dir="ltr">${esc(g.level)}</span> · ${g.pct}٪</p>
+     <p class="grad-level"><span dir="ltr">${esc(g.level)}</span></p>
      <p><span class="mentor-pill">${icon('grad')} مرشد MF</span></p>
      ${g.tip?`<blockquote class="grad-tip-box"><strong>نصيحة مثبتة:</strong> ${esc(g.tip)}</blockquote>`:''}
      ${g.bio?`<p class="muted grad-bio">${esc(g.bio)}</p>`:''}

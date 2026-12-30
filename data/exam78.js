@@ -126,21 +126,22 @@ function generatedListeningDocExercises(lv,docs){
    options:o1,answer:o1.indexOf(doc[i1][2]),noBalance:!!currOpts,
    why:`اتقالت الجملة: «${doc[i1][1]}» ومعناها: ${doc[i1][2]}`,
    lv,skill:'listening',doc:doc.map(l=>l[1]),docPlays:2});
+  /* Stage326: no French transcript in options before submission —
+     ask for the Arabic meaning of first/last line (must listen). */
   const first=Math.random()<.5,target=first?doc[0]:doc[doc.length-1];
-  const o2=currOpts?currOpts(target[1],[...new Set(doc.map(l=>l[1]))],true):optsFor(target[1],[...new Set(doc.map(l=>l[1]))]);
-  out.push({q:`إيه ${first?'أول':'آخر'} جملة اتقالت في الوثيقة؟`,
-   options:o2,answer:o2.indexOf(target[1]),noBalance:!!currOpts,
+  const o2=currOpts?currOpts(target[2],[...new Set(doc.map(l=>l[2]))],true):optsFor(target[2],[...new Set(doc.map(l=>l[2]))]);
+  out.push({q:`إيه معنى ${first?'أول':'آخر'} جملة اتقالت في الوثيقة؟`,
+   options:o2,answer:o2.indexOf(target[2]),noBalance:!!currOpts,
    why:`${first?'أول':'آخر'} جملة كانت: «${target[1]}» (${target[2]})`,
    lv,skill:'listening',docRef:true,docPlays:2});
   const line=sample(doc,1)[0];
   const spk=x=>x==='A'?'المتكلم الأول':'المتكلم التاني';
   const truth=Math.random()<.5;
   const claimed=truth?line[0]:(line[0]==='A'?'B':'A');
-  const wrongLine=sample(doc.filter(l=>l[1]!==line[1]),1)[0]||line;
-  const mk=(v,ev)=>`${v?'صح':'غلط'} — الدليل: «${ev}»`;
-  const o3=shuffle([mk(truth,line[1]),mk(!truth,line[1]),mk(truth,wrongLine[1]),mk(!truth,wrongLine[1])]);
-  out.push({q:`صح ولا غلط مع التبرير: ${spk(claimed)} هو اللي قال «${esc(line[2])}». اختار الحكم والدليل الصح:`,
-   options:o3,answer:o3.indexOf(mk(truth,line[1])),
+  const mk=(v,who)=>`${v?'صح':'غلط'} — قالها ${spk(who)} فعلًا`;
+  const o3=shuffle([mk(truth,line[0]),mk(!truth,line[0]),mk(truth,line[0]==='A'?'B':'A'),mk(!truth,line[0]==='A'?'B':'A')]);
+  out.push({q:`صح ولا غلط: ${spk(claimed)} هو اللي قال بمعنى «${esc(line[2])}». اختار الحكم ومين قالها فعلًا:`,
+   options:o3,answer:o3.indexOf(mk(truth,line[0])),
    why:`الجملة «${line[1]}» قالها ${spk(line[0])}، فالحكم ${truth?'صح':'غلط'}.`,
    lv,skill:'listening',docRef:true,docPlays:2});
  }
@@ -335,7 +336,7 @@ A2:{passage:"Hier, le train de Lyon est arrivé avec quarante minutes de retard 
 B1:{passage:"Depuis que son entreprise a adopté la semaine de quatre jours, Nadia dit qu'elle se sent moins fatiguée et qu'elle passe plus de temps avec ses enfants. Pourtant, ses journées de travail sont plus longues, et elle reconnaît qu'elle doit mieux organiser ses tâches. Son directeur, lui, observe que les absences ont diminué, mais il attend encore les résultats complets avant de décider si le système continuera l'année prochaine.",
  read:[["Quel inconvénient Nadia mentionne-t-elle ?",["Elle voit moins ses enfants le soir","Ses journées de travail sont plus longues","Elle gagne moins d'argent chaque mois","Elle doit changer d'entreprise bientôt"],1,"أيام عملها صارت أطول."],
  ["Quelle est la position du directeur ?",["Il a déjà décidé d'arrêter le système","Il est totalement contre ce système","Il attend les résultats avant de décider","Il veut cinq jours de travail par semaine"],2,"ينتظر النتائج الكاملة قبل القرار."]],
- lang:[["Je cherche un appartement ___ les fenêtres donnent sur un jardin.",["que","qui","dont","desquelles"],2,"dont لأن الفعل يأخذ de ضمنيًا: les fenêtres de l'appartement.",'grammar'],
+ lang:[["Je cherche un appartement ___ les fenêtres donnent sur un jardin.",["que","qui","dont","desquelles"],2,"dont هنا للملكية: les fenêtres de l'appartement، يعني شبابيك الشقة.",'grammar'],
  ["Bien qu'il ___ fatigué, il a terminé son rapport.",["est","soit","sera","était"],1,"بعد bien que يأتي subjonctif: soit.",'grammar'],
  ["Si j'avais plus de temps, je ___ un cours de photographie.",["prendront","prendrais","ai pris","prenais"],1,"شرط غير واقعي في الحاضر: conditionnel.",'grammar'],
  ["Choisissez la formulation la plus claire pour donner votre opinion :",["Je pense que c'est bien parce que voilà, c'est comme ça, hein.","À mon avis, cette mesure est utile car elle réduit la fatigue.","C'est bien, c'est tout, pas besoin d'expliquer pourquoi ni comment.","Je suis d'accord avec le contraire, enfin je crois, ça dépend des jours."],1,"رأي واضح مع سبب، بصياغة B1 سليمة.",'grammar']]},
@@ -426,13 +427,13 @@ function placementExercises(){
   const docIdx=prev.d===0?1:prev.d===1?0:(Math.random()<.5?0:1);
   next[lv]={b:bankIdx,d:docIdx};
   const b=bankIdx?PLACE_BANK_B[lv]:PLACE_BANK[lv];
-  shuffle(b.read.slice()).forEach((r,i)=>ex.push({q:(i?'<span class="muted">نفس النص اللي فوق.</span><br>':'')+`<span class="fr" lang="fr">${esc(r[0])}</span>`,options:r[1],answer:r[2],why:r[3],lv,skill:'reading',...(i===0?{passage:b.passage}:{})}));
+  shuffle(b.read.slice()).forEach((r,i)=>ex.push({q:(i?'<span class="muted">نفس النص اللي فوق.</span><br>':'')+`<span class="fr" lang="fr">${esc(r[0])}</span>`,options:r[1],answer:r[2],why:r[3],lv,skill:'reading',dk:true,...(i===0?{passage:b.passage}:{})}));
   /* Exam audit: language-use items (esp. writing formulation, correct
      option unique-longest 34.7% displayed) got no length balancing —
      only reading did. Neutral-tail balancing now (short grammar forms
      stay under the length threshold and are untouched). */
-  shuffle(b.lang.slice()).forEach(r=>ex.push({q:`<span class="fr" lang="fr">${esc(r[0])}</span>`,options:r[1],answer:r[2],why:r[3],lv,skill:r[4],balanceOpts:true}));
-  ex.push(...listeningDocExercises(lv,1,docIdx));
+  shuffle(b.lang.slice()).forEach(r=>ex.push({q:`<span class="fr" lang="fr">${esc(r[0])}</span>`,options:r[1],answer:r[2],why:r[3],lv,skill:r[4],balanceOpts:true,dk:true}));
+  ex.push(...listeningDocExercises(lv,1,docIdx).map(e=>({...e,dk:true})));
  });
  try{localStorage.setItem('mf.placeLast',JSON.stringify(next))}catch(e){}
  return ex}

@@ -126,9 +126,9 @@ A2:[
      ["Bonjour, je voudrais envoyer ce colis.","صباح الخير، عايز أبعت الطرد ده."]],
  mis:[["Je voudrai un café, s'il vous plaît.","Je voudrais un café, s'il vous plaît.","voudrai مستقبل؛ الطلب المهذب بالصيغة الشرطية: je voudrais."],
       ["Nous voudrait visiter le musée.","Nous voudrions visiter le musée.","مع nous النهاية -ions: nous voudrions."]],
- quiz:[{q:"Vous ___ m'aider, s'il vous plaît ?",o:["pourriez","pourrez","pouvez-vous hier","pourrait"],a:0,why:"مع vous الصيغة الشرطية pourriez، ألطف من pouvez."},
-       {q:"Ils ___ partir demain matin.",o:["voudrait","voudraient","voudrons","voulaient hier"],a:1,why:"مع ils النهاية -aient: ils voudraient."},
-       {q:"J'___ un thé, merci.",o:["aimerai hier","aimez","aimerais","aimais demain"],a:2,why:"الطلب المهذب: j'aimerais."}]}
+ quiz:[{q:"Vous ___ m'aider, s'il vous plaît ?",o:["pourriez","pourrez","pouvez-vous","pourrait"],a:0,why:"مع vous الصيغة الشرطية pourriez، ألطف من pouvez."},
+       {q:"Ils ___ partir demain matin.",o:["voudrait","voudraient","voudrons","voulaient"],a:1,why:"مع ils النهاية -aient: ils voudraient."},
+       {q:"J'___ un thé, merci.",o:["aimerai","aimez","aimerais","aimais"],a:2,why:"الطلب المهذب: j'aimerais."}]}
 ],
 B1:[
 {t:"Les pronoms possessifs et démonstratifs",ta:"ضمائر الملكية والإشارة: le mien وcelui-ci",
@@ -250,7 +250,7 @@ B2:[
      ["J'aurais aimé acheter ces actions l'an dernier.","كان نفسي أشتري الأسهم دي السنة اللي فاتت."]],
  mis:[["Si j'aurais su, je serais venu.","Si j'avais su, je serais venu.","بعد si ما فيش conditionnel أبدًا؛ الشرط plus-que-parfait: si j'avais su."],
       ["Si nous avions investi plus tôt, nous gagnerions davantage l'an dernier.","Si nous avions investi plus tôt, nous aurions gagné davantage.","نتيجة ماضٍ ما حصلش (l'an dernier) conditionnel passé: nous aurions gagné."]],
- quiz:[{q:"Si tu m'avais téléphoné, je ___ t'aider.",o:["pourrais","aurais pu","pourrai","pouvais hier"],a:1,why:"نتيجة ماضٍ افتراضية: j'aurais pu."},
+ quiz:[{q:"Si tu m'avais téléphoné, je ___ t'aider.",o:["pourrais","aurais pu","pourrai","pouvais"],a:1,why:"نتيجة ماضٍ افتراضية: j'aurais pu."},
        {q:"Si elle ___ plus tôt, elle aurait pris le train.",o:["serait partie","partirait","était partie","partira"],a:2,why:"بعد si: plus-que-parfait — si elle était partie."},
        {q:"Nous aurions réussi si nous ___ mieux préparés.",o:["nous étions","nous serions","nous préparerons","préparés nous"],a:0,why:"si + plus-que-parfait: si nous nous étions mieux préparés."}]}
 ],

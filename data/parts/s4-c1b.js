@@ -920,8 +920,8 @@ window.MF_STAGE4=Object.assign(window.MF_STAGE4||{},{
     "options": [
      "reprendraient",
      "ont repris",
-     "reprennent hier",
-     "reprenaient hier"
+     "reprennent",
+     "reprenaient"
     ],
     "answer": 0,
     "why": "مستقبل غير مؤكد: conditionnel présent: reprendraient."
@@ -1918,7 +1918,7 @@ window.MF_STAGE4=Object.assign(window.MF_STAGE4||{},{
     "options": [
      "soit",
      "est",
-     "était hier",
+     "était",
      "sera"
     ],
     "answer": 0,
