@@ -1,5 +1,5 @@
 'use strict';
-const MF_BUILD=366;
+const MF_BUILD=367;
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 {const b=$('#buildNumber');if(b)b.textContent='رقم النسخة · Build '+MF_BUILD}
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -1223,6 +1223,8 @@ function wireExercises(root,exercises,onDone,opts={}){let answered=0,correct=0,d
    if(was===null){results[+el.dataset.ex]=false;answered++}
    if(results[+el.dataset.ex])correct++;
    el.querySelectorAll('.opt,.ex-check,.ex-input').forEach(x=>x.disabled=true);
+   const inp=el.querySelector('.ex-input');
+   if(inp&&was!==null)inp.classList.add(results[+el.dataset.ex]?'right':'wrong');
    const ord=_exReg.get(+el.dataset.optid)||[];
    el.querySelectorAll('.opt').forEach((x,bi)=>{const sel=x.classList.contains('selected');x.classList.remove('selected');
     if(ord[bi]===ex.answer)x.classList.add('right');
@@ -1239,7 +1241,7 @@ function wireExercises(root,exercises,onDone,opts={}){let answered=0,correct=0,d
     &&document.activeElement.matches(':focus-visible');
    results[+el.dataset.ex]=!!ok;beep(ok);el.querySelectorAll('.opt,.ex-check,.ex-input').forEach(x=>x.disabled=true);
    el.querySelector('.feedback').className='feedback '+(ok?'ok':'no');
-   el.querySelector('.feedback').textContent=(ok?'صح! ':'مش صح. ')+ex.why;
+   el.querySelector('.feedback').textContent=(ok?'صح! ':'مش صح. ')+(ex.why||(ex.options?'الإجابة الصح: '+ex.options[ex.answer]+'.':''));
    opts.onProgress&&opts.onProgress(answered,exercises.length);
    maybeDone();
    if(kbFocus){const boxes=[...root.querySelectorAll('.exercise')];
@@ -1265,7 +1267,13 @@ function wireExercises(root,exercises,onDone,opts={}){let answered=0,correct=0,d
      as wrong (dictation/exam input) — empty is not an answer. */
   const chk=el.querySelector('.ex-check');if(chk){chk.onclick=()=>{const inp=el.querySelector('.ex-input');
     if(!inp.value.trim()){inp.focus();return}
-    finish(ex.accept.map(fold).includes(fold(inp.value)))};
+    const ok=ex.accept.map(fold).includes(fold(inp.value));
+    if(opts.exam){/* typed exam answer: record only, no colour/feedback until submit */
+     const first=results[+el.dataset.ex]===null;
+     results[+el.dataset.ex]=ok;if(first)answered++;
+     inp.classList.add('selected');chk.textContent='اتسجلت ✓';
+     opts.onProgress&&opts.onProgress(answered,exercises.length);return}
+    inp.classList.add(ok?'right':'wrong');finish(ok)};
    el.querySelector('.ex-input').addEventListener('keydown',e=>{if(e.key==='Enter')chk.click()})}});
  return{finishAll,results,answered:()=>answered}}
 function generatedLessonExercises(lv,u){const v=u.vocab,ex=[];
@@ -1902,10 +1910,17 @@ function quizFromWords(words,n){const uniq=[...new Map(words.map(w=>[w.fr,w])).v
  const poolQ=(poolSame.length>=12?poolSame:poolAll).map(x=>x.ar);
  const opts=currOpts(w.ar,poolQ.length>300?sample(poolQ,300):poolQ,true);
  return{q:`ما معنى <span class="fr" lang="fr">${esc(w.fr)}</span>؟`,options:opts,answer:opts.indexOf(w.ar),why:`«${w.fr}» معناها «${w.ar}».`,lv:w.lv}})}
-function runQuiz(title,exercises,onDone){main.innerHTML=`<h2 class="title">${title}</h2><div id="qBox">${exercises.map(exerciseHTML).join('')}</div><div id="qResult"></div>`;
- wireExercises($('#qBox'),exercises,(c,t,results)=>{const pct=Math.round(c/t*100);
+function runQuiz(title,exercises,onDone,opts={}){main.innerHTML=`<h2 class="title">${title}</h2>${opts.exam?`<p class="muted">مفيش تصحيح أثناء الحل — تقدر تغيّر إجابتك، والألوان والشرح بيظهروا بعد التسليم.</p><div class="exam-bar"><span id="qProgress">جاوبت 0 من ${exercises.length}</span><span class="progress" role="progressbar" aria-label="تقدم الاختبار" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i id="qBar" style="width:0%"></i></span><button type="button" class="btn small gold" id="qSubmit">سلّم الاختبار</button></div>`:''}<div id="qBox">${exercises.map(exerciseHTML).join('')}</div><div id="qResult"></div>`;
+ const ctl=wireExercises($('#qBox'),exercises,(c,t,results)=>{const pct=Math.round(c/t*100);
+  const sb=$('#qSubmit');if(sb)sb.disabled=true;
   $('#qResult').innerHTML=`<div class="card" style="text-align:center"><div class="celebrate">${icon(pct>=60?'trophy':'heart')}</div><h3>${c}/${t} (${pct}%)</h3><div id="qExtra"></div></div>`;
-  onDone&&onDone(c,t,pct,$('#qExtra'),results)})}
+  onDone&&onDone(c,t,pct,$('#qExtra'),results)},
+  opts.exam?{exam:true,onProgress:(a,t)=>{const el=$('#qProgress');if(el)el.textContent=`جاوبت ${a} من ${t}`;
+   const bar=$('#qBar');if(bar){bar.style.width=Math.round(a/t*100)+'%';
+    bar.parentElement.setAttribute('aria-valuenow',String(Math.round(a/t*100)))}}}:{});
+ if(opts.exam)$('#qSubmit').onclick=()=>{const a=ctl.answered();
+  if(a<exercises.length&&!confirm(siteLang==='en'?`You still have ${exercises.length-a} unanswered question(s). Submit anyway? Unanswered questions count as wrong.`:`لسه ما جاوبتش على ${exercises.length-a} سؤال. تسلّم كده؟ اللي ما اتجاوبش هيتحسب غلط.`))return;
+  ctl.finishAll()}}
 
 /* ===== Stage 19: multi-skill question builders (recorded audio only) ===== */
 function vocabExercise(lv,used){const words=levelWords(lv);
@@ -2114,7 +2129,7 @@ function viewTest(lv,id){id=+id;const u=D[lv]?.units.find(x=>x.id===id);if(!u)re
   save();if(passed)xpAward(prevUnit,30,70,'لاختبار الوحدة');
   extra.innerHTML=`<p>${passed?'ناجح! الوحدة اتسجلت مكتملة'+(added?` واتضافت ${added} بطاقة للمراجعة.`:'')+' كمّل للوحدة اللي بعدها بالترتيب.':(!gramPass?`القواعد ${gOk} من ${gIdx.length} — لازم 50% على الأقل في القواعد لوحدها. راجع قاعدة الوحدة وحاول تاني.`:'أقل من 70% — راجع الدرس وحاول تاني.')}</p>
   <a class="btn" href="#/lesson/${lv}/${id}">ارجع للدرس</a>
-  ${passed&&+id<12?`<a class="btn gold" href="#/lesson/${lv}/${+id+1}">الوحدة اللي بعدها</a>`:''}`})}
+  ${passed&&+id<12?`<a class="btn gold" href="#/lesson/${lv}/${+id+1}">الوحدة اللي بعدها</a>`:''}`},{exam:true})}
 
 
 /* ===== Stage 34: DELF/DALF exam security lock (educational-platform style) =====
@@ -7180,10 +7195,16 @@ function viewCurricula(gid,unit){
   if(!units.length)return view404();
   const qs=currExamQuiz(units,grade.units,gid);
   main.innerHTML=`<section class="block curr-lesson"><p class="lib-hero-eyebrow">${icon(CURR_TRACK_META[grade.track][0])} ${esc(grade.name)}</p>
-   <h2 class="title big-title">${term?'امتحان '+currTermName(term):'امتحان الصف الكامل'}</h2><p class="muted">${qs.length} سؤال — كلمات وقواعد وقراءة وتعبيرات — من ${term?(units.length===2?'وحدتي '+currTermName(term):units.length+' وحدات '+currTermName(term)):'وحدات منهجك الـ'+units.length} (${units.map(u=>'الوحدة '+u.n+': '+esc(u.ar)).join('، ')}) بتصحيح فوري وشرح.</p>
+   <h2 class="title big-title">${term?'امتحان '+currTermName(term):'امتحان الصف الكامل'}</h2><p class="muted">${qs.length} سؤال — كلمات وقواعد وقراءة وتعبيرات — من ${term?(units.length===2?'وحدتي '+currTermName(term):units.length+' وحدات '+currTermName(term)):'وحدات منهجك الـ'+units.length} (${units.map(u=>'الوحدة '+u.n+': '+esc(u.ar)).join('، ')}) مفيش تصحيح أثناء الحل — تقدر تغيّر إجابتك، والألوان والشرح بيظهروا بعد التسليم.</p><div class="exam-bar"><span id="currProgress">جاوبت 0 من ${qs.length}</span><span class="progress" role="progressbar" aria-label="تقدم الامتحان" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i id="currBar" style="width:0%"></i></span><button type="button" class="btn small gold" id="currSubmit">سلّم الامتحان</button></div>
    <div id="currQuiz">${qs.map((q,i)=>exerciseHTML(q,i)).join('')}</div>
    <p class="lib-prevnext"><a class="btn ghost" href="#/curricula/${gid}">رجوع للصف</a></p></section>`;
-  const box=$('#currQuiz');wireExercises(box,qs,(c,t)=>{box.insertAdjacentHTML('beforeend',`<div class="card"><strong>نتيجتك في ${term?'امتحان '+currTermName(term):'امتحان الصف الكامل'} — ${esc(grade.name)}: ${c}/${t} (${Math.round(c/t*100)}%)</strong><p class="muted">${c/t>=.7?'ممتاز — منهجك ثابت، راجع أخطاءك بس.':'راجع الوحدات اللي غلطت فيها وعيد الامتحان.'}</p></div>`);if(c/t>=.5)addPracticeXP(25,'لامتحان منهج '+grade.name)});return}
+  const box=$('#currQuiz');const currCtl=wireExercises(box,qs,(c,t)=>{const sb=$('#currSubmit');if(sb)sb.disabled=true;box.insertAdjacentHTML('beforeend',`<div class="card"><strong>نتيجتك في ${term?'امتحان '+currTermName(term):'امتحان الصف الكامل'} — ${esc(grade.name)}: ${c}/${t} (${Math.round(c/t*100)}%)</strong><p class="muted">${c/t>=.7?'ممتاز — منهجك ثابت، راجع أخطاءك بس.':'راجع الوحدات اللي غلطت فيها وعيد الامتحان.'}</p></div>`);if(c/t>=.5)addPracticeXP(25,'لامتحان منهج '+grade.name)},
+   {exam:true,onProgress:(a,t)=>{const el=$('#currProgress');if(el)el.textContent=`جاوبت ${a} من ${t}`;
+    const bar=$('#currBar');if(bar){bar.style.width=Math.round(a/t*100)+'%';
+     bar.parentElement.setAttribute('aria-valuenow',String(Math.round(a/t*100)))}}});
+  $('#currSubmit').onclick=()=>{const a=currCtl.answered();
+   if(a<qs.length&&!confirm(`لسه ما جاوبتش على ${qs.length-a} سؤال. تسلّم كده؟ اللي ما اتجاوبش هيتحسب غلط.`))return;
+   currCtl.finishAll()};return}
  if(grade&&unit){const u=grade.units[+unit-1];if(!u)return view404();
   const quiz=currQuiz(u,10);
   main.innerHTML=`<section class="block curr-lesson">
