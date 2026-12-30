@@ -37,12 +37,17 @@ function mfAnalyticsPageView(){
 }
 mfAnalyticsPageView();
 addEventListener('hashchange',mfAnalyticsPageView);
-/* Stage 345: gtag.js (~100KB+, mostly unused on first paint) loads
-   after window load + idle; events above stay queued in dataLayer
-   and flush when it arrives, so counting is unchanged. */
+/* Stage 349: PageSpeed flagged gtag.js (181KiB transfer, 76KiB
+   unused) as a long task on first paint. It now loads on the first
+   real interaction (tap/key/scroll) or 10s after load, whichever
+   first; events above stay queued in dataLayer and flush when it
+   arrives. Trade-off, stated plainly: a visit shorter than 10s
+   with zero interaction may not be counted. */
 (function(){var done=false;function load(){if(done)return;done=true;
+ ['pointerdown','keydown','scroll','touchstart'].forEach(function(e){removeEventListener(e,load)});
  var s=document.createElement('script');s.async=true;
  s.src='https://www.googletagmanager.com/gtag/js?id=G-W7GVRMRC4H';
  document.head.appendChild(s)}
- function idle(){if('requestIdleCallback' in window)requestIdleCallback(load,{timeout:3000});else setTimeout(load,1500)}
- if(document.readyState==='complete')idle();else addEventListener('load',idle,{once:true})})();
+ ['pointerdown','keydown','scroll','touchstart'].forEach(function(e){addEventListener(e,load,{once:true,passive:true})});
+ function arm(){setTimeout(load,10000)}
+ if(document.readyState==='complete')arm();else addEventListener('load',arm,{once:true})})();
