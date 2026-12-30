@@ -1,5 +1,5 @@
 'use strict';
-const MF_BUILD=367;
+const MF_BUILD=368;
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 {const b=$('#buildNumber');if(b)b.textContent='رقم النسخة · Build '+MF_BUILD}
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -978,6 +978,7 @@ function speak(text,slow=false,audioFile='',ctl=null){cancelSR();primeSpriteCtx(
 const audioCtl=(attrs,labelText='',plain=false)=>`<span class="audio-ctl${plain?' audio-ctl-plain':''}" role="group" aria-label="أدوات الصوت"><button type="button" class="ac-btn ac-play" data-act="play" ${attrs} aria-label="${labelText?'تشغيل الصوت: '+esc(labelText):'تشغيل الصوت'}" title="اسمع النطق">${icon('play')}<span class="ac-play-label">اسمع</span></button>${plain?'':`<button type="button" class="ac-btn ac-stop" data-act="stop" aria-label="إيقاف الصوت" title="إيقاف">${icon('stop')}</button><button type="button" class="ac-btn ac-slow" data-act="slow" ${attrs} aria-label="${labelText?'نطق بطيء: '+esc(labelText):'نطق بطيء'}" title="ببطء">${icon('gauge')}<span class="ac-slow-label">بطيء</span></button>`}</span>`;
 const speakBtnSeq=(parts,labelText='',full='')=>audioCtl(`data-seq="${esc(JSON.stringify(full?{p:parts,f:full}:parts))}"`,labelText);
 const speakBtn=(text,audio='',labelText='',plain=false)=>audioCtl(`data-speak="${esc(text)}" data-audio="${esc(audio)}"`,labelText,plain);
+const speakBtnHidden=text=>audioCtl(`data-exaudio="${_reg({t:text,a:''})}"`);
 document.addEventListener('click',e=>{
  const stop=e.target.closest('[data-act="stop"]');
  if(stop){stopAudio();return}
@@ -5239,7 +5240,7 @@ const SOUNDS=[
   ['Les amis arrivent.','الأصحاب جايين. (les‿amis)'],['Nous avons un examen.','عندنا امتحان. (nous‿avons)'],
   ['Vous êtes en retard.','إنتو متأخرين. (vous‿êtes)'],['Un petit enfant joue.','طفل صغير بيلعب. (petit‿enfant)'],
   ['Ils ont deux enfants.','عندهم طفلين. (deux‿enfants)'],['Mon ami habite ici.','صاحبي ساكن هنا. (mon‿ami)']]],
- ['الحروف الصامتة والإملاء','آخر حرف غالبًا صامت، وتركيبات ثابتة: eau صوت o مفتوح، ou صوت u مضموم، oi=«وا»، gn=«ني»، ill غالبًا «ي»، ch=«ش»، qu=«ك».',[
+ ['الحروف الصامتة والإملاء','آخر حرف غالبًا صامت، وتركيبات ثابتة: eau صوت o مقفول /o/، ou صوت /u/ (زي «أو») وحرف u لوحده /y/، oi=«وا»، gn=«ني»، ill غالبًا «ي»، ch=«ش»، qu=«ك».',[
   ['Le petit chat est trop gros.','القط الصغير تخين قوي.'],['Beaucoup de gens parlent français.','ناس كتير بتتكلم فرنساوي.'],
   ['La fille travaille à la montagne.','البنت بتشتغل في الجبل.'],['Pourquoi tu pars ce soir ?','ليه مسافر الليلة؟'],
   ['Qui cherche trouve.','اللي يدور يلاقي.'],['Chaque chose a son temps.','كل حاجة ليها وقتها.']]],
@@ -7249,8 +7250,8 @@ function viewCurricula(gid,unit){
      [['book',u.vocab.length+' كلمة بصوتها'],['blocks',esc(u.grammar[0])],['target','تدريبات بتصحيح فوري']],
      4,'أربعة دروس داخل الوحدة','',`<a class="btn gold" href="#/curricula/${gid}/${u.n}">ادخل الوحدة ${u.n}</a>`,'4 دروس'])).join('')}
    ${tu.length?currCard(['#b45309','trophy','امتحان',currTermName(t),tu.length===2?'20 سؤال من وحدتي الترم':'20 سؤال من '+tu.length+' وحدات الترم',
-     'امتحان وحدات '+currTermName(t)+' — كلمات وقواعد وقراءة بتصحيح وشرح فوري.',
-     [['target','20 سؤال'],['check','تصحيح وشرح فوري']],tu.length,tu.length===2?'وحدتا الترم':tu.length+' وحدات الترم','',
+     'امتحان وحدات '+currTermName(t)+' — كلمات وقواعد وقراءة والتصحيح والشرح بعد التسليم.',
+     [['target','20 سؤال'],['check','تصحيح بعد التسليم']],tu.length,tu.length===2?'وحدتا الترم':tu.length+' وحدات الترم','',
      `<a class="btn gold" href="#/curricula/${gid}/exam${t}">ابدأ الامتحان</a>`,tu.length===2?'وحدتان':tu.length+' وحدات']):t===1?'<div class="card"><strong>الترم الأول: مفيش فرنساوي رسميًا</strong><p class="muted">في البكالوريا الأزهرية \u20662026/2027\u2069 اللغة التانية بتتدرس في الترم الثاني فقط، فابدأ من وحدات الترم الثاني تحت.</p></div>':'<div class="card"><strong>الترم الثاني: كتابه الرسمي لسه مش مغطى هنا</strong><p class="muted">وحدات MF في الصف ده بتغطي كتاب الترم الأول الرسمي بس، فخلّصها وامتحنها، وكتاب الترم الثاني هيتضاف لما يبقى متاح.</p></div>'}</div>`}).join('')}
    <p class="lib-prevnext"><a class="btn gold" href="#/curricula/${gid}/exam">امتحان الصف الكامل ←</a></p></section>`;animateIn();return}
  const tracks=[...new Set(data.map(g=>g.track))];
@@ -7980,7 +7981,7 @@ function viewPreA1Lesson(mi,li){const us=prea1Units();
   else if(z.kind==='write')body=`<p><input type="text" class="prea1-type" lang="fr" dir="ltr" autocomplete="off" autocapitalize="none" aria-label="اكتب اللي سمعته بالفرنساوي">
    <button type="button" class="btn small prea1-check">صحّح</button></p>`;
   return `<div class="card prea1-q" data-kind="${z.kind}" data-qi="${qi}">
-   <p><strong>${qi+1}. ${esc(z.type)}:</strong> ${esc(z.q)} ${z.speak?speakBtn(z.speak):''}</p>
+   <p><strong>${qi+1}. ${esc(z.type)}:</strong> ${esc(z.q)} ${z.speak?speakBtnHidden(z.speak):''}</p>
    ${body}<p class="feedback" hidden></p></div>`}).join('');
  main.innerHTML=`<p><a href="#/prea1">← المستوى التمهيدي Pré-A1</a></p>
  <section class="block"><h2 class="title">${icon(m.icon||'layers','section-icon')} وحدة ${mi}: ${esc(m.ar||'')} — درس ${li}: ${esc(l.ar||'')}</h2>
@@ -8002,7 +8003,7 @@ function viewPreA1Lesson(mi,li){const us=prea1Units();
  <div id="prea1Practice">${practiceHTML}</div></section>
  <section class="block"><h3 class="title">${icon('check','section-icon')} مراجعة الدرس — ${review.length} أسئلة</h3>
  <div id="prea1Qs">${review.map((z,qi)=>`<div class="card prea1-q" data-kind="review" data-qi="${qi}">
-   <p><strong>${qi+1}. ${esc(z.type)}:</strong> ${esc(z.q)} ${z.speak?speakBtn(z.speak):''}</p>
+   <p><strong>${qi+1}. ${esc(z.type)}:</strong> ${esc(z.q)} ${z.speak?speakBtnHidden(z.speak):''}</p>
    ${z.kind==='write'?`<p><input type="text" class="prea1-type" lang="fr" dir="ltr" autocomplete="off" autocapitalize="none" aria-label="اكتب اللي سمعته بالفرنساوي">
    <button type="button" class="btn small prea1-check">صحّح</button></p>`:optBtns(z)}<p class="feedback" hidden></p></div>`).join('')}</div>
  <div id="prea1Result"></div>
@@ -8163,7 +8164,7 @@ function viewPreA1Exam(){const us=prea1Units();
  <section class="block"><h2 class="title">${icon('grad','section-icon')} الامتحان النهائي للمستوى التمهيدي</h2>
  <p>${qs.length} سؤالًا من الوحدات الـ${us.length} كلها: استماع وقراءة وأرقام وتهجئة وتعبيرات. في أسئلة الاستماع الكلمة اللي هتسمعها مش مكتوبة — اسمع واختار المعنى. مفيش تصحيح قبل التسليم، وتقدر تغيّر إجابتك لحد ما تسلّم. النجاح من 70%، وبعده تدخل A1 بثقة.</p>
  <div id="prea1ExamQs">${qs.map((z,qi)=>`<div class="card prea1-q" data-qi="${qi}">
-  <p><span class="pill prea1-sec">${esc(z.sectionAr)}</span> <strong>${qi+1}.</strong> ${esc(z.q)} ${z.speak?speakBtn(z.speak):''}</p>
+  <p><span class="pill prea1-sec">${esc(z.sectionAr)}</span> <strong>${qi+1}.</strong> ${esc(z.q)} ${z.speak?speakBtnHidden(z.speak):''}</p>
   <div class="opts">${z.opts.map((o,oi)=>`<label class="opt"><input type="radio" name="pq${qi}" value="${oi}"> <span lang="${/[\u0600-\u06FF]/.test(o)?'ar':'fr'}">${esc(o)}</span></label>`).join('')}</div>
  </div>`).join('')}</div>
  <p><button type="button" class="btn gold" id="prea1Submit">سلّم الامتحان</button></p>
