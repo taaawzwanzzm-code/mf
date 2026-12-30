@@ -1,5 +1,5 @@
 'use strict';
-const MF_BUILD=334;
+const MF_BUILD=335;
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 /* Arabic text with French verb endings (-er/-ir/-re): isolate LTR so
@@ -1262,7 +1262,7 @@ function levelProgress(lv){const us=D[lv]?.units||[];if(!us.length)return 0;cons
    verified against data/*.js + data/deep-*.js (deep files load lazily, so the
    count is fixed here instead of flickering 180 → 900 after preload). */
 const LEVEL_META={
- A1:{icon:'sprout',dur:'حوالي <bdi dir="ltr">100</bdi> ساعة تراكمية · هدف <bdi dir="ltr">1,000</bdi> كلمة',desc:'عرّف بنفسك، اطلب في المقهى، واتعامل في مواقف يومية بسيطة بثقة.'},
+ A1:{icon:'flag',dur:'حوالي <bdi dir="ltr">100</bdi> ساعة تراكمية · هدف <bdi dir="ltr">1,000</bdi> كلمة',desc:'عرّف بنفسك، اطلب في المقهى، واتعامل في مواقف يومية بسيطة بثقة.'},
  A2:{icon:'compass',dur:'<bdi dir="ltr">250</bdi> ساعة تراكمية · هدف <bdi dir="ltr">2,000</bdi> كلمة',desc:'سافر واحجز واحكِ عن يومك وخططك بجمل واضحة ومترابطة.'},
  B1:{icon:'users',dur:'<bdi dir="ltr">400</bdi> ساعة تراكمية · هدف <bdi dir="ltr">3,000</bdi> كلمة',desc:'اشتغل وعبّر عن رأيك واحكِ تجاربك من غير ما تقف كتير.'},
  B2:{icon:'feather',dur:'<bdi dir="ltr">600</bdi> ساعة تراكمية · هدف <bdi dir="ltr">5,000</bdi> كلمة',desc:'ناقش وحلّل واكتب مقالات منظمة بطلاقة قريبة من أهل اللغة.'},
