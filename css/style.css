@@ -239,58 +239,6 @@ a.card{color:var(--ink);display:block;transition:transform .2s var(--ease),box-s
 .phero-brand{color:#f3c96b;font-weight:900;letter-spacing:.02em;text-shadow:0 2px 18px rgba(243,201,107,.35)}
 .phero-sub{font-size:1.05rem;line-height:1.85;color:#e8edf8;margin:0;max-width:580px}
 .hero-cta{display:flex;flex-wrap:wrap;gap:.65rem}
-/* Stage 359: welcome stats bigger again, anchored at the bottom of the
-   welcome card, right to left (streak, rank, points). Higher-quality,
-   more realistic motion: layered flame with rising embers and heat glow,
-   crystal with facet shine + sparkle, star with glow pulse. Pills stay
-   put (no float-up); only light and icons move. */
-@property --stat-a{syntax:"<angle>";initial-value:0deg;inherits:false}
-/* Stage 360: pills share the row equally and never wrap/overlap, even at 500 days / large points */
-.hero-stats{direction:rtl;display:flex;justify-content:flex-start;align-items:center;gap:.45rem;flex-wrap:nowrap;width:min(500px,100%);margin:1rem 0 0}
-.hero-stat{--tile:#f3c96b;direction:rtl;flex:1 1 0;min-width:0;justify-content:center;box-sizing:border-box;position:relative;isolation:isolate;overflow:hidden;display:flex;align-items:center;gap:.4rem;height:44px;padding:0 .72rem 0 .52rem;border-radius:999px;border:1.5px solid var(--tile);background:linear-gradient(180deg,color-mix(in srgb,var(--tile) 9%,var(--surface)),var(--surface) 55%);color:var(--ink);box-shadow:0 6px 18px rgba(11,30,75,.16),inset 0 1px 0 rgba(255,255,255,.65);animation:statGlow 3.6s ease-in-out infinite}
-.hero-stat:nth-child(2){animation-delay:.5s}.hero-stat:nth-child(3){animation-delay:1s}
-.hero-stat::before{content:"";position:absolute;inset:0;border-radius:inherit;padding:1.5px;background:conic-gradient(from var(--stat-a),transparent 0 58%,var(--tile) 80%,#fff 91%,transparent 100%);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);mask-composite:exclude;animation:statBorderSpin 3.2s linear infinite;pointer-events:none}
-.hero-stat::after{content:"";position:absolute;top:0;bottom:0;width:42%;left:-60%;background:linear-gradient(105deg,transparent,rgba(255,255,255,.6),transparent);transform:skewX(-18deg);animation:statShine 3.6s ease-in-out infinite;pointer-events:none}
-.hero-stat:nth-child(2)::after{animation-delay:.5s}.hero-stat:nth-child(3)::after{animation-delay:1s}
-@keyframes statBorderSpin{to{--stat-a:360deg}}
-@keyframes statShine{0%,55%{left:-60%}85%,100%{left:125%}}
-@keyframes statGlow{0%,100%{box-shadow:0 6px 18px rgba(11,30,75,.16),0 0 0 rgba(0,0,0,0),inset 0 1px 0 rgba(255,255,255,.65)}50%{box-shadow:0 6px 18px rgba(11,30,75,.16),0 0 14px color-mix(in srgb,var(--tile) 45%,transparent),inset 0 1px 0 rgba(255,255,255,.65)}}
-.hero-stat.streak{--tile:#ff7a1a;flex-grow:.85}
-.hero-stat.rank{--tile:var(--rank,#cd7f32);flex-grow:1.15}
-.hero-stat.points{--tile:#e3a008;flex-grow:1.1}
-.hero-stat strong{font-size:1rem;line-height:1;font-variant-numeric:tabular-nums;white-space:nowrap;min-width:0}
-.hero-stat strong.num3{font-size:.92rem}.hero-stat strong.num4{font-size:.82rem}.hero-stat strong.num5{font-size:.72rem}
-.hero-stat>span:last-child{font-size:.74rem;line-height:1;font-weight:800;color:var(--muted);white-space:nowrap;min-width:0;overflow:hidden;text-overflow:ellipsis}
-.hero-stat-icon{position:relative;display:grid;place-items:center;width:28px;height:28px;flex:none;border-radius:50%;background:radial-gradient(circle at 50% 65%,color-mix(in srgb,var(--tile) 34%,var(--surface)),color-mix(in srgb,var(--tile) 12%,var(--surface)) 70%)}
-.hero-stat-icon .icon{width:19px;height:19px}
-.hero-stat-icon.points{color:#e3a008}
-.hero-stat-icon.points .icon{filter:drop-shadow(0 0 4px rgba(227,160,8,.65));animation:statStar 2.8s ease-in-out infinite}
-@keyframes statStar{0%,100%{transform:scale(1) rotate(0deg)}35%{transform:scale(1.18) rotate(10deg)}55%{transform:scale(1.24) rotate(18deg)}75%{transform:scale(1.1) rotate(6deg)}}
-/* Flame: three gradient layers flickering out of phase + embers */
-.flame-svg{width:24px;height:24px;overflow:visible;transform-origin:50% 94%;animation:flameSway 1.6s ease-in-out infinite;filter:drop-shadow(0 0 6px rgba(255,130,30,.85)) drop-shadow(0 2px 3px rgba(255,90,0,.45))}
-.flame-outer{fill:url(#flameGradOuter);transform-origin:50% 94%;animation:flameFlicker 1.05s ease-in-out infinite}
-.flame-mid{fill:url(#flameGradMid);transform-origin:50% 94%;animation:flameFlicker .78s ease-in-out infinite reverse}
-.flame-inner{fill:url(#flameGradInner);transform-origin:50% 94%;animation:flameFlicker .57s ease-in-out infinite}
-.flame-core{fill:#fff7d6;opacity:.95;transform-origin:50% 94%;animation:flameCore .57s ease-in-out infinite}
-@keyframes flameSway{0%,100%{transform:rotate(0deg)}30%{transform:rotate(-2.2deg)}62%{transform:rotate(1.8deg)}82%{transform:rotate(-.8deg)}}
-@keyframes flameFlicker{0%,100%{transform:scale(1,1) skewX(0deg)}18%{transform:scale(.95,1.08) skewX(-3deg)}38%{transform:scale(1.03,1.02) skewX(1.6deg)}55%{transform:scale(1.05,.96) skewX(2.6deg)}74%{transform:scale(.97,1.05) skewX(-1.6deg)}88%{transform:scale(1.01,.99) skewX(.8deg)}}
-@keyframes flameCore{0%,100%{transform:scale(1,1);opacity:.9}50%{transform:scale(.88,1.12);opacity:1}}
-.hero-stat-icon.flame::before,.hero-stat-icon.flame::after{content:"";position:absolute;bottom:5px;width:3px;height:3px;border-radius:50%;background:#ffb347;box-shadow:0 0 5px 1px rgba(255,150,40,.9);opacity:0;pointer-events:none;animation:emberRise 1.7s ease-out infinite}
-.hero-stat-icon.flame::before{left:8px}
-.hero-stat-icon.flame::after{right:8px;width:2.4px;height:2.4px;animation-delay:.85s}
-@keyframes emberRise{0%{transform:translate(0,0) scale(1);opacity:0}18%{opacity:1}65%{opacity:.75}100%{transform:translate(2.5px,-15px) scale(.35);opacity:0}}
-/* Crystal: faceted gradient, slow turn, travelling facet shine, sparkle */
-.crystal-svg{width:24px;height:24px;overflow:visible;color:var(--rank,#cd7f32);filter:drop-shadow(0 0 6px var(--rank,#cd7f32)) drop-shadow(0 2px 3px rgba(11,30,75,.3));transform-origin:50% 55%;animation:crystalFloat 3s ease-in-out infinite}
-.crystal-a{fill:currentColor;opacity:.5}.crystal-b{fill:currentColor;opacity:.82}.crystal-c{fill:currentColor;opacity:.62}.crystal-d{fill:#fff;opacity:.8}
-.crystal-shine{fill:#fff;opacity:0;animation:crystalShine 3s ease-in-out infinite}
-.crystal-spark{fill:#fff;opacity:0;transform-origin:18px 5px;animation:crystalSpark 3s ease-in-out infinite}
-@keyframes crystalFloat{0%,100%{transform:translateY(0) rotate(0deg) scale(1)}30%{transform:translateY(-1.6px) rotate(2.4deg) scale(1.04)}55%{transform:translateY(-2.4px) rotate(0deg) scale(1.06)}78%{transform:translateY(-1.2px) rotate(-2.2deg) scale(1.03)}}
-@keyframes crystalShine{0%,52%,100%{opacity:0;transform:translateX(-2px)}68%{opacity:.9}84%{opacity:0;transform:translateX(3px)}}
-@keyframes crystalSpark{0%,60%,100%{opacity:0;transform:scale(.3) rotate(0deg)}74%{opacity:1;transform:scale(1.15) rotate(35deg)}88%{opacity:0;transform:scale(.4) rotate(70deg)}}
-.hero-rank-name{font-size:.9rem!important;line-height:1!important}
-@media(max-width:430px){.hero-stats{gap:.28rem}.hero-stat{height:37px;padding:0 .42rem 0 .3rem;gap:.22rem}.hero-stat-icon{width:20px;height:20px}.hero-stat-icon .icon{width:15px;height:15px}.flame-svg,.crystal-svg{width:17px;height:17px}.hero-stat strong{font-size:.78rem}.hero-stat strong.num3{font-size:.7rem}.hero-stat strong.num4{font-size:.64rem}.hero-stat strong.num5{font-size:.58rem}.hero-stat>span:last-child{font-size:.55rem}.hero-rank-name{font-size:.68rem!important}.hero-stat.rank>span:last-child{display:none}}
-@media(max-width:359px){.hero-stats{gap:.2rem}.hero-stat{height:34px;padding:0 .3rem 0 .22rem;gap:.15rem}.hero-stat-icon{width:18px;height:18px}.hero-stat-icon .icon{width:14px;height:14px}.flame-svg,.crystal-svg{width:16px;height:16px}.hero-stat strong{font-size:.74rem}.hero-stat strong.num3{font-size:.64rem}.hero-stat strong.num4{font-size:.58rem}.hero-stat strong.num5{font-size:.52rem}.hero-stat>span:last-child{font-size:.5rem}.hero-rank-name{font-size:.6rem!important}}
-@media(prefers-reduced-motion:reduce){.hero-stat,.hero-stat::before,.hero-stat::after,.hero-stat-icon.points .icon,.hero-stat-icon.flame::before,.hero-stat-icon.flame::after,.flame-svg,.flame-outer,.flame-mid,.flame-inner,.flame-core,.crystal-svg,.crystal-shine,.crystal-spark{animation:none}}
 
 .tools{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(250px,100%),1fr));gap:1.1rem}
 .tool{display:block;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);

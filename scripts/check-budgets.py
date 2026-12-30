@@ -145,7 +145,6 @@ CAPS = {  # path: max bytes
 # Everything the service worker precaches on first visit (sw.js CORE).
 CORE = ["index.html", "css/style.min.css", "js/app.min.js",
         "js/boot-head.js", "js/boot-auth.js", "js/boot-route.js",
-        "js/boot-welcome.js",
         "data/meta.js", "assets/logo-mf-book-xs.png",
         "assets/photos/hero-eiffel-mobile-480.webp",
         "app-manifest.webmanifest"]
