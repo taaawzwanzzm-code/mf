@@ -3,9 +3,9 @@ rules_version = '2';
 // immutability). Publish in Firebase console > Firestore > Rules.
 // mf_users/{uid}: private progress + email, owner only, field whitelist.
 // mf_public/{uid}: name + photo + bio + verified/developer ONLY (never
-//   email), public read. Owner may edit name/photo/bio but cannot
-//   self-verify or self-mark developer; admin (verified email) can
-//   create/verify any public doc.
+//   email), public read. Stage364: only verified owners may edit
+//   name/photo/bio; unverified owners keep Google photo and no bio.
+//   Nobody can self-verify or self-mark developer; admin can verify.
 // mf_verify_requests/{uid}: owner creates pending request for self;
 //   admin reviews.
 service cloud.firestore {
@@ -92,10 +92,15 @@ service cloud.firestore {
           && get(/databases/$(database)/documents/mf_verify_requests/$(uid))
                .data.get('status', '') == 'approved';
       }
+      function unverifiedIdentityOk() {
+        return request.resource.data.get('bio', '') == ''
+          && !request.resource.data.get('photo', '').matches('data:.*');
+      }
       allow create: if publicOk() && (isAdmin()
         || (isOwner(uid)
             && (request.resource.data.get('verified', false) == false
                 || approvedVerify())
+            && (approvedVerify() || unverifiedIdentityOk())
             && request.resource.data.get('developer', false) == false));
       allow update: if publicOk() && (isAdmin()
         || (isOwner(uid)
@@ -104,7 +109,9 @@ service cloud.firestore {
                 || (request.resource.data.get('verified', false) == true
                     && approvedVerify()))
             && request.resource.data.get('developer', false)
-                == resource.data.get('developer', false)));
+                == resource.data.get('developer', false)
+            && (resource.data.get('verified', false) == true
+                || unverifiedIdentityOk())));
       // Round-15: owner may delete own public doc (account deletion)
       allow delete: if isAdmin() || isOwner(uid);
     }

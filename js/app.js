@@ -1,5 +1,5 @@
 'use strict';
-const MF_BUILD=363;
+const MF_BUILD=364;
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 {const b=$('#buildNumber');if(b)b.textContent='رقم النسخة · Build '+MF_BUILD}
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -5280,28 +5280,30 @@ function viewProfile(){
   main.innerHTML=`<h2 class="title">${icon('users','section-icon')} الملف الشخصي</h2>
   <div class="card profile-card profile-empty">
    <span class="profile-ava profile-ava-empty" aria-hidden="true">${icon('users')}</span>
-   <p role="status">${waiting?(siteLang==='en'?'Opening your account…':'بنفتح حسابك… ثواني ويظهر.'):signedFlag()?AUTH_DOWN+'حاول عند رجوع النت.':'سجّل دخولك بحساب Google عشان تعدّل ملفك الشخصي وتقدمك يتحفظ ويكمل معاك على أي جهاز.'}</p>
+   <p role="status">${waiting?(siteLang==='en'?'Opening your account…':'بنفتح حسابك… ثواني ويظهر.'):signedFlag()?AUTH_DOWN+'حاول عند رجوع النت.':'سجّل دخولك بحساب Google عشان تقدمك يتحفظ ويكمل معاك على أي جهاز.'}</p>
    ${waiting?'':'<p><button type="button" class="btn gold" id="profileLogin">تسجيل الدخول</button></p>'}
   </div>`;
   const b=$('#profileLogin');if(b)b.onclick=()=>A&&A.open();
   waitForAuth(A,'#/profile');return}
  const dev=A.isDev(u),verified=A.isVerified(u),done=Object.keys(state.done).length;
- const photo=A.photo();
+ const photo=verified?A.photo():(u.photoURL||'');
  const pd=A.profileData&&A.profileData();
  /* public name/bio are authoritative once loaded — the Auth
     displayName and the mf.bio cache can both be stale from another
     device, and a deliberately cleared bio ('') must not fall back
     to the stale cache and resurrect on the next save */
- const profileName=(pd&&pd.name)||u.displayName||'';
- const bio=pd?(pd.bio||''):(()=>{try{return localStorage.getItem('mf.bio')||''}catch(e){return ''}})();
+ /* Stage364: unverified = Google identity only. No bio, no name/photo
+    editing; verified accounts keep the full profile editor. */
+ const profileName=verified?((pd&&pd.name)||u.displayName||''):(u.displayName||'');
+ const bio=verified?(pd?(pd.bio||''):(()=>{try{return localStorage.getItem('mf.bio')||''}catch(e){return ''}})()):'';
  const vstat=A.verifyStatus();
  main.innerHTML=`<div class="tt-profile">
   <div class="tt-head">
-   <label class="tt-ava-wrap" title="غيّر صورتك">
+   ${verified?`<label class="tt-ava-wrap" title="غيّر صورتك">
     ${profileAvatarHTML(photo,profileName,'tt-ava')}
     <span class="tt-ava-edit" aria-hidden="true">${icon('pen')}</span>
     <input type="file" id="profilePhoto" accept="image/*" aria-label="غيّر صورتك" style="position:absolute;inset:0;opacity:0;cursor:pointer">
-   </label>
+   </label>`:`<span class="tt-ava-wrap">${profileAvatarHTML(photo,profileName,'tt-ava')}</span>`}
    <h1 class="tt-name">${esc(profileName||'طالب MF')}${verified?' <span class="verified-badge" role="img" aria-label="حساب موثّق"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#1d9bf0" d="M12 1.7l2.5 2 3.1-.5 1 3 3 1-.5 3.1 2 2.5-2 2.5.5 3.1-3 1-1 3-3.1-.5-2.5 2-2.5-2-3.1.5-1-3-3-1 .5-3.1-2-2.5 2-2.5-.5-3.1 3-1 1-3 3.1.5z"/><path fill="#fff" d="m10.6 15.6-3-3 1.4-1.4 1.6 1.6 4.4-4.4 1.4 1.4z"/></svg></span>':''}</h1>
    ${dev?`<p class="dev-pill-row">${devPillHTML()}</p>`:''}
    ${bio?`<div class="profile-bio-card"><p class="tt-bio">${esc(bio)}</p></div>`:''}
@@ -5313,7 +5315,7 @@ function viewProfile(){
   </div>
   ${profileCertificatesHTML()}
   <section class="card tt-edit">
-   <h3 class="title">تعديل الملف الشخصي</h3>
+   ${verified?`<h3 class="title">تعديل الملف الشخصي</h3>
    <form class="profile-form" id="profileForm">
     <label for="profileName">الاسم اللي يظهر للناس</label>
     <div class="profile-edit-row">
@@ -5324,7 +5326,7 @@ function viewProfile(){
      <textarea id="profileBio" rows="3" maxlength="300" placeholder="اكتب حاجة عن نفسك تظهر في ملفك…">${esc(bio)}</textarea>
     </div>
     <p class="profile-save-row"><button type="submit" class="btn gold" id="profileSave">حفظ الملف الشخصي</button></p>
-   </form>
+   </form>`:''}
    ${verified?'':`<div class="tt-verify">
      ${vstat==='pending'?'<p class="tt-verify-status">طلب التوثيق بتاعك قيد المراجعة.</p>'
       :vstat==='approved'?'<p class="tt-verify-status">طلب التوثيق اتوافق عليه.</p><button type="button" class="btn gold" id="requestVerify">إكمال التوثيق</button>'
@@ -5547,7 +5549,7 @@ function viewPublicProfile(uid){
    <div class="tt-head"><span class="tt-ava-wrap">${profileAvatarHTML(p.photo,p.name,'tt-ava')}${p.developer?`<span class="dev-crown dev-crown-lg" role="img" aria-label="المطوّر">${DEV_CROWN}</span>`:''}</span>
    <h1 class="tt-name">${esc(p.name)}${p.verified?' <span class="verified-badge" role="img" aria-label="حساب موثّق"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#1d9bf0" d="M12 1.7l2.5 2 3.1-.5 1 3 3 1-.5 3.1 2 2.5-2 2.5.5 3.1-3 1-1 3-3.1-.5-2.5 2-2.5-2-3.1.5-1-3-3-1 .5-3.1-2-2.5 2-2.5-.5-3.1 3-1 1-3 3.1.5z"/><path fill="#fff" d="m10.6 15.6-3-3 1.4-1.4 1.6 1.6 4.4-4.4 1.4 1.4z"/></svg></span>':''}</h1>
    ${p.developer?`<p class="dev-pill-row">${devPillHTML()}</p>`:''}
-   ${p.bio?`<div class="profile-bio-card"><p class="tt-bio">${esc(p.bio)}</p></div>`:''}
+   ${(p.verified||p.developer)&&p.bio?`<div class="profile-bio-card"><p class="tt-bio">${esc(p.bio)}</p></div>`:''}
    ${p.developer?devSocialsHTML():''}
    </div></div>`;
  }).catch(fail);

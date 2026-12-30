@@ -21,8 +21,12 @@ function isVerified(u){return isDev(u)||!!(publicProfile&&publicProfile.verified
 /* The public profile name is the name the user chose to show; the
    Auth displayName can be stale on a device that has not refreshed
    since the name was edited elsewhere. Public wins everywhere. */
-function displayName(){return (publicProfile&&publicProfile.name)
-  ||(user&&user.displayName)||''}
+function verifiedKnown(){return isDev(user)||!!(publicProfile&&publicProfile.verified)
+  ||getFlag('mf.verified')==='1'}
+function displayName(){
+  /* Stage364: unverified identity is the Google name/photo only. */
+  if(user&&!verifiedKnown())return user.displayName||'';
+  return (publicProfile&&publicProfile.name)||(user&&user.displayName)||''}
 var CROWN='<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M3 8.5 7.2 12 12 5l4.8 7L21 8.5 19.4 18H4.6L3 8.5Zm1.8 11h14.4v2H4.8v-2Z"/></svg>';
 function devCrownHTML(){return '<span class="dev-crown" title="المطوّر">'+CROWN+'</span>'}
 /* Stage 68: custom photo must win everywhere, instantly. It is cached
@@ -37,6 +41,7 @@ function safePhoto(p){
     ||/^https:\/\/[a-z0-9-]+\.googleusercontent\.com\//.test(p)))?p:'';
 }
 function currentPhoto(){
+  if(user&&!verifiedKnown())return safePhoto(user.photoURL||'');
   var c=safePhoto(cachedPhoto(user&&user.uid));
   if(c)return c;
   if(publicProfile&&publicProfile.photo)return safePhoto(publicProfile.photo);
@@ -71,6 +76,14 @@ function loadPublicProfile(){
        device used to overwrite a newer name edited elsewhere —
        only fill it when the public doc has none. */
     var patch={};
+    if(!isDev(u)&&!publicProfile.verified){
+      /* Stage364: strip legacy bio/custom identity from unverified
+         accounts and restore the Google name/photo as the profile. */
+      patch.name=String(u.displayName||publicProfile.name||'').slice(0,100);
+      patch.photo=safePhoto(u.photoURL||'');patch.bio='';
+      flag('mf.customPhoto.'+uid,null);flag('mf.bio',null);
+      flag('mf.verified',null);
+    }else flag('mf.verified','1');
     /* Account audit: legacy/manual docs with oversized or wrong-typed
        name/bio/photo made EVERY owner update fail publicOk() in the
        rules — sanitize the fields the owner is allowed to fix. */
@@ -81,18 +94,20 @@ function loadPublicProfile(){
     if(typeof publicProfile.bio!=='string'||publicProfile.bio.length>300)
       patch.bio=String(publicProfile.bio||'').slice(0,300);
     var cached=cachedPhoto(uid);
-    if(publicProfile.photo&&typeof publicProfile.photo==='string'
-      &&publicProfile.photo.indexOf('data:')===0&&safePhoto(publicProfile.photo))
-      cachePhoto(uid,publicProfile.photo);
-    else if(cached)patch.photo=cached;
-    else if(!safePhoto(publicProfile.photo))patch.photo=safePhoto(u.photoURL||'');
+    if(isDev(u)||publicProfile.verified){
+      if(publicProfile.photo&&typeof publicProfile.photo==='string'
+        &&publicProfile.photo.indexOf('data:')===0&&safePhoto(publicProfile.photo))
+        cachePhoto(uid,publicProfile.photo);
+      else if(cached)patch.photo=cached;
+      else if(!safePhoto(publicProfile.photo))patch.photo=safePhoto(u.photoURL||'');
+    }
     if(isDev(u)){patch.verified=true;patch.developer=true}
     var changed=Object.keys(patch).some(k=>{return publicProfile[k]!==patch[k]});
     publicProfile=Object.assign({},publicProfile,patch);
     if(!changed)return publicProfile; /* no Firestore write on plain entry */
     return FS().setDoc(publicRef(uid),patch,{merge:true}).then(()=>{return publicProfile});
   }).then(()=>{if(!user||user.uid!==uid)return publicProfile;
-    if(publicProfile){flag('mf.bio',publicProfile.bio||null);
+    if(publicProfile){flag('mf.verified',(isDev(u)||publicProfile.verified)?'1':null);flag('mf.bio',publicProfile.bio||null);
       if(publicProfile.name)flag('mf.displayName',publicProfile.name)}
     render();return publicProfile}).catch(()=>{return publicProfile});
 }
@@ -111,7 +126,7 @@ function ensureVerified(){
     return FS().setDoc(publicRef(uid),{verified:true},{merge:true})
       .then(()=>{if(publicProfile)publicProfile.verified=true;
         else publicProfile={name:displayName(),verified:true};
-        verifyStatus=null;render();return 'verified'});
+        verifyStatus=null;flag('mf.verified','1');render();return 'verified'});
   });
 }
 function loadVerifyStatus(recheck){
@@ -159,20 +174,21 @@ function applyAuthUser(u){
      progress itself stays, as designed). A dead session on fresh
      load (mf.signedIn set, no user) clears them too; a guest with
      no prior session keeps their own declaration across reloads. */
-  if(!u&&(user||getFlag('mf.signedIn'))){flag(null);flag('mf.bio',null);
+  if(!u&&(user||getFlag('mf.signedIn'))){flag(null);flag('mf.bio',null);flag('mf.verified',null);
     flag('mf.customPhoto.'+((user&&user.uid)||getFlag('mf.lastUid')||''),null)}
   /* Stage 95 partition: a different uid on this device must not
      inherit/merge the previous user's local progress. */
   if(u){var prevUid=getFlag('mf.lastUid');
     if(prevUid&&prevUid!==u.uid){
       flag('mf.customPhoto.'+prevUid,null);
-      ['mf.state','mf.pron','mf.gameBest','mf.srsDir','mf.srsDone','mf.srsDoneDay','mf.bio','mf.displayName','mf.authRedirect'].forEach(k=>{flag(k,null)});
+      ['mf.state','mf.pron','mf.gameBest','mf.srsDir','mf.srsDone','mf.srsDoneDay','mf.bio','mf.displayName','mf.verified','mf.authRedirect'].forEach(k=>{flag(k,null)});
       try{window.dispatchEvent(new CustomEvent('mf:state-synced'))}catch(e){}
     }
     flag('mf.lastUid',u.uid);
   }
   user=u;publicProfile=null;verifyStatus=null;profileDirty=null;
   flag('mf.signedIn',u?'1':null);flag('mf.isDev',u&&isDev(u)?'1':null);
+  if(u&&isDev(u))flag('mf.verified','1');
   flag('mf.displayName',u?(getFlag('mf.displayName')||u.displayName||null):null);
   render();
   try{window.dispatchEvent(new CustomEvent('mf:auth-changed'))}catch(e){}
@@ -601,7 +617,7 @@ function signOut(){
        partition marker so the next different uid starts clean. */
     var lastUid=getFlag('mf.lastUid');
     if(lastUid)flag('mf.customPhoto.'+lastUid,null);
-    flag('mf.signedIn',null);flag('mf.displayName',null);flag('mf.isDev',null);flag('mf.bio',null);
+    flag('mf.signedIn',null);flag('mf.displayName',null);flag('mf.isDev',null);flag('mf.bio',null);flag('mf.verified',null);
     _renderSig='';render();
     toast('خرجت من حسابك');
   }).catch(()=>{toast('حصلت مشكلة في الخروج، جرب تاني')});};
@@ -722,7 +738,15 @@ document.addEventListener('DOMContentLoaded',()=>{
    Now the UI updates instantly, one merged write runs in background,
    and after 9s we report queued (Firestore syncs it when back). */
 function withTimeout(p,ms){return Promise.race([p,new Promise(r=>{setTimeout(()=>{r('queued')},ms||9000)})])}
+function requireVerifiedProfile(retry){
+  if(isDev(user)||(publicProfile&&publicProfile.verified))return null;
+  return boot().then(()=>{requireUser();return loadPublicProfile()})
+    .then(()=>{if(isVerified(user))return retry();
+      throw new Error('not-verified')});
+}
 function updateProfileFields(name,bio,tried){
+  if(!tried){var gate=requireVerifiedProfile(
+    ()=>{return updateProfileFields(name,bio,1)});if(gate)return gate}
   name=String(name||'').trim().slice(0,60);
   if(!name)return Promise.reject(new Error('empty'));
   /* Account audit: bio===undefined means the form rendered before
@@ -764,7 +788,9 @@ function updateProfileFields(name,bio,tried){
     throw e});
 }
 function updateName(name){return updateProfileFields(name)}
-function updatePhoto(dataUrl){
+function updatePhoto(dataUrl,tried){
+  if(!tried){var gate=requireVerifiedProfile(
+    ()=>{return updatePhoto(dataUrl,1)});if(gate)return gate}
   if(!dataUrl||dataUrl.length>180000||!/^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+/=]+$/.test(dataUrl))return Promise.reject(new Error('photo-size'));
   var uid=user&&user.uid,seq=++profileEditSeq,
     prev={photo:publicProfile&&publicProfile.photo,cache:uid?cachedPhoto(uid):''};
@@ -923,7 +949,11 @@ function fetchPublicProfile(uid){
       if(!snap.exists())return null;
       var d=snap.data()||{};
       /* Public view: name + photo + badge ONLY. Email never leaves owner doc. */
-      return {name:d.name||'طالب MF',photo:d.photo||'',bio:d.bio||'',verified:!!d.verified,developer:!!d.developer};
+      var pubVerified=!!d.verified||!!d.developer;
+      return {name:d.name||'طالب MF',
+        photo:pubVerified?(d.photo||''):
+          (/^https:\/\/[a-z0-9-]+\.googleusercontent\.com\//.test(d.photo||'')?d.photo:''),
+        bio:pubVerified?(d.bio||''):'',verified:!!d.verified,developer:!!d.developer};
     });
   });
 }
