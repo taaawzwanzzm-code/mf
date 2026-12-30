@@ -12,3 +12,7 @@ try{if(JSON.parse(localStorage.getItem('mf.sitelang')||'"ar"')==='en'){
 window.__mfInstallEvent=null;
 addEventListener('beforeinstallprompt',function(e){e.preventDefault();window.__mfInstallEvent=e;dispatchEvent(new Event('mf-install-ready'))});
 addEventListener('appinstalled',function(){window.__mfInstallEvent=null});
+/* Stage 345: Google Fonts CSS preloads in parallel and only becomes a
+   stylesheet here, so it no longer blocks first paint (PageSpeed
+   render-blocking). display=optional already prevents late swaps. */
+try{var _fc=document.getElementById('fontCss');if(_fc)_fc.rel='stylesheet'}catch(e){}

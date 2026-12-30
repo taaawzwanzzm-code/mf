@@ -1,5 +1,5 @@
 'use strict';
-const MF_BUILD=344;
+const MF_BUILD=345;
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 {const b=$('#buildNumber');if(b)b.textContent='رقم النسخة · Build '+MF_BUILD}
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -7982,7 +7982,7 @@ function viewHome(){const done=Object.keys(state.done).length;const due=srsDueCo
  const welcomeName=(()=>{try{const u=window.MF_AUTH&&MF_AUTH.user&&MF_AUTH.user();if(u&&u.displayName)return u.displayName;return localStorage.getItem('mf.signedIn')==='1'?(localStorage.getItem('mf.displayName')||''):''}catch(e){return ''}})();
  main.innerHTML=`
  <section class="phero">
-  <picture><source media="(max-width:700px)" srcset="assets/photos/hero-eiffel-mobile.webp"><img class="phero-img" src="assets/photos/hero-eiffel.webp" srcset="assets/photos/hero-eiffel-sm.webp 800w, assets/photos/hero-eiffel.webp 1600w" sizes="(min-width:1240px) 1116px,100vw" alt="برج إيفل، رمز باريس وفرنسا" width="1600" height="1064" fetchpriority="high" decoding="async"></picture>
+  <picture><source media="(max-width:700px)" srcset="assets/photos/hero-eiffel-mobile-480.webp 480w, assets/photos/hero-eiffel-mobile.webp 640w" sizes="100vw"><img class="phero-img" src="assets/photos/hero-eiffel.webp" srcset="assets/photos/hero-eiffel-sm.webp 800w, assets/photos/hero-eiffel.webp 1600w" sizes="(min-width:1240px) 1116px,100vw" alt="برج إيفل، رمز باريس وفرنسا" width="1600" height="1064" fetchpriority="high" decoding="async"></picture>
   <div class="phero-shade"></div>
   <div class="phero-in">
    <h1>${enHome?(welcomeName?`Welcome, ${esc(welcomeName)},<br>to <span class="phero-brand" dir="ltr">MF</span> — learn French`:'Welcome to <span class="phero-brand" dir="ltr">MF</span><br>learn French'):(welcomeName?`مرحبًا بك ${esc(welcomeName)}<br>في <span class="phero-brand" dir="ltr">MF</span> لتعلم اللغة الفرنسية`:'مرحبًا بك في <span class="phero-brand" dir="ltr">MF</span><br>لتعلم اللغة الفرنسية')}</h1>
@@ -8004,8 +8004,8 @@ function viewHome(){const done=Object.keys(state.done).length;const due=srsDueCo
 <section class="lib-home reveal cv">
   <img src="assets/photos/library.webp" srcset="assets/photos/library-480.webp 480w, assets/photos/library-sm.webp 800w, assets/photos/library.webp 1600w" sizes="(max-width:820px) 100vw,(min-width:1240px) 597px,55vw" alt="مكتبة كبيرة مليانة كتب" width="1600" height="938" loading="lazy" decoding="async">
   <div class="lib-home-in">
-   <p class="lib-hero-eyebrow">${icon('book')} مكتبة MF</p>
-   <h2>عندنا مكتبة فرنسية كاملة</h2>
+   <h2 class="lib-hero-eyebrow">${icon('book')} مكتبة MF</h2>
+   <p class="lib-home-title">عندنا مكتبة فرنسية كاملة</p>
    <p>270 نصًا من A1 لحد C2، بصوت مولّد وترجمة وأسئلة فهم.</p>
    <div class="hero-cta"><a class="btn gold big" href="#/library">ادخل المكتبة</a></div>
   </div>

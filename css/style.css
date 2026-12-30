@@ -882,6 +882,8 @@ h2.h3like{font-size:1.12rem}
 .lib-home img{width:100%;height:100%;min-height:340px;object-fit:cover;display:block}
 .lib-home-in{padding:clamp(1.5rem,3.5vw,2.6rem);align-self:center}
 .lib-home-in h2{font-size:1.55rem;margin:0 0 .6rem;line-height:1.45}
+.lib-home-in h2.lib-hero-eyebrow{font-size:1rem;line-height:1.5;color:#f3c96b}
+.lib-home-in p.lib-home-title{font-size:1.55rem;font-weight:800;color:#fff;margin:0 0 .6rem;line-height:1.45}
 .lib-home-in p{color:#dbe4f5;line-height:1.85;margin:0 0 1.1rem}
 
 @media(max-width:820px){.lib-home{grid-template-columns:1fr}.lib-home img{min-height:220px;max-height:280px}
@@ -2348,7 +2350,7 @@ main{min-height:60vh}
  .install-later{min-height:44px;padding:.25rem 1rem}
  .install-close{width:40px;height:40px}}
 @media(prefers-reduced-motion:reduce){.install-prompt{transition:none}}
-.beta-pill{display:inline-block;vertical-align:super;font-size:.58rem;font-weight:800;letter-spacing:.04em;color:var(--gold);border:1px solid color-mix(in srgb,var(--gold-bright) 55%,var(--line));border-radius:999px;padding:.05rem .38rem;margin-inline-start:.3rem}
+.beta-pill{display:inline-block;vertical-align:super;font-size:.7rem;font-weight:800;letter-spacing:.04em;color:var(--gold);border:1px solid color-mix(in srgb,var(--gold-bright) 55%,var(--line));border-radius:999px;padding:.05rem .38rem;margin-inline-start:.3rem}
 .reading-text{white-space:pre-line}
 
 

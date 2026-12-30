@@ -37,3 +37,12 @@ function mfAnalyticsPageView(){
 }
 mfAnalyticsPageView();
 addEventListener('hashchange',mfAnalyticsPageView);
+/* Stage 345: gtag.js (~100KB+, mostly unused on first paint) loads
+   after window load + idle; events above stay queued in dataLayer
+   and flush when it arrives, so counting is unchanged. */
+(function(){var done=false;function load(){if(done)return;done=true;
+ var s=document.createElement('script');s.async=true;
+ s.src='https://www.googletagmanager.com/gtag/js?id=G-W7GVRMRC4H';
+ document.head.appendChild(s)}
+ function idle(){if('requestIdleCallback' in window)requestIdleCallback(load,{timeout:3000});else setTimeout(load,1500)}
+ if(document.readyState==='complete')idle();else addEventListener('load',idle,{once:true})})();
