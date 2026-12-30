@@ -1,5 +1,5 @@
 'use strict';
-const MF_BUILD=326;
+const MF_BUILD=327;
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 /* Arabic text with French verb endings (-er/-ir/-re): isolate LTR so
@@ -3462,7 +3462,7 @@ async function bigDictSearch(q){
  return{rows:deduped.slice(0,30),total,partial};
 }
 function viewVocab(initialQ){main.innerHTML=`<h2 class="title">${icon('book','section-icon')} المفردات والقاموس</h2>
- <p class="muted">دوّر بالفرنساوي أو العربي في كلمات المنهج بالعربي والصوت، وبالفرنساوي في قاموس كبير فيه 2,111,644 صيغة ومدخل فرنساوي بشرح فرنسي/إنجليزي. البحث بيشتغل من غير همزات فرنساوي كمان (اكتب cafe تلاقي café).</p>
+ <p class="muted">دوّر بالفرنساوي أو العربي في كلمات المنهج بالعربي والصوت، وبالفرنساوي في قاموس كبير فيه 2,111,644 صيغة ومدخل فرنساوي. لو الكلمة من كلمات منهج MF أو الكلمات الأساسية الشائعة، معناها بالعربي بيظهر الأول في كارت القاموس الكبير؛ ولو لسه مالوش معنى عربي هنكتب ده صراحة قبل الشرح الفرنسي/الإنجليزي. البحث بيشتغل من غير همزات فرنساوي كمان (اكتب cafe تلاقي café).</p>
  <div class="grid c2"><input id="dictQ" type="search" maxlength="80" placeholder="ابحث: café أو قهوة" aria-label="بحث في القاموس" value="${esc(initialQ||'')}">
  <select id="dictLv" aria-label="المستوى"><option value="">كل المستويات</option>${LEVELS.map(l=>`<option>${l}</option>`).join('')}</select></div>
  <p class="muted" id="dictCount" aria-live="polite">بيحمّل القاموس الكامل…</p><div class="vocab-list" id="dictBody"></div>
@@ -3500,8 +3500,29 @@ function viewVocab(initialQ){main.innerHTML=`<h2 class="title">${icon('book','se
     lemma (79.9% of IPA rows: cours→courir /ku.ʁiʁ/, est→être /ɛtʁ/,
     illimiteront→illimiter) — IPA moves to the lemma line so it is
     never read as this form's pronunciation. POS shows Arabic. */
+ /* Stage327 P5-19: Arabic meaning first in big-dictionary cards.
+    Source is MF's own curriculum/core vocabulary (original site
+    content, incl. the curated frequent core words), matched by
+    form or lemma so inflected forms inherit the Arabic gloss.
+    Entries outside that set are labelled honestly instead of
+    presenting a French/English gloss as if it were Arabic. */
+ let _bigArMap=null,_bigArKey='';
+ const bigArabic=r=>{if(!dictLoaded)return null;
+  const idx=dictIndex(),key=idx.words.length+'/'+idx.phrases.length;
+  if(!_bigArMap||_bigArKey!==key){_bigArMap=new Map();_bigArKey=key;
+   const put=(k,v)=>{const f=foldFr(k||'').trim();if(f&&v&&v.ar&&!_bigArMap.has(f))_bigArMap.set(f,v)};
+   idx.words.filter(w=>w._core).forEach(w=>{put(w.fr,w);put(w.base,w)});
+   idx.words.forEach(w=>{put(w.base,w);put(w.fr,w)});
+   idx.phrases.forEach(w=>put(w.fr,w))}
+  return _bigArMap.get(foldFr(r.form).trim())
+   ||(r.lemma?_bigArMap.get(foldFr(r.lemma).trim()):null)
+   ||_bigArMap.get(foldFr(r.form).replace(/^(le |la |les |un |une |des )/,''))||null};
  const bigCard=r=>{const lemmaIpa=r.lemma&&foldFr(r.lemma)!==foldFr(r.form);
-  return `<article class="vocab-card"><div class="vocab-head"><span class="vocab-word fr" lang="fr">${esc(r.form)}</span>${r.pos?`<span class="pill" title="${esc(r.pos)}">${esc(BIG_POS_AR[r.pos]||r.pos)}</span>`:''}${r.ipa&&!lemmaIpa?`<span class="vocab-ipa fr" lang="fr">${esc(r.ipa)}</span>`:''}</div>${r.lemma?`<p class="muted">الصيغة الأساسية: <span class="fr" lang="fr">${esc(r.lemma)}</span>${lemmaIpa&&r.ipa?` <span class="vocab-ipa fr" lang="fr" title="نطق الصيغة الأساسية">${esc(r.ipa)}</span>`:''}</p>`:''}${r.glossClean?`<p class="vocab-exar" dir="auto">${esc(r.glossClean)}</p>`:''}<div class="vocab-audio"><span class="va-label">الكلمة</span>${speakBtn(r.form)}</div></article>`};
+  const arHit=bigArabic(r);
+  const arHTML=!dictLoaded?'<p class="muted">بنحمّل المعنى العربي من كلمات المنهج…</p>'
+   :arHit?`<p class="vocab-ar">المعنى بالعربي: ${esc(arHit.ar)} <span class="muted">(من كلمات منهج MF${arHit.lv?' · '+esc(arHit.lv):''})</span></p>`
+   :'<p class="muted"><span class="pill">لا يوجد معنى عربي بعد</span> الشرح اللي تحت بالفرنسية/الإنجليزية بس.</p>';
+  return `<article class="vocab-card"><div class="vocab-head"><span class="vocab-word fr" lang="fr">${esc(r.form)}</span>${r.pos?`<span class="pill" title="${esc(r.pos)}">${esc(BIG_POS_AR[r.pos]||r.pos)}</span>`:''}${r.ipa&&!lemmaIpa?`<span class="vocab-ipa fr" lang="fr">${esc(r.ipa)}</span>`:''}</div>${arHTML}${r.lemma?`<p class="muted">الصيغة الأساسية: <span class="fr" lang="fr">${esc(r.lemma)}</span>${lemmaIpa&&r.ipa?` <span class="vocab-ipa fr" lang="fr" title="نطق الصيغة الأساسية">${esc(r.ipa)}</span>`:''}</p>`:''}${r.glossClean?`<p class="vocab-exar" dir="auto">${esc(r.glossClean)}</p>`:''}<div class="vocab-audio"><span class="va-label">الكلمة</span>${speakBtn(r.form)}</div></article>`};
  const renderBig=q=>{const token=++bigToken;const box=$('#dictBig');if(!box)return;
   if(!q.trim()||/[؀-ۿ]/.test(q)){box.innerHTML='';return}
   box.innerHTML='<p class="muted">بيدوّر في القاموس الكبير…</p>';
@@ -6824,7 +6845,7 @@ function viewCredits(){main.innerHTML=`<div class="card narrow-card credits-card
  <tr><td>الصوت الفرنسي — المتحدث الثاني في الحوارات</td><td>Piper TTS — صوت fr_FR-gilles (CSS10 / LibriVox، قراءة Gilles G. Le Blanc)</td><td>CC0 (بيانات الصوت)</td></tr>
  <tr><td>محرك توليد الصوت</td><td>Piper (استُخدم محليًا لتوليد الملفات، ولا يُشحن مع الموقع)</td><td>MIT</td></tr>
  <tr><td>قاموس النطق الحر (70,000 صيغة فرنسية)</td><td>Lexique 3.83 — New, Pallier, Brysbaert &amp; Ferrand (lexique.org)، قائمة مشتقة من أكثر الصيغ تكرارًا</td><td>CC BY-SA 4.0</td></tr>
- <tr><td>القاموس الكبير (2,111,644 صيغة ومدخل فرنساوي)</td><td>ويكشنري الفرنسي Wiktionnaire ومساهموه، واستخراج kaikki.org/wiktextract من Wiktionary، وLexique 3.83 — قائمة مشتقة ومدمجة</td><td>CC BY-SA 4.0</td></tr>
+ <tr><td>القاموس الكبير (2,111,644 صيغة ومدخل فرنساوي)</td><td>ويكشنري الفرنسي Wiktionnaire ومساهموه، واستخراج kaikki.org/wiktextract من Wiktionary، وLexique 3.83 — قائمة مشتقة ومدمجة. المعاني العربية اللي بتظهر أولًا في كروته مأخوذة من مفردات منهج MF الأصلية والكلمات الأساسية الشائعة، والمدخل اللي مالوش معنى عربي موسوم بكده صراحة</td><td>CC BY-SA 4.0 للبيانات المشتقة؛ المعاني العربية أصلية</td></tr>
  <tr><td>تصحيح الكتابة عند الضغط على الزرار</td><td>LanguageTool (languagetool.org) — خدمة خارجية مجانية</td><td>خدمة خارجية</td></tr>
  <tr><td>إحصائيات الزيارة</td><td>Google Analytics — خدمة خارجية مجانية</td><td>خدمة خارجية</td></tr>
  <tr><td>خط Playfair Display (الشهادة)</td><td>Google Fonts</td><td>SIL Open Font License</td></tr>

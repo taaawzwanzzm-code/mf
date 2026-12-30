@@ -137,7 +137,7 @@ KB = 1024
 CAPS = {  # path: max bytes
     "index.html": 45 * KB,
     "css/style.min.css": 128 * KB,  # build 177: 120.6 KB (gzip ~24 KB)
-    "js/app.min.js": 485 * KB,  # stage326 unit-test/cert/placement fixes (+0.5KB over 484)
+    "js/app.min.js": 487 * KB,  # stage327 P5 dictionary Arabic-first lookup (+2KB over 485)
     "js/auth.min.js": 33 * KB,  # round-27: 30.5 KB after chat/verify/sync audit fixes; cap was already exceeded at build 245 (30.2 KB). Lazy-loaded, not precached.
     "data/meta.js": 25 * KB,
     "sw.js": 8 * KB,
@@ -149,13 +149,13 @@ CORE = ["index.html", "css/style.min.css", "js/app.min.js",
         "data/meta.js", "assets/logo-mf-book-sm.png",
         "assets/photos/hero-eiffel-mobile.webp",
         "app-manifest.webmanifest"]
-CORE_CAP = 711 * KB  # stage326: app.min growth above
+CORE_CAP = 713 * KB  # stage327: app.min growth above
 # No single on-demand data file may exceed this, except the two named
 # lazy giants below (both load on demand only, never on first paint).
 DATA_CAP = 1900 * KB
 DATA_EXCEPTIONS = {
     "en.js": 5331 * KB,  # build276 round 6: 5317.7 KB after 17 complete library retranslations, partly funded by 31 tightened explanations; English-mode only (gzip ~1.71 MB) — split by level before growing
-    "en2.js": 1450 * KB,  # on build324 (unpublished): +1,159 culture/slang/library-title/reading-question retranslations + B2 AI prompt (cap 1330 -> 1450); on build323: +161 core dialogue/reading keys (A2 all, B1 1-6); stage322: +504 extra-phrase/tip keys (cap 1210 -> 1290); stage321: +3 deep paragraphs; stage320: +106 C1+C2 keys; stage319: +48 B2 keys; stage318: +48 B1 keys; stage317: +60 A2 keys; stage316: +69 A1 keys; stage315: +50 keys; stage314: +74 writing-checker keys; stage313: +103 English keys (tasks84/exam78); stage301: +55 English keys (placeholders/toasts/install help that stayed Arabic, mistranslated values); build283-288 English completion (English-mode lazy only, never precached)
+    "en2.js": 1460 * KB,  # stage327: +77 English keys (dictionary/rubrics); on build324 (unpublished): +1,159 culture/slang/library-title/reading-question retranslations + B2 AI prompt (cap 1330 -> 1450); on build323: +161 core dialogue/reading keys (A2 all, B1 1-6); stage322: +504 extra-phrase/tip keys (cap 1210 -> 1290); stage321: +3 deep paragraphs; stage320: +106 C1+C2 keys; stage319: +48 B2 keys; stage318: +48 B1 keys; stage317: +60 A2 keys; stage316: +69 A1 keys; stage315: +50 keys; stage314: +74 writing-checker keys; stage313: +103 English keys (tasks84/exam78); stage301: +55 English keys (placeholders/toasts/install help that stayed Arabic, mistranslated values); build283-288 English completion (English-mode lazy only, never precached)
     "audio-map.js": 2120 * KB,  # build 177: 1914 KB (gzip ~665 KB)
 }
 # Cloudflare Pages free plan: 20,000 files per site, 25 MiB per file.

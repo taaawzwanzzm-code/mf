@@ -1,0 +1,68 @@
+# MF human-review queue
+
+Purpose: every new or rewritten French/Arabic learning-content item added from stage 327 onward is listed here for a human French/Arabic reviewer before it is treated as final. Automated checks do not replace that review.
+
+## Stage 327 — P5 items 19-22 (2026-12-30)
+
+Status: [ ] human review pending
+
+### Item 19 — dictionary Arabic-first labels and explanation
+- [ ] Arabic dictionary intro in `js/app.js` (`viewVocab`): Arabic meaning first for MF curriculum/frequent core words; explicit “لا يوجد معنى عربي بعد” label otherwise.
+- [ ] Arabic card labels: “المعنى بالعربي”, “من كلمات منهج MF”, “لا يوجد معنى عربي بعد”, “الشرح اللي تحت بالفرنسية/الإنجليزية بس”, loading label.
+- [ ] Credits wording in `js/app.js` (`viewCredits`) explaining Arabic glosses come from original MF curriculum/core vocabulary and derived big-dictionary data remains CC BY-SA 4.0.
+- [ ] No new Arabic word glosses were invented in this stage; glosses shown are existing MF curriculum/core entries matched by form/lemma. Reviewer should spot-check homographs where the first curriculum sense may not match the big-dictionary sense.
+
+### Item 20 — writing/speaking rubrics and model answers
+- [ ] 60 Arabic rubric criteria (5 writing + 5 speaking for each of A1, A2, B1, B2, C1, C2) in `data/exam78.js` (`PRODUCTION_RUBRICS`).
+- [ ] 12 French model answers (one writing + one speaking model per level) in the same object. C2 writing model is explicitly labelled a condensed structure/style model, not a full 700-word answer.
+- [ ] Arabic teacher-limit note: free checker/rubrics support training but do not replace a teacher/examiner, especially C1/C2.
+- [ ] 77 English translations for the new Arabic UI/rubric text appended to `data/en2.js` (stage 327 block).
+
+### Exact new rubric/model source for review
+
+```js
+/* Stage327 P5-20 (human-review marked in HUMAN-REVIEW.md):
+   clear self-assessment rubrics + one model answer per level for
+   writing and speaking. Training support only: the free writing
+   checker and these rubrics do not replace a teacher/examiner,
+   especially at C1/C2 where argument, register and interaction
+   need human correction. Score each criterion 0/1/2. */
+const PRODUCTION_RUBRICS={
+A1:{w:['جاوبت على كل المطلوب بجمل بسيطة','رتبت الرسالة: تحية ثم معلومات ثم ختام','استخدمت كلمات يومية صح','الأفعال الأساسية والاتفاق مفهومين','بدأت الجمل بحروف كبيرة وحطيت نقط'],
+ o:['قدمت نفسك وجاوبت على الأسئلة البسيطة','اتكلمت بجمل قصيرة من غير توقف طويل','استخدمت كلمات التحية والتعارف','التراكيب الأساسية مفهومة','النطق واضح حتى لو فيه أخطاء'],
+ wm:`Bonjour Léa,\nMerci beaucoup pour ton invitation ! Je viens samedi avec plaisir. Je peux apporter un gâteau au chocolat. À quelle heure commence la fête ?\nÀ samedi !\nKarim`,
+ om:`Bonjour, je m'appelle Karim. J'habite au Caire et je suis étudiant. J'aime le football et la musique. Le week-end, je vais souvent au café avec mes amis.`},
+A2:{w:['حكيت الحدث كله بالترتيب','استخدمت روابط زمنية: d’abord, ensuite, enfin','وصفت الأشخاص والأماكن بكلمات مناسبة','فرّقت بين passé composé وimparfait في أغلب المواضع','راجعت الاتفاق والإملاء وعلامات الترقيم'],
+ o:['حكيت موقفًا كاملًا من غير قراءة','ربطت الأحداث بترتيب واضح','وصفت وعبّرت عن رأي بسيط','استخدمت الماضي والحاضر بشكل مفهوم','نطقك وإيقاعك يسمحان بفهمك من أول مرة'],
+ wm:`Le week-end dernier, je suis allé à Alexandrie avec ma sœur. D’abord, nous avons pris le train tôt le matin. Ensuite, nous avons visité la vieille ville et nous avons déjeuné près de la mer. Il faisait beau, alors nous sommes restés sur la plage jusqu’au soir. Enfin, nous sommes rentrés fatigués mais très contents.`,
+ om:`Le week-end dernier, je suis allé chez mon cousin. Nous avons regardé un film, puis nous avons préparé le dîner ensemble. J’ai beaucoup aimé cette soirée parce que nous avons ri et parlé de nos projets.`},
+B1:{w:['عبّرت عن رأي واضح وبررته بأسباب وأمثلة','نظمت النص في مقدمة وتطوير وخاتمة','استخدمت روابط رأي وسبب ونتيجة','استخدمت الشرط والرأي والزمن المناسب بدقة مقبولة','الأسلوب مفهوم والأخطاء لا تمنع الفهم'],
+ o:['عرضت رأيك ودافعت عنه بأسباب','تفاعلت مع موقف يومي من غير تحضير طويل','استخدمت أمثلة وروابط متنوعة','القواعد كافية للمعنى رغم بعض الأخطاء','الكلام متصل والنطق واضح'],
+ wm:`À mon avis, les téléphones peuvent être utiles à l’école s’ils sont bien encadrés. D’abord, ils permettent de chercher une information rapidement. Ensuite, ils aident les élèves à travailler ensemble sur un projet. Cependant, ils peuvent aussi distraire pendant le cours. C’est pourquoi je pense qu’il faut des règles claires : téléphone éteint pendant les explications, mais autorisé pour une activité précise. Ainsi, l’école profite de la technologie sans perdre l’attention des élèves.`,
+ om:`À mon avis, travailler à l’étranger pendant un an est une bonne expérience. On améliore sa langue et on découvre une autre culture. Bien sûr, ce n’est pas toujours facile, mais si on prépare bien son départ, on revient avec plus de confiance.`},
+B2:{w:['بنيت حجة متوازنة: موقف واعتراض ورد وخاتمة','طوّرت كل فكرة بمثال أو دليل','استخدمت مفردات دقيقة وروابط حجاجية متنوعة','نوّعت التراكيب والضمائر والـsubjonctif عند الحاجة','السجل رسمي ومتسق والأخطاء قليلة'],
+ o:['عرضت إشكالية ودافعت عن موقف متماسك','رددت على اعتراضات من غير ما تفقد الخيط','استخدمت أمثلة وروابط حجاجية دقيقة','القواعد متنوعة والأخطاء لا تعطل المعنى','الطلاقة والنطق والتنغيم مناسبون لنقاش حقيقي'],
+ wm:`Le télétravail est souvent présenté comme un progrès évident. Il réduit les trajets, offre une souplesse réelle et peut améliorer la concentration. Pourtant, il brouille la frontière entre vie privée et vie professionnelle : certains salariés peinent à décrocher, tandis que d’autres se sentent isolés.\nFaut-il donc revenir entièrement au bureau ? Pas nécessairement. La solution la plus raisonnable consiste à définir des règles communes : des jours de présence pour travailler ensemble, des horaires de disponibilité clairs et une évaluation fondée sur les résultats plutôt que sur la visibilité. Ainsi, l’entreprise conserve les avantages du télétravail sans sacrifier la cohésion d’équipe.`,
+ om:`Je défendrai l’idée que les pistes cyclables améliorent la ville, à condition de repenser le partage de l’espace public. Certes, certains commerçants craignent de perdre des clients. Toutefois, les études montrent que les cyclistes dépensent autant que les automobilistes, simplement plus souvent. Le vrai enjeu n’est donc pas d’opposer les usagers, mais d’organiser des itinéraires sûrs et continus.`},
+C1:{w:['لخّصت الوثائق بأمانة من غير نسخ أو رأي شخصي في الـsynthèse','واجهت الآراء ورتبتها في إشكالية واضحة','طوّرت مقالًا حجاجيًا بأمثلة وحدود للرأي','استخدمت مفردات مجردة وسجلًا أكاديميًا دقيقًا','التراكيب معقدة ومتحكم فيها والربط بين الفقرات محكم'],
+ o:['عرضت ملفًا معقدًا بترتيب وإشكالية واضحين','ناقشت واعترضت وعدّلت موقفك عند الحاجة','استخدمت مفردات دقيقة وفروقًا دلالية','القواعد والسجل في مستوى أكاديمي ثابت','الطلاقة والتنغيم يخدمان الحجة لا يشتتانها'],
+ wm:`Les documents opposent deux lectures de la transparence. Pour les uns, publier davantage de données renforce le contrôle démocratique. Pour les autres, cette abondance peut produire l’illusion du contrôle si les informations restent illisibles ou invérifiables. Le point commun est clair : la transparence ne vaut que si elle rend l’action publique intelligible.\nÀ mes yeux, il faut donc distinguer quantité et qualité. Une information rare mais sourcée, datée et accompagnée de ses limites nourrit un débat plus exigeant qu’une masse de fichiers inexploitables. Encore faut-il que les institutions acceptent de rendre des comptes, faute de quoi la publication devient une mise en scène. La transparence n’est pas un remède automatique ; c’est une discipline.`,
+ om:`Je soutiendrai que l’intelligence artificielle ne supprime pas le travail en bloc, mais qu’elle déplace les tâches et les compétences. Certes, certaines activités répétitives disparaissent. Toutefois, de nouveaux métiers émergent, qui exigent jugement et relation humaine. Le risque principal est donc une transition mal accompagnée, dont les salariés les moins qualifiés supporteraient seuls le coût.`},
+C2:{w:['أعدت بناء ملف طويل في نص منظم ومكثف من غير تشويه','ميّزت بين عرض المصادر وتطويرك الشخصي النقدي','حللت الفروق الدقيقة والضمنيات والسجل','الأسلوب رفيع وطبيعي والمفردات شديدة الدقة','التحكم النحوي والربط شبه كاملين على طول النص'],
+ o:['لخّصت مصدرًا صوتيًا طويلًا ثم طوّرت موقفًا شخصيًا','ناظرت بعمق وردّدت على الاعتراضات الدقيقة','استخدمت سجلًا رفيعًا وفروقًا دلالية دقيقة','القواعد متحكم فيها حتى في التراكيب المعقدة','الحضور والطلاقة والنطق في مستوى مناظرة حقيقية'],
+ wm:`Il est des silences qui en disent plus long que les discours. Lorsque le personnage central se tait au moment même où l’on attendrait une confession, ce refus devient le véritable événement du récit. L’auteur ne ménage pas un effet de suspense ; il suggère que certaines vérités ne se laissent pas formuler sans être trahies.\nCe dépouillement n’est pas un appauvrissement. Il oblige le lecteur à habiter l’incertitude et à entendre ce que les phrases taisent. Encore faut-il accepter cette lenteur : la justesse naît ici de ce qui n’est pas dit, et nulle démonstration n’aurait atteint la même précision.`,
+ om:`Je défendrai l’idée que le silence, dans certaines œuvres tardives, n’est ni un vide ni un artifice. Il marque le point où la parole, en voulant tout expliquer, trahirait ce qu’elle prétend révéler. Le lecteur n’est donc pas privé de sens ; il est contraint de l’approcher progressivement, dans les intervalles du texte.`}};
+const rubricHTML=(lv,kind)=>{const r=PRODUCTION_RUBRICS[lv];if(!r)return'';
+ const items=kind==='w'?r.w:r.o,model=kind==='w'?r.wm:r.om;
+ const high=lv==='C1'||lv==='C2';
+ return `<details class="rubric-box"><summary>معايير التقييم الذاتي ${lv} — قيّم كل معيار: 0 لسه، 1 جزئيًا، 2 ثابت (المجموع من 10)</summary>
+ <ol>${items.map(x=>`<li>${esc(x)}</li>`).join('')}</ol>
+ <p class="muted">دي معايير تدريب ذاتي على نمط ${lv[0]==='C'?'DALF':'DELF'}، مش درجة مصحّح رسمي. مصحح الكتابة المجاني بيساعدك في الأخطاء الواضحة، لكنه ما بيقيّمش قوة الحجة ولا السجل ولا التفاعل الشفهي.${high?' في C1 وC2 بالذات الموقع بيدعمك ويدربك، لكنه ما بيغنيش عن معلم أو مصحح بشري يراجع كتابتك ويناقشك.':' لو هدفك امتحان رسمي، خلي معلم يراجع إنتاجك من وقت للتاني.'}</p></details>
+ <details><summary>نموذج إجابة ${lv} للمقارنة — بص عليه بعد ما تخلص${lv==='C2'&&kind==='w'?' (نموذج مكثف للبنية والأسلوب، مش نص 700 كلمة كامل)':''}</summary><p class="fr" lang="fr">${esc(model).replace(/\n/g,'<br>')}</p></details>`};
+```
+
+### Item 21 — verification report
+- [ ] Review the stage 327 verification summary in the stage report: automated audio/live/code checks are listed separately from real-device, real-account and microphone checks that remain unverified.
+
+### Future stages
+Add a dated section here for every later stage that creates or rewrites French/Arabic learning content, with unchecked boxes until a human reviewer signs it off.
