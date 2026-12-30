@@ -13,7 +13,7 @@
 'use strict';
 var FBV='10.12.2', bootP=null, user=null, authMod=null, lastFocus=null, syncing=false;
 var DEV_EMAIL='mohamedmosha142@gmail.com'; /* Stage 62: ONLY the developer's login email is verified */
-var publicProfile=null, verifyStatus=null, graduateProfile=null;
+var publicProfile=null, verifyStatus=null;
 var profileEditSeq=0,profileDirty=null,profileDirtyUid=null,profileDirtyAt=0;
 function FS(){return authMod.fs}
 function isDev(u){return !!(u&&u.email&&u.emailVerified&&u.email.toLowerCase()===DEV_EMAIL)}
@@ -173,7 +173,7 @@ function applyAuthUser(u){
     }
     flag('mf.lastUid',u.uid);
   }
-  user=u;publicProfile=null;verifyStatus=null;graduateProfile=null;profileDirty=null;
+  user=u;publicProfile=null;verifyStatus=null;profileDirty=null;
   flag('mf.signedIn',u?'1':null);flag('mf.isDev',u&&isDev(u)?'1':null);
   flag('mf.displayName',u?(getFlag('mf.displayName')||u.displayName||null):null);
   render();
@@ -703,7 +703,7 @@ document.addEventListener('DOMContentLoaded',()=>{
        first idle and freeze entry on phones. Cached avatar/name paint
        instantly; the real boot waits for a quiet moment after load,
        unless the user heads to profile/developer or taps login. */
-    var needsNow=()=>{return /^#\/(profile|developer|graduates|messages|u\b)/.test(location.hash)};
+    var needsNow=()=>{return /^#\/(profile|developer|u\b)/.test(location.hash)};
     if(redirecting||needsNow())go();
     else{
       var booted=false,bootOnce=()=>{if(booted)return;booted=true;go()};
@@ -846,100 +846,6 @@ function rejectVerification(uid){
       .then(()=>{toast('طلب التوثيق اتلغى');return true});
   });
 }
-/* Stage 138: MF graduates — opt-in public listing for B2+ only.
-   Consent is explicit; contact is a link the graduate chooses to
-   publish (never the account email). Removing consent deletes doc. */
-function gradRef(uid){return FS().doc(authMod.db,'mf_graduates',uid)}
-function publishGraduate(d){
-  return boot().then(()=>{
-    requireUser();
-    /* Account audit: publishing before the public profile loaded
-       used a stale name and wiped the graduate bio with '' */
-    var pre=publicProfile?Promise.resolve():loadPublicProfile();
-    return pre.then(()=>{
-    requireUser();
-    if(!isVerified(user))throw new Error('not-verified');
-    var level=['B2','C1','C2'].includes(d&&d.level)?d.level:'';
-    if(!level)throw new Error('level');
-    /* Stage330: no client pct/contact/accept fields — pct was never
-       server proof, and chat/video contact is disabled completely. */
-    var doc={name:String(displayName()||'طالب MF').slice(0,100),
-      photo:currentPhoto().slice(0,200000),level:level,
-      bio:String(d&&d.bio!=null?d.bio:(publicProfile&&publicProfile.bio)||'').trim().slice(0,300),
-      consent:true,status:'pending',
-      tip:String((d&&d.tip)||'').trim().slice(0,300),updatedAt:Date.now()};
-    return withTimeout(FS().setDoc(gradRef(user.uid),doc)).then(r=>{
-      graduateProfile=doc;toast(r==='queued'?'اتحفظ وهيتزامن لما النت يرجع':'طلبك اتبعت للإدارة للمراجعة');return doc});
-    });
-  });
-}
-function unpublishGraduate(){
-  return boot().then(()=>{
-    requireUser();
-    return FS().deleteDoc(gradRef(user.uid)).then(()=>{
-      graduateProfile=null;toast('اتشلت من خريجو MF');return true});
-  });
-}
-function myGraduate(){
-  /* round-27: an approved cache hid admin removal/unpublish on
-     another device for the whole session — always re-read, keep
-     the cache only as an offline fallback */
-  return boot().then(()=>{
-    if(!user)return null;
-    var uid=user.uid;
-    return FS().getDoc(gradRef(uid)).then(snap=>{
-      if(!user||user.uid!==uid)return null;
-      graduateProfile=snap.exists()?snap.data():null;return graduateProfile});
-  }).catch(()=>{return graduateProfile});
-}
-function listGraduates(){
-  return boot().then(()=>{
-    var q=FS().query(FS().collection(authMod.db,'mf_graduates'),
-      FS().where('status','==','approved'),FS().limit(60));
-    return FS().getDocs(q).then(snap=>{
-      var out=[];snap.forEach(d=>{var v=d.data()||{};
-        if(v.consent===true&&v.status==='approved'&&['B2','C1','C2'].includes(v.level))
-          out.push({uid:d.id,name:v.name||'طالب MF',photo:v.photo||'',level:v.level,
-            bio:v.bio||'',tip:v.tip||''})});
-      var rank={C2:3,C1:2,B2:1};
-      return out.sort((a,b)=>{return rank[b.level]-rank[a.level]||String(a.name).localeCompare(String(b.name))});
-    });
-  });
-}
-function listGraduateRequests(){
-  return boot().then(()=>{
-    requireAdmin();
-    var q=FS().query(FS().collection(authMod.db,'mf_graduates'),
-      FS().where('status','==','pending'),FS().limit(200));
-    return FS().getDocs(q).then(snap=>{
-      var out=[];snap.forEach(d=>{var v=d.data()||{};
-        out.push({uid:d.id,name:v.name||'طالب MF',photo:v.photo||'',level:v.level||'',
-          bio:v.bio||'',tip:v.tip||'',updatedAt:v.updatedAt||0})});
-      return out});
-  });
-}
-function approveGraduate(uid){
-  return boot().then(()=>{
-    requireAdmin();
-    return FS().setDoc(gradRef(uid),{status:'approved',approvedAt:Date.now()},{merge:true})
-      .then(()=>{toast('الخريج بقى ظاهر ومرشد MF');return true});
-  });
-}
-function rejectGraduate(uid){
-  return boot().then(()=>{
-    requireAdmin();
-    return FS().deleteDoc(gradRef(uid))
-      .then(()=>{toast('طلب الخريج اتلغى');return true});
-  });
-}
-function isMentor(uid){
-  return boot().then(()=>{
-    return FS().getDoc(gradRef(uid)).then(snap=>{
-      var v=snap.exists()?snap.data():null;
-      return !!(v&&v.status==='approved'&&v.consent===true)?v.level||'':''});
-  }).catch(()=>{return ''});
-}
-
 /* Stage330: chat/video contact disabled completely (child safety).
    No request/message/signal/block/report functions exist anymore. */
 function requireUser(){if(!user)throw new Error('signed-out');return user}
@@ -951,10 +857,7 @@ function requireUid(uid){if(!user||user.uid!==uid)throw new Error('signed-out')}
    Firestore docs that need the newest rules (mf_public,
    mf_verify_requests) FIRST — if those rules are not published yet
    the delete is denied and we abort with the account untouched —
-   then graduate listing + private progress, and the Auth user last.
-   Contact requests/messages/reports are shared records: deleting
-   them would erase the other participant's copy, so they stay (the
-   profile UI says so plainly before confirming). */
+   then private progress, and the Auth user last. */
 function deleteAccount(){
   if(typeof navigator!=='undefined'&&navigator.onLine===false){
     var off=new Error('offline');off.code='offline';return Promise.reject(off)}
@@ -987,7 +890,6 @@ function deleteAccount(){
     var del=ref=>{return fs.deleteDoc(ref).then(()=>{gone++})};
     return del(fs.doc(db,'mf_public',uid))
       .then(()=>{return del(fs.doc(db,'mf_verify_requests',uid))})
-      .then(()=>{return del(gradRef(uid))})
       .then(()=>{return del(fs.doc(db,'mf_users',uid))})
       .then(()=>{return m.a.deleteUser(u)});
   }).then(()=>{
@@ -996,7 +898,7 @@ function deleteAccount(){
      'mf.lastUid','mf.customPhoto.'+uid,'mf.syncToastShown','mf.lastSyncAt',
      'mf.authRedirect']
       .forEach(k=>{flag(k,null)});
-    publicProfile=null;verifyStatus=null;graduateProfile=null;user=null;
+    publicProfile=null;verifyStatus=null;user=null;
     deletingAccount=false;_renderSig='';render();
     try{window.dispatchEvent(new CustomEvent('mf:state-synced'))}catch(e){}
     toast('اتحذف حسابك وبياناتك من MF');
@@ -1030,7 +932,7 @@ window.MF_AUTH={open:openModal,close:closeModal,queueSync:queueSync,user:()=>{re
   requestVerification:requestVerification,verifyStatus:()=>{return verifyStatus},
   refreshVerify:()=>{return loadVerifyStatus(true)},listVerifyRequests:listVerifyRequests,
   approveVerification:approveVerification,rejectVerification:rejectVerification,
-  publicProfile:fetchPublicProfile,publishGraduate:publishGraduate,unpublishGraduate:unpublishGraduate,myGraduate:myGraduate,listGraduates:listGraduates,listGraduateRequests:listGraduateRequests,approveGraduate:approveGraduate,rejectGraduate:rejectGraduate,isMentor:isMentor,
+  publicProfile:fetchPublicProfile,
   deleteAccount:deleteAccount,
   ready:()=>{return boot()}};
 })();

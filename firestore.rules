@@ -135,49 +135,12 @@ service cloud.firestore {
             && request.resource.data.get('status', '') == 'pending'));
       allow delete: if isAdmin() || isOwner(uid);
     }
-    // Stage330: MF graduates — display-only listing (name/photo/
-    // level/bio/pinned tip). Chat/video contact is DISABLED
-    // completely: no contact link, no accept flags, and no
-    // client-supplied pct (it was never server proof of passing).
-    // Only admin approval (status approved) makes them public.
-    // Any owner edit resets to pending. Email is never stored here.
+    // Stage331: the MF graduates section was removed entirely.
+    // Legacy records are closed to everyone except admin cleanup;
+    // no client can read, create or update them.
     match /mf_graduates/{uid} {
-      allow read: if (request.auth != null && request.auth.uid == uid)
-        || isAdmin()
-        || resource.data.status == 'approved';
-      function gradOk() {
-        return request.resource.data.keys()
-            .hasOnly(['name', 'photo', 'level', 'bio', 'consent',
-                      'status', 'tip', 'updatedAt', 'approvedAt'])
-          && request.resource.data.consent == true
-          && request.resource.data.level in ['B2', 'C1', 'C2']
-          && request.resource.data.get('name', '') is string
-          && request.resource.data.get('name', '').size() <= 100
-          && photoOk(request.resource.data.get('photo', ''))
-          && request.resource.data.get('photo', '').size() <= 200000
-          && request.resource.data.get('status', '') in ['pending', 'approved', 'rejected']
-          && request.resource.data.get('bio', '') is string
-          && request.resource.data.get('bio', '').size() <= 300
-          && request.resource.data.get('tip', '') is string
-          && request.resource.data.get('tip', '').size() <= 300
-          && notFuture(request.resource.data.get('updatedAt', 0))
-          && notFuture(request.resource.data.get('approvedAt', 0));
-      }
-      allow create: if gradOk() && isOwner(uid)
-        && request.resource.data.status == 'pending'
-        && get(/databases/$(database)/documents/mf_public/$(uid)).data.get('verified', false) == true;
-      // Owner edits reset to pending and must drop any legacy
-      // pct/contact/accept fields (gradOk allowlist). Admin may
-      // only flip status/approvedAt (approval/rejection), including
-      // on legacy docs that still carry the old fields.
-      allow update: if (gradOk() && isOwner(uid)
-            && request.resource.data.status == 'pending'
-            && get(/databases/$(database)/documents/mf_public/$(uid)).data.get('verified', false) == true)
-        || (isAdmin()
-            && request.resource.data.diff(resource.data).affectedKeys()
-                 .hasOnly(['status', 'approvedAt'])
-            && request.resource.data.get('status', '') in ['pending', 'approved', 'rejected']);
-      allow delete: if isAdmin() || isOwner(uid);
+      allow read, delete: if isAdmin();
+      allow create, update: if false;
     }
 
     // Stage330: chat/video contact collections are closed. No new

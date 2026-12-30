@@ -1,5 +1,5 @@
 'use strict';
-const MF_BUILD=330;
+const MF_BUILD=331;
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 /* Arabic text with French verb endings (-er/-ir/-re): isolate LTR so
@@ -638,7 +638,7 @@ flag:'<path d="M5 21V4"/><path d="M5 4h12l-2.5 4L17 12H5"/>',
 gear:'<path d="M12.00 2.40L13.87 2.58L14.95 4.89L16.28 5.60L18.79 5.21L19.98 6.67L19.11 9.05L19.55 10.50L21.60 12.00L21.42 13.87L19.11 14.95L18.40 16.28L18.79 18.79L17.33 19.98L14.95 19.11L13.50 19.55L12.00 21.60L10.13 21.42L9.05 19.11L7.72 18.40L5.21 18.79L4.02 17.33L4.89 14.95L4.45 13.50L2.40 12.00L2.58 10.13L4.89 9.05L5.60 7.72L5.21 5.21L6.67 4.02L9.05 4.89L10.50 4.45Z"/><circle cx="12" cy="12" r="3.1"/>',
 dome:'<path d="M12 3v2"/><path d="M12 5c3.5 2 5.5 4.5 5.5 8H6.5C6.5 9.5 8.5 7 12 5z"/><path d="M4 21h16"/><path d="M6 21v-8M18 21v-8"/><path d="M10 21v-4a2 2 0 0 1 4 0v4"/>' };
 const icon=(n,cls='')=>`<svg class="icon ${cls}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">${ICON_PATHS[n]||''}</svg>`;
-const NAV_ICONS={'#/home':'home','#/levels':'layers','#/placement':'target','#/vocab':'book','#/review':'refresh','#/grammar':'blocks','#/conjugation':'repeat','#/pronunciation':'mic','#/exams':'grad','#/sounds':'headphones','#/games':'game','#/plan':'calendar','#/dashboard':'chart','#/search':'search','#/culture':'globe','#/library':'book','#/curricula':'school','#/graduates':'grad','#/messages':'message','#/about':'info','#/privacy':'shield','#/credits':'file'};
+const NAV_ICONS={'#/home':'home','#/levels':'layers','#/placement':'target','#/vocab':'book','#/review':'refresh','#/grammar':'blocks','#/conjugation':'repeat','#/pronunciation':'mic','#/exams':'grad','#/sounds':'headphones','#/games':'game','#/plan':'calendar','#/dashboard':'chart','#/search':'search','#/culture':'globe','#/library':'book','#/curricula':'school','#/about':'info','#/privacy':'shield','#/credits':'file'};
 function decorateNav(){document.querySelectorAll('.nav a').forEach(a=>{const n=NAV_ICONS[a.getAttribute('href')];if(n&&!a.querySelector('.icon'))a.insertAdjacentHTML('afterbegin',icon(n,'nav-icon'))});
  const mb=$('#settingsBtn');if(mb&&!mb.querySelector('.icon'))mb.innerHTML=icon('gear')}
 
@@ -5170,7 +5170,7 @@ function profileAvatarHTML(photo,name,cls){
   :`<span class="${cls} profile-ava-empty" aria-hidden="true">${esc([...(name||'؟').trim()][0]||'؟')}</span>`}
 /* Round-14: wait for a returning session without re-routing in a
    loop (boot() can resolve before onAuthStateChanged fires, and the
-   old race+router() spun viewProfile/viewMessages until it did). */
+   old race+router() spun viewProfile until it did). */
 function waitForAuth(A,hashPrefix){
  if(!A||!signedFlag())return;
  const token=++_authWaitToken;
@@ -5220,9 +5220,6 @@ function viewProfile(){
    </div>
   </div>
   ${profileCertificatesHTML()}
-  <section class="card tt-edit"><h3 class="title">${icon('shield','section-icon')} التواصل المباشر مقفول</h3>
-   <p class="muted">المحادثة ومكالمات الفيديو بين الطلاب والخريجين مقفولة تمامًا في MF لحماية الطلاب الصغيرين. قسم «خريجو MF» للعرض والنصائح المثبتة بس، من غير أي تواصل.</p></section>
-  ${graduateOptInHTML(verified)}
   <section class="card tt-edit">
    <h3 class="title">تعديل الملف الشخصي</h3>
    <form class="profile-form" id="profileForm">
@@ -5241,13 +5238,13 @@ function viewProfile(){
       :vstat==='approved'?'<p class="tt-verify-status">طلب التوثيق اتوافق عليه.</p><button type="button" class="btn gold" id="requestVerify">إكمال التوثيق</button>'
       :'<button type="button" class="btn gold" id="requestVerify">طلب توثيق</button>'}
     </div>`}
-   ${dev?'<div id="adminVerify"><h3 class="title">طلبات التوثيق</h3><p class="muted">بنحمّل الطلبات…</p></div><div id="adminGrads"><h3 class="title">طلبات خريجو MF</h3><p class="muted">بنحمّل الطلبات…</p></div>':''}
+   ${dev?'<div id="adminVerify"><h3 class="title">طلبات التوثيق</h3><p class="muted">بنحمّل الطلبات…</p></div>':''}
    <p class="profile-actions"><button type="button" class="btn ghost profile-signout" id="profileSignOut">تسجيل الخروج</button></p>
   </section>
   ${dev?`<section class="card tt-edit dev-links-card" aria-label="روابط المطوّر">${devSocialsHTML()}</section>`:''}
   ${dev?'':`<section class="card tt-edit danger-zone">
    <h3 class="title">حذف الحساب</h3>
-   <p class="muted">حذف حسابك نهائي ومش بيتراجع: هيتمسح ملفك العام وتقدمك المتزامن وظهورك في «خريجو MF» وطلب التوثيق، وتقدمك المحفوظ على الجهاز ده. لو عايز تحتفظ بتقدمك، صدّره الأول من <a href="#/dashboard">لوحة التقدم</a>.</p>
+   <p class="muted">حذف حسابك نهائي ومش بيتراجع: هيتمسح ملفك العام وتقدمك المتزامن وطلب التوثيق، وتقدمك المحفوظ على الجهاز ده. لو عايز تحتفظ بتقدمك، صدّره الأول من <a href="#/dashboard">لوحة التقدم</a>.</p>
    <p class="profile-actions"><button type="button" class="btn ghost danger" id="deleteAccount">حذف حسابي نهائيًا</button></p>
   </section>`}
  </div>`;
@@ -5313,37 +5310,6 @@ function viewProfile(){
      .catch(()=>{btn.disabled=false;btn.textContent='إلغاء الطلب';toast('الطلب ما اتلغاش، جرب تاني')})});
   }).catch(()=>{const box=$('#adminVerify');
    if(box)box.innerHTML='<h3 class="title">طلبات التوثيق</h3><p class="muted">الطلبات ما اتحمّلتش. اتأكد إن قواعد Firestore الجديدة منشورة.</p>'})}
- if(dev&&A.listGraduateRequests){
-  A.listGraduateRequests().then(list=>{
-   const box=$('#adminGrads');if(!box)return;
-   box.innerHTML='<h3 class="title">طلبات خريجو MF</h3>'+(list.length?list.map(r=>
-    `<div class="tt-request">${profileAvatarHTML(r.photo,r.name,'tt-request-ava')}
-     <span style="${adminMetaStyle}"><strong>${esc(r.name)}</strong><br>
-      <small>${esc(r.level)} · UID: <bdi dir="ltr">${adminProfileLink(r.uid)}</bdi>${r.updatedAt?' · '+adminDate(r.updatedAt):''}<br>
-      النبذة: ${esc(r.bio||'من غير نبذة')}${r.tip?'<br>نصيحة للطلاب: '+esc(r.tip):''}<br>
-      <strong>تنبيه:</strong> المستوى جاي من جهاز المستخدم ومش متوثق من الخادم، ومفيش نسبة معروضة كإثبات — راجع ملفه بنفسك قبل الموافقة.</small>
-      <label class="grad-consent"><input type="checkbox" class="tt-reviewed" data-uid="${esc(r.uid)}"> راجعت ملفه بنفسي واتأكدت قبل الموافقة</label></span>
-     <span class="tt-request-actions">
-      <button type="button" class="btn gold tt-approve" data-uid="${esc(r.uid)}" disabled title="علّم على مراجعة الملف الأول">وافق كمرشد</button>
-      <button type="button" class="btn ghost tt-reject" data-uid="${esc(r.uid)}" data-name="${esc(r.name)}">إلغاء الطلب</button>
-     </span></div>`).join('')
-    :'<p class="muted">مافيش طلبات خريجين مستنية.</p>');
-   box.querySelectorAll('.tt-reviewed').forEach(cb=>cb.onchange=()=>{
-    const btn=box.querySelector('.tt-approve[data-uid="'+cb.dataset.uid+'"]');
-    if(btn)btn.disabled=!cb.checked});
-   box.querySelectorAll('.tt-approve').forEach(btn=>btn.onclick=()=>{
-    const cb=box.querySelector('.tt-reviewed[data-uid="'+btn.dataset.uid+'"]');
-    if(!cb||!cb.checked){toast('راجع ملف الخريج بنفسك وعلّم على المراجعة الأول');return}
-    btn.disabled=true;btn.textContent='بيتوافق…';
-    A.approveGraduate(btn.dataset.uid).then(()=>router())
-     .catch(()=>{btn.disabled=false;btn.textContent='وافق كمرشد';toast('الموافقة ما تمتش، جرب تاني')})});
-   box.querySelectorAll('.tt-reject').forEach(btn=>btn.onclick=()=>{
-    if(!confirm(siteLang==='en'?'Cancel the graduate request from “'+btn.dataset.name+'”?':'تلغي طلب خريج «'+btn.dataset.name+'»؟'))return;
-    btn.disabled=true;btn.textContent='بيتلغي…';
-    A.rejectGraduate(btn.dataset.uid).then(()=>router())
-     .catch(()=>{btn.disabled=false;btn.textContent='إلغاء الطلب';toast('الطلب ما اتلغاش، جرب تاني')})});
-  }).catch(()=>{const box=$('#adminGrads');
-   if(box)box.innerHTML='<h3 class="title">طلبات خريجو MF</h3><p class="muted">الطلبات ما اتحمّلتش. اتأكد إن قواعد Firestore الجديدة منشورة.</p>'})}
  const so=$('#profileSignOut');
  if(so)so.onclick=()=>{A.signOut();setTimeout(()=>{if(location.hash==='#/profile')router()},600)};
  const del=$('#deleteAccount');
@@ -5370,7 +5336,7 @@ function viewProfile(){
      :e&&(e.code==='auth/user-mismatch'||e.code==='auth/requires-recent-login'||e.message==='user-mismatch')
      ?(siteLang==='en'?'Choose the same Google account to confirm deletion':'اختار نفس حساب Google عشان تأكد الحذف')
      :'الحذف ما تمش، وحسابك زي ما هو. جرب تاني')})};
- wireCertificate(main);wireGraduateOptIn(A,pd?bio:undefined);
+ wireCertificate(main);
 }
 function devSocialsHTML(){return `<div class="dev-socials" role="group" aria-label="روابط المطوّر">
   <a class="social-btn wa dev-social-btn" href="https://wa.me/201094328190" target="_blank" rel="noopener" aria-label="واتساب محمود عصام" title="WhatsApp"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.6-6.1c-.3-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.6-1.3a.5.5 0 0 0 0-.5L9.5 8c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.5.1-.7.3-.9.9-1.1 2.2-.2 3.9a11.6 11.6 0 0 0 4.5 4c1.7.8 2.4.9 3.2.7.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2 0-.1-.2-.2-.4-.3z"/></svg></a>
@@ -5378,14 +5344,7 @@ function devSocialsHTML(){return `<div class="dev-socials" role="group" aria-lab
   <a class="social-btn tt dev-social-btn" href="https://www.tiktok.com/@mahmoud.esaam80" target="_blank" rel="noopener" aria-label="تيك توك محمود عصام" title="TikTok"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M16.6 3c.4 2.2 1.8 3.7 4.1 3.9v3c-1.6 0-3-.5-4.1-1.4v6.6c0 3.9-2.6 6.4-6.2 6.4A6.1 6.1 0 0 1 4.2 15c0-3.6 2.9-6.3 6.6-6.1v3.2c-1.9-.4-3.4.8-3.4 2.8 0 1.7 1.3 3 3 3 1.9 0 3-1.3 3-3.7V3h3.2z"/></svg></a>
  </div>`}
 
-/* Stage 138: certificates live in the profile; B2+ graduates may
-   opt in (explicit consent) to the public «خريجو MF» section so
-   newer students can ask them. Contact is only a link they choose
-   to publish — the account email is never shown. */
-function highestCert(minIdx=0){
- const certs=state.certificates||{};
- for(let i=LEVELS.length-1;i>=minIdx;i--)if(certs[LEVELS[i]])return{lv:LEVELS[i],...certs[LEVELS[i]]};
- return null}
+/* Certificates live in the profile. */
 function profileCertificatesHTML(){
  const certs=LEVELS.filter(lv=>(state.certificates||{})[lv]);
  if(!certs.length)return `<section class="card tt-edit"><h3 class="title">${icon('trophy','section-icon')} شهاداتك</h3>
@@ -5393,82 +5352,6 @@ function profileCertificatesHTML(){
   <p><a class="btn ghost" href="#/levels">روح للمستويات</a></p></section>`;
  return `<section class="card tt-edit"><h3 class="title">${icon('trophy','section-icon')} شهاداتك (${certs.length})</h3>
   ${certs.map(lv=>certificateHTML(lv,state.certificates[lv].pct)).join('')}</section>`}
-function graduateOptInHTML(verified){
- const top=highestCert(3); /* B2 index 3 */
- if(!top)return `<section class="card tt-edit"><h3 class="title">${icon('grad','section-icon')} خريجو MF</h3>
-  <p class="muted">لما توصل لمستوى B2 أو أعلى وتنجح في امتحانه، هتقدر تظهر في قسم «خريجو MF» عشان الطلاب الجداد يستفيدوا من خبرتك ونصيحتك المثبتة.</p>
-  <p><a class="btn ghost" href="#/graduates">شوف خريجو MF</a></p></section>`;
- return `<section class="card tt-edit" id="gradOptIn"><h3 class="title">${icon('grad','section-icon')} خريجو MF</h3>
-  <p>أنت واصل لمستوى <strong dir="ltr">${top.lv}</strong>. تقدر تطلب الظهور في قسم «خريجو MF» كمرشد للطلاب الجداد.</p>
-  ${verified?'<p class="muted">حسابك موثّق. طلبك هيتراجع من الإدارة، وبعد الموافقة هتظهر بشارة «مرشد MF» ونصيحتك هتتثبت في كارتك.</p>':'<p class="muted"><strong>لازم حسابك يكون موثّق الأول</strong> عشان تطلب الظهور كخريج. اطلب التوثيق من تحت، وبعد ما يتوافق عليك ارجع هنا.</p>'}
-  <p class="muted">اللي هيظهر بس: اسمك وصورتك ومستواك ونبذتك ونصيحتك. مفيش محادثة ولا فيديو ولا روابط تواصل، وإيميل حسابك مش هيظهر أبدًا، وتقدر تشيل نفسك في أي وقت.</p>
-  <label class="grad-contact-label" for="gradTip">نصيحة مثبتة للطلاب الجداد (اختياري)</label>
-  <textarea id="gradTip" class="grad-tip" rows="2" maxlength="300" placeholder="أهم نصيحة من تجربتك في تعلم الفرنساوي…" ${verified?'':'disabled'}></textarea>
-  <label class="grad-consent"><input type="checkbox" id="gradConsent" ${verified?'':'disabled'}> موافق أظهر في قسم «خريجو MF» بالبيانات دي، وأقدر ألغي ظهوري أي وقت</label>
-  <p class="cert-actions"><button type="button" class="btn gold" id="gradPublish" ${verified?'':'disabled'}>ابعت طلب الظهور للإدارة</button>
-  <button type="button" class="btn ghost" id="gradUnpublish" hidden>شيلني من خريجو MF</button>
-  <a class="btn ghost" href="#/graduates">شوف القسم</a></p>
-  <p class="muted" id="gradStatus" role="status"></p></section>`}
-function wireGraduateOptIn(A,bio){
- const box=$('#gradOptIn');if(!box||!A||!A.publishGraduate)return;
- const top=highestCert(3);if(!top)return;
- const pub=$('#gradPublish'),unpub=$('#gradUnpublish'),status=$('#gradStatus'),consent=$('#gradConsent'),tip=$('#gradTip');
- const showListed=g=>{if(!g)return;
-  /* a slow myGraduate() must not overwrite what the user just typed */
-  if(tip&&!tip.value)tip.value=g.tip||'';
-  consent.checked=true;unpub.hidden=false;
-  pub.textContent='حدّث طلبي';
-  status.textContent=g.status==='approved'?'أنت ظاهر دلوقتي في «خريجو MF» كمرشد بمستوى '+g.level+'. أي تعديل هيحتاج موافقة الإدارة من جديد.'
-   :'طلبك قيد مراجعة الإدارة. هتظهر في «خريجو MF» بعد الموافقة.'};
- if(A.myGraduate)A.myGraduate().then(showListed).catch(()=>{});
- pub.onclick=()=>{
-  if(!consent.checked){toast('علّم على الموافقة الأول');consent.focus();return}
-  pub.disabled=true;const old=pub.textContent;pub.textContent='بيتنشر…';
-  A.publishGraduate({level:top.lv,bio:bio,tip:tip?tip.value.trim():''})
-   .then(g=>{showListed(g)})
-   .catch(e=>toast(e&&e.message==='not-verified'?'لازم حسابك يكون موثّق الأول':'ما اتنشرش، اتأكد إن قواعد Firestore الجديدة منشورة وجرب تاني'))
-   .finally(()=>{pub.disabled=false;if(pub.textContent==='بيتنشر…')pub.textContent=old})};
- unpub.onclick=()=>{
-  if(!confirm(siteLang==='en'?'Remove yourself from the MF Graduates section? Your details will be removed from the section immediately.':'تشيل نفسك من قسم «خريجو MF»؟ بياناتك هتتشال من القسم فورًا.'))return;
-  unpub.disabled=true;
-  A.unpublishGraduate().then(()=>{unpub.hidden=true;consent.checked=false;pub.textContent='ابعت طلب الظهور للإدارة';
-   status.textContent='اتشلت من «خريجو MF». تقدر ترجع تظهر أي وقت بموافقتك.'})
-   .catch(()=>toast('ما اتشالش، جرب تاني')).finally(()=>{unpub.disabled=false})};
-}
-/* Stage330: chat/video contact disabled completely (child safety).
-   Graduates section is display-only: name/photo/level/bio/pinned tip.
-   No ask buttons, no external contact links, no messages route UI. */
-function viewGraduates(){
- main.innerHTML=`<h2 class="title">${icon('grad','section-icon')} خريجو MF</h2>
- <p class="muted">مرشدون موثّقون بمستوى B2 أو أعلى على MF، راجعت الإدارة طلباتهم ووافقت على ظهورهم هنا. القسم للعرض والنصائح المثبتة بس: المحادثة ومكالمات الفيديو والتواصل المباشر مقفولة تمامًا لحماية الطلاب الصغيرين.</p>
- <div id="gradList" role="status"><p class="muted">بنحمّل الخريجين…</p></div>`;
- const A=window.MF_AUTH,box=()=>$('#gradList');
- const empty=(msg,failed)=>{const b=box();if(b&&location.hash==='#/graduates'){
-  b.innerHTML=`<section class="empty-state"><span class="empty-icon">${icon('grad')}</span><h2 class="title">${failed?'الخريجين ما اتحمّلوش':'لسه مافيش خريجين ظاهرين'}</h2><p class="muted">${msg}</p><p>${failed?'<button type="button" class="btn gold" id="gradRetry">حاول تاني</button> ':''}<a class="btn ${failed?'ghost':'gold'}" href="#/levels">ابدأ مستواك</a></p></section>`;
-  const rb=$('#gradRetry');if(rb)rb.onclick=()=>router()}};
- if(!A||!A.listGraduates){empty('القسم بيتم تجهيزه دلوقتي.');return}
- Promise.race([A.listGraduates(),new Promise((_,rej)=>setTimeout(()=>rej(new Error('timeout')),10000))])
-  .then(list=>{
-   if(location.hash!=='#/graduates')return;
-   if(!list.length){empty('أول خريج موثّق يوصل B2 أو أعلى وتوافق الإدارة على ظهوره، هيبقى هنا. يمكن تكون أنت!');return}
-   const me=A.user&&A.user();
-   box().innerHTML=`<div class="grad-grid">${list.map(g=>`<article class="card grad-card">
-     ${profileAvatarHTML(g.photo,g.name,'grad-ava')}
-     <h3 class="grad-name">${esc(g.name)}</h3>
-     <p class="grad-level"><span dir="ltr">${esc(g.level)}</span></p>
-     <p><span class="mentor-pill">${icon('grad')} مرشد MF</span></p>
-     ${g.tip?`<blockquote class="grad-tip-box"><strong>نصيحة مثبتة:</strong> ${esc(g.tip)}</blockquote>`:''}
-     ${g.bio?`<p class="muted grad-bio">${esc(g.bio)}</p>`:''}
-     <p class="cert-actions"><a class="btn ghost" href="#/u/${esc(g.uid)}">ملفه</a>
-     ${me&&me.uid===g.uid?'<span class="pill">ده أنت</span>':''}</p>
-    </article>`).join('')}</div>`})
-  .catch(()=>empty('شكل الاتصال قطع. تقدمك ودروسك شغالين عادي، وحاول تاني لما النت يرجع.',true));
-}
-function viewMessages(){
- main.innerHTML=`<h2 class="title">${icon('shield','section-icon')} التواصل المباشر مقفول</h2>
- <section class="card"><p>المحادثة ومكالمات الفيديو بين الطلاب والخريجين مقفولة تمامًا في MF لحماية الطلاب الصغيرين، ومفيش أي طريقة تواصل مباشر جوه الموقع.</p>
- <p><a class="btn gold" href="#/graduates">شوف خريجو MF ونصائحهم</a> <a class="btn ghost" href="#/levels">كمّل مذاكرتك</a></p></section>`;
-}
 function reportMistakeHref(){
  const where=location.hash||'#/home';
  const txt=siteLang==='en'
@@ -5573,13 +5456,9 @@ function viewPublicProfile(uid){
    <div class="tt-head"><span class="tt-ava-wrap">${profileAvatarHTML(p.photo,p.name,'tt-ava')}${p.developer?`<span class="dev-crown dev-crown-lg" role="img" aria-label="المطوّر">${DEV_CROWN}</span>`:''}</span>
    <h1 class="tt-name">${esc(p.name)}${p.verified?' <span class="verified-badge" role="img" aria-label="حساب موثّق"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#1d9bf0" d="M12 1.7l2.5 2 3.1-.5 1 3 3 1-.5 3.1 2 2.5-2 2.5.5 3.1-3 1-1 3-3.1-.5-2.5 2-2.5-2-3.1.5-1-3-3-1 .5-3.1-2-2.5 2-2.5-.5-3.1 3-1 1-3 3.1.5z"/><path fill="#fff" d="m10.6 15.6-3-3 1.4-1.4 1.6 1.6 4.4-4.4 1.4 1.4z"/></svg></span>':''}</h1>
    ${p.developer?`<p class="dev-pill-row">${devPillHTML()}</p>`:''}
-   <p class="dev-pill-row" id="mentorPill" hidden></p>
    ${p.bio?`<div class="profile-bio-card"><p class="tt-bio">${esc(p.bio)}</p></div>`:''}
    ${p.developer?devSocialsHTML():''}
    </div></div>`;
-  if(A.isMentor)A.isMentor(uid).then(lv=>{const el=$('#mentorPill');
-   if(el&&lv&&location.hash==='#/u/'+uid){el.hidden=false;
-    el.innerHTML=`<span class="mentor-pill">${icon('grad')} مرشد MF · <span dir="ltr">${esc(lv)}</span></span>`}}).catch(()=>{});
  }).catch(fail);
 }
 
@@ -6400,8 +6279,7 @@ function viewPrivacy(){main.innerHTML=`<div class="card narrow-card"><h2 class="
  <li>تسجيل الدخول بحساب Google اختياري: لو سجّلت، تقدمك بيتحفظ في حسابك الخاص عشان تكمل من أي جهاز ومش بيظهر لحد. اسمك وصورتك من Google (أو اختيارك) ونبذتك ظاهرة للزوار في ملفك العام، وإيميلك مش بيظهر أبدًا لأي حد.</li>
  <li>مصحح الكتابة: النص مش بيتبعت أثناء الكتابة. عند الضغط على «صحّح كتابتي» بس، النص بيتبعت إلى خدمة <a href="https://languagetool.org" target="_blank" rel="noopener">LanguageTool</a> عشان ترجع ملاحظات التصحيح، ونصك محفوظ ضمن تقدمك (جهازك/حسابك). لو مفيش نت أو الخدمة رفضت، الفحص بيكمل بالقواعد المحلية وبيظهر تنبيه إن الفحص محدود.</li>
  <li>تدريب النطق بيستخدم خدمة التعرف على الكلام في متصفحك (في كروم الصوت بيتبعت لخوادم Google عشان يتحول لنص) — MF نفسه مش بيحفظ أي تسجيل صوتي. ولو ملف صوت فشل، صوت متصفحك بينطق النص.</li>
-<li>قسم خريجو MF للعرض بس: اسمك وصورتك ونبذتك ونصيحتك المثبتة لو طلبت الظهور ووافقت الإدارة. المحادثة ومكالمات الفيديو والتواصل المباشر مقفولة تمامًا في MF.</li>
- <li>تقدر تصدّر تقدمك أو تمسحه في أي وقت من <a href="#/dashboard">لوحة التقدم</a>، وتقدر تحذف حسابك نهائيًا من ملفك الشخصي — بيتمسح ملفك العام وتقدمك المتزامن، والرسائل اللي بعتها بتفضل عند الطرف التاني.</li>
+ <li>تقدر تصدّر تقدمك أو تمسحه في أي وقت من <a href="#/dashboard">لوحة التقدم</a>، وتقدر تحذف حسابك نهائيًا من ملفك الشخصي — بيتمسح ملفك العام وتقدمك المتزامن.</li>
  <li>إحصائيات الزيارة: Google Analytics بيجمع بيانات زي الصفحات اللي زرتها، مصدر الزيارة، نوع الجهاز والمتصفح، ومدة الاستخدام، وبيستخدم ملفات تعريف ارتباط (Cookies). MF مش بيبعت اسمك أو إيميلك أو تقدمك التعليمي إلى Google Analytics. تقدر تمنع ملفات تعريف الارتباط من إعدادات متصفحك، وسياسة Google موجودة هنا: <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">سياسة خصوصية Google</a>.</li>
  <li>الخطوط بتتحمل من Google Fonts عند توفر الإنترنت، والموقع يشتغل من غيرها.</li></ul></div>`}
 function viewCredits(){main.innerHTML=`<div class="card narrow-card credits-card"><h2 class="title">المصادر والتراخيص</h2>
@@ -7053,7 +6931,6 @@ function backFallback(parts){const[page,a,b]=parts;
  if(page==='exams'&&a)return'#/level/'+a;
  if(page==='curricula'&&a&&b)return'#/curricula/'+a;
  if(page==='curricula'&&a)return'#/curricula';
- if(page==='messages'&&a)return'#/messages';
  return'#/home'}
 function goBack(){if(window._lessonStepBack&&(location.hash||'').startsWith('#/lesson/')){const f=window._lessonStepBack;window._lessonStepBack=null;f();return}
  const cur=navStack[navStack.length-1];
@@ -7068,9 +6945,9 @@ const ROUTE_TITLES={home:'MF — تعلّم الفرنسية من الصفر إ�
  test:'اختبار الوحدة — MF',exam:'امتحان المستوى — MF',vocab:'المفردات والقاموس — MF',
  grammar:'مرجع القواعد — MF',conjugation:'مدرب التصريف — MF',pronunciation:'تدريب النطق — MF',sounds:'الأصوات والربط والإملاء — MF',
  review:'المراجعة الذكية — MF',games:'الألعاب — MF',dashboard:'لوحة تقدمي — MF',
- plan:'خطة الدراسة — MF',search:'البحث — MF',culture:'تعبيرات وثقافة — MF',library:'مكتبة MF — قصص ومحادثات وقراءة',practice:'تدريب المستوى — MF',foundation:'إكمال المستوى — MF',exams:'امتحانات الأقسام — MF',curricula:'مناهج الفرنساوي في مصر — MF',about:'عن MF',privacy:'الخصوصية — MF',credits:'المصادر والتراخيص — MF',profile:'الملف الشخصي — MF',graduates:'خريجو MF',messages:'التواصل المباشر مقفول — MF',u:'ملف طالب — MF',developer:'عن المطوّر — MF',settings:'الإعدادات — MF',conversation:'تدريب المحادثة — MF'};
+ plan:'خطة الدراسة — MF',search:'البحث — MF',culture:'تعبيرات وثقافة — MF',library:'مكتبة MF — قصص ومحادثات وقراءة',practice:'تدريب المستوى — MF',foundation:'إكمال المستوى — MF',exams:'امتحانات الأقسام — MF',curricula:'مناهج الفرنساوي في مصر — MF',about:'عن MF',privacy:'الخصوصية — MF',credits:'المصادر والتراخيص — MF',profile:'الملف الشخصي — MF',u:'ملف طالب — MF',developer:'عن المطوّر — MF',settings:'الإعدادات — MF',conversation:'تدريب المحادثة — MF'};
 function renderBreadcrumbs(parts){const el=$('#breadcrumbs');if(!el)return;const[page,a,b]=parts;
- const names={levels:'المستويات',level:'خطة المستوى',lesson:'الدرس',placement:'اختبار المستوى',test:'اختبار الوحدة',exam:'امتحان المستوى',vocab:'المفردات والقاموس',grammar:'القواعد',conjugation:'التصريف',pronunciation:'النطق',sounds:'الأصوات',review:'المراجعة',games:'الألعاب',dashboard:'لوحة تقدمي',plan:'خطة الدراسة',search:'البحث',culture:'تعبيرات وثقافة',library:'المكتبة',practice:'تدريب مكثف',foundation:'إكمال المستوى',exams:'امتحانات الأقسام',curricula:'المناهج',about:'عن الموقع',privacy:'الخصوصية',credits:'المصادر والتراخيص',profile:'الملف الشخصي',graduates:'خريجو MF',messages:'التواصل مقفول',u:'ملف طالب',developer:'عن المطوّر',settings:'الإعدادات'};
+ const names={levels:'المستويات',level:'خطة المستوى',lesson:'الدرس',placement:'اختبار المستوى',test:'اختبار الوحدة',exam:'امتحان المستوى',vocab:'المفردات والقاموس',grammar:'القواعد',conjugation:'التصريف',pronunciation:'النطق',sounds:'الأصوات',review:'المراجعة',games:'الألعاب',dashboard:'لوحة تقدمي',plan:'خطة الدراسة',search:'البحث',culture:'تعبيرات وثقافة',library:'المكتبة',practice:'تدريب مكثف',foundation:'إكمال المستوى',exams:'امتحانات الأقسام',curricula:'المناهج',about:'عن الموقع',privacy:'الخصوصية',credits:'المصادر والتراخيص',profile:'الملف الشخصي',u:'ملف طالب',developer:'عن المطوّر',settings:'الإعدادات'};
  const crumbs=[['الرئيسية','#/home']];
  if(page==='level'&&a)crumbs.push(['المستويات','#/levels'],['مستوى '+a,'']);
  else if((page==='lesson'||page==='test')&&a)crumbs.push(['المستويات','#/levels'],['مستوى '+a,'#/level/'+a],[(page==='lesson'?'وحدة ':'اختبار وحدة ')+(b||''),'']);
@@ -7089,16 +6966,16 @@ addEventListener('mf:state-synced',()=>{state=cleanState(store.get('state',DEFST
  if(!examLock&&!_userEngaged&&!location.hash.startsWith('#/pronunciation')
    &&typeof router==='function'){_preserveScroll=scrollY;router()}});
 /* Round-27: public profile/verify status landed after the profile
-   (or graduates "ده أنت") page rendered — refresh once, unless the
+   page rendered — refresh once, unless the
    user already started interacting with the page. */
 /* Stage 259: sign-in/out lands immediately (auth.js applies the
    credential result without waiting for the observer) — refresh
    the account pages at once instead of leaving the empty state. */
 addEventListener('mf:auth-changed',()=>{
- if((location.hash==='#/profile'||location.hash.startsWith('#/messages'))
+ if(location.hash==='#/profile'
    &&typeof router==='function'){_preserveScroll=scrollY;router()}});
 addEventListener('mf:profile-loaded',()=>{
- if((location.hash==='#/profile'||location.hash==='#/graduates')
+ if(location.hash==='#/profile'
    &&!_userEngaged&&!_userTouched&&typeof router==='function'){
   _preserveScroll=scrollY;router()}});
 let _userTouched=false,_userEngaged=false,_preserveScroll=null,_authWait={hash:'',n:0},_pendingBuild=0;
@@ -7136,7 +7013,7 @@ function router(){
  document.body.classList.toggle('inner-page',!isHome);
  document.querySelectorAll('.nav a').forEach(a=>{const on=a.getAttribute('href')==='#/'+parts[0];if(on)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
  const[page,a,b]=parts;window.scrollTo({top:_preserveScroll||0});_preserveScroll=null;
- if(['profile','messages','graduates','u','developer'].includes(page)&&!window.MF_AUTH){const hash=location.hash;
+ if(['profile','u','developer'].includes(page)&&!window.MF_AUTH){const hash=location.hash;
   /* Round-24: auth script unreachable (offline before it was ever
      cached) looped this skeleton forever — cap the wait and say so. */
   if(_authWait.hash===hash&&_authWait.n>50){
@@ -7185,7 +7062,7 @@ function router(){
     placement:viewPlacement,test:()=>viewTest(a,b),exam:()=>viewExam(a),vocab:()=>viewVocab(decQ(a)),
     grammar:viewGrammar,conjugation:viewConjugation,pronunciation:()=>viewPronunciation(a),sounds:viewSounds,
     review:viewReview,games:viewGames,dashboard:viewDashboard,plan:()=>viewPlan(a),search:()=>viewSearch(decQ(a)),
-    conversation:()=>viewConversation(a),culture:()=>viewCulture(a),practice:()=>viewPractice(a),foundation:()=>viewFoundation(a),exams:()=>viewExams(a,b),library:()=>viewLibrary(a,b,parts[3]),curricula:()=>viewCurricula(a,b),profile:viewProfile,graduates:viewGraduates,messages:()=>viewMessages(a),u:()=>viewPublicProfile(a),developer:viewDeveloper,settings:viewSettings,about:viewAbout,privacy:viewPrivacy,credits:viewCredits}[page]||view404)();
+    conversation:()=>viewConversation(a),culture:()=>viewCulture(a),practice:()=>viewPractice(a),foundation:()=>viewFoundation(a),exams:()=>viewExams(a,b),library:()=>viewLibrary(a,b,parts[3]),curricula:()=>viewCurricula(a,b),profile:viewProfile,u:()=>viewPublicProfile(a),developer:viewDeveloper,settings:viewSettings,about:viewAbout,privacy:viewPrivacy,credits:viewCredits}[page]||view404)();
   if(!main.innerHTML.trim())throw new Error('empty view: '+page);
  }catch(err){
   console.error('MF router error',err);
@@ -7539,7 +7416,7 @@ function checkUpdate(){
 setTimeout(checkUpdate,2500);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)checkUpdate()});
 
-/* ===== Stage 11: homepage order — welcome, levels, curricula, library, graduates, tools (real photography, proven landing patterns) ===== */
+/* ===== Stage 11: homepage order — welcome, levels, curricula, library, tools (real photography, proven landing patterns) ===== */
 function viewHome(){const done=Object.keys(state.done).length;const due=srsDueCount();
  const nxt=nextUnit(),streak=currentStreak();
  const returning=!!(done||due||state.placement||state.xp>0||streak);
@@ -7600,15 +7477,6 @@ function viewHome(){const done=Object.keys(state.done).length;const due=srsDueCo
    <p>270 نصًا من A1 لحد C2، بصوت مولّد وترجمة وأسئلة فهم.</p>
    <div class="hero-cta"><a class="btn gold big" href="#/library">ادخل المكتبة</a></div>
   </div>
- </section>
-<section class="grad-home reveal cv" aria-labelledby="gradHomeTitle">
-  <div class="grad-home-icon">${icon('grad')}</div>
-  <div class="grad-home-main">
-   <p class="grad-home-eyebrow">مرشدون موثّقون</p>
-   <h2 id="gradHomeTitle">خريجو MF</h2>
-   <p>طلاب موثّقون وصلوا B2 أو أعلى، ونصائحهم المثبتة للطلاب الجداد — من غير أي تواصل مباشر.</p>
-  </div>
-  <a class="btn gold grad-home-cta" href="#/graduates">شوف الخريجين</a>
  </section>
  <section class="block cv">
   <h2 class="title big-title">${icon('blocks','section-icon')} كل اللي تحتاجه في مكان واحد</h2>
