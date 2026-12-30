@@ -201,6 +201,13 @@ for p in list(ROOT.rglob("*.html")) + [ROOT / "sw.js"]:
         if int(m) != build: stale.append(f"{p.relative_to(ROOT)} ?v={m}")
 if stale:
     fail.append(f"stale version stamps (build {build}): {stale[:10]}")
+footer = re.search(r"Build (\d+)", (ROOT / "index.html").read_text(errors="ignore"))
+if not footer or int(footer.group(1)) != build:
+    fail.append(f"footer Build {footer.group(1) if footer else 'missing'} != build {build}")
+sprites = [(str(p.relative_to(ROOT)), p.stat().st_size) for p in (ROOT / "audio" / "sprite").glob("*.mp3")
+           if p.stat().st_size > 2300 * 1024]
+if sprites:
+    fail.append(f"sprite files over 2.3MB (decode memory): {sprites}")
 print(f"max file / stamp check   build {build}, stale stamps {len(stale)}")
 if fail:
     print("BUDGET FAIL:", *fail, sep="\n  ")

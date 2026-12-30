@@ -1,5 +1,5 @@
 'use strict';
-const MF_BUILD=343;
+const MF_BUILD=344;
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 {const b=$('#buildNumber');if(b)b.textContent='رقم النسخة · Build '+MF_BUILD}
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -817,7 +817,9 @@ const playLabel=(pb,verb)=>{const lb=pb.getAttribute('aria-label')||'';
 function clearCtl(){if(curCtl){curCtl.classList.remove('playing','paused','slow-on','loading');curCtl.removeAttribute('aria-busy');
  const pb=curCtl.querySelector('[data-act="play"]');
  if(pb){pb.innerHTML=icon('play')+'<span class="ac-play-label">اسمع</span>';playLabel(pb,'تشغيل الصوت')}curCtl=null}curSlow=false}
-function stopAudio(){_audioPendingToken++;if(_audioPendingCtl){setCtlLoading(_audioPendingCtl,false);_audioPendingCtl=null}curSeq=null;if(curAudio){try{curAudio.pause();curAudio.currentTime=0}catch(e){}curAudio=null}
+let _audioChainStop=null,_activeSR=null;
+function cancelSR(){if(_activeSR&&_activeSR._mfCancel){const r=_activeSR;_activeSR=null;r._mfCancel()}}
+function stopAudio(){if(_audioChainStop){const f=_audioChainStop;_audioChainStop=null;try{f()}catch(e){}}_audioPendingToken++;if(_audioPendingCtl){setCtlLoading(_audioPendingCtl,false);_audioPendingCtl=null}curSeq=null;if(curAudio){try{curAudio.pause();curAudio.currentTime=0}catch(e){}curAudio=null}
  clearCtl();try{speechSynthesis.cancel()}catch(e){}}
 /* Stage 81: compound tenses play two recorded clips back to back
    (auxiliary form + participe passé), reusing existing recordings
@@ -826,16 +828,17 @@ function stopAudio(){_audioPendingToken++;if(_audioPendingCtl){setCtlLoading(_au
    file could start at 0 (Range answered 200) and play many words until
    the segment end; a decoded buffer source plays ONLY [st,en]. */
 let _spriteCtx=null;const _spriteBufs=new Map();
+function primeSpriteCtx(){try{if(!_spriteCtx&&(window.AudioContext||window.webkitAudioContext))_spriteCtx=new(window.AudioContext||window.webkitAudioContext)();if(_spriteCtx&&_spriteCtx.state==='suspended')_spriteCtx.resume()}catch(e){}}
 function spriteBuffer(file){
- if(!_spriteCtx)_spriteCtx=new(window.AudioContext||window.webkitAudioContext)();
+ primeSpriteCtx();
  if(_spriteBufs.has(file))return _spriteBufs.get(file);
  const pr=fetch(file).then(r=>{if(!r.ok)throw new Error(r.status);return r.arrayBuffer()})
   .then(b=>_spriteCtx.decodeAudioData(b));
  _spriteBufs.set(file,pr);
- if(_spriteBufs.size>6)_spriteBufs.delete(_spriteBufs.keys().next().value);
+ if(_spriteBufs.size>2)_spriteBufs.delete(_spriteBufs.keys().next().value);
  pr.catch(()=>_spriteBufs.delete(file));return pr}
 function playSpriteExact(file,st,en,slow,onended,onerror){
- const w={paused:true,ended:false,_off:st,_src:null,_t0:0,_buf:null,_dead:false};
+ const w={paused:true,ended:false,_off:st,_src:null,_t0:0,_buf:null,_dead:false,_want:true,_loading:true};
  let rate=slow?.65:1;
  Object.defineProperty(w,'playbackRate',{get:()=>rate,set:v=>{
   if(w._src&&!w.paused){w._off=w.currentTime;w._t0=_spriteCtx.currentTime}
@@ -844,8 +847,8 @@ function playSpriteExact(file,st,en,slow,onended,onerror){
    ?Math.min(en,w._off+(_spriteCtx.currentTime-w._t0)*rate):w._off,
   set:v=>{if(+v===0){w._dead=true;w.ended=true;w.paused=true;
     const src=w._src;w._src=null;try{src&&src.stop()}catch(e){}}else w._off=+v||st}});
- w._start=()=>{if(w._src||w.ended||w._dead||!w._buf)return;
-  const ctx=_spriteCtx;if(ctx.state==='suspended')ctx.resume();
+ w._start=()=>{if(w._src||w.ended||w._dead||!w._buf||!w._want)return;
+  const ctx=_spriteCtx;if(ctx.state==='suspended'){ctx.resume();setTimeout(()=>{if(!w._dead&&!w.ended&&w._want&&ctx.state==='suspended'&&!w._src)onerror&&onerror()},700)}
   const src=ctx.createBufferSource();src.buffer=w._buf;
   src.playbackRate.value=rate;src.connect(ctx.destination);
   w._src=src;w.paused=false;w._t0=ctx.currentTime;
@@ -853,19 +856,20 @@ function playSpriteExact(file,st,en,slow,onended,onerror){
    if(w._dead||w.paused)return;w.ended=true;w.paused=true;w._off=en;
    onended&&onended()};
   try{src.start(0,w._off,Math.max(0,en-w._off))}catch(e){onerror&&onerror()}};
- w.play=()=>{if(w._dead||w.ended)return Promise.resolve();
-  if(w._buf){w._start();return Promise.resolve()}
-  return spriteBuffer(file).then(buf=>{if(w._dead)return;w._buf=buf;w._start()})
-   .catch(()=>{if(!w._dead)onerror&&onerror()})};
- w.pause=()=>{if(!w._src){w.paused=true;return}
+ w.play=()=>{if(w._dead||w.ended)return Promise.resolve();w._want=true;
+  if(w._buf){w._loading=false;w._start();return Promise.resolve()}
+  return spriteBuffer(file).then(buf=>{w._loading=false;if(w._dead)return;w._buf=buf;if(w._want)w._start();else w.paused=true})
+   .catch(()=>{w._loading=false;if(!w._dead&&w._want)onerror&&onerror()})};
+ w.pause=()=>{w._want=false;if(!w._src){w.paused=true;return}
   w._off=w.currentTime;w.paused=true;const src=w._src;w._src=null;
   try{src.stop()}catch(e){}};
  w.play();return w}
 const spriteExactOK=()=>!!(window.AudioContext||window.webkitAudioContext);
 function playFile(file,slow,onended,onerror){
  /* Stage 156: one sprite-aware player for every playback path. */
+ cancelSR();primeSpriteCtx();
  const spr=/^sprite:(.+)#([\d.]+)-([\d.]+)$/.exec(file||'');
- if(spr&&spriteExactOK()){const w=playSpriteExact(spr[1],+spr[2],+spr[3],slow,onended,onerror);curAudio=w;return w}
+ if(spr&&spriteExactOK()&&!slow){const w=playSpriteExact(spr[1],+spr[2],+spr[3],slow,onended,onerror);curAudio=w;return w}
  const a=mkAudio(spr?spr[1]:file);curAudio=a;
  a.playbackRate=slow?.65:1;try{a.preservesPitch=true}catch(e){}
  let done=false;const fin=fn=>{if(done)return;done=true;fn&&fn()};
@@ -874,12 +878,12 @@ function playFile(file,slow,onended,onerror){
  const st=+spr[2],en=+spr[3];
  const iv=setInterval(()=>{if(curAudio!==a||done){clearInterval(iv);return}
   if(!a.paused&&a.currentTime>=en){clearInterval(iv);a.pause();fin(onended)}},50);
- let started=false;const go=()=>{if(started||done)return;started=true;a.play().catch(()=>fin(onerror))};
+ let started=false;const go=()=>{if(started||done)return;if(Math.abs(a.currentTime-st)>.35){fin(onerror);return}started=true;a.play().catch(()=>fin(onerror))};
  const seek=()=>{try{a.currentTime=st}catch(e){}
-  if(Math.abs(a.currentTime-st)<.3)go();else{a.addEventListener('seeked',go,{once:true});setTimeout(go,600)}};
+  if(Math.abs(a.currentTime-st)<.3)go();else{a.addEventListener('seeked',go,{once:true});setTimeout(go,900)}};
  if(a.readyState>=1)seek();else a.addEventListener('loadedmetadata',seek,{once:true});
  return a}
-function speakSeq(parts,slow=false,ctl=null,full=''){
+function speakSeq(parts,slow=false,ctl=null,full=''){cancelSR();primeSpriteCtx();
  if(!audioAllLoaded()&&!(full&&window.MF_AUDIO_MAP&&window.MF_AUDIO_MAP[full])&&parts.some(p=>!resolveAudio(p,''))){
   if(ctl&&_audioPendingCtl===ctl)return;_audioPendingCtl=ctl;setCtlLoading(ctl,true);
   const tok=++_audioPendingToken;
@@ -906,7 +910,7 @@ function speakSeq(parts,slow=false,ctl=null,full=''){
   playFile(file,curSlow,()=>{seq.i++;step()},
    ()=>{if(curSeq===seq){curSeq=null;curAudio=null;clearCtl();speakTTS(parts.join(' '),slow)}})};
  step()}
-function speak(text,slow=false,audioFile='',ctl=null){
+function speak(text,slow=false,audioFile='',ctl=null){cancelSR();primeSpriteCtx();
  const file=resolveAudio(text,audioFile);
  if(!file&&!audioFile&&!audioAllLoaded()){if(ctl&&_audioPendingCtl===ctl)return;_audioPendingCtl=ctl;setCtlLoading(ctl,true);
   const tok=++_audioPendingToken;
@@ -931,7 +935,7 @@ function speak(text,slow=false,audioFile='',ctl=null){
     into few files to stay under Cloudflare Pages' 20,000-file cap.
     Stage340: play the exact segment via WebAudio (see playSpriteExact). */
  const spr=/^sprite:(.+)#([\d.]+)-([\d.]+)$/.exec(file);
- if(spr&&spriteExactOK()){let a;curCtl=ctl;curSlow=!!slow;
+ if(spr&&spriteExactOK()&&!slow){let a;curCtl=ctl;curSlow=!!slow;
   let fellBack=false;
   const fallback=()=>{if(fellBack||curAudio!==a)return;fellBack=true;curAudio=null;clearCtl();speakTTS(text,slow)};
   a=playSpriteExact(spr[1],+spr[2],+spr[3],slow,
@@ -949,7 +953,7 @@ function speak(text,slow=false,audioFile='',ctl=null){
      poll the end point — timeupdate alone is too coarse on iOS. */
   sprPlay=()=>{let done=false;const go=()=>{if(done||curAudio!==a)return;done=true;a.play().catch(fallback)};
    const seek=()=>{try{a.currentTime=st}catch(e){}
-    if(Math.abs(a.currentTime-st)<.3)go();else{a.addEventListener('seeked',go,{once:true});setTimeout(go,600)}};
+    if(Math.abs(a.currentTime-st)<.3)go();else{a.addEventListener('seeked',go,{once:true});setTimeout(()=>{if(Math.abs(a.currentTime-st)<=.35)go();else fallback()},900)}};
    if(a.readyState>=1)seek();else a.addEventListener('loadedmetadata',seek,{once:true})};
   const iv=setInterval(()=>{if(curAudio!==a){clearInterval(iv);return}
    if(!a.paused&&a.currentTime>=en){clearInterval(iv);a.pause();curAudio=null;clearCtl()}},50)}
@@ -1181,7 +1185,7 @@ function wireExercises(root,exercises,onDone,opts={}){let answered=0,correct=0,d
   const lines=Array.isArray(reg)?reg:(reg.lines||[]),docAudio=reg.audio||[],maxPlays=reg.plays||2;
   let plays=0,playing=false,token=0;
   const btn=box.querySelector('.doc-play'),st=box.querySelector('.doc-status');
-  const settle=msg=>{playing=false;
+  const settle=msg=>{playing=false;_audioChainStop=null;
    if(plays>=maxPlays){btn.disabled=true;
     btn.innerHTML=icon('check')+(maxPlays===1?' خلصت مرة الاستماع الوحيدة':' خلصت مرتين الاستماع');
     st.textContent=msg||(maxPlays===1?'زي الامتحان الحقيقي: الوثيقة القصيرة بتتسمع مرة واحدة بس. جاوب من اللي سمعته.':'زي الامتحان الحقيقي: مفيش مرة تالتة. جاوب من اللي سمعته.')}
@@ -1192,7 +1196,7 @@ function wireExercises(root,exercises,onDone,opts={}){let answered=0,correct=0,d
    if(plays>=maxPlays||!lines.length)return;
    /* round-18: claim the play before the await — a double-tap while
       the map loaded counted BOTH listens for one hearing */
-   plays++;playing=true;const my=++token;let i=0;
+   plays++;playing=true;const my=++token;let i=0;_audioChainStop=()=>{token++;settle('وقفت الوثيقة، والمرة دي اتحسبت عليك زي الامتحان الحقيقي.')};
    if(!docAudio.length&&!audioAllLoaded())await loadAudioMap(true);
    if(my!==token)return;
    btn.innerHTML=icon('stop')+' وقّف الوثيقة';
@@ -1778,7 +1782,7 @@ function viewLesson(lv,id,stepId){const L=D[lv],u=L?.units.find(x=>x.id===+id);
  let playToken=0;
  const stopDialogue=()=>{playToken++;stopAudio()};
  onRouteCleanup(stopDialogue);
- const playAll=slow=>{stopAudio();const token=++playToken;let i=0;
+ const playAll=slow=>{stopAudio();const token=++playToken;let i=0;_audioChainStop=()=>{playToken++};
   const next=()=>{if(token!==playToken||i>=u.dialogue.length)return;
    const line=u.dialogue[i],file=dialogueAudio(lv,u.id,i+1);i++;
    curCtl=null;curSlow=!!slow;
@@ -2710,6 +2714,8 @@ de|من|/də/
 du|من الـ (de + le)|/dy/
 des|من الـ (للجمع)|/de/
 en|في|/ɑ̃/
+au|إلى الـ (à + le)|/o/
+aux|إلى الـ (à + les)|/o/
 à|إلى / في|/a/
 a|عنده / يملك (من فعل avoir)|/a/
 et|و|/e/
@@ -3761,7 +3767,10 @@ function viewGrammar(){
     examples:(g.ex||[]).map(x=>({t:x[0],ar:x[1]})),
     mistakes:(g.mis||[]).map(m=>({w:m[0],r:m[1],why:m[2]})),quiz:g.quiz||[]},lv,unit:0}))];
  const unitRules=lv=>D[lv].units.map(u=>({g:u.grammar,lv,unit:u.id}));
- const totalRules=LEVELS.reduce((n,lv)=>n+unitRules(lv).length+extraRules(lv).length,0);
+ const normTitle=t=>String(t||'').toLowerCase().replace(/[^a-zà-ÿ0-9]+/g,' ').trim();
+ const extraDedup=lv=>{const seen=new Set(unitRules(lv).map(x=>normTitle(x.g.title)));
+  return extraRules(lv).filter(x=>{const k=normTitle(x.g.title);if(seen.has(k))return false;seen.add(k);return true})};
+ const totalRules=LEVELS.reduce((n,lv)=>n+unitRules(lv).length+extraDedup(lv).length,0);
  const rules={};let ri=0;
  main.innerHTML=`<h2 class="title">${icon('blocks','section-icon')} مرجع القواعد</h2>
  <p class="muted">${totalRules} قاعدة مرتبة بالمستوى: قواعد الوحدات بترتيب ظهورها، وبعدها قواعد الإكمال اللي بتسد فجوات منهج CECRL في كل مستوى. أغلب القواعد بشرح وتركيب وأمثلة بصوتها وأخطاء شائعة عند العرب واختبار سريع. اختر مستواك أو ابحث، وافتح القاعدة اللي عايز تراجعها — ولو لسه بتتعلمها أول مرة، ادرسها جوه درسها أو صفحة إكمال مستواك بالترتيب.</p>
@@ -3772,8 +3781,8 @@ function viewGrammar(){
   ${LEVELS.map(lv=>`<button type="button" data-glv="${lv}" aria-pressed="false">${lv}</button>`).join('')}
  </div>
  <div id="gramEmpty"></div>
- ${LEVELS.map(lv=>`<section class="block grammar-level" data-level="${lv}"><h3>${lv} — ${D[lv].nameAr} (${unitRules(lv).length+extraRules(lv).length} قاعدة)</h3>
- ${[...unitRules(lv),...extraRules(lv)].map(({g,unit})=>{const id=ri++;rules[id]={g,lv,unit};return `
+ ${LEVELS.map(lv=>`<section class="block grammar-level" data-level="${lv}"><h3>${lv} — ${D[lv].nameAr} (${unitRules(lv).length+extraDedup(lv).length} قاعدة)</h3>
+ ${[...unitRules(lv),...extraDedup(lv)].map(({g,unit})=>{const id=ri++;rules[id]={g,lv,unit};return `
  <details class="grammar-acc" data-rule="${id}" data-search="${esc(foldQ(g.title+' '+g.titleAr+' '+g.when))}"><summary><span class="fr" lang="fr">${esc(g.title)}</span> — ${escAr(g.titleAr)}
   <span class="pill">${lv} · ${unit?'وحدة '+unit:'إكمال'}</span></summary><div class="grammar-body"></div>
  </details>`}).join('')}
@@ -4103,12 +4112,12 @@ function viewConjugation(){const verbs=Object.keys(VERBS);let tense='present';
  onRouteCleanup(()=>{playTok++;playing=false});
  const playAll=async(forms,parts)=>{
   if(playing){stopChain();return}
-  const tok=++playTok;playing=true;setAllBtn();
+  const tok=++playTok;playing=true;setAllBtn();_audioChainStop=()=>{playTok++;playing=false;setAllBtn();markRow(-1)};
   if(!audioAllLoaded())await loadAudioMap(true);
   if(tok!==playTok||location.hash!=='#/conjugation')return;
   const step=i=>{
    if(tok!==playTok)return;
-   if(i>=forms.length){playing=false;setAllBtn();markRow(-1);return}
+   if(i>=forms.length){playing=false;_audioChainStop=null;setAllBtn();markRow(-1);return}
    markRow(i);
    const f=forms[i];
    /* full-form clip when recorded, else auxiliary+participe clips */
@@ -4694,19 +4703,19 @@ function pronResultHTML(sc,said,conf){
   </div></div>`}
 /* Recognize once; pick the alternative scoring best for the target
    (or, with no target, the highest-confidence alternative). */
-function pronRecognize(btn,out,target,onDone,scorer){
+function pronRecognize(btn,out,target,onDone,scorer){stopAudio();cancelSR();
  const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
  if(!SR){out.innerHTML='<p class="feedback no">تصحيح النطق التلقائي مش متاح في متصفحك (بيشتغل أحسن في Chrome). جرّب Chrome عشان التصحيح يشتغل.</p>';return null}
- const r=new SR();r.lang='fr-FR';r.interimResults=true;r.continuous=false;r.maxAlternatives=5;
+ const r=new SR();_activeSR=r;r.lang='fr-FR';r.interimResults=true;r.continuous=false;r.maxAlternatives=5;
  const label=btn.innerHTML;btn.disabled=true;
  btn.innerHTML=icon('mic')+' بيسمعك… اتكلم دلوقتي';
  out.innerHTML='<div class="pron-listen" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></div><p class="muted">بيسمعك… اتكلم بالفرنساوي</p>';
  let done=false,lastInterim='',lastInterimAt=0,timer=null;
- const finish=()=>{if(done)return false;done=true;clearTimeout(timer);
+ const finish=()=>{if(done)return false;done=true;if(_activeSR===r)_activeSR=null;clearTimeout(timer);
   btn.disabled=false;btn.innerHTML=label;return true};
  /* silent cancel: switching sentence/mode/route must not let a stale
     result score (or an abort error paint) over the new screen */
- r._mfCancel=()=>{if(done)return;done=true;clearTimeout(timer);
+ r._mfCancel=()=>{if(done)return;done=true;if(_activeSR===r)_activeSR=null;clearTimeout(timer);
   btn.disabled=false;btn.innerHTML=label;try{r.abort()}catch(e){}};
  const deliver=(said,conf)=>{if(!finish())return;
   const sc=target?pronScore(target,said):null;
@@ -7625,7 +7634,7 @@ function prea1Practice(m,l,mi,li){
   const t=items[Math.floor(rnd()*items.length)];
   const o=prea1Opts(t.ar,unit.filter(x=>x.fr!==t.fr).map(x=>x.ar),rnd);
   if(o.opts.length>=2)out.push({kind:'listen',type:'اسمع واختار',
-   q:'اسمع الصوت واختار المعنى الصح:',speak:t.fr,...o,
+   q:'اسمع الصوت واختار المعنى الصح:',speak:t.speak||t.fr,...o,
    why:`سمعت «${t.fr}» ${t.ipa} ومعناها: ${t.ar}.`});
  }
  if(items.length>=3){
@@ -7652,8 +7661,8 @@ function prea1Practice(m,l,mi,li){
  const writeItem=prea1Shuf(items.filter(x=>x.fr.length<=32),rnd)
   .find(x=>!wordItem||x.fr!==wordItem.fr)||items[0];
  if(writeItem)out.push({kind:'write',type:'اكتب اللي سمعته',
-  q:'اسمع الصوت واكتب اللي سمعته بالفرنساوي:',speak:writeItem.fr,
-  accept:[writeItem.fr,prea1Bare(writeItem.fr)],
+  q:'اسمع الصوت واكتب اللي سمعته بالفرنساوي:',speak:writeItem.speak||writeItem.fr,
+  accept:[writeItem.fr,prea1Bare(writeItem.fr),writeItem.speak||'',prea1Bare(writeItem.speak||writeItem.fr)],
   why:`الصح: «${writeItem.fr}» ${writeItem.ipa} ومعناها: ${writeItem.ar}.`});
  return out}
 
@@ -7669,7 +7678,10 @@ function prea1Review(m,l,mi,li){
   const correct=String(z[1][z[2]]);
   const o=prea1Opts(correct,z[1].filter((_,i)=>i!==z[2]).map(String),rnd,
    Math.min(3,z[1].length-1));
-  if(o.opts.length>=2)push({type:'مراجعة الدرس',q:String(z[0]),...o,
+  if(z[4]==='write-heard')push({type:'مراجعة الدرس',kind:'write',q:String(z[6]||'اكتب اللي سمعته:'),speak:z[5]||correct,
+   accept:[correct,prea1Bare(correct),z[5]||'',prea1Bare(z[5]||correct)],
+   why:z[3]||`الإجابة الصح: ${correct}.`});
+  else if(o.opts.length>=2)push({type:'مراجعة الدرس',q:String(z[6]||z[0]),speak:z[5]||'',...o,
    why:z[3]||`الإجابة الصح: ${correct}.`})});
  const order=prea1Shuf(items,rnd);
  let guard=0;
@@ -7686,7 +7698,7 @@ function prea1Review(m,l,mi,li){
    if(o.opts.length>=2)push({type:'مراجعة الدرس',q:`إيه معنى الجملة دي: «${t.ex}»؟`,...o,
     why:`«${t.ex}» يعني: ${t.exAr}`})}
   else if(kind===4){const o=prea1Opts(t.ar,unit.filter(x=>x.fr!==t.fr).map(x=>x.ar),rnd);
-   if(o.opts.length>=2)push({type:'مراجعة الدرس',q:'اسمع الصوت واختار المعنى الصح:',speak:t.fr,...o,
+   if(o.opts.length>=2)push({type:'مراجعة الدرس',q:'اسمع الصوت واختار المعنى الصح:',speak:t.speak||t.fr,...o,
     why:`سمعت «${t.fr}» ${t.ipa} ومعناها: ${t.ar}.`})}
   else{const w=prea1Bare(t.fr);
    if(/^[A-Za-zÀ-ÿ]{4,}$/.test(w)){const i=1+Math.floor(w.length/2),miss=w[i];
@@ -7744,7 +7756,8 @@ function viewPreA1Lesson(mi,li){const us=prea1Units();
  <section class="block"><h3 class="title">${icon('check','section-icon')} مراجعة الدرس — ${review.length} أسئلة</h3>
  <div id="prea1Qs">${review.map((z,qi)=>`<div class="card prea1-q" data-kind="review" data-qi="${qi}">
    <p><strong>${qi+1}. ${esc(z.type)}:</strong> ${esc(z.q)} ${z.speak?speakBtn(z.speak):''}</p>
-   ${optBtns(z)}<p class="feedback" hidden></p></div>`).join('')}</div>
+   ${z.kind==='write'?`<p><input type="text" class="prea1-type" lang="fr" dir="ltr" autocomplete="off" autocapitalize="none" aria-label="اكتب اللي سمعته بالفرنساوي">
+   <button type="button" class="btn small prea1-check">صحّح</button></p>`:optBtns(z)}<p class="feedback" hidden></p></div>`).join('')}</div>
  <div id="prea1Result"></div>
  <p>${li<m.lessons.length?`<a class="btn ghost" href="#/prea1/${mi}/${li+1}">الدرس اللي بعده ←</a>`
    :mi<us.length?`<a class="btn ghost" href="#/prea1/${mi+1}/1">الوحدة اللي بعدها ←</a>`
@@ -7819,7 +7832,13 @@ function viewPreA1Lesson(mi,li){const us=prea1Units();
     const ok=v&&z.accept.some(a=>prea1NormFr(a)===v);
     chk.disabled=true;input.disabled=true;
     input.classList.add(ok?'correct':'wrong');mark(card,ok?1:0,ok,z.why)}}});
- $$('#prea1Qs .prea1-q').forEach(card=>wireOpts(card,review[+card.dataset.qi]))}
+ $$('#prea1Qs .prea1-q').forEach(card=>{const z=review[+card.dataset.qi];
+  if(z.kind==='write'){const input=card.querySelector('.prea1-type'),chk=card.querySelector('.prea1-check');
+   chk.onclick=()=>{const v=prea1NormFr(input.value);
+    const ok=!!v&&z.accept.some(a=>a&&prea1NormFr(a)===v);
+    chk.disabled=true;input.disabled=true;
+    input.classList.add(ok?'correct':'wrong');mark(card,ok?1:0,ok,z.why)}}
+  else wireOpts(card,z)})}
 
 /* Final exam: listening / reading / numbers / spelling / phrases.
    Randomized items and options every attempt; distractors are the
@@ -7847,7 +7866,7 @@ function prea1ExamQuestions(){const us=prea1Units(),all=[];
  const build=(sec,x)=>{
   const base={section:sec,sectionAr:sectionAr[sec],unit:x.unit,unitAr:x.unitAr};
   if(sec==='listening'){const o=prea1Opts(x.ar,sameUnitAr(x),rnd);
-   return o.opts.length>=2?{...base,q:'اسمع واختار المعنى الصح:',speak:x.fr,...o,
+   return o.opts.length>=2?{...base,q:'اسمع واختار المعنى الصح:',speak:x.speak||x.fr,...o,
     why:`سمعت «${x.fr}» ${x.ipa} ومعناها: ${x.ar}.`}:null}
   if(sec==='reading'){const o=prea1Opts(x.exAr,
     pools.reading.filter(y=>y.exAr!==x.exAr).map(y=>y.exAr),rnd);
@@ -7861,10 +7880,10 @@ function prea1ExamQuestions(){const us=prea1Units(),all=[];
     pools.numbers.forEach(y=>{const d=String(y.ar).match(/\d+/);
      if(d&&+d[0]!==v)cands.add(d[0])});
     const o=prea1Opts(String(v),[...cands],rnd);
-    return o.opts.length>=2?{...base,q:'اسمع الرقم واختار قيمته:',speak:x.fr,...o,
+    return o.opts.length>=2?{...base,q:'اسمع الرقم واختار قيمته:',speak:x.speak||x.fr,...o,
      why:`سمعت «${x.fr}» وهو الرقم ${v}.`}:null}
    const o=prea1Opts(x.ar,pools.numbers.filter(y=>y.fr!==x.fr).map(y=>y.ar),rnd);
-   return o.opts.length>=2?{...base,q:'اسمع الرقم واختار معناه:',speak:x.fr,...o,
+   return o.opts.length>=2?{...base,q:'اسمع الرقم واختار معناه:',speak:x.speak||x.fr,...o,
     why:`سمعت «${x.fr}» ومعناه: ${x.ar}.`}:null}
   if(sec==='spelling'){const w=prea1Bare(x.fr),i=1+Math.floor(w.length/2),miss=w[i];
    const pool=/[aeiouyàâéèêëîïôöùûü]/i.test(miss)?'aeiouyéèêà':'bcdfglmnprstvz';

@@ -2081,10 +2081,6 @@ html[dir="ltr"] .vocab-ar,html[dir="ltr"] .vocab-exar{text-align:left}
 .topbar[hidden]{display:none!important}
 html[data-route="inner"] .topbar{display:none}
 body.inner-page main{padding-top:.4rem}
- padding:clamp(1.1rem,3vw,1.8rem);flex-wrap:wrap}
- font-size:.85rem;font-weight:900;letter-spacing:.02em}
-@media(max-width:560px){
-}
 
 /* Stage 152: audit fix — comfortable touch targets (Lighthouse target-size) */
 .footer .footer-col{gap:.35rem 1.15rem}
@@ -2349,7 +2345,7 @@ main{min-height:60vh}
     phones — the copy column was squeezed to a word per line at 320px. */
  .install-actions{flex:1 1 100%;flex-direction:row;align-items:center}
  .install-go{flex:1;min-height:46px;padding:.5rem .75rem;font-size:.95rem}
- .install-later{min-height:42px;padding:.25rem 1rem}
+ .install-later{min-height:44px;padding:.25rem 1rem}
  .install-close{width:40px;height:40px}}
 @media(prefers-reduced-motion:reduce){.install-prompt{transition:none}}
 .beta-pill{display:inline-block;vertical-align:super;font-size:.58rem;font-weight:800;letter-spacing:.04em;color:var(--gold);border:1px solid color-mix(in srgb,var(--gold-bright) 55%,var(--line));border-radius:999px;padding:.05rem .38rem;margin-inline-start:.3rem}
@@ -2418,7 +2414,7 @@ label:has(>#importFile:focus-visible){outline:3px solid var(--gold);outline-offs
 .prea1-q{margin:12px 0}.prea1-q .opts{display:grid;gap:8px;margin-top:8px}.prea1-q .opt{text-align:start}.prea1-q .opt.correct{border-color:#1a7f37;background:rgba(26,127,55,.12)}.prea1-q .opt.wrong{border-color:#c0392b;background:rgba(192,57,43,.12)}.prea1-type{padding:10px;border:1px solid var(--border,#ccc);border-radius:10px;min-width:min(260px,70vw);font-size:1rem}
 
 /* stage336 Pre-A1 A-Z letters */
-.prea1-alpha{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}.prea1-letter{display:flex;flex-direction:column;gap:3px;padding:12px;border:1px solid var(--border,#ddd);border-radius:14px;background:var(--card,#fff)}.prea1-letter-big{font-size:1.7rem;font-weight:800;color:#b8860b;line-height:1.1}.prea1-letter .vocab-audio{display:flex;margin-top:auto;padding-top:6px;flex-direction:column;gap:4px;align-items:flex-start}.prea1-letter .audio-ctl{max-width:100%}.prea1-letter .ac-btn{padding:.35rem .3rem;min-height:34px}.prea1-letter .ac-slow-label{display:none}.prea1-letter .va-label{white-space:nowrap}
+.prea1-alpha{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}.prea1-letter{display:flex;flex-direction:column;gap:3px;padding:12px;border:1px solid var(--line);border-radius:14px;background:var(--surface)}.prea1-letter-big{font-size:1.7rem;font-weight:800;color:#b8860b;line-height:1.1}.prea1-letter .vocab-audio{display:flex;margin-top:auto;padding-top:6px;flex-direction:column;gap:4px;align-items:flex-start}.prea1-letter .audio-ctl{max-width:100%}.prea1-letter .ac-btn{padding:.35rem .3rem;min-height:34px}.prea1-letter .ac-slow-label{display:none}.prea1-letter .va-label{white-space:nowrap}
 
 /* Stage337: Pre-A1 interactive practice + placement letter question */
 .prea1-emoji{font-size:1.5rem;line-height:1}
@@ -2428,7 +2424,7 @@ label:has(>#importFile:focus-visible){outline:3px solid var(--gold);outline-offs
 .prea1-match-btn.sel{outline:2px solid #b8860b;outline-offset:1px}
 .prea1-built{font-size:1.6rem;font-weight:700;letter-spacing:.15em;min-height:2.2rem;text-align:center}
 .prea1-chips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
-.prea1-chip{min-width:44px;min-height:44px;padding:8px 12px;font-size:1.2rem;font-weight:700;border:1px solid var(--border,#ccc);border-radius:12px;background:var(--card,#fff);color:inherit;cursor:pointer}
+.prea1-chip{min-width:44px;min-height:44px;padding:8px 12px;font-size:1.2rem;font-weight:700;border:1px solid var(--line);border-radius:12px;background:var(--surface);color:var(--ink);cursor:pointer}
 .prea1-chip:disabled{opacity:.35;cursor:default}
 .prea1-type.correct{border-color:#1a7f37;background:rgba(26,127,55,.12)}
 .prea1-type.wrong{border-color:#c0392b;background:rgba(192,57,43,.12)}
@@ -2456,3 +2452,22 @@ label:has(>#importFile:focus-visible){outline:3px solid var(--gold);outline-offs
 .prea1-letter .ac-play:hover,.prea1-letter .ac-play:active,.prea1-letter .ac-play:focus,
 .audio-ctl-plain .ac-play:hover,.audio-ctl-plain .ac-play:active,.audio-ctl-plain .ac-play:focus,
 .audio-ctl-plain.playing .ac-play{background:var(--blue);color:#fff;filter:none}
+
+/* stage344 audit: small-phone header, dark Pre-A1, conjugation fit, touch targets */
+.prea1-type{background:var(--surface);color:var(--ink)}
+main>p>a[href="#/prea1"]{display:inline-flex;align-items:center;min-height:44px}
+@media(max-width:430px){
+ .conj-table th:nth-child(1),.conj-table td:nth-child(1){width:19%}
+ .conj-table th:nth-child(2),.conj-table td:nth-child(2){width:33%}
+ .conj-table th:nth-child(3),.conj-table td:nth-child(3){width:48%}
+ .conj-table .ac-slow-label{display:none}
+ .conj-table .ac-btn{padding-inline:.3rem}
+}
+@media(max-width:400px){
+ .topbar{gap:.3rem;padding-inline:.6rem}
+ .topbar .brand-mark{width:40px;height:40px}
+ .topbar .brand-text{font-size:1.05rem}
+ .topbar .beta-pill{display:none}
+ .topbar .login-btn{padding:.42rem .55rem;font-size:.82rem;margin-inline-end:0}
+ .top-actions{gap:.15rem}
+}
