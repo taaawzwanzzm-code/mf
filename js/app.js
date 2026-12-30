@@ -1,5 +1,5 @@
 'use strict';
-const MF_BUILD=349;
+const MF_BUILD=350;
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 {const b=$('#buildNumber');if(b)b.textContent='رقم النسخة · Build '+MF_BUILD}
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -7243,7 +7243,7 @@ const _installIos=()=>/iPad|iPhone|iPod/.test(navigator.userAgent)||(navigator.p
    installed), and an empty getInstalledRelatedApps result proves the
    same, so either signal clears the done flag. A "not now" snooze is
    still respected. */
-try{localStorage.removeItem('mf.installPromptDone');localStorage.removeItem('mf.installPromptSnooze')}catch(e){}
+try{localStorage.removeItem('mf.installPromptDone');localStorage.removeItem('mf.installPromptSnooze');}catch(e){} /* Stage350 owner order: phones/tablets prompt every entry until installed ('not now' hides this visit only); desktop shows once */
 function _installMarkDone(){try{localStorage.setItem('mf.installPromptDone2','1');localStorage.removeItem('mf.installPromptSnooze2')}catch(e){}}
 function _installClearDone(){try{localStorage.removeItem('mf.installPromptDone2')}catch(e){}}
 function _installHide(snoozeDays){if(_installEl&&_installEl.contains(document.activeElement)){const m=$('#main');if(m)m.focus({preventScroll:true})}
@@ -7253,7 +7253,7 @@ function _installHide(snoozeDays){if(_installEl&&_installEl.contains(document.ac
 function _installCanShow(){if(!_installChecked)return false;
  if(_installStandalone()){_installMarkDone();return false}
  try{if(localStorage.getItem('mf.installPromptDone2')==='1')return false}catch(e){}
- try{if(+localStorage.getItem('mf.installPromptSnooze2')>Date.now())return false}catch(e){}
+ try{if(!_installTouchDevice()&&+localStorage.getItem('mf.installPromptSnooze2')>Date.now())return false}catch(e){} /* desktop once */
  return true}
 function _installSteps(){
  /* perf audit: inside WhatsApp/Facebook/Instagram/TikTok/Telegram the
@@ -7302,7 +7302,7 @@ function _installShow(){if(_installShown||_installEl||!_installCanShow())return;
  document.body.appendChild(el);_installEl=el;
  requestAnimationFrame(()=>requestAnimationFrame(()=>el.classList.add('show')));
  const go=el.querySelector('.install-go');
- const snooze=()=>_installHide(7);
+ const snooze=()=>_installHide(touch?0:365); /* phone/tablet: this visit only, repeat next entry; desktop: once */
  el.querySelector('.install-close').onclick=snooze;
  el.querySelector('.install-later').onclick=snooze;
  el.addEventListener('keydown',e=>{if(e.key==='Escape'){e.preventDefault();snooze()}});
@@ -7324,7 +7324,7 @@ function _installShow(){if(_installShown||_installEl||!_installCanShow())return;
     else{_installBusy=false;_installSyncUi();_installHelp(_installSteps())}}
    else{_installBusy=false;_installSyncUi();_installHelp(_installSteps())}}
   catch(e){_installBusy=false;_installSyncUi();_installHelp(_installSteps())}};
- if(!touch){const autoHide=()=>{if(_installEl===el&&(el.contains(document.activeElement)||el.matches(':hover'))){_installTimer=setTimeout(autoHide,4000);return}_installHide(7)};
+ if(!touch){const autoHide=()=>{if(_installEl===el&&(el.contains(document.activeElement)||el.matches(':hover'))){_installTimer=setTimeout(autoHide,4000);return}_installHide(365)}; /* desktop auto-hide = its one showing */
   _installTimer=setTimeout(autoHide,10000)}}
 addEventListener('beforeinstallprompt',e=>{e.preventDefault();_installSetEvent(e)});
 addEventListener('mf-install-ready',()=>{if(window.__mfInstallEvent)_installSetEvent(window.__mfInstallEvent)});
