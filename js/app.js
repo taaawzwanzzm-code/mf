@@ -1,5 +1,5 @@
 'use strict';
-const MF_BUILD=347;
+const MF_BUILD=348;
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 {const b=$('#buildNumber');if(b)b.textContent='رقم النسخة · Build '+MF_BUILD}
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -5480,11 +5480,10 @@ function viewSettings(){
    <span class="settings-row-text"><strong>${t('عن المطوّر','About the developer')}</strong></span>
    <span class="settings-dev-chev" aria-hidden="true">${en?'›':'‹'}</span>
   </a>
-  <a class="settings-group settings-dev-row" href="${reportMistakeHref()}" target="_blank" rel="noopener">
-   <span class="settings-row-text"><strong>${t('بلّغ عن خطأ','Report a mistake')}</strong><span>${t('لقيت خطأ في درس أو سؤال؟ ابعته واتساب على طول','Found an error in a lesson or question? Send it on WhatsApp')}</span></span>
-   <span class="settings-dev-chev" aria-hidden="true">${en?'›':'‹'}</span>
-  </a>
-  <p class="muted" style="text-align:center">${t('MF لسه نسخة تجريبية (بيتا) — بنصلّح وبنطوّر على طول، وبلاغك بيفرق.','MF is still in beta — we keep fixing and improving, and your report helps.')}</p>
+  <div class="settings-group settings-report">
+   <span class="settings-row-text"><strong>${t('بلّغ عن خطأ','Report a mistake')}</strong><span>${t('لقيت خطأ في درس أو سؤال؟ ابعته واتساب مباشرة','Found an error in a lesson or question? Send it on WhatsApp')}</span></span>
+   <a class="btn gold settings-report-btn" href="${reportMistakeHref()}" target="_blank" rel="noopener">${t('بلّغ عن خطأ','Report a mistake')}</a>
+  </div>
   <div class="settings-socials">${devSocialsHTML()}</div>
   <p class="settings-credit" lang="en" dir="ltr">Developed by <strong>Mahmoud Essam Salah</strong></p>
  </section>`;

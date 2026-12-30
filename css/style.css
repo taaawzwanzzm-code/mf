@@ -2202,6 +2202,9 @@ html:not([data-theme=dark]) .status-pill.is-next{color:#92400e}
 .settings-socials .dev-social-btn{width:44px;height:44px;min-height:44px;border-width:1.5px;
  box-shadow:0 4px 12px rgba(11,30,75,.16),inset 0 1px 0 rgba(255,255,255,.4)}
 .settings-socials .dev-social-btn svg{width:20px;height:20px}
+/* Stage 348: report-a-mistake is a clear button, not a small chevron row */
+.settings-report{display:grid;gap:.9rem;padding:1rem 1.1rem}
+.settings-report-btn{width:100%;min-height:52px;border-radius:14px;font-size:1.02rem;box-sizing:border-box}
 @media(prefers-reduced-motion:reduce){.settings-chev{transition:none}}
 
 /* Stage 195b — oversized/AI-look audit (ready course-platform card
