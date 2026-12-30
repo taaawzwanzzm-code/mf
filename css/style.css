@@ -2415,9 +2415,6 @@ label:has(>#importFile:focus-visible){outline:3px solid var(--gold);outline-offs
 /* stage334 Pre-A1 */
 .prea1-q{margin:12px 0}.prea1-q .opts{display:grid;gap:8px;margin-top:8px}.prea1-q .opt{text-align:start}.prea1-q .opt.correct{border-color:#1a7f37;background:rgba(26,127,55,.12)}.prea1-q .opt.wrong{border-color:#c0392b;background:rgba(192,57,43,.12)}.prea1-type{padding:10px;border:1px solid var(--border,#ccc);border-radius:10px;min-width:min(260px,70vw);font-size:1rem}
 
-/* stage336 Pre-A1 A-Z letters */
-.prea1-alpha{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}.prea1-letter{display:flex;flex-direction:column;gap:3px;padding:12px;border:1px solid var(--line);border-radius:14px;background:var(--surface)}.prea1-letter-big{font-size:1.7rem;font-weight:800;color:#b8860b;line-height:1.1}.prea1-letter .vocab-audio{display:flex;margin-top:auto;padding-top:6px;flex-direction:column;gap:4px;align-items:flex-start}.prea1-letter .audio-ctl{max-width:100%}.prea1-letter .ac-btn{padding:.35rem .3rem;min-height:34px}.prea1-letter .ac-slow-label{display:none}.prea1-letter .va-label{white-space:nowrap}
-
 /* Stage337: Pre-A1 interactive practice + placement letter question */
 .prea1-emoji{font-size:1.5rem;line-height:1}
 .prea1-match{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:8px}
@@ -2434,24 +2431,15 @@ label:has(>#importFile:focus-visible){outline:3px solid var(--gold);outline-offs
 .placement-alpha,.placement-prea1{margin:14px 0}
 
 /* stage340 Pre-A1 overflow: audio pill must stay inside its card */
-.prea1-alpha{grid-template-columns:repeat(auto-fill,minmax(min(150px,100%),1fr))}
-.prea1-letter{min-width:0;overflow:hidden}
-.prea1-letter-name,.prea1-letter-approx{overflow-wrap:anywhere}
-.prea1-letter .vocab-audio{width:100%;box-sizing:border-box}
-.prea1-letter .audio-ctl{display:flex;width:100%;box-sizing:border-box}
-.prea1-letter .ac-btn{flex:1 1 auto;min-width:0;justify-content:center;padding-inline:.3rem}
 .prea1-q{min-width:0;overflow-wrap:break-word}
 .prea1-q .audio-ctl{max-width:100%}
 .prea1-match-btn{min-width:0;overflow-wrap:anywhere}
 .prea1-type{max-width:100%;box-sizing:border-box}
 .vocab-card{min-width:0}
 .vocab-card .audio-ctl{max-width:100%}
-@media(max-width:400px){.prea1-alpha{grid-template-columns:repeat(2,minmax(0,1fr))}}
 
-/* stage342 Pre-A1 letter buttons: never turn dark on press (sticky touch hover) */
-.prea1-letter .ac-play{min-height:44px}
-.prea1-letter .ac-play,.audio-ctl-plain .ac-play{-webkit-tap-highlight-color:transparent}
-.prea1-letter .ac-play:hover,.prea1-letter .ac-play:active,.prea1-letter .ac-play:focus,
+/* stage342: plain listen buttons never turn dark on press (sticky touch hover) */
+.audio-ctl-plain .ac-play{-webkit-tap-highlight-color:transparent}
 .audio-ctl-plain .ac-play:hover,.audio-ctl-plain .ac-play:active,.audio-ctl-plain .ac-play:focus,
 .audio-ctl-plain.playing .ac-play{background:var(--blue);color:#fff;filter:none}
 

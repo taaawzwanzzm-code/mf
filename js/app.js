@@ -1,5 +1,5 @@
 'use strict';
-const MF_BUILD=345;
+const MF_BUILD=346;
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 {const b=$('#buildNumber');if(b)b.textContent='رقم النسخة · Build '+MF_BUILD}
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -7586,9 +7586,6 @@ function viewPreA1(){const us=prea1Units();
  if(!us.length){main.innerHTML=SKEL('بنجهّز المستوى التمهيدي…');return}
  loadAudioMap(false);
  const st=prea1Stats(),exam=prea1State().exam||0;
- /* Alphabet strip only when the first unit really teaches letters */
- const letters=prea1UnitItems(us[0]).filter(x=>/^[A-Z] [a-z]$/.test(x.fr.trim()));
- const showAlpha=letters.length>=20;
  main.innerHTML=`<section class="level-hero" style="--c:#b8860b">
   <div class="lh-head"><span class="lc-icon lh-icon" aria-hidden="true">${icon('sprout')}</span>
    <div class="lc-titles"><h2 class="lh-title"><span class="lc-code" lang="fr">Pré-A1</span> المستوى التمهيدي</h2>
@@ -7601,17 +7598,6 @@ function viewPreA1(){const us=prea1Units();
   <p><a class="btn gold" href="#/prea1/exam">الامتحان النهائي للمستوى التمهيدي</a>
   ${exam>=70?'<a class="btn" href="#/level/A1">جاهز؟ ادخل A1</a>':''}</p>
  </section>
- ${showAlpha?`<section class="block" aria-label="الحروف الفرنسية من A إلى Z">
-  <h3 class="title">${icon('type','section-icon')} الحروف من <span lang="fr">A</span> إلى <span lang="fr">Z</span></h3>
-  <p class="muted">كل حرف باسمه الفرنسي وتقريبه بالعربي. زرار الصوت بيقول اسم الحرف بس، من غير أي كلام زيادة.</p>
-  <div class="prea1-alpha">${letters.map(x=>{const mm=/اسمه:\s*(.+?)\s*—\s*تقريب عربي:\s*(.+)$/.exec(x.ar||'');
-   const nm=mm?mm[1]:(x.speak||x.ex||''),approx=mm?mm[2]:'';
-   return `<article class="prea1-letter">
-   <span class="prea1-letter-big fr" lang="fr" dir="ltr">${esc(x.fr)}</span>
-   <span class="prea1-letter-name fr" lang="fr" dir="ltr"><strong>${esc(nm)}</strong> <span class="vocab-ipa">${esc(x.ipa||'')}</span></span>
-   ${approx?`<small class="prea1-letter-approx">تقريب عربي: ${esc(approx)}</small>`:''}
-   <span class="vocab-audio"><span class="va-label">اسم الحرف بس</span>${speakBtn(x.speak||nm,'',nm,true)}</span></article>`}).join('')}</div>
- </section>`:''}
  <section class="block lvl-organised" aria-label="وحدات المستوى التمهيدي">
   <h3 class="title">${icon('layers','section-icon')} الوحدات بالترتيب</h3>
   ${us.map((m,mi)=>`<details class="lvl-sec" style="--c:#b8860b"${mi===0?' open':''}>
