@@ -1,5 +1,5 @@
 'use strict';
-const MF_BUILD=351;
+const MF_BUILD=352;
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 {const b=$('#buildNumber');if(b)b.textContent='رقم النسخة · Build '+MF_BUILD}
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -7937,30 +7937,7 @@ function viewHome(){const done=Object.keys(state.done).length;const due=srsDueCo
  /* CTA follows the learner, not the brochure: review first when due,
     then continue where they stopped; placement only for newcomers
     (or as secondary for someone who played but never placed). */
- const cta=due
-  ?`<a class="btn gold big" href="#/review">ابدأ المراجعة (${due} بطاقة)</a>
-   ${nxt?`<a class="btn glass big" href="#/lesson/${nxt.lv}/${nxt.u.id}">كمّل ${nxt.lv} · وحدة ${nxt.u.id}</a>`:`<a class="btn glass big" href="#/dashboard">لوحة تقدمي</a>`}`
-  :done&&nxt
-  ?`<a class="btn gold big" href="#/lesson/${nxt.lv}/${nxt.u.id}">كمّل من حيث وقفت: ${nxt.lv} · وحدة ${nxt.u.id}</a>
-   <a class="btn glass big" href="#/dashboard">لوحة تقدمي</a>`
-  :done
-  ?`<a class="btn gold big" href="#/dashboard">لوحة تقدمي</a>
-   <a class="btn glass big" href="#/exams">امتحانات الأقسام</a>`
-  :state.placement
-  ?`<a class="btn gold big" href="#/lesson/${nxt.lv}/${nxt.u.id}">ابدأ من مستواك ${nxt.lv} · وحدة ${nxt.u.id}</a>
-   <a class="btn glass big" href="#/levels">تصفح المستويات</a>`
-  :returning
-  ?`<a class="btn gold big" href="#/lesson/${nxt.lv}/${nxt.u.id}">ابدأ أول درس</a>
-   <a class="btn glass big" href="#/placement">اعرف مستواك الحقيقي</a>`
-  :`<a class="btn gold big" href="#/placement">اعرف مستواك الحقيقي</a>
-   <a class="btn glass big" href="#/lesson/A1/1">جرّب أول درس</a>`;
  const enHome=siteLang==='en';
- const streakTxt=enHome?(streak===1?'1 day':streak+' days'):(streak===1?'يوم واحد':streak===2?'يومين':streak<=10?streak+' أيام':streak+' يوم');
- const nextParts=[];
- if(streak)nextParts.push(enHome?`${icon('flame')} Your streak: ${streakTxt}${state.lastDay===today()?' — done for today':' — study today so you do not lose it'}`:`${icon('flame')} سلسلتك ${streakTxt}${state.lastDay===today()?' وكمّلت النهاردة':' — ذاكر النهاردة عشان ما تقعش'}`);
- if(due)nextParts.push(`عندك ${due} بطاقة مراجعة مستحقة النهاردة`);
- else if(done)nextParts.push(`خلّصت ${done} من 72 وحدة`);
- else if(state.placement)nextParts.push(`مستواك المقترح ${state.placement}`);
  const welcomeName=(()=>{try{const u=window.MF_AUTH&&MF_AUTH.user&&MF_AUTH.user();if(u&&u.displayName)return u.displayName;return localStorage.getItem('mf.signedIn')==='1'?(localStorage.getItem('mf.displayName')||''):''}catch(e){return ''}})();
  main.innerHTML=`
  <section class="phero">
@@ -7969,8 +7946,10 @@ function viewHome(){const done=Object.keys(state.done).length;const due=srsDueCo
   <div class="phero-in">
    <h1>${enHome?(welcomeName?`Welcome, ${esc(welcomeName)},<br>to <span class="phero-brand" dir="ltr">MF</span> — learn French`:'Welcome to <span class="phero-brand" dir="ltr">MF</span><br>learn French'):(welcomeName?`مرحبًا بك ${esc(welcomeName)}<br>في <span class="phero-brand" dir="ltr">MF</span> لتعلم اللغة الفرنسية`:'مرحبًا بك في <span class="phero-brand" dir="ltr">MF</span><br>لتعلم اللغة الفرنسية')}</h1>
    <p class="phero-sub">${enHome?'A complete curriculum based on the European CEFR framework.':'منهج كامل على إطار CEFR الأوروبي.'}</p>
-   <div class="hero-cta">${cta}</div>
-   ${returning&&nextParts.length?`<p class="phero-next">${enHome?'Welcome back —':'أهلًا بيك من جديد —'} ${nextParts.join(' · ')}.</p>`:''}
+   <div class="hero-stats">
+    <div class="hero-stat"><span class="hero-stat-icon flame">${icon('flame')}</span><strong>${streak}</strong><span>${enHome?(streak===1?'day streak':'day streak'):(streak===1?'يوم متتالي':streak===2?'يومين متتاليين':'يوم متتالي')}</span></div>
+    <div class="hero-stat"><span class="hero-stat-icon points">${icon('star')}</span><strong>${state.xp}</strong><span>${enHome?'points':'نقطة'}</span></div>
+   </div>
   </div>
  </section>
  <section class="block">
