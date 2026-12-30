@@ -1,5 +1,5 @@
 'use strict';
-const MF_BUILD=354;
+const MF_BUILD=355;
 /* Stage 353: rank tiers by points — spaced so each step takes real
    study (a unit is 50 XP): neither instant nor out of reach. */
 const RANKS=[[0,'برونزي','Bronze','#cd7f32'],[250,'فضي','Silver','#c7d0dc'],[700,'ذهبي','Gold','#f3c96b'],[1400,'بلاتيني','Platinum','#7ee0d2'],[2400,'ماسي','Diamond','#7ecbff'],[3800,'خبير','Expert','#b18cff'],[5500,'أسطوري','Legendary','#ff6ec7']];
