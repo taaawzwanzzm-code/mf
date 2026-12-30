@@ -66,3 +66,25 @@ const rubricHTML=(lv,kind)=>{const r=PRODUCTION_RUBRICS[lv];if(!r)return'';
 
 ### Future stages
 Add a dated section here for every later stage that creates or rewrites French/Arabic learning content, with unchecked boxes until a human reviewer signs it off.
+
+## Stage 328 — P5 literal completion (2026-12-30)
+
+Status: [ ] human review pending
+
+### Item 19 — external openly licensed Arabic glosses
+- [ ] `data/arabic-glosses.js`: 4,587 frequent French forms (from the 20,000 most frequent Lexique 3.83 forms) with Arabic glosses by part of speech, derived from English Wiktionary translation tables via kaikki.org/Wiktextract (CC BY-SA 4.0 + GFDL; 961 forms) and Open Multilingual Wordnet — WOLF French (CeCILL-C) joined to Arabic WordNet (CC BY-SA 3.0) by shared synset. Reviewer should spot-check homographs and verb senses; MF curriculum Arabic takes priority in the UI and entries without Arabic are labelled “لا يوجد معنى عربي بعد”.
+- [ ] New Arabic UI/credits wording in `js/app.js` and 5 English translations in `data/en2.js`.
+
+### Item 20 — full C2 writing model
+- [ ] C2 writing model in `data/exam78.js` replaced with a full original 806-word model (labelled “نموذج كامل 806 كلمة”), replacing the condensed model. Full text is in that file for review. Rubrics and teacher-limit note from stage 327 unchanged.
+
+### Item 21 — verification report (stage 328)
+Verified automatically/locally:
+- Audio: 19,099 MP3 files present, 0 zero-byte (548,635,461 bytes total). This does not prove every clip pronounces the intended words; human listening to all clips remains unverified.
+- Live site before publish: build 327, homepage 200, `firestore.rules` and `HUMAN-REVIEW.md` return 404.
+- Code paths inspected: Google Identity Services button + signInWithPopup fallback (`js/auth.js`), progress sync merge/save-on-hide, speech recognition `fr-FR` with up to 5 alternatives and typed fallback (`js/app.js`).
+- Dictionary/C2 model checked in a local Chromium/Playwright run at phone size (see stage report).
+Not verified (needs real account/devices, cannot be claimed from here):
+- Real Google sign-in with a real account, progress appearing on a second device, second-account isolation on one device, published Firestore rules matching the repo file.
+- Speech-recognition accuracy and microphone behaviour on real Android and iPhone; real-device audio playback (including iOS sprite Range behaviour).
+- Human listening review of all audio and human French/Arabic review of items above.

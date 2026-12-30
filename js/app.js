@@ -1,5 +1,5 @@
 'use strict';
-const MF_BUILD=327;
+const MF_BUILD=328;
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 /* Arabic text with French verb endings (-er/-ir/-re): isolate LTR so
@@ -648,7 +648,7 @@ let muted=store.get('muted',false)===true;
    audio map ≈1.9MB) loads after first paint / on demand, not upfront.
    The service worker still precaches it in the background for offline. */
 const MF_LAZY={en2:'data/en2.js',audio:'data/audio-map.js',extra:'data/extra.js',culture:'data/culture.js',rc:'data/reading-comp.js',
- libA:'data/library-a.js',libX:'data/library-extra.js',slang:'data/slang.js',libB:'data/library-b.js',libC:'data/library-c.js',lib31a:'data/library31-a.js',lib31b:'data/library31-b.js',lib51:'data/library51.js',lib73:'data/library73.js',practice:'data/practice31.js',foundA:'data/found35-a.js',foundB:'data/found35-b.js',foundC:'data/found35-c.js',deepA1:'data/deep-a1.js',deepA2:'data/deep-a2.js',deepB1:'data/deep-b1.js',deepB2:'data/deep-b2.js',deepC1:'data/deep-c1.js',deepC2:'data/deep-c2.js',freedict:'data/free-dict.js',gram75:'data/gram75.js',exam78:'data/exam78.js',tasks84:'data/tasks84.js',hours110:'data/hours110.js',lib110:'data/library110.js',curricula:'data/curricula114.js',conv209:'data/conv209.js',bigdict:'data/bigdict/index.js'};
+ libA:'data/library-a.js',libX:'data/library-extra.js',slang:'data/slang.js',libB:'data/library-b.js',libC:'data/library-c.js',lib31a:'data/library31-a.js',lib31b:'data/library31-b.js',lib51:'data/library51.js',lib73:'data/library73.js',practice:'data/practice31.js',foundA:'data/found35-a.js',foundB:'data/found35-b.js',foundC:'data/found35-c.js',deepA1:'data/deep-a1.js',deepA2:'data/deep-a2.js',deepB1:'data/deep-b1.js',deepB2:'data/deep-b2.js',deepC1:'data/deep-c1.js',deepC2:'data/deep-c2.js',freedict:'data/free-dict.js',gram75:'data/gram75.js',exam78:'data/exam78.js',tasks84:'data/tasks84.js',hours110:'data/hours110.js',lib110:'data/library110.js',curricula:'data/curricula114.js',conv209:'data/conv209.js',bigdict:'data/bigdict/index.js',argloss:'data/arabic-glosses.js'};
 const _lazyDone={},_lazyLoaded={};
 /* Stage 53 load safeguards: every dynamic script gets a 20s timeout and
    one retry; failure resolves false (never hangs, never loops) and the
@@ -3462,7 +3462,7 @@ async function bigDictSearch(q){
  return{rows:deduped.slice(0,30),total,partial};
 }
 function viewVocab(initialQ){main.innerHTML=`<h2 class="title">${icon('book','section-icon')} المفردات والقاموس</h2>
- <p class="muted">دوّر بالفرنساوي أو العربي في كلمات المنهج بالعربي والصوت، وبالفرنساوي في قاموس كبير فيه 2,111,644 صيغة ومدخل فرنساوي. لو الكلمة من كلمات منهج MF أو الكلمات الأساسية الشائعة، معناها بالعربي بيظهر الأول في كارت القاموس الكبير؛ ولو لسه مالوش معنى عربي هنكتب ده صراحة قبل الشرح الفرنسي/الإنجليزي. البحث بيشتغل من غير همزات فرنساوي كمان (اكتب cafe تلاقي café).</p>
+ <p class="muted">دوّر بالفرنساوي أو العربي في كلمات المنهج بالعربي والصوت، وبالفرنساوي في قاموس كبير فيه 2,111,644 صيغة ومدخل فرنساوي. لو الكلمة من كلمات منهج MF معناها بالعربي بيظهر الأول، وبعده معاني عربية للكلمات الشائعة من مصادر مفتوحة مرخّصة (Wiktionary وArabic WordNet)؛ ولو لسه مالوش معنى عربي هنكتب «لا يوجد معنى عربي بعد» صراحة قبل الشرح الفرنسي/الإنجليزي. البحث بيشتغل من غير همزات فرنساوي كمان (اكتب cafe تلاقي café).</p>
  <div class="grid c2"><input id="dictQ" type="search" maxlength="80" placeholder="ابحث: café أو قهوة" aria-label="بحث في القاموس" value="${esc(initialQ||'')}">
  <select id="dictLv" aria-label="المستوى"><option value="">كل المستويات</option>${LEVELS.map(l=>`<option>${l}</option>`).join('')}</select></div>
  <p class="muted" id="dictCount" aria-live="polite">بيحمّل القاموس الكامل…</p><div class="vocab-list" id="dictBody"></div>
@@ -3507,7 +3507,20 @@ function viewVocab(initialQ){main.innerHTML=`<h2 class="title">${icon('book','se
     Entries outside that set are labelled honestly instead of
     presenting a French/English gloss as if it were Arabic. */
  let _bigArMap=null,_bigArKey='';
- const bigArabic=r=>{if(!dictLoaded)return null;
+ /* Stage328 P5-19: external openly licensed Arabic glosses for
+    frequent forms (data/arabic-glosses.js: Wiktionary/kaikki
+    CC BY-SA 4.0 + OMW Arabic WordNet CC BY-SA 3.0 / WOLF
+    CeCILL-C), used only when MF curriculum has no Arabic gloss.
+    Matched by form/lemma and part of speech. */
+ const bigExternalArabic=r=>{const g=window.MF_AR_GLOSSES;if(!g)return null;
+  const pos=/^(noun|N|name|NP|LocN)/.test(r.pos)?'n':/^(verb|V|flex-verb|LocV)/.test(r.pos)?'v'
+   :/^(adj|Adj|flex-adj|LocAdj)/.test(r.pos)?'a':/^(adv|Adv|LocAdv)/.test(r.pos)?'r':'x';
+  for(const k of [r.form,r.lemma]){if(!k)continue;
+   const e=g[k.toLowerCase().trim()];if(!e)continue;
+   const v=e[pos]||e.x||e.n||e.v||e.a||e.r;
+   if(v&&v.length)return{ar:v.join('، '),external:true}}
+  return null};
+ const bigArabic=r=>{if(!dictLoaded)return bigExternalArabic(r);
   const idx=dictIndex(),key=idx.words.length+'/'+idx.phrases.length;
   if(!_bigArMap||_bigArKey!==key){_bigArMap=new Map();_bigArKey=key;
    const put=(k,v)=>{const f=foldFr(k||'').trim();if(f&&v&&v.ar&&!_bigArMap.has(f))_bigArMap.set(f,v)};
@@ -3516,11 +3529,11 @@ function viewVocab(initialQ){main.innerHTML=`<h2 class="title">${icon('book','se
    idx.phrases.forEach(w=>put(w.fr,w))}
   return _bigArMap.get(foldFr(r.form).trim())
    ||(r.lemma?_bigArMap.get(foldFr(r.lemma).trim()):null)
-   ||_bigArMap.get(foldFr(r.form).replace(/^(le |la |les |un |une |des )/,''))||null};
+   ||_bigArMap.get(foldFr(r.form).replace(/^(le |la |les |un |une |des )/,''))||bigExternalArabic(r)};
  const bigCard=r=>{const lemmaIpa=r.lemma&&foldFr(r.lemma)!==foldFr(r.form);
   const arHit=bigArabic(r);
   const arHTML=!dictLoaded?'<p class="muted">بنحمّل المعنى العربي من كلمات المنهج…</p>'
-   :arHit?`<p class="vocab-ar">المعنى بالعربي: ${esc(arHit.ar)} <span class="muted">(من كلمات منهج MF${arHit.lv?' · '+esc(arHit.lv):''})</span></p>`
+   :arHit?`<p class="vocab-ar">المعنى بالعربي: ${esc(arHit.ar)} <span class="muted">(${arHit.external?'معنى عربي من مصدر مفتوح مرخّص':'من كلمات منهج MF'+(arHit.lv?' · '+esc(arHit.lv):'')})</span></p>`
    :'<p class="muted"><span class="pill">لا يوجد معنى عربي بعد</span> الشرح اللي تحت بالفرنسية/الإنجليزية بس.</p>';
   return `<article class="vocab-card"><div class="vocab-head"><span class="vocab-word fr" lang="fr">${esc(r.form)}</span>${r.pos?`<span class="pill" title="${esc(r.pos)}">${esc(BIG_POS_AR[r.pos]||r.pos)}</span>`:''}${r.ipa&&!lemmaIpa?`<span class="vocab-ipa fr" lang="fr">${esc(r.ipa)}</span>`:''}</div>${arHTML}${r.lemma?`<p class="muted">الصيغة الأساسية: <span class="fr" lang="fr">${esc(r.lemma)}</span>${lemmaIpa&&r.ipa?` <span class="vocab-ipa fr" lang="fr" title="نطق الصيغة الأساسية">${esc(r.ipa)}</span>`:''}</p>`:''}${r.glossClean?`<p class="vocab-exar" dir="auto">${esc(r.glossClean)}</p>`:''}<div class="vocab-audio"><span class="va-label">الكلمة</span>${speakBtn(r.form)}</div></article>`};
  const renderBig=q=>{const token=++bigToken;const box=$('#dictBig');if(!box)return;
@@ -3546,6 +3559,7 @@ function viewVocab(initialQ){main.innerHTML=`<h2 class="title">${icon('book','se
  $('#dictMore').onclick=()=>{shown+=60;paint()};
  let deb;$('#dictQ').oninput=()=>{clearTimeout(deb);deb=setTimeout(render,120)};
  $('#dictLv').onchange=render;
+ loadLazy('argloss').then(()=>{if($('#dictQ')&&$('#dictQ').value.trim())render()});
  if(dictDataReady())render();
  else ensureDictData().then(()=>{dictLoaded=true;if($('#dictQ'))render()})}
 /* ===== build256 search audit: grammar + library ranking =====
@@ -6845,7 +6859,7 @@ function viewCredits(){main.innerHTML=`<div class="card narrow-card credits-card
  <tr><td>الصوت الفرنسي — المتحدث الثاني في الحوارات</td><td>Piper TTS — صوت fr_FR-gilles (CSS10 / LibriVox، قراءة Gilles G. Le Blanc)</td><td>CC0 (بيانات الصوت)</td></tr>
  <tr><td>محرك توليد الصوت</td><td>Piper (استُخدم محليًا لتوليد الملفات، ولا يُشحن مع الموقع)</td><td>MIT</td></tr>
  <tr><td>قاموس النطق الحر (70,000 صيغة فرنسية)</td><td>Lexique 3.83 — New, Pallier, Brysbaert &amp; Ferrand (lexique.org)، قائمة مشتقة من أكثر الصيغ تكرارًا</td><td>CC BY-SA 4.0</td></tr>
- <tr><td>القاموس الكبير (2,111,644 صيغة ومدخل فرنساوي)</td><td>ويكشنري الفرنسي Wiktionnaire ومساهموه، واستخراج kaikki.org/wiktextract من Wiktionary، وLexique 3.83 — قائمة مشتقة ومدمجة. المعاني العربية اللي بتظهر أولًا في كروته مأخوذة من مفردات منهج MF الأصلية والكلمات الأساسية الشائعة، والمدخل اللي مالوش معنى عربي موسوم بكده صراحة</td><td>CC BY-SA 4.0 للبيانات المشتقة؛ المعاني العربية أصلية</td></tr>
+ <tr><td>القاموس الكبير (2,111,644 صيغة ومدخل فرنساوي)</td><td>ويكشنري الفرنسي Wiktionnaire ومساهموه، واستخراج kaikki.org/wiktextract من Wiktionary، وLexique 3.83 — قائمة مشتقة ومدمجة. المعاني العربية اللي بتظهر أولًا في كروته مأخوذة من مفردات منهج MF الأصلية، وبعدها معانٍ عربية لأشهر الصيغ الفرنسية مشتقة من جداول ترجمة Wiktionary الإنجليزي عبر kaikki.org/Wiktextract ومن Open Multilingual Wordnet (WOLF الفرنسي وArabic WordNet)، والمدخل اللي مالوش معنى عربي موسوم «لا يوجد معنى عربي بعد» صراحة</td><td>CC BY-SA 4.0 للبيانات المشتقة ومعاني Wiktionary العربية؛ Arabic WordNet CC BY-SA 3.0 وWOLF CeCILL-C؛ معاني MF العربية أصلية</td></tr>
  <tr><td>تصحيح الكتابة عند الضغط على الزرار</td><td>LanguageTool (languagetool.org) — خدمة خارجية مجانية</td><td>خدمة خارجية</td></tr>
  <tr><td>إحصائيات الزيارة</td><td>Google Analytics — خدمة خارجية مجانية</td><td>خدمة خارجية</td></tr>
  <tr><td>خط Playfair Display (الشهادة)</td><td>Google Fonts</td><td>SIL Open Font License</td></tr>
