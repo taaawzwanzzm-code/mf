@@ -1,5 +1,5 @@
 'use strict';
-const MF_BUILD=364;
+const MF_BUILD=365;
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 {const b=$('#buildNumber');if(b)b.textContent='رقم النسخة · Build '+MF_BUILD}
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -5741,12 +5741,15 @@ function viewReview(){const q=srsTodayQueue(),heldNew=q.heldNew,due=q.due;
  onRouteCleanup(()=>document.removeEventListener('keydown',keyHandler))}
 function viewGames(){let level=state.placement||'A1';
  main.innerHTML=`<h2 class="title">${icon('game','section-icon')} الألعاب</h2>
- <p class="muted">خمس ألعاب مفردات بصوت فرنسي مولّد. اختر مستواك وابدأ أي لعبة.</p>
+ <p class="muted">ست ألعاب مفردات بصوت فرنسي مولّد. اختر مستواك وابدأ أي لعبة.</p>
  <p class="muted" id="gameXpStatus" role="status">${gameXpStatusText()}</p>
  <div class="filter-pills" role="group" aria-label="مستوى الألعاب">
  ${LEVELS.map(l=>`<button type="button" data-game-lv="${l}" aria-pressed="${l===level}">${l}</button>`).join('')}
  </div>
- <div class="card"><h3>${icon('game','section-icon')} لعبة الذاكرة: طابق الكلمة بمعناها</h3>
+ <div class="card catch-card"><div class="catch-head"><img src="assets/logo-mf-book-xs.png?v=${MF_BUILD}" alt="MF" width="44" height="50"><div><h3>مغامرة باريس: صيّاد الكلمات</h3><p class="muted">الكلمات الفرنسية نازلة من السما! حرّك السلّة واصطاد الكلمة اللي معناها مكتوب فوق، وسيب الغلط يقع. عندك 3 قلوب و60 ثانية، وكل صيدة صح ورا التانية بتزوّد الكومبو. <span id="catchBest"></span></p></div></div>
+ <div id="catchMeta"></div>
+ <button class="btn gold" id="catchBtn">ابدأ المغامرة</button><div id="catchBox"></div></div>
+ <div class="card" style="margin-top:1rem"><h3>${icon('game','section-icon')} لعبة الذاكرة: طابق الكلمة بمعناها</h3>
  <p class="muted">النقاط: <strong id="memScore">0</strong>/6 · أخطاء: <strong id="memMiss">0</strong> (كل خطأ ينقّص XP الفوز)</p>
  <div id="memGrid"></div>
  <p><button class="btn small ghost" id="memRestart">لعبة جديدة</button></p></div>
@@ -5814,6 +5817,187 @@ function viewGames(){let level=state.placement||'A1';
      if(score===6)addGameXP(Math.max(10,30-4*miss),'للفوز في لعبة الذاكرة','كسبت لعبة الذاكرة!')}
     else{lock=true;miss++;$('#memMiss').textContent=miss;beep(false);setTimeout(()=>{[a,b].forEach(x=>{x.textContent='؟';
       x.setAttribute('aria-label',memClosed(+x.dataset.i))});lock=false},800)}}})};
+ /* Stage 365: Paris Word Catcher — a real arcade game (falling-word
+    catcher template, original code/art, no external assets). Catch
+    the French word matching the Arabic meaning shown; wrong catches
+    and missed targets cost a heart. 60s, combo multiplier, speed
+    ramps, best score per level, XP through the capped game ledger. */
+ let catchRAF=0,catchState=null;
+ const stopCatcher=()=>{if(catchRAF)cancelAnimationFrame(catchRAF);catchRAF=0;catchState=null};
+ onRouteCleanup(stopCatcher);
+ let catchStage=Math.min(5,Math.max(1,+store.get('catchStage',1)||1));
+ const CATCH_RANKS=[[0,'مبتدئ','Beginner'],[100,'صيّاد كلمات','Word Hunter'],[250,'محترف','Pro'],[450,'بطل باريس','Paris Champion'],[700,'أسطورة MF','MF Legend']];
+ const CATCH_MISSIONS=[['catch10','اصطد 10 كلمات صح','Catch 10 correct words'],['combo3','وصّل الكومبو ل×3','Reach a ×3 combo'],['score200','اجمع 200 نقطة','Score 200 points'],['noheart','اصطد 5 كلمات من غير ما تخسر قلب','Catch 5 words without losing a heart']];
+ const catchBestVal=()=>{const gb=store.get('gameBest',{});return gb&&typeof gb==='object'?+gb['catch-'+level]||0:0};
+ const showCatchBest=()=>{const el=$('#catchBest'),meta=$('#catchMeta');if(!el||!meta)return;
+  const en=siteLang==='en',best=catchBestVal();
+  el.textContent=best>0?(en?`Your best in ${level}: ${best}.`:`أحسن نتيجة ليك في ${level}: ${best}.`):'';
+  let ri=0;CATCH_RANKS.forEach((r,i)=>{if(best>=r[0])ri=i});
+  const rank=CATCH_RANKS[ri],next=CATCH_RANKS[ri+1];
+  const pct=next?Math.min(100,Math.round((best-rank[0])/(next[0]-rank[0])*100)):100;
+  const done=store.get('catchMissions',{})||{};
+  const unlocked=st=>best>=[0,0,100,250,450,700][st];
+  if(!unlocked(catchStage))catchStage=1;
+  meta.innerHTML=`<p class="catch-rank">${icon('trophy')} ${en?'Your rank':'تصنيفك'}: <strong>${en?rank[2]:rank[1]}</strong>${next?` <span class="muted">(${en?`${next[0]-best} points to ${next[2]}`:`فاضل ${next[0]-best} نقطة على ${next[1]}`})</span>`:''}</p>
+  <div class="catch-progress" role="progressbar" aria-valuenow="${pct}" aria-valuemin="0" aria-valuemax="100"><span style="width:${pct}%"></span></div>
+  <div class="filter-pills catch-stages" role="group" aria-label="${en?'Game stage':'مرحلة اللعبة'}">${[1,2,3,4,5].map(st=>`<button type="button" data-catch-stage="${st}" aria-pressed="${st===catchStage}" ${unlocked(st)?'':'disabled'}>${en?'Stage':'مرحلة'} ${st}${unlocked(st)?'':(en?' (locked)':' (مقفولة)')}</button>`).join('')}</div>
+  <p class="muted catch-lock-note">${en?'Stages unlock with your best score: 100 / 250 / 450 / 700. Higher stages are faster, with wind sway and golden words.':'المراحل بتتفتح بأحسن نتيجة: 100 / 250 / 450 / 700. المراحل الأعلى أسرع، وفيها هوا بيحرّك الكلمات وكلمات ذهبية.'}</p>
+  <ul class="catch-missions">${CATCH_MISSIONS.map(m=>{const d=!!done[level+'-'+m[0]];
+   return `<li class="${d?'done':''}">${icon(d?'check':'target')} ${en?m[2]:m[1]}${d?(en?' — done':' — خلصت'):''}</li>`}).join('')}</ul>`;
+  $$('[data-catch-stage]').forEach(b=>b.onclick=()=>{catchStage=+b.dataset.catchStage;
+   store.set('catchStage',catchStage);showCatchBest()})};
+ showCatchBest();
+ $('#catchBtn').onclick=()=>{if(!gameReady(12))return;stopCatcher();
+  const en=siteLang==='en',words=pool().filter(w=>w.base&&w.ar&&w.base.length<=16);
+  if(words.length<12){toast(en?'Words are still loading — try again in a moment':'كلمات المستوى ده لسه بتتحمّل — استنى لحظة وجرّب تاني');return}
+  const box=$('#catchBox');
+  box.innerHTML=`<div class="catch-hud" role="status">
+   <span>${en?'Score':'النقاط'} <strong id="catchScore">0</strong></span>
+   <span id="catchHearts" aria-label="${en?'Hearts':'القلوب'}"></span>
+   <span>${en?'Combo':'كومبو'} <strong id="catchCombo">×1</strong></span>
+   <span>${en?'Time':'الوقت'} <strong id="catchTime">60</strong></span>
+   <button type="button" class="btn small ghost" id="catchPause">${en?'Pause':'إيقاف مؤقت'}</button></div>
+  <p class="catch-target">${en?'Catch the word meaning:':'اصطاد الكلمة اللي معناها:'} <strong id="catchTarget"></strong>
+   <button type="button" class="btn small ghost" id="catchHear">${en?'Hear it':'اسمعها'}</button></p>
+  <canvas id="catchCanvas" width="720" height="480" tabindex="0" aria-label="${en?'Word catcher game. Move with mouse, touch, or arrow keys.':'لعبة صياد الكلمات. حرّك بالماوس أو اللمس أو الأسهم.'}"></canvas>
+  <p class="muted catch-hint">${en?'Drag on the game, or use ← → keys.':'اسحب صباعك على اللعبة، أو استخدم أسهم ← →.'}</p>
+  <div id="catchEnd"></div>`;
+  const cv=$('#catchCanvas'),ctx=cv.getContext('2d');
+  const G={score:0,lives:3,combo:0,comboMax:0,time:60,items:[],parts:[],basketX:360,tilt:0,shake:0,keys:{},paused:false,over:false,stage:catchStage,
+   spawnAt:0,last:performance.now(),target:null,flash:0,flashOk:true,caught:0,level};
+  catchState=G;
+  const newTarget=()=>{let w;do{w=sample(words,1)[0]}while(G.target&&w.base===G.target.base);
+   G.target=w;$('#catchTarget').textContent=en?(w.en||w.ar):w.ar};
+  newTarget();
+  $('#catchHear').onclick=()=>{if(G.target)speak(G.target.base,false,G.target.audio)};
+  const hearts=()=>{$('#catchHearts').innerHTML=[0,1,2].map(i=>
+   `<span class="catch-heart${i<G.lives?'':' lost'}">${icon('heart')}</span>`).join('')};
+  hearts();
+  const setBasket=clientX=>{const r=cv.getBoundingClientRect();
+   G.basketX=Math.max(55,Math.min(665,(clientX-r.left)/r.width*720))};
+  cv.addEventListener('pointermove',e=>{if(e.pointerType==='mouse'||e.buttons)setBasket(e.clientX)});
+  cv.addEventListener('pointerdown',e=>{setBasket(e.clientX);cv.focus()});
+  cv.addEventListener('keydown',e=>{if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();G.keys[e.key]=true}});
+  cv.addEventListener('keyup',e=>{G.keys[e.key]=false});
+  const pauseBtn=$('#catchPause');
+  const setPaused=v=>{if(G.over)return;G.paused=v;G.last=performance.now();
+   pauseBtn.textContent=v?(en?'Resume':'كمّل'):(en?'Pause':'إيقاف مؤقت')};
+  pauseBtn.onclick=()=>setPaused(!G.paused);
+  const onVis=()=>{if(document.hidden)setPaused(true)};
+  document.addEventListener('visibilitychange',onVis);
+  onRouteCleanup(()=>document.removeEventListener('visibilitychange',onVis));
+  const endGame=()=>{if(G.over)return;G.over=true;stopCatcher();
+   document.removeEventListener('visibilitychange',onVis);
+   const gb=store.get('gameBest',{}),best=(gb&&typeof gb==='object'&&!Array.isArray(gb))?gb:{};
+   const isBest=G.score>(best['catch-'+G.level]||0);
+   if(isBest){best['catch-'+G.level]=G.score;store.set('gameBest',best)}
+   showCatchBest();
+   $('#catchEnd').innerHTML=`<div class="card catch-end"><h3>${en?'Game over!':'خلصت اللعبة!'} ${G.score} ${en?'points':'نقطة'}</h3>
+    <p class="muted">${en?`You caught ${G.caught} correct words.`:`اصطدت ${G.caught} كلمة صح.`}${isBest?(en?' New best score!':' دي أحسن نتيجة ليك!'):''}</p>
+    <button type="button" class="btn gold" id="catchAgain">${en?'Play again':'العب تاني'}</button></div>`;
+   $('#catchAgain').onclick=()=>$('#catchBtn').click();
+   const md=store.get('catchMissions',{})||{};let newMissions=0;
+   const check=(id,ok)=>{const k=G.level+'-'+id;if(ok&&!md[k]){md[k]=1;newMissions++}};
+   check('catch10',G.caught>=10);check('combo3',G.comboMax>=3);
+   check('score200',G.score>=200);check('noheart',G.caught>=5&&G.lives===3);
+   if(newMissions){store.set('catchMissions',md);
+    toast(en?`Mission complete! +${newMissions*5} XP bonus`:`خلصت مهمة! +${newMissions*5} XP مكافأة`);
+    addGameXP(newMissions*5,en?'for game missions':'لمهمات اللعبة');showCatchBest()}
+   addGameXP(Math.min(30,Math.round(G.score/10)),en?'for Paris Word Catcher':'للعبة صيّاد الكلمات')};
+  const loseHeart=()=>{G.lives--;G.combo=0;G.shake=performance.now();hearts();beep(false);
+   G.flash=performance.now();G.flashOk=false;
+   if(G.lives<=0)endGame()};
+  const spawn=now=>{const correct=Math.random()<0.45;
+   let w=G.target;
+   if(!correct){do{w=sample(words,1)[0]}while(w.base===G.target.base||w.ar===G.target.ar)}
+   ctx.font='700 24px system-ui,sans-serif';
+   const tw=Math.min(230,ctx.measureText(w.fr).width+36);
+   G.items.push({w,x:20+Math.random()*(680-tw),y:-40,tw,correct,
+    gold:correct&&Math.random()<0.07,phase:Math.random()*6.28,
+    vy:(95+Math.random()*55+(60-G.time)*2.2)*(1+(G.stage-1)*0.22)})};
+  const draw=now=>{const W=720,H=480;ctx.save();if(now-G.shake<300)ctx.translate((Math.random()-.5)*10,(Math.random()-.5)*7);
+   const sky=ctx.createLinearGradient(0,0,0,H);
+   sky.addColorStop(0,'#101d42');sky.addColorStop(.65,'#27407c');sky.addColorStop(1,'#7a4a7e');
+   ctx.fillStyle=sky;ctx.fillRect(0,0,W,H);
+   ctx.fillStyle='rgba(255,255,255,.14)';
+   for(let i=0;i<5;i++){const cx2=((i*230+now/90)%860)-70,cy2=44+i*36;
+    ctx.beginPath();ctx.ellipse(cx2,cy2,52,15,0,0,7);ctx.ellipse(cx2+34,cy2+5,38,12,0,0,7);ctx.fill()}
+   ctx.fillStyle='rgba(255,255,255,.85)';
+   for(let i=0;i<46;i++){const sx=(i*167)%W,sy=(i*89)%250;
+    ctx.globalAlpha=.35+.55*Math.abs(Math.sin(now/900+i));ctx.fillRect(sx,sy,2.4,2.4)}
+   ctx.globalAlpha=1;
+   ctx.fillStyle='#f6e7b8';ctx.beginPath();ctx.arc(648,62,26,0,7);ctx.fill();
+   ctx.fillStyle='#101d42';ctx.beginPath();ctx.arc(636,54,23,0,7);ctx.fill();
+   /* Eiffel silhouette + Paris rooftops (original simple shapes) */
+   ctx.strokeStyle='rgba(10,16,38,.92)';ctx.lineWidth=7;ctx.lineCap='round';
+   ctx.beginPath();ctx.moveTo(96,430);ctx.quadraticCurveTo(118,300,132,196);
+   ctx.moveTo(196,430);ctx.quadraticCurveTo(174,300,160,196);
+   ctx.moveTo(132,196);ctx.lineTo(146,128);ctx.lineTo(160,196);
+   ctx.moveTo(146,128);ctx.lineTo(146,104);
+   ctx.moveTo(112,356);ctx.lineTo(180,356);ctx.moveTo(124,282);ctx.lineTo(168,282);
+   ctx.moveTo(104,430);ctx.quadraticCurveTo(146,386,188,430);ctx.stroke();
+   ctx.fillStyle='rgba(10,16,38,.92)';
+   const roofs=[[0,402,120],[210,414,150],[350,398,130],[470,418,140],[600,404,120]];
+   roofs.forEach(([x,y,w])=>{ctx.fillRect(x,y,w,H-y);
+    ctx.beginPath();ctx.moveTo(x-4,y);ctx.lineTo(x+w/2,y-26);ctx.lineTo(x+w+4,y);ctx.fill()});
+   ctx.fillStyle='rgba(255,205,110,.9)';
+   for(let i=0;i<26;i++)ctx.fillRect(16+(i*113)%680,414+(i*37)%48,5,7);
+   ctx.fillStyle='#0a1026';ctx.fillRect(0,452,W,28);
+   /* falling word pills */
+   ctx.textAlign='center';ctx.textBaseline='middle';
+   G.items.forEach(it=>{const x=it.x,y=it.y;
+    ctx.fillStyle=it.gold?'#ffd94d':'rgba(255,255,255,.96)';
+    ctx.beginPath();ctx.roundRect(x,y,it.tw,42,21);ctx.fill();
+    ctx.strokeStyle='rgba(201,162,39,.95)';ctx.lineWidth=2.5;ctx.stroke();
+    ctx.fillStyle='#14204a';ctx.font='700 23px system-ui,sans-serif';
+    ctx.fillText(it.w.fr,x+it.tw/2,y+22,it.tw-16)});
+   G.parts=G.parts.filter(pt=>pt.life>0);
+   G.parts.forEach(pt=>{pt.x+=pt.vx/60;pt.y+=pt.vy/60;pt.vy+=7;pt.life-=.025;
+    ctx.globalAlpha=Math.max(0,pt.life);ctx.fillStyle=pt.gold?'#ffd94d':'#7ee2a8';
+    ctx.beginPath();ctx.arc(pt.x,pt.y,3.4,0,7);ctx.fill()});
+   ctx.globalAlpha=1;
+   /* basket with MF mark */
+   const bx=G.basketX;
+   ctx.fillStyle='#c9a227';ctx.beginPath();
+   ctx.moveTo(bx-58,420);ctx.lineTo(bx+58,420);ctx.lineTo(bx+44,462);ctx.lineTo(bx-44,462);ctx.closePath();ctx.fill();
+   ctx.fillStyle='#a8841c';ctx.fillRect(bx-62,410,124,14);
+   ctx.fillStyle='#14204a';ctx.font='900 24px system-ui,sans-serif';
+   ctx.fillText('MF',bx,444);
+   if(now-G.flash<260){ctx.fillStyle=G.flashOk?'rgba(46,204,113,.20)':'rgba(231,76,60,.26)';
+    ctx.fillRect(0,0,W,H)}
+   if(G.paused){ctx.fillStyle='rgba(8,12,30,.62)';ctx.fillRect(0,0,W,H);
+    ctx.fillStyle='#fff';ctx.font='800 40px system-ui,sans-serif';
+    ctx.fillText(en?'Paused':'إيقاف مؤقت',W/2,H/2)}
+   ctx.restore()};
+  const tick=now=>{if(catchState!==G||G.over)return;
+   const dt=Math.min(.05,(now-G.last)/1000);G.last=now;
+   if(!G.paused){
+    G.time-=dt;
+    if(G.keys.ArrowLeft)G.basketX=Math.max(55,G.basketX-460*dt);
+    if(G.keys.ArrowRight)G.basketX=Math.min(665,G.basketX+460*dt);
+    if(now>=G.spawnAt){spawn(now);G.spawnAt=now+Math.max(300,920-(60-G.time)*9-(G.stage-1)*110)}
+    G.items=G.items.filter(it=>{it.y+=it.vy*dt;it.x+=Math.sin(now/420+it.phase)*(G.stage-1)*26*dt;it.x=Math.max(4,Math.min(712-it.tw,it.x));
+     const cx=it.x+it.tw/2;
+     if(it.y+42>=410&&it.y<452&&Math.abs(cx-G.basketX)<72){
+      if(it.w.base===G.target.base){G.combo++;G.caught++;
+       G.comboMax=Math.max(G.comboMax,Math.min(5,1+Math.floor(G.combo/4)));
+       const pts=10*Math.min(5,1+Math.floor(G.combo/4))+(it.gold?30:0);G.score+=pts;
+       if(it.gold)G.time=Math.min(75,G.time+3);
+       for(let i=0;i<16;i++)G.parts.push({x:cx,y:416,vx:(Math.random()-.5)*260,vy:-60-Math.random()*190,life:1,gold:it.gold});
+       $('#catchScore').textContent=G.score;
+       $('#catchCombo').textContent='×'+Math.min(5,1+Math.floor(G.combo/4));
+       G.flash=now;G.flashOk=true;beep(true);
+       speak(it.w.base,false,it.w.audio);newTarget()}
+      else if(!it.correct)loseHeart(); /* stale target pill: harmless */
+      return false}
+     if(it.y>492){if(it.w.base===G.target.base)loseHeart();return false}
+     return true});
+    $('#catchTime').textContent=Math.max(0,Math.ceil(G.time));
+    if(G.time<=0){draw(now);endGame();return}}
+   draw(now);
+   catchRAF=requestAnimationFrame(tick)};
+  catchRAF=requestAnimationFrame(tick);
+  cv.focus({preventScroll:true})};
  startMemory();
  $('#memRestart').onclick=()=>{if(gameReady(6))startMemory()};
  $$('[data-game-lv]').forEach(b=>b.onclick=async()=>{const lv=b.dataset.gameLv;level=lv;
@@ -5824,7 +6008,7 @@ function viewGames(){let level=state.placement||'A1';
   gamesLoading=true;
   $$('[data-game-lv]').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));
   $('#memGrid').innerHTML='<p class="muted">كلمات المستوى ده بتتحمّل…</p>';
-  $('#listenBox').innerHTML='';$('#genderBox').innerHTML='';$('#speedBox').innerHTML='';
+  $('#listenBox').innerHTML='';$('#genderBox').innerHTML='';$('#speedBox').innerHTML='';stopCatcher();$('#catchBox').innerHTML='';showCatchBest();
   $('#dictBox').innerHTML='';showDictBest();
   const oks=await Promise.all([loadCore(lv),loadLazy('deep'+lv)]); /* chosen level core+deep */
   if(level!==lv||location.hash!=='#/games')return; /* round-18: rapid level taps raced */
@@ -7986,7 +8170,7 @@ function viewHome(){const done=Object.keys(state.done).length;const due=srsDueCo
       ['#/review','المراجعة الذكية','بطاقات قبل ما تنسى.','refresh'],
       ['#/conjugation','مدرب التصريف','30 فعلًا في 11 زمنًا بصوت مولّد.','repeat'],
       ['#/search','بحث وقاموس','دور على أي كلمة واسمعها.','search'],
-      ['#/games','ألعاب مفردات','ذاكرة وإملاء وتحدي سرعة.','game'],
+      ['#/games','ألعاب مفردات','صيّاد الكلمات وذاكرة وإملاء وتحدي سرعة.','game'],
       ['#/conversation','تدريب المحادثة','مواقف حقيقية خطوة بخطوة.','message']]
      .map(t=>`<a class="tool reveal" href="${t[0]}"><span class="tool-icon">${icon(t[3])}</span><h3>${t[1]}</h3><p>${t[2]}</p><span class="text-link">افتح ←</span></a>`).join('')}
   </div></section>

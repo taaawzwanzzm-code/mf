@@ -2399,3 +2399,29 @@ main>p>a[href="#/prea1"]{display:inline-flex;align-items:center;min-height:44px}
  .topbar .login-btn{padding:.42rem .55rem;font-size:.82rem;margin-inline-end:0}
  .top-actions{gap:.15rem}
 }
+
+/* Stage 365: Paris Word Catcher game */
+.catch-card{border:2px solid rgba(201,162,39,.55)}
+.catch-head{display:flex;gap:.9rem;align-items:flex-start}
+.catch-head img{flex:0 0 auto}
+.catch-head h3{margin:.1rem 0 .35rem}
+.catch-hud{display:flex;flex-wrap:wrap;gap:.6rem 1rem;align-items:center;margin:.9rem 0 .4rem;font-weight:700}
+.catch-hud .btn{margin-inline-start:auto}
+.catch-heart{display:inline-flex;color:#e5484d;vertical-align:middle}
+.catch-heart .icon{width:20px;height:20px}
+.catch-heart.lost{color:var(--muted,#8a93a6);opacity:.35}
+.catch-target{font-size:1.12rem;margin:.35rem 0 .6rem}
+.catch-target strong{color:var(--gold,#a8841c)}
+#catchCanvas{display:block;width:100%;height:auto;border-radius:16px;touch-action:none;outline-offset:3px;background:#101d42}
+.catch-hint{text-align:center;margin:.45rem 0 0}
+.catch-end{text-align:center;margin-top:.8rem}
+.catch-rank{margin:.7rem 0 .35rem}
+.catch-progress{height:10px;border-radius:99px;background:rgba(127,140,170,.25);overflow:hidden;margin-bottom:.7rem}
+.catch-progress span{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#c9a227,#ffd94d);transition:width .5s}
+.catch-stages{margin-bottom:.35rem}
+.catch-stages button:disabled{opacity:.45}
+.catch-lock-note{margin:.2rem 0 .5rem;font-size:.88rem}
+.catch-missions{list-style:none;padding:0;margin:.4rem 0 .9rem;display:grid;gap:.35rem}
+.catch-missions li{display:flex;gap:.45rem;align-items:center;font-weight:600}
+.catch-missions li.done{color:#1e9e5a}
+.catch-missions .icon{width:18px;height:18px;flex:0 0 auto}

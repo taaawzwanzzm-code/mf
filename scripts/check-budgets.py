@@ -137,7 +137,7 @@ KB = 1024
 CAPS = {  # path: max bytes
     "index.html": 45 * KB,
     "css/style.min.css": 128 * KB,  # build 177: 120.6 KB (gzip ~24 KB)
-    "js/app.min.js": 488 * KB,  # stage328 P5 external Arabic glosses lookup (+1KB over 487)
+    "js/app.min.js": 500 * KB,  # stage365 Paris Word Catcher game: missions/ranks/stages (+12KB over 488)
     "js/auth.min.js": 33 * KB,  # round-27: 30.5 KB after chat/verify/sync audit fixes; cap was already exceeded at build 245 (30.2 KB). Lazy-loaded, not precached.
     "data/meta.js": 25 * KB,
     "sw.js": 8 * KB,
