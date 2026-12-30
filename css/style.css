@@ -2083,8 +2083,7 @@ body.inner-page main{padding-top:.4rem}
  padding:clamp(1.1rem,3vw,1.8rem);flex-wrap:wrap}
  font-size:.85rem;font-weight:900;letter-spacing:.02em}
 @media(max-width:560px){
- .grad-home-icon{width:46px;height:46px}
- .grad-home-cta{width:100%;text-align:center;justify-content:center}}
+}
 
 /* Stage 152: audit fix — comfortable touch targets (Lighthouse target-size) */
 .footer .footer-col{gap:.35rem 1.15rem}
@@ -2355,7 +2354,6 @@ main{min-height:60vh}
 .beta-pill{display:inline-block;vertical-align:super;font-size:.58rem;font-weight:800;letter-spacing:.04em;color:var(--gold);border:1px solid color-mix(in srgb,var(--gold-bright) 55%,var(--line));border-radius:999px;padding:.05rem .38rem;margin-inline-start:.3rem}
 .reading-text{white-space:pre-line}
 
-/* Graduates chat/video safety: report/block always clear */
 
 /* a11y: progress-import file input was [hidden] inside its label —
    unreachable by keyboard. Visually hidden but focusable; the label

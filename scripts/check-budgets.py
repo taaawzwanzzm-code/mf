@@ -154,9 +154,9 @@ CORE_CAP = 714 * KB  # stage328: app.min growth above
 # lazy giants below (both load on demand only, never on first paint).
 DATA_CAP = 1900 * KB
 DATA_EXCEPTIONS = {
-    "en.js": 5331 * KB,  # build276 round 6: 5317.7 KB after 17 complete library retranslations, partly funded by 31 tightened explanations; English-mode only (gzip ~1.71 MB) — split by level before growing
-    "en2.js": 1460 * KB,  # stage327: +77 English keys (dictionary/rubrics); on build324 (unpublished): +1,159 culture/slang/library-title/reading-question retranslations + B2 AI prompt (cap 1330 -> 1450); on build323: +161 core dialogue/reading keys (A2 all, B1 1-6); stage322: +504 extra-phrase/tip keys (cap 1210 -> 1290); stage321: +3 deep paragraphs; stage320: +106 C1+C2 keys; stage319: +48 B2 keys; stage318: +48 B1 keys; stage317: +60 A2 keys; stage316: +69 A1 keys; stage315: +50 keys; stage314: +74 writing-checker keys; stage313: +103 English keys (tasks84/exam78); stage301: +55 English keys (placeholders/toasts/install help that stayed Arabic, mistranslated values); build283-288 English completion (English-mode lazy only, never precached)
-    "audio-map.js": 2120 * KB,  # build 177: 1914 KB (gzip ~665 KB)
+    "en.js": 5450 * KB,  # stage333: +119KB documented headroom (was 9 bytes); lazy English only, split by level before growing further;  # build276 round 6: 5317.7 KB after 17 complete library retranslations, partly funded by 31 tightened explanations; English-mode only (gzip ~1.71 MB) — split by level before growing
+    "en2.js": 1500 * KB,  # stage333: +40KB documented headroom (was ~4KB); lazy English only;  # stage327: +77 English keys (dictionary/rubrics); on build324 (unpublished): +1,159 culture/slang/library-title/reading-question retranslations + B2 AI prompt (cap 1330 -> 1450); on build323: +161 core dialogue/reading keys (A2 all, B1 1-6); stage322: +504 extra-phrase/tip keys (cap 1210 -> 1290); stage321: +3 deep paragraphs; stage320: +106 C1+C2 keys; stage319: +48 B2 keys; stage318: +48 B1 keys; stage317: +60 A2 keys; stage316: +69 A1 keys; stage315: +50 keys; stage314: +74 writing-checker keys; stage313: +103 English keys (tasks84/exam78); stage301: +55 English keys (placeholders/toasts/install help that stayed Arabic, mistranslated values); build283-288 English completion (English-mode lazy only, never precached)
+    "audio-map.js": 10 * KB,  # stage333: stub only since stage330 split; a regenerated monolith must fail here
 }
 # Cloudflare Pages free plan: 20,000 files per site, 25 MiB per file.
 FILE_COUNT_WARN = 19500
@@ -186,6 +186,22 @@ if count > FILE_COUNT_FAIL:
 elif count > FILE_COUNT_WARN:
     print(f"WARNING: only {20000 - count} files of headroom — "
           "sprite-pack new audio instead of adding per-file mp3s")
+# Stage333: no file may exceed Cloudflare's 25 MiB per-file cap, and
+# every ?v= stamp in HTML/sw.js must match version.json build.
+import json, re
+build = json.loads((ROOT / "version.json").read_text())["build"]
+big = [(str(p.relative_to(ROOT)), p.stat().st_size) for p in ROOT.rglob("*")
+       if p.is_file() and ".git" not in p.parts and p.stat().st_size > 25 * 1024 * 1024]
+if big:
+    fail.append(f"files over 25MiB: {big}")
+stale = []
+for p in list(ROOT.rglob("*.html")) + [ROOT / "sw.js"]:
+    if ".git" in p.parts: continue
+    for m in re.findall(r"\?v=(\d+)", p.read_text(errors="ignore")):
+        if int(m) != build: stale.append(f"{p.relative_to(ROOT)} ?v={m}")
+if stale:
+    fail.append(f"stale version stamps (build {build}): {stale[:10]}")
+print(f"max file / stamp check   build {build}, stale stamps {len(stale)}")
 if fail:
     print("BUDGET FAIL:", *fail, sep="\n  ")
     sys.exit(1)

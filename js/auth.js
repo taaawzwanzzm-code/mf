@@ -24,9 +24,7 @@ function isVerified(u){return isDev(u)||!!(publicProfile&&publicProfile.verified
 function displayName(){return (publicProfile&&publicProfile.name)
   ||(user&&user.displayName)||''}
 var CROWN='<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M3 8.5 7.2 12 12 5l4.8 7L21 8.5 19.4 18H4.6L3 8.5Zm1.8 11h14.4v2H4.8v-2Z"/></svg>';
-function devPillHTML(){return '<span class="dev-pill" title="مطوّر MF">'+CROWN+'<span>المطوّر</span></span>'}
 function devCrownHTML(){return '<span class="dev-crown" title="المطوّر">'+CROWN+'</span>'}
-function badgeHTML(u){return isVerified(u)?' <span class="verified-badge" title="حساب موثّق" aria-label="حساب موثّق"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#1d9bf0" d="M12 1.7l2.5 2 3.1-.5 1 3 3 1-.5 3.1 2 2.5-2 2.5.5 3.1-3 1-1 3-3.1-.5-2.5 2-2.5-2-3.1.5-1-3-3-1 .5-3.1-2-2.5 2-2.5-.5-3.1 3-1 1-3 3.1.5z"/><path fill="#fff" d="m10.6 15.6-3-3 1.4-1.4 1.6 1.6 4.4-4.4 1.4 1.4z"/></svg></span>':''}
 /* Stage 68: custom photo must win everywhere, instantly. It is cached
    on-device (keyed by uid) the moment it is set/loaded, so entry never
    flashes or falls back to the Google photo while Firestore loads. */

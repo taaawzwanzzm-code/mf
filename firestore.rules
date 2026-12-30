@@ -49,7 +49,7 @@ service cloud.firestore {
       // Round-16: type/size caps (was whitelist-only — an owner could
       // store arbitrary-typed/oversized fields in their private doc).
       // Caps sit above every client write: name<=200 (Google names),
-      // photo<=500000 (192px crop is far smaller; public cap is 200000),
+      // photo<=200000 (stage333: aligned with public cap; 192px crop is far smaller),
       // progress is the 5 SYNC_KEYS string map.
       allow create, update: if isOwner(uid)
         && request.resource.data.keys()
@@ -59,7 +59,7 @@ service cloud.firestore {
         && request.resource.data.get('email', '') is string
         && request.resource.data.get('email', '').size() <= 254
         && photoOk(request.resource.data.get('photo', ''))
-        && request.resource.data.get('photo', '').size() <= 500000
+        && request.resource.data.get('photo', '').size() <= 200000
         && request.resource.data.get('progress', {}) is map
         && request.resource.data.get('progress', {}).keys().hasOnly(
              ['mf.state', 'mf.pron', 'mf.gameBest', 'mf.srsDone',
@@ -116,7 +116,7 @@ service cloud.firestore {
           && request.resource.data.get('name', '') is string
           && request.resource.data.get('name', '').size() <= 200
           && photoOk(request.resource.data.get('photo', ''))
-          && request.resource.data.get('photo', '').size() <= 500000
+          && request.resource.data.get('photo', '').size() <= 200000
           && request.resource.data.get('status', '') in ['pending', 'approved', 'rejected']
           && notFuture(request.resource.data.get('createdAt', 0))
           && notFuture(request.resource.data.get('approvedAt', 0));
