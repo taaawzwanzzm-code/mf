@@ -1,6 +1,7 @@
 'use strict';
-const MF_BUILD=338;
+const MF_BUILD=339;
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+{const b=$('#buildNumber');if(b)b.textContent='رقم النسخة · Build '+MF_BUILD}
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 /* Arabic text with French verb endings (-er/-ir/-re): isolate LTR so
    the ending does not flip to "er-" in RTL rendering. */

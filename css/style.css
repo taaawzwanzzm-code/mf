@@ -347,6 +347,7 @@ details[open] summary{margin-bottom:.5rem}
 .footer-credit{flex-basis:100%;margin-top:.55rem;padding-top:.6rem;border-top:1px solid var(--line);
   text-align:center;font-family:Inter,system-ui,sans-serif;font-size:.78rem;letter-spacing:.04em;color:var(--muted)}
 .footer-credit strong{color:var(--ink);font-weight:700;font-size:.78rem}
+.footer-build{flex-basis:100%;grid-column:1/-1;width:100%;text-align:center;color:var(--muted);font-size:.76rem;font-weight:700;letter-spacing:.02em}
 
 /* Toast */
 .toast{position:fixed;bottom:1.2rem;inset-inline-start:50%;z-index:80;max-width:calc(100dvw - 2rem);
