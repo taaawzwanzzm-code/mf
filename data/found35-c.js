@@ -25,7 +25,7 @@ grammar:[
 ["Nous fûmes surpris par sa réponse.","اتفاجئنا من ردّه."],
 ["Elle naquit dans un petit village.","اتولدت في قرية صغيرة."]
 ],quiz:{q:"Dans un roman : « Ils ___ aussitôt sans se retourner. »",o:["partent","partirent","partiront"],a:1,why:"السرد الأدبي في الماضي بيستخدم passé simple، وpartirent هي صيغة ils، أما الباقي مضارع ومستقبل."}},
-{t:"L'accord du participe passé : cas difficiles",ta:"اتفاق اسم المفعول: الحالات الصعبة",ex:"مع avoir بنوافق اسم المفعول مع المفعول المباشر لو جه قبله، زي مع que أو الضمائر. في الأفعال الضميرية بنوافق لو الضمير نفسه مفعول مباشر، لكن لو فيه مفعول مباشر تاني بعد الفعل، ما فيش اتفاق.",examples:[
+{t:"L'accord du participe passé : cas difficiles",ta:"اتفاق اسم المفعول: الحالات الصعبة",ex:"مع avoir بنوافق اسم المفعول مع المفعول المباشر لو جه قبله، زي مع que أو الضمائر. في الأفعال الضميرية بنوافق لو الضمير نفسه مفعول مباشر، لكن لو فيه مفعول مباشر تاني بعد الفعل، ما فيش اتفاق. ولو الضمير مفعول غير مباشر (se téléphoner, se parler) ما فيش اتفاق: elles se sont téléphoné. وفيه أفعال ثابتة زي se rendre compte: elle s'est rendu compte.",examples:[
 ["Les lettres que j'ai écrites sont sur la table.","الجوابات اللي كتبتها على الترابيزة."],
 ["Elles se sont levées tôt ce matin.","هما قاموا بدري النهاردة الصبح."],
 ["Elle s'est lavé les mains.","هي غسلت إيديها."]

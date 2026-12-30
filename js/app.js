@@ -1,5 +1,5 @@
 'use strict';
-const MF_BUILD=368;
+const MF_BUILD=369;
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 {const b=$('#buildNumber');if(b)b.textContent='رقم النسخة · Build '+MF_BUILD}
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -87,7 +87,7 @@ function cleanState(v){const o=(v&&typeof v==='object'&&!Array.isArray(v))?v:{};
  const tests={};Object.entries(obj(o.tests)).forEach(([k,val])=>{if(/^(exam-(A1|A2|B1|B2|C1|C2)|sec-(A1|A2|B1|B2|C1|C2)-(vocab|grammar|listening|reading|mixed|conjugation)|(A1|A2|B1|B2|C1|C2)-(1[0-2]|[1-9])|placement)$/.test(k))tests[k]=num(val,0,100)});
  const gates={};LEVELS.forEach(l=>{if(typeof obj(o.gates)[l]==='boolean')gates[l]=o.gates[l]});
  const certificates={};LEVELS.forEach(l=>{const c=obj(obj(o.certificates)[l]);
-  if(Number.isFinite(+c.pct)&&+c.pct>=50)certificates[l]={pct:Math.round(num(c.pct,0,100)),
+  if(Number.isFinite(+c.pct)&&+c.pct>=70)certificates[l]= /* stage369: imported/synced certificates must meet the same 70% gate */{pct:Math.round(num(c.pct,0,100)),
    date:dateOk(c.date)&&c.date<=today()?c.date:today(),
    name:typeof c.name==='string'?c.name.replace(/[\u0000-\u001f\u007f]/g,' ').slice(0,60):'',
    /* when the printed name was last edited (sync merge picks the
@@ -1174,7 +1174,7 @@ function exerciseHTML(ex,i){const order=ex.options?shuffle(ex.options.map((o,j)=
  const disp=ex.options||null;
  return `<div class="exercise" data-ex="${i}"${order?` data-optid="${_reg(order)}"`:''}>${ex.skill&&SKILLS[ex.skill]?`<p class="skill-tag">${icon(SKILLS[ex.skill][1])} ${SKILLS[ex.skill][0]}${ex.lv?' · '+ex.lv:''}</p>`:''}
  ${ex.passage?`<div class="passage fr" lang="fr">${esc(ex.passage)}</div>`:''}
- ${ex.doc?`<div class="passage doc-player" style="text-align:start" data-docid="${_reg({lines:ex.doc,audio:ex.docAudio||[],plays:ex.docPlays||2})}"><p><strong>${icon('headphones')} ${ex.docKind==='long'?'وثيقة استماع طويلة':ex.docKind==='short'?'وثيقة استماع قصيرة':'وثيقة استماع كاملة'}${ex.docTitle?' — '+esc(ex.docTitle):''} (${ex.doc.length} جمل)</strong><br><span class="muted">زي DELF/DALF الحقيقي: هتسمع الوثيقة <strong>${(ex.docPlays||2)===1?'مرة واحدة بس':'مرتين بس'}</strong>، وبعدين تجاوب الأسئلة اللي تحتها. اقرا الأسئلة الأول قبل ما تشغّل.</span></p><p><button type="button" class="btn small gold doc-play">${icon('play')} اسمع الوثيقة (${(ex.docPlays||2)===1?'المرة الوحيدة':'المرة الأولى'})</button> <span class="muted doc-status" aria-live="polite"></span></p></div>`:''}
+ ${ex.doc?`<div class="passage doc-player" style="text-align:start" data-docid="${_reg({lines:ex.doc,audio:ex.docAudio||[],plays:ex.docPlays||2})}"><p><strong>${icon('headphones')} ${ex.docKind==='long'?'وثيقة استماع طويلة':ex.docKind==='short'?'وثيقة استماع قصيرة':'وثيقة استماع كاملة'} (${ex.doc.length} جمل)</strong><br><span class="muted">زي DELF/DALF الحقيقي: هتسمع الوثيقة <strong>${(ex.docPlays||2)===1?'مرة واحدة بس':'مرتين بس'}</strong>، وبعدين تجاوب الأسئلة اللي تحتها. اقرا الأسئلة الأول قبل ما تشغّل.</span></p><p><button type="button" class="btn small gold doc-play">${icon('play')} اسمع الوثيقة (${(ex.docPlays||2)===1?'المرة الوحيدة':'المرة الأولى'})</button> <span class="muted doc-status" aria-live="polite"></span></p></div>`:''}
  ${ex.docRef?`<p class="muted">${icon('headphones')} نفس وثيقة الاستماع اللي فوق${ex.docPlays===1?' (اتسمعت مرة واحدة بس)':''} — جاوب من اللي سمعته.</p>`:''}
  <p><strong>${i+1}.</strong> ${ex.q}</p>${(ex.audio||ex.audioText)?`<p>${audioCtl(`data-exaudio="${_reg({t:ex.audioText||'',a:ex.audio||''})}"`)}</p>`:''}
  ${ex.type==='input'?`<input class="ex-input" aria-label="إجابتك" placeholder="اكتب إجابتك بالفرنساوي"><p><button type="button" class="btn small ex-check">تحقق</button></p>`
@@ -1217,9 +1217,16 @@ function wireExercises(root,exercises,onDone,opts={}){let answered=0,correct=0,d
    next()}});
  const results=new Array(exercises.length).fill(null);
  const maybeDone=()=>{if(!done&&answered===exercises.length){done=true;onDone&&onDone(correct,exercises.length,results)}};
+ const foldTyped=v=>String(v).trim().toLowerCase().replace(/[’‘]/g,"'").replace(/œ/g,'oe').replace(/æ/g,'ae').replace(/[-']/g,' ').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/\s+/g,' ').replace(/^[.!?؟،,;:]+|[.!?؟،,;:]+$/g,'').trim();
  const finishAll=()=>{if(done)return; /* exam audit: a second submit
    rewrote "ما اتجاوبش عليها" feedback to "مش صح" — submit is final */
   correct=0;root.querySelectorAll('.exercise').forEach(el=>{const ex=exercises[+el.dataset.ex];
+   /* stage369: a typed answer edited after pressing check must be
+      scored as it stands now, never as the stale recorded value */
+   if(ex.type==='input'&&ex.accept){const inp0=el.querySelector('.ex-input');
+    if(inp0&&inp0.value.trim()){if(results[+el.dataset.ex]===null)answered++;
+     results[+el.dataset.ex]=ex.accept.map(foldTyped).includes(foldTyped(inp0.value))}
+    else{if(results[+el.dataset.ex]!==null)answered--;results[+el.dataset.ex]=null}}
    const was=results[+el.dataset.ex];
    if(was===null){results[+el.dataset.ex]=false;answered++}
    if(results[+el.dataset.ex])correct++;
@@ -1275,7 +1282,13 @@ function wireExercises(root,exercises,onDone,opts={}){let answered=0,correct=0,d
      inp.classList.add('selected');chk.textContent='اتسجلت ✓';
      opts.onProgress&&opts.onProgress(answered,exercises.length);return}
     inp.classList.add(ok?'right':'wrong');finish(ok)};
-   el.querySelector('.ex-input').addEventListener('keydown',e=>{if(e.key==='Enter')chk.click()})}});
+   const inpEl=el.querySelector('.ex-input');
+   inpEl.addEventListener('keydown',e=>{if(e.key==='Enter')chk.click()});
+   /* stage369: editing a recorded typed exam answer invalidates it
+      until it is checked again (submit also re-scores the current text) */
+   inpEl.addEventListener('input',()=>{if(opts.exam&&results[+el.dataset.ex]!==null){
+    results[+el.dataset.ex]=null;answered--;inpEl.classList.remove('selected');
+    chk.textContent='تحقق';opts.onProgress&&opts.onProgress(answered,exercises.length)}})}});
  return{finishAll,results,answered:()=>answered}}
 function generatedLessonExercises(lv,u){const v=u.vocab,ex=[];
  const mk=(q,options,answer,why,extra={})=>ex.push({q,options,answer,why,...extra});
@@ -1335,12 +1348,12 @@ function levelProgress(lv){const us=D[lv]?.units||[];if(!us.length)return 0;cons
    verified against data/*.js + data/deep-*.js (deep files load lazily, so the
    count is fixed here instead of flickering 180 → 900 after preload). */
 const LEVEL_META={
- A1:{icon:'flag',dur:'حوالي <bdi dir="ltr">100</bdi> ساعة تراكمية · هدف <bdi dir="ltr">1,000</bdi> كلمة',desc:'عرّف بنفسك، اطلب في المقهى، واتعامل في مواقف يومية بسيطة بثقة.'},
- A2:{icon:'compass',dur:'<bdi dir="ltr">250</bdi> ساعة تراكمية · هدف <bdi dir="ltr">2,000</bdi> كلمة',desc:'سافر واحجز واحكِ عن يومك وخططك بجمل واضحة ومترابطة.'},
- B1:{icon:'users',dur:'<bdi dir="ltr">400</bdi> ساعة تراكمية · هدف <bdi dir="ltr">3,000</bdi> كلمة',desc:'اشتغل وعبّر عن رأيك واحكِ تجاربك من غير ما تقف كتير.'},
- B2:{icon:'feather',dur:'<bdi dir="ltr">600</bdi> ساعة تراكمية · هدف <bdi dir="ltr">5,000</bdi> كلمة',desc:'ناقش وحلّل واكتب مقالات منظمة بطلاقة قريبة من أهل اللغة.'},
- C1:{icon:'grad',dur:'<bdi dir="ltr">800</bdi> ساعة تراكمية · هدف <bdi dir="ltr">8,000</bdi> كلمة',desc:'عبّر بدقة أكاديمية ومهنية، وافهم النصوص الصعبة بعمق.'},
- C2:{icon:'crown',dur:'<bdi dir="ltr">1000–1200</bdi> ساعة تراكمية · هدف <bdi dir="ltr">10,000+</bdi> كلمة',desc:'إتقان أسلوبي كامل: دقة وبلاغة وفهم لكل ظلال المعنى.'}};
+ A1:{icon:'flag',dur:'حوالي <bdi dir="ltr">100</bdi> ساعة تراكمية (تقدير MF) · هدف تقديري <bdi dir="ltr">1,000</bdi> كلمة',desc:'عرّف بنفسك، اطلب في المقهى، واتعامل في مواقف يومية بسيطة لو اللي قدامك بيتكلم ببطء وبيساعدك.'},
+ A2:{icon:'compass',dur:'<bdi dir="ltr">250</bdi> ساعة تراكمية (تقدير MF) · هدف تقديري <bdi dir="ltr">2,000</bdi> كلمة',desc:'اتعامل في مواقف يومية بسيطة زي الشراء والسفر، واحكِ عن يومك وخططك بجمل بسيطة.'},
+ B1:{icon:'users',dur:'<bdi dir="ltr">400</bdi> ساعة تراكمية (تقدير MF) · هدف تقديري <bdi dir="ltr">3,000</bdi> كلمة',desc:'افهم النقط الأساسية في كلام واضح عن موضوعات مألوفة، واحكِ تجاربك وعبّر عن رأيك بأسباب بسيطة.'},
+ B2:{icon:'feather',dur:'<bdi dir="ltr">600</bdi> ساعة تراكمية (تقدير MF) · هدف تقديري <bdi dir="ltr">5,000</bdi> كلمة',desc:'افهم الأفكار الرئيسية في نصوص معقدة، وناقش واكتب نصًا واضحًا مفصلًا وادعم رأيك بحجج.'},
+ C1:{icon:'grad',dur:'<bdi dir="ltr">800</bdi> ساعة تراكمية (تقدير MF) · هدف تقديري <bdi dir="ltr">8,000</bdi> كلمة',desc:'عبّر بدقة أكاديمية ومهنية، وافهم النصوص الصعبة بعمق.'},
+ C2:{icon:'crown',dur:'<bdi dir="ltr">1000–1200</bdi> ساعة تراكمية (تقدير MF) · هدف تقديري <bdi dir="ltr">10,000+</bdi> كلمة',desc:'افهم تقريبًا كل ما تسمعه وتقرأه، وعبّر بدقة وطلاقة عن فروق المعنى الدقيقة حتى في المواقف المعقدة.'}};
 const LEVEL_VOCAB={A1:1050,A2:1166,B1:1083,B2:2090,C1:3731,C2:2288};
 function segProgressHTML(lv){const done=D[lv].units.filter(u=>state.done[lv+'-'+u.id]).length;
  return `<div class="lc-progress"><div class="seg-progress" role="progressbar" aria-label="تقدم مستوى ${lv}: ${done} من 12 وحدة" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${levelProgress(lv)}">${D[lv].units.map(u=>`<i class="${state.done[lv+'-'+u.id]?'on':''}"></i>`).join('')}</div><span class="lc-pct">${levelProgress(lv)}%</span></div>`}
@@ -2015,7 +2028,7 @@ function viewPlacement(){
  $('#startP').onclick=()=>{
   const end=Date.now()+3e6;let timer=null,finished=false;
   const attempted=[],resultsAll=[],exDone=[];
-  let failed=0,li=0;
+  let failed=0,li=0,betweenLevels=false,timedOut=false;
   const finishTest=()=>{
    if(finished)return;finished=true;clearInterval(timer);
    const ex=exDone,c=resultsAll.filter(Boolean).length,t=ex.length;
@@ -2051,13 +2064,17 @@ function viewPlacement(){
    <p>نتيجتك في A1 لسه ما وصلتش للإتقان، فالأحسن تراجع الأساسيات الأول: الحروف والنطق والأرقام والتحية والتعارف في المستوى التمهيدي، وبعد امتحانه تدخل A1 وحدة 1 بثقة.</p>
    <p><a class="btn gold" href="#/prea1">ابدأ / راجع المستوى التمهيدي Pré-A1</a>
    <a class="btn ghost" href="#/level/A1">أكمل A1 على طول</a></p></div>`:''}
-   ${unattempted.length?`<p class="muted">المستويات ${unattempted.join('، ')} ما اتقاستش لأن الاختبار وقف بعد مستويين ما أتقنتهمش.</p>`:''}
+   ${unattempted.length?`<p class="muted">${timedOut?`المستويات ${unattempted.join('، ')} ما اتقاستش لأن الوقت خلص، ونتيجتك اتحسبت من المستويات اللي سلّمتها.`:`المستويات ${unattempted.join('، ')} ما اتقاستش لأن الاختبار وقف بعد مستويين ما أتقنتهمش.`}</p>`:''}
    <p class="muted">ابدأ من وحدة 1 في ${rec} وامشِ بالترتيب لحد 12، وبعدها امتحان المستوى ثم المستوى اللي بعده. نتيجتك اتسجلت في لوحتك، والإجابات الصح باينة فوق كل سؤال جاوبته للمراجعة.</p>
    <p><a class="btn gold" href="#/level/${rec}">افتح خطة ${rec} بالترتيب</a>
    <a class="btn ghost" href="#/plan/${rec}">اعمل خطة دراسة على قد وقتك</a></p></div>`;
    $('#qResult').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'});
    if(first)addXP(20,'لاختبار المستوى');else addPracticeXP(5,'لاختبار المستوى')};
   const runLevel=()=>{
+   /* stage369: expiry between levels finishes with the current
+      result instead of letting a new level start after time */
+   if(Date.now()>=end){timedOut=true;finishTest();return}
+   betweenLevels=false;
    const lv=LEVELS[li],ex=exAll.filter(e=>e.lv===lv);
    main.innerHTML=`<h2 class="title">${icon('target','section-icon')} اختبار تحديد المستوى — ${lv}</h2>
    <div class="exam-bar"><span id="pProgress">جاوبت 0 من ${ex.length} في ${lv}</span>
@@ -2077,6 +2094,7 @@ function viewPlacement(){
     const stop=failed>=2||li>=LEVELS.length||Date.now()>=end;
     const btn=$('#submitP');
     if(stop){btn.disabled=true;finishTest();return}
+    betweenLevels=true;
     btn.textContent=`كمّل لمستوى ${LEVELS[li]}`;
     btn.onclick=()=>runLevel();
     $('#qResult').innerHTML=`<div class="card"><p>خلصت مستوى ${lv}: ${c}/${t}. ${mastered?'أتقنته بمعيار الاختبار.':'لسه محتاج شغل.'} راجع إجاباتك فوق، وبعدين كمّل.</p></div>`;
@@ -2093,8 +2111,9 @@ function viewPlacement(){
   timer=setInterval(()=>{
    const left=Math.max(0,Math.ceil((end-Date.now())/1e3)),el=$('#pTimer');
    if(el)el.textContent=String(Math.floor(left/60)).padStart(2,'0')+':'+String(left%60).padStart(2,'0');
-   if(left<=0){clearInterval(timer);toast('خلص الوقت — اتسلّم الاختبار تلقائيًا');
-    if(window._placeWired)window._placeWired.finishAll()}},1000);
+   if(left<=0){clearInterval(timer);timedOut=true;toast('خلص الوقت — اتسلّم الاختبار تلقائيًا');
+    if(betweenLevels)finishTest();
+    else if(window._placeWired)window._placeWired.finishAll()}},1000);
   onRouteCleanup(()=>clearInterval(timer));
   runLevel()}}
 
@@ -2103,7 +2122,7 @@ function viewTest(lv,id){id=+id;const u=D[lv]?.units.find(x=>x.id===id);if(!u)re
     Now 6 grammar (unit pool first, topped from level), 2 typed recall,
     grammar minimum 50% on top of 70% overall. */
  const unitGram=shuffle((u.grammar.quiz||[]).slice());
- const levelGram=shuffle(D[lv].units.filter(x=>x.id!==id).flatMap(x=>x.grammar.quiz||[]));
+ const levelGram=shuffle(D[lv].units.filter(x=>x.id<id).flatMap(x=>x.grammar.quiz||[])); /* stage369: supplement only from previous units, never future ones; unit 1-2 honestly get fewer grammar questions and the 50% grammar gate scales with that count */
  const gram=[...unitGram,...levelGram].slice(0,6).map(q=>({q:`<span class="fr" lang="fr">${esc(q.q)}</span>`,options:q.o,answer:q.a,why:q.why,lv,skill:'grammar'}));
  const genderW=sample(u.vocab.filter(w=>w.gender==='مذكر'||w.gender==='مؤنث'),3);
  const gender=genderW.map(w=>{
@@ -2332,7 +2351,7 @@ function wireCertificate(root){
   const{lv,pct,name}=get(btn);saveName(lv,name);
   btn.disabled=true;const old=btn.innerHTML;btn.textContent='بنجهّز الشهادة…';
   let blob=null;
-  const text=`J'ai achevé le niveau ${lv} de français sur MF avec un résultat de ${pct} %.`;
+  const text=`J'ai réussi l'examen de fin de niveau ${lv} de français sur MF avec un résultat de ${pct} %.`;
   drawCertificate(lv,pct,name).then(async b=>{blob=b;
    const file=new File([blob],`MF-certificate-${lv}.png`,{type:'image/png'});
    if(navigator.canShare&&navigator.canShare({files:[file]}))
@@ -2404,8 +2423,8 @@ function viewExam(lv){if(!D[lv])return view404();
  main.innerHTML=`<div class="card"><h2 class="title">${icon('grad','section-icon')} امتحان نهاية مستوى ${lv}</h2>
  <p>محاكاة على نمط ${examName}: <strong>${ex.length} سؤال محسوب</strong> في مفردات وقواعد واستماع وقراءة وأسئلة متنوعة،
  و${docNote} أسئلة الاستماع والقراءة فهم وتفاصيل ومواقف، —
- وبعدها إنتاج كتابي وشفهي على صيغة ${examName} بتقييم ذاتي ومش داخلين في النسبة. بصراحة: دي محاكاة تدريبية أقصر من الامتحان الحقيقي — وثائقها أقصر، وقسما المفردات والقواعد تدريب MF مش ورقتين رسميتين، والكتابة والشفهي من غير مصحّح. الوقت: <strong>${minutes} دقيقة</strong>، ولما يخلص الامتحان هيتسلم لوحده.
- مافيش تصحيح فوري أثناء الامتحان — هتعرف الصح والغلط بعد التسليم بس، وتقدر تغيّر إجابتك قبل ما تسلّم. النجاح والشهادة في المحاكاة من 70% في المجموع، وبشرط ما تنزلش عن 20% في أي قسم من أقسام المهارات الأربعة (مفردات وقواعد واستماع وقراءة)، والأسئلة المتنوعة داخلة في المجموع، وبشرط حد أدنى لكل قسم. <strong>وبوابة الانتقال في MF هي نفس حد النجاح: 70% على الأقل</strong> عشان نرشّح لك المستوى اللي بعده.</p>
+ اللي بيتحسب في النسبة هنا هو المفردات والقواعد والاستماع والقراءة بس؛ وبعدها إنتاج كتابي وشفهي على صيغة ${examName} بتقييم ذاتي ومش داخلين في النسبة، لأن الكتابة والتحدث محتاجين مصحّح بشري. وخد بالك إن الامتحان الرسمي له صورتين حسب المستوى والمركز (DELF/DALF tout public للبالغين، وصور مدرسية/جامعية زي DELF Prim وJunior وScolaire وPRO)، فاتأكد من صورة الامتحان عند مركزك. بصراحة: دي محاكاة تدريبية أقصر من الامتحان الحقيقي — وثائقها أقصر، وقسما المفردات والقواعد تدريب MF مش ورقتين رسميتين، والكتابة والشفهي من غير مصحّح. الوقت: <strong>${minutes} دقيقة</strong>، ولما يخلص الامتحان هيتسلم لوحده.
+ مافيش تصحيح فوري أثناء الامتحان — هتعرف الصح والغلط بعد التسليم بس، وتقدر تغيّر إجابتك قبل ما تسلّم. النجاح والشهادة في المحاكاة من 70% في المجموع، وبشرط ما تنزلش عن 20% في أي قسم من أقسام المهارات الأربعة (مفردات وقواعد واستماع وقراءة)، والأسئلة المتنوعة داخلة في المجموع، وبشرط حد أدنى لكل قسم. <strong>وبوابة الانتقال في MF هي 70% على الأقل</strong> عشان نرشّح لك المستوى اللي بعده — ودي بوابة MF الداخلية، أشد من حد النجاح الرسمي في DELF/DALF اللي هو 50 من 100 في المجموع وبشرط ما تنزلش عن 5 من 25 في أي مهارة من المهارات الأربع الرسمية (استماع وقراءة وكتابة وتحدث).</p>
  <div class="skill-chips">${['vocab','grammar','listening','reading','writing','speaking'].map(k=>`<span class="pill">${icon(SKILLS[k][1])} ${SKILLS[k][0]}</span>`).join('')}</div>
  <div class="exam-security">${icon('shield','section-icon')}<div><strong>قواعد محاولة الامتحان — اقرا قبل ما تبدأ:</strong>
  <ul><li>أول ما الامتحان يبدأ، ما تخرجش منه وما تبدّلش التبويب أو التطبيق وما تقفلش الصفحة.</li>
@@ -6602,13 +6621,13 @@ function viewSearch(initialQ){main.innerHTML=`<div class="narrow-page"><h2 class
  Promise.all(['foundA','foundB','foundC','gram75'].map(loadLazy)).then(()=>{if($('#siteQ')&&$('#siteQ').value.trim())run()});
  if(!dictDataReady())ensureDictData().then(()=>{if($('#siteQ')&&$('#siteQ').value.trim())run()})}
 function viewAbout(){main.innerHTML=`<div class="card narrow-card"><h2 class="title">عن MF</h2>
- <p>MF موقع مجاني بالكامل لتعليم الفرنسية للناطقين بالعربية، من الصفر (A1) إلى الإتقان (C2)، وفق الإطار الأوروبي المرجعي CEFR.</p>
- <p>72 وحدة، 10878 صيغة ومدخلًا فريدًا بصوت فرنسي مولّد آليًا واضح (مش تسجيلات بشرية)، قواعد مشروحة بالعربي، حوارات وقراءة وكتابة وتحدث، تمارين بتصحيح فوري، مراجعة ذكية، وامتحانات محاكاة على نمط DELF وDALF.</p>
+ <p>MF موقع مجاني بالكامل لتعليم الفرنسية للناطقين بالعربية: يبدأ بمستوى تمهيدي Pré-A1 من 10 وحدات (حروف ونطق وأرقام وتحية وتعارف، مبني على وصف Pre-A1 في Companion Volume 2020 ومش واحد من مستويات CEFR الستة)، وبعده المستويات الستة A1 إلى C2 وفق الإطار الأوروبي المرجعي CEFR.</p>
+ <p>10 وحدات تمهيدية Pré-A1 و72 وحدة في المستويات الستة، 10878 صيغة ومدخلًا فريدًا بصوت فرنسي مولّد آليًا واضح (مش تسجيلات بشرية)، قواعد مشروحة بالعربي، حوارات وقراءة وكتابة وتحدث، تمارين بتصحيح فوري، مراجعة ذكية، وامتحانات محاكاة على نمط DELF وDALF.</p>
  <h3 class="title">مستويات CEFR: هتقدر تعمل إيه؟</h3>
  <ul><li><strong>A1:</strong> تعرّف بنفسك وتسأل وتجاوب عن معلومات بسيطة لو اللي قدامك بيتكلم ببطء.</li>
  <li><strong>A2:</strong> تتعامل في مواقف يومية بسيطة: شراء، عيلة، شغل، وصف مكانك.</li>
  <li><strong>B1:</strong> تفهم النقط الأساسية في كلام واضح عن موضوعات مألوفة، وتسافر وتكتب نصًا مترابطًا وتقول رأيك بسبب.</li>
- <li><strong>B2:</strong> تتكلم مع ناطقين بطلاقة من غير مجهود كبير، وتفهم نصوص معقدة وتدافع عن وجهة نظرك.</li>
+ <li><strong>B2:</strong> تفهم الأفكار الرئيسية في نصوص معقدة، وتتفاعل بطلاقة وتلقائية كافية مع ناطقين، وتدافع عن وجهة نظرك بحجج.</li>
  <li><strong>C1:</strong> تفهم نصوصًا طويلة وصعبة ومعاني ضمنية، وتستخدم الفرنسية بمرونة في الدراسة والشغل.</li>
  <li><strong>C2:</strong> تفهم تقريبًا كل اللي بتسمعه وتقراه، وتلخص من مصادر مختلفة وتعبّر بدقة عن فروق المعنى الدقيقة.</li></ul>
  <p>مهارة الوساطة جزء من CEFR الحديث: تنقل معنى من مصدر لشخص تاني — تلخّص، تشرح، تقارن بين رأيين، وتركّب synthèse. كل وحدة فيها خطوة وساطة على قد مستواها بعد تحدي الإنتاج.</p>
@@ -6664,7 +6683,7 @@ function viewCulture(lv){const cur=LEVELS.includes(lv)?lv:(state.placement||'A1'
  <p><a class="btn ghost" href="#/level/${cur}">ارجع لخطة مستوى ${cur}</a></p>`}
 
 /* ===== Stage 27/28: library — organized shelves: levels → categories → texts ===== */
-const LIB_KINDS={stories:['قصص وروايات قصيرة','book','قصص أصلية متدرجة على مستواك، من حكايات قصيرة لرواية قصيرة كاملة.'],
+const LIB_KINDS={stories:['قصص وروايات قصيرة','book','قصص أصلية متدرجة على مستواك، من حكايات قصيرة لرواية قصيرة.'],
  conversations:['محادثات','message','حوارات مواقف حقيقية بصوتين، سطر بسطر مع الترجمة.'],
  readings:['نصوص قراءة','file','نصوص عن الثقافة والحياة اليومية والعالم الفرنكوفوني.']};
 const libWordsOf=it=>it.paras?it.paras.reduce((n,p)=>n+p[0].split(/\s+/).length,0)
@@ -6713,7 +6732,7 @@ function viewLibrary(lv,kind,idx){mergeLibraryExtra();
    <img src="assets/photos/library.webp" srcset="assets/photos/library-480.webp 480w, assets/photos/library-sm.webp 800w, assets/photos/library.webp 1600w" sizes="100vw" alt="مكتبة كبيرة مليانة كتب" width="1600" height="938" fetchpriority="high" decoding="async">
    <div class="lib-hero-shade"></div>
    <div class="lib-hero-in"><p class="lib-hero-eyebrow">${icon('book')} مكتبة MF</p>
-    <h1>مكتبة فرنسية كاملة،<br>مرتبة على مستواك</h1>
+    <h1>مكتبة فرنسية متدرجة،<br>مرتبة على مستواك</h1>
     <p>قصص وروايات قصيرة ومحادثات ونصوص قراءة أصلية من A1 لحد C2 — كل نص بصوت فرنسي مولّد وترجمة عربية وأسئلة فهم.</p>
     <div class="hero-cta"><a class="btn gold big" href="#/library/${mine}">ادخل رف مستواك ${mine}</a>
     <a class="btn glass big" href="#/placement">مش عارف مستواك؟ اعرفه الأول</a></div>
@@ -6993,8 +7012,12 @@ function currQuiz(u,count){
   qs.push({q:`ترجم: «${d[0]}»`,options:o,answer:o.indexOf(d[1]),why:`الترجمة: ${d[1]}`});di++}
  for(let i=0;qs.length<(count||10)&&i<V.length;i++){const v=V[i];
   add(v[0],v[1],widePool,`«${v[0]}» معناها ${v[1]}.`)}
- qs.forEach(q=>{q.options=[...new Set(q.options)].slice(0,4);
-  for(const f of['لا أعرف','مش متأكد','أراجع الدرس'])if(q.options.length<4&&!q.options.includes(f))q.options.push(f)});return qs.slice(0,count||10)}
+ qs.forEach(q=>{const correct=q.options[q.answer];
+  q.options=[...new Set(q.options)].slice(0,4);
+  q.answer=q.options.indexOf(correct)});
+ /* stage369: no filler options — a question with fewer than 4 real
+    options is dropped, never padded with لا أعرف/مش متأكد */
+ return qs.filter(q=>q.options.length>=4).slice(0,count||10)}
 /* Curricula fix: text length scales by grade band (was ~50-word
    reading + 4 dialogue lines from 4th primary to 3rd secondary).
    Generation only, so every recorded clip still matches its text:
@@ -7830,7 +7853,7 @@ function prea1CardHTML(){const exam=prea1State().exam||0,us=prea1Units();
   <div class="lc-head"><span class="lc-icon" aria-hidden="true">${icon('sprout')}</span>
    <div class="lc-titles"><h3><span class="lc-code" lang="fr">Pré-A1</span> المستوى التمهيدي</h3>
    <p class="lc-fr fr" lang="fr">Niveau préparatoire — avant le A1</p></div></div>
-  <p class="lc-desc">من الصفر خالص: الحروف والنطق والأرقام والتحية والتعارف، لحد ما تدخل A1 بثقة. مرحلة تحضيرية قبل A1 على إطار CEFR، مش مستوى رسمي لوحده.</p>
+  <p class="lc-desc">من الصفر خالص: الحروف والنطق والأرقام والتحية والتعارف، لحد ما تدخل A1 بثقة. مرحلة تحضيرية قبل A1 مبنية على وصف Pre-A1 في Companion Volume 2020، وهي مش واحدة من مستويات CEFR الستة (A1–C2) ومفيش امتحان DELF للبالغين باسم Pré-A1.</p>
   <div class="lc-actions"><a class="btn gold lc-level-btn" href="#/prea1" aria-label="ادخل المستوى التمهيدي Pré-A1"><span lang="fr">Pré-A1</span></a></div>
  </article>`}
  const st=prea1Stats();
@@ -7838,7 +7861,7 @@ function prea1CardHTML(){const exam=prea1State().exam||0,us=prea1Units();
   <div class="lc-head"><span class="lc-icon" aria-hidden="true">${icon('sprout')}</span>
    <div class="lc-titles"><h3><span class="lc-code" lang="fr">Pré-A1</span> المستوى التمهيدي</h3>
    <p class="lc-fr fr" lang="fr">Niveau préparatoire — avant le A1</p></div></div>
-  <p class="lc-desc">من الصفر خالص: الحروف والنطق والأرقام والتحية والتعارف، لحد ما تدخل A1 بثقة. مرحلة تحضيرية قبل A1 على إطار CEFR، مش مستوى رسمي لوحده.</p>
+  <p class="lc-desc">من الصفر خالص: الحروف والنطق والأرقام والتحية والتعارف، لحد ما تدخل A1 بثقة. مرحلة تحضيرية قبل A1 مبنية على وصف Pre-A1 في Companion Volume 2020، وهي مش واحدة من مستويات CEFR الستة (A1–C2) ومفيش امتحان DELF للبالغين باسم Pré-A1.</p>
   <ul class="lc-meta">
    <li>${icon('layers')}<span>${st.units} وحدة · ${st.lessons} درسًا بالترتيب</span></li>
    <li>${icon('book')}<span>${st.items} عنصرًا بصوته ومعناه ومثاله</span></li>
@@ -7855,7 +7878,7 @@ function viewPreA1(){const us=prea1Units();
   <div class="lh-head"><span class="lc-icon lh-icon" aria-hidden="true">${icon('sprout')}</span>
    <div class="lc-titles"><h2 class="lh-title"><span class="lc-code" lang="fr">Pré-A1</span> المستوى التمهيدي</h2>
    <p class="lc-fr fr" lang="fr">Niveau préparatoire — avant le A1</p></div></div>
-  <p class="lh-desc">تحضير قبل A1، مبني على وصف Pre-A1 في الإطار الأوروبي CEFR.</p>
+  <p class="lh-desc">تحضير قبل A1 مبني على وصف Pre-A1 في Companion Volume 2020 — مش واحد من مستويات CEFR الستة (A1–C2)، ومفيش امتحان DELF للبالغين باسم Pré-A1.</p>
   <p class="lh-progress-note">${st.units} وحدة · ${st.lessons} درسًا · تقدمك ${st.pct}%${exam?` · أحسن نتيجة امتحان ${exam}%`:''}</p>
   <p><a class="btn gold" href="#/prea1/exam">الامتحان النهائي للمستوى التمهيدي</a>
   ${exam>=70?'<a class="btn" href="#/level/A1">جاهز؟ ادخل A1</a>':''}</p>
@@ -8071,19 +8094,24 @@ function viewPreA1Lesson(mi,li){const us=prea1Units();
       chips.forEach(x=>x.disabled=true);
       mark(card,tries===1?1:.5,true,z.why)}
      else{fb.hidden=false;fb.className='feedback no';
-      fb.textContent=`مش صح. اللي رتبته «${built}» — ${z.why} امسح وحاول تاني.`;
+      /* stage369: hint only — the full word is not revealed before a
+         retry, so half credit on a later try is still earned */
+      fb.textContent=tries>=3?`مش صح. اللي رتبته «${built}» — ${z.why}`
+       :`مش صح. اللي رتبته «${built}» — تلميح: الكلمة ${z.word.length} حروف وبتبدأ بـ«${z.word[0]}». امسح وحاول تاني.`;
       if(tries>=3){chips.forEach(x=>x.disabled=true);mark(card,0,false,z.why)}}}});
    card.querySelector('.prea1-clear').onclick=()=>{if(!doneQ.has('arrange'+card.dataset.qi))reset()}}
   else if(z.kind==='write'){
    const input=card.querySelector('.prea1-type'),chk=card.querySelector('.prea1-check');
    chk.onclick=()=>{const v=prea1NormFr(input.value);
-    const ok=v&&z.accept.some(a=>prea1NormFr(a)===v);
+    if(!v){input.focus();return} /* stage369: empty is not an answer */
+    const ok=z.accept.some(a=>prea1NormFr(a)===v);
     chk.disabled=true;input.disabled=true;
     input.classList.add(ok?'correct':'wrong');mark(card,ok?1:0,ok,z.why)}}});
  $$('#prea1Qs .prea1-q').forEach(card=>{const z=review[+card.dataset.qi];
   if(z.kind==='write'){const input=card.querySelector('.prea1-type'),chk=card.querySelector('.prea1-check');
    chk.onclick=()=>{const v=prea1NormFr(input.value);
-    const ok=!!v&&z.accept.some(a=>a&&prea1NormFr(a)===v);
+    if(!v){input.focus();return} /* stage369: empty is not an answer */
+    const ok=z.accept.some(a=>a&&prea1NormFr(a)===v);
     chk.disabled=true;input.disabled=true;
     input.classList.add(ok?'correct':'wrong');mark(card,ok?1:0,ok,z.why)}}
   else wireOpts(card,z)})}
@@ -8093,66 +8121,81 @@ function viewPreA1Lesson(mi,li){const us=prea1Units();
    same type and similar length, the correct option is not usually
    the longest, a heard word is never written in its question, and
    correction appears only after submitting. Pass mark 70%. */
-const PREA1_NUMWORDS=/^(zéro|zero|un|une|deux|trois|quatre|cinq|six|sept|huit|neuf|dix|onze|douze|treize|quatorze|quinze|seize|vingt|trente|quarante|cinquante|soixante|cent|cents|mille|premier|première|deuxième|troisième)\b/i;
+/* Stage369: explicit numeric values — the old code extracted the
+   first digit from the Arabic gloss, so soixante-dix («سبعون — 60+10»)
+   was scored as 60 and quatre-vingts («4×20») as 4. A numbers item is
+   now only an item whose whole French text is a number word in this
+   map, so un avion / une maison / phone numbers / prices can never
+   enter the numbers section through un/une or a digit. */
+const PREA1_NUMVAL={'zero':0,'un':1,'deux':2,'trois':3,'quatre':4,'cinq':5,
+ 'six':6,'sept':7,'huit':8,'neuf':9,'dix':10,'onze':11,'douze':12,
+ 'treize':13,'quatorze':14,'quinze':15,'seize':16,'dix-sept':17,
+ 'dix-huit':18,'dix-neuf':19,'vingt':20,'trente':30,'quarante':40,
+ 'cinquante':50,'soixante':60,'soixante-dix':70,'soixante et onze':71,
+ 'soixante-dix-sept':77,'quatre-vingts':80,'quatre-vingt-un':81,
+ 'quatre-vingt-dix':90,'quatre-vingt-dix-neuf':99,'cent':100};
 function prea1ExamQuestions(){const us=prea1Units(),all=[];
- us.forEach((m,mi)=>m.lessons.forEach(l=>prea1Items(l).forEach(x=>all.push(
-  {...x,unit:mi+1,unitAr:m.ar||'',
-   num:PREA1_NUMWORDS.test(x.fr.trim())||/\d/.test(x.fr)
-    ||/أرقام|أعداد|nombres/i.test((m.ar||'')+' '+(l.ar||'')),
-   phrase:/\s/.test(x.fr.trim())}))));
+ us.forEach((m,mi)=>m.lessons.forEach(l=>prea1Items(l).forEach(x=>{
+  const key=prea1NormFr(x.fr).replace(/[.!?…]+$/,'').trim();
+  all.push({...x,unit:mi+1,unitAr:m.ar||'',key,
+   numVal:Object.prototype.hasOwnProperty.call(PREA1_NUMVAL,key)?PREA1_NUMVAL[key]:null,
+   phrase:/\s/.test(x.fr.trim())})})));
  const rnd=Math.random;
  const pools={
   listening:all,
   reading:all.filter(x=>x.ex&&x.exAr),
-  numbers:all.filter(x=>x.num),
+  numbers:all.filter(x=>x.numVal!==null),
   spelling:all.filter(x=>/^[A-Za-zÀ-ÿ]{4,12}$/.test(prea1Bare(x.fr))),
   phrases:all.filter(x=>x.phrase||(x.ex&&x.ex.trim().split(/\s+/).length>=3))};
  const sectionAr={listening:'استماع',reading:'قراءة',numbers:'أرقام',
   spelling:'تهجئة',phrases:'تعبيرات'};
- const sameUnitAr=x=>[...all.filter(y=>y.unit===x.unit&&y.fr!==x.fr).map(y=>y.ar),
-  ...all.filter(y=>y.unit!==x.unit).map(y=>y.ar)];
+ /* Stage369: a listening option must never contain the heard French
+    text (it gave the answer away in writing), and the correct meaning
+    itself is rejected when it spells the heard word. */
+ const heardIn=(opt,x)=>{const o=prea1NormFr(opt),h=prea1NormFr(x.speak||x.fr);
+  return h.length>=2&&(o.includes(h)||(h.includes(o)&&o.length>=3))};
+ const sameUnitAr=x=>[...all.filter(y=>y.unit===x.unit&&y.key!==x.key).map(y=>y.ar),
+  ...all.filter(y=>y.unit!==x.unit).map(y=>y.ar)].filter(a=>!heardIn(a,x));
  const build=(sec,x)=>{
-  const base={section:sec,sectionAr:sectionAr[sec],unit:x.unit,unitAr:x.unitAr};
-  if(sec==='listening'){const o=prea1Opts(x.ar,sameUnitAr(x),rnd);
-   return o.opts.length>=2?{...base,q:'اسمع واختار المعنى الصح:',speak:x.speak||x.fr,...o,
+  const base={section:sec,sectionAr:sectionAr[sec],unit:x.unit,unitAr:x.unitAr,fr:x.fr};
+  if(sec==='listening'){if(heardIn(x.ar,x))return null;
+   const o=prea1Opts(x.ar,sameUnitAr(x),rnd);
+   return o.opts.length>=4?{...base,q:'اسمع واختار المعنى الصح:',speak:x.speak||x.fr,...o,
     why:`سمعت «${x.fr}» ${x.ipa} ومعناها: ${x.ar}.`}:null}
   if(sec==='reading'){const o=prea1Opts(x.exAr,
     pools.reading.filter(y=>y.exAr!==x.exAr).map(y=>y.exAr),rnd);
-   return o.opts.length>=2?{...base,q:`اقرأ واختار المعنى الصح: «${x.ex}»`,...o,
+   return o.opts.length>=4?{...base,q:`اقرأ واختار المعنى الصح: «${x.ex}»`,...o,
     why:`«${x.ex}» يعني: ${x.exAr}`}:null}
-  if(sec==='numbers'){
-   const digit=String(x.ar).match(/\d+/)||String(x.exAr).match(/\d+/)||String(x.fr).match(/\d+/);
-   if(digit){const v=+digit[0],cands=new Set();
-    [v+1,v-1,v+2,v-2,v+10,v-10,v*10,Math.floor(v/10)].forEach(n=>{
-     if(n>=0&&n!==v)cands.add(String(n))});
-    pools.numbers.forEach(y=>{const d=String(y.ar).match(/\d+/);
-     if(d&&+d[0]!==v)cands.add(d[0])});
-    const o=prea1Opts(String(v),[...cands],rnd);
-    return o.opts.length>=2?{...base,q:'اسمع الرقم واختار قيمته:',speak:x.speak||x.fr,...o,
-     why:`سمعت «${x.fr}» وهو الرقم ${v}.`}:null}
-   const o=prea1Opts(x.ar,pools.numbers.filter(y=>y.fr!==x.fr).map(y=>y.ar),rnd);
-   return o.opts.length>=2?{...base,q:'اسمع الرقم واختار معناه:',speak:x.speak||x.fr,...o,
-    why:`سمعت «${x.fr}» ومعناه: ${x.ar}.`}:null}
+  if(sec==='numbers'){if(x.numVal===null)return null;
+   const v=x.numVal,cands=new Set();
+   [v+1,v-1,v+2,v-2,v+10,v-10,v*10,Math.floor(v/10)].forEach(n=>{
+    if(n>=0&&n!==v)cands.add(String(n))});
+   pools.numbers.forEach(y=>{if(y.numVal!==v)cands.add(String(y.numVal))});
+   const o=prea1Opts(String(v),[...cands],rnd);
+   return o.opts.length>=4?{...base,q:'اسمع الرقم واختار قيمته:',speak:x.speak||x.fr,...o,
+    why:`سمعت «${x.fr}» وهو الرقم ${v}.`}:null}
   if(sec==='spelling'){const w=prea1Bare(x.fr),i=1+Math.floor(w.length/2),miss=w[i];
    const pool=/[aeiouyàâéèêëîïôöùûü]/i.test(miss)?'aeiouyéèêà':'bcdfglmnprstvz';
    const o=prea1Opts(miss,[...pool],rnd);
-   return{...base,q:siteLang==='en'?`Complete the missing letter: ${w.slice(0,i)}_${w.slice(i+1)} (${enM(x.ar)})`:`كمّل الحرف الناقص: ${w.slice(0,i)}_${w.slice(i+1)} (${x.ar})`,...o,
-    why:siteLang==='en'?`The full word: “${w}” ${x.ipa}, meaning: ${enM(x.ar)}.`:`الكلمة كاملة: «${w}» ${x.ipa} ومعناها: ${x.ar}.`}}
+   return o.opts.length>=4?{...base,q:siteLang==='en'?`Complete the missing letter: ${w.slice(0,i)}_${w.slice(i+1)} (${enM(x.ar)})`:`كمّل الحرف الناقص: ${w.slice(0,i)}_${w.slice(i+1)} (${x.ar})`,...o,
+    why:siteLang==='en'?`The full word: “${w}” ${x.ipa}, meaning: ${enM(x.ar)}.`:`الكلمة كاملة: «${w}» ${x.ipa} ومعناها: ${x.ar}.`}:null}
   const fr=x.phrase?x.fr:x.ex,ar=x.phrase?x.ar:x.exAr;
   const o=prea1Opts(ar,pools.phrases.map(y=>y.phrase?y.ar:y.exAr)
    .filter(t=>t&&t!==ar),rnd);
-  return o.opts.length>=2?{...base,q:`إيه معنى التعبير ده: «${fr}»؟`,...o,
+  return o.opts.length>=4?{...base,q:`إيه معنى التعبير ده: «${fr}»؟`,...o,
    why:`«${fr}» يعني: ${ar}`}:null};
  const sections=['listening','reading','numbers','spelling','phrases'];
  const total=prea1ExamTotal(),qs=[],used=new Set(),perUnit={};
  for(let slot=0;slot<total;slot++){
   const sec=sections[slot%sections.length];
-  let pool=pools[sec].filter(x=>!used.has(x.fr+'|'+sec));
-  if(!pool.length)pool=all.filter(x=>!used.has(x.fr+'|'+sec));
-  if(!pool.length)break;
-  pool=prea1Shuf(pool,rnd).sort((a,b)=>(perUnit[a.unit]||0)-(perUnit[b.unit]||0));
+  /* Stage369: dedupe by the French element itself across ALL
+     sections — the same item can no longer appear twice in one exam
+     under two section labels. No fallback to a wrong-type pool and
+     no filler: a slot with no clean item is simply skipped. */
+  const pool=prea1Shuf(pools[sec].filter(x=>!used.has(x.key)),rnd)
+   .sort((a,b)=>(perUnit[a.unit]||0)-(perUnit[b.unit]||0));
   let q=null;
-  for(const x of pool){q=build(sec,x);if(q){used.add(x.fr+'|'+sec);
+  for(const x of pool){q=build(sec,x);if(q){used.add(x.key);
    perUnit[x.unit]=(perUnit[x.unit]||0)+1;break}}
   if(q)qs.push(q)}
  return prea1Shuf(qs,rnd)}
@@ -8228,7 +8271,7 @@ function viewHome(){const done=Object.keys(state.done).length;const due=srsDueCo
   <img src="assets/photos/library.webp" srcset="assets/photos/library-480.webp 480w, assets/photos/library-sm.webp 800w, assets/photos/library.webp 1600w" sizes="(max-width:820px) 100vw,(min-width:1240px) 597px,55vw" alt="مكتبة كبيرة مليانة كتب" width="1600" height="938" loading="lazy" decoding="async">
   <div class="lib-home-in">
    <h2 class="lib-hero-eyebrow">${icon('book')} مكتبة MF</h2>
-   <p class="lib-home-title">عندنا مكتبة فرنسية كاملة</p>
+   <p class="lib-home-title">عندنا مكتبة فرنسية متدرجة</p>
    <p>270 نصًا من A1 لحد C2، بصوت مولّد وترجمة وأسئلة فهم.</p>
    <div class="hero-cta"><a class="btn gold big" href="#/library">ادخل المكتبة</a></div>
   </div>

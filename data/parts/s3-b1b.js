@@ -91,7 +91,7 @@ window.MF_STAGE3=Object.assign(window.MF_STAGE3||{},{
 "artiste":["/aʁ.tist/","Cet artiste peint des paysages magnifiques de la campagne.","الفنان ده بيرسم مناظر طبيعية رائعة للريف."],
 "œuvre d’art":["/œvʁ daʁ/","Cette œuvre d’art a plus de trois cents ans.","العمل الفني ده عمره أكتر من تلتمية سنة."],
 "peinture":["/pɛ̃.tyʁ/","La peinture de ce tableau est encore très vive.","ألوان اللوحة دي لسه زاهية جدًا."],
-"exposition":["/ɛɡ.zo.zi.sjɔ̃/","Nous avons visité une exposition de photos anciennes samedi.","زرنا معرض صور قديمة يوم السبت."],
+"exposition":["/ɛɡ.zɔ.zi.sjɔ̃/","Nous avons visité une exposition de photos anciennes samedi.","زرنا معرض صور قديمة يوم السبت."],
 "pièce de théâtre":["/pjɛs də te.atʁ/","Cette pièce de théâtre parle de la vie d’une famille égyptienne.","المسرحية دي بتتكلم عن حياة عيلة مصرية."],
 "réalisateur":["/ʁe.a.li.za.tœʁ/","Le réalisateur a tourné son film dans les rues du vieux Caire.","المخرج صوّر فيلمه في شوارع القاهرة القديمة."],
 "littérature":["/li.te.ʁa.tyʁ/","Elle étudie la littérature française à l’université.","هي بتدرس الأدب الفرنساوي في الجامعة."],

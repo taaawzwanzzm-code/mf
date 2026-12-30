@@ -1,5 +1,8 @@
 #!/usr/bin/env python3
-"""MF Stage 53 — load safeguards / file-size caps.
+"""Stage369: app.min cap 504 -> 508 KB and precache cap 721 -> 725 KB
+for strict-audit exam/wording fixes; en2 +63 complete English keys
+within its existing cap (lazy English only, never precached).
+MF Stage 53 — load safeguards / file-size caps.
 
 Run before every publish:  python3 scripts/check-budgets.py
 Fails (exit 1) if a first-load file or the SW precache grows past its
@@ -137,7 +140,7 @@ KB = 1024
 CAPS = {  # path: max bytes
     "index.html": 45 * KB,
     "css/style.min.css": 128 * KB,  # build 177: 120.6 KB (gzip ~24 KB)
-    "js/app.min.js": 504 * KB,  # stage366 stronger game motion: fullscreen/countdown/power-ups/particles (+4KB over 500); stage365 Paris Word Catcher game
+    "js/app.min.js": 508 * KB,  # stage369 strict-audit fixes: explicit Pre-A1 numeric values/dedupe/heard-text guard, typed-answer invalidation, placement timer between levels, CEFR/DELF wording (+4KB over 504); stage366 stronger game motion
     "js/auth.min.js": 33 * KB,  # round-27: 30.5 KB after chat/verify/sync audit fixes; cap was already exceeded at build 245 (30.2 KB). Lazy-loaded, not precached.
     "data/meta.js": 25 * KB,
     "sw.js": 8 * KB,
@@ -148,7 +151,7 @@ CORE = ["index.html", "css/style.min.css", "js/app.min.js",
         "data/meta.js", "assets/logo-mf-book-xs.png",
         "assets/photos/hero-eiffel-mobile-480.webp",
         "app-manifest.webmanifest"]
-CORE_CAP = 721 * KB  # stage367 exam-mode submit UI (+1KB); stage366 game motion growth above;  # stage328: app.min growth above
+CORE_CAP = 725 * KB  # stage369 app.min growth above (+4KB); stage367 exam-mode submit UI (+1KB); stage366 game motion growth above
 # No single on-demand data file may exceed this, except the two named
 # lazy giants below (both load on demand only, never on first paint).
 DATA_CAP = 1900 * KB
