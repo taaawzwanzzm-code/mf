@@ -1,5 +1,5 @@
 'use strict';
-const MF_BUILD=339;
+const MF_BUILD=340;
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 {const b=$('#buildNumber');if(b)b.textContent='رقم النسخة · Build '+MF_BUILD}
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -822,9 +822,50 @@ function stopAudio(){_audioPendingToken++;if(_audioPendingCtl){setCtlLoading(_au
 /* Stage 81: compound tenses play two recorded clips back to back
    (auxiliary form + participe passé), reusing existing recordings
    instead of one new file per compound form. */
+/* Stage340: exact sprite segment via WebAudio. Phone seek on a sprite
+   file could start at 0 (Range answered 200) and play many words until
+   the segment end; a decoded buffer source plays ONLY [st,en]. */
+let _spriteCtx=null;const _spriteBufs=new Map();
+function spriteBuffer(file){
+ if(!_spriteCtx)_spriteCtx=new(window.AudioContext||window.webkitAudioContext)();
+ if(_spriteBufs.has(file))return _spriteBufs.get(file);
+ const pr=fetch(file).then(r=>{if(!r.ok)throw new Error(r.status);return r.arrayBuffer()})
+  .then(b=>_spriteCtx.decodeAudioData(b));
+ _spriteBufs.set(file,pr);
+ if(_spriteBufs.size>6)_spriteBufs.delete(_spriteBufs.keys().next().value);
+ pr.catch(()=>_spriteBufs.delete(file));return pr}
+function playSpriteExact(file,st,en,slow,onended,onerror){
+ const w={paused:true,ended:false,_off:st,_src:null,_t0:0,_buf:null,_dead:false};
+ let rate=slow?.65:1;
+ Object.defineProperty(w,'playbackRate',{get:()=>rate,set:v=>{
+  if(w._src&&!w.paused){w._off=w.currentTime;w._t0=_spriteCtx.currentTime}
+  rate=+v||1;if(w._src)w._src.playbackRate.value=rate}});
+ Object.defineProperty(w,'currentTime',{get:()=>w._src&&!w.paused
+   ?Math.min(en,w._off+(_spriteCtx.currentTime-w._t0)*rate):w._off,
+  set:v=>{if(+v===0){w._dead=true;w.ended=true;w.paused=true;
+    const src=w._src;w._src=null;try{src&&src.stop()}catch(e){}}else w._off=+v||st}});
+ w._start=()=>{if(w._src||w.ended||w._dead||!w._buf)return;
+  const ctx=_spriteCtx;if(ctx.state==='suspended')ctx.resume();
+  const src=ctx.createBufferSource();src.buffer=w._buf;
+  src.playbackRate.value=rate;src.connect(ctx.destination);
+  w._src=src;w.paused=false;w._t0=ctx.currentTime;
+  src.onended=()=>{if(w._src!==src)return;w._src=null;
+   if(w._dead||w.paused)return;w.ended=true;w.paused=true;w._off=en;
+   onended&&onended()};
+  try{src.start(0,w._off,Math.max(0,en-w._off))}catch(e){onerror&&onerror()}};
+ w.play=()=>{if(w._dead||w.ended)return Promise.resolve();
+  if(w._buf){w._start();return Promise.resolve()}
+  return spriteBuffer(file).then(buf=>{if(w._dead)return;w._buf=buf;w._start()})
+   .catch(()=>{if(!w._dead)onerror&&onerror()})};
+ w.pause=()=>{if(!w._src){w.paused=true;return}
+  w._off=w.currentTime;w.paused=true;const src=w._src;w._src=null;
+  try{src.stop()}catch(e){}};
+ w.play();return w}
+const spriteExactOK=()=>!!(window.AudioContext||window.webkitAudioContext);
 function playFile(file,slow,onended,onerror){
  /* Stage 156: one sprite-aware player for every playback path. */
  const spr=/^sprite:(.+)#([\d.]+)-([\d.]+)$/.exec(file||'');
+ if(spr&&spriteExactOK()){const w=playSpriteExact(spr[1],+spr[2],+spr[3],slow,onended,onerror);curAudio=w;return w}
  const a=mkAudio(spr?spr[1]:file);curAudio=a;
  a.playbackRate=slow?.65:1;try{a.preservesPitch=true}catch(e){}
  let done=false;const fin=fn=>{if(done)return;done=true;fn&&fn()};
@@ -887,8 +928,19 @@ function speak(text,slow=false,audioFile='',ctl=null){
   return}
  stopAudio();
  /* Stage 97: sprite audio "sprite:file#start-end" — many clips packed
-    into few files to stay under Cloudflare Pages' 20,000-file cap. */
+    into few files to stay under Cloudflare Pages' 20,000-file cap.
+    Stage340: play the exact segment via WebAudio (see playSpriteExact). */
  const spr=/^sprite:(.+)#([\d.]+)-([\d.]+)$/.exec(file);
+ if(spr&&spriteExactOK()){let a;curCtl=ctl;curSlow=!!slow;
+  let fellBack=false;
+  const fallback=()=>{if(fellBack||curAudio!==a)return;fellBack=true;curAudio=null;clearCtl();speakTTS(text,slow)};
+  a=playSpriteExact(spr[1],+spr[2],+spr[3],slow,
+   ()=>{if(curAudio===a){curAudio=null;clearCtl()}},fallback);
+  curAudio=a;
+  if(ctl){ctl.classList.add('playing');ctl.classList.toggle('slow-on',!!slow);
+   const pb=ctl.querySelector('[data-act="play"]');
+   if(pb){pb.innerHTML=icon('pause')+'<span class="ac-play-label">وقف</span>';playLabel(pb,'إيقاف مؤقت')}}
+  return}
  const a=mkAudio(spr?spr[1]:file);curAudio=a;curCtl=ctl;curSlow=!!slow;
  let sprPlay=null;
  if(spr){const st=+spr[2],en=+spr[3];
@@ -7526,7 +7578,7 @@ function viewPreA1(){const us=prea1Units();
  loadAudioMap(false);
  const st=prea1Stats(),exam=prea1State().exam||0;
  /* Alphabet strip only when the first unit really teaches letters */
- const letters=prea1UnitItems(us[0]).filter(x=>/^[A-Za-zÀ-ÿ](\s|$)/.test(x.fr.trim()));
+ const letters=prea1UnitItems(us[0]).filter(x=>/^[A-Z] [a-z]$/.test(x.fr.trim()));
  const showAlpha=letters.length>=20;
  main.innerHTML=`<section class="level-hero" style="--c:#b8860b">
   <div class="lh-head"><span class="lc-icon lh-icon" aria-hidden="true">${icon('sprout')}</span>
@@ -7542,12 +7594,14 @@ function viewPreA1(){const us=prea1Units();
  </section>
  ${showAlpha?`<section class="block" aria-label="الحروف الفرنسية من A إلى Z">
   <h3 class="title">${icon('type','section-icon')} الحروف من <span lang="fr">A</span> إلى <span lang="fr">Z</span></h3>
-  <p class="muted">كل حرف باسمه الفرنسي وكلمة واحدة عليه. زرار الصوت بيقول الكلمة بس.</p>
-  <div class="prea1-alpha">${letters.map(x=>`<article class="prea1-letter">
-   <span class="prea1-letter-big fr" lang="fr">${esc(x.fr)}</span>
-   <span class="fr" lang="fr"><strong>${esc((x.ar.split('اسمه: ')[1]||x.ar).trim())}</strong> <span class="vocab-ipa">${esc(x.ipa||'')}</span></span>
-   ${x.ex?`<span class="fr" lang="fr">${esc(x.ex)}</span><small>${esc(x.exAr||'')}</small>`:''}
-   <span class="vocab-audio"><span class="va-label">الكلمة بس</span>${speakBtn(x.ex||x.fr,'',x.ex||x.fr)}</span></article>`).join('')}</div>
+  <p class="muted">كل حرف باسمه الفرنسي وتقريبه بالعربي. زرار الصوت بيقول اسم الحرف بس، من غير أي كلام زيادة.</p>
+  <div class="prea1-alpha">${letters.map(x=>{const mm=/اسمه:\s*(.+?)\s*—\s*تقريب عربي:\s*(.+)$/.exec(x.ar||'');
+   const nm=mm?mm[1]:(x.speak||x.ex||''),approx=mm?mm[2]:'';
+   return `<article class="prea1-letter">
+   <span class="prea1-letter-big fr" lang="fr" dir="ltr">${esc(x.fr)}</span>
+   <span class="prea1-letter-name fr" lang="fr" dir="ltr"><strong>${esc(nm)}</strong> <span class="vocab-ipa">${esc(x.ipa||'')}</span></span>
+   ${approx?`<small class="prea1-letter-approx">تقريب عربي: ${esc(approx)}</small>`:''}
+   <span class="vocab-audio"><span class="va-label">اسم الحرف بس</span>${speakBtn(x.speak||nm,'',nm)}</span></article>`}).join('')}</div>
  </section>`:''}
  <section class="block lvl-organised" aria-label="وحدات المستوى التمهيدي">
   <h3 class="title">${icon('layers','section-icon')} الوحدات بالترتيب</h3>
@@ -7680,9 +7734,9 @@ function viewPreA1Lesson(mi,li){const us=prea1Units();
   ${x.emoji?`<span class="prea1-emoji" aria-hidden="true">${esc(x.emoji)}</span>`:''}
   <span class="vocab-word fr" lang="fr">${esc(x.fr)}</span>${x.ipa?`<span class="vocab-ipa fr" lang="fr">${esc(x.ipa)}</span>`:''}</div>
   <p class="vocab-ar">${esc(x.ar)}</p>
-  ${x.ex?`<p class="vocab-ex fr" lang="fr">${esc(x.ex)}</p><p class="vocab-exar muted">${esc(x.exAr||'')}</p>`:''}
+  ${x.ex&&x.ex!==(x.speak||x.fr)?`<p class="vocab-ex fr" lang="fr">${esc(x.ex)}</p><p class="vocab-exar muted">${esc(x.exAr||'')}</p>`:''}
   <div class="vocab-audio"><span class="va-label">اسمع وكرر</span>${speakBtn(x.speak||x.fr,'',x.speak||x.fr)}</div>
-  ${x.ex&&x.ex!==x.fr?`<div class="vocab-audio"><span class="va-label">المثال</span>${speakBtn(x.ex,'',x.ex)}</div>`:''}
+  ${x.ex&&x.ex!==x.fr&&x.ex!==(x.speak||x.fr)?`<div class="vocab-audio"><span class="va-label">المثال</span>${speakBtn(x.ex,'',x.ex)}</div>`:''}
   </article>`).join('')}</div></section>
  <section class="block"><h3 class="title">${icon('target','section-icon')} تدريب تفاعلي</h3>
  <p class="muted">اسمع واختار، طابِق، رتّب الحروف، واكتب اللي سمعته. هتعرف الصح وسببه على طول.</p>

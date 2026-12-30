@@ -2434,3 +2434,18 @@ label:has(>#importFile:focus-visible){outline:3px solid var(--gold);outline-offs
 .prea1-type.wrong{border-color:#c0392b;background:rgba(192,57,43,.12)}
 .prea1-sec{margin-inline-end:6px}
 .placement-alpha,.placement-prea1{margin:14px 0}
+
+/* stage340 Pre-A1 overflow: audio pill must stay inside its card */
+.prea1-alpha{grid-template-columns:repeat(auto-fill,minmax(min(150px,100%),1fr))}
+.prea1-letter{min-width:0;overflow:hidden}
+.prea1-letter-name,.prea1-letter-approx{overflow-wrap:anywhere}
+.prea1-letter .vocab-audio{width:100%;box-sizing:border-box}
+.prea1-letter .audio-ctl{display:flex;width:100%;box-sizing:border-box}
+.prea1-letter .ac-btn{flex:1 1 auto;min-width:0;justify-content:center;padding-inline:.3rem}
+.prea1-q{min-width:0;overflow-wrap:break-word}
+.prea1-q .audio-ctl{max-width:100%}
+.prea1-match-btn{min-width:0;overflow-wrap:anywhere}
+.prea1-type{max-width:100%;box-sizing:border-box}
+.vocab-card{min-width:0}
+.vocab-card .audio-ctl{max-width:100%}
+@media(max-width:400px){.prea1-alpha{grid-template-columns:repeat(2,minmax(0,1fr))}}
