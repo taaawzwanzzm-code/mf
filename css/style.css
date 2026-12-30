@@ -2418,3 +2418,18 @@ label:has(>#importFile:focus-visible){outline:3px solid var(--gold);outline-offs
 
 /* stage336 Pre-A1 A-Z letters */
 .prea1-alpha{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}.prea1-letter{display:flex;flex-direction:column;gap:3px;padding:12px;border:1px solid var(--border,#ddd);border-radius:14px;background:var(--card,#fff)}.prea1-letter-big{font-size:1.7rem;font-weight:800;color:#b8860b;line-height:1.1}.prea1-letter .vocab-audio{display:flex;margin-top:auto;padding-top:6px;flex-direction:column;gap:4px;align-items:flex-start}.prea1-letter .audio-ctl{max-width:100%}.prea1-letter .ac-btn{padding:.35rem .3rem;min-height:34px}.prea1-letter .ac-slow-label{display:none}.prea1-letter .va-label{white-space:nowrap}
+
+/* Stage337: Pre-A1 interactive practice + placement letter question */
+.prea1-emoji{font-size:1.5rem;line-height:1}
+.prea1-match{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:8px}
+.prea1-match-col{display:grid;gap:8px;align-content:start}
+.prea1-match-btn{text-align:center}
+.prea1-match-btn.sel{outline:2px solid #b8860b;outline-offset:1px}
+.prea1-built{font-size:1.6rem;font-weight:700;letter-spacing:.15em;min-height:2.2rem;text-align:center}
+.prea1-chips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.prea1-chip{min-width:44px;min-height:44px;padding:8px 12px;font-size:1.2rem;font-weight:700;border:1px solid var(--border,#ccc);border-radius:12px;background:var(--card,#fff);color:inherit;cursor:pointer}
+.prea1-chip:disabled{opacity:.35;cursor:default}
+.prea1-type.correct{border-color:#1a7f37;background:rgba(26,127,55,.12)}
+.prea1-type.wrong{border-color:#c0392b;background:rgba(192,57,43,.12)}
+.prea1-sec{margin-inline-end:6px}
+.placement-alpha,.placement-prea1{margin:14px 0}

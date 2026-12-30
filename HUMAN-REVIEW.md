@@ -114,3 +114,69 @@ Status: [ ] human review pending for every item below. Automated checks do not r
 ## Stage 336 — Pre-A1 A-Z section (unsigned, needs human review)
 - A-Z letter section on the Pre-A1 page: French letter names, IPA, one word per letter, audio plays the word only.
 - Letter example words changed to recorded-clip words: avion, bois, enfant, kayak, orange, usine, voiture, wifi (Arabic glosses in data/prea1.js).
+
+## Pre-A1 rewrite — 10 units (after build337, 2026-12-30)
+
+Status: [ ] human review pending for every item below. Automated checks do not replace that review.
+
+- [ ] `data/prea1.js` replaced: 10 units x 3 lessons = 30 lessons, 240 items
+  `[fr, ar, ipa, example, exampleAr, emoji, speak]`, 90 authored quiz questions
+  (9/unit; listen/match/arrange/letters/write-heard/choose in every unit)
+  `[q, opts, ans, why, type, speak, qClean]`, each with immediate why.
+  Unit order: 1 letter names only A-Z (IPA + Arabic approximation, name-vs-sound
+  warning for H/G/C/J), 2 letter+word exact list avion...zéro with article/IPA/
+  meaning/emoji, 3 accents é è ê ë à â î ï ô ù û ç œ (name, effect, 2 examples),
+  4 ou oi au/eau ai/ei eu ch gn ph qu ill (ville exception), nasals an/en on in
+  un, silent finals, liaison les amis, 5 hard pairs poisson/boisson, vin/fin,
+  tu/tout, rue/roue, thé/taie, deux/de, beau/bon, 6 numbers 0-20, 21-69,
+  70-100 logic (soixante-dix, quatre-vingts...), age/phone pairs/prices,
+  7 lowercase days/months, seasons, aujourd'hui/demain/hier, dates with
+  premier, hour/half, 8 greetings + tu/vous, 9 introductions + spelling a name
+  + simple form, 10 colors/family/classroom/food-drink with un/une +
+  Écoutez/Répétez/Lisez/Écrivez/Regardez/Je ne comprends pas/
+  Répétez s'il vous plaît. Wording: «مبني على وصف Pre-A1 في الإطار الأوروبي
+  CEFR» and explicitly not accredited / not a certificate.
+- [ ] Audio: 415 unique spoken texts (every letter name, word, example and
+  quiz speak text). 113 already had recorded clips (refs copied into
+  `data/audio-map-common.js` so Pre-A1 resolves from the common shard);
+  302 new clips generated with Piper fr_FR-siwis-medium (SIWIS, CC BY 4.0,
+  synthetic voice, not human) packed into `audio/sprite/prea1-1..4.mp3`
+  (100/100/100/2 clips, 64 kbps mono, 0.35 s gaps). 14 alias keys added
+  (qu -> letter-name clip; accent signs -> accent-name clips, except à whose
+  pre-existing word clip was restored). Common shard 4,895 -> 5,286 keys,
+  0 removed, 0 existing refs changed. Site files 19,636 (< 20,000).
+- [ ] Prompt errors found and corrected in the data (reviewer to confirm):
+  menu does not start with E (kept per exact list, labelled «حرف E في وسطها»;
+  a true E word would be école/éléphant); quatre and zéro are numbers with no
+  article, unlike the other unit-2 words; wagon W = /v/, xylophone X = /ɡz/,
+  yaourt final t pronounced by many speakers; œ is a ligature, not an accent;
+  ù occurs practically only in où; ill exceptions are ville/mille/tranquille;
+  un /œ̃/ merges toward in /ɛ̃/ for many speakers; thé/taie /te/ vs /tɛ/ is
+  narrowed in some dialects and taie (pillowcase) is a rare word; 21/31/41/51/61
+  take et but quatre-vingt-un does not, and quatre-vingts loses its s before
+  another number; soixante-dix/quatre-vingt-dix are France usage
+  (septante/nonante in Belgium/Switzerland); days/months are lowercase;
+  premier is only for the 1st of the month; bonne nuit is before sleep, not an
+  arrival greeting; six/dix/huit/neuf/vingt final consonants change before a
+  following word (six livres, neuf ans, vingt ans).
+- [ ] Unverified listening (no human has heard these yet; durations/offsets
+  and decoding verified automatically only): all 302 new Piper clips, in
+  particular single letter names (a, e, i, o, u, bé, cé, dé, effe, gé, ache,
+  ji, ka, elle, emme, enne, pé, cu for qu, erre, esse, té, vé, double vé, ixe,
+  i grec, zède), accent-name phrases (e accent aigu/grave/circonflexe, e tréma,
+  a/i/o/u accent names, c cédille, e dans l'o), comma-list clips
+  (poisson, boisson / tu, tout / thé, taie / bleu, bleue etc.), the phone-number
+  clips (zéro six, douze, trente-quatre, cinquante-six, soixante-dix-huit and
+  Numéro de téléphone : 06 12 34 56 78, where Piper reads the digits),
+  form-field examples with colons (Nom de famille : Salah, Adresse : Le Caire),
+  and liaison/nasal examples (les amis, enfant, bon, vin). Also unverified:
+  real-phone sprite seeking in prea1-*.mp3 and the 113 reused clips in their
+  new Pre-A1 context.
+- [ ] App integration still owed by the parent stage (not done here, by task
+  scope): js/app.js still describes 17 units/51 lessons/421 items, route guard
+  allows units 1-17 x lessons 1-3 (new 10x3 fits), letter grid reads unit 1
+  lessons 1-2 (26 letters, example = letter name), lesson audio button plays
+  item example (x[3]) not speak (x[6]), authored quiz type/speak/qClean fields
+  are ignored by the current renderer (q text is answerable without audio;
+  qClean is the no-leak version for listen/write-heard), and the final exam
+  draws 2 questions per unit (20 total).

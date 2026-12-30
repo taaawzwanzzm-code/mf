@@ -1,5 +1,5 @@
 'use strict';
-const MF_BUILD=337;
+const MF_BUILD=338;
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 /* Arabic text with French verb endings (-er/-ir/-re): isolate LTR so
@@ -155,13 +155,13 @@ function cleanState(v){const o=(v&&typeof v==='object'&&!Array.isArray(v))?v:{};
   .filter(([k,v])=>/^(A1|A2|B1|B2|C1|C2)-(1[0-2]|[1-9])$/.test(k)&&Array.isArray(v)).slice(0,72)
   .map(([k,v])=>[k,[...new Set(v.filter(x=>typeof x==='string'&&/^step-[a-z0-9-]{1,30}$/.test(x)))].slice(0,24)])),
  prea1:(()=>{const pr=obj(o.prea1),dn={};
-  Object.entries(obj(pr.done)).forEach(([k,v])=>{if(/^(1[0-7]|[1-9])-[1-3]$/.test(k))dn[k]=Math.round(num(v,0,100))});
-  return{done:dn,exam:Math.round(num(pr.exam,0,100)),
-   weak:Array.isArray(pr.weak)?[...new Set(pr.weak.filter(x=>Number.isInteger(x)&&x>=1&&x<=17))]:[]}})(),
+  Object.entries(obj(pr.done)).forEach(([k,v])=>{if(/^\d{1,2}-\d{1,2}$/.test(k))dn[k]=Math.round(num(v,0,100))});
+  return{done:dn,exam:Math.round(num(pr.exam,0,100)),rec:!!pr.rec,
+   weak:Array.isArray(pr.weak)?[...new Set(pr.weak.filter(x=>Number.isInteger(x)&&x>=1&&x<=99))]:[]}})(),
  resetAt:Math.round(num(o.resetAt,0,4102444800000))}}
 let state=cleanState(store.get('state',DEFSTATE));
 const prea1State=()=>{if(!state.prea1||typeof state.prea1!=='object')state.prea1={done:{},exam:0,weak:[]};return state.prea1};
-const prea1DoneCount=()=>Object.keys(prea1State().done||{}).length;
+const prea1DoneCount=()=>{const us=typeof prea1Units==='function'?prea1Units():[];if(!us.length)return Object.keys(prea1State().done||{}).length;const valid=new Set();us.forEach((m,mi)=>m.lessons.forEach((l,li)=>valid.add((mi+1)+'-'+(li+1))));return Object.keys(prea1State().done||{}).filter(k=>valid.has(k)).length};
 /* Round-24: a quota/private-mode save failure was silent — XP/plan
    toasts said success and a reload lost everything. Warn once per
    session (export still works from memory); a later good save re-arms. */
@@ -1294,7 +1294,7 @@ function viewLevels(){const nxt=nextUnit();
  main.innerHTML=`<h2 class="title">${icon('layers','section-icon')} المستويات من التمهيدي إلى C2</h2>
  <div class="card roadmap-card"><h3>خريطة الطريق — ابدأ من هنا وامشِ بالترتيب</h3>
  <ol class="roadmap">
-  <li><b>١</b><div><strong>حدّد نقطة بدايتك:</strong> لو صفر خالص ابدأ من <a href="#/prea1">المستوى التمهيدي Pré-A1</a> (17 وحدة: حروف ونطق وأرقام وتحية وتعارف) وبعد امتحانه ادخل A1 وحدة 1. لو درست فرنساوي قبل كده، اعمل <a href="#/placement">اختبار المستوى</a> الأول وهو هيقولك تبدأ منين.</div></li>
+  <li><b>١</b><div><strong>حدّد نقطة بدايتك:</strong> لو صفر خالص ابدأ من <a href="#/prea1">المستوى التمهيدي Pré-A1</a> (حروف ونطق وأرقام وتحية وتعارف) وبعد امتحانه ادخل A1 وحدة 1. لو درست فرنساوي قبل كده، اعمل <a href="#/placement">اختبار المستوى</a> الأول وهو هيقولك تبدأ منين.</div></li>
   <li><b>٢</b><div><strong>امشِ وحدة وحدة بالترتيب</strong> جوه كل مستوى (1 ← 12)، ومتقفزش لوحدة بعدها قبل ما تخلّص اللي قبلها — كل وحدة مبنية على اللي قبلها.</div></li>
   <li><b>٣</b><div><strong>بعد كل درس:</strong> حلّ التمارين واختبار الوحدة، وكلمات الوحدة هتدخل <a href="#/review">المراجعة الذكية</a> لوحدها عشان متنساهاش.</div></li>
   <li><b>٤</b><div><strong>في نهاية كل مستوى</strong> اعمل امتحان المستوى (على نمط DELF/DALF)، ولو جبت 70% على الأقل ومن غير قسم تحت 20% اطلع للمستوى اللي بعده: A1 ← A2 ← B1 ← B2 ← C1 ← C2.</div></li>
@@ -1920,7 +1920,18 @@ function viewPlacement(){
  <p>مفيش تصحيح أثناء حل المستوى، وتقدر تغيّر إجابتك قبل ما تسلّمه. الوقت الكلي <strong>50 دقيقة</strong>. المستوى يتحسب متقن لو جبت <strong>6 من 9 على الأقل</strong> ومفيش مهارة أساسية واقعة منك خالص. الاختبار بيقف لوحده بعد <strong>مستويين ما أتقنتهمش</strong>، عشان ما يضيّعش وقتك في أسئلة أعلى من مستواك بكتير. بنك الأسئلة أكبر من الاختبار بكتير، فإعادة الاختبار بتجيب أسئلة مختلفة.</p>
  <div class="skill-chips">${['listening','reading','grammar','vocab'].map(k=>`<span class="pill">${icon(SKILLS[k][1])} ${SKILLS[k][0]}</span>`).join('')}</div>
  <p class="muted">الاختبار بيقيس الفهم واستخدام اللغة بدقة. الكتابة والتحدث الحر محتاجين تصحيح بشري، فالنتيجة نقطة بداية صادقة.</p>
- <p><button class="btn gold" id="startP">ابدأ الاختبار</button></p></div>`;
+ <div class="card placement-alpha" id="alphaQ"><h3>أول سؤال: هل تعرف الحروف الفرنسية؟</h3>
+ <p class="muted">تعرف تقرأ الحروف من A إلى Z بأسمائها الفرنسية؟</p>
+ <p><button type="button" class="btn gold" id="alphaYes">نعم، أعرفها</button>
+ <button type="button" class="btn ghost" id="alphaNo">لا، لسه</button></p>
+ <div id="alphaRec" hidden><p><strong>يبقى ابدأ من المستوى التمهيدي Pré-A1</strong> — هيعلّمك الحروف والنطق والأساسيات خطوة خطوة، وبعد امتحانه تدخل A1 بثقة. اختبار المستوى هيبقى صعب ومش هيقيسك صح قبل الحروف.</p>
+ <p><a class="btn gold" href="#/prea1">ابدأ المستوى التمهيدي Pré-A1</a>
+ <button type="button" class="btn ghost" id="alphaAnyway">كمّل اختبار المستوى برضه</button></p></div></div>
+ <p><button class="btn gold" id="startP" hidden>ابدأ الاختبار</button></p></div>`;
+ const _alphaStart=()=>{$('#alphaQ').hidden=true;$('#startP').hidden=false;$('#startP').focus()};
+ $('#alphaYes').onclick=_alphaStart;
+ $('#alphaNo').onclick=()=>{prea1State().rec=true;save();$('#alphaRec').hidden=false;$('#alphaYes').disabled=true;$('#alphaNo').disabled=true};
+ $('#alphaAnyway').onclick=_alphaStart;
  $('#startP').onclick=()=>{
   const end=Date.now()+3e6;let timer=null,finished=false;
   const attempted=[],resultsAll=[],exDone=[];
@@ -1938,6 +1949,8 @@ function viewPlacement(){
    const allMastered=attempted.length===LEVELS.length&&mastered.length===LEVELS.length;
    const rec=attempted.find(l=>!masteredLv(l))||'C2';
    const first=state.tests.placement==null;
+   const prea1Rec=!masteredLv('A1');
+   if(prea1Rec)prea1State().rec=true;
    state.tests.placement=pct;state.placement=rec;state.placementAt=Date.now();save();
    const unattempted=LEVELS.filter(l=>!attempted.includes(l));
    $('#qResult').innerHTML=`<div class="card"><div class="celebrate" style="text-align:center">${icon(pct>=60?'trophy':'heart')}</div>
@@ -1954,6 +1967,10 @@ function viewPlacement(){
    ${allMastered?'— جبت 6 من 9 على الأقل في كل المستويات لحد C2 ومن غير مهارة أساسية واقعة خالص، فابدأ من C2 وراجع اللي وقع منك.'
     :mastered.length?`— أول مستوى ما أتقنتوش بمعيار 6 من 9 من غير مهارة أساسية واقعة هو ${rec}، فهو نقطة بدايتك الحقيقية.`
     :'— ابدأ من الأساس وامشِ بالترتيب، وده طبيعي وصادق أحسن من مستوى عالي بالحظ.'}</p>
+   ${prea1Rec?`<div class="card placement-prea1"><h4>ننصحك تبدأ بالمستوى التمهيدي Pré-A1</h4>
+   <p>نتيجتك في A1 لسه ما وصلتش للإتقان، فالأحسن تراجع الأساسيات الأول: الحروف والنطق والأرقام والتحية والتعارف في المستوى التمهيدي، وبعد امتحانه تدخل A1 وحدة 1 بثقة.</p>
+   <p><a class="btn gold" href="#/prea1">ابدأ / راجع المستوى التمهيدي Pré-A1</a>
+   <a class="btn ghost" href="#/level/A1">أكمل A1 على طول</a></p></div>`:''}
    ${unattempted.length?`<p class="muted">المستويات ${unattempted.join('، ')} ما اتقاستش لأن الاختبار وقف بعد مستويين ما أتقنتهمش.</p>`:''}
    <p class="muted">ابدأ من وحدة 1 في ${rec} وامشِ بالترتيب لحد 12، وبعدها امتحان المستوى ثم المستوى اللي بعده. نتيجتك اتسجلت في لوحتك، والإجابات الصح باينة فوق كل سؤال جاوبته للمراجعة.</p>
    <p><a class="btn gold" href="#/level/${rec}">افتح خطة ${rec} بالترتيب</a>
@@ -7055,7 +7072,7 @@ function router(){
   /* #/lesson/A1/1/step-vocab/junk silently opened the section */
   ||(page==='lesson'&&parts.slice(4).some(Boolean))
   ||(page==='u'&&!a)
-  ||(page==='prea1'&&a&&a!=='exam'&&!(+a>=1&&+a<=17&&+b>=1&&+b<=3));
+  ||(page==='prea1'&&a&&a!=='exam'&&!(/^\d+$/.test(a)&&/^\d+$/.test(b||'')&&+a>=1&&+b>=1));
  if(badId){document.title='الصفحة مش موجودة — MF';view404();
   applyExplainMode(main);applySiteLang();return}
  document.title=((page==='lesson'||page==='test'||page==='level'||page==='exam')&&a&&!LEVELS.includes(a))?'الصفحة مش موجودة — MF'
@@ -7428,176 +7445,435 @@ setTimeout(checkUpdate,2500);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)checkUpdate()});
 
 /* ===== Stage 11: homepage order — welcome, levels, curricula, library, tools (real photography, proven landing patterns) ===== */
-/* Stage334: Pre-A1 preparatory level (17 modules, 51 lessons) before A1.
-   Progress lives in state.prea1 (synced like other progress); existing
+/* Stage337: Pre-A1 preparatory level before A1, fully data-driven.
+   data/prea1.js may hold any number of units with a variable number of
+   lessons each; items are [fr,ar,ipa,example,exampleAr,emoji?]
+   (object items tolerated too). Every count below is computed from
+   the loaded data — nothing is hardcoded. Progress lives in
+   state.prea1 keyed "unit-lesson" (synced like other progress);
    A1-C2 routes, accounts and progress are untouched. */
-function prea1CardHTML(){const done=prea1DoneCount(),exam=prea1State().exam||0;
+function prea1Units(){const P=window.MF_PREA1;if(!P)return[];
+ const u=P.units||P.modules||[];
+ return Array.isArray(u)?u.filter(m=>m&&Array.isArray(m.lessons)&&m.lessons.length):[]}
+function prea1Item(x){
+ if(Array.isArray(x))return{fr:x[0]||'',ar:x[1]||'',ipa:x[2]||'',ex:x[3]||'',exAr:x[4]||'',emoji:x[5]||'',speak:x[6]||''};
+ if(x&&typeof x==='object')return{fr:x.fr||'',ar:x.ar||'',ipa:x.ipa||'',
+  ex:x.ex||x.example||'',exAr:x.exAr||x.exampleAr||'',emoji:x.emoji||''};
+ return{fr:'',ar:'',ipa:'',ex:'',exAr:'',emoji:''}}
+const prea1Items=l=>(l&&Array.isArray(l.items)?l.items:[]).map(prea1Item).filter(x=>x.fr&&x.ar);
+const prea1UnitItems=m=>(m?m.lessons:[]).flatMap(prea1Items);
+const prea1Bare=fr=>String(fr||'').trim().replace(/^(le |la |les |l['’]|un |une |des )/i,'');
+function prea1Stats(){const us=prea1Units();let lessons=0,items=0;
+ us.forEach(m=>m.lessons.forEach(l=>{lessons++;items+=prea1Items(l).length}));
+ const done=prea1DoneCount();
+ return{units:us.length,lessons,items,done,pct:lessons?Math.round(done/lessons*100):0}}
+const prea1ExamTotal=()=>Math.max(20,Math.min(40,prea1Units().length*3));
+/* Deterministic lesson generation: same lesson, same questions every
+   visit (the final exam below is the randomized one). */
+function prea1Rng(seed){let s=0;const str=String(seed);
+ for(let i=0;i<str.length;i++)s=(s*31+str.charCodeAt(i))>>>0;
+ if(!s)s=1234567;
+ return()=>{s=(s*1103515245+12345)%2147483648;return s/2147483648}}
+const prea1Shuf=(arr,rnd)=>{const c=[...arr];
+ for(let i=c.length-1;i>0;i--){const j=Math.floor(rnd()*(i+1));[c[i],c[j]]=[c[j],c[i]]}return c};
+/* Options: distractors of the same type and similar length, shuffled
+   so the correct answer is not usually the longest or in one place. */
+function prea1Opts(correct,pool,rnd,n=3){
+ correct=String(correct).trim();
+ const seen=new Set([correct]),cand=[];
+ (pool||[]).forEach(t=>{t=String(t??'').trim();
+  if(t&&!seen.has(t)){seen.add(t);cand.push(t)}});
+ cand.sort((a,b)=>Math.abs(a.length-correct.length)-Math.abs(b.length-correct.length));
+ let ds=prea1Shuf(cand.slice(0,Math.max(n*3,8)),rnd).slice(0,n);
+ if(ds.length&&ds.every(d=>d.length<correct.length)){
+  const longer=cand.filter(d=>d.length>=correct.length&&!ds.includes(d));
+  if(longer.length)ds[ds.length-1]=longer[0]}
+ const opts=prea1Shuf([correct,...ds],rnd);
+ return{opts,ans:opts.indexOf(correct)}}
+const prea1NormFr=s=>String(s||'').trim().toLowerCase().replace(/[’‘]/g,"'")
+ .normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/\s+/g,' ')
+ .replace(/[.!?…]+$/,'').trim();
+
+function prea1CardHTML(){const exam=prea1State().exam||0,us=prea1Units();
+ if(!us.length){ /* data not loaded yet on home/levels: fetch it, then
+    swap in the real counts — never print a guessed number */
+  loadLazy('prea1').then(ok=>{if(!ok||!prea1Units().length)return;
+   document.querySelectorAll('.prea1-card').forEach(el=>{el.outerHTML=prea1CardHTML()})});
+  return `<article class="level-card prea1-card" style="--c:#b8860b">
+  <div class="lc-head"><span class="lc-icon" aria-hidden="true">${icon('sprout')}</span>
+   <div class="lc-titles"><h3><span class="lc-code" lang="fr">Pré-A1</span> المستوى التمهيدي</h3>
+   <p class="lc-fr fr" lang="fr">Niveau préparatoire — avant le A1</p></div></div>
+  <p class="lc-desc">من الصفر خالص: الحروف والنطق والأرقام والتحية والتعارف، لحد ما تدخل A1 بثقة. مرحلة تحضيرية قبل A1 على إطار CEFR، مش مستوى رسمي لوحده.</p>
+  <div class="lc-actions"><a class="btn gold lc-level-btn" href="#/prea1" aria-label="ادخل المستوى التمهيدي Pré-A1"><span lang="fr">Pré-A1</span></a></div>
+ </article>`}
+ const st=prea1Stats();
  return `<article class="level-card prea1-card" style="--c:#b8860b">
   <div class="lc-head"><span class="lc-icon" aria-hidden="true">${icon('sprout')}</span>
    <div class="lc-titles"><h3><span class="lc-code" lang="fr">Pré-A1</span> المستوى التمهيدي</h3>
    <p class="lc-fr fr" lang="fr">Niveau préparatoire — avant le A1</p></div></div>
   <p class="lc-desc">من الصفر خالص: الحروف والنطق والأرقام والتحية والتعارف، لحد ما تدخل A1 بثقة. مرحلة تحضيرية قبل A1 على إطار CEFR، مش مستوى رسمي لوحده.</p>
   <ul class="lc-meta">
-   <li>${icon('layers')}<span>17 وحدة · 51 درسًا بالترتيب</span></li>
-   <li>${icon('book')}<span>421 عنصرًا بصوته ومعناه ومثاله</span></li>
+   <li>${icon('layers')}<span>${st.units} وحدة · ${st.lessons} درسًا بالترتيب</span></li>
+   <li>${icon('book')}<span>${st.items} عنصرًا بصوته ومعناه ومثاله</span></li>
    <li>${icon('grad')}<span>امتحان نهائي شامل${exam?` — أحسن نتيجة ${exam}%`:''}</span></li>
   </ul>
-  <div class="lc-progress"><div class="seg-progress" role="progressbar" aria-label="تقدم المستوى التمهيدي: ${done} من 51 درسًا" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${Math.round(done/51*100)}">${Array.from({length:17},(_,i)=>`<i class="${[1,2,3].every(j=>prea1State().done[(i+1)+'-'+j])?'on':''}"></i>`).join('')}</div><span class="lc-pct">${Math.round(done/51*100)}%</span></div>
+  <div class="lc-progress"><div class="seg-progress" role="progressbar" aria-label="تقدم المستوى التمهيدي: ${st.done} من ${st.lessons} درسًا" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${st.pct}">${us.map((m,mi)=>`<i class="${m.lessons.every((l,li)=>prea1State().done[(mi+1)+'-'+(li+1)])?'on':''}"></i>`).join('')}</div><span class="lc-pct">${st.pct}%</span></div>
   <div class="lc-actions"><a class="btn gold lc-level-btn" href="#/prea1" aria-label="ادخل المستوى التمهيدي Pré-A1"><span lang="fr">Pré-A1</span></a></div>
  </article>`}
-function viewPreA1(){const P=window.MF_PREA1;if(!P){main.innerHTML=SKEL('بنجهّز المستوى التمهيدي…');return}
- loadAudioMap(false); /* Stage336: common shard holds every A-Z word clip, so letter buttons play at once */
- const done=prea1DoneCount(),exam=prea1State().exam||0;
- const letters=[...P.modules[0].lessons[0].items,...P.modules[0].lessons[1].items];
+function viewPreA1(){const us=prea1Units();
+ if(!us.length){main.innerHTML=SKEL('بنجهّز المستوى التمهيدي…');return}
+ loadAudioMap(false);
+ const st=prea1Stats(),exam=prea1State().exam||0;
+ /* Alphabet strip only when the first unit really teaches letters */
+ const letters=prea1UnitItems(us[0]).filter(x=>/^[A-Za-zÀ-ÿ](\s|$)/.test(x.fr.trim()));
+ const showAlpha=letters.length>=20;
  main.innerHTML=`<section class="level-hero" style="--c:#b8860b">
   <div class="lh-head"><span class="lc-icon lh-icon" aria-hidden="true">${icon('sprout')}</span>
    <div class="lc-titles"><h2 class="lh-title"><span class="lc-code" lang="fr">Pré-A1</span> المستوى التمهيدي</h2>
    <p class="lc-fr fr" lang="fr">Niveau préparatoire — avant le A1</p></div></div>
-  <p class="lh-desc">لو صفر خالص، ابدأ من هنا: حروف ونطق وأرقام وتحية وتعارف وأساسيات، في 17 وحدة و51 درسًا بالترتيب. ده تحضير قبل A1 على واصفات Pré-A1 في إطار CEFR الأوروبي، ونجاحك فيه بيجهّزك لـA1 ومش شهادة A1 لوحده.</p>
-  <ul class="lc-meta lh-meta"><li>${icon('layers')}<span>17 وحدة · 51 درسًا</span></li>
-  <li>${icon('book')}<span>421 عنصرًا بصوته</span></li>
-  <li>${icon('grad')}<span>امتحان نهائي 34 سؤالًا</span></li></ul>
-  <p class="lh-progress-note">تقدمك ${Math.round(done/51*100)}% — خلّصت ${done} من 51 درسًا${exam?` · أحسن نتيجة امتحان ${exam}%`:''}</p>
+  <p class="lh-desc">لو صفر خالص، ابدأ من هنا: حروف ونطق وأرقام وتحية وتعارف وأساسيات، في ${st.units} وحدة و${st.lessons} درسًا بالترتيب. ده تحضير قبل A1 على واصفات Pré-A1 في إطار CEFR الأوروبي، ونجاحك فيه بيجهّزك لـA1 ومش شهادة A1 لوحده.</p>
+  <ul class="lc-meta lh-meta"><li>${icon('layers')}<span>${st.units} وحدة · ${st.lessons} درسًا</span></li>
+  <li>${icon('book')}<span>${st.items} عنصرًا بصوته</span></li>
+  <li>${icon('grad')}<span>امتحان نهائي ${prea1ExamTotal()} سؤالًا</span></li></ul>
+  <p class="lh-progress-note">تقدمك ${st.pct}% — خلّصت ${st.done} من ${st.lessons} درسًا${exam?` · أحسن نتيجة امتحان ${exam}%`:''}</p>
   <p><a class="btn gold" href="#/prea1/exam">الامتحان النهائي للمستوى التمهيدي</a>
   ${exam>=70?'<a class="btn" href="#/level/A1">جاهز؟ ادخل A1</a>':''}</p>
  </section>
- <section class="block" aria-label="الحروف الفرنسية من A إلى Z">
+ ${showAlpha?`<section class="block" aria-label="الحروف الفرنسية من A إلى Z">
   <h3 class="title">${icon('type','section-icon')} الحروف من <span lang="fr">A</span> إلى <span lang="fr">Z</span></h3>
   <p class="muted">كل حرف باسمه الفرنسي وكلمة واحدة عليه. زرار الصوت بيقول الكلمة بس.</p>
   <div class="prea1-alpha">${letters.map(x=>`<article class="prea1-letter">
-   <span class="prea1-letter-big fr" lang="fr">${esc(x[0])}</span>
-   <span class="fr" lang="fr"><strong>${esc((x[1].split('اسمه: ')[1]||'').trim())}</strong> <span class="vocab-ipa">${esc(x[2]||'')}</span></span>
-   <span class="fr" lang="fr">${esc(x[3])}</span><small>${esc(x[4]||'')}</small>
-   <span class="vocab-audio"><span class="va-label">الكلمة بس</span>${speakBtn(x[3],'',x[3])}</span></article>`).join('')}</div>
- </section>
+   <span class="prea1-letter-big fr" lang="fr">${esc(x.fr)}</span>
+   <span class="fr" lang="fr"><strong>${esc((x.ar.split('اسمه: ')[1]||x.ar).trim())}</strong> <span class="vocab-ipa">${esc(x.ipa||'')}</span></span>
+   ${x.ex?`<span class="fr" lang="fr">${esc(x.ex)}</span><small>${esc(x.exAr||'')}</small>`:''}
+   <span class="vocab-audio"><span class="va-label">الكلمة بس</span>${speakBtn(x.ex||x.fr,'',x.ex||x.fr)}</span></article>`).join('')}</div>
+ </section>`:''}
  <section class="block lvl-organised" aria-label="وحدات المستوى التمهيدي">
   <h3 class="title">${icon('layers','section-icon')} الوحدات بالترتيب</h3>
-  ${P.modules.map((m,mi)=>`<details class="lvl-sec" style="--c:#b8860b"${mi===0?' open':''}>
-   <summary><span class="lvl-sec-icon" aria-hidden="true">${icon(m.icon)}</span>
-   <span class="lvl-sec-titles"><strong>وحدة ${mi+1}: ${esc(m.ar)} <span class="fr" lang="fr">${esc(m.fr)}</span></strong><small>${esc(m.desc)}</small></span></summary>
+  ${us.map((m,mi)=>`<details class="lvl-sec" style="--c:#b8860b"${mi===0?' open':''}>
+   <summary><span class="lvl-sec-icon" aria-hidden="true">${icon(m.icon||'layers')}</span>
+   <span class="lvl-sec-titles"><strong>وحدة ${mi+1}: ${esc(m.ar||'')} <span class="fr" lang="fr">${esc(m.fr||'')}</span></strong><small>${esc(m.desc||'')} · ${m.lessons.length} درس</small></span></summary>
    <ol class="lvl-rows">${m.lessons.map((l,li)=>{const k=(mi+1)+'-'+(li+1),d=prea1State().done[k];
     return `<li><div class="lvl-row${d?' is-done':''}"><span class="lvl-row-num" aria-hidden="true">${d?icon('check'):li+1}</span>
-    <span class="lvl-row-main"><strong>${esc(l.ar)}</strong><small><span class="fr" lang="fr">${esc(l.fr)}</span>${d?` · نتيجتك ${d}%`:''}</small></span>
-    <a class="btn small lvl-enter" href="#/prea1/${mi+1}/${li+1}" aria-label="دخول درس ${esc(l.ar)}">دخول</a></div></li>`}).join('')}</ol>
+    <span class="lvl-row-main"><strong>${esc(l.ar||'')}</strong><small><span class="fr" lang="fr">${esc(l.fr||'')}</span>${d?` · نتيجتك ${d}%`:''}</small></span>
+    <a class="btn small lvl-enter" href="#/prea1/${mi+1}/${li+1}" aria-label="دخول درس ${esc(l.ar||'')}">دخول</a></div></li>`}).join('')}</ol>
   </details>`).join('')}
  </section>`}
-function prea1Exercises(m,l){const qs=[];
- l.quiz.forEach((z,zi)=>{const order=z[1].map((o,i)=>[((i+2)*(zi+3)*2654435761)%997,o,i]).sort((x,y)=>x[0]-y[0]);
-  qs.push({type:'اختر الصح',q:z[0],opts:order.map(x=>x[1]),ans:order.findIndex(x=>x[2]===z[2]),why:z[3]})});
- const items=l.items.filter(x=>x[0]&&x[1]);
- const pick=(arr,n,seed)=>{const c=[...arr];let s=seed;const rnd=()=>{s=(s*1103515245+12345)%2147483648;return s/2147483648};
-  for(let i=c.length-1;i>0;i--){const j=Math.floor(rnd()*(i+1));[c[i],c[j]]=[c[j],c[i]]}return c.slice(0,n)};
- if(items.length>=4){const t=items[0],ds=pick(items.slice(1),3,7);
-  const opts=pick([t[1],...ds.map(x=>x[1])],4,11);
-  qs.push({type:'طابق المعنى',q:`إيه معنى «${t[0]}»؟`,opts,ans:opts.indexOf(t[1]),why:`${t[0]} يعني ${t[1]}.`});
-  const t2=items[1]||items[0],ds2=pick(items.filter(x=>x!==t2),3,13);
-  const opts2=pick([t2[1],...ds2.map(x=>x[1])],4,17);
-  qs.push({type:'اسمع واختار',q:'اسمع الصوت واختار المعنى الصح:',speak:t2[3]||t2[0],opts:opts2,ans:opts2.indexOf(t2[1]),why:`سمعت «${t2[3]||t2[0]}» ومعناها ${t2[1]}.`});
-  const w=items.map(x=>x[0].replace(/^(le |la |les |l'|un |une |des )/,'')).find(x=>/^[A-Za-zÀ-ÿ]{4,}$/.test(x));
-  if(w){const i=1+Math.floor(w.length/2),miss=w[i];
-   const opts=pick([...new Set([miss,'a','e','i','o','u','r','s','t','n'].filter(c=>c.toLowerCase()!==miss.toLowerCase()))].slice(0,3).concat(miss),4,19);
-   qs.push({type:'كمّل الحرف الناقص',q:`كمّل الكلمة: ${w.slice(0,i)}_${w.slice(i+1)}`,opts,ans:opts.indexOf(miss),why:`الكلمة كاملة: ${w}.`})}
-  const sent=items.find(x=>x[3]&&x[3].trim().split(/\s+/).length>=3);
-  if(sent){const words=sent[3].replace(/[.!?]$/,'').split(/\s+/);
-   const wrong1=[...words].reverse().join(' '),wrong2=words.slice(1).concat(words[0]).join(' ');
-   const opts=pick([...new Set([sent[3],wrong1,wrong2])],3,23);
-   qs.push({type:'رتّب الجملة',q:'اختار ترتيب الجملة الصح:',opts,ans:opts.indexOf(sent[3]),why:`الترتيب الصح: ${sent[3]} — ${sent[4]||sent[1]}`})}
-  const tw=items.find(x=>/^[A-Za-zÀ-ÿ' -]{2,20}$/.test(x[0]));
-  if(tw)qs.push({type:'اكتب بالفرنساوي',q:`اكتب بالفرنساوي: ${tw[1]}`,typing:tw[0].replace(/^(le |la |les |l'|un |une |des )/,''),
-   why:`الصح: ${tw[0]}.`});
+
+/* Interactive practice: listen-choose, match, arrange letters,
+   write what you hear — immediate feedback with the reason. */
+function prea1Practice(m,l,mi,li){
+ const items=prea1Items(l),unit=prea1UnitItems(m);
+ const rnd=prea1Rng('p'+mi+'-'+li+'-'+items.map(x=>x.fr).join('|'));
+ const out=[];
+ if(items.length>=2){
+  const t=items[Math.floor(rnd()*items.length)];
+  const o=prea1Opts(t.ar,unit.filter(x=>x.fr!==t.fr).map(x=>x.ar),rnd);
+  if(o.opts.length>=2)out.push({kind:'listen',type:'اسمع واختار',
+   q:'اسمع الصوت واختار المعنى الصح:',speak:t.fr,...o,
+   why:`سمعت «${t.fr}» ${t.ipa} ومعناها: ${t.ar}.`});
+ }
+ if(items.length>=3){
+  const pairs=prea1Shuf(items,rnd).slice(0,Math.min(5,items.length));
+  out.push({kind:'match',type:'طابِق',q:'طابِق كل كلمة فرنسية بمعناها: دوس على الكلمة وبعدين على معناها.',pairs});
+ }
+ /* arrange-letters word: lesson item, else its example word (letter
+    lessons), else another item from the same unit */
+ const arrangeCands=[...items,...unit].map(x=>({x,
+   w:/^[A-Za-zÀ-ÿ]{3,12}$/.test(prea1Bare(x.fr))?prea1Bare(x.fr)
+    :(/^[A-Za-zÀ-ÿ]{3,12}$/.test(String(x.ex||'').trim())?String(x.ex).trim():'')}))
+  .filter(c=>c.w);
+ const arrangePick=prea1Shuf(arrangeCands,rnd)[0];
+ const wordItem=arrangePick&&arrangePick.x;
+ if(wordItem){
+  const w=arrangePick.w;
+  let letters=prea1Shuf([...w],rnd);
+  if(letters.join('')===w&&w.length>1)letters=[...letters.slice(1),letters[0]];
+  out.push({kind:'arrange',type:'رتّب الحروف',
+   q:`رتّب الحروف عشان تكوّن الكلمة اللي معناها: ${w===prea1Bare(wordItem.fr)?wordItem.ar:(wordItem.exAr||wordItem.ar)}`,
+   word:w,letters,item:wordItem,
+   why:`الكلمة هي «${w}» ومعناها: ${w===prea1Bare(wordItem.fr)?wordItem.ar:(wordItem.exAr||wordItem.ar)}.`});
+ }
+ const writeItem=prea1Shuf(items.filter(x=>x.fr.length<=32),rnd)
+  .find(x=>!wordItem||x.fr!==wordItem.fr)||items[0];
+ if(writeItem)out.push({kind:'write',type:'اكتب اللي سمعته',
+  q:'اسمع الصوت واكتب اللي سمعته بالفرنساوي:',speak:writeItem.fr,
+  accept:[writeItem.fr,prea1Bare(writeItem.fr)],
+  why:`الصح: «${writeItem.fr}» ${writeItem.ipa} ومعناها: ${writeItem.ar}.`});
+ return out}
+
+/* Exactly 5 review questions: the lesson quiz first, topped up with
+   deterministic questions generated from the lesson items. */
+function prea1Review(m,l,mi,li){
+ const items=prea1Items(l),unit=prea1UnitItems(m);
+ const rnd=prea1Rng('r'+mi+'-'+li+'-'+items.map(x=>x.fr).join('|'));
+ const qs=[],seenQ=new Set();
+ const push=z=>{if(z&&qs.length<5&&!seenQ.has(z.q)){seenQ.add(z.q);qs.push(z)}};
+ (Array.isArray(l.quiz)?l.quiz:[]).forEach(z=>{
+  if(!Array.isArray(z)||!Array.isArray(z[1])||z[1][z[2]]==null)return;
+  const correct=String(z[1][z[2]]);
+  const o=prea1Opts(correct,z[1].filter((_,i)=>i!==z[2]).map(String),rnd,
+   Math.min(3,z[1].length-1));
+  if(o.opts.length>=2)push({type:'مراجعة الدرس',q:String(z[0]),...o,
+   why:z[3]||`الإجابة الصح: ${correct}.`})});
+ const order=prea1Shuf(items,rnd);
+ let guard=0;
+ while(qs.length<5&&order.length&&guard++<60){
+  const t=order[(guard-1)%order.length],kind=guard%5;
+  if(kind===1){const o=prea1Opts(t.ar,unit.filter(x=>x.fr!==t.fr).map(x=>x.ar),rnd);
+   if(o.opts.length>=2)push({type:'مراجعة الدرس',q:`إيه معنى «${t.fr}»؟`,...o,
+    why:`«${t.fr}» ${t.ipa} يعني: ${t.ar}.`})}
+  else if(kind===2){const o=prea1Opts(t.fr,unit.filter(x=>x.fr!==t.fr).map(x=>x.fr),rnd);
+   if(o.opts.length>=2)push({type:'مراجعة الدرس',q:`إيه الكلمة الفرنسية اللي معناها: ${t.ar}؟`,...o,
+    why:`اللي معناها ${t.ar} هي «${t.fr}» ${t.ipa}.`})}
+  else if(kind===3&&t.ex&&t.exAr){
+   const o=prea1Opts(t.exAr,unit.filter(x=>x.exAr&&x.exAr!==t.exAr).map(x=>x.exAr),rnd);
+   if(o.opts.length>=2)push({type:'مراجعة الدرس',q:`إيه معنى الجملة دي: «${t.ex}»؟`,...o,
+    why:`«${t.ex}» يعني: ${t.exAr}`})}
+  else if(kind===4){const o=prea1Opts(t.ar,unit.filter(x=>x.fr!==t.fr).map(x=>x.ar),rnd);
+   if(o.opts.length>=2)push({type:'مراجعة الدرس',q:'اسمع الصوت واختار المعنى الصح:',speak:t.fr,...o,
+    why:`سمعت «${t.fr}» ${t.ipa} ومعناها: ${t.ar}.`})}
+  else{const w=prea1Bare(t.fr);
+   if(/^[A-Za-zÀ-ÿ]{4,}$/.test(w)){const i=1+Math.floor(w.length/2),miss=w[i];
+    const pool=/[aeiouyàâéèêëîïôöùûü]/i.test(miss)?'aeiouyéèêà':'bcdfglmnprstvz';
+    const o=prea1Opts(miss,[...pool],rnd);
+    push({type:'مراجعة الدرس',q:`كمّل الحرف الناقص: ${w.slice(0,i)}_${w.slice(i+1)} (${t.ar})`,...o,
+     why:`الكلمة كاملة: «${w}» ومعناها: ${t.ar}.`})}}
  }
  return qs}
-function viewPreA1Lesson(mi,li){const P=window.MF_PREA1;if(!P){main.innerHTML=SKEL('بنجهّز الدرس…');return}
+
+function viewPreA1Lesson(mi,li){const us=prea1Units();
+ if(!us.length){main.innerHTML=SKEL('بنجهّز الدرس…');return}
  loadAudioMap(false);
- const m=P.modules[mi-1],l=m&&m.lessons[li-1];if(!l)return view404();
- const key=mi+'-'+li,qs=prea1Exercises(m,l);
- main.innerHTML=`<p><a href="#/prea1">← المستوى التمهيدي Pré-A1</a></p>
- <section class="block"><h2 class="title">${icon(m.icon,'section-icon')} وحدة ${mi}: ${esc(m.ar)} — درس ${li}: ${esc(l.ar)}</h2>
- <p class="lc-fr fr" lang="fr">${esc(l.fr)}</p>
- <p><strong>هدف الدرس:</strong> ${esc(l.obj)}</p>
- <p>${esc(l.exp)}</p></section>
- <section class="block"><h3 class="title">${icon('book','section-icon')} الكلمات والتعبيرات بصوتها</h3>
- <div class="vocab-grid">${l.items.map(x=>`<article class="vocab-card"><div class="vocab-head">
-  <span class="vocab-word fr" lang="fr">${esc(x[0])}</span>${x[2]?`<span class="vocab-ipa fr" lang="fr">${esc(x[2])}</span>`:''}</div>
-  <p class="vocab-ar">${esc(x[1])}</p>
-  ${x[3]?`<p class="vocab-ex fr" lang="fr">${esc(x[3])}</p><p class="vocab-exar muted">${esc(x[4]||'')}</p>`:''}
-  <div class="vocab-audio"><span class="va-label">${mi===1&&li<3?'الكلمة بس':'اسمع'}</span>${speakBtn(x[3]||x[0],'',x[3]||x[0])}</div></article>`).join('')}</div></section>
- <section class="block"><h3 class="title">${icon('target','section-icon')} تدريب الدرس</h3>
- <p class="muted">جاوب على كل سؤال، وهتعرف الصح وسببه على طول. خلّص التدريب عشان الدرس يتحسب مكتمل.</p>
- <div id="prea1Qs">${qs.map((z,qi)=>`<div class="card prea1-q" data-qi="${qi}">
+ const m=us[mi-1],l=m&&m.lessons[li-1];if(!l)return view404();
+ const key=mi+'-'+li,items=prea1Items(l);
+ const practice=prea1Practice(m,l,mi,li),review=prea1Review(m,l,mi,li);
+ const obj=l.obj||l.objective||'',exp=l.exp||l.explain||l.intro||'';
+ const optBtns=z=>`<div class="opts">${z.opts.map((o,oi)=>`<button type="button" class="opt" data-oi="${oi}"><span lang="${/[\u0600-\u06FF]/.test(o)?'ar':'fr'}">${esc(o)}</span></button>`).join('')}</div>`;
+ const practiceHTML=practice.map((z,qi)=>{
+  let body='';
+  if(z.kind==='listen')body=optBtns(z);
+  else if(z.kind==='match'){
+   const frOrder=prea1Shuf(z.pairs.map((x,i)=>i),prea1Rng(key+'mf'));
+   const arOrder=prea1Shuf(z.pairs.map((x,i)=>i),prea1Rng(key+'ma'));
+   body=`<div class="prea1-match">
+    <div class="prea1-match-col">${frOrder.map(i=>`<button type="button" class="opt prea1-match-btn" data-side="fr" data-i="${i}"><span class="fr" lang="fr">${esc(z.pairs[i].fr)}</span></button>`).join('')}</div>
+    <div class="prea1-match-col">${arOrder.map(i=>`<button type="button" class="opt prea1-match-btn" data-side="ar" data-i="${i}">${esc(z.pairs[i].ar)}</button>`).join('')}</div>
+   </div>`}
+  else if(z.kind==='arrange')body=`<p class="prea1-built fr" lang="fr" aria-live="polite">…</p>
+   <div class="prea1-chips">${z.letters.map((c,ci)=>`<button type="button" class="prea1-chip fr" lang="fr" data-ci="${ci}">${esc(c)}</button>`).join('')}</div>
+   <p><button type="button" class="btn small ghost prea1-clear">امسح وابدأ تاني</button></p>`;
+  else if(z.kind==='write')body=`<p><input type="text" class="prea1-type" lang="fr" dir="ltr" autocomplete="off" autocapitalize="none" aria-label="اكتب اللي سمعته بالفرنساوي">
+   <button type="button" class="btn small prea1-check">صحّح</button></p>`;
+  return `<div class="card prea1-q" data-kind="${z.kind}" data-qi="${qi}">
    <p><strong>${qi+1}. ${esc(z.type)}:</strong> ${esc(z.q)} ${z.speak?speakBtn(z.speak):''}</p>
-   ${z.typing?`<p><input type="text" class="prea1-type" lang="fr" dir="ltr" autocomplete="off" aria-label="اكتب إجابتك بالفرنساوي">
-    <button type="button" class="btn small prea1-check">صحّح</button></p>`
-   :`<div class="opts">${z.opts.map((o,oi)=>`<button type="button" class="opt" data-oi="${oi}"><span lang="${/[\u0600-\u06FF]/.test(o)?'ar':'fr'}">${esc(o)}</span></button>`).join('')}</div>`}
-   <p class="feedback" hidden></p></div>`).join('')}</div>
+   ${body}<p class="feedback" hidden></p></div>`}).join('');
+ main.innerHTML=`<p><a href="#/prea1">← المستوى التمهيدي Pré-A1</a></p>
+ <section class="block"><h2 class="title">${icon(m.icon||'layers','section-icon')} وحدة ${mi}: ${esc(m.ar||'')} — درس ${li}: ${esc(l.ar||'')}</h2>
+ <p class="lc-fr fr" lang="fr">${esc(l.fr||'')}</p>
+ ${obj?`<p><strong>هدف الدرس:</strong> ${esc(obj)}</p>`:''}
+ ${exp?`<p>${esc(exp)}</p>`:''}</section>
+ <section class="block"><h3 class="title">${icon('book','section-icon')} العرض: اسمع وكرر</h3>
+ <p class="muted">اسمع كل عنصر وكرره بصوت عالٍ. زرار «بطيء» في أدوات الصوت بيبطّأ النطق عشان تلقطه حتة حتة.</p>
+ <div class="vocab-grid">${items.map(x=>`<article class="vocab-card"><div class="vocab-head">
+  ${x.emoji?`<span class="prea1-emoji" aria-hidden="true">${esc(x.emoji)}</span>`:''}
+  <span class="vocab-word fr" lang="fr">${esc(x.fr)}</span>${x.ipa?`<span class="vocab-ipa fr" lang="fr">${esc(x.ipa)}</span>`:''}</div>
+  <p class="vocab-ar">${esc(x.ar)}</p>
+  ${x.ex?`<p class="vocab-ex fr" lang="fr">${esc(x.ex)}</p><p class="vocab-exar muted">${esc(x.exAr||'')}</p>`:''}
+  <div class="vocab-audio"><span class="va-label">اسمع وكرر</span>${speakBtn(x.speak||x.fr,'',x.speak||x.fr)}</div>
+  ${x.ex&&x.ex!==x.fr?`<div class="vocab-audio"><span class="va-label">المثال</span>${speakBtn(x.ex,'',x.ex)}</div>`:''}
+  </article>`).join('')}</div></section>
+ <section class="block"><h3 class="title">${icon('target','section-icon')} تدريب تفاعلي</h3>
+ <p class="muted">اسمع واختار، طابِق، رتّب الحروف، واكتب اللي سمعته. هتعرف الصح وسببه على طول.</p>
+ <div id="prea1Practice">${practiceHTML}</div></section>
+ <section class="block"><h3 class="title">${icon('check','section-icon')} مراجعة الدرس — ${review.length} أسئلة</h3>
+ <div id="prea1Qs">${review.map((z,qi)=>`<div class="card prea1-q" data-kind="review" data-qi="${qi}">
+   <p><strong>${qi+1}. ${esc(z.type)}:</strong> ${esc(z.q)} ${z.speak?speakBtn(z.speak):''}</p>
+   ${optBtns(z)}<p class="feedback" hidden></p></div>`).join('')}</div>
  <div id="prea1Result"></div>
- <p>${li<3?`<a class="btn ghost" href="#/prea1/${mi}/${li+1}">الدرس اللي بعده ←</a>`
-   :mi<17?`<a class="btn ghost" href="#/prea1/${mi+1}/1">الوحدة اللي بعدها ←</a>`
+ <p>${li<m.lessons.length?`<a class="btn ghost" href="#/prea1/${mi}/${li+1}">الدرس اللي بعده ←</a>`
+   :mi<us.length?`<a class="btn ghost" href="#/prea1/${mi+1}/1">الوحدة اللي بعدها ←</a>`
    :'<a class="btn gold" href="#/prea1/exam">الامتحان النهائي ←</a>'}
  <a class="btn ghost" href="#/prea1">قائمة الوحدات</a></p></section>`;
- let answered=0,correct=0;const doneQ=new Set();
- const finish=()=>{if(doneQ.size<qs.length)return;
-  const pct=Math.round(correct/qs.length*100),prev=prea1State().done[key]||0;
+ const total=practice.length+review.length;
+ let points=0;const doneQ=new Set();
+ const finish=()=>{if(doneQ.size<total)return;
+  const pct=total?Math.round(points/total*100):100,prev=prea1State().done[key]||0;
   if(pct>prev)prea1State().done[key]=pct;
   save();
   if(!prev&&pct>=60)addPracticeXP(20,'درس تمهيدي');
   $('#prea1Result').innerHTML=`<div class="card" style="text-align:center"><div class="celebrate">${icon(pct>=70?'trophy':'heart')}</div>
-   <h3>نتيجتك ${correct}/${qs.length} (${pct}%)</h3>
-   <p>${pct>=70?'أحسنت! الدرس اتحسب مكتمل. كمّل للي بعده.':'الدرس اتسجل، بس راجع الشرح وحاول تاني عشان تثبّت.'}</p></div>`};
- $$('#prea1Qs .prea1-q').forEach(card=>{const z=qs[+card.dataset.qi],fb=card.querySelector('.feedback');
-  const mark=ok=>{if(doneQ.has(card.dataset.qi))return;doneQ.add(card.dataset.qi);answered++;
-   if(ok)correct++;fb.hidden=false;fb.className='feedback '+(ok?'ok':'no');
-   fb.textContent=(ok?'صح! ':'مش صح. ')+z.why;finish()};
-  card.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{const ok=+b.dataset.oi===z.ans;
+   <h3>نتيجتك ${pct}%</h3>
+   <p>${pct>=70?'أحسنت! الدرس اتحسب مكتمل. كمّل للي بعده.':'الدرس اتسجل، بس راجع العرض وحاول تاني عشان تثبّت.'}</p></div>`;
+  $('#prea1Result').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'center'})};
+ const mark=(card,pts,ok,why)=>{const id=card.dataset.kind+card.dataset.qi;
+  if(doneQ.has(id))return;doneQ.add(id);points+=pts;
+  const fb=card.querySelector('.feedback');
+  fb.hidden=false;fb.className='feedback '+(ok?'ok':'no');
+  fb.textContent=(ok?'صح! ':'مش صح. ')+why;finish()};
+ const wireOpts=(card,z)=>{card.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{
+   const ok=+b.dataset.oi===z.ans;
    card.querySelectorAll('.opt').forEach(x=>{x.disabled=true;
-    if(+x.dataset.oi===z.ans)x.classList.add('correct');else if(x===b)x.classList.add('wrong')});
-   mark(ok)});
-  const chk=card.querySelector('.prea1-check');
-  if(chk)chk.onclick=()=>{const v=card.querySelector('.prea1-type').value.trim().toLowerCase()
-    .replace(/[’‘]/g,"'").replace(/\s+/g,' ');
-   const ok=v===z.typing.toLowerCase().replace(/[’‘]/g,"'");
-   chk.disabled=true;card.querySelector('.prea1-type').disabled=true;mark(ok)}})}
-function viewPreA1Exam(){const P=window.MF_PREA1;if(!P){main.innerHTML=SKEL('بنجهّز الامتحان…');return}
- const qs=[];
- P.modules.forEach((m,mi)=>{const pool=[];
-  m.lessons.forEach(l=>{l.quiz.forEach(z=>pool.push({q:z[0],opts:z[1],ans:z[2],why:z[3]}));
-   const it=l.items[0];if(it)pool.push({q:`إيه معنى «${it[0]}»؟`,opts:null,ansText:it[1],why:`${it[0]} يعني ${it[1]}.`,item:it})});
-  const shuffled=pool.map((x,i)=>[((i+1)*(mi+3)*2654435761)%997,x]).sort((a,b)=>a[0]-b[0]).map(x=>x[1]);
-  shuffled.slice(0,2).forEach(z=>{if(!z.opts){const others=P.modules.flatMap(mm=>mm.lessons.flatMap(ll=>ll.items))
-    .filter(x=>x[1]!==z.ansText).slice(mi*7,mi*7+3).map(x=>x[1]);
-    z.opts=[z.ansText,...others].sort((a,b)=>a.length-b.length||a.localeCompare(b));
-    z.ans=z.opts.indexOf(z.ansText)}
-   const order=z.opts.map((o,i)=>[((i+2)*(qs.length+3)*2654435761)%997,o,i]).sort((x,y)=>x[0]-y[0]);
-   qs.push({...z,opts:order.map(x=>x[1]),ans:order.findIndex(x=>x[2]===z.ans),module:mi+1,moduleAr:m.ar})})});
+    if(+x.dataset.oi===z.ans)x.classList.add('correct');
+    else if(x===b)x.classList.add('wrong')});
+   mark(card,ok?1:0,ok,z.why)})};
+ $$('#prea1Practice .prea1-q').forEach(card=>{
+  const z=practice[+card.dataset.qi],fb=card.querySelector('.feedback');
+  if(z.kind==='listen')wireOpts(card,z);
+  else if(z.kind==='match'){
+   let selFr=null,matched=0,mistakes=0;
+   card.querySelectorAll('.prea1-match-btn').forEach(b=>b.onclick=()=>{
+    if(b.disabled)return;
+    if(b.dataset.side==='fr'){
+     card.querySelectorAll('[data-side="fr"]').forEach(x=>x.classList.remove('sel'));
+     selFr=b;b.classList.add('sel');return}
+    if(!selFr){fb.hidden=false;fb.className='feedback no';
+     fb.textContent='دوس على كلمة فرنسية الأول، وبعدين على معناها.';return}
+    const fi=+selFr.dataset.i,ai=+b.dataset.i;
+    if(fi===ai){selFr.disabled=true;b.disabled=true;
+     selFr.classList.add('correct');b.classList.add('correct');
+     matched++;selFr=null;
+     fb.hidden=false;fb.className='feedback ok';
+     fb.textContent=`صح! «${z.pairs[fi].fr}» يعني: ${z.pairs[fi].ar}. (${matched}/${z.pairs.length})`;
+     if(matched===z.pairs.length)
+      mark(card,Math.max(0,1-mistakes/z.pairs.length),mistakes===0,
+       'طابقت الكل: '+z.pairs.map(x=>`«${x.fr}» = ${x.ar}`).join(' · ')+'.')}
+    else{mistakes++;b.classList.add('wrong');
+     setTimeout(()=>b.classList.remove('wrong'),900);
+     fb.hidden=false;fb.className='feedback no';
+     fb.textContent=`مش دي. «${z.pairs[fi].fr}» ${z.pairs[fi].ipa} — افتكر معناها من العرض فوق وحاول تاني.`}})}
+  else if(z.kind==='arrange'){
+   let built='',tries=0;const builtEl=card.querySelector('.prea1-built');
+   const chips=[...card.querySelectorAll('.prea1-chip')];
+   const reset=()=>{built='';builtEl.textContent='…';
+    chips.forEach(c=>{c.disabled=false;c.classList.remove('used')})};
+   chips.forEach(c=>c.onclick=()=>{if(c.disabled)return;
+    c.disabled=true;c.classList.add('used');built+=z.letters[+c.dataset.ci];
+    builtEl.textContent=built;
+    if(built.length===z.word.length){tries++;
+     if(prea1NormFr(built)===prea1NormFr(z.word)){
+      chips.forEach(x=>x.disabled=true);
+      mark(card,tries===1?1:.5,true,z.why)}
+     else{fb.hidden=false;fb.className='feedback no';
+      fb.textContent=`مش صح. اللي رتبته «${built}» — ${z.why} امسح وحاول تاني.`;
+      if(tries>=3){chips.forEach(x=>x.disabled=true);mark(card,0,false,z.why)}}}});
+   card.querySelector('.prea1-clear').onclick=()=>{if(!doneQ.has('arrange'+card.dataset.qi))reset()}}
+  else if(z.kind==='write'){
+   const input=card.querySelector('.prea1-type'),chk=card.querySelector('.prea1-check');
+   chk.onclick=()=>{const v=prea1NormFr(input.value);
+    const ok=v&&z.accept.some(a=>prea1NormFr(a)===v);
+    chk.disabled=true;input.disabled=true;
+    input.classList.add(ok?'correct':'wrong');mark(card,ok?1:0,ok,z.why)}}});
+ $$('#prea1Qs .prea1-q').forEach(card=>wireOpts(card,review[+card.dataset.qi]))}
+
+/* Final exam: listening / reading / numbers / spelling / phrases.
+   Randomized items and options every attempt; distractors are the
+   same type and similar length, the correct option is not usually
+   the longest, a heard word is never written in its question, and
+   correction appears only after submitting. Pass mark 70%. */
+const PREA1_NUMWORDS=/^(zéro|zero|un|une|deux|trois|quatre|cinq|six|sept|huit|neuf|dix|onze|douze|treize|quatorze|quinze|seize|vingt|trente|quarante|cinquante|soixante|cent|cents|mille|premier|première|deuxième|troisième)\b/i;
+function prea1ExamQuestions(){const us=prea1Units(),all=[];
+ us.forEach((m,mi)=>m.lessons.forEach(l=>prea1Items(l).forEach(x=>all.push(
+  {...x,unit:mi+1,unitAr:m.ar||'',
+   num:PREA1_NUMWORDS.test(x.fr.trim())||/\d/.test(x.fr)
+    ||/أرقام|أعداد|nombres/i.test((m.ar||'')+' '+(l.ar||'')),
+   phrase:/\s/.test(x.fr.trim())}))));
+ const rnd=Math.random;
+ const pools={
+  listening:all,
+  reading:all.filter(x=>x.ex&&x.exAr),
+  numbers:all.filter(x=>x.num),
+  spelling:all.filter(x=>/^[A-Za-zÀ-ÿ]{4,12}$/.test(prea1Bare(x.fr))),
+  phrases:all.filter(x=>x.phrase||(x.ex&&x.ex.trim().split(/\s+/).length>=3))};
+ const sectionAr={listening:'استماع',reading:'قراءة',numbers:'أرقام',
+  spelling:'تهجئة',phrases:'تعبيرات'};
+ const sameUnitAr=x=>[...all.filter(y=>y.unit===x.unit&&y.fr!==x.fr).map(y=>y.ar),
+  ...all.filter(y=>y.unit!==x.unit).map(y=>y.ar)];
+ const build=(sec,x)=>{
+  const base={section:sec,sectionAr:sectionAr[sec],unit:x.unit,unitAr:x.unitAr};
+  if(sec==='listening'){const o=prea1Opts(x.ar,sameUnitAr(x),rnd);
+   return o.opts.length>=2?{...base,q:'اسمع واختار المعنى الصح:',speak:x.fr,...o,
+    why:`سمعت «${x.fr}» ${x.ipa} ومعناها: ${x.ar}.`}:null}
+  if(sec==='reading'){const o=prea1Opts(x.exAr,
+    pools.reading.filter(y=>y.exAr!==x.exAr).map(y=>y.exAr),rnd);
+   return o.opts.length>=2?{...base,q:`اقرأ واختار المعنى الصح: «${x.ex}»`,...o,
+    why:`«${x.ex}» يعني: ${x.exAr}`}:null}
+  if(sec==='numbers'){
+   const digit=String(x.ar).match(/\d+/)||String(x.exAr).match(/\d+/)||String(x.fr).match(/\d+/);
+   if(digit){const v=+digit[0],cands=new Set();
+    [v+1,v-1,v+2,v-2,v+10,v-10,v*10,Math.floor(v/10)].forEach(n=>{
+     if(n>=0&&n!==v)cands.add(String(n))});
+    pools.numbers.forEach(y=>{const d=String(y.ar).match(/\d+/);
+     if(d&&+d[0]!==v)cands.add(d[0])});
+    const o=prea1Opts(String(v),[...cands],rnd);
+    return o.opts.length>=2?{...base,q:'اسمع الرقم واختار قيمته:',speak:x.fr,...o,
+     why:`سمعت «${x.fr}» وهو الرقم ${v}.`}:null}
+   const o=prea1Opts(x.ar,pools.numbers.filter(y=>y.fr!==x.fr).map(y=>y.ar),rnd);
+   return o.opts.length>=2?{...base,q:'اسمع الرقم واختار معناه:',speak:x.fr,...o,
+    why:`سمعت «${x.fr}» ومعناه: ${x.ar}.`}:null}
+  if(sec==='spelling'){const w=prea1Bare(x.fr),i=1+Math.floor(w.length/2),miss=w[i];
+   const pool=/[aeiouyàâéèêëîïôöùûü]/i.test(miss)?'aeiouyéèêà':'bcdfglmnprstvz';
+   const o=prea1Opts(miss,[...pool],rnd);
+   return{...base,q:`كمّل الحرف الناقص: ${w.slice(0,i)}_${w.slice(i+1)} (${x.ar})`,...o,
+    why:`الكلمة كاملة: «${w}» ${x.ipa} ومعناها: ${x.ar}.`}}
+  const fr=x.phrase?x.fr:x.ex,ar=x.phrase?x.ar:x.exAr;
+  const o=prea1Opts(ar,pools.phrases.map(y=>y.phrase?y.ar:y.exAr)
+   .filter(t=>t&&t!==ar),rnd);
+  return o.opts.length>=2?{...base,q:`إيه معنى التعبير ده: «${fr}»؟`,...o,
+   why:`«${fr}» يعني: ${ar}`}:null};
+ const sections=['listening','reading','numbers','spelling','phrases'];
+ const total=prea1ExamTotal(),qs=[],used=new Set(),perUnit={};
+ for(let slot=0;slot<total;slot++){
+  const sec=sections[slot%sections.length];
+  let pool=pools[sec].filter(x=>!used.has(x.fr+'|'+sec));
+  if(!pool.length)pool=all.filter(x=>!used.has(x.fr+'|'+sec));
+  if(!pool.length)break;
+  pool=prea1Shuf(pool,rnd).sort((a,b)=>(perUnit[a.unit]||0)-(perUnit[b.unit]||0));
+  let q=null;
+  for(const x of pool){q=build(sec,x);if(q){used.add(x.fr+'|'+sec);
+   perUnit[x.unit]=(perUnit[x.unit]||0)+1;break}}
+  if(q)qs.push(q)}
+ return prea1Shuf(qs,rnd)}
+function viewPreA1Exam(){const us=prea1Units();
+ if(!us.length){main.innerHTML=SKEL('بنجهّز الامتحان…');return}
+ loadAudioMap(false);
+ const qs=prea1ExamQuestions();
  main.innerHTML=`<p><a href="#/prea1">← المستوى التمهيدي Pré-A1</a></p>
  <section class="block"><h2 class="title">${icon('grad','section-icon')} الامتحان النهائي للمستوى التمهيدي</h2>
- <p>${qs.length} سؤالًا من الوحدات الـ17 كلها: حروف ونطق وأرقام وتحية وتعارف وتاريخ ووقت وألوان وعائلة وأشياء وأكل وحيوانات وجسم وأماكن وقواعد وقراءة واستماع. النجاح من 70%، وبعده تدخل A1 بثقة. فتح الدروس لوحده مش كفاية — النتيجة هي الحكم.</p>
+ <p>${qs.length} سؤالًا من الوحدات الـ${us.length} كلها: استماع وقراءة وأرقام وتهجئة وتعبيرات. في أسئلة الاستماع الكلمة اللي هتسمعها مش مكتوبة — اسمع واختار المعنى. مفيش تصحيح قبل التسليم، وتقدر تغيّر إجابتك لحد ما تسلّم. النجاح من 70%، وبعده تدخل A1 بثقة.</p>
  <div id="prea1ExamQs">${qs.map((z,qi)=>`<div class="card prea1-q" data-qi="${qi}">
-  <p><strong>${qi+1}.</strong> ${esc(z.q)}</p>
+  <p><span class="pill prea1-sec">${esc(z.sectionAr)}</span> <strong>${qi+1}.</strong> ${esc(z.q)} ${z.speak?speakBtn(z.speak):''}</p>
   <div class="opts">${z.opts.map((o,oi)=>`<label class="opt"><input type="radio" name="pq${qi}" value="${oi}"> <span lang="${/[\u0600-\u06FF]/.test(o)?'ar':'fr'}">${esc(o)}</span></label>`).join('')}</div>
  </div>`).join('')}</div>
  <p><button type="button" class="btn gold" id="prea1Submit">سلّم الامتحان</button></p>
  <div id="prea1ExamResult"></div></section>`;
- $('#prea1Submit').onclick=()=>{let correct=0;const per={};
+ $('#prea1Submit').onclick=()=>{
+  const unanswered=qs.filter((z,qi)=>!document.querySelector(`input[name="pq${qi}"]:checked`)).length;
+  if(unanswered&&!confirm(`لسه ما جاوبتش على ${unanswered} سؤال. تسلّم كده؟ اللي ما اتجاوبش هيتحسب غلط.`))return;
+  let correct=0;const per={};
   qs.forEach((z,qi)=>{const sel=document.querySelector(`input[name="pq${qi}"]:checked`);
-   const ok=sel&&+sel.value===z.ans;if(ok)correct++;
-   per[z.module]=per[z.module]||{c:0,t:0,ar:z.moduleAr};per[z.module].t++;if(ok)per[z.module].c++;
+   const ok=!!sel&&+sel.value===z.ans;if(ok)correct++;
+   per[z.unit]=per[z.unit]||{c:0,t:0,ar:z.unitAr};per[z.unit].t++;if(ok)per[z.unit].c++;
    const card=document.querySelector(`#prea1ExamQs [data-qi="${qi}"]`);
+   card.querySelectorAll('input').forEach(inp=>inp.disabled=true);
    card.querySelectorAll('.opt').forEach((el,oi)=>{if(oi===z.ans)el.classList.add('correct');
     else if(sel&&oi===+sel.value)el.classList.add('wrong')});
    card.insertAdjacentHTML('beforeend',`<p class="feedback ${ok?'ok':'no'}">${ok?'صح! ':'مش صح. '}${esc(z.why)}</p>`)});
-  const pct=Math.round(correct/qs.length*100);
-  const weak=Object.entries(per).filter(([,v])=>v.c<v.t).map(([k,v])=>({module:+k,ar:v.ar}));
-  const st=prea1State();if(pct>(st.exam||0))st.exam=pct;st.weak=weak.map(w=>w.module);save();
+  const pct=qs.length?Math.round(correct/qs.length*100):0;
+  const weak=Object.entries(per).filter(([,v])=>v.t&&v.c/v.t<.7)
+   .sort((a,b)=>a[1].c/a[1].t-b[1].c/b[1].t)
+   .map(([k,v])=>({module:+k,ar:v.ar,c:v.c,t:v.t}));
+  const st=prea1State();if(pct>(st.exam||0))st.exam=pct;
+  st.weak=weak.map(w=>w.module);save();
   $('#prea1Submit').disabled=true;
   $('#prea1ExamResult').innerHTML=`<div class="card" style="text-align:center">
    <div class="celebrate">${icon(pct>=70?'trophy':'heart')}</div>
    <h3>نتيجتك ${correct}/${qs.length} (${pct}%)</h3>
    <p>${pct>=70?'نجحت! إنت جاهز تدخل A1 بثقة.':'لسه ما وصلتش 70%. راجع الوحدات الضعيفة تحت وأعد الامتحان.'}</p>
-   ${weak.length?`<p>وحدات تراجعها: ${weak.map(w=>`<a href="#/prea1/${w.module}/1">وحدة ${w.module}: ${esc(w.ar)}</a>`).join(' · ')}</p>`:''}
+   ${weak.length?`<p>وحدات تراجعها: ${weak.map(w=>`<a href="#/prea1/${w.module}/1">وحدة ${w.module}: ${esc(w.ar)} (${w.c}/${w.t})</a>`).join(' · ')}</p>`:''}
    <p>${pct>=70?'<a class="btn gold" href="#/level/A1">ادخل مستوى A1</a>':'<a class="btn gold" href="#/prea1">راجع الوحدات</a>'}
    <a class="btn ghost" href="#/prea1/exam">أعد الامتحان</a></p></div>`;
-  $('#prea1ExamResult').scrollIntoView({behavior:'smooth'})}}
+  $('#prea1ExamResult').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})}}
 
 function viewHome(){const done=Object.keys(state.done).length;const due=srsDueCount();
  const nxt=nextUnit(),streak=currentStreak();
