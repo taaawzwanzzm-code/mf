@@ -1,5 +1,5 @@
 'use strict';
-const MF_BUILD=413;
+const MF_BUILD=414;
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 {const b=$('#buildNumber');if(b)b.textContent='رقم النسخة · Build '+MF_BUILD}
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -7217,7 +7217,7 @@ function viewHome(){const done=Object.keys(state.done).length;
       ['#/exams','exams','امتحانات الأقسام','امتحان لكل مهارة في كل مستوى.','grad','DELF · DALF'],
       ['#/conjugation','conj','مدرب التصريف','30 فعلًا في 11 زمنًا بصوت مولّد.','repeat','30 verbes'],
       ['#/conversation','conv','تدريب المحادثة','مواقف حقيقية خطوة بخطوة.','message','9 situations']]
-     .map(t=>`<a class="tool tool-feature tool-${t[1]} reveal" href="${t[0]}"><span class="tool-glow" aria-hidden="true"></span><span class="tool-top"><span class="tool-icon">${icon(t[4])}</span><span class="tool-chip" dir="ltr">${t[5]}</span></span><span class="tool-visual" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><h3>${t[2]}</h3><p>${t[3]}</p><span class="text-link tool-cta">افتح التدريب <span class="tool-cta-arrow" aria-hidden="true">←</span></span></a>`).join('')}
+     .map(t=>`<a class="tool tool-feature tool-${t[1]} reveal" href="${t[0]}"><span class="tool-glow" aria-hidden="true"></span><span class="tool-top"><span class="tool-icon">${icon(t[4])}</span><span class="tool-chip" dir="ltr">${t[5]}</span></span><span class="tool-visual" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><h3>${t[2]}</h3><p>${t[3]}</p><span class="tool-cta"><span class="tool-cta-label">افتح التدريب</span><span class="tool-cta-arrow" aria-hidden="true">←</span></span></a>`).join('')}
   </div></section>
 `;
  animateIn();scheduleToolsWarm()}

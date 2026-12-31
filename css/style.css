@@ -2407,7 +2407,7 @@ html[data-route=home] main{padding-bottom:.35rem}
 
 .pron-tabs button,.filter-pills button,.verb-switch button{font-weight:800}
 /* Stage413 four tools: HyperUI feature grid + shadcn dashboard card + Magic UI bento patterns (MIT, concepts only, original CSS, static/no blur) */
-.tools-home{gap:1rem}.tool-feature{--a:#2f6fed;position:relative;overflow:hidden;isolation:isolate;min-height:252px;padding:1.15rem;border:1px solid #ffffff2e;border-radius:24px;color:#fff;background:radial-gradient(circle at 88% 0,color-mix(in srgb,var(--a) 55%,transparent),transparent 42%),linear-gradient(155deg,color-mix(in srgb,var(--a) 38%,#0a1f4d),#071a42 68%);box-shadow:0 18px 38px #05123038}
+.tools-home{gap:1rem}.tool-feature{--a:#2f6fed;position:relative;display:flex;flex-direction:column;overflow:hidden;isolation:isolate;min-height:252px;padding:1.15rem;border:1px solid #ffffff2e;border-radius:24px;color:#fff;background:radial-gradient(circle at 88% 0,color-mix(in srgb,var(--a) 55%,transparent),transparent 42%),linear-gradient(155deg,color-mix(in srgb,var(--a) 38%,#0a1f4d),#071a42 68%);box-shadow:0 18px 38px #05123038}
 .tool-exams{--a:#d97706}.tool-conj{--a:#0f766e}.tool-conv{--a:#7c3aed}
 
 .tool-feature .tool-top{margin-bottom:.7rem}.tool-feature .tool-icon{width:58px;height:58px;border-radius:18px;color:#fff;background:linear-gradient(145deg,color-mix(in srgb,var(--a) 78%,#fff),var(--a));border:1px solid #ffffff59;box-shadow:0 12px 24px #0003}
@@ -2417,8 +2417,11 @@ html[data-route=home] main{padding-bottom:.35rem}
 .tool-exams .tool-visual,.tool-conj .tool-visual{align-items:center;flex-wrap:wrap}.tool-exams .tool-visual i,.tool-conj .tool-visual i{width:36px;height:7px;background:#ffffff47}.tool-exams .tool-visual i:nth-child(2){background:#f3c96b}.tool-conj .tool-visual i:nth-child(2){background:#5eead4}.tool-exams .tool-visual i:nth-child(n+4),.tool-conj .tool-visual i:nth-child(n+4),.tool-conv .tool-visual i:nth-child(n+3){display:none}
 .tool-conv .tool-visual{align-items:center}.tool-conv .tool-visual i{width:48px;height:22px;border-radius:12px 12px 12px 3px;background:#ffffff38}.tool-conv .tool-visual i:nth-child(2){background:#c4b5fd;border-radius:12px 12px 3px 12px}
 .tool-feature h3{color:#fff;font-size:1.28rem;margin:0 0 .3rem}.tool-feature p{color:#dbe7ff;line-height:1.75;margin:0 0 1rem}
-.tool-feature .text-link{align-self:stretch;justify-content:space-between;min-height:48px;padding:.45rem .5rem .45rem 1rem;border-radius:15px;background:#fff;color:#071a42;font-weight:900}
-html[lang=en] .tool-feature .text-link{padding:.45rem 1rem .45rem .5rem}.tool-feature .tool-cta-arrow{width:34px;height:34px;background:var(--a);color:#fff}
+/* Stage414: square arrow button, no rectangular strip */
+.tool-cta{margin-top:auto;display:flex;align-items:center;justify-content:space-between}
+.tool-cta-label{color:#fff;font-weight:900}
+.tool-cta-arrow{flex:none;width:52px;height:52px;display:grid;place-items:center;border-radius:16px;background:#fff;color:#071a42;font-size:1.4rem;font-weight:900;box-shadow:0 10px 22px #0003}
+html[lang=en] .tool-cta-arrow{transform:scaleX(-1)}
 @media(hover:hover){.tool-feature{transition:transform .18s}.tool-feature:hover{transform:translateY(-4px)}}
 @media(max-width:640px){.tools-home{gap:.8rem}.tool-feature{min-height:238px;padding:1rem;border-radius:21px}.tool-feature .tool-icon{width:52px;height:52px}.tool-feature h3{font-size:1.16rem}.tool-feature p{font-size:.9rem}}
 @media(max-width:380px){.tool-feature{min-height:228px;padding:.85rem}.tool-feature .tool-chip{display:none}.tool-feature h3{font-size:1.05rem}.tool-feature p{font-size:.84rem}}
