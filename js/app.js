@@ -1,5 +1,5 @@
 'use strict';
-const MF_BUILD=406;
+const MF_BUILD=407;
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 {const b=$('#buildNumber');if(b)b.textContent='رقم النسخة · Build '+MF_BUILD}
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -180,7 +180,7 @@ function addDaysLocal(n){const d=new Date();d.setDate(d.getDate()+n);return fmtD
    older (or undated) values are history, not a current streak. */
 function currentStreak(){return(state.lastDay>=today()||state.lastDay===addDaysLocal(-1))?state.streak:0}
 function touchStreak(){const t=today();if(state.lastDay<t){state.streak=state.lastDay===addDaysLocal(-1)?state.streak+1:1;state.lastDay=t;checkBadges();save()}}
-function addXP(n,why){if(n>0){state.xp+=n;touchStreak();checkBadges();save();toast(`+${n} XP ${why||''}`)}}
+function addXP(n,why,silent){if(n>0){state.xp+=n;touchStreak();checkBadges();save();if(!silent)toast(`+${n} XP ${why||''}`)}}
 const usedToday=(d,v,cap)=>state[d]>=today()?Math.min(cap,Math.max(0,state[v]||0)):0;
 /* Round-14: pronunciation XP capped per day (30 = three clear
    attempts); practice/scoring itself stays unlimited. */
@@ -190,16 +190,16 @@ const usedToday=(d,v,cap)=>state[d]>=today()?Math.min(cap,Math.max(0,state[v]||0
    device clock +1d/-1d in-session used to reset every daily cap
    (and the SRS new-card allowance) for unlimited farming, while a
    reload clamped the future day to today and kept the amount. */
-function addCappedXP(dayF,todayF,cap,label,verb,n,why,silentCap){
+function addCappedXP(dayF,todayF,cap,label,verb,n,why,silentCap,silentAward){
  n=Math.max(0,Math.round(n||0));if(!n)return 0;
  const used=usedToday(dayF,todayF,cap),award=Math.min(n,cap-used),
   m='وصلت لحد XP '+label+' النهاردة ('+cap+')';
  if(state[dayF]<today())state[dayF]=today();state[todayF]=used+award;save();
- if(award>0)addXP(award,why+(award<n&&!silentCap?' — '+m:''));
+ if(award>0)addXP(award,why+(award<n&&!silentCap?' — '+m:''),silentAward);
  else{touchStreak();save();
   if(!silentCap)toast(m+' — كمّل '+verb+'، وXP '+label+' يرجع بكرة')}
  return award}
-const addPronXP=(n,why)=>addCappedXP('pronXpDay','pronXpToday',PRON_XP_DAILY_CAP,'النطق','تدريب',n,why,true); /* stage311: no pronunciation-cap toast (owner order) */
+const addPronXP=(n,why)=>addCappedXP('pronXpDay','pronXpToday',PRON_XP_DAILY_CAP,'النطق','تدريب',n,why,true,true); /* stage407: pronunciation XP is silent, no notification at all (owner order) */
 const addPracticeXP=(n,why)=>addCappedXP('practiceXpDay','practiceXpToday',PRACTICE_XP_DAILY_CAP,'التدريب','مذاكرة',n,why);
 const srsXpUsedToday=()=>usedToday('srsXpDay','srsXpToday',SRS_XP_DAILY_CAP);
 const srsNewUsedToday=()=>usedToday('srsNewDay','srsNewToday',SRS_NEW_DAILY_CAP);
@@ -527,7 +527,7 @@ function restoreRootAr(root){
  root.querySelectorAll('[aria-label],[title],[placeholder],[alt]').forEach(el=>{
   ['aria-label','title','placeholder','alt'].forEach(at=>{
    const k='__ar_'+at;if(el[k]!==undefined)el.setAttribute(at,el[k])})})}
-let _enObs=null,_enQueued=false,_enApplied=false; /* stage406: Arabic entry must not walk the whole DOM restoring text English never changed */
+let _enObs=null,_enQueued=false,_enApplied=false; /* stage407: Arabic entry must not walk the whole DOM restoring text English never changed */
 function watchEnglish(){
  if(siteLang!=='en'){if(_enObs){_enObs.disconnect();_enObs=null}return}
  if(_enObs||!_enMain)return;
