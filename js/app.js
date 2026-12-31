@@ -1,5 +1,5 @@
 'use strict';
-const MF_BUILD=381;
+const MF_BUILD=382;
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 {const b=$('#buildNumber');if(b)b.textContent='رقم النسخة · Build '+MF_BUILD}
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -182,24 +182,6 @@ function currentStreak(){return(state.lastDay>=today()||state.lastDay===addDaysL
 function touchStreak(){const t=today();if(state.lastDay<t){state.streak=state.lastDay===addDaysLocal(-1)?state.streak+1:1;state.lastDay=t;checkBadges();save()}}
 function addXP(n,why){if(n>0){state.xp+=n;touchStreak();checkBadges();save();toast(`+${n} XP ${why||''}`)}}
 const usedToday=(d,v,cap)=>state[d]>=today()?Math.min(cap,Math.max(0,state[v]||0)):0;
-const gameXpUsedToday=()=>usedToday('gameXpDay','gameXpToday',GAME_XP_DAILY_CAP);
-const gameXpStatusText=()=>{const used=gameXpUsedToday(),
- p=`XP الألعاب النهاردة: ${used}/${GAME_XP_DAILY_CAP} — `;
- return used>=GAME_XP_DAILY_CAP
-  ?p+'وصلت للحد اليومي، العب براحتك وXP الألعاب يرجع بكرة.'
-  :p+`فاضل ${GAME_XP_DAILY_CAP-used} XP من الألعاب النهاردة.`};
-/* Partial award at the cap boundary; capped play still counts as a
-   study day for the streak, and score/best handling stays with caller. */
-function addGameXP(n,why,winMsg){n=Math.max(0,Math.round(n||0));
- const used=gameXpUsedToday(),award=Math.min(n,GAME_XP_DAILY_CAP-used);
- if(state.gameXpDay<today())state.gameXpDay=today();state.gameXpToday=used+award;save();
- if(award>0){addXP(award,why);
-  if(award<n)toast(`+${award} XP ${why||''} — ${winMsg?winMsg+' ':''}وصلت لحد ألعاب النهاردة (${GAME_XP_DAILY_CAP} XP)، والباقي يرجع بكرة`);
-  else if(winMsg)toast(winMsg)}
- else{touchStreak();save();
-  if(n>0)toast(`${winMsg?winMsg+' ':''}وصلت لحد XP الألعاب النهاردة (${GAME_XP_DAILY_CAP}) — العب براحتك، وXP الألعاب يرجع بكرة`)}
- const el=$('#gameXpStatus');if(el)el.textContent=gameXpStatusText();
- return award}
 /* Round-14: pronunciation XP capped per day (30 = three clear
    attempts); practice/scoring itself stays unlimited. */
 /* One capped-XP ledger for pron/SRS/practice (round-18): partial
@@ -653,7 +635,7 @@ flag:'<path d="M5 21V4"/><path d="M5 4h12l-2.5 4L17 12H5"/>',
 gear:'<path d="M12.00 2.40L13.87 2.58L14.95 4.89L16.28 5.60L18.79 5.21L19.98 6.67L19.11 9.05L19.55 10.50L21.60 12.00L21.42 13.87L19.11 14.95L18.40 16.28L18.79 18.79L17.33 19.98L14.95 19.11L13.50 19.55L12.00 21.60L10.13 21.42L9.05 19.11L7.72 18.40L5.21 18.79L4.02 17.33L4.89 14.95L4.45 13.50L2.40 12.00L2.58 10.13L4.89 9.05L5.60 7.72L5.21 5.21L6.67 4.02L9.05 4.89L10.50 4.45Z"/><circle cx="12" cy="12" r="3.1"/>',
 dome:'<path d="M12 3v2"/><path d="M12 5c3.5 2 5.5 4.5 5.5 8H6.5C6.5 9.5 8.5 7 12 5z"/><path d="M4 21h16"/><path d="M6 21v-8M18 21v-8"/><path d="M10 21v-4a2 2 0 0 1 4 0v4"/>' };
 const icon=(n,cls='')=>`<svg class="icon ${cls}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">${ICON_PATHS[n]||''}</svg>`;
-const NAV_ICONS={'#/home':'home','#/levels':'layers','#/placement':'target','#/vocab':'book','#/review':'refresh','#/grammar':'blocks','#/conjugation':'repeat','#/pronunciation':'mic','#/exams':'grad','#/sounds':'headphones','#/games':'game','#/plan':'calendar','#/dashboard':'chart','#/search':'search','#/culture':'globe','#/library':'book','#/curricula':'school','#/about':'info','#/privacy':'shield','#/credits':'file'};
+const NAV_ICONS={'#/home':'home','#/levels':'layers','#/placement':'target','#/vocab':'book','#/grammar':'blocks','#/conjugation':'repeat','#/pronunciation':'mic','#/exams':'grad','#/sounds':'headphones','#/plan':'calendar','#/dashboard':'chart','#/search':'search','#/culture':'globe','#/library':'book','#/curricula':'school','#/about':'info','#/privacy':'shield','#/credits':'file'};
 function decorateNav(){document.querySelectorAll('.nav a').forEach(a=>{const n=NAV_ICONS[a.getAttribute('href')];if(n&&!a.querySelector('.icon'))a.insertAdjacentHTML('afterbegin',icon(n,'nav-icon'))});
  const mb=$('#settingsBtn');if(mb&&!mb.querySelector('.icon'))mb.innerHTML=icon('gear')}
 
@@ -1320,27 +1302,6 @@ function nextUnit(range){const findIn=lvs=>{for(const lv of lvs){const u=(D[lv]?
  if(range&&range.length)return findIn(range)||nextUnit();
  const start=Math.max(0,LEVELS.indexOf(state.placement),LEVELS.indexOf(state.plan?.level));
  return findIn(LEVELS.slice(start))||findIn(LEVELS.slice(0,start))}
-function addUnitToSrs(lv,u){let added=0,n=Object.keys(state.srs).length;
- /* identical fr+ar already carded from another unit (237 such
-    repeats across the 72 units) must not become a second card:
-    it double-reviewed forever and ate new-card allowance.
-    Games/SRS audit: exact-text dedupe still carded 96 twins whose
-    fr differed only by apostrophe/article (l'aéroport/l’aéroport,
-    la/une dissertation) or ar only by ال/ة — same word, same
-    meaning, double review. Key on normalised fr (no article) +
-    normalised ar; a different meaning wording still cards. */
- const nk=(fr,ar)=>String(fr).toLowerCase().replace(/[’‘]/g,"'")
-  .replace(/^(le |la |les |l'|un |une |des )/,'')+'|'+optNormAmb(ar);
- const have=new Set(Object.values(state.srs).map(c=>nk(c.fr,c.ar)));
- [...u.vocab,...deepWords(lv,u.id)].forEach(w=>{const k=lv+'-'+u.id+'-'+w.fr,fa=nk(w.fr,w.ar);
- if(!state.srs[k]&&!have.has(fa)&&n<12000){state.srs[k]={fr:w.fr,ar:w.ar,ipa:w.ipa,audio:w.audio,due:today(),step:0};have.add(fa);added++;n++}});
- /* lesson/test pages render before the deep file lands; passing the
-    exercises in that window used to add only the core words and the
-    deep words silently never entered SRS. Complete the add when the
-    deep file arrives (unless progress was reset/imported meanwhile). */
- if(!lazyReady('deep'+lv)){const r=state.resetAt||0;
-  loadLazy('deep'+lv).then(ok=>{if(ok&&(state.resetAt||0)===r&&addUnitToSrs(lv,u))save()})}
- return added}
 function levelProgress(lv){const us=D[lv]?.units||[];if(!us.length)return 0;const d=us.filter(u=>state.done[lv+'-'+u.id]).length;return Math.round(d/us.length*100)}
 /* Level design: premium course-card pattern (Coursera-style card grid +
    namethatui badge / segmented progress bar / accordion), adult not childish.
@@ -1382,11 +1343,11 @@ function viewLevels(){const nxt=nextUnit();
  <ol class="roadmap">
   <li><b>١</b><div><strong>حدّد نقطة بدايتك:</strong> لو صفر خالص ابدأ من <a href="#/prea1">المستوى التمهيدي Pré-A1</a> (حروف ونطق وأرقام وتحية وتعارف) وبعد امتحانه ادخل A1 وحدة 1. لو درست فرنساوي قبل كده، اعمل <a href="#/placement">اختبار المستوى</a> الأول وهو هيقولك تبدأ منين.</div></li>
   <li><b>٢</b><div><strong>امشِ وحدة وحدة بالترتيب</strong> جوه كل مستوى (1 ← 12)، ومتقفزش لوحدة بعدها قبل ما تخلّص اللي قبلها — كل وحدة مبنية على اللي قبلها.</div></li>
-  <li><b>٣</b><div><strong>بعد كل درس:</strong> حلّ التمارين واختبار الوحدة، وكلمات الوحدة هتدخل <a href="#/review">المراجعة الذكية</a> لوحدها عشان متنساهاش.</div></li>
+  <li><b>٣</b><div><strong>بعد كل درس:</strong> حلّ التمارين واختبار الوحدة عشان تثبّت كلمات الوحدة.</div></li>
   <li><b>٤</b><div><strong>في نهاية كل مستوى</strong> اعمل امتحان المستوى (على نمط DELF/DALF)، ولو جبت 70% على الأقل ومن غير قسم تحت 20% اطلع للمستوى اللي بعده: A1 ← A2 ← B1 ← B2 ← C1 ← C2.</div></li>
  </ol>
  ${nxt?`<p><a class="btn gold" href="#/lesson/${nxt.lv}/${nxt.u.id}">${Object.keys(state.done).length?'كمّل من حيث وقفت':'ابدأ أول درس'}: ${nxt.lv} · وحدة ${nxt.u.id} — ${esc(nxt.u.titleAr)}</a></p>`
-      :`<p><strong>خلّصت كل الوحدات!</strong> راجع من <a href="#/review">المراجعة الذكية</a> أو أعد امتحانات المستويات.</p>`}
+      :`<p><strong>خلّصت كل الوحدات!</strong> أعد امتحانات المستويات وحافظ على مستواك.</p>`}
  </div>
  <div class="level-grid">
  ${prea1CardHTML()}${LEVELS.map(lv=>levelCardHTML(lv,{units:true})).join('')}</div>`}
@@ -1609,7 +1570,7 @@ function viewLesson(lv,id,stepId){const L=D[lv],u=L?.units.find(x=>x.id===+id);
    ${u.vocab.map(w=>{const ve=vocabExample({...w,lv,unit:u.id});return `<article class="vocab-card"><div class="vocab-head"><span class="vocab-word fr" lang="fr">${esc(frOf(w))}</span><span class="gender ${(w.gender||'').includes('مؤنث')?'f':'m'}">${esc(genderOf(w))}</span><span class="vocab-ipa fr" lang="fr" title="النطق الصوتي${w.base&&w.base.includes(' ')&&!(w.ipa||'').includes(' ')?' للكلمة الأولى بس':''}">${esc(ipaOf(w))}</span></div>
    <p class="vocab-ar">${esc(w.ar)}</p>${ve?`<p class="vocab-ex fr" lang="fr">${esc(ve.ex)}</p><p class="vocab-exar muted">${esc(ve.exAr)}</p>`:''}
    <div class="vocab-audio"><span class="va-label">الكلمة</span>${speakBtn(w.base,w.audio)}${ve?`<span class="va-label">الجملة</span>${speakBtn(ve.ex,ve.exAudio)}`:''}</div></article>`}).join('')}
-   </div><p><button class="btn small" id="addSrs">${icon('plus')} ضيف كلمات الوحدة للمراجعة الذكية</button></p>`]);
+   </div>`]);
  steps.push([`القاعدة: ${escAr(g.titleAr)}`,'blocks','step-grammar',
   `<p class="grammar-fr fr" lang="fr">${esc(g.title)}</p>
    <div class="grammar-part"><h3>١ · إمتى تستخدمها؟</h3><p>${escAr(g.when)}</p></div>
@@ -1644,13 +1605,13 @@ function viewLesson(lv,id,stepId){const L=D[lv],u=L?.units.find(x=>x.id===+id);
    <details><summary>نموذج إجابة للمقارنة</summary><p class="fr" lang="fr">${esc(u.writing.model)}</p></details>
    ${rubricBoxHTML(lv,'w')}`]);
  steps.push([`التمارين (${ex.length})`,'file','step-exercises',
-  `<p class="muted">جاوب على كل التمارين، ولو جبت 70% أو أكتر الوحدة هتتسجل مكتملة وكلماتها هتدخل المراجعة الذكية لوحدها.</p>
+  `<p class="muted">جاوب على كل التمارين، ولو جبت 70% أو أكتر الوحدة هتتسجل مكتملة.</p>
    <div id="exBox">${ex.map(exerciseHTML).join('')}</div><div id="lessonResult"></div>`]);
  const deep=deep0;
  if(deep){
   const dw=deepWords(lv,u.id);
   steps.push([`مفردات موسّعة (${dw.length} كلمة)`,'book','step-deep-vocab',
-   `<p class="muted">دي كلمات الوحدة الكاملة (${dw.length} كلمة) مقسومة بوضوح: <strong>الأساسية الموسّعة</strong> أول ${Math.min(80,dw.length)} كلمة — دي اللي تركز عليها الأول. ${dw.length>80?`والباقي (${dw.length-80} كلمة) <strong>اختياري للتوسّع</strong> على مجموعات، مش مطلوب لإكمال الوحدة.`:'مفيش كلمات اختيارية زيادة في الوحدة دي.'} ادرسها على كذا يوم وارجع لها في المراجعة الذكية.</p>
+   `<p class="muted">دي كلمات الوحدة الكاملة (${dw.length} كلمة) مقسومة بوضوح: <strong>الأساسية الموسّعة</strong> أول ${Math.min(80,dw.length)} كلمة — دي اللي تركز عليها الأول. ${dw.length>80?`والباقي (${dw.length-80} كلمة) <strong>اختياري للتوسّع</strong> على مجموعات، مش مطلوب لإكمال الوحدة.`:'مفيش كلمات اختيارية زيادة في الوحدة دي.'} ادرسها على كذا يوم وارجع لها وقت ما تحب.</p>
    <h3 class="title">الأساسية الموسّعة (${Math.min(80,dw.length)} كلمة)</h3><div class="vocab-list" id="deepVocabList">
    ${dw.slice(0,80).map(vocabCardHTML).join('')}</div>${dw.length>80?`<p style="text-align:center"><button type="button" class="btn ghost" id="deepVocabMore">اعرض الكلمات الاختيارية (${dw.length-80} باقية)</button></p>`:''}`]);
   window.__mfDeepDw=dw;
@@ -1799,8 +1760,6 @@ function viewLesson(lv,id,stepId){const L=D[lv],u=L?.units.find(x=>x.id===+id);
   /* deep/extra sections appear only after lazy data lands and the
      router re-renders — 404 only once everything has loaded */
   else if(['deep'+lv,'extra','tasks84','rc'].every(lazyReady))return view404()}
- $('#addSrs').onclick=()=>{const added=addUnitToSrs(lv,u);save();
-  toast(added?('اتضافت '+added+' بطاقة للمراجعة'):'كلمات الوحدة دي موجودة أصلًا في المراجعة')};
  const dvm=$('#deepVocabMore');
  if(dvm){let shown=80;const dwAll=window.__mfDeepDw||[];
   dvm.onclick=()=>{const list=$('#deepVocabList');if(!list)return;
@@ -1829,10 +1788,8 @@ function viewLesson(lv,id,stepId){const L=D[lv],u=L?.units.find(x=>x.id===+id);
  wireTasks84(lv,u);
  let lessonXpDone=false;
  const wireLessonEx=()=>wireExercises($('#exBox'),lessonExercises(lv,u),(c,t)=>{const pct=Math.round(c/t*100);
-  let added=0;
-  if(pct>=70)added=addUnitToSrs(lv,u);
   $('#lessonResult').innerHTML=`<div class="card" style="text-align:center"><div class="celebrate">${icon(pct>=70?'trophy':'heart')}</div>
-  <h3>نتيجتك ${c}/${t} (${pct}%)</h3><p>${pct>=70?'أحسنت! الوحدة اتسجلت كمكتملة.'+(added?` واتضافت ${added} بطاقة للمراجعة الذكية.`:' وكلماتها موجودة في المراجعة الذكية.'):'راجع الكلمات وحاول تاني، انت قربت.'}</p>
+  <h3>نتيجتك ${c}/${t} (${pct}%)</h3><p>${pct>=70?'أحسنت! الوحدة اتسجلت كمكتملة.':'راجع الكلمات وحاول تاني، انت قربت.'}</p>
   <p><button type="button" class="btn ghost" id="retryEx">عيد التمارين</button>
   ${pct>=70?`<a class="btn gold" href="${u.id<12?`#/lesson/${lv}/${u.id+1}`:`#/exam/${lv}`}">${u.id<12?'كمّل للوحدة اللي بعدها':'اعمل امتحان المستوى'}</a>`:''}</p></div>`;
   const rb=$('#retryEx');if(rb)rb.onclick=()=>{$('#exBox').innerHTML=lessonExercises(lv,u).map(exerciseHTML).join('');
@@ -1842,7 +1799,7 @@ function viewLesson(lv,id,stepId){const L=D[lv],u=L?.units.find(x=>x.id===+id);
    if(!wasDone||pct>state.done[lv+'-'+u.id])state.done[lv+'-'+u.id]=pct;
    const pill=$('#masteryPill');if(pill)pill.textContent=`إتقانك ${state.done[lv+'-'+u.id]}%`;
    refreshMenu();
-   if(!lessonXpDone){lessonXpDone=true;if(wasDone)addPracticeXP(5,'للمراجعة');else addXP(50,'لإكمال الوحدة')}}save()});
+   if(!lessonXpDone){lessonXpDone=true;if(wasDone)addPracticeXP(5,'لإعادة التمارين');else addXP(50,'لإكمال الوحدة')}}save()});
  wireLessonEx();
  const deepL=deepUnit(lv,u.id);
  if(deepL&&deepL.dialogue&&deepL.dialogue.length>=6&&$('#listenBox')){
@@ -2144,10 +2101,10 @@ function viewTest(lv,id){id=+id;const u=D[lv]?.units.find(x=>x.id===id);if(!u)re
   const gOk=gIdx.filter(i=>results&&results[i]).length;
   const gramPass=!gIdx.length||gOk/gIdx.length>=.5;
   const passed=pct>=70&&gramPass;
-  const prevUnit=bestTest(lv+'-'+id,pct);let added=0;
-  if(passed){if(!state.done[lv+'-'+id]||pct>state.done[lv+'-'+id])state.done[lv+'-'+id]=pct;added=addUnitToSrs(lv,u)}
+  const prevUnit=bestTest(lv+'-'+id,pct);
+  if(passed){if(!state.done[lv+'-'+id]||pct>state.done[lv+'-'+id])state.done[lv+'-'+id]=pct}
   save();if(passed)xpAward(prevUnit,30,70,'لاختبار الوحدة');
-  extra.innerHTML=`<p>${passed?'ناجح! الوحدة اتسجلت مكتملة'+(added?` واتضافت ${added} بطاقة للمراجعة.`:'')+' كمّل للوحدة اللي بعدها بالترتيب.':(!gramPass?`القواعد ${gOk} من ${gIdx.length} — لازم 50% على الأقل في القواعد لوحدها. راجع قاعدة الوحدة وحاول تاني.`:'أقل من 70% — راجع الدرس وحاول تاني.')}</p>
+  extra.innerHTML=`<p>${passed?'ناجح! الوحدة اتسجلت مكتملة. كمّل للوحدة اللي بعدها بالترتيب.':(!gramPass?`القواعد ${gOk} من ${gIdx.length} — لازم 50% على الأقل في القواعد لوحدها. راجع قاعدة الوحدة وحاول تاني.`:'أقل من 70% — راجع الدرس وحاول تاني.')}</p>
   <a class="btn" href="#/lesson/${lv}/${id}">ارجع للدرس</a>
   ${passed&&+id<12?`<a class="btn gold" href="#/lesson/${lv}/${+id+1}">الوحدة اللي بعدها</a>`:''}`},{exam:true})}
 
@@ -5590,615 +5547,11 @@ function viewPublicProfile(uid){
  }).catch(fail);
 }
 
-function dueCards(){const t=today();return Object.entries(state.srs).filter(([,c])=>c&&c.due<=t)
- .map(([k,c])=>({...c,_k:k})).sort((a,b)=>(a.due>b.due)-(a.due<b.due)||
-  /* same due date: started cards before brand-new ones, then leeches */
-  (a.reps?0:1)-(b.reps?0:1)||(b.lapses||0)-(a.lapses||0))}
-/* Round-14: a forgotten card returns later in the SAME session
-   (after the other due cards), not only tomorrow. In-memory only;
-   its stored due stays tomorrow so leaving mid-session is safe. */
-let _srsRequeue=[],_srsRequeueDay='',_srsRequeueReset=-1,_srsGradesSinceRq=0;
-function srsRequeue(){if(_srsRequeueDay!==today()||_srsRequeueReset!==(state.resetAt||0)){
-  _srsRequeue=[];_srsRequeueDay=today();_srsRequeueReset=state.resetAt||0;_srsGradesSinceRq=0}
- _srsRequeue=_srsRequeue.filter(k=>state.srs[k]?.due>today());
- return _srsRequeue}
-/* A leech is a card that is STILL struggling: lifetime lapses alone
-   kept a step-6 card forgotten 3x months ago listed forever, and
-   the reset button would have destroyed its progress. */
-const leechCards=()=>Object.entries(state.srs)
- .filter(([,c])=>c.lapses>=3&&!(c.step>2))
- .map(([k,c])=>({...c,_k:k})).sort((a,b)=>b.lapses-a.lapses)
-/* Round-15: today's actionable queue — started cards first (oldest
-   due first), then brand-new cards up to today's remaining new-card
-   allowance; the rest are held for tomorrow instead of flooding.
-   Audit (90-day sim): after a 14-day absence the return queue was
-   ~360 started cards AND 20 new ones on top. New cards now also
-   yield to an overdue backlog: allowance shrinks 1-for-1 as overdue
-   started cards pass 50, so the due count never jumps back up when
-   the backlog clears mid-session. */
-function srsTodayQueue(){const all=dueCards(),t=today();
- const started=all.filter(c=>c.reps),fresh=all.filter(c=>!c.reps);
- const backlog=started.filter(c=>c.due<t).length;
- const allowance=Math.max(0,Math.min(
-  SRS_NEW_DAILY_CAP-srsNewUsedToday(),50-backlog));
- return{due:[...started,...fresh.slice(0,allowance)],
-  heldNew:Math.max(0,fresh.length-allowance),backlog}}
-/* One due count everywhere (home/dashboard/review): actionable
-   queue + same-session requeue. Home/dashboard used to omit the
-   requeue, so they said "0 due" while review still held cards. */
-const srsDueCount=()=>srsTodayQueue().due.length+srsRequeue().length;
-/* Projected forecast of presentations (not the due count): today =
-   actionable due + requeue + held new cards that unlock as the
-   overdue backlog clears during the session (up to the unused
-   new-card allowance) + expected same-session requeues, like
-   future days; future days = started cards scheduled that day +
-   held/future new cards introduced at the 20/day cap + the returns
-   of cards presented inside the window. Counting only stored due
-   dates understated the next 30 days by 12-52% in simulation (a
-   new card graded today returns in 3 days, then 14, ...). Returns
-   use a mixed grade model per presented card: 8% forgotten
-   (same-session requeue, then back at step 2 in 3d), 17% hard
-   (step+1, cap 5), 75% good (step+2, cap 6). Games/SRS audit:
-   omitting today's requeues/unlocking understated the 7-day
-   forecast by ~12% under this model on backlog decks (31-day
-   stayed within ~4%); weaker real grades understate more.
-   Requeue cards (stored due tomorrow, presented today) are
-   excluded from tomorrow and enter today at step 0. */
-function srsForecast(days=7){const q=srsTodayQueue(),rq=new Set(srsRequeue()),
- D=[0,1,3,7,14,30,60],B=Array.from({length:days},()=>Array(7).fill(0));
- let pool=q.heldNew;
- q.due.forEach(c=>B[0][c.step||0]++);B[0][0]+=rq.size;
- const unlock=Math.min(pool,Math.max(0,SRS_NEW_DAILY_CAP
-  -srsNewUsedToday()-q.due.filter(c=>!c.reps).length));
- B[0][0]+=unlock;pool-=unlock;
- for(let i=1;i<days;i++){const d=addDaysLocal(i);
-  Object.entries(state.srs).forEach(([k,c])=>{if(c.due!==d)return;
-   if(c.reps){if(!rq.has(k))B[i][c.step||0]++}else pool++});
-  const n=Math.min(SRS_NEW_DAILY_CAP,pool);pool-=n;B[i][0]+=n}
- /* map visits days in order, so returns added to future buckets
-    are counted when their day is reached */
- return B.map((b,i)=>{let t=0;b.forEach((n,s)=>{t+=n*1.08;
-  const P=(f,ns)=>{const j=i+D[ns];if(j<days)B[j][ns]+=n*f};
-  P(.08,2);P(.17,Math.min(s+1,5));P(.75,Math.min(s+2,6))});
-  return{day:addDaysLocal(i),n:Math.round(t)}})}
-function viewReview(){const q=srsTodayQueue(),heldNew=q.heldNew,due=q.due;
- const heldWhy=q.backlog>=50
-  ?`محفوظة لحد ما تخلّص البطاقات المتأخرة (${q.backlog} متأخرة)`
-  :`محفوظة لبكرة (حد البطاقات الجديدة ${SRS_NEW_DAILY_CAP} في اليوم)`;
- const total=Object.keys(state.srs).length;
- const f31=srsForecast(31),forecast=f31.slice(0,7);
- const leeches=leechCards(),leechShown=leeches.slice(0,8),
-  adv=Object.values(state.srs).filter(c=>c.step>=4).length;
- /* overdue = started cards past their date; held new cards are
-    deliberately not introduced yet, not "late". next30 follows the
-    projected forecast (new cards at 20/day), not raw due dates. */
- const next30=f31.reduce((a,f)=>a+f.n,0),fMax=Math.max(1,...forecast.map(x=>x.n));
- const forecastHTML=total?`<section class="block"><h3>${icon('calendar','section-icon')} مراجعاتك الجاية</h3>
- <div class="forecast">${forecast.map((f,i)=>`<div class="forecast-day"><span>${i===0?'النهاردة':i===1?'بكرة':f.day.slice(5)}</span><span class="progress" role="progressbar" aria-label="${f.n} بطاقة" aria-valuemin="0" aria-valuemax="${fMax}" aria-valuenow="${f.n}"><i style="width:${Math.round(f.n/fMax*100)}%"></i></span><strong>${f.n}</strong></div>`).join('')}</div>
- <p class="muted">بطاقات في مراحل متقدمة (خطوة 4 أو أكتر من 6): ${adv} من ${total} (${Math.round(adv/total*100)}%)${q.backlog?` · وعندك <strong>${q.backlog} بطاقة متأخرة</strong> عن معادها`:''} · مجموع اللي هيتقدّملك لحد 30 يوم جايين: ${next30} بطاقة.</p>
- ${leeches.length?`<h3>${icon('alert','section-icon')} كلمات بتتنسي كتير (${leeches.length})</h3>
- <p class="muted">دي بطاقات نسيتها 3 مرات أو أكتر ولسه في خطوات بدائية — إعادة تعلّمها من الأول أنفع من تكرارها بنفس الطريقة. اكتب كل كلمة في جملة من عندك، وبعدين دوس الزر:</p>
- <ul class="score-list">${leechShown.map(c=>`<li><span><span class="fr" lang="fr"><strong>${esc(c.fr)}</strong></span> — ${esc(c.ar)}</span><strong>نسيتها ${c.lapses} مرات</strong></li>`).join('')}</ul>
- <p><button type="button" class="btn small gold" id="leechReset">أعد تعلّم ${leeches.length>8?'أول 8 كلمات دي':'الكلمات دي'} من الأول</button></p>`:''}</section>`:'';
- /* Reset only the shown batch (was: every leech at once — 100+ cards
-    dumped due today, bypassing the new-card cap). reps+1 makes the
-    reset win the sync merge, which picks the higher-reps copy; an
-    un-bumped reset (earlier due, equal reps) was undone by sync. */
- const wireLeech=()=>{const b=$('#leechReset');if(b)b.onclick=()=>{leechShown.forEach(c=>{const x=state.srs[c._k];
-  if(x){x.step=0;x.lapses=0;x.due=today();x.reps=Math.min(9999,(x.reps||0)+1)}});
-  _srsRequeue=srsRequeue().filter(k=>!leechShown.some(c=>c._k===k));
-  save();toast('رجعت الكلمات الصعبة لأول المراجعة');viewReview()}};
- if(!total){main.innerHTML=`<div class="card narrow-card"><h2 class="title">${icon('refresh','section-icon')} المراجعة الذكية</h2>
- <p>لسه مفيش بطاقات. افتح أي درس ودوس «ضيف كلمات الوحدة للمراجعة»، أو ضيف أول وحدة A1 دلوقتي:</p>
- <button type="button" class="btn gold" id="seedSrs">ضيف كلمات أول وحدة</button></div>`;
-  $('#seedSrs').onclick=async e=>{e.target.disabled=true;e.target.textContent='بنجهّز الكلمات…';if(!await loadCore('A1')){toast('ما قدرناش نحمّل الكلمات — جرّب تاني');e.target.disabled=false;return}addUnitToSrs('A1',D.A1.units[0]);save();viewReview()};return}
- if(!due.length&&!srsRequeue().length){main.innerHTML=`<div class="card" style="text-align:center"><div class="celebrate">${icon('trophy')}</div>
- <h2>خلصت مراجعة النهاردة!</h2><p>عندك ${total} بطاقة في المجموع.${heldNew?` فاضل ${heldNew} بطاقة جديدة ${heldWhy} عشان ما تتراكمش عليك المراجعات.`:' ارجع بكرة.'}</p>
- <a class="btn" href="#/levels">كمّل دروس جديدة</a></div>${forecastHTML}`;wireLeech();return}
- const dirRaw=store.get('srsDir','fr');
- const dirPref=['fr','ar','mix'].includes(dirRaw)?dirRaw:'fr';
- const rq=srsRequeue();
- /* A forgotten card returns after ~10 other cards, not after the
-    whole queue — with a big backlog "later this session" meant
-    hundreds of cards later (or never, if the session was left). */
- const useRq=rq.length&&(!due.length||_srsGradesSinceRq>=10);
- const card=useRq?{...state.srs[rq[0]],_k:rq[0]}:due[0];
- const doneRaw=store.get('srsDone',0);
- const doneToday=store.get('srsDoneDay','')===today()&&Number.isFinite(+doneRaw)
-  ?Math.min(100000,Math.max(0,Math.round(+doneRaw))):0;
- const dir=dirPref==='mix'?(doneToday%2?'ar':'fr'):dirPref;
- const sessionTotal=doneToday+due.length+rq.length;
- const front=dir==='fr'?`<div class="fr serif flash-fr" lang="fr">${esc(card.fr)}</div><p class="fr" lang="fr">${esc(card.ipa||'')}</p><p>افتكر المعنى الأول، وبعدين دوس عشان تقلب البطاقة</p>`
-  :`<div class="flash-ar">${esc(card.ar)}</div><p>قول الكلمة بالفرنساوي بصوت عالي، وبعدين دوس عشان تقلب البطاقة</p>`;
- const back=dir==='fr'?`<div class="flash-ar">${esc(card.ar)}</div><p class="fr" lang="fr">${esc(card.fr)}</p>`
-  :`<div class="fr serif flash-fr" lang="fr">${esc(card.fr)}</div><p class="fr" lang="fr">${esc(card.ipa||'')}</p>`;
- main.innerHTML=`<h2 class="title">${icon('refresh','section-icon')} المراجعة الذكية</h2>
- <div class="filter-pills" role="group" aria-label="اتجاه المراجعة">
-  <button type="button" data-dir="fr" aria-pressed="${dirPref==='fr'}">فرنساوي ← عربي</button>
-  <button type="button" data-dir="ar" aria-pressed="${dirPref==='ar'}">عربي ← فرنساوي</button>
-  <button type="button" data-dir="mix" aria-pressed="${dirPref==='mix'}">مخلوط (يبدّل كل بطاقة)</button>
- </div>
- <p class="muted">بطاقة ${doneToday+1} من ${sessionTotal} النهاردة · ${due.length+rq.length} مستحقة دلوقتي${useRq?' (بطاقة نسيتها ورجعتلك في نفس الجلسة)':''} · XP المراجعة النهاردة ${srsXpUsedToday()}/${SRS_XP_DAILY_CAP}${heldNew?` · ${heldNew} بطاقة جديدة ${heldWhy}`:''}</p>
- <p><span class="progress" role="progressbar" aria-label="تقدم جلسة المراجعة" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${Math.round(doneToday/Math.max(1,sessionTotal)*100)}" style="display:block"><i style="width:${Math.round(doneToday/Math.max(1,sessionTotal)*100)}%"></i></span></p>
- <div class="flash" id="flash" role="button" tabindex="0" aria-expanded="false" aria-label="بطاقة مراجعة — دوس أو اضغط مسافة أو Enter عشان تقلبها"><div class="flash-inner">
- <div class="face" id="flashFront"><div>${front}</div></div>
- <div class="face back" id="flashBack" aria-hidden="true"><div>${back}</div></div>
- </div></div>
- <p style="text-align:center" id="srsSpeak" ${dir==='ar'?'hidden':''}>${speakBtn(card.fr.replace(/^(le |la |les |l['’])/,''),card.audio,card.fr)}</p>
- <p class="muted" id="gradeHint" style="text-align:center">اقلب البطاقة الأول عشان تقيّم نفسك بصدق. (لوحة مفاتيح: مسافة للقلب، 1 نسيتها، 2 بصعوبة، 3 كويس)</p>
- <p style="text-align:center"><button type="button" class="btn" data-grade="0" disabled>نسيتها</button>
- <button type="button" class="btn gold" data-grade="1" disabled>فاكرها بصعوبة</button>
- <button type="button" class="btn" data-grade="2" style="background:#047857" disabled>فاكرها كويس</button></p>
- ${forecastHTML}`;
- $$('[data-dir]').forEach(b=>b.onclick=()=>{store.set('srsDir',b.dataset.dir);viewReview()});wireLeech();
- let flipped=false;
- const flip=()=>{if(flipped)return;flipped=true;const fl=$('#flash');fl.classList.add('flipped');
-  fl.setAttribute('aria-expanded','true');
-  fl.setAttribute('aria-label','بطاقة مراجعة مقلوبة — قيّم نفسك تحت');
-  const ff=$('#flashFront'),fb=$('#flashBack');
-  if(ff)ff.setAttribute('aria-hidden','true');
-  if(fb)fb.removeAttribute('aria-hidden');
-  const sp=$('#srsSpeak');if(sp)sp.hidden=false;
-  $$('[data-grade]').forEach(x=>x.disabled=false);
-  const h=$('#gradeHint');if(h)h.textContent='قيّم نفسك: هترجعلك البطاقة حسب إجابتك.'};
- $('#flash').onclick=flip;
- let graded=false;
- const grade=(g,kb)=>{if(!flipped||graded)return;graded=true;
-  const c=state.srs[card._k]||card;const days=[0,1,3,7,14,30,60];
-  if(!c.reps){const nu=srsNewUsedToday();if(state.srsNewDay<today())state.srsNewDay=today();
-   state.srsNewToday=nu+1;c.n=+today().replace(/-/g,'')}
-  c.reps=Math.min(9999,(c.reps||0)+1);
-  /* one lapse per card per day: failing the same-session requeue
-     again used to add another lapse, so a brand-new card could
-     become a "leech" inside its first session */
-  if(g===0&&!useRq)c.lapses=Math.min(999,(c.lapses||0)+1);
-  /* hard caps at step 5 (30d): hard at step 5/6 used to land on the
-     same 60d as good, so "hard" stopped meaning anything at the top */
-  c.step=g===0?0:g===1?Math.min(c.step+1,5):Math.min(c.step+2,days.length-1);
-  c.due=g===0?addDaysLocal(1):addDaysLocal(days[c.step]);
-  _srsRequeue=srsRequeue().filter(k=>k!==card._k);
-  if(g===0)_srsRequeue.push(card._k); /* back later this session */
-  _srsGradesSinceRq=g===0?0:_srsGradesSinceRq+1;
-  touchStreak(); /* reviewing counts as a study day at ANY grade —
-     forgotten/hard cards used to break the streak despite studying */
-  save();
-  store.set('srsDoneDay',today());store.set('srsDone',doneToday+1);
-  if(g===2)addSrsXP(2,'للمراجعة');viewReview();
-  if(kb){const nf=$('#flash');if(nf)nf.focus()}};
- $$('[data-grade]').forEach(b=>b.onclick=e=>{e.stopPropagation();grade(+b.dataset.grade,b.matches(':focus-visible'))});
- if(window._mfReviewKey)document.removeEventListener('keydown',window._mfReviewKey);
- const keyHandler=e=>{if(location.hash!=='#/review'){document.removeEventListener('keydown',keyHandler);return}
-  const t=e.target;if(t&&t.closest&&(t.closest('button,input,textarea,select,a')||t.isContentEditable))return;
-  if(e.key===' '||e.key==='Enter'){e.preventDefault();flip()}
-  else if(flipped&&['1','2','3'].includes(e.key))grade(+e.key-1,true)};
- window._mfReviewKey=keyHandler;
- document.addEventListener('keydown',keyHandler);
- onRouteCleanup(()=>document.removeEventListener('keydown',keyHandler))}
-function viewGames(){let level=state.placement||'A1';let storyDone=null;try{const sd=JSON.parse(localStorage.getItem('mf.story1')||'null');if(sd&&sd.done)storyDone=sd}catch(e){}
- main.innerHTML=`<h2 class="title">${icon('game','section-icon')} الألعاب</h2>
- <p class="muted">MF – The French Adventure: خريطة 100 مستوى، والعالم الأول 10 مستويات قابلة للعب.</p>
- <p class="muted" id="gameXpStatus" role="status">${gameXpStatusText()}</p>
- <div class="filter-pills" role="group" aria-label="مستوى الألعاب">
- ${LEVELS.map(l=>`<button type="button" data-game-lv="${l}" aria-pressed="${l===level}">${l}</button>`).join('')}
- </div>
- <a class="card story-cover" href="/games/story/index.html" aria-label="ادخل لعبة رحلة إلى باريس"><img class="story-cover-bg" src="games/story/assets/airport.webp" alt="مطار باريس"><div class="story-cover-shade"></div><img class="story-cover-hero" src="games/story/assets/mahmoud-surprised.webp" alt="محمود"><div class="story-cover-body"><span class="story-cover-badge">مغامرة فرنساوية · 100 مستوى</span><h3>MF – <span class="gold">The French Adventure</span></h3><div class="story-cover-level">رحلة إلى باريس · من الصفر</div><p>حرّك محمود، قابل الناس، واتعلم مستوى مستوى. العالم الأول جاهز للعب.</p><span class="btn gold">▶ ادخل اللعبة</span></div></a>
- <div class="card catch-card"><div class="catch-head"><span class="catch-logo">${icon('game')}</span><div><h3>مغامرة باريس: صيّاد الكلمات</h3><p class="muted">الكلمات نازلة من السما! اصطاد الكلمة اللي معناها مكتوب فوق. عندك 3 قلوب و60 ثانية. <span id="catchBest"></span></p></div></div>
- <div id="catchMeta"></div>
- <button class="btn gold" id="catchBtn">ابدأ المغامرة</button><div id="catchBox"></div></div>
- <div class="card" style="margin-top:1rem"><h3>${icon('game','section-icon')} لعبة الذاكرة: طابق الكلمة بمعناها</h3>
- <p class="muted">النقاط: <strong id="memScore">0</strong>/6 · أخطاء: <strong id="memMiss">0</strong> (كل خطأ ينقّص XP الفوز)</p>
- <div id="memGrid"></div>
- <p><button class="btn small ghost" id="memRestart">لعبة جديدة</button></p></div>
- <div class="card" style="margin-top:1rem"><h3>${icon('headphones','section-icon')} لعبة السمع: سمعت إيه؟</h3>
- <p>اسمع الكلمة واختار معناها.</p>
- <button class="btn gold" id="listenBtn">ابدأ لعبة السمع (10 جولات)</button><div id="listenBox"></div></div>
- <div class="card" style="margin-top:1rem"><h3>${icon('type','section-icon')} لعبة المذكر والمؤنث</h3>
- <p>الكلمة دي مذكر ولا مؤنث؟ 10 كلمات من مستواك.</p>
- <button class="btn gold" id="genderBtn">ابدأ لعبة المذكر والمؤنث</button><div id="genderBox"></div></div>
- <div class="card" style="margin-top:1rem"><h3>${icon('pen','section-icon')} لعبة الإملاء: اسمع واكتب</h3>
- <p>اسمع الكلمة واكتبها بالفرنساوي من غير ما تشوفها — 10 كلمات من مستواك، والهمزات (accents) مش شرط. <span class="muted" id="dictBest"></span></p>
- <button class="btn gold" id="dictBtn">ابدأ لعبة الإملاء</button><div id="dictBox"></div></div>
- <div class="card" style="margin-top:1rem"><h3>${icon('zap','section-icon')} تحدي السرعة</h3><p>10 أسئلة بسرعة ودقة.</p>
- <button class="btn gold" id="speedBtn">ابدأ التحدي</button><div id="speedBox"></div></div>`;
- /* Games audit: dedupe twin entries beyond exact fr — curly vs
-    straight apostrophe (l’immigration/l'immigration) and same
-    base+meaning under le/une both dealt the same word twice.
-    Same base with a DIFFERENT meaning wording (C1: la/une
-    dissertation, le/un corpus — 24 such twins) is also one word:
-    dealt twice it made two defensible answers in listening/speed
-    (both meanings among the options) and an ambiguous memory
-    pair, so the pool keeps one entry per base word. */
- const pool=()=>{const seen=new Set(),out=[];
-  for(const w of levelWords(level)){
-   const k1='f:'+String(w.fr).toLowerCase().replace(/[’‘]/g,"'").replace(/\s+/g,' ').trim(),
-    k2='b:'+String(w.base||'').toLowerCase().replace(/[’‘]/g,"'").trim();
-   if(seen.has(k1)||(k2.length>2&&seen.has(k2)))continue;seen.add(k1);seen.add(k2);out.push(w)}
-  return out};
- let gamesLoading=false;
- const gameReady=n=>{if(!gamesLoading&&pool().length>=n)return true;
-  toast('كلمات المستوى ده لسه بتتحمّل — استنى لحظة وجرّب تاني');return false};
- /* Hidden-answer audio goes through the JS registry (stage 95),
-    never data-speak: dictation's exact spelling sat in the DOM. */
- const hiddenSpeak=w=>audioCtl(`data-exaudio="${_reg({t:w.base,a:w.audio||''})}"`);
- const startMemory=()=>{if(pool().length<6){$('#memGrid').innerHTML='<p class="muted">كلمات المستوى ده لسه بتتحمّل…</p>';return}
-  const distinct=[...new Map(pool().map(w=>[w.ar,w])).values()];
-  /* distinct meanings, and no pair whose meanings contain each
-     other (الطفل/الطفل الرضيع dealt an ambiguous match) */
-  let words=sample(distinct,6);
-  for(let t=0;t<24&&words.some((x,i)=>words.some((y,j)=>j>i&&optAmbiguous(x.ar,y.ar)));t++)
-   words=sample(distinct,6);
-  const cards=shuffle(words.flatMap((w,wi)=>[{t:w.fr,k:wi},{t:w.ar,k:wi}])); /* pair by index: homonyms share fr */
-  $('#memScore').textContent='0';$('#memMiss').textContent='0';
-  /* aria-labels are set after render (attribute changes are not
-     re-translated in English mode), so label in the site language */
-  const memClosed=i=>siteLang==='en'?`Memory card ${i+1} of ${cards.length} — face down`:`بطاقة ذاكرة ${i+1} من ${cards.length} — مقفولة`;
-  const memOpen=(i,t)=>siteLang==='en'?`Memory card ${i+1}: ${t}`:`بطاقة ذاكرة ${i+1}: ${t}`;
-  /* pair key stays in the closure, not data-k in the DOM */
-  $('#memGrid').innerHTML=cards.map((c,i)=>`<button type="button" class="opt mem-cell" data-i="${i}" aria-label="${esc(memClosed(i))}">؟</button>`).join('');
-  let open=[],score=0,miss=0,lock=false;
-  $$('#memGrid .opt').forEach((btn,i)=>btn.onclick=()=>{if(lock||btn.disabled||open.includes(btn))return;
-   btn.textContent=cards[i].t;
-   btn.setAttribute('aria-label',memOpen(i,cards[i].t));open.push(btn);
-   if(open.length===2){const[a,b]=open;open=[];
-    if(cards[+a.dataset.i].k===cards[+b.dataset.i].k){const kb=document.activeElement===b&&b.matches(':focus-visible');
-     a.disabled=b.disabled=true;a.classList.add('right');b.classList.add('right');
-     [a,b].forEach(x=>x.setAttribute('aria-label',x.getAttribute('aria-label')+(siteLang==='en'?' — matched':' — اتطابقت')));
-     score++;$('#memScore').textContent=score;beep(true);
-     if(kb){const nxt=$$('#memGrid .opt:not(:disabled)')[0];if(nxt)nxt.focus()}
-     const w=words[cards[+a.dataset.i].k];if(w)speak(w.base,false,w.audio);
-     /* Games audit: flat 30 XP was guaranteed by flipping every
-        card (optimal recall, zero vocab: ~3.2 mismatches) — two
-        brute-force games farmed the whole daily cap. XP now
-        scales with mistakes; knowing the meanings pays full. */
-     if(score===6)addGameXP(Math.max(10,30-4*miss),'للفوز في لعبة الذاكرة','كسبت لعبة الذاكرة!')}
-    else{lock=true;miss++;$('#memMiss').textContent=miss;beep(false);setTimeout(()=>{[a,b].forEach(x=>{x.textContent='؟';
-      x.setAttribute('aria-label',memClosed(+x.dataset.i))});lock=false},800)}}})};
- /* Stage 365: Paris Word Catcher — a real arcade game (falling-word
-    catcher template, original code/art, no external assets). Catch
-    the French word matching the Arabic meaning shown; wrong catches
-    and missed targets cost a heart. 60s, combo multiplier, speed
-    ramps, best score per level, XP through the capped game ledger. */
- let catchRAF=0,catchState=null;
- const stopCatcher=()=>{if(catchRAF)cancelAnimationFrame(catchRAF);catchRAF=0;catchState=null};
- onRouteCleanup(stopCatcher);
- let catchStage=Math.min(5,Math.max(1,+store.get('catchStage',1)||1));
- const CATCH_RANKS=[[0,'مبتدئ','Beginner'],[100,'صيّاد كلمات','Word Hunter'],[250,'محترف','Pro'],[450,'بطل باريس','Paris Champion'],[700,'أسطورة MF','MF Legend']];
- const CATCH_MISSIONS=[['catch10','اصطد 10 كلمات صح','Catch 10 correct words'],['combo3','وصّل الكومبو ل×3','Reach a ×3 combo'],['score200','اجمع 200 نقطة','Score 200 points'],['noheart','اصطد 5 كلمات من غير ما تخسر قلب','Catch 5 words without losing a heart']];
- const catchBestVal=()=>{const gb=store.get('gameBest',{});return gb&&typeof gb==='object'?+gb['catch-'+level]||0:0};
- const showCatchBest=()=>{const el=$('#catchBest'),meta=$('#catchMeta');if(!el||!meta)return;
-  const en=siteLang==='en',best=catchBestVal();
-  el.textContent=best>0?(en?`Your best in ${level}: ${best}.`:`أحسن نتيجة ليك في ${level}: ${best}.`):'';
-  let ri=0;CATCH_RANKS.forEach((r,i)=>{if(best>=r[0])ri=i});
-  const rank=CATCH_RANKS[ri],next=CATCH_RANKS[ri+1];
-  const pct=next?Math.min(100,Math.round((best-rank[0])/(next[0]-rank[0])*100)):100;
-  const done=store.get('catchMissions',{})||{};
-  const unlocked=st=>best>=[0,0,100,250,450,700][st];
-  if(!unlocked(catchStage))catchStage=1;
-  meta.innerHTML=`<p class="catch-rank">${icon('trophy')} ${en?'Your rank':'تصنيفك'}: <strong>${en?rank[2]:rank[1]}</strong>${next?` <span class="muted">(${en?`${next[0]-best} points to ${next[2]}`:`فاضل ${next[0]-best} نقطة على ${next[1]}`})</span>`:''}</p>
-  <div class="catch-progress" role="progressbar" aria-valuenow="${pct}" aria-valuemin="0" aria-valuemax="100"><span style="width:${pct}%"></span></div>
-  <div class="filter-pills catch-stages" role="group" aria-label="${en?'Game stage':'مرحلة اللعبة'}">${[1,2,3,4,5].map(st=>`<button type="button" data-catch-stage="${st}" aria-pressed="${st===catchStage}" ${unlocked(st)?'':'disabled'}>${en?'Stage':'مرحلة'} ${st}${unlocked(st)?'':(en?' (locked)':' (مقفولة)')}</button>`).join('')}</div>
-  <p class="muted catch-lock-note">${en?'Stages unlock with your best score: 100 / 250 / 450 / 700. Higher stages are faster, with wind sway and golden words.':'المراحل بتتفتح بأحسن نتيجة: 100 / 250 / 450 / 700. المراحل الأعلى أسرع، وفيها هوا بيحرّك الكلمات وكلمات ذهبية.'}</p>
-  <ul class="catch-missions">${CATCH_MISSIONS.map(m=>{const d=!!done[level+'-'+m[0]];
-   return `<li class="${d?'done':''}">${icon(d?'check':'target')} ${en?m[2]:m[1]}${d?(en?' — done':' — خلصت'):''}</li>`}).join('')}</ul>`;
-  $$('[data-catch-stage]').forEach(b=>b.onclick=()=>{catchStage=+b.dataset.catchStage;
-   store.set('catchStage',catchStage);showCatchBest()})};
- showCatchBest();
- /* Stage370: animated attract preview, same RAF slot as play. */
- const startCatchPreview=()=>{stopCatcher();const box=$('#catchBox');if(!box)return;
-  box.innerHTML=`<div class="catch-wrap"><canvas id="catchCanvas" width="720" height="480" aria-label="Paris Word Catcher"></canvas></div>`;
-  const cv=$('#catchCanvas'),ctx=cv.getContext('2d'),P={preview:true};catchState=P;
-  const words=['bonjour','merci','maison','soleil','amour','Paris','école','chat'];
-  const items=words.map((w,i)=>({w,x:55+(i%4)*165,y:-30-Math.floor(i/4)*190-Math.random()*70,vy:58+Math.random()*35,ph:i}));
-  const tick=now=>{if(catchState!==P||!cv.isConnected)return;
-   const sky=ctx.createLinearGradient(0,0,0,480);sky.addColorStop(0,'#101d42');sky.addColorStop(1,'#7a4a7e');
-   ctx.fillStyle=sky;ctx.fillRect(0,0,720,480);
-   for(let i=0;i<36;i++){ctx.globalAlpha=.3+.65*Math.abs(Math.sin(now/700+i));ctx.fillStyle='#fff';ctx.fillRect((i*167)%720,(i*89)%260,2.4,2.4)}
-   ctx.globalAlpha=1;ctx.strokeStyle='rgba(8,14,36,.95)';ctx.lineWidth=8;ctx.lineCap='round';ctx.beginPath();
-   ctx.moveTo(86,438);ctx.quadraticCurveTo(112,300,128,190);ctx.moveTo(202,438);ctx.quadraticCurveTo(176,300,160,190);
-   ctx.moveTo(128,190);ctx.lineTo(144,112);ctx.lineTo(160,190);ctx.moveTo(104,356);ctx.lineTo(184,356);ctx.stroke();
-   ctx.textAlign='center';ctx.textBaseline='middle';
-   items.forEach(it=>{it.y+=it.vy/60;if(it.y>500){it.y=-45;it.x=45+Math.random()*560}
-    ctx.save();ctx.translate(it.x+62,it.y);ctx.rotate(Math.sin(now/380+it.ph)*.05);
-    ctx.shadowBlur=14;ctx.fillStyle='#fff';ctx.beginPath();ctx.roundRect(-62,-21,124,42,21);ctx.fill();
-    ctx.shadowBlur=0;ctx.strokeStyle='#c9a227';ctx.lineWidth=2.5;ctx.stroke();ctx.fillStyle='#14204a';ctx.font='800 23px system-ui,sans-serif';ctx.fillText(it.w,0,1);ctx.restore()});
-   const bx=360+Math.sin(now/850)*210;ctx.save();ctx.translate(bx,438);ctx.rotate(Math.cos(now/850)*.08);
-   ctx.shadowBlur=18;ctx.fillStyle='#c9a227';ctx.beginPath();
-   ctx.moveTo(-58,-18);ctx.lineTo(58,-18);ctx.lineTo(44,24);ctx.lineTo(-44,24);ctx.closePath();ctx.fill();
-   ctx.fillStyle='#a8841c';ctx.fillRect(-62,-28,124,14);ctx.shadowBlur=0;ctx.fillStyle='#14204a';ctx.font='900 24px system-ui,sans-serif';ctx.fillText('MF',0,5);ctx.restore();
-   catchRAF=requestAnimationFrame(tick)};
-  catchRAF=requestAnimationFrame(tick)};
- startCatchPreview();
- $('#catchBtn').onclick=()=>{if(!gameReady(12))return;stopCatcher();
-  const en=siteLang==='en',words=pool().filter(w=>w.base&&w.ar&&w.base.length<=16);
-  if(words.length<12){toast(en?'Words are still loading — try again in a moment':'كلمات المستوى ده لسه بتتحمّل — استنى لحظة وجرّب تاني');return}
-  const box=$('#catchBox');
-  box.innerHTML=`<div class="catch-hud" role="status">
-   <span>${en?'Score':'النقاط'} <strong id="catchScore">0</strong></span>
-   <span id="catchHearts" aria-label="${en?'Hearts':'القلوب'}"></span>
-   <span>${en?'Combo':'كومبو'} <strong id="catchCombo">×1</strong></span>
-   <span>${en?'Time':'الوقت'} <strong id="catchTime">60</strong></span>
-   <button type="button" class="btn small ghost" id="catchPause">${en?'Pause':'إيقاف مؤقت'}</button></div>
-  <p class="catch-target">${en?'Catch the word meaning:':'اصطاد الكلمة اللي معناها:'} <strong id="catchTarget"></strong>
-   <button type="button" class="btn small ghost" id="catchHear">${en?'Hear it':'اسمعها'}</button></p>
-  <div class="catch-wrap" id="catchWrap"><canvas id="catchCanvas" width="720" height="480" tabindex="0" aria-label="${en?'Word catcher game. Move with mouse, touch, or arrow keys.':'لعبة صياد الكلمات. حرّك بالماوس أو اللمس أو الأسهم.'}"></canvas>
-  <button type="button" class="catch-full" id="catchFull" aria-label="${en?'Full screen':'ملء الشاشة'}">⛶</button></div>
-  <p class="muted catch-hint">${en?'Drag on the game, or use ← → keys.':'اسحب صباعك على اللعبة، أو استخدم أسهم ← →.'}</p>
-  <div id="catchEnd"></div>`;
-  const cv=$('#catchCanvas'),ctx=cv.getContext('2d');
-  const G={score:0,lives:3,combo:0,comboMax:0,time:60,items:[],parts:[],basketX:360,tilt:0,shake:0,keys:{},paused:false,over:false,stage:catchStage,
-   spawnAt:0,last:performance.now(),target:null,flash:0,flashOk:true,caught:0,level,pops:[],count:2.4,prevX:360,magnet:0,squash:0,stars:Array.from({length:70},(_,i)=>({x:(i*167)%720,y:(i*89)%300,r:.8+(i%3)*.7,p:i}))};
-  catchState=G;
-  const newTarget=()=>{let w;do{w=sample(words,1)[0]}while(G.target&&w.base===G.target.base);
-   G.target=w;$('#catchTarget').textContent=en?(w.en||w.ar):w.ar};
-  newTarget();
-  $('#catchHear').onclick=()=>{if(G.target)speak(G.target.base,false,G.target.audio)};
-  const hearts=()=>{$('#catchHearts').innerHTML=[0,1,2].map(i=>
-   `<span class="catch-heart${i<G.lives?'':' lost'}">${icon('heart')}</span>`).join('')};
-  hearts();
-  const setBasket=clientX=>{const r=cv.getBoundingClientRect();
-   G.basketX=Math.max(55,Math.min(665,(clientX-r.left)/r.width*720))};
-  cv.addEventListener('pointermove',e=>{if(e.pointerType==='mouse'||e.buttons)setBasket(e.clientX)});
-  cv.addEventListener('pointerdown',e=>{setBasket(e.clientX);cv.focus()});
-  cv.addEventListener('keydown',e=>{if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();G.keys[e.key]=true}});
-  cv.addEventListener('keyup',e=>{G.keys[e.key]=false});
-  $('#catchFull').onclick=()=>{const w=$('#catchWrap');if(document.fullscreenElement)document.exitFullscreen();else if(w.requestFullscreen)w.requestFullscreen().catch(()=>{})};
-  const pauseBtn=$('#catchPause');
-  const setPaused=v=>{if(G.over)return;G.paused=v;G.last=performance.now();
-   pauseBtn.textContent=v?(en?'Resume':'كمّل'):(en?'Pause':'إيقاف مؤقت')};
-  pauseBtn.onclick=()=>setPaused(!G.paused);
-  const onVis=()=>{if(document.hidden)setPaused(true)};
-  document.addEventListener('visibilitychange',onVis);
-  onRouteCleanup(()=>document.removeEventListener('visibilitychange',onVis));
-  const endGame=()=>{if(G.over)return;G.over=true;stopCatcher();
-   document.removeEventListener('visibilitychange',onVis);
-   const gb=store.get('gameBest',{}),best=(gb&&typeof gb==='object'&&!Array.isArray(gb))?gb:{};
-   const isBest=G.score>(best['catch-'+G.level]||0);
-   if(isBest){best['catch-'+G.level]=G.score;store.set('gameBest',best)}
-   showCatchBest();
-   $('#catchEnd').innerHTML=`<div class="card catch-end"><h3>${en?'Game over!':'خلصت اللعبة!'} ${G.score} ${en?'points':'نقطة'}</h3>
-    <p class="muted">${en?`You caught ${G.caught} correct words.`:`اصطدت ${G.caught} كلمة صح.`}${isBest?(en?' New best score!':' دي أحسن نتيجة ليك!'):''}</p>
-    <button type="button" class="btn gold" id="catchAgain">${en?'Play again':'العب تاني'}</button></div>`;
-   $('#catchAgain').onclick=()=>$('#catchBtn').click();
-   const md=store.get('catchMissions',{})||{};let newMissions=0;
-   const check=(id,ok)=>{const k=G.level+'-'+id;if(ok&&!md[k]){md[k]=1;newMissions++}};
-   check('catch10',G.caught>=10);check('combo3',G.comboMax>=3);
-   check('score200',G.score>=200);check('noheart',G.caught>=5&&G.lives===3);
-   if(newMissions){store.set('catchMissions',md);
-    toast(en?`Mission complete! +${newMissions*5} XP bonus`:`خلصت مهمة! +${newMissions*5} XP مكافأة`);
-    addGameXP(newMissions*5,en?'for game missions':'لمهمات اللعبة');showCatchBest()}
-   addGameXP(Math.min(30,Math.round(G.score/10)),en?'for Paris Word Catcher':'للعبة صيّاد الكلمات')};
-  const loseHeart=()=>{G.lives--;G.combo=0;G.shake=performance.now();hearts();beep(false);
-   G.flash=performance.now();G.flashOk=false;
-   if(G.lives<=0)endGame()};
-  const spawn=now=>{const correct=Math.random()<0.45;
-   let w=G.target;
-   if(!correct){do{w=sample(words,1)[0]}while(w.base===G.target.base||w.ar===G.target.ar)}
-   ctx.font='700 24px system-ui,sans-serif';
-   const tw=Math.min(230,ctx.measureText(w.fr).width+36);
-   const power=Math.random()<0.06?['heart','clock','magnet'][Math.floor(Math.random()*3)]:null;
-   G.items.push({w,x:20+Math.random()*(680-tw),y:-40,tw:power?54:tw,correct,power,
-    gold:correct&&Math.random()<0.07,phase:Math.random()*6.28,
-    vy:(95+Math.random()*55+(60-G.time)*2.2)*(1+(G.stage-1)*0.22)})};
-  const draw=now=>{const W=720,H=480;ctx.save();if(now-G.shake<300)ctx.translate((Math.random()-.5)*10,(Math.random()-.5)*7);
-   const sky=ctx.createLinearGradient(0,0,0,H);
-   sky.addColorStop(0,'#101d42');sky.addColorStop(.65,'#27407c');sky.addColorStop(1,'#7a4a7e');
-   ctx.fillStyle=sky;ctx.fillRect(0,0,W,H);
-   ctx.fillStyle='rgba(255,255,255,.14)';
-   for(let i=0;i<5;i++){const cx2=((i*230+now/90)%860)-70,cy2=44+i*36;
-    ctx.beginPath();ctx.ellipse(cx2,cy2,52,15,0,0,7);ctx.ellipse(cx2+34,cy2+5,38,12,0,0,7);ctx.fill()}
-   ctx.fillStyle='rgba(255,255,255,.85)';
-   for(let i=0;i<46;i++){const sx=(i*167)%W,sy=(i*89)%250;
-    ctx.globalAlpha=.35+.55*Math.abs(Math.sin(now/900+i));ctx.fillRect(sx,sy,2.4,2.4)}
-   ctx.globalAlpha=1;
-   ctx.fillStyle='#f6e7b8';ctx.beginPath();ctx.arc(648,62,26,0,7);ctx.fill();
-   ctx.fillStyle='#101d42';ctx.beginPath();ctx.arc(636,54,23,0,7);ctx.fill();
-   /* Eiffel silhouette + Paris rooftops (original simple shapes) */
-   ctx.strokeStyle='rgba(10,16,38,.92)';ctx.lineWidth=7;ctx.lineCap='round';
-   ctx.beginPath();ctx.moveTo(96,430);ctx.quadraticCurveTo(118,300,132,196);
-   ctx.moveTo(196,430);ctx.quadraticCurveTo(174,300,160,196);
-   ctx.moveTo(132,196);ctx.lineTo(146,128);ctx.lineTo(160,196);
-   ctx.moveTo(146,128);ctx.lineTo(146,104);
-   ctx.moveTo(112,356);ctx.lineTo(180,356);ctx.moveTo(124,282);ctx.lineTo(168,282);
-   ctx.moveTo(104,430);ctx.quadraticCurveTo(146,386,188,430);ctx.stroke();
-   ctx.fillStyle='rgba(10,16,38,.92)';
-   const roofs=[[0,402,120],[210,414,150],[350,398,130],[470,418,140],[600,404,120]];
-   roofs.forEach(([x,y,w])=>{ctx.fillRect(x,y,w,H-y);
-    ctx.beginPath();ctx.moveTo(x-4,y);ctx.lineTo(x+w/2,y-26);ctx.lineTo(x+w+4,y);ctx.fill()});
-   ctx.fillStyle='rgba(255,205,110,.9)';
-   for(let i=0;i<26;i++)ctx.fillRect(16+(i*113)%680,414+(i*37)%48,5,7);
-   /* Eiffel beacon beams + sparkles, Seine shimmer */
-   ctx.save();ctx.globalCompositeOperation='lighter';
-   const ba=Math.sin(now/1400)*.55;ctx.fillStyle='rgba(255,220,120,.13)';
-   [ba,ba+Math.PI].forEach(a=>{ctx.beginPath();ctx.moveTo(146,108);ctx.lineTo(146+Math.cos(a)*560,108+Math.sin(a)*180-40);ctx.lineTo(146+Math.cos(a)*560,108+Math.sin(a)*180+70);ctx.fill()});
-   for(let i=0;i<34;i++){const t=((i*37)%100)/100,ex=146+(Math.sin(i*9)*52)*(1-t*.75),ey=428-t*318;
-    ctx.globalAlpha=.25+.75*Math.abs(Math.sin(now/260+i*2.1));ctx.fillStyle='#ffe9a8';ctx.beginPath();ctx.arc(ex,ey,1.8,0,7);ctx.fill()}
-   ctx.restore();ctx.globalAlpha=1;
-   const sh=ctx.createLinearGradient(0,452,0,H);sh.addColorStop(0,'#16265c');sh.addColorStop(1,'#070d24');
-   ctx.fillStyle=sh;ctx.fillRect(0,452,W,28);
-   ctx.strokeStyle='rgba(255,205,110,.5)';ctx.lineWidth=2;
-   for(let i=0;i<22;i++){const rx=(i*97+now/28)%W;ctx.globalAlpha=.18+.4*Math.abs(Math.sin(now/500+i));
-    ctx.beginPath();ctx.moveTo(rx,458+(i%4)*5);ctx.lineTo(rx+18+(i%3)*12,458+(i%4)*5);ctx.stroke()}ctx.globalAlpha=1;
-   /* falling word pills */
-   ctx.textAlign='center';ctx.textBaseline='middle';
-   G.items.forEach(it=>{const x=it.x,y=it.y,cx2=x+it.tw/2;
-    ctx.save();ctx.translate(cx2,y+21);ctx.rotate(Math.sin(now/380+it.phase)*.045);
-    ctx.shadowColor=it.gold?'rgba(255,200,40,.95)':'rgba(80,140,255,.55)';ctx.shadowBlur=it.gold?26:14;ctx.shadowOffsetY=5;
-    const pg=ctx.createLinearGradient(0,-21,0,21);
-    if(it.power){pg.addColorStop(0,'#ff8fb2');pg.addColorStop(1,'#c2185b')}
-    else if(it.gold){pg.addColorStop(0,'#fff3a6');pg.addColorStop(1,'#ffb300')}
-    else{pg.addColorStop(0,'#ffffff');pg.addColorStop(1,'#dbe7ff')}
-    ctx.fillStyle=pg;ctx.beginPath();ctx.roundRect(-it.tw/2,-21,it.tw,42,21);ctx.fill();
-    ctx.shadowBlur=0;ctx.strokeStyle=it.power?'#ffd1e0':'rgba(201,162,39,.95)';ctx.lineWidth=2.5;ctx.stroke();
-    ctx.fillStyle=it.power?'#fff':'#14204a';ctx.font='800 23px system-ui,sans-serif';
-    ctx.fillText(it.power?(it.power==='heart'?'♥':it.power==='clock'?'+5s':'🧲'):it.w.fr,0,1,it.tw-14);ctx.restore()});
-   G.parts=G.parts.filter(pt=>pt.life>0);
-   G.parts.forEach(pt=>{pt.x+=pt.vx/60;pt.y+=pt.vy/60;pt.vy+=7;pt.life-=.025;
-    ctx.globalAlpha=Math.max(0,pt.life);ctx.fillStyle=pt.gold?'#ffd94d':'#7ee2a8';
-    ctx.beginPath();ctx.arc(pt.x,pt.y,3.4,0,7);ctx.fill()});
-   ctx.globalAlpha=1;
-   G.pops=G.pops.filter(pp=>pp.life>0);
-   G.pops.forEach(pp=>{pp.y-=1.15;pp.life-=.016;ctx.globalAlpha=Math.max(0,pp.life);
-    ctx.font='900 30px system-ui,sans-serif';ctx.lineWidth=5;ctx.strokeStyle='rgba(10,16,38,.75)';
-    ctx.strokeText(pp.t,pp.x,pp.y);ctx.fillStyle=pp.gold?'#ffd94d':'#8dffb0';ctx.fillText(pp.t,pp.x,pp.y)});
-   ctx.globalAlpha=1;
-   const mult=Math.min(5,1+Math.floor(G.combo/4));
-   if(mult>=2&&!G.over){ctx.save();ctx.translate(W/2,34+Math.sin(now/180)*2);const sc=1+Math.sin(now/150)*.05;ctx.scale(sc,sc);
-    ctx.font='900 30px system-ui,sans-serif';ctx.shadowColor='#ff7a00';ctx.shadowBlur=18;
-    ctx.fillStyle='#ffb300';ctx.fillText('🔥 ×'+mult,W/2-W/2,0);ctx.restore()}
-   /* basket with MF mark */
-   const bx=G.basketX;
-   ctx.save();ctx.translate(bx,438);ctx.rotate(G.tilt);const sq=now-G.squash<180?1-Math.sin((now-G.squash)/180*Math.PI)*.16:1;
-   ctx.scale(2-sq>1.12?1.12:1+(1-sq)*.7,sq);ctx.translate(-bx,-438);
-   ctx.shadowColor='rgba(255,190,40,.8)';ctx.shadowBlur=18;
-   ctx.fillStyle='#c9a227';ctx.beginPath();
-   ctx.moveTo(bx-58,420);ctx.lineTo(bx+58,420);ctx.lineTo(bx+44,462);ctx.lineTo(bx-44,462);ctx.closePath();ctx.fill();
-   ctx.fillStyle='#a8841c';ctx.fillRect(bx-62,410,124,14);
-   ctx.shadowBlur=0;ctx.fillStyle='#14204a';ctx.font='900 24px system-ui,sans-serif';
-   ctx.fillText('MF',bx,444);ctx.restore();
-   if(now-G.flash<260){ctx.fillStyle=G.flashOk?'rgba(46,204,113,.20)':'rgba(231,76,60,.26)';
-    ctx.fillRect(0,0,W,H)}
-   if(G.time<=10&&!G.over){ctx.strokeStyle=`rgba(255,60,60,${.45+.4*Math.sin(now/140)})`;ctx.lineWidth=7;ctx.strokeRect(3,3,W-6,H-6)}
-   if(G.count>0){ctx.fillStyle='rgba(8,12,38,.45)';ctx.fillRect(0,0,W,H);
-    const n=Math.ceil(G.count-.4),fr=1-((G.count-.4)%1);
-    ctx.save();ctx.translate(W/2,H/2);ctx.scale(.7+fr*.55,.7+fr*.55);ctx.globalAlpha=Math.min(1,fr*1.6);
-    ctx.font='900 110px system-ui,sans-serif';ctx.shadowColor='#ffd94d';ctx.shadowBlur=34;ctx.fillStyle='#fff';
-    ctx.fillText(n>0?String(n):'GO!',0,0);ctx.restore();ctx.globalAlpha=1}
-   if(G.paused){ctx.fillStyle='rgba(8,12,30,.62)';ctx.fillRect(0,0,W,H);
-    ctx.fillStyle='#fff';ctx.font='800 40px system-ui,sans-serif';
-    ctx.fillText(en?'Paused':'إيقاف مؤقت',W/2,H/2)}
-   ctx.restore()};
-  const tick=now=>{if(catchState!==G||G.over)return;
-   const dt=Math.min(.05,(now-G.last)/1000);G.last=now;
-   if(!G.paused&&G.count>0){G.count-=dt;draw(now);catchRAF=requestAnimationFrame(tick);return}
-   if(!G.paused){
-    G.time-=dt;
-    G.tilt+=(((G.basketX-G.prevX)*.012)-G.tilt)*.18;G.tilt=Math.max(-.22,Math.min(.22,G.tilt));G.prevX=G.basketX;
-    if(G.magnet>0)G.magnet-=dt;
-    if(G.keys.ArrowLeft)G.basketX=Math.max(55,G.basketX-460*dt);
-    if(G.keys.ArrowRight)G.basketX=Math.min(665,G.basketX+460*dt);
-    if(now>=G.spawnAt){spawn(now);G.spawnAt=now+Math.max(300,920-(60-G.time)*9-(G.stage-1)*110)}
-    G.items=G.items.filter(it=>{it.y+=it.vy*dt;it.x+=Math.sin(now/420+it.phase)*(G.stage-1)*26*dt;
-     if(G.magnet>0&&it.correct&&!it.power&&it.y>240)it.x+=(G.basketX-(it.x+it.tw/2))*dt*2.4;
-     it.x=Math.max(4,Math.min(712-it.tw,it.x));
-     const cx=it.x+it.tw/2;
-     if(it.y+42>=410&&it.y<452&&Math.abs(cx-G.basketX)<72){
-      G.squash=now;
-      if(it.power){if(it.power==='heart')G.lives=Math.min(3,G.lives+1);
-       if(it.power==='clock')G.time=Math.min(75,G.time+5);if(it.power==='magnet')G.magnet=6;
-       hearts();G.pops.push({x:cx,y:400,t:it.power==='heart'?'♥ +1':it.power==='clock'?'+5s':'🧲',life:1,gold:true});
-       for(let i=0;i<22;i++)G.parts.push({x:cx,y:416,vx:(Math.random()-.5)*320,vy:-80-Math.random()*220,life:1,gold:true});
-       beep(true);return false}
-      if(it.w.base===G.target.base){G.combo++;G.caught++;
-       G.comboMax=Math.max(G.comboMax,Math.min(5,1+Math.floor(G.combo/4)));
-       const pts=10*Math.min(5,1+Math.floor(G.combo/4))+(it.gold?30:0);G.score+=pts;
-       if(it.gold)G.time=Math.min(75,G.time+3);
-       for(let i=0;i<16;i++)G.parts.push({x:cx,y:416,vx:(Math.random()-.5)*260,vy:-60-Math.random()*190,life:1,gold:it.gold});
-       G.pops.push({x:cx,y:398,t:'+'+pts,life:1,gold:it.gold});
-       $('#catchScore').textContent=G.score;
-       $('#catchCombo').textContent='×'+Math.min(5,1+Math.floor(G.combo/4));
-       G.flash=now;G.flashOk=true;beep(true);
-       speak(it.w.base,false,it.w.audio);newTarget()}
-      else if(!it.correct)loseHeart(); /* stale target pill: harmless */
-      return false}
-     if(it.y>492){if(it.w.base===G.target.base)loseHeart();return false}
-     return true});
-    $('#catchTime').textContent=Math.max(0,Math.ceil(G.time));
-    if(G.time<=0){draw(now);endGame();return}}
-   draw(now);
-   catchRAF=requestAnimationFrame(tick)};
-  catchRAF=requestAnimationFrame(tick);
-  cv.focus({preventScroll:true})};
- startMemory();
- $('#memRestart').onclick=()=>{if(gameReady(6))startMemory()};
- $$('[data-game-lv]').forEach(b=>b.onclick=async()=>{const lv=b.dataset.gameLv;level=lv;
-  /* Games audit: clear at once and block starts while loading —
-     the old game stayed playable against the new level (dictation
-     best was written to the new level), and a failed load left
-     "loading…" forever with no error. */
-  gamesLoading=true;
-  $$('[data-game-lv]').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));
-  $('#memGrid').innerHTML='<p class="muted">كلمات المستوى ده بتتحمّل…</p>';
-  $('#listenBox').innerHTML='';$('#genderBox').innerHTML='';$('#speedBox').innerHTML='';stopCatcher();$('#catchBox').innerHTML='';showCatchBest();startCatchPreview();
-  $('#dictBox').innerHTML='';showDictBest();
-  const oks=await Promise.all([loadCore(lv),loadLazy('deep'+lv)]); /* chosen level core+deep */
-  if(level!==lv||location.hash!=='#/games')return; /* round-18: rapid level taps raced */
-  gamesLoading=false;
-  if(!oks.every(Boolean)||pool().length<10){
-   $('#memGrid').innerHTML='<p class="muted">كلمات المستوى ده ما اتحمّلتش — اتأكد من النت ودوس على المستوى تاني.</p>';
-   toast('كلمات المستوى ده ما اتحمّلتش — اتأكد من النت وجرّب تاني');return}
-  startMemory()});
- $('#listenBtn').onclick=()=>{if(!gameReady(10))return;const p=pool(),words=sample(p,10);
-  const ipaK=w=>String(w.ipa||'').replace(/[\/\[\].ˈˌ ]/g,'');
-  const ex=words.map(w=>{
-   /* Games audit: a homophone's meaning is a second defensible
-      answer to a heard word (C2: 2.4% of questions, mostly
-      phrase entries whose IPA covers only the head word). */
-   const sib=new Set(p.filter(x=>x!==w&&ipaK(x)&&ipaK(x)===ipaK(w)
-     &&x.base.toLowerCase()!==w.base.toLowerCase()).map(x=>x.ar));
-   const opts=optsFor(w.ar,p.map(x=>x.ar).filter(a=>!sib.has(a)));
-   return{q:`اسمع الكلمة واختار معناها: ${hiddenSpeak(w)}`,
-    options:opts,answer:opts.indexOf(w.ar),
-    why:`الكلمة هي «${w.fr}» ومعناها: ${w.ar}.`}});
-  $('#listenBox').innerHTML=ex.map(exerciseHTML).join('');
-  wireExercises($('#listenBox'),ex,c=>addGameXP(c*3,'للعبة السمع'))};
- /* Games audit: single-word nouns only (B2 was 63% phrases whose
-    agreeing adjective gives the gender away), and a balanced 5+5
-    deal — pools skew up to 60% masculine (A2), so always answering
-    مذكر paid ~18 XP/game with zero knowledge. Épicène person nouns
-    (élève/artiste/juge/ministre…) and après-midi are marked
-    مذكر/مؤنث in data, so the exact-gender filter below excludes
-    them; only implicite (adjective/noun) still needs a skip.
-    holorime's entry is the phrase «la rime holorime», whose bare
-    form is two words and rime gives the gender away — require
-    bare===base below. */
- const GENDER_SKIP=new Set(['implicite']);
- $('#genderBtn').onclick=()=>{if(gamesLoading){toast('كلمات المستوى ده لسه بتتحمّل — استنى لحظة وجرّب تاني');return}
-  const gw=pool().filter(w=>(w.gender==='مذكر'||w.gender==='مؤنث')
-   &&w.base&&!w.base.includes(' ')&&!GENDER_SKIP.has(w.base.toLowerCase())
-   &&w.fr.replace(/^(le |la |les |l['’]|un |une |des )/i,'').toLowerCase()===w.base.toLowerCase());
-  const masc=gw.filter(w=>w.gender==='مذكر'),fem=gw.filter(w=>w.gender==='مؤنث');
-  if(masc.length<5||fem.length<5){toast('كلمات المستوى ده لسه بتتحمّل — استنى لحظة وجرّب تاني');return}
-  const words=shuffle([...sample(masc,5),...sample(fem,5)]);
-  const ex=words.map(w=>{const bare=w.fr.replace(/^(le |la |les |l['’]|un |une |des )/,'' );
-   return{q:`<span class="fr" lang="fr"><strong>${esc(bare)}</strong></span> (${esc(w.ar)}) — مذكر ولا مؤنث؟ ${speakBtn(w.base,w.audio)}`,
-    options:['مذكر (le)','مؤنث (la)'],answer:w.gender==='مذكر'?0:1,
-    why:`الصواب: «${w.fr}» — ${w.gender}. احفظ الكلمة دايمًا مع أداتها.`}});
-  $('#genderBox').innerHTML=ex.map(exerciseHTML).join('');
-  /* binary choice: guessing alone expects half right, so it pays
-     2 XP/correct (max 20), not the 3 of 4-option/dictation games */
-  wireExercises($('#genderBox'),ex,c=>addGameXP(c*2,'للعبة المذكر والمؤنث'))};
- const showDictBest=()=>{const gb=store.get('gameBest',{}),raw=(gb&&typeof gb==='object'&&!Array.isArray(gb)?gb:{})['dict-'+level],
-  /* a corrupted/imported best showed «1000/10» and could never be beaten */
-  b=Number.isFinite(+raw)&&raw!=null?Math.min(10,Math.max(0,Math.round(+raw))):null;
-  $('#dictBest').textContent=b!=null?`أحسن نتيجة ليك في ${level}: ${b}/10.`:'لسه ما لعبتش المستوى ده.'};
- showDictBest();
- /* Games audit: single words only — B2 dictation was 48% phrases
-    (up to 20 chars, incl. «émission de co2») under a "write the
-    word" prompt, vs 4% at A1: difficulty swung by level data,
-    not by level. Every level keeps 760+ single words. */
- $('#dictBtn').onclick=()=>{if(gamesLoading){toast('كلمات المستوى ده لسه بتتحمّل — استنى لحظة وجرّب تاني');return}
-  const dw=pool().filter(w=>w.base&&w.base.length<=20&&!w.base.includes(' '));
-  if(dw.length<10){toast('كلمات المستوى ده لسه بتتحمّل — استنى لحظة وجرّب تاني');return}
-  const dictLevel=level,words=sample(dw,10);
-  const ex=words.map(w=>({type:'input',
-   q:`اسمع واكتب الكلمة بالفرنساوي (معناها: ${esc(w.ar)}): ${hiddenSpeak(w)}`,
-   accept:[w.base,w.fr],why:`الكلمة هي «${w.fr}» ${w.ipa||''} ومعناها: ${w.ar}.`}));
-  $('#dictBox').innerHTML=ex.map(exerciseHTML).join('');
-  wireExercises($('#dictBox'),ex,c=>{const gb=store.get('gameBest',{}),best=(gb&&typeof gb==='object'&&!Array.isArray(gb))?gb:{};
-   if(c>(best['dict-'+dictLevel]??-1)){best['dict-'+dictLevel]=c;store.set('gameBest',best)}
-   $('#dictBox').insertAdjacentHTML('beforeend',
-    `<div class="card" style="text-align:center"><h3>نتيجة الإملاء: ${c}/10</h3><p class="muted">${c>=8?'ودنك وإملاؤك ممتازين في المستوى ده.':c>=5?'كويس — راجع الكلمات اللي غلطت فيها فوق واسمعها تاني.':'اسمع كل كلمة ببطء (زر «بطيء») واكتبها تاني، هتتحسن بسرعة.'}</p></div>`);
-   showDictBest();addGameXP(c*3,'للعبة الإملاء')})};
- $('#speedBtn').onclick=()=>{if(!gameReady(10))return;const ex=quizFromWords(pool(),10);const t0=Date.now();
-  $('#speedBox').innerHTML=ex.map(exerciseHTML).join('');
-  wireExercises($('#speedBox'),ex,(c,t)=>{const sec=Math.max(0,Math.round((Date.now()-t0)/1000)); /* clock set back mid-game showed negative seconds */
-   $('#speedBox').insertAdjacentHTML('beforeend',`<div class="card" style="text-align:center"><h3>${c}/${t} في ${sec} ثانية</h3></div>`);
-   addGameXP(c*3,'لتحدي السرعة')})}}
 function viewDashboard(){const done=Object.keys(state.done).length;
  const _badgesBefore=(state.badges||[]).join(',');checkBadges();
  if((state.badges||[]).join(',')!==_badgesBefore)save(); /* persist earned badges */
  const badgeNames={first:'أول وحدة',ten:'10 وحدات',half:'نص الطريق',all:'C2 كامل',xp500:'500 XP',xp2000:'2000 XP',streak7:'أسبوع متواصل'};
- const nxt=nextUnit(),due=srsDueCount();
+ const nxt=nextUnit();
  const scoreRows=[];
  if(state.tests.placement!=null)scoreRows.push(['اختبار تحديد المستوى'+(state.placement?` — المقترح ${state.placement}`:''),state.tests.placement,'#/placement']);
  LEVELS.forEach(lv=>{if(state.tests['exam-'+lv]!=null)scoreRows.push([`امتحان نهاية مستوى ${lv}`,state.tests['exam-'+lv],'#/exam/'+lv])});
@@ -6217,19 +5570,16 @@ function viewDashboard(){const done=Object.keys(state.done).length;
   return `<li><a href="#/lesson/${lv}/${id}">${lv} · وحدة ${id}${u?' — '+esc(u.titleAr):''}</a><strong>${v}%</strong></li>`}).join('');
  main.innerHTML=`<h2 class="title">${icon('chart','section-icon')} لوحة تقدمي</h2>
  <div class="card continue-card"><h3>كمّل تعلّمك</h3>
- ${nxt?`<p>الخطوة الجاية في طريقك: <strong>${nxt.lv} · وحدة ${nxt.u.id} — ${esc(nxt.u.titleAr)}</strong>
-  ${due?`وعندك <strong>${due} بطاقة مراجعة</strong> مستحقة النهاردة — اعملها الأول.`:'ومفيش مراجعة مستحقة النهاردة.'}</p>
-  <p>${due?`<a class="btn gold" href="#/review">ابدأ المراجعة (${due})</a> `:''}
-  <a class="btn ${due?'ghost':'gold'}" href="#/lesson/${nxt.lv}/${nxt.u.id}">${done?'كمّل الدرس':'ابدأ أول درس'}</a>
+ ${nxt?`<p>الخطوة الجاية في طريقك: <strong>${nxt.lv} · وحدة ${nxt.u.id} — ${esc(nxt.u.titleAr)}</strong></p>
+  <p><a class="btn gold" href="#/lesson/${nxt.lv}/${nxt.u.id}">${done?'كمّل الدرس':'ابدأ أول درس'}</a>
   <a class="btn ghost" href="#/levels">خريطة الطريق</a></p>`
- :`<p>خلّصت كل الوحدات من A1 لحد C2! ${due?`عندك ${due} بطاقة مراجعة مستحقة.`:'حافظ على مستواك بالمراجعة وامتحانات المستويات.'}</p>
-  <p><a class="btn gold" href="#/review">المراجعة الذكية</a> <a class="btn ghost" href="#/levels">المستويات</a></p>`}
+ :`<p>خلّصت كل الوحدات من A1 لحد C2! حافظ على مستواك بامتحانات المستويات.</p>
+  <p><a class="btn gold" href="#/levels">المستويات</a></p>`}
  </div>
- <div class="grid c4">
+ <div class="grid c3">
  <div class="card"><div class="stat">${state.xp}</div>XP</div>
  <div class="card"><div class="stat">${currentStreak()} ${icon('flame')}</div>أيام متواصلة</div>
- <div class="card"><div class="stat">${done}/72</div>وحدة مكتملة</div>
- <div class="card"><div class="stat">${Object.keys(state.srs).length}</div>بطاقة مراجعة</div></div>
+ <div class="card"><div class="stat">${done}/72</div>وحدة مكتملة</div></div>
  <section class="block"><h3>تقدم المستويات</h3><div class="level-progress">${LEVELS.map(lv=>`<div class="level-progress-row"><a href="#/level/${lv}">${lv}</a><span class="progress" role="progressbar" aria-label="تقدم مستوى ${lv}" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${levelProgress(lv)}"><i style="width:${levelProgress(lv)}%"></i></span><strong>${levelProgress(lv)}%</strong></div>`).join('')}</div></section>
  <section class="block"><h3>${icon('file','section-icon')} نتائج اختباراتي</h3>
  ${scoreRows.length?`<ul class="score-list">${scoreRows.map(r=>`<li><a href="${r[2]}">${esc(r[0])}</a><strong>${r[1]}%</strong></li>`).join('')}</ul>`
@@ -6276,24 +5626,19 @@ function viewDashboard(){const done=Object.keys(state.done).length;
    if(k.startsWith('sec-')){const[,lv,kind]=k.split('-');
     return{label:`${(SECTION_EXAMS[kind]||{}).name||'امتحان قسم'} — ${lv}`,href:`#/exams/${lv}/${kind}`,v}}
    const[lv,id]=k.split('-');return{label:`${lv} وحدة ${id}`,href:`#/lesson/${lv}/${id}`,v}})():null;
-  const fc=srsForecast(7);const mastered=Object.values(state.srs).filter(c=>c.step>=4).length;
   /* per-unit share of the level's fixed word total (deep files lazy-load
      and are usually absent on the dashboard, which undercounted before);
      all 72 units done sums to exactly the advertised 11,408 */
   const wordsSeen=Math.round(Object.keys(state.done).reduce((n,k)=>n+(LEVEL_VOCAB[k.split('-')[0]]||900)/12,0));
-  const leeches=leechCards().length,totalCards=Object.keys(state.srs).length;
-  const rec=due?`عندك ${due} بطاقة مراجعة مستحقة — دي أهم خطوة النهاردة قبل أي درس جديد.`
-   :leeches?`عندك ${leeches} كلمة بتتنسي كتير — افتح المراجعة الذكية وأعد تعلّمها في جمل من عندك.`
-   :weakRec?`أضعف نتيجة عندك: <a href="${weakRec.href}">${esc(weakRec.label)}</a> (${weakRec.v}%) — راجعها وأعدها قبل ما تتقدم.`
+  const rec=weakRec?`أضعف نتيجة عندك: <a href="${weakRec.href}">${esc(weakRec.label)}</a> (${weakRec.v}%) — راجعها وأعدها قبل ما تتقدم.`
    :nxt?`مفيش مراجعة مستحقة ولا نتائج ضعيفة — كمّل في ${nxt.lv} وحدة ${nxt.u.id}.`
-   :'خلّصت المنهج كله — حافظ على مستواك بالمراجعة وامتحانات المستويات.';
+   :'خلّصت المنهج كله — حافظ على مستواك بامتحانات المستويات.';
   return `<section class="block"><h3>${icon('target','section-icon')} رؤى تقدمك</h3>
   <div class="grid c3">
   <div class="card"><div class="stat">≈${wordsSeen}</div>كلمة في وحدات مكتملة (تقدير)</div>
   <div class="card"><div class="stat">${avg!=null?avg+'%':'—'}</div>متوسط أحسن نتائجك (${avgVals.length} نتيجة)</div>
-  <div class="card"><div class="stat">${totalCards?Math.round(mastered/totalCards*100)+'%':'—'}</div>من بطاقات المراجعة في مراحل متقدمة (${mastered} من ${totalCards})</div>
+  <div class="card"><div class="stat">${Object.keys(state.certificates).length}</div>شهادة مستوى</div>
   </div>
-  <p class="muted">بطاقات مراجعة مستحقة النهاردة والأيام الستة الجاية: ${fc.reduce((a,f)=>a+f.n,0)}${leeches?` · كلمات بتتنسي كتير: ${leeches}`:''}.</p>
   <p><strong>توصية النهاردة:</strong> ${rec}</p>
   ${weak.length?`<p>وحدات محتاجة إعادة: ${weak.map(([k,v])=>{const[lv,id]=k.split('-');
    return `<a href="#/lesson/${lv}/${id}">${lv} وحدة ${id}</a> (${v}%)`}).join(' · ')}</p>`:''}
@@ -6339,8 +5684,8 @@ function viewDashboard(){const done=Object.keys(state.done).length;
       own wording here (the summary never translated) */
    const en=siteLang==='en';
    const summary=en
-    ?`Completed units: ${Object.keys(clean.done).length} · Review cards: ${Object.keys(clean.srs).length} · XP: ${clean.xp} · Streak: ${clean.streak} days · Certificates: ${Object.keys(clean.certificates).length}${impSettings?' · Site settings (language, appearance, sounds) will also be applied':''}`
-    :`وحدات مكتملة: ${Object.keys(clean.done).length} · بطاقات مراجعة: ${Object.keys(clean.srs).length} · XP: ${clean.xp} · سلسلة: ${clean.streak} يوم · شهادات: ${Object.keys(clean.certificates).length}${impSettings?' · وهيتطبق معاه إعدادات الموقع (اللغة والمظهر والصوت)':''}`;
+    ?`Completed units: ${Object.keys(clean.done).length} · XP: ${clean.xp} · Streak: ${clean.streak} days · Certificates: ${Object.keys(clean.certificates).length}${impSettings?' · Site settings (language, appearance, sounds) will also be applied':''}`
+    :`وحدات مكتملة: ${Object.keys(clean.done).length} · XP: ${clean.xp} · سلسلة: ${clean.streak} يوم · شهادات: ${Object.keys(clean.certificates).length}${impSettings?' · وهيتطبق معاه إعدادات الموقع (اللغة والمظهر والصوت)':''}`;
    if(!confirm((en?'Importing this progress will replace your current progress on this device.\n':'استيراد التقدم ده هيستبدل تقدمك الحالي على الجهاز ده.\n')+summary+(en?'\nAre you sure?':'\nمتأكد؟')))return;
    clean.resetAt=Date.now();state=clean;
    ['mf.pron','mf.gameBest','mf.srsDone','mf.srsDoneDay'].forEach(k=>{try{localStorage.removeItem(k)}catch(e){}});
@@ -6506,13 +5851,13 @@ function viewPlan(preset){
    <strong>${plan.unitsPerWeek>=.5?(Math.round(plan.unitsPerWeek*100)/100)+' وحدة في الأسبوع':'وحدة كل '+Math.round(1/Math.max(plan.unitsPerWeek,.001))+' أسابيع تقريبًا (الوحدة موسّعة وبتتذاكر على أيام)'}</strong>،
    وامتحان مستوى في نهاية كل مستوى قبل ما تطلع للي بعده.</p>
    <ul class="score-list">${plan.levelBreakdown.map(x=>`<li><span>${x.lv}: ${x.remainingUnits} وحدة فاضلة${x.doneUnits?' (خلّصت '+x.doneUnits+' من 12)':''}</span><strong>حوالي ${x.hours} ساعة</strong></li>`).join('')}</ul>`
-   :'<p><strong>خلّصت كل وحدات الخطة دي!</strong> اختر هدف أعلى أو حافظ على مستواك بالمراجعة والامتحانات.</p>'}
+   :'<p><strong>خلّصت كل وحدات الخطة دي!</strong> اختر هدف أعلى أو حافظ على مستواك بالامتحانات.</p>'}
    <h2 class="h3like">يومك الدراسي (${minutes} دقيقة) يتقسم كده</h2>
    <ul class="score-list">${plan.split.map(([label,m])=>`<li><span>${label}</span><strong>${m} دقيقة</strong></li>`).join('')}</ul>
    <h2 class="h3like">أسبوعك</h2>
    <ol class="roadmap">
     <li><b>١</b><div>أيام الدرس: وحدة جديدة بالترتيب من خطة مستواك، بخطواتها المرقمة من فوق لتحت.</div></li>
-    <li><b>٢</b><div>كل يوم: المراجعة الذكية الأول قبل أي درس جديد، عشان الكلمات ما تتنسيش.</div></li>
+    <li><b>٢</b><div>كل يوم: اسمع كلمات الدرس اللي فات وكررها قبل أي درس جديد، عشان ما تتنسيش.</div></li>
     <li><b>٣</b><div>يوم في الأسبوع: استماع ونطق بس — حوارات الدروس بصوتها ومدرب النطق بمستواك.</div></li>
     <li><b>٤</b><div>آخر الأسبوع: اختبار الوحدة، ولو أقل من 70% أعد الدرس قبل ما تكمل.</div></li>
    </ol>
@@ -6672,7 +6017,6 @@ function viewPrivacy(){main.innerHTML=`<div class="card narrow-card"><h2 class="
 function viewCredits(){main.innerHTML=`<div class="card narrow-card credits-card"><h2 class="title">المصادر والتراخيص</h2>
  <table class="credits-table"><thead><tr><th>العنصر</th><th>المصدر</th><th>الترخيص</th></tr></thead><tbody>
  <tr><td>المحتوى التعليمي (مفردات، قواعد، حوارات)</td><td>محتوى أصلي مكتوب لموقع MF</td><td>أصلي</td></tr>
- <tr><td>لعبة «MF – The French Adventure»</td><td>Ink/Phaser/Cairo/AssetSmithy/Wikimedia Commons</td><td>MIT/OFL/CC BY-SA 3.0</td></tr>
  <tr><td>الصوت الفرنسي — الكلمات والجمل والقراءة والمتحدثة الأولى في الحوارات</td><td>Piper TTS — صوت fr_FR-siwis (مدوّنة SIWIS، جامعة إدنبرة)</td><td>CC BY 4.0 (بيانات الصوت)</td></tr>
  <tr><td>الصوت الفرنسي — المتحدث الثاني في الحوارات</td><td>Piper TTS — صوت fr_FR-gilles (CSS10 / LibriVox، قراءة Gilles G. Le Blanc)</td><td>CC0 (بيانات الصوت)</td></tr>
  <tr><td>محرك توليد الصوت</td><td>Piper (استُخدم محليًا لتوليد الملفات، ولا يُشحن مع الموقع)</td><td>MIT</td></tr>
@@ -7343,10 +6687,10 @@ const ROUTE_TITLES={home:'MF — تعلّم الفرنسية من الصفر إ�
  level:'خطة المستوى — MF',lesson:'درس — MF',placement:'اختبار تحديد المستوى — MF',
  test:'اختبار الوحدة — MF',exam:'امتحان المستوى — MF',vocab:'المفردات والقاموس — MF',
  grammar:'مرجع القواعد — MF',conjugation:'مدرب التصريف — MF',pronunciation:'تدريب النطق — MF',sounds:'الأصوات والربط والإملاء — MF',
- review:'المراجعة الذكية — MF',games:'الألعاب — MF',dashboard:'لوحة تقدمي — MF',
+dashboard:'لوحة تقدمي — MF',
  plan:'خطة الدراسة — MF',search:'البحث — MF',culture:'تعبيرات وثقافة — MF',library:'مكتبة MF — قصص ومحادثات وقراءة',practice:'تدريب المستوى — MF',foundation:'إكمال المستوى — MF',exams:'امتحانات الأقسام — MF',curricula:'مناهج الفرنساوي في مصر — MF',about:'عن MF',privacy:'الخصوصية — MF',credits:'المصادر والتراخيص — MF',profile:'الملف الشخصي — MF',u:'ملف طالب — MF',developer:'عن المطوّر — MF',settings:'الإعدادات — MF',conversation:'تدريب المحادثة — MF',prea1:'المستوى التمهيدي Pré-A1 — MF'};
 function renderBreadcrumbs(parts){const el=$('#breadcrumbs');if(!el)return;const[page,a,b]=parts;
- const names={levels:'المستويات',level:'خطة المستوى',lesson:'الدرس',placement:'اختبار المستوى',test:'اختبار الوحدة',exam:'امتحان المستوى',vocab:'المفردات والقاموس',grammar:'القواعد',conjugation:'التصريف',pronunciation:'النطق',sounds:'الأصوات',review:'المراجعة',games:'الألعاب',dashboard:'لوحة تقدمي',plan:'خطة الدراسة',search:'البحث',culture:'تعبيرات وثقافة',library:'المكتبة',practice:'تدريب مكثف',foundation:'إكمال المستوى',exams:'امتحانات الأقسام',curricula:'المناهج',about:'عن الموقع',privacy:'الخصوصية',credits:'المصادر والتراخيص',profile:'الملف الشخصي',u:'ملف طالب',developer:'عن المطوّر',settings:'الإعدادات',prea1:'المستوى التمهيدي'};
+ const names={levels:'المستويات',level:'خطة المستوى',lesson:'الدرس',placement:'اختبار المستوى',test:'اختبار الوحدة',exam:'امتحان المستوى',vocab:'المفردات والقاموس',grammar:'القواعد',conjugation:'التصريف',pronunciation:'النطق',sounds:'الأصوات',dashboard:'لوحة تقدمي',plan:'خطة الدراسة',search:'البحث',culture:'تعبيرات وثقافة',library:'المكتبة',practice:'تدريب مكثف',foundation:'إكمال المستوى',exams:'امتحانات الأقسام',curricula:'المناهج',about:'عن الموقع',privacy:'الخصوصية',credits:'المصادر والتراخيص',profile:'الملف الشخصي',u:'ملف طالب',developer:'عن المطوّر',settings:'الإعدادات',prea1:'المستوى التمهيدي'};
  const crumbs=[['الرئيسية','#/home']];
  if(page==='level'&&a)crumbs.push(['المستويات','#/levels'],['مستوى '+a,'']);
  else if((page==='lesson'||page==='test')&&a)crumbs.push(['المستويات','#/levels'],['مستوى '+a,'#/level/'+a],[(page==='lesson'?'وحدة ':'اختبار وحدة ')+(b||''),'']);
@@ -7378,7 +6722,7 @@ addEventListener('mf:profile-loaded',()=>{
    &&!_userEngaged&&!_userTouched&&typeof router==='function'){
   _preserveScroll=scrollY;router()}});
 let _userTouched=false,_userEngaged=false,_preserveScroll=null,_authWait={hash:'',n:0},_pendingBuild=0;
-document.addEventListener('click',e=>{if(e.target.closest('.opt,.ex-check,[data-grade],.lesson-row,[data-finish-step],[data-lesson-menu],#startP,.pron-mic,#freeTextBtn,[data-pron-mode],[data-pron-lv],#pronNext,#pronPrev,#lpNext,#lpPrev,#deepVocabMore,#addSrs,#listenAll,#listenSlow,.dict-check,#t84Done,#retryEx'))_userEngaged=true});
+document.addEventListener('click',e=>{if(e.target.closest('.opt,.ex-check,.lesson-row,[data-finish-step],[data-lesson-menu],#startP,.pron-mic,#freeTextBtn,[data-pron-mode],[data-pron-lv],#pronNext,#pronPrev,#lpNext,#lpPrev,#deepVocabMore,#listenAll,#listenSlow,.dict-check,#t84Done,#retryEx'))_userEngaged=true});
 document.addEventListener('input',e=>{if(e.target.closest('main input,main textarea'))_userEngaged=true});
 document.addEventListener('pointerdown',()=>{_userTouched=true},{passive:true});
 document.addEventListener('keydown',()=>{_userTouched=true});
@@ -7424,7 +6768,7 @@ function router(){
   const iv=setInterval(()=>{if(location.hash!==hash){clearInterval(iv);return}
    if(window.MF_AUTH||++_authWait.n>50){clearInterval(iv);router()}},100);return}
  const coreNeed=(page==='lesson'||page==='test'||page==='exam'||page==='exams')&&LEVELS.includes(a)?[a]
-  :page==='review'?[]:page==='games'?[LEVELS.includes(state.placement)?state.placement:'A1']:['grammar','vocab','search','placement'].includes(page)?LEVELS:[];
+  :['grammar','vocab','search','placement'].includes(page)?LEVELS:[];
  if(coreNeed.some(lv=>!coreReady(lv))){const hash=location.hash;
   main.innerHTML=SKEL('بنجهّز المحتوى… ثواني وهيظهر كامل.');
   Promise.all(coreNeed.map(loadCore)).then(oks=>{if(location.hash!==hash)return;
@@ -7432,7 +6776,7 @@ function router(){
    else{main.innerHTML=LOAD_FAIL;
     const rb=$('#loadRetry');if(rb)rb.onclick=()=>router()}});
   applyExplainMode(main);return}
- const gateNeed=page==='placement'?[...LEVELS.map(l=>'deep'+l),'rc','exam78']:(page==='exam'||page==='exams')&&LEVELS.includes(a)?['deep'+a,'rc','exam78']:page==='grammar'?['foundA','foundB','foundC','gram75']:page==='games'?['deep'+(LEVELS.includes(state.placement)?state.placement:'A1')]:[];
+ const gateNeed=page==='placement'?[...LEVELS.map(l=>'deep'+l),'rc','exam78']:(page==='exam'||page==='exams')&&LEVELS.includes(a)?['deep'+a,'rc','exam78']:page==='grammar'?['foundA','foundB','foundC','gram75']:[];
  if(gateNeed.length&&gateNeed.some(n=>!lazyReady(n))){const hash=location.hash;
   main.innerHTML=SKEL('بنجهّز المحتوى كامل… ثواني.');
   Promise.all(gateNeed.map(loadLazy)).then(oks=>{if(location.hash!==hash)return;
@@ -7461,7 +6805,7 @@ function router(){
   ({home:viewHome,levels:viewLevels,level:()=>viewLevel(a),lesson:()=>viewLesson(a,b,parts[3]),
     placement:viewPlacement,test:()=>viewTest(a,b),exam:()=>viewExam(a),vocab:()=>viewVocab(decQ(a)),
     grammar:viewGrammar,conjugation:viewConjugation,pronunciation:()=>viewPronunciation(a),sounds:viewSounds,
-    review:viewReview,games:viewGames,dashboard:viewDashboard,plan:()=>viewPlan(a),search:()=>viewSearch(decQ(a)),
+    dashboard:viewDashboard,plan:()=>viewPlan(a),search:()=>viewSearch(decQ(a)),
     conversation:()=>viewConversation(a),prea1:()=>a==='exam'?viewPreA1Exam():(a?viewPreA1Lesson(+a,+b):viewPreA1()),culture:()=>viewCulture(a),practice:()=>viewPractice(a),foundation:()=>viewFoundation(a),exams:()=>viewExams(a,b),library:()=>viewLibrary(a,b,parts[3]),curricula:()=>viewCurricula(a,b),profile:viewProfile,u:()=>viewPublicProfile(a),developer:viewDeveloper,settings:viewSettings,about:viewAbout,privacy:viewPrivacy,credits:viewCredits}[page]||view404)();
   if(!main.innerHTML.trim())throw new Error('empty view: '+page);
  }catch(err){
@@ -8265,9 +7609,9 @@ function viewPreA1Exam(){const us=prea1Units();
    <a class="btn ghost" href="#/prea1/exam">أعد الامتحان</a></p></div>`;
   $('#prea1ExamResult').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})}}
 
-function viewHome(){const done=Object.keys(state.done).length;const due=srsDueCount();
+function viewHome(){const done=Object.keys(state.done).length;
  const nxt=nextUnit(),streak=currentStreak();
- const returning=!!(done||due||state.placement||state.xp>0||streak);
+ const returning=!!(done||state.placement||state.xp>0||streak);
  /* CTA follows the learner, not the brochure: review first when due,
     then continue where they stopped; placement only for newcomers
     (or as secondary for someone who played but never placed). */
@@ -8304,10 +7648,8 @@ function viewHome(){const done=Object.keys(state.done).length;const due=srsDueCo
  <section class="block cv">
   <h2 class="title big-title">${icon('blocks','section-icon')} كل اللي تحتاجه في مكان واحد</h2>
   <div class="tools bento-grid">
-   <a class="tool reveal story-tool" href="/games/story/index.html" aria-label="ادخل لعبة رحلة إلى باريس"><img class="story-tool-bg" src="games/story/assets/airport.webp" alt="" loading="lazy" decoding="async"><span class="tool-icon">${icon('game')}</span><h3>رحلة إلى باريس</h3><p>MF – The French Adventure · خريطة 100 مستوى.</p><span class="text-link">ادخل اللعبة ←</span></a>
    ${[['#/pronunciation','مدرب النطق','نتيجتك بالنسبة المئوية، كلمة كلمة.','mic'],
       ['#/exams','امتحانات الأقسام','امتحان لكل مهارة في كل مستوى.','grad'],
-      ['#/review','المراجعة الذكية','بطاقات ذكية.','refresh'],
       ['#/conjugation','مدرب التصريف','30 فعلًا في 11 زمنًا بصوت مولّد.','repeat'],
       ['#/search','بحث وقاموس','دور واسمعها.','search'],
       ['#/conversation','تدريب المحادثة','مواقف حقيقية خطوة بخطوة.','message']]
