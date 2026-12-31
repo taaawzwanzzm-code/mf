@@ -84,7 +84,7 @@ section.block,.block{margin:2.2rem 0}
 
 /* ---------- Type scale (capped — never huge, never jumbled) ---------- */
 h1{font-size:2.2rem}
-h2.title,.title{font-size:1.5rem;letter-spacing:-.01em;margin-bottom:1rem}
+h2.title,.title{font-size:1.5rem;letter-spacing:0;line-height:1.55;margin-bottom:1rem}
 h2.big-title,.big-title{font-size:1.75rem;margin-bottom:1.3rem}
 h3{font-size:1.12rem}
 .card h3,.tool h3,.tool h2{font-size:1.1rem}
@@ -1124,7 +1124,7 @@ body.scrolled .topbar{box-shadow:0 10px 30px rgba(11,30,75,.10);
 @media(max-width:640px){.breadcrumbs{font-size:.82rem;max-width:calc(100vw - 150px)}}
 
 /* Section-head rhythm: small gold rule under major homepage titles */
-main .block>.title.big-title{position:relative;padding-bottom:.65rem;margin-bottom:1.25rem}
+main .block>.title.big-title{position:relative;display:flex;align-items:center;gap:.65rem;padding-bottom:.65rem;margin-bottom:1.25rem;line-height:1.55}
 main .block>.title.big-title::after{content:"";position:absolute;inset-inline-start:0;bottom:0;
   width:54px;height:4px;border-radius:99px;background:linear-gradient(90deg,var(--gold-bright,#d97706),var(--blue))}
 
@@ -1816,7 +1816,7 @@ body.scrolled .topbar{box-shadow:0 6px 24px rgba(11,30,75,.10)}
 html:not([data-theme=dark]) .card,html:not([data-theme=dark]) .tool{border-top:2px solid color-mix(in srgb,var(--gold-bright) 34%,var(--line))}
 html:not([data-theme=dark]) .curr-objectives{background:linear-gradient(180deg,#fffaf0,var(--surface))}
 html:not([data-theme=dark]) .curr-word{background:linear-gradient(180deg,#fff,var(--surface-2,#fbfaf7))}
-html:not([data-theme=dark]) .title{letter-spacing:-.01em}
+html:not([data-theme=dark]) .title{letter-spacing:0}
 html:not([data-theme=dark]) .ex-input:focus{border-color:var(--gold-bright);box-shadow:0 0 0 3px color-mix(in srgb,var(--gold-bright) 18%,transparent);outline:none}
 html:not([data-theme=dark]) .opt:hover{border-color:var(--gold-bright);background:#fffaf0}
 
