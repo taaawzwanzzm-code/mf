@@ -196,10 +196,10 @@ export async function onRequest(context) {
 <link rel="canonical" href="${canonical}"><link rel="alternate" hreflang="ar" href="${canonical}"><link rel="alternate" hreflang="x-default" href="${canonical}"><link rel="icon" href="/mf-favicon.png" type="image/png"><link rel="apple-touch-icon" href="/mf-icon-180.png">
 <meta property="og:type" content="article"><meta property="og:site_name" content="Mafrench-Online — تعلم الفرنسية">
 <meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(desc)}">
-<meta property="og:url" content="${canonical}"><meta property="og:image" content="https://mafrench-online.pages.dev/assets/og-image.jpg?v=391">
+<meta property="og:url" content="${canonical}"><meta property="og:image" content="https://mafrench-online.pages.dev/assets/og-image.jpg?v=392">
 <meta property="og:image:type" content="image/jpeg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="برج إيفل في باريس"><meta property="og:locale" content="ar_EG">
 <meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="${esc(title)}">
-<meta name="twitter:description" content="${esc(desc)}"><meta name="twitter:image" content="https://mafrench-online.pages.dev/assets/og-image.jpg?v=391"><meta name="twitter:image:alt" content="برج إيفل في باريس، رمز تعلم اللغة الفرنسية">
+<meta name="twitter:description" content="${esc(desc)}"><meta name="twitter:image" content="https://mafrench-online.pages.dev/assets/og-image.jpg?v=392"><meta name="twitter:image:alt" content="برج إيفل في باريس، رمز تعلم اللغة الفرنسية">
 <script type="application/ld+json">${JSON.stringify(ld).replace(/</g, "\\u003c").replace(/\u2028/g, "\\u2028").replace(/\u2029/g, "\\u2029")}</script>
 <style>${STYLE}</style>
 ${themeScript(build)}

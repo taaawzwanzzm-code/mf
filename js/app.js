@@ -1,5 +1,5 @@
 'use strict';
-const MF_BUILD=391;
+const MF_BUILD=392;
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 {const b=$('#buildNumber');if(b)b.textContent='رقم النسخة · Build '+MF_BUILD}
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -7725,7 +7725,7 @@ function viewHome(){const done=Object.keys(state.done).length;
   <picture><source media="(max-width:700px)" srcset="assets/photos/hero-eiffel-mobile-480.webp 480w, assets/photos/hero-eiffel-mobile.webp 640w" sizes="100vw"><img class="phero-img" src="assets/photos/hero-eiffel.webp" srcset="assets/photos/hero-eiffel-sm.webp 800w, assets/photos/hero-eiffel.webp 1600w" sizes="(min-width:1240px) 1116px,100vw" alt="برج إيفل، رمز باريس وفرنسا" width="1600" height="1064" fetchpriority="high" decoding="async"></picture>
   <div class="phero-shade"></div>
   <div class="phero-in">
-   <h1>${enHome?(welcomeName?`Welcome, ${esc(welcomeName)},<br>to <span class="phero-brand" dir="ltr">Mafrench-Online</span> — learn French`:'Welcome to <span class="phero-brand" dir="ltr">Mafrench-Online</span><br>learn French'):(welcomeName?`مرحبًا بك ${esc(welcomeName)}<br>في <span class="phero-brand" dir="ltr">Mafrench-Online</span> لتعلم اللغة الفرنسية`:'مرحبًا بك في <span class="phero-brand" dir="ltr">Mafrench-Online</span><br>لتعلم اللغة الفرنسية')}</h1>
+   <h1>${enHome?(welcomeName?`Welcome, ${esc(welcomeName)},<br>to <span class="phero-brand" dir="ltr">Mafrench</span> — learn French`:'Welcome to <span class="phero-brand" dir="ltr">Mafrench</span><br>learn French'):(welcomeName?`مرحبًا بك ${esc(welcomeName)}<br>في <span class="phero-brand" dir="ltr">Mafrench</span> لتعلم اللغة الفرنسية`:'مرحبًا بك في <span class="phero-brand" dir="ltr">Mafrench</span><br>لتعلم اللغة الفرنسية')}</h1>
    <p class="phero-sub">${enHome?'A complete curriculum based on the European CEFR framework.':'منهج كامل على إطار CEFR الأوروبي.'}</p>
   </div>
  </section>

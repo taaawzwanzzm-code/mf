@@ -659,7 +659,7 @@ function render(){
      the site; guests keep the plain welcome. */
   var wh=document.querySelector('.phero h1');
   if(wh){var wn=user?displayName():(getFlag('mf.signedIn')==='1'?(getFlag('mf.displayName')||''):'');
-    var enW=getFlag('mf.sitelang')==='\"en\"',brand='<span class="phero-brand" dir="ltr">Mafrench-Online</span>'; /* stage296: keep English welcome English */
+    var enW=getFlag('mf.sitelang')==='\"en\"',brand='<span class="phero-brand" dir="ltr">Mafrench</span>'; /* stage296: keep English welcome English */
     wh.innerHTML=(enW?(wn?'Welcome, '+esc(wn)+',<br>to ':'Welcome to '):(wn?'مرحبًا بك '+esc(wn)+'<br>في ':'مرحبًا بك في '))
       +brand+(enW?(wn?' — learn French':'<br>learn French'):(wn?' لتعلم اللغة الفرنسية':'<br>لتعلم اللغة الفرنسية'));}
 }
