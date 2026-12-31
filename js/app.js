@@ -1,5 +1,5 @@
 'use strict';
-const MF_BUILD=410;
+const MF_BUILD=411;
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 {const b=$('#buildNumber');if(b)b.textContent='رقم النسخة · Build '+MF_BUILD}
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -200,14 +200,14 @@ function addCappedXP(dayF,todayF,cap,label,verb,n,why,silentCap,silentAward){
   if(!silentCap)toast(m+' — كمّل '+verb+'، وXP '+label+' يرجع بكرة')}
  return award}
 const addPronXP=(n,why)=>addCappedXP('pronXpDay','pronXpToday',PRON_XP_DAILY_CAP,'النطق','تدريب',n,why,true,true); /* stage407: pronunciation XP is silent, no notification at all (owner order) */
-const addPracticeXP=(n,why)=>addCappedXP('practiceXpDay','practiceXpToday',PRACTICE_XP_DAILY_CAP,'التدريب','مذاكرة',n,why);
+const addPracticeXP=(n,why)=>addCappedXP('practiceXpDay','practiceXpToday',PRACTICE_XP_DAILY_CAP,'التدريب','مذاكرة',n,why,true,true); /* stage411: XP silent everywhere, no notifications (owner order) */
 const srsXpUsedToday=()=>usedToday('srsXpDay','srsXpToday',SRS_XP_DAILY_CAP);
 const srsNewUsedToday=()=>usedToday('srsNewDay','srsNewToday',SRS_NEW_DAILY_CAP);
 const addSrsXP=(n,why)=>addCappedXP('srsXpDay','srsXpToday',SRS_XP_DAILY_CAP,'المراجعة','مراجعة',n,why);
 /* Stage 93: best score is kept; XP full on first pass, small on repeats. */
 const bestTest=(k,pct)=>{const prev=state.tests[k];if(prev==null||pct>prev)state.tests[k]=pct;return prev};
 /* round-20: repeat-pass XP joins the practice cap (was farmable uncapped) */
-const xpAward=(prev,full,thr,why)=>(prev==null||prev<thr)?addXP(full,why):addPracticeXP(Math.max(1,Math.round(full/10)),why);
+const xpAward=(prev,full,thr,why)=>(prev==null||prev<thr)?addXP(full,why,true):addPracticeXP(Math.max(1,Math.round(full/10)),why);
 /* streak7 reads the recorded streak length, not currentStreak():
    a 7+ streak that ended before this check (import/sync/restore)
    is still earned, like the done/XP badges beside it. */
@@ -2616,10 +2616,17 @@ function viewExams(lv,kind,p){
   const pct=Math.round(c/t*100);
   const prevSec=bestTest(`sec-${lv}-${kind}`,pct);save();
   if(pct>=70)xpAward(prevSec,30,70,'لامتحان '+meta.name);
+  const _sc=skillScores(ex,results);
+  const _weak=Object.entries(_sc).filter(([,v])=>v.t>=2)
+   .sort((a,b)=>a[1].c/a[1].t-b[1].c/b[1].t)[0];
+  const _weakHref={grammar:'#/grammar',vocab:'#/level/'+lv,listening:'#/sounds',reading:'#/library',mixed:'#/level/'+lv};
+  const _weakHTML=_weak&&_weak[1].c<_weak[1].t
+   ?`<p class="muted">أضعف مهارة عندك: ${SKILLS[_weak[0]]?SKILLS[_weak[0]][0]:_weak[0]} (${Math.round(_weak[1].c/_weak[1].t*100)}%)</p>
+     <p><a class="btn small" href="${_weakHref[_weak[0]]||'#/level/'+lv}">درّبها من هنا</a></p>`:'';
   $('#secResult').innerHTML=`<div class="card" style="text-align:center">
    <div class="celebrate">${icon(pct>=70?'trophy':'heart')}</div>
    <h3>${meta.name} ${lv}: ${c}/${t} (${pct}%)</h3>
-   <h4>نتيجتك في كل مهارة</h4>${skillBarsHTML(skillScores(ex,results))}
+   <h4>نتيجتك في كل مهارة</h4>${skillBarsHTML(_sc)}${_weakHTML}
    <p class="muted">${pct>=90?'ممتاز، القسم ده بقى قوي عندك.':pct>=70?'ناجح! راجع الشرح تحت الأسئلة اللي غلطت فيها وكمل.':'أقل من 70% — راجع دروس القسم ده واعمل الامتحان تاني.'}</p>
    <p><button type="button" class="btn gold" id="secNewExam">امتحان تاني</button>
    <a class="btn ghost" href="#/exams/${lv}">كل امتحانات ${lv}</a>
@@ -3676,7 +3683,8 @@ function viewConjugation(){const verbs=Object.keys(VERBS);let tense='present';
  <p class="muted" id="tenseNote"></p>
  <div class="table-wrap" id="conjTable"></div>
  <p><button class="btn small ghost" id="conjAll" aria-pressed="false">${icon('volume')} اسمع الصيغ ورا بعض</button></p></div>
- <div class="card" style="margin-top:1rem"><h3>اختبر نفسك</h3><div id="conjQuiz"></div></div>`;
+ <div class="card" style="margin-top:1rem"><h3>اختبر نفسك</h3><div id="conjQuiz"></div>
+ <h3>اكتب التصريف بنفسك</h3><div id="conjTyped"></div></div>`;
  /* Conjugation audit: play-all used a fixed 1.9s timer per form —
     compound forms run to 1.93s of clips alone, and on a slow network
     the audio-map/clip fetch ate the slot, so forms were cut or
@@ -3743,6 +3751,25 @@ function viewConjugation(){const verbs=Object.keys(VERBS);let tense='present';
      nb.textContent='سؤال جديد';nb.style.marginInlineStart='.6rem';
      nb.onclick=()=>{if(tok===quizTok)renderQuiz(v,forms,persons)};
      fb.appendChild(nb);nb.focus({preventScroll:true})}}}) };
+ const renderTyped=(v,forms,persons)=>{
+  const box=$('#conjTyped');if(!box)return;
+  if(!forms){box.innerHTML='';return}
+  const i=Math.floor(Math.random()*forms.length);
+  box.innerHTML=`<p>صرف <span class="fr" lang="fr">${v}</span> في ${TENSES[tense][0]} مع <span class="fr" lang="fr">${persons[i]}</span>:</p>
+   <p><input id="conjTypedIn" type="text" dir="ltr" lang="fr" maxlength="60" autocomplete="off" aria-label="اكتب التصريف" placeholder="Écris la forme…" style="width:100%;max-width:22rem">
+   <button type="button" class="btn small" id="conjTypedBtn">صحّح</button></p>
+   <div id="conjTypedFeed" role="status"></div>`;
+  const inp=$('#conjTypedIn'),btn=$('#conjTypedBtn');
+  const check=()=>{const val=foldFr(inp.value).replace(/\s+/g,' ').trim();
+   const want=foldFr(forms[i]).replace(/\s+/g,' ').trim();
+   const feed=$('#conjTypedFeed');if(!val){feed.innerHTML='<p class="muted">اكتب التصريف الأول.</p>';inp.focus();return}
+   const good=val===want;
+   feed.innerHTML=`<div class="tip-box">${good?'✅ صح.':'💡 الصواب:'} <span class="fr" lang="fr"><strong>${esc(forms[i])}</strong></span> ${speakBtn(forms[i],'',forms[i])}
+    <p><button type="button" class="btn small ghost" id="conjTypedNew">سؤال جديد</button></p></div>`;
+   inp.disabled=true;btn.disabled=true;
+   const nb=$('#conjTypedNew');nb.onclick=()=>renderTyped(v,forms,persons);nb.focus({preventScroll:true})};
+  btn.onclick=check;
+  inp.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();check()}})};
  const render=()=>{stopChain();quizTok++;lastQuizI=-1;
   const v=$('#verbSel').value,forms=VERBS[v][tense];
   $('#tenseNote').textContent=TENSES[tense][3];
@@ -3754,6 +3781,7 @@ function viewConjugation(){const verbs=Object.keys(VERBS);let tense='present';
    <span class="pill">المساعد: <span class="fr" lang="fr">${VERBS[v].aux}</span> + <span class="fr" lang="fr">${esc(VERBS[v].pp)}</span></span>${agree}`;
   if(!forms){$('#conjTable').innerHTML=`<p class="muted">فعل <span class="fr" lang="fr">${v}</span> مالوش صيغة أمر مستخدمة في الفرنساوي — بنستخدم مكانه تركيب تاني زي <span class="fr" lang="fr">il faut</span> أو الصيغة الشرطية المؤدبة <span class="fr" lang="fr">pourriez-vous…</span></p>`;
    $('#conjQuiz').innerHTML='<p class="muted">اختار زمن تاني عشان تختبر نفسك في الفعل ده.</p>';
+   renderTyped(v,null,[]);
    allBtn.disabled=true;allBtn.onclick=null;return}
   allBtn.disabled=false;
   const persons=tense==='imperatif'?['tu','nous','vous']:PERSONS;
@@ -3761,7 +3789,7 @@ function viewConjugation(){const verbs=Object.keys(VERBS);let tense='present';
   $('#conjTable').innerHTML=`<table class="conj-table"><thead><tr><th>الضمير</th><th>${TENSES[tense][0]}</th><th>اسمع</th></tr></thead><tbody>
   ${forms.map((f,i)=>`<tr><td class="fr" lang="fr">${persons[i]}</td><td class="fr" lang="fr"><strong>${esc(f)}</strong></td><td>${parts?speakBtnSeq(parts[i],f,f):speakBtn(f,'',f)}</td></tr>`).join('')}</tbody></table>`;
   allBtn.onclick=()=>playAll(forms,parts);
-  renderQuiz(v,forms,persons)};
+  renderQuiz(v,forms,persons);renderTyped(v,forms,persons)};
  $$('[data-tense]').forEach(btn=>btn.onclick=()=>{tense=btn.dataset.tense;
   $$('[data-tense]').forEach(x=>x.setAttribute('aria-pressed',String(x===btn)));render()});
  $('#verbSel').onchange=render;render()}
@@ -4651,7 +4679,12 @@ function viewPronunciation(modeArg){let sr=null;
     links) opens that level's sentences; bare route keeps the
     placement default. Without it a C2 programme session landed
     on A1/placement sentences. */
- let level=LEVELS.includes(modeArg)?modeArg:(state.placement||'A1'),idx=0;
+ let level=LEVELS.includes(modeArg)?modeArg:(state.placement||'A1');
+ /* stage411: resume where the learner stopped per level instead of
+    restarting at sentence 1 on every entry */
+ const savedIdx=lv=>{try{const n=parseInt(localStorage.getItem('mf.pronIdx.'+lv),10);
+   return Number.isFinite(n)&&n>0?n:0}catch(e){return 0}};
+ let idx=savedIdx(level);
  /* build254 audit: guided sentences are the deep dialogues; loading
     only core made the set depend on which routes ran before */
  const pronReady=lv=>lv==='base'||(coreReady(lv)
@@ -4701,6 +4734,7 @@ function viewPronunciation(modeArg){let sr=null;
  <p class="pron-audio"><span id="pronCtl"></span></p></div>
  <p class="pron-nav"><button type="button" class="btn ghost" id="pronPrev">→ اللي قبلها</button>
  <span id="pronCount" aria-live="polite"></span>
+ <button type="button" class="btn ghost" id="pronShuffle">${icon('refresh')} جملة عشوائية</button>
  <button type="button" class="btn ghost" id="pronNext">اللي بعدها ←</button></p>
  <p class="pron-main-action"><button type="button" class="btn gold pron-mic" id="srBtn">${icon('mic')} صحّح نطقي</button></p>
  <div id="srOut" aria-live="polite"></div></div>`;
@@ -4708,6 +4742,7 @@ function viewPronunciation(modeArg){let sr=null;
  const cancelSr=()=>{try{if(sr&&sr._mfCancel)sr._mfCancel()}catch(e){}sr=null};
  const show=()=>{const list=pronSentences(level);if(!list.length)return;
   idx=Math.min(idx,list.length-1);const cur=current();
+  try{localStorage.setItem('mf.pronIdx.'+level,String(idx))}catch(e){}
   $('#pronText').textContent=cur.fr;
   $('#pronAr').textContent=cur.ar||'';
   $('#pronMeta').textContent=level==='base'?'جمل الأساسيات':`${level} · ${cur.unit}`;
@@ -4718,7 +4753,7 @@ function viewPronunciation(modeArg){let sr=null;
   const out=$('#srOut');if(out)out.innerHTML=_lastPronResult.guidedKey===level+'/'+idx+'/'+cur.fr?_lastPronResult.guided:''};
  show();
  if(_lastPronResult.free)$('#freeOut').innerHTML=_lastPronResult.free;
- $$('[data-pron-lv]').forEach(btn=>btn.onclick=async()=>{cancelSr();_lastPronResult.guided='';_lastPronResult.guidedKey='';level=btn.dataset.pronLv;idx=0;
+ $$('[data-pron-lv]').forEach(btn=>btn.onclick=async()=>{cancelSr();_lastPronResult.guided='';_lastPronResult.guidedKey='';level=btn.dataset.pronLv;idx=savedIdx(level);
   $$('[data-pron-lv]').forEach(x=>x.setAttribute('aria-pressed',String(x===btn)));stopAudio();
   history.replaceState(null,'',level==='base'?'#/pronunciation':'#/pronunciation/'+level);
   if(!pronReady(level)){toast('بنجهّز جمل '+level+'…');
@@ -4726,6 +4761,7 @@ function viewPronunciation(modeArg){let sr=null;
   if(location.hash.startsWith('#/pronunciation'))show()});
  $('#pronNext').onclick=()=>{const n=pronSentences(level).length;if(!n)return;cancelSr();_lastPronResult.guided='';_lastPronResult.guidedKey='';idx=(idx+1)%n;stopAudio();show()};
  $('#pronPrev').onclick=()=>{const n=pronSentences(level).length;if(!n)return;cancelSr();_lastPronResult.guided='';_lastPronResult.guidedKey='';idx=(idx-1+n)%n;stopAudio();show()};
+ $('#pronShuffle').onclick=()=>{const n=pronSentences(level).length;if(n<2)return;cancelSr();_lastPronResult.guided='';_lastPronResult.guidedKey='';let j=idx;while(j===idx)j=Math.floor(Math.random()*n);idx=j;stopAudio();show()};
  $('#srBtn').onclick=()=>{const cur=current();if(!cur)return;cancelSr();_lastPronResult.guided='';_lastPronResult.guidedKey='';sr=pronRecognize($('#srBtn'),$('#srOut'),cur.fr,best=>{
   pronSaveScore(best.sc.pct);
   _lastPronResult.guidedKey=level+'/'+idx+'/'+cur.fr;
