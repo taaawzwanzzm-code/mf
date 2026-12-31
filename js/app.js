@@ -1,5 +1,5 @@
 'use strict';
-const MF_BUILD=394;
+const MF_BUILD=398;
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 {const b=$('#buildNumber');if(b)b.textContent='رقم النسخة · Build '+MF_BUILD}
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -696,7 +696,7 @@ const loadAllCore=()=>Promise.all(LEVELS.map(loadCore));
 /* Stage 53: idle preload is capped to ~155KB of small, widely-used files
    and skipped entirely on Save-Data or slow connections. The 1.6MB audio
    map, library and deep files load only when a route actually needs them. */
-function idlePreload(){const c=navigator.connection;
+function idlePreload(){if(matchMedia('(pointer:coarse)').matches)return; /* Stage398: no background preload on phones/tablets (hang fix) */ const c=navigator.connection;
  if(c&&(c.saveData||/slow-2g|2g/.test(c.effectiveType||'')))return;
  const small=['culture','slang','foundA','foundB','foundC'] /* round30: extra on demand (Fusha lexicon) */;let i=0;
  const step=()=>{if(i>=small.length)return;loadLazy(small[i++]).then(()=>setTimeout(step,400))};

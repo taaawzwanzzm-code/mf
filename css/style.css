@@ -2441,3 +2441,6 @@ html.install-expected[data-route=home] main{padding-top:clamp(1.1rem,3vw,2.2rem)
 .phero h1{text-shadow:0 3px 18px rgb(0 0 0/.40)}
 .phero-brand{background:none;color:#f3c96b;animation:none;text-shadow:none}
 @media(max-width:700px){.phero::before{font-size:.75rem;top:.7rem;inset-inline-end:.7rem}.phero-in{margin:.7rem}.phero-in::before{inset-inline-start:1.05rem;top:1.15rem}}
+
+/* Stage398 hang fix: no expensive blur/reveal motion on touch devices */
+@media(pointer:coarse){.topbar,.btn.glass{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}.topbar{background:var(--surface)}.reveal,.reveal.shown{opacity:1!important;transform:none!important;transition:none!important;transition-delay:0ms!important}}
