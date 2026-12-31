@@ -1,5 +1,5 @@
 'use strict';
-const MF_BUILD=427;
+const MF_BUILD=428;
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 {const b=$('#buildNumber');if(b)b.textContent='رقم النسخة · Build '+MF_BUILD}
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -6745,7 +6745,7 @@ function _installShow(){if(_installShown||_installEl||!_installCanShow())return;
  const touch=_installTouchDevice();
  const el=document.createElement('aside');el.className='install-prompt';el.id='installPrompt';
  el.setAttribute('role','complementary');el.setAttribute('aria-label','تثبيت Mafrench على الشاشة');
- el.innerHTML=`<img class="install-logo" src="assets/logo-mf-book-sm.png?v=${MF_BUILD}" alt="Mafrench" width="54" height="61">
+ el.innerHTML=`<img class="install-logo" src="assets/logo-mf-book-xs.png?v=${MF_BUILD}" alt="Mafrench" width="54" height="61">
   <div class="install-copy"><strong class="install-title">ثبّت Mafrench على شاشتك</strong>
   <span class="install-sub">افتحه بسرعة زي التطبيق، وكمّل مذاكرتك من نفس المكان.</span>
   <small class="install-help" aria-live="polite" hidden></small></div>
@@ -7009,19 +7009,13 @@ const prea1NormFr=s=>String(s||'').trim().toLowerCase().replace(/[’‘]/g,"'")
  .normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/\s+/g,' ')
  .replace(/[.!?…]+$/,'').trim();
 
-function prea1CardHTML(){const exam=prea1State().exam||0,us=prea1Units();
- if(!us.length){ /* data not loaded yet on home/levels: fetch it, then
-    swap in the real counts — never print a guessed number */
-  loadLazy('prea1').then(ok=>{if(!ok||!prea1Units().length)return;
-   document.querySelectorAll('.prea1-card').forEach(el=>{el.outerHTML=prea1CardHTML()})});
-  return `<article class="level-card prea1-card" style="--c:#b8860b">
-  <div class="lc-head"><span class="lc-icon" aria-hidden="true">${icon('sprout')}</span>
-   <div class="lc-titles"><h3><span class="lc-code" lang="fr">Pré-A1</span> المستوى التمهيدي</h3>
-   <p class="lc-fr fr" lang="fr">Niveau préparatoire — avant le A1</p></div></div>
-  <p class="lc-desc">من الصفر خالص: الحروف والنطق والأرقام والتحية والتعارف، لحد ما تدخل A1 بثقة. مرحلة تحضيرية قبل A1 مبنية على وصف Pre-A1 في Companion Volume 2020، وهي مش واحدة من مستويات CEFR الستة (A1–C2) ومفيش امتحان DELF للبالغين باسم Pré-A1.</p>
-  <div class="lc-actions"><a class="btn gold lc-level-btn" href="#/prea1" aria-label="ادخل المستوى التمهيدي Pré-A1"><span lang="fr">Pré-A1</span></a></div>
- </article>`}
- const st=prea1Stats();
+function prea1CardHTML(){const exam=prea1State().exam||0;let us=prea1Units();
+ /* Stage428 perf: home/levels card must not download data/prea1.js (72KB)
+    just to print counts. Counts are fixed by the authored data
+    (10 units x 3 lessons, 240 items — verified against data/prea1.js);
+    progress comes from saved state keys, no data file needed. */
+ const st=us.length?prea1Stats():(()=>{const done=Object.keys(prea1State().done||{}).filter(k=>/^(10|[1-9])-[1-3]$/.test(k)).length;return{units:10,lessons:30,items:240,done,pct:Math.round(done/30*100)}})();
+ if(!us.length)us=Array.from({length:10},()=>({lessons:[{},{},{}]}));
  return `<article class="level-card prea1-card" style="--c:#b8860b">
   <div class="lc-head"><span class="lc-icon" aria-hidden="true">${icon('sprout')}</span>
    <div class="lc-titles"><h3><span class="lc-code" lang="fr">Pré-A1</span> المستوى التمهيدي</h3>
