@@ -1,5 +1,5 @@
 'use strict';
-const MF_BUILD=409;
+const MF_BUILD=410;
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 {const b=$('#buildNumber');if(b)b.textContent='رقم النسخة · Build '+MF_BUILD}
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -6397,22 +6397,22 @@ function _installCanShow(){if(!_installChecked)return false; /* Stage394 owner o
  return true}
 function _installSteps(){
  /* perf audit: inside WhatsApp/Facebook/Instagram/TikTok/Telegram the
-    browser menu has no install entry — the only path is opening Mafrench-Online in
+    browser menu has no install entry — the only path is opening Mafrench in
     a real browser first. Firefox desktop likewise cannot install PWAs. */
  if(/WhatsApp|FBAN|FBAV|Instagram|TikTok|Telegram/i.test(navigator.userAgent))
-  return _installIos()?'انت فاتح Mafrench-Online من داخل تطبيق، والتثبيت مش متاح هنا. دوس ⋯ أو زر المشاركة واختار «فتح في Safari»، وبعدين دوس زر المشاركة و«إضافة إلى الشاشة الرئيسية».'
-   :'انت فاتح Mafrench-Online من داخل تطبيق، والتثبيت مش متاح هنا. دوس ⋮ فوق واختار «فتح في Chrome» أو «فتح في المتصفح»، وبعدين دوس «ثبّت التطبيق» من هناك.';
+  return _installIos()?'انت فاتح Mafrench من داخل تطبيق، والتثبيت مش متاح هنا. دوس ⋯ أو زر المشاركة واختار «فتح في Safari»، وبعدين دوس زر المشاركة و«إضافة إلى الشاشة الرئيسية».'
+   :'انت فاتح Mafrench من داخل تطبيق، والتثبيت مش متاح هنا. دوس ⋮ فوق واختار «فتح في Chrome» أو «فتح في المتصفح»، وبعدين دوس «ثبّت التطبيق» من هناك.';
  if(_installIos())return 'من Safari: دوس زر المشاركة، وبعدين «إضافة إلى الشاشة الرئيسية»، وبعدين «إضافة».';
- if(_installTouchDevice())return 'دوس قائمة المتصفح (⋮) فوق، واختار «تثبيت التطبيق» أو «إضافة إلى الشاشة الرئيسية»، وبعدين «تثبيت». لو لقيت «فتح التطبيق» يبقى Mafrench-Online متثبت عندك أصلًا.';
- if(/Firefox/i.test(navigator.userAgent))return 'متصفح Firefox على الكمبيوتر مش بيدعم تثبيت التطبيقات. افتح Mafrench-Online في Chrome أو Edge ودوس أيقونة التثبيت في شريط العنوان، أو اعمل علامة مرجعية للصفحة دي.';
- return 'دوس أيقونة التثبيت في شريط العنوان، أو افتح قائمة المتصفح واختار «تثبيت Mafrench-Online».'}
+ if(_installTouchDevice())return 'دوس قائمة المتصفح (⋮) فوق، واختار «تثبيت التطبيق» أو «إضافة إلى الشاشة الرئيسية»، وبعدين «تثبيت». لو لقيت «فتح التطبيق» يبقى Mafrench متثبت عندك أصلًا.';
+ if(/Firefox/i.test(navigator.userAgent))return 'متصفح Firefox على الكمبيوتر مش بيدعم تثبيت التطبيقات. افتح Mafrench في Chrome أو Edge ودوس أيقونة التثبيت في شريط العنوان، أو اعمل علامة مرجعية للصفحة دي.';
+ return 'دوس أيقونة التثبيت في شريط العنوان، أو افتح قائمة المتصفح واختار «تثبيت Mafrench».'}
 function _installHelp(msg){if(!_installEl)return;const h=_installEl.querySelector('.install-help');
  if(h){h.hidden=false;h.textContent=msg}applySiteLang()}
 function _installSyncUi(){if(!_installEl||_installBusy)return;
  const go=_installEl.querySelector('.install-go'),
   title=_installEl.querySelector('.install-title'),
   sub=_installEl.querySelector('.install-sub');
- title.textContent='ثبّت Mafrench-Online على شاشتك';
+ title.textContent='ثبّت Mafrench على شاشتك';
  sub.textContent='افتحه بسرعة زي التطبيق، وكمّل مذاكرتك من نفس المكان.';
  go.textContent='ثبّت التطبيق'
  go.disabled=false;applySiteLang()}
@@ -6429,9 +6429,9 @@ function _installShow(){if(_installShown||_installEl||!_installCanShow())return;
  _installShown=true;try{sessionStorage.setItem('mf.installShownSession','1');if(!_installTouchDevice())localStorage.setItem('mf.installDesktopOnce','1')}catch(e){}
  const touch=_installTouchDevice();
  const el=document.createElement('aside');el.className='install-prompt';el.id='installPrompt';
- el.setAttribute('role','complementary');el.setAttribute('aria-label','تثبيت Mafrench-Online على الشاشة');
- el.innerHTML=`<img class="install-logo" src="assets/logo-mf-book-sm.png?v=${MF_BUILD}" alt="Mafrench-Online" width="54" height="61">
-  <div class="install-copy"><strong class="install-title">ثبّت Mafrench-Online على شاشتك</strong>
+ el.setAttribute('role','complementary');el.setAttribute('aria-label','تثبيت Mafrench على الشاشة');
+ el.innerHTML=`<img class="install-logo" src="assets/logo-mf-book-sm.png?v=${MF_BUILD}" alt="Mafrench" width="54" height="61">
+  <div class="install-copy"><strong class="install-title">ثبّت Mafrench على شاشتك</strong>
   <span class="install-sub">افتحه بسرعة زي التطبيق، وكمّل مذاكرتك من نفس المكان.</span>
   <small class="install-help" aria-live="polite" hidden></small></div>
   <div class="install-actions">
