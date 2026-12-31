@@ -894,9 +894,7 @@ section.block,.block{margin:2rem 0}
    Ready patterns: course card, icon tile, stat bar, social buttons. ===== */
 /* Level shine/gloss — subtle, adult */
 .level-card::before{background:linear-gradient(90deg,var(--c,var(--blue)),color-mix(in srgb,var(--c,var(--blue)) 55%,#fff) 55%,var(--c,var(--blue)))}
-.lc-icon{position:relative;overflow:hidden;background:linear-gradient(145deg,color-mix(in srgb,var(--c,var(--blue)) 78%,#fff),var(--c,var(--blue)) 55%,color-mix(in srgb,var(--c,var(--blue)) 72%,var(--navy)));box-shadow:0 10px 22px color-mix(in srgb,var(--c,var(--blue)) 34%,transparent),inset 0 1px 0 rgba(255,255,255,.45)}
-.lc-icon::after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 30%,rgba(255,255,255,.38) 48%,transparent 62%);transform:translateX(-120%);transition:transform .7s var(--ease);pointer-events:none}
-@media(hover:hover){.level-card:hover .lc-icon::after,.lib-level:hover .lib-level-icon::after{transform:translateX(120%)}}
+@media(hover:hover){.lib-level:hover .lib-level-icon::after{transform:translateX(120%)}}
 .seg-progress i.on{background:linear-gradient(90deg,var(--c,var(--blue)),color-mix(in srgb,var(--c,var(--blue)) 60%,#fff))}
 .level-hero{background:linear-gradient(135deg,var(--navy),color-mix(in srgb,var(--c,var(--blue)) 62%,var(--navy)))}
 .level-hero .lh-icon{background:linear-gradient(145deg,rgba(255,255,255,.32),rgba(255,255,255,.1));box-shadow:inset 0 1px 0 rgba(255,255,255,.55)}
@@ -2093,7 +2091,6 @@ main>section.block>.lib-hero-eyebrow,.curr-lesson>.lib-hero-eyebrow{color:var(--
 .lc-head{gap:.75rem}
 .lc-icon{width:48px;height:48px;border-radius:13px;background:var(--c,var(--blue));
  box-shadow:none}
-.lc-icon::after{display:none}
 .lc-icon .icon{width:24px;height:24px}
 .lc-titles h3{font-size:1.18rem}
 .lc-desc{line-height:1.7;font-size:.95rem}
@@ -2494,3 +2491,11 @@ html[lang=en] .tool-cta-arrow{transform:scaleX(-1)}
 .cafe-spin{position:absolute;inset:0;margin:auto;width:44px;height:44px;border-radius:50%;border:4px solid #fff6;border-top-color:#fff;animation:cSpin .8s linear infinite}
 @keyframes cSpin{to{transform:rotate(360deg)}}
 @media(prefers-reduced-motion:reduce){.cafe-spin{animation:none}}
+
+/* Stage437: heading glyphs keep meaning, decorative tile goes;
+   identity/settings tiles stay as Build 434. Conv cards: title+goal+start. */
+:is(.title,h1,h2,h3)>svg.section-icon{width:26px;height:26px;padding:0;border:0;background:0;box-shadow:none;color:var(--gold)}
+.tool-page-title>svg.section-icon{color:#f3c96b}
+.conv-card{min-height:164px}
+@media(min-width:641px){.conv-card{min-height:172px}}
+@media(max-width:380px){.conv-card{min-height:0}}

@@ -1461,7 +1461,7 @@ function viewConversation(id){
  if(!sc){main.innerHTML=`<h2 class="title tool-page-title conv-title">${icon('message','section-icon')} تدريب المحادثة</h2>
   <p class="muted">اختار موقف واسمع الطرف التاني، وبعدين رد باختيار الرد الطبيعي أو اكتب ردك بنفسك. ده تدريب موجّه خطوة بخطوة، مش محادثة حرة مع بني آدم. الرد المكتوب بيتراجع بمعناه الأساسي، مش تصحيح قواعد كامل.</p>
   <div class="tools bento-grid conv-grid">${CONV_SCENARIOS.map(s=>{const b=bestOf(s);
-   return `<a class="tool conv-card" href="#/conversation/${s.id}"><span class="tool-icon">${icon('message')}</span><h3>${s.title} · ${s.level}</h3><p>${s.goal}</p>${b!==null?`<p class="muted">أحسن نتيجة: ${b} من ${s.turns.length}</p>`:''}<span class="text-link">ابدأ ←</span></a>`}).join('')}</div>`;return}
+   return `<a class="tool conv-card" href="#/conversation/${s.id}"><h3>${s.title} · ${s.level}</h3><p>${s.goal}</p>${b!==null?`<p class="muted">أحسن نتيجة: ${b} من ${s.turns.length}</p>`:''}<span class="text-link">ابدأ ←</span></a>`}).join('')}</div>`;return}
  let turn=0,score=0,sessionBest=bestOf(sc)||0;
  const render=()=>{
   if(turn>=sc.turns.length){
