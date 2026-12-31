@@ -2406,7 +2406,7 @@ main>p>a[href="#/prea1"]{display:inline-flex;align-items:center;min-height:44px}
 /* Stage 365: Paris Word Catcher game */
 .catch-card{border:2px solid rgba(201,162,39,.65);background:linear-gradient(160deg,rgba(16,29,66,.06),rgba(201,162,39,.10));box-shadow:0 18px 44px rgba(16,29,66,.18)}
 /* Stage374: story game cover card — cinematic game cover, name رحلة يوسف big */
-.story-cover{position:relative;padding:0;overflow:hidden;background:#0a1026;color:#fff;border:2px solid rgba(201,162,39,.75);border-radius:22px;box-shadow:0 22px 50px rgba(10,16,38,.35);min-height:270px;margin-bottom:1rem}
+.story-cover{display:block;text-decoration:none;position:relative;padding:0;overflow:hidden;background:#0a1026;color:#fff;border:2px solid rgba(201,162,39,.75);border-radius:22px;box-shadow:0 22px 50px rgba(10,16,38,.35);min-height:270px;margin-bottom:1rem}
 .story-cover-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 35%}
 .story-cover-shade{position:absolute;inset:0;background:linear-gradient(to left,rgba(7,12,32,.94) 8%,rgba(7,12,32,.78) 46%,rgba(7,12,32,.12) 78%),linear-gradient(to top,rgba(7,12,32,.88),transparent 55%)}
 .story-cover-hero{position:absolute;inset-inline-end:.4rem;bottom:0;height:94%;max-width:42%;object-fit:contain;object-position:bottom;filter:drop-shadow(0 14px 22px rgba(0,0,0,.55));pointer-events:none}
