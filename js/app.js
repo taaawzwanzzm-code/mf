@@ -1,5 +1,5 @@
 'use strict';
-const MF_BUILD=433;
+const MF_BUILD=434;
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 {const b=$('#buildNumber');if(b)b.textContent='رقم النسخة · Build '+MF_BUILD}
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -7293,6 +7293,13 @@ function viewPreA1Exam(){const us=prea1Units();
    women/guests, vlogs/street, alcohol/dating/festivals/games.
    Playback opens in place inside the tapped card; nothing
    loads until a card is tapped. */
+/* Stage434: warm the YouTube connection while the learner is still
+   browsing the cafe (idle time, or first hover/touch on a card), so
+   tapping a video does not start DNS+TLS from zero and hang on a
+   black box. lite-youtube-embed pattern, no code copied. */
+let cafeWarmed=false;
+function cafeWarm(){if(cafeWarmed)return;cafeWarmed=true;
+ ['https://www.youtube.com','https://www.google.com'].forEach(h=>{const l=document.createElement('link');l.rel='preconnect';l.href=h;document.head.append(l)})}
 function cafeLevelMatch(v,lv){if(!lv||lv==='all')return true;const p=v[4].split('–');const a=CAFE_LEVELS.indexOf(p[0]),b=CAFE_LEVELS.indexOf(p[1]||p[0]),x=CAFE_LEVELS.indexOf(lv);return x>=a&&x<=b}
 function viewCafe(cat,level){
  const en=siteLang==='en';
@@ -7310,8 +7317,7 @@ function viewCafe(cat,level){
  <nav class="filter-pills cafe-pills" aria-label="${en?'Levels':'المستويات'}"><a class="btn small ${lv==='all'?'gold':'ghost'}" href="${href(cur,'all')}">${en?'All levels':'كل المستويات'}</a>${CAFE_LEVELS.map(L=>`<a class="btn small ${L===lv?'gold':'ghost'}" dir="ltr" href="${href(cur,L)}" ${L===lv?'aria-current="page"':''}>${L}</a>`).join('')}</nav>
  <nav class="filter-pills cafe-pills" aria-label="${en?'Categories':'التصنيفات'}">${CAFE_CATS.map(c=>`<a class="btn small ${c[0]===cur?'gold':'ghost'}" href="${href(c[0],lv)}" ${c[0]===cur?'aria-current="page"':''}>${en?c[2]:c[1]}</a>`).join('')}</nav>
  <p class="cafe-search"><input id="cafeQ" type="search" inputmode="search" placeholder="${en?'Search videos…':'دوّر في الفيديوهات…'}" aria-label="${en?'Search videos':'بحث في الفيديوهات'}"></p>
- <div id="cafeList"></div><p style="text-align:center"><button type="button" class="btn gold" id="cafeMore"></button></p>
- <p class="muted cafe-note">${en?'Videos belong to their YouTube creators and play through the official embed inside Mafrench. Ads, if YouTube shows any, are outside our control — tell us about any video that breaks the selection rules and we will remove it.':'الفيديوهات ملك أصحابها وبتشتغل بالمشغل الرسمي جوه Mafrench. الإعلانات لو ظهرت بره تحكمنا، ولو لقيت فيديو مخالف لشروط الاختيار بلّغنا وهنشيله.'}</p>`;
+ <div id="cafeList"></div><p style="text-align:center"><button type="button" class="btn gold" id="cafeMore"></button></p>`;
  const render=()=>{const part=current.slice(0,shown);$('#cafeList').innerHTML=part.length?grouped(part):`<p class="muted">${en?'No videos match your search.':'مفيش فيديوهات مطابقة لبحثك.'}</p>`;const more=$('#cafeMore');more.hidden=shown>=current.length;more.textContent=en?`Show more (${current.length-shown} left)`:`عرض المزيد (${current.length-shown} باقي)`};render();
  $('#cafeMore').addEventListener('click',()=>{shown+=24;render()});
  const play=(v,btn)=>{if(!v||!btn)return;
@@ -7322,14 +7328,26 @@ function viewCafe(cat,level){
      settings exactly, so the official embed keeps its native
      controls (gear = playback speed, fullscreen button) and it
      all stays inside the site, never opening youtube.com. */
+  cafeWarm();
   document.querySelectorAll('.cafe-player-wrap').forEach(w=>{if(w._thumb)w.replaceWith(w._thumb);else w.remove()});
   const wrap=document.createElement('div');wrap.className='cafe-player-wrap';wrap._thumb=btn;
+  /* Stage434: keep the card thumbnail + a spinner visible until the
+     player itself loads, instead of a hanging black box. */
+  const thumb=btn.querySelector('img');
+  if(thumb){const bg=thumb.cloneNode();bg.className='cafe-player-bg';bg.removeAttribute('loading');wrap.append(bg)}
+  const spin=document.createElement('span');spin.className='cafe-spin';spin.setAttribute('aria-hidden','true');wrap.append(spin);
   const fr=document.createElement('iframe');
   fr.title=v[2];fr.allow='accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share; fullscreen';
-  fr.allowFullscreen=true;fr.referrerPolicy='strict-origin-when-cross-origin';fr.className='cafe-inline';
+  fr.allowFullscreen=true;fr.referrerPolicy='strict-origin-when-cross-origin';fr.className='cafe-inline';fr.loading='eager';fr.fetchPriority='high';
+  fr.addEventListener('load',()=>wrap.classList.add('ready'),{once:true});
   fr.src='https://www.youtube.com/embed/'+v[0]+'?autoplay=1&playsinline=1&rel=0&hl='+(en?'en':'ar')+'&origin='+encodeURIComponent(location.origin);
   wrap.append(fr);btn.replaceWith(wrap);wrap.scrollIntoView({behavior:'auto',block:'nearest'})};
- $('#cafeList').addEventListener('click',e=>{const b=e.target.closest('[data-cafe]');if(b)play(cafeVideos().find(x=>x[0]===b.dataset.cafe),b)});
+ const cafeListEl=$('#cafeList');
+ cafeListEl.addEventListener('pointerover',cafeWarm,{passive:true});
+ cafeListEl.addEventListener('pointerdown',cafeWarm,{passive:true});
+ cafeListEl.addEventListener('focusin',cafeWarm);
+ cafeListEl.addEventListener('click',e=>{const b=e.target.closest('[data-cafe]');if(b)play(cafeVideos().find(x=>x[0]===b.dataset.cafe),b)});
+ if('requestIdleCallback' in window)requestIdleCallback(cafeWarm,{timeout:2500});else setTimeout(cafeWarm,1200);
  $('#cafeQ').addEventListener('input',e=>{const q=e.target.value.trim().toLowerCase();
   current=list.filter(v=>!q||(v[1]+' '+v[2]+' '+v[4]).toLowerCase().includes(q));shown=12;render()})}
 function cafeCard(v,en,idx){
