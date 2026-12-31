@@ -2441,3 +2441,27 @@ html[lang=en] .tool-cta-arrow{transform:scaleX(-1)}
 
 /*415*/
 .footer{gap:.1rem;padding-top:.1rem}.footer-col{gap:0 .5rem}.footer-col a{min-height:40px;padding:2px 5px}
+/*416*/
+.audio-ctl{max-width:100%;overflow:hidden}
+.bubble .audio-ctl,.tip-box .audio-ctl{margin-top:.45rem}
+.conv-stage .bubble{max-width:100%}
+.conv-stage input,#conjTypedIn{box-sizing:border-box;min-height:48px;border-radius:12px}
+.conv-stage p:has(>#convFree),.conj-practice p:has(>#conjTypedIn){display:flex;gap:.55rem;flex-wrap:wrap;align-items:center}
+.conv-stage #convFree{flex:1 1 180px;min-width:0}
+.conj-practice #conjTypedIn{flex:1 1 180px;min-width:0}
+.conv-progress{height:10px;background:var(--surface-2);border:1px solid var(--line);border-radius:99px;overflow:hidden;margin:.55rem 0 1rem}
+.conv-progress>i{display:block;height:100%;background:linear-gradient(90deg,#7c3aed,#d97706);border-radius:99px}
+.conv-meta{display:flex;gap:.5rem;flex-wrap:wrap;align-items:center;justify-content:space-between}
+@media(max-width:640px){
+ .conj-table{table-layout:fixed}
+ .conj-table th:nth-child(1),.conj-table td:nth-child(1){width:24%;overflow-wrap:anywhere}
+ .conj-table th:nth-child(2),.conj-table td:nth-child(2){width:36%}
+ .conj-table th:nth-child(3),.conj-table td:nth-child(3){width:40%}
+ .conj-table .audio-ctl{width:100%;justify-content:center}
+ .conj-table .ac-slow-label{display:none}
+ .conj-table .ac-btn{min-height:44px;padding-inline:.28rem}
+ .verb-switch{border-radius:18px;width:100%}
+ .verb-switch button{flex:1 1 42%}
+ .conv-grid{grid-template-columns:1fr 1fr}
+}
+@media(max-width:380px){.conv-grid{grid-template-columns:1fr}.exam-card,.conv-card{min-height:0}}

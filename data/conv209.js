@@ -1297,13 +1297,14 @@ function viewConversation(id){
   const t=sc.turns[turn];let answered=false;
   const opts=convShuffle(t.opts.map((o,i)=>({o,ok:i===t.ok})));
   main.innerHTML=`<h2 class="title">${icon('message','section-icon')} ${sc.title} · ${sc.level}</h2>
-   <p class="muted">الهدف: ${sc.goal} · خطوة ${turn+1} من ${sc.turns.length}</p>
+   <div class="conv-meta"><p class="muted">الهدف: ${sc.goal} · خطوة ${turn+1} من ${sc.turns.length} · صح ${score}</p><button type="button" class="btn small ghost" id="convRestart">ابدأ من الأول</button></div><div class="conv-progress" aria-hidden="true"><i style="width:${Math.round(turn/sc.turns.length*100)}%"></i></div>
    <div class="card conv-stage"><div class="bubble"><span class="fr" lang="fr">${esc(t.p)}</span> ${speakBtn(t.p,'',t.p)}<br><span class="muted">${esc(t.ar)}</span></div>
    <p><strong>ردك:</strong></p><div id="convOpts">${opts.map(x=>`<p><button type="button" class="btn ghost conv-opt" data-ok="${x.ok?1:0}"><span class="fr" lang="fr">${esc(x.o)}</span></button></p>`).join('')}</div>
    <p class="muted">أو اكتب ردك بنفسك:</p>
    <p><input id="convFree" type="text" dir="ltr" lang="fr" maxlength="300" placeholder="Écris ta réponse…" aria-label="اكتب ردك بالفرنساوي" style="width:100%">
    <button type="button" class="btn small" id="convFreeBtn">ابعت ردي</button></p>
    <div id="convFeed" role="status"></div></div>`;
+  const rs=$('#convRestart');if(rs)rs.onclick=()=>{turn=0;score=0;render()};
   const markOpts=chosen=>{main.querySelectorAll('.conv-opt').forEach(x=>{
     x.disabled=true;x.classList.add('opt');
     if(x.dataset.ok==='1')x.classList.add('right');
