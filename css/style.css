@@ -2484,3 +2484,5 @@ html[lang=en] .tool-cta-arrow{transform:scaleX(-1)}
 .cafe-note{margin-top:1.2rem}
 @media(max-width:640px){.cafe-grid{grid-template-columns:1fr 1fr;gap:.7rem}.cafe-card h3{font-size:.92rem}}
 @media(max-width:380px){.cafe-grid{grid-template-columns:1fr}}
+
+.cafe-level{display:flex;align-items:center;gap:.6rem;margin:1.4rem 0 .2rem;font-size:1.25rem}.cafe-level span{font-size:.85rem;color:var(--muted);font-weight:700}.cafe-retry{display:flex;align-items:center;gap:.7rem;flex-wrap:wrap;margin:.4rem 0 0}

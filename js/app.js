@@ -1,5 +1,5 @@
 'use strict';
-const MF_BUILD=421;
+const MF_BUILD=423;
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 {const b=$('#buildNumber');if(b)b.textContent='رقم النسخة · Build '+MF_BUILD}
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -6343,6 +6343,7 @@ function goBack(){if(window._lessonStepBack&&(location.hash||'').startsWith('#/l
  if(fb===cur||fb==='#/home'&&(parts[0]==='home'||!parts[0]))return;
  navStack.length=0; /* deep-link entry: replace, don't stack — no back loop */
  location.hash=fb}
+const CAFE_LEVELS=['A1','A2','B1','B2','C1','C2'];
 const CAFE_CATS=[["all","الكل","All"],["conv","محادثات ومواقف","Conversations"],["pod","بودكاست","Podcasts"],["story","قصص","Stories"],["phrase","عبارات وشرح","Phrases & lessons"]];
 const CAFE_VIDEOS=[
 ["9TNMlz8b6UU", "محادثات حقيقية في الكافيه", "Conversations au café", "conv", "B1–B2"],
@@ -6381,10 +6382,78 @@ const CAFE_VIDEOS=[
 ["bAKFxo-ZNFo", "الـ Subjonctif ببساطة", "Le subjonctif présent", "phrase", "B1–B2"],
 ["oZTq1N2wacg", "100 جملة يومية", "100 phrases du quotidien", "phrase", "A1"],
 ["O-9VAw9TAoU", "100 عبارة للحياة اليومية", "100 expressions de la vie quotidienne", "phrase", "A1–A2"],
-["F2lxXsY3c5k", "1000 عبارة شائعة", "Plus de 1000 phrases courantes", "phrase", "A1–B1"],
 ["jPcNTmzrlak", "30 حوار يومي للمبتدئين", "30 dialogues du quotidien", "phrase", "A1–A2"],
 ["W_a4AcPenBE", "3156 عبارة من غير موسيقى", "3156 phrases du quotidien, sans musique", "phrase", "A1–A2"],
-["6obvzB5I0tE", "مراجعة فرنساوي ساعة كاملة", "Révision de français en 1 heure", "phrase", "A2–B1"]];
+["6obvzB5I0tE", "مراجعة فرنساوي ساعة كاملة", "Révision de français en 1 heure", "phrase", "A2–B1"],
+["AoalPi55cLE", "بودكاست: الفصول الأربعة", "Les quatre saisons", "pod", "A1–A2"],
+["eRJtNTVo7P0", "بودكاست: الشتاء", "Parler de l'hiver", "pod", "A1–A2"],
+["n_5A5D47lOU", "بودكاست: الفواكه والخضار", "Les fruits et légumes", "pod", "A1–A2"],
+["dFzMOPNrQ2E", "بودكاست: طبقي المفضل", "Mon plat préféré", "pod", "A1–A2"],
+["r-Cn_pW1Cek", "محادثة: عيلتي", "Parler de sa famille", "conv", "A1–A2"],
+["1AAe9NIqb6I", "12 محادثة سهلة للمبتدئين", "12 conversations faciles", "conv", "A1–A2"],
+["sUys2Icc5Rc", "بودكاست: طفولتي", "Parler de son enfance", "pod", "A1–A2"],
+["8_uo64CEECY", "محادثة: التسوق بسهولة", "Faire ses courses", "conv", "A1–A2"],
+["G02BlwKvHsw", "بودكاست: مدينتي", "Parler de sa ville", "pod", "A1"],
+["cHm_0xnnOho", "بودكاست: بلدي", "Parler de son pays", "pod", "A1"],
+["E7gik5CLgck", "محادثة: في السوق", "Aller faire les courses", "conv", "A1"],
+["tZdYnJ2qQcs", "بودكاست: مسائي", "Parler de sa soirée", "pod", "A1"],
+["GFLWQ3zorhY", "بودكاست: صباحي", "Parler de sa matinée", "pod", "A1"],
+["m3pQSlyqzyE", "بودكاست: يومي", "Parler de sa journée", "pod", "A1"],
+["bvxH9_RIsX4", "40 حوار: أهم 100 فعل", "100 verbes en 40 dialogues", "conv", "A1–A2"],
+["Zg9Fzx8Mz2M", "40 حوار بسيط للحياة اليومية", "40 dialogues du quotidien", "conv", "A1–A2"],
+["XiKRU02T-5g", "ساعة فرنساوي بطيء: سفر وقطار", "Voyage, train et vie quotidienne", "pod", "A1–A2"],
+["aBgEeXYI1JA", "ساعة محادثات يومية بطيئة", "Conversations du quotidien", "conv", "A1–A2"],
+["Awi6XmHS-68", "قصة: بفهم بس بتجمد لما أتكلم", "Je comprends, mais je bloque", "story", "A2–B1"],
+["NGospVwecWk", "قصة: ما كانش معاهم فلوس", "Ils n'avaient pas d'argent", "story", "A2"],
+["j3KtO9YmiZk", "قصة: دليل التسوق الفرنسي", "Le guide français du shopping", "story", "A2"],
+["BoZq2ss9fEo", "بودكاست: التحية من غير إحراج", "Saluer sans maladresse", "pod", "A2"],
+["33xKFQJ6sHM", "عبارات المطعم اسمع وكرر", "Phrases au restaurant", "phrase", "A2"],
+["UOkEqn8LQrg", "بودكاست: اعمل خطط زي الفرنسيين", "Faire des plans", "pod", "A2"],
+["Exc9eNWo7XE", "محادثات التسوق في فرنسا", "Conversations pour faire des courses", "conv", "A2–B1"],
+["UeA9K0XjOsg", "بودكاست: أسبوعك وخططك", "Parler de sa semaine", "pod", "A2"],
+["PrYJ4mr7IsY", "بودكاست: استخدام Demander", "Utiliser demander", "pod", "A2"],
+["7HZ0PAQGFBc", "بودكاست: بكرة وأسبوعك", "Parler de demain", "pod", "A2"],
+["IvzkOgW19Is", "محادثة: الطلب في كافيه فرنسي", "Commander dans un café", "conv", "A2"],
+["6VuIY9GxhVc", "محادثة: اتكلم عن امبارح", "Parler d'hier", "conv", "A2"],
+["aD9NVtccVAA", "بودكاست: الطقس للمبتدئين", "Parler de la météo", "pod", "A1–A2"],
+["wl4CXQF13kA", "بودكاست: Tu ولا Vous؟", "Tu ou vous ?", "pod", "A2"],
+["2Ka4leV8z6Y", "روتين الصباح اسمع وكرر", "Ma routine du matin", "pod", "A1–A2"],
+["4Erblf-SaL8", "تدريب أسئلة وأجوبة A2", "Questions et réponses A2", "conv", "A2"],
+["FSYsqPDguiw", "محادثة: الفندق وخدماته", "L'hôtel et ses services", "conv", "B1"],
+["iGU5hkOEv10", "قصة: 42 كيلو غيروا كل حاجة", "42 km pour tout changer", "story", "B1"],
+["tdExL_NbLqg", "قصة: مصير نورا", "Le destin de Nora", "story", "B1"],
+["GWhJcjyuVxU", "قصة: حديقة الحيوان تحبس أنفاسها", "Le zoo retient son souffle", "story", "B1"],
+["BD9vCq-beqA", "بودكاست: اعمل أصدقاء فرنسيين", "Se faire des amis français", "pod", "B1"],
+["SMoyR3NitnU", "بودكاست: المشاعر وردود الفعل", "Émotions et réactions", "pod", "B1"],
+["nBtoJ1emsu8", "بودكاست: كلمات الحشو الفرنسية", "Du coup, en fait, genre", "pod", "B1"],
+["coNtW_zkIyE", "بودكاست: إدمان الموبايل", "L'addiction au smartphone", "pod", "B1"],
+["we_eygdYh4Y", "محادثة: ليه اتأخرت؟", "Pourquoi es-tu en retard ?", "conv", "B1"],
+["vG5Lqs_fwtc", "محادثة: الطلب في مطعم", "Commander au restaurant", "conv", "A2–B1"],
+["HefPO5HB1l0", "محادثة: الهوايات ووقت الفراغ", "Loisirs et temps libre", "conv", "A2–B1"],
+["QrXM3Z0MjUU", "تدريب: عرّف بنفسك B1", "Se présenter B1", "conv", "B1"],
+["W8cFe7P8Q1o", "قصة: فوق السحاب", "Au-dessus des nuages", "story", "B1–B2"],
+["D6IhxC4n5to", "قصة: لما البحر يختارك", "Quand la mer vous choisit", "story", "B2"],
+["ocPDyrn-tso", "بودكاست: التركيز في عالم مجنون", "Se concentrer dans ce monde fou", "pod", "B1–B2"],
+["WD5etGG5zc8", "بودكاست: اتحرر من موبايلك", "Se libérer de son téléphone", "pod", "B1–B2"],
+["6I2YiFk4c54", "بودكاست: في السوق مع الباعة", "Au marché en France", "pod", "A1–B2"],
+["9I1JcbboCxQ", "محادثة بطيئة: خلي 2027 أحسن سنة", "Faire de 2027 sa meilleure année", "conv", "B1–B2"],
+["bMq-Tt5cL9Y", "محادثة بطيئة: جدد نفسك", "Se réinventer", "conv", "B1–B2"],
+["NSUDSdc9xjc", "محادثة بطيئة: خلي التوتر صاحبك", "Faire du stress son ami", "conv", "B1–B2"],
+["M-T7vD7pSiY", "محادثة بطيئة: ثق في نفسك تاني", "Retrouver confiance en soi", "conv", "B1–B2"],
+["FoxMl2oP--Y", "محادثة بطيئة: دور على هدفك", "Trouver son but", "conv", "B1–B2"],
+["NfvTvkrQ5-A", "محادثة بطيئة: يعني إيه حياة كويسة؟", "Qu'est-ce qu'une bonne vie ?", "conv", "B1–B2"],
+["PxSbMd_T_XI", "محادثة بطيئة: عادات صحية", "Habitudes saines", "conv", "B1–B2"],
+["idcUTDJWCEk", "بودكاست: كل حاجة حلوة ليها نهاية", "Toutes les bonnes choses ont une fin", "pod", "C1–C2"],
+["N1eYmYiNXYo", "بودكاست: ليه بنبص بعيد؟", "Pourquoi regardons-nous ailleurs ?", "pod", "C1–C2"],
+["PZxVi6lCLAU", "بودكاست: الصداقة ثورة؟", "L'amitié, un lien révolutionnaire ?", "pod", "C1–C2"],
+["7RV9I8mnREw", "بودكاست: ليه الفرنسيين بطلوا مطاعم؟", "Pourquoi les Français ne vont plus au restaurant ?", "pod", "C1–C2"],
+["LxPB9lEv3ko", "بودكاست: تولوز مدينة الفرنسيين المفضلة", "Toulouse, ville préférée des Français", "pod", "C1–C2"],
+["tgUrsiKi0sM", "بودكاست: ألكسندر دوما", "Alexandre Dumas", "pod", "C1–C2"],
+["dhSMb_HhUCc", "بودكاست: كتب بنلتهمها زي المسلسلات", "Des livres qu'on dévore", "pod", "C1–C2"],
+["NuLI7rDZLNs", "بودكاست: أستريكس رمز الثقافة الفرنسية", "Astérix, icône de la culture française", "pod", "C1–C2"],
+["_CbpDWDwIec", "بودكاست: التعليم العالي في فرنسا", "L'enseignement supérieur en France", "pod", "C1–C2"],
+["M2QPUEyZ6EQ", "بودكاست: حرب المخابز", "La guerre des boulangeries", "pod", "C1–C2"],
+["6sxKibZHcvM", "امتحان DELF B2: إنتاج شفهي كامل", "DELF B2 production orale", "phrase", "B2"]];
 const ROUTE_TITLES={home:'Mafrench-Online — تعلّم الفرنسية من الصفر إلى C2',levels:'المستويات A1–C2 — Mafrench-Online',
  level:'خطة المستوى — Mafrench-Online',lesson:'درس — Mafrench-Online',placement:'اختبار تحديد المستوى — Mafrench-Online',
  test:'اختبار الوحدة — Mafrench-Online',exam:'امتحان المستوى — Mafrench-Online', grammar:'مرجع القواعد — Mafrench-Online',conjugation:'مدرب التصريف — Mafrench-Online',pronunciation:'تدريب النطق — Mafrench-Online',sounds:'الأصوات والربط والإملاء — Mafrench-Online',
@@ -6506,7 +6575,7 @@ function router(){
   ({home:viewHome,levels:viewLevels,level:()=>viewLevel(a),lesson:()=>viewLesson(a,b,parts[3]),
     placement:viewPlacement,test:()=>viewTest(a,b),exam:()=>viewExam(a),grammar:viewGrammar,conjugation:viewConjugation,pronunciation:()=>viewPronunciation(a),sounds:viewSounds,
     dashboard:viewDashboard,plan:()=>viewPlan(a),
-    conversation:()=>viewConversation(a),prea1:()=>a==='exam'?viewPreA1Exam():(a?viewPreA1Lesson(+a,+b):viewPreA1()),culture:()=>viewCulture(a),practice:()=>viewPractice(a),foundation:()=>viewFoundation(a),exams:()=>viewExams(a,b),library:()=>viewLibrary(a,b,parts[3]),cafe:()=>viewCafe(a),curricula:()=>viewCurricula(a,b),profile:viewProfile,u:()=>viewPublicProfile(a),developer:viewDeveloper,settings:viewSettings,about:viewAbout,privacy:viewPrivacy,credits:viewCredits}[page]||view404)();
+    conversation:()=>viewConversation(a),prea1:()=>a==='exam'?viewPreA1Exam():(a?viewPreA1Lesson(+a,+b):viewPreA1()),culture:()=>viewCulture(a),practice:()=>viewPractice(a),foundation:()=>viewFoundation(a),exams:()=>viewExams(a,b),library:()=>viewLibrary(a,b,parts[3]),cafe:()=>viewCafe(a,b),curricula:()=>viewCurricula(a,b),profile:viewProfile,u:()=>viewPublicProfile(a),developer:viewDeveloper,settings:viewSettings,about:viewAbout,privacy:viewPrivacy,credits:viewCredits}[page]||view404)();
   if(!main.innerHTML.trim())throw new Error('empty view: '+page);
  }catch(err){
   console.error('Mafrench-Online router error',err);
@@ -7336,32 +7405,49 @@ function viewPreA1Exam(){const us=prea1Units();
    stories; channels with credited end-music or female presenters
    were excluded. Playback stays inside Mafrench via
    youtube-nocookie embeds; nothing loads until a card is tapped. */
-function viewCafe(cat){
+function cafeLevelMatch(v,lv){if(!lv||lv==='all')return true;const p=v[4].split('–');const a=CAFE_LEVELS.indexOf(p[0]),b=CAFE_LEVELS.indexOf(p[1]||p[0]),x=CAFE_LEVELS.indexOf(lv);return x>=a&&x<=b}
+function viewCafe(cat,level){
  const en=siteLang==='en';
  const cur=CAFE_CATS.some(c=>c[0]===cat)?cat:'all';
- const list=CAFE_VIDEOS.filter(v=>cur==='all'||v[3]===cur);
+ const lv=CAFE_LEVELS.includes(level)?level:'all';
+ const list=CAFE_VIDEOS.filter(v=>(cur==='all'||v[3]===cur)&&cafeLevelMatch(v,lv));
+ const href=(c,l)=>'#/cafe'+(c==='all'&&l==='all'?'':'/'+c+(l==='all'?'':'/'+l));
+ const grouped=items=>{if(lv!=='all')return `<section class="cafe-grid">${items.map(v=>cafeCard(v,en)).join('')}</section>`;
+  return CAFE_LEVELS.map(L=>{const g=items.filter(v=>cafeLevelMatch(v,L)&&v[4].split('–')[0]===L);return g.length?`<h3 class="cafe-level" dir="ltr">${L} <span>${g.length} ${en?'videos':'فيديو'}</span></h3><section class="cafe-grid">${g.map(v=>cafeCard(v,en)).join('')}</section>`:''}).join('')};
  main.innerHTML=`<section class="cafe-hero">
   <p class="cafe-eyebrow">${en?'☕ French Coffee':'☕ قهوة فرنساوي'}</p>
   <h2>${en?'Watch and listen inside Mafrench':'اتفرج واسمع من جوه Mafrench'}</h2>
-  <p>${en?'Podcasts, conversations, situations and stories in French — selected without music and without unveiled women on screen. Tap any card and it plays here, without leaving the site.':'بودكاست ومحادثات ومواقف وقصص بالفرنساوي، مختارة من غير موسيقى ومن غير نساء مكشوفة الشعر على الشاشة. دوس على أي كارت وهيشتغل هنا على طول، من غير ما تخرج من الموقع.'}</p>
-  <p class="cafe-count">${CAFE_VIDEOS.length} ${en?'videos':'فيديو'} · A1–C1</p></section>
+  <p>${en?'Podcasts, conversations, situations and stories in French, organised by level — selected without music and without unveiled women on screen. Tap any card and it plays here, without leaving the site.':'بودكاست ومحادثات ومواقف وقصص بالفرنساوي مرتبة حسب المستوى، مختارة من غير موسيقى ومن غير نساء مكشوفة الشعر على الشاشة. دوس على أي كارت وهيشتغل هنا على طول، من غير ما تخرج من الموقع.'}</p>
+  <p class="cafe-count">${CAFE_VIDEOS.length} ${en?'videos':'فيديو'} · A1–C2</p></section>
  <section class="cafe-player" id="cafePlayer" hidden>
-  <div class="cafe-frame"><iframe id="cafeFrame" title="" allow="accelerometer; autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>
-  <h3 id="cafeNow"></h3><p class="muted" id="cafeNowFr" lang="fr"></p></section>
- <nav class="filter-pills cafe-pills" aria-label="${en?'Categories':'التصنيفات'}">${CAFE_CATS.map(c=>`<a class="btn small ${c[0]===cur?'gold':'ghost'}" href="#/cafe${c[0]==='all'?'':'/'+c[0]}" ${c[0]===cur?'aria-current="page"':''}>${en?c[2]:c[1]}</a>`).join('')}</nav>
+  <div class="cafe-frame" id="cafeFrameBox"></div>
+  <h3 id="cafeNow"></h3><p class="muted" id="cafeNowFr" lang="fr"></p>
+  <p class="cafe-retry"><button type="button" class="btn small gold" id="cafeRetry">${en?'Restart video':'إعادة تشغيل الفيديو'}</button>
+  <span class="muted">${en?'If it does not start, tap restart.':'لو ما اشتغلش، دوس إعادة تشغيل.'}</span></p></section>
+ <nav class="filter-pills cafe-pills" aria-label="${en?'Levels':'المستويات'}"><a class="btn small ${lv==='all'?'gold':'ghost'}" href="${href(cur,'all')}">${en?'All levels':'كل المستويات'}</a>${CAFE_LEVELS.map(L=>`<a class="btn small ${L===lv?'gold':'ghost'}" dir="ltr" href="${href(cur,L)}" ${L===lv?'aria-current="page"':''}>${L}</a>`).join('')}</nav>
+ <nav class="filter-pills cafe-pills" aria-label="${en?'Categories':'التصنيفات'}">${CAFE_CATS.map(c=>`<a class="btn small ${c[0]===cur?'gold':'ghost'}" href="${href(c[0],lv)}" ${c[0]===cur?'aria-current="page"':''}>${en?c[2]:c[1]}</a>`).join('')}</nav>
  <p class="cafe-search"><input id="cafeQ" type="search" inputmode="search" placeholder="${en?'Search videos…':'دوّر في الفيديوهات…'}" aria-label="${en?'Search videos':'بحث في الفيديوهات'}"></p>
- <section class="cafe-grid" id="cafeGrid">${list.map(v=>cafeCard(v,en)).join('')}</section>
- <p class="muted cafe-note">${en?'Videos belong to their YouTube creators and play through the official embed. Ads, if YouTube shows any, are outside our control — tell us about any video that breaks the selection rules and we will remove it.':'الفيديوهات ملك أصحابها على يوتيوب وبتشتغل بالمشغل الرسمي المدمج. الإعلانات لو يوتيوب عرضها بره تحكمنا، ولو لقيت فيديو مخالف لشروط الاختيار بلّغنا وهنشيله.'}</p>`;
- const grid=$('#cafeGrid');
- const play=btn=>{const v=CAFE_VIDEOS.find(x=>x[0]===btn.dataset.cafe);if(!v)return;
-  const box=$('#cafePlayer'),fr=$('#cafeFrame');
-  fr.src='https://www.youtube-nocookie.com/embed/'+v[0]+'?autoplay=1&rel=0&cc_load_policy=1&hl='+(en?'en':'ar');
-  fr.title=v[2];$('#cafeNow').textContent=en?v[2]:v[1];$('#cafeNowFr').textContent=v[2]+' · '+v[4];
-  box.hidden=false;box.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'})};
- grid.addEventListener('click',e=>{const b=e.target.closest('[data-cafe]');if(b)play(b)});
+ <div id="cafeList">${grouped(list)}</div>
+ <p class="muted cafe-note">${en?'Videos belong to their YouTube creators and play through the official embed inside Mafrench. Ads, if YouTube shows any, are outside our control — tell us about any video that breaks the selection rules and we will remove it.':'الفيديوهات ملك أصحابها وبتشتغل بالمشغل الرسمي جوه Mafrench. الإعلانات لو ظهرت بره تحكمنا، ولو لقيت فيديو مخالف لشروط الاختيار بلّغنا وهنشيله.'}</p>`;
+ let current=null;
+ const play=v=>{if(!v)return;current=v;
+  const box=$('#cafePlayer'),holder=$('#cafeFrameBox');
+  /* Stage423 fix: a fresh iframe created inside the tap itself, on
+     www.youtube.com (nocookie asked some phones to sign in and did
+     not start), with playsinline + the real origin. */
+  holder.innerHTML='';
+  const fr=document.createElement('iframe');
+  fr.title=v[2];fr.allow='accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';
+  fr.allowFullscreen=true;fr.referrerPolicy='strict-origin-when-cross-origin';
+  fr.src='https://www.youtube.com/embed/'+v[0]+'?autoplay=1&playsinline=1&rel=0&modestbranding=1&hl='+(en?'en':'ar')+'&origin='+encodeURIComponent(location.origin);
+  holder.appendChild(fr);
+  $('#cafeNow').textContent=en?v[2]:v[1];$('#cafeNowFr').textContent=v[2]+' · '+v[4];
+  box.hidden=false;box.scrollIntoView({behavior:'auto',block:'start'})};
+ $('#cafeList').addEventListener('click',e=>{const b=e.target.closest('[data-cafe]');if(b)play(CAFE_VIDEOS.find(x=>x[0]===b.dataset.cafe))});
+ $('#cafeRetry').addEventListener('click',()=>play(current));
  $('#cafeQ').addEventListener('input',e=>{const q=e.target.value.trim().toLowerCase();
   const found=list.filter(v=>!q||(v[1]+' '+v[2]+' '+v[4]).toLowerCase().includes(q));
-  grid.innerHTML=found.length?found.map(v=>cafeCard(v,en)).join(''):`<p class="muted">${en?'No videos match your search.':'مفيش فيديوهات مطابقة لبحثك.'}</p>`})}
+  $('#cafeList').innerHTML=found.length?grouped(found):`<p class="muted">${en?'No videos match your search.':'مفيش فيديوهات مطابقة لبحثك.'}</p>`})}
 function cafeCard(v,en){
  return `<article class="cafe-card"><button type="button" class="cafe-thumb" data-cafe="${v[0]}" aria-label="${en?'Play':'شغّل'} ${esc(en?v[2]:v[1])}">
   <img src="https://i.ytimg.com/vi/${v[0]}/hqdefault.jpg" alt="" loading="lazy" decoding="async" width="480" height="360">
@@ -7408,7 +7494,7 @@ function viewHome(){const done=Object.keys(state.done).length;
   <div class="lib-home-in">
    <h2 class="lib-hero-eyebrow">☕ ${enHome?'French Coffee':'قهوة فرنساوي'}</h2>
    <p class="lib-home-title">${enHome?'Podcasts and conversations to watch here':'بودكاست ومحادثات تتفرج عليها هنا'}</p>
-   <p>${enHome?'40 selected French videos — podcasts, situations and stories, without music and without unveiled women on screen, playing inside the site.':'40 فيديو فرنساوي مختار: بودكاست ومواقف وقصص، من غير موسيقى ومن غير نساء مكشوفة الشعر، وبيشتغلوا جوه الموقع.'}</p>
+   <p>${enHome?'108 selected French videos — podcasts, situations and stories, without music and without unveiled women on screen, playing inside the site.':'108 فيديو فرنساوي مختار: بودكاست ومواقف وقصص، من غير موسيقى ومن غير نساء مكشوفة الشعر، وبيشتغلوا جوه الموقع.'}</p>
    <div class="hero-cta"><a class="btn gold big" href="#/cafe">${enHome?'Enter French Coffee':'ادخل قهوة فرنساوي'}</a></div>
   </div>
  </section>
