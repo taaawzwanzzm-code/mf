@@ -1,5 +1,5 @@
 'use strict';
-const MF_BUILD=375;
+const MF_BUILD=376;
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 {const b=$('#buildNumber');if(b)b.textContent='رقم النسخة · Build '+MF_BUILD}
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -5781,7 +5781,7 @@ function viewGames(){let level=state.placement||'A1';let storyDone=null;try{cons
  <div class="filter-pills" role="group" aria-label="مستوى الألعاب">
  ${LEVELS.map(l=>`<button type="button" data-game-lv="${l}" aria-pressed="${l===level}">${l}</button>`).join('')}
  </div>
- <a class="card story-cover" href="games/story/" aria-label="العب رحلة محمود"><img class="story-cover-bg" src="games/story/assets/airport.webp" alt="مطار باريس"><div class="story-cover-shade"></div><img class="story-cover-hero" src="games/story/assets/mahmoud-surprised.webp" alt="محمود"><div class="story-cover-body"><span class="story-cover-badge">لعبة قصة · 6 مستويات</span><h3>رحلة <span class="gold">محمود</span></h3><div class="story-cover-level">من المطار لشغل الأحلام · A1 إلى C1</div><p>طالب مصري وصل فرنسا ومش عارف فرنساوي. عيش رحلته: أوضة، كافيه، جامعة، مقابلة شغل، وحلم بيتحقق.</p><span class="btn gold">▶ ادخل اللعبة</span></div></a>
+ <a class="card story-cover" href="/games/story/index.html" aria-label="ادخل لعبة رحلة إلى باريس"><img class="story-cover-bg" src="games/story/assets/airport.webp" alt="مطار باريس"><div class="story-cover-shade"></div><img class="story-cover-hero" src="games/story/assets/mahmoud-surprised.webp" alt="محمود"><div class="story-cover-body"><span class="story-cover-badge">لعبة قصة · 6 مستويات</span><h3>رحلة إلى <span class="gold">باريس</span></h3><div class="story-cover-level">من المطار لشغل الأحلام · A1 إلى C1</div><p>طالب مصري وصل فرنسا ومش عارف فرنساوي. عيش رحلته: أوضة، كافيه، جامعة، مقابلة شغل، وحلم بيتحقق.</p><span class="btn gold">▶ ادخل اللعبة</span></div></a>
  <div class="card catch-card"><div class="catch-head"><img src="assets/logo-mf-book-xs.png?v=${MF_BUILD}" alt="MF" width="44" height="50"><div><h3>مغامرة باريس: صيّاد الكلمات</h3><p class="muted">الكلمات الفرنسية نازلة من السما! حرّك السلّة واصطاد الكلمة اللي معناها مكتوب فوق، وسيب الغلط يقع. عندك 3 قلوب و60 ثانية، وكل صيدة صح ورا التانية بتزوّد الكومبو. <span id="catchBest"></span></p></div></div>
  <div id="catchMeta"></div>
  <button class="btn gold" id="catchBtn">ابدأ المغامرة</button><div id="catchBox"></div></div>
@@ -6672,7 +6672,7 @@ function viewPrivacy(){main.innerHTML=`<div class="card narrow-card"><h2 class="
 function viewCredits(){main.innerHTML=`<div class="card narrow-card credits-card"><h2 class="title">المصادر والتراخيص</h2>
  <table class="credits-table"><thead><tr><th>العنصر</th><th>المصدر</th><th>الترخيص</th></tr></thead><tbody>
  <tr><td>المحتوى التعليمي (مفردات، قواعد، حوارات)</td><td>محتوى أصلي مكتوب لموقع MF</td><td>أصلي</td></tr>
- <tr><td>لعبة القصة «رحلة محمود»</td><td>Ink/Phaser/Cairo/AssetSmithy/Wikimedia Commons</td><td>MIT/OFL/CC BY-SA 3.0</td></tr>
+ <tr><td>لعبة القصة «رحلة إلى باريس»</td><td>Ink/Phaser/Cairo/AssetSmithy/Wikimedia Commons</td><td>MIT/OFL/CC BY-SA 3.0</td></tr>
  <tr><td>الصوت الفرنسي — الكلمات والجمل والقراءة والمتحدثة الأولى في الحوارات</td><td>Piper TTS — صوت fr_FR-siwis (مدوّنة SIWIS، جامعة إدنبرة)</td><td>CC BY 4.0 (بيانات الصوت)</td></tr>
  <tr><td>الصوت الفرنسي — المتحدث الثاني في الحوارات</td><td>Piper TTS — صوت fr_FR-gilles (CSS10 / LibriVox، قراءة Gilles G. Le Blanc)</td><td>CC0 (بيانات الصوت)</td></tr>
  <tr><td>محرك توليد الصوت</td><td>Piper (استُخدم محليًا لتوليد الملفات، ولا يُشحن مع الموقع)</td><td>MIT</td></tr>
