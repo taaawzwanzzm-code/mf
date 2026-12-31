@@ -1,5 +1,5 @@
 'use strict';
-const MF_BUILD=376;
+const MF_BUILD=377;
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 {const b=$('#buildNumber');if(b)b.textContent='رقم النسخة · Build '+MF_BUILD}
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -5776,13 +5776,13 @@ function viewReview(){const q=srsTodayQueue(),heldNew=q.heldNew,due=q.due;
  onRouteCleanup(()=>document.removeEventListener('keydown',keyHandler))}
 function viewGames(){let level=state.placement||'A1';let storyDone=null;try{const sd=JSON.parse(localStorage.getItem('mf.story1')||'null');if(sd&&sd.done)storyDone=sd}catch(e){}
  main.innerHTML=`<h2 class="title">${icon('game','section-icon')} الألعاب</h2>
- <p class="muted">لعبة قصة كاملة وست ألعاب مفردات بصوت فرنسي. اختر مستواك وابدأ أي لعبة.</p>
+ <p class="muted">رحلة إلى باريس: لعبة قصة 6 مستويات، وبعدها ألعاب تانية.</p>
  <p class="muted" id="gameXpStatus" role="status">${gameXpStatusText()}</p>
  <div class="filter-pills" role="group" aria-label="مستوى الألعاب">
  ${LEVELS.map(l=>`<button type="button" data-game-lv="${l}" aria-pressed="${l===level}">${l}</button>`).join('')}
  </div>
- <a class="card story-cover" href="/games/story/index.html" aria-label="ادخل لعبة رحلة إلى باريس"><img class="story-cover-bg" src="games/story/assets/airport.webp" alt="مطار باريس"><div class="story-cover-shade"></div><img class="story-cover-hero" src="games/story/assets/mahmoud-surprised.webp" alt="محمود"><div class="story-cover-body"><span class="story-cover-badge">لعبة قصة · 6 مستويات</span><h3>رحلة إلى <span class="gold">باريس</span></h3><div class="story-cover-level">من المطار لشغل الأحلام · A1 إلى C1</div><p>طالب مصري وصل فرنسا ومش عارف فرنساوي. عيش رحلته: أوضة، كافيه، جامعة، مقابلة شغل، وحلم بيتحقق.</p><span class="btn gold">▶ ادخل اللعبة</span></div></a>
- <div class="card catch-card"><div class="catch-head"><img src="assets/logo-mf-book-xs.png?v=${MF_BUILD}" alt="MF" width="44" height="50"><div><h3>مغامرة باريس: صيّاد الكلمات</h3><p class="muted">الكلمات الفرنسية نازلة من السما! حرّك السلّة واصطاد الكلمة اللي معناها مكتوب فوق، وسيب الغلط يقع. عندك 3 قلوب و60 ثانية، وكل صيدة صح ورا التانية بتزوّد الكومبو. <span id="catchBest"></span></p></div></div>
+ <a class="card story-cover" href="/games/story/index.html" aria-label="ادخل لعبة رحلة إلى باريس"><img class="story-cover-bg" src="games/story/assets/airport.webp" alt="مطار باريس"><div class="story-cover-shade"></div><img class="story-cover-hero" src="games/story/assets/mahmoud-surprised.webp" alt="محمود"><div class="story-cover-body"><span class="story-cover-badge">لعبة قصة · 6 مستويات</span><h3>رحلة إلى <span class="gold">باريس</span></h3><div class="story-cover-level">من المطار لشغل الأحلام · A1 إلى C1</div><p>طالب مصري وصل فرنسا ومش عارف فرنساوي. عيش رحلته لحد حلمه.</p><span class="btn gold">▶ ادخل اللعبة</span></div></a>
+ <div class="card catch-card"><div class="catch-head"><span class="catch-logo">${icon('game')}</span><div><h3>مغامرة باريس: صيّاد الكلمات</h3><p class="muted">الكلمات نازلة من السما! اصطاد الكلمة اللي معناها مكتوب فوق. عندك 3 قلوب و60 ثانية. <span id="catchBest"></span></p></div></div>
  <div id="catchMeta"></div>
  <button class="btn gold" id="catchBtn">ابدأ المغامرة</button><div id="catchBox"></div></div>
  <div class="card" style="margin-top:1rem"><h3>${icon('game','section-icon')} لعبة الذاكرة: طابق الكلمة بمعناها</h3>
@@ -5790,15 +5790,15 @@ function viewGames(){let level=state.placement||'A1';let storyDone=null;try{cons
  <div id="memGrid"></div>
  <p><button class="btn small ghost" id="memRestart">لعبة جديدة</button></p></div>
  <div class="card" style="margin-top:1rem"><h3>${icon('headphones','section-icon')} لعبة السمع: سمعت إيه؟</h3>
- <p>اسمع الكلمة واختار معناها الصح من غير ما تشوفها مكتوبة.</p>
+ <p>اسمع الكلمة واختار معناها.</p>
  <button class="btn gold" id="listenBtn">ابدأ لعبة السمع (10 جولات)</button><div id="listenBox"></div></div>
  <div class="card" style="margin-top:1rem"><h3>${icon('type','section-icon')} لعبة المذكر والمؤنث</h3>
- <p>الكلمة دي مذكر ولا مؤنث؟ 10 كلمات من مستواك، وكل إجابة بصوت الكلمة وشرحها.</p>
+ <p>الكلمة دي مذكر ولا مؤنث؟ 10 كلمات من مستواك.</p>
  <button class="btn gold" id="genderBtn">ابدأ لعبة المذكر والمؤنث</button><div id="genderBox"></div></div>
  <div class="card" style="margin-top:1rem"><h3>${icon('pen','section-icon')} لعبة الإملاء: اسمع واكتب</h3>
  <p>اسمع الكلمة واكتبها بالفرنساوي من غير ما تشوفها — 10 كلمات من مستواك، والهمزات (accents) مش شرط. <span class="muted" id="dictBest"></span></p>
  <button class="btn gold" id="dictBtn">ابدأ لعبة الإملاء</button><div id="dictBox"></div></div>
- <div class="card" style="margin-top:1rem"><h3>${icon('zap','section-icon')} تحدي السرعة</h3><p>10 أسئلة مفردات، جاوب بسرعة ودقة.</p>
+ <div class="card" style="margin-top:1rem"><h3>${icon('zap','section-icon')} تحدي السرعة</h3><p>10 أسئلة بسرعة ودقة.</p>
  <button class="btn gold" id="speedBtn">ابدأ التحدي</button><div id="speedBox"></div></div>`;
  /* Games audit: dedupe twin entries beyond exact fr — curly vs
     straight apostrophe (l’immigration/l'immigration) and same
@@ -8306,12 +8306,12 @@ function viewHome(){const done=Object.keys(state.done).length;const due=srsDueCo
   <div class="tools bento-grid">
    ${[['#/pronunciation','مدرب النطق','نتيجتك بالنسبة المئوية، كلمة كلمة.','mic'],
       ['#/exams','امتحانات الأقسام','امتحان لكل مهارة في كل مستوى.','grad'],
-      ['#/review','المراجعة الذكية','بطاقات قبل ما تنسى.','refresh'],
+      ['#/review','المراجعة الذكية','بطاقات ذكية.','refresh'],
       ['#/conjugation','مدرب التصريف','30 فعلًا في 11 زمنًا بصوت مولّد.','repeat'],
-      ['#/search','بحث وقاموس','دور على أي كلمة واسمعها.','search'],
-      ['#/games','ألعاب مفردات','صيّاد الكلمات وذاكرة وإملاء وتحدي سرعة.','game'],
+      ['#/search','بحث وقاموس','دور واسمعها.','search'],
+      ['STORY','','لشغل الأحلام.',''],
       ['#/conversation','تدريب المحادثة','مواقف حقيقية خطوة بخطوة.','message']]
-     .map(t=>`<a class="tool reveal" href="${t[0]}"><span class="tool-icon">${icon(t[3])}</span><h3>${t[1]}</h3><p>${t[2]}</p><span class="text-link">افتح ←</span></a>`).join('')}
+     .map(t=>t[0]==='STORY'?`<a class="tool reveal story-tile" href="/games/story/index.html"><img class="story-tile-bg" src="games/story/assets/airport.webp" alt=""><span class="story-tile-shade"></span><img class="story-tile-hero" src="games/story/assets/mahmoud-surprised.webp" alt=""><span class="story-tile-body"><span class="story-cover-badge">${icon('game')} لعبة قصة · 6 مستويات</span><h3>رحلة إلى <span class="gold">باريس</span></h3><p>${t[2]}</p><span class="btn gold">▶ ادخل اللعبة</span></span></a>`:`<a class="tool reveal" href="${t[0]}"><span class="tool-icon">${icon(t[3])}</span><h3>${t[1]}</h3><p>${t[2]}</p><span class="text-link">افتح ←</span></a>`).join('')}
   </div></section>
 `;
  animateIn()}
