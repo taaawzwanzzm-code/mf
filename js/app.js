@@ -5695,6 +5695,7 @@ function viewCredits(){main.innerHTML=`<div class="card narrow-card credits-card
  <tr><td>خط Playfair Display (الشهادة)</td><td>Google Fonts</td><td>SIL Open Font License</td></tr>
  <tr><td>خط Cairo</td><td>Google Fonts</td><td>SIL Open Font License</td></tr>
  <tr><td>خطا Fraunces وInter</td><td>Google Fonts</td><td>SIL Open Font License</td></tr>
+ <tr><td>فيديوهات قهوة فرنساوي</td><td>YouTube — فيديوهات مختارة من قنوات تعليم فرنسية، بتشتغل بالمشغل الرسمي المدمج youtube-nocookie</td><td>حقوقها لأصحاب القنوات</td></tr>
  <tr><td>صور باريس والمكتبة والمذاكرة</td><td>Unsplash (images.unsplash.com) — صور حقيقية لمصورين مستقلين</td><td>Unsplash License (استخدام مجاني)</td></tr>
  <tr><td>حركة بطاقة الترحيب</td><td>نمط Hero Settle / FadeInUp من قوالب Animate.css الجاهزة، متكيّف مع ألوان الموقع من غير نسخ مكتبة</td><td>MIT (النمط)</td></tr>
  <tr><td>الشعار والأيقونات</td><td>شعار أصلي للموقع، وأيقونات SVG مرسومة للموقع</td><td>أصلي</td></tr>
@@ -6342,13 +6343,55 @@ function goBack(){if(window._lessonStepBack&&(location.hash||'').startsWith('#/l
  if(fb===cur||fb==='#/home'&&(parts[0]==='home'||!parts[0]))return;
  navStack.length=0; /* deep-link entry: replace, don't stack — no back loop */
  location.hash=fb}
+const CAFE_CATS=[["all","الكل","All"],["conv","محادثات ومواقف","Conversations"],["pod","بودكاست","Podcasts"],["story","قصص","Stories"],["phrase","عبارات وشرح","Phrases & lessons"]];
+const CAFE_VIDEOS=[
+["9TNMlz8b6UU", "محادثات حقيقية في الكافيه", "Conversations au café", "conv", "B1–B2"],
+["sxC88wiG7sY", "حوار في كافيه باريسي", "Dialogue sur une terrasse parisienne", "conv", "B1"],
+["CWG4O3iTKjs", "10 محادثات من الحياة اليومية", "10 conversations du quotidien", "conv", "A1"],
+["_LNFlTDa3Fs", "أول يوم في المدرسة", "Mon premier jour d'école", "conv", "A1–A2"],
+["QxxLVJG9fgs", "تعبيرات على تراس باريسي", "Expressions sur une terrasse parisienne", "conv", "A2–B2"],
+["86mTsdNrgps", "محادثة حقيقية 40 دقيقة", "Conversation réelle de 40 minutes", "conv", "B2–C1"],
+["vRrZ0hVa5tc", "إزاي تمدح وترد على المدح", "Donner et recevoir des compliments", "pod", "A2"],
+["9Oy9v2n4XCc", "Encore وToujours وDéjà", "Encore, toujours, déjà", "pod", "A2"],
+["So8YayAVRqs", "تعبيرات Prendre وMettre", "Expressions avec prendre et mettre", "pod", "A2–B1"],
+["zEPHuhabaCI", "اتكلم عن شغلك زي الفرنسيين", "Parler de son travail", "pod", "A2–B1"],
+["ReqI5S6SGiI", "11 تعبير بـ Faire", "11 expressions avec faire", "pod", "A2–B1"],
+["U44pOL83jO8", "الأفعال الانعكاسية بمحادثة", "Les verbes pronominaux", "pod", "A2"],
+["K98Cz3UgHaY", "بودكاست: صباحي", "Parler de sa matinée", "pod", "A1–A2"],
+["ciIpElqPUaM", "بودكاست: الروتين اليومي", "Ma routine quotidienne", "pod", "A1–A2"],
+["__BqQMe94ew", "بودكاست: الجيران", "Parler de ses voisins", "pod", "A1–A2"],
+["9LuHXzw73_U", "بودكاست: عرّف بنفسك", "Se présenter en français", "pod", "A1"],
+["yu9SZdkVWJU", "بودكاست: الصيف", "Parler de l'été", "pod", "A1–A2"],
+["zrpFCtdzy14", "الصبر ولا توقف الانتظار؟", "Être patient ou arrêter d'attendre ?", "pod", "B1–B2"],
+["HB9fylei_sE", "إزاي تركز زي المحترفين", "Comment rester concentré", "pod", "B1–B2"],
+["_EIi4v1Smrc", "Hugo بيجاوب على أسئلتكم", "Je réponds à vos questions", "pod", "B1–B2"],
+["wCfvPm4Pvys", "اتعلم فرنساوي وهو عنده 65 سنة", "Il a appris le français à 65 ans", "story", "A2"],
+["9-XT9nvSWe4", "قلت أيوه… فجه 12 واحد", "J'ai dit oui… puis 12 personnes sont arrivées", "story", "A1–A2"],
+["iHlolBy89Io", "سر الشعاب السوداء", "Le secret du récif noir", "story", "B1"],
+["zW56CXskZrc", "طرد من غير اسم؟", "Un colis sans nom ?", "story", "B1–B2"],
+["iKNjScyeMRs", "قصة غموض: رسالة منتصف الليل", "Une histoire mystérieuse", "story", "A2–B1"],
+["PeXkHBbjIZ8", "Cosette من رواية البؤساء", "Cosette, Les Misérables de Victor Hugo", "story", "A2–B1"],
+["FEBcBa1Qsps", "قصة قارون في القرآن بالفرنسية", "L'histoire de Qaroun dans le Coran", "story", "B1–B2"],
+["8d8st2lK_To", "قصة Shadowing اسمع وكرر", "Histoire en shadowing", "story", "B2"],
+["1tr9ZZikmaQ", "قصة رجل الإطفاء Shadowing", "Histoire d'un pompier en shadowing", "story", "B1"],
+["-nif_XcmdI0", "ما تقولش Je suis bien", "Ne réponds pas « Je suis bien »", "phrase", "A2–B1"],
+["XVm4y7HLbIo", "Imparfait ولا Passé composé؟", "Imparfait ou passé composé ?", "phrase", "B1"],
+["-2VgaEcbC6k", "ابنِ أسئلة بالفرنسية", "Construisez des questions en français", "phrase", "A2"],
+["QMFdI5-R1nU", "صيغة الأمر في الفرنسية", "L'impératif présent", "phrase", "A2"],
+["bAKFxo-ZNFo", "الـ Subjonctif ببساطة", "Le subjonctif présent", "phrase", "B1–B2"],
+["oZTq1N2wacg", "100 جملة يومية", "100 phrases du quotidien", "phrase", "A1"],
+["O-9VAw9TAoU", "100 عبارة للحياة اليومية", "100 expressions de la vie quotidienne", "phrase", "A1–A2"],
+["F2lxXsY3c5k", "1000 عبارة شائعة", "Plus de 1000 phrases courantes", "phrase", "A1–B1"],
+["jPcNTmzrlak", "30 حوار يومي للمبتدئين", "30 dialogues du quotidien", "phrase", "A1–A2"],
+["W_a4AcPenBE", "3156 عبارة من غير موسيقى", "3156 phrases du quotidien, sans musique", "phrase", "A1–A2"],
+["6obvzB5I0tE", "مراجعة فرنساوي ساعة كاملة", "Révision de français en 1 heure", "phrase", "A2–B1"]];
 const ROUTE_TITLES={home:'Mafrench-Online — تعلّم الفرنسية من الصفر إلى C2',levels:'المستويات A1–C2 — Mafrench-Online',
  level:'خطة المستوى — Mafrench-Online',lesson:'درس — Mafrench-Online',placement:'اختبار تحديد المستوى — Mafrench-Online',
  test:'اختبار الوحدة — Mafrench-Online',exam:'امتحان المستوى — Mafrench-Online', grammar:'مرجع القواعد — Mafrench-Online',conjugation:'مدرب التصريف — Mafrench-Online',pronunciation:'تدريب النطق — Mafrench-Online',sounds:'الأصوات والربط والإملاء — Mafrench-Online',
 dashboard:'لوحة تقدمي — Mafrench-Online',
- plan:'خطة الدراسة — Mafrench-Online',culture:'تعبيرات وثقافة — Mafrench-Online',library:'مكتبة Mafrench-Online — قصص ومحادثات وقراءة',practice:'تدريب المستوى — Mafrench-Online',foundation:'إكمال المستوى — Mafrench-Online',exams:'امتحانات الأقسام — Mafrench-Online',curricula:'مناهج الفرنساوي في مصر — Mafrench-Online',about:'عن Mafrench-Online',privacy:'الخصوصية — Mafrench-Online',credits:'المصادر والتراخيص — Mafrench-Online',profile:'الملف الشخصي — Mafrench-Online',u:'ملف طالب — Mafrench-Online',developer:'عن المطوّر — Mafrench-Online',settings:'الإعدادات — Mafrench-Online',conversation:'تدريب المحادثة — Mafrench-Online',prea1:'المستوى التمهيدي Pré-A1 — Mafrench-Online'};
+ plan:'خطة الدراسة — Mafrench-Online',culture:'تعبيرات وثقافة — Mafrench-Online',library:'مكتبة Mafrench-Online — قصص ومحادثات وقراءة',practice:'تدريب المستوى — Mafrench-Online',foundation:'إكمال المستوى — Mafrench-Online',exams:'امتحانات الأقسام — Mafrench-Online',curricula:'مناهج الفرنساوي في مصر — Mafrench-Online',about:'عن Mafrench-Online',privacy:'الخصوصية — Mafrench-Online',credits:'المصادر والتراخيص — Mafrench-Online',profile:'الملف الشخصي — Mafrench-Online',u:'ملف طالب — Mafrench-Online',developer:'عن المطوّر — Mafrench-Online',settings:'الإعدادات — Mafrench-Online',conversation:'تدريب المحادثة — Mafrench-Online',cafe:'قهوة فرنساوي — Mafrench-Online',prea1:'المستوى التمهيدي Pré-A1 — Mafrench-Online'};
 function renderBreadcrumbs(parts){const el=$('#breadcrumbs');if(!el)return;const[page,a,b]=parts;
- const names={levels:'المستويات',level:'خطة المستوى',lesson:'الدرس',placement:'اختبار المستوى',test:'اختبار الوحدة',exam:'امتحان المستوى',grammar:'القواعد',conjugation:'التصريف',pronunciation:'النطق',sounds:'الأصوات',dashboard:'لوحة تقدمي',plan:'خطة الدراسة',culture:'تعبيرات وثقافة',library:'المكتبة',practice:'تدريب مكثف',foundation:'إكمال المستوى',exams:'امتحانات الأقسام',curricula:'المناهج',about:'عن الموقع',privacy:'الخصوصية',credits:'المصادر والتراخيص',profile:'الملف الشخصي',u:'ملف طالب',developer:'عن المطوّر',settings:'الإعدادات',prea1:'المستوى التمهيدي'};
+ const names={levels:'المستويات',level:'خطة المستوى',lesson:'الدرس',placement:'اختبار المستوى',test:'اختبار الوحدة',exam:'امتحان المستوى',grammar:'القواعد',conjugation:'التصريف',pronunciation:'النطق',sounds:'الأصوات',dashboard:'لوحة تقدمي',plan:'خطة الدراسة',culture:'تعبيرات وثقافة',library:'المكتبة',practice:'تدريب مكثف',foundation:'إكمال المستوى',exams:'امتحانات الأقسام',curricula:'المناهج',about:'عن الموقع',privacy:'الخصوصية',credits:'المصادر والتراخيص',profile:'الملف الشخصي',u:'ملف طالب',developer:'عن المطوّر',settings:'الإعدادات',cafe:'قهوة فرنساوي',prea1:'المستوى التمهيدي'};
  const crumbs=[['الرئيسية','#/home']];
  if(page==='level'&&a)crumbs.push(['المستويات','#/levels'],['مستوى '+a,'']);
  else if((page==='lesson'||page==='test')&&a)crumbs.push(['المستويات','#/levels'],['مستوى '+a,'#/level/'+a],[(page==='lesson'?'وحدة ':'اختبار وحدة ')+(b||''),'']);
@@ -6463,7 +6506,7 @@ function router(){
   ({home:viewHome,levels:viewLevels,level:()=>viewLevel(a),lesson:()=>viewLesson(a,b,parts[3]),
     placement:viewPlacement,test:()=>viewTest(a,b),exam:()=>viewExam(a),grammar:viewGrammar,conjugation:viewConjugation,pronunciation:()=>viewPronunciation(a),sounds:viewSounds,
     dashboard:viewDashboard,plan:()=>viewPlan(a),
-    conversation:()=>viewConversation(a),prea1:()=>a==='exam'?viewPreA1Exam():(a?viewPreA1Lesson(+a,+b):viewPreA1()),culture:()=>viewCulture(a),practice:()=>viewPractice(a),foundation:()=>viewFoundation(a),exams:()=>viewExams(a,b),library:()=>viewLibrary(a,b,parts[3]),curricula:()=>viewCurricula(a,b),profile:viewProfile,u:()=>viewPublicProfile(a),developer:viewDeveloper,settings:viewSettings,about:viewAbout,privacy:viewPrivacy,credits:viewCredits}[page]||view404)();
+    conversation:()=>viewConversation(a),prea1:()=>a==='exam'?viewPreA1Exam():(a?viewPreA1Lesson(+a,+b):viewPreA1()),culture:()=>viewCulture(a),practice:()=>viewPractice(a),foundation:()=>viewFoundation(a),exams:()=>viewExams(a,b),library:()=>viewLibrary(a,b,parts[3]),cafe:()=>viewCafe(a),curricula:()=>viewCurricula(a,b),profile:viewProfile,u:()=>viewPublicProfile(a),developer:viewDeveloper,settings:viewSettings,about:viewAbout,privacy:viewPrivacy,credits:viewCredits}[page]||view404)();
   if(!main.innerHTML.trim())throw new Error('empty view: '+page);
  }catch(err){
   console.error('Mafrench-Online router error',err);
@@ -7285,6 +7328,46 @@ function viewPreA1Exam(){const us=prea1Units();
    Pattern adapted (no code copied) from ready open-source dictionary
    apps (MIT): language-pair bar with swap, instant search field,
    compact result rows with phonetics + pronunciation audio. */
+
+/* Stage422: قهوة فرنساوي — ready video-platform template pattern
+   (card grid + sticky player + category pills, adapted from MIT
+   HyperUI/shadcn/Magic UI patterns, no code copied). Curated
+   YouTube embeds only: male teachers / text-and-voice podcasts and
+   stories; channels with credited end-music or female presenters
+   were excluded. Playback stays inside Mafrench via
+   youtube-nocookie embeds; nothing loads until a card is tapped. */
+function viewCafe(cat){
+ const en=siteLang==='en';
+ const cur=CAFE_CATS.some(c=>c[0]===cat)?cat:'all';
+ const list=CAFE_VIDEOS.filter(v=>cur==='all'||v[3]===cur);
+ main.innerHTML=`<section class="cafe-hero">
+  <p class="cafe-eyebrow">${en?'☕ French Coffee':'☕ قهوة فرنساوي'}</p>
+  <h2>${en?'Watch and listen inside Mafrench':'اتفرج واسمع من جوه Mafrench'}</h2>
+  <p>${en?'Podcasts, conversations, situations and stories in French — selected without music and without unveiled women on screen. Tap any card and it plays here, without leaving the site.':'بودكاست ومحادثات ومواقف وقصص بالفرنساوي، مختارة من غير موسيقى ومن غير نساء مكشوفة الشعر على الشاشة. دوس على أي كارت وهيشتغل هنا على طول، من غير ما تخرج من الموقع.'}</p>
+  <p class="cafe-count">${CAFE_VIDEOS.length} ${en?'videos':'فيديو'} · A1–C1</p></section>
+ <section class="cafe-player" id="cafePlayer" hidden>
+  <div class="cafe-frame"><iframe id="cafeFrame" title="" allow="accelerometer; autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>
+  <h3 id="cafeNow"></h3><p class="muted" id="cafeNowFr" lang="fr"></p></section>
+ <nav class="filter-pills cafe-pills" aria-label="${en?'Categories':'التصنيفات'}">${CAFE_CATS.map(c=>`<a class="btn small ${c[0]===cur?'gold':'ghost'}" href="#/cafe${c[0]==='all'?'':'/'+c[0]}" ${c[0]===cur?'aria-current="page"':''}>${en?c[2]:c[1]}</a>`).join('')}</nav>
+ <p class="cafe-search"><input id="cafeQ" type="search" inputmode="search" placeholder="${en?'Search videos…':'دوّر في الفيديوهات…'}" aria-label="${en?'Search videos':'بحث في الفيديوهات'}"></p>
+ <section class="cafe-grid" id="cafeGrid">${list.map(v=>cafeCard(v,en)).join('')}</section>
+ <p class="muted cafe-note">${en?'Videos belong to their YouTube creators and play through the official embed. Ads, if YouTube shows any, are outside our control — tell us about any video that breaks the selection rules and we will remove it.':'الفيديوهات ملك أصحابها على يوتيوب وبتشتغل بالمشغل الرسمي المدمج. الإعلانات لو يوتيوب عرضها بره تحكمنا، ولو لقيت فيديو مخالف لشروط الاختيار بلّغنا وهنشيله.'}</p>`;
+ const grid=$('#cafeGrid');
+ const play=btn=>{const v=CAFE_VIDEOS.find(x=>x[0]===btn.dataset.cafe);if(!v)return;
+  const box=$('#cafePlayer'),fr=$('#cafeFrame');
+  fr.src='https://www.youtube-nocookie.com/embed/'+v[0]+'?autoplay=1&rel=0&cc_load_policy=1&hl='+(en?'en':'ar');
+  fr.title=v[2];$('#cafeNow').textContent=en?v[2]:v[1];$('#cafeNowFr').textContent=v[2]+' · '+v[4];
+  box.hidden=false;box.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'})};
+ grid.addEventListener('click',e=>{const b=e.target.closest('[data-cafe]');if(b)play(b)});
+ $('#cafeQ').addEventListener('input',e=>{const q=e.target.value.trim().toLowerCase();
+  const found=list.filter(v=>!q||(v[1]+' '+v[2]+' '+v[4]).toLowerCase().includes(q));
+  grid.innerHTML=found.length?found.map(v=>cafeCard(v,en)).join(''):`<p class="muted">${en?'No videos match your search.':'مفيش فيديوهات مطابقة لبحثك.'}</p>`})}
+function cafeCard(v,en){
+ return `<article class="cafe-card"><button type="button" class="cafe-thumb" data-cafe="${v[0]}" aria-label="${en?'Play':'شغّل'} ${esc(en?v[2]:v[1])}">
+  <img src="https://i.ytimg.com/vi/${v[0]}/hqdefault.jpg" alt="" loading="lazy" decoding="async" width="480" height="360">
+  <span class="cafe-play" aria-hidden="true">▶</span><span class="cafe-lv" dir="ltr">${v[4]}</span></button>
+  <h3>${esc(en?v[2]:v[1])}</h3><p lang="fr">${esc(v[2])}</p></article>`}
+
 function viewHome(){const done=Object.keys(state.done).length;
  const nxt=nextUnit(),streak=currentStreak();
  const returning=!!(done||state.placement||state.xp>0||streak);
@@ -7318,6 +7401,15 @@ function viewHome(){const done=Object.keys(state.done).length;
    <p class="lib-home-title">عندنا مكتبة فرنسية متدرجة</p>
    <p>480 نصًا من A1 لحد C2، بصوت مولّد وترجمة وأسئلة فهم.</p>
    <div class="hero-cta"><a class="btn gold big" href="#/library">ادخل المكتبة</a></div>
+  </div>
+ </section>
+ <section class="lib-home cafe-home reveal cv">
+  <img src="assets/photos/study.webp" srcset="assets/photos/study-480.webp 480w, assets/photos/study-sm.webp 800w, assets/photos/study.webp 1600w" sizes="(max-width:820px) 100vw,(min-width:1240px) 597px,55vw" alt="قهوة وكتاب على مكتب مذاكرة" width="1600" height="938" loading="lazy" decoding="async">
+  <div class="lib-home-in">
+   <h2 class="lib-hero-eyebrow">☕ ${enHome?'French Coffee':'قهوة فرنساوي'}</h2>
+   <p class="lib-home-title">${enHome?'Podcasts and conversations to watch here':'بودكاست ومحادثات تتفرج عليها هنا'}</p>
+   <p>${enHome?'40 selected French videos — podcasts, situations and stories, without music and without unveiled women on screen, playing inside the site.':'40 فيديو فرنساوي مختار: بودكاست ومواقف وقصص، من غير موسيقى ومن غير نساء مكشوفة الشعر، وبيشتغلوا جوه الموقع.'}</p>
+   <div class="hero-cta"><a class="btn gold big" href="#/cafe">${enHome?'Enter French Coffee':'ادخل قهوة فرنساوي'}</a></div>
   </div>
  </section>
  <section class="block cv">
