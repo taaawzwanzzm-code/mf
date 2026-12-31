@@ -1,5 +1,5 @@
 'use strict';
-const MF_BUILD=416;
+const MF_BUILD=417;
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 {const b=$('#buildNumber');if(b)b.textContent='رقم النسخة · Build '+MF_BUILD}
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -19,7 +19,10 @@ B1:{cumHours:'400',cumWords:3000,topics:'التجارب والمشاريع وا�
 B2:{cumHours:'600',cumWords:5000,topics:'المناظرة والمقالات والاقتصاد والتكنولوجيا والثقافة والرسائل الرسمية وعرض رأي بحجج',grammar:'subjonctif présent وpassé · conditionnel passé · si + plus-que-parfait · الكلام المنقول في الماضي وتوافق الأزمنة · تثبيت futur antérieur (اتقدّم في B1) قدام conditionnel passé · infinitif passé · التحويل للمصادر nominalisation · روابط المعارضة والتنازل · التوكيد ce qui / ce que · السببية faire + infinitif · الأفعال وحروف جرها · au cas où وsi seulement · التراكيب غير الشخصية il s\u2019agit de'},
 C1:{cumHours:'800',cumWords:8000,topics:'نصوص أكاديمية ومهنية طويلة ومحاضرات وتلخيص وتركيب synthèse ومقال حجاجي ومستويات الأسلوب',grammar:'كل ما سبق بدقة · التعرف على passé simple · ne explétif · التعرّف على subjonctif littéraire (imparfait وplus-que-parfait) لفهم الأدب، من غير مطالبة بإنتاجه في الكلام اليومي · اتفاق اسم المفعول في الحالات الصعبة · تنويع تركيب الجملة · الروابط المتقدمة quoique وnéanmoins وor وdès lors · الجملة الحالية participiale · avoir beau وà force de وfaute de · التحفظ il se peut que/soi-disant · القلب بعد peut-être/à peine/ainsi'},
 C2:{cumHours:'1000–1200',cumWords:10000,topics:'الأدب والصحافة المتخصصة والتعبيرات الاصطلاحية والسخرية والتلميح واللهجات الفرنكوفونية وإعادة الصياغة والإقناع بدقة عالية',grammar:'التمكن الكامل · passé antérieur والأزمنة الأدبية · الاختيار الأسلوبي بين صيغ subjonctif الأربع وإتقان الصيغ الأدبية (اتعرّفت عليها في C1) · الفروق الأسلوبية الدقيقة · الأزمنة النادرة passé surcomposé · لغة القانون attendu que/nonobstant · الصور البلاغية litote/hyperbole/chiasme · الأفعال الناقصة ci-gît/ouï dire'}};
-const LEVEL_HOURS=Object.fromEntries(LEVELS.map(lv=>[lv,`حوالي <bdi dir="ltr">${LEVEL_SPEC[lv].cumHours}</bdi> ساعة تراكمية من الصفر (تقدير شائع) · هدف الكلمات التراكمي <bdi dir="ltr">${LEVEL_SPEC[lv].cumWords.toLocaleString('en-US')}</bdi> كلمة · كلمات الموقع لحد المستوى ده <bdi dir="ltr">${[1050,2132,3119,5076,8695,10878][LEVELS.indexOf(lv)]}</bdi> كلمة فريدة بصوتها، والباقي بيتبني من المكتبة والقراءة والممارسة`]));
+/* Unique-vocab counts are by base form (core+deep, cumulative):
+   1050/2130/3111/5068/8654/10831 of 11408 entries — the old
+   figure counted unique article forms, not bases. */
+const LEVEL_HOURS=Object.fromEntries(LEVELS.map(lv=>[lv,`حوالي <bdi dir="ltr">${LEVEL_SPEC[lv].cumHours}</bdi> ساعة تراكمية من الصفر (تقدير شائع) · هدف الكلمات التراكمي <bdi dir="ltr">${LEVEL_SPEC[lv].cumWords.toLocaleString('en-US')}</bdi> كلمة · كلمات الموقع لحد المستوى ده <bdi dir="ltr">${[1050,2130,3111,5068,8654,10831][LEVELS.indexOf(lv)]}</bdi> مدخلًا فريدًا بأساسه بصوته، والباقي بيتبني من المكتبة والقراءة والممارسة`]));
 const deepUnit=(lv,id)=>((window.MF_DEEP||{})[lv]||{})[id]||null;
 /* Stage 94: gender backfill for l'/les nouns (article hides gender) +
    head-noun gender for phrases; verified vs site le/la cross-refs and
@@ -84,7 +87,7 @@ function cleanState(v){const o=(v&&typeof v==='object'&&!Array.isArray(v))?v:{};
  const num=(x,lo,hi)=>Number.isFinite(+x)?Math.min(hi,Math.max(lo,+x)):lo;
  const dateOk=x=>{if(typeof x!=='string'||!/^\d{4}-\d{2}-\d{2}$/.test(x))return false;const[y,m,d]=x.split('-').map(Number),dt=new Date(Date.UTC(y,m-1,d));return dt.getUTCFullYear()===y&&dt.getUTCMonth()===m-1&&dt.getUTCDate()===d};
  const scores={};Object.entries(obj(o.done)).forEach(([k,val])=>{const v=num(val===true?100:val,0,100);if(/^(A1|A2|B1|B2|C1|C2)-(1[0-2]|[1-9])$/.test(k)&&v>=70)scores[k]=v});
- const tests={};Object.entries(obj(o.tests)).forEach(([k,val])=>{if(/^(exam-(A1|A2|B1|B2|C1|C2)|sec-(A1|A2|B1|B2|C1|C2)-(vocab|grammar|listening|reading|mixed|conjugation)|(A1|A2|B1|B2|C1|C2)-(1[0-2]|[1-9])|placement)$/.test(k))tests[k]=num(val,0,100)});
+ const tests={};Object.entries(obj(o.tests)).forEach(([k,val])=>{if(/^(exam-(A1|A2|B1|B2|C1|C2)|sec-(A1|A2|B1|B2|C1|C2)-(vocab|grammar|listening|reading|mixed|conjugation)|(A1|A2|B1|B2|C1|C2)-(1[0-2]|[1-9])|curr-(p[456]|m[123]|s[123]|a[123])-(exam|exam1|exam2|u[1-6])|placement)$/.test(k))tests[k]=num(val,0,100)});
  const gates={};LEVELS.forEach(l=>{if(typeof obj(o.gates)[l]==='boolean')gates[l]=o.gates[l]});
  const certificates={};LEVELS.forEach(l=>{const c=obj(obj(o.certificates)[l]);
   if(Number.isFinite(+c.pct)&&+c.pct>=70)certificates[l]= /* stage369: imported/synced certificates must meet the same 70% gate */{pct:Math.round(num(c.pct,0,100)),
@@ -180,7 +183,11 @@ function addDaysLocal(n){const d=new Date();d.setDate(d.getDate()+n);return fmtD
    older (or undated) values are history, not a current streak. */
 function currentStreak(){return(state.lastDay>=today()||state.lastDay===addDaysLocal(-1))?state.streak:0}
 function touchStreak(){const t=today();if(state.lastDay<t){state.streak=state.lastDay===addDaysLocal(-1)?state.streak+1:1;state.lastDay=t;checkBadges();save()}}
-function addXP(n,why,silent){if(n>0){state.xp+=n;touchStreak();checkBadges();save();if(!silent)toast(`+${n} XP ${why||''}`)}}
+/* Owner order (stage411): XP is silent everywhere — no XP toast
+   from any caller, including direct addXP calls that forgot the
+   silent flag (lesson/placement/plan/writing). `why` is kept for
+   call-site readability only. */
+function addXP(n,why,silent){if(n>0){state.xp+=n;touchStreak();checkBadges();save()}}
 const usedToday=(d,v,cap)=>state[d]>=today()?Math.min(cap,Math.max(0,state[v]||0)):0;
 /* Round-14: pronunciation XP capped per day (30 = three clear
    attempts); practice/scoring itself stays unlimited. */
@@ -203,7 +210,7 @@ const addPronXP=(n,why)=>addCappedXP('pronXpDay','pronXpToday',PRON_XP_DAILY_CAP
 const addPracticeXP=(n,why)=>addCappedXP('practiceXpDay','practiceXpToday',PRACTICE_XP_DAILY_CAP,'التدريب','مذاكرة',n,why,true,true); /* stage411: XP silent everywhere, no notifications (owner order) */
 const srsXpUsedToday=()=>usedToday('srsXpDay','srsXpToday',SRS_XP_DAILY_CAP);
 const srsNewUsedToday=()=>usedToday('srsNewDay','srsNewToday',SRS_NEW_DAILY_CAP);
-const addSrsXP=(n,why)=>addCappedXP('srsXpDay','srsXpToday',SRS_XP_DAILY_CAP,'المراجعة','مراجعة',n,why);
+const addSrsXP=(n,why)=>addCappedXP('srsXpDay','srsXpToday',SRS_XP_DAILY_CAP,'المراجعة','مراجعة',n,why,true,true); /* silent like every XP path */
 /* Stage 93: best score is kept; XP full on first pass, small on repeats. */
 const bestTest=(k,pct)=>{const prev=state.tests[k];if(prev==null||pct>prev)state.tests[k]=pct;return prev};
 /* round-20: repeat-pass XP joins the practice cap (was farmable uncapped) */
@@ -383,6 +390,10 @@ function enDict(){return _enDict||window.MF_EN||null}
    fetched in Arabic mode. */
 function mergeEnPart2(){
  if(window.MF_EN){if(window.MF_EN2)Object.assign(window.MF_EN,window.MF_EN2);if(window.MF_LIBRARY403_EN)Object.assign(window.MF_EN,window.MF_LIBRARY403_EN);if(window.MF_LIBRARY405A_EN)Object.assign(window.MF_EN,window.MF_LIBRARY405A_EN);if(window.MF_LIBRARY405B_EN)Object.assign(window.MF_EN,window.MF_LIBRARY405B_EN);
+  /* corrected unique-by-base vocab count (was article forms) */
+  Object.assign(window.MF_EN,{
+   'مدخلًا فريدًا بأساسه بصوته، والباقي بيتبني من المكتبة والقراءة والممارسة':'unique entries by base form with audio, and the rest is built from the library, reading and practice',
+   '10 وحدات تمهيدية Pré-A1 و72 وحدة في المستويات الستة، 10831 مدخلًا فريدًا بأساسه بصوت فرنسي مولّد آليًا واضح (مش تسجيلات بشرية)، قواعد مشروحة بالعربي، حوارات وقراءة وكتابة وتحدث، تمارين بتصحيح فوري، ومكتبة 360 نص، وامتحانات محاكاة على نمط DELF وDALF.':'10 Pré-A1 starter units and 72 units across the six levels, 10,831 unique entries by base form with clear machine-generated French audio (not human recordings), grammar explained in Arabic, dialogues, reading, writing and speaking, exercises with instant correction, a 360-text library, and DELF/DALF-style mock exams.'});
   _enKeys=null;_enCache.clear()}}
 function ensureEnPart2(){
  if(_enPart2||_en2Loading)return;
@@ -1167,6 +1178,46 @@ const optsFor=(correct,pool,n=3)=>{const out=[correct];
   if(out.length<=n)for(const v of pool){if(out.length>n)break;
    if(!seen.has(optNormAmb(v))){seen.add(optNormAmb(v));out.push(v)}}}
  return shuffle(out)};
+/* Authored-bank longest-option bias (evaluation Build416: B2
+   listening 42%, C1/C2 exercises ~41-46% unique-longest correct
+   vs 25% guessing). Generated items already rank-balance via
+   currOpts; authored sets cannot be re-authored here, so when a
+   bank's unique-longest rate exceeds 27%, swap the shortest
+   distractor of a unique-longest item — with probability tuned
+   to land the rate near 25%, never near 0 (an anti-longest cue
+   is still a cue) — for a longer real distractor from the same
+   bank. Guards: candidate is never a correct answer anywhere in
+   the bank, same script, length within 1.5x+12 of the answer,
+   not ambiguous/contained vs any kept option; true/false+
+   evidence items keep their authored option structure. Returns
+   copies; authored data is never mutated. */
+const _optSet=e=>{if(!e)return null;const opts=e.options||e.o,ans=e.answer??e.a;
+ return Array.isArray(opts)&&Number.isInteger(ans)&&opts[ans]!=null?{opts,ans}:null};
+function rebalanceLongest(list,pool){
+ const sets=(pool||list).map(_optSet).filter(s=>s&&s.opts.length>=3);
+ if(sets.length<12)return list;
+ const uniqLongest=s=>{const L=s.opts.map(o=>String(o).length);
+  return L[s.ans]===Math.max(...L)&&L.filter(x=>x===L[s.ans]).length===1};
+ const rate=sets.filter(uniqLongest).length/sets.length;
+ if(rate<=0.27)return list;
+ const p=1-0.25/rate;
+ const correctTexts=new Set(sets.map(s=>optNormAmb(s.opts[s.ans])));
+ const distractors=[];sets.forEach(s=>s.opts.forEach((o,j)=>{
+  if(j!==s.ans&&!correctTexts.has(optNormAmb(o)))distractors.push(String(o))}));
+ const scriptOf=s=>/[\u0600-\u06FF]/.test(s)?'ar':/[A-Za-zÀ-ÖØ-öø-ÿ]/.test(s)?'fr':'x';
+ return list.map(e=>{const s=_optSet(e);
+  if(!s||s.opts.length<3||!uniqLongest(s)||Math.random()>=p)return e;
+  if(/صح ولا غلط|الدليل من النص/.test(String(e.q||''))
+   ||s.opts.some(o=>/^\s*(صح|غلط)\b/.test(String(o))))return e;
+  const correct=String(s.opts[s.ans]),cl=correct.length;
+  const cand=distractors.filter(o=>o.length>cl&&o.length<=cl*1.5+12
+   &&scriptOf(o)===scriptOf(correct)&&!optAmbiguous(o,correct)
+   &&s.opts.every((x,j)=>j===s.ans||!optAmbiguous(o,x)));
+  if(!cand.length)return e;
+  const opts=s.opts.slice();let ri=-1;
+  opts.forEach((o,j)=>{if(j!==s.ans&&(ri<0||String(o).length<String(opts[ri]).length))ri=j});
+  opts[ri]=cand[Math.random()*cand.length|0];
+  return e.options?{...e,options:opts}:{...e,o:opts}})}
 const pickUnused=(pool,used,key)=>{const fresh=pool.filter(x=>!used.has(key(x)));const w=sample(fresh.length?fresh:pool,1)[0];if(w)used.add(key(w));return w};
 /* exercise engine */
 const SKILLS={vocab:['مفردات','book'],grammar:['قواعد','blocks'],listening:['استماع','headphones'],reading:['قراءة وفهم','read' in ICON_PATHS?'read':'book'],writing:['كتابة','pen'],speaking:['تحدث','mic'],mixed:['متنوعة','blocks']};
@@ -1952,7 +2003,8 @@ function vocabExercise(lv,used){const words=levelWords(lv);
 function grammarExercise(lv,used){const pool=D[lv].units.flatMap(u=>u.grammar.quiz||[]);
  const q=used?pickUnused(pool,used,x=>x.q):sample(pool,1)[0];
  if(!q)return vocabExercise(lv);
- return{q:`<span class="fr" lang="fr">${esc(q.q)}</span>`,options:q.o,answer:q.a,why:q.why,lv,skill:'grammar'}}
+ /* authored grammar options: longest-bias rebalance vs level bank */
+ return rebalanceLongest([{q:`<span class="fr" lang="fr">${esc(q.q)}</span>`,options:q.o,answer:q.a,why:q.why,lv,skill:'grammar'}],pool)[0]}
 function listeningExercise(lv,used){const units=D[lv].units.filter(u=>{const d=deepUnit(lv,u.id);return d&&d.dialogue&&d.dialogue.length>=6});
  const all=units.flatMap(u=>deepUnit(lv,u.id).dialogue);
  const line=used?pickUnused(all,used,x=>x[1]):sample(all,1)[0];
@@ -1976,12 +2028,14 @@ function readingExercise(lv,used){const u=used?pickUnused(D[lv].units,used,x=>x.
 const DOC_LINES={A1:4,A2:5,B1:6,B2:6,C1:8,C2:8};
 window.MF78={D,LEVELS,deepUnit,sample,shuffle,optsFor,esc,icon,DOC_LINES,
  listeningExercise,readingExercise,onRouteCleanup,beep,toast};
-const listeningDocExercises=(lv,docs)=>window.MF78F
+/* authored document options get the same longest-bias rebalance,
+   pooled within the dealt set (distractor-only candidates) */
+const listeningDocExercises=(lv,docs)=>rebalanceLongest(window.MF78F
  ?MF78F.listeningDocExercises(lv,docs)
- :Array.from({length:docs*3},()=>listeningExercise(lv));
-const readingDocExercises=(lv,docs,perDoc)=>window.MF78F
+ :Array.from({length:docs*3},()=>listeningExercise(lv)));
+const readingDocExercises=(lv,docs,perDoc)=>rebalanceLongest(window.MF78F
  ?MF78F.readingDocExercises(lv,docs,perDoc)
- :Array.from({length:docs*perDoc},()=>readingExercise(lv));
+ :Array.from({length:docs*perDoc},()=>readingExercise(lv)));
 const examBank=lv=>(window.MF_EXAM78||{})[lv]||null;
 const writingPromptHTML=(lv,pr)=>window.MF78F?MF78F.writingPromptHTML(lv,pr):'';
 const oralHTML=(lv,pr)=>window.MF78F?MF78F.oralHTML(lv,pr):'';
@@ -1997,7 +2051,7 @@ function skillBarsHTML(scores){return `<div class="skill-bars">${Object.entries(
  <strong>${v.c}/${v.t} · ${pct}%</strong><span class="muted">(${Math.round(pct/4)}/25)</span></div>`}).join('')}</div>`}
 
 
-const placementExercises=()=>window.MF78F?MF78F.placementExercises():[];
+const placementExercises=()=>rebalanceLongest(window.MF78F?MF78F.placementExercises():[]);
 /* Fairness: a level is mastered at >=6/9 with no core skill (reading/
    listening/grammar, the skills with 2+ questions) completely
    collapsed. The old >=7/9 + at-least-half-of-every-skill gate let a
@@ -2402,7 +2456,8 @@ function viewExam(lv){if(!D[lv])return view404();
   seenPrompt.add(pq);bespokePick.push(e)}
  for(const e of bespokePool){if(bespokePick.length>=4)break;
   if(!bespokePick.includes(e))bespokePick.push(e)}
- bespokePick.forEach(e=>ex.push({...e,lv,skill:'mixed'}));
+ rebalanceLongest(bespokePick,bespokePool)
+  .forEach(e=>ex.push({...e,lv,skill:'mixed'}));
  while(ex.length<28)ex.push(grammarExercise(lv,usedG)); /* pool guard, keeps 28 */
  const prod=sample(D[lv].units,1)[0];
  const minutes={A1:25,A2:30,B1:35,B2:45,C1:50,C2:50}[lv];
@@ -2540,6 +2595,9 @@ function sectionDesc(lv,kind){
   if(lv==='A2')return 'نصين مؤلفين (168–173 كلمة) ونص تالت أقصر، بأسئلة فهم وصح/غلط مع التبرير — في الحقيقي وثائق قصيرة من الحياة اليومية وعددها أكبر.';
   if(lv==='B1')return 'نصين مؤلفين (283–322 كلمة، قريب من نصي DELF B1 اللي 300–350 كلمة) ونص تالت أقصر، بأسئلة فهم وصح/غلط مع التبرير.';
   return 'نصين مؤلفين (434–573 كلمة، مجموعهم حوالي 1007 كلمة) ونص تالت أقصر، بأسئلة فهم وصح/غلط مع التبرير — في الحقيقي ملف حوالي 2000 كلمة، فده حوالي نصه.'}
+ if(kind==='mixed')return SECTION_EXAMS[kind].desc+(siteLang==='en'
+  ?' Pass: 70% overall and at least 20% in every skill.'
+  :' النجاح 70% في المجموع وبحد أدنى 20% في كل مهارة.');
  return SECTION_EXAMS[kind].desc}
 function dedupeEx(list,n){const seen=new Set(),out=[];
  for(const ex of list){const k=(ex.q+'|'+(ex.audioText||'')+'|'+(ex.passage||'').slice(0,80)).replace(/<[^>]+>/g,'');
@@ -2644,7 +2702,7 @@ function viewExams(lv,kind,p){
   return}
  const meta=SECTION_EXAMS[kind],ex=sectionExamQuestions(lv,kind);
  main.innerHTML=`<h2 class="title">${icon(meta.icon,'section-icon')} ${meta.name} — ${lv}</h2>
- <p class="muted">${sectionDesc(lv,kind)} النجاح من 70%، والنتيجة بتتحفظ في لوحتك. مفيش تصحيح أثناء الحل — تقدر تغيّر إجابتك، والشرح بيظهر بعد التسليم.</p>${pills}
+ <p class="muted">${sectionDesc(lv,kind)} النجاح من 70%${kind==='mixed'?(siteLang==='en'?' overall, with at least 20% in every skill (vocabulary, grammar, listening and reading) — like the level exam':' في المجموع، وبشرط ما تنزلش عن 20% في أي مهارة (مفردات وقواعد واستماع وقراءة) زي امتحان نهاية المستوى'):''}، والنتيجة بتتحفظ في لوحتك. مفيش تصحيح أثناء الحل — تقدر تغيّر إجابتك، والشرح بيظهر بعد التسليم.</p>${pills}
  <div class="exam-bar"><span id="secProgress">جاوبت 0 من ${ex.length}</span>
  <span class="progress" role="progressbar" aria-label="تقدم الامتحان" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i id="secBar" style="width:0%"></i></span>
  <button type="button" class="btn small gold" id="secSubmit">${siteLang==='en'?'Submit':'سلّم الامتحان'}</button></div>
@@ -2655,9 +2713,16 @@ function viewExams(lv,kind,p){
     like level/placement: changeable answers, feedback after submit. */
  const secCtl=wireExercises($('#secBox'),ex,(c,t,results)=>{
   const pct=Math.round(c/t*100);
-  const prevSec=bestTest(`sec-${lv}-${kind}`,pct);save();
-  if(pct>=70)xpAward(prevSec,30,70,'لامتحان '+meta.name);
   const _sc=skillScores(ex,results);
+  /* Mini comprehensive fairness: 70% overall alone let a zero
+     listening score pass. Same per-skill floor as the level
+     exam — at least 20% in each of the four skills. */
+  const _belowMin=kind==='mixed'
+   ?Object.entries(_sc).filter(([k,v])=>['vocab','grammar','listening','reading'].includes(k)&&v.t>=2&&v.c/v.t<.2)
+   :[];
+  const _passed=pct>=70&&!_belowMin.length;
+  const prevSec=bestTest(`sec-${lv}-${kind}`,pct);save();
+  if(_passed)xpAward(prevSec,30,70,'لامتحان '+meta.name);
   const _weak=Object.entries(_sc).filter(([,v])=>v.t>=2)
    .sort((a,b)=>a[1].c/a[1].t-b[1].c/b[1].t)[0];
   const _weakHref={grammar:'#/grammar',vocab:'#/level/'+lv,listening:'#/sounds',reading:'#/library',mixed:'#/level/'+lv};
@@ -2665,10 +2730,13 @@ function viewExams(lv,kind,p){
    ?`<p class="muted">أضعف مهارة عندك: ${SKILLS[_weak[0]]?SKILLS[_weak[0]][0]:_weak[0]} (${Math.round(_weak[1].c/_weak[1].t*100)}%)</p>
      <p><a class="btn small" href="${_weakHref[_weak[0]]||'#/level/'+lv}">درّبها من هنا</a></p>`:'';
   $('#secResult').innerHTML=`<div class="card" style="text-align:center">
-   <div class="celebrate">${icon(pct>=70?'trophy':'heart')}</div>
+   <div class="celebrate">${icon(_passed?'trophy':'heart')}</div>
    <h3>${meta.name} ${lv}: ${c}/${t} (${pct}%)</h3>
    <h4>نتيجتك في كل مهارة</h4>${skillBarsHTML(_sc)}${_weakHTML}
-   <p class="muted">${pct>=90?'ممتاز، القسم ده بقى قوي عندك.':pct>=70?'ناجح! راجع الشرح تحت الأسئلة اللي غلطت فيها وكمل.':'أقل من 70% — راجع دروس القسم ده واعمل الامتحان تاني.'}</p>
+   ${_belowMin.length?`<p class="feedback no">${siteLang==='en'
+     ?`Not a pass yet: ${_belowMin.map(([k])=>k).join(', ')} fell below the 20% per-skill minimum, even though the total is ${pct}%. Train that skill and retake it.`
+     :`لسه مش ناجح: ${_belowMin.map(([k])=>SKILLS[k]?SKILLS[k][0]:k).join('، ')} نزلت عن حد 20% الأدنى لكل مهارة، رغم إن مجموعك ${pct}%. درّب المهارة دي واعمل الامتحان تاني.`}</p>`:''}
+   <p class="muted">${_passed?(pct>=90?'ممتاز، القسم ده بقى قوي عندك.':'ناجح! راجع الشرح تحت الأسئلة اللي غلطت فيها وكمل.'):pct>=70?'':'أقل من 70% — راجع دروس القسم ده واعمل الامتحان تاني.'}</p>
    <p><button type="button" class="btn gold" id="secNewExam">امتحان تاني</button>
    <a class="btn ghost" href="#/exams/${lv}">كل امتحانات ${lv}</a>
    <a class="btn ghost" href="#/level/${lv}">خطة المستوى</a></p></div>`;
@@ -5219,6 +5287,12 @@ function viewDashboard(){const done=Object.keys(state.done).length;
  Object.entries(state.tests).filter(([k])=>k.startsWith('sec-')).sort()
   .forEach(([k,v])=>{const[,lv,kind]=k.split('-');
    scoreRows.push([`${(SECTION_EXAMS[kind]||{}).name||'امتحان قسم'} — ${lv}`,v,`#/exams/${lv}/${kind}`])});
+ Object.entries(state.tests).filter(([k])=>k.startsWith('curr-')).sort()
+  .forEach(([k,v])=>{const[,gid,what]=k.split('-');
+   const label=what==='exam'?'امتحان الصف الكامل':what==='exam1'?'امتحان الترم الأول'
+    :what==='exam2'?'امتحان الترم الثاني':'تدريبات الوحدة '+what.slice(1);
+   scoreRows.push([`${label} — ${currGradeName(gid)}`,v,
+    `#/curricula/${gid}${what.startsWith('u')?'/'+what.slice(1):'/'+what}`])});
  const _pron=pronStats();
  if(_pron.attempts)scoreRows.push([`تصحيح النطق — أحسن نتيجة من ${_pron.attempts} محاولة`,_pron.best,'#/pronunciation']);
  Object.entries(state.tests).filter(([k])=>/^(A1|A2|B1|B2|C1|C2)-\d+$/.test(k))
@@ -5282,6 +5356,8 @@ function viewDashboard(){const done=Object.keys(state.done).length;
    if(k.startsWith('exam-'))return{label:`امتحان نهاية مستوى ${k.slice(5)}`,href:'#/exam/'+k.slice(5),v};
    if(k.startsWith('sec-')){const[,lv,kind]=k.split('-');
     return{label:`${(SECTION_EXAMS[kind]||{}).name||'امتحان قسم'} — ${lv}`,href:`#/exams/${lv}/${kind}`,v}}
+   if(k.startsWith('curr-')){const[,gid,what]=k.split('-');
+    return{label:`منهج ${currGradeName(gid)}`,href:`#/curricula/${gid}${what.startsWith('u')?'/'+what.slice(1):'/'+what}`,v}}
    const[lv,id]=k.split('-');return{label:`${lv} وحدة ${id}`,href:`#/lesson/${lv}/${id}`,v}})():null;
   /* per-unit share of the level's fixed word total (deep files lazy-load
      and are usually absent on the dashboard, which undercounted before);
@@ -5577,7 +5653,7 @@ function renderHours110(lv){lv=LEVELS.includes(lv)?lv:'A1';
 const decQ=a=>{try{return decodeURIComponent(a||'')}catch(e){return a||''}};
 function viewAbout(){main.innerHTML=`<div class="card narrow-card"><h2 class="title">عن Mafrench-Online</h2>
  <p>Mafrench-Online موقع مجاني بالكامل لتعليم الفرنسية للناطقين بالعربية: يبدأ بمستوى تمهيدي Pré-A1 من 10 وحدات (حروف ونطق وأرقام وتحية وتعارف، مبني على وصف Pre-A1 في Companion Volume 2020 ومش واحد من مستويات CEFR الستة)، وبعده المستويات الستة A1 إلى C2 وفق الإطار الأوروبي المرجعي CEFR.</p>
- <p>10 وحدات تمهيدية Pré-A1 و72 وحدة في المستويات الستة، 10878 صيغة ومدخلًا فريدًا بصوت فرنسي مولّد آليًا واضح (مش تسجيلات بشرية)، قواعد مشروحة بالعربي، حوارات وقراءة وكتابة وتحدث، تمارين بتصحيح فوري، ومكتبة 360 نص، وامتحانات محاكاة على نمط DELF وDALF.</p>
+ <p>10 وحدات تمهيدية Pré-A1 و72 وحدة في المستويات الستة، 10831 مدخلًا فريدًا بأساسه بصوت فرنسي مولّد آليًا واضح (مش تسجيلات بشرية)، قواعد مشروحة بالعربي، حوارات وقراءة وكتابة وتحدث، تمارين بتصحيح فوري، ومكتبة 360 نص، وامتحانات محاكاة على نمط DELF وDALF.</p>
  <h3 class="title">مستويات CEFR: هتقدر تعمل إيه؟</h3>
  <ul><li><strong>A1:</strong> تعرّف بنفسك وتسأل وتجاوب عن معلومات بسيطة لو اللي قدامك بيتكلم ببطء.</li>
  <li><strong>A2:</strong> تتعامل في مواقف يومية بسيطة: شراء، عيلة، شغل، وصف مكانك.</li>
@@ -6118,6 +6194,8 @@ const CURR_TRACK_META={
  'إعدادي لغات':['notebook','#0891b2','Collège — langues',[['m1','الأول الإعدادي لغات'],['m2','الثاني الإعدادي لغات'],['m3','الثالث الإعدادي لغات']]],
  'ثانوي عام وبكالوريا':['school','#7c3aed','Lycée général',[['s1','الأول الثانوي عام وبكالوريا'],['s2','الثاني الثانوي عام وبكالوريا'],['s3','الثالث الثانوي عام']]],
  'ثانوي أزهري':['dome','#047857','Lycée azhari',[['a1','الأول الثانوي أزهري'],['a2','الثاني الثانوي أزهري'],['a3','الثالث الثانوي أزهري']]]};
+function currGradeName(gid){for(const m of Object.values(CURR_TRACK_META)){
+  const g=m[3].find(x=>x[0]===gid);if(g)return g[1]}return gid}
 function currCard(c){return `<article class="level-card curr-card reveal" style="--c:${c[0]}">
  <div class="lc-head"><span class="lc-icon" aria-hidden="true">${icon(c[1])}</span>
   <div class="lc-titles"><h3><span class="lc-code">${esc(c[2])}</span> ${esc(c[3])}</h3>
@@ -6138,7 +6216,8 @@ function currGradeCardHTML(g){const m=CURR_TRACK_META[g.track],vocab=g.units.red
  t1=g.units.filter(u=>currTerm(u,g.id)===1),t2=g.units.filter(u=>currTerm(u,g.id)===2);
  return currCard([m[1],m[0],g.track,g.name,m[2],
   `${t1.length?'الترم الأول: '+t1.map(u=>esc(u.ar)).join('، ')+'. ':'الترم الأول: مفيش فرنساوي رسميًا — بيبدأ الترم الثاني. '}${t2.length?'الترم الثاني: '+t2.map(u=>esc(u.ar)).join('، ')+'.':'الترم الثاني: كتابه الرسمي لسه مش مغطى هنا.'}`,
-  [['layers',g.units.length+' وحدات بترتيب الترم · '+(t1.length&&t2.length?'ترمين':t1.length?'ترم أول فقط':'ترم تاني فقط')],['book',vocab+' كلمة بصوتها في الصف'],['trophy',t1.length&&t2.length?'امتحان لكل ترم وامتحان صف كامل':t1.length?'امتحان الترم الأول وامتحان صف كامل':'امتحان الترم الثاني وامتحان صف كامل']],
+  [['layers',g.units.length+' وحدات بترتيب الترم · '+(t1.length&&t2.length?'ترمين':t1.length?'ترم أول فقط':'ترم تاني فقط')],['book',vocab+' كلمة بصوتها في الصف'],['trophy',t1.length&&t2.length?'امتحان لكل ترم وامتحان صف كامل':t1.length?'امتحان الترم الأول وامتحان صف كامل':'امتحان الترم الثاني وامتحان صف كامل'],
+   ...(state.tests[`curr-${g.id}-exam`]!=null?[['check','أحسن نتيجة في امتحان الصف: '+state.tests[`curr-${g.id}-exam`]+'%']]:[])],
   g.units.length,g.units.length+' وحدات بترتيب الترم',
   currDetails('وحدات الصف بترتيب الترم',g.units.map(u=>`<li><a href="#/curricula/${g.id}/${u.n}">الوحدة ${u.n}: ${esc(u.ar)} — ${currTermName(currTerm(u,g.id))}</a></li>`).join('')),
   `<a class="btn gold" href="#/curricula/${g.id}">افتح منهجك</a><a class="btn ghost" href="#/curricula/${g.id}/exam">امتحان الصف</a>`])}
@@ -6153,10 +6232,14 @@ function viewCurricula(gid,unit){
   if(!units.length)return view404();
   const qs=currExamQuiz(units,grade.units,gid);
   main.innerHTML=`<section class="block curr-lesson"><p class="lib-hero-eyebrow">${icon(CURR_TRACK_META[grade.track][0])} ${esc(grade.name)}</p>
-   <h2 class="title big-title">${term?'امتحان '+currTermName(term):'امتحان الصف الكامل'}</h2><p class="muted">${qs.length} سؤال — كلمات وقواعد وقراءة وتعبيرات — من ${term?(units.length===2?'وحدتي '+currTermName(term):units.length+' وحدات '+currTermName(term)):'وحدات منهجك الـ'+units.length} (${units.map(u=>'الوحدة '+u.n+': '+esc(u.ar)).join('، ')}) مفيش تصحيح أثناء الحل — تقدر تغيّر إجابتك، والألوان والشرح بيظهروا بعد التسليم.</p><div class="exam-bar"><span id="currProgress">جاوبت 0 من ${qs.length}</span><span class="progress" role="progressbar" aria-label="تقدم الامتحان" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i id="currBar" style="width:0%"></i></span><button type="button" class="btn small gold" id="currSubmit">سلّم الامتحان</button></div>
+   <h2 class="title big-title">${term?'امتحان '+currTermName(term):'امتحان الصف الكامل'}</h2>${state.tests[`curr-${gid}-${unit}`]!=null?`<p><span class="pill">${icon('check')} أحسن نتيجة: ${state.tests[`curr-${gid}-${unit}`]}%</span></p>`:''}<p class="muted">${qs.length} سؤال — كلمات وقواعد وقراءة وتعبيرات — من ${term?(units.length===2?'وحدتي '+currTermName(term):units.length+' وحدات '+currTermName(term)):'وحدات منهجك الـ'+units.length} (${units.map(u=>'الوحدة '+u.n+': '+esc(u.ar)).join('، ')}) مفيش تصحيح أثناء الحل — تقدر تغيّر إجابتك، والألوان والشرح بيظهروا بعد التسليم.</p><div class="exam-bar"><span id="currProgress">جاوبت 0 من ${qs.length}</span><span class="progress" role="progressbar" aria-label="تقدم الامتحان" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i id="currBar" style="width:0%"></i></span><button type="button" class="btn small gold" id="currSubmit">سلّم الامتحان</button></div>
    <div id="currQuiz">${qs.map((q,i)=>exerciseHTML(q,i)).join('')}</div>
    <p class="lib-prevnext"><a class="btn ghost" href="#/curricula/${gid}">رجوع للصف</a></p></section>`;
-  const box=$('#currQuiz');const currCtl=wireExercises(box,qs,(c,t)=>{const sb=$('#currSubmit');if(sb)sb.disabled=true;box.insertAdjacentHTML('beforeend',`<div class="card"><strong>نتيجتك في ${term?'امتحان '+currTermName(term):'امتحان الصف الكامل'} — ${esc(grade.name)}: ${c}/${t} (${Math.round(c/t*100)}%)</strong><p class="muted">${c/t>=.7?'ممتاز — منهجك ثابت، راجع أخطاءك بس.':'راجع الوحدات اللي غلطت فيها وعيد الامتحان.'}</p></div>`);if(c/t>=.5)addPracticeXP(25,'لامتحان منهج '+grade.name)},
+  const box=$('#currQuiz');const currCtl=wireExercises(box,qs,(c,t)=>{const sb=$('#currSubmit');if(sb)sb.disabled=true;
+   /* curricula results persist like every other exam (state.tests
+      best, local + synced); previously they vanished on navigation */
+   const pct=Math.round(c/t*100);bestTest(`curr-${gid}-${unit}`,pct);save();
+   box.insertAdjacentHTML('beforeend',`<div class="card"><strong>نتيجتك في ${term?'امتحان '+currTermName(term):'امتحان الصف الكامل'} — ${esc(grade.name)}: ${c}/${t} (${pct}%)</strong><p class="muted">${c/t>=.7?'ممتاز — منهجك ثابت، راجع أخطاءك بس.':'راجع الوحدات اللي غلطت فيها وعيد الامتحان.'} أحسن نتيجة: ${state.tests[`curr-${gid}-${unit}`]}%</p></div>`);if(c/t>=.5)addPracticeXP(25,'لامتحان منهج '+grade.name)},
    {exam:true,onProgress:(a,t)=>{const el=$('#currProgress');if(el)el.textContent=`جاوبت ${a} من ${t}`;
     const bar=$('#currBar');if(bar){bar.style.width=Math.round(a/t*100)+'%';
      bar.parentElement.setAttribute('aria-valuenow',String(Math.round(a/t*100)))}}});
@@ -6186,7 +6269,9 @@ function viewCurricula(gid,unit){
    ${(()=>{const nx=grade.units[+unit],tm=currTerm(u,gid),lastOfTerm=!nx||currTerm(nx,gid)!==tm;
      return lastOfTerm?`<a class="btn gold" href="#/curricula/${gid}/exam${tm}">امتحان ${currTermName(tm)} ←</a>`+(nx?`<a class="btn ghost" href="#/curricula/${gid}/${+unit+1}">الترم الثاني ←</a>`:`<a class="btn ghost" href="#/curricula/${gid}/exam">امتحان الصف الكامل</a>`)
      :`<a class="btn gold" href="#/curricula/${gid}/${+unit+1}">الوحدة اللي بعدها ←</a>`})()}</p></section>`;
-  const box=$('#currQuiz');if(box)wireExercises(box,quiz,(c,t)=>{box.insertAdjacentHTML('beforeend',`<div class="card"><strong>نتيجتك في تدريبات الوحدة: ${c}/${t} (${Math.round(c/t*100)}%)</strong></div>`);if(c/t>=.5)addPracticeXP(15,'لتدريبات منهج '+grade.name)});
+  const box=$('#currQuiz');if(box)wireExercises(box,quiz,(c,t)=>{const pct=Math.round(c/t*100);
+   bestTest(`curr-${gid}-u${u.n}`,pct);save(); /* unit progress persists */
+   box.insertAdjacentHTML('beforeend',`<div class="card"><strong>نتيجتك في تدريبات الوحدة: ${c}/${t} (${pct}%)</strong><p class="muted">أحسن نتيجة: ${state.tests[`curr-${gid}-u${u.n}`]}%</p></div>`);if(c/t>=.5)addPracticeXP(15,'لتدريبات منهج '+grade.name)});
   /* round-18: curricula writing was the only writing box that lost
      the student's text on navigation — save it like lesson writing */
   const cw=$('#currWrite'),cwKey='curr-'+gid+'-'+u.n;
@@ -6204,13 +6289,15 @@ function viewCurricula(gid,unit){
    <p class="muted">${gid==='a1'?'رسميًا في البكالوريا الأزهرية \u20662026/2027\u2069: الفرنساوي (اللغة التانية) في الترم الثاني فقط وخارج المجموع، فكل وحداتك هنا في الترم الثاني، والترم الأول مفيهوش فرنساوي.':grade.units.every(u=>currTerm(u,gid)===1)?'وحدات Mafrench-Online هنا بتغطي كتاب الترم الأول الرسمي، وكتاب الترم الثاني لسه مش مغطى — التفاصيل في ملحوظة «رسميًا» تحت.':'وحدات Mafrench-Online متقسمة ترم أول وترم ثاني، ولكل ترم وحداته وامتحانه هنا — والتفاصيل الرسمية في ملحوظة «رسميًا» تحت.'}</p>${MF_CURR_NOTE(gid)?`<div class="card"><strong>رسميًا:</strong> ${esc(MF_CURR_NOTE(gid))}</div>`:''}
    ${[1,2].map(t=>{const tu=grade.units.filter(u=>currTerm(u,gid)===t);return `<h3 class="title">${icon('calendar','section-icon')} ${currTermName(t)}</h3><div class="level-grid curr-grid">${tu.map(u=>currCard([m[1],'book','وحدة '+u.n,u.ar,u.fr,
      'كلمات وقاعدة وحوار وقراءة وتدريبات وكتابة بترتيب الدرس المدرسي.',
-     [['book',u.vocab.length+' كلمة بصوتها'],['blocks',esc(u.grammar[0])],['target','تدريبات بتصحيح فوري']],
+     [['book',u.vocab.length+' كلمة بصوتها'],['blocks',esc(u.grammar[0])],['target','تدريبات بتصحيح فوري'],
+      ...(state.tests[`curr-${gid}-u${u.n}`]!=null?[['check','أحسن نتيجة: '+state.tests[`curr-${gid}-u${u.n}`]+'%']]:[])],
      4,'أربعة دروس داخل الوحدة','',`<a class="btn gold" href="#/curricula/${gid}/${u.n}">ادخل الوحدة ${u.n}</a>`,'4 دروس'])).join('')}
    ${tu.length?currCard(['#b45309','trophy','امتحان',currTermName(t),tu.length===2?'20 سؤال من وحدتي الترم':'20 سؤال من '+tu.length+' وحدات الترم',
      'امتحان وحدات '+currTermName(t)+' — كلمات وقواعد وقراءة والتصحيح والشرح بعد التسليم.',
-     [['target','20 سؤال'],['check','تصحيح بعد التسليم']],tu.length,tu.length===2?'وحدتا الترم':tu.length+' وحدات الترم','',
+     [['target','20 سؤال'],['check','تصحيح بعد التسليم'],
+      ...(state.tests[`curr-${gid}-exam${t}`]!=null?[['check','أحسن نتيجة: '+state.tests[`curr-${gid}-exam${t}`]+'%']]:[])],tu.length,tu.length===2?'وحدتا الترم':tu.length+' وحدات الترم','',
      `<a class="btn gold" href="#/curricula/${gid}/exam${t}">ابدأ الامتحان</a>`,tu.length===2?'وحدتان':tu.length+' وحدات']):t===1?'<div class="card"><strong>الترم الأول: مفيش فرنساوي رسميًا</strong><p class="muted">في البكالوريا الأزهرية \u20662026/2027\u2069 اللغة التانية بتتدرس في الترم الثاني فقط، فابدأ من وحدات الترم الثاني تحت.</p></div>':'<div class="card"><strong>الترم الثاني: كتابه الرسمي لسه مش مغطى هنا</strong><p class="muted">وحدات Mafrench-Online في الصف ده بتغطي كتاب الترم الأول الرسمي بس، فخلّصها وامتحنها، وكتاب الترم الثاني هيتضاف لما يبقى متاح.</p></div>'}</div>`}).join('')}
-   <p class="lib-prevnext"><a class="btn gold" href="#/curricula/${gid}/exam">امتحان الصف الكامل ←</a></p></section>`;animateIn();return}
+   <p class="lib-prevnext"><a class="btn gold" href="#/curricula/${gid}/exam">امتحان الصف الكامل ←</a>${state.tests[`curr-${gid}-exam`]!=null?` <span class="pill">${icon('check')} أحسن نتيجة: ${state.tests[`curr-${gid}-exam`]}%</span>`:''}</p></section>`;animateIn();return}
  const tracks=[...new Set(data.map(g=>g.track))];
  main.innerHTML=`<section class="lib-home reveal">
    <img src="assets/photos/study.webp" srcset="assets/photos/study-480.webp 480w, assets/photos/study-sm.webp 800w, assets/photos/study.webp 1600w" sizes="(max-width:820px) 100vw,(min-width:1240px) 597px,55vw" alt="طالب يذاكر" width="1600" height="1202" fetchpriority="high" decoding="async">
@@ -6643,7 +6730,8 @@ function sampleExercises(u){const v=u.vocab,w=n=>v.find(x=>x.base===n);
  ex.push({type:'input',q:'اكتب بالفرنساوي كلمة معناها «السكر» (من غير أداة):',accept:['sucre','le sucre'],why:'الإجابة: le sucre /sykʁ/.'});
  ex.push({type:'input',q:'كمّل: <span class="fr" lang="fr">Tu ___ français ? (parler)</span> — اكتب صيغة الفعل بس:',accept:['parles'],why:'مع tu النهاية -es: tu parles.'});
  return ex}
-function lessonExercises(lv,u){if(u.bespokeExercises)return u.bespokeExercises;
+function lessonExercises(lv,u){if(u.bespokeExercises)return rebalanceLongest(u.bespokeExercises,
+  D[lv].units.flatMap(x=>x.bespokeExercises||[])); /* C1/C2 authored longest-bias */
  return (lv==='A1'&&u.id===1)?sampleExercises(u):generatedLessonExercises(lv,u)}
 function grammarExplainerHTML(){const verbs={parler:'parl',manger:'mang',regarder:'regard',écouter:'écout'};
  const ends=[['je','e'],['tu','es'],['il / elle','e'],['nous','ons'],['vous','ez'],['ils / elles','ent']];
