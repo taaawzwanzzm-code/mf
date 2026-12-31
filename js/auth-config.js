@@ -1,4 +1,4 @@
-/* Mafrench Firebase config — dedicated Mafrench project (free Spark plan).
+/* Mafrench-Online Firebase config — dedicated Mafrench-Online project (free Spark plan).
    Web apiKey is a public project identifier, not a secret; access is
    controlled by Firebase Auth + Firestore rules (see firestore.rules). */
 window.MF_FIREBASE = {
@@ -9,7 +9,7 @@ window.MF_FIREBASE = {
      domain + OAuth redirect URI for this project (verified). */
   authDomain: "mf-french.pages.dev",
   /* Public OAuth web client id (not a secret): Google Identity
-     Services renders the account-chooser box directly on Mafrench. */
+     Services renders the account-chooser box directly on Mafrench-Online. */
   googleClientId: "586935338629-8k661e4bis3905ijc3oo604939cegj1e.apps.googleusercontent.com",
   projectId: "mf-french",
   storageBucket: "mf-french.firebasestorage.app",

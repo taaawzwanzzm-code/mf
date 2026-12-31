@@ -19,7 +19,7 @@ function mfAnalyticsPage(){
   return {
     page_location:location.origin+location.pathname+'#/'+route,
     page_path:location.pathname+'#/'+route,
-    page_title:'Mafrench — '+route
+    page_title:'Mafrench-Online — '+route
   };
 }
 gtag('js',new Date());

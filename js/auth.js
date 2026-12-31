@@ -1,4 +1,4 @@
-/* Mafrench Google sign-in — Stage 48, hardened Stage 52.
+/* Mafrench-Online Google sign-in — Stage 48, hardened Stage 52.
    Ready patterns (namethatui): modal dialog, social sign-in button,
    avatar chip, dropdown menu. Firebase Auth (free tier) is lazy-loaded
    only when the user opens login, so first paint/speed are untouched.
@@ -215,7 +215,7 @@ function boot(){
     if(getFlag('mf.authRedirect')){
       flag('mf.authRedirect',null);
       m[1].getRedirectResult(authMod.auth).then(r=>{
-        if(r&&r.user){applyAuthUser(r.user);closeModal();toast('أهلًا بيك في Mafrench')}
+        if(r&&r.user){applyAuthUser(r.user);closeModal();toast('أهلًا بيك في Mafrench-Online')}
       }).catch(authError);
     }
     return authMod;
@@ -505,7 +505,7 @@ function syncProgress(){
 
 /* Stage 135: Google Identity Services — the official Google button
    opens the account-chooser box directly (accounts.google.com popup)
-   over Mafrench; the returned ID token signs into Firebase via
+   over Mafrench-Online; the returned ID token signs into Firebase via
    signInWithCredential. No Firebase handler page is ever shown.
    If GIS cannot load/render (offline, in-app webview), the custom
    button stays and uses signInWithPopup on our own authDomain. */
@@ -517,7 +517,7 @@ function gisCredential(resp){
     return m.a.signInWithCredential(m.auth,cred);
   }).then(r=>{
     if(r&&r.user)applyAuthUser(r.user);
-    closeModal();toast('أهلًا بيك في Mafrench');
+    closeModal();toast('أهلًا بيك في Mafrench-Online');
     setTimeout(()=>{var chip=$('#authSlot .user-chip');if(chip)chip.focus()},350);
   }).catch(authError);
 }
@@ -580,7 +580,7 @@ function signIn(){
   var attempt=authMod?popupSignIn(authMod):boot().then(popupSignIn);
   attempt.then(r=>{
     if(r&&r.user)applyAuthUser(r.user);
-    closeModal();toast('أهلًا بيك في Mafrench');
+    closeModal();toast('أهلًا بيك في Mafrench-Online');
     setTimeout(()=>{var chip=$('#authSlot .user-chip');if(chip)chip.focus()},350);
   }).catch(e=>{
     if(e&&(e.code==='auth/popup-blocked'||e.code==='auth/operation-not-supported-in-this-environment')){
@@ -659,7 +659,7 @@ function render(){
      the site; guests keep the plain welcome. */
   var wh=document.querySelector('.phero h1');
   if(wh){var wn=user?displayName():(getFlag('mf.signedIn')==='1'?(getFlag('mf.displayName')||''):'');
-    var enW=getFlag('mf.sitelang')==='\"en\"',brand='<span class="phero-brand" dir="ltr">Mafrench</span>'; /* stage296: keep English welcome English */
+    var enW=getFlag('mf.sitelang')==='\"en\"',brand='<span class="phero-brand" dir="ltr">Mafrench-Online</span>'; /* stage296: keep English welcome English */
     wh.innerHTML=(enW?(wn?'Welcome, '+esc(wn)+',<br>to ':'Welcome to '):(wn?'مرحبًا بك '+esc(wn)+'<br>في ':'مرحبًا بك في '))
       +brand+(enW?(wn?' — learn French':'<br>learn French'):(wn?' لتعلم اللغة الفرنسية':'<br>لتعلم اللغة الفرنسية'));}
 }
@@ -928,7 +928,7 @@ function deleteAccount(){
     publicProfile=null;verifyStatus=null;user=null;
     deletingAccount=false;_renderSig='';render();
     try{window.dispatchEvent(new CustomEvent('mf:state-synced'))}catch(e){}
-    toast('اتحذف حسابك وبياناتك من Mafrench');
+    toast('اتحذف حسابك وبياناتك من Mafrench-Online');
     return true;
   }).catch(e=>{deletingAccount=false;
     if(gone&&e)e.partial=true;throw e});
@@ -950,7 +950,7 @@ function fetchPublicProfile(uid){
       var d=snap.data()||{};
       /* Public view: name + photo + badge ONLY. Email never leaves owner doc. */
       var pubVerified=!!d.verified||!!d.developer;
-      return {name:d.name||'طالب Mafrench',
+      return {name:d.name||'طالب Mafrench-Online',
         photo:pubVerified?(d.photo||''):
           (/^https:\/\/[a-z0-9-]+\.googleusercontent\.com\//.test(d.photo||'')?d.photo:''),
         bio:pubVerified?(d.bio||''):'',verified:!!d.verified,developer:!!d.developer};
