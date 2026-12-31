@@ -1,5 +1,5 @@
 'use strict';
-const MF_BUILD=386;
+const MF_BUILD=387;
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 {const b=$('#buildNumber');if(b)b.textContent='رقم النسخة · Build '+MF_BUILD}
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -6028,6 +6028,7 @@ function viewCredits(){main.innerHTML=`<div class="card narrow-card credits-card
  <tr><td>خط Cairo</td><td>Google Fonts</td><td>SIL Open Font License</td></tr>
  <tr><td>خطا Fraunces وInter</td><td>Google Fonts</td><td>SIL Open Font License</td></tr>
  <tr><td>صور باريس والمكتبة والمذاكرة</td><td>Unsplash (images.unsplash.com) — صور حقيقية لمصورين مستقلين</td><td>Unsplash License (استخدام مجاني)</td></tr>
+ <tr><td>نمط واجهة القاموس الصغير في الصفحة الرئيسية (شريط لغتين وتبديل وبحث فوري وبطاقة نتيجة)</td><td>نمط قوالب تطبيقات قاموس مفتوحة المصدر، متكيّف مع هوية MF من غير نسخ كود — مثال مرجعي: <a href="https://github.com/Mechres/dictionary_app" target="_blank" rel="noopener">Mechres/dictionary_app</a></td><td>MIT (النمط المرجعي)</td></tr>
  <tr><td>الشعار والأيقونات</td><td>شعار أصلي للموقع، وأيقونات SVG مرسومة للموقع</td><td>أصلي</td></tr>
  </tbody></table><p class="muted">العناصر دي مستخدمة بتراخيصها المذكورة فوق. لا توجد واجهات برمجة مدفوعة؛ الخدمات الخارجية المجانية مذكورة فوق وفي صفحة الخصوصية.</p></div>`}
 function viewCulture(lv){const cur=LEVELS.includes(lv)?lv:(state.placement||'A1');
@@ -7609,6 +7610,109 @@ function viewPreA1Exam(){const us=prea1Units();
    <a class="btn ghost" href="#/prea1/exam">أعد الامتحان</a></p></div>`;
   $('#prea1ExamResult').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})}}
 
+/* Stage387: compact dictionary directly under the welcome card.
+   Pattern adapted (no code copied) from ready open-source dictionary
+   apps (MIT): language-pair bar with swap, instant search field,
+   compact result rows with phonetics + pronunciation audio. */
+function homeDictHTML(){
+ const en=siteLang==='en';
+ const from=en?'English':'العربية',to=en?'French':'الفرنسية';
+ return `<section class="home-dict" aria-label="${en?'Dictionary':'القاموس'}">
+  <div class="home-dict-head">
+   <span class="home-dict-icon" aria-hidden="true">${icon('book')}</span>
+   <div class="home-dict-titles"><h2>${en?'Dictionary':'القاموس'}</h2>
+   <p>${en?'English ↔ French, with pronunciation':'عربي ↔ فرنسي، بالنطق والصوت'}</p></div>
+   <a class="home-dict-full" href="#/vocab">${en?'Full dictionary':'القاموس الكامل'} ${en?'→':'←'}</a>
+  </div>
+  <div class="home-dict-pair" role="group" aria-label="${en?'Translation direction':'اتجاه الترجمة'}">
+   <span class="home-dict-lang" id="hdFrom">${from}</span>
+   <button type="button" class="home-dict-swap" id="hdSwap" aria-label="${en?'Swap languages':'بدّل اللغتين'}" title="${en?'Swap languages':'بدّل اللغتين'}">${icon('repeat')}</button>
+   <span class="home-dict-lang" id="hdTo">${to}</span>
+  </div>
+  <form class="home-dict-form" id="hdForm" role="search">
+   <span class="home-dict-search-icon" aria-hidden="true">${icon('search')}</span>
+   <input id="hdQ" type="search" maxlength="60" autocomplete="off" enterkeyhint="search"
+    placeholder="${en?'Type a word… e.g. coffee or café':'اكتب كلمة… مثال: قهوة أو café'}"
+    aria-label="${en?'Search the dictionary':'ابحث في القاموس'}">
+   <button type="submit" class="home-dict-go">${en?'Search':'ابحث'}</button>
+  </form>
+  <div class="home-dict-examples" aria-label="${en?'Examples':'أمثلة'}">${(en?['coffee','café','house','merci']:['قهوة','café','مدرسة','merci']).map(q=>`<button type="button" class="chip" data-hd-q="${q}">${q}</button>`).join('')}</div>
+  <div class="home-dict-out" id="hdOut" aria-live="polite"></div>
+ </section>`}
+function wireHomeDict(){
+ const input=$('#hdQ'),out=$('#hdOut'),form=$('#hdForm');
+ if(!input||!out||!form)return;
+ const en=siteLang==='en';
+ let flipped=false,token=0,deb=null,loading=null;
+ const pair=()=>{const a=en?'English':'العربية',b=en?'French':'الفرنسية';
+  $('#hdFrom').textContent=flipped?b:a;$('#hdTo').textContent=flipped?a:b;
+  input.placeholder=flipped
+   ?(en?'Type a French word… e.g. café':'اكتب كلمة فرنسية… مثال: café')
+   :(en?'Type an English word… e.g. coffee':'اكتب كلمة عربية… مثال: قهوة')};
+ const meaning=w=>{
+  if(!en)return w.ar;
+  const seg=(w._enSeg||[])[0];
+  const t=enM(w.ar);
+  return t&&!/[؀-ۿ]/.test(t)?t:(seg?seg.replace(/^./,c=>c.toUpperCase()):w.ar)};
+ const row=w=>`<article class="home-dict-row">
+   <div class="home-dict-word"><span class="fr" lang="fr">${esc(frOf(w))}</span>
+   ${genderOf(w)&&genderOf(w)!=='—'?`<span class="home-dict-gender">${esc(en?({'مذكر':'m.','مؤنث':'f.','مذكر/مؤنث':'m./f.','جمع مذكر':'m. pl.','جمع مؤنث':'f. pl.'}[genderOf(w)]||genderOf(w)):genderOf(w))}</span>`:''}
+   ${w.ipa?`<span class="home-dict-ipa fr" lang="fr">${esc(ipaOf(w))}</span>`:''}
+   <span class="pill">${esc(w.lv||'')}</span></div>
+   <p class="home-dict-meaning" ${en?'lang="en" dir="ltr"':''}>${esc(meaning(w))}</p>
+   <div class="home-dict-audio">${speakBtn(w.base||w.fr,w.audio||'')}</div>
+  </article>`;
+ const bigRow=r=>{const g=window.MF_AR_GLOSSES;
+   let ar='';if(g){for(const k of[r.form,r.lemma]){const e=k&&g[k.toLowerCase().trim()];
+     if(e){const v=e.n||e.v||e.a||e.r||e.x;if(v&&v.length){ar=v.join('، ');break}}}}
+   const mean=en?(r.glossClean||''):(ar||r.glossClean||'');
+   return `<article class="home-dict-row">
+   <div class="home-dict-word"><span class="fr" lang="fr">${esc(r.form)}</span>
+   ${r.pos?`<span class="home-dict-gender">${esc(en?r.pos:(BIG_POS_AR[r.pos]||r.pos))}</span>`:''}
+   ${r.ipa?`<span class="home-dict-ipa fr" lang="fr">${esc(r.ipa)}</span>`:''}</div>
+   ${mean?`<p class="home-dict-meaning" dir="auto">${esc(mean)}</p>`:`<p class="home-dict-meaning muted">${en?'No English meaning yet':'لا يوجد معنى عربي بعد'}</p>`}
+   <div class="home-dict-audio">${speakBtn(r.form)}</div></article>`};
+ const ensure=()=>loading||(loading=Promise.all([
+   dictDataReady()?Promise.resolve(true):ensureDictData(),
+   loadLazy('argloss'),
+   en?ensureEnDict():Promise.resolve(true)]).catch(()=>false));
+ const run=async()=>{
+  const q=input.value.trim(),my=++token;
+  if(!q){out.innerHTML='';return}
+  out.innerHTML=`<p class="home-dict-note">${en?'Searching…':'بيدوّر…'}</p>`;
+  await ensure();
+  if(my!==token||!out.isConnected)return;
+  /* English query in Arabic mode may need the English meanings once */
+  if(!en&&/[a-z]/i.test(q)&&!/[؀-ۿ]/.test(q)&&!enDict()){
+   const first=dictSearch(q,'');
+   if((first.top||0)<80){await ensureEnDict();
+    if(my!==token||!out.isConnected)return}}
+  const{words,phrases}=dictSearch(q,'');
+  const seen=new Set(),rows=[];
+  for(const w of[...words,...phrases]){
+   const k=foldFr(w.fr)+'|'+foldAr(w.ar||'');
+   if(seen.has(k))continue;seen.add(k);rows.push(w);
+   if(rows.length>=5)break}
+  let html=rows.map(row).join('');
+  if(!rows.length&&/[a-zà-ÿ]/i.test(q)&&!/[؀-ۿ]/.test(q)){
+   try{const big=await bigDictSearch(q);
+    if(my!==token||!out.isConnected)return;
+    if(big&&big.rows.length){
+     const have=new Set(rows.map(w=>foldFr(w.base||w.fr)));
+     html+=big.rows.filter(r=>!have.has(foldFr(r.form))).slice(0,3).map(bigRow).join('')}}catch(e){}}
+  if(!html){const sug=dictSuggest(q);
+   html=`<p class="home-dict-note">${en?'No results for “'+esc(q)+'”.':'مفيش نتائج عن «'+esc(q)+'».'}${sug.length?(en?' Did you mean: ':' قصدك: ')+sug.map(x=>`<button type="button" class="chip" data-hd-q="${esc(x)}">${esc(x)}</button>`).join(' '):''}</p>`}
+  else html+=`<p class="home-dict-more"><a href="#/vocab/${encodeURIComponent(q)}">${en?'More results in the full dictionary →':'نتائج أكتر في القاموس الكامل ←'}</a></p>`;
+  out.innerHTML=html;
+  out.querySelectorAll('[data-hd-q]').forEach(b=>b.onclick=()=>{input.value=b.dataset.hdQ;run()})};
+ $('#hdSwap').onclick=()=>{flipped=!flipped;pair();input.focus();if(input.value.trim())run()};
+ form.onsubmit=e=>{e.preventDefault();clearTimeout(deb);run()};
+ input.addEventListener('focus',ensure,{once:true});
+ input.oninput=()=>{clearTimeout(deb);deb=setTimeout(run,160)};
+ $$('.home-dict-examples [data-hd-q]').forEach(b=>b.onclick=()=>{
+  input.value=b.dataset.hdQ;run();input.focus()});
+ pair()}
+
 function viewHome(){const done=Object.keys(state.done).length;
  const nxt=nextUnit(),streak=currentStreak();
  const returning=!!(done||state.placement||state.xp>0||streak);
@@ -7626,6 +7730,7 @@ function viewHome(){const done=Object.keys(state.done).length;
    <p class="phero-sub">${enHome?'A complete curriculum based on the European CEFR framework.':'منهج كامل على إطار CEFR الأوروبي.'}</p>
   </div>
  </section>
+ ${homeDictHTML()}
  <section class="block">
    <h2 class="title big-title">${icon('layers','section-icon')} المستويات من التمهيدي لحد C2</h2>
    <div class="level-grid home-levels">${prea1CardHTML()}${LEVELS.map(lv=>levelCardHTML(lv)).join('')}</div>
@@ -7656,4 +7761,4 @@ function viewHome(){const done=Object.keys(state.done).length;
      .map(t=>`<a class="tool reveal" href="${t[0]}"><span class="tool-icon">${icon(t[3])}</span><h3>${t[1]}</h3><p>${t[2]}</p><span class="text-link">افتح ←</span></a>`).join('')}
   </div></section>
 `;
- animateIn()}
+ wireHomeDict();animateIn()}
