@@ -1,5 +1,5 @@
 'use strict';
-const MF_BUILD=429;
+const MF_BUILD=430;
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 {const b=$('#buildNumber');if(b)b.textContent='رقم النسخة · Build '+MF_BUILD}
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -7305,8 +7305,8 @@ function viewCafe(cat,level){
  main.innerHTML=`<section class="cafe-hero">
   <p class="cafe-eyebrow">${en?'☕ French Coffee':'☕ قهوة فرنساوي'}</p>
   <h2>${en?'Watch and listen inside Mafrench':'اتفرج واسمع من جوه Mafrench'}</h2>
-  <p>${en?'120 videos organised by level and category: 85% real teachers speaking on camera and 15% motion graphics. Tap any card and it plays in its place, with fullscreen and speed controls, without leaving the site.':'120 فيديو مرتبين حسب المستوى والتصنيف: 85% مدرسين حقيقيين بيتكلموا قدام الكاميرا و15% موشن جرافيك. دوس على أي كارت وهيشتغل في مكانه، مع تكبير الشاشة والتحكم في السرعة، من غير ما تخرج من الموقع.'}</p>
-  <p class="cafe-count">${cafeVideos().length} ${en?'videos':'فيديو'} · A1–C1 · ${en?'85% real people':'85% أشخاص حقيقية'}</p></section>
+  <p>${en?'97 videos organised by level and category, all real teachers speaking on camera, selected without background music. Tap any card and it plays in its place; speed and fullscreen are in the player settings gear, without leaving the site.':'97 فيديو مرتبين حسب المستوى والتصنيف، كلهم مدرسين حقيقيين بيتكلموا قدام الكاميرا ومختارين من غير موسيقى خلفية. دوس على أي كارت وهيشتغل في مكانه، والسرعة والتكبير من ترس إعدادات المشغل نفسه، من غير ما تخرج من الموقع.'}</p>
+  <p class="cafe-count">${cafeVideos().length} ${en?'videos':'فيديو'} · A1–C1 · ${en?'100% real people':'100% أشخاص حقيقية'}</p></section>
  <nav class="filter-pills cafe-pills" aria-label="${en?'Levels':'المستويات'}"><a class="btn small ${lv==='all'?'gold':'ghost'}" href="${href(cur,'all')}">${en?'All levels':'كل المستويات'}</a>${CAFE_LEVELS.map(L=>`<a class="btn small ${L===lv?'gold':'ghost'}" dir="ltr" href="${href(cur,L)}" ${L===lv?'aria-current="page"':''}>${L}</a>`).join('')}</nav>
  <nav class="filter-pills cafe-pills" aria-label="${en?'Categories':'التصنيفات'}">${CAFE_CATS.map(c=>`<a class="btn small ${c[0]===cur?'gold':'ghost'}" href="${href(c[0],lv)}" ${c[0]===cur?'aria-current="page"':''}>${en?c[2]:c[1]}</a>`).join('')}</nav>
  <p class="cafe-search"><input id="cafeQ" type="search" inputmode="search" placeholder="${en?'Search videos…':'دوّر في الفيديوهات…'}" aria-label="${en?'Search videos':'بحث في الفيديوهات'}"></p>
@@ -7315,24 +7315,20 @@ function viewCafe(cat,level){
  const render=()=>{const part=current.slice(0,shown);$('#cafeList').innerHTML=part.length?grouped(part):`<p class="muted">${en?'No videos match your search.':'مفيش فيديوهات مطابقة لبحثك.'}</p>`;const more=$('#cafeMore');more.hidden=shown>=current.length;more.textContent=en?`Show more (${current.length-shown} left)`:`عرض المزيد (${current.length-shown} باقي)`};render();
  $('#cafeMore').addEventListener('click',()=>{shown+=24;render()});
  const play=(v,btn)=>{if(!v||!btn)return;
-  /* Stage424/426: plays in place inside the tapped card, like the
-     platforms — fresh iframe inside the tap, www.youtube.com
-     (nocookie asked some phones to sign in), playsinline.
-     Stage426: fullscreen + playback-speed controls under the
-     player, sent to the official embed via postMessage
-     (enablejsapi=1), so nothing leaves the site. */
-  const wrap=document.createElement('div');wrap.className='cafe-player-wrap';
+  /* Stage430: ONE player at a time — opening a video restores every
+     other playing card to its thumbnail, which removes its iframe
+     and stops its sound, so two videos never play together.
+     No custom speed/fullscreen bar: mo asked for YouTube's own
+     settings exactly, so the official embed keeps its native
+     controls (gear = playback speed, fullscreen button) and it
+     all stays inside the site, never opening youtube.com. */
+  document.querySelectorAll('.cafe-player-wrap').forEach(w=>{if(w._thumb)w.replaceWith(w._thumb);else w.remove()});
+  const wrap=document.createElement('div');wrap.className='cafe-player-wrap';wrap._thumb=btn;
   const fr=document.createElement('iframe');
   fr.title=v[2];fr.allow='accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share; fullscreen';
   fr.allowFullscreen=true;fr.referrerPolicy='strict-origin-when-cross-origin';fr.className='cafe-inline';
-  fr.src='https://www.youtube.com/embed/'+v[0]+'?autoplay=1&playsinline=1&rel=0&modestbranding=1&enablejsapi=1&hl='+(en?'en':'ar')+'&origin='+encodeURIComponent(location.origin);
-  const bar=document.createElement('div');bar.className='cafe-controls';bar.dir='ltr';
-  bar.innerHTML='<button type="button" class="cafe-ctl" data-rate="0.75">0.75×</button><button type="button" class="cafe-ctl on" data-rate="1">1×</button><button type="button" class="cafe-ctl" data-rate="1.25">1.25×</button><button type="button" class="cafe-ctl" data-rate="1.5">1.5×</button><button type="button" class="cafe-ctl cafe-fs" aria-label="'+(en?'Fullscreen':'تكبير الشاشة')+'">⛶ '+(en?'Fullscreen':'تكبير')+'</button>';
-  bar.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
-   if(b.classList.contains('cafe-fs')){const t=wrap.requestFullscreen?wrap:fr;const r=t.requestFullscreen&&t.requestFullscreen();if(r&&r.catch)r.catch(()=>{});return}
-   bar.querySelectorAll('[data-rate]').forEach(x=>x.classList.toggle('on',x===b));
-   try{fr.contentWindow.postMessage(JSON.stringify({event:'command',func:'setPlaybackRate',args:[parseFloat(b.dataset.rate)]}),'https://www.youtube.com')}catch(err){}});
-  wrap.append(fr,bar);btn.replaceWith(wrap);wrap.scrollIntoView({behavior:'auto',block:'nearest'})};
+  fr.src='https://www.youtube.com/embed/'+v[0]+'?autoplay=1&playsinline=1&rel=0&hl='+(en?'en':'ar')+'&origin='+encodeURIComponent(location.origin);
+  wrap.append(fr);btn.replaceWith(wrap);wrap.scrollIntoView({behavior:'auto',block:'nearest'})};
  $('#cafeList').addEventListener('click',e=>{const b=e.target.closest('[data-cafe]');if(b)play(cafeVideos().find(x=>x[0]===b.dataset.cafe),b)});
  $('#cafeQ').addEventListener('input',e=>{const q=e.target.value.trim().toLowerCase();
   current=list.filter(v=>!q||(v[1]+' '+v[2]+' '+v[4]).toLowerCase().includes(q));shown=24;render()})}
@@ -7382,7 +7378,7 @@ function viewHome(){const done=Object.keys(state.done).length;
   <div class="lib-home-in">
    <h2 class="lib-hero-eyebrow">☕ ${enHome?'French Coffee':'قهوة فرنساوي'}</h2>
    <p class="lib-home-title">${enHome?'Podcasts and conversations to watch here':'بودكاست ومحادثات تتفرج عليها هنا'}</p>
-   <p>${enHome?'120 selected French videos — 85% real teachers on camera and 15% motion graphics, playing inside the site.':'120 فيديو فرنساوي مختار: 85% مدرسين حقيقيين قدام الكاميرا و15% موشن جرافيك، وبيشتغلوا جوه الموقع.'}</p>
+   <p>${enHome?'97 selected French videos — all real teachers on camera, without background music, playing inside the site.':'97 فيديو فرنساوي مختار: كلهم مدرسين حقيقيين قدام الكاميرا ومن غير موسيقى خلفية، وبيشتغلوا جوه الموقع.'}</p>
    <div class="hero-cta"><a class="btn gold big" href="#/cafe">${enHome?'Enter French Coffee':'ادخل قهوة فرنساوي'}</a></div>
   </div>
  </section>

@@ -2487,9 +2487,3 @@ html[lang=en] .tool-cta-arrow{transform:scaleX(-1)}
 .cafe-level{display:flex;align-items:center;gap:.6rem;margin:1.4rem 0 .2rem;font-size:1.25rem}.cafe-level span{font-size:.85rem;color:var(--muted);font-weight:700}.cafe-retry{display:flex;align-items:center;gap:.7rem;flex-wrap:wrap;margin:.4rem 0 0}
 .cafe-kind{position:absolute;inset-inline-end:.6rem;bottom:.6rem;background:rgba(255,255,255,.92);color:#0b1e3a;border-radius:99px;padding:.15rem .6rem;font-weight:800;font-size:.8rem}
 .cafe-player-wrap{background:#000}
-.cafe-controls{display:flex;gap:.4rem;flex-wrap:wrap;align-items:center;padding:.5rem;background:#0b1e3a}
-.cafe-ctl{min-height:44px;padding:.35rem .8rem;border-radius:99px;border:1px solid rgba(255,255,255,.35);background:transparent;color:#fff;font:inherit;font-weight:800;cursor:pointer}
-.cafe-ctl.on{background:#f5c86b;color:#0b1e3a;border-color:#f5c86b}
-.cafe-fs{margin-inline-start:auto}
-.cafe-player-wrap:fullscreen{display:flex;flex-direction:column;justify-content:center;background:#000}
-.cafe-player-wrap:fullscreen .cafe-inline{flex:1;min-height:0}

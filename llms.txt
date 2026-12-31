@@ -10,7 +10,7 @@
 - C2: https://mafrench-online.pages.dev/learn-french-c2/
 - Grammar: https://mafrench-online.pages.dev/french-grammar/
 - Library (480 texts): https://mafrench-online.pages.dev/french-library/
-- French Café (120 videos/podcasts A1-C1): https://mafrench-online.pages.dev/french-cafe/
+- French Café (97 videos/podcasts A1-C1, real teachers, no background music): https://mafrench-online.pages.dev/french-cafe/
 - Pronunciation: https://mafrench-online.pages.dev/french-pronunciation/
 - DELF/DALF prep: https://mafrench-online.pages.dev/delf-dalf/
 Note: Pré-A1 is based on the CEFR Companion Volume Pre-A1 description; exams are training simulations, not official DELF/DALF certification.
