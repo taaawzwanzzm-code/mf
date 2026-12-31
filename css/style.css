@@ -2459,4 +2459,9 @@ main>p>a[href="#/prea1"]{display:inline-flex;align-items:center;min-height:44px}
 .story-tile .btn{border-radius:999px}
 .catch-logo{display:inline-flex;align-items:center;justify-content:center;width:52px;height:52px;flex:0 0 52px;border-radius:16px;background:#0a1026;color:#f3c94f;border:2px solid rgba(201,162,39,.8);}
 .catch-logo .icon{width:30px;height:30px}
-@media(max-width:640px){.story-tile{grid-column:span 2;min-height:240px}.story-tile-body{max-width:80%}}
+/* Stage 378: story tile spans 2 — grid must declare both columns on
+   mobile, else an implicit narrow column squeezes sibling cards into
+   vertical letter-per-line strips (phone screenshot). */
+.tools.bento-grid .tool{min-width:0}
+.story-tile{grid-column:span 2}
+@media(max-width:640px){.tools.bento-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:.8rem}.story-tile{min-height:240px}.story-tile-body{max-width:80%}}
