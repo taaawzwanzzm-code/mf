@@ -2444,3 +2444,21 @@ html.install-expected[data-route=home] main{padding-top:clamp(1.1rem,3vw,2.2rem)
 
 /* Stage398 hang fix: no expensive blur/reveal motion on touch devices */
 @media(pointer:coarse){.topbar,.btn.glass{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}.topbar{background:var(--surface)}.reveal,.reveal.shown{opacity:1!important;transform:none!important;transition:none!important;transition-delay:0ms!important}}
+
+/* Stage399: welcome card = owner's sent design (Eiffel left, navy/gold,
+   French ribbon, sparkle), static/fast, no user name. */
+.phero{align-items:center;min-height:clamp(350px,36vw,560px);border:1px solid rgb(243 201 107/.45);background:radial-gradient(circle at 88% 12%,rgb(243 201 107/.28),transparent 34%),radial-gradient(circle at 96% 88%,rgb(56 120 220/.35),transparent 42%),linear-gradient(90deg,#17457f,#071a42 62%,#05122e);box-shadow:0 18px 44px rgb(5 12 32/.30),inset 0 0 0 1px rgb(255 255 255/.18);animation:none}
+.phero-img{left:0;right:auto;top:0;width:min(54%,620px);height:100%;object-fit:cover;object-position:50% 45%;z-index:0;animation:none;will-change:auto;transform:none;-webkit-mask-image:linear-gradient(90deg,#000 70%,transparent 100%);mask-image:linear-gradient(90deg,#000 70%,transparent 100%)}
+.phero-shade{z-index:1;background:linear-gradient(90deg,transparent 34%,rgb(7 24 58/.45) 58%,rgb(5 16 43/.88) 84%)}
+.phero::before{content:"";position:absolute;z-index:3;top:0;inset-inline-start:2.2rem;width:34px;height:66px;padding:0;border:0;border-radius:0;background:linear-gradient(90deg,#2456a6 0 33%,#fff 33% 66%,#d93a3a 66% 100%);clip-path:polygon(0 0,100% 0,100% 100%,50% 82%,0 100%);box-shadow:none}
+.phero::after{content:"\2726";position:absolute;z-index:2;top:11%;inset-inline-end:47%;color:#f6d488;font-size:1.7rem;line-height:1;text-shadow:0 0 18px rgb(243 201 107/.8)}
+.phero-in{position:relative;z-index:2;width:min(64%,720px);max-width:none;margin:0;margin-inline-end:auto;padding:clamp(1.4rem,4vw,3rem);background:none;border:0;border-radius:0;animation:none}
+.phero-in::before{content:none}
+.phero h1{font-size:clamp(1.7rem,1.2rem + 2vw,2.6rem);line-height:1.5;margin:0 0 .8rem;text-shadow:0 3px 18px rgb(0 0 0/.45);animation:none}
+.phero-brand{font-size:1.42em;font-weight:900;color:#f3c96b;background:linear-gradient(180deg,#ffeec0,#eebd5f 70%,#d99a2b);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;text-shadow:none;animation:none}
+.phero-sub{font-size:clamp(1rem,.92rem + .5vw,1.25rem);line-height:1.8;color:#eef2fb;margin:0;max-width:none;animation:none}
+html[lang=en] .phero{background:radial-gradient(circle at 12% 12%,rgb(243 201 107/.28),transparent 34%),linear-gradient(270deg,#17457f,#071a42 62%,#05122e)}
+html[lang=en] .phero-img{left:auto;right:0;transform:scaleX(-1)}
+html[lang=en] .phero-shade{background:linear-gradient(270deg,transparent 34%,rgb(7 24 58/.45) 58%,rgb(5 16 43/.88) 84%)}
+@media(max-width:700px){.phero{min-height:390px}.phero-img{width:60%}.phero-in{width:74%;padding:2.8rem 1.1rem 1.4rem}.phero h1{font-size:1.55rem}.phero::before{inset-inline-start:1rem;width:26px;height:52px}.phero::after{font-size:1.2rem;inset-inline-end:52%}}
+@media(max-width:360px){.phero-in{width:78%}.phero h1{font-size:1.42rem}}
