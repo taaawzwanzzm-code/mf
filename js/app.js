@@ -1,5 +1,5 @@
 'use strict';
-const MF_BUILD=426;
+const MF_BUILD=427;
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 {const b=$('#buildNumber');if(b)b.textContent='رقم النسخة · Build '+MF_BUILD}
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -6445,7 +6445,27 @@ const CAFE_VIDEOS=[
 ["8_uo64CEECY","موشن محادثة: التسوق بسهولة","Faire ses courses","conv","A1–A2","motion"],
 ["bvxH9_RIsX4","موشن: 40 حوار بأهم 100 فعل","100 verbes en 40 dialogues","conv","A1–A2","motion"],
 ["Zg9Fzx8Mz2M","موشن: 40 حوار بسيط للحياة اليومية","40 dialogues du quotidien","conv","A1–A2","motion"],
-["XiKRU02T-5g","موشن: ساعة فرنساوي بطيء سفر وقطار","Voyage, train et vie quotidienne","pod","A1–A2","motion"]];
+["XiKRU02T-5g","موشن: ساعة فرنساوي بطيء سفر وقطار","Voyage, train et vie quotidienne","pod","A1–A2","motion"],
+["puPr-zZty9g","جولة في شقة Hadrien في باريس","Mon appartement à Paris — Hadrien","conv","A1–A2","real"],
+["KfyCTXpmHMA","كلمات العيلة بالفرنساوي مع Hadrien","Les mots de la famille — Hadrien","phrase","A1–A2","real"],
+["peHyfDWavRg","المستقبل القريب: اسمع وكرر مع Nathan","Le futur proche, écoute et répète — Nathan","phrase","A1–A2","real"],
+["4Erblf-SaL8","أسئلة وأجوبة A2 مع Nathan","Questions-réponses A2 — Nathan","conv","A2","real"],
+["LmfinIeDoTU","اتعلم فرنساوي وانت بتطبخ مع Gaspard","Cuisiner en français — Gaspard","conv","A2–B1","real"],
+["Q1BzZKrLhY4","فرنساوي العربية والسواقة مع Gaspard","Le français de la voiture — Gaspard","conv","A2–B1","real"],
+["ostV5Va7uHQ","62 جملة ترد بيها طبيعي — Pierre","62 phrases pour réagir naturellement — Pierre","phrase","A2–B1","real"],
+["SaVNJrH1u3s","De ولا Du؟ مع Pierre","De ou du ? — Pierre","phrase","A2–B1","real"],
+["OYZglMGyzp4","20 كلمة B1 مهمة مع Nathan","20 mots B1 selon le CECRL — Nathan","phrase","B1","real"],
+["cSvC_aYvoAg","الضمائر Le وLui وLes وLeur — Pierre","Les pronoms COD et COI — Pierre","phrase","B1","real"],
+["lV2PUGmCJBM","ركوب القطر السريع لباريس مع Benoît","Le train rapide pour Paris — Benoît","conv","A2–B2","real"],
+["M1HMowJSMFo","في محل جبنة في باريس مع Benoît","Dans une fromagerie parisienne — Benoît","conv","A2–B2","real"],
+["LPSqpwBB0kI","بودكاست: بتفهم بس مش بتتكلم؟ — Romain","Comprendre sans pouvoir parler — Romain","pod","B1–B2","real"],
+["40_8bukVvwk","بودكاست: خايف تتكلم فرنساوي؟ — Romain","La peur de faire des fautes — Romain","pod","B1–B2","real"],
+["KlZkwi9KO4A","فكر بالفرنساوي من غير ترجمة — Alex","Penser en français sans traduire — Alex","pod","B1–B2","real"],
+["rvbY4pJFi0k","43 جملة ما تخليكش تتزنق — Alex","43 phrases pour l'oral — Alex","phrase","B1–C1","real"],
+["kTSnYNClAao","بودكاست Hugo: لو اتقابلنا؟","Et si on se rencontrait ? — Hugo","pod","B2–C1","real"],
+["TU7uOSN6Wkw","موشن محادثة: هتعمل إيه الليلة؟","Qu'est-ce que tu fais ce soir ?","conv","A2","motion"],
+["6a40IDzJAiE","موشن محادثة: تأجير عربية وبنزينة","Location de voiture et station-service","conv","A2","motion"],
+["SK1hdYF8HiE","موشن: 10 محادثات قصيرة A2","10 conversations courtes A2","conv","A2","motion"]];
 const ROUTE_TITLES={home:'Mafrench-Online — تعلّم الفرنسية من الصفر إلى C2',levels:'المستويات A1–C2 — Mafrench-Online',
  level:'خطة المستوى — Mafrench-Online',lesson:'درس — Mafrench-Online',placement:'اختبار تحديد المستوى — Mafrench-Online',
  test:'اختبار الوحدة — Mafrench-Online',exam:'امتحان المستوى — Mafrench-Online', grammar:'مرجع القواعد — Mafrench-Online',conjugation:'مدرب التصريف — Mafrench-Online',pronunciation:'تدريب النطق — Mafrench-Online',sounds:'الأصوات والربط والإملاء — Mafrench-Online',
@@ -7403,20 +7423,22 @@ function viewCafe(cat,level){
  const en=siteLang==='en';
  const cur=CAFE_CATS.some(c=>c[0]===cat)?cat:'all';
  const lv=CAFE_LEVELS.includes(level)?level:'all';
- const list=CAFE_VIDEOS.filter(v=>(cur==='all'||v[3]===cur)&&cafeLevelMatch(v,lv));
+ const catOrder={conv:0,pod:1,story:2,phrase:3};const list=CAFE_VIDEOS.map((v,i)=>[v,i]).filter(x=>(cur==='all'||x[0][3]===cur)&&cafeLevelMatch(x[0],lv)).sort((a,b)=>CAFE_LEVELS.indexOf(a[0][4].split('–')[0])-CAFE_LEVELS.indexOf(b[0][4].split('–')[0])||catOrder[a[0][3]]-catOrder[b[0][3]]||a[1]-b[1]).map(x=>x[0]);let shown=24,current=list;
  const href=(c,l)=>'#/cafe'+(c==='all'&&l==='all'?'':'/'+c+(l==='all'?'':'/'+l));
  const grouped=items=>{if(lv!=='all')return `<section class="cafe-grid">${items.map(v=>cafeCard(v,en)).join('')}</section>`;
   return CAFE_LEVELS.map(L=>{const g=items.filter(v=>cafeLevelMatch(v,L)&&v[4].split('–')[0]===L);return g.length?`<h3 class="cafe-level" dir="ltr">${L} <span>${g.length} ${en?'videos':'فيديو'}</span></h3><section class="cafe-grid">${g.map(v=>cafeCard(v,en)).join('')}</section>`:''}).join('')};
  main.innerHTML=`<section class="cafe-hero">
   <p class="cafe-eyebrow">${en?'☕ French Coffee':'☕ قهوة فرنساوي'}</p>
   <h2>${en?'Watch and listen inside Mafrench':'اتفرج واسمع من جوه Mafrench'}</h2>
-  <p>${en?'100 videos organised by level and category: 85% real teachers speaking on camera and 15% motion graphics. Tap any card and it plays in its place, with fullscreen and speed controls, without leaving the site.':'100 فيديو مرتبين حسب المستوى والتصنيف: 85% مدرسين حقيقيين بيتكلموا قدام الكاميرا و15% موشن جرافيك. دوس على أي كارت وهيشتغل في مكانه، مع تكبير الشاشة والتحكم في السرعة، من غير ما تخرج من الموقع.'}</p>
+  <p>${en?'120 videos organised by level and category: 85% real teachers speaking on camera and 15% motion graphics. Tap any card and it plays in its place, with fullscreen and speed controls, without leaving the site.':'120 فيديو مرتبين حسب المستوى والتصنيف: 85% مدرسين حقيقيين بيتكلموا قدام الكاميرا و15% موشن جرافيك. دوس على أي كارت وهيشتغل في مكانه، مع تكبير الشاشة والتحكم في السرعة، من غير ما تخرج من الموقع.'}</p>
   <p class="cafe-count">${CAFE_VIDEOS.length} ${en?'videos':'فيديو'} · A1–C1 · ${en?'85% real people':'85% أشخاص حقيقية'}</p></section>
  <nav class="filter-pills cafe-pills" aria-label="${en?'Levels':'المستويات'}"><a class="btn small ${lv==='all'?'gold':'ghost'}" href="${href(cur,'all')}">${en?'All levels':'كل المستويات'}</a>${CAFE_LEVELS.map(L=>`<a class="btn small ${L===lv?'gold':'ghost'}" dir="ltr" href="${href(cur,L)}" ${L===lv?'aria-current="page"':''}>${L}</a>`).join('')}</nav>
  <nav class="filter-pills cafe-pills" aria-label="${en?'Categories':'التصنيفات'}">${CAFE_CATS.map(c=>`<a class="btn small ${c[0]===cur?'gold':'ghost'}" href="${href(c[0],lv)}" ${c[0]===cur?'aria-current="page"':''}>${en?c[2]:c[1]}</a>`).join('')}</nav>
  <p class="cafe-search"><input id="cafeQ" type="search" inputmode="search" placeholder="${en?'Search videos…':'دوّر في الفيديوهات…'}" aria-label="${en?'Search videos':'بحث في الفيديوهات'}"></p>
- <div id="cafeList">${grouped(list)}</div>
+ <div id="cafeList"></div><p style="text-align:center"><button type="button" class="btn gold" id="cafeMore"></button></p>
  <p class="muted cafe-note">${en?'Videos belong to their YouTube creators and play through the official embed inside Mafrench. Ads, if YouTube shows any, are outside our control — tell us about any video that breaks the selection rules and we will remove it.':'الفيديوهات ملك أصحابها وبتشتغل بالمشغل الرسمي جوه Mafrench. الإعلانات لو ظهرت بره تحكمنا، ولو لقيت فيديو مخالف لشروط الاختيار بلّغنا وهنشيله.'}</p>`;
+ const render=()=>{const part=current.slice(0,shown);$('#cafeList').innerHTML=part.length?grouped(part):`<p class="muted">${en?'No videos match your search.':'مفيش فيديوهات مطابقة لبحثك.'}</p>`;const more=$('#cafeMore');more.hidden=shown>=current.length;more.textContent=en?`Show more (${current.length-shown} left)`:`عرض المزيد (${current.length-shown} باقي)`};render();
+ $('#cafeMore').addEventListener('click',()=>{shown+=24;render()});
  const play=(v,btn)=>{if(!v||!btn)return;
   /* Stage424/426: plays in place inside the tapped card, like the
      platforms — fresh iframe inside the tap, www.youtube.com
@@ -7438,11 +7460,10 @@ function viewCafe(cat,level){
   wrap.append(fr,bar);btn.replaceWith(wrap);wrap.scrollIntoView({behavior:'auto',block:'nearest'})};
  $('#cafeList').addEventListener('click',e=>{const b=e.target.closest('[data-cafe]');if(b)play(CAFE_VIDEOS.find(x=>x[0]===b.dataset.cafe),b)});
  $('#cafeQ').addEventListener('input',e=>{const q=e.target.value.trim().toLowerCase();
-  const found=list.filter(v=>!q||(v[1]+' '+v[2]+' '+v[4]).toLowerCase().includes(q));
-  $('#cafeList').innerHTML=found.length?grouped(found):`<p class="muted">${en?'No videos match your search.':'مفيش فيديوهات مطابقة لبحثك.'}</p>`})}
+  current=list.filter(v=>!q||(v[1]+' '+v[2]+' '+v[4]).toLowerCase().includes(q));shown=24;render()})}
 function cafeCard(v,en){
  return `<article class="cafe-card"><button type="button" class="cafe-thumb" data-cafe="${v[0]}" aria-label="${en?'Play':'شغّل'} ${esc(en?v[2]:v[1])}">
-  <img src="https://i.ytimg.com/vi/${v[0]}/hqdefault.jpg" alt="" loading="lazy" decoding="async" width="480" height="360">
+  <img src="https://i.ytimg.com/vi/${v[0]}/mqdefault.jpg" alt="" loading="lazy" decoding="async" width="320" height="180" fetchpriority="low" referrerpolicy="no-referrer">
   <span class="cafe-play" aria-hidden="true">▶</span><span class="cafe-lv" dir="ltr">${v[4]}</span><span class="cafe-kind">${v[5]==='motion'?(en?'Motion':'موشن'):(en?'Real':'حقيقي')}</span></button>
   <h3>${esc(en?v[2]:v[1])}</h3><p lang="fr">${esc(v[2])}</p></article>`}
 
@@ -7486,7 +7507,7 @@ function viewHome(){const done=Object.keys(state.done).length;
   <div class="lib-home-in">
    <h2 class="lib-hero-eyebrow">☕ ${enHome?'French Coffee':'قهوة فرنساوي'}</h2>
    <p class="lib-home-title">${enHome?'Podcasts and conversations to watch here':'بودكاست ومحادثات تتفرج عليها هنا'}</p>
-   <p>${enHome?'100 selected French videos — 85% real teachers on camera and 15% motion graphics, playing inside the site.':'100 فيديو فرنساوي مختار: 85% مدرسين حقيقيين قدام الكاميرا و15% موشن جرافيك، وبيشتغلوا جوه الموقع.'}</p>
+   <p>${enHome?'120 selected French videos — 85% real teachers on camera and 15% motion graphics, playing inside the site.':'120 فيديو فرنساوي مختار: 85% مدرسين حقيقيين قدام الكاميرا و15% موشن جرافيك، وبيشتغلوا جوه الموقع.'}</p>
    <div class="hero-cta"><a class="btn gold big" href="#/cafe">${enHome?'Enter French Coffee':'ادخل قهوة فرنساوي'}</a></div>
   </div>
  </section>
