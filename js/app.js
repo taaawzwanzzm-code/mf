@@ -1,5 +1,5 @@
 'use strict';
-const MF_BUILD=370;
+const MF_BUILD=371;
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 {const b=$('#buildNumber');if(b)b.textContent='رقم النسخة · Build '+MF_BUILD}
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -5781,6 +5781,7 @@ function viewGames(){let level=state.placement||'A1';
  <div class="filter-pills" role="group" aria-label="مستوى الألعاب">
  ${LEVELS.map(l=>`<button type="button" data-game-lv="${l}" aria-pressed="${l===level}">${l}</button>`).join('')}
  </div>
+ <div class="card"><h3>رحلة يوسف</h3><a class="btn gold" href="games/story/">ابدأ</a></div>
  <div class="card catch-card"><div class="catch-head"><img src="assets/logo-mf-book-xs.png?v=${MF_BUILD}" alt="MF" width="44" height="50"><div><h3>مغامرة باريس: صيّاد الكلمات</h3><p class="muted">الكلمات الفرنسية نازلة من السما! حرّك السلّة واصطاد الكلمة اللي معناها مكتوب فوق، وسيب الغلط يقع. عندك 3 قلوب و60 ثانية، وكل صيدة صح ورا التانية بتزوّد الكومبو. <span id="catchBest"></span></p></div></div>
  <div id="catchMeta"></div>
  <button class="btn gold" id="catchBtn">ابدأ المغامرة</button><div id="catchBox"></div></div>
@@ -6671,6 +6672,7 @@ function viewPrivacy(){main.innerHTML=`<div class="card narrow-card"><h2 class="
 function viewCredits(){main.innerHTML=`<div class="card narrow-card credits-card"><h2 class="title">المصادر والتراخيص</h2>
  <table class="credits-table"><thead><tr><th>العنصر</th><th>المصدر</th><th>الترخيص</th></tr></thead><tbody>
  <tr><td>المحتوى التعليمي (مفردات، قواعد، حوارات)</td><td>محتوى أصلي مكتوب لموقع MF</td><td>أصلي</td></tr>
+ <tr><td>لعبة القصة «رحلة يوسف»</td><td>Ink/Phaser/Cairo/AssetSmithy/Arne Müseler</td><td>MIT/OFL/CC BY-SA 3.0</td></tr>
  <tr><td>الصوت الفرنسي — الكلمات والجمل والقراءة والمتحدثة الأولى في الحوارات</td><td>Piper TTS — صوت fr_FR-siwis (مدوّنة SIWIS، جامعة إدنبرة)</td><td>CC BY 4.0 (بيانات الصوت)</td></tr>
  <tr><td>الصوت الفرنسي — المتحدث الثاني في الحوارات</td><td>Piper TTS — صوت fr_FR-gilles (CSS10 / LibriVox، قراءة Gilles G. Le Blanc)</td><td>CC0 (بيانات الصوت)</td></tr>
  <tr><td>محرك توليد الصوت</td><td>Piper (استُخدم محليًا لتوليد الملفات، ولا يُشحن مع الموقع)</td><td>MIT</td></tr>

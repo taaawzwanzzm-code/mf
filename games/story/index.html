@@ -1,0 +1,203 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>رحلة يوسف — المستوى 1: المطار | MF</title>
+<style>
+@font-face{font-family:CairoBlack;src:url(assets/Cairo-Black.woff2) format('woff2');font-display:swap}
+*{box-sizing:border-box}body{margin:0;font-family:CairoBlack,system-ui,sans-serif;background:#0a1026;color:#fff;overflow:hidden}
+#wrap{position:relative;max-width:520px;height:100dvh;margin:auto;background:#0a1026}
+#game{position:absolute;inset:0}#game canvas{display:block}
+.hud{position:absolute;top:10px;right:10px;left:10px;display:flex;justify-content:space-between;gap:8px;z-index:3}
+.pill{background:rgba(10,16,38,.88);border:2px solid #ffcd5a;border-radius:18px;padding:8px 14px;font-size:17px}
+.pill b{color:#ffd66e}.back{color:#fff;text-decoration:none}
+.panel{position:absolute;right:12px;left:12px;bottom:12px;z-index:3}
+.box{background:rgba(9,14,34,.94);border:2px solid #ffcd5a;border-radius:24px;padding:16px;box-shadow:0 18px 50px rgba(0,0,0,.45)}
+.name{display:inline-block;background:#f5b041;color:#1e1608;border-radius:12px;padding:2px 14px;margin-top:-30px;font-size:17px}
+#ar{font-size:21px;line-height:1.55;margin:8px 0 4px}
+#fr{direction:ltr;text-align:left;color:#aadcff;font-size:21px;line-height:1.35;min-height:28px}
+.row{display:flex;gap:10px;align-items:center;margin-top:10px}
+button{font-family:inherit;cursor:pointer}
+.listen{background:#f5b041;border:0;border-radius:999px;padding:9px 18px;font-size:16px;color:#1e1608}
+#choices{display:grid;gap:9px;margin-top:11px}
+.choice{background:rgba(255,255,255,.97);color:#12204a;border:2px solid #f5b041;border-radius:17px;padding:11px 14px;font-size:17px;text-align:right;line-height:1.4;transition:transform .15s}
+.choice:active{transform:scale(.98)}
+.choice .f{direction:ltr;display:inline-block;font-weight:700}
+details{margin-top:10px;background:rgba(9,14,34,.9);border-radius:16px;padding:8px 14px;font-size:13px;line-height:1.7}
+details a{color:#ffd66e}
+@media(max-height:640px){#ar,#fr{font-size:18px}.choice{padding:8px 12px;font-size:15px}}
+</style></head><body><div id="wrap"><div id="game"></div>
+<div class="hud"><div class="pill"><b>المستوى 1</b> · المطار</div><div class="pill" id="hud">⭐ 0 · €50</div><a class="pill back" href="../../#/games">رجوع</a></div>
+<div class="panel"><div class="box"><span class="name" id="name">يوسف</span>
+<div id="ar">بنجهز الرحلة…</div><div id="fr" lang="fr"></div>
+<div class="row"><button class="listen" id="listen">🔊 اسمع الجملة</button><span id="msg"></span></div>
+<div id="choices"></div></div>
+<details><summary>المصادر والتراخيص</summary>
+القصة: Ink عن طريق inkjs (MIT) · المحرك: Phaser 3.90 (MIT) · الخط: Cairo Black (SIL OFL 1.1) — <a href="https://fonts.google.com/specimen/Cairo">Google Fonts</a><br>
+الشخصية: AssetSmithy — <a href="https://assetsmithy.itch.io/3-free-modern-characters-with-6-expressions-each-visual-novel-rpg-sprites-sam">رابط الحزمة</a> (مجانية تجاريًا، ممنوع إعادة بيع الملفات الخام، عُدّلت الألوان)<br>
+الخلفية: مطار شارل ديغول، Arne Müseler، CC BY-SA 3.0 DE — <a href="https://commons.wikimedia.org/wiki/File:Paris_Charles-de-Gaulle_Airport_Terminal_2F_apron.jpg">Wikimedia Commons</a>
+</details></div></div>
+<script src="assets/phaser.min.js"></script><script src="assets/ink-full.js"></script>
+<script>
+const INK=`
+VAR score = 0
+VAR money = 50
+-> start
+=== start ===
+وصلت باريس أخيرًا! أنا يوسف، طالب مصري، ولسه معرفش فرنساوي. أول مهمة: ألاقي المخرج. #speaker:يوسف #fr:Bonjour, Paris ! #expr:surprised
+* [أكمل] -> ask_exit
+=== ask_exit ===
+موظف المطار قدامك. تسأله إزاي عن المخرج؟ #speaker:المهمة #fr:Excusez-moi, où est la sortie ? #expr:thoughtful
+* [Excusez-moi, où est la sortie ? — عفوًا، فين المخرج؟] -> ask_ok
+* [Je suis un taxi. — أنا تاكسي.] -> ask_bad1
+* [Au revoir, la sortie ! — مع السلامة يا مخرج!] -> ask_bad2
+=== ask_ok ===
+~ score = score + 20
+برافو! سؤال مهذب وصح. الموظف شاور لك على اللافتة الخضراء. #speaker:يوسف #fr:Merci beaucoup ! #expr:surprised
+* [أكمل] -> signs
+=== ask_bad1 ===
+الموظف ضحك بلطف. دي معناها «أنا تاكسي»! جرّب تاني. #speaker:يوسف #fr:Je cherche la sortie. #expr:thoughtful
+* [حاول تاني] -> ask_exit
+=== ask_bad2 ===
+دي تحية وداع، مش سؤال. جرّب تاني. #speaker:يوسف #fr:Où est la sortie ? #expr:thoughtful
+* [حاول تاني] -> ask_exit
+=== signs ===
+لافتات في كل حتة! كلمة SORTIE معناها إيه؟ #speaker:مفردات #fr:La sortie #expr:thoughtful
+* [المخرج] -> signs_ok
+* [المطعم] -> signs_bad
+* [الحمّام] -> signs_bad
+=== signs_ok ===
+~ score = score + 15
+صح! وكلمة Entrée هي المدخل. #speaker:يوسف #fr:La sortie, l'entrée. #expr:surprised
+* [أكمل] -> listen1
+=== signs_bad ===
+لا، ركّز: المطعم le restaurant والحمّام les toilettes. #speaker:يوسف #fr:La sortie #expr:thoughtful
+* [حاول تاني] -> signs
+=== listen1 ===
+تحدي سمعي: دوس «اسمع الجملة» واختار معناها. #speaker:استماع #fr:Où sont les taxis ? #expr:thoughtful
+* [فين التاكسيات؟] -> listen_ok
+* [فين القطر؟] -> listen_bad
+* [بكام التذكرة؟] -> listen_bad
+=== listen_ok ===
+~ score = score + 20
+سمعك ممتاز! يلا نركب تاكسي للمدينة. #speaker:يوسف #fr:Les taxis sont là-bas. #expr:surprised
+* [أكمل] -> build1
+=== listen_bad ===
+لا، القطر le train والتذكرة le billet. اسمع تاني. #speaker:يوسف #fr:Où sont les taxis ? #expr:thoughtful
+* [اسمع وحاول تاني] -> listen1
+=== build1 ===
+ركّب الجملة: «أنا بدوّر على تاكسي». ابدأ بالكلمة الأولى. #speaker:تركيب جملة #fr:Je cherche un taxi. #expr:thoughtful
+* [Je] -> build2
+* [Taxi] -> build_bad
+=== build2 ===
+~ score = score + 5
+صح، Je يعني أنا. اللي بعدها؟ #speaker:يوسف #fr:Je … #expr:thoughtful
+* [cherche] -> build3
+* [suis] -> build_bad
+=== build3 ===
+~ score = score + 5
+تمام! آخر حتة؟ #speaker:يوسف #fr:Je cherche … #expr:thoughtful
+* [un taxi] -> build_ok
+* [un avion] -> build_bad
+=== build_ok ===
+~ score = score + 10
+جملة كاملة وصح! السواق وقف لك. #speaker:يوسف #fr:Je cherche un taxi. #expr:surprised
+* [اركب] -> price
+=== build_bad ===
+لا، الجملة الصح: Je cherche un taxi. #speaker:يوسف #fr:Je cherche un taxi. #expr:thoughtful
+* [حاول تاني] -> build1
+=== price ===
+السواق قال السعر. اسمع واختار الرقم الصح. #speaker:أرقام #fr:Ça fait douze euros. #expr:thoughtful
+* [12 يورو] -> price_ok
+* [2 يورو] -> price_bad
+* [20 يورو] -> price_bad
+=== price_ok ===
+~ score = score + 15
+~ money = money - 12
+صح، douze يعني 12. دفعت وبقي معاك فلوسك. #speaker:يوسف #fr:Voilà douze euros. #expr:surprised
+* [أكمل] -> polite
+=== price_bad ===
+لا، اتنين deux وعشرين vingt. اسمع تاني. #speaker:يوسف #fr:Ça fait douze euros. #expr:thoughtful
+* [حاول تاني] -> price
+=== polite ===
+وصلت وسط باريس! السواق قال: Bonne journée ! ترد تقول إيه؟ #speaker:ذوقيات #fr:Bonne journée ! #expr:surprised
+* [Merci, vous aussi ! — شكرًا، وحضرتك كمان!] -> polite_ok
+* [Non ! — لأ!] -> polite_bad
+=== polite_ok ===
+~ score = score + 10
+رد مهذب وجميل. أول يوم في فرنسا بدأ حلو! #speaker:يوسف #fr:Merci, vous aussi ! #expr:surprised
+* [التحدي الأخير] -> final1
+=== polite_bad ===
+ده رد مش لطيف خالص. جرّب تاني. #speaker:يوسف #fr:Merci ! #expr:thoughtful
+* [حاول تاني] -> polite
+=== final1 ===
+التحدي الأخير 1 من 3: «عفوًا» بالفرنساوي؟ #speaker:التحدي #fr:Excusez-moi #expr:thoughtful
+* [Excusez-moi] -> final1_ok
+* [Bonsoir] -> final1_bad
+=== final1_ok ===
+~ score = score + 10
+صح! #speaker:يوسف #fr:Excusez-moi #expr:surprised
+* [اللي بعده] -> final2
+=== final1_bad ===
+دي «مساء الخير». #speaker:يوسف #fr:Excusez-moi #expr:thoughtful
+* [حاول تاني] -> final1
+=== final2 ===
+التحدي 2 من 3: كلمة «شكرًا»؟ #speaker:التحدي #fr:Merci #expr:thoughtful
+* [Merci] -> final2_ok
+* [Pardon] -> final2_bad
+=== final2_ok ===
+~ score = score + 10
+ممتاز! #speaker:يوسف #fr:Merci beaucoup ! #expr:surprised
+* [اللي بعده] -> final3
+=== final2_bad ===
+دي «آسف» للاعتذار. #speaker:يوسف #fr:Merci #expr:thoughtful
+* [حاول تاني] -> final2
+=== final3 ===
+التحدي 3 من 3: «أنا طالب» بالفرنساوي؟ #speaker:التحدي #fr:Je suis étudiant. #expr:thoughtful
+* [Je suis étudiant.] -> finish
+* [Je suis un taxi.] -> final3_bad
+=== final3_bad ===
+تاني التاكسي؟ ركّز يا يوسف! #speaker:يوسف #fr:Je suis étudiant. #expr:thoughtful
+* [حاول تاني] -> final3
+=== finish ===
+~ score = score + 10
+خلصت المستوى الأول! وصلت باريس واتكلمت فرنساوي من أول يوم. المستوى التاني «تأجير أوضة» هيتفتح قريب. #speaker:يوسف #fr:Je suis étudiant. À bientôt ! #expr:surprised #end:1
+-> END
+`;
+let story,curFr='',sceneRef=null;
+function compile(){const c=new inkjs.Compiler(INK);story=c.Compile();next();}
+function tags(){const o={};(story.currentTags||[]).forEach(t=>{const i=t.indexOf(':');if(i>0)o[t.slice(0,i)]=t.slice(i+1)});return o}
+function hud(){const s=story.variablesState['score'],m=story.variablesState['money'];
+ document.getElementById('hud').textContent='⭐ '+s+' · €'+m;
+ if(s>=120)document.getElementById('hud').textContent+=' · ★★★';else if(s>=90)document.getElementById('hud').textContent+=' · ★★';else if(s>=60)document.getElementById('hud').textContent+=' · ★';}
+function next(){let text='';while(story.canContinue){text=story.Continue().trim();if(text)break}
+ const t=tags();document.getElementById('ar').textContent=text||'خلصت المستوى الأول!';
+ document.getElementById('name').textContent=t.speaker||'يوسف';curFr=t.fr||'';
+ document.getElementById('fr').textContent=curFr;
+ if(sceneRef&&t.expr)sceneRef.setExpr(t.expr);
+ hud();
+ const box=document.getElementById('choices');box.innerHTML='';
+ if(t.end){const s=story.variablesState['score'],stars=s>=120?3:s>=90?2:1;
+  localStorage.setItem('mf.story1',JSON.stringify({done:true,score:s,stars,money:story.variablesState['money']}));
+  document.getElementById('msg').textContent='نجومك: '+'★'.repeat(stars)+' — تقدمك اتحفظ على الجهاز.';}
+ story.currentChoices.forEach((ch,i)=>{const b=document.createElement('button');b.className='choice';
+  b.innerHTML=ch.text.replace(/^([A-Za-zÀ-ÿ'’ ,.!?]+)/,'<span class="f" lang="fr">$1</span>');
+  b.onclick=()=>{story.ChooseChoiceIndex(i);next()};box.appendChild(b)});
+ if(!story.currentChoices.length&&!t.end){const b=document.createElement('button');b.className='choice';b.textContent='العب من الأول';
+  b.onclick=compile;box.appendChild(b)}
+ if(t.end){const b=document.createElement('button');b.className='choice';b.textContent='العب المستوى تاني';
+  b.onclick=compile;box.appendChild(b)}}
+document.getElementById('listen').onclick=()=>{if(!curFr)return;try{const u=new SpeechSynthesisUtterance(curFr);
+ u.lang='fr-FR';u.rate=.88;speechSynthesis.cancel();speechSynthesis.speak(u)}catch(e){}};
+class Scene extends Phaser.Scene{
+ preload(){this.load.image('bg','assets/airport.webp');this.load.image('surprised','assets/youssef-surprised.webp');this.load.image('thoughtful','assets/youssef-thoughtful.webp')}
+ create(){sceneRef=this;const W=this.scale.width,H=this.scale.height;
+  const bg=this.add.image(W/2,H/2,'bg');bg.setScale(Math.max(W/bg.width,H/bg.height));
+  this.tweens.add({targets:bg,scale:bg.scale*1.06,duration:9000,yoyo:true,repeat:-1,ease:'Sine.easeInOut'});
+  const shade=this.add.rectangle(W/2,H,W,H,0x080c1c,.22);shade.setOrigin(.5,1);
+  this.hero=this.add.image(W*.5,H*.52,'surprised');const s=H*.62/this.hero.height;this.hero.setScale(s);
+  this.tweens.add({targets:this.hero,y:H*.50,duration:1800,yoyo:true,repeat:-1,ease:'Sine.easeInOut'});
+  for(let i=0;i<26;i++){const c=this.add.circle(Math.random()*W,Math.random()*H*.7,2+Math.random()*3,0xffd66e,.75);
+   this.tweens.add({targets:c,y:c.y-40-Math.random()*60,alpha:.1,duration:2600+Math.random()*2600,yoyo:true,repeat:-1})}
+  compile();}
+ setExpr(e){if(this.hero&&this.textures.exists(e))this.hero.setTexture(e)}}
+new Phaser.Game({type:Phaser.AUTO,parent:'game',transparent:true,scale:{mode:Phaser.Scale.RESIZE,width:'100%',height:'100%'},scene:Scene});
+</script></body></html>
