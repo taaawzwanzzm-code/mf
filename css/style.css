@@ -620,7 +620,8 @@ label.btn{min-height:44px}
 /* ---------- Stage 22: perf / a11y / polish ---------- */
 h1.title{font-size:1.5rem;letter-spacing:-.01em;margin-bottom:1rem}
 @media(max-width:640px){h1.title{font-size:1.32rem}}/* Long pages (lesson/vocab): skip off-screen rendering work */
-.vocab-card,.exercise,.grammar-acc,.tool{content-visibility:auto;contain-intrinsic-size:auto 180px}
+.vocab-card,.exercise,.grammar-acc,.tool,.level-card{content-visibility:auto;contain-intrinsic-size:auto 180px}
+.level-card{contain-intrinsic-size:auto 340px}
 .exercise{contain-intrinsic-size:auto 220px}
 /* Contrast: gold fills carry dark text; gold button gradient darkened for white text */
 .audio-ctl.playing .ac-play{color:#1a1200}
@@ -1727,7 +1728,7 @@ body.scrolled .topbar{box-shadow:0 6px 24px rgba(11,30,75,.10)}
 /* Stage 112 speed/design: skip rendering off-screen cards until near
    viewport (content-visibility), intrinsic size keeps scrollbar stable. */
 .lib-book,.hours-day{content-visibility:auto;contain-intrinsic-size:auto 220px}
-.tool{content-visibility:auto;contain-intrinsic-size:auto 150px}
+.tool{contain-intrinsic-size:auto 150px}
 
 /* Stage 113 CLS: reserve auth slot so login button injection doesn't shift header */
 .auth-slot{min-width:44px;min-height:44px;display:flex;align-items:center}

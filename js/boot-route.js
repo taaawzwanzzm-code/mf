@@ -53,8 +53,12 @@ document.querySelectorAll('[data-static-level]').forEach(function(card){
  addEventListener('hashchange',route);route();
  var signed=false;try{signed=localStorage.getItem('mf.signedIn')==='1'}catch(e){}
  function arm(){var go=function(){load(false)};
-  if('requestIdleCallback' in window)requestIdleCallback(go,{timeout:signed?2500:8000});
-  else setTimeout(go,signed?2500:8000)}
+  /* Stage429: a guest needs no auth until login/profile/tap, so idle
+     loading it only taxed first-paint TBT. Signed-in keeps the fast
+     idle load so progress sync is not delayed. */
+  if(!signed){setTimeout(go,30000);return}
+  if('requestIdleCallback' in window)requestIdleCallback(go,{timeout:2500});
+  else setTimeout(go,2500)}
  if(document.readyState==='complete')arm();else addEventListener('load',arm,{once:true});
  ['pointerdown','keydown'].forEach(function(e){addEventListener(e,function(){load(false)},{once:true,passive:true})});
 })();

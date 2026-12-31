@@ -1,5 +1,5 @@
 'use strict';
-const MF_BUILD=428;
+const MF_BUILD=429;
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 {const b=$('#buildNumber');if(b)b.textContent='رقم النسخة · Build '+MF_BUILD}
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -656,7 +656,7 @@ let muted=store.get('muted',false)===true;
    audio map ≈1.9MB) loads after first paint / on demand, not upfront.
    The service worker still precaches it in the background for offline. */
 const MF_LAZY={en2:'data/en2.js',audio:'data/audio-map.js',audioCommon:'data/audio-map-common.js',audioA1:'data/audio-map-a1.js',audioA2:'data/audio-map-a2.js',audioB1:'data/audio-map-b1.js',audioB2:'data/audio-map-b2.js',audioC1:'data/audio-map-c1.js',audioC2:'data/audio-map-c2.js',extra:'data/extra.js',culture:'data/culture.js',rc:'data/reading-comp.js',
- libA:'data/library-a.js',libX:'data/library-extra.js',slang:'data/slang.js',libB:'data/library-b.js',libC:'data/library-c.js',lib31a:'data/library31-a.js',lib31b:'data/library31-b.js',lib51:'data/library51.js',lib73:'data/library73.js',practice:'data/practice31.js',foundA:'data/found35-a.js',foundB:'data/found35-b.js',foundC:'data/found35-c.js',deepA1:'data/deep-a1.js',deepA2:'data/deep-a2.js',deepB1:'data/deep-b1.js',deepB2:'data/deep-b2.js',deepC1:'data/deep-c1.js',deepC2:'data/deep-c2.js',freedict:'data/free-dict.js',gram75:'data/gram75.js',exam78:'data/exam78.js',tasks84:'data/tasks84.js',hours110:'data/hours110.js',lib110:'data/library110.js',curricula:'data/curricula114.js',conv209:'data/conv209.js',lib403:'data/library403.js',lib405:'data/library405.js',lib418:'data/library418.js',conv418:'data/conv418.js',curr418:'data/curricula418.js',lib419:'data/library419.js',conv419:'data/conv419.js',curr419:'data/curricula419.js',prea1:'data/prea1.js'};
+ libA:'data/library-a.js',libX:'data/library-extra.js',slang:'data/slang.js',libB:'data/library-b.js',libC:'data/library-c.js',lib31a:'data/library31-a.js',lib31b:'data/library31-b.js',lib51:'data/library51.js',lib73:'data/library73.js',practice:'data/practice31.js',foundA:'data/found35-a.js',foundB:'data/found35-b.js',foundC:'data/found35-c.js',deepA1:'data/deep-a1.js',deepA2:'data/deep-a2.js',deepB1:'data/deep-b1.js',deepB2:'data/deep-b2.js',deepC1:'data/deep-c1.js',deepC2:'data/deep-c2.js',freedict:'data/free-dict.js',gram75:'data/gram75.js',exam78:'data/exam78.js',tasks84:'data/tasks84.js',hours110:'data/hours110.js',lib110:'data/library110.js',curricula:'data/curricula114.js',conv209:'data/conv209.js',lib403:'data/library403.js',lib405:'data/library405.js',lib418:'data/library418.js',conv418:'data/conv418.js',curr418:'data/curricula418.js',lib419:'data/library419.js',conv419:'data/conv419.js',curr419:'data/curricula419.js',prea1:'data/prea1.js',cafe:'data/cafe.js'};
 const _lazyDone={},_lazyLoaded={};
 /* Stage 53 load safeguards: every dynamic script gets a 20s timeout and
    one retry; failure resolves false (never hangs, never loops) and the
@@ -6345,127 +6345,7 @@ function goBack(){if(window._lessonStepBack&&(location.hash||'').startsWith('#/l
  location.hash=fb}
 const CAFE_LEVELS=['A1','A2','B1','B2','C1','C2'];
 const CAFE_CATS=[["all","الكل","All"],["conv","محادثات ومواقف","Conversations"],["pod","بودكاست","Podcasts"],["story","قصص","Stories"],["phrase","عبارات وشرح","Phrases & lessons"]];
-const CAFE_VIDEOS=[
-["xilkpei9oH0","يوم كامل في فرنسا مع Gaspard","Une journée en France — Gaspard","conv","A1–A2"],
-["haOdtbfKQe0","10 دقايق فرنساوي طبيعي سهل مع Hadrien","10 minutes de français naturel — Hadrien","conv","A1–A2"],
-["9IukDYywaXA","يوم شتوي في فرنسا مع Gaspard","Une journée d'hiver en France — Gaspard","conv","A2–B1"],
-["QxxLVJG9fgs","تعبيرات على تراس باريسي مع Benoît","Expressions sur une terrasse parisienne — Benoît","conv","A2–B2"],
-["-2VgaEcbC6k","ابنِ أسئلة بالفرنسية مع Nathan","Construisez des questions — Nathan","phrase","A2"],
-["QMFdI5-R1nU","صيغة الأمر مع Nathan","L'impératif présent — Nathan","phrase","A2"],
-["-nif_XcmdI0","ما تقولش Je suis bien — مع Pierre","Ne réponds pas « Je suis bien » — Pierre","phrase","A2–B1"],
-["Awi6XmHS-68","قصة: بفهم بس بتجمد لما أتكلم — Pierre","Je comprends, mais je bloque — Pierre","story","A2–B1"],
-["PeXkHBbjIZ8","Cosette من رواية البؤساء — Charles","Cosette, Les Misérables — Charles","story","A2–B1"],
-["XVm4y7HLbIo","Imparfait ولا Passé composé؟ مع Pierre","Imparfait ou passé composé ? — Pierre","phrase","B1"],
-["nQE54j5YyrQ","اتفاق اسم المفعول مع Nathan","Le participe passé — Nathan","phrase","B1"],
-["bAKFxo-ZNFo","الـ Subjonctif ببساطة مع Nathan","Le subjonctif présent — Nathan","phrase","B1–B2"],
-["6obvzB5I0tE","مراجعة فرنساوي ساعة كاملة مع Nathan","Révision de français en 1 heure — Nathan","phrase","A2–B1"],
-["oySY2kMKsUw","بودكاست: اتخلصت من حاجات مش محتاجها — Romain","Je me suis débarrassé de l'inutile — Romain","pod","B1–B2"],
-["h-a1piNc6LE","بودكاست: ليه بغير قناتي؟ — Romain","Pourquoi je change tout — Romain","pod","B1–B2"],
-["_EIi4v1Smrc","Hugo بيجاوب على أسئلتكم","Je réponds à vos questions — Hugo","pod","B1–B2"],
-["ht99lc7UzOQ","مواقف مضحكة بين اللغات — Pierre","Confusions entre plusieurs langues — Pierre","story","B1–B2"],
-["KE-GQ11R9ZQ","عبارات الأعياد مع Pierre","Expressions pour les fêtes — Pierre","phrase","B1–B2"],
-["I__8fm92hhk","مرادفات أقوى لأهم الأفعال — Alex","Synonymes des verbes les plus utilisés — Alex","phrase","B1–B2"],
-["msH51YiaOWY","اتكلم فرنساوي لوحدك في البيت — Alex","Parler français seul chez soi — Alex","pod","B1–B2"],
-["ITwP09zafCQ","الفرنسيين بياكلوا حرف الـ E — Alex","On mange les E en français — Alex","phrase","B2"],
-["6sxKibZHcvM","امتحان DELF B2: إنتاج شفهي كامل — Pierre","DELF B2 production orale — Pierre","phrase","B2"],
-["qEiZ67RSD4w","يوم في حياة فرنسي مع Gaspard","Une journée dans la vie d'un Français — Gaspard","conv","A2–B1"],
-["XCtw-Nm4jXM","بودكاست: 26 دقيقة فرنساوي طبيعي مع Gaspard","26 minutes de français naturel — Gaspard","pod","B1–B2"],
-["wSTVEZKa06o","بودكاست: 20 دقيقة فرنساوي طبيعي مع Gaspard","20 minutes de français naturel — Gaspard","pod","B1–B2"],
-["ySCoc_PkDf0","في مطعم باريسي تقليدي مع Benoît","Au restaurant parisien traditionnel — Benoît","conv","A2–B2"],
-["GzW8ojp-aSk","Ici وLà زي ما الفرنسيين بيقولوها — Alex","Ici et là au quotidien — Alex","phrase","B1–B2"],
-["KDRsw7vK3AQ","اسمع واكتب وقول: طريقة Alex","Écouter, écrire, dire — Alex","phrase","B1–B2"],
-["nIgLYFUpA78","اختبر سمعك بالفرنساوي مع Paul","Testez votre compréhension orale — Paul","phrase","B1–B2"],
-["MpjrxOElim8","25 كلمة حشو بتخليك تتكلم زي الفرنسيين — Pierre","25 tics de langage — Pierre","phrase","B1–B2"],
-["5zXG8kPLdvk","تعبيرات يومية على طول — Pierre","Expressions courantes du quotidien — Pierre","phrase","A2–B1"],
-["PASb9OyJuj0","تعبيرات فرنسية مشهورة Oh là là — Pierre","Expressions françaises typiques — Pierre","phrase","A2–B1"],
-["mTBQTdTNRFw","10 تعبيرات يومية — Pierre","10 expressions quotidiennes — Pierre","phrase","A2–B1"],
-["Bs1PZfkZBD4","تعبيرات بأعضاء الجسم — Pierre","Expressions avec les parties du corps — Pierre","phrase","B1"],
-["OmOn2mHuYPs","تعبيرات فرنسية شائعة بشرح وأمثلة — Pierre","Expressions françaises courantes — Pierre","phrase","B1–B2"],
-["kw63AvtXB40","قواعد الفرنساوي ساعة كاملة — Pierre","La grammaire française en 1 heure — Pierre","phrase","A2–B2"],
-["ivxg5OW88Mw","اختبار قواعد 10 أسئلة بالتصحيح — Pierre","Test de grammaire, 10 questions — Pierre","phrase","B1–B2"],
-["MvQwAqXEQ3g","Tu me manques ولا Je te manque؟ — Pierre","Tu me manques ou je te manque ? — Pierre","phrase","A2–B1"],
-["boQHK0dZzow","10 أخطاء لازم تتجنبها — Pierre","10 erreurs à éviter absolument — Pierre","phrase","A2–B1"],
-["BVHpmLD9Jmk","صفة ولا حال؟ 6 أخطاء — Pierre","Adjectifs et adverbes : 6 erreurs — Pierre","phrase","B1"],
-["wf-bWRJevXg","Être ولا Avoir؟ — Pierre","Être ou avoir ? — Pierre","phrase","A2–B1"],
-["CuP93capWVw","مش فاهم؟ Comment ولا Pardon؟ — Pierre","Comment ? Pardon ? Quoi ? Hein ? — Pierre","conv","A1–A2"],
-["zHrhNgGYgOY","اسمع وكرر: مطعم وفندق ودكتور — Pierre","Écoutez et répétez ces phrases — Pierre","conv","A1–A2"],
-["Zt_35CrRpGM","100 جملة مفيدة للمحادثة — Pierre","100 phrases utiles en français — Pierre","conv","A2–B1"],
-["Aaf3fXzBPbw","كلمات صعبة في النطق — Pierre","Mots compliqués en français — Pierre","phrase","B2"],
-["nypvlTQYnlA","100 كلمة تحسن نطقك 1 — Pierre","100 mots pour la prononciation 1 — Pierre","phrase","A2–B1"],
-["hz2YIZjs6I0","100 كلمة تحسن نطقك 2 — Pierre","100 mots pour la prononciation 2 — Pierre","phrase","A2–B1"],
-["l85M-W1Fy4k","اتكلم زي الفرنسيين: حيل ونصايح — Pierre","Parler comme un Français — Pierre","phrase","B1–B2"],
-["60OouZkLal8","تدريبات نطق للمبتدئين — Pierre","Exercices de prononciation débutants — Pierre","phrase","A1–A2"],
-["isgJZO3lbOI","افهم الفرنسيين لما يتكلموا بسرعة — Pierre","Comprendre le français parlé — Pierre","pod","B1–B2"],
-["80694aRcXeA","3 كلمات لـ3 مستويات — Pierre","Trois mots pour trois niveaux — Pierre","phrase","A1–B2","real"],
-["muHTzZACEZw","كلمات الكورة بالفرنساوي — Pierre","Vocabulaire du football — Pierre","phrase","A2–B1","real"],
-["qyKeu_JK_6s","8 أفعال حركة لازم تعرفها — Nathan","8 verbes de mouvement — Nathan","phrase","A1–A2","real"],
-["22u0XsWT_bc","المهن الطبية بالفرنساوي — Nathan","Les professions médicales — Nathan","phrase","A2–B1","real"],
-["FSYsqPDguiw","محادثة: الفندق وخدماته — Nathan","L'hôtel et ses services — Nathan","conv","B1","real"],
-["F2kdCzmEjvw","كتب مجانية في فرنسا مع Gaspard","Ces livres sont gratuits — Gaspard","conv","A2–B1","real"],
-["aswGlY4jMXk","أجراس 11 نوفمبر مع Gaspard","Pourquoi ces cloches sonnent-elles ? — Gaspard","conv","A2–B1","real"],
-["e33Ta94zN_w","كنا لوحدنا في الدرس — Gaspard","On était les seuls à venir en cours — Gaspard","conv","A2–B1","real"],
-["xXhcLlaxz0A","جوه أزحم سينما في العالم مع Benoît","Inside the World's Busiest Cinema — Benoît","conv","A2–B2","real"],
-["rbR-kXwFO28","اتأخرت على العشا في باريس؟ — Benoît","Too Late for Dinner in Paris? — Benoît","conv","A2–B2","real"],
-["YAtOzcb_4RA","رايح السينما في باريس مع Benoît","Going to the Cinema in Paris — Benoît","conv","A2–B2","real"],
-["nMjiPFOz_TI","تايه في محطة قطر باريسية — Benoît","Lost in a Paris Train Station — Benoît","conv","A2–B2","real"],
-["R6pvXezGrBo","جبنة في باريس يوم الأحد — Benoît","Finding Cheese in Paris on a Sunday — Benoît","conv","A2–B2","real"],
-["zd3lbktdt94","راكب المترو في باريس مع Benoît","Taking the Metro in Paris — Benoît","conv","A1–B1","real"],
-["JuqLu1tDlVE","بودكاست: العيشة في فرنسا معقدة؟ — Romain","Why Living in France Can Be Complicated — Romain","pod","B1–B2","real"],
-["vicu6UtqJAo","تعبيرات مفيدة في أقل من 10 دقايق — Romain","Useful French Expressions — Romain","phrase","A2–B1","real"],
-["JPPo-NjRWjI","90 كلمة سهلة في سياقها — Romain","90 Easy French Words in Context — Romain","phrase","A1–A2","real"],
-["mmFYVmoqUaw","بودكاست: إزاي تخلي المحادثة ماشية؟ — Romain","How Can You Keep a Conversation Going? — Romain","pod","B1–B2","real"],
-["DwVRsU-b2w0","قصة: كنت هتنصب عليا — Romain","How I Almost Got Scammed — Romain","story","B1–B2","real"],
-["idcUTDJWCEk","بودكاست: كل حاجة حلوة ليها نهاية — Hugo","Toutes les bonnes choses ont une fin — Hugo","pod","B2–C1","real"],
-["PZxVi6lCLAU","بودكاست: الصداقة ثورة؟ — Hugo","L'amitié, un lien révolutionnaire ? — Hugo","pod","B2–C1","real"],
-["tgUrsiKi0sM","بودكاست: ألكسندر دوما — Hugo","Alexandre Dumas — Hugo","pod","B2–C1","real"],
-["nMw-ajbpHhs","بودكاست: الملل في الشغل سر السعادة؟ — Hugo","S'ennuyer au travail — Hugo","pod","B2–C1","real"],
-["7RV9I8mnREw","بودكاست: ليه الفرنسيين بطلوا مطاعم؟ — Hugo","Pourquoi les Français ne vont plus au restaurant ? — Hugo","pod","B2–C1","real"],
-["LxPB9lEv3ko","بودكاست: تولوز مدينة الفرنسيين المفضلة — Hugo","Toulouse, ville préférée des Français — Hugo","pod","B2–C1","real"],
-["8b9syOM6hmg","يوم في الجبال مع Paul","A Day in the Mountains — Paul","conv","A2–B1","real"],
-["ozi1fLYY5NY","بنطبخ شوربة بصل بالفرنساوي — Paul","La soupe à l'oignon — Paul","conv","B1–B2","real"],
-["99kmxXS_JJg","الجرسون الفرنساوي بيقول إيه فعلًا؟ — Carlito","What a French Waiter Actually Says — Carlito","conv","A2–B1","real"],
-["Bm7oPLt0eBU","رد بالفرنساوي قبل ما يقلبوا إنجليزي — Carlito","How to Answer in French — Carlito","conv","A2–B1","real"],
-["OUfcts6UWZs","اتدرب فرنساوي وانت معندكش وقت — Alex","Pratiquer le français sans temps — Alex","pod","B1–B2","real"],
-["7AtBisDmK8s","انت قليل الذوق بالفرنساوي من غير ما تعرف؟ — Alex","Es-tu impoli en français ? — Alex","phrase","B1–B2","real"],
-["RJeq6C4R68E","الفرنجليزي: كلمات إنجليزي عند الفرنسيين — Alex","Le franglais — Alex","phrase","B1–B2","real"],
-["enmHNKf3ZRM","ليه الفرنسيين بيقولوا C'est pas mal؟ — Alex","Pourquoi « C'est pas mal » ? — Alex","phrase","B1–B2","real"],
-["n5Etv9XXNQE","ويك إند Hadrien في روما: فرنساوي سهل","My Weekend in Rome — Hadrien","conv","A1–A2","real"],
-["ZTIvgrPQpTE","ليه الفرنسيين بيحتجوا كتير؟ — Hadrien","Why Do the French Protest So Much? — Hadrien","pod","A2–B1","real"],
-["CWG4O3iTKjs","موشن: يومك بالفرنساوي للمبتدئين","Everyday Life in French A1","conv","A1","motion"],
-["oZTq1N2wacg","موشن: 100 جملة يومية","100 Daily Phrases","phrase","A1–A2","motion"],
-["O-9VAw9TAoU","موشن: 100 عبارة للحياة اليومية","100 Everyday Phrases","phrase","A1–A2","motion"],
-["jPcNTmzrlak","موشن: اتكلم من غير قواعد","Speak Without Grammar A1-A2","conv","A1–A2","motion"],
-["W_a4AcPenBE","موشن: 3156 عبارة يومية","3156 Everyday French Phrases","phrase","A1–A2","motion"],
-["AoalPi55cLE","موشن بودكاست: الفصول الأربعة","Les quatre saisons","pod","A1–A2","motion"],
-["eRJtNTVo7P0","موشن بودكاست: الشتاء","Parler de l'hiver","pod","A1–A2","motion"],
-["n_5A5D47lOU","موشن بودكاست: الفواكه والخضار","Les fruits et légumes","pod","A1–A2","motion"],
-["dFzMOPNrQ2E","موشن بودكاست: طبقي المفضل","Mon plat préféré","pod","A1–A2","motion"],
-["r-Cn_pW1Cek","موشن محادثة: عيلتي","Parler de sa famille","conv","A1–A2","motion"],
-["1AAe9NIqb6I","موشن: 12 محادثة سهلة للمبتدئين","12 Easy French Conversations","conv","A1–A2","motion"],
-["8_uo64CEECY","موشن محادثة: التسوق بسهولة","Faire ses courses","conv","A1–A2","motion"],
-["bvxH9_RIsX4","موشن: 40 حوار بأهم 100 فعل","100 verbes en 40 dialogues","conv","A1–A2","motion"],
-["Zg9Fzx8Mz2M","موشن: 40 حوار بسيط للحياة اليومية","40 dialogues du quotidien","conv","A1–A2","motion"],
-["XiKRU02T-5g","موشن: ساعة فرنساوي بطيء سفر وقطار","Voyage, train et vie quotidienne","pod","A1–A2","motion"],
-["puPr-zZty9g","جولة في شقة Hadrien في باريس","Mon appartement à Paris — Hadrien","conv","A1–A2","real"],
-["KfyCTXpmHMA","كلمات العيلة بالفرنساوي مع Hadrien","Les mots de la famille — Hadrien","phrase","A1–A2","real"],
-["peHyfDWavRg","المستقبل القريب: اسمع وكرر مع Nathan","Le futur proche, écoute et répète — Nathan","phrase","A1–A2","real"],
-["4Erblf-SaL8","أسئلة وأجوبة A2 مع Nathan","Questions-réponses A2 — Nathan","conv","A2","real"],
-["LmfinIeDoTU","اتعلم فرنساوي وانت بتطبخ مع Gaspard","Cuisiner en français — Gaspard","conv","A2–B1","real"],
-["Q1BzZKrLhY4","فرنساوي العربية والسواقة مع Gaspard","Le français de la voiture — Gaspard","conv","A2–B1","real"],
-["ostV5Va7uHQ","62 جملة ترد بيها طبيعي — Pierre","62 phrases pour réagir naturellement — Pierre","phrase","A2–B1","real"],
-["SaVNJrH1u3s","De ولا Du؟ مع Pierre","De ou du ? — Pierre","phrase","A2–B1","real"],
-["OYZglMGyzp4","20 كلمة B1 مهمة مع Nathan","20 mots B1 selon le CECRL — Nathan","phrase","B1","real"],
-["cSvC_aYvoAg","الضمائر Le وLui وLes وLeur — Pierre","Les pronoms COD et COI — Pierre","phrase","B1","real"],
-["lV2PUGmCJBM","ركوب القطر السريع لباريس مع Benoît","Le train rapide pour Paris — Benoît","conv","A2–B2","real"],
-["M1HMowJSMFo","في محل جبنة في باريس مع Benoît","Dans une fromagerie parisienne — Benoît","conv","A2–B2","real"],
-["LPSqpwBB0kI","بودكاست: بتفهم بس مش بتتكلم؟ — Romain","Comprendre sans pouvoir parler — Romain","pod","B1–B2","real"],
-["40_8bukVvwk","بودكاست: خايف تتكلم فرنساوي؟ — Romain","La peur de faire des fautes — Romain","pod","B1–B2","real"],
-["KlZkwi9KO4A","فكر بالفرنساوي من غير ترجمة — Alex","Penser en français sans traduire — Alex","pod","B1–B2","real"],
-["rvbY4pJFi0k","43 جملة ما تخليكش تتزنق — Alex","43 phrases pour l'oral — Alex","phrase","B1–C1","real"],
-["kTSnYNClAao","بودكاست Hugo: لو اتقابلنا؟","Et si on se rencontrait ? — Hugo","pod","B2–C1","real"],
-["TU7uOSN6Wkw","موشن محادثة: هتعمل إيه الليلة؟","Qu'est-ce que tu fais ce soir ?","conv","A2","motion"],
-["6a40IDzJAiE","موشن محادثة: تأجير عربية وبنزينة","Location de voiture et station-service","conv","A2","motion"],
-["SK1hdYF8HiE","موشن: 10 محادثات قصيرة A2","10 conversations courtes A2","conv","A2","motion"]];
+const cafeVideos=()=>window.MF_CAFE_VIDEOS||[]; /* Stage429: data/cafe.js, lazy */
 const ROUTE_TITLES={home:'Mafrench-Online — تعلّم الفرنسية من الصفر إلى C2',levels:'المستويات A1–C2 — Mafrench-Online',
  level:'خطة المستوى — Mafrench-Online',lesson:'درس — Mafrench-Online',placement:'اختبار تحديد المستوى — Mafrench-Online',
  test:'اختبار الوحدة — Mafrench-Online',exam:'امتحان المستوى — Mafrench-Online', grammar:'مرجع القواعد — Mafrench-Online',conjugation:'مدرب التصريف — Mafrench-Online',pronunciation:'تدريب النطق — Mafrench-Online',sounds:'الأصوات والربط والإملاء — Mafrench-Online',
@@ -6558,7 +6438,7 @@ function router(){
    else{main.innerHTML=LOAD_FAIL;
     const rb=$('#loadRetry');if(rb)rb.onclick=()=>router()}});
   applyExplainMode(main);return}
- const gateNeed=page==='placement'?[...LEVELS.map(l=>'deep'+l),'rc','exam78']:(page==='exam'||(page==='exams'&&b))&&LEVELS.includes(a)?['deep'+a,'rc','exam78']:page==='grammar'?['foundA','foundB','foundC','gram75']:[];
+ const gateNeed=page==='cafe'?['cafe']:page==='placement'?[...LEVELS.map(l=>'deep'+l),'rc','exam78']:(page==='exam'||(page==='exams'&&b))&&LEVELS.includes(a)?['deep'+a,'rc','exam78']:page==='grammar'?['foundA','foundB','foundC','gram75']:[];
  if(gateNeed.length&&gateNeed.some(n=>!lazyReady(n))){const hash=location.hash;
   main.innerHTML=SKEL('بنجهّز المحتوى كامل… ثواني.');
   Promise.all(gateNeed.map(loadLazy)).then(oks=>{if(location.hash!==hash)return;
@@ -6810,8 +6690,9 @@ setTimeout(_installShow,1400);
    hero&&hero.currentSrc?new URL(hero.currentSrc).pathname.replace(/^\//,''):'']
    .filter(Boolean).forEach(u=>fetch(u).then(x=>x.arrayBuffer()).catch(()=>{}));
   try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist().catch(()=>{})}catch(e){}};
- if(navigator.serviceWorker.controller)warm();
- else navigator.serviceWorker.addEventListener('controllerchange',warm,{once:true});
+ const warmLater=()=>setTimeout(()=>{if('requestIdleCallback' in window)requestIdleCallback(warm,{timeout:8000});else warm()},6000); /* Stage429: warm fetches must not compete with first paint/TBT */
+ if(navigator.serviceWorker.controller)warmLater();
+ else navigator.serviceWorker.addEventListener('controllerchange',warmLater,{once:true});
 }).catch(()=>{})}};
  /* Stage 230: register now, not on idle — beforeinstallprompt only
     fires once a SW with a fetch handler controls the page, and the
@@ -7417,7 +7298,7 @@ function viewCafe(cat,level){
  const en=siteLang==='en';
  const cur=CAFE_CATS.some(c=>c[0]===cat)?cat:'all';
  const lv=CAFE_LEVELS.includes(level)?level:'all';
- const catOrder={conv:0,pod:1,story:2,phrase:3};const list=CAFE_VIDEOS.map((v,i)=>[v,i]).filter(x=>(cur==='all'||x[0][3]===cur)&&cafeLevelMatch(x[0],lv)).sort((a,b)=>CAFE_LEVELS.indexOf(a[0][4].split('–')[0])-CAFE_LEVELS.indexOf(b[0][4].split('–')[0])||catOrder[a[0][3]]-catOrder[b[0][3]]||a[1]-b[1]).map(x=>x[0]);let shown=24,current=list;
+ const catOrder={conv:0,pod:1,story:2,phrase:3};const list=cafeVideos().map((v,i)=>[v,i]).filter(x=>(cur==='all'||x[0][3]===cur)&&cafeLevelMatch(x[0],lv)).sort((a,b)=>CAFE_LEVELS.indexOf(a[0][4].split('–')[0])-CAFE_LEVELS.indexOf(b[0][4].split('–')[0])||catOrder[a[0][3]]-catOrder[b[0][3]]||a[1]-b[1]).map(x=>x[0]);let shown=24,current=list;
  const href=(c,l)=>'#/cafe'+(c==='all'&&l==='all'?'':'/'+c+(l==='all'?'':'/'+l));
  const grouped=items=>{if(lv!=='all')return `<section class="cafe-grid">${items.map(v=>cafeCard(v,en)).join('')}</section>`;
   return CAFE_LEVELS.map(L=>{const g=items.filter(v=>cafeLevelMatch(v,L)&&v[4].split('–')[0]===L);return g.length?`<h3 class="cafe-level" dir="ltr">${L} <span>${g.length} ${en?'videos':'فيديو'}</span></h3><section class="cafe-grid">${g.map(v=>cafeCard(v,en)).join('')}</section>`:''}).join('')};
@@ -7425,7 +7306,7 @@ function viewCafe(cat,level){
   <p class="cafe-eyebrow">${en?'☕ French Coffee':'☕ قهوة فرنساوي'}</p>
   <h2>${en?'Watch and listen inside Mafrench':'اتفرج واسمع من جوه Mafrench'}</h2>
   <p>${en?'120 videos organised by level and category: 85% real teachers speaking on camera and 15% motion graphics. Tap any card and it plays in its place, with fullscreen and speed controls, without leaving the site.':'120 فيديو مرتبين حسب المستوى والتصنيف: 85% مدرسين حقيقيين بيتكلموا قدام الكاميرا و15% موشن جرافيك. دوس على أي كارت وهيشتغل في مكانه، مع تكبير الشاشة والتحكم في السرعة، من غير ما تخرج من الموقع.'}</p>
-  <p class="cafe-count">${CAFE_VIDEOS.length} ${en?'videos':'فيديو'} · A1–C1 · ${en?'85% real people':'85% أشخاص حقيقية'}</p></section>
+  <p class="cafe-count">${cafeVideos().length} ${en?'videos':'فيديو'} · A1–C1 · ${en?'85% real people':'85% أشخاص حقيقية'}</p></section>
  <nav class="filter-pills cafe-pills" aria-label="${en?'Levels':'المستويات'}"><a class="btn small ${lv==='all'?'gold':'ghost'}" href="${href(cur,'all')}">${en?'All levels':'كل المستويات'}</a>${CAFE_LEVELS.map(L=>`<a class="btn small ${L===lv?'gold':'ghost'}" dir="ltr" href="${href(cur,L)}" ${L===lv?'aria-current="page"':''}>${L}</a>`).join('')}</nav>
  <nav class="filter-pills cafe-pills" aria-label="${en?'Categories':'التصنيفات'}">${CAFE_CATS.map(c=>`<a class="btn small ${c[0]===cur?'gold':'ghost'}" href="${href(c[0],lv)}" ${c[0]===cur?'aria-current="page"':''}>${en?c[2]:c[1]}</a>`).join('')}</nav>
  <p class="cafe-search"><input id="cafeQ" type="search" inputmode="search" placeholder="${en?'Search videos…':'دوّر في الفيديوهات…'}" aria-label="${en?'Search videos':'بحث في الفيديوهات'}"></p>
@@ -7452,7 +7333,7 @@ function viewCafe(cat,level){
    bar.querySelectorAll('[data-rate]').forEach(x=>x.classList.toggle('on',x===b));
    try{fr.contentWindow.postMessage(JSON.stringify({event:'command',func:'setPlaybackRate',args:[parseFloat(b.dataset.rate)]}),'https://www.youtube.com')}catch(err){}});
   wrap.append(fr,bar);btn.replaceWith(wrap);wrap.scrollIntoView({behavior:'auto',block:'nearest'})};
- $('#cafeList').addEventListener('click',e=>{const b=e.target.closest('[data-cafe]');if(b)play(CAFE_VIDEOS.find(x=>x[0]===b.dataset.cafe),b)});
+ $('#cafeList').addEventListener('click',e=>{const b=e.target.closest('[data-cafe]');if(b)play(cafeVideos().find(x=>x[0]===b.dataset.cafe),b)});
  $('#cafeQ').addEventListener('input',e=>{const q=e.target.value.trim().toLowerCase();
   current=list.filter(v=>!q||(v[1]+' '+v[2]+' '+v[4]).toLowerCase().includes(q));shown=24;render()})}
 function cafeCard(v,en){
