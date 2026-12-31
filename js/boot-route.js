@@ -33,3 +33,28 @@ document.querySelectorAll('[data-static-level]').forEach(function(card){
  if(bar){bar.setAttribute('aria-valuenow',pct);
   bar.setAttribute('aria-label',lv==='PREA1'?('تقدم المستوى التمهيدي: '+done+' من 30 درسًا'):('تقدم مستوى '+lv+': '+done+' من 12 وحدة'))}
 })}catch(e){}
+
+/* Stage406 performance: auth-config+auth.min (27KB parse + Firebase
+   readiness) no longer compete with first paint/TBT. Cached avatar
+   already shows instantly (boot-auth). Auth loads on login tap,
+   profile/developer route, first interaction, or idle — sooner for
+   signed-in users so progress sync is not delayed materially. */
+(function(){var done=false,v='406';
+ try{var m=(document.currentScript&&document.currentScript.src||'').match(/[?&]v=(\d+)/);if(m)v=m[1]}catch(e){}
+ function load(open){if(done){if(open){var t=setInterval(function(){if(window.MF_AUTH){clearInterval(t);MF_AUTH.open()}},100);setTimeout(function(){clearInterval(t)},10000)}return}done=true;
+  var a=document.createElement('script');a.src='js/auth-config.js?v='+v;
+  a.onload=function(){var b=document.createElement('script');b.src='js/auth.min.js?v='+v;
+   b.onload=function(){if(open&&window.MF_AUTH)MF_AUTH.open()};document.head.appendChild(b)};
+  document.head.appendChild(a)}
+ window.__mfLoadAuth=load;
+ document.addEventListener('click',function(e){
+  if(e.target.closest&&e.target.closest('.login-btn')&&!window.MF_AUTH){e.preventDefault();load(true)}},true);
+ function route(){if(/^#\/(profile|u|developer)(\/|$)/.test(location.hash))load(false)}
+ addEventListener('hashchange',route);route();
+ var signed=false;try{signed=localStorage.getItem('mf.signedIn')==='1'}catch(e){}
+ function arm(){var go=function(){load(false)};
+  if('requestIdleCallback' in window)requestIdleCallback(go,{timeout:signed?2500:8000});
+  else setTimeout(go,signed?2500:8000)}
+ if(document.readyState==='complete')arm();else addEventListener('load',arm,{once:true});
+ ['pointerdown','keydown'].forEach(function(e){addEventListener(e,function(){load(false)},{once:true,passive:true})});
+})();

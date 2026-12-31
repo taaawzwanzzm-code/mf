@@ -1,5 +1,5 @@
 'use strict';
-const MF_BUILD=405;
+const MF_BUILD=406;
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 {const b=$('#buildNumber');if(b)b.textContent='رقم النسخة · Build '+MF_BUILD}
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -527,7 +527,7 @@ function restoreRootAr(root){
  root.querySelectorAll('[aria-label],[title],[placeholder],[alt]').forEach(el=>{
   ['aria-label','title','placeholder','alt'].forEach(at=>{
    const k='__ar_'+at;if(el[k]!==undefined)el.setAttribute(at,el[k])})})}
-let _enObs=null,_enQueued=false;
+let _enObs=null,_enQueued=false,_enApplied=false; /* stage406: Arabic entry must not walk the whole DOM restoring text English never changed */
 function watchEnglish(){
  if(siteLang!=='en'){if(_enObs){_enObs.disconnect();_enObs=null}return}
  if(_enObs||!_enMain)return;
@@ -550,8 +550,8 @@ function applySiteLang(){
  if(mb)mb.setAttribute('aria-label',en?'Settings':'الإعدادات');
  /* syncTop after restore/translate: both rewrite the theme
     button's aria-label (stale Arabic / dictionary garble) */
- if(siteLang!=='en'){restoreRootAr(document.body);watchEnglish();syncTop();return}
- if(en){translateRootEn(document.body);watchEnglish();syncTop();
+ if(siteLang!=='en'){if(_enApplied){restoreRootAr(document.body);_enApplied=false}watchEnglish();syncTop();return}
+ if(en){_enApplied=true;translateRootEn(document.body);watchEnglish();syncTop();
   if(!_enPart2&&!_en2Loading&&Date.now()-_en2FailedAt>30000)ensureEnPart2();
   if(document.title){const t=enTranslateText(document.title);
    document.title=t.replace(/^[a-z]/,c=>c.toUpperCase())}}
