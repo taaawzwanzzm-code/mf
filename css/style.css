@@ -2185,8 +2185,8 @@ main{min-height:60vh}
 
 
 /* Stage 228/229: gentle PWA install prompt at the TOP of the screen (user order) */
-.install-prompt{position:fixed;z-index:80;inset-inline-end:12px;bottom:calc(12px + env(safe-area-inset-bottom));max-height:calc(100dvh - 24px - env(safe-area-inset-bottom));overflow-y:auto;overscroll-behavior:contain;
- width:min(340px,calc(100% - 24px));margin:0;display:flex;align-items:center;gap:.65rem;
+.install-prompt{position:fixed;z-index:80;inset-inline:12px;top:calc(12px + env(safe-area-inset-top));max-height:calc(100dvh - 24px - env(safe-area-inset-top));overflow-y:auto;overscroll-behavior:contain;
+ width:min(520px,calc(100% - 24px));margin-inline:auto;margin:0;display:flex;align-items:center;gap:.65rem;
  padding-block:.7rem;padding-inline:.8rem 2.6rem;background:var(--surface);
  color:var(--ink);border:1px solid color-mix(in srgb,var(--gold-bright) 34%,var(--line));
  border-radius:20px;box-shadow:var(--shadow-lift);opacity:0;transform:translateY(-18px) scale(.985);

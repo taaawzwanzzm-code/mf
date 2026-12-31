@@ -1,5 +1,5 @@
 'use strict';
-const MF_BUILD=420;
+const MF_BUILD=421;
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 {const b=$('#buildNumber');if(b)b.textContent='رقم النسخة · Build '+MF_BUILD}
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -739,7 +739,12 @@ function scheduleToolsWarm(){
     data on touch devices and competed with scrolling/taps — the same
     background preload Stage398 banned on phones. Touch: warm only on
     intent (pointerdown/focusin above). Desktop keeps idle warming. */
- if(matchMedia('(pointer:coarse)').matches)return;
+ if(matchMedia('(pointer:coarse)').matches){/* Stage421: cache-only warm (fetch, no parse) so tools open fast without homepage jank */
+  const c=navigator.connection;if(c&&(c.saveData||/slow-2g|2g/.test(c.effectiveType||'')))return;
+  const lv=LEVELS.includes(state.placement)?state.placement:'A1';
+  const files=[...MF_CORE_FILES[lv],'data/conv418.js','data/conv419.js','data/conv209.js',MF_LAZY['deep'+lv],MF_LAZY.rc,MF_LAZY.exam78];
+  let i=0;const step=()=>{if(i>=files.length)return;fetch(files[i++]+'?v='+MF_BUILD).then(r=>r.arrayBuffer()).catch(()=>{}).finally(()=>setTimeout(step,250))};
+  const io=new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting)){io.disconnect();if('requestIdleCallback' in window)requestIdleCallback(step,{timeout:4000});else setTimeout(step,1200)}},{rootMargin:'400px 0px'});io.observe(grid);return}
  if('IntersectionObserver' in window){
   const io=new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting)){io.disconnect();kick()}},
    {rootMargin:'700px 0px'});io.observe(grid)}
@@ -6424,7 +6429,7 @@ function router(){
   :['grammar','placement'].includes(page)?LEVELS:[];
  if(coreNeed.some(lv=>!coreReady(lv))){const hash=location.hash;
   main.innerHTML=SKEL('بنجهّز المحتوى… ثواني وهيظهر كامل.');
-  Promise.all(coreNeed.map(loadCore)).then(oks=>{if(location.hash!==hash)return;
+  Promise.all([...coreNeed.map(loadCore),...((page==='exam'||(page==='exams'&&b))&&LEVELS.includes(a)?['deep'+a,'rc','exam78'].map(loadLazy):[])]).then(oks=>{if(location.hash!==hash)return;
    if(oks.every(Boolean))router();
    else{main.innerHTML=LOAD_FAIL;
     const rb=$('#loadRetry');if(rb)rb.onclick=()=>router()}});
