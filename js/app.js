@@ -1,5 +1,5 @@
 'use strict';
-const MF_BUILD=384;
+const MF_BUILD=385;
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 {const b=$('#buildNumber');if(b)b.textContent='رقم النسخة · Build '+MF_BUILD}
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -645,7 +645,7 @@ let muted=store.get('muted',false)===true;
    audio map ≈1.9MB) loads after first paint / on demand, not upfront.
    The service worker still precaches it in the background for offline. */
 const MF_LAZY={en2:'data/en2.js',audio:'data/audio-map.js',audioCommon:'data/audio-map-common.js',audioA1:'data/audio-map-a1.js',audioA2:'data/audio-map-a2.js',audioB1:'data/audio-map-b1.js',audioB2:'data/audio-map-b2.js',audioC1:'data/audio-map-c1.js',audioC2:'data/audio-map-c2.js',extra:'data/extra.js',culture:'data/culture.js',rc:'data/reading-comp.js',
- libA:'data/library-a.js',libX:'data/library-extra.js',slang:'data/slang.js',libB:'data/library-b.js',libC:'data/library-c.js',lib31a:'data/library31-a.js',lib31b:'data/library31-b.js',lib51:'data/library51.js',lib73:'data/library73.js',practice:'data/practice31.js',foundA:'data/found35-a.js',foundB:'data/found35-b.js',foundC:'data/found35-c.js',deepA1:'data/deep-a1.js',deepA2:'data/deep-a2.js',deepB1:'data/deep-b1.js',deepB2:'data/deep-b2.js',deepC1:'data/deep-c1.js',deepC2:'data/deep-c2.js',freedict:'data/free-dict.js',gram75:'data/gram75.js',exam78:'data/exam78.js',tasks84:'data/tasks84.js',hours110:'data/hours110.js',lib110:'data/library110.js',curricula:'data/curricula114.js',conv209:'data/conv209.js',bigdict:'data/bigdict/index.js',argloss:'data/arabic-glosses.js',prea1:'data/prea1.js'};
+ libA:'data/library-a.js',libX:'data/library-extra.js',slang:'data/slang.js',libB:'data/library-b.js',libC:'data/library-c.js',lib31a:'data/library31-a.js',lib31b:'data/library31-b.js',lib51:'data/library51.js',lib73:'data/library73.js',practice:'data/practice31.js',foundA:'data/found35-a.js',foundB:'data/found35-b.js',foundC:'data/found35-c.js',deepA1:'data/deep-a1.js',deepA2:'data/deep-a2.js',deepB1:'data/deep-b1.js',deepB2:'data/deep-b2.js',deepC1:'data/deep-c1.js',deepC2:'data/deep-c2.js',freedict:'data/free-dict.js',gram75:'data/gram75.js',exam78:'data/exam78.js',tasks84:'data/tasks84.js',hours110:'data/hours110.js',lib110:'data/library110.js',curricula:'data/curricula114.js',conv209:'data/conv209.js',tutor385:'data/tutor385.js',bigdict:'data/bigdict/index.js',argloss:'data/arabic-glosses.js',prea1:'data/prea1.js'};
 const _lazyDone={},_lazyLoaded={};
 /* Stage 53 load safeguards: every dynamic script gets a 20s timeout and
    one retry; failure resolves false (never hangs, never loops) and the
@@ -1537,6 +1537,14 @@ function viewConversation(id){
  main.innerHTML=SKEL('بنجهّز تدريب المحادثة…');
  loadLazy('conv209').then(ok=>{if(!location.hash.startsWith('#/conversation'))return;
   if(ok&&window.MF209){MF209.viewConversation(id);const h=main.querySelector('h2.title');if(h&&!main.querySelector('h1')){const n=document.createElement('h1');n.className=h.className;n.innerHTML=h.innerHTML;h.replaceWith(n);main.querySelectorAll('.tool h3').forEach(c=>{const m=document.createElement('h2');m.innerHTML=c.innerHTML;c.replaceWith(m)})}}else main.innerHTML=LOAD_FAIL})}
+/* Stage 385 bridge to lazy data/tutor385.js (MF Personal Tutor).
+   Answers come from MF content on-device; no AI backend or key. */
+window.MF_TUTOR_H={esc,icon,toast,loadLazy,getMain:()=>main,getLang:()=>siteLang};
+function viewTutor(){
+ if(window.MF_TUTOR)return MF_TUTOR.view();
+ main.innerHTML=SKEL('بنجهّز مدرّسك الشخصي…');
+ loadLazy('tutor385').then(ok=>{if(location.hash!=='#/tutor')return;
+  if(ok&&window.MF_TUTOR)MF_TUTOR.view();else main.innerHTML=LOAD_FAIL})}
 /* Stage 84: production challenge (216 tasks) logic lives in lazy
    data/tasks84.js (MF84F), like exam78, to keep app.min in budget. */
 window.MF84={esc,icon,speakBtn,save,addXP,toast,$$,getState:()=>state};
@@ -6022,6 +6030,7 @@ function viewCredits(){main.innerHTML=`<div class="card narrow-card credits-card
  <tr><td>محرك توليد الصوت</td><td>Piper (استُخدم محليًا لتوليد الملفات، ولا يُشحن مع الموقع)</td><td>MIT</td></tr>
  <tr><td>قاموس النطق الحر (70,000 صيغة فرنسية)</td><td>Lexique 3.83 — New, Pallier, Brysbaert &amp; Ferrand (lexique.org)، قائمة مشتقة من أكثر الصيغ تكرارًا</td><td>CC BY-SA 4.0</td></tr>
  <tr><td>القاموس الكبير (2,111,644 صيغة ومدخل فرنساوي)</td><td>ويكشنري الفرنسي Wiktionnaire ومساهموه، واستخراج kaikki.org/wiktextract من Wiktionary، وLexique 3.83 — قائمة مشتقة ومدمجة. المعاني العربية اللي بتظهر أولًا في كروته مأخوذة من مفردات منهج MF الأصلية، وبعدها معانٍ عربية لأشهر الصيغ الفرنسية مشتقة من جداول ترجمة Wiktionary الإنجليزي عبر kaikki.org/Wiktextract ومن Open Multilingual Wordnet (WOLF الفرنسي وArabic WordNet)، والمدخل اللي مالوش معنى عربي موسوم «لا يوجد معنى عربي بعد» صراحة</td><td>CC BY-SA 4.0 للبيانات المشتقة ومعاني Wiktionary العربية؛ Arabic WordNet CC BY-SA 3.0 وWOLF CeCILL-C؛ معاني MF العربية أصلية</td></tr>
+ <tr><td>المدرس الشخصي — شكل محادثة جاهز</td><td>نمط واجهات محادثة مفتوحة المصدر (chatcn وChatterBox) متكيّف مع تصميم MF من غير نسخ كود؛ الإجابات من محتوى MF وقواعد الموقع على الجهاز، من غير ذكاء اصطناعي حر ولا مفتاح</td><td>MIT (النمط) · محتوى MF أصلي</td></tr>
  <tr><td>تصحيح الكتابة عند الضغط على الزرار</td><td>LanguageTool (languagetool.org) — خدمة خارجية مجانية</td><td>خدمة خارجية</td></tr>
  <tr><td>إحصائيات الزيارة</td><td>Google Analytics — خدمة خارجية مجانية</td><td>خدمة خارجية</td></tr>
  <tr><td>خط Playfair Display (الشهادة)</td><td>Google Fonts</td><td>SIL Open Font License</td></tr>
@@ -6688,9 +6697,9 @@ const ROUTE_TITLES={home:'MF — تعلّم الفرنسية من الصفر إ�
  test:'اختبار الوحدة — MF',exam:'امتحان المستوى — MF',vocab:'المفردات والقاموس — MF',
  grammar:'مرجع القواعد — MF',conjugation:'مدرب التصريف — MF',pronunciation:'تدريب النطق — MF',sounds:'الأصوات والربط والإملاء — MF',
 dashboard:'لوحة تقدمي — MF',
- plan:'خطة الدراسة — MF',search:'البحث — MF',culture:'تعبيرات وثقافة — MF',library:'مكتبة MF — قصص ومحادثات وقراءة',practice:'تدريب المستوى — MF',foundation:'إكمال المستوى — MF',exams:'امتحانات الأقسام — MF',curricula:'مناهج الفرنساوي في مصر — MF',about:'عن MF',privacy:'الخصوصية — MF',credits:'المصادر والتراخيص — MF',profile:'الملف الشخصي — MF',u:'ملف طالب — MF',developer:'عن المطوّر — MF',settings:'الإعدادات — MF',conversation:'تدريب المحادثة — MF',prea1:'المستوى التمهيدي Pré-A1 — MF'};
+ plan:'خطة الدراسة — MF',search:'البحث — MF',culture:'تعبيرات وثقافة — MF',library:'مكتبة MF — قصص ومحادثات وقراءة',practice:'تدريب المستوى — MF',foundation:'إكمال المستوى — MF',exams:'امتحانات الأقسام — MF',curricula:'مناهج الفرنساوي في مصر — MF',about:'عن MF',privacy:'الخصوصية — MF',credits:'المصادر والتراخيص — MF',profile:'الملف الشخصي — MF',u:'ملف طالب — MF',developer:'عن المطوّر — MF',settings:'الإعدادات — MF',conversation:'تدريب المحادثة — MF',tutor:'المدرس الشخصي — MF',prea1:'المستوى التمهيدي Pré-A1 — MF'};
 function renderBreadcrumbs(parts){const el=$('#breadcrumbs');if(!el)return;const[page,a,b]=parts;
- const names={levels:'المستويات',level:'خطة المستوى',lesson:'الدرس',placement:'اختبار المستوى',test:'اختبار الوحدة',exam:'امتحان المستوى',vocab:'المفردات والقاموس',grammar:'القواعد',conjugation:'التصريف',pronunciation:'النطق',sounds:'الأصوات',dashboard:'لوحة تقدمي',plan:'خطة الدراسة',search:'البحث',culture:'تعبيرات وثقافة',library:'المكتبة',practice:'تدريب مكثف',foundation:'إكمال المستوى',exams:'امتحانات الأقسام',curricula:'المناهج',about:'عن الموقع',privacy:'الخصوصية',credits:'المصادر والتراخيص',profile:'الملف الشخصي',u:'ملف طالب',developer:'عن المطوّر',settings:'الإعدادات',prea1:'المستوى التمهيدي'};
+ const names={levels:'المستويات',level:'خطة المستوى',lesson:'الدرس',placement:'اختبار المستوى',test:'اختبار الوحدة',exam:'امتحان المستوى',vocab:'المفردات والقاموس',grammar:'القواعد',conjugation:'التصريف',pronunciation:'النطق',sounds:'الأصوات',dashboard:'لوحة تقدمي',plan:'خطة الدراسة',search:'البحث',culture:'تعبيرات وثقافة',library:'المكتبة',practice:'تدريب مكثف',foundation:'إكمال المستوى',exams:'امتحانات الأقسام',curricula:'المناهج',about:'عن الموقع',privacy:'الخصوصية',credits:'المصادر والتراخيص',profile:'الملف الشخصي',u:'ملف طالب',developer:'عن المطوّر',settings:'الإعدادات',tutor:'المدرس الشخصي',prea1:'المستوى التمهيدي'};
  const crumbs=[['الرئيسية','#/home']];
  if(page==='level'&&a)crumbs.push(['المستويات','#/levels'],['مستوى '+a,'']);
  else if((page==='lesson'||page==='test')&&a)crumbs.push(['المستويات','#/levels'],['مستوى '+a,'#/level/'+a],[(page==='lesson'?'وحدة ':'اختبار وحدة ')+(b||''),'']);
@@ -6806,7 +6815,7 @@ function router(){
     placement:viewPlacement,test:()=>viewTest(a,b),exam:()=>viewExam(a),vocab:()=>viewVocab(decQ(a)),
     grammar:viewGrammar,conjugation:viewConjugation,pronunciation:()=>viewPronunciation(a),sounds:viewSounds,
     dashboard:viewDashboard,plan:()=>viewPlan(a),search:()=>viewSearch(decQ(a)),
-    conversation:()=>viewConversation(a),prea1:()=>a==='exam'?viewPreA1Exam():(a?viewPreA1Lesson(+a,+b):viewPreA1()),culture:()=>viewCulture(a),practice:()=>viewPractice(a),foundation:()=>viewFoundation(a),exams:()=>viewExams(a,b),library:()=>viewLibrary(a,b,parts[3]),curricula:()=>viewCurricula(a,b),profile:viewProfile,u:()=>viewPublicProfile(a),developer:viewDeveloper,settings:viewSettings,about:viewAbout,privacy:viewPrivacy,credits:viewCredits}[page]||view404)();
+    conversation:()=>viewConversation(a),tutor:viewTutor,prea1:()=>a==='exam'?viewPreA1Exam():(a?viewPreA1Lesson(+a,+b):viewPreA1()),culture:()=>viewCulture(a),practice:()=>viewPractice(a),foundation:()=>viewFoundation(a),exams:()=>viewExams(a,b),library:()=>viewLibrary(a,b,parts[3]),curricula:()=>viewCurricula(a,b),profile:viewProfile,u:()=>viewPublicProfile(a),developer:viewDeveloper,settings:viewSettings,about:viewAbout,privacy:viewPrivacy,credits:viewCredits}[page]||view404)();
   if(!main.innerHTML.trim())throw new Error('empty view: '+page);
  }catch(err){
   console.error('MF router error',err);
@@ -7648,7 +7657,8 @@ function viewHome(){const done=Object.keys(state.done).length;
  <section class="block cv">
   <h2 class="title big-title">${icon('blocks','section-icon')} كل اللي تحتاجه في مكان واحد</h2>
   <div class="tools bento-grid">
-   ${[['#/pronunciation','مدرب النطق','نتيجتك بالنسبة المئوية، كلمة كلمة.','mic'],
+   ${[['#/tutor','المدرس الشخصي','اسأل، صحح كتابتك، وتدرب على مستواك.','grad'],
+      ['#/pronunciation','مدرب النطق','نتيجتك بالنسبة المئوية، كلمة كلمة.','mic'],
       ['#/exams','امتحانات الأقسام','امتحان لكل مهارة في كل مستوى.','grad'],
       ['#/conjugation','مدرب التصريف','30 فعلًا في 11 زمنًا بصوت مولّد.','repeat'],
       ['#/search','بحث وقاموس','دور واسمعها.','search'],
