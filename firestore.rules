@@ -4,7 +4,8 @@ rules_version = '2';
 // mf_users/{uid}: private progress + email, owner only, field whitelist.
 // mf_public/{uid}: name + photo + bio + verified/developer ONLY (never
 //   email), public read. Stage364: only verified owners may edit
-//   name/photo/bio; unverified owners keep Google photo and no bio.
+//   name/photo; unverified owners keep Google photo. Stage409: bio
+//   is developer-only — every non-developer doc must keep bio=''.
 //   Nobody can self-verify or self-mark developer; admin can verify.
 // mf_verify_requests/{uid}: owner creates pending request for self;
 //   admin reviews.
@@ -41,6 +42,9 @@ service cloud.firestore {
         && request.resource.data.get('photo', '').size() <= 200000
         && request.resource.data.get('bio', '') is string
         && request.resource.data.get('bio', '').size() <= 300
+        && (request.resource.data.get('bio', '') == ''
+            || (isAdmin()
+                && request.resource.data.get('developer', false) == true))
         && request.resource.data.get('verified', false) is bool
         && request.resource.data.get('developer', false) is bool;
     }

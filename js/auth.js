@@ -83,7 +83,12 @@ function loadPublicProfile(){
       patch.photo=safePhoto(u.photoURL||'');patch.bio='';
       flag('mf.customPhoto.'+uid,null);flag('mf.bio',null);
       flag('mf.verified',null);
-    }else flag('mf.verified','1');
+    }else{
+      flag('mf.verified','1');
+      /* Stage409: bio is developer-only — strip any legacy bio
+         from verified non-developer accounts on load. */
+      if(!isDev(u)){patch.bio='';flag('mf.bio',null)}
+    }
     /* Account audit: legacy/manual docs with oversized or wrong-typed
        name/bio/photo made EVERY owner update fail publicOk() in the
        rules — sanitize the fields the owner is allowed to fix. */
@@ -123,7 +128,7 @@ function ensureVerified(){
   return loadPublicProfile().then(()=>{
     requireUid(uid);
     if(isVerified(user)){verifyStatus=null;return 'verified'}
-    return FS().setDoc(publicRef(uid),{verified:true},{merge:true})
+    return FS().setDoc(publicRef(uid),{verified:true,bio:''},{merge:true})
       .then(()=>{if(publicProfile)publicProfile.verified=true;
         else publicProfile={name:displayName(),verified:true};
         verifyStatus=null;flag('mf.verified','1');render();return 'verified'});
@@ -758,6 +763,9 @@ function updateProfileFields(name,bio,tried){
       publicProfile&&publicProfile.name&&name===user.displayName
         ?publicProfile.name:name,bio,1)});
   if(bio!=null)bio=String(bio).trim().slice(0,300);
+  /* Stage409: only the developer may keep a bio. Any profile save
+     by a verified non-developer clears a legacy bio instead. */
+  if(!isDev(user))bio='';
   var uid=user&&user.uid,seq=++profileEditSeq,
     prev={name:publicProfile&&publicProfile.name,bio:publicProfile&&publicProfile.bio,
       fn:getFlag('mf.displayName'),fb:getFlag('mf.bio')};
@@ -804,7 +812,7 @@ function updatePhoto(dataUrl,tried){
     if(uid)requireUid(uid);else requireUser();
     cachePhoto(user.uid,dataUrl);
     return withTimeout(FS().setDoc(publicRef(user.uid),
-      {photo:dataUrl},{merge:true}))
+      isDev(user)?{photo:dataUrl}:{photo:dataUrl,bio:''},{merge:true}))
       .then(r=>{if(profileEditSeq===seq)profileDirtyAt=Date.now();
         toast(r==='queued'?'صورتك اتحفظت وهتتزامن لما النت يرجع':'صورتك اتحدّثت');return dataUrl});
   }).catch(e=>{
@@ -857,7 +865,7 @@ function listVerifyRequests(){
 function approveVerification(uid){
   return boot().then(()=>{
     requireAdmin();
-    return FS().setDoc(publicRef(uid),{verified:true},{merge:true}).then(()=>{
+    return FS().setDoc(publicRef(uid),{verified:true,bio:''},{merge:true}).then(()=>{
       return FS().setDoc(verifyRef(uid),
         {status:'approved',approvedAt:Date.now()},{merge:true});
     }).then(()=>{toast('الحساب بقى موثّق');return true});
@@ -953,7 +961,7 @@ function fetchPublicProfile(uid){
       return {name:d.name||'طالب Mafrench-Online',
         photo:pubVerified?(d.photo||''):
           (/^https:\/\/[a-z0-9-]+\.googleusercontent\.com\//.test(d.photo||'')?d.photo:''),
-        bio:pubVerified?(d.bio||''):'',verified:!!d.verified,developer:!!d.developer};
+        bio:d.developer?(d.bio||''):'',verified:!!d.verified,developer:!!d.developer};
     });
   });
 }

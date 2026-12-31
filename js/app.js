@@ -1,5 +1,5 @@
 'use strict';
-const MF_BUILD=407;
+const MF_BUILD=409;
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 {const b=$('#buildNumber');if(b)b.textContent='رقم النسخة · Build '+MF_BUILD}
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -4867,10 +4867,11 @@ function viewProfile(){
     displayName and the mf.bio cache can both be stale from another
     device, and a deliberately cleared bio ('') must not fall back
     to the stale cache and resurrect on the next save */
- /* Stage364: unverified = Google identity only. No bio, no name/photo
-    editing; verified accounts keep the full profile editor. */
+ /* Stage364: unverified = Google identity only, no name/photo editing.
+    Stage409: bio is developer-only; verified accounts may edit
+    name/photo, but never see or edit a bio. */
  const profileName=verified?((pd&&pd.name)||u.displayName||''):(u.displayName||'');
- const bio=verified?(pd?(pd.bio||''):(()=>{try{return localStorage.getItem('mf.bio')||''}catch(e){return ''}})()):'';
+ const bio=dev?(pd?(pd.bio||''):(()=>{try{return localStorage.getItem('mf.bio')||''}catch(e){return ''}})()):'';
  const vstat=A.verifyStatus();
  main.innerHTML=`<div class="tt-profile">
   <div class="tt-head">
@@ -4891,10 +4892,10 @@ function viewProfile(){
     <div class="profile-edit-row">
      <input id="profileName" type="text" maxlength="60" autocomplete="name" value="${esc(profileName)}">
     </div>
-    <div class="bio-editor">
+    ${dev?`<div class="bio-editor">
      <div class="bio-editor-head"><label for="profileBio">نبذة عنك (بايو)</label><span class="bio-count" id="bioCount" aria-live="polite">${bio.length}/300</span></div>
      <textarea id="profileBio" rows="3" maxlength="300" placeholder="اكتب حاجة عن نفسك تظهر في ملفك…">${esc(bio)}</textarea>
-    </div>
+    </div>`:''}
     <p class="profile-save-row"><button type="submit" class="btn gold" id="profileSave">حفظ الملف الشخصي</button></p>
    </form>`:''}
    ${verified?'':`<div class="tt-verify">
@@ -5119,7 +5120,7 @@ function viewPublicProfile(uid){
    <div class="tt-head"><span class="tt-ava-wrap">${profileAvatarHTML(p.photo,p.name,'tt-ava')}${p.developer?`<span class="dev-crown dev-crown-lg" role="img" aria-label="المطوّر">${DEV_CROWN}</span>`:''}</span>
    <h1 class="tt-name">${esc(p.name)}${p.verified?' <span class="verified-badge" role="img" aria-label="حساب موثّق"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#1d9bf0" d="M12 1.7l2.5 2 3.1-.5 1 3 3 1-.5 3.1 2 2.5-2 2.5.5 3.1-3 1-1 3-3.1-.5-2.5 2-2.5-2-3.1.5-1-3-3-1 .5-3.1-2-2.5 2-2.5-.5-3.1 3-1 1-3 3.1.5z"/><path fill="#fff" d="m10.6 15.6-3-3 1.4-1.4 1.6 1.6 4.4-4.4 1.4 1.4z"/></svg></span>':''}</h1>
    ${p.developer?`<p class="dev-pill-row">${devPillHTML()}</p>`:''}
-   ${(p.verified||p.developer)&&p.bio?`<div class="profile-bio-card"><p class="tt-bio">${esc(p.bio)}</p></div>`:''}
+   ${p.developer&&p.bio?`<div class="profile-bio-card"><p class="tt-bio">${esc(p.bio)}</p></div>`:''}
    ${p.developer?devSocialsHTML():''}
    </div></div>`;
  }).catch(fail);
