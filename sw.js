@@ -1,4 +1,4 @@
-const CACHE='mf-cache-396';
+const CACHE='mf-cache-397';
 const ASSETS='mf-assets-v1'; /* Stage 135: ?v= stamped files immutable — survive build bumps, no cold start each build */
 const MEDIA='mf-media-v2'; /* audio/video/images survive version bumps */
 /* Stage 92 perf: precache ONLY the minimal shell. Version-stamped
@@ -6,7 +6,7 @@ const MEDIA='mf-media-v2'; /* audio/video/images survive version bumps */
    longer waits on the network for CSS/JS/data it already has. HTML
    stays network-first (fresh updates) but with a 2.5s timeout falling
    back to cache, so a slow network can never freeze entry. */
-const CORE=['index.html' /* stage351: './' duplicated index.html in precache; navigate fallback already serves index.html */,'css/style.min.css?v=396','js/app.min.js?v=396','js/boot-head.js?v=396','js/boot-auth.js?v=396','js/boot-route.js?v=396','data/meta.js?v=396','assets/logo-mf-book-xs.png?v=396','assets/photos/hero-eiffel-mobile-480.webp','app-manifest.webmanifest'] /* perf audit: version.json not precached — a stale copy could answer the update check offline */;
+const CORE=['index.html' /* stage351: './' duplicated index.html in precache; navigate fallback already serves index.html */,'css/style.min.css?v=397','js/app.min.js?v=397','js/boot-head.js?v=397','js/boot-auth.js?v=397','js/boot-route.js?v=397','data/meta.js?v=397','assets/logo-mf-book-xs.png?v=397','assets/photos/hero-eiffel-mobile-480.webp','app-manifest.webmanifest'] /* perf audit: version.json not precached — a stale copy could answer the update check offline */;
 self.addEventListener('install',e=>{e.waitUntil(caches.open(CACHE).then(async c=>{
  /* Stage370: critical shell must cache before activation; failure keeps previous consistent SW. */
  const critical=CORE.filter(u=>/^(index\.html|css\/style\.min\.css|js\/(app\.min|boot-head|boot-auth|boot-route)\.js|data\/meta\.js)/.test(u));
