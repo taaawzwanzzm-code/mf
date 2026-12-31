@@ -2468,9 +2468,3 @@ main{transition:padding-top .38s var(--ease)}
 html.install-expected[data-route=home] main{padding-top:80px}
 @media(max-width:560px){html.install-expected[data-route=home] main{padding-top:136px}}
 @media(prefers-reduced-motion:reduce){main{transition:none}}
-
-/* Stage 385: tutor home card distinct dark/gold, same grid size. */
-.tools .tool[href="#/tutor"]{background:radial-gradient(120% 160% at 85% -20%,rgba(217,119,6,.5),transparent 55%),linear-gradient(145deg,#081638,#12306e);color:#fff;border-color:rgba(243,201,107,.75)}
-.tools .tool[href="#/tutor"] p{color:#dbe4ff}
-.tools .tool[href="#/tutor"] .text-link{color:#ffd968;font-weight:900}
-.tools .tool[href="#/tutor"] .tool-icon{background:rgba(255,255,255,.12);color:#f3c96b;border-color:rgba(243,201,107,.7)}
