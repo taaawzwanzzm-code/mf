@@ -1,4 +1,4 @@
-const CACHE='mf-cache-372';
+const CACHE='mf-cache-373';
 const ASSETS='mf-assets-v1'; /* Stage 135: ?v= stamped files immutable — survive build bumps, no cold start each build */
 const MEDIA='mf-media-v2'; /* audio/video/images survive version bumps */
 /* Stage 92 perf: precache ONLY the minimal shell. Version-stamped
@@ -6,7 +6,7 @@ const MEDIA='mf-media-v2'; /* audio/video/images survive version bumps */
    longer waits on the network for CSS/JS/data it already has. HTML
    stays network-first (fresh updates) but with a 2.5s timeout falling
    back to cache, so a slow network can never freeze entry. */
-const CORE=['index.html' /* stage351: './' duplicated index.html in precache; navigate fallback already serves index.html */,'css/style.min.css?v=372','js/app.min.js?v=372','js/boot-head.js?v=372','js/boot-auth.js?v=372','js/boot-route.js?v=372','data/meta.js?v=372','assets/logo-mf-book-xs.png?v=372','assets/photos/hero-eiffel-mobile-480.webp','app-manifest.webmanifest'] /* perf audit: version.json not precached — a stale copy could answer the update check offline */;
+const CORE=['index.html' /* stage351: './' duplicated index.html in precache; navigate fallback already serves index.html */,'css/style.min.css?v=373','js/app.min.js?v=373','js/boot-head.js?v=373','js/boot-auth.js?v=373','js/boot-route.js?v=373','data/meta.js?v=373','assets/logo-mf-book-xs.png?v=373','assets/photos/hero-eiffel-mobile-480.webp','app-manifest.webmanifest'] /* perf audit: version.json not precached — a stale copy could answer the update check offline */;
 self.addEventListener('install',e=>{e.waitUntil(caches.open(CACHE).then(async c=>{
  /* Stage370: critical shell must cache before activation; failure keeps previous consistent SW. */
  const critical=CORE.filter(u=>/^(index\.html|css\/style\.min\.css|js\/(app\.min|boot-head|boot-auth|boot-route)\.js|data\/meta\.js)/.test(u));
@@ -79,10 +79,10 @@ self.addEventListener('fetch',e=>{
     HTML response that loses the 2.5s race still refreshes the cache
     for next time instead of being thrown away. */
  const net=rawNet.then(res=>{
-   if(res.ok&&!url.pathname.endsWith('version.json')){const copy=res.clone();caches.open(CACHE).then(c=>c.put(e.request,copy)).catch(()=>{})}
+   if(res.ok&&!url.pathname.endsWith('version.json')){const copy=res.clone();caches.open(CACHE).then(c=>c.put(url.searchParams.has('mfbuild')?'index.html':e.request,copy)).catch(()=>{})}
    return res});
  const timed=e.request.mode==='navigate'
-  ?Promise.race([net,new Promise((_,rej)=>setTimeout(()=>rej(new Error('slow')),2500))])
+  ?Promise.race([net,new Promise((_,rej)=>setTimeout(()=>rej(new Error('slow')),url.searchParams.has('mfbuild')?10000:2500))])
   :net;
  e.respondWith(timed.catch(()=>caches.match(e.request,{ignoreSearch:true}).then(async hit=>{
     if(hit)return hit;

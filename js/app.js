@@ -1,5 +1,5 @@
 'use strict';
-const MF_BUILD=372;
+const MF_BUILD=373;
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 {const b=$('#buildNumber');if(b)b.textContent='رقم النسخة · Build '+MF_BUILD}
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -5781,7 +5781,7 @@ function viewGames(){let level=state.placement||'A1';
  <div class="filter-pills" role="group" aria-label="مستوى الألعاب">
  ${LEVELS.map(l=>`<button type="button" data-game-lv="${l}" aria-pressed="${l===level}">${l}</button>`).join('')}
  </div>
- <div class="card"><h3>رحلة يوسف</h3><a class="btn gold" href="games/story/">ابدأ</a></div>
+ <div class="card" style="padding:0;overflow:hidden;background:#0a1026;color:#fff"><img src="games/story/assets/airport.webp" alt="مطار باريس" style="width:100%;height:180px;object-fit:cover;display:block"><div style="padding:1rem"><h3 style="margin:.2rem 0">رحلة يوسف — المستوى 1: المطار</h3><p>طالب مصري وصل فرنسا ومش عارف فرنساوي. ساعده يطلع من المطار ويوصل لباريس.</p><a class="btn gold" href="games/story/">ابدأ الرحلة</a></div></div>
  <div class="card catch-card"><div class="catch-head"><img src="assets/logo-mf-book-xs.png?v=${MF_BUILD}" alt="MF" width="44" height="50"><div><h3>مغامرة باريس: صيّاد الكلمات</h3><p class="muted">الكلمات الفرنسية نازلة من السما! حرّك السلّة واصطاد الكلمة اللي معناها مكتوب فوق، وسيب الغلط يقع. عندك 3 قلوب و60 ثانية، وكل صيدة صح ورا التانية بتزوّد الكومبو. <span id="catchBest"></span></p></div></div>
  <div id="catchMeta"></div>
  <button class="btn gold" id="catchBtn">ابدأ المغامرة</button><div id="catchBox"></div></div>
@@ -7799,11 +7799,12 @@ function reloadForBuild(build){
  if(att.n&&wait>0){if(!_reloadTimer)_reloadTimer=setTimeout(()=>{_reloadTimer=0;reloadForBuild(build)},wait);return}
  att.n++;att.t=Date.now();
  try{sessionStorage.setItem('mf.rt',JSON.stringify(att))}catch(e){return}
- let went=false;const go=()=>{if(!went){went=true;location.reload()}};
+ let went=false;const go=()=>{if(!went){went=true;location.replace(location.pathname+'?mfbuild='+build+location.hash)}};
  setTimeout(go,1500);
  if(navigator.serviceWorker?.getRegistration)
   navigator.serviceWorker.getRegistration().then(r=>r?r.update():null).then(go).catch(go);
  else go()}
+if(location.search.includes('mfbuild='))history.replaceState(null,'',location.pathname+location.hash);
 let _updChecked=0;
 function checkUpdate(force){
  if(!force&&Date.now()-_updChecked<15000)return;_updChecked=Date.now();
