@@ -17,11 +17,4 @@ addEventListener('appinstalled',function(){window.__mfInstallEvent=null});
    render-blocking). display=optional already prevents late swaps. */
 try{var _fc=document.getElementById('fontCss');if(_fc)_fc.rel='stylesheet'}catch(e){}
 
-/* Stage384: reserve the install prompt's space before first paint when
-   it is going to show, so the large top prompt never covers/clips the
-   welcome card and nothing shifts when it appears. */
-try{var _standalone=matchMedia('(display-mode: standalone)').matches||matchMedia('(display-mode: fullscreen)').matches||matchMedia('(display-mode: minimal-ui)').matches||navigator.standalone===true;
-var _touch=matchMedia('(pointer: coarse)').matches||((navigator.maxTouchPoints||0)>0&&!matchMedia('(hover: hover)').matches&&Math.min(screen.width||innerWidth,innerHeight)<=1180);
-var _done=localStorage.getItem('mf.installPromptDone2')==='1';
-var _snoozed=!_touch&&+localStorage.getItem('mf.installPromptSnooze2')>Date.now();
-if(!_standalone&&!_done&&!_snoozed)document.documentElement.classList.add('install-expected')}catch(e){}
+/* Stage394: small side install prompt overlays; no reserved space/gap. */

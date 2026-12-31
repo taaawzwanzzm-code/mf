@@ -1,5 +1,5 @@
 'use strict';
-const MF_BUILD=392;
+const MF_BUILD=394;
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 {const b=$('#buildNumber');if(b)b.textContent='رقم النسخة · Build '+MF_BUILD}
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -6911,7 +6911,9 @@ function _installHide(snoozeDays){document.documentElement.classList.remove('ins
  if(_installEl)_installEl.classList.remove('show');clearTimeout(_installTimer);
  if(snoozeDays){try{localStorage.setItem('mf.installPromptSnooze2',String(Date.now()+snoozeDays*864e5))}catch(e){}}
  setTimeout(()=>{if(_installEl){_installEl.remove();_installEl=null}},450)}
-function _installCanShow(){if(!_installChecked)return false; /* stage384: reserved space removed in _installHide / below when done */
+function _installCanShow(){if(!_installChecked)return false; /* Stage394 owner order: once per entry/session, never repeat while browsing (incl. update reloads) */
+ if(!_installTouchDevice())return false; /* Stage394: phone/tablet only, never desktop */
+ try{if(localStorage.getItem('mf.installOnceDone')==='1'||sessionStorage.getItem('mf.installShownSession')==='1')return false}catch(e){}
  if(_installStandalone()){_installMarkDone();document.documentElement.classList.remove('install-expected');return false}
  try{if(localStorage.getItem('mf.installPromptDone2')==='1'){document.documentElement.classList.remove('install-expected');return false}}catch(e){}
  try{if(!_installTouchDevice()&&+localStorage.getItem('mf.installPromptSnooze2')>Date.now()){document.documentElement.classList.remove('install-expected');return false}}catch(e){} /* desktop once */
@@ -6947,7 +6949,7 @@ function _installWaitEvent(ms){if(_installEvent)return Promise.resolve(_installE
 function _installShow(){if(_installShown||_installEl||!_installCanShow())return;
  if(document.hidden||examLock||($('#loginModal')&&!$('#loginModal').hidden)){setTimeout(_installShow,2500);return}
  /* Stage332: big prompt back at the TOP as before (owner order, reversing Stage330). */
- _installShown=true;
+ _installShown=true;try{sessionStorage.setItem('mf.installShownSession','1');localStorage.setItem('mf.installOnceDone','1')}catch(e){} /* once only; dismiss = never again */
  const touch=_installTouchDevice();
  const el=document.createElement('aside');el.className='install-prompt';el.id='installPrompt';
  el.setAttribute('role','complementary');el.setAttribute('aria-label','تثبيت Mafrench-Online على الشاشة');
@@ -6963,7 +6965,7 @@ function _installShow(){if(_installShown||_installEl||!_installCanShow())return;
  document.body.appendChild(el);_installEl=el;
  requestAnimationFrame(()=>requestAnimationFrame(()=>el.classList.add('show')));
  const go=el.querySelector('.install-go');
- const snooze=()=>_installHide(touch?0:365); /* phone/tablet: this visit only, repeat next entry; desktop: once */
+ const snooze=()=>{try{localStorage.setItem('mf.installOnceDone','1')}catch(e){}_installHide(0)}; /* dismiss: never again */
  el.querySelector('.install-close').onclick=snooze;
  el.querySelector('.install-later').onclick=snooze;
  el.addEventListener('keydown',e=>{if(e.key==='Escape'){e.preventDefault();snooze()}});
@@ -6985,12 +6987,12 @@ function _installShow(){if(_installShown||_installEl||!_installCanShow())return;
     else{_installBusy=false;_installSyncUi();_installHelp(_installSteps())}}
    else{_installBusy=false;_installSyncUi();_installHelp(_installSteps())}}
   catch(e){_installBusy=false;_installSyncUi();_installHelp(_installSteps())}};
- if(!touch){const autoHide=()=>{if(_installEl===el&&(el.contains(document.activeElement)||el.matches(':hover'))){_installTimer=setTimeout(autoHide,4000);return}_installHide(365)}; /* desktop auto-hide = its one showing */
+ {const autoHide=()=>{if(_installBusy)return;if(_installEl===el&&(el.contains(document.activeElement)||el.matches(':hover'))){_installTimer=setTimeout(autoHide,4000);return}_installHide(0)}; /* Stage394: one showing only, then gone while browsing */
   _installTimer=setTimeout(autoHide,10000)}}
 addEventListener('beforeinstallprompt',e=>{e.preventDefault();_installSetEvent(e)});
 addEventListener('mf-install-ready',()=>{if(window.__mfInstallEvent)_installSetEvent(window.__mfInstallEvent)});
 addEventListener('appinstalled',()=>{_installEvent=null;window.__mfInstallEvent=null;
- _installBusy=false;_installMarkDone();_installHide(0);toast('تمام، Mafrench-Online اتثبت على شاشتك')});
+ _installBusy=false;_installMarkDone();_installHide(0)}); /* Stage394 owner order: no change/installed notification */
 if(navigator.getInstalledRelatedApps)Promise.race([
  navigator.getInstalledRelatedApps(),
  new Promise(res=>setTimeout(()=>res(null),2500))]).then(apps=>{
