@@ -1,5 +1,5 @@
 'use strict';
-const MF_BUILD=425;
+const MF_BUILD=426;
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 {const b=$('#buildNumber');if(b)b.textContent='رقم النسخة · Build '+MF_BUILD}
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -6343,7 +6343,7 @@ function goBack(){if(window._lessonStepBack&&(location.hash||'').startsWith('#/l
  if(fb===cur||fb==='#/home'&&(parts[0]==='home'||!parts[0]))return;
  navStack.length=0; /* deep-link entry: replace, don't stack — no back loop */
  location.hash=fb}
-const CAFE_LEVELS=['A1','A2','B1','B2'];
+const CAFE_LEVELS=['A1','A2','B1','B2','C1','C2'];
 const CAFE_CATS=[["all","الكل","All"],["conv","محادثات ومواقف","Conversations"],["pod","بودكاست","Podcasts"],["story","قصص","Stories"],["phrase","عبارات وشرح","Phrases & lessons"]];
 const CAFE_VIDEOS=[
 ["xilkpei9oH0","يوم كامل في فرنسا مع Gaspard","Une journée en France — Gaspard","conv","A1–A2"],
@@ -6395,7 +6395,57 @@ const CAFE_VIDEOS=[
 ["hz2YIZjs6I0","100 كلمة تحسن نطقك 2 — Pierre","100 mots pour la prononciation 2 — Pierre","phrase","A2–B1"],
 ["l85M-W1Fy4k","اتكلم زي الفرنسيين: حيل ونصايح — Pierre","Parler comme un Français — Pierre","phrase","B1–B2"],
 ["60OouZkLal8","تدريبات نطق للمبتدئين — Pierre","Exercices de prononciation débutants — Pierre","phrase","A1–A2"],
-["isgJZO3lbOI","افهم الفرنسيين لما يتكلموا بسرعة — Pierre","Comprendre le français parlé — Pierre","pod","B1–B2"]];
+["isgJZO3lbOI","افهم الفرنسيين لما يتكلموا بسرعة — Pierre","Comprendre le français parlé — Pierre","pod","B1–B2"],
+["80694aRcXeA","3 كلمات لـ3 مستويات — Pierre","Trois mots pour trois niveaux — Pierre","phrase","A1–B2","real"],
+["muHTzZACEZw","كلمات الكورة بالفرنساوي — Pierre","Vocabulaire du football — Pierre","phrase","A2–B1","real"],
+["qyKeu_JK_6s","8 أفعال حركة لازم تعرفها — Nathan","8 verbes de mouvement — Nathan","phrase","A1–A2","real"],
+["22u0XsWT_bc","المهن الطبية بالفرنساوي — Nathan","Les professions médicales — Nathan","phrase","A2–B1","real"],
+["FSYsqPDguiw","محادثة: الفندق وخدماته — Nathan","L'hôtel et ses services — Nathan","conv","B1","real"],
+["F2kdCzmEjvw","كتب مجانية في فرنسا مع Gaspard","Ces livres sont gratuits — Gaspard","conv","A2–B1","real"],
+["aswGlY4jMXk","أجراس 11 نوفمبر مع Gaspard","Pourquoi ces cloches sonnent-elles ? — Gaspard","conv","A2–B1","real"],
+["e33Ta94zN_w","كنا لوحدنا في الدرس — Gaspard","On était les seuls à venir en cours — Gaspard","conv","A2–B1","real"],
+["xXhcLlaxz0A","جوه أزحم سينما في العالم مع Benoît","Inside the World's Busiest Cinema — Benoît","conv","A2–B2","real"],
+["rbR-kXwFO28","اتأخرت على العشا في باريس؟ — Benoît","Too Late for Dinner in Paris? — Benoît","conv","A2–B2","real"],
+["YAtOzcb_4RA","رايح السينما في باريس مع Benoît","Going to the Cinema in Paris — Benoît","conv","A2–B2","real"],
+["nMjiPFOz_TI","تايه في محطة قطر باريسية — Benoît","Lost in a Paris Train Station — Benoît","conv","A2–B2","real"],
+["R6pvXezGrBo","جبنة في باريس يوم الأحد — Benoît","Finding Cheese in Paris on a Sunday — Benoît","conv","A2–B2","real"],
+["zd3lbktdt94","راكب المترو في باريس مع Benoît","Taking the Metro in Paris — Benoît","conv","A1–B1","real"],
+["JuqLu1tDlVE","بودكاست: العيشة في فرنسا معقدة؟ — Romain","Why Living in France Can Be Complicated — Romain","pod","B1–B2","real"],
+["vicu6UtqJAo","تعبيرات مفيدة في أقل من 10 دقايق — Romain","Useful French Expressions — Romain","phrase","A2–B1","real"],
+["JPPo-NjRWjI","90 كلمة سهلة في سياقها — Romain","90 Easy French Words in Context — Romain","phrase","A1–A2","real"],
+["mmFYVmoqUaw","بودكاست: إزاي تخلي المحادثة ماشية؟ — Romain","How Can You Keep a Conversation Going? — Romain","pod","B1–B2","real"],
+["DwVRsU-b2w0","قصة: كنت هتنصب عليا — Romain","How I Almost Got Scammed — Romain","story","B1–B2","real"],
+["idcUTDJWCEk","بودكاست: كل حاجة حلوة ليها نهاية — Hugo","Toutes les bonnes choses ont une fin — Hugo","pod","B2–C1","real"],
+["PZxVi6lCLAU","بودكاست: الصداقة ثورة؟ — Hugo","L'amitié, un lien révolutionnaire ? — Hugo","pod","B2–C1","real"],
+["tgUrsiKi0sM","بودكاست: ألكسندر دوما — Hugo","Alexandre Dumas — Hugo","pod","B2–C1","real"],
+["nMw-ajbpHhs","بودكاست: الملل في الشغل سر السعادة؟ — Hugo","S'ennuyer au travail — Hugo","pod","B2–C1","real"],
+["7RV9I8mnREw","بودكاست: ليه الفرنسيين بطلوا مطاعم؟ — Hugo","Pourquoi les Français ne vont plus au restaurant ? — Hugo","pod","B2–C1","real"],
+["LxPB9lEv3ko","بودكاست: تولوز مدينة الفرنسيين المفضلة — Hugo","Toulouse, ville préférée des Français — Hugo","pod","B2–C1","real"],
+["8b9syOM6hmg","يوم في الجبال مع Paul","A Day in the Mountains — Paul","conv","A2–B1","real"],
+["ozi1fLYY5NY","بنطبخ شوربة بصل بالفرنساوي — Paul","La soupe à l'oignon — Paul","conv","B1–B2","real"],
+["99kmxXS_JJg","الجرسون الفرنساوي بيقول إيه فعلًا؟ — Carlito","What a French Waiter Actually Says — Carlito","conv","A2–B1","real"],
+["Bm7oPLt0eBU","رد بالفرنساوي قبل ما يقلبوا إنجليزي — Carlito","How to Answer in French — Carlito","conv","A2–B1","real"],
+["OUfcts6UWZs","اتدرب فرنساوي وانت معندكش وقت — Alex","Pratiquer le français sans temps — Alex","pod","B1–B2","real"],
+["7AtBisDmK8s","انت قليل الذوق بالفرنساوي من غير ما تعرف؟ — Alex","Es-tu impoli en français ? — Alex","phrase","B1–B2","real"],
+["RJeq6C4R68E","الفرنجليزي: كلمات إنجليزي عند الفرنسيين — Alex","Le franglais — Alex","phrase","B1–B2","real"],
+["enmHNKf3ZRM","ليه الفرنسيين بيقولوا C'est pas mal؟ — Alex","Pourquoi « C'est pas mal » ? — Alex","phrase","B1–B2","real"],
+["n5Etv9XXNQE","ويك إند Hadrien في روما: فرنساوي سهل","My Weekend in Rome — Hadrien","conv","A1–A2","real"],
+["ZTIvgrPQpTE","ليه الفرنسيين بيحتجوا كتير؟ — Hadrien","Why Do the French Protest So Much? — Hadrien","pod","A2–B1","real"],
+["CWG4O3iTKjs","موشن: يومك بالفرنساوي للمبتدئين","Everyday Life in French A1","conv","A1","motion"],
+["oZTq1N2wacg","موشن: 100 جملة يومية","100 Daily Phrases","phrase","A1–A2","motion"],
+["O-9VAw9TAoU","موشن: 100 عبارة للحياة اليومية","100 Everyday Phrases","phrase","A1–A2","motion"],
+["jPcNTmzrlak","موشن: اتكلم من غير قواعد","Speak Without Grammar A1-A2","conv","A1–A2","motion"],
+["W_a4AcPenBE","موشن: 3156 عبارة يومية","3156 Everyday French Phrases","phrase","A1–A2","motion"],
+["AoalPi55cLE","موشن بودكاست: الفصول الأربعة","Les quatre saisons","pod","A1–A2","motion"],
+["eRJtNTVo7P0","موشن بودكاست: الشتاء","Parler de l'hiver","pod","A1–A2","motion"],
+["n_5A5D47lOU","موشن بودكاست: الفواكه والخضار","Les fruits et légumes","pod","A1–A2","motion"],
+["dFzMOPNrQ2E","موشن بودكاست: طبقي المفضل","Mon plat préféré","pod","A1–A2","motion"],
+["r-Cn_pW1Cek","موشن محادثة: عيلتي","Parler de sa famille","conv","A1–A2","motion"],
+["1AAe9NIqb6I","موشن: 12 محادثة سهلة للمبتدئين","12 Easy French Conversations","conv","A1–A2","motion"],
+["8_uo64CEECY","موشن محادثة: التسوق بسهولة","Faire ses courses","conv","A1–A2","motion"],
+["bvxH9_RIsX4","موشن: 40 حوار بأهم 100 فعل","100 verbes en 40 dialogues","conv","A1–A2","motion"],
+["Zg9Fzx8Mz2M","موشن: 40 حوار بسيط للحياة اليومية","40 dialogues du quotidien","conv","A1–A2","motion"],
+["XiKRU02T-5g","موشن: ساعة فرنساوي بطيء سفر وقطار","Voyage, train et vie quotidienne","pod","A1–A2","motion"]];
 const ROUTE_TITLES={home:'Mafrench-Online — تعلّم الفرنسية من الصفر إلى C2',levels:'المستويات A1–C2 — Mafrench-Online',
  level:'خطة المستوى — Mafrench-Online',lesson:'درس — Mafrench-Online',placement:'اختبار تحديد المستوى — Mafrench-Online',
  test:'اختبار الوحدة — Mafrench-Online',exam:'امتحان المستوى — Mafrench-Online', grammar:'مرجع القواعد — Mafrench-Online',conjugation:'مدرب التصريف — Mafrench-Online',pronunciation:'تدريب النطق — Mafrench-Online',sounds:'الأصوات والربط والإملاء — Mafrench-Online',
@@ -7360,22 +7410,32 @@ function viewCafe(cat,level){
  main.innerHTML=`<section class="cafe-hero">
   <p class="cafe-eyebrow">${en?'☕ French Coffee':'☕ قهوة فرنساوي'}</p>
   <h2>${en?'Watch and listen inside Mafrench':'اتفرج واسمع من جوه Mafrench'}</h2>
-  <p>${en?'Real teachers speaking on camera — podcasts, conversations and stories in French, organised by level. No cartoons. Tap any card and it plays in its place, without leaving the site.':'مدرسين حقيقيين بيتكلموا قدام الكاميرا: بودكاست ومحادثات وقصص بالفرنساوي مرتبة حسب المستوى، من غير كرتون. دوس على أي كارت وهيشتغل في مكانه على طول، من غير ما تخرج من الموقع.'}</p>
-  <p class="cafe-count">${CAFE_VIDEOS.length} ${en?'videos':'فيديو'} · A1–B2</p></section>
+  <p>${en?'100 videos organised by level and category: 85% real teachers speaking on camera and 15% motion graphics. Tap any card and it plays in its place, with fullscreen and speed controls, without leaving the site.':'100 فيديو مرتبين حسب المستوى والتصنيف: 85% مدرسين حقيقيين بيتكلموا قدام الكاميرا و15% موشن جرافيك. دوس على أي كارت وهيشتغل في مكانه، مع تكبير الشاشة والتحكم في السرعة، من غير ما تخرج من الموقع.'}</p>
+  <p class="cafe-count">${CAFE_VIDEOS.length} ${en?'videos':'فيديو'} · A1–C1 · ${en?'85% real people':'85% أشخاص حقيقية'}</p></section>
  <nav class="filter-pills cafe-pills" aria-label="${en?'Levels':'المستويات'}"><a class="btn small ${lv==='all'?'gold':'ghost'}" href="${href(cur,'all')}">${en?'All levels':'كل المستويات'}</a>${CAFE_LEVELS.map(L=>`<a class="btn small ${L===lv?'gold':'ghost'}" dir="ltr" href="${href(cur,L)}" ${L===lv?'aria-current="page"':''}>${L}</a>`).join('')}</nav>
  <nav class="filter-pills cafe-pills" aria-label="${en?'Categories':'التصنيفات'}">${CAFE_CATS.map(c=>`<a class="btn small ${c[0]===cur?'gold':'ghost'}" href="${href(c[0],lv)}" ${c[0]===cur?'aria-current="page"':''}>${en?c[2]:c[1]}</a>`).join('')}</nav>
  <p class="cafe-search"><input id="cafeQ" type="search" inputmode="search" placeholder="${en?'Search videos…':'دوّر في الفيديوهات…'}" aria-label="${en?'Search videos':'بحث في الفيديوهات'}"></p>
  <div id="cafeList">${grouped(list)}</div>
  <p class="muted cafe-note">${en?'Videos belong to their YouTube creators and play through the official embed inside Mafrench. Ads, if YouTube shows any, are outside our control — tell us about any video that breaks the selection rules and we will remove it.':'الفيديوهات ملك أصحابها وبتشتغل بالمشغل الرسمي جوه Mafrench. الإعلانات لو ظهرت بره تحكمنا، ولو لقيت فيديو مخالف لشروط الاختيار بلّغنا وهنشيله.'}</p>`;
  const play=(v,btn)=>{if(!v||!btn)return;
-  /* Stage424: plays in place inside the tapped card, like the
+  /* Stage424/426: plays in place inside the tapped card, like the
      platforms — fresh iframe inside the tap, www.youtube.com
-     (nocookie asked some phones to sign in), playsinline. */
+     (nocookie asked some phones to sign in), playsinline.
+     Stage426: fullscreen + playback-speed controls under the
+     player, sent to the official embed via postMessage
+     (enablejsapi=1), so nothing leaves the site. */
+  const wrap=document.createElement('div');wrap.className='cafe-player-wrap';
   const fr=document.createElement('iframe');
-  fr.title=v[2];fr.allow='accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';
+  fr.title=v[2];fr.allow='accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share; fullscreen';
   fr.allowFullscreen=true;fr.referrerPolicy='strict-origin-when-cross-origin';fr.className='cafe-inline';
-  fr.src='https://www.youtube.com/embed/'+v[0]+'?autoplay=1&playsinline=1&rel=0&modestbranding=1&hl='+(en?'en':'ar')+'&origin='+encodeURIComponent(location.origin);
-  btn.replaceWith(fr);fr.scrollIntoView({behavior:'auto',block:'nearest'})};
+  fr.src='https://www.youtube.com/embed/'+v[0]+'?autoplay=1&playsinline=1&rel=0&modestbranding=1&enablejsapi=1&hl='+(en?'en':'ar')+'&origin='+encodeURIComponent(location.origin);
+  const bar=document.createElement('div');bar.className='cafe-controls';bar.dir='ltr';
+  bar.innerHTML='<button type="button" class="cafe-ctl" data-rate="0.75">0.75×</button><button type="button" class="cafe-ctl on" data-rate="1">1×</button><button type="button" class="cafe-ctl" data-rate="1.25">1.25×</button><button type="button" class="cafe-ctl" data-rate="1.5">1.5×</button><button type="button" class="cafe-ctl cafe-fs" aria-label="'+(en?'Fullscreen':'تكبير الشاشة')+'">⛶ '+(en?'Fullscreen':'تكبير')+'</button>';
+  bar.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+   if(b.classList.contains('cafe-fs')){const t=wrap.requestFullscreen?wrap:fr;const r=t.requestFullscreen&&t.requestFullscreen();if(r&&r.catch)r.catch(()=>{});return}
+   bar.querySelectorAll('[data-rate]').forEach(x=>x.classList.toggle('on',x===b));
+   try{fr.contentWindow.postMessage(JSON.stringify({event:'command',func:'setPlaybackRate',args:[parseFloat(b.dataset.rate)]}),'https://www.youtube.com')}catch(err){}});
+  wrap.append(fr,bar);btn.replaceWith(wrap);wrap.scrollIntoView({behavior:'auto',block:'nearest'})};
  $('#cafeList').addEventListener('click',e=>{const b=e.target.closest('[data-cafe]');if(b)play(CAFE_VIDEOS.find(x=>x[0]===b.dataset.cafe),b)});
  $('#cafeQ').addEventListener('input',e=>{const q=e.target.value.trim().toLowerCase();
   const found=list.filter(v=>!q||(v[1]+' '+v[2]+' '+v[4]).toLowerCase().includes(q));
@@ -7383,7 +7443,7 @@ function viewCafe(cat,level){
 function cafeCard(v,en){
  return `<article class="cafe-card"><button type="button" class="cafe-thumb" data-cafe="${v[0]}" aria-label="${en?'Play':'شغّل'} ${esc(en?v[2]:v[1])}">
   <img src="https://i.ytimg.com/vi/${v[0]}/hqdefault.jpg" alt="" loading="lazy" decoding="async" width="480" height="360">
-  <span class="cafe-play" aria-hidden="true">▶</span><span class="cafe-lv" dir="ltr">${v[4]}</span></button>
+  <span class="cafe-play" aria-hidden="true">▶</span><span class="cafe-lv" dir="ltr">${v[4]}</span><span class="cafe-kind">${v[5]==='motion'?(en?'Motion':'موشن'):(en?'Real':'حقيقي')}</span></button>
   <h3>${esc(en?v[2]:v[1])}</h3><p lang="fr">${esc(v[2])}</p></article>`}
 
 function viewHome(){const done=Object.keys(state.done).length;
@@ -7426,7 +7486,7 @@ function viewHome(){const done=Object.keys(state.done).length;
   <div class="lib-home-in">
    <h2 class="lib-hero-eyebrow">☕ ${enHome?'French Coffee':'قهوة فرنساوي'}</h2>
    <p class="lib-home-title">${enHome?'Podcasts and conversations to watch here':'بودكاست ومحادثات تتفرج عليها هنا'}</p>
-   <p>${enHome?'50 selected French videos — real teachers on camera, podcasts, situations and stories, playing inside the site.':'50 فيديو فرنساوي مختار: مدرسين حقيقيين قدام الكاميرا، بودكاست ومواقف وقصص، وبيشتغلوا جوه الموقع.'}</p>
+   <p>${enHome?'100 selected French videos — 85% real teachers on camera and 15% motion graphics, playing inside the site.':'100 فيديو فرنساوي مختار: 85% مدرسين حقيقيين قدام الكاميرا و15% موشن جرافيك، وبيشتغلوا جوه الموقع.'}</p>
    <div class="hero-cta"><a class="btn gold big" href="#/cafe">${enHome?'Enter French Coffee':'ادخل قهوة فرنساوي'}</a></div>
   </div>
  </section>
