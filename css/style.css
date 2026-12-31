@@ -1491,7 +1491,7 @@ a,button{-webkit-tap-highlight-color:transparent}
 .tt-edit{margin-top:1rem;text-align:start}
 .tt-verify{margin-top:1rem;text-align:center}
 .tt-request{display:flex;align-items:center;flex-wrap:wrap;gap:.7rem;padding:.6rem 0;border-bottom:1px solid var(--line)}
-.tt-request-ava{width:44px;height:44px;border-radius:50%;object-fit:cover;border:2px solid var(--surface,#fff);box-shadow:0 0 0 2px var(--gold-bright,#d4a017);box-sizing:border-box;display:inline-grid;place-items:center;background:var(--surface-2,var(--surface));font-weight:900}
+.tt-request-ava{width:44px;height:44px;border-radius:50%;object-fit:cover;border:2px solid var(--surface,#fff);box-shadow:0 0 0 2px var(--gold-bright,#d4a017);box-sizing:border-box;display:inline-grid;place-items:center;background:var(--surface-2,var(--surface));font-weight:800}
 .tt-request strong{flex:1;min-width:7rem}
 .tt-request-actions{display:flex;flex-wrap:wrap;gap:.45rem}
 .tt-request-actions .btn{white-space:nowrap}
@@ -1803,10 +1803,10 @@ body.scrolled .topbar{box-shadow:0 6px 24px rgba(11,30,75,.10)}
 .curr-word .audio-ctl{display:flex;width:100%;max-width:100%;box-sizing:border-box;justify-content:space-between}
 .curr-word .ac-btn{min-width:0;padding-inline:.5rem;gap:.3rem}
 .curr-word .ac-play{background:var(--navy);color:#fff}
-.curr-word .ac-play-label{color:#fff;font-weight:900}
+.curr-word .ac-play-label{color:#fff;font-weight:800}
 .vocab-card .audio-ctl{max-width:100%}
 .vocab-card .ac-play{background:var(--navy);color:#fff}
-.vocab-card .ac-play-label{color:#fff;font-weight:900}
+.vocab-card .ac-play-label{color:#fff;font-weight:800}
 .curr-objectives ul{margin:.4rem 0;padding-inline-start:1.2rem;line-height:1.9}
 .curr-writing{width:100%;box-sizing:border-box;resize:vertical}
 /* Stage 115 light-theme refinement: education-platform polish, same identity */
@@ -2472,3 +2472,20 @@ html[data-route=home] main{padding-bottom:.35rem}
 /* stage402 audit: touch targets >=44px footer/social */
 .footer-col a{min-height:44px;display:inline-flex;align-items:center;padding:6px 8px}
 .footer .social a,.social-row a{min-width:44px;min-height:44px}
+
+/* stage412 feature cards */
+.tool-feature{content-visibility:visible;display:flex;flex-direction:column;min-height:212px;padding:1.1rem;border-radius:20px;border-top:3px solid var(--a,#1d4ed8);background:linear-gradient(180deg,color-mix(in srgb,var(--a,#1d4ed8) 6%,var(--surface)),var(--surface) 55%)}
+.tools-home .tool-feature:nth-child(2){--a:#b45309}.tools-home .tool-feature:nth-child(3){--a:#0f766e}.tools-home .tool-feature:nth-child(4){--a:#7c3aed}
+.tool-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:.85rem}
+.tool-feature .tool-icon{width:52px;height:52px;border-radius:16px;margin:0}
+.tool-feature .tool-icon .icon{width:26px;height:26px}
+.tool-chip{flex:none;padding:.28rem .65rem;border-radius:99px;font-size:.72rem;font-weight:800;color:var(--a,#1d4ed8);background:color-mix(in srgb,var(--a,#1d4ed8) 10%,var(--surface));border:1px solid color-mix(in srgb,var(--a,#1d4ed8) 24%,var(--line))}
+.tool-feature h3{font-size:1.14rem;margin:0 0 .35rem}
+.tool-feature p{flex:1;font-size:.95rem;line-height:1.75;margin:0 0 .95rem}
+.tool .text-link{align-self:flex-start;min-height:44px;padding:.5rem .55rem .5rem 1rem;border-radius:99px;background:var(--navy);color:#fff;font-size:.95rem}
+html[lang=en] .tool .text-link{padding:.5rem 1rem .5rem .55rem}
+.tool-cta-arrow{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;background:#f3c96b;color:#071a42;font-weight:800}
+html[lang=en] .tool-cta-arrow{transform:scaleX(-1)}
+@media(max-width:640px){.tools-home{gap:.75rem}.tool-feature{min-height:196px;padding:.95rem;border-radius:18px}.tool-feature .tool-icon{width:46px;height:46px;border-radius:14px}.tool-feature .tool-icon .icon{width:23px;height:23px}.tool-chip{font-size:.66rem;padding:.24rem .5rem}.tool-feature h3{font-size:1.05rem}.tool-feature p{font-size:.9rem;line-height:1.7}}
+@media(max-width:360px){.tool-chip{display:none}}
+.pron-tabs button,.filter-pills button,.verb-switch button{font-weight:800}

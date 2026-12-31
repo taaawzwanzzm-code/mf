@@ -1,5 +1,5 @@
 'use strict';
-const MF_BUILD=411;
+const MF_BUILD=412;
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 {const b=$('#buildNumber');if(b)b.textContent='رقم النسخة · Build '+MF_BUILD}
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -701,6 +701,38 @@ function idlePreload(){if(matchMedia('(pointer:coarse)').matches)return; /* Stag
  const small=['culture','slang','foundA','foundB','foundC'] /* round30: extra on demand (Fusha lexicon) */;let i=0;
  const step=()=>{if(i>=small.length)return;loadLazy(small[i++]).then(()=>setTimeout(step,400))};
  if('requestIdleCallback' in window)setTimeout(()=>requestIdleCallback(step,{timeout:8000}),20000)}
+/* Stage412 owner order: the four home tools open instantly, no loading
+   screen on every entry. Their data warms once in the background —
+   sequentially, in idle gaps, after the homepage is usable — so a tap
+   lands on ready data. Pronunciation + section exams share the current
+   level core/deep files; conversation and exam bank follow. Save-Data /
+   2G still skip background warming (tap loads on demand as before). */
+const _toolsWarm={};
+function warmTools(lvArg){
+ const lv=LEVELS.includes(lvArg)?lvArg:(LEVELS.includes(state.placement)?state.placement:'A1');
+ if(_toolsWarm[lv])return _toolsWarm[lv];
+ const c=navigator.connection;
+ if(c&&(c.saveData||/slow-2g|2g/.test(c.effectiveType||'')))return Promise.resolve(false);
+ const gap=()=>new Promise(r=>setTimeout(r,140));
+ _toolsWarm[lv]=(async()=>{
+  await loadLazy('conv209');await gap();
+  await loadCore(lv);await gap();
+  await loadLazy('deep'+lv);await gap();
+  await loadLazy('rc');await gap();
+  await loadLazy('exam78');return true})().catch(()=>false);
+ return _toolsWarm[lv]}
+function scheduleToolsWarm(){
+ const grid=document.querySelector('.tools-home');if(!grid)return;
+ const kick=()=>{warmTools()};
+ grid.addEventListener('pointerdown',kick,{passive:true});
+ grid.addEventListener('focusin',kick);
+ if('IntersectionObserver' in window){
+  const io=new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting)){io.disconnect();kick()}},
+   {rootMargin:'700px 0px'});io.observe(grid)}
+ const idle=()=>{if('requestIdleCallback' in window)requestIdleCallback(kick,{timeout:3500});
+  else setTimeout(kick,1800)};
+ if(document.readyState==='complete')setTimeout(idle,900);
+ else addEventListener('load',()=>setTimeout(idle,900),{once:true})}
 /* Last-resort only: every spoken French text on the site has a pre-recorded
    licensed Piper file; browser speech is used solely if a file fails to load. */
 function speakTTS(text,slow){try{const u=new SpeechSynthesisUtterance(text);
@@ -1532,9 +1564,18 @@ function wireWritingBox(key,taSel,countSel,savedSel,checksSel,items,opts){
 /* Stage 209 bridge to lazy data/conv209.js (writing correction +
    conversation training) — keeps app.min within budget. */
 window.MF209H={esc,icon,speakBtn,speakBtnSeq,toast,addXP,shuffle,$,getMain:()=>main};
+const CONV_SHELL=[['cafe','A1','في الكافيه','اطلب مشروب وادفع بأدب'],['intro','A1','أول تعارف','عرّف بنفسك واسأل عن اللي قدامك'],['directions','A2','اسأل عن الطريق','اسأل عن المحطة وافهم الاتجاهات'],['doctor','B1','عند الدكتور','اشرح أعراضك وافهم النصيحة'],['work','B2','مقابلة شغل','اتكلم عن خبرتك وخططك'],['debate','C1','نقاش رأي','عبّر عن رأيك ورد بأدب على رأي مخالف'],['negociation','C2','تفاوض مهني دقيق','تفاوض على شروط عقد بدقة ولباقة'],['market','A2','في السوق','اشتري واسأل عن السعر والكمية'],['hotel','B1','في الفندق','احجز أوضة واسأل عن الفطار والخروج']];
 function viewConversation(id){
  if(window.MF209)return MF209.viewConversation(id);
- main.innerHTML=SKEL('بنجهّز تدريب المحادثة…');
+ /* Stage412: interface first, never a loading screen — the real
+    scenarios replace this shell the moment conv209 lands (usually
+    already warmed from the homepage, so no shell is seen at all). */
+ const sc=CONV_SHELL.find(s=>s[0]===id);
+ main.innerHTML=sc
+  ?`<h2 class="title">${icon('message','section-icon')} ${sc[2]} · ${sc[1]}</h2><p class="muted">الهدف: ${sc[3]}</p><div class="card"><p class="muted">اختار موقف واسمع الطرف التاني، وبعدين رد باختيار الرد الطبيعي أو اكتب ردك بنفسك.</p></div>`
+  :`<h2 class="title">${icon('message','section-icon')} تدريب المحادثة</h2>
+  <p class="muted">اختار موقف واسمع الطرف التاني، وبعدين رد باختيار الرد الطبيعي أو اكتب ردك بنفسك. ده تدريب موجّه خطوة بخطوة، مش محادثة حرة مع بني آدم. الرد المكتوب بيتراجع بمعناه الأساسي، مش تصحيح قواعد كامل.</p>
+  <div class="tools bento-grid">${CONV_SHELL.map(s=>`<a class="tool" href="#/conversation/${s[0]}"><span class="tool-icon">${icon('message')}</span><h3>${s[2]} · ${s[1]}</h3><p>${s[3]}</p><span class="text-link">ابدأ ←</span></a>`).join('')}</div>`;
  loadLazy('conv209').then(ok=>{if(!location.hash.startsWith('#/conversation'))return;
   if(ok&&window.MF209){MF209.viewConversation(id);const h=main.querySelector('h2.title');if(h&&!main.querySelector('h1')){const n=document.createElement('h1');n.className=h.className;n.innerHTML=h.innerHTML;h.replaceWith(n);main.querySelectorAll('.tool h3').forEach(c=>{const m=document.createElement('h2');m.innerHTML=c.innerHTML;c.replaceWith(m)})}}else main.innerHTML=LOAD_FAIL})}
 /* Stage 84: production challenge (216 tasks) logic lives in lazy
@@ -2570,7 +2611,7 @@ function viewExams(lv,kind,p){
    ${state.tests['exam-'+lv]!=null?`<span class="pill">${icon('check')} أحسن نتيجة: ${state.tests['exam-'+lv]}%</span>`:''}
    <span class="text-link">ابدأ المحاكاة ←</span></a>
   </div>`;
-  return}
+  warmTools(lv);return}
  if(kind==='writing'||kind==='speaking'){
   const bank=examBank(lv);
   if(!bank){main.innerHTML=`<h2 class="title">${icon('grad','section-icon')} امتحانات الأقسام — ${lv}</h2>${pills}<p class="muted" data-load-wait>مواضيع الإنتاج بتتحمل…</p>`;return}
@@ -4670,7 +4711,6 @@ function freeResultHTML(sc,said,conf,typed){
    <p class="muted pron-honest">النسبة على قد ما المتصفح فهم كلامك.</p>
   </div></div>`}
 
-const PRON_SKEL='<section class="skeleton-page" role="status" aria-label="بنجهّز جمل النطق"><div class="skeleton skeleton-title"></div><div class="skeleton skeleton-card"></div><p class="muted">بنجهّز جمل النطق…</p></section>';
 function viewPronunciation(modeArg){let sr=null;
  /* Stage 133: free mode lives in the hash (#/pronunciation/free) so a
     re-render/reload after scoring can never bounce back to guided. */
@@ -4694,11 +4734,10 @@ function viewPronunciation(modeArg){let sr=null;
    _pronDeepFailed[lv]?Promise.resolve(false):loadLazy('deep'+lv)]);
   if(coreOk&&!deepOk)_pronDeepFailed[lv]=true;
   return coreOk};
- if(pronMode==='guided'&&!pronReady(level)){
-  main.innerHTML=PRON_SKEL;
-  const hash=location.hash;pronLoad(level).then(ok=>{if(location.hash===hash&&ok)router()});return}
- if(!coreReady(level)){main.innerHTML=PRON_SKEL;
-  const hash=location.hash;loadCore(level).then(ok=>{if(location.hash===hash&&ok)router()});return}
+ /* Stage412: interface renders immediately even before level data
+    lands (usually pre-warmed from home); guided controls stay
+    disabled for the brief gap instead of a loading screen. */
+ const pronPending=!pronReady(level);
  onRouteCleanup(()=>{try{if(sr&&sr._mfCancel)sr._mfCancel()}catch(e){}});
  main.innerHTML=`<h2 class="title">${icon('mic','section-icon')} تدريب النطق</h2>
  <div class="pron-tabs" role="tablist" aria-label="وضع تدريب النطق">
@@ -4740,7 +4779,13 @@ function viewPronunciation(modeArg){let sr=null;
  <div id="srOut" aria-live="polite"></div></div>`;
  const current=()=>pronSentences(level)[idx];
  const cancelSr=()=>{try{if(sr&&sr._mfCancel)sr._mfCancel()}catch(e){}sr=null};
- const show=()=>{const list=pronSentences(level);if(!list.length)return;
+ const setGuidedEnabled=on=>{['#pronPrev','#pronNext','#pronShuffle','#srBtn'].forEach(s=>{const el=$(s);if(el)el.disabled=!on})};
+ const show=()=>{const list=pronSentences(level);
+  if(!list.length){setGuidedEnabled(false);
+   const t=$('#pronText');if(t)t.textContent='…';
+   const m=$('#pronMeta');if(m)m.textContent=level==='base'?'جمل الأساسيات':level;
+   const c=$('#pronCount');if(c)c.textContent='';return}
+  setGuidedEnabled(true);
   idx=Math.min(idx,list.length-1);const cur=current();
   try{localStorage.setItem('mf.pronIdx.'+level,String(idx))}catch(e){}
   $('#pronText').textContent=cur.fr;
@@ -4752,11 +4797,12 @@ function viewPronunciation(modeArg){let sr=null;
   if(snd)snd.innerHTML=pronFocusSounds(cur.fr).map(x=>`<span class="pron-sound-chip" title="${esc(x.tip)}">${esc(x.name)} · <span class="fr" lang="fr">${esc(x.ex)}</span></span>`).join('');
   const out=$('#srOut');if(out)out.innerHTML=_lastPronResult.guidedKey===level+'/'+idx+'/'+cur.fr?_lastPronResult.guided:''};
  show();
+ if(pronPending)pronLoad(level).then(ok=>{if(location.hash.startsWith('#/pronunciation')&&ok)show()});
  if(_lastPronResult.free)$('#freeOut').innerHTML=_lastPronResult.free;
  $$('[data-pron-lv]').forEach(btn=>btn.onclick=async()=>{cancelSr();_lastPronResult.guided='';_lastPronResult.guidedKey='';level=btn.dataset.pronLv;idx=savedIdx(level);
   $$('[data-pron-lv]').forEach(x=>x.setAttribute('aria-pressed',String(x===btn)));stopAudio();
   history.replaceState(null,'',level==='base'?'#/pronunciation':'#/pronunciation/'+level);
-  if(!pronReady(level)){toast('بنجهّز جمل '+level+'…');
+  if(!pronReady(level)){show();
    if(!await pronLoad(level)){toast('جمل المستوى ده ما اتحمّلتش — جرّب تاني');return}}
   if(location.hash.startsWith('#/pronunciation'))show()});
  $('#pronNext').onclick=()=>{const n=pronSentences(level).length;if(!n)return;cancelSr();_lastPronResult.guided='';_lastPronResult.guidedKey='';idx=(idx+1)%n;stopAudio();show()};
@@ -4794,7 +4840,7 @@ function viewPronunciation(modeArg){let sr=null;
   const h=free?'#/pronunciation/free':(level==='base'?'#/pronunciation':'#/pronunciation/'+level);
   if(location.hash!==h)history.replaceState(null,'',h);
   if(free)await freeLoadUI();
-  else if(!pronReady(level)){toast('بنجهّز جمل '+level+'…');
+  else if(!pronReady(level)){show();
    if(await pronLoad(level)&&location.hash.startsWith('#/pronunciation'))show()}};
  $$('[data-pron-mode]').forEach(tab=>{tab.onclick=()=>setPronMode(tab.dataset.pronMode);
   tab.onkeydown=e=>{const tabs=$$('[data-pron-mode]'),i=tabs.indexOf(tab);
@@ -6283,7 +6329,7 @@ function router(){
   main.innerHTML='<section class="skeleton-page" role="status" aria-label="بنجهّز حسابك"><div class="skeleton skeleton-title"></div><div class="skeleton skeleton-card"></div><p class="muted">بنجهّز حسابك… ثواني.</p></section>';
   const iv=setInterval(()=>{if(location.hash!==hash){clearInterval(iv);return}
    if(window.MF_AUTH||++_authWait.n>50){clearInterval(iv);router()}},100);return}
- const coreNeed=(page==='lesson'||page==='test'||page==='exam'||page==='exams')&&LEVELS.includes(a)?[a]
+ const coreNeed=(page==='lesson'||page==='test'||page==='exam'||(page==='exams'&&b))&&LEVELS.includes(a)?[a] /* stage412: exams landing renders instantly, data gates only a specific exam */
   :['grammar','placement'].includes(page)?LEVELS:[];
  if(coreNeed.some(lv=>!coreReady(lv))){const hash=location.hash;
   main.innerHTML=SKEL('بنجهّز المحتوى… ثواني وهيظهر كامل.');
@@ -6292,7 +6338,7 @@ function router(){
    else{main.innerHTML=LOAD_FAIL;
     const rb=$('#loadRetry');if(rb)rb.onclick=()=>router()}});
   applyExplainMode(main);return}
- const gateNeed=page==='placement'?[...LEVELS.map(l=>'deep'+l),'rc','exam78']:(page==='exam'||page==='exams')&&LEVELS.includes(a)?['deep'+a,'rc','exam78']:page==='grammar'?['foundA','foundB','foundC','gram75']:[];
+ const gateNeed=page==='placement'?[...LEVELS.map(l=>'deep'+l),'rc','exam78']:(page==='exam'||(page==='exams'&&b))&&LEVELS.includes(a)?['deep'+a,'rc','exam78']:page==='grammar'?['foundA','foundB','foundC','gram75']:[];
  if(gateNeed.length&&gateNeed.some(n=>!lazyReady(n))){const hash=location.hash;
   main.innerHTML=SKEL('بنجهّز المحتوى كامل… ثواني.');
   Promise.all(gateNeed.map(loadLazy)).then(oks=>{if(location.hash!==hash)return;
@@ -6335,7 +6381,7 @@ function router(){
  /* conv209 is NOT a lesson need: the writing corrector lazy-loads
     it on demand, and including it re-rendered (wiping answers)
     when it landed after the sections were already complete. */
- const need=page==='prea1'?['prea1']:page==='curricula'?['curricula']:page==='lesson'&&LEVELS.includes(a)?['extra','rc','tasks84','deep'+a]:page==='culture'?['culture','slang']:page==='library'?['libA','libB','libC','libX','lib31a','lib31b','lib51','lib73','lib110','lib403','lib405']:page==='practice'?['practice']:page==='plan'?['hours110']:page==='foundation'?[{A1:'foundA',A2:'foundA',B1:'foundB',B2:'foundB',C1:'foundC',C2:'foundC'}[a]||'foundA','gram75']:page==='grammar'?['foundA','foundB','foundC','gram75']:page==='placement'?[...LEVELS.map(l=>'deep'+l),'rc','exam78']:(page==='exam'||page==='exams')&&LEVELS.includes(a)?['deep'+a,'rc','exam78']:[];
+ const need=page==='prea1'?['prea1']:page==='curricula'?['curricula']:page==='lesson'&&LEVELS.includes(a)?['extra','rc','tasks84','deep'+a]:page==='culture'?['culture','slang']:page==='library'?['libA','libB','libC','libX','lib31a','lib31b','lib51','lib73','lib110','lib403','lib405']:page==='practice'?['practice']:page==='plan'?['hours110']:page==='foundation'?[{A1:'foundA',A2:'foundA',B1:'foundB',B2:'foundB',C1:'foundC',C2:'foundC'}[a]||'foundA','gram75']:page==='grammar'?['foundA','foundB','foundC','gram75']:page==='placement'?[...LEVELS.map(l=>'deep'+l),'rc','exam78']:(page==='exam'||(page==='exams'&&b))&&LEVELS.includes(a)?['deep'+a,'rc','exam78']:[];
  if(page==='lesson'&&need.every(lazyReady)&&window._mfLessonPending==='#/lesson/'+a+'/'+b)
   window._mfLessonPending='';
  if(need.length&&need.some(n=>!lazyReady(n))){const hash=location.hash;
@@ -7166,12 +7212,12 @@ function viewHome(){const done=Object.keys(state.done).length;
  </section>
  <section class="block cv">
   <h2 class="title big-title">${icon('blocks','section-icon')} كل اللي تحتاجه في مكان واحد</h2>
-  <div class="tools bento-grid">
-   ${[      ['#/pronunciation','مدرب النطق','نتيجتك بالنسبة المئوية، كلمة كلمة.','mic'],
-      ['#/exams','امتحانات الأقسام','امتحان لكل مهارة في كل مستوى.','grad'],
-      ['#/conjugation','مدرب التصريف','30 فعلًا في 11 زمنًا بصوت مولّد.','repeat'],
-      ['#/conversation','تدريب المحادثة','مواقف حقيقية خطوة بخطوة.','message']]
-     .map(t=>`<a class="tool reveal" href="${t[0]}"><span class="tool-icon">${icon(t[3])}</span><h3>${t[1]}</h3><p>${t[2]}</p><span class="text-link">افتح ←</span></a>`).join('')}
+  <div class="tools bento-grid tools-home">
+   ${[      ['#/pronunciation','مدرب النطق','نتيجتك بالنسبة المئوية، كلمة كلمة.','mic','A1–C2'],
+      ['#/exams','امتحانات الأقسام','امتحان لكل مهارة في كل مستوى.','grad','DELF · DALF'],
+      ['#/conjugation','مدرب التصريف','30 فعلًا في 11 زمنًا بصوت مولّد.','repeat','30 verbes'],
+      ['#/conversation','تدريب المحادثة','مواقف حقيقية خطوة بخطوة.','message','9 situations']]
+     .map(t=>`<a class="tool tool-feature reveal" href="${t[0]}"><span class="tool-top"><span class="tool-icon">${icon(t[3])}</span><span class="tool-chip" dir="ltr">${t[4]}</span></span><h3>${t[1]}</h3><p>${t[2]}</p><span class="text-link tool-cta">افتح <span class="tool-cta-arrow" aria-hidden="true">←</span></span></a>`).join('')}
   </div></section>
 `;
- animateIn()}
+ animateIn();scheduleToolsWarm()}
