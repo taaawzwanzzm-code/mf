@@ -1,5 +1,5 @@
 'use strict';
-const MF_BUILD=431;
+const MF_BUILD=432;
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 {const b=$('#buildNumber');if(b)b.textContent='رقم النسخة · Build '+MF_BUILD}
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -7300,13 +7300,13 @@ function viewCafe(cat,level){
  const lv=CAFE_LEVELS.includes(level)?level:'all';
  const catOrder={conv:0,pod:1,story:2,phrase:3};const list=cafeVideos().map((v,i)=>[v,i]).filter(x=>(cur==='all'||x[0][3]===cur)&&cafeLevelMatch(x[0],lv)).sort((a,b)=>CAFE_LEVELS.indexOf(a[0][4].split('–')[0])-CAFE_LEVELS.indexOf(b[0][4].split('–')[0])||catOrder[a[0][3]]-catOrder[b[0][3]]||a[1]-b[1]).map(x=>x[0]);let shown=24,current=list;
  const href=(c,l)=>'#/cafe'+(c==='all'&&l==='all'?'':'/'+c+(l==='all'?'':'/'+l));
- const grouped=items=>{if(lv!=='all')return `<section class="cafe-grid">${items.map(v=>cafeCard(v,en)).join('')}</section>`;
-  return CAFE_LEVELS.map(L=>{const g=items.filter(v=>cafeLevelMatch(v,L)&&v[4].split('–')[0]===L);return g.length?`<h3 class="cafe-level" dir="ltr">${L} <span>${g.length} ${en?'videos':'فيديو'}</span></h3><section class="cafe-grid">${g.map(v=>cafeCard(v,en)).join('')}</section>`:''}).join('')};
+ const grouped=items=>{if(lv!=='all')return `<section class="cafe-grid">${items.map((v,i)=>cafeCard(v,en,i)).join('')}</section>`;
+  return CAFE_LEVELS.map(L=>{const g=items.filter(v=>cafeLevelMatch(v,L)&&v[4].split('–')[0]===L);return g.length?`<h3 class="cafe-level" dir="ltr">${L} <span>${g.length} ${en?'videos':'فيديو'}</span></h3><section class="cafe-grid">${g.map((v,i)=>cafeCard(v,en,i)).join('')}</section>`:''}).join('')};
  main.innerHTML=`<section class="cafe-hero">
   <p class="cafe-eyebrow">${en?'☕ French Coffee':'☕ قهوة فرنساوي'}</p>
   <h2>${en?'Watch and listen inside Mafrench':'اتفرج واسمع من جوه Mafrench'}</h2>
   <p>${en?'540 videos organised by level and category, including 105 long podcasts of 15+ minutes, all male teachers speaking solo on camera, strictly selected without music or women. Tap any card and it plays in its place; speed and fullscreen are in the player settings gear, without leaving the site.':'540 فيديو مرتبين حسب المستوى والتصنيف، منهم 105 بودكاست طويل 15 دقيقة فأكثر، كلهم مدرسين رجالة بيتكلموا لوحدهم قدام الكاميرا ومختارين بفحص صارم من غير موسيقى ولا نساء. دوس على أي كارت وهيشتغل في مكانه، والسرعة والتكبير من ترس إعدادات المشغل نفسه، من غير ما تخرج من الموقع.'}</p>
-  <p class="cafe-count">${cafeVideos().length} ${en?'videos':'فيديو'} · A1–C1 · ${en?'100% real people':'100% أشخاص حقيقية'}</p></section>
+  <p class="cafe-count">${cafeVideos().length} ${en?'videos':'فيديو'} · A1–C2 · ${en?'100% real people':'100% أشخاص حقيقية'}</p></section>
  <nav class="filter-pills cafe-pills" aria-label="${en?'Levels':'المستويات'}"><a class="btn small ${lv==='all'?'gold':'ghost'}" href="${href(cur,'all')}">${en?'All levels':'كل المستويات'}</a>${CAFE_LEVELS.map(L=>`<a class="btn small ${L===lv?'gold':'ghost'}" dir="ltr" href="${href(cur,L)}" ${L===lv?'aria-current="page"':''}>${L}</a>`).join('')}</nav>
  <nav class="filter-pills cafe-pills" aria-label="${en?'Categories':'التصنيفات'}">${CAFE_CATS.map(c=>`<a class="btn small ${c[0]===cur?'gold':'ghost'}" href="${href(c[0],lv)}" ${c[0]===cur?'aria-current="page"':''}>${en?c[2]:c[1]}</a>`).join('')}</nav>
  <p class="cafe-search"><input id="cafeQ" type="search" inputmode="search" placeholder="${en?'Search videos…':'دوّر في الفيديوهات…'}" aria-label="${en?'Search videos':'بحث في الفيديوهات'}"></p>
@@ -7332,9 +7332,9 @@ function viewCafe(cat,level){
  $('#cafeList').addEventListener('click',e=>{const b=e.target.closest('[data-cafe]');if(b)play(cafeVideos().find(x=>x[0]===b.dataset.cafe),b)});
  $('#cafeQ').addEventListener('input',e=>{const q=e.target.value.trim().toLowerCase();
   current=list.filter(v=>!q||(v[1]+' '+v[2]+' '+v[4]).toLowerCase().includes(q));shown=24;render()})}
-function cafeCard(v,en){
+function cafeCard(v,en,idx){
  return `<article class="cafe-card"><button type="button" class="cafe-thumb" data-cafe="${v[0]}" aria-label="${en?'Play':'شغّل'} ${esc(en?v[2]:v[1])}">
-  <img src="https://i.ytimg.com/vi/${v[0]}/mqdefault.jpg" alt="" loading="lazy" decoding="async" width="320" height="180" fetchpriority="low" referrerpolicy="no-referrer">
+  <img src="https://i.ytimg.com/vi/${v[0]}/mqdefault.jpg" alt="" loading="${idx<2?'eager':'lazy'}" decoding="async" width="320" height="180" fetchpriority="${idx<2?'high':'low'}" referrerpolicy="no-referrer">
   <span class="cafe-play" aria-hidden="true">▶</span><span class="cafe-lv" dir="ltr">${v[4]}</span><span class="cafe-kind">${v[5]==='motion'?(en?'Motion':'موشن'):(en?'Real':'حقيقي')}</span></button>
   <h3>${esc(en?v[2]:v[1])}</h3><p lang="fr">${esc(v[2])}</p></article>`}
 

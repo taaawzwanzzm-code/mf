@@ -18,3 +18,20 @@ addEventListener('appinstalled',function(){window.__mfInstallEvent=null});
 try{var _fc=document.getElementById('fontCss');if(_fc)_fc.rel='stylesheet'}catch(e){}
 
 /* Stage394: small side install prompt overlays; no reserved space/gap. */
+
+/* Stage432 performance: direct entry to قهوة فرنساوي used to wait for
+   app.min.js first, only then discover data/cafe.js (21KB gz) and the
+   YouTube thumbnail host — serial waits that pushed cafe LCP past 3s
+   in mobile Lighthouse. On a cafe deep link, preload the catalogue and
+   preconnect thumbnails in parallel from the head; on any inner route
+   drop the welcome-image preload so it cannot compete with the page
+   actually being opened. Homepage behaviour is unchanged. */
+try{var _h=location.hash||'';
+ if(_h&&_h!=='#/'&&_h!=='#/home'){
+  document.querySelectorAll('link[rel="preload"][as="image"]').forEach(function(l){l.remove()});
+  if(/^#\/cafe(\/|$)/.test(_h)){
+   var _v='432',_m=(document.currentScript&&document.currentScript.src||'').match(/[?&]v=(\d+)/);if(_m)_v=_m[1];
+   var _pc=document.createElement('link');_pc.rel='preconnect';_pc.href='https://i.ytimg.com';document.head.appendChild(_pc);
+   var _pl=document.createElement('link');_pl.rel='preload';_pl.as='script';_pl.href='data/cafe.js?v='+_v;document.head.appendChild(_pl);
+  }
+ }}catch(e){}
