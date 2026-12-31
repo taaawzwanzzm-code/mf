@@ -14,7 +14,8 @@
 /audio/*
   Cache-Control: public, max-age=2592000
 /*.html
-  Cache-Control: no-cache
+  Cache-Control: no-cache, max-age=0, must-revalidate
+  CDN-Cache-Control: no-store
 /learn-french/
   Cache-Control: no-cache
 /learn-french-a1/
@@ -40,14 +41,17 @@
 /delf-dalf/
   Cache-Control: no-cache
 /
-  Cache-Control: no-cache
+  Cache-Control: no-cache, max-age=0, must-revalidate
+  CDN-Cache-Control: no-store
 /data/bigdict/*
   ! Cache-Control
   Cache-Control: public, max-age=86400, must-revalidate
 /sw.js
-  Cache-Control: no-cache
+  Cache-Control: no-cache, max-age=0, must-revalidate
+  CDN-Cache-Control: no-store
 /version.json
-  Cache-Control: no-cache
+  Cache-Control: no-cache, max-age=0, must-revalidate
+  CDN-Cache-Control: no-store
 /manifest.webmanifest
   Cache-Control: no-cache
 /app-manifest.webmanifest

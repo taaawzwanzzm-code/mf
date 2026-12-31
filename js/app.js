@@ -1,5 +1,5 @@
 'use strict';
-const MF_BUILD=371;
+const MF_BUILD=372;
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 {const b=$('#buildNumber');if(b)b.textContent='رقم النسخة · Build '+MF_BUILD}
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -7658,7 +7658,7 @@ setTimeout(_installShow,1400);
 /* Stage 53: idle preload capped to ~155KB small files (see idlePreload);
    data loads on demand per route. SW registers after load, off the
    critical path, so first paint/interaction are never competing with it. */
-{idlePreload();const reg=()=>{if('serviceWorker' in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('sw.js').then(r=>{r.update().catch(()=>{});document.addEventListener('visibilitychange',()=>{if(!document.hidden)r.update().catch(()=>{})});
+{idlePreload();const reg=()=>{if('serviceWorker' in navigator&&location.protocol.startsWith('http')){navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(r=>{const upd=()=>{r.update().catch(()=>{});checkUpdate()};upd();document.addEventListener('visibilitychange',()=>{if(!document.hidden)upd()});setInterval(()=>{if(!document.hidden)upd()},60000);navigator.serviceWorker.addEventListener('controllerchange',()=>checkUpdate(true));
  /* Round-24 offline warm-up: auth scripts and the desktop hero are
     fetched before the SW controls the first visit, so an offline
     reload had no login/avatar and a broken hero. Re-fetch them
@@ -7673,7 +7673,7 @@ setTimeout(_installShow,1400);
   try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist().catch(()=>{})}catch(e){}};
  if(navigator.serviceWorker.controller)warm();
  else navigator.serviceWorker.addEventListener('controllerchange',warm,{once:true});
-}).catch(()=>{})};
+}).catch(()=>{})}};
  /* Stage 230: register now, not on idle — beforeinstallprompt only
     fires once a SW with a fetch handler controls the page, and the
     install banner tap used to arrive before that. */
@@ -7787,39 +7787,36 @@ injectGrammar();
    and on return to the tab (throttled); reload at once only when
    idle, otherwise defer to the next navigation (router applies
    _pendingBuild, never mid-exam). Reload once per build. */
-let _reloadAttempted=0;
+let _reloadTimer=0;
 function reloadForBuild(build){
- /* Loop-proof: claim this build in persistent storage BEFORE reloading.
-    If storage is blocked we do not auto-reload at all — a stale cached
-    shell + fresh version.json must never spin refreshes on entry. */
- if(_reloadAttempted>=build)return;
- let claimed=false;
- for(const st of [localStorage,sessionStorage]){try{
-  if((+st.getItem('mf.reloadedFor')||0)>=build)return;
-  st.setItem('mf.reloadedFor',String(build));
-  claimed=st.getItem('mf.reloadedFor')===String(build);if(claimed)break}catch(e){}}
- if(!claimed)return;
- _reloadAttempted=build;
+ /* Stage372: old permanent claim blocked retries after one stale-cache
+    reload, stranding users on the old build. Max 3 tries/build/session,
+    spaced 12s for the cache to refresh between tries. Loop-proof. */
+ let att={};try{att=JSON.parse(sessionStorage.getItem('mf.rt')||'{}')}catch(e){}
+ if(att.b!==build)att={b:build,n:0,t:0};
+ if(att.n>=3)return;
+ const wait=12000-(Date.now()-att.t);
+ if(att.n&&wait>0){if(!_reloadTimer)_reloadTimer=setTimeout(()=>{_reloadTimer=0;reloadForBuild(build)},wait);return}
+ att.n++;att.t=Date.now();
+ try{sessionStorage.setItem('mf.rt',JSON.stringify(att))}catch(e){return}
  let went=false;const go=()=>{if(!went){went=true;location.reload()}};
- setTimeout(go,1500); /* SW update must never hang the refresh */
- if(navigator.serviceWorker&&navigator.serviceWorker.getRegistration)
-  navigator.serviceWorker.getRegistration().then(reg=>reg?reg.update():null).then(go).catch(go);
+ setTimeout(go,1500);
+ if(navigator.serviceWorker?.getRegistration)
+  navigator.serviceWorker.getRegistration().then(r=>r?r.update():null).then(go).catch(go);
  else go()}
 let _updChecked=0;
-function checkUpdate(){
- if(Date.now()-_updChecked<60000)return;_updChecked=Date.now();
- const ctl=('AbortController' in window)?new AbortController():null;
- const kill=ctl?setTimeout(()=>ctl.abort(),4000):0;
- fetch('version.json?t='+Date.now(),{cache:'no-store',signal:ctl?ctl.signal:undefined})
-  .then(r=>r.json()).then(v=>{clearTimeout(kill);
+function checkUpdate(force){
+ if(!force&&Date.now()-_updChecked<15000)return;_updChecked=Date.now();
+ fetch('version.json',{cache:'no-store',signal:AbortSignal.timeout?.(4000)})
+  .then(r=>r.json()).then(v=>{
   if(!v||!(v.build>MF_BUILD))return;
   /* Stage 251: never auto-reload over a pronunciation recording or
      its result; the update applies on the next navigation instead. */
   if(examLock||_userEngaged||document.hidden
     ||location.hash.startsWith('#/pronunciation')){_pendingBuild=v.build;return}
-  reloadForBuild(v.build)}).catch(()=>clearTimeout(kill))}
-setTimeout(checkUpdate,2500);
-document.addEventListener('visibilitychange',()=>{if(!document.hidden)checkUpdate()});
+  reloadForBuild(v.build)}).catch(()=>{})}
+setTimeout(checkUpdate,800);
+addEventListener('pageshow',()=>checkUpdate(true));
 
 /* ===== Stage 11: homepage order — welcome, levels, curricula, library, tools (real photography, proven landing patterns) ===== */
 /* Stage337: Pre-A1 preparatory level before A1, fully data-driven.

@@ -1,4 +1,4 @@
-const CACHE='mf-cache-371';
+const CACHE='mf-cache-372';
 const ASSETS='mf-assets-v1'; /* Stage 135: ?v= stamped files immutable — survive build bumps, no cold start each build */
 const MEDIA='mf-media-v2'; /* audio/video/images survive version bumps */
 /* Stage 92 perf: precache ONLY the minimal shell. Version-stamped
@@ -6,7 +6,7 @@ const MEDIA='mf-media-v2'; /* audio/video/images survive version bumps */
    longer waits on the network for CSS/JS/data it already has. HTML
    stays network-first (fresh updates) but with a 2.5s timeout falling
    back to cache, so a slow network can never freeze entry. */
-const CORE=['index.html' /* stage351: './' duplicated index.html in precache; navigate fallback already serves index.html */,'css/style.min.css?v=371','js/app.min.js?v=371','js/boot-head.js?v=371','js/boot-auth.js?v=371','js/boot-route.js?v=371','data/meta.js?v=371','assets/logo-mf-book-xs.png?v=371','assets/photos/hero-eiffel-mobile-480.webp','app-manifest.webmanifest'] /* perf audit: version.json not precached — a stale copy could answer the update check offline */;
+const CORE=['index.html' /* stage351: './' duplicated index.html in precache; navigate fallback already serves index.html */,'css/style.min.css?v=372','js/app.min.js?v=372','js/boot-head.js?v=372','js/boot-auth.js?v=372','js/boot-route.js?v=372','data/meta.js?v=372','assets/logo-mf-book-xs.png?v=372','assets/photos/hero-eiffel-mobile-480.webp','app-manifest.webmanifest'] /* perf audit: version.json not precached — a stale copy could answer the update check offline */;
 self.addEventListener('install',e=>{e.waitUntil(caches.open(CACHE).then(async c=>{
  /* Stage370: critical shell must cache before activation; failure keeps previous consistent SW. */
  const critical=CORE.filter(u=>/^(index\.html|css\/style\.min\.css|js\/(app\.min|boot-head|boot-auth|boot-route)\.js|data\/meta\.js)/.test(u));
@@ -70,7 +70,11 @@ self.addEventListener('fetch',e=>{
  }
  /* network-first with timeout: HTML/version fresh when online,
     cache fallback offline or when the network hangs */
- const rawNet=(e.preloadResponse?e.preloadResponse.then(r=>r||fetch(e.request)):fetch(e.request));
+ /* Stage372: version.json always straight from network (no HTTP cache),
+    so the update check can never be answered stale. */
+ const rawNet=url.pathname.endsWith('version.json')
+  ?fetch(url.href,{cache:'no-store'})
+  :(e.preloadResponse?e.preloadResponse.then(r=>r||fetch(url.href,{cache:'no-cache',credentials:'same-origin'})):fetch(url.href,{cache:'no-cache',credentials:'same-origin'}));
  /* round-24: cache-put rides the network promise itself, so a slow
     HTML response that loses the 2.5s race still refreshes the cache
     for next time instead of being thrown away. */
