@@ -151,7 +151,7 @@ CORE = ["index.html", "css/style.min.css", "js/app.min.js",
         "data/meta.js", "assets/logo-mf-book-xs.png",
         "assets/photos/hero-eiffel-mobile-480.webp",
         "app-manifest.webmanifest"]
-CORE_CAP = 727 * KB  # stage370 preview above; stage369 app.min growth above (+4KB); stage367 exam-mode submit UI (+1KB); stage366 game motion growth above
+CORE_CAP = 730 * KB  # stage374 story-cover card CSS (+2KB precache); stage370 preview above; stage369 app.min growth above (+4KB); stage367 exam-mode submit UI (+1KB); stage366 game motion growth above
 # No single on-demand data file may exceed this, except the two named
 # lazy giants below (both load on demand only, never on first paint).
 DATA_CAP = 1900 * KB

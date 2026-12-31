@@ -1,5 +1,5 @@
 'use strict';
-const MF_BUILD=373;
+const MF_BUILD=374;
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 {const b=$('#buildNumber');if(b)b.textContent='رقم النسخة · Build '+MF_BUILD}
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -5774,14 +5774,14 @@ function viewReview(){const q=srsTodayQueue(),heldNew=q.heldNew,due=q.due;
  window._mfReviewKey=keyHandler;
  document.addEventListener('keydown',keyHandler);
  onRouteCleanup(()=>document.removeEventListener('keydown',keyHandler))}
-function viewGames(){let level=state.placement||'A1';
+function viewGames(){let level=state.placement||'A1';let storyDone=null;try{const sd=JSON.parse(localStorage.getItem('mf.story1')||'null');if(sd&&sd.done)storyDone=sd}catch(e){}
  main.innerHTML=`<h2 class="title">${icon('game','section-icon')} الألعاب</h2>
  <p class="muted">ست ألعاب مفردات بصوت فرنسي مولّد. اختر مستواك وابدأ أي لعبة.</p>
  <p class="muted" id="gameXpStatus" role="status">${gameXpStatusText()}</p>
  <div class="filter-pills" role="group" aria-label="مستوى الألعاب">
  ${LEVELS.map(l=>`<button type="button" data-game-lv="${l}" aria-pressed="${l===level}">${l}</button>`).join('')}
  </div>
- <div class="card" style="padding:0;overflow:hidden;background:#0a1026;color:#fff"><img src="games/story/assets/airport.webp" alt="مطار باريس" style="width:100%;height:180px;object-fit:cover;display:block"><div style="padding:1rem"><h3 style="margin:.2rem 0">رحلة يوسف — المستوى 1: المطار</h3><p>طالب مصري وصل فرنسا ومش عارف فرنساوي. ساعده يطلع من المطار ويوصل لباريس.</p><a class="btn gold" href="games/story/">ابدأ الرحلة</a></div></div>
+ <div class="card story-cover"><img class="story-cover-bg" src="games/story/assets/airport.webp" alt="مطار باريس"><div class="story-cover-shade"></div><img class="story-cover-hero" src="games/story/assets/youssef-surprised.webp" alt="يوسف"><div class="story-cover-body"><span class="story-cover-badge">لعبة قصة</span><h3>رحلة يوسف</h3><div class="story-cover-level">المستوى 1: المطار · A1</div><p>طالب مصري وصل فرنسا ومش عارف فرنساوي. ساعده يطلع من المطار ويوصل لباريس.</p><a class="btn gold" href="games/story/">${storyDone?'العب تاني':'ابدأ الرحلة'}</a>${storyDone?`<span class="story-cover-stars">نجومك: ${storyDone.stars}/3</span>`:''}</div></div>
  <div class="card catch-card"><div class="catch-head"><img src="assets/logo-mf-book-xs.png?v=${MF_BUILD}" alt="MF" width="44" height="50"><div><h3>مغامرة باريس: صيّاد الكلمات</h3><p class="muted">الكلمات الفرنسية نازلة من السما! حرّك السلّة واصطاد الكلمة اللي معناها مكتوب فوق، وسيب الغلط يقع. عندك 3 قلوب و60 ثانية، وكل صيدة صح ورا التانية بتزوّد الكومبو. <span id="catchBest"></span></p></div></div>
  <div id="catchMeta"></div>
  <button class="btn gold" id="catchBtn">ابدأ المغامرة</button><div id="catchBox"></div></div>
