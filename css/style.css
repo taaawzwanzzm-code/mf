@@ -2462,3 +2462,15 @@ html[lang=en] .phero-img{left:auto;right:0;transform:scaleX(-1)}
 html[lang=en] .phero-shade{background:linear-gradient(270deg,transparent 34%,rgb(7 24 58/.45) 58%,rgb(5 16 43/.88) 84%)}
 @media(max-width:700px){.phero{min-height:390px}.phero-img{width:60%}.phero-in{width:74%;padding:2.8rem 1.1rem 1.4rem}.phero h1{font-size:1.55rem}.phero::before{inset-inline-start:1rem;width:26px;height:52px}.phero::after{font-size:1.2rem;inset-inline-end:52%}}
 @media(max-width:360px){.phero-in{width:78%}.phero h1{font-size:1.42rem}}
+
+/* Stage401: compact footer, no empty space (owner screenshot) */
+html[data-route=home] main{padding-bottom:.35rem}
+.footer{margin:0 auto;padding:.3rem 1rem calc(.55rem + env(safe-area-inset-bottom));gap:.22rem}
+.footer .footer-col{display:flex;flex-wrap:wrap;justify-content:center;gap:0 .9rem;max-width:100%}
+.footer nav a{min-height:38px;padding:.15rem .1rem;font-size:.84rem;line-height:1.35;white-space:nowrap}
+.footer-social{gap:.65rem;margin:0}
+.footer .social-btn{width:40px;height:40px;min-height:40px}
+.footer .social-btn svg{width:18px;height:18px}
+.footer-credit{margin:0;padding:0;font-size:.8rem;line-height:1.45}
+.footer-build{font-size:.74rem;line-height:1.4}
+@media(max-width:420px){.footer .footer-col{gap:0 .65rem}.footer nav a{font-size:.8rem}}
