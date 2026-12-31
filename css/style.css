@@ -2474,3 +2474,7 @@ html[data-route=home] main{padding-bottom:.35rem}
 .footer-credit{margin:0;padding:0;font-size:.8rem;line-height:1.45}
 .footer-build{font-size:.74rem;line-height:1.4}
 @media(max-width:420px){.footer .footer-col{gap:0 .65rem}.footer nav a{font-size:.8rem}}
+
+/* stage402 audit: touch targets >=44px footer/social */
+.footer-col a{min-height:44px;display:inline-flex;align-items:center;padding:6px 8px}
+.footer .social a,.social-row a{min-width:44px;min-height:44px}

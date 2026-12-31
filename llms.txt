@@ -1,0 +1,16 @@
+# Mafrench-Online
+> Free French course for Arabic speakers, Pré-A1 to C2 (CEFR), with lessons, grammar, vocabulary with audio, pronunciation, library and DELF/DALF-style exams. Developed by Mahmoud Essam Salah.
+- Home: https://mafrench-online.pages.dev/
+- Pré-A1 (before A1, letters and sounds): https://mafrench-online.pages.dev/learn-french-pre-a1/
+- A1: https://mafrench-online.pages.dev/learn-french-a1/
+- A2: https://mafrench-online.pages.dev/learn-french-a2/
+- B1: https://mafrench-online.pages.dev/learn-french-b1/
+- B2: https://mafrench-online.pages.dev/learn-french-b2/
+- C1: https://mafrench-online.pages.dev/learn-french-c1/
+- C2: https://mafrench-online.pages.dev/learn-french-c2/
+- Grammar: https://mafrench-online.pages.dev/french-grammar/
+- Vocabulary: https://mafrench-online.pages.dev/french-vocabulary/
+- Pronunciation: https://mafrench-online.pages.dev/french-pronunciation/
+- Library: https://mafrench-online.pages.dev/french-library/
+- DELF/DALF prep: https://mafrench-online.pages.dev/delf-dalf/
+Note: Pré-A1 is based on the CEFR Companion Volume Pre-A1 description; exams are training simulations, not official DELF/DALF certification.
