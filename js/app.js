@@ -1,5 +1,5 @@
 'use strict';
-const MF_BUILD=430;
+const MF_BUILD=431;
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 {const b=$('#buildNumber');if(b)b.textContent='رقم النسخة · Build '+MF_BUILD}
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -7288,9 +7288,9 @@ function viewPreA1Exam(){const us=prea1Units();
 /* Stage422: قهوة فرنساوي — ready video-platform template pattern
    (card grid + sticky player + category pills, adapted from MIT
    HyperUI/shadcn/Magic UI patterns, no code copied). Curated
-   YouTube embeds only: Stage424-425: real men speaking on camera only (Pierre, Nathan,
-   Hugo, Alex, Gaspard, Benoît, Romain, Hadrien, Charles, Paul) —
-   cartoon/AI/text-and-voice channels removed at mo's order.
+   YouTube embeds only: Stage431: strict catalogue — Pierre + Lucas only, male teachers
+   speaking solo indoors; titles+descriptions screened for music,
+   women/guests, vlogs/street, alcohol/dating/festivals/games.
    Playback opens in place inside the tapped card; nothing
    loads until a card is tapped. */
 function cafeLevelMatch(v,lv){if(!lv||lv==='all')return true;const p=v[4].split('–');const a=CAFE_LEVELS.indexOf(p[0]),b=CAFE_LEVELS.indexOf(p[1]||p[0]),x=CAFE_LEVELS.indexOf(lv);return x>=a&&x<=b}
@@ -7305,7 +7305,7 @@ function viewCafe(cat,level){
  main.innerHTML=`<section class="cafe-hero">
   <p class="cafe-eyebrow">${en?'☕ French Coffee':'☕ قهوة فرنساوي'}</p>
   <h2>${en?'Watch and listen inside Mafrench':'اتفرج واسمع من جوه Mafrench'}</h2>
-  <p>${en?'97 videos organised by level and category, all real teachers speaking on camera, selected without background music. Tap any card and it plays in its place; speed and fullscreen are in the player settings gear, without leaving the site.':'97 فيديو مرتبين حسب المستوى والتصنيف، كلهم مدرسين حقيقيين بيتكلموا قدام الكاميرا ومختارين من غير موسيقى خلفية. دوس على أي كارت وهيشتغل في مكانه، والسرعة والتكبير من ترس إعدادات المشغل نفسه، من غير ما تخرج من الموقع.'}</p>
+  <p>${en?'540 videos organised by level and category, including 105 long podcasts of 15+ minutes, all male teachers speaking solo on camera, strictly selected without music or women. Tap any card and it plays in its place; speed and fullscreen are in the player settings gear, without leaving the site.':'540 فيديو مرتبين حسب المستوى والتصنيف، منهم 105 بودكاست طويل 15 دقيقة فأكثر، كلهم مدرسين رجالة بيتكلموا لوحدهم قدام الكاميرا ومختارين بفحص صارم من غير موسيقى ولا نساء. دوس على أي كارت وهيشتغل في مكانه، والسرعة والتكبير من ترس إعدادات المشغل نفسه، من غير ما تخرج من الموقع.'}</p>
   <p class="cafe-count">${cafeVideos().length} ${en?'videos':'فيديو'} · A1–C1 · ${en?'100% real people':'100% أشخاص حقيقية'}</p></section>
  <nav class="filter-pills cafe-pills" aria-label="${en?'Levels':'المستويات'}"><a class="btn small ${lv==='all'?'gold':'ghost'}" href="${href(cur,'all')}">${en?'All levels':'كل المستويات'}</a>${CAFE_LEVELS.map(L=>`<a class="btn small ${L===lv?'gold':'ghost'}" dir="ltr" href="${href(cur,L)}" ${L===lv?'aria-current="page"':''}>${L}</a>`).join('')}</nav>
  <nav class="filter-pills cafe-pills" aria-label="${en?'Categories':'التصنيفات'}">${CAFE_CATS.map(c=>`<a class="btn small ${c[0]===cur?'gold':'ghost'}" href="${href(c[0],lv)}" ${c[0]===cur?'aria-current="page"':''}>${en?c[2]:c[1]}</a>`).join('')}</nav>
@@ -7378,7 +7378,7 @@ function viewHome(){const done=Object.keys(state.done).length;
   <div class="lib-home-in">
    <h2 class="lib-hero-eyebrow">☕ ${enHome?'French Coffee':'قهوة فرنساوي'}</h2>
    <p class="lib-home-title">${enHome?'Podcasts and conversations to watch here':'بودكاست ومحادثات تتفرج عليها هنا'}</p>
-   <p>${enHome?'97 selected French videos — all real teachers on camera, without background music, playing inside the site.':'97 فيديو فرنساوي مختار: كلهم مدرسين حقيقيين قدام الكاميرا ومن غير موسيقى خلفية، وبيشتغلوا جوه الموقع.'}</p>
+   <p>${enHome?'540 selected French videos, including 105 long podcasts — male teachers speaking solo, strictly screened without music or women, playing inside the site.':'540 فيديو فرنساوي مختار، منهم 105 بودكاست طويل: مدرسين رجالة بيتكلموا لوحدهم ومفحوصين بصرامة من غير موسيقى ولا نساء، وبيشتغلوا جوه الموقع.'}</p>
    <div class="hero-cta"><a class="btn gold big" href="#/cafe">${enHome?'Enter French Coffee':'ادخل قهوة فرنساوي'}</a></div>
   </div>
  </section>
