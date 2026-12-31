@@ -2438,3 +2438,6 @@ html[lang=en] .tool-cta-arrow{transform:scaleX(-1)}
 .conj-main{padding:1.15rem;background:linear-gradient(color-mix(in srgb,#0f766e 7%,var(--surface)),var(--surface) 44%)}.conj-practice{padding:1.15rem}.verb-switch{gap:.5rem}.verb-switch button{min-height:46px;border-radius:14px}.conj-main select{min-height:50px;border-radius:14px}
 .conv-stage{padding:1.15rem;background:linear-gradient(color-mix(in srgb,#7c3aed 7%,var(--surface)),var(--surface) 46%)}.conv-opt{width:100%;min-height:52px;border-radius:15px;text-align:start}
 @media(max-width:640px){.tool-page-title{padding:.85rem;border-radius:17px}.pron-card,.conj-main,.conj-practice,.conv-stage{padding:.95rem;border-radius:20px}.exam-card,.conv-card{min-height:202px;padding:.95rem;border-radius:19px}}
+
+/*415*/
+.footer{gap:.1rem;padding-top:.1rem}.footer-col{gap:0 .5rem}.footer-col a{min-height:40px;padding:2px 5px}
