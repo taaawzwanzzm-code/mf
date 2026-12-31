@@ -2456,3 +2456,15 @@ main>p>a[href="#/prea1"]{display:inline-flex;align-items:center;min-height:44px}
 .tools.bento-grid .tool{min-width:0}
 .story-tool{background:#0a1026;color:#fff;border-color:rgba(201,162,39,.8);overflow:hidden;isolation:isolate}.story-tool-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 35%;opacity:.42;z-index:-1}.story-tool h3{color:#fff}.story-tool p{color:#eef1ff}.story-tool .tool-icon{background:rgba(10,16,38,.82);color:#f3c94f;border:1.5px solid rgba(201,162,39,.85)}.story-tool .text-link{color:#ffd968;font-weight:900}
 @media(max-width:640px){.tools.bento-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:.8rem}}
+
+/* Stage 384: welcome card never clipped or covered on entry. The big
+   install prompt stays large at the top (owner order); space for it is
+   reserved from the first paint, so it cannot cover the welcome text
+   and the page does not jump when it appears. */
+.phero-in{box-sizing:border-box;width:100%}
+.phero h1{line-height:1.55;overflow-wrap:break-word;text-wrap:balance;padding-top:.06em}
+.phero-sub{overflow-wrap:break-word}
+main{transition:padding-top .38s var(--ease)}
+html.install-expected[data-route=home] main{padding-top:80px}
+@media(max-width:560px){html.install-expected[data-route=home] main{padding-top:136px}}
+@media(prefers-reduced-motion:reduce){main{transition:none}}

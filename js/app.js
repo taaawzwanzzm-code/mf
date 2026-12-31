@@ -1,5 +1,5 @@
 'use strict';
-const MF_BUILD=383;
+const MF_BUILD=384;
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 {const b=$('#buildNumber');if(b)b.textContent='رقم النسخة · Build '+MF_BUILD}
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -6906,14 +6906,14 @@ const _installIos=()=>/iPad|iPhone|iPod/.test(navigator.userAgent)||(navigator.p
 try{localStorage.removeItem('mf.installPromptDone');localStorage.removeItem('mf.installPromptSnooze');}catch(e){} /* Stage350 owner order: phones/tablets prompt every entry until installed ('not now' hides this visit only); desktop shows once */
 function _installMarkDone(){try{localStorage.setItem('mf.installPromptDone2','1');localStorage.removeItem('mf.installPromptSnooze2')}catch(e){}}
 function _installClearDone(){try{localStorage.removeItem('mf.installPromptDone2')}catch(e){}}
-function _installHide(snoozeDays){if(_installEl&&_installEl.contains(document.activeElement)){const m=$('#main');if(m)m.focus({preventScroll:true})}
+function _installHide(snoozeDays){document.documentElement.classList.remove('install-expected');if(_installEl&&_installEl.contains(document.activeElement)){const m=$('#main');if(m)m.focus({preventScroll:true})}
  if(_installEl)_installEl.classList.remove('show');clearTimeout(_installTimer);
  if(snoozeDays){try{localStorage.setItem('mf.installPromptSnooze2',String(Date.now()+snoozeDays*864e5))}catch(e){}}
  setTimeout(()=>{if(_installEl){_installEl.remove();_installEl=null}},450)}
-function _installCanShow(){if(!_installChecked)return false;
- if(_installStandalone()){_installMarkDone();return false}
- try{if(localStorage.getItem('mf.installPromptDone2')==='1')return false}catch(e){}
- try{if(!_installTouchDevice()&&+localStorage.getItem('mf.installPromptSnooze2')>Date.now())return false}catch(e){} /* desktop once */
+function _installCanShow(){if(!_installChecked)return false; /* stage384: reserved space removed in _installHide / below when done */
+ if(_installStandalone()){_installMarkDone();document.documentElement.classList.remove('install-expected');return false}
+ try{if(localStorage.getItem('mf.installPromptDone2')==='1'){document.documentElement.classList.remove('install-expected');return false}}catch(e){}
+ try{if(!_installTouchDevice()&&+localStorage.getItem('mf.installPromptSnooze2')>Date.now()){document.documentElement.classList.remove('install-expected');return false}}catch(e){} /* desktop once */
  return true}
 function _installSteps(){
  /* perf audit: inside WhatsApp/Facebook/Instagram/TikTok/Telegram the

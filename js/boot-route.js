@@ -1,3 +1,18 @@
+
+/* Stage384: final welcome text (with the saved name / English mode)
+   from the first paint — app.js used to swap it in later, changing the
+   card height and making the text look cut/shifting on entry. */
+try{var _h=document.querySelector('.phero h1'),_sub=document.querySelector('.phero-sub');
+if(_h&&(!location.hash||location.hash==='#/'||location.hash==='#/home')){
+ var _en=document.documentElement.lang==='en';
+ var _name=localStorage.getItem('mf.signedIn')==='1'?(localStorage.getItem('mf.displayName')||''):'';
+ var _brand=document.createElement('span');_brand.className='phero-brand';_brand.dir='ltr';_brand.textContent='MF';
+ _h.textContent='';
+ if(_en){_h.append(_name?('Welcome, '+_name+','):'Welcome to ',document.createElement('br'));
+  if(_name)_h.append('to ');_h.append(_brand,' — learn French');
+  if(_sub)_sub.textContent='A complete curriculum based on the European CEFR framework.'}
+ else{_h.append(_name?('مرحبًا بك '+_name):'مرحبًا بك في ',document.createElement('br'));
+  if(_name)_h.append('في ');_h.append(_brand,' لتعلم اللغة الفرنسية')}}}catch(e){}
 /* deep link: don't flash the homepage hero before the router runs */
 try{var h=location.hash;if(h&&h!=='#/'&&h!=='#/home')document.getElementById('main').innerHTML='<section class="skeleton-page" role="status" aria-label="بنجهّز المحتوى"><div class="skeleton skeleton-title"></div><div class="skeleton-grid"><div class="skeleton skeleton-card"></div><div class="skeleton skeleton-card"></div><div class="skeleton skeleton-card"></div></div></section>'}catch(e){}
 /* Stage 351: static homepage level cards carry the learner's real
