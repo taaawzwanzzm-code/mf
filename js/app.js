@@ -1,5 +1,5 @@
 'use strict';
-const MF_BUILD=424;
+const MF_BUILD=425;
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 {const b=$('#buildNumber');if(b)b.textContent='رقم النسخة · Build '+MF_BUILD}
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -6367,7 +6367,35 @@ const CAFE_VIDEOS=[
 ["I__8fm92hhk","مرادفات أقوى لأهم الأفعال — Alex","Synonymes des verbes les plus utilisés — Alex","phrase","B1–B2"],
 ["msH51YiaOWY","اتكلم فرنساوي لوحدك في البيت — Alex","Parler français seul chez soi — Alex","pod","B1–B2"],
 ["ITwP09zafCQ","الفرنسيين بياكلوا حرف الـ E — Alex","On mange les E en français — Alex","phrase","B2"],
-["6sxKibZHcvM","امتحان DELF B2: إنتاج شفهي كامل — Pierre","DELF B2 production orale — Pierre","phrase","B2"]];
+["6sxKibZHcvM","امتحان DELF B2: إنتاج شفهي كامل — Pierre","DELF B2 production orale — Pierre","phrase","B2"],
+["qEiZ67RSD4w","يوم في حياة فرنسي مع Gaspard","Une journée dans la vie d'un Français — Gaspard","conv","A2–B1"],
+["XCtw-Nm4jXM","بودكاست: 26 دقيقة فرنساوي طبيعي مع Gaspard","26 minutes de français naturel — Gaspard","pod","B1–B2"],
+["wSTVEZKa06o","بودكاست: 20 دقيقة فرنساوي طبيعي مع Gaspard","20 minutes de français naturel — Gaspard","pod","B1–B2"],
+["ySCoc_PkDf0","في مطعم باريسي تقليدي مع Benoît","Au restaurant parisien traditionnel — Benoît","conv","A2–B2"],
+["GzW8ojp-aSk","Ici وLà زي ما الفرنسيين بيقولوها — Alex","Ici et là au quotidien — Alex","phrase","B1–B2"],
+["KDRsw7vK3AQ","اسمع واكتب وقول: طريقة Alex","Écouter, écrire, dire — Alex","phrase","B1–B2"],
+["nIgLYFUpA78","اختبر سمعك بالفرنساوي مع Paul","Testez votre compréhension orale — Paul","phrase","B1–B2"],
+["MpjrxOElim8","25 كلمة حشو بتخليك تتكلم زي الفرنسيين — Pierre","25 tics de langage — Pierre","phrase","B1–B2"],
+["5zXG8kPLdvk","تعبيرات يومية على طول — Pierre","Expressions courantes du quotidien — Pierre","phrase","A2–B1"],
+["PASb9OyJuj0","تعبيرات فرنسية مشهورة Oh là là — Pierre","Expressions françaises typiques — Pierre","phrase","A2–B1"],
+["mTBQTdTNRFw","10 تعبيرات يومية — Pierre","10 expressions quotidiennes — Pierre","phrase","A2–B1"],
+["Bs1PZfkZBD4","تعبيرات بأعضاء الجسم — Pierre","Expressions avec les parties du corps — Pierre","phrase","B1"],
+["OmOn2mHuYPs","تعبيرات فرنسية شائعة بشرح وأمثلة — Pierre","Expressions françaises courantes — Pierre","phrase","B1–B2"],
+["kw63AvtXB40","قواعد الفرنساوي ساعة كاملة — Pierre","La grammaire française en 1 heure — Pierre","phrase","A2–B2"],
+["ivxg5OW88Mw","اختبار قواعد 10 أسئلة بالتصحيح — Pierre","Test de grammaire, 10 questions — Pierre","phrase","B1–B2"],
+["MvQwAqXEQ3g","Tu me manques ولا Je te manque؟ — Pierre","Tu me manques ou je te manque ? — Pierre","phrase","A2–B1"],
+["boQHK0dZzow","10 أخطاء لازم تتجنبها — Pierre","10 erreurs à éviter absolument — Pierre","phrase","A2–B1"],
+["BVHpmLD9Jmk","صفة ولا حال؟ 6 أخطاء — Pierre","Adjectifs et adverbes : 6 erreurs — Pierre","phrase","B1"],
+["wf-bWRJevXg","Être ولا Avoir؟ — Pierre","Être ou avoir ? — Pierre","phrase","A2–B1"],
+["CuP93capWVw","مش فاهم؟ Comment ولا Pardon؟ — Pierre","Comment ? Pardon ? Quoi ? Hein ? — Pierre","conv","A1–A2"],
+["zHrhNgGYgOY","اسمع وكرر: مطعم وفندق ودكتور — Pierre","Écoutez et répétez ces phrases — Pierre","conv","A1–A2"],
+["Zt_35CrRpGM","100 جملة مفيدة للمحادثة — Pierre","100 phrases utiles en français — Pierre","conv","A2–B1"],
+["Aaf3fXzBPbw","كلمات صعبة في النطق — Pierre","Mots compliqués en français — Pierre","phrase","B2"],
+["nypvlTQYnlA","100 كلمة تحسن نطقك 1 — Pierre","100 mots pour la prononciation 1 — Pierre","phrase","A2–B1"],
+["hz2YIZjs6I0","100 كلمة تحسن نطقك 2 — Pierre","100 mots pour la prononciation 2 — Pierre","phrase","A2–B1"],
+["l85M-W1Fy4k","اتكلم زي الفرنسيين: حيل ونصايح — Pierre","Parler comme un Français — Pierre","phrase","B1–B2"],
+["60OouZkLal8","تدريبات نطق للمبتدئين — Pierre","Exercices de prononciation débutants — Pierre","phrase","A1–A2"],
+["isgJZO3lbOI","افهم الفرنسيين لما يتكلموا بسرعة — Pierre","Comprendre le français parlé — Pierre","pod","B1–B2"]];
 const ROUTE_TITLES={home:'Mafrench-Online — تعلّم الفرنسية من الصفر إلى C2',levels:'المستويات A1–C2 — Mafrench-Online',
  level:'خطة المستوى — Mafrench-Online',lesson:'درس — Mafrench-Online',placement:'اختبار تحديد المستوى — Mafrench-Online',
  test:'اختبار الوحدة — Mafrench-Online',exam:'امتحان المستوى — Mafrench-Online', grammar:'مرجع القواعد — Mafrench-Online',conjugation:'مدرب التصريف — Mafrench-Online',pronunciation:'تدريب النطق — Mafrench-Online',sounds:'الأصوات والربط والإملاء — Mafrench-Online',
@@ -7315,8 +7343,8 @@ function viewPreA1Exam(){const us=prea1Units();
 /* Stage422: قهوة فرنساوي — ready video-platform template pattern
    (card grid + sticky player + category pills, adapted from MIT
    HyperUI/shadcn/Magic UI patterns, no code copied). Curated
-   YouTube embeds only: Stage424: real men speaking on camera only (Pierre, Nathan,
-   Hugo, Alex, Gaspard, Benoît, Romain, Hadrien, Charles) —
+   YouTube embeds only: Stage424-425: real men speaking on camera only (Pierre, Nathan,
+   Hugo, Alex, Gaspard, Benoît, Romain, Hadrien, Charles, Paul) —
    cartoon/AI/text-and-voice channels removed at mo's order.
    Playback opens in place inside the tapped card; nothing
    loads until a card is tapped. */
@@ -7398,7 +7426,7 @@ function viewHome(){const done=Object.keys(state.done).length;
   <div class="lib-home-in">
    <h2 class="lib-hero-eyebrow">☕ ${enHome?'French Coffee':'قهوة فرنساوي'}</h2>
    <p class="lib-home-title">${enHome?'Podcasts and conversations to watch here':'بودكاست ومحادثات تتفرج عليها هنا'}</p>
-   <p>${enHome?'108 selected French videos — podcasts, situations and stories, without music and without unveiled women on screen, playing inside the site.':'108 فيديو فرنساوي مختار: بودكاست ومواقف وقصص، من غير موسيقى ومن غير نساء مكشوفة الشعر، وبيشتغلوا جوه الموقع.'}</p>
+   <p>${enHome?'50 selected French videos — real teachers on camera, podcasts, situations and stories, playing inside the site.':'50 فيديو فرنساوي مختار: مدرسين حقيقيين قدام الكاميرا، بودكاست ومواقف وقصص، وبيشتغلوا جوه الموقع.'}</p>
    <div class="hero-cta"><a class="btn gold big" href="#/cafe">${enHome?'Enter French Coffee':'ادخل قهوة فرنساوي'}</a></div>
   </div>
  </section>
