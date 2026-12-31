@@ -2469,3 +2469,21 @@ html[dir="ltr"] .home-dict-form{padding:.32rem .8rem .32rem .32rem}
 .top-actions{flex:none}
 .topbar .settings-gear-btn{display:grid!important;place-items:center;flex:none}
 @media(max-width:560px){.topbar{gap:.35rem}.top-actions{gap:.3rem;margin-inline-start:auto}.topbar .login-btn{padding:.42rem .7rem}}
+
+/* Stage393: coordinated welcome motion — ready hero-settle pattern
+   (Animate.css-style fadeInUp stagger, MIT pattern, adapted; no library
+   shipped, transform/opacity only so it stays fast and smooth). */
+.phero-in{position:relative}
+.phero-in::before{content:"";position:absolute;inset-inline-start:clamp(1.05rem,3.5vw,3.2rem);top:clamp(.55rem,1.6vw,1.4rem);width:64px;height:4px;border-radius:999px;background:linear-gradient(90deg,#f3c96b,#d97706);transform-origin:right;animation:mf-hero-line .9s cubic-bezier(.2,.8,.2,1) both}
+html[dir="ltr"] .phero-in::before{transform-origin:left}
+.phero h1{animation:mf-hero-settle .85s cubic-bezier(.2,.8,.2,1) .08s both}
+.phero-sub{animation:mf-hero-settle .85s cubic-bezier(.2,.8,.2,1) .24s both}
+.phero-brand{background:linear-gradient(100deg,#f3c96b 20%,#fff3cf 50%,#f3c96b 80%);background-size:200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:mf-hero-shine 5s ease-in-out 1s infinite}
+.phero::after{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;background:linear-gradient(115deg,transparent 35%,rgb(255 243 207/.14) 50%,transparent 65%);transform:translateX(120%);animation:mf-hero-sweep 7s ease-in-out 1.2s infinite}
+.phero-in{z-index:1}
+@keyframes mf-hero-settle{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+@keyframes mf-hero-line{from{opacity:0;transform:scaleX(0)}to{opacity:1;transform:scaleX(1)}}
+@keyframes mf-hero-shine{0%,100%{background-position:120% 0}50%{background-position:-20% 0}}
+@keyframes mf-hero-sweep{0%,55%{transform:translateX(120%)}85%,100%{transform:translateX(-120%)}}
+@media(max-width:700px){.phero-in::before{inset-inline-start:1.05rem;top:1.15rem}}
+@media(prefers-reduced-motion:reduce){.phero h1,.phero-sub,.phero-in::before,.phero-brand,.phero::after{animation:none}.phero-brand{background:none;color:#f3c96b}}
