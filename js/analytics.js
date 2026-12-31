@@ -19,7 +19,7 @@ function mfAnalyticsPage(){
   return {
     page_location:location.origin+location.pathname+'#/'+route,
     page_path:location.pathname+'#/'+route,
-    page_title:'MF — '+route
+    page_title:'Mafrench — '+route
   };
 }
 gtag('js',new Date());

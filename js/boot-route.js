@@ -6,7 +6,7 @@ try{var _h=document.querySelector('.phero h1'),_sub=document.querySelector('.phe
 if(_h&&(!location.hash||location.hash==='#/'||location.hash==='#/home')){
  var _en=document.documentElement.lang==='en';
  var _name=localStorage.getItem('mf.signedIn')==='1'?(localStorage.getItem('mf.displayName')||''):'';
- var _brand=document.createElement('span');_brand.className='phero-brand';_brand.dir='ltr';_brand.textContent='MF';
+ var _brand=document.createElement('span');_brand.className='phero-brand';_brand.dir='ltr';_brand.textContent='Mafrench';
  _h.textContent='';
  if(_en){_h.append(_name?('Welcome, '+_name+','):'Welcome to ',document.createElement('br'));
   if(_name)_h.append('to ');_h.append(_brand,' — learn French');

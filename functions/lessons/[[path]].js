@@ -116,13 +116,13 @@ async function buildStamp(url) {
 function notFound(build = "") {
   const body = `<!doctype html><html lang="ar" dir="rtl" data-theme="light"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>الدرس غير موجود | MF</title><meta name="robots" content="noindex,follow">
+<title>الدرس غير موجود | Mafrench</title><meta name="robots" content="noindex,follow">
 <meta name="theme-color" content="#f7f6f2"><meta name="color-scheme" content="light dark">
 <link rel="icon" href="/mf-favicon.png" type="image/png">
 <style>${STYLE}</style>
 ${themeScript(build)}
 </head><body>
-<header><a href="/">MF — تعلم الفرنسية</a></header>
+<header><a href="/">Mafrench — تعلم الفرنسية</a></header>
 <main><article class="card">
 <h1>الدرس غير موجود</h1>
 <p>الرابط ده مش بيودّي لدرس موجود. الدروس من A1 إلى C2، وكل مستوى فيه 12 درسًا.</p>
@@ -170,7 +170,7 @@ export async function onRequest(context) {
   }
   if (level === "A1" && id === 1) unit.titleAr = "في المقهى: الأكل والشرب"; // applySampleLesson title in app.js
   const canonical = `https://mf-french.pages.dev/lessons/${lc}/${id}/`;
-  const title = `درس الفرنسية ${level} ${id}: ${unit.titleAr} | MF`;
+  const title = `درس الفرنسية ${level} ${id}: ${unit.titleAr} | Mafrench`;
   const descFull = unit.objective || `درس ${unit.titleAr} في مستوى ${level} بالعربية مع المفردات والقواعد والأمثلة.`;
   const desc = descFull.length <= 160 ? descFull : descFull.slice(0, 159).replace(/\s+\S*$/, "") + "…";
   const vocab = unit.vocab || [];
@@ -184,7 +184,7 @@ export async function onRequest(context) {
   const ld = { "@context": "https://schema.org", "@graph": [
     { "@type": "LearningResource", "@id": canonical + "#lesson", name: title, description: desc, url: canonical, inLanguage: ["ar", "fr"], educationalLevel: level, isPartOf: { "@id": "https://mf-french.pages.dev/#course" }, provider: { "@id": "https://mf-french.pages.dev/#author" }, breadcrumb: { "@id": canonical + "#breadcrumb" } },
     { "@type": "BreadcrumbList", "@id": canonical + "#breadcrumb", itemListElement: [
-      { "@type": "ListItem", position: 1, name: "MF — تعلم الفرنسية", item: "https://mf-french.pages.dev/" },
+      { "@type": "ListItem", position: 1, name: "Mafrench — تعلم الفرنسية", item: "https://mf-french.pages.dev/" },
       { "@type": "ListItem", position: 2, name: `مستوى ${level}`, item: `https://mf-french.pages.dev/learn-french-${lc}/` },
       { "@type": "ListItem", position: 3, name: title, item: canonical } ] } ] };
   const body = `<!doctype html><html lang="ar" dir="rtl" data-theme="light"><head>
@@ -194,7 +194,7 @@ export async function onRequest(context) {
 <meta name="theme-color" content="#f7f6f2"><meta name="color-scheme" content="light dark">
 <meta name="author" content="Mahmoud Essam Salah">
 <link rel="canonical" href="${canonical}"><link rel="alternate" hreflang="ar" href="${canonical}"><link rel="alternate" hreflang="x-default" href="${canonical}"><link rel="icon" href="/mf-favicon.png" type="image/png"><link rel="apple-touch-icon" href="/mf-icon-180.png">
-<meta property="og:type" content="article"><meta property="og:site_name" content="MF — تعلم الفرنسية">
+<meta property="og:type" content="article"><meta property="og:site_name" content="Mafrench — تعلم الفرنسية">
 <meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(desc)}">
 <meta property="og:url" content="${canonical}"><meta property="og:image" content="https://mf-french.pages.dev/assets/og-image.jpg">
 <meta property="og:image:type" content="image/jpeg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="برج إيفل في باريس"><meta property="og:locale" content="ar_EG">
@@ -204,7 +204,7 @@ export async function onRequest(context) {
 <style>${STYLE}</style>
 ${themeScript(build)}
 </head><body>
-<header><a href="/">MF — تعلم الفرنسية</a><span><a href="/learn-french-${lc}/">مستوى ${level}</a> <button class="theme-toggle" type="button" aria-label="الوضع الليلي أو النهاري">الوضع الليلي / النهاري</button></span></header>
+<header><a href="/">Mafrench — تعلم الفرنسية</a><span><a href="/learn-french-${lc}/">مستوى ${level}</a> <button class="theme-toggle" type="button" aria-label="الوضع الليلي أو النهاري">الوضع الليلي / النهاري</button></span></header>
 <main><article class="card">
 <p><a href="/">الرئيسية</a> ‹ <a href="/learn-french-${lc}/">مستوى ${level}</a> ‹ الدرس ${id}</p>
 <h1>درس ${level} ${id}: ${esc(unit.titleAr)}</h1>

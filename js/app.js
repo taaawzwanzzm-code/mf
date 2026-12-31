@@ -1,5 +1,5 @@
 'use strict';
-const MF_BUILD=387;
+const MF_BUILD=388;
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 {const b=$('#buildNumber');if(b)b.textContent='رقم النسخة · Build '+MF_BUILD}
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -1309,12 +1309,12 @@ function levelProgress(lv){const us=D[lv]?.units||[];if(!us.length)return 0;cons
    verified against data/*.js + data/deep-*.js (deep files load lazily, so the
    count is fixed here instead of flickering 180 → 900 after preload). */
 const LEVEL_META={
- A1:{icon:'flag',dur:'حوالي <bdi dir="ltr">100</bdi> ساعة تراكمية (تقدير MF) · هدف تقديري <bdi dir="ltr">1,000</bdi> كلمة',desc:'عرّف بنفسك، اطلب في المقهى، واتعامل في مواقف يومية بسيطة لو اللي قدامك بيتكلم ببطء وبيساعدك.'},
- A2:{icon:'compass',dur:'<bdi dir="ltr">250</bdi> ساعة تراكمية (تقدير MF) · هدف تقديري <bdi dir="ltr">2,000</bdi> كلمة',desc:'اتعامل في مواقف يومية بسيطة زي الشراء والسفر، واحكِ عن يومك وخططك بجمل بسيطة.'},
- B1:{icon:'users',dur:'<bdi dir="ltr">400</bdi> ساعة تراكمية (تقدير MF) · هدف تقديري <bdi dir="ltr">3,000</bdi> كلمة',desc:'افهم النقط الأساسية في كلام واضح عن موضوعات مألوفة، واحكِ تجاربك وعبّر عن رأيك بأسباب بسيطة.'},
- B2:{icon:'feather',dur:'<bdi dir="ltr">600</bdi> ساعة تراكمية (تقدير MF) · هدف تقديري <bdi dir="ltr">5,000</bdi> كلمة',desc:'افهم الأفكار الرئيسية في نصوص معقدة، وناقش واكتب نصًا واضحًا مفصلًا وادعم رأيك بحجج.'},
- C1:{icon:'grad',dur:'<bdi dir="ltr">800</bdi> ساعة تراكمية (تقدير MF) · هدف تقديري <bdi dir="ltr">8,000</bdi> كلمة',desc:'عبّر بدقة أكاديمية ومهنية، وافهم النصوص الصعبة بعمق.'},
- C2:{icon:'crown',dur:'<bdi dir="ltr">1000–1200</bdi> ساعة تراكمية (تقدير MF) · هدف تقديري <bdi dir="ltr">10,000+</bdi> كلمة',desc:'افهم تقريبًا كل ما تسمعه وتقرأه، وعبّر بدقة وطلاقة عن فروق المعنى الدقيقة حتى في المواقف المعقدة.'}};
+ A1:{icon:'flag',dur:'حوالي <bdi dir="ltr">100</bdi> ساعة تراكمية (تقدير Mafrench) · هدف تقديري <bdi dir="ltr">1,000</bdi> كلمة',desc:'عرّف بنفسك، اطلب في المقهى، واتعامل في مواقف يومية بسيطة لو اللي قدامك بيتكلم ببطء وبيساعدك.'},
+ A2:{icon:'compass',dur:'<bdi dir="ltr">250</bdi> ساعة تراكمية (تقدير Mafrench) · هدف تقديري <bdi dir="ltr">2,000</bdi> كلمة',desc:'اتعامل في مواقف يومية بسيطة زي الشراء والسفر، واحكِ عن يومك وخططك بجمل بسيطة.'},
+ B1:{icon:'users',dur:'<bdi dir="ltr">400</bdi> ساعة تراكمية (تقدير Mafrench) · هدف تقديري <bdi dir="ltr">3,000</bdi> كلمة',desc:'افهم النقط الأساسية في كلام واضح عن موضوعات مألوفة، واحكِ تجاربك وعبّر عن رأيك بأسباب بسيطة.'},
+ B2:{icon:'feather',dur:'<bdi dir="ltr">600</bdi> ساعة تراكمية (تقدير Mafrench) · هدف تقديري <bdi dir="ltr">5,000</bdi> كلمة',desc:'افهم الأفكار الرئيسية في نصوص معقدة، وناقش واكتب نصًا واضحًا مفصلًا وادعم رأيك بحجج.'},
+ C1:{icon:'grad',dur:'<bdi dir="ltr">800</bdi> ساعة تراكمية (تقدير Mafrench) · هدف تقديري <bdi dir="ltr">8,000</bdi> كلمة',desc:'عبّر بدقة أكاديمية ومهنية، وافهم النصوص الصعبة بعمق.'},
+ C2:{icon:'crown',dur:'<bdi dir="ltr">1000–1200</bdi> ساعة تراكمية (تقدير Mafrench) · هدف تقديري <bdi dir="ltr">10,000+</bdi> كلمة',desc:'افهم تقريبًا كل ما تسمعه وتقرأه، وعبّر بدقة وطلاقة عن فروق المعنى الدقيقة حتى في المواقف المعقدة.'}};
 const LEVEL_VOCAB={A1:1050,A2:1166,B1:1083,B2:2090,C1:3731,C2:2288};
 function segProgressHTML(lv){const done=D[lv].units.filter(u=>state.done[lv+'-'+u.id]).length;
  return `<div class="lc-progress"><div class="seg-progress" role="progressbar" aria-label="تقدم مستوى ${lv}: ${done} من 12 وحدة" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${levelProgress(lv)}">${D[lv].units.map(u=>`<i class="${state.done[lv+'-'+u.id]?'on':''}"></i>`).join('')}</div><span class="lc-pct">${levelProgress(lv)}%</span></div>`}
@@ -1419,7 +1419,7 @@ function viewLevel(lv){const L=D[lv];if(!L)return view404();
   <p><strong>وصف CEFR ${lv} — فهم / إنتاج / تفاعل / وساطة:</strong> ${{A1:'أفهم عبارات مألوفة ببطء، أقدّم نفسي وأسأل وأجاوب ببساطة، وأنقل معلومة بسيطة لغيري',A2:'أفهم جملًا عن العيلة والشغل والشراء، أتعامل في مهام يومية بسيطة، وألخّص معلومة قصيرة',B1:'أفهم النقط الأساسية في كلام واضح مألوف، أسافر وأكتب نصًا مترابطًا وأقول رأيي بسبب، وأنقل فكرة نص لزميل',B2:'أفهم نصوصًا معقدة وأتفاعل بطلاقة مع ناطقين، أدافع عن وجهة نظري بحجج، وأقارن مواقف من مصادر',C1:'أفهم نصوصًا طويلة صعبة ومعاني ضمنية، أعبّر بمرونة أكاديميًا ومهنيًا، وأركّب synthèse من مصادر',C2:'أفهم تقريبًا كل ما أسمعه وأقرأه، أعبّر بدقة عن فروق المعنى الدقيقة، وأعيد صياغة حجج معقدة بأمانة'}[lv]}.</p>
   <p><strong>موضوعات المستوى:</strong> ${LEVEL_SPEC[lv].topics}.</p>
   <p><strong>قواعد المستوى:</strong> ${LEVEL_SPEC[lv].grammar}.</p>
-  <p class="muted">كل وحدة فيها: هدف «أقدر أعمل كذا»، مفردات، قاعدة، نطق، استماع، قراءة، محادثة، كتابة، تمارين بتصحيح، تحدي إنتاج (3 مهام: كتابة موجهة وتحويل جملة وتحدث)، وخطوة وساطة تنقل فيها معنى النص لغيرك، ومراجعة بالتكرار المتباعد. وفي نهاية المستوى امتحان على نمط ${lv[0]==='C'?'DALF':'DELF'} للمهارات الأربع — <strong>بوابة الانتقال في MF: 70% على الأقل</strong> قبل ما نرشّح لك المستوى اللي بعده.</p>
+  <p class="muted">كل وحدة فيها: هدف «أقدر أعمل كذا»، مفردات، قاعدة، نطق، استماع، قراءة، محادثة، كتابة، تمارين بتصحيح، تحدي إنتاج (3 مهام: كتابة موجهة وتحويل جملة وتحدث)، وخطوة وساطة تنقل فيها معنى النص لغيرك، ومراجعة بالتكرار المتباعد. وفي نهاية المستوى امتحان على نمط ${lv[0]==='C'?'DALF':'DELF'} للمهارات الأربع — <strong>بوابة الانتقال في Mafrench: 70% على الأقل</strong> قبل ما نرشّح لك المستوى اللي بعده.</p>
  </details>
  ${(state.certificates||{})[lv]?`<section class="card">${certificateHTML(lv,state.certificates[lv].pct)}</section>`:''}
  <section class="block"><h3 class="title">${icon('target','section-icon')} تدريب ومكتبة مستوى ${lv}</h3>
@@ -2217,7 +2217,7 @@ function certificateHTML(lv,pct){
  const cert=(state.certificates||{})[lv]||{};
  return `<div class="cert-box" data-cert="${lv}">
   <h3>${icon('trophy','section-icon')} شهادة إتمام مستوى ${lv}</h3>
-  <p class="muted">شهادة إتمام من MF بنتيجتك في امتحان المستوى.</p>
+  <p class="muted">شهادة إتمام من Mafrench بنتيجتك في امتحان المستوى.</p>
   <label class="cert-name-label" for="certName-${lv}">الاسم اللي يظهر على الشهادة</label>
   <input id="certName-${lv}" class="cert-name" type="text" maxlength="60" autocomplete="name"
    value="${esc(cert.nameAt?cert.name:(cert.name||certificateName()))}" placeholder="اكتب اسمك">
@@ -2246,8 +2246,8 @@ function drawCertificate(lv,pct,name){
    const serif='"Playfair Display", "Cormorant Garamond", Georgia, serif';
    center('CERTIFICAT D\u2019ACCOMPLISSEMENT',372,fit('CERTIFICAT D\u2019ACCOMPLISSEMENT',1280,'700',76,serif),navy);
    x.fillStyle=gold;x.fillRect(W/2-190,424,380,4);
-   center('La plateforme MF certifie que',486,'italic 600 44px '+serif,ink);
-   const nm=name||'Apprenant MF';
+   center('La plateforme Mafrench certifie que',486,'italic 600 44px '+serif,ink);
+   const nm=name||'Apprenant Mafrench';
    /* Arabic names need RTL bidi order on the (LTR) certificate */
    x.direction=/[\u0600-\u06ff]/.test(nm)?'rtl':'ltr';
    center(nm,570,fit(nm,1240,'700',82,serif),ink);
@@ -2259,7 +2259,7 @@ function drawCertificate(lv,pct,name){
    const certD=(state.certificates&&state.certificates[lv]&&state.certificates[lv].date)?new Date(state.certificates[lv].date+'T12:00:00'):new Date();
    const date=certD.toLocaleDateString('fr-FR',{year:'numeric',month:'long',day:'numeric'});
    center(`Délivré le ${date}`,852,'600 38px '+serif,muted);
-   center('MF FRANÇAIS',1012,'700 36px '+serif,navy);
+   center('MAFRENCH',1012,'700 36px '+serif,navy);
    cv.toBlob(b=>b?resolve(b):reject(new Error('blob')),'image/png')};
   /* perf audit: Playfair is certificate-only, so its stylesheet is
      injected here instead of blocking first paint for every visitor
@@ -2295,7 +2295,7 @@ function wireCertificate(root){
    t=setTimeout(()=>saveName(box.dataset.cert,input.value.trim()),600)});
   input.addEventListener('change',()=>saveName(box.dataset.cert,input.value.trim()))});
  const downloadBlob=(lv,blob)=>{const a=document.createElement('a');
-  a.href=URL.createObjectURL(blob);a.download=`MF-certificate-${lv}.png`;
+  a.href=URL.createObjectURL(blob);a.download=`Mafrench-certificate-${lv}.png`;
   document.body.appendChild(a);a.click();a.remove();
   setTimeout(()=>URL.revokeObjectURL(a.href),4000)};
  root.querySelectorAll('[data-cert-download]').forEach(btn=>btn.onclick=()=>{
@@ -2308,11 +2308,11 @@ function wireCertificate(root){
   const{lv,pct,name}=get(btn);saveName(lv,name);
   btn.disabled=true;const old=btn.innerHTML;btn.textContent='بنجهّز الشهادة…';
   let blob=null;
-  const text=`J'ai réussi l'examen de fin de niveau ${lv} de français sur MF avec un résultat de ${pct} %.`;
+  const text=`J'ai réussi l'examen de fin de niveau ${lv} de français sur Mafrench avec un résultat de ${pct} %.`;
   drawCertificate(lv,pct,name).then(async b=>{blob=b;
-   const file=new File([blob],`MF-certificate-${lv}.png`,{type:'image/png'});
+   const file=new File([blob],`Mafrench-certificate-${lv}.png`,{type:'image/png'});
    if(navigator.canShare&&navigator.canShare({files:[file]}))
-    await navigator.share({files:[file],title:`Certificat d'accomplissement ${lv} — MF`,text});
+    await navigator.share({files:[file],title:`Certificat d'accomplissement ${lv} — Mafrench`,text});
    /* no file-share here: a text-only share looked like the
       certificate itself was shared — download the image instead */
    else{downloadBlob(lv,blob);
@@ -2366,22 +2366,22 @@ function viewExam(lv){if(!D[lv])return view404();
  const prod=sample(D[lv].units,1)[0];
  const minutes={A1:25,A2:30,B1:35,B2:45,C1:50,C2:50}[lv];
  const examName=lv[0]==='C'?'DALF':'DELF';
- /* Build252 document-length audit, extended to A1/A2/B1/C2: state MF
+ /* Build252 document-length audit, extended to A1/A2/B1/C2: state Mafrench
     document lengths against the real DELF/DALF ones per level, and the
     once/twice rule in this exam (B2/C1 long twice + short once;
     A1/A2/B1/C2 every document twice, as in the real papers). */
  const docNote={
-  A1:'استماع على <strong>وثيقتين مؤلفتين</strong> (63–114 كلمة، حوالي 23–42 ثانية للوثيقة) كل واحدة تتسمع <strong>مرتين بس</strong>، و3 أسئلة عليها — في الحقيقي 3 أو 4 وثائق قصيرة جدًا (حوالي 45–50 كلمة) تتسمع مرتين، فوثيقة MF أطول من الوثيقة الواحدة الحقيقية بس عدد الوثائق أقل. وقراءة على <strong>نصين</strong> (156–165 كلمة) — في الحقيقي 4 أو 5 وثائق قصيرة من الحياة اليومية، فنص MF أطول من الوثيقة الواحدة وعدد النصوص أقل.',
-  A2:'استماع على <strong>وثيقتين مؤلفتين</strong> (79–141 كلمة، حوالي 25–49 ثانية للوثيقة) كل واحدة تتسمع <strong>مرتين بس</strong>، و3 أسئلة عليها — في الحقيقي 3 أو 4 وثائق قصيرة تتسمع مرتين، منها رسالة صوتية 70–80 كلمة، فوثائق MF قريبة من طول الحقيقي بس عددها أقل. وقراءة على <strong>نصين</strong> (168–173 كلمة) — في الحقيقي 3 أو 4 وثائق قصيرة من الحياة اليومية، فنص MF أطول من الوثيقة الواحدة وعدد النصوص أقل.',
-  B1:'استماع على <strong>وثيقة طويلة</strong> (231–265 كلمة، حوالي دقيقة وتلت لدقيقة ونص) و<strong>وثيقة أقصر</strong> (129–130 كلمة)، والاتنين يتسمعوا <strong>مرتين بس</strong> و3 أسئلة على كل واحدة — في الحقيقي 3 وثائق من دقيقة لدقيقتين للواحدة وكلها تتسمع مرتين، وMF بتاخد وثيقتين من التلاتة. وقراءة على <strong>نصين</strong> (283–322 كلمة) — في الحقيقي نصين 300–350 كلمة ووثائق قصيرة للمقارنة، فطول نص MF قريب من الحقيقي.',
+  A1:'استماع على <strong>وثيقتين مؤلفتين</strong> (63–114 كلمة، حوالي 23–42 ثانية للوثيقة) كل واحدة تتسمع <strong>مرتين بس</strong>، و3 أسئلة عليها — في الحقيقي 3 أو 4 وثائق قصيرة جدًا (حوالي 45–50 كلمة) تتسمع مرتين، فوثيقة Mafrench أطول من الوثيقة الواحدة الحقيقية بس عدد الوثائق أقل. وقراءة على <strong>نصين</strong> (156–165 كلمة) — في الحقيقي 4 أو 5 وثائق قصيرة من الحياة اليومية، فنص Mafrench أطول من الوثيقة الواحدة وعدد النصوص أقل.',
+  A2:'استماع على <strong>وثيقتين مؤلفتين</strong> (79–141 كلمة، حوالي 25–49 ثانية للوثيقة) كل واحدة تتسمع <strong>مرتين بس</strong>، و3 أسئلة عليها — في الحقيقي 3 أو 4 وثائق قصيرة تتسمع مرتين، منها رسالة صوتية 70–80 كلمة، فوثائق Mafrench قريبة من طول الحقيقي بس عددها أقل. وقراءة على <strong>نصين</strong> (168–173 كلمة) — في الحقيقي 3 أو 4 وثائق قصيرة من الحياة اليومية، فنص Mafrench أطول من الوثيقة الواحدة وعدد النصوص أقل.',
+  B1:'استماع على <strong>وثيقة طويلة</strong> (231–265 كلمة، حوالي دقيقة وتلت لدقيقة ونص) و<strong>وثيقة أقصر</strong> (129–130 كلمة)، والاتنين يتسمعوا <strong>مرتين بس</strong> و3 أسئلة على كل واحدة — في الحقيقي 3 وثائق من دقيقة لدقيقتين للواحدة وكلها تتسمع مرتين، وMF بتاخد وثيقتين من التلاتة. وقراءة على <strong>نصين</strong> (283–322 كلمة) — في الحقيقي نصين 300–350 كلمة ووثائق قصيرة للمقارنة، فطول نص Mafrench قريب من الحقيقي.',
   B2:'استماع على <strong>وثيقة طويلة</strong> (369–422 كلمة، حوالي دقيقتين وربع لدقيقتين ونص) تتسمع <strong>مرتين بس</strong>، و<strong>وثيقة قصيرة</strong> (125–128 كلمة، حوالي 45 ثانية) تتسمع <strong>مرة واحدة بس</strong>، و3 أسئلة على كل واحدة — زي قاعدة الحقيقي: وثيقتين طوال مرتين و3 وثائق قصيرة مرة واحدة، وMF بتاخد واحدة من كل نوع. وقراءة على <strong>نصين طوال</strong> (416–426 كلمة) — في الحقيقي نصين 425–450 كلمة وتمرين توصيل آراء بأصحابها.',
-  C1:'استماع على <strong>وثيقة طويلة</strong> (560–651 كلمة، حوالي 3.4–3.8 دقيقة) تتسمع <strong>مرتين بس</strong>، و<strong>وثيقة قصيرة</strong> (121–135 كلمة، حوالي 45 ثانية) تتسمع <strong>مرة واحدة بس</strong>، و3 أسئلة على كل واحدة — في الحقيقي الوثيقة الطويلة حوالي 6–8 دقائق مرتين وبعدها وثائق قصيرة مرة واحدة، فطويلة MF أقصر من الحقيقية. وقراءة على <strong>نصين</strong> (483–564 كلمة، مجموعهم قريب من 1000 كلمة) — في الحقيقي نص واحد حوالي 1000 كلمة، وMF مقسماه على نصين.',
-  C2:'استماع على <strong>وثيقة طويلة</strong> (518–621 كلمة، حوالي 3.3–3.8 دقيقة) و<strong>وثيقة أقصر</strong> (228–229 كلمة)، والاتنين يتسمعوا <strong>مرتين بس</strong> و3 أسئلة على كل واحدة — في الحقيقي الاستماع تسجيل حوالي 15 دقيقة يتسمع مرتين في الورقة الشفهية، فمحاكاة MF أقصر بكتير وده تدريب على الفهم مش على طول التسجيل الحقيقي. وقراءة على <strong>نصين</strong> (434–573 كلمة، مجموعهم حوالي 1007 كلمة) — في الحقيقي ملف حوالي 2000 كلمة بتكتب منه، فقراءة MF حوالي نص الحقيقي.'}[lv];
+  C1:'استماع على <strong>وثيقة طويلة</strong> (560–651 كلمة، حوالي 3.4–3.8 دقيقة) تتسمع <strong>مرتين بس</strong>، و<strong>وثيقة قصيرة</strong> (121–135 كلمة، حوالي 45 ثانية) تتسمع <strong>مرة واحدة بس</strong>، و3 أسئلة على كل واحدة — في الحقيقي الوثيقة الطويلة حوالي 6–8 دقائق مرتين وبعدها وثائق قصيرة مرة واحدة، فطويلة Mafrench أقصر من الحقيقية. وقراءة على <strong>نصين</strong> (483–564 كلمة، مجموعهم قريب من 1000 كلمة) — في الحقيقي نص واحد حوالي 1000 كلمة، وMF مقسماه على نصين.',
+  C2:'استماع على <strong>وثيقة طويلة</strong> (518–621 كلمة، حوالي 3.3–3.8 دقيقة) و<strong>وثيقة أقصر</strong> (228–229 كلمة)، والاتنين يتسمعوا <strong>مرتين بس</strong> و3 أسئلة على كل واحدة — في الحقيقي الاستماع تسجيل حوالي 15 دقيقة يتسمع مرتين في الورقة الشفهية، فمحاكاة Mafrench أقصر بكتير وده تدريب على الفهم مش على طول التسجيل الحقيقي. وقراءة على <strong>نصين</strong> (434–573 كلمة، مجموعهم حوالي 1007 كلمة) — في الحقيقي ملف حوالي 2000 كلمة بتكتب منه، فقراءة Mafrench حوالي نص الحقيقي.'}[lv];
  main.innerHTML=`<div class="card"><h2 class="title">${icon('grad','section-icon')} امتحان نهاية مستوى ${lv}</h2>
  <p>محاكاة على نمط ${examName}: <strong>${ex.length} سؤال محسوب</strong> في مفردات وقواعد واستماع وقراءة وأسئلة متنوعة،
  و${docNote} أسئلة الاستماع والقراءة فهم وتفاصيل ومواقف، —
- اللي بيتحسب في النسبة هنا هو المفردات والقواعد والاستماع والقراءة بس؛ وبعدها إنتاج كتابي وشفهي على صيغة ${examName} بتقييم ذاتي ومش داخلين في النسبة، لأن الكتابة والتحدث محتاجين مصحّح بشري. وخد بالك إن الامتحان الرسمي له صورتين حسب المستوى والمركز (DELF/DALF tout public للبالغين، وصور مدرسية/جامعية زي DELF Prim وJunior وScolaire وPRO)، فاتأكد من صورة الامتحان عند مركزك. بصراحة: دي محاكاة تدريبية أقصر من الامتحان الحقيقي — وثائقها أقصر، وقسما المفردات والقواعد تدريب MF مش ورقتين رسميتين، والكتابة والشفهي من غير مصحّح. الوقت: <strong>${minutes} دقيقة</strong>، ولما يخلص الامتحان هيتسلم لوحده.
- مافيش تصحيح فوري أثناء الامتحان — هتعرف الصح والغلط بعد التسليم بس، وتقدر تغيّر إجابتك قبل ما تسلّم. النجاح والشهادة في المحاكاة من 70% في المجموع، وبشرط ما تنزلش عن 20% في أي قسم من أقسام المهارات الأربعة (مفردات وقواعد واستماع وقراءة)، والأسئلة المتنوعة داخلة في المجموع، وبشرط حد أدنى لكل قسم. <strong>وبوابة الانتقال في MF هي 70% على الأقل</strong> عشان نرشّح لك المستوى اللي بعده — ودي بوابة MF الداخلية، أشد من حد النجاح الرسمي في DELF/DALF اللي هو 50 من 100 في المجموع وبشرط ما تنزلش عن 5 من 25 في أي مهارة من المهارات الأربع الرسمية (استماع وقراءة وكتابة وتحدث).</p>
+ اللي بيتحسب في النسبة هنا هو المفردات والقواعد والاستماع والقراءة بس؛ وبعدها إنتاج كتابي وشفهي على صيغة ${examName} بتقييم ذاتي ومش داخلين في النسبة، لأن الكتابة والتحدث محتاجين مصحّح بشري. وخد بالك إن الامتحان الرسمي له صورتين حسب المستوى والمركز (DELF/DALF tout public للبالغين، وصور مدرسية/جامعية زي DELF Prim وJunior وScolaire وPRO)، فاتأكد من صورة الامتحان عند مركزك. بصراحة: دي محاكاة تدريبية أقصر من الامتحان الحقيقي — وثائقها أقصر، وقسما المفردات والقواعد تدريب Mafrench مش ورقتين رسميتين، والكتابة والشفهي من غير مصحّح. الوقت: <strong>${minutes} دقيقة</strong>، ولما يخلص الامتحان هيتسلم لوحده.
+ مافيش تصحيح فوري أثناء الامتحان — هتعرف الصح والغلط بعد التسليم بس، وتقدر تغيّر إجابتك قبل ما تسلّم. النجاح والشهادة في المحاكاة من 70% في المجموع، وبشرط ما تنزلش عن 20% في أي قسم من أقسام المهارات الأربعة (مفردات وقواعد واستماع وقراءة)، والأسئلة المتنوعة داخلة في المجموع، وبشرط حد أدنى لكل قسم. <strong>وبوابة الانتقال في Mafrench هي 70% على الأقل</strong> عشان نرشّح لك المستوى اللي بعده — ودي بوابة Mafrench الداخلية، أشد من حد النجاح الرسمي في DELF/DALF اللي هو 50 من 100 في المجموع وبشرط ما تنزلش عن 5 من 25 في أي مهارة من المهارات الأربع الرسمية (استماع وقراءة وكتابة وتحدث).</p>
  <div class="skill-chips">${['vocab','grammar','listening','reading','writing','speaking'].map(k=>`<span class="pill">${icon(SKILLS[k][1])} ${SKILLS[k][0]}</span>`).join('')}</div>
  <div class="exam-security">${icon('shield','section-icon')}<div><strong>قواعد محاولة الامتحان — اقرا قبل ما تبدأ:</strong>
  <ul><li>أول ما الامتحان يبدأ، ما تخرجش منه وما تبدّلش التبويب أو التطبيق وما تقفلش الصفحة.</li>
@@ -2429,7 +2429,7 @@ function viewExam(lv){if(!D[lv])return view404();
     const writeKey='exam-'+lv+'-'+(wp?Math.abs([...JSON.stringify(wp)].reduce((h,c)=>(h*31+c.charCodeAt(0))|0,7))%100000:0),wr=state.writing[writeKey]||{text:'',checks:[]};
     const op=bank?sample(bank.oral,1)[0]:null;
     $('#qResult').innerHTML=`<div class="card"><div class="celebrate" style="text-align:center">${icon(pass?'trophy':'heart')}</div>
-    <h3 style="text-align:center">${pass?'ناجح في محاكاة MF!':'لسه ما نجحتش في المحاكاة'} — ${c}/${t} (${pct}%)</h3>
+    <h3 style="text-align:center">${pass?'ناجح في محاكاة Mafrench!':'لسه ما نجحتش في المحاكاة'} — ${c}/${t} (${pct}%)</h3>
     <h4>نتيجتك في كل قسم محسوب (مقارنة تقريبية بـ25 زي ${examName}؛ الكتابة والشفهي تقييم ذاتي بره النسبة)</h4>${skillBarsHTML(scores)}
     ${weak.length?`<p class="feedback no">قسم محسوب نزل عن 20%: ${weak.map(([k])=>SKILLS[k][0]).join('، ')} — في الامتحان الحقيقي ده معناه رسوب حتى لو المجموع عالي. ركّز عليها وارجع.</p>`:''}
     ${pct<70?`<p class="muted">المجموع أقل من 70% — راجع وحدات ${lv} بالترتيب وحاول تاني.</p>`:''}
@@ -3525,7 +3525,7 @@ async function bigDictSearch(q){
  return{rows:deduped.slice(0,30),total,partial};
 }
 function viewVocab(initialQ){main.innerHTML=`<h2 class="title">${icon('book','section-icon')} المفردات والقاموس</h2>
- <p class="muted">دوّر بالفرنساوي أو العربي في كلمات المنهج بالعربي والصوت، وبالفرنساوي في قاموس كبير فيه 2,111,644 صيغة ومدخل فرنساوي. لو الكلمة من كلمات منهج MF معناها بالعربي بيظهر الأول، وبعده معاني عربية للكلمات الشائعة من مصادر مفتوحة مرخّصة (Wiktionary وArabic WordNet)؛ ولو لسه مالوش معنى عربي هنكتب «لا يوجد معنى عربي بعد» صراحة قبل الشرح الفرنسي/الإنجليزي. البحث بيشتغل من غير همزات فرنساوي كمان (اكتب cafe تلاقي café).</p>
+ <p class="muted">دوّر بالفرنساوي أو العربي في كلمات المنهج بالعربي والصوت، وبالفرنساوي في قاموس كبير فيه 2,111,644 صيغة ومدخل فرنساوي. لو الكلمة من كلمات منهج Mafrench معناها بالعربي بيظهر الأول، وبعده معاني عربية للكلمات الشائعة من مصادر مفتوحة مرخّصة (Wiktionary وArabic WordNet)؛ ولو لسه مالوش معنى عربي هنكتب «لا يوجد معنى عربي بعد» صراحة قبل الشرح الفرنسي/الإنجليزي. البحث بيشتغل من غير همزات فرنساوي كمان (اكتب cafe تلاقي café).</p>
  <div class="grid c2"><input id="dictQ" type="search" maxlength="80" placeholder="ابحث: café أو قهوة" aria-label="بحث في القاموس" value="${esc(initialQ||'')}">
  <select id="dictLv" aria-label="المستوى"><option value="">كل المستويات</option>${LEVELS.map(l=>`<option>${l}</option>`).join('')}</select></div>
  <p class="muted" id="dictCount" aria-live="polite">بيحمّل القاموس الكامل…</p><div class="vocab-list" id="dictBody"></div>
@@ -3564,7 +3564,7 @@ function viewVocab(initialQ){main.innerHTML=`<h2 class="title">${icon('book','se
     illimiteront→illimiter) — IPA moves to the lemma line so it is
     never read as this form's pronunciation. POS shows Arabic. */
  /* Stage327 P5-19: Arabic meaning first in big-dictionary cards.
-    Source is MF's own curriculum/core vocabulary (original site
+    Source is Mafrench's own curriculum/core vocabulary (original site
     content, incl. the curated frequent core words), matched by
     form or lemma so inflected forms inherit the Arabic gloss.
     Entries outside that set are labelled honestly instead of
@@ -3573,7 +3573,7 @@ function viewVocab(initialQ){main.innerHTML=`<h2 class="title">${icon('book','se
  /* Stage328 P5-19: external openly licensed Arabic glosses for
     frequent forms (data/arabic-glosses.js: Wiktionary/kaikki
     CC BY-SA 4.0 + OMW Arabic WordNet CC BY-SA 3.0 / WOLF
-    CeCILL-C), used only when MF curriculum has no Arabic gloss.
+    CeCILL-C), used only when Mafrench curriculum has no Arabic gloss.
     Matched by form/lemma and part of speech. */
  const bigExternalArabic=r=>{const g=window.MF_AR_GLOSSES;if(!g)return null;
   const pos=/^(noun|N|name|NP|LocN)/.test(r.pos)?'n':/^(verb|V|flex-verb|LocV)/.test(r.pos)?'v'
@@ -3596,7 +3596,7 @@ function viewVocab(initialQ){main.innerHTML=`<h2 class="title">${icon('book','se
  const bigCard=r=>{const lemmaIpa=r.lemma&&foldFr(r.lemma)!==foldFr(r.form);
   const arHit=bigArabic(r);
   const arHTML=!dictLoaded?'<p class="muted">بنحمّل المعنى العربي من كلمات المنهج…</p>'
-   :arHit?`<p class="vocab-ar">المعنى بالعربي: ${esc(arHit.ar)} <span class="muted">(${arHit.external?'معنى عربي من مصدر مفتوح مرخّص':'من كلمات منهج MF'+(arHit.lv?' · '+esc(arHit.lv):'')})</span></p>`
+   :arHit?`<p class="vocab-ar">المعنى بالعربي: ${esc(arHit.ar)} <span class="muted">(${arHit.external?'معنى عربي من مصدر مفتوح مرخّص':'من كلمات منهج Mafrench'+(arHit.lv?' · '+esc(arHit.lv):'')})</span></p>`
    :'<p class="muted"><span class="pill">لا يوجد معنى عربي بعد</span> الشرح اللي تحت بالفرنسية/الإنجليزية بس.</p>';
   return `<article class="vocab-card"><div class="vocab-head"><span class="vocab-word fr" lang="fr">${esc(r.form)}</span>${r.pos?`<span class="pill" title="${esc(r.pos)}">${esc(BIG_POS_AR[r.pos]||r.pos)}</span>`:''}${r.ipa&&!lemmaIpa?`<span class="vocab-ipa fr" lang="fr">${esc(r.ipa)}</span>`:''}</div>${arHTML}${r.lemma?`<p class="muted">الصيغة الأساسية: <span class="fr" lang="fr">${esc(r.lemma)}</span>${lemmaIpa&&r.ipa?` <span class="vocab-ipa fr" lang="fr" title="نطق الصيغة الأساسية">${esc(r.ipa)}</span>`:''}</p>`:''}${r.glossClean?`<p class="vocab-exar" dir="auto">${esc(r.glossClean)}</p>`:''}<div class="vocab-audio"><span class="va-label">الكلمة</span>${speakBtn(r.form)}</div></article>`};
  const renderBig=q=>{const token=++bigToken;const box=$('#dictBig');if(!box)return;
@@ -5235,7 +5235,7 @@ function viewSounds(){main.innerHTML=`<h2 class="title">${icon('headphones','sec
    Public view (#/u/uid) shows name + photo + badge ONLY; email is
    owner-private and never written to the public document. */
 const DEV_CROWN=`<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M3 8.5 7.2 12 12 5l4.8 7L21 8.5 19.4 18H4.6L3 8.5Zm1.8 11h14.4v2H4.8v-2Z"/></svg>`;
-function devPillHTML(){return `<span class="dev-pill" title="مطوّر MF" aria-label="مطوّر MF">${DEV_CROWN}<span>المطوّر</span></span>`}
+function devPillHTML(){return `<span class="dev-pill" aria-label="المطوّر">${DEV_CROWN}</span>`}
 /* Admin moderation queues: show the full record the decision needs
    (dates, uids, links), not just a name. Missing/invalid dates show
    as — instead of pretending the request arrived now. */
@@ -5296,7 +5296,7 @@ function viewProfile(){
     <span class="tt-ava-edit" aria-hidden="true">${icon('pen')}</span>
     <input type="file" id="profilePhoto" accept="image/*" aria-label="غيّر صورتك" style="position:absolute;inset:0;opacity:0;cursor:pointer">
    </label>`:`<span class="tt-ava-wrap">${profileAvatarHTML(photo,profileName,'tt-ava')}</span>`}
-   <h1 class="tt-name">${esc(profileName||'طالب MF')}${verified?' <span class="verified-badge" role="img" aria-label="حساب موثّق"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#1d9bf0" d="M12 1.7l2.5 2 3.1-.5 1 3 3 1-.5 3.1 2 2.5-2 2.5.5 3.1-3 1-1 3-3.1-.5-2.5 2-2.5-2-3.1.5-1-3-3-1 .5-3.1-2-2.5 2-2.5-.5-3.1 3-1 1-3 3.1.5z"/><path fill="#fff" d="m10.6 15.6-3-3 1.4-1.4 1.6 1.6 4.4-4.4 1.4 1.4z"/></svg></span>':''}</h1>
+   <h1 class="tt-name">${esc(profileName||'طالب Mafrench')}${verified?' <span class="verified-badge" role="img" aria-label="حساب موثّق"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#1d9bf0" d="M12 1.7l2.5 2 3.1-.5 1 3 3 1-.5 3.1 2 2.5-2 2.5.5 3.1-3 1-1 3-3.1-.5-2.5 2-2.5-2-3.1.5-1-3-3-1 .5-3.1-2-2.5 2-2.5-.5-3.1 3-1 1-3 3.1.5z"/><path fill="#fff" d="m10.6 15.6-3-3 1.4-1.4 1.6 1.6 4.4-4.4 1.4 1.4z"/></svg></span>':''}</h1>
    ${dev?`<p class="dev-pill-row">${devPillHTML()}</p>`:''}
    ${bio?`<div class="profile-bio-card"><p class="tt-bio">${esc(bio)}</p></div>`:''}
    <div class="tt-stats" aria-label="ملخص تقدمك">
@@ -5377,12 +5377,12 @@ function viewProfile(){
    const box=$('#adminVerify');if(!box)return;
    box.innerHTML='<h3 class="title">طلبات التوثيق</h3>'+(list.length?list.map(r=>
     `<div class="tt-request">${profileAvatarHTML(r.photo,r.name,'tt-request-ava')}
-     <span style="${adminMetaStyle}"><strong>${esc(r.name||'طالب MF')}</strong><br>
+     <span style="${adminMetaStyle}"><strong>${esc(r.name||'طالب Mafrench')}</strong><br>
       <small>تاريخ الطلب: ${adminDate(r.createdAt)}<br>
       UID: <bdi dir="ltr">${adminProfileLink(r.uid)}</bdi></small></span>
      <span class="tt-request-actions">
       <button type="button" class="btn gold tt-approve" data-uid="${esc(r.uid)}">وافق ووثّق</button>
-      <button type="button" class="btn ghost tt-reject" data-uid="${esc(r.uid)}" data-name="${esc(r.name||'طالب MF')}">إلغاء الطلب</button>
+      <button type="button" class="btn ghost tt-reject" data-uid="${esc(r.uid)}" data-name="${esc(r.name||'طالب Mafrench')}">إلغاء الطلب</button>
      </span></div>`).join('')
     :'<p class="muted">مافيش طلبات توثيق مستنية.</p>');
    box.querySelectorAll('.tt-approve').forEach(btn=>btn.onclick=()=>{
@@ -5441,8 +5441,8 @@ function profileCertificatesHTML(){
 function reportMistakeHref(){
  const where=location.hash||'#/home';
  const txt=siteLang==='en'
-  ?'Hello, I found a mistake in MF. Page: '+where+' — the mistake is: '
-  :'أهلًا، لقيت خطأ في MF. الصفحة: '+where+' — الخطأ هو: ';
+  ?'Hello, I found a mistake in Mafrench. Page: '+where+' — the mistake is: '
+  :'أهلًا، لقيت خطأ في Mafrench. الصفحة: '+where+' — الخطأ هو: ';
  return 'https://wa.me/201094328190?text='+encodeURIComponent(txt)}
 function viewSettings(){
  const en=siteLang==='en',t=(ar,enT)=>en?enT:ar;
@@ -5515,7 +5515,7 @@ function viewDeveloper(){
    <span class="tt-ava-wrap">${profileAvatarHTML(photo,name,'tt-ava')}<span class="dev-crown dev-crown-lg" role="img" aria-label="المطوّر">${DEV_CROWN}</span></span>
    <h1 class="tt-name">${esc(name)} <span class="verified-badge" role="img" aria-label="حساب موثّق"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#1d9bf0" d="M12 1.7l2.5 2 3.1-.5 1 3 3 1-.5 3.1 2 2.5-2 2.5.5 3.1-3 1-1 3-3.1-.5-2.5 2-2.5-2-3.1.5-1-3-3-1 .5-3.1-2-2.5 2-2.5-.5-3.1 3-1 1-3 3.1.5z"/><path fill="#fff" d="m10.6 15.6-3-3 1.4-1.4 1.6 1.6 4.4-4.4 1.4 1.4z"/></svg></span></h1>
    <p class="dev-pill-row">${devPillHTML()}</p>
-   <div class="profile-bio-card profile-bio-card--dev"><p class="tt-bio">${esc(bio||(siteLang==='en'?'Developer of the MF French-learning website.':'مطوّر موقع MF لتعلم اللغة الفرنسية.'))}</p></div>
+   <div class="profile-bio-card profile-bio-card--dev"><p class="tt-bio">${esc(bio||(siteLang==='en'?'Developer of the Mafrench French-learning website.':'مطوّر موقع Mafrench لتعلم اللغة الفرنسية.'))}</p></div>
    ${socials}
   </div></div>`};
  main.innerHTML=`<div class="tt-profile"><div class="tt-head"><h2 class="title">عن المطوّر</h2><p class="muted" role="status">بنحمّل المعلومات…</p></div></div>`;
@@ -5653,7 +5653,7 @@ function viewDashboard(){const done=Object.keys(state.done).length;
  <button class="btn small" id="resetBtn" style="background:var(--bad)">تصفير التقدم</button></p></section>
  <nav class="dash-small" aria-label="روابط الموقع"><a href="#/about">عن الموقع</a><a href="#/privacy">الخصوصية</a><a href="#/credits">المصادر والتراخيص</a></nav>`;
  /* Round-24: compact export — pretty-printing pushed a full-SRS
-    export (2.56MB) past the import cap, so MF could not re-import
+    export (2.56MB) past the import cap, so Mafrench could not re-import
     its own backup. Settings ride along in the manual file only
     (they still never sync to the account): moving devices by
     export used to reset theme/language/explanation/sounds. */
@@ -5664,7 +5664,7 @@ function viewDashboard(){const done=Object.keys(state.done).length;
   const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='mf-progress.json';
   document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000)};
  $('#importFile').onchange=e=>{const f=e.target.files[0];e.target.value='';if(!f)return;
-  if(f.size>8*1024*1024){toast('الملف كبير أوي — ملف تقدم MF أصغر من كده بكتير');return}
+  if(f.size>8*1024*1024){toast('الملف كبير أوي — ملف تقدم Mafrench أصغر من كده بكتير');return}
   f.text().then(t=>{let parsed;
    try{parsed=JSON.parse(t)}catch(err){toast('الملف مش صالح (مش JSON)');return}
    /* current exports wrap state+pron+gameBest; older raw-state
@@ -5673,11 +5673,11 @@ function viewDashboard(){const done=Object.keys(state.done).length;
     &&parsed.state&&typeof parsed.state==='object';
    /* Round-24: a newer export format must not import half-silently
       (unknown fields dropped) — say update first. */
-   if(wrapped&&+parsed.mfExport>1){toast('الملف ده من نسخة أحدث من MF — حدّث الصفحة الأول وبعدين استورده');return}
+   if(wrapped&&+parsed.mfExport>1){toast('الملف ده من نسخة أحدث من Mafrench — حدّث الصفحة الأول وبعدين استورده');return}
    const rawState=wrapped?parsed.state:parsed;
    if(!rawState||typeof rawState!=='object'||Array.isArray(rawState)||
       !['xp','done','tests','srs','streak'].some(k=>k in rawState)){
-    toast('ده مش ملف تقدم MF');return}
+    toast('ده مش ملف تقدم Mafrench');return}
    const clean=cleanState(rawState);
    const impSettings=wrapped&&parsed.settings&&typeof parsed.settings==='object'&&!Array.isArray(parsed.settings)?parsed.settings:null;
    /* native confirm is outside the DOM, so English mode needs its
@@ -5991,8 +5991,8 @@ function viewSearch(initialQ){main.innerHTML=`<div class="narrow-page"><h2 class
  if(initialQ)run();
  Promise.all(['foundA','foundB','foundC','gram75'].map(loadLazy)).then(()=>{if($('#siteQ')&&$('#siteQ').value.trim())run()});
  if(!dictDataReady())ensureDictData().then(()=>{if($('#siteQ')&&$('#siteQ').value.trim())run()})}
-function viewAbout(){main.innerHTML=`<div class="card narrow-card"><h2 class="title">عن MF</h2>
- <p>MF موقع مجاني بالكامل لتعليم الفرنسية للناطقين بالعربية: يبدأ بمستوى تمهيدي Pré-A1 من 10 وحدات (حروف ونطق وأرقام وتحية وتعارف، مبني على وصف Pre-A1 في Companion Volume 2020 ومش واحد من مستويات CEFR الستة)، وبعده المستويات الستة A1 إلى C2 وفق الإطار الأوروبي المرجعي CEFR.</p>
+function viewAbout(){main.innerHTML=`<div class="card narrow-card"><h2 class="title">عن Mafrench</h2>
+ <p>Mafrench موقع مجاني بالكامل لتعليم الفرنسية للناطقين بالعربية: يبدأ بمستوى تمهيدي Pré-A1 من 10 وحدات (حروف ونطق وأرقام وتحية وتعارف، مبني على وصف Pre-A1 في Companion Volume 2020 ومش واحد من مستويات CEFR الستة)، وبعده المستويات الستة A1 إلى C2 وفق الإطار الأوروبي المرجعي CEFR.</p>
  <p>10 وحدات تمهيدية Pré-A1 و72 وحدة في المستويات الستة، 10878 صيغة ومدخلًا فريدًا بصوت فرنسي مولّد آليًا واضح (مش تسجيلات بشرية)، قواعد مشروحة بالعربي، حوارات وقراءة وكتابة وتحدث، تمارين بتصحيح فوري، مراجعة ذكية، وامتحانات محاكاة على نمط DELF وDALF.</p>
  <h3 class="title">مستويات CEFR: هتقدر تعمل إيه؟</h3>
  <ul><li><strong>A1:</strong> تعرّف بنفسك وتسأل وتجاوب عن معلومات بسيطة لو اللي قدامك بيتكلم ببطء.</li>
@@ -6002,33 +6002,33 @@ function viewAbout(){main.innerHTML=`<div class="card narrow-card"><h2 class="ti
  <li><strong>C1:</strong> تفهم نصوصًا طويلة وصعبة ومعاني ضمنية، وتستخدم الفرنسية بمرونة في الدراسة والشغل.</li>
  <li><strong>C2:</strong> تفهم تقريبًا كل اللي بتسمعه وتقراه، وتلخص من مصادر مختلفة وتعبّر بدقة عن فروق المعنى الدقيقة.</li></ul>
  <p>مهارة الوساطة جزء من CEFR الحديث: تنقل معنى من مصدر لشخص تاني — تلخّص، تشرح، تقارن بين رأيين، وتركّب synthèse. كل وحدة فيها خطوة وساطة على قد مستواها بعد تحدي الإنتاج.</p>
- <p>بصراحة: MF يبني أساسك ويدربك لحد محتوى C2، بس المستويات العالية B2–C2 محتاجة كمان قراءة واستماع أصيلين وكتابة ومحادثة بتصحيح بشري بره الموقع، وامتحانات الموقع محاكاة تدريبية.</p>
+ <p>بصراحة: Mafrench يبني أساسك ويدربك لحد محتوى C2، بس المستويات العالية B2–C2 محتاجة كمان قراءة واستماع أصيلين وكتابة ومحادثة بتصحيح بشري بره الموقع، وامتحانات الموقع محاكاة تدريبية.</p>
  <p>مفيش اشتراكات ولا إعلانات، وتسجيل الدخول اختياري — من غيره تقدمك بيتحفظ على جهازك انت بس.</p>
  <p><a class="btn gold" href="#/placement">ابدأ باختبار المستوى</a></p></div>`}
 function viewPrivacy(){main.innerHTML=`<div class="card narrow-card"><h2 class="title">الخصوصية</h2>
- <p>تقدر تستخدم MF بالكامل من غير حساب، ومفيش إعلانات. بنستخدم Google Analytics عشان نعرف عدد الزوار والصفحات الأكثر استخدامًا ونحسّن الموقع.</p>
+ <p>تقدر تستخدم Mafrench بالكامل من غير حساب، ومفيش إعلانات. بنستخدم Google Analytics عشان نعرف عدد الزوار والصفحات الأكثر استخدامًا ونحسّن الموقع.</p>
  <ul><li>من غير تسجيل دخول: تقدمك (XP، الوحدات، بطاقات المراجعة) محفوظ في متصفحك بس عبر localStorage، ومش بيغادر جهازك.</li>
  <li>تسجيل الدخول بحساب Google اختياري: لو سجّلت، تقدمك بيتحفظ في حسابك الخاص عشان تكمل من أي جهاز ومش بيظهر لحد. اسمك وصورتك من Google (أو اختيارك) ونبذتك ظاهرة للزوار في ملفك العام، وإيميلك مش بيظهر أبدًا لأي حد.</li>
  <li>مصحح الكتابة: النص مش بيتبعت أثناء الكتابة. عند الضغط على «صحّح كتابتي» بس، النص بيتبعت إلى خدمة <a href="https://languagetool.org" target="_blank" rel="noopener">LanguageTool</a> عشان ترجع ملاحظات التصحيح، ونصك محفوظ ضمن تقدمك (جهازك/حسابك). لو مفيش نت أو الخدمة رفضت، الفحص بيكمل بالقواعد المحلية وبيظهر تنبيه إن الفحص محدود.</li>
- <li>تدريب النطق بيستخدم خدمة التعرف على الكلام في متصفحك (في كروم الصوت بيتبعت لخوادم Google عشان يتحول لنص) — MF نفسه مش بيحفظ أي تسجيل صوتي. ولو ملف صوت فشل، صوت متصفحك بينطق النص.</li>
+ <li>تدريب النطق بيستخدم خدمة التعرف على الكلام في متصفحك (في كروم الصوت بيتبعت لخوادم Google عشان يتحول لنص) — Mafrench نفسه مش بيحفظ أي تسجيل صوتي. ولو ملف صوت فشل، صوت متصفحك بينطق النص.</li>
  <li>تقدر تصدّر تقدمك أو تمسحه في أي وقت من <a href="#/dashboard">لوحة التقدم</a>، وتقدر تحذف حسابك نهائيًا من ملفك الشخصي — بيتمسح ملفك العام وتقدمك المتزامن.</li>
- <li>إحصائيات الزيارة: Google Analytics بيجمع بيانات زي الصفحات اللي زرتها، مصدر الزيارة، نوع الجهاز والمتصفح، ومدة الاستخدام، وبيستخدم ملفات تعريف ارتباط (Cookies). MF مش بيبعت اسمك أو إيميلك أو تقدمك التعليمي إلى Google Analytics. تقدر تمنع ملفات تعريف الارتباط من إعدادات متصفحك، وسياسة Google موجودة هنا: <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">سياسة خصوصية Google</a>.</li>
+ <li>إحصائيات الزيارة: Google Analytics بيجمع بيانات زي الصفحات اللي زرتها، مصدر الزيارة، نوع الجهاز والمتصفح، ومدة الاستخدام، وبيستخدم ملفات تعريف ارتباط (Cookies). Mafrench مش بيبعت اسمك أو إيميلك أو تقدمك التعليمي إلى Google Analytics. تقدر تمنع ملفات تعريف الارتباط من إعدادات متصفحك، وسياسة Google موجودة هنا: <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">سياسة خصوصية Google</a>.</li>
  <li>الخطوط بتتحمل من Google Fonts عند توفر الإنترنت، والموقع يشتغل من غيرها.</li></ul></div>`}
 function viewCredits(){main.innerHTML=`<div class="card narrow-card credits-card"><h2 class="title">المصادر والتراخيص</h2>
  <table class="credits-table"><thead><tr><th>العنصر</th><th>المصدر</th><th>الترخيص</th></tr></thead><tbody>
- <tr><td>المحتوى التعليمي (مفردات، قواعد، حوارات)</td><td>محتوى أصلي مكتوب لموقع MF</td><td>أصلي</td></tr>
+ <tr><td>المحتوى التعليمي (مفردات، قواعد، حوارات)</td><td>محتوى أصلي مكتوب لموقع Mafrench</td><td>أصلي</td></tr>
  <tr><td>الصوت الفرنسي — الكلمات والجمل والقراءة والمتحدثة الأولى في الحوارات</td><td>Piper TTS — صوت fr_FR-siwis (مدوّنة SIWIS، جامعة إدنبرة)</td><td>CC BY 4.0 (بيانات الصوت)</td></tr>
  <tr><td>الصوت الفرنسي — المتحدث الثاني في الحوارات</td><td>Piper TTS — صوت fr_FR-gilles (CSS10 / LibriVox، قراءة Gilles G. Le Blanc)</td><td>CC0 (بيانات الصوت)</td></tr>
  <tr><td>محرك توليد الصوت</td><td>Piper (استُخدم محليًا لتوليد الملفات، ولا يُشحن مع الموقع)</td><td>MIT</td></tr>
  <tr><td>قاموس النطق الحر (70,000 صيغة فرنسية)</td><td>Lexique 3.83 — New, Pallier, Brysbaert &amp; Ferrand (lexique.org)، قائمة مشتقة من أكثر الصيغ تكرارًا</td><td>CC BY-SA 4.0</td></tr>
- <tr><td>القاموس الكبير (2,111,644 صيغة ومدخل فرنساوي)</td><td>ويكشنري الفرنسي Wiktionnaire ومساهموه، واستخراج kaikki.org/wiktextract من Wiktionary، وLexique 3.83 — قائمة مشتقة ومدمجة. المعاني العربية اللي بتظهر أولًا في كروته مأخوذة من مفردات منهج MF الأصلية، وبعدها معانٍ عربية لأشهر الصيغ الفرنسية مشتقة من جداول ترجمة Wiktionary الإنجليزي عبر kaikki.org/Wiktextract ومن Open Multilingual Wordnet (WOLF الفرنسي وArabic WordNet)، والمدخل اللي مالوش معنى عربي موسوم «لا يوجد معنى عربي بعد» صراحة</td><td>CC BY-SA 4.0 للبيانات المشتقة ومعاني Wiktionary العربية؛ Arabic WordNet CC BY-SA 3.0 وWOLF CeCILL-C؛ معاني MF العربية أصلية</td></tr>
+ <tr><td>القاموس الكبير (2,111,644 صيغة ومدخل فرنساوي)</td><td>ويكشنري الفرنسي Wiktionnaire ومساهموه، واستخراج kaikki.org/wiktextract من Wiktionary، وLexique 3.83 — قائمة مشتقة ومدمجة. المعاني العربية اللي بتظهر أولًا في كروته مأخوذة من مفردات منهج Mafrench الأصلية، وبعدها معانٍ عربية لأشهر الصيغ الفرنسية مشتقة من جداول ترجمة Wiktionary الإنجليزي عبر kaikki.org/Wiktextract ومن Open Multilingual Wordnet (WOLF الفرنسي وArabic WordNet)، والمدخل اللي مالوش معنى عربي موسوم «لا يوجد معنى عربي بعد» صراحة</td><td>CC BY-SA 4.0 للبيانات المشتقة ومعاني Wiktionary العربية؛ Arabic WordNet CC BY-SA 3.0 وWOLF CeCILL-C؛ معاني Mafrench العربية أصلية</td></tr>
  <tr><td>تصحيح الكتابة عند الضغط على الزرار</td><td>LanguageTool (languagetool.org) — خدمة خارجية مجانية</td><td>خدمة خارجية</td></tr>
  <tr><td>إحصائيات الزيارة</td><td>Google Analytics — خدمة خارجية مجانية</td><td>خدمة خارجية</td></tr>
  <tr><td>خط Playfair Display (الشهادة)</td><td>Google Fonts</td><td>SIL Open Font License</td></tr>
  <tr><td>خط Cairo</td><td>Google Fonts</td><td>SIL Open Font License</td></tr>
  <tr><td>خطا Fraunces وInter</td><td>Google Fonts</td><td>SIL Open Font License</td></tr>
  <tr><td>صور باريس والمكتبة والمذاكرة</td><td>Unsplash (images.unsplash.com) — صور حقيقية لمصورين مستقلين</td><td>Unsplash License (استخدام مجاني)</td></tr>
- <tr><td>نمط واجهة القاموس الصغير في الصفحة الرئيسية (شريط لغتين وتبديل وبحث فوري وبطاقة نتيجة)</td><td>نمط قوالب تطبيقات قاموس مفتوحة المصدر، متكيّف مع هوية MF من غير نسخ كود — مثال مرجعي: <a href="https://github.com/Mechres/dictionary_app" target="_blank" rel="noopener">Mechres/dictionary_app</a></td><td>MIT (النمط المرجعي)</td></tr>
+ <tr><td>نمط واجهة القاموس الصغير في الصفحة الرئيسية (شريط لغتين وتبديل وبحث فوري وبطاقة نتيجة)</td><td>نمط قوالب تطبيقات قاموس مفتوحة المصدر، متكيّف مع هوية Mafrench من غير نسخ كود — مثال مرجعي: <a href="https://github.com/Mechres/dictionary_app" target="_blank" rel="noopener">Mechres/dictionary_app</a></td><td>MIT (النمط المرجعي)</td></tr>
  <tr><td>الشعار والأيقونات</td><td>شعار أصلي للموقع، وأيقونات SVG مرسومة للموقع</td><td>أصلي</td></tr>
  </tbody></table><p class="muted">العناصر دي مستخدمة بتراخيصها المذكورة فوق. لا توجد واجهات برمجة مدفوعة؛ الخدمات الخارجية المجانية مذكورة فوق وفي صفحة الخصوصية.</p></div>`}
 function viewCulture(lv){const cur=LEVELS.includes(lv)?lv:(state.placement||'A1');
@@ -6103,7 +6103,7 @@ function viewLibrary(lv,kind,idx){mergeLibraryExtra();
   <section class="lib-hero">
    <img src="assets/photos/library.webp" srcset="assets/photos/library-480.webp 480w, assets/photos/library-sm.webp 800w, assets/photos/library.webp 1600w" sizes="100vw" alt="مكتبة كبيرة مليانة كتب" width="1600" height="938" fetchpriority="high" decoding="async">
    <div class="lib-hero-shade"></div>
-   <div class="lib-hero-in"><p class="lib-hero-eyebrow">${icon('book')} مكتبة MF</p>
+   <div class="lib-hero-in"><p class="lib-hero-eyebrow">${icon('book')} مكتبة Mafrench</p>
     <h1>مكتبة فرنسية متدرجة،<br>مرتبة على مستواك</h1>
     <p>قصص وروايات قصيرة ومحادثات ونصوص قراءة أصلية من A1 لحد C2 — كل نص بصوت فرنسي مولّد وترجمة عربية وأسئلة فهم.</p>
     <div class="hero-cta"><a class="btn gold big" href="#/library/${mine}">ادخل رف مستواك ${mine}</a>
@@ -6156,7 +6156,7 @@ function viewLibrary(lv,kind,idx){mergeLibraryExtra();
   animateIn();return}
  const cur=lv,L=LIB[cur];
  const pills=`<nav class="filter-pills lib-pills" aria-label="اختر المستوى">${LEVELS.map(l=>`<a class="btn small ${l===cur?'gold':'ghost'}" href="#/library/${l}" ${l===cur?'aria-current="page"':''}>${icon(LEVEL_META[l].icon)} ${l}</a>`).join('')}</nav>`;
- if(!L){main.innerHTML=`<h2 class="title">${icon('book','section-icon')} مكتبة MF</h2>${pills}<p class="muted" data-load-wait>المكتبة بتتحمل…</p>`;return}
+ if(!L){main.innerHTML=`<h2 class="title">${icon('book','section-icon')} مكتبة Mafrench</h2>${pills}<p class="muted" data-load-wait>المكتبة بتتحمل…</p>`;return}
  /* Single text reader */
  if(kind&&LIB_KINDS[kind]&&idx!==undefined&&(L[kind]||[])[+idx]){
   const it=L[kind][+idx],n=+idx,total=L[kind].length;
@@ -6298,7 +6298,7 @@ function viewFoundation(lv){lv=LEVELS.includes(lv)?lv:(state.placement||'A1');
   applyExplainMode(box);applySiteLang()})}
 
 /* ===== Stages 114-115: Egyptian school curricula, book-like structure,
-   original MF wording (no textbook text copied) ===== */
+   original Mafrench wording (no textbook text copied) ===== */
 /* Curricula fix (deep audit): ambiguous-option guard — a distractor
    that is the answer with/without «ال» (كراسة/الكراسة, سبورة/السبورة)
    or contains / is contained in the answer (درجة/درجة الحرارة) must
@@ -6605,7 +6605,7 @@ function viewCurricula(gid,unit){
   const quiz=currQuiz(u,10);
   main.innerHTML=`<section class="block curr-lesson">
    <p class="lib-hero-eyebrow">${icon(CURR_TRACK_META[grade.track][0])} ${esc(grade.name)} — ${currTermName(currTerm(u,gid))} · الوحدة ${u.n} من ${grade.units.length}</p>
-   <h2 class="title big-title" dir="ltr">${esc(u.fr)}</h2><p class="muted">${esc(u.ar)} — بشرح أصلي من MF وصوت وامتحانات.</p>
+   <h2 class="title big-title" dir="ltr">${esc(u.fr)}</h2><p class="muted">${esc(u.ar)} — بشرح أصلي من Mafrench وصوت وامتحانات.</p>
    <div class="card curr-objectives"><h3>${icon('target','section-icon')} أهداف الوحدة</h3><ul>${(u.objectives||[]).map(o=>`<li>${esc(o)}</li>`).join('')}</ul></div>
    <h3>${icon('book','section-icon')} الدرس الأول: كلمات الوحدة (${u.vocab.length} كلمة)</h3>
    <div class="curr-vocab">${u.vocab.map(v=>`<div class="curr-word"><strong dir="ltr">${esc(v[0])}</strong><span>${esc(v[1])}</span>${speakBtn(v[0].replace(/\/(?:la|une) | \/ .+$/g,' ').trim())}</div>`).join('')}</div>
@@ -6639,7 +6639,7 @@ function viewCurricula(gid,unit){
   main.innerHTML=`<section class="block">
    <p class="lib-hero-eyebrow">${icon(m[0])} مناهج مصر — ${esc(grade.track)}</p>
    <h2 class="title big-title">${esc(grade.name)}</h2>
-   <p class="muted">${gid==='a1'?'رسميًا في البكالوريا الأزهرية \u20662026/2027\u2069: الفرنساوي (اللغة التانية) في الترم الثاني فقط وخارج المجموع، فكل وحداتك هنا في الترم الثاني، والترم الأول مفيهوش فرنساوي.':grade.units.every(u=>currTerm(u,gid)===1)?'وحدات MF هنا بتغطي كتاب الترم الأول الرسمي، وكتاب الترم الثاني لسه مش مغطى — التفاصيل في ملحوظة «رسميًا» تحت.':'وحدات MF متقسمة ترم أول وترم ثاني، ولكل ترم وحداته وامتحانه هنا — والتفاصيل الرسمية في ملحوظة «رسميًا» تحت.'}</p>${MF_CURR_NOTE(gid)?`<div class="card"><strong>رسميًا:</strong> ${esc(MF_CURR_NOTE(gid))}</div>`:''}
+   <p class="muted">${gid==='a1'?'رسميًا في البكالوريا الأزهرية \u20662026/2027\u2069: الفرنساوي (اللغة التانية) في الترم الثاني فقط وخارج المجموع، فكل وحداتك هنا في الترم الثاني، والترم الأول مفيهوش فرنساوي.':grade.units.every(u=>currTerm(u,gid)===1)?'وحدات Mafrench هنا بتغطي كتاب الترم الأول الرسمي، وكتاب الترم الثاني لسه مش مغطى — التفاصيل في ملحوظة «رسميًا» تحت.':'وحدات Mafrench متقسمة ترم أول وترم ثاني، ولكل ترم وحداته وامتحانه هنا — والتفاصيل الرسمية في ملحوظة «رسميًا» تحت.'}</p>${MF_CURR_NOTE(gid)?`<div class="card"><strong>رسميًا:</strong> ${esc(MF_CURR_NOTE(gid))}</div>`:''}
    ${[1,2].map(t=>{const tu=grade.units.filter(u=>currTerm(u,gid)===t);return `<h3 class="title">${icon('calendar','section-icon')} ${currTermName(t)}</h3><div class="level-grid curr-grid">${tu.map(u=>currCard([m[1],'book','وحدة '+u.n,u.ar,u.fr,
      'كلمات وقاعدة وحوار وقراءة وتدريبات وكتابة بترتيب الدرس المدرسي.',
      [['book',u.vocab.length+' كلمة بصوتها'],['blocks',esc(u.grammar[0])],['target','تدريبات بتصحيح فوري']],
@@ -6647,19 +6647,19 @@ function viewCurricula(gid,unit){
    ${tu.length?currCard(['#b45309','trophy','امتحان',currTermName(t),tu.length===2?'20 سؤال من وحدتي الترم':'20 سؤال من '+tu.length+' وحدات الترم',
      'امتحان وحدات '+currTermName(t)+' — كلمات وقواعد وقراءة والتصحيح والشرح بعد التسليم.',
      [['target','20 سؤال'],['check','تصحيح بعد التسليم']],tu.length,tu.length===2?'وحدتا الترم':tu.length+' وحدات الترم','',
-     `<a class="btn gold" href="#/curricula/${gid}/exam${t}">ابدأ الامتحان</a>`,tu.length===2?'وحدتان':tu.length+' وحدات']):t===1?'<div class="card"><strong>الترم الأول: مفيش فرنساوي رسميًا</strong><p class="muted">في البكالوريا الأزهرية \u20662026/2027\u2069 اللغة التانية بتتدرس في الترم الثاني فقط، فابدأ من وحدات الترم الثاني تحت.</p></div>':'<div class="card"><strong>الترم الثاني: كتابه الرسمي لسه مش مغطى هنا</strong><p class="muted">وحدات MF في الصف ده بتغطي كتاب الترم الأول الرسمي بس، فخلّصها وامتحنها، وكتاب الترم الثاني هيتضاف لما يبقى متاح.</p></div>'}</div>`}).join('')}
+     `<a class="btn gold" href="#/curricula/${gid}/exam${t}">ابدأ الامتحان</a>`,tu.length===2?'وحدتان':tu.length+' وحدات']):t===1?'<div class="card"><strong>الترم الأول: مفيش فرنساوي رسميًا</strong><p class="muted">في البكالوريا الأزهرية \u20662026/2027\u2069 اللغة التانية بتتدرس في الترم الثاني فقط، فابدأ من وحدات الترم الثاني تحت.</p></div>':'<div class="card"><strong>الترم الثاني: كتابه الرسمي لسه مش مغطى هنا</strong><p class="muted">وحدات Mafrench في الصف ده بتغطي كتاب الترم الأول الرسمي بس، فخلّصها وامتحنها، وكتاب الترم الثاني هيتضاف لما يبقى متاح.</p></div>'}</div>`}).join('')}
    <p class="lib-prevnext"><a class="btn gold" href="#/curricula/${gid}/exam">امتحان الصف الكامل ←</a></p></section>`;animateIn();return}
  const tracks=[...new Set(data.map(g=>g.track))];
  main.innerHTML=`<section class="lib-home reveal">
    <img src="assets/photos/study.webp" srcset="assets/photos/study-480.webp 480w, assets/photos/study-sm.webp 800w, assets/photos/study.webp 1600w" sizes="(max-width:820px) 100vw,(min-width:1240px) 597px,55vw" alt="طالب يذاكر" width="1600" height="1202" fetchpriority="high" decoding="async">
    <div class="lib-home-in"><p class="lib-hero-eyebrow">${icon('school')} قسم المناهج</p>
    <h2>موضوعات منهج الفرنساوي في مدرستك، مشروحة هنا</h2>
-   <p>ابتدائي لغات متميزة وخاصة، وإعدادي لغات، وثانوي عام وبكالوريا وأزهري. موضوعات منهجك بترتيب الترم المغطى وامتحان لكل ترم مغطى، ووحدات MF شرح أصلي، وكل صف وضعه الرسمي &#x2066;2026/2027&#x2069;.</p></div></section>
+   <p>ابتدائي لغات متميزة وخاصة، وإعدادي لغات، وثانوي عام وبكالوريا وأزهري. موضوعات منهجك بترتيب الترم المغطى وامتحان لكل ترم مغطى، ووحدات Mafrench شرح أصلي، وكل صف وضعه الرسمي &#x2066;2026/2027&#x2069;.</p></div></section>
   ${tracks.map(t=>`<section class="block cv"><h2 class="title">${icon(CURR_TRACK_META[t][0],'section-icon')} ${esc(t)}</h2>
    <div class="level-grid curr-grid">${data.filter(g=>g.track===t).map(currGradeCardHTML).join('')}</div></section>`).join('')}`;
  animateIn()}
 
-function view404(){document.title='الصفحة مش موجودة — MF';main.innerHTML=`<section class="empty-state"><span class="empty-icon">${icon('compass')}</span>
+function view404(){document.title='الصفحة مش موجودة — Mafrench';main.innerHTML=`<section class="empty-state"><span class="empty-icon">${icon('compass')}</span>
  <h1 class="title">الصفحة دي مش موجودة</h1><p>يمكن الرابط اتغيّر أو الصفحة اتنقلت. ارجع للرئيسية أو كمّل من المستويات، وتقدمك محفوظ زي ما هو.</p>
  <div class="hero-cta"><a class="btn gold" href="#/home">ارجع للرئيسية</a><a class="btn ghost" href="#/levels">تصفح المستويات</a></div></section>`}
 const navStack=[];
@@ -6684,12 +6684,12 @@ function goBack(){if(window._lessonStepBack&&(location.hash||'').startsWith('#/l
  if(fb===cur||fb==='#/home'&&(parts[0]==='home'||!parts[0]))return;
  navStack.length=0; /* deep-link entry: replace, don't stack — no back loop */
  location.hash=fb}
-const ROUTE_TITLES={home:'MF — تعلّم الفرنسية من الصفر إلى C2',levels:'المستويات A1–C2 — MF',
- level:'خطة المستوى — MF',lesson:'درس — MF',placement:'اختبار تحديد المستوى — MF',
- test:'اختبار الوحدة — MF',exam:'امتحان المستوى — MF',vocab:'المفردات والقاموس — MF',
- grammar:'مرجع القواعد — MF',conjugation:'مدرب التصريف — MF',pronunciation:'تدريب النطق — MF',sounds:'الأصوات والربط والإملاء — MF',
-dashboard:'لوحة تقدمي — MF',
- plan:'خطة الدراسة — MF',search:'البحث — MF',culture:'تعبيرات وثقافة — MF',library:'مكتبة MF — قصص ومحادثات وقراءة',practice:'تدريب المستوى — MF',foundation:'إكمال المستوى — MF',exams:'امتحانات الأقسام — MF',curricula:'مناهج الفرنساوي في مصر — MF',about:'عن MF',privacy:'الخصوصية — MF',credits:'المصادر والتراخيص — MF',profile:'الملف الشخصي — MF',u:'ملف طالب — MF',developer:'عن المطوّر — MF',settings:'الإعدادات — MF',conversation:'تدريب المحادثة — MF',prea1:'المستوى التمهيدي Pré-A1 — MF'};
+const ROUTE_TITLES={home:'Mafrench — تعلّم الفرنسية من الصفر إلى C2',levels:'المستويات A1–C2 — Mafrench',
+ level:'خطة المستوى — Mafrench',lesson:'درس — Mafrench',placement:'اختبار تحديد المستوى — Mafrench',
+ test:'اختبار الوحدة — Mafrench',exam:'امتحان المستوى — Mafrench',vocab:'المفردات والقاموس — Mafrench',
+ grammar:'مرجع القواعد — Mafrench',conjugation:'مدرب التصريف — Mafrench',pronunciation:'تدريب النطق — Mafrench',sounds:'الأصوات والربط والإملاء — Mafrench',
+dashboard:'لوحة تقدمي — Mafrench',
+ plan:'خطة الدراسة — Mafrench',search:'البحث — Mafrench',culture:'تعبيرات وثقافة — Mafrench',library:'مكتبة Mafrench — قصص ومحادثات وقراءة',practice:'تدريب المستوى — Mafrench',foundation:'إكمال المستوى — Mafrench',exams:'امتحانات الأقسام — Mafrench',curricula:'مناهج الفرنساوي في مصر — Mafrench',about:'عن Mafrench',privacy:'الخصوصية — Mafrench',credits:'المصادر والتراخيص — Mafrench',profile:'الملف الشخصي — Mafrench',u:'ملف طالب — Mafrench',developer:'عن المطوّر — Mafrench',settings:'الإعدادات — Mafrench',conversation:'تدريب المحادثة — Mafrench',prea1:'المستوى التمهيدي Pré-A1 — Mafrench'};
 function renderBreadcrumbs(parts){const el=$('#breadcrumbs');if(!el)return;const[page,a,b]=parts;
  const names={levels:'المستويات',level:'خطة المستوى',lesson:'الدرس',placement:'اختبار المستوى',test:'اختبار الوحدة',exam:'امتحان المستوى',vocab:'المفردات والقاموس',grammar:'القواعد',conjugation:'التصريف',pronunciation:'النطق',sounds:'الأصوات',dashboard:'لوحة تقدمي',plan:'خطة الدراسة',search:'البحث',culture:'تعبيرات وثقافة',library:'المكتبة',practice:'تدريب مكثف',foundation:'إكمال المستوى',exams:'امتحانات الأقسام',curricula:'المناهج',about:'عن الموقع',privacy:'الخصوصية',credits:'المصادر والتراخيص',profile:'الملف الشخصي',u:'ملف طالب',developer:'عن المطوّر',settings:'الإعدادات',prea1:'المستوى التمهيدي'};
  const crumbs=[['الرئيسية','#/home']];
@@ -6795,12 +6795,12 @@ function router(){
   ||(page==='lesson'&&parts.slice(4).some(Boolean))
   ||(page==='u'&&!a)
   ||(page==='prea1'&&a&&a!=='exam'&&!(/^\d+$/.test(a)&&/^\d+$/.test(b||'')&&+a>=1&&+b>=1));
- if(badId){document.title='الصفحة مش موجودة — MF';view404();
+ if(badId){document.title='الصفحة مش موجودة — Mafrench';view404();
   applyExplainMode(main);applySiteLang();return}
- document.title=((page==='lesson'||page==='test'||page==='level'||page==='exam')&&a&&!LEVELS.includes(a))?'الصفحة مش موجودة — MF'
-  :(page==='lesson'&&D[a])?`وحدة ${b} ${a} — MF`
-  :(page==='level'||page==='exam')&&a?`${a} — MF`
-  :(ROUTE_TITLES[page]||'MF — تعلّم الفرنسية من الصفر إلى C2');
+ document.title=((page==='lesson'||page==='test'||page==='level'||page==='exam')&&a&&!LEVELS.includes(a))?'الصفحة مش موجودة — Mafrench'
+  :(page==='lesson'&&D[a])?`وحدة ${b} ${a} — Mafrench`
+  :(page==='level'||page==='exam')&&a?`${a} — Mafrench`
+  :(ROUTE_TITLES[page]||'Mafrench — تعلّم الفرنسية من الصفر إلى C2');
  /* Stage 41: no page-enter forced reflow — instant route paint. */
  try{
   ({home:viewHome,levels:viewLevels,level:()=>viewLevel(a),lesson:()=>viewLesson(a,b,parts[3]),
@@ -6810,7 +6810,7 @@ function router(){
     conversation:()=>viewConversation(a),prea1:()=>a==='exam'?viewPreA1Exam():(a?viewPreA1Lesson(+a,+b):viewPreA1()),culture:()=>viewCulture(a),practice:()=>viewPractice(a),foundation:()=>viewFoundation(a),exams:()=>viewExams(a,b),library:()=>viewLibrary(a,b,parts[3]),curricula:()=>viewCurricula(a,b),profile:viewProfile,u:()=>viewPublicProfile(a),developer:viewDeveloper,settings:viewSettings,about:viewAbout,privacy:viewPrivacy,credits:viewCredits}[page]||view404)();
   if(!main.innerHTML.trim())throw new Error('empty view: '+page);
  }catch(err){
-  console.error('MF router error',err);
+  console.error('Mafrench router error',err);
   main.innerHTML=`<section class="empty-state"><span class="empty-icon">${icon('compass')}</span><h2>حصلت مشكلة في فتح الصفحة دي</h2>
   <p class="muted">جرّب ترجع للرئيسية أو تحدّث الصفحة. تقدمك محفوظ ومش هيضيع.</p>
   <div class="hero-cta"><a class="btn gold" href="#/home">ارجع للرئيسية</a> <a class="btn ghost" href="#/levels">المستويات</a></div></section>`}
@@ -6918,22 +6918,22 @@ function _installCanShow(){if(!_installChecked)return false; /* stage384: reserv
  return true}
 function _installSteps(){
  /* perf audit: inside WhatsApp/Facebook/Instagram/TikTok/Telegram the
-    browser menu has no install entry — the only path is opening MF in
+    browser menu has no install entry — the only path is opening Mafrench in
     a real browser first. Firefox desktop likewise cannot install PWAs. */
  if(/WhatsApp|FBAN|FBAV|Instagram|TikTok|Telegram/i.test(navigator.userAgent))
-  return _installIos()?'انت فاتح MF من داخل تطبيق، والتثبيت مش متاح هنا. دوس ⋯ أو زر المشاركة واختار «فتح في Safari»، وبعدين دوس زر المشاركة و«إضافة إلى الشاشة الرئيسية».'
-   :'انت فاتح MF من داخل تطبيق، والتثبيت مش متاح هنا. دوس ⋮ فوق واختار «فتح في Chrome» أو «فتح في المتصفح»، وبعدين دوس «ثبّت التطبيق» من هناك.';
+  return _installIos()?'انت فاتح Mafrench من داخل تطبيق، والتثبيت مش متاح هنا. دوس ⋯ أو زر المشاركة واختار «فتح في Safari»، وبعدين دوس زر المشاركة و«إضافة إلى الشاشة الرئيسية».'
+   :'انت فاتح Mafrench من داخل تطبيق، والتثبيت مش متاح هنا. دوس ⋮ فوق واختار «فتح في Chrome» أو «فتح في المتصفح»، وبعدين دوس «ثبّت التطبيق» من هناك.';
  if(_installIos())return 'من Safari: دوس زر المشاركة، وبعدين «إضافة إلى الشاشة الرئيسية»، وبعدين «إضافة».';
- if(_installTouchDevice())return 'دوس قائمة المتصفح (⋮) فوق، واختار «تثبيت التطبيق» أو «إضافة إلى الشاشة الرئيسية»، وبعدين «تثبيت». لو لقيت «فتح التطبيق» يبقى MF متثبت عندك أصلًا.';
- if(/Firefox/i.test(navigator.userAgent))return 'متصفح Firefox على الكمبيوتر مش بيدعم تثبيت التطبيقات. افتح MF في Chrome أو Edge ودوس أيقونة التثبيت في شريط العنوان، أو اعمل علامة مرجعية للصفحة دي.';
- return 'دوس أيقونة التثبيت في شريط العنوان، أو افتح قائمة المتصفح واختار «تثبيت MF».'}
+ if(_installTouchDevice())return 'دوس قائمة المتصفح (⋮) فوق، واختار «تثبيت التطبيق» أو «إضافة إلى الشاشة الرئيسية»، وبعدين «تثبيت». لو لقيت «فتح التطبيق» يبقى Mafrench متثبت عندك أصلًا.';
+ if(/Firefox/i.test(navigator.userAgent))return 'متصفح Firefox على الكمبيوتر مش بيدعم تثبيت التطبيقات. افتح Mafrench في Chrome أو Edge ودوس أيقونة التثبيت في شريط العنوان، أو اعمل علامة مرجعية للصفحة دي.';
+ return 'دوس أيقونة التثبيت في شريط العنوان، أو افتح قائمة المتصفح واختار «تثبيت Mafrench».'}
 function _installHelp(msg){if(!_installEl)return;const h=_installEl.querySelector('.install-help');
  if(h){h.hidden=false;h.textContent=msg}applySiteLang()}
 function _installSyncUi(){if(!_installEl||_installBusy)return;
  const go=_installEl.querySelector('.install-go'),
   title=_installEl.querySelector('.install-title'),
   sub=_installEl.querySelector('.install-sub');
- title.textContent='ثبّت MF على شاشتك';
+ title.textContent='ثبّت Mafrench على شاشتك';
  sub.textContent='افتحه بسرعة زي التطبيق، وكمّل مذاكرتك من نفس المكان.';
  go.textContent='ثبّت التطبيق'
  go.disabled=false;applySiteLang()}
@@ -6950,9 +6950,9 @@ function _installShow(){if(_installShown||_installEl||!_installCanShow())return;
  _installShown=true;
  const touch=_installTouchDevice();
  const el=document.createElement('aside');el.className='install-prompt';el.id='installPrompt';
- el.setAttribute('role','complementary');el.setAttribute('aria-label','تثبيت MF على الشاشة');
- el.innerHTML=`<img class="install-logo" src="assets/logo-mf-book-sm.png?v=${MF_BUILD}" alt="MF" width="54" height="61">
-  <div class="install-copy"><strong class="install-title">ثبّت MF على شاشتك</strong>
+ el.setAttribute('role','complementary');el.setAttribute('aria-label','تثبيت Mafrench على الشاشة');
+ el.innerHTML=`<img class="install-logo" src="assets/logo-mf-book-sm.png?v=${MF_BUILD}" alt="Mafrench" width="54" height="61">
+  <div class="install-copy"><strong class="install-title">ثبّت Mafrench على شاشتك</strong>
   <span class="install-sub">افتحه بسرعة زي التطبيق، وكمّل مذاكرتك من نفس المكان.</span>
   <small class="install-help" aria-live="polite" hidden></small></div>
   <div class="install-actions">
@@ -6990,7 +6990,7 @@ function _installShow(){if(_installShown||_installEl||!_installCanShow())return;
 addEventListener('beforeinstallprompt',e=>{e.preventDefault();_installSetEvent(e)});
 addEventListener('mf-install-ready',()=>{if(window.__mfInstallEvent)_installSetEvent(window.__mfInstallEvent)});
 addEventListener('appinstalled',()=>{_installEvent=null;window.__mfInstallEvent=null;
- _installBusy=false;_installMarkDone();_installHide(0);toast('تمام، MF اتثبت على شاشتك')});
+ _installBusy=false;_installMarkDone();_installHide(0);toast('تمام، Mafrench اتثبت على شاشتك')});
 if(navigator.getInstalledRelatedApps)Promise.race([
  navigator.getInstalledRelatedApps(),
  new Promise(res=>setTimeout(()=>res(null),2500))]).then(apps=>{
@@ -7726,7 +7726,7 @@ function viewHome(){const done=Object.keys(state.done).length;
   <picture><source media="(max-width:700px)" srcset="assets/photos/hero-eiffel-mobile-480.webp 480w, assets/photos/hero-eiffel-mobile.webp 640w" sizes="100vw"><img class="phero-img" src="assets/photos/hero-eiffel.webp" srcset="assets/photos/hero-eiffel-sm.webp 800w, assets/photos/hero-eiffel.webp 1600w" sizes="(min-width:1240px) 1116px,100vw" alt="برج إيفل، رمز باريس وفرنسا" width="1600" height="1064" fetchpriority="high" decoding="async"></picture>
   <div class="phero-shade"></div>
   <div class="phero-in">
-   <h1>${enHome?(welcomeName?`Welcome, ${esc(welcomeName)},<br>to <span class="phero-brand" dir="ltr">MF</span> — learn French`:'Welcome to <span class="phero-brand" dir="ltr">MF</span><br>learn French'):(welcomeName?`مرحبًا بك ${esc(welcomeName)}<br>في <span class="phero-brand" dir="ltr">MF</span> لتعلم اللغة الفرنسية`:'مرحبًا بك في <span class="phero-brand" dir="ltr">MF</span><br>لتعلم اللغة الفرنسية')}</h1>
+   <h1>${enHome?(welcomeName?`Welcome, ${esc(welcomeName)},<br>to <span class="phero-brand" dir="ltr">Mafrench</span> — learn French`:'Welcome to <span class="phero-brand" dir="ltr">Mafrench</span><br>learn French'):(welcomeName?`مرحبًا بك ${esc(welcomeName)}<br>في <span class="phero-brand" dir="ltr">Mafrench</span> لتعلم اللغة الفرنسية`:'مرحبًا بك في <span class="phero-brand" dir="ltr">Mafrench</span><br>لتعلم اللغة الفرنسية')}</h1>
    <p class="phero-sub">${enHome?'A complete curriculum based on the European CEFR framework.':'منهج كامل على إطار CEFR الأوروبي.'}</p>
   </div>
  </section>
@@ -7744,7 +7744,7 @@ function viewHome(){const done=Object.keys(state.done).length;
 <section class="lib-home reveal cv">
   <img src="assets/photos/library.webp" srcset="assets/photos/library-480.webp 480w, assets/photos/library-sm.webp 800w, assets/photos/library.webp 1600w" sizes="(max-width:820px) 100vw,(min-width:1240px) 597px,55vw" alt="مكتبة كبيرة مليانة كتب" width="1600" height="938" loading="lazy" decoding="async">
   <div class="lib-home-in">
-   <h2 class="lib-hero-eyebrow">${icon('book')} مكتبة MF</h2>
+   <h2 class="lib-hero-eyebrow">${icon('book')} مكتبة Mafrench</h2>
    <p class="lib-home-title">عندنا مكتبة فرنسية متدرجة</p>
    <p>270 نصًا من A1 لحد C2، بصوت مولّد وترجمة وأسئلة فهم.</p>
    <div class="hero-cta"><a class="btn gold big" href="#/library">ادخل المكتبة</a></div>
