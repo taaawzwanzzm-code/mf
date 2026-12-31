@@ -1,5 +1,5 @@
 'use strict';
-const MF_BUILD=412;
+const MF_BUILD=413;
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 {const b=$('#buildNumber');if(b)b.textContent='رقم النسخة · Build '+MF_BUILD}
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -701,7 +701,7 @@ function idlePreload(){if(matchMedia('(pointer:coarse)').matches)return; /* Stag
  const small=['culture','slang','foundA','foundB','foundC'] /* round30: extra on demand (Fusha lexicon) */;let i=0;
  const step=()=>{if(i>=small.length)return;loadLazy(small[i++]).then(()=>setTimeout(step,400))};
  if('requestIdleCallback' in window)setTimeout(()=>requestIdleCallback(step,{timeout:8000}),20000)}
-/* Stage412 owner order: the four home tools open instantly, no loading
+/* Stage413 owner order: the four home tools open instantly, no loading
    screen on every entry. Their data warms once in the background —
    sequentially, in idle gaps, after the homepage is usable — so a tap
    lands on ready data. Pronunciation + section exams share the current
@@ -1457,7 +1457,7 @@ function viewLevel(lv){const L=D[lv];if(!L)return view404();
  <section class="block"><h3 class="title">${icon('target','section-icon')} تدريب ومكتبة مستوى ${lv}</h3>
  <div class="tools bento-grid">
   <a class="tool" href="#/foundation/${lv}"><span class="tool-icon">${icon('blocks')}</span><h3>${lv==='A1'?'البداية الصح + إكمال قواعد':'إكمال قواعد ومحادثة'} ${lv}</h3><p>${lv==='A1'?'الحروف والأرقام والتحية والتعارف والأسرة، وقواعد A1 الناقصة و5 قواعد إكمال إضافية ومحادثة أول لقاء — ابدأ من هنا قبل الوحدة 1.':'القواعد اللي كانت ناقصة في المستوى ده و5 قواعد إكمال إضافية بشرح وأمثلة بصوتها واختبارات، ومحادثة موقف كاملة بصوتين.'}</p><span class="text-link">افتح الإكمال ←</span></a>
-  <a class="tool" href="#/practice/${lv}"><span class="tool-icon">${icon('target')}</span><h3>تدريب مكثف ${lv}</h3><p>60 تدريب قواعد ومفردات و9 مهام كتابة بنماذج و9 مهام تحدث بعبارات بصوتها المولّد.</p><span class="text-link">ابدأ التدريب ←</span></a>
+  <a class="tool exam-card" href="#/practice/${lv}"><span class="tool-icon">${icon('target')}</span><h3>تدريب مكثف ${lv}</h3><p>60 تدريب قواعد ومفردات و9 مهام كتابة بنماذج و9 مهام تحدث بعبارات بصوتها المولّد.</p><span class="text-link">ابدأ التدريب ←</span></a>
   <a class="tool" href="#/exams/${lv}"><span class="tool-icon">${icon('grad')}</span><h3>امتحانات أقسام ${lv}</h3><p>امتحان مستقل للمفردات والقواعد والاستماع والقراءة والتصريف والنطق، وشامل مصغر — أسئلة متغيرة بالسحب العشوائي ونتيجة محفوظة لكل قسم.</p><span class="text-link">افتح الامتحانات ←</span></a>
   <a class="tool" href="#/library/${lv}"><span class="tool-icon">${icon('book')}</span><h3>رف مكتبة ${lv}</h3><p>قصص ومحادثات ونصوص قراءة على مستواك، مترجمة وبصوت مولّد وأسئلة فهم.</p><span class="text-link">ادخل الرف ←</span></a>
  </div></section>
@@ -1567,15 +1567,15 @@ window.MF209H={esc,icon,speakBtn,speakBtnSeq,toast,addXP,shuffle,$,getMain:()=>m
 const CONV_SHELL=[['cafe','A1','في الكافيه','اطلب مشروب وادفع بأدب'],['intro','A1','أول تعارف','عرّف بنفسك واسأل عن اللي قدامك'],['directions','A2','اسأل عن الطريق','اسأل عن المحطة وافهم الاتجاهات'],['doctor','B1','عند الدكتور','اشرح أعراضك وافهم النصيحة'],['work','B2','مقابلة شغل','اتكلم عن خبرتك وخططك'],['debate','C1','نقاش رأي','عبّر عن رأيك ورد بأدب على رأي مخالف'],['negociation','C2','تفاوض مهني دقيق','تفاوض على شروط عقد بدقة ولباقة'],['market','A2','في السوق','اشتري واسأل عن السعر والكمية'],['hotel','B1','في الفندق','احجز أوضة واسأل عن الفطار والخروج']];
 function viewConversation(id){
  if(window.MF209)return MF209.viewConversation(id);
- /* Stage412: interface first, never a loading screen — the real
+ /* Stage413: interface first, never a loading screen — the real
     scenarios replace this shell the moment conv209 lands (usually
     already warmed from the homepage, so no shell is seen at all). */
  const sc=CONV_SHELL.find(s=>s[0]===id);
  main.innerHTML=sc
   ?`<h2 class="title">${icon('message','section-icon')} ${sc[2]} · ${sc[1]}</h2><p class="muted">الهدف: ${sc[3]}</p><div class="card"><p class="muted">اختار موقف واسمع الطرف التاني، وبعدين رد باختيار الرد الطبيعي أو اكتب ردك بنفسك.</p></div>`
-  :`<h2 class="title">${icon('message','section-icon')} تدريب المحادثة</h2>
+  :`<h2 class="title tool-page-title conv-title">${icon('message','section-icon')} تدريب المحادثة</h2>
   <p class="muted">اختار موقف واسمع الطرف التاني، وبعدين رد باختيار الرد الطبيعي أو اكتب ردك بنفسك. ده تدريب موجّه خطوة بخطوة، مش محادثة حرة مع بني آدم. الرد المكتوب بيتراجع بمعناه الأساسي، مش تصحيح قواعد كامل.</p>
-  <div class="tools bento-grid">${CONV_SHELL.map(s=>`<a class="tool" href="#/conversation/${s[0]}"><span class="tool-icon">${icon('message')}</span><h3>${s[2]} · ${s[1]}</h3><p>${s[3]}</p><span class="text-link">ابدأ ←</span></a>`).join('')}</div>`;
+  <div class="tools bento-grid conv-grid">${CONV_SHELL.map(s=>`<a class="tool conv-card" href="#/conversation/${s[0]}"><span class="tool-icon">${icon('message')}</span><h3>${s[2]} · ${s[1]}</h3><p>${s[3]}</p><span class="text-link">ابدأ ←</span></a>`).join('')}</div>`;
  loadLazy('conv209').then(ok=>{if(!location.hash.startsWith('#/conversation'))return;
   if(ok&&window.MF209){MF209.viewConversation(id);const h=main.querySelector('h2.title');if(h&&!main.querySelector('h1')){const n=document.createElement('h1');n.className=h.className;n.innerHTML=h.innerHTML;h.replaceWith(n);main.querySelectorAll('.tool h3').forEach(c=>{const m=document.createElement('h2');m.innerHTML=c.innerHTML;c.replaceWith(m)})}}else main.innerHTML=LOAD_FAIL})}
 /* Stage 84: production challenge (216 tasks) logic lives in lazy
@@ -2586,27 +2586,27 @@ function viewExams(lv,kind,p){
  lv=LEVELS.includes(lv)?lv:(state.placement||'A1');
  const pills=`<nav class="filter-pills lib-pills" aria-label="اختر المستوى">${LEVELS.map(l=>`<a class="btn small ${l===lv?'gold':'ghost'}" href="#/exams/${l}" ${l===lv?'aria-current="page"':''}>${icon(LEVEL_META[l].icon)} ${l}</a>`).join('')}</nav>`;
  if(!kind||(!SECTION_EXAMS[kind]&&kind!=='writing'&&kind!=='speaking')){
-  main.innerHTML=`<h2 class="title">${icon('grad','section-icon')} امتحانات الأقسام — مستوى ${lv}</h2>
+  main.innerHTML=`<h2 class="title tool-page-title exams-title">${icon('grad','section-icon')} امتحانات الأقسام — مستوى ${lv}</h2>
   <p class="muted">امتحان مستقل لكل قسم في مستوى ${lv}، ونتيجتك بتتحفظ هنا وفي لوحة تقدمك. اعمل امتحان القسم اللي عايز تقوّيه، وبعدين الامتحان الشامل المصغر، وفي الآخر امتحان نهاية المستوى.</p>${pills}
-  <div class="tools bento-grid">${Object.entries(SECTION_EXAMS).map(([k,m])=>{
+  <div class="tools bento-grid exam-grid">${Object.entries(SECTION_EXAMS).map(([k,m])=>{
    const sc=state.tests[`sec-${lv}-${k}`];
-   return `<a class="tool" href="#/exams/${lv}/${k}"><span class="tool-icon">${icon(m.icon)}</span>
+   return `<a class="tool exam-card" href="#/exams/${lv}/${k}"><span class="tool-icon">${icon(m.icon)}</span>
    <h3>${m.name} ${lv}</h3><p>${sectionDesc(lv,k)}</p>
    ${sc!=null?`<span class="pill">${icon('check')} أحسن نتيجة: ${sc}%</span>`:''}
    <span class="text-link">ابدأ الامتحان ←</span></a>`}).join('')}
-   <a class="tool" href="#/pronunciation/${lv}"><span class="tool-icon">${icon('mic')}</span>
+   <a class="tool exam-card" href="#/pronunciation/${lv}"><span class="tool-icon">${icon('mic')}</span>
    <h3>امتحان النطق ${lv}</h3><p>اتكلم بالفرنساوي وخد نتيجتك بالنسبة المئوية وكلمة كلمة، من ${lv==='A1'?118:120} جملة موقف في المستوى.</p>
    <span class="text-link">صحّح نطقي ←</span></a>
-   <a class="tool" href="#/exams/${lv}/writing"><span class="tool-icon">${icon('pen')}</span>
+   <a class="tool exam-card" href="#/exams/${lv}/writing"><span class="tool-icon">${icon('pen')}</span>
    <h3>امتحان الكتابة ${lv}</h3><p>موضوع كتابة بعدد كلمات ${lv[0]==='C'?'DALF':'DELF'} الرسمي، مع عدّاد كلمات وقائمة تقييم ذاتي.</p>
    <span class="text-link">ابدأ الكتابة ←</span></a>
-   <a class="tool" href="#/exams/${lv}/speaking"><span class="tool-icon">${icon('mic')}</span>
+   <a class="tool exam-card" href="#/exams/${lv}/speaking"><span class="tool-icon">${icon('mic')}</span>
    <h3>امتحان الشفهي ${lv}</h3><p>موضوع شفهي بمؤقت تحضير وكلام زي الامتحان الرسمي، وعبارات تفتح بيها كلامك.</p>
    <span class="text-link">ابدأ التحضير ←</span></a>
-   <a class="tool" href="#/practice/${lv}"><span class="tool-icon">${icon('target')}</span>
+   <a class="tool exam-card" href="#/practice/${lv}"><span class="tool-icon">${icon('target')}</span>
    <h3>تدريب كتابة وتحدث ${lv}</h3><p>مهام إضافية بنماذج وقوائم مراجعة ذاتية على نمط DELF/DALF.</p>
    <span class="text-link">افتح المهام ←</span></a>
-   <a class="tool" href="#/exam/${lv}"><span class="tool-icon">${icon('shield')}</span>
+   <a class="tool exam-card" href="#/exam/${lv}"><span class="tool-icon">${icon('shield')}</span>
    <h3>امتحان نهاية مستوى ${lv}</h3><p>المحاكاة الكاملة بقواعد محاولة الامتحان وبوابة انتقال 70%.</p>
    ${state.tests['exam-'+lv]!=null?`<span class="pill">${icon('check')} أحسن نتيجة: ${state.tests['exam-'+lv]}%</span>`:''}
    <span class="text-link">ابدأ المحاكاة ←</span></a>
@@ -3714,7 +3714,7 @@ function conjOptions(v,tense,i,lv){
   .map(x=>[Math.abs(x.length-correct.length+off)+Math.random(),x])
   .sort((a,b)=>a[0]-b[0]).slice(0,3).map(x=>x[1])])}
 function viewConjugation(){const verbs=Object.keys(VERBS);let tense='present';
- main.innerHTML=`<h2 class="title">${icon('type','section-icon')} مدرب التصريف</h2><div class="card">
+ main.innerHTML=`<h2 class="title tool-page-title conj-title">${icon('type','section-icon')} مدرب التصريف</h2><div class="card conj-main">
  <p class="muted">${verbs.length} فعلًا أساسيًا في 11 زمنًا وصيغة: المضارع والأمر والماضي المركب والماضي الناقص والمستقبل والصيغة الشرطية والمنصوب، وزودنا الماضي التام والمستقبل التام والصيغة الشرطية الماضية والمنصوب الماضي — وكل صيغة بصوت فرنسي مولّد. اختر الفعل والزمن، اسمع وكرر، وبعدين اختبر نفسك تحت.</p>
  <label>الفعل <select id="verbSel" aria-label="اختر الفعل">${verbs.map(v=>`<option value="${v}">${v} — ${VERB_BASE[v].ar}</option>`).join('')}</select></label>
  <p id="verbNote" style="margin:.6rem 0 0"></p>
@@ -3724,7 +3724,7 @@ function viewConjugation(){const verbs=Object.keys(VERBS);let tense='present';
  <p class="muted" id="tenseNote"></p>
  <div class="table-wrap" id="conjTable"></div>
  <p><button class="btn small ghost" id="conjAll" aria-pressed="false">${icon('volume')} اسمع الصيغ ورا بعض</button></p></div>
- <div class="card" style="margin-top:1rem"><h3>اختبر نفسك</h3><div id="conjQuiz"></div>
+ <div class="card conj-practice" style="margin-top:1rem"><h3>اختبر نفسك</h3><div id="conjQuiz"></div>
  <h3>اكتب التصريف بنفسك</h3><div id="conjTyped"></div></div>`;
  /* Conjugation audit: play-all used a fixed 1.9s timer per form —
     compound forms run to 1.93s of clips alone, and on a slow network
@@ -4734,12 +4734,12 @@ function viewPronunciation(modeArg){let sr=null;
    _pronDeepFailed[lv]?Promise.resolve(false):loadLazy('deep'+lv)]);
   if(coreOk&&!deepOk)_pronDeepFailed[lv]=true;
   return coreOk};
- /* Stage412: interface renders immediately even before level data
+ /* Stage413: interface renders immediately even before level data
     lands (usually pre-warmed from home); guided controls stay
     disabled for the brief gap instead of a loading screen. */
  const pronPending=!pronReady(level);
  onRouteCleanup(()=>{try{if(sr&&sr._mfCancel)sr._mfCancel()}catch(e){}});
- main.innerHTML=`<h2 class="title">${icon('mic','section-icon')} تدريب النطق</h2>
+ main.innerHTML=`<h2 class="title tool-page-title pron-title">${icon('mic','section-icon')} تدريب النطق</h2>
  <div class="pron-tabs" role="tablist" aria-label="وضع تدريب النطق">
   <button type="button" role="tab" id="pronTabGuided" data-pron-mode="guided" aria-controls="pronGuided" aria-selected="${pronMode==='guided'}" tabindex="${pronMode==='guided'?0:-1}">تدريب بجمل</button>
   <button type="button" role="tab" id="pronTabFree" data-pron-mode="free" aria-controls="pronFree" aria-selected="${pronMode==='free'}" tabindex="${pronMode==='free'?0:-1}">نطق حر</button>
@@ -6329,7 +6329,7 @@ function router(){
   main.innerHTML='<section class="skeleton-page" role="status" aria-label="بنجهّز حسابك"><div class="skeleton skeleton-title"></div><div class="skeleton skeleton-card"></div><p class="muted">بنجهّز حسابك… ثواني.</p></section>';
   const iv=setInterval(()=>{if(location.hash!==hash){clearInterval(iv);return}
    if(window.MF_AUTH||++_authWait.n>50){clearInterval(iv);router()}},100);return}
- const coreNeed=(page==='lesson'||page==='test'||page==='exam'||(page==='exams'&&b))&&LEVELS.includes(a)?[a] /* stage412: exams landing renders instantly, data gates only a specific exam */
+ const coreNeed=(page==='lesson'||page==='test'||page==='exam'||(page==='exams'&&b))&&LEVELS.includes(a)?[a] /* stage413: exams landing renders instantly, data gates only a specific exam */
   :['grammar','placement'].includes(page)?LEVELS:[];
  if(coreNeed.some(lv=>!coreReady(lv))){const hash=location.hash;
   main.innerHTML=SKEL('بنجهّز المحتوى… ثواني وهيظهر كامل.');
@@ -7213,11 +7213,11 @@ function viewHome(){const done=Object.keys(state.done).length;
  <section class="block cv">
   <h2 class="title big-title">${icon('blocks','section-icon')} كل اللي تحتاجه في مكان واحد</h2>
   <div class="tools bento-grid tools-home">
-   ${[      ['#/pronunciation','مدرب النطق','نتيجتك بالنسبة المئوية، كلمة كلمة.','mic','A1–C2'],
-      ['#/exams','امتحانات الأقسام','امتحان لكل مهارة في كل مستوى.','grad','DELF · DALF'],
-      ['#/conjugation','مدرب التصريف','30 فعلًا في 11 زمنًا بصوت مولّد.','repeat','30 verbes'],
-      ['#/conversation','تدريب المحادثة','مواقف حقيقية خطوة بخطوة.','message','9 situations']]
-     .map(t=>`<a class="tool tool-feature reveal" href="${t[0]}"><span class="tool-top"><span class="tool-icon">${icon(t[3])}</span><span class="tool-chip" dir="ltr">${t[4]}</span></span><h3>${t[1]}</h3><p>${t[2]}</p><span class="text-link tool-cta">افتح <span class="tool-cta-arrow" aria-hidden="true">←</span></span></a>`).join('')}
+   ${[      ['#/pronunciation','pron','مدرب النطق','نتيجتك بالنسبة المئوية، كلمة كلمة.','mic','A1–C2'],
+      ['#/exams','exams','امتحانات الأقسام','امتحان لكل مهارة في كل مستوى.','grad','DELF · DALF'],
+      ['#/conjugation','conj','مدرب التصريف','30 فعلًا في 11 زمنًا بصوت مولّد.','repeat','30 verbes'],
+      ['#/conversation','conv','تدريب المحادثة','مواقف حقيقية خطوة بخطوة.','message','9 situations']]
+     .map(t=>`<a class="tool tool-feature tool-${t[1]} reveal" href="${t[0]}"><span class="tool-glow" aria-hidden="true"></span><span class="tool-top"><span class="tool-icon">${icon(t[4])}</span><span class="tool-chip" dir="ltr">${t[5]}</span></span><span class="tool-visual" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><h3>${t[2]}</h3><p>${t[3]}</p><span class="text-link tool-cta">افتح التدريب <span class="tool-cta-arrow" aria-hidden="true">←</span></span></a>`).join('')}
   </div></section>
 `;
  animateIn();scheduleToolsWarm()}

@@ -1275,10 +1275,10 @@ function viewConversation(id){
    /* legacy: completion already paid the full 15 XP whatever the score */
    if(localStorage.getItem('mf.convDone.'+s.id))return s.turns.length}catch(e){}
   return null};
- if(!sc){main.innerHTML=`<h2 class="title">${icon('message','section-icon')} تدريب المحادثة</h2>
+ if(!sc){main.innerHTML=`<h2 class="title tool-page-title conv-title">${icon('message','section-icon')} تدريب المحادثة</h2>
   <p class="muted">اختار موقف واسمع الطرف التاني، وبعدين رد باختيار الرد الطبيعي أو اكتب ردك بنفسك. ده تدريب موجّه خطوة بخطوة، مش محادثة حرة مع بني آدم. الرد المكتوب بيتراجع بمعناه الأساسي، مش تصحيح قواعد كامل.</p>
-  <div class="tools bento-grid">${CONV_SCENARIOS.map(s=>{const b=bestOf(s);
-   return `<a class="tool" href="#/conversation/${s.id}"><span class="tool-icon">${icon('message')}</span><h3>${s.title} · ${s.level}</h3><p>${s.goal}</p>${b!==null?`<p class="muted">أحسن نتيجة: ${b} من ${s.turns.length}</p>`:''}<span class="text-link">ابدأ ←</span></a>`}).join('')}</div>`;return}
+  <div class="tools bento-grid conv-grid">${CONV_SCENARIOS.map(s=>{const b=bestOf(s);
+   return `<a class="tool conv-card" href="#/conversation/${s.id}"><span class="tool-icon">${icon('message')}</span><h3>${s.title} · ${s.level}</h3><p>${s.goal}</p>${b!==null?`<p class="muted">أحسن نتيجة: ${b} من ${s.turns.length}</p>`:''}<span class="text-link">ابدأ ←</span></a>`}).join('')}</div>`;return}
  let turn=0,score=0,sessionBest=bestOf(sc)||0;
  const render=()=>{
   if(turn>=sc.turns.length){
@@ -1298,7 +1298,7 @@ function viewConversation(id){
   const opts=convShuffle(t.opts.map((o,i)=>({o,ok:i===t.ok})));
   main.innerHTML=`<h2 class="title">${icon('message','section-icon')} ${sc.title} · ${sc.level}</h2>
    <p class="muted">الهدف: ${sc.goal} · خطوة ${turn+1} من ${sc.turns.length}</p>
-   <div class="card"><div class="bubble"><span class="fr" lang="fr">${esc(t.p)}</span> ${speakBtn(t.p,'',t.p)}<br><span class="muted">${esc(t.ar)}</span></div>
+   <div class="card conv-stage"><div class="bubble"><span class="fr" lang="fr">${esc(t.p)}</span> ${speakBtn(t.p,'',t.p)}<br><span class="muted">${esc(t.ar)}</span></div>
    <p><strong>ردك:</strong></p><div id="convOpts">${opts.map(x=>`<p><button type="button" class="btn ghost conv-opt" data-ok="${x.ok?1:0}"><span class="fr" lang="fr">${esc(x.o)}</span></button></p>`).join('')}</div>
    <p class="muted">أو اكتب ردك بنفسك:</p>
    <p><input id="convFree" type="text" dir="ltr" lang="fr" maxlength="300" placeholder="Écris ta réponse…" aria-label="اكتب ردك بالفرنساوي" style="width:100%">
