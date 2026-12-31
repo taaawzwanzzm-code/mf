@@ -1,5 +1,5 @@
 'use strict';
-const MF_BUILD=432;
+const MF_BUILD=433;
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 {const b=$('#buildNumber');if(b)b.textContent='رقم النسخة · Build '+MF_BUILD}
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -744,7 +744,7 @@ function scheduleToolsWarm(){
   const lv=LEVELS.includes(state.placement)?state.placement:'A1';
   const files=[...MF_CORE_FILES[lv],'data/conv418.js','data/conv419.js','data/conv209.js',MF_LAZY['deep'+lv],MF_LAZY.rc,MF_LAZY.exam78];
   let i=0;const step=()=>{if(i>=files.length)return;fetch(files[i++]+'?v='+MF_BUILD).then(r=>r.arrayBuffer()).catch(()=>{}).finally(()=>setTimeout(step,250))};
-  const io=new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting)){io.disconnect();if('requestIdleCallback' in window)requestIdleCallback(step,{timeout:4000});else setTimeout(step,1200)}},{rootMargin:'400px 0px'});io.observe(grid);return}
+  const io=new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting)){io.disconnect();setTimeout(()=>{if('requestIdleCallback' in window)requestIdleCallback(step,{timeout:8000});else step()},6000)}},{rootMargin:'400px 0px'});io.observe(grid);return} /* Stage433: cache-warm after homepage settles, never compete with first paint/TBT */
  if('IntersectionObserver' in window){
   const io=new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting)){io.disconnect();kick()}},
    {rootMargin:'700px 0px'});io.observe(grid)}
@@ -6672,7 +6672,7 @@ if(navigator.getInstalledRelatedApps)Promise.race([
  if(apps&&apps.length){_installMarkDone();_installHide(0)}
  else{if(apps)_installClearDone(); /* checked: not installed anymore */
   setTimeout(_installShow,300)}}).catch(()=>{_installChecked=true;setTimeout(_installShow,300)});
-setTimeout(_installShow,1400);
+setTimeout(_installShow,3200); /* Stage433: install prompt after first paint settles */
 
 /* Stage 53: idle preload capped to ~155KB small files (see idlePreload);
    data loads on demand per route. SW registers after load, off the
@@ -6697,7 +6697,7 @@ setTimeout(_installShow,1400);
  /* Stage 230: register now, not on idle — beforeinstallprompt only
     fires once a SW with a fetch handler controls the page, and the
     install banner tap used to arrive before that. */
- if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',reg,{once:true});else reg()};
+ if(document.readyState==='complete')setTimeout(reg,800);else addEventListener('load',()=>setTimeout(reg,800),{once:true})}; /* Stage433: SW precache after load, off critical path */
 
 /* ===== Stage 1: premium home, motion, sample lesson A1-1 ===== */
 function applySampleLesson(){try{const u=D.A1.units[0];
@@ -7298,7 +7298,7 @@ function viewCafe(cat,level){
  const en=siteLang==='en';
  const cur=CAFE_CATS.some(c=>c[0]===cat)?cat:'all';
  const lv=CAFE_LEVELS.includes(level)?level:'all';
- const catOrder={conv:0,pod:1,story:2,phrase:3};const list=cafeVideos().map((v,i)=>[v,i]).filter(x=>(cur==='all'||x[0][3]===cur)&&cafeLevelMatch(x[0],lv)).sort((a,b)=>CAFE_LEVELS.indexOf(a[0][4].split('–')[0])-CAFE_LEVELS.indexOf(b[0][4].split('–')[0])||catOrder[a[0][3]]-catOrder[b[0][3]]||a[1]-b[1]).map(x=>x[0]);let shown=24,current=list;
+ const catOrder={conv:0,pod:1,story:2,phrase:3};const list=cafeVideos().map((v,i)=>[v,i]).filter(x=>(cur==='all'||x[0][3]===cur)&&cafeLevelMatch(x[0],lv)).sort((a,b)=>CAFE_LEVELS.indexOf(a[0][4].split('–')[0])-CAFE_LEVELS.indexOf(b[0][4].split('–')[0])||catOrder[a[0][3]]-catOrder[b[0][3]]||a[1]-b[1]).map(x=>x[0]);let shown=12,current=list; /* Stage433: 12 first cards, lighter first paint */
  const href=(c,l)=>'#/cafe'+(c==='all'&&l==='all'?'':'/'+c+(l==='all'?'':'/'+l));
  const grouped=items=>{if(lv!=='all')return `<section class="cafe-grid">${items.map((v,i)=>cafeCard(v,en,i)).join('')}</section>`;
   return CAFE_LEVELS.map(L=>{const g=items.filter(v=>cafeLevelMatch(v,L)&&v[4].split('–')[0]===L);return g.length?`<h3 class="cafe-level" dir="ltr">${L} <span>${g.length} ${en?'videos':'فيديو'}</span></h3><section class="cafe-grid">${g.map((v,i)=>cafeCard(v,en,i)).join('')}</section>`:''}).join('')};
@@ -7331,7 +7331,7 @@ function viewCafe(cat,level){
   wrap.append(fr);btn.replaceWith(wrap);wrap.scrollIntoView({behavior:'auto',block:'nearest'})};
  $('#cafeList').addEventListener('click',e=>{const b=e.target.closest('[data-cafe]');if(b)play(cafeVideos().find(x=>x[0]===b.dataset.cafe),b)});
  $('#cafeQ').addEventListener('input',e=>{const q=e.target.value.trim().toLowerCase();
-  current=list.filter(v=>!q||(v[1]+' '+v[2]+' '+v[4]).toLowerCase().includes(q));shown=24;render()})}
+  current=list.filter(v=>!q||(v[1]+' '+v[2]+' '+v[4]).toLowerCase().includes(q));shown=12;render()})}
 function cafeCard(v,en,idx){
  return `<article class="cafe-card"><button type="button" class="cafe-thumb" data-cafe="${v[0]}" aria-label="${en?'Play':'شغّل'} ${esc(en?v[2]:v[1])}">
   <img src="https://i.ytimg.com/vi/${v[0]}/mqdefault.jpg" alt="" loading="${idx<2?'eager':'lazy'}" decoding="async" width="320" height="180" fetchpriority="${idx<2?'high':'low'}" referrerpolicy="no-referrer">

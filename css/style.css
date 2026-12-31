@@ -2473,7 +2473,7 @@ html[lang=en] .tool-cta-arrow{transform:scaleX(-1)}
 .cafe-hero h2{margin:.35rem 0}.cafe-count{color:#f5c86b;font-weight:700}
 .cafe-pills{margin:.4rem 0}.cafe-search input{width:100%;min-height:48px;border-radius:14px;border:1px solid var(--line);background:var(--surface);color:var(--text);padding:.6rem 1rem;font:inherit;box-sizing:border-box}
 .cafe-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:1rem;margin-top:1rem}
-.cafe-card{background:var(--surface);border:1px solid var(--line);border-radius:18px;overflow:hidden}
+.cafe-card{background:var(--surface);border:1px solid var(--line);border-radius:18px;overflow:hidden;content-visibility:auto;contain-intrinsic-size:auto 280px} /* Stage433: off-screen cafe cards skip rendering */
 .cafe-card h3{margin:.7rem .9rem .2rem;font-size:1.02rem}.cafe-card p{margin:0 .9rem .9rem;color:var(--muted)}
 .cafe-thumb{position:relative;display:block;width:100%;padding:0;border:0;background:#000;cursor:pointer}
 .cafe-thumb img{width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;display:block}
