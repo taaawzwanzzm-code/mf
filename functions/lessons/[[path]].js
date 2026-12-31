@@ -169,7 +169,7 @@ export async function onRequest(context) {
     try { unit = applyOverride(unit, parseParts(await partRes.text())[`${level}-${id}`]); } catch { /* base unit still renders */ }
   }
   if (level === "A1" && id === 1) unit.titleAr = "في المقهى: الأكل والشرب"; // applySampleLesson title in app.js
-  const canonical = `https://mf-french.pages.dev/lessons/${lc}/${id}/`;
+  const canonical = `https://mafrench-online.pages.dev/lessons/${lc}/${id}/`;
   const title = `درس الفرنسية ${level} ${id}: ${unit.titleAr} | Mafrench-Online`;
   const descFull = unit.objective || `درس ${unit.titleAr} في مستوى ${level} بالعربية مع المفردات والقواعد والأمثلة.`;
   const desc = descFull.length <= 160 ? descFull : descFull.slice(0, 159).replace(/\s+\S*$/, "") + "…";
@@ -182,10 +182,10 @@ export async function onRequest(context) {
   const next = id < 12 ? `<a href="/lessons/${lc}/${id + 1}/">الدرس التالي</a>`
     : li < LEVELS.length - 1 ? `<a href="/lessons/${LEVELS[li + 1].toLowerCase()}/1/">الدرس التالي (${LEVELS[li + 1]} 1)</a>` : "";
   const ld = { "@context": "https://schema.org", "@graph": [
-    { "@type": "LearningResource", "@id": canonical + "#lesson", name: title, description: desc, url: canonical, inLanguage: ["ar", "fr"], educationalLevel: level, isPartOf: { "@id": "https://mf-french.pages.dev/#course" }, provider: { "@id": "https://mf-french.pages.dev/#author" }, breadcrumb: { "@id": canonical + "#breadcrumb" } },
+    { "@type": "LearningResource", "@id": canonical + "#lesson", name: title, description: desc, url: canonical, inLanguage: ["ar", "fr"], educationalLevel: level, isPartOf: { "@id": "https://mafrench-online.pages.dev/#course" }, provider: { "@id": "https://mafrench-online.pages.dev/#author" }, breadcrumb: { "@id": canonical + "#breadcrumb" } },
     { "@type": "BreadcrumbList", "@id": canonical + "#breadcrumb", itemListElement: [
-      { "@type": "ListItem", position: 1, name: "Mafrench-Online — تعلم الفرنسية", item: "https://mf-french.pages.dev/" },
-      { "@type": "ListItem", position: 2, name: `مستوى ${level}`, item: `https://mf-french.pages.dev/learn-french-${lc}/` },
+      { "@type": "ListItem", position: 1, name: "Mafrench-Online — تعلم الفرنسية", item: "https://mafrench-online.pages.dev/" },
+      { "@type": "ListItem", position: 2, name: `مستوى ${level}`, item: `https://mafrench-online.pages.dev/learn-french-${lc}/` },
       { "@type": "ListItem", position: 3, name: title, item: canonical } ] } ] };
   const body = `<!doctype html><html lang="ar" dir="rtl" data-theme="light"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
@@ -196,10 +196,10 @@ export async function onRequest(context) {
 <link rel="canonical" href="${canonical}"><link rel="alternate" hreflang="ar" href="${canonical}"><link rel="alternate" hreflang="x-default" href="${canonical}"><link rel="icon" href="/mf-favicon.png" type="image/png"><link rel="apple-touch-icon" href="/mf-icon-180.png">
 <meta property="og:type" content="article"><meta property="og:site_name" content="Mafrench-Online — تعلم الفرنسية">
 <meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(desc)}">
-<meta property="og:url" content="${canonical}"><meta property="og:image" content="https://mf-french.pages.dev/assets/og-image.jpg">
+<meta property="og:url" content="${canonical}"><meta property="og:image" content="https://mafrench-online.pages.dev/assets/og-image.jpg?v=390">
 <meta property="og:image:type" content="image/jpeg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="برج إيفل في باريس"><meta property="og:locale" content="ar_EG">
 <meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="${esc(title)}">
-<meta name="twitter:description" content="${esc(desc)}"><meta name="twitter:image" content="https://mf-french.pages.dev/assets/og-image.jpg"><meta name="twitter:image:alt" content="برج إيفل في باريس، رمز تعلم اللغة الفرنسية">
+<meta name="twitter:description" content="${esc(desc)}"><meta name="twitter:image" content="https://mafrench-online.pages.dev/assets/og-image.jpg?v=390"><meta name="twitter:image:alt" content="برج إيفل في باريس، رمز تعلم اللغة الفرنسية">
 <script type="application/ld+json">${JSON.stringify(ld).replace(/</g, "\\u003c").replace(/\u2028/g, "\\u2028").replace(/\u2029/g, "\\u2029")}</script>
 <style>${STYLE}</style>
 ${themeScript(build)}

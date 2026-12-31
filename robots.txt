@@ -2,4 +2,4 @@ User-agent: *
 Allow: /
 Disallow: /__/
 
-Sitemap: https://mf-french.pages.dev/sitemap.xml
+Sitemap: https://mafrench-online.pages.dev/sitemap.xml
