@@ -6912,8 +6912,7 @@ function _installHide(snoozeDays){document.documentElement.classList.remove('ins
  if(snoozeDays){try{localStorage.setItem('mf.installPromptSnooze2',String(Date.now()+snoozeDays*864e5))}catch(e){}}
  setTimeout(()=>{if(_installEl){_installEl.remove();_installEl=null}},450)}
 function _installCanShow(){if(!_installChecked)return false; /* Stage394 owner order: once per entry/session, never repeat while browsing (incl. update reloads) */
- if(!_installTouchDevice())return false; /* Stage394: phone/tablet only, never desktop */
- try{if(localStorage.getItem('mf.installOnceDone')==='1'||sessionStorage.getItem('mf.installShownSession')==='1')return false}catch(e){}
+ try{if(sessionStorage.getItem('mf.installShownSession')==='1')return false;if(!_installTouchDevice()&&localStorage.getItem('mf.installDesktopOnce')==='1')return false}catch(e){} /* Stage395: phone/tablet every entry once; desktop once only */
  if(_installStandalone()){_installMarkDone();document.documentElement.classList.remove('install-expected');return false}
  try{if(localStorage.getItem('mf.installPromptDone2')==='1'){document.documentElement.classList.remove('install-expected');return false}}catch(e){}
  try{if(!_installTouchDevice()&&+localStorage.getItem('mf.installPromptSnooze2')>Date.now()){document.documentElement.classList.remove('install-expected');return false}}catch(e){} /* desktop once */
@@ -6949,7 +6948,7 @@ function _installWaitEvent(ms){if(_installEvent)return Promise.resolve(_installE
 function _installShow(){if(_installShown||_installEl||!_installCanShow())return;
  if(document.hidden||examLock||($('#loginModal')&&!$('#loginModal').hidden)){setTimeout(_installShow,2500);return}
  /* Stage332: big prompt back at the TOP as before (owner order, reversing Stage330). */
- _installShown=true;try{sessionStorage.setItem('mf.installShownSession','1');localStorage.setItem('mf.installOnceDone','1')}catch(e){} /* once only; dismiss = never again */
+ _installShown=true;try{sessionStorage.setItem('mf.installShownSession','1');if(!_installTouchDevice())localStorage.setItem('mf.installDesktopOnce','1')}catch(e){}
  const touch=_installTouchDevice();
  const el=document.createElement('aside');el.className='install-prompt';el.id='installPrompt';
  el.setAttribute('role','complementary');el.setAttribute('aria-label','تثبيت Mafrench-Online على الشاشة');
@@ -6965,7 +6964,7 @@ function _installShow(){if(_installShown||_installEl||!_installCanShow())return;
  document.body.appendChild(el);_installEl=el;
  requestAnimationFrame(()=>requestAnimationFrame(()=>el.classList.add('show')));
  const go=el.querySelector('.install-go');
- const snooze=()=>{try{localStorage.setItem('mf.installOnceDone','1')}catch(e){}_installHide(0)}; /* dismiss: never again */
+ const snooze=()=>_installHide(0); /* dismiss: this entry only on phone/tablet */
  el.querySelector('.install-close').onclick=snooze;
  el.querySelector('.install-later').onclick=snooze;
  el.addEventListener('keydown',e=>{if(e.key==='Escape'){e.preventDefault();snooze()}});

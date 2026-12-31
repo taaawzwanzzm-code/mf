@@ -2422,47 +2422,6 @@ main{transition:padding-top .38s var(--ease)}
 html.install-expected[data-route=home] main{padding-top:clamp(1.1rem,3vw,2.2rem)}
 @media(prefers-reduced-motion:reduce){main{transition:none}}
 
-/* Stage387 dictionary under welcome */
-.home-dict{margin:1rem 0 0;background:var(--surface);border:1px solid var(--line);border-radius:20px;box-shadow:var(--shadow);padding:1rem 1.1rem 1.05rem}
-.home-dict-head{display:flex;align-items:center;gap:.7rem}
-.home-dict-icon{flex:none;width:42px;height:42px;display:grid;place-items:center;border-radius:13px;background:linear-gradient(150deg,#123a7d,#0a1e46);color:#f3c96b;box-shadow:0 8px 20px rgb(10 30 70/.28)}
-.home-dict-icon .icon{width:23px;height:23px}
-.home-dict-titles{flex:1;min-width:0}
-.home-dict-titles h2{margin:0;font-size:1.18rem;line-height:1.35}
-.home-dict-titles p{margin:.05rem 0 0;color:var(--muted);font-size:.88rem;line-height:1.5}
-.home-dict-full{flex:none;font-weight:800;font-size:.88rem;color:var(--link);text-decoration:none;padding:.45rem .2rem}
-.home-dict-full:hover{text-decoration:underline}
-.home-dict-pair{display:flex;align-items:center;gap:.6rem;margin:.85rem 0 .65rem;background:var(--surface-2);border:1px solid var(--line);border-radius:999px;padding:.32rem}
-.home-dict-lang{flex:1;text-align:center;font-weight:900;font-size:.95rem;padding:.42rem .3rem;border-radius:999px;background:var(--surface);box-shadow:0 1px 4px rgb(11 30 75/.10)}
-.home-dict-swap{flex:none;width:42px;height:42px;border:0;border-radius:50%;display:grid;place-items:center;background:linear-gradient(150deg,#e8b93e,#c98f16);color:#241a02;cursor:pointer;box-shadow:0 6px 16px rgb(201 143 22/.35);transition:transform .25s var(--ease)}
-.home-dict-swap .icon{width:20px;height:20px}
-.home-dict-swap:hover{transform:rotate(180deg)}
-.home-dict-swap:active{transform:rotate(180deg) scale(.93)}
-.home-dict-form{display:flex;align-items:center;gap:.5rem;border:2px solid var(--line);border-radius:16px;padding:.32rem .32rem .32rem .8rem;background:var(--surface);transition:border-color .18s,box-shadow .18s}
-html[dir="ltr"] .home-dict-form{padding:.32rem .8rem .32rem .32rem}
-.home-dict-form:focus-within{border-color:var(--gold-bright);box-shadow:0 0 0 4px rgb(217 119 6/.16)}
-.home-dict-search-icon{flex:none;display:grid;place-items:center;color:var(--muted)}
-.home-dict-search-icon .icon{width:21px;height:21px}
-.home-dict-form input{flex:1;min-width:0;border:0!important;outline:0;background:transparent;color:var(--ink);font:inherit;font-size:1.02rem;padding:.55rem .1rem;box-shadow:none!important}
-.home-dict-go{flex:none;border:0;border-radius:12px;padding:.62rem 1.25rem;background:linear-gradient(150deg,#1d4ed8,#123a7d);color:#fff;font:inherit;font-weight:900;cursor:pointer;min-height:44px}
-.home-dict-go:active{transform:scale(.97)}
-.home-dict-examples{display:flex;flex-wrap:wrap;gap:.45rem;margin-top:.65rem}
-.home-dict-out:empty{display:none}
-.home-dict-out{margin-top:.8rem;display:grid;gap:.55rem}
-.home-dict-note{margin:.2rem 0;color:var(--muted)}
-.home-dict-row{display:grid;grid-template-columns:1fr auto;gap:.15rem .8rem;align-items:center;border:1px solid var(--line);border-radius:15px;padding:.7rem .9rem;background:var(--surface-2)}
-.home-dict-word{display:flex;align-items:center;flex-wrap:wrap;gap:.45rem;min-width:0}
-.home-dict-word .fr{font-size:1.14rem;font-weight:900;color:var(--ink)}
-.home-dict-gender{font-size:.8rem;font-weight:800;color:var(--gold);background:rgb(217 119 6/.12);border-radius:999px;padding:.12rem .55rem}
-.home-dict-ipa{color:var(--muted);font-size:.92rem}
-.home-dict-meaning{grid-column:1;margin:0;font-size:1rem;line-height:1.65;color:var(--ink);overflow-wrap:anywhere}
-.home-dict-audio{grid-column:2;grid-row:1/span 2}
-.home-dict-more{margin:.15rem 0 0;text-align:center}
-.home-dict-more a{font-weight:800;color:var(--link);text-decoration:none}
-.home-dict-more a:hover{text-decoration:underline}
-@media(max-width:560px){.home-dict{padding:.9rem .85rem .95rem;border-radius:18px}.home-dict-full{display:none}.home-dict-go{padding:.62rem .95rem}.home-dict-titles p{font-size:.83rem}}
-@media(prefers-reduced-motion:reduce){.home-dict-swap{transition:none}}
-
 /* Stage391: header logo only (no site-name text), settings gear always on screen */
 .topbar .brand-text{display:none!important}
 .topbar .brand{flex:none}
@@ -2487,3 +2446,23 @@ html[dir="ltr"] .phero-in::before{transform-origin:left}
 @keyframes mf-hero-sweep{0%,55%{transform:translateX(120%)}85%,100%{transform:translateX(-120%)}}
 @media(max-width:700px){.phero-in::before{inset-inline-start:1.05rem;top:1.15rem}}
 @media(prefers-reduced-motion:reduce){.phero h1,.phero-sub,.phero-in::before,.phero-brand,.phero::after{animation:none}.phero-brand{background:none;color:#f3c96b}}
+
+/* Stage395: stronger welcome motion — ready animated-hero template pattern
+   (Animate.css fadeInUp/zoomIn + Ken Burns hero, MIT patterns adapted,
+   transform/opacity/filter only, no library shipped). */
+.phero{box-shadow:0 24px 60px rgb(5 12 32/.35),inset 0 0 0 1px rgb(243 201 107/.35);animation:mf-hero-glow 5s ease-in-out infinite}
+.phero-img{animation:mf-hero-zoom 14s cubic-bezier(.2,.8,.2,1) infinite alternate}
+.phero::before{content:"Bonjour  •  Merci  •  Paris";position:absolute;z-index:1;top:1rem;inset-inline-end:1rem;direction:ltr;padding:.45rem .85rem;border-radius:999px;color:#fff;font-weight:800;font-size:.85rem;letter-spacing:.04em;background:rgb(10 30 70/.42);border:1px solid rgb(255 255 255/.35);backdrop-filter:blur(8px);animation:mf-hero-float 4.5s ease-in-out infinite}
+.phero-in{background:linear-gradient(135deg,rgb(5 12 32/.55),rgb(5 12 32/.18));border:1px solid rgb(255 255 255/.16);border-radius:22px;backdrop-filter:blur(6px);margin:clamp(.8rem,2.5vw,1.6rem);animation:mf-hero-panel 1s cubic-bezier(.16,1,.3,1) both}
+.phero-in::before{width:110px;height:5px;animation-duration:1.1s}
+.phero h1{animation:mf-hero-title 1.05s cubic-bezier(.16,1,.3,1) .12s both;text-shadow:0 4px 24px rgb(0 0 0/.45)}
+.phero-sub{animation:mf-hero-title 1.05s cubic-bezier(.16,1,.3,1) .34s both}
+.phero-brand{animation-duration:3.2s}
+.phero::after{background:linear-gradient(115deg,transparent 30%,rgb(255 243 207/.28) 50%,transparent 70%);animation-duration:4.5s}
+@keyframes mf-hero-zoom{from{transform:scale(1.02) translateY(0)}to{transform:scale(1.14) translateY(-14px)}}
+@keyframes mf-hero-panel{from{opacity:0;transform:translateY(34px) scale(.97)}to{opacity:1;transform:none}}
+@keyframes mf-hero-title{from{opacity:0;transform:translateY(26px);filter:blur(6px)}to{opacity:1;transform:none;filter:none}}
+@keyframes mf-hero-float{0%,100%{transform:translateY(0)}50%{transform:translateY(-9px)}}
+@keyframes mf-hero-glow{0%,100%{box-shadow:0 24px 60px rgb(5 12 32/.35),inset 0 0 0 1px rgb(243 201 107/.30)}50%{box-shadow:0 28px 70px rgb(5 12 32/.45),inset 0 0 0 1px rgb(243 201 107/.65)}}
+@media(max-width:700px){.phero::before{font-size:.75rem;top:.7rem;inset-inline-end:.7rem}.phero-in{margin:.7rem}}
+@media(prefers-reduced-motion:reduce){.phero,.phero-img,.phero::before,.phero-in,.phero h1,.phero-sub{animation:none}}
