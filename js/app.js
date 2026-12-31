@@ -1,5 +1,5 @@
 'use strict';
-const MF_BUILD=379;
+const MF_BUILD=380;
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 {const b=$('#buildNumber');if(b)b.textContent='رقم النسخة · Build '+MF_BUILD}
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -8301,10 +8301,10 @@ function viewHome(){const done=Object.keys(state.done).length;const due=srsDueCo
    <div class="hero-cta"><a class="btn gold big" href="#/library">ادخل المكتبة</a></div>
   </div>
  </section>
- <a class="story-small reveal" href="/games/story/index.html" aria-label="ادخل لعبة رحلة إلى باريس"><span class="story-small-logo">${icon('game')}</span><span class="story-small-name">رحلة إلى باريس</span></a>
  <section class="block cv">
   <h2 class="title big-title">${icon('blocks','section-icon')} كل اللي تحتاجه في مكان واحد</h2>
   <div class="tools bento-grid">
+   <a class="tool reveal story-tool" href="/games/story/index.html" aria-label="ادخل لعبة رحلة إلى باريس"><img class="story-tool-bg" src="games/story/assets/airport.webp" alt="" loading="lazy" decoding="async"><span class="tool-icon">${icon('game')}</span><h3>رحلة إلى باريس</h3><p>لعبة قصة · 6 مستويات من A1 إلى C1.</p><span class="text-link">ادخل اللعبة ←</span></a>
    ${[['#/pronunciation','مدرب النطق','نتيجتك بالنسبة المئوية، كلمة كلمة.','mic'],
       ['#/exams','امتحانات الأقسام','امتحان لكل مهارة في كل مستوى.','grad'],
       ['#/review','المراجعة الذكية','بطاقات ذكية.','refresh'],
