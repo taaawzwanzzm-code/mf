@@ -1,5 +1,5 @@
 'use strict';
-const MF_BUILD=378;
+const MF_BUILD=379;
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 {const b=$('#buildNumber');if(b)b.textContent='رقم النسخة · Build '+MF_BUILD}
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -8301,6 +8301,7 @@ function viewHome(){const done=Object.keys(state.done).length;const due=srsDueCo
    <div class="hero-cta"><a class="btn gold big" href="#/library">ادخل المكتبة</a></div>
   </div>
  </section>
+ <a class="story-small reveal" href="/games/story/index.html" aria-label="ادخل لعبة رحلة إلى باريس"><span class="story-small-logo">${icon('game')}</span><span class="story-small-name">رحلة إلى باريس</span></a>
  <section class="block cv">
   <h2 class="title big-title">${icon('blocks','section-icon')} كل اللي تحتاجه في مكان واحد</h2>
   <div class="tools bento-grid">
@@ -8309,9 +8310,8 @@ function viewHome(){const done=Object.keys(state.done).length;const due=srsDueCo
       ['#/review','المراجعة الذكية','بطاقات ذكية.','refresh'],
       ['#/conjugation','مدرب التصريف','30 فعلًا في 11 زمنًا بصوت مولّد.','repeat'],
       ['#/search','بحث وقاموس','دور واسمعها.','search'],
-      ['STORY','','لشغل الأحلام.',''],
       ['#/conversation','تدريب المحادثة','مواقف حقيقية خطوة بخطوة.','message']]
-     .map(t=>t[0]==='STORY'?`<a class="tool reveal story-tile" href="/games/story/index.html"><img class="story-tile-bg" src="games/story/assets/airport.webp" alt=""><span class="story-tile-shade"></span><img class="story-tile-hero" src="games/story/assets/mahmoud-surprised.webp" alt=""><span class="story-tile-body"><span class="story-cover-badge">${icon('game')} لعبة قصة · 6 مستويات</span><h3>رحلة إلى <span class="gold">باريس</span></h3><p>${t[2]}</p><span class="btn gold">▶ ادخل اللعبة</span></span></a>`:`<a class="tool reveal" href="${t[0]}"><span class="tool-icon">${icon(t[3])}</span><h3>${t[1]}</h3><p>${t[2]}</p><span class="text-link">افتح ←</span></a>`).join('')}
+     .map(t=>`<a class="tool reveal" href="${t[0]}"><span class="tool-icon">${icon(t[3])}</span><h3>${t[1]}</h3><p>${t[2]}</p><span class="text-link">افتح ←</span></a>`).join('')}
   </div></section>
 `;
  animateIn()}

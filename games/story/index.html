@@ -35,12 +35,18 @@ button{font-family:inherit;cursor:pointer}
 #map h1 .gold{color:#ffd66e}
 #map p{margin:0 4px 12px;color:#e8ecff;font-size:17px;line-height:1.6}
 .levels{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.lv{border:2px solid rgba(255,205,90,.85);background:rgba(9,14,36,.92);color:#fff;border-radius:19px;padding:12px 13px;text-align:right;font-size:16px;line-height:1.45;transition:transform .15s}
+.lv{position:relative;overflow:hidden;min-height:108px;border:2px solid rgba(255,205,90,.85);background:#0a1026;color:#fff;border-radius:19px;padding:0;text-align:right;font-size:16px;line-height:1.45;transition:transform .15s;box-shadow:0 14px 34px rgba(0,0,0,.45)}
 .lv:active{transform:scale(.97)}
-.lv b{color:#ffd66e;font-size:18px}
-.lv small{display:block;color:#c9d4ff;font-size:13px}
-.lv.locked{opacity:.45;border-color:#5a6796}
+.lv-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 35%}
+.lv-shade{position:absolute;inset:0;background:linear-gradient(to top,rgba(5,8,24,.95) 8%,rgba(5,8,24,.55) 55%,rgba(5,8,24,.08))}
+.lv-body{position:relative;z-index:2;display:block;padding:10px 12px}
+.lv-num{display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;border-radius:50%;background:linear-gradient(135deg,#ffd66e,#f5a623);color:#1e1608;font-size:15px;margin-bottom:22px}
+.lv b{display:block;color:#fff;font-size:19px;text-shadow:0 2px 12px rgba(0,0,0,.8)}
+.lv small{display:block;color:#ffe9a8;font-size:13px}
+.lv.locked{border-color:#5a6796}
+.lv.locked .lv-bg{filter:grayscale(.85) brightness(.55)}
 .lv .stars{color:#ffd66e;letter-spacing:2px}
+.lv-play{color:#ffd66e;font-size:14px}
 details{margin-top:10px;background:rgba(9,14,34,.92);border-radius:16px;padding:8px 14px;font-size:12.5px;line-height:1.75;max-height:32dvh;overflow:auto}
 details a{color:#ffd66e}
 .hidden{display:none!important}
@@ -66,4 +72,4 @@ details a{color:#ffd66e}
 <div class="row"><button class="listen" id="listen">🔊 اسمع الجملة</button><span id="msg"></span></div>
 <div id="choices"></div></div></div></div>
 <script src="assets/phaser.min.js"></script><script src="assets/ink-full.js"></script>
-<script src="assets/story.js?v=378"></script></body></html>
+<script src="assets/story.js?v=379"></script></body></html>

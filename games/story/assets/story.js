@@ -33,8 +33,8 @@ function showMap(){
  LEVELS.forEach(lv=>{
   const done=progress.levels[lv.n],locked=lv.n>progress.unlocked;
   const b=document.createElement('button');b.className='lv'+(locked?' locked':'');
-  b.innerHTML='<b>'+lv.n+'. '+esc(lv.title)+'</b> <small>'+lv.cefr+(locked?' · مقفول، خلّص اللي قبله':'')+'</small>'+
-   (done?'<span class="stars">'+'★'.repeat(done.stars)+'☆'.repeat(3-done.stars)+'</span>':'<small>'+(locked?'🔒':'▶ العب')+'</small>');
+  b.innerHTML='<img class="lv-bg" src="assets/'+lv.bg+'.webp" alt=""><span class="lv-shade"></span><span class="lv-body"><span class="lv-num">'+lv.n+'</span><b>'+esc(lv.title)+'</b><small>'+lv.cefr+(locked?' · مقفول، خلّص اللي قبله':'')+'</small>'+
+   (done?'<span class="stars">'+'★'.repeat(done.stars)+'☆'.repeat(3-done.stars)+'</span>':'<span class="lv-play">'+(locked?'🔒':'▶ العب')+'</span>')+'</span>';
   b.onclick=()=>{if(!locked)startLevel(lv)};
   grid.appendChild(b);
  });
