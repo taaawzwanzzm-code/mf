@@ -1,5 +1,5 @@
 'use strict';
-const MF_BUILD=389;
+const MF_BUILD=391;
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 {const b=$('#buildNumber');if(b)b.textContent='رقم النسخة · Build '+MF_BUILD}
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -6028,7 +6028,6 @@ function viewCredits(){main.innerHTML=`<div class="card narrow-card credits-card
  <tr><td>خط Cairo</td><td>Google Fonts</td><td>SIL Open Font License</td></tr>
  <tr><td>خطا Fraunces وInter</td><td>Google Fonts</td><td>SIL Open Font License</td></tr>
  <tr><td>صور باريس والمكتبة والمذاكرة</td><td>Unsplash (images.unsplash.com) — صور حقيقية لمصورين مستقلين</td><td>Unsplash License (استخدام مجاني)</td></tr>
- <tr><td>نمط واجهة القاموس الصغير في الصفحة الرئيسية (شريط لغتين وتبديل وبحث فوري وبطاقة نتيجة)</td><td>نمط قوالب تطبيقات قاموس مفتوحة المصدر، متكيّف مع هوية Mafrench-Online من غير نسخ كود — مثال مرجعي: <a href="https://github.com/Mechres/dictionary_app" target="_blank" rel="noopener">Mechres/dictionary_app</a></td><td>MIT (النمط المرجعي)</td></tr>
  <tr><td>الشعار والأيقونات</td><td>شعار أصلي للموقع، وأيقونات SVG مرسومة للموقع</td><td>أصلي</td></tr>
  </tbody></table><p class="muted">العناصر دي مستخدمة بتراخيصها المذكورة فوق. لا توجد واجهات برمجة مدفوعة؛ الخدمات الخارجية المجانية مذكورة فوق وفي صفحة الخصوصية.</p></div>`}
 function viewCulture(lv){const cur=LEVELS.includes(lv)?lv:(state.placement||'A1');
@@ -7730,7 +7729,6 @@ function viewHome(){const done=Object.keys(state.done).length;
    <p class="phero-sub">${enHome?'A complete curriculum based on the European CEFR framework.':'منهج كامل على إطار CEFR الأوروبي.'}</p>
   </div>
  </section>
- ${homeDictHTML()}
  <section class="block">
    <h2 class="title big-title">${icon('layers','section-icon')} المستويات من التمهيدي لحد C2</h2>
    <div class="level-grid home-levels">${prea1CardHTML()}${LEVELS.map(lv=>levelCardHTML(lv)).join('')}</div>

@@ -2418,8 +2418,8 @@ main>p>a[href="#/prea1"]{display:inline-flex;align-items:center;min-height:44px}
 .phero h1{line-height:1.55;overflow-wrap:break-word;text-wrap:balance;padding-top:.06em}
 .phero-sub{overflow-wrap:break-word}
 main{transition:padding-top .38s var(--ease)}
-html.install-expected[data-route=home] main{padding-top:80px}
-@media(max-width:560px){html.install-expected[data-route=home] main{padding-top:136px}}
+/* Stage391: no reserved gap above welcome (owner order); install prompt overlays top until dismissed */
+html.install-expected[data-route=home] main{padding-top:clamp(1.1rem,3vw,2.2rem)}
 @media(prefers-reduced-motion:reduce){main{transition:none}}
 
 /* Stage387 dictionary under welcome */
@@ -2462,3 +2462,10 @@ html[dir="ltr"] .home-dict-form{padding:.32rem .8rem .32rem .32rem}
 .home-dict-more a:hover{text-decoration:underline}
 @media(max-width:560px){.home-dict{padding:.9rem .85rem .95rem;border-radius:18px}.home-dict-full{display:none}.home-dict-go{padding:.62rem .95rem}.home-dict-titles p{font-size:.83rem}}
 @media(prefers-reduced-motion:reduce){.home-dict-swap{transition:none}}
+
+/* Stage391: header logo only (no site-name text), settings gear always on screen */
+.topbar .brand-text{display:none!important}
+.topbar .brand{flex:none}
+.top-actions{flex:none}
+.topbar .settings-gear-btn{display:grid!important;place-items:center;flex:none}
+@media(max-width:560px){.topbar{gap:.35rem}.top-actions{gap:.3rem;margin-inline-start:auto}.topbar .login-btn{padding:.42rem .7rem}}
