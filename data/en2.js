@@ -3701,3 +3701,12 @@ Object.assign(window.MF_EN2,{
 "مدخلًا فريدًا بأساسه بصوته، والباقي بيتبني من المكتبة والقراءة والممارسة": "unique entries by base form with audio, and the rest is built from the library, reading and practice",
 "نزلت عن حد 20% الأدنى لكل مهارة، رغم إن مجموعك": "fell below the 20% per-skill minimum, even though your total is",
 "هدف الكلمات التراكمي": "cumulative word target"});
+
+/* Stage438 UI copy */
+Object.assign(window.MF_EN2,{
+"أربع تدريبات تكمل بيها دروسك":"Four drills to round out your lessons",
+"قصص ومحادثات على مستواك":"Stories and conversations at your level",
+"عبّر بدقة في الدراسة والشغل، وافهم النصوص الصعبة والمعاني الضمنية من غير ما تضيع منك الفكرة.":"Express yourself precisely in study and work, and understand difficult texts and implied meanings without losing the thread.",
+"لسه مفيش نتيجة محفوظة. ابدأ بـ":"No saved result yet. Start with the ",
+"اختبار المستوى":"placement test",
+" أو اختبار وحدة، وأول نتيجة هتظهر هنا.":" or a unit test, and your first result will appear here."});

@@ -1,5 +1,5 @@
 'use strict';
-const MF_BUILD=437;
+const MF_BUILD=438;
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 {const b=$('#buildNumber');if(b)b.textContent='رقم النسخة · Build '+MF_BUILD}
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -603,7 +603,6 @@ refresh:'<path d="M21 12a9 9 0 1 1-2.6-6.4"/><path d="M21 3v6h-6"/>',
 blocks:'<rect x="3" y="3" width="8" height="8" rx="1.5"/><rect x="13" y="3" width="8" height="8" rx="1.5"/><rect x="3" y="13" width="8" height="8" rx="1.5"/><rect x="13" y="13" width="8" height="8" rx="1.5"/>',
 repeat:'<path d="M17 2l4 4-4 4"/><path d="M3 11v-1a4 4 0 0 1 4-4h14"/><path d="M7 22l-4-4 4-4"/><path d="M21 13v1a4 4 0 0 1-4 4H3"/>',
 mic:'<rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10a7 7 0 0 0 14 0"/><path d="M12 19v3"/>',
-game:'<rect x="2" y="7" width="20" height="11" rx="5"/><path d="M7 11v4M5 13h4"/><circle cx="16" cy="11.5" r=".8" fill="currentColor"/><circle cx="18.5" cy="14" r=".8" fill="currentColor"/>',
 chart:'<path d="M4 20V10M10 20V4M16 20v-8M22 20H2"/>',
 calendar:'<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/>',
 search:'<circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/>',
@@ -613,7 +612,6 @@ file:'<path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><pat
 check:'<path d="M4 12.5l5 5L20 6.5"/>',
 x:'<path d="M5 5l14 14M19 5L5 19"/>',
 trophy:'<path d="M8 21h8M12 17v4M7 4h10v6a5 5 0 0 1-10 0z"/><path d="M7 6H4a2 2 0 0 0 2 4h1M17 6h3a2 2 0 0 1-2 4h-1"/>',
-flame:'<path d="M12 22c4 0 7-2.9 7-7 0-3-2-5.5-3.5-7C14 6.5 13 5 13 2c-3 2-5 5-5 8-1-.5-1.7-1.3-2-2.5C4.7 9.3 5 11 5 15c0 4.1 3 7 7 7z"/>',
 star:'<path d="M12 3l2.7 5.6 6.1.8-4.5 4.3 1.1 6.1L12 16.9 6.6 19.8l1.1-6.1L3.2 9.4l6.1-.8z"/>',
 headphones:'<path d="M4 15v-2a8 8 0 0 1 16 0v2"/><rect x="3" y="14" width="4" height="7" rx="2"/><rect x="17" y="14" width="4" height="7" rx="2"/>',
 pen:'<path d="M17 3l4 4L8 20l-5 1 1-5z"/><path d="M15 5l4 4"/>',
@@ -639,14 +637,14 @@ sparkle:'<path d="M12 3.5 13.8 9l5.7 2-5.7 2L12 18.5 10.2 13 4.5 11l5.7-2z"/>',
 backpack:'<path d="M9 6V5a3 3 0 0 1 6 0v1"/><path d="M6 21a2 2 0 0 1-2-2V9a5 5 0 0 1 5-5h6a5 5 0 0 1 5 5v10a2 2 0 0 1-2 2z"/><path d="M8 21v-5a4 4 0 0 1 8 0v5"/><path d="M4 13H2.5M21.5 13H20"/>',
 notebook:'<path d="M7 3h12a1 1 0 0 1 1 1v16a1 1 0 0 1-1 1H7"/><path d="M7 3v18"/><path d="M4 7h3M4 12h3M4 17h3"/><path d="M11 8h6M11 12h6"/>',
 school:'<path d="M12 2v3"/><path d="M12 5h4l-1.5 1.5L16 8h-4"/><path d="M3 21h18"/><path d="M5 21V11l7-3 7 3v10"/><path d="M10 21v-5a2 2 0 0 1 4 0v5"/><path d="M7.5 12h.01M16.5 12h.01"/>',
-video:'<rect x="3" y="6" width="13" height="12" rx="2"/><path d="m16 10 5-3v10l-5-3"/>',
-send:'<path d="m3 11 18-8-8 18-2.5-7.5z"/><path d="m10.5 13.5 10.5-10.5"/>',
-ban:'<circle cx="12" cy="12" r="9"/><path d="m5.5 5.5 13 13"/>',
 flag:'<path d="M5 21V4"/><path d="M5 4h12l-2.5 4L17 12H5"/>',
 gear:'<path d="M12.00 2.40L13.87 2.58L14.95 4.89L16.28 5.60L18.79 5.21L19.98 6.67L19.11 9.05L19.55 10.50L21.60 12.00L21.42 13.87L19.11 14.95L18.40 16.28L18.79 18.79L17.33 19.98L14.95 19.11L13.50 19.55L12.00 21.60L10.13 21.42L9.05 19.11L7.72 18.40L5.21 18.79L4.02 17.33L4.89 14.95L4.45 13.50L2.40 12.00L2.58 10.13L4.89 9.05L5.60 7.72L5.21 5.21L6.67 4.02L9.05 4.89L10.50 4.45Z"/><circle cx="12" cy="12" r="3.1"/>',
+coffee:'<path d="M4 9h13v6a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5z"/><path d="M17 10h1.5a3.5 3.5 0 0 1 0 7H17"/><path d="M7.5 2.8c-.8 1 .8 1.7 0 2.7M11.5 2.8c-.8 1 .8 1.7 0 2.7"/><path d="M3 21h15"/>',
+read:'<path d="M12 6c-1.8-1.6-4.2-2.2-8-2.2v14c3.8 0 6.2.6 8 2.2 1.8-1.6 4.2-2.2 8-2.2v-14c-3.8 0-6.2.6-8 2.2z"/><path d="M12 6v14"/><path d="M7 8.5c1.2 0 2.2.2 3 .7M14 9.2c.8-.5 1.8-.7 3-.7"/>',
+grammar:'<path d="M8.5 3.5H7a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2h1.5"/><path d="M15.5 3.5H17a2 2 0 0 1 2 2v13a2 2 0 0 1-2 2h-1.5"/><path d="M9 9h6M9 12.5h4M9 16h5"/>',
 dome:'<path d="M12 3v2"/><path d="M12 5c3.5 2 5.5 4.5 5.5 8H6.5C6.5 9.5 8.5 7 12 5z"/><path d="M4 21h16"/><path d="M6 21v-8M18 21v-8"/><path d="M10 21v-4a2 2 0 0 1 4 0v4"/>' };
 const icon=(n,cls='')=>`<svg class="icon ${cls}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">${ICON_PATHS[n]||''}</svg>`;
-const NAV_ICONS={'#/home':'home','#/levels':'layers','#/placement':'target','#/grammar':'blocks','#/conjugation':'repeat','#/pronunciation':'mic','#/exams':'grad','#/sounds':'headphones','#/plan':'calendar','#/dashboard':'chart','#/culture':'globe','#/library':'book','#/curricula':'school','#/about':'info','#/privacy':'shield','#/credits':'file'};
+const NAV_ICONS={'#/home':'home','#/levels':'layers','#/placement':'target','#/grammar':'grammar','#/conjugation':'repeat','#/pronunciation':'mic','#/exams':'grad','#/sounds':'headphones','#/plan':'calendar','#/dashboard':'chart','#/culture':'globe','#/library':'book','#/curricula':'school','#/about':'info','#/privacy':'shield','#/credits':'file'};
 function decorateNav(){document.querySelectorAll('.nav a').forEach(a=>{const n=NAV_ICONS[a.getAttribute('href')];if(n&&!a.querySelector('.icon'))a.insertAdjacentHTML('afterbegin',icon(n,'nav-icon'))});
  const mb=$('#settingsBtn');if(mb&&!mb.querySelector('.icon'))mb.innerHTML=icon('gear')}
 
@@ -1228,7 +1226,7 @@ function rebalanceLongest(list,pool){
   return e.options?{...e,options:opts}:{...e,o:opts}})}
 const pickUnused=(pool,used,key)=>{const fresh=pool.filter(x=>!used.has(key(x)));const w=sample(fresh.length?fresh:pool,1)[0];if(w)used.add(key(w));return w};
 /* exercise engine */
-const SKILLS={vocab:['مفردات','book'],grammar:['قواعد','blocks'],listening:['استماع','headphones'],reading:['قراءة وفهم','read' in ICON_PATHS?'read':'book'],writing:['كتابة','pen'],speaking:['تحدث','mic'],mixed:['متنوعة','blocks']};
+const SKILLS={vocab:['مفردات','book'],grammar:['قواعد','grammar'],listening:['استماع','headphones'],reading:['قراءة وفهم','read' in ICON_PATHS?'read':'book'],writing:['كتابة','pen'],speaking:['تحدث','mic'],mixed:['متنوعة','blocks']};
 /* Stage 95: option order + listening transcript/audio live in JS-side
    registries, never in DOM attributes (data-j/data-doc/data-speak). */
 const _exReg=new Map();let _exSeq=0;
@@ -1404,14 +1402,14 @@ const LEVEL_META={
  A2:{icon:'compass',dur:'<bdi dir="ltr">250</bdi> ساعة تراكمية (تقدير Mafrench-Online) · هدف تقديري <bdi dir="ltr">2,000</bdi> كلمة',desc:'اتعامل في مواقف يومية بسيطة زي الشراء والسفر، واحكِ عن يومك وخططك بجمل بسيطة.'},
  B1:{icon:'users',dur:'<bdi dir="ltr">400</bdi> ساعة تراكمية (تقدير Mafrench-Online) · هدف تقديري <bdi dir="ltr">3,000</bdi> كلمة',desc:'افهم النقط الأساسية في كلام واضح عن موضوعات مألوفة، واحكِ تجاربك وعبّر عن رأيك بأسباب بسيطة.'},
  B2:{icon:'feather',dur:'<bdi dir="ltr">600</bdi> ساعة تراكمية (تقدير Mafrench-Online) · هدف تقديري <bdi dir="ltr">5,000</bdi> كلمة',desc:'افهم الأفكار الرئيسية في نصوص معقدة، وناقش واكتب نصًا واضحًا مفصلًا وادعم رأيك بحجج.'},
- C1:{icon:'grad',dur:'<bdi dir="ltr">800</bdi> ساعة تراكمية (تقدير Mafrench-Online) · هدف تقديري <bdi dir="ltr">8,000</bdi> كلمة',desc:'عبّر بدقة أكاديمية ومهنية، وافهم النصوص الصعبة بعمق.'},
+ C1:{icon:'grad',dur:'<bdi dir="ltr">800</bdi> ساعة تراكمية (تقدير Mafrench-Online) · هدف تقديري <bdi dir="ltr">8,000</bdi> كلمة',desc:'عبّر بدقة في الدراسة والشغل، وافهم النصوص الصعبة والمعاني الضمنية من غير ما تضيع منك الفكرة.'},
  C2:{icon:'crown',dur:'<bdi dir="ltr">1000–1200</bdi> ساعة تراكمية (تقدير Mafrench-Online) · هدف تقديري <bdi dir="ltr">10,000+</bdi> كلمة',desc:'افهم تقريبًا كل ما تسمعه وتقرأه، وعبّر بدقة وطلاقة عن فروق المعنى الدقيقة حتى في المواقف المعقدة.'}};
 const LEVEL_VOCAB={A1:1050,A2:1166,B1:1083,B2:2090,C1:3731,C2:2288};
 function segProgressHTML(lv){const done=D[lv].units.filter(u=>state.done[lv+'-'+u.id]).length;
  return `<div class="lc-progress"><div class="seg-progress" role="progressbar" aria-label="تقدم مستوى ${lv}: ${done} من 12 وحدة" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${levelProgress(lv)}">${D[lv].units.map(u=>`<i class="${state.done[lv+'-'+u.id]?'on':''}"></i>`).join('')}</div><span class="lc-pct">${levelProgress(lv)}%</span></div>`}
 function levelCardHTML(lv,opts={}){const L=D[lv],m=LEVEL_META[lv],pc=levelProgress(lv);
  const first=L.units.find(u=>!state.done[lv+'-'+u.id]);
- return `<article class="level-card" style="--c:${L.color}">
+ return `<article class="level-card${lv==='C2'?' lc-capstone':''}" style="--c:${L.color}">
   <div class="lc-head"><span class="lc-icon" aria-hidden="true">${icon(m.icon)}</span>
    <div class="lc-titles"><h3><span class="lc-code" lang="fr">${lv}</span> ${L.nameAr}</h3>
    <p class="lc-fr fr" lang="fr">${esc(L.nameFr)}</p></div></div>
@@ -1493,7 +1491,7 @@ function viewLevel(lv){const L=D[lv];if(!L)return view404();
   <p class="muted">كل حاجة لوحدها: الوحدات بالترتيب، وبعدين الكلمات لوحدها، والقواعد لوحدها، والصوتيات لوحدها، والنصوص لوحدها.</p>
   ${sec('الوحدات بالترتيب','layers','12 وحدة من 1 لحد 12، امشِ عليها بالترتيب',unitRows,true)}
   ${sec('الكلمات','type','كلمات كل وحدة لوحدها بصوتها ومعناها',vocabRows,false)}
-  ${sec('القواعد','blocks','قاعدة كل وحدة لوحدها بشرحها وأمثلتها',grammarRows,false)}
+  ${sec('القواعد','grammar','قاعدة كل وحدة لوحدها بشرحها وأمثلتها',grammarRows,false)}
   ${sec('الصوتيات والاستماع','headphones','حوار كل وحدة بصوته — اسمع وكرر',audioRows,false)}
   ${sec('النصوص والقراءة','notebook','نص قراءة كل وحدة بصوته وترجمته',textRows,false)}
   <div class="lvl-exam" style="--c:${L.color}">
@@ -1515,7 +1513,7 @@ function viewLevel(lv){const L=D[lv];if(!L)return view404();
  ${(state.certificates||{})[lv]?`<section class="card">${certificateHTML(lv,state.certificates[lv].pct)}</section>`:''}
  <section class="block"><h3 class="title">${icon('target','section-icon')} تدريب ومكتبة مستوى ${lv}</h3>
  <div class="tools bento-grid">
-  <a class="tool" href="#/foundation/${lv}"><span class="tool-icon">${icon('blocks')}</span><h3>${lv==='A1'?'البداية الصح + إكمال قواعد':'إكمال قواعد ومحادثة'} ${lv}</h3><p>${lv==='A1'?'الحروف والأرقام والتحية والتعارف والأسرة، وقواعد A1 الناقصة و5 قواعد إكمال إضافية ومحادثة أول لقاء — ابدأ من هنا قبل الوحدة 1.':'القواعد اللي كانت ناقصة في المستوى ده و5 قواعد إكمال إضافية بشرح وأمثلة بصوتها واختبارات، ومحادثة موقف كاملة بصوتين.'}</p><span class="text-link">افتح الإكمال ←</span></a>
+  <a class="tool" href="#/foundation/${lv}"><span class="tool-icon">${icon('grammar')}</span><h3>${lv==='A1'?'البداية الصح + إكمال قواعد':'إكمال قواعد ومحادثة'} ${lv}</h3><p>${lv==='A1'?'الحروف والأرقام والتحية والتعارف والأسرة، وقواعد A1 الناقصة و5 قواعد إكمال إضافية ومحادثة أول لقاء — ابدأ من هنا قبل الوحدة 1.':'القواعد اللي كانت ناقصة في المستوى ده و5 قواعد إكمال إضافية بشرح وأمثلة بصوتها واختبارات، ومحادثة موقف كاملة بصوتين.'}</p><span class="text-link">افتح الإكمال ←</span></a>
   <a class="tool exam-card" href="#/practice/${lv}"><span class="tool-icon">${icon('target')}</span><h3>تدريب مكثف ${lv}</h3><p>60 تدريب قواعد ومفردات و9 مهام كتابة بنماذج و9 مهام تحدث بعبارات بصوتها المولّد.</p><span class="text-link">ابدأ التدريب ←</span></a>
   <a class="tool" href="#/exams/${lv}"><span class="tool-icon">${icon('grad')}</span><h3>امتحانات أقسام ${lv}</h3><p>امتحان مستقل للمفردات والقواعد والاستماع والقراءة والتصريف والنطق، وشامل مصغر — أسئلة متغيرة بالسحب العشوائي ونتيجة محفوظة لكل قسم.</p><span class="text-link">افتح الامتحانات ←</span></a>
   <a class="tool" href="#/library/${lv}"><span class="tool-icon">${icon('book')}</span><h3>رف مكتبة ${lv}</h3><p>قصص ومحادثات ونصوص قراءة على مستواك، مترجمة وبصوت مولّد وأسئلة فهم.</p><span class="text-link">ادخل الرف ←</span></a>
@@ -1671,7 +1669,7 @@ function viewLesson(lv,id,stepId){const L=D[lv],u=L?.units.find(x=>x.id===+id);
    <p class="vocab-ar">${esc(w.ar)}</p>${ve?`<p class="vocab-ex fr" lang="fr">${esc(ve.ex)}</p><p class="vocab-exar muted">${esc(ve.exAr)}</p>`:''}
    <div class="vocab-audio"><span class="va-label">الكلمة</span>${speakBtn(w.base,w.audio)}${ve?`<span class="va-label">الجملة</span>${speakBtn(ve.ex,ve.exAudio)}`:''}</div></article>`}).join('')}
    </div>`]);
- steps.push([`القاعدة: ${escAr(g.titleAr)}`,'blocks','step-grammar',
+ steps.push([`القاعدة: ${escAr(g.titleAr)}`,'grammar','step-grammar',
   `<p class="grammar-fr fr" lang="fr">${esc(g.title)}</p>
    <div class="grammar-part"><h3>١ · إمتى تستخدمها؟</h3><p>${escAr(g.when)}</p></div>
    <div class="grammar-part"><h3>٢ · التركيب</h3>
@@ -2579,7 +2577,7 @@ function viewExam(lv){if(!D[lv])return view404();
    new/different questions for section exams. */
 const SECTION_EXAMS={
  vocab:{name:'امتحان المفردات',icon:'book',n:20,desc:'20 سؤال من كلمات المستوى كلها، بأسئلة متغيرة بالسحب العشوائي.'},
- grammar:{name:'امتحان القواعد',icon:'blocks',n:20,desc:'20 سؤال من قواعد وحدات المستوى الاثنتاشر.'},
+ grammar:{name:'امتحان القواعد',icon:'grammar',n:20,desc:'20 سؤال من قواعد وحدات المستوى الاثنتاشر.'},
  listening:{name:'امتحان الاستماع',icon:'headphones',n:15,desc:'5 وثائق استماع، و3 أسئلة على كل وثيقة.'},
  reading:{name:'امتحان القراءة والفهم',icon:'file',n:15,desc:'3 نصوص بأسئلة فهم وصح/غلط مع التبرير.'},
  conjugation:{name:'امتحان التصريف',icon:'repeat',n:20,desc:'20 سؤال تصريف أفعال في الأزمنة المناسبة لمستواك.'},
@@ -3478,7 +3476,7 @@ function viewGrammar(){
   return extraRules(lv).filter(x=>{const k=normTitle(x.g.title);if(seen.has(k))return false;seen.add(k);return true})};
  const totalRules=LEVELS.reduce((n,lv)=>n+unitRules(lv).length+extraDedup(lv).length,0);
  const rules={};let ri=0;
- main.innerHTML=`<h2 class="title">${icon('blocks','section-icon')} مرجع القواعد</h2>
+ main.innerHTML=`<h2 class="title">${icon('grammar','section-icon')} مرجع القواعد</h2>
  <p class="muted">${totalRules} قاعدة مرتبة بالمستوى: قواعد الوحدات بترتيب ظهورها، وبعدها قواعد الإكمال اللي بتسد فجوات منهج CECRL في كل مستوى. أغلب القواعد بشرح وتركيب وأمثلة بصوتها وأخطاء شائعة عند العرب واختبار سريع. اختر مستواك أو ابحث، وافتح القاعدة اللي عايز تراجعها — ولو لسه بتتعلمها أول مرة، ادرسها جوه درسها أو صفحة إكمال مستواك بالترتيب.</p>
  <input id="gramQ" type="search" maxlength="80" placeholder="ابحث في القواعد بالفرنساوي أو العربي… (مثال: subjonctif أو الماضي)" aria-label="بحث في القواعد">
  <p class="muted" id="gramCount" aria-live="polite"></p>
@@ -5322,7 +5320,7 @@ function viewDashboard(){const done=Object.keys(state.done).length;
  <section class="block"><h3>تقدم المستويات</h3><div class="level-progress">${LEVELS.map(lv=>`<div class="level-progress-row"><a href="#/level/${lv}">${lv}</a><span class="progress" role="progressbar" aria-label="تقدم مستوى ${lv}" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${levelProgress(lv)}"><i style="width:${levelProgress(lv)}%"></i></span><strong>${levelProgress(lv)}%</strong></div>`).join('')}</div></section>
  <section class="block"><h3>${icon('file','section-icon')} نتائج اختباراتي</h3>
  ${scoreRows.length?`<ul class="score-list">${scoreRows.map(r=>`<li><a href="${r[2]}">${esc(r[0])}</a><strong>${r[1]}%</strong></li>`).join('')}</ul>`
-  :'<p class="muted">لسه مفيش نتائج — اعمل <a href="#/placement">اختبار المستوى</a> أو اختبار أي وحدة وهتظهر نتيجتك هنا.</p>'}
+  :'<p class="muted">لسه مفيش نتيجة محفوظة. ابدأ بـ<a href="#/placement">اختبار المستوى</a> أو اختبار وحدة، وأول نتيجة هتظهر هنا.</p>'}
  ${doneRows?`<h3>الوحدات المكتملة</h3><ul class="score-list">${doneRows}</ul>`:''}</section>
  <section class="block"><h3>${icon('pen','section-icon')} كتاباتي المحفوظة وخطة الدراسة</h3>
  <p>${Object.values(state.writing).filter(w=>w.text&&w.text.trim()).length} نص كتابة محفوظ على جهازك (في دروس الوحدات وامتحانات المستويات)، بيرجعلك لما تفتح نفس الدرس.
@@ -5882,15 +5880,15 @@ function viewPractice(lv){lv=LEVELS.includes(lv)?lv:(state.placement||'A1');
 function viewFoundation(lv){lv=LEVELS.includes(lv)?lv:(state.placement||'A1');
  const F=(window.MF_FOUND35||{})[lv];
  const pills=`<nav class="filter-pills lib-pills" aria-label="اختر المستوى">${LEVELS.map(l=>`<a class="btn small ${l===lv?'gold':'ghost'}" href="#/foundation/${l}" ${l===lv?'aria-current="page"':''}>${icon(LEVEL_META[l].icon)} ${l}</a>`).join('')}</nav>`;
- if(!F){main.innerHTML=`<h2 class="title">${icon('blocks','section-icon')} إكمال مستوى ${lv}</h2>${pills}<p class="muted" data-load-wait>المحتوى بيتحمل…</p>`;return}
+ if(!F){main.innerHTML=`<h2 class="title">${icon('grammar','section-icon')} إكمال مستوى ${lv}</h2>${pills}<p class="muted" data-load-wait>المحتوى بيتحمل…</p>`;return}
  const quizzes=F.grammar.map(g=>({q:`<span class="fr" lang="fr">${esc(g.quiz.q)}</span>`,options:g.quiz.o,answer:g.quiz.a,why:g.quiz.why,skill:'grammar',lv}));
  /* Stage 75 gap pack (+CEFR audit rule): 5 more CEFR rules per level, full when/form/
     examples/mistakes + 3 quizzes each (data/gram75.js). */
  const G75=((window.MF_GRAM75||{})[lv])||[];
  const g75Quizzes=G75.map(g=>g.quiz.map(q=>({q:`<span class="fr" lang="fr">${esc(q.q)}</span>`,options:q.o,answer:q.a,why:q.why,skill:'grammar',lv})));
- const g75HTML=(G75,g75Quizzes)=>G75.length?`<section class="block"><h3 class="title">${icon('blocks','section-icon')} قواعد إكمال إضافية (${G75.length})</h3>
+ const g75HTML=(G75,g75Quizzes)=>G75.length?`<section class="block"><h3 class="title">${icon('grammar','section-icon')} قواعد إكمال إضافية (${G75.length})</h3>
  <p class="muted">خمس قواعد إضافية للتعمق في منهج ${lv}، كل واحدة بإمتى تستخدمها وتركيبها وأمثلة بصوتها وأخطاء شائعة عند العرب و3 أسئلة اختبار.</p>
- ${G75.map((g,i)=>`<article class="card practice-task"><h3>${icon('blocks')} ${escAr(g.ta)} — <span class="fr" lang="fr">${esc(g.t)}</span></h3>
+ ${G75.map((g,i)=>`<article class="card practice-task"><h3>${icon('grammar')} ${escAr(g.ta)} — <span class="fr" lang="fr">${esc(g.t)}</span></h3>
   <div class="grammar-part"><h3>إمتى تستخدمها؟</h3><p>${escAr(g.when)}</p></div>
   <div class="grammar-part"><h3>التركيب</h3><p class="grammar-form">${esc(g.form)}</p></div>
   <div class="grammar-part"><h3>أمثلة</h3>
@@ -5901,12 +5899,12 @@ function viewFoundation(lv){lv=LEVELS.includes(lv)?lv:(state.placement||'A1');
   <div class="gram75-quiz" data-i="${i}">${g75Quizzes[i].map(exerciseHTML).join('')}</div>
   <div class="gram75-result" data-i="${i}"></div></div></article>`).join('')}
  </section>`:'';
- main.innerHTML=`<h2 class="title">${icon('blocks','section-icon')} ${lv==='A1'?'البداية الصح وإكمال':'إكمال قواعد ومحادثة'} مستوى ${lv}</h2>
+ main.innerHTML=`<h2 class="title">${icon('grammar','section-icon')} ${lv==='A1'?'البداية الصح وإكمال':'إكمال قواعد ومحادثة'} مستوى ${lv}</h2>
  <p class="muted">${lv==='A1'?'ابدأ من هنا قبل الوحدة 1: الحروف والأرقام والتحية والتعارف، وبعدين قواعد A1 اللي كانت ناقصة، ومحادثة أول لقاء بصوتين.':'القواعد اللي كانت ناقصة في '+lv+' على منهج CECRL، بشرح بسيط وأمثلة بصوتها المولّد واختبار لكل قاعدة، ومحادثة موقف كاملة بصوتين.'}</p>${pills}
  <section class="block"><h3 class="title">${icon('languages','section-icon')} ${esc(F.introTitle||'أساسيات المستوى')}</h3>
  <ul class="extra-list">${F.intro.map(x=>`<li class="extra-phrase"><div><span class="fr" lang="fr"><strong>${esc(x[0])}</strong></span><br><span class="muted">${esc(x[1])}</span></div>${speakBtn(x[0],'',x[0])}</li>`).join('')}</ul></section>
- <section class="block"><h3 class="title">${icon('blocks','section-icon')} قواعد الإكمال (${F.grammar.length})</h3>
- ${F.grammar.map((g,i)=>`<article class="card practice-task"><h3>${icon('blocks')} ${escAr(g.ta)} — <span class="fr" lang="fr">${esc(g.t)}</span></h3>
+ <section class="block"><h3 class="title">${icon('grammar','section-icon')} قواعد الإكمال (${F.grammar.length})</h3>
+ ${F.grammar.map((g,i)=>`<article class="card practice-task"><h3>${icon('grammar')} ${escAr(g.ta)} — <span class="fr" lang="fr">${esc(g.t)}</span></h3>
   <p>${esc(g.ex)}</p>
   <ul class="extra-list">${g.examples.map(x=>`<li class="extra-phrase"><div><span class="fr" lang="fr"><strong>${esc(x[0])}</strong></span><br><span class="muted">${esc(x[1])}</span></div>${exSpeakBtn(x[0],'',x[0])}</li>`).join('')}</ul>
   <div class="found-quiz" data-i="${i}">${exerciseHTML(quizzes[i],0)}</div></article>`).join('')}
@@ -6265,7 +6263,7 @@ function viewCurricula(gid,unit){
    <div class="curr-vocab">${u.vocab.map(v=>`<div class="curr-word"><strong dir="ltr">${esc(v[0])}</strong><span>${esc(v[1])}</span>${speakBtn(v[0].replace(/\/(?:la|une) | \/ .+$/g,' ').trim())}</div>`).join('')}</div>
    <h3>${icon('message','section-icon')} تعبيرات مهمة</h3>
    <div class="card">${(u.expr||[]).map(v=>`<p dir="ltr"><strong>${esc(v[0])}</strong> ${speakBtn(v[0])}</p><p class="muted">${esc(v[1])}</p>`).join('')}</div>
-   <h3>${icon('blocks','section-icon')} الدرس الثاني: القاعدة — ${esc(u.grammar[0])}</h3>
+   <h3>${icon('grammar','section-icon')} الدرس الثاني: القاعدة — ${esc(u.grammar[0])}</h3>
    <div class="card"><p>${esc(u.grammar[1])}</p><p dir="ltr"><strong>${esc(u.grammar[2])}</strong> ${speakBtn(u.grammar[2])}</p><p class="muted">${esc(u.grammar[3])}</p></div>
    <h3>${icon('headphones','section-icon')} الدرس الثالث: حوار الوحدة</h3>
    <div class="card">${currDialogue(u,gid).map(d=>`<p dir="ltr"><strong>${esc(d[0])}</strong> ${speakBtn(d[0])}</p><p class="muted">${esc(d[1])}</p>`).join('')}</div>
@@ -6298,7 +6296,7 @@ function viewCurricula(gid,unit){
    <p class="muted">${gid==='a1'?'رسميًا في البكالوريا الأزهرية \u20662026/2027\u2069: الفرنساوي (اللغة التانية) في الترم الثاني فقط وخارج المجموع، فكل وحداتك هنا في الترم الثاني، والترم الأول مفيهوش فرنساوي.':grade.units.every(u=>currTerm(u,gid)===1)?'وحدات Mafrench-Online هنا بتغطي كتاب الترم الأول الرسمي، وكتاب الترم الثاني لسه مش مغطى — التفاصيل في ملحوظة «رسميًا» تحت.':'وحدات Mafrench-Online متقسمة ترم أول وترم ثاني، ولكل ترم وحداته وامتحانه هنا — والتفاصيل الرسمية في ملحوظة «رسميًا» تحت.'}</p>${MF_CURR_NOTE(gid)?`<div class="card"><strong>رسميًا:</strong> ${esc(MF_CURR_NOTE(gid))}</div>`:''}
    ${[1,2].map(t=>{const tu=grade.units.filter(u=>currTerm(u,gid)===t);return `<h3 class="title">${icon('calendar','section-icon')} ${currTermName(t)}</h3><div class="level-grid curr-grid">${tu.map(u=>currCard([m[1],'book','وحدة '+u.n,u.ar,u.fr,
      'كلمات وقاعدة وحوار وقراءة وتدريبات وكتابة بترتيب الدرس المدرسي.',
-     [['book',u.vocab.length+' كلمة بصوتها'],['blocks',esc(u.grammar[0])],['target','تدريبات بتصحيح فوري'],
+     [['book',u.vocab.length+' كلمة بصوتها'],['grammar',esc(u.grammar[0])],['target','تدريبات بتصحيح فوري'],
       ...(state.tests[`curr-${gid}-u${u.n}`]!=null?[['check','أحسن نتيجة: '+state.tests[`curr-${gid}-u${u.n}`]+'%']]:[])],
      4,'أربعة دروس داخل الوحدة','',`<a class="btn gold" href="#/curricula/${gid}/${u.n}">ادخل الوحدة ${u.n}</a>`,'4 دروس'])).join('')}
    ${tu.length?currCard(['#b45309','trophy','امتحان',currTermName(t),tu.length===2?'20 سؤال من وحدتي الترم':'20 سؤال من '+tu.length+' وحدات الترم',
@@ -6897,7 +6895,7 @@ function prea1CardHTML(){const exam=prea1State().exam||0;let us=prea1Units();
     progress comes from saved state keys, no data file needed. */
  const st=us.length?prea1Stats():(()=>{const done=Object.keys(prea1State().done||{}).filter(k=>/^(10|[1-9])-[1-3]$/.test(k)).length;return{units:10,lessons:30,items:240,done,pct:Math.round(done/30*100)}})();
  if(!us.length)us=Array.from({length:10},()=>({lessons:[{},{},{}]}));
- return `<article class="level-card prea1-card" style="--c:#b8860b">
+ return `<article class="level-card prea1-card lc-featured" style="--c:#b8860b">
   <div class="lc-head"><span class="lc-icon" aria-hidden="true">${icon('sprout')}</span>
    <div class="lc-titles"><h3><span class="lc-code" lang="fr">Pré-A1</span> المستوى التمهيدي</h3>
    <p class="lc-fr fr" lang="fr">Niveau préparatoire — avant le A1</p></div></div>
@@ -7310,7 +7308,7 @@ function viewCafe(cat,level){
  const grouped=items=>{if(lv!=='all')return `<section class="cafe-grid">${items.map((v,i)=>cafeCard(v,en,i)).join('')}</section>`;
   return CAFE_LEVELS.map(L=>{const g=items.filter(v=>cafeLevelMatch(v,L)&&v[4].split('–')[0]===L);return g.length?`<h3 class="cafe-level" dir="ltr">${L} <span>${g.length} ${en?'videos':'فيديو'}</span></h3><section class="cafe-grid">${g.map((v,i)=>cafeCard(v,en,i)).join('')}</section>`:''}).join('')};
  main.innerHTML=`<section class="cafe-hero">
-  <p class="cafe-eyebrow">${en?'☕ French Coffee':'☕ قهوة فرنساوي'}</p>
+  <p class="cafe-eyebrow">${icon('coffee')} ${en?'French Coffee':'قهوة فرنساوي'}</p>
   <h2>${en?'Watch and listen inside Mafrench':'اتفرج واسمع من جوه Mafrench'}</h2>
   <p>${en?'540 videos organised by level and category, including 105 long podcasts of 15+ minutes, all male teachers speaking solo on camera, strictly selected without music or women. Tap any card and it plays in its place; speed and fullscreen are in the player settings gear, without leaving the site.':'540 فيديو مرتبين حسب المستوى والتصنيف، منهم 105 بودكاست طويل 15 دقيقة فأكثر، كلهم مدرسين رجالة بيتكلموا لوحدهم قدام الكاميرا ومختارين بفحص صارم من غير موسيقى ولا نساء. دوس على أي كارت وهيشتغل في مكانه، والسرعة والتكبير من ترس إعدادات المشغل نفسه، من غير ما تخرج من الموقع.'}</p>
   <p class="cafe-count">${cafeVideos().length} ${en?'videos':'فيديو'} · A1–C2 · ${en?'100% real people':'100% أشخاص حقيقية'}</p></section>
@@ -7386,7 +7384,7 @@ function viewHome(){const done=Object.keys(state.done).length;
   <img src="assets/photos/library.webp" srcset="assets/photos/library-480.webp 480w, assets/photos/library-sm.webp 800w, assets/photos/library.webp 1600w" sizes="(max-width:820px) 100vw,(min-width:1240px) 597px,55vw" alt="مكتبة كبيرة مليانة كتب" width="1600" height="938" loading="lazy" decoding="async">
   <div class="lib-home-in">
    <h2 class="lib-hero-eyebrow">${icon('book')} مكتبة Mafrench-Online</h2>
-   <p class="lib-home-title">عندنا مكتبة فرنسية متدرجة</p>
+   <p class="lib-home-title">قصص ومحادثات على مستواك</p>
    <p>480 نصًا من A1 لحد C2، بصوت مولّد وترجمة وأسئلة فهم.</p>
    <div class="hero-cta"><a class="btn gold big" href="#/library">ادخل المكتبة</a></div>
   </div>
@@ -7394,14 +7392,14 @@ function viewHome(){const done=Object.keys(state.done).length;
  <section class="lib-home cafe-home reveal cv">
   <img src="assets/photos/study.webp" srcset="assets/photos/study-480.webp 480w, assets/photos/study-sm.webp 800w, assets/photos/study.webp 1600w" sizes="(max-width:820px) 100vw,(min-width:1240px) 597px,55vw" alt="قهوة وكتاب على مكتب مذاكرة" width="1600" height="938" loading="lazy" decoding="async">
   <div class="lib-home-in">
-   <h2 class="lib-hero-eyebrow">☕ ${enHome?'French Coffee':'قهوة فرنساوي'}</h2>
+   <h2 class="lib-hero-eyebrow">${icon('coffee')} ${enHome?'French Coffee':'قهوة فرنساوي'}</h2>
    <p class="lib-home-title">${enHome?'Podcasts and conversations to watch here':'بودكاست ومحادثات تتفرج عليها هنا'}</p>
    <p>${enHome?'540 selected French videos, including 105 long podcasts — male teachers speaking solo, strictly screened without music or women, playing inside the site.':'540 فيديو فرنساوي مختار، منهم 105 بودكاست طويل: مدرسين رجالة بيتكلموا لوحدهم ومفحوصين بصرامة من غير موسيقى ولا نساء، وبيشتغلوا جوه الموقع.'}</p>
    <div class="hero-cta"><a class="btn gold big" href="#/cafe">${enHome?'Enter French Coffee':'ادخل قهوة فرنساوي'}</a></div>
   </div>
  </section>
  <section class="block cv">
-  <h2 class="title big-title">${icon('blocks','section-icon')} كل اللي تحتاجه في مكان واحد</h2>
+  <h2 class="title big-title">${icon('blocks','section-icon')} أربع تدريبات تكمل بيها دروسك</h2>
   <div class="tools bento-grid tools-home">
    ${[      ['#/pronunciation','pron','مدرب النطق','نتيجتك بالنسبة المئوية، كلمة كلمة.','mic','A1–C2'],
       ['#/exams','exams','امتحانات الأقسام','امتحان لكل مهارة في كل مستوى.','grad','DELF · DALF'],

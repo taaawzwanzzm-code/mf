@@ -2499,3 +2499,14 @@ html[lang=en] .tool-cta-arrow{transform:scaleX(-1)}
 .conv-card{min-height:164px}
 @media(min-width:641px){.conv-card{min-height:172px}}
 @media(max-width:380px){.conv-card{min-height:0}}
+
+/* Stage438: lighter icon weight; Pré-A1 featured, C2 capstone. */
+.icon{stroke-width:1.75}
+.lc-capstone{border-color:var(--gold-bright)}
+.lc-capstone .lc-icon{border-radius:50%}
+.lc-featured .lc-icon{width:56px;height:56px}
+@media(min-width:900px){
+ .level-grid .lc-featured{grid-column:span 2}
+ .lc-featured .lc-desc{max-width:64ch}
+ .lc-featured .lc-meta{grid-template-columns:1fr 1fr}
+}
