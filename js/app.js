@@ -4882,11 +4882,6 @@ function viewProfile(){
    <h1 class="tt-name">${esc(profileName||'طالب Mafrench-Online')}${verified?' <span class="verified-badge" role="img" aria-label="حساب موثّق"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#1d9bf0" d="M12 1.7l2.5 2 3.1-.5 1 3 3 1-.5 3.1 2 2.5-2 2.5.5 3.1-3 1-1 3-3.1-.5-2.5 2-2.5-2-3.1.5-1-3-3-1 .5-3.1-2-2.5 2-2.5-.5-3.1 3-1 1-3 3.1.5z"/><path fill="#fff" d="m10.6 15.6-3-3 1.4-1.4 1.6 1.6 4.4-4.4 1.4 1.4z"/></svg></span>':''}</h1>
    ${dev?`<p class="dev-pill-row">${devPillHTML()}</p>`:''}
    ${bio?`<div class="profile-bio-card"><p class="tt-bio">${esc(bio)}</p></div>`:''}
-   <div class="tt-stats" aria-label="ملخص تقدمك">
-    <div><strong>${done}</strong><small>وحدة</small></div>
-    <div><strong>${state.xp}</strong><small>نقطة</small></div>
-    <div><strong>${currentStreak()}</strong><small>يوم متتالي</small></div>
-   </div>
   </div>
   ${profileCertificatesHTML()}
   <section class="card tt-edit">
@@ -5159,10 +5154,6 @@ function viewDashboard(){const done=Object.keys(state.done).length;
  :`<p>خلّصت كل الوحدات من A1 لحد C2! حافظ على مستواك بامتحانات المستويات.</p>
   <p><a class="btn gold" href="#/levels">المستويات</a></p>`}
  </div>
- <div class="grid c3">
- <div class="card"><div class="stat">${state.xp}</div>XP</div>
- <div class="card"><div class="stat">${currentStreak()} ${icon('flame')}</div>أيام متواصلة</div>
- <div class="card"><div class="stat">${done}/72</div>وحدة مكتملة</div></div>
  <section class="block"><h3>تقدم المستويات</h3><div class="level-progress">${LEVELS.map(lv=>`<div class="level-progress-row"><a href="#/level/${lv}">${lv}</a><span class="progress" role="progressbar" aria-label="تقدم مستوى ${lv}" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${levelProgress(lv)}"><i style="width:${levelProgress(lv)}%"></i></span><strong>${levelProgress(lv)}%</strong></div>`).join('')}</div></section>
  <section class="block"><h3>${icon('file','section-icon')} نتائج اختباراتي</h3>
  ${scoreRows.length?`<ul class="score-list">${scoreRows.map(r=>`<li><a href="${r[2]}">${esc(r[0])}</a><strong>${r[1]}%</strong></li>`).join('')}</ul>`

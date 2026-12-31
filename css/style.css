@@ -1488,9 +1488,6 @@ a,button{-webkit-tap-highlight-color:transparent}
 .profile-save-row{margin:1rem 0 0;text-align:center}
 
 .dev-socials{display:flex;gap:.55rem;justify-content:center;flex-wrap:wrap;margin:1.2rem 0 0}
-.tt-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:.6rem;max-width:26rem;margin:1rem auto 0}
-.tt-stats>div{display:grid;gap:.1rem;padding:.7rem .3rem}
-.tt-stats strong{font-size:1.3rem}.tt-stats small{color:var(--muted);font-weight:700}
 .tt-edit{margin-top:1rem;text-align:start}
 .tt-verify{margin-top:1rem;text-align:center}
 .tt-request{display:flex;align-items:center;flex-wrap:wrap;gap:.7rem;padding:.6rem 0;border-bottom:1px solid var(--line)}
@@ -1880,9 +1877,6 @@ html:not([data-theme=dark]) .opt:hover{border-color:var(--gold-bright);backgroun
 .tt-ava-edit .icon{width:13px;height:13px}
 .tt-name{font-size:1.22rem;margin-top:.45rem}
 .verified-badge{width:18px;height:18px;flex:none}
-.tt-stats{max-width:20rem;margin-top:.7rem;gap:0}
-.tt-stats>div{padding:.35rem .2rem}
-.tt-stats strong{font-size:1.05rem}
 .profile-bio-card{max-width:34ch;margin:.45rem auto 0;padding:0;border:0;border-radius:0;background:none;box-shadow:none;overflow:visible}
 .profile-bio-card::before,.profile-bio-card::after{display:none}
 .profile-bio-card .tt-bio{padding:0;font-weight:500;line-height:1.6}
