@@ -1,5 +1,5 @@
 'use strict';
-const MF_BUILD=419;
+const MF_BUILD=420;
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 {const b=$('#buildNumber');if(b)b.textContent='رقم النسخة · Build '+MF_BUILD}
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -727,16 +727,19 @@ function warmTools(lvArg){
  const gap=()=>new Promise(r=>setTimeout(r,140));
  _toolsWarm[lv]=(async()=>{
   await loadLazy('conv418');await loadLazy('conv419');await loadLazy('conv209');await gap();
-  await loadCore(lv);await gap();
-  await loadLazy('deep'+lv);await gap();
-  await loadLazy('rc');await gap();
-  await loadLazy('exam78');return true})().catch(()=>false);
+  await loadCore(lv);return true})().catch(()=>false); /* Stage420: deep/rc/exam78 (~0.4-1.7MB parse) dropped from warming — routes load them on entry; warming them on the homepage made phones heavy */
  return _toolsWarm[lv]}
 function scheduleToolsWarm(){
  const grid=document.querySelector('.tools-home');if(!grid)return;
  const kick=()=>{warmTools()};
  grid.addEventListener('pointerdown',kick,{passive:true});
  grid.addEventListener('focusin',kick);
+ /* Stage420 owner report: site heavy/slow on phone. Auto-warming the
+    four tools on the homepage (intersection + idle) parsed ~1MB of
+    data on touch devices and competed with scrolling/taps — the same
+    background preload Stage398 banned on phones. Touch: warm only on
+    intent (pointerdown/focusin above). Desktop keeps idle warming. */
+ if(matchMedia('(pointer:coarse)').matches)return;
  if('IntersectionObserver' in window){
   const io=new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting)){io.disconnect();kick()}},
    {rootMargin:'700px 0px'});io.observe(grid)}
@@ -4668,12 +4671,12 @@ async function freeDictBuild(onProgress){
   }catch(e){}
   if(window.MF_FREE_DICT)window.MF_FREE_DICT.split(' ')
    .forEach(w=>jobs.push([w,w,'']));
-  const map=new Map();const CHUNK=4000;
+  const map=new Map();const CHUNK=1200; /* Stage420: smaller chunks + idle yield, no main-thread jank on phones */
   for(let i=0;i<jobs.length;i+=CHUNK){
    for(let k=i;k<Math.min(i+CHUNK,jobs.length);k++)
     freeDictAdd(map,jobs[k][0],jobs[k][1],jobs[k][2]);
    if(onProgress)onProgress(Math.min(100,Math.round((i+CHUNK)/jobs.length*100)));
-   await new Promise(r=>setTimeout(r,0))}
+   await new Promise(r=>('requestIdleCallback' in window)?requestIdleCallback(r,{timeout:120}):setTimeout(r,16))}
   const byKey={};
   map.forEach((v,k)=>{const key=k[0]+':'+k.length;
    (byKey[key]=byKey[key]||[]).push(k)});
@@ -6552,17 +6555,30 @@ const _installIos=()=>/iPad|iPhone|iPod/.test(navigator.userAgent)||(navigator.p
    installed), and an empty getInstalledRelatedApps result proves the
    same, so either signal clears the done flag. A "not now" snooze is
    still respected. */
-try{localStorage.removeItem('mf.installPromptDone');localStorage.removeItem('mf.installPromptSnooze');}catch(e){} /* Stage350 owner order: phones/tablets prompt every entry until installed ('not now' hides this visit only); desktop shows once */
-function _installMarkDone(){try{localStorage.setItem('mf.installPromptDone2','1');localStorage.setItem('mf.installed','1');localStorage.removeItem('mf.installPromptSnooze2')}catch(e){} _installHide(0)} /* Stage396: hide immediately after install */
-function _installClearDone(){try{localStorage.removeItem('mf.installPromptDone2');localStorage.removeItem('mf.installed')}catch(e){}}
+try{localStorage.removeItem('mf.installPromptDone');localStorage.removeItem('mf.installPromptSnooze');
+ /* Stage420 owner report: install broke. The old permanent
+    mf.installed/mf.installPromptDone2 flags blocked the prompt forever
+    on browsers without getInstalledRelatedApps (or when its check
+    timed out), even after uninstalling — nothing ever cleared them.
+    One-time unstick: drop the stale flags so the prompt can return;
+    fresh installs re-mark with a timestamp (see _installMarkDone). */
+ if(!localStorage.getItem('mf.installFix420')){localStorage.setItem('mf.installFix420','1');
+  localStorage.removeItem('mf.installed');localStorage.removeItem('mf.installPromptDone2');
+  try{sessionStorage.removeItem('mf.installShownSession')}catch(e){}}}catch(e){} /* Stage350 owner order: phones/tablets prompt every entry until installed ('not now' hides this visit only); desktop shows once */
+function _installMarkDone(){try{localStorage.setItem('mf.installPromptDone2','1');localStorage.setItem('mf.installed','1');localStorage.setItem('mf.installedAt',String(Date.now()));localStorage.removeItem('mf.installPromptSnooze2')}catch(e){} _installHide(0)} /* Stage396: hide immediately after install */
+function _installClearDone(){try{localStorage.removeItem('mf.installPromptDone2');localStorage.removeItem('mf.installed');localStorage.removeItem('mf.installedAt')}catch(e){}}
 function _installHide(snoozeDays){document.documentElement.classList.remove('install-expected');if(_installEl&&_installEl.contains(document.activeElement)){const m=$('#main');if(m)m.focus({preventScroll:true})}
  if(_installEl)_installEl.classList.remove('show');clearTimeout(_installTimer);
  if(snoozeDays){try{localStorage.setItem('mf.installPromptSnooze2',String(Date.now()+snoozeDays*864e5))}catch(e){}}
  setTimeout(()=>{if(_installEl){_installEl.remove();_installEl=null}},450)}
 function _installCanShow(){if(!_installChecked)return false; /* Stage394 owner order: once per entry/session, never repeat while browsing (incl. update reloads) */
- try{if(localStorage.getItem('mf.installed')==='1')return false;if(sessionStorage.getItem('mf.installShownSession')==='1')return false;if(!_installTouchDevice()&&localStorage.getItem('mf.installDesktopOnce')==='1')return false}catch(e){} /* Stage395: phone/tablet every entry once; desktop once only */
+ try{/* Stage420: an installed flag older than 30 days no longer blocks
+    forever — if still installed, getInstalledRelatedApps re-marks it;
+    if uninstalled, the prompt returns (owner order: every entry). */
+  if(localStorage.getItem('mf.installed')==='1'&&Date.now()-(+localStorage.getItem('mf.installedAt')||0)<2592e6)return false;
+  if(sessionStorage.getItem('mf.installShownSession')==='1')return false;if(!_installTouchDevice()&&localStorage.getItem('mf.installDesktopOnce')==='1')return false}catch(e){} /* Stage395: phone/tablet every entry once; desktop once only */
  if(_installStandalone()){_installMarkDone();document.documentElement.classList.remove('install-expected');return false}
- try{if(localStorage.getItem('mf.installPromptDone2')==='1'){document.documentElement.classList.remove('install-expected');return false}}catch(e){}
+ try{if(localStorage.getItem('mf.installPromptDone2')==='1'&&Date.now()-(+localStorage.getItem('mf.installedAt')||0)<2592e6){document.documentElement.classList.remove('install-expected');return false}}catch(e){}
  try{if(!_installTouchDevice()&&+localStorage.getItem('mf.installPromptSnooze2')>Date.now()){document.documentElement.classList.remove('install-expected');return false}}catch(e){} /* desktop once */
  return true}
 function _installSteps(){
