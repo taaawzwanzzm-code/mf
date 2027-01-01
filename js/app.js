@@ -1,5 +1,5 @@
 'use strict';
-const MF_BUILD=459;
+const MF_BUILD=460;
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 {const b=$('#buildNumber');if(b)b.textContent='رقم النسخة · Build '+MF_BUILD}
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -369,7 +369,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-explain]')
    by the service worker afterwards); choosing Arabic restores the
    original Arabic everywhere. French text, user writing, chat
    messages and profile names/bios are never translated. */
-let siteLang=store.get('sitelang','ar')==='en'?'en':'ar';
+let siteLang=store.get('sitelang','ar')==='en'?'en':'ar';window.siteLang=siteLang;/* conv209 reads the global */
 const UI_EN={'»؟':'” mean?','لا':'No','في':'in','من':'from','كل':'every','مع':'with','عن':'about','لو':'if','مش':'not','صف':'grade','نص':'text','صح':'correct','خد':'Take','حط':'Put'};
 /* Round-22: UI_EN overrides moved into data/en.js (Object.assign at
    its end) — enTranslateText only runs once that dictionary has
@@ -408,7 +408,7 @@ function merge448(){try{
  if(window.MF_EN&&window.MF_EN453&&!window.MF_EN453._merged){Object.assign(window.MF_EN,window.MF_EN453);window.MF_EN453._merged=true;_enKeys=null;_enCache.clear()}
  if(window.MF_B1_VOCAB450&&window.MF_DEEP&&window.MF_DEEP.B1&&!window.MF_B1_VOCAB450._merged){for(const u of Object.keys(window.MF_B1_VOCAB450)){if(u==='_merged')continue;const d=window.MF_DEEP.B1[u];if(d)d.vocab=[...(d.vocab||[]),...window.MF_B1_VOCAB450[u].map(v=>v.slice(0,7))]}window.MF_B1_VOCAB450._merged=true}
  if(window.MF_RC450&&window.MF_RC&&!window.MF_RC450._merged){for(const lv of Object.keys(window.MF_RC450)){if(lv==='_merged')continue;window.MF_RC[lv]=window.MF_RC[lv]||{};for(const u of Object.keys(window.MF_RC450[lv]))window.MF_RC[lv][u]=[...(window.MF_RC[lv][u]||[]),...window.MF_RC450[lv][u].map(q=>q.slice(0,4))]}window.MF_RC450._merged=true}
- if(window.MF_DIALOGUE450&&window.MF_DEEP&&!window.MF_DIALOGUE450._merged){for(const lv of Object.keys(window.MF_DIALOGUE450)){if(lv==='_merged')continue;for(const u of Object.keys(window.MF_DIALOGUE450[lv])){const d=(window.MF_DEEP[lv]||{})[u];if(d)d.dialogue=[...(d.dialogue||[]),...window.MF_DIALOGUE450[lv][u].map(x=>x.slice(0,3))]}}window.MF_DIALOGUE450._merged=true}
+ if(window.MF_DIALOGUE450&&window.MF_DEEP){/* Stage460: merge per level only once that level's deep file is loaded; marking all merged early dropped C1/C2 lines */for(const lv of Object.keys(window.MF_DIALOGUE450)){if(lv.startsWith('_')||!window.MF_DEEP[lv]||window.MF_DIALOGUE450['_m'+lv])continue;for(const u of Object.keys(window.MF_DIALOGUE450[lv])){const d=window.MF_DEEP[lv][u];if(d)d.dialogue=[...(d.dialogue||[]),...window.MF_DIALOGUE450[lv][u].map(x=>x.slice(0,3))]}window.MF_DIALOGUE450['_m'+lv]=true}}
  if(window.MF_CURRICULA451&&window.MF_CURRICULA&&!window.MF_CURRICULA451._merged){for(const gid of Object.keys(window.MF_CURRICULA451)){if(gid==='_merged')continue;const g=window.MF_CURRICULA.find(x=>x.id===gid);if(!g)continue;for(const u of window.MF_CURRICULA451[gid])if(!g.units.some(x=>x.n===u.n))g.units.push(u);g.units.sort((x,y)=>x.n-y.n)}window.MF_CURRICULA451._merged=true}
 }catch(e){console.error('merge448',e)}}
 function ensureEnPart2(){
@@ -589,7 +589,7 @@ function applySiteLang(){
   if(ok)applySiteLang();
   else if(!_enFailToast){_enFailToast=true;
    toast('English could not load — check connection / تعذّر تحميل الإنجليزية')}})}
-function setSiteLang(lang){siteLang=lang==='en'?'en':'ar';persistSet('sitelang',siteLang);_enFailToast=false;
+function setSiteLang(lang){siteLang=lang==='en'?'en':'ar';window.siteLang=siteLang;persistSet('sitelang',siteLang);_enFailToast=false;
  applySiteLang();
  router();applySiteLang()}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-sitelang]');if(b)setSiteLang(b.dataset.sitelang)});
@@ -698,7 +698,13 @@ const AUDIO_SHARDS=['audioCommon','audioA1','audioA2','audioB1','audioB2','audio
 const audioAllLoaded=()=>AUDIO_SHARDS.every(n=>_lazyLoaded[n]);
 function loadAudioMap(all=false){
  const m=/(A1|A2|B1|B2|C1|C2)/.exec(location.hash||'');
- const want=all?AUDIO_SHARDS:['audioCommon',...(m?['audio'+m[1]]:[])];
+ /* Stage460 speed: a level page loads ONLY its own shard first
+    (A1 ~61KB gz) instead of common+shard (~290KB gz) before the
+    first sentence can speak; common/all load only if a tap does
+    not resolve in the shard (speak/speakSeq fallback below). */
+ const want=all===true?AUDIO_SHARDS
+  :all==='common'?['audioCommon',...(m?['audio'+m[1]]:[])]
+  :m?['audio'+m[1]]:['audioCommon'];
  return Promise.all(want.map(n=>loadLazy(n))).then(r=>r.every(Boolean))}
 /* Stage 36: full level data (base + hand-written parts) loads on demand;
    data/meta.js stubs keep home/levels/dashboard instant. */
@@ -934,14 +940,19 @@ function exSpeakBtn(text,audio='',label=''){
  return recordedAudio(text,audio)===false?'':speakBtn(text,audio,label)}
 /* Round-34 slow network: sentence audio first loads the audio map
    (665 KB gzip) — the tap used to show nothing for seconds. */
+/* Stage460 owner order: pronunciation controls are «استماع» +
+   «بطيء» only — no «سريع» button. */
+const ctlPlayText=ctl=>siteLang==='en'?'Listen'
+ :ctl&&ctl.classList.contains('audio-ctl-pron')?'استماع':'اسمع';
 function setCtlLoading(ctl,on){if(!ctl)return;ctl.classList.toggle('loading',on);
  ctl.setAttribute('aria-busy',String(on));
- const lb=ctl.querySelector('.ac-play-label');if(lb)lb.textContent=on?'بيجهّز…':'اسمع'}
+ const lb=ctl.querySelector('.ac-play-label');
+ if(lb)lb.textContent=on?(siteLang==='en'?'Loading…':'بيجهّز…'):ctlPlayText(ctl)}
 const playLabel=(pb,verb)=>{const lb=pb.getAttribute('aria-label')||'';
  pb.setAttribute('aria-label',verb+(lb.includes(': ')?': '+lb.split(': ').slice(1).join(': '):''))};
 function clearCtl(){if(curCtl){curCtl.classList.remove('playing','paused','slow-on','fast-on','loading');curCtl.removeAttribute('aria-busy');
  const pb=curCtl.querySelector('[data-act="play"]');
- if(pb){pb.innerHTML=icon('play')+'<span class="ac-play-label">اسمع</span>';playLabel(pb,'تشغيل الصوت')}curCtl=null}curSlow=false}
+ if(pb){pb.innerHTML=icon('play')+'<span class="ac-play-label">'+ctlPlayText(curCtl)+'</span>';playLabel(pb,'تشغيل الصوت')}curCtl=null}curSlow=false}
 let _audioChainStop=null,_activeSR=null;
 function cancelSR(){if(_activeSR&&_activeSR._mfCancel){const r=_activeSR;_activeSR=null;r._mfCancel()}}
 function stopAudio(){_ttsWordToken++;if(_audioChainStop){const f=_audioChainStop;_audioChainStop=null;try{f()}catch(e){}}_audioPendingToken++;if(_audioPendingCtl){setCtlLoading(_audioPendingCtl,false);_audioPendingCtl=null}curSeq=null;if(curAudio){try{curAudio.pause();curAudio.currentTime=0}catch(e){}curAudio=null}
@@ -957,11 +968,31 @@ function primeSpriteCtx(){try{if(!_spriteCtx&&(window.AudioContext||window.webki
 function spriteBuffer(file){
  primeSpriteCtx();
  if(_spriteBufs.has(file))return _spriteBufs.get(file);
- const pr=fetch(file).then(r=>{if(!r.ok)throw new Error(r.status);return r.arrayBuffer()})
-  .then(b=>_spriteCtx.decodeAudioData(b));
+ const pr=spriteData(file).then(b=>_spriteCtx.decodeAudioData(b.slice(0)));
  _spriteBufs.set(file,pr);
  if(_spriteBufs.size>2)_spriteBufs.delete(_spriteBufs.keys().next().value);
  pr.catch(()=>_spriteBufs.delete(file));return pr}
+/* Stage460 owner report: «بطيء» started late on his phone. Slow
+   sprite playback used a fresh media element seeking inside a
+   remote file (download + Range seek before any sound), while
+   normal speed used the exact decoded buffer. Now the sprite
+   bytes are fetched once and shared: normal speed decodes them,
+   slow speed plays a local blob URL from the same bytes with
+   preservesPitch (woman's voice stays a woman's voice), so the
+   seek is local and instant. */
+const _spriteData=new Map(),_spriteBlobs=new Map();
+function spriteData(file){
+ if(_spriteData.has(file))return _spriteData.get(file);
+ const pr=fetch(file).then(r=>{if(!r.ok)throw new Error(r.status);return r.arrayBuffer()});
+ _spriteData.set(file,pr);
+ if(_spriteData.size>3)_spriteData.delete(_spriteData.keys().next().value);
+ pr.catch(()=>_spriteData.delete(file));return pr}
+function spriteBlob(file){
+ if(_spriteBlobs.has(file))return _spriteBlobs.get(file);
+ const pr=spriteData(file).then(b=>URL.createObjectURL(new Blob([b],{type:'audio/mpeg'})));
+ _spriteBlobs.set(file,pr);
+ if(_spriteBlobs.size>3)_spriteBlobs.delete(_spriteBlobs.keys().next().value);
+ pr.catch(()=>_spriteBlobs.delete(file));return pr}
 /* Stage442 owner order: sound must start fast on tap. Warm the exact
    file before the tap lands: sprite files are fetched+decoded into the
    buffer cache, single clips are fetched into the media cache. Idle
@@ -972,7 +1003,7 @@ function warmAudioRef(ref){
  if(!ref||_warmedFiles.has(ref))return;
  _warmedFiles.add(ref);
  const spr=/^sprite:(.+)#[\d.]+-[\d.]+$/.exec(ref);
- if(spr){if(window.AudioContext||window.webkitAudioContext)spriteBuffer(spr[1]).catch(()=>{});return}
+ if(spr){spriteData(spr[1]).catch(()=>{});return} /* Stage460: fetch bytes only; decoding a whole sprite on page open janked phones */
  fetch(ref).then(r=>r.arrayBuffer()).catch(()=>{})}
 function warmSpeak(text,audioFile){
  const file=resolveAudio(text,audioFile);
@@ -991,7 +1022,7 @@ function scheduleWarmVisibleAudio(){
    if(!f||seen.has(f))continue;seen.add(f);
    /* Stage444: idle warm fetches to cache only — decoding whole
       sprite files in memory janked weak phones; decode on tap. */
-   fetch(f).then(r=>r.arrayBuffer()).catch(()=>{});
+   spriteData(f).catch(()=>{});
    if(++warmed>=2)break}
  }catch(e){}};
  if('requestIdleCallback' in window)
@@ -1030,7 +1061,26 @@ function playFile(file,slow,onended,onerror){
  cancelSR();primeSpriteCtx();
  const spr=/^sprite:(.+)#([\d.]+)-([\d.]+)$/.exec(file||'');
  if(spr&&spriteExactOK()&&!slow){const w=playSpriteExact(spr[1],+spr[2],+spr[3],slow,onended,onerror);curAudio=w;return w}
- const a=mkAudio(spr?spr[1]:file);curAudio=a;
+ const a=mkAudio(spr?(slow?'':spr[1]):file);curAudio=a;
+ if(spr&&slow){/* Stage460: slow from local blob bytes (see spriteData) */
+  a._mfWant=true;a._mfLoading=true;
+  a.playbackRate=audioRate(slow);try{a.preservesPitch=true}catch(e){}
+  let done=false;const fin=fn=>{if(done)return;done=true;fn&&fn()};
+  a.onended=()=>fin(onended);a.onerror=()=>fin(onerror);
+  const st=+spr[2],en=+spr[3];
+  const iv=setInterval(()=>{if(curAudio!==a||done){clearInterval(iv);return}
+   if(!a.paused&&a.currentTime>=en){clearInterval(iv);a.pause();fin(onended)}},50);
+  spriteBlob(spr[1]).then(url=>{a._mfLoading=false;
+   if(curAudio!==a||done)return;a.src=url;
+   const go=()=>{if(curAudio!==a||done||!a._mfWant)return;
+    if(Math.abs(a.currentTime-st)>.35){fin(onerror);return}
+    a.play().catch(()=>fin(onerror))};
+   const seek=()=>{try{a.currentTime=st}catch(e){}
+    if(Math.abs(a.currentTime-st)<.3)go();
+    else{a.addEventListener('seeked',go,{once:true});setTimeout(go,900)}};
+   if(a.readyState>=1)seek();else a.addEventListener('loadedmetadata',seek,{once:true})})
+   .catch(()=>{a._mfLoading=false;fin(onerror)});
+  return a}
  a.playbackRate=audioRate(slow);try{a.preservesPitch=true}catch(e){}
  let done=false;const fin=fn=>{if(done)return;done=true;fn&&fn()};
  a.onended=()=>fin(onended);a.onerror=()=>fin(onerror);
@@ -1074,8 +1124,10 @@ function speak(text,slow=false,audioFile='',ctl=null){cancelSR();primeSpriteCtx(
  const file=resolveAudio(text,audioFile);
  if(!file&&!audioFile&&!audioAllLoaded()){if(ctl&&_audioPendingCtl===ctl)return;_audioPendingCtl=ctl;setCtlLoading(ctl,true);
   const tok=++_audioPendingToken;
-  loadAudioMap(!window.MF_AUDIO_MAP?false:true).then(ok=>{if(tok!==_audioPendingToken)return;
-   if(!resolveAudio(text,'')&&!audioAllLoaded()){loadAudioMap(true).then(ok2=>{if(tok!==_audioPendingToken)return;_audioPendingCtl=null;setCtlLoading(ctl,false);if(ok2)speak(text,slow,audioFile,ctl);else{stopAudio();speakTTS(text,slow)}});return}
+  loadAudioMap(false).then(ok=>{if(tok!==_audioPendingToken)return;
+   if(!resolveAudio(text,'')&&!audioAllLoaded()){loadAudioMap('common').then(()=>{if(tok!==_audioPendingToken)return;
+    if(!resolveAudio(text,'')&&!audioAllLoaded()){loadAudioMap(true).then(ok2=>{if(tok!==_audioPendingToken)return;_audioPendingCtl=null;setCtlLoading(ctl,false);if(ok2)speak(text,slow,audioFile,ctl);else{stopAudio();speakTTS(text,slow)}});return}
+    _audioPendingCtl=null;setCtlLoading(ctl,false);speak(text,slow,audioFile,ctl)});return}
    _audioPendingCtl=null;setCtlLoading(ctl,false);if(ok)speak(text,slow,audioFile,ctl);else{stopAudio();speakTTS(text,slow)}});return}
  if(!file){const seq=articleSeqParts(text);
   if(seq){speakSeq(seq,slow,ctl);return}
@@ -1083,10 +1135,13 @@ function speak(text,slow=false,audioFile='',ctl=null){cancelSR();primeSpriteCtx(
  if(ctl&&curCtl===ctl&&curAudio&&!curAudio.ended){
   if(slow===curSlow){ /* same speed: toggle pause/resume */
    const pb2=ctl.querySelector('[data-act="play"]');
-   if(curAudio.paused){curAudio.play().catch(()=>{});ctl.classList.add('playing');ctl.classList.remove('paused');
+   if(curAudio._mfLoading){curAudio._mfWant=!curAudio._mfWant;
+    ctl.classList.toggle('playing',curAudio._mfWant);ctl.classList.toggle('paused',!curAudio._mfWant);
+    pb2.innerHTML=icon(curAudio._mfWant?'pause':'play')+'<span class="ac-play-label">'+(curAudio._mfWant?'وقف':ctlPlayText(ctl))+'</span>'}
+   else if(curAudio.paused){curAudio.play().catch(()=>{});ctl.classList.add('playing');ctl.classList.remove('paused');
     pb2.innerHTML=icon('pause')+'<span class="ac-play-label">وقف</span>';playLabel(pb2,'إيقاف مؤقت')}
    else{curAudio.pause();ctl.classList.remove('playing');ctl.classList.add('paused');
-    pb2.innerHTML=icon('play')+'<span class="ac-play-label">اسمع</span>';playLabel(pb2,'تشغيل الصوت')}}
+    pb2.innerHTML=icon('play')+'<span class="ac-play-label">'+ctlPlayText(ctl)+'</span>';playLabel(pb2,'تشغيل الصوت')}}
   else{ /* switch speed in place, keep position */
    curSlow=slow;curAudio.playbackRate=audioRate(slow);ctl.classList.toggle('slow-on',slow===true);ctl.classList.toggle('fast-on',slow==='fast');
    if(curAudio.paused){curAudio.play().catch(()=>{});ctl.classList.add('playing');ctl.classList.remove('paused');
@@ -1104,6 +1159,15 @@ function speak(text,slow=false,audioFile='',ctl=null){cancelSR();primeSpriteCtx(
    ()=>{if(curAudio===a){curAudio=null;clearCtl()}},fallback);
   curAudio=a;
   if(ctl){ctl.classList.add('playing');ctl.classList.toggle('slow-on',slow===true);ctl.classList.toggle('fast-on',slow==='fast');
+   const pb=ctl.querySelector('[data-act="play"]');
+   if(pb){pb.innerHTML=icon('pause')+'<span class="ac-play-label">وقف</span>';playLabel(pb,'إيقاف مؤقت')}}
+  return}
+ if(spr&&slow){/* Stage460: slow sprite via local blob (playFile) */
+  curCtl=ctl;curSlow=slow;
+  let a;let fellBack=false;
+  const fallback=()=>{if(fellBack||curAudio!==a)return;fellBack=true;curAudio=null;clearCtl();speakTTS(text,slow)};
+  a=playFile(file,slow,()=>{if(curAudio===a){curAudio=null;clearCtl()}},fallback);
+  if(ctl){ctl.classList.add('playing');ctl.classList.add('slow-on');ctl.classList.remove('fast-on');
    const pb=ctl.querySelector('[data-act="play"]');
    if(pb){pb.innerHTML=icon('pause')+'<span class="ac-play-label">وقف</span>';playLabel(pb,'إيقاف مؤقت')}}
   return}
@@ -1129,9 +1193,9 @@ function speak(text,slow=false,audioFile='',ctl=null){cancelSR();primeSpriteCtx(
  if(sprPlay)sprPlay();else a.play().catch(fallback)}
 /* labelText only where the French is already visible on screen —
    listening/dictation controls must never name the hidden answer. */
-const audioCtl=(attrs,labelText='',plain=false,fast=false)=>{const en=siteLang==='en';return `<span class="audio-ctl${plain?' audio-ctl-plain':''}" role="group" aria-label="${en?'Audio controls':'أدوات الصوت'}"><button type="button" class="ac-btn ac-play" data-act="play" ${attrs} aria-label="${labelText?(en?'Play audio: ':'تشغيل الصوت: ')+esc(labelText):(en?'Play audio':'تشغيل الصوت')}" title="${en?'Listen to pronunciation':'اسمع النطق'}">${icon('play')}<span class="ac-play-label">${en?'Listen':'اسمع'}</span></button>${plain?'':`<button type="button" class="ac-btn ac-stop" data-act="stop" aria-label="${en?'Stop audio':'إيقاف الصوت'}" title="${en?'Stop':'إيقاف'}">${icon('stop')}</button><button type="button" class="ac-btn ac-slow" data-act="slow" ${attrs} aria-label="${labelText?(en?'Slow pronunciation: ':'نطق بطيء: ')+esc(labelText):(en?'Slow pronunciation':'نطق بطيء')}" title="${en?'Slowly':'ببطء'}">${icon('gauge')}<span class="ac-slow-label">${en?'Slow':'بطيء'}</span></button>${fast?`<button type="button" class="ac-btn ac-fast" data-act="fast" ${attrs} aria-label="${labelText?(en?'Fast pronunciation: ':'نطق سريع: ')+esc(labelText):(en?'Fast pronunciation':'نطق سريع')}" title="${en?'Faster':'أسرع'}">${icon('gauge')}<span class="ac-fast-label">${en?'Fast':'سريع'}</span></button>`:''}`}</span>`};
+const audioCtl=(attrs,labelText='',plain=false,pron=false)=>{const en=siteLang==='en';return `<span class="audio-ctl${plain?' audio-ctl-plain':''}${pron?' audio-ctl-pron':''}" role="group" aria-label="${en?'Audio controls':'أدوات الصوت'}"><button type="button" class="ac-btn ac-play" data-act="play" ${attrs} aria-label="${labelText?(en?'Play audio: ':'تشغيل الصوت: ')+esc(labelText):(en?'Play audio':'تشغيل الصوت')}" title="${en?'Listen to pronunciation':'اسمع النطق'}">${icon('play')}<span class="ac-play-label">${en?'Listen':pron?'استماع':'اسمع'}</span></button>${plain?'':`${pron?'':`<button type="button" class="ac-btn ac-stop" data-act="stop" aria-label="${en?'Stop audio':'إيقاف الصوت'}" title="${en?'Stop':'إيقاف'}">${icon('stop')}</button>`}<button type="button" class="ac-btn ac-slow" data-act="slow" ${attrs} aria-label="${labelText?(en?'Slow pronunciation: ':'نطق بطيء: ')+esc(labelText):(en?'Slow pronunciation':'نطق بطيء')}" title="${en?'Slowly':'ببطء'}">${icon('gauge')}<span class="ac-slow-label">${en?'Slow':'بطيء'}</span></button>`}</span>`};
 const speakBtnSeq=(parts,labelText='',full='')=>audioCtl(`data-seq="${esc(JSON.stringify(full?{p:parts,f:full}:parts))}"`,labelText);
-const speakBtn=(text,audio='',labelText='',plain=false,fast=false)=>audioCtl(`data-speak="${esc(text)}" data-audio="${esc(audio)}"`,labelText,plain,fast);
+const speakBtn=(text,audio='',labelText='',plain=false,pron=false)=>audioCtl(`data-speak="${esc(text)}" data-audio="${esc(audio)}"`,labelText,plain,pron);
 const speakBtnHidden=text=>audioCtl(`data-exaudio="${_reg({t:text,a:''})}"`);
 /* Stage442: start fetching/decoding on touch-down, before the click
    completes, so playback begins the moment the tap lands. */
@@ -4128,31 +4192,53 @@ const PRON_SENTENCES=[['Bonjour, je m’appelle Marie.','صباح الخير، �
  ['La liaison est importante en français.','الربط مهم في الفرنساوي.'],
  ['Il fait beau aujourd’hui.','الجو حلو النهارده.']];
 
-/* Pronunciation guided set: the deep dialogue lines (10/unit, 118-120
-   per level, all with recorded audio in the audio map) + the foundation
-   set. build254 audit: the view only loaded core data, so a direct
-   entry silently fell back to the longer base dialogues (96/level,
-   A2 median 11 words vs deep 7) and the set then CHANGED under the
-   learner once any other route loaded the deep file. The view now
-   loads deep before showing guided sentences; base dialogue (sprite
-   audio) is only the fallback when the deep file itself fails, and
-   that choice sticks for the session (_pronDeepFailed) so the set
-   can never swap mid-session. */
-const _pronDeepFailed={};
+/* Stage460 owner order: pronunciation training covers ALL
+   sentences of every level, not only the 115-120 dialogue lines.
+   Per unit: deep+core dialogue, phrases, every vocabulary example
+   sentence (core+deep, incl. Stage450 B1 additions), grammar
+   examples, and every reading sentence (core+deep). Pré-A1 items
+   are their own level set. Deduped by normalized text; every
+   sentence has a recorded woman's-voice clip (Stage460 generated
+   the reading sentences that had none). The set is cached per
+   level — rebuilding/filtering thousands of sentences on every
+   next/prev tap made the trainer feel slow. */
+const _pronDeepFailed={},_pronCache={};
+const pronSplit=t=>String(t||'').replace(/\n+/g,' ')
+ .match(/[^.!?…]+[.!?…]+["»)]?|[^.!?…]+$/g)
+ ?.map(x=>x.trim()).filter(x=>x.length>2)||[];
 function pronSentences(lv){
  if(lv==='base')return PRON_SENTENCES.map(([fr,ar])=>({fr,ar,audio:'',unit:''}));
- const seen=new Set();
- return (D[lv]?.units||[]).flatMap(u=>{const deep=_pronDeepFailed[lv]?null:deepUnit(lv,u.id);
-  if(deep&&deep.dialogue&&deep.dialogue.length&&!(lv==='A1'&&u.id===1))
-   return deep.dialogue.map(d=>({fr:d[1],ar:d[2],unit:`وحدة ${u.id} — ${u.titleAr}`,audio:''}));
-  return (u.dialogue||[]).map((d,i)=>({fr:d.fr,ar:d.ar,
-  unit:`وحدة ${u.id} — ${u.titleAr}`,
-  audio:dialogueAudio(lv,u.id,i+1)}))})
-  /* build325: trainer sentences must have a recorded clip to
-     imitate — drop any template/unrecorded line once the audio
-     map is known (all deep/base dialogue lines resolve today). */
-  .filter(s=>s.fr&&recordedAudio(s.fr,s.audio)!==false
-   &&!seen.has(s.fr)&&seen.add(s.fr))}
+ if(_pronCache[lv])return _pronCache[lv];
+ const seen=new Set(),out=[];
+ const add=(fr,ar,unit,audio='')=>{fr=String(fr||'').trim();if(!fr)return;
+  const k=normAudioKey(fr);if(!k||seen.has(k))return;
+  if(recordedAudio(fr,audio)===false)return;
+  seen.add(k);out.push({fr,ar:ar||'',unit,audio})};
+ if(lv==='prea1'){
+  for(const m of (window.MF_PREA1?.modules||[]))
+   for(const l of m.lessons||[])
+    for(const it of l.items||[])add(it[3]||it[0],it[4]||it[1],m.ar);
+  if(window.MF_PREA1)_pronCache[lv]=out;
+  return out}
+ for(const u of (D[lv]?.units||[])){
+  const unit=`وحدة ${u.id} — ${u.titleAr}`;
+  const deep=_pronDeepFailed[lv]?null:deepUnit(lv,u.id);
+  if(deep)for(const d of deep.dialogue||[])add(d[1],d[2],unit);
+  (u.dialogue||[]).forEach((d,i)=>add(d.fr,d.ar,unit,dialogueAudio(lv,u.id,i+1)));
+  if(deep)for(const ph of deep.phrases||[])add(ph[0],ph[1],unit);
+  for(const w of u.vocab||[])if(w.ex)add(w.ex,w.exAr,unit,w.exAudio||'');
+  if(deep)for(const w of deep.vocab||[])if(w[5])add(w[5],w[6],unit,w[8]||'');
+  for(const e of u.grammar?.examples||[])add(e.t,e.ar,unit);
+  const rFr=pronSplit(u.reading?.fr),rAr=pronSplit(u.reading?.ar);
+  rFr.forEach((fr,i)=>add(fr,rAr[i]||'',unit));
+  if(deep&&deep.reading){
+   const dFr=pronSplit(deep.reading.t),dAr=pronSplit(deep.reading.ar);
+   dFr.forEach((fr,i)=>add(fr,dAr[i]||'',unit))}}
+ /* cache only the complete set (core+deep+Stage450 merged), so a
+    partial early render can never freeze a smaller set */
+ if(coreReady(lv)&&(lazyReady('deep'+lv)||_pronDeepFailed[lv])
+  &&(!['B1','C1','C2'].includes(lv)||lazyReady('level450')))_pronCache[lv]=out;
+ return out}
 /* Stage 56: honest pronunciation scoring. The % is how much of the target
    sentence the browser's French speech recognizer understood, aligned
    word-by-word (exact=1, near-miss partial credit by edit distance,
@@ -5089,7 +5175,7 @@ function viewPronunciation(modeArg){let sr=null;
     links) opens that level's sentences; bare route keeps the
     placement default. Without it a C2 programme session landed
     on A1/placement sentences. */
- let level=LEVELS.includes(modeArg)?modeArg:(state.placement||'A1');
+ let level=LEVELS.includes(modeArg)||modeArg==='prea1'?modeArg:(state.placement||'A1');
  /* stage411: resume where the learner stopped per level instead of
     restarting at sentence 1 on every entry */
  const savedIdx=lv=>{try{const n=parseInt(localStorage.getItem('mf.pronIdx.'+lv),10);
@@ -5097,11 +5183,20 @@ function viewPronunciation(modeArg){let sr=null;
  let idx=savedIdx(level);
  /* build254 audit: guided sentences are the deep dialogues; loading
     only core made the set depend on which routes ran before */
- const pronReady=lv=>lv==='base'||(coreReady(lv)
-  &&(lazyReady('deep'+lv)||_pronDeepFailed[lv]));
+ const pronReady=lv=>lv==='base'
+  ||(lv==='prea1'?lazyReady('prea1')
+  :coreReady(lv)&&(lazyReady('deep'+lv)||_pronDeepFailed[lv])
+   &&(!['B1','C1','C2'].includes(lv)||lazyReady('level450')));
+ /* Stage460 speed: core+deep+Stage450+the level audio shard load
+    in parallel, so the first sentence and its sound are ready
+    together instead of one after another. */
  const pronLoad=async lv=>{if(lv==='base')return true;
+  if(lv==='prea1'){const[ok]=await Promise.all([loadLazy('prea1'),
+   loadAudioMap('common')]);return ok}
   const[coreOk,deepOk]=await Promise.all([loadCore(lv),
-   _pronDeepFailed[lv]?Promise.resolve(false):loadLazy('deep'+lv)]);
+   _pronDeepFailed[lv]?Promise.resolve(false):loadLazy('deep'+lv),
+   ['B1','C1','C2'].includes(lv)?loadLazy('level450'):Promise.resolve(true)]);
+  merge448();
   if(coreOk&&!deepOk)_pronDeepFailed[lv]=true;
   return coreOk};
  /* Stage413: interface renders immediately even before level data
@@ -5133,6 +5228,7 @@ function viewPronunciation(modeArg){let sr=null;
  </div>
  <div class="card pron-card" id="pronGuided" role="tabpanel" aria-labelledby="pronTabGuided" ${pronMode==='free'?'hidden':''}>
  <div class="filter-pills pron-levels" role="group" aria-label="اختر المستوى">
+  <button type="button" data-pron-lv="prea1" aria-pressed="${level==='prea1'}">Pré-A1</button>
   ${LEVELS.map(l=>`<button type="button" data-pron-lv="${l}" aria-pressed="${l===level}">${l}</button>`).join('')}
   <button type="button" data-pron-lv="base" aria-pressed="false">أساسيات</button>
  </div>
@@ -5160,7 +5256,7 @@ function viewPronunciation(modeArg){let sr=null;
   try{localStorage.setItem('mf.pronIdx.'+level,String(idx))}catch(e){}
   $('#pronText').textContent=cur.fr;
   $('#pronAr').textContent=cur.ar||'';
-  $('#pronMeta').textContent=level==='base'?'جمل الأساسيات':`${level} · ${cur.unit}`;
+  $('#pronMeta').textContent=level==='base'?'جمل الأساسيات':`${level==='prea1'?'Pré-A1':level} · ${cur.unit}`;
   $('#pronCount').textContent=`${idx+1} من ${list.length}`;
   $('#pronCtl').innerHTML=speakBtn(cur.fr,cur.audio,cur.fr,false,true);
   loadAudioMap(false).then(()=>warmSpeak(cur.fr,cur.audio)).catch(()=>{});
@@ -6784,7 +6880,7 @@ function router(){
     wrong page with no explanation. Honest 404 with recovery. */
  const badId=(['culture','practice','foundation','exams','library','plan'].includes(page)&&a&&!LEVELS.includes(a))
   ||(page==='exams'&&b&&!SECTION_EXAMS[b]&&b!=='writing'&&b!=='speaking')
-  ||(page==='pronunciation'&&a&&a!=='free'&&!LEVELS.includes(a))
+  ||(page==='pronunciation'&&a&&a!=='free'&&a!=='prea1'&&!LEVELS.includes(a))
   /* #/lesson/A1/1/step-vocab/junk silently opened the section */
   ||(page==='lesson'&&parts.slice(4).some(Boolean))
   ||(page==='u'&&!a)
