@@ -15,10 +15,11 @@ window.MF_FIREBASE = {
   storageBucket: "mf-french.firebasestorage.app",
   messagingSenderId: "586935338629",
   appId: "1:586935338629:web:2e2c3f68547ea97a244bec",
-  /* Stage455 App Check: PUBLIC reCAPTCHA v3 site key only, pasted
-     after Firebase Console registration. Empty = monitor wiring is
-     dormant and sign-in/sync are untouched. Secret never in code.
+  /* Stage456 App Check: PUBLIC reCAPTCHA Fraud Defense (Enterprise)
+     site key from Firebase Console registration. Monitor only:
+     Firestore and Authentication enforcement are OFF. Secret never
+     in code.
      Enforcement stays OFF until token metrics prove real students
      pass; see APP-CHECK.md. */
-  appCheckSiteKey: ""
+  appCheckSiteKey: "6LdoplYuAAAAAODs1jnq-ssH7zIcwosgDkQY3iTI"
 };

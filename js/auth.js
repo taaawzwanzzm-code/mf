@@ -231,7 +231,7 @@ function boot(){
     import('https://www.gstatic.com/firebasejs/'+FBV+'/firebase-firestore.js')
   ]).then(async m=>{
     var app=m[0].initializeApp(window.MF_FIREBASE);
-    /* Stage455 App Check (monitor first): initialize BEFORE Auth /
+    /* Stage456 App Check (monitor only): initialize BEFORE Auth /
        Firestore are used, only when the public site key from
        Firebase Console registration is configured. While Console
        enforcement is off a token failure cannot block sign-in or
@@ -242,7 +242,7 @@ function boot(){
     if(ack){
       try{
         var ac=await import('https://www.gstatic.com/firebasejs/'+FBV+'/firebase-app-check.js');
-        ac.initializeAppCheck(app,{provider:new ac.ReCaptchaV3Provider(ack),
+        ac.initializeAppCheck(app,{provider:new ac.ReCaptchaEnterpriseProvider(ack),
           isTokenAutoRefreshEnabled:true});
         window.MF_APPCHECK_STATUS='monitor';
       }catch(e){window.MF_APPCHECK_STATUS='token-error-monitor-only'}

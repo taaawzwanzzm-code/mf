@@ -1,8 +1,8 @@
-# Mafrench validation report — current Stage 455 (Build 455); history below from Stage 36
+# Mafrench validation report — current Stage 456 (Build 456); history below from Stage 36
 
 Live (primary): https://mafrench-online.pages.dev/
 
-Current numbers (Stage 455): Pré-A1 10 units/30 lessons · A1–C2 72 units · 10,941 unique entries by base form (C1 deep vocab 3,551, C2 2,108) · library 480 texts · conversation 54 situations/216 turns · French Café 534 videos incl. 103 long podcasts + 179 Arabic-mode / 14 English-mode course lessons · curricula 62 units/12 grades · grammar 119 rules · conjugation 30 verbs × 11 tenses = 1,887 forms · ~2,542 files (Cloudflare cap 20,000). Female Piper siwis voice for all site audio (synthetic, not human). Removed and not present: SRS/smart review, games, personal tutor, dictionary/search, graduates. App Check client wiring present (Stage 455) but dormant until Console registration; enforcement off. Firestore rate limits in rules (progress 1/5s, public 1/2s, verify 1/60s).
+Current numbers (Stage 456): Pré-A1 10 units/30 lessons · A1–C2 72 units · 10,941 unique entries by base form (C1 deep vocab 3,551, C2 2,108) · library 480 texts · conversation 54 situations/216 turns · French Café 534 videos incl. 103 long podcasts + 179 Arabic-mode / 14 English-mode course lessons · curricula 62 units/12 grades · grammar 119 rules · conjugation 30 verbs × 11 tenses = 1,887 forms · ~2,542 files (Cloudflare cap 20,000). Female Piper siwis voice for all site audio (synthetic, not human). Removed and not present: SRS/smart review, games, personal tutor, dictionary/search, graduates. App Check registered with reCAPTCHA Fraud Defense and active in monitor mode (Stage 456); Firestore and Authentication enforcement off. Firestore rate limits in rules (progress 1/5s, public 1/2s, verify 1/60s).
 
 ---
 
