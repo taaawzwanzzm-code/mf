@@ -55,6 +55,11 @@ if(window.MF_DOCS450&&!window.MF_DOCS450._merged){for(const lv of Object.keys(wi
  if(d.listenLong)LONG_DOCS[lv].listenLong.push({kind:'doc',plays:d.listenLong.plays||2,titleAr:d.listenLong.titleAr,lines:d.listenLong.lines.map(l=>[l[0],l[1],'']),qs:d.listenLong.qs.map(q=>q.slice(0,4))});
  if(d.read)LONG_DOCS[lv].read.push({titleAr:d.read.titleAr,text:d.read.text,qs:d.read.qs.map(q=>q.slice(0,4))})}
  window.MF_DOCS450._merged=true}
+/* Stage451: one more authored listening + reading document per level. */
+if(window.MF_DOCS451&&!window.MF_DOCS451._merged){for(const lv of Object.keys(window.MF_DOCS451)){if(lv==='_merged'||!LONG_DOCS[lv])continue;const d=window.MF_DOCS451[lv];
+ if(d.listenLong)LONG_DOCS[lv].listenLong.push({kind:'doc',plays:d.listenLong.plays||2,titleAr:d.listenLong.titleAr,lines:d.listenLong.lines.map(l=>[l[0],l[1],'']),qs:d.listenLong.qs.map(q=>q.slice(0,4))});
+ if(d.read)LONG_DOCS[lv].read.push({titleAr:d.read.titleAr,text:d.read.text,qs:d.read.qs.map(q=>q.slice(0,4))})}
+ window.MF_DOCS451._merged=true}
 /* Retake freshness (level-exam simulation, 1000/level): the two
    listening documents were re-drawn at random from 2 long + 2 short,
    so a retake repeated ~3 of 6 listening questions and ~3.6 of 6
