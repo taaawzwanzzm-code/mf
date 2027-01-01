@@ -1,5 +1,5 @@
 'use strict';
-const MF_BUILD=448;
+const MF_BUILD=449;
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 {const b=$('#buildNumber');if(b)b.textContent='رقم النسخة · Build '+MF_BUILD}
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -394,17 +394,18 @@ function mergeEnPart2(){
   Object.assign(window.MF_EN,{
    'مدخلًا فريدًا بأساسه بصوته، والباقي بيتبني من المكتبة والقراءة والممارسة':'unique entries by base form with audio, and the rest is built from the library, reading and practice',
    '10 وحدات تمهيدية Pré-A1 و72 وحدة في المستويات الستة، 10831 مدخلًا فريدًا بأساسه بصوت فرنسي مولّد آليًا واضح (مش تسجيلات بشرية)، قواعد مشروحة بالعربي، حوارات وقراءة وكتابة وتحدث، تمارين بتصحيح فوري، ومكتبة 480 نص، وامتحانات محاكاة على نمط DELF وDALF.':'10 Pré-A1 starter units and 72 units across the six levels, 10,831 unique entries by base form with clear machine-generated French audio (not human recordings), grammar explained in Arabic, dialogues, reading, writing and speaking, exercises with instant correction, a 480-text library, and DELF/DALF-style mock exams.'});
-  _enKeys=null;_enCache.clear()}}
+  _enKeys=null;_enCache.clear();merge448()}}
 function merge448(){try{
  if(window.MF_RC448&&window.MF_RC&&!window.MF_RC._448){for(const lv of Object.keys(window.MF_RC448)){window.MF_RC[lv]=window.MF_RC[lv]||{};for(const u of Object.keys(window.MF_RC448[lv]))window.MF_RC[lv][u]=[...(window.MF_RC[lv][u]||[]),...window.MF_RC448[lv][u]]}window.MF_RC._448=true}
  if(window.MF_EN){let added=false;
   if(window.MF_EN448&&!window.MF_EN448._merged){Object.assign(window.MF_EN,window.MF_EN448);window.MF_EN448._merged=true;added=true}
+  if(window.MF_EN449&&!window.MF_EN449._merged){Object.assign(window.MF_EN,window.MF_EN449);window.MF_EN449._merged=true;added=true}
   if(window.MF_RC448_EN&&!window.MF_RC448_EN._merged){for(const lv of Object.keys(window.MF_RC448_EN))for(const u of Object.keys(window.MF_RC448_EN[lv])){const ar=((window.MF_RC448||{})[lv]||{})[u]||[],en=window.MF_RC448_EN[lv][u];en.forEach((q,i)=>{if(ar[i]){window.MF_EN[ar[i][0]]=q[0];ar[i][1].forEach((o,j)=>{if(q[1][j])window.MF_EN[o]=q[1][j]});window.MF_EN[ar[i][3]]=q[3]}})}window.MF_RC448_EN._merged=true;added=true}
   if(added){_enKeys=null;_enCache.clear()}}
 }catch(e){console.error('merge448',e)}}
 function ensureEnPart2(){
  if(_enPart2||_en2Loading)return;
- _en2Loading=Promise.all([loadLazy('en2'),loadLazy('en448'),loadLazy('rc448')]).then(r=>{const ok=r[0];_en2Loading=null;merge448();
+ _en2Loading=Promise.all([loadLazy('en2'),loadLazy('en448'),loadLazy('en449'),loadLazy('rc448')]).then(r=>{const ok=r[0];_en2Loading=null;merge448();
   if(ok){_enPart2=true;mergeEnPart2();
    if(siteLang==='en'&&_enMain)applySiteLang()}
   else _en2FailedAt=Date.now();
@@ -661,7 +662,7 @@ let muted=store.get('muted',false)===true;
    audio map ≈1.9MB) loads after first paint / on demand, not upfront.
    The service worker still precaches it in the background for offline. */
 const MF_LAZY={en2:'data/en2.js',audio:'data/audio-map.js',audioCommon:'data/audio-map-common.js',audioA1:'data/audio-map-a1.js',audioA2:'data/audio-map-a2.js',audioB1:'data/audio-map-b1.js',audioB2:'data/audio-map-b2.js',audioC1:'data/audio-map-c1.js',audioC2:'data/audio-map-c2.js',extra:'data/extra.js',culture:'data/culture.js',rc:'data/reading-comp.js',
- libA:'data/library-a.js',libX:'data/library-extra.js',slang:'data/slang.js',libB:'data/library-b.js',libC:'data/library-c.js',lib31a:'data/library31-a.js',lib31b:'data/library31-b.js',lib51:'data/library51.js',lib73:'data/library73.js',practice:'data/practice31.js',foundA:'data/found35-a.js',foundB:'data/found35-b.js',foundC:'data/found35-c.js',deepA1:'data/deep-a1.js',deepA2:'data/deep-a2.js',deepB1:'data/deep-b1.js',deepB2:'data/deep-b2.js',deepC1:'data/deep-c1.js',deepC2:'data/deep-c2.js',freedict:'data/free-dict.js',gram75:'data/gram75.js',exam78:'data/exam78.js',tasks84:'data/tasks84.js',hours110:'data/hours110.js',lib110:'data/library110.js',curricula:'data/curricula114.js',conv209:'data/conv209.js',lib403:'data/library403.js',lib405:'data/library405.js',lib418:'data/library418.js',conv418:'data/conv418.js',curr418:'data/curricula418.js',lib419:'data/library419.js',conv419:'data/conv419.js',curr419:'data/curricula419.js',curr444:'data/curricula444.js',curr448:'data/curricula448.js',rc448:'data/rc448.js',prod448:'data/prod448.js',en448:'data/en448.js',prea1:'data/prea1.js',cafe:'data/cafe.js',cafeCourses:'data/cafe-courses.js'};
+ libA:'data/library-a.js',libX:'data/library-extra.js',slang:'data/slang.js',libB:'data/library-b.js',libC:'data/library-c.js',lib31a:'data/library31-a.js',lib31b:'data/library31-b.js',lib51:'data/library51.js',lib73:'data/library73.js',practice:'data/practice31.js',foundA:'data/found35-a.js',foundB:'data/found35-b.js',foundC:'data/found35-c.js',deepA1:'data/deep-a1.js',deepA2:'data/deep-a2.js',deepB1:'data/deep-b1.js',deepB2:'data/deep-b2.js',deepC1:'data/deep-c1.js',deepC2:'data/deep-c2.js',freedict:'data/free-dict.js',gram75:'data/gram75.js',exam78:'data/exam78.js',tasks84:'data/tasks84.js',hours110:'data/hours110.js',lib110:'data/library110.js',curricula:'data/curricula114.js',conv209:'data/conv209.js',lib403:'data/library403.js',lib405:'data/library405.js',lib418:'data/library418.js',conv418:'data/conv418.js',curr418:'data/curricula418.js',lib419:'data/library419.js',conv419:'data/conv419.js',curr419:'data/curricula419.js',curr444:'data/curricula444.js',curr448:'data/curricula448.js',rc448:'data/rc448.js',prod448:'data/prod448.js',en448:'data/en448.js',en449:'data/en449.js',prea1:'data/prea1.js',cafe:'data/cafe.js',cafeCourses:'data/cafe-courses.js'};
 const _lazyDone={},_lazyLoaded={};
 /* Stage 53 load safeguards: every dynamic script gets a 20s timeout and
    one retry; failure resolves false (never hangs, never loops) and the
@@ -1432,7 +1433,7 @@ function wireExercises(root,exercises,onDone,opts={}){let answered=0,correct=0,d
     else if(was===false&&sel)x.classList.add('wrong')});
    const fb=el.querySelector('.feedback');
    fb.className='feedback '+(results[+el.dataset.ex]?'ok':'no');
-   fb.textContent=(was===null?'ما اتجاوبش عليها. ':results[+el.dataset.ex]?'صح! ':'مش صح. ')+(ex.why||'')});
+   fb.textContent=(siteLang==='en'?(was===null?'Not answered. ':results[+el.dataset.ex]?'Correct! ':'Not correct. '):(was===null?'ما اتجاوبش عليها. ':results[+el.dataset.ex]?'صح! ':'مش صح. '))+(siteLang==='en'?enM(ex.why||''):ex.why||'')});
   opts.onProgress&&opts.onProgress(answered,exercises.length);maybeDone()};
  root.querySelectorAll('.exercise').forEach(el=>{const ex=exercises[+el.dataset.ex];let locked=false;
   const finish=ok=>{if(locked)return;locked=true;answered++;if(ok)correct++;
@@ -1442,7 +1443,7 @@ function wireExercises(root,exercises,onDone,opts={}){let answered=0,correct=0,d
     &&document.activeElement.matches(':focus-visible');
    results[+el.dataset.ex]=!!ok;beep(ok);el.querySelectorAll('.opt,.ex-check,.ex-input').forEach(x=>x.disabled=true);
    el.querySelector('.feedback').className='feedback '+(ok?'ok':'no');
-   el.querySelector('.feedback').textContent=(ok?'صح! ':'مش صح. ')+(ex.why||(ex.options?'الإجابة الصح: '+ex.options[ex.answer]+'.':''));
+   el.querySelector('.feedback').textContent=(siteLang==='en'?(ok?'Correct! ':'Not correct. '):(ok?'صح! ':'مش صح. '))+(siteLang==='en'?enM(ex.why||(ex.options?'The correct answer: '+enM(ex.options[ex.answer])+'.':'')):(ex.why||(ex.options?'الإجابة الصح: '+ex.options[ex.answer]+'.':'')));
    opts.onProgress&&opts.onProgress(answered,exercises.length);
    maybeDone();
    if(kbFocus){const boxes=[...root.querySelectorAll('.exercise')];
@@ -5522,9 +5523,10 @@ function viewDashboard(){const done=Object.keys(state.done).length;
    scoreRows.push([`${(SECTION_EXAMS[kind]||{}).name||'امتحان قسم'} — ${lv}`,v,`#/exams/${lv}/${kind}`])});
  Object.entries(state.tests).filter(([k])=>k.startsWith('curr-')).sort()
   .forEach(([k,v])=>{const[,gid,what]=k.split('-');
-   const label=what==='exam'?'امتحان الصف الكامل':what==='exam1'?'امتحان الترم الأول'
-    :what==='exam2'?'امتحان الترم الثاني':'تدريبات الوحدة '+what.slice(1);
-   scoreRows.push([`${label} — ${currGradeName(gid)}`,v,
+   const label=siteLang==='en'?(what==='exam'?'Full-grade exam':what==='exam1'?'Term 1 exam'
+    :what==='exam2'?'Term 2 exam':'Unit '+what.slice(1)+' exercises'):(what==='exam'?'امتحان الصف الكامل':what==='exam1'?'امتحان الترم الأول'
+    :what==='exam2'?'امتحان الترم الثاني':'تدريبات الوحدة '+what.slice(1));
+   scoreRows.push([`${label} — ${currGradeLabel(gid,currGradeName(gid))}`,v,
     `#/curricula/${gid}${what.startsWith('u')?'/'+what.slice(1):'/'+what}`])});
  const _pron=pronStats();
  if(_pron.attempts)scoreRows.push([`تصحيح النطق — أحسن نتيجة من ${_pron.attempts} محاولة`,_pron.best,'#/pronunciation']);
@@ -5590,7 +5592,7 @@ function viewDashboard(){const done=Object.keys(state.done).length;
    if(k.startsWith('sec-')){const[,lv,kind]=k.split('-');
     return{label:`${(SECTION_EXAMS[kind]||{}).name||'امتحان قسم'} — ${lv}`,href:`#/exams/${lv}/${kind}`,v}}
    if(k.startsWith('curr-')){const[,gid,what]=k.split('-');
-    return{label:`منهج ${currGradeName(gid)}`,href:`#/curricula/${gid}${what.startsWith('u')?'/'+what.slice(1):'/'+what}`,v}}
+    return{label:siteLang==='en'?`${CURR_GRADE_EN[gid]||currGradeName(gid)} curriculum`:`منهج ${currGradeName(gid)}`,href:`#/curricula/${gid}${what.startsWith('u')?'/'+what.slice(1):'/'+what}`,v}}
    const[lv,id]=k.split('-');return{label:`${lv} وحدة ${id}`,href:`#/lesson/${lv}/${id}`,v}})():null;
   /* per-unit share of the level's fixed word total (deep files lazy-load
      and are usually absent on the dashboard, which undercounted before);
@@ -6239,9 +6241,10 @@ function currQuiz(u,count){
     not stop the longest-picker there. */
  const widePool=[...V.map(x=>x[1]),...(u.expr||[]).map(x=>x[1])];
  /* Stage301/330: unit drills rank-balance by choosing real meanings of varied length; no padding. */
+ const _en=siteLang==='en';
  const add=(fr,ar,pool,why)=>{if(used.has(currPromptKey(fr)))return false;
   used.add(currPromptKey(fr));const o=currOpts(ar,pool,true);
-  qs.push({q:`ما معنى «${fr}»؟`,options:o,answer:o.indexOf(ar),why});return true};
+  qs.push({q:_en?`What does “${fr}” mean?`:`ما معنى «${fr}»؟`,options:_en?o.map(enM):o,answer:o.indexOf(ar),why:_en?`“${fr}” means ${enM(ar)}.` :why});return true};
  for(let i=0;i<Math.min(6,V.length);i++){const v=V.length>10?V[i*2%V.length]:V[i%V.length];
   add(v[0],v[1],widePool,`«${v[0]}» معناها ${v[1]}.`)}
  /* expr/dialogue lines that repeat a vocab prompt (p4u1: comment ça
@@ -6252,7 +6255,7 @@ function currQuiz(u,count){
   if(used.has(currPromptKey(d[0])))continue;used.add(currPromptKey(d[0]));
   const o=currOpts(d[1],[...u.dialogue.filter(x=>currPromptKey(x[0])!==currPromptKey(d[0])).map(x=>x[1]),
    ...(currPromptKey(u.grammar[2])!==currPromptKey(d[0])?[u.grammar[3]]:[])],true);
-  qs.push({q:`ترجم: «${d[0]}»`,options:o,answer:o.indexOf(d[1]),why:`الترجمة: ${d[1]}`});di++}
+  qs.push({q:_en?`Translate: “${d[0]}”`:`ترجم: «${d[0]}»`,options:_en?o.map(enM):o,answer:o.indexOf(d[1]),why:_en?`Translation: ${enM(d[1])}`:`الترجمة: ${d[1]}`});di++}
  for(let i=0;qs.length<(count||10)&&i<V.length;i++){const v=V[i];
   add(v[0],v[1],widePool,`«${v[0]}» معناها ${v[1]}.`)}
  qs.forEach(q=>{const correct=q.options[q.answer];
@@ -6312,12 +6315,13 @@ function currExamQuiz(units,allUnits,gid){
     another item/type/direction, so composition stays 8+4+4+4.
     noBal marks rank-balanced expression/dialogue items whose
     options exerciseHTML must not pad (see there). */
+ const _en=siteLang==='en';
  const push=(skill,q,correct,pool,why,passage,rankBalance,noBal)=>{
   const ak=currNormOpt(correct);
   if(usedAns.has(ak))return false;
   usedAns.add(ak);
   const o=currOpts(correct,pool,rankBalance);
-  qs.push({skill,q,options:o,answer:o.indexOf(correct),why,
+  qs.push({skill,q,options:_en?o.map(enM):o,answer:o.indexOf(correct),why:_en?enM(why):why,
    ...(passage?{passage}:{})});
   return true};
  /* Exam audit: selection was fully deterministic — every retake of a
@@ -6333,7 +6337,7 @@ function currExamQuiz(units,allUnits,gid){
  const vq=queue(u=>u.vocab);
  let vturn=rndUnit();const addVocab=()=>{for(;;){const[v,nx]=take(vq,vturn);vturn=nx;
    if(!v)return false;
-   if(push('vocab',`ما معنى «${v[0]}»؟`,v[1],poolFor(vocabItems,v[0]),`«${v[0]}» معناها ${v[1]}.`))return true}};
+   if(push('vocab',_en?`What does “${v[0]}” mean?`:`ما معنى «${v[0]}»؟`,v[1],poolFor(vocabItems,v[0]),_en?`“${v[0]}” means ${enM(v[1])}.`:`«${v[0]}» معناها ${v[1]}.`))return true}};
  for(let i=0;i<8;i++)addVocab();
  const gramStart=rndUnit(),gramType={},gramUsed=new Set();
  for(let i=0;i<4;i++){const ui0=(gramStart+i)%units.length,u0=units[ui0],
@@ -6352,11 +6356,11 @@ function currExamQuiz(units,allUnits,gid){
    if(gramUsed.has(gk))continue;
    gramUsed.add(gk);
    if(meaning){used.add(currPromptKey(u.grammar[2]));
-    if(push('grammar',`ما معنى جملة القاعدة «${u.grammar[2]}»؟`,u.grammar[3],
+    if(push('grammar',_en?`What does the grammar example “${u.grammar[2]}” mean?`:`ما معنى جملة القاعدة «${u.grammar[2]}»؟`,u.grammar[3],
      poolFor([...others.map(x=>[x.grammar[2],x.grammar[3]]),...dialItems,...exprItems],u.grammar[2]),
-     `القاعدة «${u.grammar[0]}»: ${u.grammar[1]}`,null,true))break}
-   else if(push('grammar',`إيه الشرح الصح لقاعدة «${u.grammar[0]}»؟`,u.grammar[1],
-     others.map(x=>x.grammar[1]),`مثال: ${u.grammar[2]} — ${u.grammar[3]}`))break}}
+     _en?`The rule “${enM(u.grammar[0])}”: ${enM(u.grammar[1])}`:`القاعدة «${u.grammar[0]}»: ${u.grammar[1]}`,null,true))break}
+   else if(push('grammar',_en?`Which explanation of the rule “${enM(u.grammar[0])}” is correct?`:`إيه الشرح الصح لقاعدة «${u.grammar[0]}»؟`,u.grammar[1],
+     others.map(x=>x.grammar[1]),_en?`Example: ${u.grammar[2]} — ${enM(u.grammar[3])}`:`مثال: ${u.grammar[2]} — ${u.grammar[3]}`))break}}
  const readUsedIdx={},seenPassage=new Set(),readStart=rndUnit();
  for(let i=0;i<4;i++){let done=false;
   for(let att=0;att<units.length&&!done;att++){
@@ -6401,14 +6405,14 @@ function currExamQuiz(units,allUnits,gid){
  let eturn=rndUnit(),dturn=rndUnit();
  for(let i=0;i<4;i++){if(i%2===0){let ok=false;
     while(!ok){const[v,nx]=take(eq,eturn);eturn=nx;if(!v)break;
-     ok=push('vocab',`ما معنى «${v[0]}»؟`,v[1],poolFor(exprItems,v[0]),
-      `معناها: ${v[1]}`,null,true,true)}}
+     ok=push('vocab',_en?`What does “${v[0]}” mean?`:`ما معنى «${v[0]}»؟`,v[1],poolFor(exprItems,v[0]),
+      _en?`It means: ${enM(v[1])}`:`معناها: ${v[1]}`,null,true,true)}}
   else{let ok=false;
     while(!ok){const[d,nx]=take(dq,dturn);dturn=nx;if(!d)break;
-     ok=push('vocab',`ترجم: «${d[0]}»`,d[1],
+     ok=push('vocab',_en?`Translate: “${d[0]}”`:`ترجم: «${d[0]}»`,d[1],
       poolFor([...dialItems,...exprItems,...vocabItems,
        ...allUnits.map(x=>[x.grammar[2],x.grammar[3]])],d[0]),
-      `الترجمة: ${d[1]}`,null,4.3,true)}}}
+      _en?`Translation: ${enM(d[1])}`:`الترجمة: ${d[1]}`,null,4.3,true)}}}
  while(qs.length<20&&addVocab()){}
  return qs.slice(0,20)}
 /* Person nouns in curricula teach both genders: common-gender as
@@ -6421,6 +6425,17 @@ const currTerm=(u,gid)=>u.term||(gid==='a1'?2:(u.n<=2?1:2));
 const MF_CURR_NOTE=g=>window.MF_CURR_NOTES?.[g]||'';
 
 const currTermName=t=>t===1?'الترم الأول':'الترم الثاني';
+/* Stage449: English mode must show no Arabic in the Egyptian
+   curricula. Composed template sentences (grade/track names, term
+   summaries, exam intro/results) branch here instead of relying on
+   the dictionary walker, which cannot match a composed sentence;
+   authored strings are covered by data/en449.js exact entries. */
+const currEn=()=>siteLang==='en';
+const currTermLabel=t=>currEn()?(t===1?'Term 1':'Term 2'):currTermName(t);
+const CURR_GRADE_EN={p4:'Grade 4 Languages',p5:'Grade 5 Languages',p6:'Grade 6 Languages',m1:'Grade 7 Languages',m2:'Grade 8 Languages',m3:'Grade 9 Languages',s1:'Grade 10 General and Baccalaureate',s2:'Grade 11 General and Baccalaureate',s3:'Grade 12 General',a1:'Grade 10 Azhar',a2:'Grade 11 Azhar (Literary)',a3:'Grade 12 Azhar (Literary)'};
+const CURR_TRACK_EN={'ابتدائي متميزة وخاصة لغات':'Primary — distinguished and private language schools','إعدادي لغات':'Preparatory — language schools','ثانوي عام وبكالوريا':'Secondary — general and Baccalaureate','ثانوي عام':'Secondary — general','ثانوي أزهري':'Azhar secondary'};
+const currGradeLabel=(gid,ar)=>currEn()?(CURR_GRADE_EN[gid]||ar):ar;
+const currTrackLabel=track=>currEn()?(CURR_TRACK_EN[track]||track):track;
 
 const CURR_TRACK_META={
  'ابتدائي متميزة وخاصة لغات':['backpack','#2563eb','Primaire — langues',[['p4','الرابع الابتدائي لغات'],['p5','الخامس الابتدائي لغات'],['p6','السادس الابتدائي لغات']]],
@@ -6436,25 +6451,27 @@ function currCard(c){return `<article class="level-card curr-card reveal" style=
   <p class="lc-fr${/[\u0600-\u06FF]/.test(c[4])?'':' fr" lang="fr'}">${esc(c[4])}</p></div></div>
  <p class="lc-desc">${c[5]}</p>
  <ul class="lc-meta">${c[6].map(m=>`<li>${icon(m[0])}<span>${m[1]}</span></li>`).join('')}</ul>
- <div class="lc-progress"><div class="seg-progress" role="img" aria-label="${esc(c[8])}">${'<i></i>'.repeat(c[7])}</div><span class="lc-pct">${c[11]||(c[7]===3?'3 صفوف':c[7]+' وحدات')}</span></div>
+ <div class="lc-progress"><div class="seg-progress" role="img" aria-label="${esc(c[8])}">${'<i></i>'.repeat(c[7])}</div><span class="lc-pct">${c[11]||(currEn()?(c[7]===3?'3 grades':c[7]+' units'):(c[7]===3?'3 صفوف':c[7]+' وحدات'))}</span></div>
  ${c[9]||''}<div class="lc-actions">${c[10]}</div></article>`}
 function currDetails(label,items){return `<details class="lc-units"><summary>${icon('layers')} ${esc(label)}</summary><ol class="level-units">${items}</ol></details>`}
-function currTrackCardHTML(track){const m=CURR_TRACK_META[track];
- return currCard([m[1],m[0],'مناهج',track,m[2],
-  `منهج ${esc(track)} من أول صف لآخر صف، وحدات مرتبة ترم ترم بشرح وصوت وتدريبات وامتحانات.`,
-  [['layers','3 صفوف بالترتيب'],['calendar','مرتبة بالترمات المغطاة في كل صف'],['book','موضوعات منهجك بترتيب الترم · كلمات وقواعد وحوار بصوتها']],
-  3,'ثلاثة صفوف بالترتيب',
+function currTrackCardHTML(track){const m=CURR_TRACK_META[track],en=currEn();
+ return currCard([m[1],m[0],en?'Curricula':'مناهج',currTrackLabel(track),m[2],
+  en?`The ${esc(currTrackLabel(track))} curriculum from the first grade to the last, with units ordered term by term, explanations, audio, exercises and exams.`:`منهج ${esc(track)} من أول صف لآخر صف، وحدات مرتبة ترم ترم بشرح وصوت وتدريبات وامتحانات.`,
+  en?[['layers','3 grades in order'],['calendar','Ordered by the terms covered in each grade'],['book','Your curriculum topics in term order · words, grammar and dialogue with audio']]:[['layers','3 صفوف بالترتيب'],['calendar','مرتبة بالترمات المغطاة في كل صف'],['book','موضوعات منهجك بترتيب الترم · كلمات وقواعد وحوار بصوتها']],
+  3,en?'Three grades in order':'ثلاثة صفوف بالترتيب',
   '',
-  `<details class="curr-choose"><summary class="btn gold curr-enter">${icon(m[0])} ادخل واختار صفك</summary><div style="display:grid;gap:.5rem;margin-top:.6rem">${m[3].map((g,i)=>`<a class="btn ghost" style="justify-content:flex-start" href="#/curricula/${g[0]}"><b style="display:grid;place-items:center;width:26px;height:26px;border-radius:50%;color:#fff;background:linear-gradient(145deg,color-mix(in srgb,var(--c) 75%,#fff),var(--c))">${i+1}</b>${esc(g[1])}</a>`).join('')}</div></details>`])}
-function currGradeCardHTML(g){const m=CURR_TRACK_META[g.track],vocab=g.units.reduce((sum,u)=>sum+u.vocab.length,0),
+  `<details class="curr-choose"><summary class="btn gold curr-enter">${icon(m[0])} ${en?'Enter and choose your grade':'ادخل واختار صفك'}</summary><div style="display:grid;gap:.5rem;margin-top:.6rem">${m[3].map((g,i)=>`<a class="btn ghost" style="justify-content:flex-start" href="#/curricula/${g[0]}"><b style="display:grid;place-items:center;width:26px;height:26px;border-radius:50%;color:#fff;background:linear-gradient(145deg,color-mix(in srgb,var(--c) 75%,#fff),var(--c))">${i+1}</b>${esc(en?(CURR_GRADE_EN[g[0]]||g[1]):g[1])}</a>`).join('')}</div></details>`,en?'3 grades':undefined])}
+function currGradeCardHTML(g){const m=CURR_TRACK_META[g.track],vocab=g.units.reduce((sum,u)=>sum+u.vocab.length,0),en=currEn(),
  t1=g.units.filter(u=>currTerm(u,g.id)===1),t2=g.units.filter(u=>currTerm(u,g.id)===2);
- return currCard([m[1],m[0],g.track,g.name,m[2],
-  `${t1.length?'الترم الأول: '+t1.map(u=>esc(u.ar)).join('، ')+'. ':'الترم الأول: مفيش فرنساوي رسميًا — بيبدأ الترم الثاني. '}${t2.length?'الترم الثاني: '+t2.map(u=>esc(u.ar)).join('، ')+'.':'الترم الثاني: كتابه الرسمي لسه مش مغطى هنا.'}`,
-  [['layers',g.units.length+' وحدات بترتيب الترم · '+(t1.length&&t2.length?'ترمين':t1.length?'ترم أول فقط':'ترم تاني فقط')],['book',vocab+' كلمة بصوتها في الصف'],['trophy',t1.length&&t2.length?'امتحان لكل ترم وامتحان صف كامل':t1.length?'امتحان الترم الأول وامتحان صف كامل':'امتحان الترم الثاني وامتحان صف كامل'],
+ return currCard([m[1],m[0],currTrackLabel(g.track),currGradeLabel(g.id,g.name),m[2],
+  en?`${t1.length?'Term 1: '+t1.map(u=>esc(enM(u.ar))).join(', ')+'. ':'Term 1: there is officially no French — it starts in Term 2. '}${t2.length?'Term 2: '+t2.map(u=>esc(enM(u.ar))).join(', ')+'.':'Term 2: its official book is not covered here yet.'}`:`${t1.length?'الترم الأول: '+t1.map(u=>esc(u.ar)).join('، ')+'. ':'الترم الأول: مفيش فرنساوي رسميًا — بيبدأ الترم الثاني. '}${t2.length?'الترم الثاني: '+t2.map(u=>esc(u.ar)).join('، ')+'.':'الترم الثاني: كتابه الرسمي لسه مش مغطى هنا.'}`,
+  en?[['layers',g.units.length+' units in term order · '+(t1.length&&t2.length?'two terms':t1.length?'Term 1 only':'Term 2 only')],['book',vocab+' words with audio in this grade'],['trophy',t1.length&&t2.length?'An exam for each term and a full-grade exam':t1.length?'A Term 1 exam and a full-grade exam':'A Term 2 exam and a full-grade exam'],
+   ...(state.tests[`curr-${g.id}-exam`]!=null?[['check','Best full-grade exam score: '+state.tests[`curr-${g.id}-exam`]+'%']]:[])]
+  :[['layers',g.units.length+' وحدات بترتيب الترم · '+(t1.length&&t2.length?'ترمين':t1.length?'ترم أول فقط':'ترم تاني فقط')],['book',vocab+' كلمة بصوتها في الصف'],['trophy',t1.length&&t2.length?'امتحان لكل ترم وامتحان صف كامل':t1.length?'امتحان الترم الأول وامتحان صف كامل':'امتحان الترم الثاني وامتحان صف كامل'],
    ...(state.tests[`curr-${g.id}-exam`]!=null?[['check','أحسن نتيجة في امتحان الصف: '+state.tests[`curr-${g.id}-exam`]+'%']]:[])],
-  g.units.length,g.units.length+' وحدات بترتيب الترم',
-  currDetails('وحدات الصف بترتيب الترم',g.units.map(u=>`<li><a href="#/curricula/${g.id}/${u.n}">الوحدة ${u.n}: ${esc(u.ar)} — ${currTermName(currTerm(u,g.id))}</a></li>`).join('')),
-  `<a class="btn gold" href="#/curricula/${g.id}">افتح منهجك</a><a class="btn ghost" href="#/curricula/${g.id}/exam">امتحان الصف</a>`,undefined,1])}
+  g.units.length,en?g.units.length+' units in term order':g.units.length+' وحدات بترتيب الترم',
+  currDetails(en?'Grade units in term order':'وحدات الصف بترتيب الترم',g.units.map(u=>`<li><a href="#/curricula/${g.id}/${u.n}">${en?'Unit':'الوحدة'} ${u.n}: ${esc(en?enM(u.ar):u.ar)} — ${currTermLabel(currTerm(u,g.id))}</a></li>`).join('')),
+  `<a class="btn gold" href="#/curricula/${g.id}">${en?'Open your curriculum':'افتح منهجك'}</a><a class="btn ghost" href="#/curricula/${g.id}/exam">${en?'Grade exam':'امتحان الصف'}</a>`,en?g.units.length+' units':undefined,1])}
 function viewCurricula(gid,unit){
  const data=window.MF_CURRICULA||[];
  if(!data.length){main.innerHTML='<section class="skeleton-page"><div class="skeleton skeleton-title"></div><div class="skeleton-grid"><div class="skeleton skeleton-card"></div><div class="skeleton skeleton-card"></div></div></section>';return}
@@ -6464,48 +6481,48 @@ function viewCurricula(gid,unit){
   const term=unit==='exam'?0:+unit.slice(4);
   const units=term?grade.units.filter(u=>currTerm(u,gid)===term):grade.units;
   if(!units.length)return view404();
-  const qs=currExamQuiz(units,grade.units,gid);
-  main.innerHTML=`<section class="block curr-lesson"><p class="lib-hero-eyebrow">${icon(CURR_TRACK_META[grade.track][0])} ${esc(grade.name)}</p>
-   <h2 class="title big-title">${term?'امتحان '+currTermName(term):'امتحان الصف الكامل'}</h2>${state.tests[`curr-${gid}-${unit}`]!=null?`<p><span class="pill">${icon('check')} أحسن نتيجة: ${state.tests[`curr-${gid}-${unit}`]}%</span></p>`:''}<p class="muted">${qs.length} سؤال — كلمات وقواعد وقراءة وتعبيرات — من ${term?(units.length===2?'وحدتي '+currTermName(term):units.length+' وحدات '+currTermName(term)):'وحدات منهجك الـ'+units.length} (${units.map(u=>'الوحدة '+u.n+': '+esc(u.ar)).join('، ')}) مفيش تصحيح أثناء الحل — تقدر تغيّر إجابتك، والألوان والشرح بيظهروا بعد التسليم.</p><div class="exam-bar"><span id="currProgress">جاوبت 0 من ${qs.length}</span><span class="progress" role="progressbar" aria-label="تقدم الامتحان" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i id="currBar" style="width:0%"></i></span><button type="button" class="btn small gold" id="currSubmit">سلّم الامتحان</button></div>
+  const qs=currExamQuiz(units,grade.units,gid),en=currEn(),examTitle=en?(term?currTermLabel(term)+' exam':'Full-grade exam'):(term?'امتحان '+currTermName(term):'امتحان الصف الكامل');
+  main.innerHTML=`<section class="block curr-lesson"><p class="lib-hero-eyebrow">${icon(CURR_TRACK_META[grade.track][0])} ${esc(currGradeLabel(gid,grade.name))}</p>
+   <h2 class="title big-title">${examTitle}</h2>${state.tests[`curr-${gid}-${unit}`]!=null?`<p><span class="pill">${icon('check')} ${en?'Best score':'أحسن نتيجة'}: ${state.tests[`curr-${gid}-${unit}`]}%</span></p>`:''}<p class="muted">${en?`${qs.length} questions — words, grammar, reading and expressions — from ${term?(units.length===2?'the two units of '+currTermLabel(term):units.length+' units of '+currTermLabel(term)):'your '+units.length+' curriculum units'} (${units.map(u=>'Unit '+u.n+': '+esc(enM(u.ar))).join(', ')}). There is no correction while you answer — you can change your answers, and the colours and explanations appear after you submit.`:`${qs.length} سؤال — كلمات وقواعد وقراءة وتعبيرات — من ${term?(units.length===2?'وحدتي '+currTermName(term):units.length+' وحدات '+currTermName(term)):'وحدات منهجك الـ'+units.length} (${units.map(u=>'الوحدة '+u.n+': '+esc(u.ar)).join('، ')}) مفيش تصحيح أثناء الحل — تقدر تغيّر إجابتك، والألوان والشرح بيظهروا بعد التسليم.`}</p><div class="exam-bar"><span id="currProgress">${en?'Answered 0 of '+qs.length:'جاوبت 0 من '+qs.length}</span><span class="progress" role="progressbar" aria-label="${en?'Exam progress':'تقدم الامتحان'}" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i id="currBar" style="width:0%"></i></span><button type="button" class="btn small gold" id="currSubmit">${en?'Submit the exam':'سلّم الامتحان'}</button></div>
    <div id="currQuiz">${qs.map((q,i)=>exerciseHTML(q,i)).join('')}</div>
-   <p class="lib-prevnext"><a class="btn ghost" href="#/curricula/${gid}">رجوع للصف</a></p></section>`;
+   <p class="lib-prevnext"><a class="btn ghost" href="#/curricula/${gid}">${en?'Back to the grade':'رجوع للصف'}</a></p></section>`;
   const box=$('#currQuiz');const currCtl=wireExercises(box,qs,(c,t)=>{const sb=$('#currSubmit');if(sb)sb.disabled=true;
    /* curricula results persist like every other exam (state.tests
       best, local + synced); previously they vanished on navigation */
    const pct=Math.round(c/t*100);bestTest(`curr-${gid}-${unit}`,pct);save();
-   box.insertAdjacentHTML('beforeend',`<div class="card"><strong>نتيجتك في ${term?'امتحان '+currTermName(term):'امتحان الصف الكامل'} — ${esc(grade.name)}: ${c}/${t} (${pct}%)</strong><p class="muted">${c/t>=.7?'ممتاز — منهجك ثابت، راجع أخطاءك بس.':'راجع الوحدات اللي غلطت فيها وعيد الامتحان.'} أحسن نتيجة: ${state.tests[`curr-${gid}-${unit}`]}%</p></div>`);if(c/t>=.5)addPracticeXP(25,'لامتحان منهج '+grade.name)},
-   {exam:true,onProgress:(a,t)=>{const el=$('#currProgress');if(el)el.textContent=`جاوبت ${a} من ${t}`;
+   box.insertAdjacentHTML('beforeend',en?`<div class="card"><strong>Your score in the ${examTitle} — ${esc(currGradeLabel(gid,grade.name))}: ${c}/${t} (${pct}%)</strong><p class="muted">${c/t>=.7?'Excellent — your curriculum is solid; just review your mistakes.':'Review the units you got wrong and retake the exam.'} Best score: ${state.tests[`curr-${gid}-${unit}`]}%</p></div>`:`<div class="card"><strong>نتيجتك في ${term?'امتحان '+currTermName(term):'امتحان الصف الكامل'} — ${esc(grade.name)}: ${c}/${t} (${pct}%)</strong><p class="muted">${c/t>=.7?'ممتاز — منهجك ثابت، راجع أخطاءك بس.':'راجع الوحدات اللي غلطت فيها وعيد الامتحان.'} أحسن نتيجة: ${state.tests[`curr-${gid}-${unit}`]}%</p></div>`);if(c/t>=.5)addPracticeXP(25,'لامتحان منهج '+grade.name)},
+   {exam:true,onProgress:(a,t)=>{const el=$('#currProgress');if(el)el.textContent=en?`Answered ${a} of ${t}`:`جاوبت ${a} من ${t}`;
     const bar=$('#currBar');if(bar){bar.style.width=Math.round(a/t*100)+'%';
      bar.parentElement.setAttribute('aria-valuenow',String(Math.round(a/t*100)))}}});
   $('#currSubmit').onclick=()=>{const a=currCtl.answered();
-   if(a<qs.length&&!confirm(`لسه ما جاوبتش على ${qs.length-a} سؤال. تسلّم كده؟ اللي ما اتجاوبش هيتحسب غلط.`))return;
+   if(a<qs.length&&!confirm(en?`You have not answered ${qs.length-a} question(s) yet. Submit anyway? Unanswered questions will count as wrong.`:`لسه ما جاوبتش على ${qs.length-a} سؤال. تسلّم كده؟ اللي ما اتجاوبش هيتحسب غلط.`))return;
    currCtl.finishAll()};return}
  if(grade&&unit){const u=grade.units[+unit-1];if(!u)return view404();
-  const quiz=currQuiz(u,10);
+  const quiz=currQuiz(u,10),en=currEn();
   main.innerHTML=`<section class="block curr-lesson">
-   <p class="lib-hero-eyebrow">${icon(CURR_TRACK_META[grade.track][0])} ${esc(grade.name)} — ${currTermName(currTerm(u,gid))} · الوحدة ${u.n} من ${grade.units.length}</p>
-   <h2 class="title big-title" dir="ltr">${esc(u.fr)}</h2><p class="muted">${esc(u.ar)} — بشرح أصلي من Mafrench-Online وصوت وامتحانات.</p>
-   <div class="card curr-objectives"><h3>${icon('target','section-icon')} أهداف الوحدة</h3><ul>${(u.objectives||[]).map(o=>`<li>${esc(o)}</li>`).join('')}</ul></div>
-   <h3>${icon('book','section-icon')} الدرس الأول: كلمات الوحدة (${u.vocab.length} كلمة)</h3>
+   <p class="lib-hero-eyebrow">${icon(CURR_TRACK_META[grade.track][0])} ${esc(currGradeLabel(gid,grade.name))} — ${currTermLabel(currTerm(u,gid))} · ${en?'Unit':'الوحدة'} ${u.n} ${en?'of':'من'} ${grade.units.length}</p>
+   <h2 class="title big-title" dir="ltr">${esc(u.fr)}</h2><p class="muted">${esc(en?enM(u.ar):u.ar)} — ${en?'with original Mafrench-Online explanations, audio and exams.':'بشرح أصلي من Mafrench-Online وصوت وامتحانات.'}</p>
+   <div class="card curr-objectives"><h3>${icon('target','section-icon')} ${en?'Unit objectives':'أهداف الوحدة'}</h3><ul>${(u.objectives||[]).map(o=>`<li>${esc(o)}</li>`).join('')}</ul></div>
+   <h3>${icon('book','section-icon')} ${en?`Lesson 1: unit words (${u.vocab.length} words)`:`الدرس الأول: كلمات الوحدة (${u.vocab.length} كلمة)`}</h3>
    <div class="curr-vocab">${u.vocab.map(v=>`<div class="curr-word"><strong dir="ltr">${esc(v[0])}</strong><span>${esc(v[1])}</span>${speakBtn(v[0].replace(/\/(?:la|une) | \/ .+$/g,' ').trim())}</div>`).join('')}</div>
-   <h3>${icon('message','section-icon')} تعبيرات مهمة</h3>
+   <h3>${icon('message','section-icon')} ${en?'Important expressions':'تعبيرات مهمة'}</h3>
    <div class="card">${(u.expr||[]).map(v=>`<p dir="ltr"><strong>${esc(v[0])}</strong> ${speakBtn(v[0])}</p><p class="muted">${esc(v[1])}</p>`).join('')}</div>
-   <h3>${icon('grammar','section-icon')} الدرس الثاني: القاعدة — ${esc(u.grammar[0])}</h3>
+   <h3>${icon('grammar','section-icon')} ${en?'Lesson 2: the rule':'الدرس الثاني: القاعدة'} — ${esc(en?enM(u.grammar[0]):u.grammar[0])}</h3>
    <div class="card"><p>${esc(u.grammar[1])}</p><p dir="ltr"><strong>${esc(u.grammar[2])}</strong> ${speakBtn(u.grammar[2])}</p><p class="muted">${esc(u.grammar[3])}</p></div>
-   <h3>${icon('headphones','section-icon')} الدرس الثالث: حوار الوحدة</h3>
+   <h3>${icon('headphones','section-icon')} ${en?'Lesson 3: unit dialogue':'الدرس الثالث: حوار الوحدة'}</h3>
    <div class="card">${currDialogue(u,gid).map(d=>`<p dir="ltr"><strong>${esc(d[0])}</strong> ${speakBtn(d[0])}</p><p class="muted">${esc(d[1])}</p>`).join('')}</div>
-   <h3>${icon('book','section-icon')} نص قراءة واستماع</h3>
-   ${(()=>{const r=currReading(u,gid);return `<div class="card"><p class="fr reading-text" dir="ltr" lang="fr">${esc(r.fr)}</p>${speakBtn(u.reading[0])}<p class="muted">${esc(r.ar)}</p>${r.restFr?`<details class="lc-units"><summary>${icon('book')} باقي النص — اختياري</summary><p class="fr reading-text" dir="ltr" lang="fr">${esc(r.restFr)}</p><p class="muted">${esc(r.restAr)}</p></details>`:''}${r.extFr?`<p><strong>فقرة إضافية</strong></p><p class="fr reading-text" dir="ltr" lang="fr">${esc(r.extFr)}</p>${speakBtnSeq(r.extParts)}<p class="muted">${esc(r.extAr)}</p>`:''}</div>`})()}
-   <h3>${icon('target','section-icon')} تدريبات الوحدة (${quiz.length} أسئلة)</h3><div id="currQuiz">${quiz.map((q,i)=>exerciseHTML(q,i)).join('')}</div>
-   <h3>${icon('pen','section-icon')} مهمة كتابة</h3>
-   <div class="card"><p>${esc(u.writing||'')}</p><textarea class="ex-input curr-writing" id="currWrite" rows="4" maxlength="8000" aria-label="إجابتك بالفرنساوي" placeholder="اكتب إجابتك بالفرنساوي هنا، واستخدم كلمات الوحدة والقاعدة"></textarea><p class="muted">راجع كتابتك بنفسك: استخدمت كلمات الوحدة؟ طبّقت القاعدة؟ <span id="currWriteSaved">كتابتك بتتحفظ على جهازك وترجعلك لما تفتح الوحدة تاني</span></p></div>
-   <p class="lib-prevnext">${+unit>1?`<a class="btn ghost" href="#/curricula/${gid}/${+unit-1}">→ الوحدة اللي قبلها</a>`:`<a class="btn ghost" href="#/curricula/${gid}">وحدات الصف</a>`}
+   <h3>${icon('book','section-icon')} ${en?'Reading and listening text':'نص قراءة واستماع'}</h3>
+   ${(()=>{const r=currReading(u,gid);return `<div class="card"><p class="fr reading-text" dir="ltr" lang="fr">${esc(r.fr)}</p>${speakBtn(u.reading[0])}<p class="muted">${esc(r.ar)}</p>${r.restFr?`<details class="lc-units"><summary>${icon('book')} ${en?'Rest of the text — optional':'باقي النص — اختياري'}</summary><p class="fr reading-text" dir="ltr" lang="fr">${esc(r.restFr)}</p><p class="muted">${esc(r.restAr)}</p></details>`:''}${r.extFr?`<p><strong>${en?'Extra paragraph':'فقرة إضافية'}</strong></p><p class="fr reading-text" dir="ltr" lang="fr">${esc(r.extFr)}</p>${speakBtnSeq(r.extParts)}<p class="muted">${esc(r.extAr)}</p>`:''}</div>`})()}
+   <h3>${icon('target','section-icon')} ${en?`Unit exercises (${quiz.length} questions)`:`تدريبات الوحدة (${quiz.length} أسئلة)`}</h3><div id="currQuiz">${quiz.map((q,i)=>exerciseHTML(q,i)).join('')}</div>
+   <h3>${icon('pen','section-icon')} ${en?'Writing task':'مهمة كتابة'}</h3>
+   <div class="card"><p>${esc(en?enM(u.writing||''):u.writing||'')}</p><textarea class="ex-input curr-writing" id="currWrite" rows="4" maxlength="8000" aria-label="${en?'Your answer in French':'إجابتك بالفرنساوي'}" placeholder="${en?'Write your answer in French here, using the unit words and the rule':'اكتب إجابتك بالفرنساوي هنا، واستخدم كلمات الوحدة والقاعدة'}"></textarea><p class="muted">${en?'Check your writing yourself: did you use the unit words? Did you apply the rule?':'راجع كتابتك بنفسك: استخدمت كلمات الوحدة؟ طبّقت القاعدة؟'} <span id="currWriteSaved">${en?'Your writing is saved on your device and comes back when you open the unit again':'كتابتك بتتحفظ على جهازك وترجعلك لما تفتح الوحدة تاني'}</span></p></div>
+   <p class="lib-prevnext">${+unit>1?`<a class="btn ghost" href="#/curricula/${gid}/${+unit-1}">${en?'← Previous unit':'→ الوحدة اللي قبلها'}</a>`:`<a class="btn ghost" href="#/curricula/${gid}">${en?'Grade units':'وحدات الصف'}</a>`}
    ${(()=>{const nx=grade.units[+unit],tm=currTerm(u,gid),lastOfTerm=!nx||currTerm(nx,gid)!==tm;
-     return lastOfTerm?`<a class="btn gold" href="#/curricula/${gid}/exam${tm}">امتحان ${currTermName(tm)} ←</a>`+(nx?`<a class="btn ghost" href="#/curricula/${gid}/${+unit+1}">الترم الثاني ←</a>`:`<a class="btn ghost" href="#/curricula/${gid}/exam">امتحان الصف الكامل</a>`)
-     :`<a class="btn gold" href="#/curricula/${gid}/${+unit+1}">الوحدة اللي بعدها ←</a>`})()}</p></section>`;
+     return lastOfTerm?`<a class="btn gold" href="#/curricula/${gid}/exam${tm}">${en?currTermLabel(tm)+' exam →':'امتحان '+currTermName(tm)+' ←'}</a>`+(nx?`<a class="btn ghost" href="#/curricula/${gid}/${+unit+1}">${en?'Term 2 →':'الترم الثاني ←'}</a>`:`<a class="btn ghost" href="#/curricula/${gid}/exam">${en?'Full-grade exam':'امتحان الصف الكامل'}</a>`)
+     :`<a class="btn gold" href="#/curricula/${gid}/${+unit+1}">${en?'Next unit →':'الوحدة اللي بعدها ←'}</a>`})()}</p></section>`;
   const box=$('#currQuiz');if(box)wireExercises(box,quiz,(c,t)=>{const pct=Math.round(c/t*100);
    bestTest(`curr-${gid}-u${u.n}`,pct);save(); /* unit progress persists */
-   box.insertAdjacentHTML('beforeend',`<div class="card"><strong>نتيجتك في تدريبات الوحدة: ${c}/${t} (${pct}%)</strong><p class="muted">أحسن نتيجة: ${state.tests[`curr-${gid}-u${u.n}`]}%</p></div>`);if(c/t>=.5)addPracticeXP(15,'لتدريبات منهج '+grade.name)});
+   box.insertAdjacentHTML('beforeend',en?`<div class="card"><strong>Your score in the unit exercises: ${c}/${t} (${pct}%)</strong><p class="muted">Best score: ${state.tests[`curr-${gid}-u${u.n}`]}%</p></div>`:`<div class="card"><strong>نتيجتك في تدريبات الوحدة: ${c}/${t} (${pct}%)</strong><p class="muted">أحسن نتيجة: ${state.tests[`curr-${gid}-u${u.n}`]}%</p></div>`);if(c/t>=.5)addPracticeXP(15,'لتدريبات منهج '+grade.name)});
   /* round-18: curricula writing was the only writing box that lost
      the student's text on navigation — save it like lesson writing */
   const cw=$('#currWrite'),cwKey='curr-'+gid+'-'+u.n;
@@ -6514,32 +6531,36 @@ function viewCurricula(gid,unit){
     deb=setTimeout(()=>{const cur=state.writing[cwKey]||{};
      cur.text=cw.value.slice(0,8000);cur.updated=new Date().toISOString();
      state.writing[cwKey]=cur;save();
-     const el=$('#currWriteSaved');if(el)el.textContent='محفوظ على جهازك ✓'},500)})}
+     const el=$('#currWriteSaved');if(el)el.textContent=en?'Saved on your device ✓':'محفوظ على جهازك ✓'},500)})}
   return}
- if(grade){const m=CURR_TRACK_META[grade.track];
+ if(grade){const m=CURR_TRACK_META[grade.track],en=currEn();
   main.innerHTML=`<section class="block">
-   <p class="lib-hero-eyebrow">${icon(m[0])} مناهج مصر — ${esc(grade.track)}</p>
-   <h2 class="title big-title">${esc(grade.name)}</h2>
-   <p class="muted">${gid==='a1'?'رسميًا في البكالوريا الأزهرية \u20662026/2027\u2069: الفرنساوي (اللغة التانية) في الترم الثاني فقط وخارج المجموع، فكل وحداتك هنا في الترم الثاني، والترم الأول مفيهوش فرنساوي.':grade.units.every(u=>currTerm(u,gid)===1)?'وحدات Mafrench-Online هنا بتغطي كتاب الترم الأول الرسمي، وكتاب الترم الثاني لسه مش مغطى — التفاصيل في ملحوظة «رسميًا» تحت.':'وحدات Mafrench-Online متقسمة ترم أول وترم ثاني، ولكل ترم وحداته وامتحانه هنا — والتفاصيل الرسمية في ملحوظة «رسميًا» تحت.'}</p>${MF_CURR_NOTE(gid)?`<div class="card"><strong>رسميًا:</strong> ${esc(MF_CURR_NOTE(gid))}</div>`:''}
-   ${[1,2].map(t=>{const tu=grade.units.filter(u=>currTerm(u,gid)===t);return `<h3 class="title">${icon('calendar','section-icon')} ${currTermName(t)}</h3><div class="level-grid curr-grid">${tu.map(u=>currCard([m[1],'book','وحدة '+u.n,u.ar,u.fr,
-     'كلمات وقاعدة وحوار وقراءة وتدريبات وكتابة بترتيب الدرس المدرسي.',
-     [['book',u.vocab.length+' كلمة بصوتها'],['grammar',esc(u.grammar[0])],['target','تدريبات بتصحيح فوري'],
+   <p class="lib-hero-eyebrow">${icon(m[0])} ${en?'Egypt curricula':'مناهج مصر'} — ${esc(currTrackLabel(grade.track))}</p>
+   <h2 class="title big-title">${esc(currGradeLabel(gid,grade.name))}</h2>
+   <p class="muted">${en?(gid==='a1'?'Officially in the Azhar Baccalaureate \u20662026/2027\u2069, French (the second language) is in Term 2 only and does not count toward the total, so all your units here are in Term 2 and Term 1 has no French.':grade.units.every(u=>currTerm(u,gid)===1)?'The Mafrench-Online units here cover the official Term 1 book, and the Term 2 book is not covered yet — the details are in the “Officially” note below.':'The Mafrench-Online units are split into Term 1 and Term 2, and each term has its units and its exam here — the official details are in the “Officially” note below.'):(gid==='a1'?'رسميًا في البكالوريا الأزهرية \u20662026/2027\u2069: الفرنساوي (اللغة التانية) في الترم الثاني فقط وخارج المجموع، فكل وحداتك هنا في الترم الثاني، والترم الأول مفيهوش فرنساوي.':grade.units.every(u=>currTerm(u,gid)===1)?'وحدات Mafrench-Online هنا بتغطي كتاب الترم الأول الرسمي، وكتاب الترم الثاني لسه مش مغطى — التفاصيل في ملحوظة «رسميًا» تحت.':'وحدات Mafrench-Online متقسمة ترم أول وترم ثاني، ولكل ترم وحداته وامتحانه هنا — والتفاصيل الرسمية في ملحوظة «رسميًا» تحت.')}</p>${MF_CURR_NOTE(gid)?`<div class="card"><strong>${en?'Officially:':'رسميًا:'}</strong> ${esc(en?enM(MF_CURR_NOTE(gid)):MF_CURR_NOTE(gid))}</div>`:''}
+   ${[1,2].map(t=>{const tu=grade.units.filter(u=>currTerm(u,gid)===t);return `<h3 class="title">${icon('calendar','section-icon')} ${currTermLabel(t)}</h3><div class="level-grid curr-grid">${tu.map(u=>currCard([m[1],'book',(en?'Unit ':'وحدة ')+u.n,en?enM(u.ar):u.ar,u.fr,
+     en?'Words, a grammar rule, dialogue, reading, exercises and writing in school-lesson order.':'كلمات وقاعدة وحوار وقراءة وتدريبات وكتابة بترتيب الدرس المدرسي.',
+     en?[['book',u.vocab.length+' words with audio'],['grammar',esc(enM(u.grammar[0]))],['target','Exercises with instant correction'],
+      ...(state.tests[`curr-${gid}-u${u.n}`]!=null?[['check','Best score: '+state.tests[`curr-${gid}-u${u.n}`]+'%']]:[])]
+     :[['book',u.vocab.length+' كلمة بصوتها'],['grammar',esc(u.grammar[0])],['target','تدريبات بتصحيح فوري'],
       ...(state.tests[`curr-${gid}-u${u.n}`]!=null?[['check','أحسن نتيجة: '+state.tests[`curr-${gid}-u${u.n}`]+'%']]:[])],
-     4,'أربعة دروس داخل الوحدة','',`<a class="btn gold" href="#/curricula/${gid}/${u.n}">ادخل الوحدة ${u.n}</a>`,'4 دروس'])).join('')}
-   ${tu.length?currCard(['#b45309','trophy','امتحان',currTermName(t),tu.length===2?'20 سؤال من وحدتي الترم':'20 سؤال من '+tu.length+' وحدات الترم',
-     'امتحان وحدات '+currTermName(t)+' — كلمات وقواعد وقراءة والتصحيح والشرح بعد التسليم.',
-     [['target','20 سؤال'],['check','تصحيح بعد التسليم'],
-      ...(state.tests[`curr-${gid}-exam${t}`]!=null?[['check','أحسن نتيجة: '+state.tests[`curr-${gid}-exam${t}`]+'%']]:[])],tu.length,tu.length===2?'وحدتا الترم':tu.length+' وحدات الترم','',
-     `<a class="btn gold" href="#/curricula/${gid}/exam${t}">ابدأ الامتحان</a>`,tu.length===2?'وحدتان':tu.length+' وحدات']):t===1?'<div class="card"><strong>الترم الأول: مفيش فرنساوي رسميًا</strong><p class="muted">في البكالوريا الأزهرية \u20662026/2027\u2069 اللغة التانية بتتدرس في الترم الثاني فقط، فابدأ من وحدات الترم الثاني تحت.</p></div>':'<div class="card"><strong>الترم الثاني: كتابه الرسمي لسه مش مغطى هنا</strong><p class="muted">وحدات Mafrench-Online في الصف ده بتغطي كتاب الترم الأول الرسمي بس، فخلّصها وامتحنها، وكتاب الترم الثاني هيتضاف لما يبقى متاح.</p></div>'}</div>`}).join('')}
-   ${[[418,window.MF_CURRICULA418],[419,window.MF_CURRICULA419],[444,window.MF_CURRICULA444],[448,window.MF_CURRICULA448]].map(([n,all])=>{const x=(all||{})[gid];if(!x)return'';const en=siteLang==='en',why=q=>en&&q.explainEn?q.explainEn:q.explainAr;const qs=[...x.listening.questions.map(q=>({q:esc(q.qFr),options:q.options,answer:q.answer,why:why(q)})),...x.exam.map(q=>({q:esc(q.qFr),options:q.options,answer:q.answer,why:why(q)}))];return `<section class="block"><h3 class="title">${icon('headphones','section-icon')} ${en?'Extra practice: listening, writing and exam':'تدريب إضافي: استماع وكتابة وامتحان'}</h3><div class="card"><strong>${esc(en&&x.titleEn?x.titleEn:x.titleAr)}</strong><p class="muted">${esc(en&&x.focusEn?x.focusEn:x.focusAr)}</p><p>${esc(en&&x.listening.instructionEn?x.listening.instructionEn:x.listening.instructionAr)}</p>${x.listening.dialogue.map(d=>`<p dir="ltr"><strong>${esc(d[0])}:</strong> ${esc(d[1])} ${speakBtn(d[1])}</p><p class="muted">${esc(en&&d[3]?d[3]:d[2])}</p>`).join('')}</div><div id="curr${n}Quiz">${qs.map((q,i)=>exerciseHTML(q,i)).join('')}</div><div class="card"><h3>${icon('pen','section-icon')} ${esc(en&&x.writing.titleEn?x.writing.titleEn:x.writing.titleAr)}</h3><p dir="ltr">${esc(x.writing.promptFr)}</p><p class="muted">${esc(en&&x.writing.promptEn?x.writing.promptEn:x.writing.promptAr)} (${x.writing.words[0]}–${x.writing.words[1]} ${en?'words':'كلمة'})</p><ul>${(en&&x.writing.pointsEn?x.writing.pointsEn:x.writing.pointsAr).map(v=>`<li>${esc(v)}</li>`).join('')}</ul><p dir="ltr">${x.writing.startersFr.map(esc).join(' · ')}</p></div></section>`}).join('')}
-   <p class="lib-prevnext"><a class="btn gold" href="#/curricula/${gid}/exam">امتحان الصف الكامل ←</a>${state.tests[`curr-${gid}-exam`]!=null?` <span class="pill">${icon('check')} أحسن نتيجة: ${state.tests[`curr-${gid}-exam`]}%</span>`:''}</p></section>`;for(const [n,all] of [[418,window.MF_CURRICULA418],[419,window.MF_CURRICULA419],[444,window.MF_CURRICULA444],[448,window.MF_CURRICULA448]]){const x=(all||{})[gid],box=$('#curr'+n+'Quiz');if(x&&box){const qs=[...x.listening.questions,...x.exam].map(q=>({q:esc(q.qFr),options:q.options,answer:q.answer,why:siteLang==='en'&&q.explainEn?q.explainEn:q.explainAr}));wireExercises(box,qs,(c,t)=>{bestTest(`curr-${gid}-extra${n}`,Math.round(c/t*100));save()})}}animateIn();return}
- const tracks=[...new Set(data.map(g=>g.track))];
+     4,en?'Four lessons inside the unit':'أربعة دروس داخل الوحدة','',`<a class="btn gold" href="#/curricula/${gid}/${u.n}">${en?'Enter unit '+u.n:'ادخل الوحدة '+u.n}</a>`,en?'4 lessons':'4 دروس'])).join('')}
+   ${tu.length?currCard(['#b45309','trophy',en?'Exam':'امتحان',currTermLabel(t),en?(tu.length===2?'20 questions from the two units of the term':'20 questions from '+tu.length+' units of the term'):(tu.length===2?'20 سؤال من وحدتي الترم':'20 سؤال من '+tu.length+' وحدات الترم'),
+     en?'An exam on the '+currTermLabel(t)+' units — words, grammar and reading, with correction and explanations after you submit.':'امتحان وحدات '+currTermName(t)+' — كلمات وقواعد وقراءة والتصحيح والشرح بعد التسليم.',
+     en?[['target','20 questions'],['check','Correction after submitting'],
+      ...(state.tests[`curr-${gid}-exam${t}`]!=null?[['check','Best score: '+state.tests[`curr-${gid}-exam${t}`]+'%']]:[])]
+     :[['target','20 سؤال'],['check','تصحيح بعد التسليم'],
+      ...(state.tests[`curr-${gid}-exam${t}`]!=null?[['check','أحسن نتيجة: '+state.tests[`curr-${gid}-exam${t}`]+'%']]:[])],tu.length,en?(tu.length===2?'The two units of the term':tu.length+' units of the term'):(tu.length===2?'وحدتا الترم':tu.length+' وحدات الترم'),'',
+     `<a class="btn gold" href="#/curricula/${gid}/exam${t}">${en?'Start the exam':'ابدأ الامتحان'}</a>`,en?(tu.length===2?'2 units':tu.length+' units'):(tu.length===2?'وحدتان':tu.length+' وحدات')]):t===1?(en?'<div class="card"><strong>Term 1: there is officially no French</strong><p class="muted">In the Azhar Baccalaureate \u20662026/2027\u2069, the second language is taught in Term 2 only, so start with the Term 2 units below.</p></div>':'<div class="card"><strong>الترم الأول: مفيش فرنساوي رسميًا</strong><p class="muted">في البكالوريا الأزهرية \u20662026/2027\u2069 اللغة التانية بتتدرس في الترم الثاني فقط، فابدأ من وحدات الترم الثاني تحت.</p></div>'):(en?'<div class="card"><strong>Term 2: its official book is not covered here yet</strong><p class="muted">The Mafrench-Online units in this grade cover the official Term 1 book only, so finish them and take their exam; the Term 2 book will be added when it is available.</p></div>':'<div class="card"><strong>الترم الثاني: كتابه الرسمي لسه مش مغطى هنا</strong><p class="muted">وحدات Mafrench-Online في الصف ده بتغطي كتاب الترم الأول الرسمي بس، فخلّصها وامتحنها، وكتاب الترم الثاني هيتضاف لما يبقى متاح.</p></div>')}</div>`}).join('')}
+   ${[[418,window.MF_CURRICULA418],[419,window.MF_CURRICULA419],[444,window.MF_CURRICULA444],[448,window.MF_CURRICULA448]].map(([n,all])=>{const x=(all||{})[gid];if(!x)return'';const en=siteLang==='en',why=q=>en?(q.explainEn||enM(q.explainAr)):q.explainAr,opts=q=>en?q.options.map(enM):q.options;const qs=[...x.listening.questions.map(q=>({q:esc(q.qFr),options:opts(q),answer:q.answer,why:why(q)})),...x.exam.map(q=>({q:esc(q.qFr),options:opts(q),answer:q.answer,why:why(q)}))];return `<section class="block"><h3 class="title">${icon('headphones','section-icon')} ${en?'Extra practice: listening, writing and exam':'تدريب إضافي: استماع وكتابة وامتحان'}</h3><div class="card"><strong>${esc(en?(x.titleEn||enM(x.titleAr)):x.titleAr)}</strong><p class="muted">${esc(en?(x.focusEn||enM(x.focusAr)):x.focusAr)}</p><p>${esc(en?(x.listening.instructionEn||enM(x.listening.instructionAr)):x.listening.instructionAr)}</p>${x.listening.dialogue.map(d=>`<p dir="ltr"><strong>${esc(d[0])}:</strong> ${esc(d[1])} ${speakBtn(d[1])}</p><p class="muted">${esc(en?(d[3]||enM(d[2])):d[2])}</p>`).join('')}</div><div id="curr${n}Quiz">${qs.map((q,i)=>exerciseHTML(q,i)).join('')}</div><div class="card"><h3>${icon('pen','section-icon')} ${esc(en?(x.writing.titleEn||enM(x.writing.titleAr)):x.writing.titleAr)}</h3><p dir="ltr">${esc(x.writing.promptFr)}</p><p class="muted">${esc(en?(x.writing.promptEn||enM(x.writing.promptAr)):x.writing.promptAr)} (${x.writing.words[0]}–${x.writing.words[1]} ${en?'words':'كلمة'})</p><ul>${(en?(x.writing.pointsEn||x.writing.pointsAr.map(enM)):x.writing.pointsAr).map(v=>`<li>${esc(v)}</li>`).join('')}</ul><p dir="ltr">${x.writing.startersFr.map(esc).join(' · ')}</p></div></section>`}).join('')}
+   <p class="lib-prevnext"><a class="btn gold" href="#/curricula/${gid}/exam">${en?'Full-grade exam →':'امتحان الصف الكامل ←'}</a>${state.tests[`curr-${gid}-exam`]!=null?` <span class="pill">${icon('check')} ${en?'Best score':'أحسن نتيجة'}: ${state.tests[`curr-${gid}-exam`]}%</span>`:''}</p></section>`;for(const [n,all] of [[418,window.MF_CURRICULA418],[419,window.MF_CURRICULA419],[444,window.MF_CURRICULA444],[448,window.MF_CURRICULA448]]){const x=(all||{})[gid],box=$('#curr'+n+'Quiz');if(x&&box){const qs=[...x.listening.questions,...x.exam].map(q=>({q:esc(q.qFr),options:en?q.options.map(enM):q.options,answer:q.answer,why:en?(q.explainEn||enM(q.explainAr)):q.explainAr}));wireExercises(box,qs,(c,t)=>{bestTest(`curr-${gid}-extra${n}`,Math.round(c/t*100));save()})}}animateIn();return}
+ const tracks=[...new Set(data.map(g=>g.track))],en=currEn();
  main.innerHTML=`<section class="lib-home reveal">
-   <img src="assets/photos/study.webp" srcset="assets/photos/study-480.webp 480w, assets/photos/study-sm.webp 800w, assets/photos/study.webp 1600w" sizes="(max-width:820px) 100vw,(min-width:1240px) 597px,55vw" alt="طالب يذاكر" width="1600" height="1202" fetchpriority="high" decoding="async">
-   <div class="lib-home-in"><p class="lib-hero-eyebrow">${icon('school')} قسم المناهج</p>
-   <h2>موضوعات منهج الفرنساوي في مدرستك، مشروحة هنا</h2>
-   <p>ابتدائي لغات متميزة وخاصة، وإعدادي لغات، وثانوي عام وبكالوريا وأزهري. موضوعات منهجك بترتيب الترم المغطى وامتحان لكل ترم مغطى، ووحدات Mafrench-Online شرح أصلي، وكل صف وضعه الرسمي &#x2066;2026/2027&#x2069;.</p></div></section>
-  ${tracks.map(t=>`<section class="block cv"><h2 class="title">${icon(CURR_TRACK_META[t][0],'section-icon')} ${esc(t)}</h2>
+   <img src="assets/photos/study.webp" srcset="assets/photos/study-480.webp 480w, assets/photos/study-sm.webp 800w, assets/photos/study.webp 1600w" sizes="(max-width:820px) 100vw,(min-width:1240px) 597px,55vw" alt="${en?'A student studying':'طالب يذاكر'}" width="1600" height="1202" fetchpriority="high" decoding="async">
+   <div class="lib-home-in"><p class="lib-hero-eyebrow">${icon('school')} ${en?'Curricula section':'قسم المناهج'}</p>
+   <h2>${en?'Your school French curriculum topics, explained here':'موضوعات منهج الفرنساوي في مدرستك، مشروحة هنا'}</h2>
+   <p>${en?'Distinguished and private primary language schools, preparatory language schools, and general, Baccalaureate and Azhar secondary. Your curriculum topics in the order of the covered term, an exam for each covered term, original Mafrench-Online unit explanations, and the official status of every grade in &#x2066;2026/2027&#x2069;.':'ابتدائي لغات متميزة وخاصة، وإعدادي لغات، وثانوي عام وبكالوريا وأزهري. موضوعات منهجك بترتيب الترم المغطى وامتحان لكل ترم مغطى، ووحدات Mafrench-Online شرح أصلي، وكل صف وضعه الرسمي &#x2066;2026/2027&#x2069;.'}</p></div></section>
+  ${tracks.map(t=>`<section class="block cv"><h2 class="title">${icon(CURR_TRACK_META[t][0],'section-icon')} ${esc(currTrackLabel(t))}</h2>
    <div class="level-grid curr-grid">${data.filter(g=>g.track===t).map(currGradeCardHTML).join('')}</div></section>`).join('')}`;
  animateIn()}
 
@@ -6852,7 +6873,7 @@ function _installShow(){if(_installShown||_installEl||!_installCanShow())return;
  _installShown=true;try{sessionStorage.setItem('mf.installShownSession','1');if(!_installTouchDevice())localStorage.setItem('mf.installDesktopOnce','1')}catch(e){}
  const touch=_installTouchDevice();
  const el=document.createElement('aside');el.className='install-prompt';el.id='installPrompt';
- el.setAttribute('role','complementary');el.setAttribute('aria-label','تثبيت Mafrench على الشاشة');
+ el.setAttribute('role','complementary');el.setAttribute('aria-label',siteLang==='en'?'Install Mafrench on your screen':'تثبيت Mafrench على الشاشة');
  el.innerHTML=`<img class="install-logo" src="assets/logo-mf-book-xs.png?v=${MF_BUILD}" alt="Mafrench" width="54" height="61">
   <div class="install-copy"><strong class="install-title">ثبّت Mafrench على شاشتك</strong>
   <span class="install-sub">افتحه بسرعة زي التطبيق، وكمّل مذاكرتك من نفس المكان.</span>
@@ -7685,7 +7706,7 @@ function viewHome(){const done=Object.keys(state.done).length;
    <div class="level-grid home-levels">${prea1CardHTML()}${LEVELS.map(lv=>levelCardHTML(lv)).join('')}</div>
  </section>
  <section class="block reveal cv">
-   <h2 class="title big-title">${icon('school','section-icon')} مناهج المدرسة في مصر</h2>
+   <h2 class="title big-title">${icon('school','section-icon')} ${enHome?'School curricula in Egypt':'مناهج المدرسة في مصر'}</h2>
    <div class="level-grid home-levels curr-grid">${Object.keys(CURR_TRACK_META).map(currTrackCardHTML).join('')}</div>
  </section>
 
@@ -7695,12 +7716,12 @@ function viewHome(){const done=Object.keys(state.done).length;
   <div class="lib-home-in">
    <h2 class="lib-hero-eyebrow">${icon('book')} مكتبة Mafrench-Online</h2>
    <p class="lib-home-title">قصص ومحادثات على مستواك</p>
-   <p>480 نصًا من A1 لحد C2، بصوت مولّد وترجمة وأسئلة فهم.</p>
+   <p>${enHome?'480 texts from A1 to C2, with generated audio, translation and comprehension questions.':'480 نصًا من A1 لحد C2، بصوت مولّد وترجمة وأسئلة فهم.'}</p>
    <div class="hero-cta"><a class="btn gold big" href="#/library">ادخل المكتبة</a></div>
   </div>
  </section>
  <section class="lib-home cafe-home reveal cv">
-  <img src="assets/photos/study.webp" srcset="assets/photos/study-480.webp 480w, assets/photos/study-sm.webp 800w, assets/photos/study.webp 1600w" sizes="(max-width:820px) 100vw,(min-width:1240px) 597px,55vw" alt="قهوة وكتاب على مكتب مذاكرة" width="1600" height="938" loading="lazy" decoding="async">
+  <img src="assets/photos/study.webp" srcset="assets/photos/study-480.webp 480w, assets/photos/study-sm.webp 800w, assets/photos/study.webp 1600w" sizes="(max-width:820px) 100vw,(min-width:1240px) 597px,55vw" alt="${enHome?'Coffee and a book on a study desk':'قهوة وكتاب على مكتب مذاكرة'}" width="1600" height="938" loading="lazy" decoding="async">
   <div class="lib-home-in">
    <h2 class="lib-hero-eyebrow">${icon('coffee')} ${enHome?'French Coffee':'قهوة فرنساوي'}</h2>
    <p class="lib-home-title">${enHome?'Podcasts and conversations to watch here':'بودكاست ومحادثات تتفرج عليها هنا'}</p>

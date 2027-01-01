@@ -220,3 +220,14 @@ French/Arabic reviewer before being treated as final:
 - [ ] All synthetic Piper siwis audio, including the regenerated
   A1 unit 1 dialogue in stage 446: pitch-sampled automatically,
   not human-listened clip by clip.
+
+## Stage 449 — curricula English completion (2027-01-01)
+
+Status: [ ] human review pending. 956 complete English entries in
+`data/en449.js` for Egyptian-curricula strings that still showed
+Arabic in English mode (official notes, extra training packs
+418/419/444 dialogue/writing/explanations, term-2 unit strings),
+plus English branches for composed curricula template sentences in
+`js/app.js`. Automated checks: every visible curricula string
+(3,051) translates with no Arabic left; browser crawl of all
+curricula routes in English/Arabic. No Arabic content changed.
