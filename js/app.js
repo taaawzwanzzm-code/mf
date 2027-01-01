@@ -1,5 +1,5 @@
 'use strict';
-const MF_BUILD=442;
+const MF_BUILD=443;
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 {const b=$('#buildNumber');if(b)b.textContent='رقم النسخة · Build '+MF_BUILD}
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -654,7 +654,7 @@ let muted=store.get('muted',false)===true;
    audio map ≈1.9MB) loads after first paint / on demand, not upfront.
    The service worker still precaches it in the background for offline. */
 const MF_LAZY={en2:'data/en2.js',audio:'data/audio-map.js',audioCommon:'data/audio-map-common.js',audioA1:'data/audio-map-a1.js',audioA2:'data/audio-map-a2.js',audioB1:'data/audio-map-b1.js',audioB2:'data/audio-map-b2.js',audioC1:'data/audio-map-c1.js',audioC2:'data/audio-map-c2.js',extra:'data/extra.js',culture:'data/culture.js',rc:'data/reading-comp.js',
- libA:'data/library-a.js',libX:'data/library-extra.js',slang:'data/slang.js',libB:'data/library-b.js',libC:'data/library-c.js',lib31a:'data/library31-a.js',lib31b:'data/library31-b.js',lib51:'data/library51.js',lib73:'data/library73.js',practice:'data/practice31.js',foundA:'data/found35-a.js',foundB:'data/found35-b.js',foundC:'data/found35-c.js',deepA1:'data/deep-a1.js',deepA2:'data/deep-a2.js',deepB1:'data/deep-b1.js',deepB2:'data/deep-b2.js',deepC1:'data/deep-c1.js',deepC2:'data/deep-c2.js',freedict:'data/free-dict.js',gram75:'data/gram75.js',exam78:'data/exam78.js',tasks84:'data/tasks84.js',hours110:'data/hours110.js',lib110:'data/library110.js',curricula:'data/curricula114.js',conv209:'data/conv209.js',lib403:'data/library403.js',lib405:'data/library405.js',lib418:'data/library418.js',conv418:'data/conv418.js',curr418:'data/curricula418.js',lib419:'data/library419.js',conv419:'data/conv419.js',curr419:'data/curricula419.js',prea1:'data/prea1.js',cafe:'data/cafe.js'};
+ libA:'data/library-a.js',libX:'data/library-extra.js',slang:'data/slang.js',libB:'data/library-b.js',libC:'data/library-c.js',lib31a:'data/library31-a.js',lib31b:'data/library31-b.js',lib51:'data/library51.js',lib73:'data/library73.js',practice:'data/practice31.js',foundA:'data/found35-a.js',foundB:'data/found35-b.js',foundC:'data/found35-c.js',deepA1:'data/deep-a1.js',deepA2:'data/deep-a2.js',deepB1:'data/deep-b1.js',deepB2:'data/deep-b2.js',deepC1:'data/deep-c1.js',deepC2:'data/deep-c2.js',freedict:'data/free-dict.js',gram75:'data/gram75.js',exam78:'data/exam78.js',tasks84:'data/tasks84.js',hours110:'data/hours110.js',lib110:'data/library110.js',curricula:'data/curricula114.js',conv209:'data/conv209.js',lib403:'data/library403.js',lib405:'data/library405.js',lib418:'data/library418.js',conv418:'data/conv418.js',curr418:'data/curricula418.js',lib419:'data/library419.js',conv419:'data/conv419.js',curr419:'data/curricula419.js',prea1:'data/prea1.js',cafe:'data/cafe.js',cafeCourses:'data/cafe-courses.js'};
 const _lazyDone={},_lazyLoaded={};
 /* Stage 53 load safeguards: every dynamic script gets a 20s timeout and
    one retry; failure resolves false (never hangs, never loops) and the
@@ -6488,6 +6488,7 @@ function goBack(){if(window._lessonStepBack&&(location.hash||'').startsWith('#/l
 const CAFE_LEVELS=['A1','A2','B1','B2','C1','C2'];
 const CAFE_CATS=[["all","الكل","All"],["conv","محادثات ومواقف","Conversations"],["pod","بودكاست","Podcasts"],["story","قصص","Stories"],["phrase","عبارات وشرح","Phrases & lessons"]];
 const cafeVideos=()=>window.MF_CAFE_VIDEOS||[]; /* Stage429: data/cafe.js, lazy */
+const cafeCourses=()=>window.MF_CAFE_COURSES||[]; /* Stage443: ordered courses, lazy */
 const ROUTE_TITLES={home:'Mafrench-Online — تعلّم الفرنسية من الصفر إلى C2',levels:'المستويات A1–C2 — Mafrench-Online',
  level:'خطة المستوى — Mafrench-Online',lesson:'درس — Mafrench-Online',placement:'اختبار تحديد المستوى — Mafrench-Online',
  test:'اختبار الوحدة — Mafrench-Online',exam:'امتحان المستوى — Mafrench-Online', grammar:'مرجع القواعد — Mafrench-Online',conjugation:'مدرب التصريف — Mafrench-Online',pronunciation:'تدريب النطق — Mafrench-Online',sounds:'الأصوات والربط والإملاء — Mafrench-Online',
@@ -6580,7 +6581,7 @@ function router(){
    else{main.innerHTML=LOAD_FAIL;
     const rb=$('#loadRetry');if(rb)rb.onclick=()=>router()}});
   applyExplainMode(main);return}
- const gateNeed=page==='cafe'?['cafe']:page==='placement'?[...LEVELS.map(l=>'deep'+l),'rc','exam78']:(page==='exam'||(page==='exams'&&b))&&LEVELS.includes(a)?['deep'+a,'rc','exam78']:page==='grammar'?['foundA','foundB','foundC','gram75']:[];
+ const gateNeed=page==='cafe'?['cafe','cafeCourses']:page==='placement'?[...LEVELS.map(l=>'deep'+l),'rc','exam78']:(page==='exam'||(page==='exams'&&b))&&LEVELS.includes(a)?['deep'+a,'rc','exam78']:page==='grammar'?['foundA','foundB','foundC','gram75']:[];
  if(gateNeed.length&&gateNeed.some(n=>!lazyReady(n))){const hash=location.hash;
   main.innerHTML=SKEL('بنجهّز المحتوى كامل… ثواني.');
   Promise.all(gateNeed.map(loadLazy)).then(oks=>{if(location.hash!==hash)return;
@@ -7444,7 +7445,67 @@ let cafeWarmed=false;
 function cafeWarm(){if(cafeWarmed)return;cafeWarmed=true;
  ['https://www.youtube.com','https://www.google.com'].forEach(h=>{const l=document.createElement('link');l.rel='preconnect';l.href=h;document.head.append(l)})}
 function cafeLevelMatch(v,lv){if(!lv||lv==='all')return true;const p=v[4].split('–');const a=CAFE_LEVELS.indexOf(p[0]),b=CAFE_LEVELS.indexOf(p[1]||p[0]),x=CAFE_LEVELS.indexOf(lv);return x>=a&&x<=b}
+
+/* Stage443: ordered courses inside قهوة فرنساوي. Arabic-explained
+   courses appear ONLY in Arabic site mode, English-explained ONLY in
+   English mode. Lessons keep course order and are numbered. */
+function cafeCourseLevelMatch(c,lv){if(!lv||lv==='all')return true;
+ const p=c.level.replace('Pré-A1','A1').split('–');const a=CAFE_LEVELS.indexOf(p[0]),b=CAFE_LEVELS.indexOf(p[1]||p[0]),x=CAFE_LEVELS.indexOf(lv);
+ return x>=a&&x<=b}
+function cafeLessonCard(c,l,i,en,idx){
+ return `<article class="cafe-card"><button type="button" class="cafe-thumb" data-cafe="${l[0]}" aria-label="${en?'Play lesson':'شغّل الدرس'} ${i+1}: ${esc(l[1])}">
+  <img src="https://i.ytimg.com/vi/${l[0]}/mqdefault.jpg" alt="" loading="${idx<2?'eager':'lazy'}" decoding="async" width="320" height="180" fetchpriority="${idx<2?'high':'low'}" referrerpolicy="no-referrer">
+  <span class="cafe-play" aria-hidden="true">▶</span><span class="cafe-lv" dir="ltr">${esc(l[3])}</span><span class="cafe-kind">${en?'Lesson':'الدرس'} ${i+1}</span></button>
+  <h3>${i+1}. ${esc(l[1])}</h3><p>${esc(c.channel)} · <span dir="ltr">${esc(l[2])}</span></p></article>`}
+function cafeCourseCard(c,en){
+ const first=c.lessons[0];
+ return `<article class="cafe-card cafe-course"><a class="cafe-thumb" href="#/cafe/course/${c.id}" aria-label="${en?'Open course':'افتح قائمة'} ${esc(c.title)}">
+  <img src="https://i.ytimg.com/vi/${first[0]}/mqdefault.jpg" alt="" loading="lazy" decoding="async" width="320" height="180" referrerpolicy="no-referrer">
+  <span class="cafe-play" aria-hidden="true">▶</span><span class="cafe-lv" dir="ltr">${esc(c.level)}</span><span class="cafe-kind">${c.lessons.length} ${en?'lessons':'درس'}</span></a>
+  <h3>${esc(c.title)}</h3><p>${esc(c.channel)} · ${c.lessons.length} ${en?'ordered lessons':'درس مرتب بالترتيب'}</p>
+  <p><a class="btn small gold" href="#/cafe/course/${c.id}">${en?'Open the list':'دخول القائمة'}</a></p></article>`}
+function viewCafeCourse(id){
+ const en=siteLang==='en';
+ const c=cafeCourses().find(x=>x.id===id&&x.lang===(en?'en':'ar'));
+ if(!c){main.innerHTML=`<section class="empty-state"><span class="empty-icon">${icon('coffee')}</span><h2>${en?'This course is not available in English mode':'القائمة دي مش متاحة في وضع العربي'}</h2><p class="muted">${en?'Arabic-explained courses appear only when the site is in Arabic.':'الكورسات اللي شرحها بالإنجليزي بتظهر بس لما الموقع يبقى إنجليزي.'}</p><div class="hero-cta"><a class="btn gold" href="#/cafe">${en?'Back to French Coffee':'ارجع لقهوة فرنساوي'}</a></div></section>`;return}
+ let shown=12,current=c.lessons.map((l,i)=>[l,i]);
+ main.innerHTML=`<section class="cafe-hero">
+  <p class="cafe-eyebrow">${icon('coffee')} ${en?'French Coffee · Ordered course':'قهوة فرنساوي · كورس مرتب'}</p>
+  <h2>${esc(c.title)}</h2>
+  <p>${esc(c.channel)} · <span dir="ltr">${esc(c.level)}</span> · ${c.lessons.length} ${en?'lessons in order. Tap any lesson and it plays in its place; speed and fullscreen are in the player settings gear.':'درس بالترتيب. دوس على أي درس وهيشتغل في مكانه، والسرعة والتكبير من ترس إعدادات المشغل نفسه.'}</p>
+  <p><a class="btn small ghost cafe-back" href="#/cafe">${en?'← All French Coffee':'كل قهوة فرنساوي ←'}</a></p></section>
+ <p class="cafe-search"><input id="cafeQ" type="search" inputmode="search" placeholder="${en?'Search lessons in this course…':'دوّر في دروس القائمة…'}" aria-label="${en?'Search lessons':'بحث في الدروس'}"></p>
+ <div id="cafeCourseHits"></div><div id="cafeList"></div><p style="text-align:center"><button type="button" class="btn gold" id="cafeMore"></button></p>`;
+ const render=()=>{const part=current.slice(0,shown);
+  $('#cafeList').innerHTML=part.length?`<section class="cafe-grid">${part.map(([l,i],idx)=>cafeLessonCard(c,l,i,en,idx)).join('')}</section>`:`<p class="muted">${en?'No lessons match your search.':'مفيش دروس مطابقة لبحثك.'}</p>`;
+  const more=$('#cafeMore');more.hidden=shown>=current.length;more.textContent=en?`Show more (${current.length-shown} left)`:`عرض المزيد (${current.length-shown} باقي)`};render();
+ $('#cafeMore').addEventListener('click',()=>{shown+=24;render()});
+ wireCafePlayer(en);
+ $('#cafeQ').addEventListener('input',e=>{const q=e.target.value.trim().toLowerCase();
+  current=c.lessons.map((l,i)=>[l,i]).filter(([l])=>!q||l[1].toLowerCase().includes(q));shown=12;render()})}
+function wireCafePlayer(en){
+ const play=(id,btn)=>{if(!id||!btn)return;
+  cafeWarm();
+  document.querySelectorAll('.cafe-player-wrap').forEach(w=>{if(w._thumb)w.replaceWith(w._thumb);else w.remove()});
+  const wrap=document.createElement('div');wrap.className='cafe-player-wrap';wrap._thumb=btn;
+  const thumb=btn.querySelector('img');
+  if(thumb){const bg=thumb.cloneNode();bg.className='cafe-player-bg';bg.removeAttribute('loading');wrap.append(bg)}
+  const spin=document.createElement('span');spin.className='cafe-spin';spin.setAttribute('aria-hidden','true');wrap.append(spin);
+  const fr=document.createElement('iframe');
+  fr.title=btn.getAttribute('aria-label')||'';
+  fr.allow='accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share; fullscreen';
+  fr.allowFullscreen=true;fr.referrerPolicy='strict-origin-when-cross-origin';fr.className='cafe-inline';fr.loading='eager';fr.fetchPriority='high';
+  fr.addEventListener('load',()=>wrap.classList.add('ready'),{once:true});
+  fr.src='https://www.youtube.com/embed/'+id+'?autoplay=1&playsinline=1&rel=0&hl='+(en?'en':'ar')+'&origin='+encodeURIComponent(location.origin);
+  wrap.append(fr);btn.replaceWith(wrap);wrap.scrollIntoView({behavior:'auto',block:'nearest'})};
+ const el=main;if(!el)return;
+ el.addEventListener('pointerover',cafeWarm,{passive:true});
+ el.addEventListener('pointerdown',cafeWarm,{passive:true});
+ el.addEventListener('focusin',cafeWarm);
+ el.addEventListener('click',e=>{const b=e.target.closest('[data-cafe]');if(b)play(b.dataset.cafe,b)});
+ if('requestIdleCallback' in window)requestIdleCallback(cafeWarm,{timeout:2500});else setTimeout(cafeWarm,1200)}
 function viewCafe(cat,level){
+ if(cat==='course')return viewCafeCourse(level);
  const en=siteLang==='en';
  const cur=CAFE_CATS.some(c=>c[0]===cat)?cat:'all';
  const lv=CAFE_LEVELS.includes(level)?level:'all';
@@ -7455,44 +7516,22 @@ function viewCafe(cat,level){
  main.innerHTML=`<section class="cafe-hero">
   <p class="cafe-eyebrow">${icon('coffee')} ${en?'French Coffee':'قهوة فرنساوي'}</p>
   <h2>${en?'Watch and listen inside Mafrench':'اتفرج واسمع من جوه Mafrench'}</h2>
-  <p>${en?'540 videos organised by level and category, including 105 long podcasts of 15+ minutes, all male teachers speaking solo on camera, strictly selected without music or women. Tap any card and it plays in its place; speed and fullscreen are in the player settings gear, without leaving the site.':'540 فيديو مرتبين حسب المستوى والتصنيف، منهم 105 بودكاست طويل 15 دقيقة فأكثر، كلهم مدرسين رجالة بيتكلموا لوحدهم قدام الكاميرا ومختارين بفحص صارم من غير موسيقى ولا نساء. دوس على أي كارت وهيشتغل في مكانه، والسرعة والتكبير من ترس إعدادات المشغل نفسه، من غير ما تخرج من الموقع.'}</p>
-  <p class="cafe-count">${cafeVideos().length} ${en?'videos':'فيديو'} · A1–C2 · ${en?'100% real people':'100% أشخاص حقيقية'}</p></section>
+  <p>${en?'540 videos organised by level and category, including 105 long podcasts of 15+ minutes, plus ordered courses explained in English that appear only in English mode. All male teachers speaking solo on camera, strictly selected without music or women. Tap any card and it plays in its place; speed and fullscreen are in the player settings gear, without leaving the site.':'540 فيديو مرتبين حسب المستوى والتصنيف، منهم 105 بودكاست طويل 15 دقيقة فأكثر، وكورسات مرتبة شرحها بالعربي بتظهر بس والموقع عربي، من التمهيدي لحد B2 بالتدريج. كلهم مدرسين رجالة بيتكلموا لوحدهم قدام الكاميرا ومختارين بفحص صارم من غير موسيقى ولا نساء. دوس على أي كارت وهيشتغل في مكانه، والسرعة والتكبير من ترس إعدادات المشغل نفسه، من غير ما تخرج من الموقع.'}</p>
+  <p class="cafe-count">${cafeVideos().length} ${en?'videos':'فيديو'} · A1–C2 · ${cafeCourses().filter(c=>c.lang===(en?'en':'ar')).reduce((n,c)=>n+c.lessons.length,0)} ${en?'English course lessons':'درس كورسات بالعربي'} · ${en?'100% real people':'100% أشخاص حقيقية'}</p></section>
+ ${(()=>{const cs=cafeCourses().filter(c=>c.lang===(en?'en':'ar')&&cafeCourseLevelMatch(c,lv));
+   return cs.length?`<h3 class="cafe-level">${icon('layers')} ${en?'Ordered courses in English':'كورسات مرتبة بالعربي'} <span>${cs.length} ${en?'courses':'قائمة'}</span></h3><section class="cafe-grid cafe-courses">${cs.map(c=>cafeCourseCard(c,en)).join('')}</section>`:''})()}
+ <h3 class="cafe-level">${icon('coffee')} ${en?'Videos and podcasts':'فيديوهات وبودكاست'} <span>${cafeVideos().length} ${en?'videos':'فيديو'}</span></h3>
  <nav class="filter-pills cafe-pills" aria-label="${en?'Levels':'المستويات'}"><a class="btn small ${lv==='all'?'gold':'ghost'}" href="${href(cur,'all')}">${en?'All levels':'كل المستويات'}</a>${CAFE_LEVELS.map(L=>`<a class="btn small ${L===lv?'gold':'ghost'}" dir="ltr" href="${href(cur,L)}" ${L===lv?'aria-current="page"':''}>${L}</a>`).join('')}</nav>
  <nav class="filter-pills cafe-pills" aria-label="${en?'Categories':'التصنيفات'}">${CAFE_CATS.map(c=>`<a class="btn small ${c[0]===cur?'gold':'ghost'}" href="${href(c[0],lv)}" ${c[0]===cur?'aria-current="page"':''}>${en?c[2]:c[1]}</a>`).join('')}</nav>
  <p class="cafe-search"><input id="cafeQ" type="search" inputmode="search" placeholder="${en?'Search videos…':'دوّر في الفيديوهات…'}" aria-label="${en?'Search videos':'بحث في الفيديوهات'}"></p>
  <div id="cafeList"></div><p style="text-align:center"><button type="button" class="btn gold" id="cafeMore"></button></p>`;
  const render=()=>{const part=current.slice(0,shown);$('#cafeList').innerHTML=part.length?grouped(part):`<p class="muted">${en?'No videos match your search.':'مفيش فيديوهات مطابقة لبحثك.'}</p>`;const more=$('#cafeMore');more.hidden=shown>=current.length;more.textContent=en?`Show more (${current.length-shown} left)`:`عرض المزيد (${current.length-shown} باقي)`};render();
  $('#cafeMore').addEventListener('click',()=>{shown+=24;render()});
- const play=(v,btn)=>{if(!v||!btn)return;
-  /* Stage430: ONE player at a time — opening a video restores every
-     other playing card to its thumbnail, which removes its iframe
-     and stops its sound, so two videos never play together.
-     No custom speed/fullscreen bar: mo asked for YouTube's own
-     settings exactly, so the official embed keeps its native
-     controls (gear = playback speed, fullscreen button) and it
-     all stays inside the site, never opening youtube.com. */
-  cafeWarm();
-  document.querySelectorAll('.cafe-player-wrap').forEach(w=>{if(w._thumb)w.replaceWith(w._thumb);else w.remove()});
-  const wrap=document.createElement('div');wrap.className='cafe-player-wrap';wrap._thumb=btn;
-  /* Stage434: keep the card thumbnail + a spinner visible until the
-     player itself loads, instead of a hanging black box. */
-  const thumb=btn.querySelector('img');
-  if(thumb){const bg=thumb.cloneNode();bg.className='cafe-player-bg';bg.removeAttribute('loading');wrap.append(bg)}
-  const spin=document.createElement('span');spin.className='cafe-spin';spin.setAttribute('aria-hidden','true');wrap.append(spin);
-  const fr=document.createElement('iframe');
-  fr.title=v[2];fr.allow='accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share; fullscreen';
-  fr.allowFullscreen=true;fr.referrerPolicy='strict-origin-when-cross-origin';fr.className='cafe-inline';fr.loading='eager';fr.fetchPriority='high';
-  fr.addEventListener('load',()=>wrap.classList.add('ready'),{once:true});
-  fr.src='https://www.youtube.com/embed/'+v[0]+'?autoplay=1&playsinline=1&rel=0&hl='+(en?'en':'ar')+'&origin='+encodeURIComponent(location.origin);
-  wrap.append(fr);btn.replaceWith(wrap);wrap.scrollIntoView({behavior:'auto',block:'nearest'})};
- const cafeListEl=$('#cafeList');
- cafeListEl.addEventListener('pointerover',cafeWarm,{passive:true});
- cafeListEl.addEventListener('pointerdown',cafeWarm,{passive:true});
- cafeListEl.addEventListener('focusin',cafeWarm);
- cafeListEl.addEventListener('click',e=>{const b=e.target.closest('[data-cafe]');if(b)play(cafeVideos().find(x=>x[0]===b.dataset.cafe),b)});
- if('requestIdleCallback' in window)requestIdleCallback(cafeWarm,{timeout:2500});else setTimeout(cafeWarm,1200);
+ wireCafePlayer(en);
  $('#cafeQ').addEventListener('input',e=>{const q=e.target.value.trim().toLowerCase();
-  current=list.filter(v=>!q||(v[1]+' '+v[2]+' '+v[4]).toLowerCase().includes(q));shown=12;render()})}
+  current=list.filter(v=>!q||(v[1]+' '+v[2]+' '+v[4]).toLowerCase().includes(q));shown=12;render();
+  const hits=q?cafeCourses().filter(c=>c.lang===(en?'en':'ar')).flatMap(c=>c.lessons.map((l,i)=>[c,l,i]).filter(([,l])=>l[1].toLowerCase().includes(q))).slice(0,12):[];
+  $('#cafeCourseHits').innerHTML=hits.length?`<h3 class="cafe-level">${icon('layers')} ${en?'From the ordered courses':'من الكورسات المرتبة'} <span>${hits.length}</span></h3><section class="cafe-grid">${hits.map(([c,l,i],idx)=>cafeLessonCard(c,l,i,en,idx)).join('')}</section>`:''})}
 function cafeCard(v,en,idx){
  return `<article class="cafe-card"><button type="button" class="cafe-thumb" data-cafe="${v[0]}" aria-label="${en?'Play':'شغّل'} ${esc(en?v[2]:v[1])}">
   <img src="https://i.ytimg.com/vi/${v[0]}/mqdefault.jpg" alt="" loading="${idx<2?'eager':'lazy'}" decoding="async" width="320" height="180" fetchpriority="${idx<2?'high':'low'}" referrerpolicy="no-referrer">
@@ -7539,7 +7578,7 @@ function viewHome(){const done=Object.keys(state.done).length;
   <div class="lib-home-in">
    <h2 class="lib-hero-eyebrow">${icon('coffee')} ${enHome?'French Coffee':'قهوة فرنساوي'}</h2>
    <p class="lib-home-title">${enHome?'Podcasts and conversations to watch here':'بودكاست ومحادثات تتفرج عليها هنا'}</p>
-   <p>${enHome?'540 selected French videos, including 105 long podcasts — male teachers speaking solo, strictly screened without music or women, playing inside the site.':'540 فيديو فرنساوي مختار، منهم 105 بودكاست طويل: مدرسين رجالة بيتكلموا لوحدهم ومفحوصين بصرامة من غير موسيقى ولا نساء، وبيشتغلوا جوه الموقع.'}</p>
+   <p>${enHome?'540 selected French videos, including 105 long podcasts, plus ordered courses explained in English — male teachers speaking solo, strictly screened without music or women, playing inside the site.':'540 فيديو فرنساوي مختار، منهم 105 بودكاست طويل، وكورسات مرتبة شرحها بالعربي من التمهيدي لحد B2: مدرسين رجالة بيتكلموا لوحدهم ومفحوصين بصرامة من غير موسيقى ولا نساء، وبيشتغلوا جوه الموقع.'}</p>
    <div class="hero-cta"><a class="btn gold big" href="#/cafe">${enHome?'Enter French Coffee':'ادخل قهوة فرنساوي'}</a></div>
   </div>
  </section>

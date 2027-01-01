@@ -3726,4 +3726,5 @@ Object.assign(window.MF_EN2,{
 "— ما اتسمعتش خالص":"— it was not heard at all",
 "المخرج الصح:":"Say it like this:",
 "المخرج الصح: صوت /z/ قريب من «ز»، وحرف s بين حرفين متحركين بيتنطق كده":"Say it like this: the /z/ sound is close to Arabic «ز», and the letter s between two vowels is pronounced that way",
+"ثبّت Mafrench على شاشتك":"Install Mafrench on your home screen",
 });

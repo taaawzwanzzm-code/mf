@@ -2491,6 +2491,11 @@ html[lang=en] .tool-cta-arrow{transform:scaleX(-1)}
 .cafe-spin{position:absolute;inset:0;margin:auto;width:44px;height:44px;border-radius:50%;border:4px solid #fff6;border-top-color:#fff;animation:cSpin .8s linear infinite}
 @keyframes cSpin{to{transform:rotate(360deg)}}
 @media(prefers-reduced-motion:reduce){.cafe-spin{animation:none}}
+/* Stage443: ordered course cards in قهوة فرنساوي */
+.cafe-course h3{line-height:1.5}.cafe-course p .btn{margin:.2rem 0 .4rem}
+.cafe-back{color:#fff;border-color:#ffffff66}
+.cafe-courses{margin-bottom:.6rem}
+
 
 /* Stage437: heading glyphs keep meaning, decorative tile goes;
    identity/settings tiles stay as Build 434. Conv cards: title+goal+start. */
