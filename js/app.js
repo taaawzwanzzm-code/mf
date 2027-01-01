@@ -1,5 +1,5 @@
 'use strict';
-const MF_BUILD=441;
+const MF_BUILD=442;
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 {const b=$('#buildNumber');if(b)b.textContent='رقم النسخة · Build '+MF_BUILD}
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -751,9 +751,31 @@ function scheduleToolsWarm(){
  if(document.readyState==='complete')setTimeout(idle,900);
  else addEventListener('load',()=>setTimeout(idle,900),{once:true})}
 /* Last-resort only: every spoken French text on the site has a pre-recorded
-   licensed Piper file; browser speech is used solely if a file fails to load. */
+   licensed Piper file; browser speech is used solely if a file fails to load.
+   Stage442 owner order: the woman's voice everywhere — recorded clips are
+   all Piper siwis, and browser speech must pick a French female voice when
+   the device offers one, never the male default. */
+const FEMALE_FR_VOICES=['hortense','denise','amelie','amélie','audrey','aurelie','aurélie','celine','céline','chantal','marie','julie','virginie','lea','léa','emma','alice','charlotte','claire','sophie','isabelle','nathalie','catherine','francoise','françoise','helene','hélène','anne','female','femme','woman'];
+const MALE_FR_VOICES=['thomas','nicolas','henri','paul','guillaume','mathieu','pierre','jacques','michel','alain','bernard','Muse','daniel','david','eric','éric','francois','françois','jean','louis','marc','olivier','philippe','male','homme','man'];
+let _femaleFrVoice=null;
+function pickFemaleFrVoice(){try{
+ const vs=(speechSynthesis.getVoices()||[]).filter(v=>/^fr/i.test(v.lang||''));
+ if(!vs.length)return null;
+ const score=v=>{const n=(v.name||'').toLowerCase();let s=0;
+  if(FEMALE_FR_VOICES.some(f=>n.includes(f)))s+=10;
+  if(MALE_FR_VOICES.some(m=>n.includes(m)))s-=10;
+  if(/^fr[-_]FR/i.test(v.lang))s+=2;
+  if(v.localService)s+=1;
+  return s};
+ const best=vs.slice().sort((a,b)=>score(b)-score(a))[0];
+ _femaleFrVoice=score(best)>0?best:null;
+ return _femaleFrVoice}catch(e){return null}}
+try{if('speechSynthesis' in window){pickFemaleFrVoice();
+ speechSynthesis.onvoiceschanged=()=>pickFemaleFrVoice()}}catch(e){}
 function speakTTS(text,slow){try{const u=new SpeechSynthesisUtterance(text);
- u.lang='fr-FR';u.rate=slow?.65:.92;speechSynthesis.cancel();speechSynthesis.speak(u)}catch(e){}}
+ u.lang='fr-FR';u.rate=slow?.65:.92;
+ const v=_femaleFrVoice||pickFemaleFrVoice();if(v)u.voice=v;
+ speechSynthesis.cancel();speechSynthesis.speak(u)}catch(e){}}
 function mkAudio(file){const a=new Audio(file);a.preload='auto';try{a.playsInline=true;a.setAttribute('playsinline','')}catch(e){}return a}
 document.addEventListener('pointerdown',()=>{try{if(beep.ctx&&beep.ctx.state==='suspended')beep.ctx.resume()}catch(e){}},{passive:true});
 function beep(ok=true){if(muted)return;try{const ctx=beep.ctx||(beep.ctx=new(window.AudioContext||window.webkitAudioContext)());if(ctx.state==='suspended')ctx.resume();const o=ctx.createOscillator(),g=ctx.createGain();o.frequency.value=ok?880:220;g.gain.setValueAtTime(.08,ctx.currentTime);g.gain.exponentialRampToValueAtTime(.001,ctx.currentTime+.18);o.connect(g).connect(ctx.destination);o.start();o.stop(ctx.currentTime+.2)}catch(e){}}
@@ -763,14 +785,17 @@ const normAudioKey=t=>String(t??'').toLowerCase().replace(/[\u2019\u2018`]/g,"'"
  .trim().replace(/[.!?…]+$/,'').trim();
 let _audioNorm=null,_audioNormSize=0;
 /* Report fix: 576 base-dialogue clips packed into 6 level sprites
-   (audio/sprite/dialogue-*.mp3, 0.35s gap after each line) to free
+   (audio/sprite/dialogue-*-f.mp3, all Piper siwis female voice
+   since Stage442, 0.35s gap after each line) to free
    Cloudflare file slots; originals backed up outside the site.
    Durations below are the exact clip lengths in unit/line order. */
-const DIALOGUE_DUR={A1:[2.064,4.807,1.332,2.194,1.620,3.187,3.605,3.239,2.392,2.764,1.742,1.916,3.228,3.925,2.706,2.973,1.638,3.182,1.464,2.265,1.824,2.427,1.963,2.834,2.450,2.868,1.173,2.950,2.648,4.238,2.567,2.671,2.021,2.892,1.765,2.230,1.905,3.089,3.112,2.961,2.311,1.475,1.255,3.124,2.091,2.195,1.464,2.532,2.694,2.985,3.240,2.091,3.089,3.519,2.868,4.238,3.077,2.868,2.404,3.716,2.009,3.321,2.625,4.738,1.696,3.646,2.195,3.228,2.404,3.112,2.427,3.402,2.973,2.892,2.961,2.834,3.704,3.820,2.706,4.494,3.368,3.135,2.648,1.847,2.392,3.112,3.170,3.937,2.880,2.102,1.324,3.008,1.510,3.112,1.591,4.064],A2:[3.112,3.170,3.101,3.855,3.368,3.379,2.892,5.272,3.043,1.835,3.252,2.648,2.613,4.053,2.392,3.356,2.601,4.935,2.241,2.810,2.056,4.134,1.835,4.517,3.368,4.285,4.389,3.356,1.824,3.344,2.543,3.948,3.948,3.646,4.389,4.424,2.056,4.796,1.615,4.157,2.218,4.192,2.114,3.008,2.207,4.877,3.519,4.308,3.066,5.330,2.752,5.817,1.928,7.930,1.498,4.749,3.553,5.841,2.439,7.303,5.655,7.060,2.195,5.550,3.240,4.622,3.530,4.958,3.693,5.597,3.275,5.121,3.774,5.098,2.137,6.398,3.124,4.540,3.437,5.109,2.810,4.238,5.539,5.678,3.484,5.585,3.565,5.295,3.333,4.970,4.587,4.262,3.751,5.376,4.401,5.132],B1:[2.973,4.807,3.588,2.567,3.356,5.957,3.832,3.240,1.893,3.379,2.706,3.530,3.623,3.681,3.611,4.366,3.495,3.495,2.601,4.041,2.625,3.507,2.590,4.424,3.670,3.553,3.495,4.157,2.114,3.739,4.935,4.865,2.857,3.414,2.764,3.553,2.195,3.507,3.263,3.983,2.950,2.102,2.752,4.807,1.765,3.728,4.076,5.829,3.124,2.845,3.542,4.029,3.391,4.552,3.913,5.086,2.276,2.741,2.845,4.494,3.019,7.245,2.985,3.995,2.694,3.971,4.006,4.505,3.588,4.262,3.971,6.235,2.787,3.820,1.777,4.819,2.961,4.842,3.310,4.540,2.985,4.494,2.125,3.124,3.194,5.527,2.160,3.368,3.182,4.308,4.180,2.787,3.019,4.401,3.693,3.530],B2:[2.567,4.494,4.250,4.563,4.087,4.807,3.333,5.632,3.495,3.252,3.820,4.029,3.704,4.424,3.368,3.646,2.903,5.074,2.950,3.484,5.121,3.786,4.796,4.610,2.358,4.540,1.916,3.948,3.356,4.099,3.530,4.413,3.054,3.728,3.379,4.772,3.913,4.157,3.495,4.413,2.358,4.656,2.474,4.529,4.262,4.436,3.658,5.759,3.728,5.829,4.285,4.587,4.923,3.588,5.167,4.633,4.122,4.482,3.658,3.240,3.844,3.031,3.693,4.645,4.784,5.399,3.449,4.842,3.902,4.436,4.378,5.214,3.008,4.714,5.434,4.645,3.855,5.005,3.832,4.842,4.610,4.656,3.646,5.399,4.122,7.745,4.912,5.260,4.656,4.552,3.971,5.864,4.343,4.622,4.877,4.726],C1:[2.764,4.691,3.101,3.762,3.310,3.960,3.170,4.947,4.494,5.701,3.344,3.983,2.880,2.509,4.622,4.099,3.623,3.774,2.892,4.668,3.135,4.192,2.021,4.320,3.019,4.552,2.706,4.343,3.588,4.587,3.135,3.310,3.600,4.320,4.389,4.865,4.134,3.635,2.961,3.925,4.180,4.447,3.948,4.482,3.971,3.402,3.693,4.134,3.356,5.748,4.424,4.738,4.923,4.854,4.912,3.159,3.437,5.469,4.738,4.563,4.563,4.900,5.179,4.238,4.424,6.328,4.053,6.409,5.539,4.970,4.018,4.900,2.950,5.214,3.275,6.305,4.262,5.040,2.973,4.854,3.855,4.366,5.005,4.540,3.461,4.738,4.343,5.005,2.892,5.574,3.507,4.656,3.147,6.398,4.575,5.783],C2:[4.575,5.179,3.925,4.656,4.146,4.865,4.146,3.635,5.632,6.317,3.925,5.086,2.729,3.879,3.391,3.205,4.529,5.225,3.542,3.728,3.135,4.343,3.693,4.192,4.064,4.796,3.263,4.111,3.077,6.804,3.426,3.333,4.540,4.413,4.064,4.204,3.542,3.774,3.646,5.028,3.194,4.285,3.890,4.180,3.275,4.413,3.855,5.759,3.855,4.680,3.832,4.389,4.424,5.167,3.611,4.296,3.077,4.726,3.693,3.310,3.519,3.797,4.053,5.225,4.099,4.436,3.519,4.703,4.401,4.401,3.820,5.074,3.797,3.971,3.402,4.180,3.728,4.505,4.401,6.305,4.819,3.786,4.563,3.960,3.879,5.225,3.159,5.063,2.996,3.855,3.670,3.983,3.693,4.238,4.320,4.877]};
+const DIALOGUE_DUR={A1:[2.206,2.577,3.274,1.997,1.591,3.367,1.881,1.149,2.45,2.752,1.834,1.753,3.077,3.065,2.635,2.647,1.672,2.682,1.405,2.183,1.8,2.229,1.892,2.786,2.426,2.345,1.126,2.624,2.659,3.379,2.531,2.229,2.101,2.473,1.765,1.73,1.834,2.798,3.262,2.717,2.299,1.533,1.254,2.485,2.09,2.02,1.451,2.218,2.566,2.276,3.204,1.649,2.914,3.053,2.914,3.878,2.961,2.786,2.357,3.39,2.032,3.425,2.728,4.133,1.707,3.297,2.206,2.833,2.438,2.426,2.241,2.972,2.972,2.334,2.949,2.868,3.715,1.974,2.682,3.297,3.344,2.647,2.566,1.265,2.403,2.879,3.587,3.541,2.844,1.846,1.335,3.065,1.474,2.879,1.556,3.309],A2:[3.146,2.496,3.088,3.727,3.425,3.204,2.856,2.961,2.972,1.602,3.32,2.218,2.543,3.738,2.415,2.752,2.682,4.11,2.136,2.473,2.09,4.017,1.765,3.808,3.274,4.156,4.272,3.39,1.765,2.856,2.531,3.46,3.82,3.332,4.412,4.122,1.985,4.54,1.637,3.982,2.171,3.831,2.125,2.635,2.148,3.796,3.379,2.868,3.065,4.423,2.74,4.667,1.904,4.389,1.463,4.226,3.704,4.992,2.45,6.06,5.457,5.886,2.09,4.946,3.262,3.692,3.483,4.319,3.68,4.818,3.228,4.47,3.831,4.621,2.067,5.619,3.135,3.843,3.344,4.679,2.798,3.82,5.654,4.528,3.796,4.586,3.564,4.69,3.379,3.878,4.667,3.332,3.843,4.284,4.284,3.901],B1:[2.995,4.505,3.68,2.148,3.541,5.201,3.866,3.437,1.869,2.949,2.694,3.135,3.518,3.042,3.611,4.249,3.297,2.67,2.589,3.355,2.589,3.053,2.554,3.622,3.529,2.995,3.495,3.518,2.078,3.657,4.911,4.516,2.984,3.146,2.856,3.541,2.218,3.344,3.146,3.553,3.007,1.73,2.752,4.156,1.765,3.506,4.04,4.098,2.972,2.403,3.553,3.448,3.286,3.611,3.901,3.529,2.299,2.844,2.798,4.098,2.972,4.841,2.961,3.75,2.624,3.982,3.889,3.46,3.413,3.39,3.901,4.133,2.856,3.135,1.718,3.738,2.891,3.32,3.251,3.193,2.995,3.866,2.067,2.694,3.146,3.808,2.067,2.833,3.146,3.564,4.238,2.334,3.135,3.158,3.738,2.914],B2:[2.45,3.947,4.133,3.704,4.214,4.133,3.379,4.69,3.46,3.239,3.762,3.181,3.738,4.203,3.39,3.262,2.902,3.947,2.81,3.17,5.236,3.367,4.865,4.145,2.392,3.553,1.927,3.831,3.204,3.262,3.599,3.808,2.926,3.634,3.251,3.715,4.04,3.704,3.437,3.39,2.426,4.145,2.601,3.982,4.238,3.402,3.634,4.598,3.657,5.074,4.214,4.226,4.83,2.844,5.108,4.412,4.226,3.913,3.541,2.798,3.866,3.379,3.622,4.168,4.656,4.679,3.46,4.772,3.727,4.11,4.331,4.377,2.972,4.168,5.306,3.483,3.924,5.248,3.971,4.423,4.586,4.481,3.611,4.969,4.203,4.296,4.911,5.016,4.679,3.982,3.855,5.271,4.435,3.901,4.923,4.331],C1:[2.752,4.087,3.065,3.971,3.332,3.529,3.146,4.853,4.586,4.528,3.239,3.367,3.17,2.055,4.435,3.692,3.622,3.564,2.868,3.843,3.123,3.773,1.95,3.193,3.019,4.087,2.717,3.796,3.448,4.203,3.123,2.926,3.529,4.156,4.389,3.994,4.191,3.007,2.856,3.065,4.203,4.412,3.889,3.994,3.947,3.332,3.506,3.901,3.332,4.423,4.307,4.853,5.039,3.297,4.969,2.833,3.344,4.458,4.714,3.994,4.69,4.714,5.178,3.553,4.481,5.387,4.249,4.946,5.457,4.923,4.017,4.087,3.007,4.551,3.204,5.143,4.087,4.063,2.961,4.145,3.913,3.82,4.969,4.191,3.518,4.818,4.261,4.725,2.798,5.364,3.506,4.934,3.065,5.039,4.54,5.526],C2:[4.563,4.272,3.971,4.296,4.214,4.168,4.435,3.193,5.573,4.714,3.808,4.481,2.728,3.204,3.413,2.995,4.505,4.226,3.495,3.564,3.135,3.901,3.657,3.68,4.18,4.435,3.251,3.483,3.1,5.166,3.483,3.437,4.481,3.587,3.889,3.831,3.529,2.81,3.599,4.493,3.274,3.564,3.437,3.959,3.17,3.518,3.796,4.481,3.959,4.551,3.843,3.669,4.272,4.574,3.506,3.913,3.042,3.738,3.808,3.019,3.495,3.39,3.994,4.122,4.156,3.831,3.309,4.122,4.296,4.354,3.831,4.632,3.796,3.553,3.251,3.053,3.715,4.052,4.296,5.19,4.783,3.576,4.667,3.32,3.599,4.272,3.17,4.516,3.077,3.355,3.587,3.506,3.738,3.611,4.005,4.365]};
 function dialogueAudio(lv,unit,line){
+ /* Stage442 speed: dialogue sprites split per unit (~150-280KB
+    instead of ~2MB per level) so fetch+decode on tap is fast. */
  const ds=DIALOGUE_DUR[lv]||[],idx=(unit-1)*8+(line-1);let st=0;
- for(let i=0;i<idx;i++)st+=ds[i]+.35;
- return 'sprite:audio/sprite/dialogue-'+lv.toLowerCase()+'.mp3#'+st.toFixed(3)+'-'+(st+(ds[idx]||0)).toFixed(3)}
+ for(let i=(unit-1)*8;i<idx;i++)st+=ds[i]+.35;
+ return 'sprite:audio/sprite/dialogue-'+lv.toLowerCase()+'-u'+unit+'-f.mp3#'+st.toFixed(3)+'-'+(st+(ds[idx]||0)).toFixed(3)}
 let _baseAudio=null,_baseAudioKey='';
 function resolveAudio(text,audioFile){
  if(audioFile)return audioFile;
@@ -876,6 +901,39 @@ function spriteBuffer(file){
  _spriteBufs.set(file,pr);
  if(_spriteBufs.size>2)_spriteBufs.delete(_spriteBufs.keys().next().value);
  pr.catch(()=>_spriteBufs.delete(file));return pr}
+/* Stage442 owner order: sound must start fast on tap. Warm the exact
+   file before the tap lands: sprite files are fetched+decoded into the
+   buffer cache, single clips are fetched into the media cache. Idle
+   warming is capped and skipped on Save-Data/slow links so the page
+   itself never gets heavy; pointerdown warming always runs. */
+const _warmedFiles=new Set();
+function warmAudioRef(ref){
+ if(!ref||_warmedFiles.has(ref))return;
+ _warmedFiles.add(ref);
+ const spr=/^sprite:(.+)#[\d.]+-[\d.]+$/.exec(ref);
+ if(spr){if(window.AudioContext||window.webkitAudioContext)spriteBuffer(spr[1]).catch(()=>{});return}
+ fetch(ref).then(r=>r.arrayBuffer()).catch(()=>{})}
+function warmSpeak(text,audioFile){
+ const file=resolveAudio(text,audioFile);
+ if(file){warmAudioRef(file);return}
+ if(!audioFile&&!audioAllLoaded())loadAudioMap(false).then(()=>{
+  const f=resolveAudio(text,'');if(f)warmAudioRef(f)}).catch(()=>{})}
+let _warmIdleTimer=0;
+function scheduleWarmVisibleAudio(){
+ clearTimeout(_warmIdleTimer);
+ const c=navigator.connection;
+ if(c&&(c.saveData||/slow-2g|2g/.test(c.effectiveType||'')))return;
+ const run=()=>{try{
+  const seen=new Set();let warmed=0;
+  for(const b of document.querySelectorAll('[data-audio^="sprite:"]')){
+   const f=(b.dataset.audio||'').split('#')[0].slice(7);
+   if(!f||seen.has(f))continue;seen.add(f);
+   warmAudioRef(b.dataset.audio);
+   if(++warmed>=2)break}
+ }catch(e){}};
+ if('requestIdleCallback' in window)
+  _warmIdleTimer=setTimeout(()=>requestIdleCallback(run,{timeout:3000}),600);
+ else _warmIdleTimer=setTimeout(run,900)}
 function playSpriteExact(file,st,en,slow,onended,onerror){
  const w={paused:true,ended:false,_off:st,_src:null,_t0:0,_buf:null,_dead:false,_want:true,_loading:true};
  let rate=slow?.65:1;
@@ -1010,6 +1068,17 @@ const audioCtl=(attrs,labelText='',plain=false)=>`<span class="audio-ctl${plain?
 const speakBtnSeq=(parts,labelText='',full='')=>audioCtl(`data-seq="${esc(JSON.stringify(full?{p:parts,f:full}:parts))}"`,labelText);
 const speakBtn=(text,audio='',labelText='',plain=false)=>audioCtl(`data-speak="${esc(text)}" data-audio="${esc(audio)}"`,labelText,plain);
 const speakBtnHidden=text=>audioCtl(`data-exaudio="${_reg({t:text,a:''})}"`);
+/* Stage442: start fetching/decoding on touch-down, before the click
+   completes, so playback begins the moment the tap lands. */
+const _warmFromEvent=e=>{try{
+ const b=e.target.closest&&e.target.closest('[data-speak],[data-seq],[data-exaudio]');
+ if(!b)return;primeSpriteCtx();
+ if(b.dataset.exaudio){const r=_exReg.get(+b.dataset.exaudio)||{};warmSpeak(r.t,r.a)}
+ else if(b.dataset.seq){try{const q=JSON.parse(b.dataset.seq);
+  (Array.isArray(q)?q:(q.p||[])).forEach(p=>warmSpeak(p,''))}catch(err){}}
+ else warmSpeak(b.dataset.speak,b.dataset.audio)}catch(err){}};
+document.addEventListener('pointerdown',_warmFromEvent,{passive:true});
+document.addEventListener('focusin',_warmFromEvent);
 document.addEventListener('click',e=>{
  const stop=e.target.closest('[data-act="stop"]');
  if(stop){stopAudio();return}
@@ -4938,6 +5007,7 @@ function viewPronunciation(modeArg){let sr=null;
   $('#pronMeta').textContent=level==='base'?'جمل الأساسيات':`${level} · ${cur.unit}`;
   $('#pronCount').textContent=`${idx+1} من ${list.length}`;
   $('#pronCtl').innerHTML=speakBtn(cur.fr,cur.audio,cur.fr);
+  loadAudioMap(false).then(()=>warmSpeak(cur.fr,cur.audio)).catch(()=>{});
   const snd=$('#pronSounds');
   if(snd)snd.innerHTML=pronFocusSounds(cur.fr).map(x=>x.name.startsWith('/')
    ?`<span class="pron-sound-chip" dir="ltr" title="${esc(x.tip)}"><span class="fr" lang="fr" dir="ltr">${esc(x.ex)}</span> <span dir="ltr">${esc(x.name)}</span></span>`
@@ -5758,8 +5828,7 @@ function viewPrivacy(){main.innerHTML=`<div class="card narrow-card"><h2 class="
 function viewCredits(){main.innerHTML=`<div class="card narrow-card credits-card"><h2 class="title">المصادر والتراخيص</h2>
  <table class="credits-table"><thead><tr><th>العنصر</th><th>المصدر</th><th>الترخيص</th></tr></thead><tbody>
  <tr><td>المحتوى التعليمي (مفردات، قواعد، حوارات)</td><td>محتوى أصلي مكتوب لموقع Mafrench-Online</td><td>أصلي</td></tr>
- <tr><td>الصوت الفرنسي — الكلمات والجمل والقراءة والمتحدثة الأولى في الحوارات</td><td>Piper TTS — صوت fr_FR-siwis (مدوّنة SIWIS، جامعة إدنبرة)</td><td>CC BY 4.0 (بيانات الصوت)</td></tr>
- <tr><td>الصوت الفرنسي — المتحدث الثاني في الحوارات</td><td>Piper TTS — صوت fr_FR-gilles (CSS10 / LibriVox، قراءة Gilles G. Le Blanc)</td><td>CC0 (بيانات الصوت)</td></tr>
+ <tr><td>الصوت الفرنسي — كل الكلمات والجمل والقراءة والحوارات والمحادثة</td><td>Piper TTS — صوت fr_FR-siwis (مدوّنة SIWIS، جامعة إدنبرة)</td><td>CC BY 4.0 (بيانات الصوت)</td></tr>
  <tr><td>محرك توليد الصوت</td><td>Piper (استُخدم محليًا لتوليد الملفات، ولا يُشحن مع الموقع)</td><td>MIT</td></tr>
  <tr><td>قاموس النطق الحر (70,000 صيغة فرنسية)</td><td>Lexique 3.83 — New, Pallier, Brysbaert &amp; Ferrand (lexique.org)، قائمة مشتقة من أكثر الصيغ تكرارًا</td><td>CC BY-SA 4.0</td></tr>
  
@@ -6597,6 +6666,7 @@ function router(){
     if(soft)soft.textContent='البرنامج ما اتحمّلش — اتأكد من النت وحدّث الصفحة.';
     toast('جزء من المحتوى ما اتحمّلش — حدّث الصفحة لو لقيت حاجة ناقصة')}})}
  applyExplainMode(main);watchFusha();syncExplainToggle();applySiteLang();document.body.classList.add('app-ready');
+ scheduleWarmVisibleAudio();
  main.focus({preventScroll:true})}
 const backBtnEl=$('#backBtn');if(backBtnEl)backBtnEl.onclick=goBack;
 /* Stage 241: top colored scroll progress bar removed entirely (user order);
