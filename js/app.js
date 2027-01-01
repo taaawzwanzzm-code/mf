@@ -1,5 +1,5 @@
 'use strict';
-const MF_BUILD=453;
+const MF_BUILD=454;
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 {const b=$('#buildNumber');if(b)b.textContent='رقم النسخة · Build '+MF_BUILD}
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -20,9 +20,9 @@ B2:{cumHours:'600',cumWords:5000,topics:'المناظرة والمقالات و�
 C1:{cumHours:'800',cumWords:8000,topics:'نصوص أكاديمية ومهنية طويلة ومحاضرات وتلخيص وتركيب synthèse ومقال حجاجي ومستويات الأسلوب',grammar:'كل ما سبق بدقة · التعرف على passé simple · ne explétif · التعرّف على subjonctif littéraire (imparfait وplus-que-parfait) لفهم الأدب، من غير مطالبة بإنتاجه في الكلام اليومي · اتفاق اسم المفعول في الحالات الصعبة · تنويع تركيب الجملة · الروابط المتقدمة quoique وnéanmoins وor وdès lors · الجملة الحالية participiale · avoir beau وà force de وfaute de · التحفظ il se peut que/soi-disant · القلب بعد peut-être/à peine/ainsi'},
 C2:{cumHours:'1000–1200',cumWords:10000,topics:'الأدب والصحافة المتخصصة والتعبيرات الاصطلاحية والسخرية والتلميح واللهجات الفرنكوفونية وإعادة الصياغة والإقناع بدقة عالية',grammar:'التمكن الكامل · passé antérieur والأزمنة الأدبية · الاختيار الأسلوبي بين صيغ subjonctif الأربع وإتقان الصيغ الأدبية (اتعرّفت عليها في C1) · الفروق الأسلوبية الدقيقة · الأزمنة النادرة passé surcomposé · لغة القانون attendu que/nonobstant · الصور البلاغية litote/hyperbole/chiasme · الأفعال الناقصة ci-gît/ouï dire'}};
 /* Unique-vocab counts are by base form (core+deep, cumulative):
-   1050/2130/3255/5212/8798/10975 of 11552 entries — the old
+   1050/2130/3252/5197/8777/10941 of 11552 entries — the old
    figure counted unique article forms, not bases. */
-const LEVEL_HOURS=Object.fromEntries(LEVELS.map(lv=>[lv,`حوالي <bdi dir="ltr">${LEVEL_SPEC[lv].cumHours}</bdi> ساعة تراكمية من الصفر (تقدير شائع) · هدف الكلمات التراكمي <bdi dir="ltr">${LEVEL_SPEC[lv].cumWords.toLocaleString('en-US')}</bdi> كلمة · كلمات الموقع لحد المستوى ده <bdi dir="ltr">${[1050,2130,3255,5212,8798,10975][LEVELS.indexOf(lv)]}</bdi> مدخلًا فريدًا بأساسه بصوته، والباقي بيتبني من المكتبة والقراءة والممارسة`]));
+const LEVEL_HOURS=Object.fromEntries(LEVELS.map(lv=>[lv,`حوالي <bdi dir="ltr">${LEVEL_SPEC[lv].cumHours}</bdi> ساعة تراكمية من الصفر (تقدير شائع) · هدف الكلمات التراكمي <bdi dir="ltr">${LEVEL_SPEC[lv].cumWords.toLocaleString('en-US')}</bdi> كلمة · كلمات الموقع لحد المستوى ده <bdi dir="ltr">${[1050,2130,3255,5212,8798,10941][LEVELS.indexOf(lv)]}</bdi> مدخلًا فريدًا بأساسه بصوته، والباقي بيتبني من المكتبة والقراءة والممارسة`]));
 const deepUnit=(lv,id)=>((window.MF_DEEP||{})[lv]||{})[id]||null;
 /* Stage 94: gender backfill for l'/les nouns (article hides gender) +
    head-noun gender for phrases; verified vs site le/la cross-refs and
@@ -393,7 +393,7 @@ function mergeEnPart2(){
   /* corrected unique-by-base vocab count (was article forms) */
   Object.assign(window.MF_EN,{
    'مدخلًا فريدًا بأساسه بصوته، والباقي بيتبني من المكتبة والقراءة والممارسة':'unique entries by base form with audio, and the rest is built from the library, reading and practice',
-   '10 وحدات تمهيدية Pré-A1 و72 وحدة في المستويات الستة، 10975 مدخلًا فريدًا بأساسه بصوت فرنسي مولّد آليًا واضح (مش تسجيلات بشرية)، قواعد مشروحة بالعربي، حوارات وقراءة وكتابة وتحدث، تمارين بتصحيح فوري، ومكتبة 480 نص، وامتحانات محاكاة على نمط DELF وDALF.':'10 Pré-A1 starter units and 72 units across the six levels, 10,975 unique entries by base form with clear machine-generated French audio (not human recordings), grammar explained in Arabic, dialogues, reading, writing and speaking, exercises with instant correction, a 480-text library, and DELF/DALF-style mock exams.'});
+   '10 وحدات تمهيدية Pré-A1 و72 وحدة في المستويات الستة، 10941 مدخلًا فريدًا بأساسه بصوت فرنسي مولّد آليًا واضح (مش تسجيلات بشرية)، قواعد مشروحة بالعربي، حوارات وقراءة وكتابة وتحدث، تمارين بتصحيح فوري، ومكتبة 480 نص، وامتحانات محاكاة على نمط DELF وDALF.':'10 Pré-A1 starter units and 72 units across the six levels, 10,941 unique entries by base form with clear machine-generated French audio (not human recordings), grammar explained in Arabic, dialogues, reading, writing and speaking, exercises with instant correction, a 480-text library, and DELF/DALF-style mock exams.'});
   _enKeys=null;_enCache.clear();merge448()}}
 function merge448(){try{
  if(window.MF_RC448&&window.MF_RC&&!window.MF_RC._448){for(const lv of Object.keys(window.MF_RC448)){window.MF_RC[lv]=window.MF_RC[lv]||{};for(const u of Object.keys(window.MF_RC448[lv]))window.MF_RC[lv][u]=[...(window.MF_RC[lv][u]||[]),...window.MF_RC448[lv][u]]}window.MF_RC._448=true}
@@ -5955,7 +5955,7 @@ function renderHours110(lv){lv=LEVELS.includes(lv)?lv:'A1';
 const decQ=a=>{try{return decodeURIComponent(a||'')}catch(e){return a||''}};
 function viewAbout(){main.innerHTML=`<div class="card narrow-card"><h2 class="title">عن Mafrench-Online</h2>
  <p>Mafrench-Online موقع مجاني بالكامل لتعليم الفرنسية للناطقين بالعربية: يبدأ بمستوى تمهيدي Pré-A1 من 10 وحدات (حروف ونطق وأرقام وتحية وتعارف، مبني على وصف Pre-A1 في Companion Volume 2020 ومش واحد من مستويات CEFR الستة)، وبعده المستويات الستة A1 إلى C2 وفق الإطار الأوروبي المرجعي CEFR.</p>
- <p>10 وحدات تمهيدية Pré-A1 و72 وحدة في المستويات الستة، 10975 مدخلًا فريدًا بأساسه بصوت فرنسي مولّد آليًا واضح (مش تسجيلات بشرية)، قواعد مشروحة بالعربي، حوارات وقراءة وكتابة وتحدث، تمارين بتصحيح فوري، ومكتبة 480 نص، وامتحانات محاكاة على نمط DELF وDALF.</p>
+ <p>10 وحدات تمهيدية Pré-A1 و72 وحدة في المستويات الستة، 10941 مدخلًا فريدًا بأساسه بصوت فرنسي مولّد آليًا واضح (مش تسجيلات بشرية)، قواعد مشروحة بالعربي، حوارات وقراءة وكتابة وتحدث، تمارين بتصحيح فوري، ومكتبة 480 نص، وامتحانات محاكاة على نمط DELF وDALF.</p>
  <h3 class="title">مستويات CEFR: هتقدر تعمل إيه؟</h3>
  <ul><li><strong>A1:</strong> تعرّف بنفسك وتسأل وتجاوب عن معلومات بسيطة لو اللي قدامك بيتكلم ببطء.</li>
  <li><strong>A2:</strong> تتعامل في مواقف يومية بسيطة: شراء، عيلة، شغل، وصف مكانك.</li>
@@ -7815,7 +7815,7 @@ function viewHome(){const done=Object.keys(state.done).length;
    ${[      ['#/pronunciation','pron','مدرب النطق','نتيجتك بالنسبة المئوية، كلمة كلمة.','mic','A1–C2'],
       ['#/exams','exams','امتحانات الأقسام','امتحان لكل مهارة في كل مستوى.','grad','DELF · DALF'],
       ['#/conjugation','conj','مدرب التصريف','30 فعلًا في 11 زمنًا بصوت مولّد.','repeat','30 verbes'],
-      ['#/conversation','conv','تدريب المحادثة','مواقف حقيقية خطوة بخطوة.','message','48 situations']]
+      ['#/conversation','conv','تدريب المحادثة','مواقف حقيقية خطوة بخطوة.','message','54 situations']]
      .map(t=>`<a class="tool tool-feature tool-${t[1]} reveal" href="${t[0]}"><span class="tool-glow" aria-hidden="true"></span><span class="tool-top"><span class="tool-icon">${icon(t[4])}</span><span class="tool-chip" dir="ltr">${t[5]}</span></span><span class="tool-visual" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><h3>${t[2]}</h3><p>${t[3]}</p><span class="tool-cta"><span class="tool-cta-label">افتح التدريب</span><span class="tool-cta-arrow" aria-hidden="true">←</span></span></a>`).join('')}
   </div></section>
 `;

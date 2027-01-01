@@ -1,8 +1,8 @@
-# Mafrench validation report — current Stage 453 (Build 453); history below from Stage 36
+# Mafrench validation report — current Stage 454 (Build 454); history below from Stage 36
 
 Live (primary): https://mafrench-online.pages.dev/
 
-Current numbers (Stage 453): Pré-A1 10 units/30 lessons · A1–C2 72 units · 10,975 unique entries by base form (C1 deep vocab 3,551, C2 2,108) · library 480 texts · conversation 54 situations/216 turns · French Café 534 videos incl. 103 long podcasts + 179 Arabic-mode / 14 English-mode course lessons · curricula 62 units/12 grades · grammar 119 rules · conjugation 30 verbs × 11 tenses = 1,887 forms · ~2,524 files (Cloudflare cap 20,000). Female Piper siwis voice for all site audio (synthetic, not human). Removed and not present: SRS/smart review, games, personal tutor, dictionary/search, graduates, App Check.
+Current numbers (Stage 454): Pré-A1 10 units/30 lessons · A1–C2 72 units · 10,941 unique entries by base form (C1 deep vocab 3,551, C2 2,108) · library 480 texts · conversation 54 situations/216 turns · French Café 534 videos incl. 103 long podcasts + 179 Arabic-mode / 14 English-mode course lessons · curricula 62 units/12 grades · grammar 119 rules · conjugation 30 verbs × 11 tenses = 1,887 forms · ~2,540 files (Cloudflare cap 20,000). Female Piper siwis voice for all site audio (synthetic, not human). Removed and not present: SRS/smart review, games, personal tutor, dictionary/search, graduates, App Check.
 
 ---
 
