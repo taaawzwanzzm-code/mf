@@ -1,5 +1,5 @@
 'use strict';
-const MF_BUILD=466;
+const MF_BUILD=467;
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 {const b=$('#buildNumber');if(b)b.textContent='رقم النسخة — Build '+MF_BUILD}
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -6764,8 +6764,8 @@ const currTrackLabel=track=>currEn()?(CURR_TRACK_EN[track]||track):track;
 const CURR_TRACK_META={
  'ابتدائي متميزة وخاصة لغات':['backpack','#2a5fc0','Primaire — langues',[['p4','الرابع الابتدائي لغات'],['p5','الخامس الابتدائي لغات'],['p6','السادس الابتدائي لغات']]],
  'إعدادي لغات':['notebook','#0d7d99','Collège — langues',[['m1','الأول الإعدادي لغات'],['m2','الثاني الإعدادي لغات'],['m3','الثالث الإعدادي لغات']]],
- 'ثانوي عام وبكالوريا':['school','#6d3fc0','Lycée général',[['s1','الأول الثانوي عام وبكالوريا'],['s2','الثاني الثانوي عام وبكالوريا'],['s3','الثالث الثانوي عام']]],
- 'ثانوي عام':['school','#6d3fc0','Lycée général',[['s3','الثالث الثانوي عام']]],
+ 'ثانوي عام وبكالوريا':['school','#31567d','Lycée général',[['s1','الأول الثانوي عام وبكالوريا'],['s2','الثاني الثانوي عام وبكالوريا'],['s3','الثالث الثانوي عام']]],
+ 'ثانوي عام':['school','#31567d','Lycée général',[['s3','الثالث الثانوي عام']]],
  'ثانوي أزهري':['dome','#047857','Lycée azhari',[['a1','الأول الثانوي أزهري'],['a2','الثاني الثانوي أزهري أدبي'],['a3','الثالث الثانوي أزهري أدبي']]]};
 function currGradeName(gid){for(const m of Object.values(CURR_TRACK_META)){
   const g=m[3].find(x=>x[0]===gid);if(g)return g[1]}return gid}
