@@ -4,7 +4,7 @@ try{var _t=JSON.parse(localStorage.getItem('mf.theme')||'"light"')==='dark'?'dar
    site + French explanations in English, no Arabic flash. The English
    dictionary loads only for English users and is cached after. */
 try{if(JSON.parse(localStorage.getItem('mf.sitelang')||'"ar"')==='en'){
- document.documentElement.lang='en';document.documentElement.dir='ltr'}}catch(e){}
+ document.documentElement.lang='en';document.documentElement.dir='ltr';document.documentElement.classList.add('en-wait');setTimeout(function(){document.documentElement.classList.remove('en-wait')},8000)}}catch(e){}
 /* Stage 230: capture the install event from the first paint. The banner
    used to appear before app.js/SW registration caught
    beforeinstallprompt, so tapping Install found no event and only
