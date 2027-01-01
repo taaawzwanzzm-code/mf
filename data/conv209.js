@@ -1445,6 +1445,12 @@ function convFreeGood(t,text){
  if(toks.length>2&&new Set(toks).size===1)return false;
  const joined=' '+toks.join(' ')+' ';
  if((t.rej||[]).some(re=>re.test(joined)))return false;
+ /* Stage444: an explicit refusal planted before the model answer
+    («je ne veux pas. Avec du lait») must not pass on keywords,
+    unless the model answer itself is that refusal. */
+ const modelJoined=' '+convTokens(t.opts[t.ok]).join(' ')+' ';
+ for(const ref of [' je ne veux pas ',' je refuse ',' je ne peux pas ',' pas question '])
+  if(joined.includes(ref)&&!modelJoined.includes(ref))return false;
  /* stage439/441: a planted negation or refusal must not pass on
     keywords alone («je ne veux pas de parfait», «je déteste la
     gare, jamais» both passed). A negative word stays allowed only

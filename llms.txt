@@ -1,6 +1,8 @@
 # Mafrench-Online
 > Free French course for Arabic speakers, Pré-A1 to C2 (CEFR), with lessons, grammar, vocabulary with audio, pronunciation, library and DELF/DALF-style exams. Developed by Mahmoud Essam Salah.
 - Home: https://mafrench-online.pages.dev/
+- All levels: https://mafrench-online.pages.dev/learn-french/
+- Egyptian school curricula (12 grades, inside the site): https://mafrench-online.pages.dev/#/curricula
 - Pré-A1 (before A1, letters and sounds): https://mafrench-online.pages.dev/learn-french-pre-a1/
 - A1: https://mafrench-online.pages.dev/learn-french-a1/
 - A2: https://mafrench-online.pages.dev/learn-french-a2/

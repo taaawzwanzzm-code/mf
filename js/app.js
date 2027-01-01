@@ -1,5 +1,5 @@
 'use strict';
-const MF_BUILD=443;
+const MF_BUILD=444;
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 {const b=$('#buildNumber');if(b)b.textContent='رقم النسخة · Build '+MF_BUILD}
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -654,7 +654,7 @@ let muted=store.get('muted',false)===true;
    audio map ≈1.9MB) loads after first paint / on demand, not upfront.
    The service worker still precaches it in the background for offline. */
 const MF_LAZY={en2:'data/en2.js',audio:'data/audio-map.js',audioCommon:'data/audio-map-common.js',audioA1:'data/audio-map-a1.js',audioA2:'data/audio-map-a2.js',audioB1:'data/audio-map-b1.js',audioB2:'data/audio-map-b2.js',audioC1:'data/audio-map-c1.js',audioC2:'data/audio-map-c2.js',extra:'data/extra.js',culture:'data/culture.js',rc:'data/reading-comp.js',
- libA:'data/library-a.js',libX:'data/library-extra.js',slang:'data/slang.js',libB:'data/library-b.js',libC:'data/library-c.js',lib31a:'data/library31-a.js',lib31b:'data/library31-b.js',lib51:'data/library51.js',lib73:'data/library73.js',practice:'data/practice31.js',foundA:'data/found35-a.js',foundB:'data/found35-b.js',foundC:'data/found35-c.js',deepA1:'data/deep-a1.js',deepA2:'data/deep-a2.js',deepB1:'data/deep-b1.js',deepB2:'data/deep-b2.js',deepC1:'data/deep-c1.js',deepC2:'data/deep-c2.js',freedict:'data/free-dict.js',gram75:'data/gram75.js',exam78:'data/exam78.js',tasks84:'data/tasks84.js',hours110:'data/hours110.js',lib110:'data/library110.js',curricula:'data/curricula114.js',conv209:'data/conv209.js',lib403:'data/library403.js',lib405:'data/library405.js',lib418:'data/library418.js',conv418:'data/conv418.js',curr418:'data/curricula418.js',lib419:'data/library419.js',conv419:'data/conv419.js',curr419:'data/curricula419.js',prea1:'data/prea1.js',cafe:'data/cafe.js',cafeCourses:'data/cafe-courses.js'};
+ libA:'data/library-a.js',libX:'data/library-extra.js',slang:'data/slang.js',libB:'data/library-b.js',libC:'data/library-c.js',lib31a:'data/library31-a.js',lib31b:'data/library31-b.js',lib51:'data/library51.js',lib73:'data/library73.js',practice:'data/practice31.js',foundA:'data/found35-a.js',foundB:'data/found35-b.js',foundC:'data/found35-c.js',deepA1:'data/deep-a1.js',deepA2:'data/deep-a2.js',deepB1:'data/deep-b1.js',deepB2:'data/deep-b2.js',deepC1:'data/deep-c1.js',deepC2:'data/deep-c2.js',freedict:'data/free-dict.js',gram75:'data/gram75.js',exam78:'data/exam78.js',tasks84:'data/tasks84.js',hours110:'data/hours110.js',lib110:'data/library110.js',curricula:'data/curricula114.js',conv209:'data/conv209.js',lib403:'data/library403.js',lib405:'data/library405.js',lib418:'data/library418.js',conv418:'data/conv418.js',curr418:'data/curricula418.js',lib419:'data/library419.js',conv419:'data/conv419.js',curr419:'data/curricula419.js',curr444:'data/curricula444.js',prea1:'data/prea1.js',cafe:'data/cafe.js',cafeCourses:'data/cafe-courses.js'};
 const _lazyDone={},_lazyLoaded={};
 /* Stage 53 load safeguards: every dynamic script gets a 20s timeout and
    one retry; failure resolves false (never hangs, never loops) and the
@@ -740,7 +740,7 @@ function scheduleToolsWarm(){
  if(matchMedia('(pointer:coarse)').matches){/* Stage421: cache-only warm (fetch, no parse) so tools open fast without homepage jank */
   const c=navigator.connection;if(c&&(c.saveData||/slow-2g|2g/.test(c.effectiveType||'')))return;
   const lv=LEVELS.includes(state.placement)?state.placement:'A1';
-  const files=[...MF_CORE_FILES[lv],'data/conv418.js','data/conv419.js','data/conv209.js',MF_LAZY['deep'+lv],MF_LAZY.rc,MF_LAZY.exam78];
+  const files=[...MF_CORE_FILES[lv],'data/conv418.js','data/conv419.js','data/conv209.js']; /* Stage444: deep/rc/exam78 dropped from touch cache-warm (up to ~600KB gz competing with taps) */
   let i=0;const step=()=>{if(i>=files.length)return;fetch(files[i++]+'?v='+MF_BUILD).then(r=>r.arrayBuffer()).catch(()=>{}).finally(()=>setTimeout(step,250))};
   const io=new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting)){io.disconnect();setTimeout(()=>{if('requestIdleCallback' in window)requestIdleCallback(step,{timeout:8000});else step()},6000)}},{rootMargin:'400px 0px'});io.observe(grid);return} /* Stage433: cache-warm after homepage settles, never compete with first paint/TBT */
  if('IntersectionObserver' in window){
@@ -772,7 +772,14 @@ function pickFemaleFrVoice(){try{
  return _femaleFrVoice}catch(e){return null}}
 try{if('speechSynthesis' in window){pickFemaleFrVoice();
  speechSynthesis.onvoiceschanged=()=>pickFemaleFrVoice()}}catch(e){}
-function speakTTS(text,slow){try{const u=new SpeechSynthesisUtterance(text);
+/* Stage444: browser voice must pronounce every written word too —
+   expand abbreviations and letter+digit codes (5G, 3D, B2) and drop
+   dialogue dashes before speaking. */
+const ttsText=text=>pronExpandAbbr(text)
+ .replace(/\b5G\b/g,'cinq gé').replace(/\b3D\b/g,'trois dé')
+ .replace(/\b([A-C])([12])\b/g,(m,l,n)=>l+' '+(n==='1'?'un':'deux'))
+ .replace(/^\s*[—–-]\s*/,'').replace(/\s+[—–]\s+/g,'. ');
+function speakTTS(text,slow){try{const u=new SpeechSynthesisUtterance(ttsText(text));
  u.lang='fr-FR';u.rate=slow?.65:.92;
  const v=_femaleFrVoice||pickFemaleFrVoice();if(v)u.voice=v;
  speechSynthesis.cancel();speechSynthesis.speak(u)}catch(e){}}
@@ -807,12 +814,10 @@ function resolveAudio(text,audioFile){
  if(_ms&&_ms!==_audioNormSize){_audioNormSize=_ms;_audioNorm={};Object.keys(map).forEach(k=>{const n=normAudioKey(k);if(n&&!_audioNorm[n])_audioNorm[n]=map[k]})}
  const hit=_audioNorm?_audioNorm[normAudioKey(text)]:'';
  if(hit)return hit;
- /* Stage297 library audit: 130 library vocab buttons (une orange,
-    le travail…) had no clip because the map keys the bare form.
-    Strip a leading article and retry before TTS fallback. */
- const bare=String(text).replace(/^(le|la|les|un|une|des)\s+|^l['’]/i,'');
- if(bare!==text&&(map[bare]||(_audioNorm&&_audioNorm[normAudioKey(bare)])))
-  return map[bare]||_audioNorm[normAudioKey(bare)];
+ /* Stage444 owner report: stripping a leading article played only
+    the bare word — a written word (une/le/la…) was not pronounced.
+    Never strip here; speak() plays article+word as two recorded
+    clips via articleSeqParts when no full clip exists. */
  /* build244 audit: 6,502 site vocab base forms (chat, femme, école…)
     have a recorded clip on their vocab entry but no audio-map key, so
     dictionary/pronunciation taps on the bare form fell back to TTS.
@@ -835,10 +840,18 @@ function resolveAudio(text,audioFile){
    recorded clip, so nothing is hidden in the normal path; the guard
    covers unrecorded template/fallback examples (e.g. the 164 raw
    base-grammar examples the parts overrides replace). */
+/* Stage444: "une orange" with only an "orange" clip must still
+   pronounce every written word — article clip + word clip. */
+function articleSeqParts(text){
+ const m=/^(le|la|les|un|une|des)\s+(.+)$/i.exec(String(text||'').trim());
+ if(!m)return null;
+ const art=m[1].toLowerCase(),bare=m[2].trim();
+ if(resolveAudio(art,'')&&resolveAudio(bare,''))return[art,bare];
+ return null}
 function recordedAudio(text,audioFile){
  if(audioFile)return true;
  if(!text||!window.MF_AUDIO_MAP)return null;
- if(resolveAudio(text,''))return true;
+ if(resolveAudio(text,'')||articleSeqParts(text))return true;
  return audioAllLoaded()?false:null}
 const _deepExCache=new Map();
 function deepExampleFor(w){
@@ -928,7 +941,9 @@ function scheduleWarmVisibleAudio(){
   for(const b of document.querySelectorAll('[data-audio^="sprite:"]')){
    const f=(b.dataset.audio||'').split('#')[0].slice(7);
    if(!f||seen.has(f))continue;seen.add(f);
-   warmAudioRef(b.dataset.audio);
+   /* Stage444: idle warm fetches to cache only — decoding whole
+      sprite files in memory janked weak phones; decode on tap. */
+   fetch(f).then(r=>r.arrayBuffer()).catch(()=>{});
    if(++warmed>=2)break}
  }catch(e){}};
  if('requestIdleCallback' in window)
@@ -1014,7 +1029,9 @@ function speak(text,slow=false,audioFile='',ctl=null){cancelSR();primeSpriteCtx(
   loadAudioMap(!window.MF_AUDIO_MAP?false:true).then(ok=>{if(tok!==_audioPendingToken)return;
    if(!resolveAudio(text,'')&&!audioAllLoaded()){loadAudioMap(true).then(ok2=>{if(tok!==_audioPendingToken)return;_audioPendingCtl=null;setCtlLoading(ctl,false);if(ok2)speak(text,slow,audioFile,ctl);else speakTTS(text,slow)});return}
    _audioPendingCtl=null;setCtlLoading(ctl,false);if(ok)speak(text,slow,audioFile,ctl);else speakTTS(text,slow)});return}
- if(!file){stopAudio();speakTTS(text,slow);return}
+ if(!file){const seq=articleSeqParts(text);
+  if(seq){speakSeq(seq,slow,ctl);return}
+  stopAudio();speakTTS(text,slow);return}
  if(ctl&&curCtl===ctl&&curAudio&&!curAudio.ended){
   if(slow===curSlow){ /* same speed: toggle pause/resume */
    const pb2=ctl.querySelector('[data-act="play"]');
@@ -4102,7 +4119,16 @@ const PRON_CONTRACT={esque:['est','ce','que'],ilya:['il','y','a'],
  jsuis:['je','suis'],quess:['qu','est','ce'],chais:['je','sais'],
  silvousplait:['s','il','vous','plait'],jmappelle:['je','m','appelle'],
  keske:['qu','est','ce','que'],kes:['qu','est','ce']};
-const pronWords=x=>pronNorm(String(x||'').replace(/aujourd['’]hui/gi,'aujourdhui')
+/* Stage444 owner report: written abbreviations were scored as their
+   letters (M. Dupont heard correctly as "monsieur dupont" scored
+   58%) — expand them to the spoken form on both sides. */
+const pronExpandAbbr=x=>String(x||'')
+ .replace(/\bMM\.\s*/g,'messieurs ').replace(/\bMmes\.?\s+/g,'mesdames ')
+ .replace(/\bMme\.?\s+/g,'madame ').replace(/\bMlle\.?\s+/g,'mademoiselle ')
+ .replace(/\bM\.\s+/g,'monsieur ').replace(/\bDr\.?\s+/g,'docteur ')
+ .replace(/\bPr\.?\s+/g,'professeur ').replace(/\betc\./gi,'etcetera')
+ .replace(/\bn[°º]\s*/gi,'numéro ');
+const pronWords=x=>pronNorm(pronExpandAbbr(x).replace(/aujourd['’]hui/gi,'aujourdhui')
   /* Stage297: recognizer writes 7h30/12h30 for sept heures et demie /
      midi et demi — canonicalise spoken clock phrases to match. */
   .replace(/\b(midi|minuit)( et demi)?\b/gi,(m,h,d)=>(h.toLowerCase()=='midi'?'douze':'zéro')+' heures'+(d?' trente':''))
@@ -4125,7 +4151,7 @@ function pronTokens(x){const out=[];
     heard transcript does in pronWords — tokenising first turned
     "sept heures et demie" into sept/heures/et/demie while a heard
     "7h30" became sept/heures/trente, scoring a correct reply 44%. */
- x=String(x||'')
+ x=pronExpandAbbr(x)
   .replace(/\b(midi|minuit)\s+et\s+demi\b/gi,(m,h)=>h.toLowerCase()==='midi'?'douze heures trente':'zéro heures trente')
   .replace(/\b(midi|minuit)\b/gi,h=>h.toLowerCase()==='midi'?'douze heures':'zéro heures')
   .replace(/(\b\w+\s+heures)\s+et\s+(demie?|quart)\b/gi,(m,h,q)=>h+(q[0]==='d'?' trente':' quinze'));
@@ -4163,7 +4189,10 @@ const PRON_HOMO={ils:'il',elles:'elle',une:'un',as:'a',es:'est',ai:'est',et:'est
  /* elided pronoun/article heard un-elided or vice versa
     (t'as for tu as, je aime for j'aime) */
  j:'je',t:'tu',m:'me',s:'se',
- l:'le',d:'de',n:'ne',qu:'que',c:'se'};
+ l:'le',d:'de',n:'ne',qu:'que',c:'se',
+ /* Stage444: liaison written as heard (les enfants -> "léz enfant") */
+ lez:'les',dez:'des',nouz:'nous',vouz:'vous',ilz:'ils',ellez:'elles',
+ mez:'mes',tez:'tes',sez:'ses',cez:'ces'};
 const pronCanon=w=>PRON_HOMO[w]||w;
 function pronLev(a,b){const m=a.length,n=b.length;if(!m)return n;if(!n)return m;
  let prev=Array.from({length:n+1},(_,j)=>j);
@@ -4174,6 +4203,10 @@ function pronSim(w,sw){if(w===sw||pronCanon(w)===pronCanon(sw))return 1;
  /* silent final letters: petit/petite-style endings heard without them */
  const strip=x=>x.replace(/(e|es|s|t|d|x|ent)+$/,'');
  if(strip(w)===strip(sw)&&strip(w).length>2){
+  /* Stage444: contents/content differ only by silent plural -s;
+     the -ent strip made one side look pronounced (88% for a
+     correct sentence). A final -s/-x after a silent ending is free. */
+  if(w.replace(/[sx]$/,'')===sw.replace(/[sx]$/,''))return .98;
   /* Stage297: petit/petite differ by a pronounced /t/ — not free */
   const pc=x=>/[tdsx]$/.test(x)&&!/ent$/.test(x);return pc(w)!==pc(sw)?.82:.92}
  /* build254 audit: verb endings that sound alike — -er/-ez/-é
@@ -4181,8 +4214,13 @@ function pronSim(w,sw){if(w===sw||pronCanon(w)===pronCanon(sw))return 1;
     imparfait -ais/-ait/-aient, futur/conditionnel -ai/-ais.
     The recognizer picks the spelling by grammar, not by sound,
     so a pronunciation score must not charge full price. */
- const stem=x=>x.replace(/(aient|ais|ait|er|ez)$/,'');
+ /* Stage444: parlez vs parlé (stripped "parle") — the -é side ends
+    in plain e after accent stripping, so it never matched the
+    suffix list and a correct reply scored 83%. */
+ const stem=x=>x.replace(/(aient|ais|ait|er|ez|e)$/,'');
  if(stem(w)===stem(sw)&&stem(w).length>2
+  &&/(aient|ais|ait|er|ez)$/.test(w)!==/(aient|ais|ait|er|ez)$/.test(sw)
+  ||stem(w)===stem(sw)&&stem(w).length>2
   &&/(aient|ais|ait|er|ez)$/.test(w)&&/(aient|ais|ait|er|ez)$/.test(sw))return .96;
  if((w+'r'===sw||sw+'r'===w)&&/e$/.test(w.length<sw.length?w:sw))return .92;
  return Math.max(0,1-pronLev(w,sw)/Math.max(w.length,sw.length))}
@@ -6448,8 +6486,8 @@ function viewCurricula(gid,unit){
      [['target','20 سؤال'],['check','تصحيح بعد التسليم'],
       ...(state.tests[`curr-${gid}-exam${t}`]!=null?[['check','أحسن نتيجة: '+state.tests[`curr-${gid}-exam${t}`]+'%']]:[])],tu.length,tu.length===2?'وحدتا الترم':tu.length+' وحدات الترم','',
      `<a class="btn gold" href="#/curricula/${gid}/exam${t}">ابدأ الامتحان</a>`,tu.length===2?'وحدتان':tu.length+' وحدات']):t===1?'<div class="card"><strong>الترم الأول: مفيش فرنساوي رسميًا</strong><p class="muted">في البكالوريا الأزهرية \u20662026/2027\u2069 اللغة التانية بتتدرس في الترم الثاني فقط، فابدأ من وحدات الترم الثاني تحت.</p></div>':'<div class="card"><strong>الترم الثاني: كتابه الرسمي لسه مش مغطى هنا</strong><p class="muted">وحدات Mafrench-Online في الصف ده بتغطي كتاب الترم الأول الرسمي بس، فخلّصها وامتحنها، وكتاب الترم الثاني هيتضاف لما يبقى متاح.</p></div>'}</div>`}).join('')}
-   ${[[418,window.MF_CURRICULA418],[419,window.MF_CURRICULA419]].map(([n,all])=>{const x=(all||{})[gid];if(!x)return'';const qs=[...x.listening.questions.map(q=>({q:esc(q.qFr),options:q.options,answer:q.answer,why:q.explainAr})),...x.exam.map(q=>({q:esc(q.qFr),options:q.options,answer:q.answer,why:q.explainAr}))];return `<section class="block"><h3 class="title">${icon('headphones','section-icon')} تدريب إضافي: استماع وكتابة وامتحان</h3><div class="card"><strong>${esc(x.titleAr)}</strong><p class="muted">${esc(x.focusAr)}</p><p>${esc(x.listening.instructionAr)}</p>${x.listening.dialogue.map(d=>`<p dir="ltr"><strong>${esc(d[0])}:</strong> ${esc(d[1])} ${speakBtn(d[1])}</p><p class="muted">${esc(d[2])}</p>`).join('')}</div><div id="curr${n}Quiz">${qs.map((q,i)=>exerciseHTML(q,i)).join('')}</div><div class="card"><h3>${icon('pen','section-icon')} ${esc(x.writing.titleAr)}</h3><p dir="ltr">${esc(x.writing.promptFr)}</p><p class="muted">${esc(x.writing.promptAr)} (${x.writing.words[0]}–${x.writing.words[1]} كلمة)</p><ul>${x.writing.pointsAr.map(v=>`<li>${esc(v)}</li>`).join('')}</ul><p dir="ltr">${x.writing.startersFr.map(esc).join(' · ')}</p></div></section>`}).join('')}
-   <p class="lib-prevnext"><a class="btn gold" href="#/curricula/${gid}/exam">امتحان الصف الكامل ←</a>${state.tests[`curr-${gid}-exam`]!=null?` <span class="pill">${icon('check')} أحسن نتيجة: ${state.tests[`curr-${gid}-exam`]}%</span>`:''}</p></section>`;for(const [n,all] of [[418,window.MF_CURRICULA418],[419,window.MF_CURRICULA419]]){const x=(all||{})[gid],box=$('#curr'+n+'Quiz');if(x&&box){const qs=[...x.listening.questions,...x.exam].map(q=>({q:esc(q.qFr),options:q.options,answer:q.answer,why:q.explainAr}));wireExercises(box,qs,(c,t)=>{bestTest(`curr-${gid}-extra${n}`,Math.round(c/t*100));save()})}}animateIn();return}
+   ${[[418,window.MF_CURRICULA418],[419,window.MF_CURRICULA419],[444,window.MF_CURRICULA444]].map(([n,all])=>{const x=(all||{})[gid];if(!x)return'';const en=siteLang==='en',why=q=>en&&q.explainEn?q.explainEn:q.explainAr;const qs=[...x.listening.questions.map(q=>({q:esc(q.qFr),options:q.options,answer:q.answer,why:why(q)})),...x.exam.map(q=>({q:esc(q.qFr),options:q.options,answer:q.answer,why:why(q)}))];return `<section class="block"><h3 class="title">${icon('headphones','section-icon')} ${en?'Extra practice: listening, writing and exam':'تدريب إضافي: استماع وكتابة وامتحان'}</h3><div class="card"><strong>${esc(en&&x.titleEn?x.titleEn:x.titleAr)}</strong><p class="muted">${esc(en&&x.focusEn?x.focusEn:x.focusAr)}</p><p>${esc(en&&x.listening.instructionEn?x.listening.instructionEn:x.listening.instructionAr)}</p>${x.listening.dialogue.map(d=>`<p dir="ltr"><strong>${esc(d[0])}:</strong> ${esc(d[1])} ${speakBtn(d[1])}</p><p class="muted">${esc(en&&d[3]?d[3]:d[2])}</p>`).join('')}</div><div id="curr${n}Quiz">${qs.map((q,i)=>exerciseHTML(q,i)).join('')}</div><div class="card"><h3>${icon('pen','section-icon')} ${esc(en&&x.writing.titleEn?x.writing.titleEn:x.writing.titleAr)}</h3><p dir="ltr">${esc(x.writing.promptFr)}</p><p class="muted">${esc(en&&x.writing.promptEn?x.writing.promptEn:x.writing.promptAr)} (${x.writing.words[0]}–${x.writing.words[1]} ${en?'words':'كلمة'})</p><ul>${(en&&x.writing.pointsEn?x.writing.pointsEn:x.writing.pointsAr).map(v=>`<li>${esc(v)}</li>`).join('')}</ul><p dir="ltr">${x.writing.startersFr.map(esc).join(' · ')}</p></div></section>`}).join('')}
+   <p class="lib-prevnext"><a class="btn gold" href="#/curricula/${gid}/exam">امتحان الصف الكامل ←</a>${state.tests[`curr-${gid}-exam`]!=null?` <span class="pill">${icon('check')} أحسن نتيجة: ${state.tests[`curr-${gid}-exam`]}%</span>`:''}</p></section>`;for(const [n,all] of [[418,window.MF_CURRICULA418],[419,window.MF_CURRICULA419],[444,window.MF_CURRICULA444]]){const x=(all||{})[gid],box=$('#curr'+n+'Quiz');if(x&&box){const qs=[...x.listening.questions,...x.exam].map(q=>({q:esc(q.qFr),options:q.options,answer:q.answer,why:siteLang==='en'&&q.explainEn?q.explainEn:q.explainAr}));wireExercises(box,qs,(c,t)=>{bestTest(`curr-${gid}-extra${n}`,Math.round(c/t*100));save()})}}animateIn();return}
  const tracks=[...new Set(data.map(g=>g.track))];
  main.innerHTML=`<section class="lib-home reveal">
    <img src="assets/photos/study.webp" srcset="assets/photos/study-480.webp 480w, assets/photos/study-sm.webp 800w, assets/photos/study.webp 1600w" sizes="(max-width:820px) 100vw,(min-width:1240px) 597px,55vw" alt="طالب يذاكر" width="1600" height="1202" fetchpriority="high" decoding="async">
@@ -6624,7 +6662,7 @@ function router(){
  /* conv209 is NOT a lesson need: the writing corrector lazy-loads
     it on demand, and including it re-rendered (wiping answers)
     when it landed after the sections were already complete. */
- const need=page==='prea1'?['prea1']:page==='curricula'?['curricula','curr418','curr419']:page==='lesson'&&LEVELS.includes(a)?['extra','rc','tasks84','deep'+a]:page==='culture'?['culture','slang']:page==='library'?['libA','libB','libC','libX','lib31a','lib31b','lib51','lib73','lib110','lib403','lib405','lib418','lib419']:page==='practice'?['practice']:page==='plan'?['hours110']:page==='foundation'?[{A1:'foundA',A2:'foundA',B1:'foundB',B2:'foundB',C1:'foundC',C2:'foundC'}[a]||'foundA','gram75']:page==='grammar'?['foundA','foundB','foundC','gram75']:page==='placement'?[...LEVELS.map(l=>'deep'+l),'rc','exam78']:(page==='exam'||(page==='exams'&&b))&&LEVELS.includes(a)?['deep'+a,'rc','exam78']:[];
+ const need=page==='prea1'?['prea1']:page==='curricula'?['curricula','curr418','curr419','curr444']:page==='lesson'&&LEVELS.includes(a)?['extra','rc','tasks84','deep'+a]:page==='culture'?['culture','slang']:page==='library'?['libA','libB','libC','libX','lib31a','lib31b','lib51','lib73','lib110','lib403','lib405','lib418','lib419']:page==='practice'?['practice']:page==='plan'?['hours110']:page==='foundation'?[{A1:'foundA',A2:'foundA',B1:'foundB',B2:'foundB',C1:'foundC',C2:'foundC'}[a]||'foundA','gram75']:page==='grammar'?['foundA','foundB','foundC','gram75']:page==='placement'?[...LEVELS.map(l=>'deep'+l),'rc','exam78']:(page==='exam'||(page==='exams'&&b))&&LEVELS.includes(a)?['deep'+a,'rc','exam78']:[];
  if(page==='lesson'&&need.every(lazyReady)&&window._mfLessonPending==='#/lesson/'+a+'/'+b)
   window._mfLessonPending='';
  if(need.length&&need.some(n=>!lazyReady(n))){const hash=location.hash;
@@ -7454,13 +7492,13 @@ function cafeCourseLevelMatch(c,lv){if(!lv||lv==='all')return true;
  return x>=a&&x<=b}
 function cafeLessonCard(c,l,i,en,idx){
  return `<article class="cafe-card"><button type="button" class="cafe-thumb" data-cafe="${l[0]}" aria-label="${en?'Play lesson':'شغّل الدرس'} ${i+1}: ${esc(l[1])}">
-  <img src="https://i.ytimg.com/vi/${l[0]}/mqdefault.jpg" alt="" loading="${idx<2?'eager':'lazy'}" decoding="async" width="320" height="180" fetchpriority="${idx<2?'high':'low'}" referrerpolicy="no-referrer">
+  <img src="https://i.ytimg.com/vi/${l[0]}/mqdefault.jpg" alt="" loading="${idx<1?'eager':'lazy'}" decoding="async" width="320" height="180" fetchpriority="${idx<1?'high':'low'}" referrerpolicy="no-referrer">
   <span class="cafe-play" aria-hidden="true">▶</span><span class="cafe-lv" dir="ltr">${esc(l[3])}</span><span class="cafe-kind">${en?'Lesson':'الدرس'} ${i+1}</span></button>
   <h3>${i+1}. ${esc(l[1])}</h3><p>${esc(c.channel)} · <span dir="ltr">${esc(l[2])}</span></p></article>`}
-function cafeCourseCard(c,en){
+function cafeCourseCard(c,en,idx=1){
  const first=c.lessons[0];
  return `<article class="cafe-card cafe-course"><a class="cafe-thumb" href="#/cafe/course/${c.id}" aria-label="${en?'Open course':'افتح قائمة'} ${esc(c.title)}">
-  <img src="https://i.ytimg.com/vi/${first[0]}/mqdefault.jpg" alt="" loading="lazy" decoding="async" width="320" height="180" referrerpolicy="no-referrer">
+  <img src="https://i.ytimg.com/vi/${first[0]}/mqdefault.jpg" alt="" loading="${idx===0?'eager':'lazy'}" decoding="async" width="320" height="180" fetchpriority="${idx===0?'high':'low'}" referrerpolicy="no-referrer">
   <span class="cafe-play" aria-hidden="true">▶</span><span class="cafe-lv" dir="ltr">${esc(c.level)}</span><span class="cafe-kind">${c.lessons.length} ${en?'lessons':'درس'}</span></a>
   <h3>${esc(c.title)}</h3><p>${esc(c.channel)} · ${c.lessons.length} ${en?'ordered lessons':'درس مرتب بالترتيب'}</p>
   <p><a class="btn small gold" href="#/cafe/course/${c.id}">${en?'Open the list':'دخول القائمة'}</a></p></article>`}
@@ -7476,13 +7514,20 @@ function viewCafeCourse(id){
   <p><a class="btn small ghost cafe-back" href="#/cafe">${en?'← All French Coffee':'كل قهوة فرنساوي ←'}</a></p></section>
  <p class="cafe-search"><input id="cafeQ" type="search" inputmode="search" placeholder="${en?'Search lessons in this course…':'دوّر في دروس القائمة…'}" aria-label="${en?'Search lessons':'بحث في الدروس'}"></p>
  <div id="cafeCourseHits"></div><div id="cafeList"></div><p style="text-align:center"><button type="button" class="btn gold" id="cafeMore"></button></p>`;
+ const moreBtn=()=>{const more=$('#cafeMore');more.hidden=shown>=current.length;more.textContent=en?`Show more (${current.length-shown} left)`:`عرض المزيد (${current.length-shown} باقي)`};
  const render=()=>{const part=current.slice(0,shown);
-  $('#cafeList').innerHTML=part.length?`<section class="cafe-grid">${part.map(([l,i],idx)=>cafeLessonCard(c,l,i,en,idx)).join('')}</section>`:`<p class="muted">${en?'No lessons match your search.':'مفيش دروس مطابقة لبحثك.'}</p>`;
-  const more=$('#cafeMore');more.hidden=shown>=current.length;more.textContent=en?`Show more (${current.length-shown} left)`:`عرض المزيد (${current.length-shown} باقي)`};render();
- $('#cafeMore').addEventListener('click',()=>{shown+=24;render()});
+  $('#cafeList').innerHTML=part.length?`<section class="cafe-grid">${part.map(([l,i],idx)=>cafeLessonCard(c,l,i,en,idx)).join('')}</section>`:`<p class="muted">${en?'No lessons match your search.':'مفيش دروس مطابقة لبحثك.'}</p>`;moreBtn()};render();
+ /* Stage444: append only the new cards; rebuilding every shown card
+    on each "show more" janked scrolling on weak phones. */
+ $('#cafeMore').addEventListener('click',()=>{const from=shown;shown+=24;
+  const grid=$('#cafeList .cafe-grid');
+  if(grid)grid.insertAdjacentHTML('beforeend',current.slice(from,shown).map(([l,i],k)=>cafeLessonCard(c,l,i,en,from+k)).join(''));
+  else render();moreBtn()});
  wireCafePlayer(en);
- $('#cafeQ').addEventListener('input',e=>{const q=e.target.value.trim().toLowerCase();
-  current=c.lessons.map((l,i)=>[l,i]).filter(([l])=>!q||l[1].toLowerCase().includes(q));shown=12;render()})}
+ let _cafeQT=0;
+ $('#cafeQ').addEventListener('input',e=>{clearTimeout(_cafeQT);const val=e.target.value;
+  _cafeQT=setTimeout(()=>{const q=val.trim().toLowerCase();
+  current=c.lessons.map((l,i)=>[l,i]).filter(([l])=>!q||l[1].toLowerCase().includes(q));shown=12;render()},140)})}
 function wireCafePlayer(en){
  const play=(id,btn)=>{if(!id||!btn)return;
   cafeWarm();
@@ -7511,30 +7556,43 @@ function viewCafe(cat,level){
  const lv=CAFE_LEVELS.includes(level)?level:'all';
  const catOrder={conv:0,pod:1,story:2,phrase:3};const list=cafeVideos().map((v,i)=>[v,i]).filter(x=>(cur==='all'||x[0][3]===cur)&&cafeLevelMatch(x[0],lv)).sort((a,b)=>CAFE_LEVELS.indexOf(a[0][4].split('–')[0])-CAFE_LEVELS.indexOf(b[0][4].split('–')[0])||catOrder[a[0][3]]-catOrder[b[0][3]]||a[1]-b[1]).map(x=>x[0]);let shown=12,current=list; /* Stage433: 12 first cards, lighter first paint */
  const href=(c,l)=>'#/cafe'+(c==='all'&&l==='all'?'':'/'+c+(l==='all'?'':'/'+l));
- const grouped=items=>{if(lv!=='all')return `<section class="cafe-grid">${items.map((v,i)=>cafeCard(v,en,i)).join('')}</section>`;
-  return CAFE_LEVELS.map(L=>{const g=items.filter(v=>cafeLevelMatch(v,L)&&v[4].split('–')[0]===L);return g.length?`<h3 class="cafe-level" dir="ltr">${L} <span>${g.length} ${en?'videos':'فيديو'}</span></h3><section class="cafe-grid">${g.map((v,i)=>cafeCard(v,en,i)).join('')}</section>`:''}).join('')};
+ const grouped=items=>{if(lv!=='all')return `<section class="cafe-grid">${items.map((v,i)=>cafeCard(v,en,i+100)).join('')}</section>`;
+  return CAFE_LEVELS.map(L=>{const g=items.filter(v=>cafeLevelMatch(v,L)&&v[4].split('–')[0]===L);return g.length?`<h3 class="cafe-level" dir="ltr">${L} <span>${current.filter(v=>cafeLevelMatch(v,L)&&v[4].split('–')[0]===L).length} ${en?'videos':'فيديو'}</span></h3><section class="cafe-grid" data-cafe-level="${L}">${g.map((v,i)=>cafeCard(v,en,i+100)).join('')}</section>`:''}).join('')};
  main.innerHTML=`<section class="cafe-hero">
   <p class="cafe-eyebrow">${icon('coffee')} ${en?'French Coffee':'قهوة فرنساوي'}</p>
   <h2>${en?'Watch and listen inside Mafrench':'اتفرج واسمع من جوه Mafrench'}</h2>
   <p>${en?'540 videos organised by level and category, including 105 long podcasts of 15+ minutes, plus ordered courses explained in English that appear only in English mode. All male teachers speaking solo on camera, strictly selected without music or women. Tap any card and it plays in its place; speed and fullscreen are in the player settings gear, without leaving the site.':'540 فيديو مرتبين حسب المستوى والتصنيف، منهم 105 بودكاست طويل 15 دقيقة فأكثر، وكورسات مرتبة شرحها بالعربي بتظهر بس والموقع عربي، من التمهيدي لحد B2 بالتدريج. كلهم مدرسين رجالة بيتكلموا لوحدهم قدام الكاميرا ومختارين بفحص صارم من غير موسيقى ولا نساء. دوس على أي كارت وهيشتغل في مكانه، والسرعة والتكبير من ترس إعدادات المشغل نفسه، من غير ما تخرج من الموقع.'}</p>
   <p class="cafe-count">${cafeVideos().length} ${en?'videos':'فيديو'} · A1–C2 · ${cafeCourses().filter(c=>c.lang===(en?'en':'ar')).reduce((n,c)=>n+c.lessons.length,0)} ${en?'English course lessons':'درس كورسات بالعربي'} · ${en?'100% real people':'100% أشخاص حقيقية'}</p></section>
  ${(()=>{const cs=cafeCourses().filter(c=>c.lang===(en?'en':'ar')&&cafeCourseLevelMatch(c,lv));
-   return cs.length?`<h3 class="cafe-level">${icon('layers')} ${en?'Ordered courses in English':'كورسات مرتبة بالعربي'} <span>${cs.length} ${en?'courses':'قائمة'}</span></h3><section class="cafe-grid cafe-courses">${cs.map(c=>cafeCourseCard(c,en)).join('')}</section>`:''})()}
+   return cs.length?`<h3 class="cafe-level">${icon('layers')} ${en?'Ordered courses in English':'كورسات مرتبة بالعربي'} <span>${cs.length} ${en?'courses':'قائمة'}</span></h3><section class="cafe-grid cafe-courses">${cs.map((c,i)=>cafeCourseCard(c,en,i)).join('')}</section>`:''})()}
  <h3 class="cafe-level">${icon('coffee')} ${en?'Videos and podcasts':'فيديوهات وبودكاست'} <span>${cafeVideos().length} ${en?'videos':'فيديو'}</span></h3>
  <nav class="filter-pills cafe-pills" aria-label="${en?'Levels':'المستويات'}"><a class="btn small ${lv==='all'?'gold':'ghost'}" href="${href(cur,'all')}">${en?'All levels':'كل المستويات'}</a>${CAFE_LEVELS.map(L=>`<a class="btn small ${L===lv?'gold':'ghost'}" dir="ltr" href="${href(cur,L)}" ${L===lv?'aria-current="page"':''}>${L}</a>`).join('')}</nav>
  <nav class="filter-pills cafe-pills" aria-label="${en?'Categories':'التصنيفات'}">${CAFE_CATS.map(c=>`<a class="btn small ${c[0]===cur?'gold':'ghost'}" href="${href(c[0],lv)}" ${c[0]===cur?'aria-current="page"':''}>${en?c[2]:c[1]}</a>`).join('')}</nav>
  <p class="cafe-search"><input id="cafeQ" type="search" inputmode="search" placeholder="${en?'Search videos…':'دوّر في الفيديوهات…'}" aria-label="${en?'Search videos':'بحث في الفيديوهات'}"></p>
- <div id="cafeList"></div><p style="text-align:center"><button type="button" class="btn gold" id="cafeMore"></button></p>`;
+ <div id="cafeCourseHits"></div><div id="cafeList"></div><p style="text-align:center"><button type="button" class="btn gold" id="cafeMore"></button></p>`;
  const render=()=>{const part=current.slice(0,shown);$('#cafeList').innerHTML=part.length?grouped(part):`<p class="muted">${en?'No videos match your search.':'مفيش فيديوهات مطابقة لبحثك.'}</p>`;const more=$('#cafeMore');more.hidden=shown>=current.length;more.textContent=en?`Show more (${current.length-shown} left)`:`عرض المزيد (${current.length-shown} باقي)`};render();
- $('#cafeMore').addEventListener('click',()=>{shown+=24;render()});
+ /* Stage444: append new cards into their level sections instead of
+    rebuilding every shown card; search debounced (was per-keystroke
+    full re-render, and #cafeCourseHits did not exist in this view). */
+ $('#cafeMore').addEventListener('click',()=>{const from=shown;shown+=24;
+  const fresh=current.slice(from,shown);let appended=false;
+  if(lv!=='all'){const grid=$('#cafeList .cafe-grid');
+   if(grid){grid.insertAdjacentHTML('beforeend',fresh.map((v,k)=>cafeCard(v,en,from+k+100)).join(''));appended=true}}
+  else{for(const v of fresh){const L=v[4].split('–')[0];
+   const grid=document.querySelector(`#cafeList [data-cafe-level="${L}"]`);
+   if(grid){grid.insertAdjacentHTML('beforeend',cafeCard(v,en,999));appended=true}}}
+  if(!appended)render();
+  const more=$('#cafeMore');more.hidden=shown>=current.length;more.textContent=en?`Show more (${current.length-shown} left)`:`عرض المزيد (${current.length-shown} باقي)`});
  wireCafePlayer(en);
- $('#cafeQ').addEventListener('input',e=>{const q=e.target.value.trim().toLowerCase();
+ let _cafeQT2=0;
+ $('#cafeQ').addEventListener('input',e=>{clearTimeout(_cafeQT2);const val=e.target.value;
+  _cafeQT2=setTimeout(()=>{const q=val.trim().toLowerCase();
   current=list.filter(v=>!q||(v[1]+' '+v[2]+' '+v[4]).toLowerCase().includes(q));shown=12;render();
   const hits=q?cafeCourses().filter(c=>c.lang===(en?'en':'ar')).flatMap(c=>c.lessons.map((l,i)=>[c,l,i]).filter(([,l])=>l[1].toLowerCase().includes(q))).slice(0,12):[];
-  $('#cafeCourseHits').innerHTML=hits.length?`<h3 class="cafe-level">${icon('layers')} ${en?'From the ordered courses':'من الكورسات المرتبة'} <span>${hits.length}</span></h3><section class="cafe-grid">${hits.map(([c,l,i],idx)=>cafeLessonCard(c,l,i,en,idx)).join('')}</section>`:''})}
+  const hitsEl=$('#cafeCourseHits');if(hitsEl)hitsEl.innerHTML=hits.length?`<h3 class="cafe-level">${icon('layers')} ${en?'From the ordered courses':'من الكورسات المرتبة'} <span>${hits.length}</span></h3><section class="cafe-grid">${hits.map(([c,l,i],idx)=>cafeLessonCard(c,l,i,en,idx+100)).join('')}</section>`:''},140)})}
 function cafeCard(v,en,idx){
  return `<article class="cafe-card"><button type="button" class="cafe-thumb" data-cafe="${v[0]}" aria-label="${en?'Play':'شغّل'} ${esc(en?v[2]:v[1])}">
-  <img src="https://i.ytimg.com/vi/${v[0]}/mqdefault.jpg" alt="" loading="${idx<2?'eager':'lazy'}" decoding="async" width="320" height="180" fetchpriority="${idx<2?'high':'low'}" referrerpolicy="no-referrer">
+  <img src="https://i.ytimg.com/vi/${v[0]}/mqdefault.jpg" alt="" loading="${idx<1?'eager':'lazy'}" decoding="async" width="320" height="180" fetchpriority="${idx<1?'high':'low'}" referrerpolicy="no-referrer">
   <span class="cafe-play" aria-hidden="true">▶</span><span class="cafe-lv" dir="ltr">${v[4]}</span><span class="cafe-kind">${v[5]==='motion'?(en?'Motion':'موشن'):(en?'Real':'حقيقي')}</span></button>
   <h3>${esc(en?v[2]:v[1])}</h3><p lang="fr">${esc(v[2])}</p></article>`}
 

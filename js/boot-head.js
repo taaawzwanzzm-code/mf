@@ -32,6 +32,6 @@ try{var _h=location.hash||'';
   if(/^#\/cafe(\/|$)/.test(_h)){
    var _v='432',_m=(document.currentScript&&document.currentScript.src||'').match(/[?&]v=(\d+)/);if(_m)_v=_m[1];
    var _pc=document.createElement('link');_pc.rel='preconnect';_pc.href='https://i.ytimg.com';document.head.appendChild(_pc);
-   var _pl=document.createElement('link');_pl.rel='preload';_pl.as='script';_pl.href='data/cafe.js?v='+_v;document.head.appendChild(_pl);
+   ['data/cafe.js','data/cafe-courses.js'].forEach(function(f){var _pl=document.createElement('link');_pl.rel='preload';_pl.as='script';_pl.href=f+'?v='+_v;document.head.appendChild(_pl)}); /* Stage444: courses file was discovered serially after app.js */
   }
  }}catch(e){}
