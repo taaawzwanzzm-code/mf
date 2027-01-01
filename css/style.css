@@ -2575,3 +2575,104 @@ html[lang=en] .tool-cta-arrow{transform:scaleX(-1)}
 .conj-table .audio-ctl{display:flex;width:100%;justify-content:center;gap:.15rem}
 .conj-table td.fr:first-child{white-space:nowrap;font-size:.9rem}
 @media(max-width:640px){.conj-table .ac-slow-label{display:none}}
+
+/* Stage440 owner screenshot: pronunciation interior was too tall —
+   correcting pushed the sentence off-screen. Compact every control
+   (touch targets stay >=44px), keep the sentence sticky while the
+   result is read. Nothing is hidden: important items move up and
+   filler moves below (owner clarification). Colours stay 434. */
+.pron-title{padding:.55rem .9rem;border-radius:16px;font-size:1.18rem;
+  line-height:1.35;margin-bottom:.55rem;gap:.5rem}
+.pron-title>svg.section-icon{width:22px;height:22px}
+.pron-tabs{margin-bottom:.55rem;padding:.25rem;gap:.25rem}
+.pron-tabs button{min-height:44px;padding:.35rem .5rem;font-size:.94rem;line-height:1.3;border-radius:12px}
+.pron-card{padding:.7rem;border-radius:20px}
+.pron-levels{gap:.3rem;padding-bottom:.2rem;margin-bottom:.55rem}
+.pron-levels button{min-width:46px;min-height:44px;padding:.25rem .6rem;font-size:.9rem}
+.pron-sentence{position:sticky;top:.45rem;z-index:6;padding:.7rem .7rem .65rem;
+  border-radius:16px;box-shadow:0 8px 22px #05123014}
+.pron-sentence #pronMeta,.pron-sentence #lpMeta{padding:.08rem .55rem;
+  font-size:.76rem;line-height:1.45;margin-bottom:.25rem}
+.pron-sentence #pronText,.pron-sentence #lpText{margin:.05rem 0 .2rem;
+  font-size:clamp(1.22rem,5.4vw,1.55rem);line-height:1.35}
+.pron-sentence #pronAr,.pron-sentence #lpAr{margin:0 0 .45rem;font-size:.95rem;line-height:1.5}
+.pron-sounds{gap:.3rem;margin:.4rem 0 0}
+.pron-sound-chip{padding:.2rem .55rem;font-size:.86rem;line-height:1.4}
+.pron-audio{margin-top:.55rem}
+.pron-audio .ac-btn{min-height:44px;padding:.35rem .85rem}
+.pron-nav{margin:.55rem auto 0;gap:.4rem}
+.pron-nav .btn{min-height:44px;padding:.35rem .3rem}
+.pron-shuffle{margin:.35rem 0 0}
+.pron-shuffle .btn{min-height:44px;padding:.35rem .9rem}
+.pron-main-action{margin:.55rem auto 0}
+.pron-mic{min-height:50px;font-size:1.02rem;border-radius:14px}
+.pron-free-hero{padding:.75rem}
+.pron-free-ico{width:42px;height:42px;margin-bottom:.4rem}
+.pron-free-ico .icon{width:21px;height:21px}
+.pron-free-hero h3{font-size:1.08rem;margin-bottom:.15rem}
+.pron-free-hero p{font-size:.92rem;line-height:1.55}
+.pron-text-fallback{margin-top:.8rem}
+.pron-free-row .ex-input,.pron-free-row .btn{min-height:48px}
+/* Result: ring beside the detail on phones too, never a tall column. */
+.pron-result{display:grid;grid-template-columns:76px minmax(0,1fr);column-gap:.75rem;row-gap:.3rem;margin-top:.65rem;padding:.75rem;align-items:start;border-radius:16px}
+.pron-detail{display:contents}
+.pron-detail>p,.pron-sound-box,.pron-focus{grid-column:1/-1}
+.pron-ring,.pron-ring svg{width:76px;height:76px}
+.pron-ring strong{font-size:1.05rem}
+.pron-detail{flex:1 1 0;min-width:0}
+.pron-detail h3{font-size:1rem;line-height:1.45;margin-bottom:.3rem}
+.pron-detail p{margin:0 0 .45rem;line-height:1.55}
+.pron-word{padding:.12rem .5rem;font-size:.94rem}
+.pron-sound-box{margin:.5rem 0;padding:.55rem .6rem;border-radius:12px}
+.pron-sound-box>p{margin-bottom:.35rem;font-size:.9rem}
+.pron-sound-row{gap:.35rem .55rem;padding:.25rem 0}
+.pron-sound{padding:.16rem .42rem;border-radius:8px;font-size:.92rem}
+.pron-sound small{font-size:.68rem}
+.pron-sound-tip{direction:rtl;unicode-bidi:isolate;text-align:start;line-height:1.6}
+html[lang=en] .pron-sound-tip{direction:ltr;text-align:start}
+.pron-focus{gap:.35rem;margin:.45rem 0 0}
+.pron-focus-chip{padding:.16rem .25rem .16rem .6rem;font-size:.92rem}
+.pron-focus-play{width:38px;height:38px;min-height:38px}
+/* Owner clarification: hide nothing. Priority order instead —
+   sentence, translation, listen, correct and the basic result sit
+   up top in clear space; levels, shuffle, sound chips, unit label
+   and the detailed sound explanation live below, nothing overlaps. */
+#pronGuided{display:flex;flex-direction:column}
+#pronGuided .pron-sentence{order:1}
+#pronGuided .pron-main-action{order:2;width:100%}
+#pronGuided #srOut{order:3}
+#pronGuided .pron-nav{order:4;width:100%}
+#pronGuided .pron-shuffle{order:5}
+#pronGuided .pron-levels{order:6;margin:.7rem 0 0;justify-content:flex-start}
+#pronGuided .pron-meta-line{order:7}
+#pronGuided #pronSounds{order:8}
+.pron-sentence{display:flex;flex-direction:column;align-items:center}
+.pron-sentence #pronText,.pron-sentence #lpText{order:1}
+.pron-sentence #pronAr,.pron-sentence #lpAr{order:2}
+.pron-sentence .pron-audio{order:3}
+.pron-meta-line{margin:.65rem 0 0;text-align:center;font-size:.82rem;font-weight:800}
+#pronSounds{margin:.45rem 0 0}
+.pron-lesson{display:flex;flex-direction:column}
+.pron-lesson .pron-sentence{order:1}
+.pron-lesson .pron-main-action{order:2;width:100%}
+.pron-lesson #lpOut{order:3}
+.pron-lesson .pron-nav{order:4;width:100%}
+.pron-lesson .pron-meta-line{order:5}
+#pronFree:not([hidden]){display:flex;flex-direction:column}
+#pronFree .pron-free-hero{order:1;width:100%}
+#pronFree .pron-main-action{order:2;width:100%}
+#pronFree #freeOut{order:3}
+#pronFree .pron-free-load{order:4}
+#pronFree .pron-text-fallback{order:5;width:100%}
+@media(max-width:480px){
+ .pron-result{flex-direction:row;text-align:start}
+ .pron-words{justify-content:flex-start}
+ html[lang=en] .pron-result{text-align:left}
+}
+@media(max-width:360px){
+ .pron-card{padding:.6rem}
+ .pron-ring,.pron-ring svg{width:68px;height:68px}
+ .pron-result{grid-template-columns:68px minmax(0,1fr)}
+ .pron-nav .btn{font-size:.84rem}
+ .pron-sentence #pronText,.pron-sentence #lpText{font-size:1.18rem}
+}

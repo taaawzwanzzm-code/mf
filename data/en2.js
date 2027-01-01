@@ -3716,3 +3716,14 @@ Object.assign(window.MF_EN2,{
 "راجع دي":"Check this",
 "صح":"Correct",
 });
+
+/* Stage440 pronunciation compact + honest grade */
+Object.assign(window.MF_EN2,{
+"كويس، بس في كلمة محتاجة ضبط":"Good, but one word needs work",
+"صوت /z/ قريب من «ز»، وحرف s بين حرفين متحركين بيتنطق كده":"The /z/ sound is close to Arabic «ز», and the letter s between two vowels is pronounced that way",
+"غلطت في نطق":"You mispronounced",
+"— اتسمعت":"— it was heard as",
+"— ما اتسمعتش خالص":"— it was not heard at all",
+"المخرج الصح:":"Say it like this:",
+"المخرج الصح: صوت /z/ قريب من «ز»، وحرف s بين حرفين متحركين بيتنطق كده":"Say it like this: the /z/ sound is close to Arabic «ز», and the letter s between two vowels is pronounced that way",
+});

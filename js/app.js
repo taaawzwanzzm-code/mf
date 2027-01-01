@@ -1,5 +1,5 @@
 'use strict';
-const MF_BUILD=439;
+const MF_BUILD=440;
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 {const b=$('#buildNumber');if(b)b.textContent='رقم النسخة · Build '+MF_BUILD}
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -4124,7 +4124,7 @@ const PRON_SOUND_TIPS={'/ɑ̃/':'صوت أنفي an/en — من المناخير
  '/f/':'حرف f — سنانك اللي فوق على شفتك اللي تحت، زي «ف»',
  '/v/':'حرف v — زي «ف» بس بصوت واهتزاز في الشفة',
  '/s/':'حرف s — هوا بيعدي بين السنان، زي «س»',
- '/z/':'حرف z — زي «س» بس بصوت، زي «ز»',
+ '/z/':'صوت /z/ قريب من «ز»، وحرف s بين حرفين متحركين بيتنطق كده',
  '/ʃ/':'صوت ch — شفايف لقدام شوية، زي «ش»',
  '/ʒ/':'صوت j — زي «ش» بس بصوت، «ج» الشامية',
  '/m/':'حرف m — شفايف مقفولة والصوت من المناخير، زي «م»',
@@ -4330,7 +4330,7 @@ function pronSoundHTML(target,said){
   else if(dp[i+1][j]>=dp[i][j+1])i++;else j++}
  const bad=T.map((u,k)=>({u,k})).filter(({u,k})=>!ok[k]&&u.s!=='/∅/');
  const lines=bad.map(({u,k})=>
-  `<small class="pron-sound-tip is-wrong">غلطت في نطق <b class="fr" lang="fr">${esc(u.g)}</b> ${esc(u.s)}${heard[k]?` — اتسمعت <b class="fr" lang="fr">${esc(heard[k])}</b>`:' — ما اتسمعتش خالص'}. المخرج الصح: ${esc(PRON_SOUND_TIPS[u.s]||'اسمع الكلمة ببطء وكرر الصوت ده لوحده')}</small>`).join('');
+  `<small class="pron-sound-tip is-wrong"><span>غلطت في نطق</span> <bdi dir="ltr"><b class="fr" lang="fr">${esc(u.g)}</b> ${esc(u.s)}</bdi>${heard[k]?` <span>— اتسمعت</span> <bdi dir="ltr"><b class="fr" lang="fr">${esc(heard[k])}</b></bdi>`:' <span>— ما اتسمعتش خالص</span>'}. <span>المخرج الصح: ${esc(PRON_SOUND_TIPS[u.s]||'اسمع الكلمة ببطء وكرر الصوت ده لوحده')}</span></small>`).join('');
  const good=T.filter((u,k)=>ok[k]&&u.s!=='/∅/').length;
  return `<span class="pron-sound-row"><span class="fr" lang="fr">${esc(target)}</span>
   <span class="pron-sounds-line" dir="ltr">${T.map((u,k)=>
@@ -4344,6 +4344,12 @@ function pronScore(target,said){
     transcript froze low-end phones) and cap the transcript scored. */
  const _sim=new Map(),simOf=(x,y)=>{const k=x+'|'+y;let v=_sim.get(k);
   if(v===undefined){v=pronSim(x,y);_sim.set(k,v)}return v};
+ /* Stage440 (owner screenshot): désirez heard as devez scored 86%
+    because orthographic similarity .57 was paid almost in full,
+    while only 3 of its 6 sounds were heard. A different-sounding
+    word earns only partial credit; near-perfect sound spellings
+    (parler/parlé .96, petit/petite .82) keep theirs. */
+ const creditOf=sim=>sim>=.98?1:sim>=.9?sim:sim>=.8?.75:sim>=.7?.5:sim>=.55?.25:0;
  if(!T.length)return{pct:0,words:[],missed:[],extra:S};
  /* sequence alignment (DP): match / skip-target / extra-spoken, plus
     merge (two target words heard as one liaison token) and split
@@ -4359,7 +4365,7 @@ function pronScore(target,said){
  for(let i=0;i<=m;i++)for(let j=0;j<=n;j++){const cur=dp[i][j];if(cur===NEG)continue;
   const go=(ni,nj,val,op)=>{if(val>dp[ni][nj]){dp[ni][nj]=val;bk[ni][nj]={i,j,op}}};
   if(i<m&&j<n){const sim=simOf(T[i],S[j]);
-   go(i+1,j+1,cur+(sim>=.55?sim:sim-.6),{t:'match',sim})}
+   go(i+1,j+1,cur+(sim>=.55?creditOf(sim):sim-.6),{t:'match',sim})}
   /* build254 audit: spoken French drops ne (je sais pas) and il
      before faut / y a — native-like, so a missing one costs a
      fraction of a word, not the whole word. But an empty/Arabic
@@ -4397,7 +4403,7 @@ function pronScore(target,said){
  let i=m,j=n;
  while(i>0||j>0){const b=bk[i][j];if(!b)break;const op=b.op;
   if(op.t==='match'){words[b.i].said=S[b.j];
-    if(op.sim>=.55)words[b.i].credit=cr(op.sim)}
+    if(op.sim>=.55)words[b.i].credit=creditOf(op.sim)}
   else if(op.t==='miss'){if(op.credit)words[b.i].credit=op.credit}
   else if(op.t==='extra')extra.unshift(S[b.j]);
   else if(op.t==='merge'){words[b.i].said=S[b.j];words[b.i+1].said=S[b.j];
@@ -4446,11 +4452,11 @@ const pronRingHTML=(pct,label)=>`<div class="pron-ring" role="img" aria-label="$
 function pronResultHTML(sc,said,conf){
  const{pct,words,missed,extra}=sc;
  const confNote=pronLowConf(conf)?' (سمعتك بصعوبة قوي، فالنتيجة دي مش هتتحسب — قرّب من الميكروفون وحاول تاني)':conf&&conf<0.5?' (سمعتك بصعوبة، قرّب من الميكروفون عشان النتيجة تبقى أدق)':'';
- const grade=pct>=90?'نطق ممتاز، واضح جدًا!':pct>=75?'نطق كويس قوي، قربت من الإتقان':pct>=55?'مفهوم، بس في كلمات محتاجة تدريب':pct>=35?'لسه صعب يتفهم — اسمع ببطء وكرر كلمة كلمة':'اسمع الجملة ببطء الأول وكررها حتة حتة';
+ const grade=pct>=90?'نطق ممتاز، واضح جدًا!':pct>=85?'نطق كويس قوي، قربت من الإتقان':pct>=70?'كويس، بس في كلمة محتاجة ضبط':pct>=55?'مفهوم، بس في كلمات محتاجة تدريب':pct>=35?'لسه صعب يتفهم — اسمع ببطء وكرر كلمة كلمة':'اسمع الجملة ببطء الأول وكررها حتة حتة';
  return `<div class="pron-result">
   ${pronRingHTML(pct,'نتيجة نطقك')}
   <div class="pron-detail"><h3>${grade}</h3>
-   <p class="muted">سمعتك بتقول:${confNote}  <span class="fr" lang="fr">${esc(said)}</span></p>
+   <p class="muted">سمعتك بتقول:${confNote}  <bdi dir="ltr"><span class="fr" lang="fr">${esc(said)}</span></bdi></p>
    <p class="pron-words" lang="fr">${words.map((x,i)=>`${i&&!/[’'\-]$/.test(words[i-1].o||'')?' ':''}<span class="pron-word ${x.credit>=0.98?'is-ok':x.credit>0?'is-near':'is-miss'}" title="${x.credit>=0.98?'اتقالت صح':x.said?'اتسمعت: '+esc(x.said):'ما اتسمعتش'}">${esc(x.o||x.w)}</span>`).join('')}</p>
    <p class="muted"><span class="pron-dot is-ok"></span> صح · <span class="pron-dot is-near"></span> قريبة · <span class="pron-dot is-miss"></span> ما اتفهمتش${extra&&extra.length?` · كلمات زيادة: <span class="fr" lang="fr">${esc(extra.join(' '))}</span>`:''}</p>
    ${(()=>{const rows=missed?[...new Map(missed.map(x=>[x.w.toLowerCase(),x])).values()].slice(0,4).map(x=>pronSoundHTML((x.o||x.w).replace(/[’'\-]+$/,''),pronSim(pronNorm(x.w),pronNorm(x.said||''))>=.35?x.said:'')).filter(h=>h.includes('is-wrong')):[];return rows.length?`<div class="pron-sound-box"><p class="muted">الأصوات اللي محتاجة ضبط (أخضر اتسمع صح، أحمر ما اتسمعش):</p>${rows.join('')}</div>`:''})()}
@@ -4611,10 +4617,10 @@ function lessonPronHTML(lv,u){
  return `<p class="muted">درّب نطقك على كلام الدرس نفسه: اسمع، كرر بصوت عالي، وخد نسبتك كلمة كلمة.</p>
  ${sounds.length?`<p class="pron-sounds">${sounds.map(x=>`<span class="pron-sound-chip" title="${esc(x.tip)}">${esc(x.name)} · <span class="fr" lang="fr">${esc(x.ex)}</span></span>`).join('')}</p>`:''}
  <div class="pron-card pron-lesson">
-  <div class="pron-sentence"><p class="muted" id="lpMeta"></p>
-  <p class="fr serif" lang="fr" id="lpText"></p>
+  <div class="pron-sentence"><p class="fr serif" lang="fr" id="lpText"></p>
   <p class="muted" id="lpAr"></p>
   <p class="pron-audio"><span id="lpCtl"></span></p></div>
+  <p class="muted pron-meta-line" id="lpMeta"></p>
   <p class="pron-nav"><button type="button" class="btn ghost" id="lpPrev">→ اللي قبلها</button>
   <span id="lpCount" aria-live="polite"></span>
   <button type="button" class="btn ghost" id="lpNext">اللي بعدها ←</button></p>
@@ -4644,7 +4650,7 @@ function wireLessonPron(lv,u){
   _lastPronResult.lesson=pronResultHTML(best.sc,best.said,best.conf);pronPersist();
   $('#lpOut').innerHTML=_lastPronResult.lesson;
   if(pronLowConf(best.conf))return;
-  if(best.sc.pct>=75)addPronXP(10,'لنطق واضح '+best.sc.pct+'%');
+  if(best.sc.pct>=85)addPronXP(10,'لنطق واضح '+best.sc.pct+'%');
   else if(best.sc.pct>=50)addPronXP(5,'لتدريب نطق الدرس')})}}
 /* ===== Free pronunciation: any French, checked vs site dictionary ===== */
 const PRON_COMMON='je tu il elle on nous vous ils elles me te se lui leur le la les un une des du de au aux et ou mais donc car que qui quoi dont où quand comment pourquoi est sont suis es sommes êtes ai as a avons avez ont être avoir fait faire dit dire va vais aller veux vouloir peux pouvoir sais savoir viens venir merci bonjour salut oui non pas plus très bien mal beaucoup peu toujours jamais aujourd hui demain hier maintenant ici là avec sans pour dans sur sous chez entre avant après pendant depuis bon bonne grand grande petit petite nouveau nouvelle même autre tout toute tous toutes ce cet cette ces mon ma mes ton ta tes son sa ses notre nos votre vos jour matin soir nuit merci beaucoup s il vous plaît excusez moi pardon d accord bien sûr peut être parce que alors ensuite enfin déjà encore aussi comme quand même vraiment seulement presque trop assez chaque quelque chose quelqu un personne rien';
@@ -4813,7 +4819,7 @@ function freeResultHTML(sc,said,conf,typed){
  return `<div class="pron-result">
   ${pronRingHTML(pct,'نسبة الكلمات المفهومة')}
   <div class="pron-detail"><h3>${grade}</h3>
-   <p class="muted">${typed?'كتبت':'سمعتك'}:${!typed&&conf&&conf<0.5?' (بصعوبة — قرّب من الميكروفون)':''}  <span class="fr" lang="fr">${esc(said)}</span></p>
+   <p class="muted">${typed?'كتبت':'سمعتك'}:${!typed&&conf&&conf<0.5?' (بصعوبة — قرّب من الميكروفون)':''}  <bdi dir="ltr"><span class="fr" lang="fr">${esc(said)}</span></bdi></p>
    <p class="pron-words" lang="fr">${words.map(x=>`<span class="pron-word ${x.credit>=.98?'is-ok':x.credit>0?'is-near':'is-miss'}" title="${x.credit>=.98?'كلمة فرنساوي مفهومة':x.near?'قريبة من: '+esc(x.near):'مش موجودة في قاموس الموقع'}">${esc(x.w)}</span>`).join(' ')}</p>
    ${ok.length?`<p class="pron-focus"><span>قلت صح:</span> ${[...new Map(ok.map(x=>[x.w,x])).values()].slice(0,10).map(chip).join('')}</p>`:''}
    ${(()=>{const rows=[...new Map(near.map(x=>[x.w,x])).values()].slice(0,4).map(x=>pronSoundHTML(x.near,x.w)).filter(h=>h.includes('is-wrong'));return rows.length?`<div class="pron-sound-box"><p class="muted">اضبط الصوت الأحمر:</p>${rows.join('')}</div>`:''})()}
@@ -4877,11 +4883,11 @@ function viewPronunciation(modeArg){let sr=null;
   ${LEVELS.map(l=>`<button type="button" data-pron-lv="${l}" aria-pressed="${l===level}">${l}</button>`).join('')}
   <button type="button" data-pron-lv="base" aria-pressed="false">أساسيات</button>
  </div>
- <div class="pron-sentence"><p class="muted" id="pronMeta"></p>
- <p class="fr serif" lang="fr" id="pronText"></p>
+ <div class="pron-sentence"><p class="fr serif" lang="fr" id="pronText"></p>
  <p class="muted" id="pronAr"></p>
- <p class="pron-sounds" id="pronSounds"></p>
  <p class="pron-audio"><span id="pronCtl"></span></p></div>
+ <p class="muted pron-meta-line" id="pronMeta"></p>
+ <p class="pron-sounds" id="pronSounds"></p>
  <p class="pron-nav"><button type="button" class="btn ghost" id="pronPrev">→ اللي قبلها</button>
  <span id="pronCount" aria-live="polite"></span>
  <button type="button" class="btn ghost" id="pronNext">اللي بعدها ←</button></p>
@@ -4905,7 +4911,9 @@ function viewPronunciation(modeArg){let sr=null;
   $('#pronCount').textContent=`${idx+1} من ${list.length}`;
   $('#pronCtl').innerHTML=speakBtn(cur.fr,cur.audio,cur.fr);
   const snd=$('#pronSounds');
-  if(snd)snd.innerHTML=pronFocusSounds(cur.fr).map(x=>`<span class="pron-sound-chip" title="${esc(x.tip)}">${esc(x.name)} · <span class="fr" lang="fr">${esc(x.ex)}</span></span>`).join('');
+  if(snd)snd.innerHTML=pronFocusSounds(cur.fr).map(x=>x.name.startsWith('/')
+   ?`<span class="pron-sound-chip" dir="ltr" title="${esc(x.tip)}"><span class="fr" lang="fr" dir="ltr">${esc(x.ex)}</span> <span dir="ltr">${esc(x.name)}</span></span>`
+   :`<span class="pron-sound-chip" title="${esc(x.tip)}">${esc(x.name)} · <span class="fr" lang="fr" dir="ltr">${esc(x.ex)}</span></span>`).join('');
   const out=$('#srOut');if(out)out.innerHTML=_lastPronResult.guidedKey===level+'/'+idx+'/'+cur.fr?_lastPronResult.guided:''};
  show();
  if(pronPending)pronLoad(level).then(ok=>{if(location.hash.startsWith('#/pronunciation')&&ok)show()});
@@ -4925,7 +4933,7 @@ function viewPronunciation(modeArg){let sr=null;
   _lastPronResult.guided=pronResultHTML(best.sc,best.said,best.conf);pronPersist();
   $('#srOut').innerHTML=_lastPronResult.guided;
   if(pronLowConf(best.conf))return;
-  if(best.sc.pct>=75)addPronXP(10,'لنطق واضح '+best.sc.pct+'%');
+  if(best.sc.pct>=85)addPronXP(10,'لنطق واضح '+best.sc.pct+'%');
   else if(best.sc.pct>=50)addPronXP(5,'لتدريب النطق')})};
  /* Stage 109: free mode — dictionary cached on device after the
     first build, so later entries open instantly with no loading. */
