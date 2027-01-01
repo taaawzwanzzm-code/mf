@@ -1445,14 +1445,30 @@ function convFreeGood(t,text){
  if(toks.length>2&&new Set(toks).size===1)return false;
  const joined=' '+toks.join(' ')+' ';
  if((t.rej||[]).some(re=>re.test(joined)))return false;
- /* stage439: a planted negation must not pass on keywords alone
-    («je ne veux pas de café» contains café). Turns whose correct
-    reply is itself negative declare pas/non/sans in an accept
-    pattern or in the model, and stay accepted. */
- const negOk=(t.acc||[]).flat().some(pat=>/^(pas|non|sans)(\||$)/.test(pat))
-  ||/\b(pas|non|sans)\b/.test(convNorm(t.opts[t.ok]));
- if(!negOk&&toks.some(tok=>['pas','jamais'].includes(tok))
-  &&toks.some(tok=>['ne','n'].includes(tok)))return false;
+ /* stage439/441: a planted negation or refusal must not pass on
+    keywords alone («je ne veux pas de parfait», «je déteste la
+    gare, jamais» both passed). A negative word stays allowed only
+    when the model or an accept pattern itself declares that word
+    (pas de lait / déteste le lait for an allergy, pas compris). */
+ const accAlts=(t.acc||[]).flat().flatMap(pat=>pat.split('|'))
+  .map(a=>a.replace(/~$/,'').replace(/^!/,''));
+ const modelToks=convTokens(t.opts[t.ok]);
+ const allowed=new Set([...accAlts,...modelToks]);
+ const negWords=['pas','jamais','plus','rien','personne','aucun','aucune'];
+ const hasNe=toks.some(tok=>tok==='ne'||tok==='n');
+ if(toks.some(tok=>negWords.includes(tok)&&!allowed.has(tok)
+  &&(hasNe||tok==='pas'||tok==='jamais')))return false;
+ /* «pas de X» negates X itself: only a turn that accepts pas+X
+    (pas de lait, pas de croissant) may pass on that keyword. */
+ const pasDe=/ pas (?:de|du|des) ([a-z0-9]+) /.exec(joined);
+ if(pasDe&&!(t.acc||[]).some(alt=>alt.some(p=>p.split('|').includes('pas'))
+  &&alt.some(p=>p.split('|').some(a=>a.replace(/~$/,'')===pasDe[1])))
+  &&!(' '+modelToks.join(' ')+' ').includes(' pas de '+pasDe[1]+' '))return false;
+ const refusal=['deteste','refuse','refuser','interdit','horrible',
+  'affreux','degoutant','nul'];
+ if(toks.some(tok=>refusal.includes(tok)&&!allowed.has(tok)))return false;
+ if((joined.includes(' pas question ')||joined.includes(' hors de question '))
+  &&!allowed.has('question'))return false;
  const matchPat=(pat,tok)=>pat.split('|').some(alt=>
   alt.endsWith('~')?tok.startsWith(alt.slice(0,-1)):tok===alt);
  return (t.acc||[]).some(alt=>alt.every(pat=>pat[0]==='!'?!toks.some(tok=>matchPat(pat.slice(1),tok)):toks.some(tok=>matchPat(pat,tok))))}

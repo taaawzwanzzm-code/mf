@@ -1,5 +1,5 @@
 'use strict';
-const MF_BUILD=440;
+const MF_BUILD=441;
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 {const b=$('#buildNumber');if(b)b.textContent='رقم النسخة · Build '+MF_BUILD}
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -3787,6 +3787,45 @@ function conjOptions(v,tense,i,lv){
  return shuffle([correct,...pool
   .map(x=>[Math.abs(x.length-correct.length+off)+Math.random(),x])
   .sort((a,b)=>a[0]-b[0]).slice(0,3).map(x=>x[1])])}
+/* Stage441: typed-conjugation checker, extracted so it can be
+   tested exhaustively. Accepts what is actually correct French
+   for the prompted person: elle/elles for il/elle prompts with
+   the participle agreeing (elle est allée, elles sont venues —
+   not elle est allé), feminine/plural agreement for je/tu/nous/
+   vous with être, a missing apostrophe (j ai été), and the
+   subjunctive with or without que (qu'il soit / il soit).
+   je ai / tu parle / a missing pronoun / va->vas still fail. */
+function conjTypedGood(form,val){
+ const norm=x=>foldFr(x).replace(/(\w)'\s*/g,'$1 ')
+  .replace(/-/g,' ').replace(/\s+/g,' ').trim();
+ const base=norm(form),v=norm(val);if(!v)return false;
+ const variants=new Set([base]);
+ const w=base.split(' '),pp=w[w.length-1];
+ const auxI=w.findIndex(x=>['suis','es','est','sommes','etes','sont'].includes(x));
+ /* accents are folded, so allé/allée arrive as alle/allee */
+ const fem=x=>x.endsWith('ee')?x:x+'e';
+ const masc=x=>x.replace(/ee$/,'e');
+ const mpl=x=>/[sx]$/.test(x)?x:x+'s';
+ const fpl=x=>x.replace(/s$/,'')+'es';
+ if(auxI>0&&auxI===w.length-2){
+  const subj=w[auxI-1],aux=w[auxI];
+  const pre=w.slice(0,auxI-1).join(' ');
+  const add=(pron,ppv)=>variants.add([pre,pron,aux,ppv].filter(Boolean).join(' '));
+  if(subj==='il'){add('il',masc(pp));add('elle',fem(masc(pp)))}
+  else if(subj==='elle'){add('elle',fem(masc(pp)));add('il',masc(pp))}
+  else if(subj==='ils'){add('ils',mpl(masc(pp.replace(/s$/,''))));add('elles',fpl(pp))}
+  else if(subj==='elles'){add('elles',fpl(pp));add('ils',mpl(masc(pp.replace(/es$/,''))))}
+  else if(subj==='je'||subj==='tu'){add(subj,masc(pp));add(subj,fem(masc(pp)))}
+  else if(subj==='nous'){add('nous',mpl(masc(pp.replace(/s$/,''))));add('nous',fpl(pp))}
+  else if(subj==='vous'){const sg=masc(pp.replace(/s$/,''));for(const x of[sg,fem(sg),mpl(sg),fpl(mpl(sg))])add('vous',x)}
+ }else{
+  const swap=(a,b)=>{const i=w.indexOf(a);
+   if(i>=0){const c=w.slice();c[i]=b;variants.add(c.join(' '))}};
+  swap('il','elle');swap('elle','il');swap('ils','elles');swap('elles','ils')}
+ for(const x of[...variants]){
+  if(x.startsWith('que '))variants.add(x.slice(4));
+  if(x.startsWith('qu '))variants.add(x.slice(3))}
+ return variants.has(v)}
 function viewConjugation(){const verbs=Object.keys(VERBS);let tense='present';
  main.innerHTML=`<h2 class="title tool-page-title conj-title">${icon('type','section-icon')} مدرب التصريف</h2><div class="card conj-main">
  <p class="muted">${verbs.length} فعلًا أساسيًا في 11 زمنًا وصيغة، وكل صيغة بصوت فرنسي مولّد. اختر الفعل والزمن، اسمع وكرر، وبعدين اختبر نفسك تحت.</p>
@@ -3875,25 +3914,10 @@ function viewConjugation(){const verbs=Object.keys(VERBS);let tense='present';
    <button type="button" class="btn small" id="conjTypedBtn">صحّح</button></p>
    <div id="conjTypedFeed" role="status"></div>`;
   const inp=$('#conjTypedIn'),btn=$('#conjTypedBtn');
-  const check=()=>{const norm=x=>foldFr(x).replace(/(\w)'\s*/g,'$1 ')
-     .replace(/\s+/g,' ').trim();
-   const val=norm(inp.value);
-   /* stage439: accept what is actually correct French for the
-      prompted person — elle/elles for il/elle, ils/elles prompts,
-      feminine/plural agreement with être, a missing apostrophe
-      (j ai été), and the subjunctive form with or without que.
-      je ai / tu parle / a missing pronoun still fail. */
-   const base=norm(forms[i]),variants=new Set([base]);
-   const swap=(a,b)=>{if(base.includes(a))variants.add(base.replace(a,b))};
-   swap('il ','elle ');swap("qu'il ","qu'elle ");swap('ils ','elles ');swap("qu'ils ","qu'elles ");
-   if(base.startsWith('que '))variants.add(base.slice(4));
-   if(base.startsWith("qu'"))variants.add(base.slice(3));
-   if(/ (suis|es|est|sommes|etes|sont) /.test(' '+base+' ')){
-    const w=base.split(' '),last=w[w.length-1];
-    for(const suf of['e','s','es'])variants.add([...w.slice(0,-1),last+suf].join(' '))}
-   const want=[...variants];
-   const feed=$('#conjTypedFeed');if(!val){feed.innerHTML='<p class="muted">اكتب التصريف الأول.</p>';inp.focus();return}
-   const good=want.includes(val);
+  const check=()=>{
+   const val=inp.value;
+   const feed=$('#conjTypedFeed');if(!val.trim()){feed.innerHTML='<p class="muted">اكتب التصريف الأول.</p>';inp.focus();return}
+   const good=conjTypedGood(forms[i],val);
    feed.innerHTML=`<div class="tip-box">${good?'صح.':'الصواب:'} <span class="fr" lang="fr"><strong>${esc(forms[i])}</strong></span> ${speakBtn(forms[i],'',forms[i])}
     <p><button type="button" class="btn small ghost" id="conjTypedNew">سؤال جديد</button></p></div>`;
    inp.disabled=true;btn.disabled=true;
@@ -4061,7 +4085,7 @@ const PRON_HOMO={ils:'il',elles:'elle',une:'un',as:'a',es:'est',ai:'est',et:'est
  voie:'voix',voit:'voix',foie:'fois',
  mois:'moi',toit:'toi',
  maire:'mere',paire:'pere',pair:'pere',
- court:'cours',lis:'lit',dis:'dit',
+ court:'cours',lis:'lit',li:'lit',dis:'dit',
  fete:'fait',
  /* fresh held-out audit: faim/fin, an/en, lait/les, nom/non,
     eau/aux/haut, maux/mot scored 69-83% on identical sounds */
@@ -4349,7 +4373,11 @@ function pronScore(target,said){
     while only 3 of its 6 sounds were heard. A different-sounding
     word earns only partial credit; near-perfect sound spellings
     (parler/parlé .96, petit/petite .82) keep theirs. */
- const creditOf=sim=>sim>=.98?1:sim>=.9?sim:sim>=.8?.75:sim>=.7?.5:sim>=.55?.25:0;
+ /* stage441: orthographic .8 (rouge heard louge, ʁ->l) still paid
+    .75 and a 3-word sentence scored 92% "near mastery". A clearly
+    different sound now earns at most half the word; sound-alike
+    spellings (.96 parler/parlé) keep theirs. */
+ const creditOf=sim=>sim>=.98?1:sim>=.9?sim:sim>=.85?.65:sim>=.8?.5:sim>=.7?.35:sim>=.55?.2:0;
  if(!T.length)return{pct:0,words:[],missed:[],extra:S};
  /* sequence alignment (DP): match / skip-target / extra-spoken, plus
     merge (two target words heard as one liaison token) and split
@@ -4386,7 +4414,7 @@ function pronScore(target,said){
    const sim=Math.max(simOf(merged,S[j]),simOf(lia,S[j]),simOf(liaT,S[j]),
     simOf(base+'z'+tail,S[j]),simOf(base+'t'+tail,S[j]),
     simOf(T[i]+tail,S[j]));
-   if(sim>=.8)go(i+2,j+1,cur+2*sim,{t:'merge',sim})}
+   if(sim>=.72)go(i+2,j+1,cur+2*creditOf(sim),{t:'merge',sim})}
   /* build254 audit: three target words heard as one token
      (je m'appelle -> jmappelle, n'est-ce -> nestce) scored 67-70% */
   if(i+2<m&&j<n&&pronCanon(S[j])!==pronCanon(T[i])
@@ -4394,12 +4422,12 @@ function pronScore(target,said){
    const tail3=T[i+2].replace(/(e|es|s|t|d|x|z|ent)$/,'');
    const sim=Math.max(simOf(T[i]+T[i+1]+T[i+2],S[j]),
     simOf(T[i]+T[i+1]+tail3,S[j]));
-   if(sim>=.8)go(i+3,j+1,cur+3*sim,{t:'merge3',sim})}
+   if(sim>=.72)go(i+3,j+1,cur+3*creditOf(sim),{t:'merge3',sim})}
   if(i<m&&j+1<n&&pronCanon(S[j])!==pronCanon(T[i])&&pronCanon(S[j+1])!==pronCanon(T[i])){
    const sim=simOf(T[i],S[j]+S[j+1]);
-   if(sim>=.8)go(i+1,j+2,cur+sim,{t:'split',sim})}}
+   if(sim>=.72)go(i+1,j+2,cur+creditOf(sim),{t:'split',sim})}}
  const words=TT.map(x=>({w:x.w,o:x.o,said:'',credit:0})),extra=[],
-  cr=s=>s>=.98?1:Math.round(s*100)/100;
+  cr=creditOf;
  let i=m,j=n;
  while(i>0||j>0){const b=bk[i][j];if(!b)break;const op=b.op;
   if(op.t==='match'){words[b.i].said=S[b.j];
