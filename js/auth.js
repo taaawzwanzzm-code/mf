@@ -673,7 +673,10 @@ function signOut(){
     var lastUid=getFlag('mf.lastUid');
     if(lastUid)flag('mf.customPhoto.'+lastUid,null);
     flag('mf.signedIn',null);flag('mf.displayName',null);flag('mf.isDev',null);flag('mf.bio',null);flag('mf.verified',null);
-    _renderSig='';render();
+    /* Stage 458: apply signed-out state the moment sign-out resolves
+       (don't wait for the observer) so the login button returns at
+       once; the observer's duplicate null call is a render-only no-op. */
+    _renderSig='';applyAuthUser(null);render();
     toast('خرجت من حسابك');
   }).catch(()=>{toast('حصلت مشكلة في الخروج، جرب تاني')});};
   if(pending)Promise.race([pending,new Promise(r=>{setTimeout(r,4000)})]).then(doOut,doOut);
@@ -686,10 +689,12 @@ function render(){
   /* Stage 92 perf: hashchange used to rewrite the avatar <img> (a data:
      URL) on every route — skip when nothing visible changed. */
   var sig=(location.hash==='#/profile'?'p':'')+'|'+(user?user.uid+'|'+currentPhoto()+'|'+displayName()+'|'+isVerified(user):(getFlag('mf.signedIn')||'')+'|'+cachedPhoto()+'|'+(getFlag('mf.displayName')||''));
-  if(sig===_renderSig&&slot&&slot.innerHTML)return;_renderSig=sig;
-  /* Stage 64 (ready profile pattern): on the profile page itself the
-     header avatar is redundant — hide it there, show it elsewhere. */
+  /* Stage 458: visibility syncs BEFORE the perf early-return, so the
+     login button/avatar can never stay hidden after leaving the
+     profile page (sign-out there hid the slot; home kept it hidden
+     until a manual refresh). */
   if(slot)slot.hidden=(location.hash==='#/profile');
+  if(sig===_renderSig&&slot&&slot.innerHTML)return;_renderSig=sig;
   if(slot){
     if(user||getFlag('mf.signedIn')==='1'){
       /* Stage 63/135: avatar ONLY in header; signed-in placeholder
@@ -742,7 +747,15 @@ function closeModal(){
   else{var chip=$('#authSlot .user-chip, #authSlot .login-btn');if(chip)chip.focus()}
   lastFocus=null;
 }
-document.addEventListener('DOMContentLoaded',()=>{
+/* Stage 458: auth.js loads lazily (idle / first tap / profile route),
+   usually AFTER DOMContentLoaded already fired — a plain
+   DOMContentLoaded listener then never ran, so the hashchange
+   re-render (and modal wiring) was missing and the header login
+   button stayed hidden after sign-out until a manual refresh.
+   Run init immediately when the DOM is already ready. */
+var _authInitDone=false;
+function initAuthUI(){
+  if(_authInitDone)return;_authInitDone=true;
   render();
   window.addEventListener('hashchange',render);
   var gb=$('#googleBtn');if(gb)gb.addEventListener('click',signIn);
@@ -785,7 +798,9 @@ document.addEventListener('DOMContentLoaded',()=>{
       else window.addEventListener('load',()=>{setTimeout(arm,800)},{once:true});
     }}
   if(/[?&#]login\b/.test(location.href))openModal();
-});
+}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',initAuthUI);
+else initAuthUI();
 /* Stage 134: profile edits are optimistic + time-boxed. Before, save
    chained updateProfile -> setDoc -> full progress sync -> bio setDoc
    with no timeout: on a slow second device Firestore's setDoc promise
