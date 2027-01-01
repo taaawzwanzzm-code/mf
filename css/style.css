@@ -2510,3 +2510,68 @@ html[lang=en] .tool-cta-arrow{transform:scaleX(-1)}
  .lc-featured .lc-desc{max-width:64ch}
  .lc-featured .lc-meta{grid-template-columns:1fr 1fr}
 }
+
+/* Stage439 three-tool interiors (pronunciation / conversation /
+   conjugation). Patterns: shadcn card + segmented control, HyperUI
+   button group, Magic UI bento (MIT, concepts only, original CSS —
+   same documented sources as stage413). Colours stay Build 434. */
+/* Pronunciation: one-row level switch, calm sentence card, nav that
+   never wraps, shuffle as a quiet secondary action. */
+.pron-levels{display:flex;flex-wrap:nowrap;overflow-x:auto;justify-content:flex-start;gap:.4rem;padding-bottom:.35rem;scrollbar-width:none}
+.pron-levels::-webkit-scrollbar{display:none}
+.pron-levels button{flex:none;min-width:52px;min-height:44px;padding:.35rem .8rem;border-radius:999px}
+.pron-card{padding:1rem}
+.pron-sentence{background:var(--surface-2);border:1px solid var(--line);border-radius:18px;padding:1.1rem .9rem 1rem}
+.pron-sentence #pronMeta,.pron-sentence #lpMeta{display:inline-block;padding:.15rem .7rem;border-radius:999px;background:var(--surface);border:1px solid var(--line);font-size:.82rem}
+.pron-sounds{justify-content:center;margin:.55rem 0 0}
+.pron-audio{margin-top:.8rem}
+.pron-audio .audio-ctl{max-width:100%}
+.pron-audio .ac-btn{min-height:44px}
+.pron-nav{grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);max-width:26rem;margin:.9rem auto 0}
+.pron-shuffle{text-align:center;margin:.45rem 0 0}
+.pron-shuffle .btn{min-height:40px}
+.pron-free-hero{padding:1rem}
+.pron-free-ico{width:48px;height:48px;margin-bottom:.5rem}
+.pron-free-ico .icon{width:24px;height:24px}
+.pron-result{padding:1rem}
+/* Conversation: shorter cards, meta pills, full-width partner bubble,
+   options as one clean stack, reply row that wraps inside the card. */
+.conv-card{min-height:0}
+.conv-meta{align-items:flex-start}
+.conv-meta>p{margin:0}
+.conv-meta-side{display:flex;gap:.4rem;flex-wrap:wrap;align-items:center;justify-content:flex-end}
+.conv-stage{padding:1rem}
+.conv-stage .bubble{max-width:100%;margin:0 0 .4rem}
+.conv-reply-label{margin:.7rem 0 .45rem}
+#convOpts{display:grid;gap:.5rem}
+.conv-opt{margin:0;padding:.7rem .9rem;line-height:1.55}
+.conv-stage .tip-box{margin-top:.8rem}
+.tip-box.is-good{border-color:#16a34a66}
+.tip-box.is-bad{border-color:color-mix(in srgb,var(--bad) 45%,transparent)}
+/* Conjugation: tense switch as a tidy grid (Arabic name, French name,
+   level pill), table audio that fits its column on a narrow phone. */
+.verb-switch{display:grid;grid-template-columns:1fr 1fr;gap:.45rem;background:transparent;border:0;padding:0}
+.verb-switch button{display:flex;flex-direction:column;align-items:flex-start;gap:.1rem;min-height:56px;padding:.5rem .7rem;border:1.5px solid var(--line);border-radius:14px;background:var(--surface);text-align:start}
+.verb-switch button[aria-pressed="true"]{background:var(--navy);border-color:var(--navy);color:#fff}
+.conj-tense-ar{font-weight:800;font-size:.92rem;line-height:1.35}
+.conj-tense-fr{font-size:.8rem;opacity:.75;line-height:1.3}
+.verb-switch .pill{margin-top:.15rem;font-size:.72rem}
+.conj-main select{width:100%;max-width:100%}
+#verbNote{line-height:1.9}
+.conj-table td{padding:.45rem .3rem}
+.conj-table .audio-ctl{max-width:100%}
+.conj-table .ac-btn{min-height:44px;padding-inline:.45rem}
+.conj-table .ac-play{padding-inline:.6rem}
+@media(min-width:641px){.verb-switch{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:380px){
+ .pron-nav .btn{font-size:.85rem;padding-inline:.25rem}
+ .conj-table th:nth-child(1),.conj-table td:nth-child(1){width:20%}
+ .conj-table th:nth-child(2),.conj-table td:nth-child(2){width:36%}
+ .conj-table th:nth-child(3),.conj-table td:nth-child(3){width:44%}
+ .conj-table .ac-btn{padding-inline:.32rem}
+}
+.pron-levels button{width:auto}
+.conj-table .ac-stop{display:none}
+.conj-table .audio-ctl{display:flex;width:100%;justify-content:center;gap:.15rem}
+.conj-table td.fr:first-child{white-space:nowrap;font-size:.9rem}
+@media(max-width:640px){.conj-table .ac-slow-label{display:none}}

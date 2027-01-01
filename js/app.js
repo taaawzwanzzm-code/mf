@@ -1,5 +1,5 @@
 'use strict';
-const MF_BUILD=438;
+const MF_BUILD=439;
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 {const b=$('#buildNumber');if(b)b.textContent='رقم النسخة · Build '+MF_BUILD}
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -1631,7 +1631,7 @@ function viewConversation(id){
  main.innerHTML=sc
   ?`<h2 class="title">${icon('message','section-icon')} ${sc[2]} · ${sc[1]}</h2><p class="muted">الهدف: ${sc[3]}</p><div class="card"><p class="muted">اختار موقف واسمع الطرف التاني، وبعدين رد باختيار الرد الطبيعي أو اكتب ردك بنفسك.</p></div>`
   :`<h2 class="title tool-page-title conv-title">${icon('message','section-icon')} تدريب المحادثة</h2>
-  <p class="muted">اختار موقف واسمع الطرف التاني، وبعدين رد باختيار الرد الطبيعي أو اكتب ردك بنفسك. ده تدريب موجّه خطوة بخطوة، مش محادثة حرة مع بني آدم. الرد المكتوب بيتراجع بمعناه الأساسي، مش تصحيح قواعد كامل.</p>
+  <p class="muted">اختار موقف، اسمع الطرف التاني، ورد باختيار الرد الطبيعي أو اكتبه بنفسك. تدريب موجّه خطوة بخطوة، مش محادثة حرة، والرد المكتوب بيتراجع بمعناه الأساسي.</p>
   <div class="tools bento-grid conv-grid">${CONV_SHELL.map(s=>`<a class="tool conv-card" href="#/conversation/${s[0]}"><h3>${s[2]} · ${s[1]}</h3><p>${s[3]}</p><span class="text-link">ابدأ ←</span></a>`).join('')}</div>`;
  Promise.all([loadLazy('conv418'),loadLazy('conv419')]).then(()=>loadLazy('conv209')).then(ok=>{if(!location.hash.startsWith('#/conversation'))return;
   if(ok&&window.MF209){MF209.viewConversation(id);const h=main.querySelector('h2.title');if(h&&!main.querySelector('h1')){const n=document.createElement('h1');n.className=h.className;n.innerHTML=h.innerHTML;h.replaceWith(n);main.querySelectorAll('.tool h3').forEach(c=>{const m=document.createElement('h2');m.innerHTML=c.innerHTML;c.replaceWith(m)})}}else main.innerHTML=LOAD_FAIL})}
@@ -3789,11 +3789,11 @@ function conjOptions(v,tense,i,lv){
   .sort((a,b)=>a[0]-b[0]).slice(0,3).map(x=>x[1])])}
 function viewConjugation(){const verbs=Object.keys(VERBS);let tense='present';
  main.innerHTML=`<h2 class="title tool-page-title conj-title">${icon('type','section-icon')} مدرب التصريف</h2><div class="card conj-main">
- <p class="muted">${verbs.length} فعلًا أساسيًا في 11 زمنًا وصيغة: المضارع والأمر والماضي المركب والماضي الناقص والمستقبل والصيغة الشرطية والمنصوب، وزودنا الماضي التام والمستقبل التام والصيغة الشرطية الماضية والمنصوب الماضي — وكل صيغة بصوت فرنسي مولّد. اختر الفعل والزمن، اسمع وكرر، وبعدين اختبر نفسك تحت.</p>
+ <p class="muted">${verbs.length} فعلًا أساسيًا في 11 زمنًا وصيغة، وكل صيغة بصوت فرنسي مولّد. اختر الفعل والزمن، اسمع وكرر، وبعدين اختبر نفسك تحت.</p>
  <label>الفعل <select id="verbSel" aria-label="اختر الفعل">${verbs.map(v=>`<option value="${v}">${v} — ${VERB_BASE[v].ar}</option>`).join('')}</select></label>
  <p id="verbNote" style="margin:.6rem 0 0"></p>
  <div class="verb-switch" role="group" aria-label="اختر الزمن">
- ${Object.entries(TENSES).map(([k,t])=>`<button type="button" data-tense="${k}" aria-pressed="${k==='present'}">${t[0]} · ${t[1]} <span class="pill">${t[2]}</span></button>`).join('')}
+ ${Object.entries(TENSES).map(([k,t])=>`<button type="button" data-tense="${k}" aria-pressed="${k==='present'}"><span class="conj-tense-ar">${t[0]}</span><span class="conj-tense-fr fr" lang="fr">${t[1]}</span><span class="pill">${t[2]}</span></button>`).join('')}
  </div>
  <p class="muted" id="tenseNote"></p>
  <div class="table-wrap" id="conjTable"></div>
@@ -3875,11 +3875,26 @@ function viewConjugation(){const verbs=Object.keys(VERBS);let tense='present';
    <button type="button" class="btn small" id="conjTypedBtn">صحّح</button></p>
    <div id="conjTypedFeed" role="status"></div>`;
   const inp=$('#conjTypedIn'),btn=$('#conjTypedBtn');
-  const check=()=>{const val=foldFr(inp.value).replace(/\s+/g,' ').trim();
-   const want=foldFr(forms[i]).replace(/\s+/g,' ').trim();
+  const check=()=>{const norm=x=>foldFr(x).replace(/(\w)'\s*/g,'$1 ')
+     .replace(/\s+/g,' ').trim();
+   const val=norm(inp.value);
+   /* stage439: accept what is actually correct French for the
+      prompted person — elle/elles for il/elle, ils/elles prompts,
+      feminine/plural agreement with être, a missing apostrophe
+      (j ai été), and the subjunctive form with or without que.
+      je ai / tu parle / a missing pronoun still fail. */
+   const base=norm(forms[i]),variants=new Set([base]);
+   const swap=(a,b)=>{if(base.includes(a))variants.add(base.replace(a,b))};
+   swap('il ','elle ');swap("qu'il ","qu'elle ");swap('ils ','elles ');swap("qu'ils ","qu'elles ");
+   if(base.startsWith('que '))variants.add(base.slice(4));
+   if(base.startsWith("qu'"))variants.add(base.slice(3));
+   if(/ (suis|es|est|sommes|etes|sont) /.test(' '+base+' ')){
+    const w=base.split(' '),last=w[w.length-1];
+    for(const suf of['e','s','es'])variants.add([...w.slice(0,-1),last+suf].join(' '))}
+   const want=[...variants];
    const feed=$('#conjTypedFeed');if(!val){feed.innerHTML='<p class="muted">اكتب التصريف الأول.</p>';inp.focus();return}
-   const good=val===want;
-   feed.innerHTML=`<div class="tip-box">${good?'✅ صح.':'💡 الصواب:'} <span class="fr" lang="fr"><strong>${esc(forms[i])}</strong></span> ${speakBtn(forms[i],'',forms[i])}
+   const good=want.includes(val);
+   feed.innerHTML=`<div class="tip-box">${good?'صح.':'الصواب:'} <span class="fr" lang="fr"><strong>${esc(forms[i])}</strong></span> ${speakBtn(forms[i],'',forms[i])}
     <p><button type="button" class="btn small ghost" id="conjTypedNew">سؤال جديد</button></p></div>`;
    inp.disabled=true;btn.disabled=true;
    const nb=$('#conjTypedNew');nb.onclick=()=>renderTyped(v,forms,persons);nb.focus({preventScroll:true})};
@@ -3997,7 +4012,7 @@ const PRON_CONTRACT={esque:['est','ce','que'],ilya:['il','y','a'],
 const pronWords=x=>pronNorm(String(x||'').replace(/aujourd['’]hui/gi,'aujourdhui')
   /* Stage297: recognizer writes 7h30/12h30 for sept heures et demie /
      midi et demi — canonicalise spoken clock phrases to match. */
-  .replace(/\b(midi|minuit)( et demi)?\b/gi,(m,h,d)=>(h=='midi'?'douze':'zéro')+' heures'+(d?' trente':''))
+  .replace(/\b(midi|minuit)( et demi)?\b/gi,(m,h,d)=>(h.toLowerCase()=='midi'?'douze':'zéro')+' heures'+(d?' trente':''))
   .replace(/(\b\w+ heures) et (demie?|quart)\b/gi,(m,h,q)=>h+' '+(q[0]=='d'?'trente':'quinze'))
   .replace(/\b1 (?=jan|fév|mar|avr|mai|juin|juil|aoû|sep|oct|nov|déc)/gi,'premier ')
   .replace(/(\d+),(\d+)\s*(?:€|euros?\b)/gi,'$1 euros $2') /* 2,50 € = deux euros cinquante */
@@ -4013,6 +4028,14 @@ const pronWords=x=>pronNorm(String(x||'').replace(/aujourd['’]hui/gi,'aujourdh
    /e/ of "école" (build254 audit). Each normalized token carries
    the original piece it came from (l' / école, est- / ce). */
 function pronTokens(x){const out=[];
+ /* stage439: clock phrases must canonicalise as a whole, like the
+    heard transcript does in pronWords — tokenising first turned
+    "sept heures et demie" into sept/heures/et/demie while a heard
+    "7h30" became sept/heures/trente, scoring a correct reply 44%. */
+ x=String(x||'')
+  .replace(/\b(midi|minuit)\s+et\s+demi\b/gi,(m,h)=>h.toLowerCase()==='midi'?'douze heures trente':'zéro heures trente')
+  .replace(/\b(midi|minuit)\b/gi,h=>h.toLowerCase()==='midi'?'douze heures':'zéro heures')
+  .replace(/(\b\w+\s+heures)\s+et\s+(demie?|quart)\b/gi,(m,h,q)=>h+(q[0]==='d'?' trente':' quinze'));
  const parts=String(x||'').match(/\d+(?:[.,]\d+)?|[%€]|[A-Za-zÀ-ÿœŒæÆ0-9]+(?:['’-][A-Za-zÀ-ÿœŒæÆ0-9]+)*/g)||[];
  for(const p of parts){
   const subs=p.split(/(?<=['’-])/).filter(Boolean);
@@ -4408,6 +4431,13 @@ function pronSaveScore(pct){const st=pronStats();st.attempts++;st.sum+=pct;
    save, lazy data, profile load) restores it instead of wiping the
    page back to "nothing happened" seconds after scoring. */
 const _lastPronResult={free:'',guidedKey:'',guided:'',lessonKey:'',lesson:''};
+/* stage439: a result must survive a refresh/reopen in the same tab,
+   not only a background re-render — persist it in sessionStorage. */
+try{const _sv=JSON.parse(sessionStorage.getItem('mf.pronResult')||'null');
+ if(_sv&&typeof _sv==='object')Object.assign(_lastPronResult,_sv)}catch(e){}
+const pronPersist=()=>{try{sessionStorage.setItem('mf.pronResult',
+ JSON.stringify(_lastPronResult))}catch(e){}};
+const pronLowConf=conf=>conf>0&&conf<0.35;
 const pronRingHTML=(pct,label)=>`<div class="pron-ring" role="img" aria-label="${label} ${pct} في المية">
    <svg viewBox="0 0 84 84" aria-hidden="true"><circle class="pron-ring-bg" cx="42" cy="42" r="34"/>
    <circle class="pron-ring-fg ${pct>=75?'is-good':pct>=50?'is-mid':'is-low'}" cx="42" cy="42" r="34"
@@ -4415,7 +4445,7 @@ const pronRingHTML=(pct,label)=>`<div class="pron-ring" role="img" aria-label="$
    <strong>${pct}%</strong></div>`;
 function pronResultHTML(sc,said,conf){
  const{pct,words,missed,extra}=sc;
- const confNote=conf&&conf<0.5?' (سمعتك بصعوبة، قرّب من الميكروفون عشان النتيجة تبقى أدق)':'';
+ const confNote=pronLowConf(conf)?' (سمعتك بصعوبة قوي، فالنتيجة دي مش هتتحسب — قرّب من الميكروفون وحاول تاني)':conf&&conf<0.5?' (سمعتك بصعوبة، قرّب من الميكروفون عشان النتيجة تبقى أدق)':'';
  const grade=pct>=90?'نطق ممتاز، واضح جدًا!':pct>=75?'نطق كويس قوي، قربت من الإتقان':pct>=55?'مفهوم، بس في كلمات محتاجة تدريب':pct>=35?'لسه صعب يتفهم — اسمع ببطء وكرر كلمة كلمة':'اسمع الجملة ببطء الأول وكررها حتة حتة';
  return `<div class="pron-result">
   ${pronRingHTML(pct,'نتيجة نطقك')}
@@ -4563,8 +4593,14 @@ function pronFocusSounds(fr){
  for(const w of String(fr||'').split(/[^A-Za-zÀ-ÿœŒ'’-]+/).filter(Boolean))
   for(const u of pronSoundUnits(w))
    if(want.includes(u.s)&&!found.has(u.s))found.set(u.s,w.replace(/[’'-]+$/,''));
- const out=want.filter(s=>found.has(s)).slice(0,3)
-  .map(s=>({name:s,tip:PRON_SOUND_TIPS[s]||'',ex:found.get(s)}));
+ /* stage439: one chip per example word — Bonjour used to repeat
+    three times (on/j/r chips), which read as clutter, not focus. */
+ const byEx=new Map();
+ for(const s of want){if(!found.has(s))continue;const ex=found.get(s);
+  if(byEx.has(ex))byEx.get(ex).name+=' · '+s;
+  else byEx.set(ex,{name:s,tip:PRON_SOUND_TIPS[s]||'',ex});
+  if(byEx.size>=3)break}
+ const out=[...byEx.values()];
  const lia=PRON_LIA.exec(fr||'');
  if(lia)out.unshift({name:'ربط liaison',tip:'آخر حرف صامت بيتنطق مع الكلمة اللي بعدها',
   ex:lia[1].toLowerCase()+' '+lia[2].toLowerCase()});
@@ -4600,13 +4636,14 @@ function wireLessonPron(lv,u){
   $('#lpCtl').innerHTML=speakBtn(cur.fr,cur.audio,cur.fr);
   $('#lpOut').innerHTML=_lastPronResult.lessonKey===lv+'/'+u.id+'/'+idx+'/'+cur.fr?_lastPronResult.lesson:''};
  show();
- $('#lpNext').onclick=()=>{if(sr&&sr._mfCancel)sr._mfCancel();_lastPronResult.lesson='';_lastPronResult.lessonKey='';idx=(idx+1)%items.length;stopAudio();show()};
- $('#lpPrev').onclick=()=>{if(sr&&sr._mfCancel)sr._mfCancel();_lastPronResult.lesson='';_lastPronResult.lessonKey='';idx=(idx-1+items.length)%items.length;stopAudio();show()};
- btn.onclick=()=>{if(sr&&sr._mfCancel)sr._mfCancel();_lastPronResult.lesson='';_lastPronResult.lessonKey='';sr=pronRecognize(btn,$('#lpOut'),items[idx].fr,best=>{
-  pronSaveScore(best.sc.pct);
+ $('#lpNext').onclick=()=>{if(sr&&sr._mfCancel)sr._mfCancel();_lastPronResult.lesson='';_lastPronResult.lessonKey='';pronPersist();idx=(idx+1)%items.length;stopAudio();show()};
+ $('#lpPrev').onclick=()=>{if(sr&&sr._mfCancel)sr._mfCancel();_lastPronResult.lesson='';_lastPronResult.lessonKey='';pronPersist();idx=(idx-1+items.length)%items.length;stopAudio();show()};
+ btn.onclick=()=>{if(sr&&sr._mfCancel)sr._mfCancel();_lastPronResult.lesson='';_lastPronResult.lessonKey='';pronPersist();sr=pronRecognize(btn,$('#lpOut'),items[idx].fr,best=>{
+  if(!pronLowConf(best.conf))pronSaveScore(best.sc.pct);
   _lastPronResult.lessonKey=lv+'/'+u.id+'/'+idx+'/'+items[idx].fr;
-  _lastPronResult.lesson=pronResultHTML(best.sc,best.said,best.conf);
+  _lastPronResult.lesson=pronResultHTML(best.sc,best.said,best.conf);pronPersist();
   $('#lpOut').innerHTML=_lastPronResult.lesson;
+  if(pronLowConf(best.conf))return;
   if(best.sc.pct>=75)addPronXP(10,'لنطق واضح '+best.sc.pct+'%');
   else if(best.sc.pct>=50)addPronXP(5,'لتدريب نطق الدرس')})}}
 /* ===== Free pronunciation: any French, checked vs site dictionary ===== */
@@ -4847,8 +4884,8 @@ function viewPronunciation(modeArg){let sr=null;
  <p class="pron-audio"><span id="pronCtl"></span></p></div>
  <p class="pron-nav"><button type="button" class="btn ghost" id="pronPrev">→ اللي قبلها</button>
  <span id="pronCount" aria-live="polite"></span>
- <button type="button" class="btn ghost" id="pronShuffle">${icon('refresh')} جملة عشوائية</button>
  <button type="button" class="btn ghost" id="pronNext">اللي بعدها ←</button></p>
+ <p class="pron-shuffle"><button type="button" class="btn small ghost" id="pronShuffle">${icon('refresh')} جملة عشوائية</button></p>
  <p class="pron-main-action"><button type="button" class="btn gold pron-mic" id="srBtn">${icon('mic')} صحّح نطقي</button></p>
  <div id="srOut" aria-live="polite"></div></div>`;
  const current=()=>pronSentences(level)[idx];
@@ -4873,20 +4910,21 @@ function viewPronunciation(modeArg){let sr=null;
  show();
  if(pronPending)pronLoad(level).then(ok=>{if(location.hash.startsWith('#/pronunciation')&&ok)show()});
  if(_lastPronResult.free)$('#freeOut').innerHTML=_lastPronResult.free;
- $$('[data-pron-lv]').forEach(btn=>btn.onclick=async()=>{cancelSr();_lastPronResult.guided='';_lastPronResult.guidedKey='';level=btn.dataset.pronLv;idx=savedIdx(level);
+ $$('[data-pron-lv]').forEach(btn=>btn.onclick=async()=>{cancelSr();_lastPronResult.guided='';_lastPronResult.guidedKey='';pronPersist();level=btn.dataset.pronLv;idx=savedIdx(level);
   $$('[data-pron-lv]').forEach(x=>x.setAttribute('aria-pressed',String(x===btn)));stopAudio();
   history.replaceState(null,'',level==='base'?'#/pronunciation':'#/pronunciation/'+level);
   if(!pronReady(level)){show();
    if(!await pronLoad(level)){toast('جمل المستوى ده ما اتحمّلتش — جرّب تاني');return}}
   if(location.hash.startsWith('#/pronunciation'))show()});
- $('#pronNext').onclick=()=>{const n=pronSentences(level).length;if(!n)return;cancelSr();_lastPronResult.guided='';_lastPronResult.guidedKey='';idx=(idx+1)%n;stopAudio();show()};
- $('#pronPrev').onclick=()=>{const n=pronSentences(level).length;if(!n)return;cancelSr();_lastPronResult.guided='';_lastPronResult.guidedKey='';idx=(idx-1+n)%n;stopAudio();show()};
- $('#pronShuffle').onclick=()=>{const n=pronSentences(level).length;if(n<2)return;cancelSr();_lastPronResult.guided='';_lastPronResult.guidedKey='';let j=idx;while(j===idx)j=Math.floor(Math.random()*n);idx=j;stopAudio();show()};
- $('#srBtn').onclick=()=>{const cur=current();if(!cur)return;cancelSr();_lastPronResult.guided='';_lastPronResult.guidedKey='';sr=pronRecognize($('#srBtn'),$('#srOut'),cur.fr,best=>{
-  pronSaveScore(best.sc.pct);
+ $('#pronNext').onclick=()=>{const n=pronSentences(level).length;if(!n)return;cancelSr();_lastPronResult.guided='';_lastPronResult.guidedKey='';pronPersist();idx=(idx+1)%n;stopAudio();show()};
+ $('#pronPrev').onclick=()=>{const n=pronSentences(level).length;if(!n)return;cancelSr();_lastPronResult.guided='';_lastPronResult.guidedKey='';pronPersist();idx=(idx-1+n)%n;stopAudio();show()};
+ $('#pronShuffle').onclick=()=>{const n=pronSentences(level).length;if(n<2)return;cancelSr();_lastPronResult.guided='';_lastPronResult.guidedKey='';pronPersist();let j=idx;while(j===idx)j=Math.floor(Math.random()*n);idx=j;stopAudio();show()};
+ $('#srBtn').onclick=()=>{const cur=current();if(!cur)return;cancelSr();_lastPronResult.guided='';_lastPronResult.guidedKey='';pronPersist();sr=pronRecognize($('#srBtn'),$('#srOut'),cur.fr,best=>{
+  if(!pronLowConf(best.conf))pronSaveScore(best.sc.pct);
   _lastPronResult.guidedKey=level+'/'+idx+'/'+cur.fr;
-  _lastPronResult.guided=pronResultHTML(best.sc,best.said,best.conf);
+  _lastPronResult.guided=pronResultHTML(best.sc,best.said,best.conf);pronPersist();
   $('#srOut').innerHTML=_lastPronResult.guided;
+  if(pronLowConf(best.conf))return;
   if(best.sc.pct>=75)addPronXP(10,'لنطق واضح '+best.sc.pct+'%');
   else if(best.sc.pct>=50)addPronXP(5,'لتدريب النطق')})};
  /* Stage 109: free mode — dictionary cached on device after the
@@ -4938,9 +4976,10 @@ function viewPronunciation(modeArg){let sr=null;
   $('#freeOut').innerHTML=_lastPronResult.free};
  $('#freeBtn').onclick=()=>{if(!freeReady){freeLoadUI().then(()=>{if(freeReady)toast('القاموس جاهز — دوس «اتكلم دلوقتي»')});return}cancelSr();_lastPronResult.free='';sr=pronRecognize($('#freeBtn'),$('#freeOut'),null,best=>{
   const sc=freeScore(best.said);
-  pronSaveScore(sc.pct);
-  _lastPronResult.free=freeResultHTML(sc,best.said,best.conf);
+  if(!pronLowConf(best.conf))pronSaveScore(sc.pct);
+  _lastPronResult.free=freeResultHTML(sc,best.said,best.conf);pronPersist();
   $('#freeOut').innerHTML=_lastPronResult.free;
+  if(pronLowConf(best.conf))return;
   if(sc.pct>=75)addPronXP(10,'لنطق حر واضح '+sc.pct+'%');
   else if(sc.pct>=50)addPronXP(5,'لتدريب النطق الحر')},said=>freeScore(said).pct)}}
 

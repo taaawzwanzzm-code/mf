@@ -1445,6 +1445,14 @@ function convFreeGood(t,text){
  if(toks.length>2&&new Set(toks).size===1)return false;
  const joined=' '+toks.join(' ')+' ';
  if((t.rej||[]).some(re=>re.test(joined)))return false;
+ /* stage439: a planted negation must not pass on keywords alone
+    («je ne veux pas de café» contains café). Turns whose correct
+    reply is itself negative declare pas/non/sans in an accept
+    pattern or in the model, and stay accepted. */
+ const negOk=(t.acc||[]).flat().some(pat=>/^(pas|non|sans)(\||$)/.test(pat))
+  ||/\b(pas|non|sans)\b/.test(convNorm(t.opts[t.ok]));
+ if(!negOk&&toks.some(tok=>['pas','jamais'].includes(tok))
+  &&toks.some(tok=>['ne','n'].includes(tok)))return false;
  const matchPat=(pat,tok)=>pat.split('|').some(alt=>
   alt.endsWith('~')?tok.startsWith(alt.slice(0,-1)):tok===alt);
  return (t.acc||[]).some(alt=>alt.every(pat=>pat[0]==='!'?!toks.some(tok=>matchPat(pat.slice(1),tok)):toks.some(tok=>matchPat(pat,tok))))}
@@ -1459,7 +1467,7 @@ function viewConversation(id){
    if(localStorage.getItem('mf.convDone.'+s.id))return s.turns.length}catch(e){}
   return null};
  if(!sc){main.innerHTML=`<h2 class="title tool-page-title conv-title">${icon('message','section-icon')} تدريب المحادثة</h2>
-  <p class="muted">اختار موقف واسمع الطرف التاني، وبعدين رد باختيار الرد الطبيعي أو اكتب ردك بنفسك. ده تدريب موجّه خطوة بخطوة، مش محادثة حرة مع بني آدم. الرد المكتوب بيتراجع بمعناه الأساسي، مش تصحيح قواعد كامل.</p>
+  <p class="muted">اختار موقف، اسمع الطرف التاني، ورد باختيار الرد الطبيعي أو اكتبه بنفسك. تدريب موجّه خطوة بخطوة، مش محادثة حرة، والرد المكتوب بيتراجع بمعناه الأساسي.</p>
   <div class="tools bento-grid conv-grid">${CONV_SCENARIOS.map(s=>{const b=bestOf(s);
    return `<a class="tool conv-card" href="#/conversation/${s.id}"><h3>${s.title} · ${s.level}</h3><p>${s.goal}</p>${b!==null?`<p class="muted">أحسن نتيجة: ${b} من ${s.turns.length}</p>`:''}<span class="text-link">ابدأ ←</span></a>`}).join('')}</div>`;return}
  let turn=0,score=0,sessionBest=bestOf(sc)||0;
@@ -1480,9 +1488,9 @@ function viewConversation(id){
   const t=sc.turns[turn];let answered=false;
   const opts=convShuffle(t.opts.map((o,i)=>({o,ok:i===t.ok})));
   main.innerHTML=`<h2 class="title">${icon('message','section-icon')} ${sc.title} · ${sc.level}</h2>
-   <div class="conv-meta"><p class="muted">الهدف: ${sc.goal} · خطوة ${turn+1} من ${sc.turns.length} · صح ${score}</p><button type="button" class="btn small ghost" id="convRestart">ابدأ من الأول</button></div><div class="conv-progress" aria-hidden="true"><i style="width:${Math.round(turn/sc.turns.length*100)}%"></i></div>
+   <div class="conv-meta"><p class="muted">الهدف: ${sc.goal}</p><p class="conv-meta-side"><span class="pill">خطوة ${turn+1} من ${sc.turns.length}</span><span class="pill">صح ${score}</span><button type="button" class="btn small ghost" id="convRestart">ابدأ من الأول</button></p></div><div class="conv-progress" aria-hidden="true"><i style="width:${Math.round(turn/sc.turns.length*100)}%"></i></div>
    <div class="card conv-stage"><div class="bubble"><span class="fr" lang="fr">${esc(t.p)}</span> ${speakBtn(t.p,'',t.p)}<br><span class="muted">${esc(t.ar)}</span></div>
-   <p><strong>ردك:</strong></p><div id="convOpts">${opts.map(x=>`<p><button type="button" class="btn ghost conv-opt" data-ok="${x.ok?1:0}"><span class="fr" lang="fr">${esc(x.o)}</span></button></p>`).join('')}</div>
+   <p class="conv-reply-label"><strong>ردك:</strong></p><div id="convOpts">${opts.map(x=>`<button type="button" class="btn ghost conv-opt" data-ok="${x.ok?1:0}"><span class="fr" lang="fr">${esc(x.o)}</span></button>`).join('')}</div>
    <p class="muted">أو اكتب ردك بنفسك:</p>
    <p><input id="convFree" type="text" dir="ltr" lang="fr" maxlength="300" placeholder="Écris ta réponse…" aria-label="اكتب ردك بالفرنساوي" style="width:100%">
    <button type="button" class="btn small" id="convFreeBtn">ابعت ردي</button></p>
@@ -1496,7 +1504,7 @@ function viewConversation(id){
    if(inp)inp.disabled=true;if(btn)btn.disabled=true};
   const feed=(good,msg,kb)=>{const f=$('#convFeed');if(!f)return;
    const model=t.opts[t.ok];
-   f.innerHTML=`<div class="tip-box">${good?'✅':'💡'} ${esc(msg)}
+   f.innerHTML=`<div class="tip-box ${good?'is-good':'is-bad'}"><strong>${good?'صح':'راجع دي'}</strong> — ${esc(msg)}
    <p>النموذج: <span class="fr" lang="fr">${esc(model)}</span> ${speakBtn(model,'',model)}</p>
    <span class="muted">${esc(t.why)}</span>
    <p><button type="button" class="btn gold" id="convNext">${turn+1>=sc.turns.length?'شوف النتيجة':'الخطوة اللي بعدها'}</button></p></div>`;

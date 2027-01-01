@@ -208,3 +208,9 @@ idle preload capped to ~155KB of small files, skipped on Save-Data/2G
 capped at 400 entries / 10MB per file with oldest-first pruning;
 scripts/check-budgets.py enforces first-load file caps + 480KB precache
 cap before publishing.
+
+## Stage 439 (three-tool interiors)
+Pronunciation, conversation and conjugation interiors refined from the
+documented stage-413 patterns (shadcn card/segmented control, HyperUI
+button group, Magic UI bento — MIT, concepts only, original CSS).
+Build 434 colours kept; no new illustrations or emoji icons.

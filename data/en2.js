@@ -3709,4 +3709,10 @@ Object.assign(window.MF_EN2,{
 "عبّر بدقة في الدراسة والشغل، وافهم النصوص الصعبة والمعاني الضمنية من غير ما تضيع منك الفكرة.":"Express yourself precisely in study and work, and understand difficult texts and implied meanings without losing the thread.",
 "لسه مفيش نتيجة محفوظة. ابدأ بـ":"No saved result yet. Start with the ",
 "اختبار المستوى":"placement test",
-" أو اختبار وحدة، وأول نتيجة هتظهر هنا.":" or a unit test, and your first result will appear here."});
+" أو اختبار وحدة، وأول نتيجة هتظهر هنا.":" or a unit test, and your first result will appear here.",
+"اختار موقف، اسمع الطرف التاني، ورد باختيار الرد الطبيعي أو اكتبه بنفسك. تدريب موجّه خطوة بخطوة، مش محادثة حرة، والرد المكتوب بيتراجع بمعناه الأساسي.":"Choose a situation, listen to the other person, and reply by picking the natural answer or writing your own. Guided step-by-step practice, not a free conversation, and a written reply is checked for its core meaning.",
+"فعلًا أساسيًا في 11 زمنًا وصيغة، وكل صيغة بصوت فرنسي مولّد. اختر الفعل والزمن، اسمع وكرر، وبعدين اختبر نفسك تحت.":"essential verbs in 11 tenses and forms, every form with generated French audio. Choose the verb and tense, listen and repeat, then test yourself below.",
+" (سمعتك بصعوبة قوي، فالنتيجة دي مش هتتحسب — قرّب من الميكروفون وحاول تاني)":" (I could barely hear you, so this result will not count — move closer to the microphone and try again)",
+"راجع دي":"Check this",
+"صح":"Correct",
+});
