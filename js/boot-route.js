@@ -9,7 +9,7 @@ if(_h&&(!location.hash||location.hash==='#/'||location.hash==='#/home')){
  var _brand=document.createElement('span');_brand.className='phero-brand';_brand.dir='ltr';_brand.textContent='Mafrench';
  _h.textContent='';
  if(_en){_h.append(_name?('Welcome, '+_name+','):'Welcome to ',document.createElement('br'));
-  if(_name)_h.append('to ');_h.append(_brand,' — learn French');
+  if(_name)_h.append('to ');_h.append(_brand,': learn French');
   if(_sub)_sub.textContent='A complete curriculum based on the European CEFR framework.'}
  else{_h.append(_name?('مرحبًا بك '+_name):'مرحبًا بك في ',document.createElement('br'));
   if(_name)_h.append('في ');_h.append(_brand,' لتعلم اللغة الفرنسية')}}}catch(e){}

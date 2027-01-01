@@ -1,7 +1,7 @@
 'use strict';
-const MF_BUILD=467;
+const MF_BUILD=468;
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
-{const b=$('#buildNumber');if(b)b.textContent='رقم النسخة — Build '+MF_BUILD}
+{const b=$('#buildNumber');if(b)b.textContent='رقم النسخة: Build '+MF_BUILD}
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 /* Arabic text with French verb endings (-er/-ir/-re): isolate LTR so
    the ending does not flip to "er-" in RTL rendering. */
@@ -8093,7 +8093,7 @@ function viewHome(){const done=Object.keys(state.done).length;
   <div class="lib-home-in">
    <h2 class="lib-hero-eyebrow">${icon('coffee')} ${enHome?'French Coffee':'قهوة فرنساوي'}</h2>
    <h3 class="lib-home-title">${enHome?'Podcasts and conversations to watch here':'بودكاست ومحادثات تتفرج عليها هنا'}</h3>
-   <p>${enHome?'534 selected French videos, including 103 long podcasts, plus ordered courses explained in English — male teachers speaking solo, strictly screened without music or women, playing inside the site.':'534 فيديو فرنساوي مختار، منهم 103 بودكاست طويل، وكورسات مرتبة شرحها بالعربي من التمهيدي لحد B2: مدرسين رجالة بيتكلموا لوحدهم ومفحوصين بصرامة من غير موسيقى ولا نساء، وبيشتغلوا جوه الموقع.'}</p>
+   <p>${enHome?'534 selected French videos, including 103 long podcasts, plus ordered courses explained in English: male teachers speaking solo, strictly screened without music or women, playing inside the site.':'534 فيديو فرنساوي مختار، منهم 103 بودكاست طويل، وكورسات مرتبة شرحها بالعربي من التمهيدي لحد B2: مدرسين رجالة بيتكلموا لوحدهم ومفحوصين بصرامة من غير موسيقى ولا نساء، وبيشتغلوا جوه الموقع.'}</p>
    <div class="hero-cta"><a class="btn gold big" href="#/cafe">${enHome?'Enter French Coffee':'ادخل قهوة فرنساوي'}</a></div>
   </div>
  </section>
@@ -8101,7 +8101,7 @@ function viewHome(){const done=Object.keys(state.done).length;
   <h2 class="title big-title">${icon('blocks','section-icon')} أربع تدريبات تكمل بيها دروسك</h2>
   <div class="tools bento-grid tools-home">
    ${[      ['#/pronunciation','pron','مدرب النطق','نتيجتك بالنسبة المئوية، كلمة كلمة.','mic','A1–C2'],
-      ['#/exams','exams','امتحانات الأقسام','امتحان لكل مهارة في كل مستوى.','grad','DELF — DALF'],
+      ['#/exams','exams','امتحانات الأقسام','امتحان لكل مهارة في كل مستوى.','grad','DELF/DALF'],
       ['#/conjugation','conj','مدرب التصريف','30 فعلًا في 11 زمنًا بصوت مولّد.','repeat','30 verbes'],
       ['#/conversation','conv','تدريب المحادثة','مواقف حقيقية خطوة بخطوة.','message','54 situations']]
      .map(t=>`<a class="tool tool-feature tool-${t[1]} reveal" href="${t[0]}"><span class="tool-glow" aria-hidden="true"></span><span class="tool-top"><span class="tool-icon">${icon(t[4])}</span><span class="tool-chip" dir="ltr">${t[5]}</span></span><span class="tool-visual" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><h3>${t[2]}</h3><p>${t[3]}</p><span class="tool-cta"><span class="tool-cta-label">افتح التدريب</span><span class="tool-cta-arrow" aria-hidden="true">←</span></span></a>`).join('')}
