@@ -1,5 +1,5 @@
 'use strict';
-const MF_BUILD=460;
+const MF_BUILD=461;
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 {const b=$('#buildNumber');if(b)b.textContent='رقم النسخة · Build '+MF_BUILD}
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -2859,7 +2859,7 @@ function viewExams(lv,kind,p){
    ${sc!=null?`<span class="pill">${icon('check')} أحسن نتيجة: ${sc}%</span>`:''}
    <span class="text-link">ابدأ الامتحان ←</span></a>`}).join('')}
    <a class="tool exam-card" href="#/pronunciation/${lv}"><span class="tool-icon">${icon('mic')}</span>
-   <h3>امتحان النطق ${lv}</h3><p>اتكلم بالفرنساوي وخد نتيجتك بالنسبة المئوية وكلمة كلمة، من ${lv==='A1'?118:120} جملة موقف في المستوى.</p>
+   <h3>امتحان النطق ${lv}</h3><p>اتكلم بالفرنساوي وخد نتيجتك بالنسبة المئوية وكلمة كلمة، من كل جمل المستوى.</p>
    <span class="text-link">صحّح نطقي ←</span></a>
    <a class="tool exam-card" href="#/exams/${lv}/writing"><span class="tool-icon">${icon('pen')}</span>
    <h3>امتحان الكتابة ${lv}</h3><p>موضوع كتابة بعدد كلمات ${lv[0]==='C'?'DALF':'DELF'} الرسمي، مع عدّاد كلمات وقائمة تقييم ذاتي.</p>
@@ -3983,10 +3983,20 @@ function conjOptions(v,tense,i,lv){
     (stage 271) is preserved; optAmbiguous also drops the correct
     form itself and containment pairs (j'ai beside j'ai eu). */
  pool=[...new Set(pool)].filter(x=>!optAmbiguous(correct,x));
- const off={present:.5,condpasse:-.5}[tense]||0;
- return shuffle([correct,...pool
-  .map(x=>[Math.abs(x.length-correct.length+off)+Math.random(),x])
-  .sort((a,b)=>a[0]-b[0]).slice(0,3).map(x=>x[1])])}
+ /* Stage461 audit: closest-length-only still left the correct
+    form the longest option 35-39% of the time at B1+ (a length
+    picker beats guessing). Bracket it: one shorter and one
+    longer distractor when the pool has them, then the closest. */
+ const ranked=pool.map(x=>[Math.abs(x.length-correct.length)+Math.random(),x])
+  .sort((a,b)=>a[0]-b[0]).map(x=>x[1]);
+ const picked=[];
+ const takeShort=ranked.find(x=>x.length<correct.length);
+ const takeLong=ranked.find(x=>x.length>correct.length);
+ if(takeShort)picked.push(takeShort);
+ if(takeLong)picked.push(takeLong);
+ for(const x of ranked){if(picked.length>=3)break;
+  if(!picked.includes(x))picked.push(x)}
+ return shuffle([correct,...picked.slice(0,3)])}
 /* Stage441: typed-conjugation checker, extracted so it can be
    tested exhaustively. Accepts what is actually correct French
    for the prompted person: elle/elles for il/elle prompts with
@@ -4299,7 +4309,11 @@ const pronExpandAbbr=x=>String(x||'')
  .replace(/\bMme\.?\s+/g,'madame ').replace(/\bMlle\.?\s+/g,'mademoiselle ')
  .replace(/\bM\.\s+/g,'monsieur ').replace(/\bDr\.?\s+/g,'docteur ')
  .replace(/\bPr\.?\s+/g,'professeur ').replace(/\betc\./gi,'et cetera').replace(/\bkm\b/gi,'kilomètres').replace(/\bkg\b/gi,'kilos').replace(/\bCV\b/g,'cé vé').replace(/\bUSB\b/g,'u esse bé').replace(/\bADN\b/g,'a dé enne').replace(/\bCNRS\b/g,'cé enne erre esse').replace(/\bRH\b/g,'erre ache').replace(/\bONU\b/g,'o enne u')
- .replace(/\bn[°º]\s*/gi,'numéro ');
+ .replace(/\bn[°º]\s*/gi,'numéro ')
+ .replace(/°\s*C\b/g,' degrés').replace(/°/g,' degrés')
+ .replace(/\bSt\.?\s+/g,'saint ').replace(/\bSte\.?\s+/g,'sainte ')
+ .replace(/\bex\.\s*/gi,'exemple ').replace(/\bSNCF\b/g,'esse enne cé effe')
+ .replace(/\bTGV\b/g,'té gé vé').replace(/\bRATP\b/g,'erre a té pé');
 const pronClockMinus=x=>String(x||'')
  .replace(/\b(une|deux|trois|quatre|cinq|six|sept|huit|neuf|dix|onze|douze|\d{1,2})\s+heures?\s+moins\s+(le quart|vingt-cinq|vingt|dix|cinq)\b/gi,(m,h,q)=>{const H={une:1,deux:2,trois:3,quatre:4,cinq:5,six:6,sept:7,huit:8,neuf:9,dix:10,onze:11,douze:12};const hh=(H[h.toLowerCase()]??+h)-1;const mm={'le quart':45,'vingt-cinq':35,vingt:40,dix:50,cinq:55}[q.toLowerCase()];return (hh<0?hh+12:hh)+'h'+mm});
 const pronWords=x=>pronNorm(pronClockMinus(pronExpandAbbr(x)).replace(/aujourd['’]hui/gi,'aujourdhui')
@@ -4312,7 +4326,7 @@ const pronWords=x=>pronNorm(pronClockMinus(pronExpandAbbr(x)).replace(/aujourd['
   .replace(/\b1 (?=jan|fév|mar|avr|mai|juin|juil|aoû|sep|oct|nov|déc)/gi,'premier ')
   .replace(/(\d+),(\d+)\s*(?:€|euros?\b)/gi,'$1 euros $2') /* 2,50 € = deux euros cinquante */
   .replace(/(\d)[.,](\d)/g,'$1 virgule $2') /* 38,5 = trente-huit virgule cinq */
-  .replace(/%/g,' pour cent ').replace(/€/g,' euros '))
+  .replace(/\bpourcents?\b/gi,'pour cent').replace(/%/g,' pour cent ').replace(/€/g,' euros '))
  .replace(/(\d)h(?=\d|\b)/g,'$1§').replace(/([a-z])(\d)/g,'$1 $2') /* B2 = b deux; 8h30 stays one token */
  .split(' ').filter(Boolean)
  .flatMap(w=>w.split("'").filter(Boolean))
@@ -4371,7 +4385,19 @@ const PRON_HOMO={ils:'il',elles:'elle',une:'un',as:'a',es:'est',ai:'est',et:'est
  l:'le',d:'de',n:'ne',qu:'que',c:'se',
  /* Stage444: liaison written as heard (les enfants -> "léz enfant") */
  lez:'les',dez:'des',nouz:'nous',vouz:'vous',ilz:'ils',ellez:'elles',
- mez:'mes',tez:'tes',sez:'ses',cez:'ces',foi:'fois',chant:'champ',compte:'conte',saint:'sein',cour:'cours',heures:'heure',euros:'euro',be:'b'};
+ mez:'mes',tez:'tes',sez:'ses',cez:'ces',foi:'fois',chant:'champ',compte:'conte',saint:'sein',cour:'cours',heures:'heure',euros:'euro',be:'b',
+ /* Stage461 owner report: correct speech rejected because the
+    recognizer spelled a same-sound verb person / gender form.
+    viens=vient, prends=prend, fais=fait, ami=amie, cher=chère… */
+ vient:'viens',tient:'tiens',devient:'deviens',revient:'reviens',
+ prend:'prends',comprend:'comprends',apprend:'apprends',
+ met:'mets',permet:'permets',fais:'fait',ecrit:'ecris',
+ conduit:'conduis',produit:'produis',traduit:'traduis',construit:'construis',
+ parait:'parais',plait:'plais',dort:'dors',part:'pars',sort:'sors',
+ sent:'sens',ment:'mens',vit:'vis',suit:'suis',fuit:'fuis',rit:'ris',
+ amie:'ami',amies:'amis',professeure:'professeur',chere:'cher',
+ fiere:'fier', /* feminine forms that DO sound different (grande, petite, bonne,
+    heureuse…) are deliberately NOT equated */};
 const pronCanon=w=>PRON_HOMO[w]||w;
 function pronLev(a,b){const m=a.length,n=b.length;if(!m)return n;if(!n)return m;
  let prev=Array.from({length:n+1},(_,j)=>j);
@@ -4670,6 +4696,17 @@ function pronScore(target,said){
     different sound now earns at most half the word; sound-alike
     spellings (.96 parler/parlé) keep theirs. */
  const creditOf=sim=>sim>=.98?1:sim>=.9?sim:sim>=.85?.65:sim>=.8?.5:sim>=.7?.35:sim>=.55?.2:0;
+ /* Stage461 owner report: correct sentences scored under 90
+    because the recognizer dropped unstressed function words
+    (à l'école heard as école = 67%) or added a filler. A dropped
+    article/preposition/pronoun now costs a tenth of a word (shown
+    yellow, not green) when the rest was really spoken; content
+    words, negation and numbers still cost full price. Extra
+    fillers/function words/repeats cost .05, real extra words .25. */
+ const SOFT=new Set('a de le la les l un une des du au aux et en ce cet cette ces que qui je tu il elle on nous vous ils elles me te se y mon ma mes ton ta tes son sa ses notre nos votre vos'.split(' '));
+ const FILLER=new Set(['alors','donc','euh','ben','bah','enfin','bref','voila','quoi']);
+ const extraCost=w=>SOFT.has(w)||FILLER.has(w)?.05:.25;
+ const isName=i=>i>0&&/^[A-ZÀ-Þ]/.test(TT[i].o||'');
  if(!T.length)return{pct:0,words:[],missed:[],extra:S};
  /* sequence alignment (DP): match / skip-target / extra-spoken, plus
     merge (two target words heard as one liaison token) and split
@@ -4685,15 +4722,36 @@ function pronScore(target,said){
  for(let i=0;i<=m;i++)for(let j=0;j<=n;j++){const cur=dp[i][j];if(cur===NEG)continue;
   const go=(ni,nj,val,op)=>{if(val>dp[ni][nj]){dp[ni][nj]=val;bk[ni][nj]={i,j,op}}};
   if(i<m&&j<n){const sim=simOf(T[i],S[j]);
-   go(i+1,j+1,cur+(sim>=.55?creditOf(sim):sim-.6),{t:'match',sim})}
+   /* proper names: recognizer spelling of a name (Paris heard
+      pari, Marie heard mari) is not a pronunciation error */
+   const cr=isName(i)&&sim>=.6?Math.max(creditOf(sim),.92):creditOf(sim);
+   go(i+1,j+1,cur+(sim>=.55?cr:sim-.6),{t:'match',sim,credit:cr})}
   /* build254 audit: spoken French drops ne (je sais pas) and il
      before faut / y a — native-like, so a missing one costs a
      fraction of a word, not the whole word. But an empty/Arabic
      transcript (S empty) must score 0, not 14-23% of soft credit. */
-  if(i<m){const soft=(softOK&&(T[i]==='ne'||T[i]==='n'
-    ||(T[i]==='il'&&['faut','fallait','faudra','y'].includes(T[i+1]))))?0.95:0;
+  if(i<m){const soft=!softOK?0:(T[i]==='ne'||T[i]==='n'
+    ||(T[i]==='il'&&['faut','fallait','faudra','y'].includes(T[i+1])))?0.95
+    :SOFT.has(T[i])?0.9:0;
    go(i+1,j,cur+soft,{t:'miss',credit:soft})}
-  if(j<n)go(i,j+1,cur-.25,{t:'extra'});
+  if(j<n)go(i,j+1,cur-extraCost(S[j]),{t:'extra'});
+  /* contraction heard expanded or vice versa: au marché heard
+     «à le marché» scored 75%, du pain heard «de le pain» 69% */
+  const CONTR={au:['a','le'],aux:['a','les'],du:['de','le'],des:['de','les']};
+  if(i<m&&j+1<n&&CONTR[T[i]]&&pronCanon(S[j])===CONTR[T[i]][0]
+   &&pronCanon(S[j+1])===CONTR[T[i]][1])
+   go(i+1,j+2,cur+1,{t:'contract'});
+  if(i+1<m&&j<n&&CONTR[S[j]]&&pronCanon(T[i])===CONTR[S[j]][0]
+   &&pronCanon(T[i+1])===CONTR[S[j]][1])
+   go(i+2,j+1,cur+2,{t:'expand'});
+  /* liaison split across tokens: les amis heard «lé zami»,
+     nous écoutons heard «nou zécoutons» scored 83% */
+  const LIA={les:'le',des:'de',nous:'nou',vous:'vou',ils:'il',elles:'elle',
+   mes:'me',tes:'te',ses:'se',ces:'ce',deux:'deu',trois:'troi',grand:'gran',petit:'peti'};
+  if(i+1<m&&j+1<n&&LIA[T[i]]&&S[j]===LIA[T[i]]
+   &&(S[j+1]==='z'+T[i+1]||S[j+1]==='t'+T[i+1]
+    ||simOf(T[i+1],S[j+1].slice(1))>=.85&&/^[zt]/.test(S[j+1])))
+   go(i+2,j+2,cur+2,{t:'liaison'});
   /* merge/split only when the heard token is not exactly one side —
      otherwise a dropped short word (à, ne) masquerades as a merge
      with its neighbour and the omission scores ~90% (round-14) */
@@ -4723,7 +4781,12 @@ function pronScore(target,said){
  let i=m,j=n;
  while(i>0||j>0){const b=bk[i][j];if(!b)break;const op=b.op;
   if(op.t==='match'){words[b.i].said=S[b.j];
-    if(op.sim>=.55)words[b.i].credit=creditOf(op.sim)}
+    if(op.sim>=.55)words[b.i].credit=op.credit??creditOf(op.sim)}
+  else if(op.t==='contract'){words[b.i].said=S[b.j]+' '+S[b.j+1];
+   words[b.i].credit=1}
+  else if(op.t==='expand'||op.t==='liaison'){
+   words[b.i].said=S[b.j];words[b.i+1].said=S[b.j+(op.t==='liaison'?1:0)];
+   words[b.i].credit=words[b.i+1].credit=1}
   else if(op.t==='miss'){if(op.credit)words[b.i].credit=op.credit}
   else if(op.t==='extra')extra.unshift(S[b.j]);
   else if(op.t==='merge'){words[b.i].said=S[b.j];words[b.i+1].said=S[b.j];
@@ -4735,7 +4798,13 @@ function pronScore(target,said){
   i=b.i;j=b.j}
  const credit=words.reduce((a,x)=>a+x.credit,0);
  /* extra words cost, but never erase correctly spoken words entirely */
- const raw=Math.max(credit/2,credit-extra.length*.25);
+ /* one stuttered repeat is cheap; repeating a word over and
+    over («marché marché marché») is not */
+ const _repSeen=new Set();
+ const raw=Math.max(credit/2,credit-extra.reduce((a,w)=>{
+  if(extraCost(w)===.25&&T.includes(w)){
+   if(_repSeen.has(w))return a+.5;_repSeen.add(w);return a+.05}
+  return a+extraCost(w)},0));
  let pct=Math.max(0,Math.min(100,Math.round(raw/T.length*100)));
  /* Stage453 (external audit): meaning-critical words were priced
     like any other word — dropping the negation («je ne veux pas
@@ -4750,10 +4819,46 @@ function pronScore(target,said){
  let meaning='';
  if(tNeg.some(w=>!sNeg.includes(w))||sNeg.some(w=>!tNeg.includes(w))){
   pct=Math.min(pct,40);meaning='negation'}
- const NUMS=['zero','deux','trois','quatre','cinq','six','cet','huit','neuf','dix','onze','douze','treize','quatorze','quinze','seize','vin','trente','quarante','cinquante','soixante','sans','mille','million','millions','premier','premiere','deuxieme','troisieme','quatrieme','cinquieme','sixieme','septieme','huitieme','neuvieme','dixieme','onzieme','douzieme','vingtieme','demi','demie','quart'];
- const numOf=a=>canonSet(a).filter(w=>NUMS.includes(w)).sort().join(' ');
- if(numOf(T)!==numOf(S)&&(numOf(T)||numOf(S))){
-  pct=Math.min(pct,55);if(!meaning)meaning='number'}
+ /* Stage461: the number cap fired on homophones that are not
+    numbers at all — dropping «cette» (canon cet = sept) or «sans»
+    (canon = cent) capped a correct sentence at 55%. Cap only
+    when the transcript contains a DIFFERENT number than the
+    target (deux heard douze); a dropped/homophone-spelled
+    number (cent heard sans, sept heard cette, vingt heard vin)
+    is already priced by word credit. */
+ const NUMMAP={zero:'zero',deux:'deux',trois:'trois',quatre:'quatre',cinq:'cinq',
+  six:'six',sept:'sept',huit:'huit',neuf:'neuf',dix:'dix',onze:'onze',douze:'douze',
+  treize:'treize',quatorze:'quatorze',quinze:'quinze',seize:'seize',
+  vingt:'vingt',vingts:'vingt',trente:'trente',quarante:'quarante',
+  cinquante:'cinquante',soixante:'soixante',cent:'cent',cents:'cent',
+  mille:'mille',million:'million',millions:'million',
+  premier:'premier',premiere:'premier',deuxieme:'deuxieme',troisieme:'troisieme',
+  quatrieme:'quatrieme',cinquieme:'cinquieme',sixieme:'sixieme',
+  septieme:'septieme',huitieme:'huitieme',neuvieme:'neuvieme',
+  dixieme:'dixieme',onzieme:'onzieme',douzieme:'douzieme',vingtieme:'vingtieme',
+  demi:'demi',demie:'demi',quart:'quart'};
+ const numsOf=a=>a.map(w=>NUMMAP[w]).filter(Boolean);
+ const tNums=numsOf(T),sNums=numsOf(S);
+ const tBag=new Map();tNums.forEach(x=>tBag.set(x,(tBag.get(x)||0)+1));
+ let wrongNum=false;
+ for(const x of sNums){if(tBag.get(x))tBag.set(x,tBag.get(x)-1);else wrongNum=true}
+ if(wrongNum){pct=Math.min(pct,55);if(!meaning)meaning='number'}
+ /* Stage461: a fully reversed sentence kept most word credit
+    through soft function words (Pré-A1 reversed scored 70%+).
+    Mostly the same words but not in order is not the sentence;
+    natural fronting (demain first) keeps a high LCS and passes. */
+ if(T.length>=4){
+  const bag=new Map();T.forEach(x=>bag.set(pronCanon(x),(bag.get(pronCanon(x))||0)+1));
+  let overlap=0;for(const x of S){const c=pronCanon(x);
+   if(bag.get(c)){overlap++;bag.set(c,bag.get(c)-1)}}
+  const dpL=Array(S.length+1).fill(0);
+  for(const x of T){let prev=0;for(let j=0;j<S.length;j++){
+   const cur=dpL[j+1];
+   dpL[j+1]=pronCanon(x)===pronCanon(S[j])?prev+1:Math.max(dpL[j+1],dpL[j]);
+   prev=cur}}
+  if(overlap/Math.max(T.length,S.length)>=.7
+   &&dpL[S.length]/Math.max(T.length,S.length)<.6){
+   pct=Math.min(pct,60);if(!meaning)meaning='order'}}
  return{pct,words,missed:words.filter(x=>x.credit<.98),extra,meaning}}
 function pronStats(){const o=store.get('pron',{}),v=(o&&typeof o==='object'&&!Array.isArray(o))?o:{};
  const num=(x,hi)=>Number.isFinite(+x)?Math.min(hi,Math.max(0,Math.round(+x))):0;
@@ -4787,8 +4892,15 @@ const pronRingHTML=(pct,label)=>`<div class="pron-ring" role="img" aria-label="$
     stroke-dasharray="213.6" stroke-dashoffset="${(213.6*(1-pct/100)).toFixed(1)}"/></svg>
    <strong>${pct}%</strong></div>`;
 function pronResultHTML(sc,said,conf){
+ /* Stage461: weak recognition gets a calm retry, not a grade —
+    the score was shown (and looked like a verdict) even though
+    it was not saved or counted. */
+ if(pronLowConf(conf))return `<div class="pron-result"><div class="pron-detail">
+  <h3>سمعتك بصعوبة، فمش هنحسب دي</h3>
+  <p class="muted">قرّب من الميكروفون، واتكلم بصوت واضح في مكان هادي، وحاول تاني. دي مش درجة نطقك.</p>
+  </div></div>`;
  const{pct,words,missed,extra,meaning}=sc;
- const meaningNote=meaning==='negation'?'النفي اتعكس أو اختفى، فالمعنى اتقلب — ركّز على كلمة النفي (pas / jamais) وقولها بوضوح.':meaning==='number'?'الرقم اتسمع رقم تاني، فالمعنى اتغير — ركّز على نطق الرقم نفسه.':'';
+ const meaningNote=meaning==='order'?'الكلمات اتقالت بترتيب معكوس، فالجملة مش مفهومة — قولها بنفس ترتيبها.':meaning==='negation'?'النفي اتعكس أو اختفى، فالمعنى اتقلب — ركّز على كلمة النفي (pas / jamais) وقولها بوضوح.':meaning==='number'?'الرقم اتسمع رقم تاني، فالمعنى اتغير — ركّز على نطق الرقم نفسه.':'';
  const confNote=pronLowConf(conf)?' (سمعتك بصعوبة قوي، فالنتيجة دي مش هتتحسب — قرّب من الميكروفون وحاول تاني)':conf&&conf<0.5?' (سمعتك بصعوبة، قرّب من الميكروفون عشان النتيجة تبقى أدق)':'';
  const grade=pct>=90?'نطق ممتاز، واضح جدًا!':pct>=85?'نطق كويس قوي، قربت من الإتقان':pct>=70?'كويس، بس في كلمة محتاجة ضبط':pct>=55?'مفهوم، بس في كلمات محتاجة تدريب':pct>=35?'لسه صعب يتفهم — اسمع ببطء وكرر كلمة كلمة':'اسمع الجملة ببطء الأول وكررها حتة حتة';
  return `<div class="pron-result">
@@ -4835,10 +4947,18 @@ function pronRecognize(btn,out,target,onDone,scorer){stopAudio();cancelSR();
      single segment discarded the rest of a multi-segment result),
      and rank by score first, confidence only as a tiebreak. */
   let best=null;const altCount=Math.max(...finals.map(res=>res.length));
-  for(let i=0;i<altCount;i++){
-   const said=finals.map(res=>res[Math.min(i,res.length-1)].transcript).join(' ').trim();
+  /* Stage461: the right alternative can differ per segment
+     (segment 1 alt 2 + segment 2 alt 0); same-index-only threw
+     the correct reading away. Try every combination when the
+     segment count is small, same-index otherwise. */
+  const combos=[];
+  if(finals.length<=3){const walk=(k,acc)=>{if(k===finals.length){combos.push(acc);return}
+    for(let i=0;i<finals[k].length;i++)walk(k+1,[...acc,i])};walk(0,[])}
+  else for(let i=0;i<altCount;i++)combos.push(finals.map(()=>i));
+  for(const combo of combos){
+   const said=finals.map((res,k)=>res[Math.min(combo[k],res.length-1)].transcript).join(' ').trim();
    if(!said)continue;
-   const conf=finals.reduce((a,res)=>a+(res[Math.min(i,res.length-1)].confidence||0),0)/finals.length;
+   const conf=finals.reduce((a,res,k)=>a+(res[Math.min(combo[k],res.length-1)].confidence||0),0)/finals.length;
    const sc=target?pronScore(target,said):null;
    const rank=target?sc.pct+Math.min(conf,1):(scorer?scorer(said)+Math.min(conf,1)*5:Math.min(conf,1)*100); /* stage296: confidence is a tiebreak, not 40 points */
    if(!best||rank>best.rank)best={said,sc,conf,rank}}
@@ -5150,6 +5270,10 @@ function freeScore(said){
   Math.round(words.reduce((a,x)=>a+x.credit,0)/toks.length*100))):0;
  return{pct,words}}
 function freeResultHTML(sc,said,conf,typed){
+ if(!typed&&pronLowConf(conf))return `<div class="pron-result"><div class="pron-detail">
+  <h3>سمعتك بصعوبة، فمش هنحسب دي</h3>
+  <p class="muted">قرّب من الميكروفون، واتكلم بصوت واضح في مكان هادي، وحاول تاني.</p>
+  </div></div>`;
  const{pct,words}=sc;
  const ok=words.filter(x=>x.credit>=.98),near=words.filter(x=>x.credit>0&&x.credit<.98),
   unknown=words.filter(x=>!x.credit);
