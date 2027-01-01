@@ -1,5 +1,5 @@
 'use strict';
-const MF_BUILD=449;
+const MF_BUILD=450;
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 {const b=$('#buildNumber');if(b)b.textContent='رقم النسخة · Build '+MF_BUILD}
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -20,9 +20,9 @@ B2:{cumHours:'600',cumWords:5000,topics:'المناظرة والمقالات و�
 C1:{cumHours:'800',cumWords:8000,topics:'نصوص أكاديمية ومهنية طويلة ومحاضرات وتلخيص وتركيب synthèse ومقال حجاجي ومستويات الأسلوب',grammar:'كل ما سبق بدقة · التعرف على passé simple · ne explétif · التعرّف على subjonctif littéraire (imparfait وplus-que-parfait) لفهم الأدب، من غير مطالبة بإنتاجه في الكلام اليومي · اتفاق اسم المفعول في الحالات الصعبة · تنويع تركيب الجملة · الروابط المتقدمة quoique وnéanmoins وor وdès lors · الجملة الحالية participiale · avoir beau وà force de وfaute de · التحفظ il se peut que/soi-disant · القلب بعد peut-être/à peine/ainsi'},
 C2:{cumHours:'1000–1200',cumWords:10000,topics:'الأدب والصحافة المتخصصة والتعبيرات الاصطلاحية والسخرية والتلميح واللهجات الفرنكوفونية وإعادة الصياغة والإقناع بدقة عالية',grammar:'التمكن الكامل · passé antérieur والأزمنة الأدبية · الاختيار الأسلوبي بين صيغ subjonctif الأربع وإتقان الصيغ الأدبية (اتعرّفت عليها في C1) · الفروق الأسلوبية الدقيقة · الأزمنة النادرة passé surcomposé · لغة القانون attendu que/nonobstant · الصور البلاغية litote/hyperbole/chiasme · الأفعال الناقصة ci-gît/ouï dire'}};
 /* Unique-vocab counts are by base form (core+deep, cumulative):
-   1050/2130/3111/5068/8654/10831 of 11408 entries — the old
+   1050/2130/3255/5212/8798/10975 of 11552 entries — the old
    figure counted unique article forms, not bases. */
-const LEVEL_HOURS=Object.fromEntries(LEVELS.map(lv=>[lv,`حوالي <bdi dir="ltr">${LEVEL_SPEC[lv].cumHours}</bdi> ساعة تراكمية من الصفر (تقدير شائع) · هدف الكلمات التراكمي <bdi dir="ltr">${LEVEL_SPEC[lv].cumWords.toLocaleString('en-US')}</bdi> كلمة · كلمات الموقع لحد المستوى ده <bdi dir="ltr">${[1050,2130,3111,5068,8654,10831][LEVELS.indexOf(lv)]}</bdi> مدخلًا فريدًا بأساسه بصوته، والباقي بيتبني من المكتبة والقراءة والممارسة`]));
+const LEVEL_HOURS=Object.fromEntries(LEVELS.map(lv=>[lv,`حوالي <bdi dir="ltr">${LEVEL_SPEC[lv].cumHours}</bdi> ساعة تراكمية من الصفر (تقدير شائع) · هدف الكلمات التراكمي <bdi dir="ltr">${LEVEL_SPEC[lv].cumWords.toLocaleString('en-US')}</bdi> كلمة · كلمات الموقع لحد المستوى ده <bdi dir="ltr">${[1050,2130,3255,5212,8798,10975][LEVELS.indexOf(lv)]}</bdi> مدخلًا فريدًا بأساسه بصوته، والباقي بيتبني من المكتبة والقراءة والممارسة`]));
 const deepUnit=(lv,id)=>((window.MF_DEEP||{})[lv]||{})[id]||null;
 /* Stage 94: gender backfill for l'/les nouns (article hides gender) +
    head-noun gender for phrases; verified vs site le/la cross-refs and
@@ -393,7 +393,7 @@ function mergeEnPart2(){
   /* corrected unique-by-base vocab count (was article forms) */
   Object.assign(window.MF_EN,{
    'مدخلًا فريدًا بأساسه بصوته، والباقي بيتبني من المكتبة والقراءة والممارسة':'unique entries by base form with audio, and the rest is built from the library, reading and practice',
-   '10 وحدات تمهيدية Pré-A1 و72 وحدة في المستويات الستة، 10831 مدخلًا فريدًا بأساسه بصوت فرنسي مولّد آليًا واضح (مش تسجيلات بشرية)، قواعد مشروحة بالعربي، حوارات وقراءة وكتابة وتحدث، تمارين بتصحيح فوري، ومكتبة 480 نص، وامتحانات محاكاة على نمط DELF وDALF.':'10 Pré-A1 starter units and 72 units across the six levels, 10,831 unique entries by base form with clear machine-generated French audio (not human recordings), grammar explained in Arabic, dialogues, reading, writing and speaking, exercises with instant correction, a 480-text library, and DELF/DALF-style mock exams.'});
+   '10 وحدات تمهيدية Pré-A1 و72 وحدة في المستويات الستة، 10975 مدخلًا فريدًا بأساسه بصوت فرنسي مولّد آليًا واضح (مش تسجيلات بشرية)، قواعد مشروحة بالعربي، حوارات وقراءة وكتابة وتحدث، تمارين بتصحيح فوري، ومكتبة 480 نص، وامتحانات محاكاة على نمط DELF وDALF.':'10 Pré-A1 starter units and 72 units across the six levels, 10,975 unique entries by base form with clear machine-generated French audio (not human recordings), grammar explained in Arabic, dialogues, reading, writing and speaking, exercises with instant correction, a 480-text library, and DELF/DALF-style mock exams.'});
   _enKeys=null;_enCache.clear();merge448()}}
 function merge448(){try{
  if(window.MF_RC448&&window.MF_RC&&!window.MF_RC._448){for(const lv of Object.keys(window.MF_RC448)){window.MF_RC[lv]=window.MF_RC[lv]||{};for(const u of Object.keys(window.MF_RC448[lv]))window.MF_RC[lv][u]=[...(window.MF_RC[lv][u]||[]),...window.MF_RC448[lv][u]]}window.MF_RC._448=true}
@@ -402,10 +402,14 @@ function merge448(){try{
   if(window.MF_EN449&&!window.MF_EN449._merged){Object.assign(window.MF_EN,window.MF_EN449);window.MF_EN449._merged=true;added=true}
   if(window.MF_RC448_EN&&!window.MF_RC448_EN._merged){for(const lv of Object.keys(window.MF_RC448_EN))for(const u of Object.keys(window.MF_RC448_EN[lv])){const ar=((window.MF_RC448||{})[lv]||{})[u]||[],en=window.MF_RC448_EN[lv][u];en.forEach((q,i)=>{if(ar[i]){window.MF_EN[ar[i][0]]=q[0];ar[i][1].forEach((o,j)=>{if(q[1][j])window.MF_EN[o]=q[1][j]});window.MF_EN[ar[i][3]]=q[3]}})}window.MF_RC448_EN._merged=true;added=true}
   if(added){_enKeys=null;_enCache.clear()}}
+ if(window.MF_EN&&window.MF_EN450&&!window.MF_EN450._merged){Object.assign(window.MF_EN,window.MF_EN450);window.MF_EN450._merged=true;_enKeys=null;_enCache.clear()}
+ if(window.MF_B1_VOCAB450&&window.MF_DEEP&&window.MF_DEEP.B1&&!window.MF_B1_VOCAB450._merged){for(const u of Object.keys(window.MF_B1_VOCAB450)){if(u==='_merged')continue;const d=window.MF_DEEP.B1[u];if(d)d.vocab=[...(d.vocab||[]),...window.MF_B1_VOCAB450[u].map(v=>v.slice(0,7))]}window.MF_B1_VOCAB450._merged=true}
+ if(window.MF_RC450&&window.MF_RC&&!window.MF_RC450._merged){for(const lv of Object.keys(window.MF_RC450)){if(lv==='_merged')continue;window.MF_RC[lv]=window.MF_RC[lv]||{};for(const u of Object.keys(window.MF_RC450[lv]))window.MF_RC[lv][u]=[...(window.MF_RC[lv][u]||[]),...window.MF_RC450[lv][u].map(q=>q.slice(0,4))]}window.MF_RC450._merged=true}
+ if(window.MF_DIALOGUE450&&window.MF_DEEP&&!window.MF_DIALOGUE450._merged){for(const lv of Object.keys(window.MF_DIALOGUE450)){if(lv==='_merged')continue;for(const u of Object.keys(window.MF_DIALOGUE450[lv])){const d=(window.MF_DEEP[lv]||{})[u];if(d)d.dialogue=[...(d.dialogue||[]),...window.MF_DIALOGUE450[lv][u].map(x=>x.slice(0,3))]}}window.MF_DIALOGUE450._merged=true}
 }catch(e){console.error('merge448',e)}}
 function ensureEnPart2(){
  if(_enPart2||_en2Loading)return;
- _en2Loading=Promise.all([loadLazy('en2'),loadLazy('en448'),loadLazy('en449'),loadLazy('rc448')]).then(r=>{const ok=r[0];_en2Loading=null;merge448();
+ _en2Loading=Promise.all([loadLazy('en2'),loadLazy('en448'),loadLazy('en449'),loadLazy('en450'),loadLazy('rc448')]).then(r=>{const ok=r[0];_en2Loading=null;merge448();
   if(ok){_enPart2=true;mergeEnPart2();
    if(siteLang==='en'&&_enMain)applySiteLang()}
   else _en2FailedAt=Date.now();
@@ -662,7 +666,7 @@ let muted=store.get('muted',false)===true;
    audio map ≈1.9MB) loads after first paint / on demand, not upfront.
    The service worker still precaches it in the background for offline. */
 const MF_LAZY={en2:'data/en2.js',audio:'data/audio-map.js',audioCommon:'data/audio-map-common.js',audioA1:'data/audio-map-a1.js',audioA2:'data/audio-map-a2.js',audioB1:'data/audio-map-b1.js',audioB2:'data/audio-map-b2.js',audioC1:'data/audio-map-c1.js',audioC2:'data/audio-map-c2.js',extra:'data/extra.js',culture:'data/culture.js',rc:'data/reading-comp.js',
- libA:'data/library-a.js',libX:'data/library-extra.js',slang:'data/slang.js',libB:'data/library-b.js',libC:'data/library-c.js',lib31a:'data/library31-a.js',lib31b:'data/library31-b.js',lib51:'data/library51.js',lib73:'data/library73.js',practice:'data/practice31.js',foundA:'data/found35-a.js',foundB:'data/found35-b.js',foundC:'data/found35-c.js',deepA1:'data/deep-a1.js',deepA2:'data/deep-a2.js',deepB1:'data/deep-b1.js',deepB2:'data/deep-b2.js',deepC1:'data/deep-c1.js',deepC2:'data/deep-c2.js',freedict:'data/free-dict.js',gram75:'data/gram75.js',exam78:'data/exam78.js',tasks84:'data/tasks84.js',hours110:'data/hours110.js',lib110:'data/library110.js',curricula:'data/curricula114.js',conv209:'data/conv209.js',lib403:'data/library403.js',lib405:'data/library405.js',lib418:'data/library418.js',conv418:'data/conv418.js',curr418:'data/curricula418.js',lib419:'data/library419.js',conv419:'data/conv419.js',curr419:'data/curricula419.js',curr444:'data/curricula444.js',curr448:'data/curricula448.js',rc448:'data/rc448.js',prod448:'data/prod448.js',en448:'data/en448.js',en449:'data/en449.js',prea1:'data/prea1.js',cafe:'data/cafe.js',cafeCourses:'data/cafe-courses.js'};
+ libA:'data/library-a.js',libX:'data/library-extra.js',slang:'data/slang.js',libB:'data/library-b.js',libC:'data/library-c.js',lib31a:'data/library31-a.js',lib31b:'data/library31-b.js',lib51:'data/library51.js',lib73:'data/library73.js',practice:'data/practice31.js',foundA:'data/found35-a.js',foundB:'data/found35-b.js',foundC:'data/found35-c.js',deepA1:'data/deep-a1.js',deepA2:'data/deep-a2.js',deepB1:'data/deep-b1.js',deepB2:'data/deep-b2.js',deepC1:'data/deep-c1.js',deepC2:'data/deep-c2.js',freedict:'data/free-dict.js',gram75:'data/gram75.js',exam78:'data/exam78.js',tasks84:'data/tasks84.js',hours110:'data/hours110.js',lib110:'data/library110.js',curricula:'data/curricula114.js',conv209:'data/conv209.js',lib403:'data/library403.js',lib405:'data/library405.js',lib418:'data/library418.js',conv418:'data/conv418.js',curr418:'data/curricula418.js',lib419:'data/library419.js',conv419:'data/conv419.js',curr419:'data/curricula419.js',curr444:'data/curricula444.js',curr448:'data/curricula448.js',curr450:'data/curricula450.js',rc448:'data/rc448.js',prod448:'data/prod448.js',docs450:'data/docs450.js',level450:'data/level450.js',en448:'data/en448.js',en449:'data/en449.js',en450:'data/en450.js',prea1:'data/prea1.js',cafe:'data/cafe.js',cafeCourses:'data/cafe-courses.js'};
 const _lazyDone={},_lazyLoaded={};
 /* Stage 53 load safeguards: every dynamic script gets a 20s timeout and
    one retry; failure resolves false (never hangs, never loops) and the
@@ -1117,7 +1121,7 @@ function speak(text,slow=false,audioFile='',ctl=null){cancelSR();primeSpriteCtx(
  if(sprPlay)sprPlay();else a.play().catch(fallback)}
 /* labelText only where the French is already visible on screen —
    listening/dictation controls must never name the hidden answer. */
-const audioCtl=(attrs,labelText='',plain=false)=>`<span class="audio-ctl${plain?' audio-ctl-plain':''}" role="group" aria-label="أدوات الصوت"><button type="button" class="ac-btn ac-play" data-act="play" ${attrs} aria-label="${labelText?'تشغيل الصوت: '+esc(labelText):'تشغيل الصوت'}" title="اسمع النطق">${icon('play')}<span class="ac-play-label">اسمع</span></button>${plain?'':`<button type="button" class="ac-btn ac-stop" data-act="stop" aria-label="إيقاف الصوت" title="إيقاف">${icon('stop')}</button><button type="button" class="ac-btn ac-slow" data-act="slow" ${attrs} aria-label="${labelText?'نطق بطيء: '+esc(labelText):'نطق بطيء'}" title="ببطء">${icon('gauge')}<span class="ac-slow-label">بطيء</span></button>`}</span>`;
+const audioCtl=(attrs,labelText='',plain=false)=>{const en=siteLang==='en';return `<span class="audio-ctl${plain?' audio-ctl-plain':''}" role="group" aria-label="${en?'Audio controls':'أدوات الصوت'}"><button type="button" class="ac-btn ac-play" data-act="play" ${attrs} aria-label="${labelText?(en?'Play audio: ':'تشغيل الصوت: ')+esc(labelText):(en?'Play audio':'تشغيل الصوت')}" title="${en?'Listen to pronunciation':'اسمع النطق'}">${icon('play')}<span class="ac-play-label">${en?'Listen':'اسمع'}</span></button>${plain?'':`<button type="button" class="ac-btn ac-stop" data-act="stop" aria-label="${en?'Stop audio':'إيقاف الصوت'}" title="${en?'Stop':'إيقاف'}">${icon('stop')}</button><button type="button" class="ac-btn ac-slow" data-act="slow" ${attrs} aria-label="${labelText?(en?'Slow pronunciation: ':'نطق بطيء: ')+esc(labelText):(en?'Slow pronunciation':'نطق بطيء')}" title="${en?'Slowly':'ببطء'}">${icon('gauge')}<span class="ac-slow-label">${en?'Slow':'بطيء'}</span></button>`}</span>`};
 const speakBtnSeq=(parts,labelText='',full='')=>audioCtl(`data-seq="${esc(JSON.stringify(full?{p:parts,f:full}:parts))}"`,labelText);
 const speakBtn=(text,audio='',labelText='',plain=false)=>audioCtl(`data-speak="${esc(text)}" data-audio="${esc(audio)}"`,labelText,plain);
 const speakBtnHidden=text=>audioCtl(`data-exaudio="${_reg({t:text,a:''})}"`);
@@ -1527,7 +1531,7 @@ const LEVEL_META={
  B2:{icon:'feather',dur:'<bdi dir="ltr">600</bdi> ساعة تراكمية (تقدير Mafrench-Online) · هدف تقديري <bdi dir="ltr">5,000</bdi> كلمة',desc:'افهم الأفكار الرئيسية في نصوص معقدة، وناقش واكتب نصًا واضحًا مفصلًا وادعم رأيك بحجج.'},
  C1:{icon:'grad',dur:'<bdi dir="ltr">800</bdi> ساعة تراكمية (تقدير Mafrench-Online) · هدف تقديري <bdi dir="ltr">8,000</bdi> كلمة',desc:'عبّر بدقة في الدراسة والشغل، وافهم النصوص الصعبة والمعاني الضمنية من غير ما تضيع منك الفكرة.'},
  C2:{icon:'crown',dur:'<bdi dir="ltr">1000–1200</bdi> ساعة تراكمية (تقدير Mafrench-Online) · هدف تقديري <bdi dir="ltr">10,000+</bdi> كلمة',desc:'افهم تقريبًا كل ما تسمعه وتقرأه، وعبّر بدقة وطلاقة عن فروق المعنى الدقيقة حتى في المواقف المعقدة.'}};
-const LEVEL_VOCAB={A1:1050,A2:1166,B1:1083,B2:2090,C1:3731,C2:2288};
+const LEVEL_VOCAB={A1:1050,A2:1166,B1:1227,B2:2090,C1:3731,C2:2288};
 function segProgressHTML(lv){const done=D[lv].units.filter(u=>state.done[lv+'-'+u.id]).length;
  return `<div class="lc-progress"><div class="seg-progress" role="progressbar" aria-label="تقدم مستوى ${lv}: ${done} من 12 وحدة" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${levelProgress(lv)}">${D[lv].units.map(u=>`<i class="${state.done[lv+'-'+u.id]?'on':''}"></i>`).join('')}</div><span class="lc-pct">${levelProgress(lv)}%</span></div>`}
 function levelCardHTML(lv,opts={}){const L=D[lv],m=LEVEL_META[lv],pc=levelProgress(lv);
@@ -1563,6 +1567,35 @@ function viewLevels(){const nxt=nextUnit();
  </div>
  <div class="level-grid">
  ${prea1CardHTML()}${LEVELS.map(lv=>levelCardHTML(lv,{units:true})).join('')}</div>`}
+
+/* Stage450 new feature: one speaking minute a day per level, plus
+   free production for Pré-A1. Guided self-practice only. */
+function daily450HTML(lv){const topics=(window.MF_DAILY450||{})[lv];if(!topics||!topics.length)return'';
+ const en=siteLang==='en',day=Math.floor(Date.now()/86400000),t=topics[day%topics.length];
+ return `<section class="block"><div class="card"><h3 class="title">${icon('mic','section-icon')} ${en?'One speaking minute':'دقيقة كلام'} — ${lv}</h3>
+ <p><strong>${esc(en?t.titleEn:t.titleAr)}</strong></p><p dir="ltr" lang="fr">${esc(t.promptFr)}</p>
+ <p class="muted">${esc(en?t.promptEn:t.promptAr)}</p>
+ ${t.phrases.map(x=>`<p dir="ltr" lang="fr">${esc(x[0])} ${speakBtn(x[0])}<br><span class="muted" dir="${en?'ltr':'rtl'}">${esc(en?x[2]:x[1])}</span></p>`).join('')}
+ <p><button type="button" class="btn gold" id="daily450Start">${en?'Start 60 seconds':'ابدأ 60 ثانية'}</button>
+ <strong id="daily450Time" aria-live="polite"></strong></p>
+ <p class="muted">${en?'Speak aloud without reading. This is guided self-practice, not a human examiner.':'اتكلم بصوت عالي من غير قراءة. ده تدريب ذاتي موجه، مش ممتحن بشري.'}</p></div></section>`}
+function wireDaily450(){const b=$('#daily450Start'),out=$('#daily450Time');if(!b||!out)return;
+ let timer=null;b.onclick=()=>{let n=60;const en=siteLang==='en';b.disabled=true;
+  const tick=()=>{out.textContent=n+(en?' seconds':' ثانية');if(n--<=0){clearInterval(timer);b.disabled=false;out.textContent=en?'Done — well done!':'خلصت — أحسنت!'}};
+  tick();timer=setInterval(tick,1000)};onRouteCleanup(()=>clearInterval(timer))}
+function prea1Prod450HTML(){const tasks=window.MF_PREA1_PROD450;if(!tasks||!tasks.length)return'';
+ const en=siteLang==='en',day=Math.floor(Date.now()/86400000),t=tasks[day%tasks.length];
+ return `<section class="block"><div class="card"><h3 class="title">${icon('pen','section-icon')} ${en?'Free production':'إنتاج حر'} — Pré-A1</h3>
+ <p><strong>${esc(en?t.titleEn:t.titleAr)}</strong></p><p dir="ltr" lang="fr">${esc(t.promptFr)}</p>
+ <p class="muted">${esc(en?t.promptEn:t.promptAr)}</p>
+ ${t.phrases.map(x=>`<p dir="ltr" lang="fr">${esc(x[0])} ${speakBtn(x[0])}<br><span class="muted" dir="${en?'ltr':'rtl'}">${esc(en?x[2]:x[1])}</span></p>`).join('')}
+ <textarea id="prea1Prod450" rows="4" maxlength="2000" aria-label="${en?'Your free production':'إنتاجك الحر'}" placeholder="Écris ici…"></textarea>
+ <ul>${(en?t.checkEn:t.checkAr).map(x=>`<li>${esc(x)}</li>`).join('')}</ul>
+ <p class="muted">${en?'Saved on your device. Guided self-check, not human correction.':'بيتحفظ على جهازك. تقييم ذاتي موجه، مش تصحيح بشري.'}</p></div></section>`}
+function wirePrea1Prod450(){const ta=$('#prea1Prod450');if(!ta)return;
+ const key='prea1-prod450';ta.value=(state.writing[key]||{}).text||'';
+ ta.oninput=()=>{state.writing[key]={text:ta.value.slice(0,2000),checks:[],xpDone:true};save()}}
+
 function viewLevel(lv){const L=D[lv];if(!L)return view404();
  const first=L.units.find(u=>!state.done[lv+'-'+u.id]);
  const m=LEVEL_META[lv],pc=levelProgress(lv),doneN=L.units.filter(u=>state.done[lv+'-'+u.id]).length;
@@ -1609,6 +1642,7 @@ function viewLevel(lv){const L=D[lv];if(!L)return view404();
   <p class="lh-progress-note">تقدمك ${pc}% — خلّصت ${doneN} من 12 وحدة</p>
  </section>
  ${gateHTML}
+ ${daily450HTML(lv)}
  <section class="block lvl-organised" aria-label="أقسام مستوى ${lv}">
   <h3 class="title">${icon('layers','section-icon')} وحدات ${lv} منظمة</h3>
   <p class="muted">كل حاجة لوحدها: الوحدات بالترتيب، وبعدين الكلمات لوحدها، والقواعد لوحدها، والصوتيات لوحدها، والنصوص لوحدها.</p>
@@ -1644,7 +1678,7 @@ function viewLevel(lv){const L=D[lv];if(!L)return view404();
  <section class="block"><h3 class="title">${icon('globe','section-icon')} تعبيرات وثقافة — مستوى ${lv}</h3>
  <p class="muted">32 تعبيرًا اصطلاحيًا و16 تعبير عامية وسجلات كلام و8 ملاحظات ثقافية عن فرنسا والعالم الناطق بالفرنساوي، كلها بصوتها المولّد وعلى قد مستواك.</p>
  <p><a class="btn" href="#/culture/${lv}">افتح تعبيرات وثقافة ${lv}</a></p></section>`;
- wireCertificate(main)}
+ wireCertificate(main);wireDaily450()}
 function extraSectionHTML(lv,u){
  const raw=(window.MF_EXTRA||{})[lv+'-'+u.id];
  if(!raw)return'';
@@ -2165,7 +2199,7 @@ const listeningDocExercises=(lv,docs)=>rebalanceLongest(window.MF78F
 const readingDocExercises=(lv,docs,perDoc)=>rebalanceLongest(window.MF78F
  ?MF78F.readingDocExercises(lv,docs,perDoc)
  :Array.from({length:docs*perDoc},()=>readingExercise(lv)));
-const examBank=lv=>{const b=(window.MF_EXAM78||{})[lv];if(!b)return null;const p=(window.MF_PROD448||{})[lv];if(!p)return b;return{...b,writing:[...(b.writing||[]),...(p.writing||[])],oral:[...(b.oral||[]),...(p.oral||[])]}};
+const examBank=lv=>{const b=(window.MF_EXAM78||{})[lv];if(!b)return null;const p=(window.MF_PROD448||{})[lv],p450=(window.MF_PROD450||{})[lv];if(!p&&!p450)return b;return{...b,writing:[...(b.writing||[]),...((p||{}).writing||[]),...((p450||{}).writing||[])],oral:[...(b.oral||[]),...((p||{}).oral||[]),...((p450||{}).oral||[])]}};
 const writingPromptHTML=(lv,pr)=>window.MF78F?MF78F.writingPromptHTML(lv,pr):'';
 const oralHTML=(lv,pr)=>window.MF78F?MF78F.oralHTML(lv,pr):'';
 const wireWordTarget=(a,b,lo,hi)=>{if(window.MF78F)MF78F.wireWordTarget(a,b,lo,hi)};
@@ -2880,7 +2914,7 @@ function viewExams(lv,kind,p){
   secCtl.finishAll()}}
 
 /* ===== Dictionary/search: ALL vocab + phrases + idioms/slang/culture =====
-   Covers every word (core + deep = 11408), unit phrases (deep + extra),
+   Covers every word (core + deep = 11552), unit phrases (deep + extra),
    192 culture idioms, 96 slang/register items and 48 culture notes
    (Stage 80). Accent-insensitive French, normalized Arabic. */
 const foldFr=v=>String(v??'').toLowerCase().replace(/[’‘`]/g,"'")
@@ -5888,7 +5922,7 @@ function renderHours110(lv){lv=LEVELS.includes(lv)?lv:'A1';
 const decQ=a=>{try{return decodeURIComponent(a||'')}catch(e){return a||''}};
 function viewAbout(){main.innerHTML=`<div class="card narrow-card"><h2 class="title">عن Mafrench-Online</h2>
  <p>Mafrench-Online موقع مجاني بالكامل لتعليم الفرنسية للناطقين بالعربية: يبدأ بمستوى تمهيدي Pré-A1 من 10 وحدات (حروف ونطق وأرقام وتحية وتعارف، مبني على وصف Pre-A1 في Companion Volume 2020 ومش واحد من مستويات CEFR الستة)، وبعده المستويات الستة A1 إلى C2 وفق الإطار الأوروبي المرجعي CEFR.</p>
- <p>10 وحدات تمهيدية Pré-A1 و72 وحدة في المستويات الستة، 10831 مدخلًا فريدًا بأساسه بصوت فرنسي مولّد آليًا واضح (مش تسجيلات بشرية)، قواعد مشروحة بالعربي، حوارات وقراءة وكتابة وتحدث، تمارين بتصحيح فوري، ومكتبة 480 نص، وامتحانات محاكاة على نمط DELF وDALF.</p>
+ <p>10 وحدات تمهيدية Pré-A1 و72 وحدة في المستويات الستة، 10975 مدخلًا فريدًا بأساسه بصوت فرنسي مولّد آليًا واضح (مش تسجيلات بشرية)، قواعد مشروحة بالعربي، حوارات وقراءة وكتابة وتحدث، تمارين بتصحيح فوري، ومكتبة 480 نص، وامتحانات محاكاة على نمط DELF وDALF.</p>
  <h3 class="title">مستويات CEFR: هتقدر تعمل إيه؟</h3>
  <ul><li><strong>A1:</strong> تعرّف بنفسك وتسأل وتجاوب عن معلومات بسيطة لو اللي قدامك بيتكلم ببطء.</li>
  <li><strong>A2:</strong> تتعامل في مواقف يومية بسيطة: شراء، عيلة، شغل، وصف مكانك.</li>
@@ -6552,8 +6586,8 @@ function viewCurricula(gid,unit){
      :[['target','20 سؤال'],['check','تصحيح بعد التسليم'],
       ...(state.tests[`curr-${gid}-exam${t}`]!=null?[['check','أحسن نتيجة: '+state.tests[`curr-${gid}-exam${t}`]+'%']]:[])],tu.length,en?(tu.length===2?'The two units of the term':tu.length+' units of the term'):(tu.length===2?'وحدتا الترم':tu.length+' وحدات الترم'),'',
      `<a class="btn gold" href="#/curricula/${gid}/exam${t}">${en?'Start the exam':'ابدأ الامتحان'}</a>`,en?(tu.length===2?'2 units':tu.length+' units'):(tu.length===2?'وحدتان':tu.length+' وحدات')]):t===1?(en?'<div class="card"><strong>Term 1: there is officially no French</strong><p class="muted">In the Azhar Baccalaureate \u20662026/2027\u2069, the second language is taught in Term 2 only, so start with the Term 2 units below.</p></div>':'<div class="card"><strong>الترم الأول: مفيش فرنساوي رسميًا</strong><p class="muted">في البكالوريا الأزهرية \u20662026/2027\u2069 اللغة التانية بتتدرس في الترم الثاني فقط، فابدأ من وحدات الترم الثاني تحت.</p></div>'):(en?'<div class="card"><strong>Term 2: its official book is not covered here yet</strong><p class="muted">The Mafrench-Online units in this grade cover the official Term 1 book only, so finish them and take their exam; the Term 2 book will be added when it is available.</p></div>':'<div class="card"><strong>الترم الثاني: كتابه الرسمي لسه مش مغطى هنا</strong><p class="muted">وحدات Mafrench-Online في الصف ده بتغطي كتاب الترم الأول الرسمي بس، فخلّصها وامتحنها، وكتاب الترم الثاني هيتضاف لما يبقى متاح.</p></div>')}</div>`}).join('')}
-   ${[[418,window.MF_CURRICULA418],[419,window.MF_CURRICULA419],[444,window.MF_CURRICULA444],[448,window.MF_CURRICULA448]].map(([n,all])=>{const x=(all||{})[gid];if(!x)return'';const en=siteLang==='en',why=q=>en?(q.explainEn||enM(q.explainAr)):q.explainAr,opts=q=>en?q.options.map(enM):q.options;const qs=[...x.listening.questions.map(q=>({q:esc(q.qFr),options:opts(q),answer:q.answer,why:why(q)})),...x.exam.map(q=>({q:esc(q.qFr),options:opts(q),answer:q.answer,why:why(q)}))];return `<section class="block"><h3 class="title">${icon('headphones','section-icon')} ${en?'Extra practice: listening, writing and exam':'تدريب إضافي: استماع وكتابة وامتحان'}</h3><div class="card"><strong>${esc(en?(x.titleEn||enM(x.titleAr)):x.titleAr)}</strong><p class="muted">${esc(en?(x.focusEn||enM(x.focusAr)):x.focusAr)}</p><p>${esc(en?(x.listening.instructionEn||enM(x.listening.instructionAr)):x.listening.instructionAr)}</p>${x.listening.dialogue.map(d=>`<p dir="ltr"><strong>${esc(d[0])}:</strong> ${esc(d[1])} ${speakBtn(d[1])}</p><p class="muted">${esc(en?(d[3]||enM(d[2])):d[2])}</p>`).join('')}</div><div id="curr${n}Quiz">${qs.map((q,i)=>exerciseHTML(q,i)).join('')}</div><div class="card"><h3>${icon('pen','section-icon')} ${esc(en?(x.writing.titleEn||enM(x.writing.titleAr)):x.writing.titleAr)}</h3><p dir="ltr">${esc(x.writing.promptFr)}</p><p class="muted">${esc(en?(x.writing.promptEn||enM(x.writing.promptAr)):x.writing.promptAr)} (${x.writing.words[0]}–${x.writing.words[1]} ${en?'words':'كلمة'})</p><ul>${(en?(x.writing.pointsEn||x.writing.pointsAr.map(enM)):x.writing.pointsAr).map(v=>`<li>${esc(v)}</li>`).join('')}</ul><p dir="ltr">${x.writing.startersFr.map(esc).join(' · ')}</p></div></section>`}).join('')}
-   <p class="lib-prevnext"><a class="btn gold" href="#/curricula/${gid}/exam">${en?'Full-grade exam →':'امتحان الصف الكامل ←'}</a>${state.tests[`curr-${gid}-exam`]!=null?` <span class="pill">${icon('check')} ${en?'Best score':'أحسن نتيجة'}: ${state.tests[`curr-${gid}-exam`]}%</span>`:''}</p></section>`;for(const [n,all] of [[418,window.MF_CURRICULA418],[419,window.MF_CURRICULA419],[444,window.MF_CURRICULA444],[448,window.MF_CURRICULA448]]){const x=(all||{})[gid],box=$('#curr'+n+'Quiz');if(x&&box){const qs=[...x.listening.questions,...x.exam].map(q=>({q:esc(q.qFr),options:en?q.options.map(enM):q.options,answer:q.answer,why:en?(q.explainEn||enM(q.explainAr)):q.explainAr}));wireExercises(box,qs,(c,t)=>{bestTest(`curr-${gid}-extra${n}`,Math.round(c/t*100));save()})}}animateIn();return}
+   ${[[418,window.MF_CURRICULA418],[419,window.MF_CURRICULA419],[444,window.MF_CURRICULA444],[448,window.MF_CURRICULA448],[450,window.MF_CURRICULA450]].map(([n,all])=>{const x=(all||{})[gid];if(!x)return'';const en=siteLang==='en',why=q=>en?(q.explainEn||enM(q.explainAr)):q.explainAr,opts=q=>en?q.options.map(enM):q.options;const qs=[...x.listening.questions.map(q=>({q:esc(q.qFr),options:opts(q),answer:q.answer,why:why(q)})),...x.exam.map(q=>({q:esc(q.qFr),options:opts(q),answer:q.answer,why:why(q)}))];return `<section class="block"><h3 class="title">${icon('headphones','section-icon')} ${en?'Extra practice: listening, writing and exam':'تدريب إضافي: استماع وكتابة وامتحان'}</h3><div class="card"><strong>${esc(en?(x.titleEn||enM(x.titleAr)):x.titleAr)}</strong><p class="muted">${esc(en?(x.focusEn||enM(x.focusAr)):x.focusAr)}</p><p>${esc(en?(x.listening.instructionEn||enM(x.listening.instructionAr)):x.listening.instructionAr)}</p>${x.listening.dialogue.map(d=>`<p dir="ltr"><strong>${esc(d[0])}:</strong> ${esc(d[1])} ${speakBtn(d[1])}</p><p class="muted">${esc(en?(d[3]||enM(d[2])):d[2])}</p>`).join('')}</div><div id="curr${n}Quiz">${qs.map((q,i)=>exerciseHTML(q,i)).join('')}</div><div class="card"><h3>${icon('pen','section-icon')} ${esc(en?(x.writing.titleEn||enM(x.writing.titleAr)):x.writing.titleAr)}</h3><p dir="ltr">${esc(x.writing.promptFr)}</p><p class="muted">${esc(en?(x.writing.promptEn||enM(x.writing.promptAr)):x.writing.promptAr)} (${x.writing.words[0]}–${x.writing.words[1]} ${en?'words':'كلمة'})</p><ul>${(en?(x.writing.pointsEn||x.writing.pointsAr.map(enM)):x.writing.pointsAr).map(v=>`<li>${esc(v)}</li>`).join('')}</ul><p dir="ltr">${x.writing.startersFr.map(esc).join(' · ')}</p></div></section>`}).join('')}
+   <p class="lib-prevnext"><a class="btn gold" href="#/curricula/${gid}/exam">${en?'Full-grade exam →':'امتحان الصف الكامل ←'}</a>${state.tests[`curr-${gid}-exam`]!=null?` <span class="pill">${icon('check')} ${en?'Best score':'أحسن نتيجة'}: ${state.tests[`curr-${gid}-exam`]}%</span>`:''}</p></section>`;for(const [n,all] of [[418,window.MF_CURRICULA418],[419,window.MF_CURRICULA419],[444,window.MF_CURRICULA444],[448,window.MF_CURRICULA448],[450,window.MF_CURRICULA450]]){const x=(all||{})[gid],box=$('#curr'+n+'Quiz');if(x&&box){const qs=[...x.listening.questions,...x.exam].map(q=>({q:esc(q.qFr),options:en?q.options.map(enM):q.options,answer:q.answer,why:en?(q.explainEn||enM(q.explainAr)):q.explainAr}));wireExercises(box,qs,(c,t)=>{bestTest(`curr-${gid}-extra${n}`,Math.round(c/t*100));save()})}}animateIn();return}
  const tracks=[...new Set(data.map(g=>g.track))],en=currEn();
  main.innerHTML=`<section class="lib-home reveal">
    <img src="assets/photos/study.webp" srcset="assets/photos/study-480.webp 480w, assets/photos/study-sm.webp 800w, assets/photos/study.webp 1600w" sizes="(max-width:820px) 100vw,(min-width:1240px) 597px,55vw" alt="${en?'A student studying':'طالب يذاكر'}" width="1600" height="1202" fetchpriority="high" decoding="async">
@@ -6680,12 +6714,12 @@ function router(){
   :['grammar','placement'].includes(page)?LEVELS:[];
  if(coreNeed.some(lv=>!coreReady(lv))){const hash=location.hash;
   main.innerHTML=SKEL('بنجهّز المحتوى… ثواني وهيظهر كامل.');
-  Promise.all([...coreNeed.map(loadCore),...((page==='exam'||(page==='exams'&&b))&&LEVELS.includes(a)?['deep'+a,'rc','rc448','exam78','prod448'].map(loadLazy):[])]).then(oks=>{if(location.hash!==hash)return;
+  Promise.all([...coreNeed.map(loadCore),...((page==='exam'||(page==='exams'&&b))&&LEVELS.includes(a)?['deep'+a,'rc','rc448','docs450','level450','exam78','prod448'].map(loadLazy):[])]).then(oks=>{if(location.hash!==hash)return;
    if(oks.every(Boolean))router();
    else{main.innerHTML=LOAD_FAIL;
     const rb=$('#loadRetry');if(rb)rb.onclick=()=>router()}});
   applyExplainMode(main);return}
- const gateNeed=page==='cafe'?['cafe','cafeCourses']:page==='placement'?[...LEVELS.map(l=>'deep'+l),'rc','rc448','exam78','prod448']:(page==='exam'||(page==='exams'&&b))&&LEVELS.includes(a)?['deep'+a,'rc','exam78']:page==='grammar'?['foundA','foundB','foundC','gram75']:[];
+ const gateNeed=page==='cafe'?['cafe','cafeCourses']:page==='placement'?[...LEVELS.map(l=>'deep'+l),'rc','rc448','docs450','level450','exam78','prod448']:(page==='exam'||(page==='exams'&&b))&&LEVELS.includes(a)?['deep'+a,'rc','docs450','level450','exam78']:page==='grammar'?['foundA','foundB','foundC','gram75']:[];
  if(gateNeed.length&&gateNeed.some(n=>!lazyReady(n))){const hash=location.hash;
   main.innerHTML=SKEL('بنجهّز المحتوى كامل… ثواني.');
   Promise.all(gateNeed.map(loadLazy)).then(oks=>{if(location.hash!==hash)return;
@@ -6728,7 +6762,7 @@ function router(){
  /* conv209 is NOT a lesson need: the writing corrector lazy-loads
     it on demand, and including it re-rendered (wiping answers)
     when it landed after the sections were already complete. */
- const need=page==='prea1'?['prea1']:page==='curricula'?['curricula','curr418','curr419','curr444','curr448']:page==='lesson'&&LEVELS.includes(a)?['extra','rc','rc448','tasks84','deep'+a]:page==='culture'?['culture','slang']:page==='library'?['libA','libB','libC','libX','lib31a','lib31b','lib51','lib73','lib110','lib403','lib405','lib418','lib419']:page==='practice'?['practice']:page==='plan'?['hours110']:page==='foundation'?[{A1:'foundA',A2:'foundA',B1:'foundB',B2:'foundB',C1:'foundC',C2:'foundC'}[a]||'foundA','gram75']:page==='grammar'?['foundA','foundB','foundC','gram75']:page==='placement'?[...LEVELS.map(l=>'deep'+l),'rc','exam78']:(page==='exam'||(page==='exams'&&b))&&LEVELS.includes(a)?['deep'+a,'rc','exam78']:[];
+ const need=page==='prea1'?['prea1','level450']:page==='level'&&LEVELS.includes(a)?['level450']:page==='curricula'?['curricula','curr418','curr419','curr444','curr448','curr450']:page==='lesson'&&LEVELS.includes(a)?['extra','rc','rc448','tasks84','deep'+a,'level450']:page==='culture'?['culture','slang']:page==='library'?['libA','libB','libC','libX','lib31a','lib31b','lib51','lib73','lib110','lib403','lib405','lib418','lib419']:page==='practice'?['practice']:page==='plan'?['hours110']:page==='foundation'?[{A1:'foundA',A2:'foundA',B1:'foundB',B2:'foundB',C1:'foundC',C2:'foundC'}[a]||'foundA','gram75']:page==='grammar'?['foundA','foundB','foundC','gram75']:page==='placement'?[...LEVELS.map(l=>'deep'+l),'rc','docs450','level450','exam78']:(page==='exam'||(page==='exams'&&b))&&LEVELS.includes(a)?['deep'+a,'rc','docs450','level450','exam78']:[];
  merge448();
  if(page==='lesson'&&need.every(lazyReady)&&window._mfLessonPending==='#/lesson/'+a+'/'+b)
   window._mfLessonPending='';
@@ -7172,6 +7206,7 @@ function viewPreA1(){const us=prea1Units();
   <p><a class="btn gold" href="#/prea1/exam">الامتحان النهائي للمستوى التمهيدي</a>
   ${exam>=70?'<a class="btn" href="#/level/A1">جاهز؟ ادخل A1</a>':''}</p>
  </section>
+ ${prea1Prod450HTML()}
  <section class="block lvl-organised" aria-label="وحدات المستوى التمهيدي">
   <h3 class="title">${icon('layers','section-icon')} الوحدات بالترتيب</h3>
   ${us.map((m,mi)=>`<details class="lvl-sec" style="--c:#b8860b"${mi===0?' open':''}>
@@ -7182,7 +7217,7 @@ function viewPreA1(){const us=prea1Units();
     <span class="lvl-row-main"><strong>${esc(l.ar||'')}</strong><small><span class="fr" lang="fr">${esc(l.fr||'')}</span>${d?` · نتيجتك ${d}%`:''}</small></span>
     <a class="btn small lvl-enter" href="#/prea1/${mi+1}/${li+1}" aria-label="دخول درس ${esc(l.ar||'')}">دخول</a></div></li>`}).join('')}</ol>
   </details>`).join('')}
- </section>`}
+ </section>`;wirePrea1Prod450()}
 
 /* Interactive practice: listen-choose, match, arrange letters,
    write what you hear — immediate feedback with the reason. */

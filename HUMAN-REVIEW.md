@@ -231,3 +231,6 @@ plus English branches for composed curricula template sentences in
 `js/app.js`. Automated checks: every visible curricula string
 (3,051) translates with no Arabic left; browser crawl of all
 curricula routes in English/Arabic. No Arabic content changed.
+
+## Stage 450 (2027-01-01)
+- New original content, not yet human-reviewed: B1 +144 vocabulary entries, C1/C2 dialogue extensions (+24 lines each), one listening + one reading exam document per level A1-C2, 36 reading-comprehension questions A1-B1, one writing + one oral prompt per level, 6 Pre-A1 free-production tasks, daily speaking-minute topics (7 per level), Egyptian curricula extra packs for grades p4-p6/m1-m3. Audio is synthetic Piper siwis (female), not human. Writing/speaking remain guided self-assessment, not human correction.
