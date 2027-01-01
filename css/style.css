@@ -2792,3 +2792,7 @@ html[lang=en] .pron-sound-tip{direction:ltr;text-align:start}
  background:color-mix(in srgb,var(--blue) 22%,var(--surface))!important}
 .level-card.is-pressed,.tool.is-pressed,.lib-book.is-pressed{transform:scale(.985)!important}
 @media(prefers-reduced-motion:reduce){.is-pressed{transform:none!important}}
+
+/* Stage464: logo keeps its real 44/50 aspect (checker aspect fix) */
+.brand-mark,.topbar .brand-mark{height:auto;aspect-ratio:44/50}
+.modal-logo{height:auto;aspect-ratio:72/82}
