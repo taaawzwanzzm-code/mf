@@ -29,8 +29,7 @@ window.MF_CONV419=[
  {id:"cinema419",level:"A1",title:"دعوة للسينما",titleEn:"Inviting a friend to the cinema",goal:"ادعي صاحبك للسينما واتفقوا على مكان المقابلة",goalEn:"Invite a friend to the cinema and agree where to meet",turns:[
   {p:"Salut ! Tu es libre samedi soir ?",ar:"أهلًا! انت فاضي السبت بالليل؟",en:"Hi! Are you free on Saturday evening?",
    opts:["Je suis libre tous les matins en semaine.","Samedi est mon jour préféré de la semaine.","Oui, je suis libre samedi soir. Pourquoi ?"],ok:2,
-   acc:[["oui"],["libre","samedi|soir"]],
-   rej:[/\bpas libre\b/],
+   acc:[["oui"],["libre","samedi|soir"],["non","travaille|occupe"],["pas","libre"],["desole","travaille|occupe"]],
    why:"Libre = فاضي/متاح، وTu es libre… ? = انت فاضي؟",whyEn:"Libre means free/available; Tu es libre… ? asks 'Are you free?'"},
   {p:"On va au cinéma ? Il y a un film français à vingt heures.",ar:"نروح السينما؟ فيه فيلم فرنساوي الساعة تمانية بالليل.",en:"Shall we go to the cinema? There is a French film at eight p.m.",
    opts:["Le cinéma est près de chez moi.","Oui, avec plaisir ! J'aime les films français.","Je vais au cinéma avec ma sœur d'habitude."],ok:1,
@@ -113,7 +112,7 @@ window.MF_CONV419=[
    why:"Le ticket de caisse = إيصال الكاشير، وencore = لسه.",whyEn:"Le ticket de caisse is the receipt; encore here means 'still'."},
   {p:"On peut vous les échanger contre une autre paire, ou vous rembourser.",ar:"نقدر نبدّلهالك بواحدة تانية، أو نرجّعلك فلوسك.",en:"We can exchange them for another pair, or refund you.",
    opts:["Je préfère garder ces écouteurs en panne.","Une autre paire est dans la vitrine du magasin.","Je préfère un échange, si vous avez le même modèle."],ok:2,
-   acc:[["prefere","echang~"],["echange","modele|meme|prefere"],["remboursement|rembourser"],["echanger"]],
+   acc:[["prefere","echang~"],["echange","modele|meme|prefere"],["remboursement|rembourser"],["echanger"],["prefere","rembours~"],["rembourse"]],
    why:"Échanger = يبدّل، وrembourser = يرجّع الفلوس، وle modèle = الموديل.",whyEn:"Échanger means 'to exchange'; rembourser means 'to refund'; le modèle is the model."},
   {p:"Voici la nouvelle paire. Désolé pour le dérangement.",ar:"اتفضل الجديدة. آسف على الإزعاج.",en:"Here is the new pair. Sorry for the inconvenience.",
    opts:["Merci, ce n'est pas grave. Bonne journée !","La nouvelle paire est plus chère que l'autre.","Je dérange mes voisins avec ma musique le soir."],ok:0,

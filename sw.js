@@ -1,7 +1,7 @@
-const CACHE='mf-cache-444';
+const CACHE='mf-cache-445';
 const ASSETS='mf-assets-v1'; 
 const MEDIA='mf-media-v2'; 
-const CORE=['index.html' ,'css/style.min.css?v=444','js/app.min.js?v=444','js/boot-head.js?v=444','js/boot-auth.js?v=444','js/boot-route.js?v=444','data/meta.js?v=444','assets/logo-mf-book-xs.png?v=444','assets/photos/welcome-eiffel-mobile.webp','app-manifest.webmanifest?v=444'] ;
+const CORE=['index.html' ,'css/style.min.css?v=445','js/app.min.js?v=445','js/boot-head.js?v=445','js/boot-auth.js?v=445','js/boot-route.js?v=445','data/meta.js?v=445','assets/logo-mf-book-xs.png?v=445','assets/photos/welcome-eiffel-mobile.webp','app-manifest.webmanifest?v=445'] ;
 self.addEventListener('install',e=>{e.waitUntil(caches.open(CACHE).then(async c=>{
  const critical=CORE.filter(u=>/^(index\.html|css\/style\.min\.css|js\/(app\.min|boot-head|boot-route)\.js|data\/meta\.js)/.test(u));
  const assets=await caches.open(ASSETS);

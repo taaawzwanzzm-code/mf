@@ -1,5 +1,5 @@
 'use strict';
-const MF_BUILD=444;
+const MF_BUILD=445;
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 {const b=$('#buildNumber');if(b)b.textContent='رقم النسخة · Build '+MF_BUILD}
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -796,7 +796,7 @@ let _audioNorm=null,_audioNormSize=0;
    since Stage442, 0.35s gap after each line) to free
    Cloudflare file slots; originals backed up outside the site.
    Durations below are the exact clip lengths in unit/line order. */
-const DIALOGUE_DUR={A1:[2.206,2.577,3.274,1.997,1.591,3.367,1.881,1.149,2.45,2.752,1.834,1.753,3.077,3.065,2.635,2.647,1.672,2.682,1.405,2.183,1.8,2.229,1.892,2.786,2.426,2.345,1.126,2.624,2.659,3.379,2.531,2.229,2.101,2.473,1.765,1.73,1.834,2.798,3.262,2.717,2.299,1.533,1.254,2.485,2.09,2.02,1.451,2.218,2.566,2.276,3.204,1.649,2.914,3.053,2.914,3.878,2.961,2.786,2.357,3.39,2.032,3.425,2.728,4.133,1.707,3.297,2.206,2.833,2.438,2.426,2.241,2.972,2.972,2.334,2.949,2.868,3.715,1.974,2.682,3.297,3.344,2.647,2.566,1.265,2.403,2.879,3.587,3.541,2.844,1.846,1.335,3.065,1.474,2.879,1.556,3.309],A2:[3.146,2.496,3.088,3.727,3.425,3.204,2.856,2.961,2.972,1.602,3.32,2.218,2.543,3.738,2.415,2.752,2.682,4.11,2.136,2.473,2.09,4.017,1.765,3.808,3.274,4.156,4.272,3.39,1.765,2.856,2.531,3.46,3.82,3.332,4.412,4.122,1.985,4.54,1.637,3.982,2.171,3.831,2.125,2.635,2.148,3.796,3.379,2.868,3.065,4.423,2.74,4.667,1.904,4.389,1.463,4.226,3.704,4.992,2.45,6.06,5.457,5.886,2.09,4.946,3.262,3.692,3.483,4.319,3.68,4.818,3.228,4.47,3.831,4.621,2.067,5.619,3.135,3.843,3.344,4.679,2.798,3.82,5.654,4.528,3.796,4.586,3.564,4.69,3.379,3.878,4.667,3.332,3.843,4.284,4.284,3.901],B1:[2.995,4.505,3.68,2.148,3.541,5.201,3.866,3.437,1.869,2.949,2.694,3.135,3.518,3.042,3.611,4.249,3.297,2.67,2.589,3.355,2.589,3.053,2.554,3.622,3.529,2.995,3.495,3.518,2.078,3.657,4.911,4.516,2.984,3.146,2.856,3.541,2.218,3.344,3.146,3.553,3.007,1.73,2.752,4.156,1.765,3.506,4.04,4.098,2.972,2.403,3.553,3.448,3.286,3.611,3.901,3.529,2.299,2.844,2.798,4.098,2.972,4.841,2.961,3.75,2.624,3.982,3.889,3.46,3.413,3.39,3.901,4.133,2.856,3.135,1.718,3.738,2.891,3.32,3.251,3.193,2.995,3.866,2.067,2.694,3.146,3.808,2.067,2.833,3.146,3.564,4.238,2.334,3.135,3.158,3.738,2.914],B2:[2.45,3.947,4.133,3.704,4.214,4.133,3.379,4.69,3.46,3.239,3.762,3.181,3.738,4.203,3.39,3.262,2.902,3.947,2.81,3.17,5.236,3.367,4.865,4.145,2.392,3.553,1.927,3.831,3.204,3.262,3.599,3.808,2.926,3.634,3.251,3.715,4.04,3.704,3.437,3.39,2.426,4.145,2.601,3.982,4.238,3.402,3.634,4.598,3.657,5.074,4.214,4.226,4.83,2.844,5.108,4.412,4.226,3.913,3.541,2.798,3.866,3.379,3.622,4.168,4.656,4.679,3.46,4.772,3.727,4.11,4.331,4.377,2.972,4.168,5.306,3.483,3.924,5.248,3.971,4.423,4.586,4.481,3.611,4.969,4.203,4.296,4.911,5.016,4.679,3.982,3.855,5.271,4.435,3.901,4.923,4.331],C1:[2.752,4.087,3.065,3.971,3.332,3.529,3.146,4.853,4.586,4.528,3.239,3.367,3.17,2.055,4.435,3.692,3.622,3.564,2.868,3.843,3.123,3.773,1.95,3.193,3.019,4.087,2.717,3.796,3.448,4.203,3.123,2.926,3.529,4.156,4.389,3.994,4.191,3.007,2.856,3.065,4.203,4.412,3.889,3.994,3.947,3.332,3.506,3.901,3.332,4.423,4.307,4.853,5.039,3.297,4.969,2.833,3.344,4.458,4.714,3.994,4.69,4.714,5.178,3.553,4.481,5.387,4.249,4.946,5.457,4.923,4.017,4.087,3.007,4.551,3.204,5.143,4.087,4.063,2.961,4.145,3.913,3.82,4.969,4.191,3.518,4.818,4.261,4.725,2.798,5.364,3.506,4.934,3.065,5.039,4.54,5.526],C2:[4.563,4.272,3.971,4.296,4.214,4.168,4.435,3.193,5.573,4.714,3.808,4.481,2.728,3.204,3.413,2.995,4.505,4.226,3.495,3.564,3.135,3.901,3.657,3.68,4.18,4.435,3.251,3.483,3.1,5.166,3.483,3.437,4.481,3.587,3.889,3.831,3.529,2.81,3.599,4.493,3.274,3.564,3.437,3.959,3.17,3.518,3.796,4.481,3.959,4.551,3.843,3.669,4.272,4.574,3.506,3.913,3.042,3.738,3.808,3.019,3.495,3.39,3.994,4.122,4.156,3.831,3.309,4.122,4.296,4.354,3.831,4.632,3.796,3.553,3.251,3.053,3.715,4.052,4.296,5.19,4.783,3.576,4.667,3.32,3.599,4.272,3.17,4.516,3.077,3.355,3.587,3.506,3.738,3.611,4.005,4.365]};
+const DIALOGUE_DUR={A1:[2.879,1.974,2.902,2.368,1.591,3.367,1.881,1.149,2.45,2.752,1.834,1.753,3.077,3.065,2.635,2.647,1.672,2.682,1.405,2.183,1.8,2.229,1.892,2.786,2.426,2.345,1.126,2.624,2.659,3.379,2.531,2.229,2.101,2.473,1.765,1.73,1.834,2.798,3.262,2.717,2.299,1.533,1.254,2.485,2.09,2.02,1.451,2.218,2.566,2.276,3.204,1.649,2.914,3.053,2.914,3.878,2.961,2.786,2.357,3.39,2.032,3.425,2.728,4.133,1.707,3.297,2.206,2.833,2.438,2.426,2.241,2.972,2.972,2.334,2.949,2.868,3.715,1.974,2.682,3.297,3.344,2.647,2.566,1.265,2.403,2.879,3.587,3.541,2.844,1.846,1.335,3.065,1.474,2.879,1.556,3.309],A2:[3.146,2.496,3.088,3.727,3.425,3.204,2.856,2.961,2.972,1.602,3.32,2.218,2.543,3.738,2.415,2.752,2.682,4.11,2.136,2.473,2.09,4.017,1.765,3.808,3.274,4.156,4.272,3.39,1.765,2.856,2.531,3.46,3.82,3.332,4.412,4.122,1.985,4.54,1.637,3.982,2.171,3.831,2.125,2.635,2.148,3.796,3.379,2.868,3.065,4.423,2.74,4.667,1.904,4.389,1.463,4.226,3.704,4.992,2.45,6.06,5.457,5.886,2.09,4.946,3.262,3.692,3.483,4.319,3.68,4.818,3.228,4.47,3.831,4.621,2.067,5.619,3.135,3.843,3.344,4.679,2.798,3.82,5.654,4.528,3.796,4.586,3.564,4.69,3.379,3.878,4.667,3.332,3.843,4.284,4.284,3.901],B1:[2.995,4.505,3.68,2.148,3.541,5.201,3.866,3.437,1.869,2.949,2.694,3.135,3.518,3.042,3.611,4.249,3.297,2.67,2.589,3.355,2.589,3.053,2.554,3.622,3.529,2.995,3.495,3.518,2.078,3.657,4.911,4.516,2.984,3.146,2.856,3.541,2.218,3.344,3.146,3.553,3.007,1.73,2.752,4.156,1.765,3.506,4.04,4.098,2.972,2.403,3.553,3.448,3.286,3.611,3.901,3.529,2.299,2.844,2.798,4.098,2.972,4.841,2.961,3.75,2.624,3.982,3.889,3.46,3.413,3.39,3.901,4.133,2.856,3.135,1.718,3.738,2.891,3.32,3.251,3.193,2.995,3.866,2.067,2.694,3.146,3.808,2.067,2.833,3.146,3.564,4.238,2.334,3.135,3.158,3.738,2.914],B2:[2.45,3.947,4.133,3.704,4.214,4.133,3.379,4.69,3.46,3.239,3.762,3.181,3.738,4.203,3.39,3.262,2.902,3.947,2.81,3.17,5.236,3.367,4.865,4.145,2.392,3.553,1.927,3.831,3.204,3.262,3.599,3.808,2.926,3.634,3.251,3.715,4.04,3.704,3.437,3.39,2.426,4.145,2.601,3.982,4.238,3.402,3.634,4.598,3.657,5.074,4.214,4.226,4.83,2.844,5.108,4.412,4.226,3.913,3.541,2.798,3.866,3.379,3.622,4.168,4.656,4.679,3.46,4.772,3.727,4.11,4.331,4.377,2.972,4.168,5.306,3.483,3.924,5.248,3.971,4.423,4.586,4.481,3.611,4.969,4.203,4.296,4.911,5.016,4.679,3.982,3.855,5.271,4.435,3.901,4.923,4.331],C1:[2.752,4.087,3.065,3.971,3.332,3.529,3.146,4.853,4.586,4.528,3.239,3.367,3.17,2.055,4.435,3.692,3.622,3.564,2.868,3.843,3.123,3.773,1.95,3.193,3.019,4.087,2.717,3.796,3.448,4.203,3.123,2.926,3.529,4.156,4.389,3.994,4.191,3.007,2.856,3.065,4.203,4.412,3.889,3.994,3.947,3.332,3.506,3.901,3.332,4.423,4.307,4.853,5.039,3.297,4.969,2.833,3.344,4.458,4.714,3.994,4.69,4.714,5.178,3.553,4.481,5.387,4.249,4.946,5.457,4.923,4.017,4.087,3.007,4.551,3.204,5.143,4.087,4.063,2.961,4.145,3.913,3.82,4.969,4.191,3.518,4.818,4.261,4.725,2.798,5.364,3.506,4.934,3.065,5.039,4.54,5.526],C2:[4.563,4.272,3.971,4.296,4.214,4.168,4.435,3.193,5.573,4.714,3.808,4.481,2.728,3.204,3.413,2.995,4.505,4.226,3.495,3.564,3.135,3.901,3.657,3.68,4.18,4.435,3.251,3.483,3.1,5.166,3.483,3.437,4.481,3.587,3.889,3.831,3.529,2.81,3.599,4.493,3.274,3.564,3.437,3.959,3.17,3.518,3.796,4.481,3.959,4.551,3.843,3.669,4.272,4.574,3.506,3.913,3.042,3.738,3.808,3.019,3.495,3.39,3.994,4.122,4.156,3.831,3.309,4.122,4.296,4.354,3.831,4.632,3.796,3.553,3.251,3.053,3.715,4.052,4.296,5.19,4.783,3.576,4.667,3.32,3.599,4.272,3.17,4.516,3.077,3.355,3.587,3.506,3.738,3.611,4.005,4.365]};
 function dialogueAudio(lv,unit,line){
  /* Stage442 speed: dialogue sprites split per unit (~150-280KB
     instead of ~2MB per level) so fetch+decode on tap is fast. */
@@ -4118,7 +4118,7 @@ function pronDigitWords(w){
 const PRON_CONTRACT={esque:['est','ce','que'],ilya:['il','y','a'],
  jsuis:['je','suis'],quess:['qu','est','ce'],chais:['je','sais'],
  silvousplait:['s','il','vous','plait'],jmappelle:['je','m','appelle'],
- keske:['qu','est','ce','que'],kes:['qu','est','ce']};
+ keske:['qu','est','ce','que'],kes:['qu','est','ce'],chuis:['je','suis']};
 /* Stage444 owner report: written abbreviations were scored as their
    letters (M. Dupont heard correctly as "monsieur dupont" scored
    58%) — expand them to the spoken form on both sides. */
@@ -4126,21 +4126,25 @@ const pronExpandAbbr=x=>String(x||'')
  .replace(/\bMM\.\s*/g,'messieurs ').replace(/\bMmes\.?\s+/g,'mesdames ')
  .replace(/\bMme\.?\s+/g,'madame ').replace(/\bMlle\.?\s+/g,'mademoiselle ')
  .replace(/\bM\.\s+/g,'monsieur ').replace(/\bDr\.?\s+/g,'docteur ')
- .replace(/\bPr\.?\s+/g,'professeur ').replace(/\betc\./gi,'etcetera')
+ .replace(/\bPr\.?\s+/g,'professeur ').replace(/\betc\./gi,'et cetera').replace(/\bkm\b/gi,'kilomètres').replace(/\bkg\b/gi,'kilos').replace(/\bCV\b/g,'cé vé').replace(/\bUSB\b/g,'u esse bé').replace(/\bADN\b/g,'a dé enne').replace(/\bCNRS\b/g,'cé enne erre esse').replace(/\bRH\b/g,'erre ache').replace(/\bONU\b/g,'o enne u')
  .replace(/\bn[°º]\s*/gi,'numéro ');
-const pronWords=x=>pronNorm(pronExpandAbbr(x).replace(/aujourd['’]hui/gi,'aujourdhui')
+const pronClockMinus=x=>String(x||'')
+ .replace(/\b(une|deux|trois|quatre|cinq|six|sept|huit|neuf|dix|onze|douze|\d{1,2})\s+heures?\s+moins\s+(le quart|vingt-cinq|vingt|dix|cinq)\b/gi,(m,h,q)=>{const H={une:1,deux:2,trois:3,quatre:4,cinq:5,six:6,sept:7,huit:8,neuf:9,dix:10,onze:11,douze:12};const hh=(H[h.toLowerCase()]??+h)-1;const mm={'le quart':45,'vingt-cinq':35,vingt:40,dix:50,cinq:55}[q.toLowerCase()];return (hh<0?hh+12:hh)+'h'+mm});
+const pronWords=x=>pronNorm(pronClockMinus(pronExpandAbbr(x)).replace(/aujourd['’]hui/gi,'aujourdhui')
+  .replace(/\bseptante\b/gi,'soixante-dix').replace(/\bhuitante\b/gi,'quatre-vingts').replace(/\bnonante\b/gi,'quatre-vingt-dix')
+  .replace(/\b(euh|ben|bah)\b/gi,' ')
   /* Stage297: recognizer writes 7h30/12h30 for sept heures et demie /
      midi et demi — canonicalise spoken clock phrases to match. */
   .replace(/\b(midi|minuit)( et demi)?\b/gi,(m,h,d)=>(h.toLowerCase()=='midi'?'douze':'zéro')+' heures'+(d?' trente':''))
-  .replace(/(\b\w+ heures) et (demie?|quart)\b/gi,(m,h,q)=>h+' '+(q[0]=='d'?'trente':'quinze'))
+  .replace(/(\b\w+ heures?) et (demie?|quart)\b/gi,(m,h,q)=>h+' '+(q[0]=='d'?'trente':'quinze'))
   .replace(/\b1 (?=jan|fév|mar|avr|mai|juin|juil|aoû|sep|oct|nov|déc)/gi,'premier ')
   .replace(/(\d+),(\d+)\s*(?:€|euros?\b)/gi,'$1 euros $2') /* 2,50 € = deux euros cinquante */
   .replace(/(\d)[.,](\d)/g,'$1 virgule $2') /* 38,5 = trente-huit virgule cinq */
   .replace(/%/g,' pour cent ').replace(/€/g,' euros '))
- .replace(/([a-z])(\d)/g,'$1 $2') /* B2 = b deux */
+ .replace(/(\d)h(?=\d|\b)/g,'$1§').replace(/([a-z])(\d)/g,'$1 $2') /* B2 = b deux; 8h30 stays one token */
  .split(' ').filter(Boolean)
  .flatMap(w=>w.split("'").filter(Boolean))
- .flatMap(w=>PRON_CONTRACT[w]||[w]).flatMap(pronDigitWords);
+ .flatMap(w=>PRON_CONTRACT[w]||[w.replace('§','h')]).flatMap(pronDigitWords);
 /* Target tokens with their original spelling kept for display and
    sound feedback: pronWords strips accents, so the result used to
    show "ecole fermee" and teach the /ə/ of "ecole" instead of the
@@ -4151,11 +4155,14 @@ function pronTokens(x){const out=[];
     heard transcript does in pronWords — tokenising first turned
     "sept heures et demie" into sept/heures/et/demie while a heard
     "7h30" became sept/heures/trente, scoring a correct reply 44%. */
- x=pronExpandAbbr(x)
+ x=pronClockMinus(pronExpandAbbr(x))
+  .replace(/\bseptante\b/gi,'soixante-dix').replace(/\bhuitante\b/gi,'quatre-vingts').replace(/\bnonante\b/gi,'quatre-vingt-dix')
   .replace(/\b(midi|minuit)\s+et\s+demi\b/gi,(m,h)=>h.toLowerCase()==='midi'?'douze heures trente':'zéro heures trente')
   .replace(/\b(midi|minuit)\b/gi,h=>h.toLowerCase()==='midi'?'douze heures':'zéro heures')
-  .replace(/(\b\w+\s+heures)\s+et\s+(demie?|quart)\b/gi,(m,h,q)=>h+(q[0]==='d'?' trente':' quinze'));
- const parts=String(x||'').match(/\d+(?:[.,]\d+)?|[%€]|[A-Za-zÀ-ÿœŒæÆ0-9]+(?:['’-][A-Za-zÀ-ÿœŒæÆ0-9]+)*/g)||[];
+  .replace(/(\b\w+\s+heures?)\s+et\s+(demie?|quart)\b/gi,(m,h,q)=>h+(q[0]==='d'?' trente':' quinze'))
+  .replace(/\b1 (?=jan|fév|mar|avr|mai|juin|juil|aoû|sep|oct|nov|déc)/gi,'premier ')
+  .replace(/(\d+),(\d+)\s*(?:€|euros?\b)/gi,'$1 euros $2');
+ const parts=String(x||'').match(/\d+(?:[.,]\d+)?\s*[%€]|\d+(?:er|re|e|eme|h\d{0,2})\b|\d+(?:[.,]\d+)?|[%€]|[A-Za-zÀ-ÿœŒæÆ0-9]+(?:['’-][A-Za-zÀ-ÿœŒæÆ0-9]+)*/g)||[];
  for(const p of parts){
   const subs=p.split(/(?<=['’-])/).filter(Boolean);
   for(const sub of subs)pronWords(sub).forEach((w,i)=>out.push({w,o:i?'':sub}))}
@@ -4192,7 +4199,7 @@ const PRON_HOMO={ils:'il',elles:'elle',une:'un',as:'a',es:'est',ai:'est',et:'est
  l:'le',d:'de',n:'ne',qu:'que',c:'se',
  /* Stage444: liaison written as heard (les enfants -> "léz enfant") */
  lez:'les',dez:'des',nouz:'nous',vouz:'vous',ilz:'ils',ellez:'elles',
- mez:'mes',tez:'tes',sez:'ses',cez:'ces'};
+ mez:'mes',tez:'tes',sez:'ses',cez:'ces',foi:'fois',chant:'champ',compte:'conte',saint:'sein',cour:'cours',heures:'heure',euros:'euro',be:'b'};
 const pronCanon=w=>PRON_HOMO[w]||w;
 function pronLev(a,b){const m=a.length,n=b.length;if(!m)return n;if(!n)return m;
  let prev=Array.from({length:n+1},(_,j)=>j);
@@ -4200,14 +4207,15 @@ function pronLev(a,b){const m=a.length,n=b.length;if(!m)return n;if(!n)return m;
   for(let j=1;j<=n;j++)cur[j]=Math.min(prev[j]+1,cur[j-1]+1,prev[j-1]+(a[i-1]===b[j-1]?0:1));
   prev=cur}return prev[n]}
 function pronSim(w,sw){if(w===sw||pronCanon(w)===pronCanon(sw))return 1;
+ /* Stage445: silent final -s/-x/-z (parle/parles, heure/heures)
+    is not a pronounced difference; pronounced exceptions excluded. */
+ const pronFinal=new Set(['bus','tous','fils','sens','mars','ours','os','plus','six','dix']);
+ if(!pronFinal.has(w)&&!pronFinal.has(sw)
+  &&w.replace(/[sxz]$/,'')===sw.replace(/[sxz]$/,''))return .98;
  /* silent final letters: petit/petite-style endings heard without them */
  const strip=x=>x.replace(/(e|es|s|t|d|x|ent)+$/,'');
- if(strip(w)===strip(sw)&&strip(w).length>2){
-  /* Stage444: contents/content differ only by silent plural -s;
-     the -ent strip made one side look pronounced (88% for a
-     correct sentence). A final -s/-x after a silent ending is free. */
-  if(w.replace(/[sx]$/,'')===sw.replace(/[sx]$/,''))return .98;
-  /* Stage297: petit/petite differ by a pronounced /t/ — not free */
+ if(strip(w)===strip(sw)&&strip(w).length>2
+  &&!/(aient|ais|ait)$/.test(w)&&!/(aient|ais|ait)$/.test(sw)){
   const pc=x=>/[tdsx]$/.test(x)&&!/ent$/.test(x);return pc(w)!==pc(sw)?.82:.92}
  /* build254 audit: verb endings that sound alike — -er/-ez/-é
     (parler/parlez/parlé, accent already stripped to parle),
@@ -4218,9 +4226,9 @@ function pronSim(w,sw){if(w===sw||pronCanon(w)===pronCanon(sw))return 1;
     in plain e after accent stripping, so it never matched the
     suffix list and a correct reply scored 83%. */
  const stem=x=>x.replace(/(aient|ais|ait|er|ez|e)$/,'');
- if(stem(w)===stem(sw)&&stem(w).length>2
+ if(stem(w)===stem(sw)&&stem(w).length>=2
   &&/(aient|ais|ait|er|ez)$/.test(w)!==/(aient|ais|ait|er|ez)$/.test(sw)
-  ||stem(w)===stem(sw)&&stem(w).length>2
+  ||stem(w)===stem(sw)&&stem(w).length>=2
   &&/(aient|ais|ait|er|ez)$/.test(w)&&/(aient|ais|ait|er|ez)$/.test(sw))return .96;
  if((w+'r'===sw||sw+'r'===w)&&/e$/.test(w.length<sw.length?w:sw))return .92;
  return Math.max(0,1-pronLev(w,sw)/Math.max(w.length,sw.length))}
@@ -4506,7 +4514,7 @@ function pronScore(target,said){
      fraction of a word, not the whole word. But an empty/Arabic
      transcript (S empty) must score 0, not 14-23% of soft credit. */
   if(i<m){const soft=(softOK&&(T[i]==='ne'||T[i]==='n'
-    ||(T[i]==='il'&&['faut','fallait','faudra','y'].includes(T[i+1]))))?0.7:0;
+    ||(T[i]==='il'&&['faut','fallait','faudra','y'].includes(T[i+1]))))?0.95:0;
    go(i+1,j,cur+soft,{t:'miss',credit:soft})}
   if(j<n)go(i,j+1,cur-.25,{t:'extra'});
   /* merge/split only when the heard token is not exactly one side —

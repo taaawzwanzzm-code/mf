@@ -17,7 +17,7 @@ window.MF_CONV418=[
    why:"Un envoi recommandé = إرسال مسجل، وsimple = عادي.",whyEn:"Un envoi recommandé is registered mail; simple is standard."},
   {p:"Ça fera deux euros. Vous payez comment ?",ar:"الحساب اتنين يورو. هتدفع إزاي؟",en:"That will be two euros. How will you pay?",
    opts:["Je paie mon loyer demain matin.","La carte est sur la table de la cuisine.","Je paie par carte, merci."],ok:2,
-   acc:[["paie|paye|regle~","carte|especes"],["carte","plait|merci"]],
+   acc:[["paie|paye|regle~","carte|especes"],["carte","plait|merci"],["payer","especes|carte"],["especes"]],
    rej:[/\b(ne|n) (paie|paye) pas\b/],
    why:"Payer par carte = يدفع بالكارت، وen espèces = كاش.",whyEn:"Payer par carte means to pay by card; en espèces means in cash."},
   {p:"Voici votre reçu. Bonne journée !",ar:"اتفضل الإيصال. يومك سعيد!",en:"Here is your receipt. Have a nice day!",
@@ -181,7 +181,7 @@ window.MF_CONV418=[
    why:"Définie à l'avance = محددة مقدمًا، وle praticien = الطبيب الممارس.",whyEn:"Définie à l'avance means defined beforehand; le praticien is the practitioner."},
   {p:"Faut-il informer le patient de l'usage de ces outils ?",ar:"لازم نبلّغ المريض باستخدام الأدوات دي؟",en:"Should the patient be informed about the use of these tools?",
    opts:["Non, le patient ne doit jamais rien savoir.","Le patient attend dans la salle d'attente.","Oui, par transparence, sans pour autant l'inquiéter inutilement."],ok:2,
-   acc:[["transparence"],["informer","patient"],["oui","transparence|informer|consentement"],["consentement"]],
+   acc:[["transparence"],["informer","patient"],["oui","transparence|informer|consentement"],["consentement"],["patient","inform~"],["oui","patient"]],
    why:"Par transparence = من باب الشفافية، وsans pour autant = من غير ما يعني ده إن.",whyEn:"Par transparence means for transparency's sake; sans pour autant means 'without thereby'."}]},
  {id:"diplomatie418",level:"C2",title:"مفاوضة دبلوماسية",titleEn:"A diplomatic negotiation",goal:"عبّر عن تحفظات وافتح باب تسوية بدقة ولباقة",goalEn:"State reservations while opening the door to a compromise, precisely and tactfully",turns:[
   {p:"Votre délégation maintient-elle ses réserves sur l'article quatre ?",ar:"وفدكم لسه متمسك بتحفظاته على المادة الرابعة؟",en:"Does your delegation maintain its reservations on article four?",
