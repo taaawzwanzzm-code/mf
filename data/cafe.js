@@ -1,5 +1,5 @@
 /* Stage431: قهوة فرنساوي strict catalogue, lazy-loaded only on #/cafe.
-   540 videos, Pierre + Lucas only: real male teachers speaking solo
+   534 videos, Pierre + Lucas only: real male teachers speaking solo
    indoors. Every title AND description was screened: no music credits,
    no women/guests/interviews, no vlogs/street/public places, no
    alcohol/dating/festivals/swearing/memes/games/comics. 112 long
@@ -62,7 +62,6 @@ window.MF_CAFE_VIDEOS=[
 ["ilIzSaO3I0g", "قصة مع Pierre: Raconter une Histoire en Français à la 1re Personne", "Raconter une Histoire en Français à la 1re Personne — Pierre", "story", "B1–B2"],
 ["O-fXet9cXFk", "بودكاست طويل مع Pierre: Présentation de la chaine (version 2)", "Présentation de la chaine (version 2) — Pierre", "pod", "B1–B2"],
 ["50wuiuvRBcQ", "بودكاست طويل مع Pierre: Subjunctive in French: conjugation", "Subjunctive in French: conjugation — Pierre", "pod", "B1–B2"],
-["IwzMvRI5YX4", "بودكاست طويل مع Pierre: Learn French: The song «Mistral Gagnant« explained", "Learn French: The song «Mistral Gagnant« explained — Pierre", "pod", "B1–B2"],
 ["eiQy8_4ulrw", "بودكاست طويل مع Pierre: Learn French with short stories: Barbe Bleue", "Learn French with short stories: Barbe Bleue — Pierre", "pod", "B1–B2"],
 ["O5SoboXsBGQ", "قصة مع Pierre: Short story in French with the transcript: Robinson Crusoe", "Short story in French with the transcript: Robinson Crusoe — Pierre", "story", "B1–B2"],
 ["1JjPxH-Cca4", "بودكاست طويل مع Pierre: How to learn French?", "How to learn French? — Pierre", "pod", "B1–B2"],
@@ -222,7 +221,6 @@ window.MF_CAFE_VIDEOS=[
 ["S22cA3NuUrQ", "عبارات وشرح مع Pierre: Writing in French: 8 Tips to improve your French writing skills", "Writing in French: 8 Tips to improve your French writing skills — Pierre", "phrase", "A2–B1"],
 ["OHX6ar-rNGc", "عبارات وشرح مع Pierre: Pour, Pour que, afin de, afin que in French: expressing purpose in French", "Pour, Pour que, afin de, afin que in French: expressing purpose in French — Pierre", "phrase", "A2–B1"],
 ["ZV8U856rM30", "عبارات وشرح مع Pierre: FRENCH RELATIVE PRONOUNS: Qui, Que, Dont, Où...", "FRENCH RELATIVE PRONOUNS: Qui, Que, Dont, Où... — Pierre", "phrase", "A2–B1"],
-["OJPt7Fa10rQ", "عبارات وشرح مع Pierre: FRENCH LOVE NICKNAMES: how to call your lover in French", "FRENCH LOVE NICKNAMES: how to call your lover in French — Pierre", "phrase", "A2–B1"],
 ["qE6ruGR8jjY", "عبارات وشرح مع Pierre: LIEU, ENDROIT or PLACE in French: the differences | French Vocabulary", "LIEU, ENDROIT or PLACE in French: the differences | French Vocabulary — Pierre", "phrase", "A2–B1"],
 ["hOl8AIJZ6F8", "عبارات وشرح مع Pierre: French pronunciation: 3 mistakes you must avoid!", "French pronunciation: 3 mistakes you must avoid! — Pierre", "phrase", "A2–B1"],
 ["4kAfhr-ZWfY", "عبارات وشرح مع Pierre: On and Under, Above and Below in French | Au-dessus, au-dessous...", "On and Under, Above and Below in French | Au-dessus, au-dessous... — Pierre", "phrase", "A2–B1"],
@@ -320,7 +318,6 @@ window.MF_CAFE_VIDEOS=[
 ["6F9Cdvkl4c0", "بودكاست طويل مع Lucas: faire 🧩 - ONE WORD INPUT #130", "faire 🧩 - ONE WORD INPUT #130 — Lucas", "pod", "B1–B2"],
 ["lgiMmi3qy2w", "بودكاست طويل مع Lucas: barrage 💧 - ONE WORD INPUT #126", "barrage 💧 - ONE WORD INPUT #126 — Lucas", "pod", "B1–B2"],
 ["3s34B4NGHN0", "بودكاست طويل مع Lucas: De la pluie et du beau temps... B2 #6", "De la pluie et du beau temps... B2 #6 — Lucas", "pod", "B2"],
-["zoWsDjRG1CQ", "بودكاست طويل مع Lucas: George Michael - Fastlove (LE DÉBRIEFING)", "George Michael - Fastlove (LE DÉBRIEFING) — Lucas", "pod", "B1–B2"],
 ["j1F3RjKF3_Q", "بودكاست طويل مع Lucas: CHALLENGE WIKIPÉDIA - C2 #7 (fr/eng sub)", "CHALLENGE WIKIPÉDIA - C2 #7 (fr/eng sub) — Lucas", "pod", "C2"],
 ["_YEFl3Tat2E", "بودكاست طويل مع Lucas: FCI Podcast #6 - Travailler en ligne sous la neige? ❄💻- (Intermediate) (fr/engl sub)", "FCI Podcast #6 - Travailler en ligne sous la neige? ❄💻- (Intermediate) (fr/engl sub) — Lucas", "pod", "B1–B2"],
 ["1izdtaGLe5Y", "بودكاست طويل مع Lucas: FCI Podcast #5 - Improvisation sur mon balcon (et news!) - (Intermediate-Advanced)", "FCI Podcast #5 - Improvisation sur mon balcon (et news!) - (Intermediate-Advanced) — Lucas", "pod", "B2–C1"],
@@ -355,8 +352,6 @@ window.MF_CAFE_VIDEOS=[
 ["4S517nJNHe4", "بودكاست طويل مع Lucas: 1 Hour Black Screen HIGH RESOLUTION with French subtitles (although not sure they're vital here)", "1 Hour Black Screen HIGH RESOLUTION with French subtitles (although not sure they're vital here) — Lucas", "pod", "B1–B2"],
 ["6XTFruffAUk", "عبارات وشرح مع Lucas: 96,000 subscribers, more «PQ« and a French joke about a cow! 🐂", "96,000 subscribers, more «PQ« and a French joke about a cow! 🐂 — Lucas", "phrase", "B1"],
 ["gry41vc0wa0", "عبارات وشرح مع Lucas: 95,000 subscribers. More toilet paper. And a French joke about a scuba diver! 🧻🤿", "95,000 subscribers. More toilet paper. And a French joke about a scuba diver! 🧻🤿 — Lucas", "phrase", "B1"],
-["xhj2nTUARcU", "عبارات وشرح مع Lucas: Love Is Blind France Episode 3 Is HERE | Learn REAL French", "Love Is Blind France Episode 3 Is HERE | Learn REAL French — Lucas", "phrase", "B1"],
-["dOplkq20W7c", "عبارات وشرح مع Lucas: Learn REAL French with Love Is Blind France (4 FREE Episodes!)", "Learn REAL French with Love Is Blind France (4 FREE Episodes!) — Lucas", "phrase", "B1"],
 ["xqzHDkUTZPo", "عبارات وشرح مع Lucas: A French Joke, 93,000 Subscribers & More Toilet Paper 🧻", "A French Joke, 93,000 Subscribers & More Toilet Paper 🧻 — Lucas", "phrase", "B1"],
 ["5MX2724YCA8", "عبارات وشرح مع Lucas: Learn French with TOILET PAPER?! 🧻 | French Comprehensible Input", "Learn French with TOILET PAPER?! 🧻 | French Comprehensible Input — Lucas", "phrase", "B1"],
 ["p8i6y68URFk", "عبارات وشرح مع Lucas: se taire 🤐 - ONE WORD INPUT #199", "se taire 🤐 - ONE WORD INPUT #199 — Lucas", "phrase", "B1"],
@@ -519,7 +514,6 @@ window.MF_CAFE_VIDEOS=[
 ["CMCeoWoY_K4", "عبارات وشرح مع Lucas: MY NEW YOUTUBE CHANNEL (fr/en sub)", "MY NEW YOUTUBE CHANNEL (fr/en sub) — Lucas", "phrase", "B1"],
 ["YLuNXImz7Og", "عبارات وشرح مع Lucas: Les couleurs en français (suite) A1 #18", "Les couleurs en français (suite) A1 #18 — Lucas", "phrase", "A1"],
 ["qUmF3d61cuY", "عبارات وشرح مع Lucas: Les couleurs en français A1 #17", "Les couleurs en français A1 #17 — Lucas", "phrase", "A1"],
-["K_nxJGM2N3o", "عبارات وشرح مع Lucas: Aruarian Dance - Nujabes (Samurai Champloo OST)", "Aruarian Dance - Nujabes (Samurai Champloo OST) — Lucas", "phrase", "B1"],
 ["qlpB4UyPv00", "عبارات وشرح مع Lucas: Des oignons et des anecdotes C1 #6 [partie 3]", "Des oignons et des anecdotes C1 #6 [partie 3] — Lucas", "phrase", "C1"],
 ["90M5Q5tKh0E", "عبارات وشرح مع Lucas: French for Beginners «Les habitudes« A1 #16 [partie 2]", "French for Beginners «Les habitudes« A1 #16 [partie 2] — Lucas", "phrase", "A1"],
 ["r25l9L1NKqU", "عبارات وشرح مع Lucas: French for Beginners «Les habitudes« A1 #16 [partie 1]", "French for Beginners «Les habitudes« A1 #16 [partie 1] — Lucas", "phrase", "A1"],

@@ -1,5 +1,5 @@
 'use strict';
-const MF_BUILD=445;
+const MF_BUILD=446;
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 {const b=$('#buildNumber');if(b)b.textContent='رقم النسخة · Build '+MF_BUILD}
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -796,7 +796,7 @@ let _audioNorm=null,_audioNormSize=0;
    since Stage442, 0.35s gap after each line) to free
    Cloudflare file slots; originals backed up outside the site.
    Durations below are the exact clip lengths in unit/line order. */
-const DIALOGUE_DUR={A1:[2.879,1.974,2.902,2.368,1.591,3.367,1.881,1.149,2.45,2.752,1.834,1.753,3.077,3.065,2.635,2.647,1.672,2.682,1.405,2.183,1.8,2.229,1.892,2.786,2.426,2.345,1.126,2.624,2.659,3.379,2.531,2.229,2.101,2.473,1.765,1.73,1.834,2.798,3.262,2.717,2.299,1.533,1.254,2.485,2.09,2.02,1.451,2.218,2.566,2.276,3.204,1.649,2.914,3.053,2.914,3.878,2.961,2.786,2.357,3.39,2.032,3.425,2.728,4.133,1.707,3.297,2.206,2.833,2.438,2.426,2.241,2.972,2.972,2.334,2.949,2.868,3.715,1.974,2.682,3.297,3.344,2.647,2.566,1.265,2.403,2.879,3.587,3.541,2.844,1.846,1.335,3.065,1.474,2.879,1.556,3.309],A2:[3.146,2.496,3.088,3.727,3.425,3.204,2.856,2.961,2.972,1.602,3.32,2.218,2.543,3.738,2.415,2.752,2.682,4.11,2.136,2.473,2.09,4.017,1.765,3.808,3.274,4.156,4.272,3.39,1.765,2.856,2.531,3.46,3.82,3.332,4.412,4.122,1.985,4.54,1.637,3.982,2.171,3.831,2.125,2.635,2.148,3.796,3.379,2.868,3.065,4.423,2.74,4.667,1.904,4.389,1.463,4.226,3.704,4.992,2.45,6.06,5.457,5.886,2.09,4.946,3.262,3.692,3.483,4.319,3.68,4.818,3.228,4.47,3.831,4.621,2.067,5.619,3.135,3.843,3.344,4.679,2.798,3.82,5.654,4.528,3.796,4.586,3.564,4.69,3.379,3.878,4.667,3.332,3.843,4.284,4.284,3.901],B1:[2.995,4.505,3.68,2.148,3.541,5.201,3.866,3.437,1.869,2.949,2.694,3.135,3.518,3.042,3.611,4.249,3.297,2.67,2.589,3.355,2.589,3.053,2.554,3.622,3.529,2.995,3.495,3.518,2.078,3.657,4.911,4.516,2.984,3.146,2.856,3.541,2.218,3.344,3.146,3.553,3.007,1.73,2.752,4.156,1.765,3.506,4.04,4.098,2.972,2.403,3.553,3.448,3.286,3.611,3.901,3.529,2.299,2.844,2.798,4.098,2.972,4.841,2.961,3.75,2.624,3.982,3.889,3.46,3.413,3.39,3.901,4.133,2.856,3.135,1.718,3.738,2.891,3.32,3.251,3.193,2.995,3.866,2.067,2.694,3.146,3.808,2.067,2.833,3.146,3.564,4.238,2.334,3.135,3.158,3.738,2.914],B2:[2.45,3.947,4.133,3.704,4.214,4.133,3.379,4.69,3.46,3.239,3.762,3.181,3.738,4.203,3.39,3.262,2.902,3.947,2.81,3.17,5.236,3.367,4.865,4.145,2.392,3.553,1.927,3.831,3.204,3.262,3.599,3.808,2.926,3.634,3.251,3.715,4.04,3.704,3.437,3.39,2.426,4.145,2.601,3.982,4.238,3.402,3.634,4.598,3.657,5.074,4.214,4.226,4.83,2.844,5.108,4.412,4.226,3.913,3.541,2.798,3.866,3.379,3.622,4.168,4.656,4.679,3.46,4.772,3.727,4.11,4.331,4.377,2.972,4.168,5.306,3.483,3.924,5.248,3.971,4.423,4.586,4.481,3.611,4.969,4.203,4.296,4.911,5.016,4.679,3.982,3.855,5.271,4.435,3.901,4.923,4.331],C1:[2.752,4.087,3.065,3.971,3.332,3.529,3.146,4.853,4.586,4.528,3.239,3.367,3.17,2.055,4.435,3.692,3.622,3.564,2.868,3.843,3.123,3.773,1.95,3.193,3.019,4.087,2.717,3.796,3.448,4.203,3.123,2.926,3.529,4.156,4.389,3.994,4.191,3.007,2.856,3.065,4.203,4.412,3.889,3.994,3.947,3.332,3.506,3.901,3.332,4.423,4.307,4.853,5.039,3.297,4.969,2.833,3.344,4.458,4.714,3.994,4.69,4.714,5.178,3.553,4.481,5.387,4.249,4.946,5.457,4.923,4.017,4.087,3.007,4.551,3.204,5.143,4.087,4.063,2.961,4.145,3.913,3.82,4.969,4.191,3.518,4.818,4.261,4.725,2.798,5.364,3.506,4.934,3.065,5.039,4.54,5.526],C2:[4.563,4.272,3.971,4.296,4.214,4.168,4.435,3.193,5.573,4.714,3.808,4.481,2.728,3.204,3.413,2.995,4.505,4.226,3.495,3.564,3.135,3.901,3.657,3.68,4.18,4.435,3.251,3.483,3.1,5.166,3.483,3.437,4.481,3.587,3.889,3.831,3.529,2.81,3.599,4.493,3.274,3.564,3.437,3.959,3.17,3.518,3.796,4.481,3.959,4.551,3.843,3.669,4.272,4.574,3.506,3.913,3.042,3.738,3.808,3.019,3.495,3.39,3.994,4.122,4.156,3.831,3.309,4.122,4.296,4.354,3.831,4.632,3.796,3.553,3.251,3.053,3.715,4.052,4.296,5.19,4.783,3.576,4.667,3.32,3.599,4.272,3.17,4.516,3.077,3.355,3.587,3.506,3.738,3.611,4.005,4.365]};
+const DIALOGUE_DUR={A1:[1.985,3.46,1.289,1.904,1.498,2.752,3.599,2.659,2.45,2.752,1.834,1.753,3.077,3.065,2.635,2.647,1.672,2.682,1.405,2.183,1.8,2.229,1.892,2.786,2.426,2.345,1.126,2.624,2.659,3.379,2.531,2.229,2.101,2.473,1.765,1.73,1.834,2.798,3.262,2.717,2.299,1.533,1.254,2.485,2.09,2.02,1.451,2.218,2.566,2.276,3.204,1.649,2.914,3.053,2.914,3.878,2.961,2.786,2.357,3.39,2.032,3.425,2.728,4.133,1.707,3.297,2.206,2.833,2.438,2.426,2.241,2.972,2.972,2.334,2.949,2.868,3.715,1.974,2.682,3.297,3.344,2.647,2.566,1.265,2.403,2.879,3.587,3.541,2.844,1.846,1.335,3.065,1.474,2.879,1.556,3.309],A2:[3.146,2.496,3.088,3.727,3.425,3.204,2.856,2.961,2.972,1.602,3.32,2.218,2.543,3.738,2.415,2.752,2.682,4.11,2.136,2.473,2.09,4.017,1.765,3.808,3.274,4.156,4.272,3.39,1.765,2.856,2.531,3.46,3.82,3.332,4.412,4.122,1.985,4.54,1.637,3.982,2.171,3.831,2.125,2.635,2.148,3.796,3.379,2.868,3.065,4.423,2.74,4.667,1.904,4.389,1.463,4.226,3.704,4.992,2.45,6.06,5.457,5.886,2.09,4.946,3.262,3.692,3.483,4.319,3.68,4.818,3.228,4.47,3.831,4.621,2.067,5.619,3.135,3.843,3.344,4.679,2.798,3.82,5.654,4.528,3.796,4.586,3.564,4.69,3.379,3.878,4.667,3.332,3.843,4.284,4.284,3.901],B1:[2.995,4.505,3.68,2.148,3.541,5.201,3.866,3.437,1.869,2.949,2.694,3.135,3.518,3.042,3.611,4.249,3.297,2.67,2.589,3.355,2.589,3.053,2.554,3.622,3.529,2.995,3.495,3.518,2.078,3.657,4.911,4.516,2.984,3.146,2.856,3.541,2.218,3.344,3.146,3.553,3.007,1.73,2.752,4.156,1.765,3.506,4.04,4.098,2.972,2.403,3.553,3.448,3.286,3.611,3.901,3.529,2.299,2.844,2.798,4.098,2.972,4.841,2.961,3.75,2.624,3.982,3.889,3.46,3.413,3.39,3.901,4.133,2.856,3.135,1.718,3.738,2.891,3.32,3.251,3.193,2.995,3.866,2.067,2.694,3.146,3.808,2.067,2.833,3.146,3.564,4.238,2.334,3.135,3.158,3.738,2.914],B2:[2.45,3.947,4.133,3.704,4.214,4.133,3.379,4.69,3.46,3.239,3.762,3.181,3.738,4.203,3.39,3.262,2.902,3.947,2.81,3.17,5.236,3.367,4.865,4.145,2.392,3.553,1.927,3.831,3.204,3.262,3.599,3.808,2.926,3.634,3.251,3.715,4.04,3.704,3.437,3.39,2.426,4.145,2.601,3.982,4.238,3.402,3.634,4.598,3.657,5.074,4.214,4.226,4.83,2.844,5.108,4.412,4.226,3.913,3.541,2.798,3.866,3.379,3.622,4.168,4.656,4.679,3.46,4.772,3.727,4.11,4.331,4.377,2.972,4.168,5.306,3.483,3.924,5.248,3.971,4.423,4.586,4.481,3.611,4.969,4.203,4.296,4.911,5.016,4.679,3.982,3.855,5.271,4.435,3.901,4.923,4.331],C1:[2.752,4.087,3.065,3.971,3.332,3.529,3.146,4.853,4.586,4.528,3.239,3.367,3.17,2.055,4.435,3.692,3.622,3.564,2.868,3.843,3.123,3.773,1.95,3.193,3.019,4.087,2.717,3.796,3.448,4.203,3.123,2.926,3.529,4.156,4.389,3.994,4.191,3.007,2.856,3.065,4.203,4.412,3.889,3.994,3.947,3.332,3.506,3.901,3.332,4.423,4.307,4.853,5.039,3.297,4.969,2.833,3.344,4.458,4.714,3.994,4.69,4.714,5.178,3.553,4.481,5.387,4.249,4.946,5.457,4.923,4.017,4.087,3.007,4.551,3.204,5.143,4.087,4.063,2.961,4.145,3.913,3.82,4.969,4.191,3.518,4.818,4.261,4.725,2.798,5.364,3.506,4.934,3.065,5.039,4.54,5.526],C2:[4.563,4.272,3.971,4.296,4.214,4.168,4.435,3.193,5.573,4.714,3.808,4.481,2.728,3.204,3.413,2.995,4.505,4.226,3.495,3.564,3.135,3.901,3.657,3.68,4.18,4.435,3.251,3.483,3.1,5.166,3.483,3.437,4.481,3.587,3.889,3.831,3.529,2.81,3.599,4.493,3.274,3.564,3.437,3.959,3.17,3.518,3.796,4.481,3.959,4.551,3.843,3.669,4.272,4.574,3.506,3.913,3.042,3.738,3.808,3.019,3.495,3.39,3.994,4.122,4.156,3.831,3.309,4.122,4.296,4.354,3.831,4.632,3.796,3.553,3.251,3.053,3.715,4.052,4.296,5.19,4.783,3.576,4.667,3.32,3.599,4.272,3.17,4.516,3.077,3.355,3.587,3.506,3.738,3.611,4.005,4.365]};
 function dialogueAudio(lv,unit,line){
  /* Stage442 speed: dialogue sprites split per unit (~150-280KB
     instead of ~2MB per level) so fetch+decode on tap is fast. */
@@ -960,7 +960,7 @@ function playSpriteExact(file,st,en,slow,onended,onerror){
   set:v=>{if(+v===0){w._dead=true;w.ended=true;w.paused=true;
     const src=w._src;w._src=null;try{src&&src.stop()}catch(e){}}else w._off=+v||st}});
  w._start=()=>{if(w._src||w.ended||w._dead||!w._buf||!w._want)return;
-  const ctx=_spriteCtx;if(ctx.state==='suspended'){ctx.resume();setTimeout(()=>{if(!w._dead&&!w.ended&&w._want&&ctx.state==='suspended'&&!w._src)onerror&&onerror()},700)}
+  const ctx=_spriteCtx;if(ctx.state==='suspended'){ctx.resume();setTimeout(()=>{if(!w._dead&&!w.ended&&w._want&&ctx.state==='suspended'&&!w._src){w._want=false;w._dead=true;onerror&&onerror()}},700)}
   const src=ctx.createBufferSource();src.buffer=w._buf;
   src.playbackRate.value=rate;src.connect(ctx.destination);
   w._src=src;w.paused=false;w._t0=ctx.currentTime;
@@ -999,7 +999,7 @@ function speakSeq(parts,slow=false,ctl=null,full=''){cancelSR();primeSpriteCtx()
  if(!audioAllLoaded()&&!(full&&window.MF_AUDIO_MAP&&window.MF_AUDIO_MAP[full])&&parts.some(p=>!resolveAudio(p,''))){
   if(ctl&&_audioPendingCtl===ctl)return;_audioPendingCtl=ctl;setCtlLoading(ctl,true);
   const tok=++_audioPendingToken;
-  loadAudioMap(true).then(ok=>{if(tok!==_audioPendingToken)return;_audioPendingCtl=null;setCtlLoading(ctl,false);if(ok)speakSeq(parts,slow,ctl,full);else speakTTS(parts.join(' '),slow)});return}
+  loadAudioMap(true).then(ok=>{if(tok!==_audioPendingToken)return;_audioPendingCtl=null;setCtlLoading(ctl,false);if(ok)speakSeq(parts,slow,ctl,full);else{stopAudio();speakTTS(parts.join(' '),slow)}});return}
  /* Conjugation audit: 144 compound forms (passé composé of the first
     24 verbs) have a full-form recording, but the trainer always split
     them into auxiliary+participe clips, losing the liaison/prosody
@@ -1027,8 +1027,8 @@ function speak(text,slow=false,audioFile='',ctl=null){cancelSR();primeSpriteCtx(
  if(!file&&!audioFile&&!audioAllLoaded()){if(ctl&&_audioPendingCtl===ctl)return;_audioPendingCtl=ctl;setCtlLoading(ctl,true);
   const tok=++_audioPendingToken;
   loadAudioMap(!window.MF_AUDIO_MAP?false:true).then(ok=>{if(tok!==_audioPendingToken)return;
-   if(!resolveAudio(text,'')&&!audioAllLoaded()){loadAudioMap(true).then(ok2=>{if(tok!==_audioPendingToken)return;_audioPendingCtl=null;setCtlLoading(ctl,false);if(ok2)speak(text,slow,audioFile,ctl);else speakTTS(text,slow)});return}
-   _audioPendingCtl=null;setCtlLoading(ctl,false);if(ok)speak(text,slow,audioFile,ctl);else speakTTS(text,slow)});return}
+   if(!resolveAudio(text,'')&&!audioAllLoaded()){loadAudioMap(true).then(ok2=>{if(tok!==_audioPendingToken)return;_audioPendingCtl=null;setCtlLoading(ctl,false);if(ok2)speak(text,slow,audioFile,ctl);else{stopAudio();speakTTS(text,slow)}});return}
+   _audioPendingCtl=null;setCtlLoading(ctl,false);if(ok)speak(text,slow,audioFile,ctl);else{stopAudio();speakTTS(text,slow)}});return}
  if(!file){const seq=articleSeqParts(text);
   if(seq){speakSeq(seq,slow,ctl);return}
   stopAudio();speakTTS(text,slow);return}
@@ -1361,7 +1361,7 @@ function wireExercises(root,exercises,onDone,opts={}){let answered=0,correct=0,d
    if(plays>=maxPlays||!lines.length)return;
    /* round-18: claim the play before the await — a double-tap while
       the map loaded counted BOTH listens for one hearing */
-   plays++;playing=true;const my=++token;let i=0;_audioChainStop=()=>{token++;settle('وقفت الوثيقة، والمرة دي اتحسبت عليك زي الامتحان الحقيقي.')};
+   plays++;playing=true;const my=++token;let i=0;stopAudio();_audioChainStop=()=>{token++;settle('وقفت الوثيقة، والمرة دي اتحسبت عليك زي الامتحان الحقيقي.')};
    if(!docAudio.length&&!audioAllLoaded())await loadAudioMap(true);
    if(my!==token)return;
    btn.innerHTML=icon('stop')+' وقّف الوثيقة';
@@ -1369,8 +1369,9 @@ function wireExercises(root,exercises,onDone,opts={}){let answered=0,correct=0,d
    const next=()=>{if(my!==token)return;
     if(i>=lines.length){settle();return}
     const file=docAudio[i]||resolveAudio(lines[i]);
-    if(!file){i++;next();return}
-    playFile(file,false,()=>{i++;setTimeout(next,350)},()=>{i++;next()})};
+    if(!file){speakTTS(lines[i],false);i++;setTimeout(next,Math.max(1800,lines[i-1].length*90));return}
+    playFile(file,false,()=>{i++;setTimeout(next,350)},
+     ()=>{if(my!==token)return;speakTTS(lines[i],false);i++;setTimeout(next,Math.max(1800,lines[i-1].length*90))})};
    next()}});
  const results=new Array(exercises.length).fill(null);
  const maybeDone=()=>{if(!done&&answered===exercises.length){done=true;onDone&&onDone(correct,exercises.length,results)}};
@@ -3943,7 +3944,7 @@ function viewConjugation(){const verbs=Object.keys(VERBS);let tense='present';
  onRouteCleanup(()=>{playTok++;playing=false});
  const playAll=async(forms,parts)=>{
   if(playing){stopChain();return}
-  const tok=++playTok;playing=true;setAllBtn();_audioChainStop=()=>{playTok++;playing=false;setAllBtn();markRow(-1)};
+  const tok=++playTok;playing=true;setAllBtn();stopAudio();_audioChainStop=()=>{playTok++;playing=false;setAllBtn();markRow(-1)};
   if(!audioAllLoaded())await loadAudioMap(true);
   if(tok!==playTok||location.hash!=='#/conjugation')return;
   const step=i=>{
@@ -5883,7 +5884,7 @@ function viewCredits(){main.innerHTML=`<div class="card narrow-card credits-card
  <tr><td>خط Playfair Display (الشهادة)</td><td>Google Fonts</td><td>SIL Open Font License</td></tr>
  <tr><td>خط Cairo</td><td>Google Fonts</td><td>SIL Open Font License</td></tr>
  <tr><td>خطا Fraunces وInter</td><td>Google Fonts</td><td>SIL Open Font License</td></tr>
- <tr><td>فيديوهات قهوة فرنساوي</td><td>YouTube — فيديوهات مختارة من قنوات تعليم فرنسية، بتشتغل بالمشغل الرسمي المدمج youtube-nocookie</td><td>حقوقها لأصحاب القنوات</td></tr>
+ <tr><td>فيديوهات قهوة فرنساوي</td><td>YouTube — فيديوهات مختارة من قنوات تعليم فرنسية، بتشتغل بالمشغل الرسمي المدمج youtube.com/embed</td><td>حقوقها لأصحاب القنوات</td></tr>
  <tr><td>صور باريس والمكتبة والمذاكرة</td><td>Unsplash (images.unsplash.com) — صور حقيقية لمصورين مستقلين</td><td>Unsplash License (استخدام مجاني)</td></tr>
  <tr><td>حركة بطاقة الترحيب</td><td>نمط Hero Settle / FadeInUp من قوالب Animate.css الجاهزة، متكيّف مع ألوان الموقع من غير نسخ مكتبة</td><td>MIT (النمط)</td></tr>
  <tr><td>الشعار والأيقونات</td><td>شعار أصلي للموقع، وأيقونات SVG مرسومة للموقع</td><td>أصلي</td></tr>
@@ -7537,21 +7538,43 @@ function viewCafeCourse(id){
   _cafeQT=setTimeout(()=>{const q=val.trim().toLowerCase();
   current=c.lessons.map((l,i)=>[l,i]).filter(([l])=>!q||l[1].toLowerCase().includes(q));shown=12;render()},140)})}
 function wireCafePlayer(en){
+ /* Stage446: while a video plays, its card title/description hide
+    below the player; they return when playback ends, the user
+    closes the player, or another video starts. */
+ const restore=w=>{const card=w.closest('.cafe-card');
+  if(card)card.classList.remove('cafe-playing');
+  if(w._thumb){w.replaceWith(w._thumb);try{w._thumb.focus({preventScroll:true})}catch(e){}}else w.remove()};
  const play=(id,btn)=>{if(!id||!btn)return;
   cafeWarm();
-  document.querySelectorAll('.cafe-player-wrap').forEach(w=>{if(w._thumb)w.replaceWith(w._thumb);else w.remove()});
+  document.querySelectorAll('.cafe-player-wrap').forEach(restore);
+  const card=btn.closest('.cafe-card');
+  if(card)card.classList.add('cafe-playing');
   const wrap=document.createElement('div');wrap.className='cafe-player-wrap';wrap._thumb=btn;
   const thumb=btn.querySelector('img');
   if(thumb){const bg=thumb.cloneNode();bg.className='cafe-player-bg';bg.removeAttribute('loading');wrap.append(bg)}
   const spin=document.createElement('span');spin.className='cafe-spin';spin.setAttribute('aria-hidden','true');wrap.append(spin);
+  const close=document.createElement('button');close.type='button';close.className='cafe-close';
+  close.setAttribute('aria-label',siteLang==='en'?'Close video':'اقفل الفيديو');close.textContent='✕';
+  close.addEventListener('click',()=>restore(wrap));wrap.append(close);
   const fr=document.createElement('iframe');
   fr.title=btn.getAttribute('aria-label')||'';
   fr.allow='accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share; fullscreen';
   fr.allowFullscreen=true;fr.referrerPolicy='strict-origin-when-cross-origin';fr.className='cafe-inline';fr.loading='eager';fr.fetchPriority='high';
-  fr.addEventListener('load',()=>wrap.classList.add('ready'),{once:true});
-  fr.src='https://www.youtube.com/embed/'+id+'?autoplay=1&playsinline=1&rel=0&hl='+(en?'en':'ar')+'&origin='+encodeURIComponent(location.origin);
-  wrap.append(fr);btn.replaceWith(wrap);wrap.scrollIntoView({behavior:'auto',block:'nearest'})};
- const el=main;if(!el)return;
+  fr.addEventListener('load',()=>{wrap.classList.add('ready');
+   try{fr.contentWindow.postMessage(JSON.stringify({event:'listening',id:id}),'https://www.youtube.com')}catch(e){}},{once:true});
+  fr.src='https://www.youtube.com/embed/'+id+'?autoplay=1&playsinline=1&rel=0&enablejsapi=1&hl='+(siteLang==='en'?'en':'ar')+'&origin='+encodeURIComponent(location.origin);
+  wrap.append(fr);btn.replaceWith(wrap);wrap.scrollIntoView({behavior:'auto',block:'nearest'});try{close.focus({preventScroll:true})}catch(e){}};
+ if(!wireCafePlayer._endedWired){wireCafePlayer._endedWired=true;
+  window.addEventListener('message',e=>{
+   if(e.origin!=='https://www.youtube.com')return;
+   let d=e.data;try{if(typeof d==='string')d=JSON.parse(d)}catch(err){return}
+   const state=d&&(d.info&&typeof d.info==='object'?d.info.playerState:d.info);
+   if(d&&d.event==='onStateChange'&&state===0)
+    document.querySelectorAll('.cafe-player-wrap').forEach(w=>{
+     const card=w.closest('.cafe-card');
+     if(card)card.classList.remove('cafe-playing');
+     if(w._thumb)w.replaceWith(w._thumb);else w.remove()})})}
+ const el=main;if(!el||wireCafePlayer._wired)return;wireCafePlayer._wired=true;
  el.addEventListener('pointerover',cafeWarm,{passive:true});
  el.addEventListener('pointerdown',cafeWarm,{passive:true});
  el.addEventListener('focusin',cafeWarm);
@@ -7569,7 +7592,7 @@ function viewCafe(cat,level){
  main.innerHTML=`<section class="cafe-hero">
   <p class="cafe-eyebrow">${icon('coffee')} ${en?'French Coffee':'قهوة فرنساوي'}</p>
   <h2>${en?'Watch and listen inside Mafrench':'اتفرج واسمع من جوه Mafrench'}</h2>
-  <p>${en?'540 videos organised by level and category, including 105 long podcasts of 15+ minutes, plus ordered courses explained in English that appear only in English mode. All male teachers speaking solo on camera, strictly selected without music or women. Tap any card and it plays in its place; speed and fullscreen are in the player settings gear, without leaving the site.':'540 فيديو مرتبين حسب المستوى والتصنيف، منهم 105 بودكاست طويل 15 دقيقة فأكثر، وكورسات مرتبة شرحها بالعربي بتظهر بس والموقع عربي، من التمهيدي لحد B2 بالتدريج. كلهم مدرسين رجالة بيتكلموا لوحدهم قدام الكاميرا ومختارين بفحص صارم من غير موسيقى ولا نساء. دوس على أي كارت وهيشتغل في مكانه، والسرعة والتكبير من ترس إعدادات المشغل نفسه، من غير ما تخرج من الموقع.'}</p>
+  <p>${en?'534 videos organised by level and category, including 103 long podcasts of 15+ minutes, plus ordered courses explained in English that appear only in English mode. All male teachers speaking solo on camera, strictly selected without music or women. Tap any card and it plays in its place; speed and fullscreen are in the player settings gear, without leaving the site.':'534 فيديو مرتبين حسب المستوى والتصنيف، منهم 103 بودكاست طويل 15 دقيقة فأكثر، وكورسات مرتبة شرحها بالعربي بتظهر بس والموقع عربي، من التمهيدي لحد B2 بالتدريج. كلهم مدرسين رجالة بيتكلموا لوحدهم قدام الكاميرا ومختارين بفحص صارم من غير موسيقى ولا نساء. دوس على أي كارت وهيشتغل في مكانه، والسرعة والتكبير من ترس إعدادات المشغل نفسه، من غير ما تخرج من الموقع.'}</p>
   <p class="cafe-count">${cafeVideos().length} ${en?'videos':'فيديو'} · A1–C2 · ${cafeCourses().filter(c=>c.lang===(en?'en':'ar')).reduce((n,c)=>n+c.lessons.length,0)} ${en?'English course lessons':'درس كورسات بالعربي'} · ${en?'100% real people':'100% أشخاص حقيقية'}</p></section>
  ${(()=>{const cs=cafeCourses().filter(c=>c.lang===(en?'en':'ar')&&cafeCourseLevelMatch(c,lv));
    return cs.length?`<h3 class="cafe-level">${icon('layers')} ${en?'Ordered courses in English':'كورسات مرتبة بالعربي'} <span>${cs.length} ${en?'courses':'قائمة'}</span></h3><section class="cafe-grid cafe-courses">${cs.map((c,i)=>cafeCourseCard(c,en,i)).join('')}</section>`:''})()}
@@ -7644,7 +7667,7 @@ function viewHome(){const done=Object.keys(state.done).length;
   <div class="lib-home-in">
    <h2 class="lib-hero-eyebrow">${icon('coffee')} ${enHome?'French Coffee':'قهوة فرنساوي'}</h2>
    <p class="lib-home-title">${enHome?'Podcasts and conversations to watch here':'بودكاست ومحادثات تتفرج عليها هنا'}</p>
-   <p>${enHome?'540 selected French videos, including 105 long podcasts, plus ordered courses explained in English — male teachers speaking solo, strictly screened without music or women, playing inside the site.':'540 فيديو فرنساوي مختار، منهم 105 بودكاست طويل، وكورسات مرتبة شرحها بالعربي من التمهيدي لحد B2: مدرسين رجالة بيتكلموا لوحدهم ومفحوصين بصرامة من غير موسيقى ولا نساء، وبيشتغلوا جوه الموقع.'}</p>
+   <p>${enHome?'534 selected French videos, including 103 long podcasts, plus ordered courses explained in English — male teachers speaking solo, strictly screened without music or women, playing inside the site.':'534 فيديو فرنساوي مختار، منهم 103 بودكاست طويل، وكورسات مرتبة شرحها بالعربي من التمهيدي لحد B2: مدرسين رجالة بيتكلموا لوحدهم ومفحوصين بصرامة من غير موسيقى ولا نساء، وبيشتغلوا جوه الموقع.'}</p>
    <div class="hero-cta"><a class="btn gold big" href="#/cafe">${enHome?'Enter French Coffee':'ادخل قهوة فرنساوي'}</a></div>
   </div>
  </section>

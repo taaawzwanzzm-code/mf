@@ -26,5 +26,17 @@ src = re.sub(r'var\(--(surface-2|surface|gold-bright|navy|line|blue),'
 src = src.replace('background:transparent', 'background:none')
 src = re.sub(r'#([0-9a-fA-F])\1([0-9a-fA-F])\2([0-9a-fA-F])\3\b',
              lambda m: '#' + ''.join(m.groups()).lower(), src)
+# Stage446: extra semantics-preserving shrink, calc() protected
+# (calc needs spaces around + and - and a unit on zero lengths).
+_parts = re.split(r'(calc\([^)]*\))', src)
+for _i in range(0, len(_parts), 2):
+    _p = _parts[_i]
+    _p = re.sub(r'\s*([~+])\s*', r'\1', _p)
+    _p = re.sub(r'\(\s+', '(', _p)
+    _p = re.sub(r'\s+\)', ')', _p)
+    _p = re.sub(r'(?<![\w.])0(?:px|em|rem|vw|vh|vmin|vmax)\b', '0', _p)
+    _p = re.sub(r'(?<![\w.])0\.(\d)', r'.\1', _p)
+    _parts[_i] = _p
+src = ''.join(_parts)
 pathlib.Path('css/style.min.css').write_text(src)
 print(len(src.encode()))

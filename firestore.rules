@@ -97,8 +97,16 @@ service cloud.firestore {
                .data.get('status', '') == 'approved';
       }
       function unverifiedIdentityOk() {
+        // Stage446: unverified public identity is the Google identity
+        // itself, bound to the auth token, so nobody can impersonate
+        // the developer or another student before verification.
         return request.resource.data.get('bio', '') == ''
-          && !request.resource.data.get('photo', '').matches('data:.*');
+          && !request.resource.data.get('photo', '').matches('data:.*')
+          && request.resource.data.get('name', '')
+               == request.auth.token.get('name', '')
+          && (request.resource.data.get('photo', '') == ''
+              || request.resource.data.get('photo', '')
+                   == request.auth.token.get('picture', ''));
       }
       allow create: if publicOk() && (isAdmin()
         || (isOwner(uid)
@@ -132,16 +140,29 @@ service cloud.firestore {
           && notFuture(request.resource.data.get('createdAt', 0))
           && notFuture(request.resource.data.get('approvedAt', 0));
       }
+      function verifyIdentityOk() {
+        // Stage446: request name/photo are the Google identity, and
+        // createdAt cannot be backdated to jump the review queue.
+        return request.resource.data.get('name', '')
+               == request.auth.token.get('name', '')
+          && (request.resource.data.get('photo', '') == ''
+              || request.resource.data.get('photo', '')
+                   == request.auth.token.get('picture', ''))
+          && request.resource.data.get('createdAt', 0)
+               >= request.time.toMillis() - 86400000;
+      }
       allow create: if verifyOk() && (isAdmin()
-        || (isOwner(uid)
+        || (isOwner(uid) && verifyIdentityOk()
             && request.resource.data.get('uid', '') == uid
             && request.resource.data.get('status', '') == 'pending'));
       // Round-17: owner may refresh a still-pending request only —
       // an approved request cannot be flipped back to pending
       // (rejection deletes the doc, so re-requesting still works).
       allow update: if verifyOk() && (isAdmin()
-        || (isOwner(uid)
+        || (isOwner(uid) && verifyIdentityOk()
             && resource.data.get('status', '') == 'pending'
+            && request.resource.data.get('createdAt', 0)
+                 == resource.data.get('createdAt', 0)
             && request.resource.data.get('uid', '') == uid
             && request.resource.data.get('status', '') == 'pending'));
       allow delete: if isAdmin() || isOwner(uid);

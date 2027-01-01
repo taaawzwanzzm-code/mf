@@ -865,19 +865,26 @@ function listVerifyRequests(){
 function approveVerification(uid){
   return boot().then(()=>{
     requireAdmin();
-    return FS().setDoc(publicRef(uid),{verified:true,bio:''},{merge:true}).then(()=>{
-      return FS().setDoc(verifyRef(uid),
-        {status:'approved',approvedAt:Date.now()},{merge:true});
-    }).then(()=>{toast('الحساب بقى موثّق');return true});
+    /* Stage446: one atomic batch — a half-approved account (verified
+       public doc, pending request) can no longer happen. */
+    var batch=FS().writeBatch(authMod.db);
+    batch.set(publicRef(uid),{verified:true,bio:''},{merge:true});
+    batch.set(verifyRef(uid),
+      {status:'approved',approvedAt:Date.now()},{merge:true});
+    return batch.commit().then(()=>{toast('الحساب بقى موثّق');return true});
   });
 }
 function rejectVerification(uid){
   return boot().then(()=>{
     requireAdmin();
-    /* Rules already allow admin delete on mf_verify_requests, so no
-       rules republish is needed. Deleting (not status:'rejected')
-       lets the user send a fresh request later. */
-    return FS().deleteDoc(verifyRef(uid))
+    /* Stage446: rejection also clears verified atomically, so a
+       previously half-approved account cannot stay verified after
+       its request is cancelled. Deleting the request (not
+       status:'rejected') lets the user send a fresh one later. */
+    var batch=FS().writeBatch(authMod.db);
+    batch.set(publicRef(uid),{verified:false},{merge:true});
+    batch.delete(verifyRef(uid));
+    return batch.commit()
       .then(()=>{toast('طلب التوثيق اتلغى');return true});
   });
 }

@@ -180,3 +180,43 @@ Status: [ ] human review pending for every item below. Automated checks do not r
   are ignored by the current renderer (q text is answerable without audio;
   qClean is the no-leak version for listen/write-heard), and the final exam
   draws 2 questions per unit (20 total).
+
+## Stage 446 — pre-launch audit update (2027-01-01)
+
+Status: [ ] human review pending. Nothing in this section has been
+reviewed by a qualified human French/Arabic reviewer. Automated
+checks in stage 446 (structure, counts, question simulation,
+conjugation tables, audio pitch sampling, link checks) are not human
+review and do not accredit the site with CEFR, DELF or DALF.
+
+Superseded/dead items above: the dictionary and `data/arabic-glosses.js`
+were removed at the owner's order (stages 400-403); the old 17-unit
+Pré-A1 description was replaced by the current 10 units / 30 lessons;
+the Pré-A1 app-integration debt listed above was completed in later
+stages. Do not review those dead items.
+
+Content added or changed in stages 338-446 that still needs a human
+French/Arabic reviewer before being treated as final:
+
+- [ ] Library texts and questions added in stages 403, 405, 418, 419
+  (480 texts total, A1-C2), including Arabic and English translations.
+- [ ] Conversation situations expanded to 42 (stages 418-419) and
+  their expected replies and explanations.
+- [ ] Egyptian school curricula expansions (stages 404, 417-419, 444):
+  original training material in official term order, not copied books;
+  official 2026/2027 ministry/Azhar match is NOT verified.
+- [ ] «قهوة فرنساوي» video selection (stages 422-443) and ordered
+  Arabic/English courses: titles/descriptions screened, not every
+  minute watched by a human.
+- [ ] Pré-A1 current 10 units / 30 lessons / 240 items / 90 questions
+  and its synthetic Piper siwis audio (no human listening yet).
+- [ ] Unit objectives rewritten in stage 446 for 33 units
+  (A1 6-12, A2 7-12, B1/B2/C1/C2 8-12) to match each unit's current
+  grammar, with English translations in `data/en2.js`.
+- [ ] Writing model answers below C2 are condensed structure/style
+  models, shorter than the exam word counts; labelled as such in
+  stage 446. C1/C2 readiness for a real DALF still needs a human
+  teacher/examiner.
+- [ ] All synthetic Piper siwis audio, including the regenerated
+  A1 unit 1 dialogue in stage 446: pitch-sampled automatically,
+  not human-listened clip by clip.

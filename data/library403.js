@@ -17,7 +17,7 @@ P("Un chat dans le jardin","قطة في الحديقة","A cat in the garden",
 [V("un jardin","حديقة","a garden"),V("une fleur","زهرة","a flower"),V("une balle","كرة","a ball"),V("près de","قرب","near")],
 [Q("De quelle couleur est le chat ?",["Blanc","Noir","Gris","Marron"],1,"القطة صغيرة وسوداء.","The cat is small and black."),Q("Où le chat dort-il ?",["Dans le jardin","Sur la table","Près de la porte","Sous le lit"],2,"تنام القطة قرب الباب.","The cat sleeps near the door.")])],
 conversations:[
-P("À la boulangerie","في المخبز","At the bakery",
+P("Deux pains, s'il vous plaît","رغيفين من فضلك","Two loaves, please",
 [["Bonjour, je voudrais deux pains, s'il vous plaît.","مرحبًا، أريد رغيفين من فضلك."],["Voilà. Vous voulez autre chose ? Non, merci. C'est combien ? Trois euros.","تفضل. هل تريد شيئًا آخر؟ لا، شكرًا. كم الثمن؟ ثلاثة يورو."]],
 ["Hello, I would like two loaves of bread, please.","Here you are. Would you like anything else? No, thank you. How much is it? Three euros."],
 [V("une boulangerie","مخبز","a bakery"),V("je voudrais","أريد","I would like"),V("autre chose","شيء آخر","something else"),V("combien","كم","how much")],
@@ -45,7 +45,7 @@ P("Une lettre pour grand-mère","رسالة للجدة","A letter for grandmothe
 [V("une lettre","رسالة","a letter"),V("un village","قرية","a village"),V("raconter","يحكي","to tell"),V("un conseil","نصيحة","advice")],
 [Q("Quand Lina écrit-elle à sa grand-mère ?",["Chaque samedi","Chaque dimanche","Chaque vendredi","Chaque lundi"],1,"تكتب لينا كل يوم أحد.","Lina writes every Sunday."),Q("Où Lina garde-t-elle les lettres ?",["Dans un tiroir","Dans son sac","Dans une boîte bleue","Sur son bureau"],2,"تحتفظ لينا بالرسائل في علبة زرقاء.","Lina keeps the letters in a blue box.")])],
 conversations:[
-P("Réserver une table","حجز طاولة","Booking a table",
+P("Une table pour quatre","طاولة لأربعة","A table for four",
 [["Bonsoir, je voudrais réserver une table pour quatre personnes, samedi à vingt heures.","مساء الخير، أريد حجز طاولة لأربعة أشخاص يوم السبت في الثامنة مساءً."],["Bien sûr. Près de la fenêtre ou dans la salle ? Près de la fenêtre, si c'est possible. C'est noté, à samedi !","بالتأكيد. قرب النافذة أم داخل القاعة؟ قرب النافذة إن أمكن. تم التسجيل، إلى السبت!"]],
 ["Good evening, I would like to book a table for four people on Saturday at eight in the evening.","Of course. Near the window or inside the room? Near the window, if possible. It is noted, see you on Saturday!"],
 [V("réserver","يحجز","to book"),V("une fenêtre","نافذة","a window"),V("si c'est possible","إن أمكن","if possible"),V("c'est noté","تم التسجيل","it is noted")],
@@ -62,7 +62,7 @@ P("Les marchés de quartier","أسواق الأحياء","Neighbourhood markets"
 [V("un quartier","حي","a neighbourhood"),V("frais","طازج","fresh"),V("un voisin","جار","a neighbour"),V("un vendeur","بائع","a seller")],
 [Q("Combien de matins le marché ouvre-t-il ?",["Tous les matins","Deux ou trois matins par semaine","Un matin par mois","Le soir seulement"],1,"يفتح السوق صباحين أو ثلاثة أسبوعيًا.","The market opens two or three mornings a week."),Q("Pourquoi les habitants aiment-ils le marché ?",["Pour rencontrer leurs voisins","Pour garer leur voiture","Pour travailler","Pour regarder un film"],0,"يحب السكان لقاء جيرانهم في السوق.","Residents like meeting their neighbours at the market.")])]},
 B1:{stories:[
-P("Le concours de cuisine","مسابقة الطبخ","The cooking competition",
+P("Sami et le concours de cuisine","سامي ومسابقة الطبخ","Sami and the cooking competition",
 [["Quand l'association du quartier a annoncé un concours de cuisine, Sami a hésité longtemps avant de s'inscrire. Il cuisinait bien pour sa famille, mais il n'avait jamais présenté un plat devant un jury.","عندما أعلنت جمعية الحي عن مسابقة طبخ، تردد سامي طويلًا قبل التسجيل. كان يطبخ جيدًا لعائلته، لكنه لم يقدّم طبقًا أمام لجنة تحكيم من قبل."],["Le jour du concours, son couscous aux légumes a plu à tout le monde. Il n'a pas gagné le premier prix, mais il a reçu le prix du public et, surtout, la confiance de recommencer.","يوم المسابقة، أعجب الكسكسي بالخضار الجميع. لم يفز بالجائزة الأولى، لكنه نال جائزة الجمهور، وقبل كل شيء ثقة المحاولة من جديد."]],
 ["When the neighbourhood association announced a cooking competition, Sami hesitated for a long time before signing up. He cooked well for his family, but he had never presented a dish before a jury.","On the day of the competition, his vegetable couscous pleased everyone. He did not win first prize, but he received the audience prize and, above all, the confidence to try again."],
 [V("un concours","مسابقة","a competition"),V("hésiter","يتردد","to hesitate"),V("un jury","لجنة تحكيم","a jury"),V("la confiance","الثقة","confidence")],
@@ -73,13 +73,13 @@ P("Retour au village","العودة إلى القرية","Return to the village"
 [V("l'enfance","الطفولة","childhood"),V("une librairie","مكتبة لبيع الكتب","a bookshop"),V("douter","يشك","to doubt"),V("désormais","من الآن فصاعدًا","from now on")],
 [Q("Pourquoi Nadia est-elle revenue au village ?",["Pour ouvrir une librairie","Pour vendre sa maison","Pour travailler à l'école","Pour se reposer"],0,"عادت نادية لفتح مكتبة صغيرة.","Nadia returned to open a small bookshop."),Q("Qui vient après l'école ?",["Les adultes","Les enfants","Les touristes","Les vendeurs"],1,"يأتي الأطفال بعد المدرسة.","The children come after school.")])],
 conversations:[
-P("Chez le médecin","عند الطبيب","At the doctor's",
+P("Mal à la gorge","ألم في الحلق","A sore throat",
 [["Depuis trois jours, j'ai mal à la gorge et je tousse beaucoup la nuit. Avez-vous de la fièvre ? Un peu, surtout le soir.","منذ ثلاثة أيام، حلقي يؤلمني وأسعل كثيرًا ليلًا. هل عندك حرارة؟ قليلًا، خاصة في المساء."],["Ce n'est probablement pas grave. Reposez-vous, buvez chaud et revenez si la fièvre dépasse trente-neuf degrés.","غالبًا ليس الأمر خطيرًا. استرح، اشرب شيئًا ساخنًا وعد إذا تجاوزت الحرارة تسعًا وثلاثين درجة."]],
 ["For three days, my throat has hurt and I cough a lot at night. Do you have a fever? A little, especially in the evening.","It is probably not serious. Rest, drink something warm and come back if the fever goes above thirty-nine degrees."],
 [V("la gorge","الحلق","the throat"),V("tousser","يسعل","to cough"),V("la fièvre","الحرارة / الحمى","fever"),V("dépasser","يتجاوز","to go above")],
 [Q("Depuis quand le patient tousse-t-il ?",["Depuis hier","Depuis trois jours","Depuis une semaine","Depuis un mois"],1,"يسعل المريض منذ ثلاثة أيام.","The patient has been coughing for three days."),Q("Quand doit-il revenir ?",["Si la fièvre dépasse trente-neuf degrés","Demain matin","Dans une semaine","Si la toux s'arrête"],0,"يعود إذا تجاوزت الحرارة 39 درجة.","He should return if the fever goes above 39 degrees.")])],
 readings:[
-P("Travailler à distance","العمل عن بُعد","Working remotely",
+P("Le télétravail au quotidien","العمل عن بُعد في اليومي","Remote work day to day",
 [["Le travail à distance s'est développé dans de nombreuses entreprises. Il réduit les trajets et permet parfois de mieux organiser sa journée.","تطور العمل عن بُعد في شركات كثيرة. يقلل التنقل ويسمح أحيانًا بتنظيم اليوم بشكل أفضل."],["Cependant, il demande de la discipline et peut créer un sentiment d'isolement. Beaucoup d'équipes choisissent donc un rythme mixte, entre bureau et domicile.","لكنه يتطلب انضباطًا وقد يخلق شعورًا بالعزلة. لذلك تختار فرق كثيرة إيقاعًا مختلطًا بين المكتب والبيت."]],
 ["Remote work has developed in many companies. It reduces journeys and sometimes allows people to organise their day better.","However, it requires discipline and can create a feeling of isolation. Many teams therefore choose a mixed rhythm, between office and home."],
 [V("à distance","عن بُعد","remotely"),V("un trajet","تنقل / رحلة","a journey"),V("l'isolement","العزلة","isolation"),V("mixte","مختلط","mixed")],

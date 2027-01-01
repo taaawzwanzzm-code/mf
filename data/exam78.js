@@ -255,7 +255,7 @@ const rubricHTML=(lv,kind)=>{const r=PRODUCTION_RUBRICS[lv];if(!r)return'';
  return `<details class="rubric-box"><summary>معايير التقييم الذاتي ${lv} — قيّم كل معيار: 0 لسه، 1 جزئيًا، 2 ثابت (المجموع من 10)</summary>
  <ol>${items.map(x=>`<li>${esc(x)}</li>`).join('')}</ol>
  <p class="muted">دي معايير تدريب ذاتي على نمط ${lv[0]==='C'?'DALF':'DELF'}، مش درجة مصحّح رسمي. مصحح الكتابة المجاني بيساعدك في الأخطاء الواضحة، لكنه ما بيقيّمش قوة الحجة ولا السجل ولا التفاعل الشفهي.${high?' في C1 وC2 بالذات الموقع بيدعمك ويدربك، لكنه ما بيغنيش عن معلم أو مصحح بشري يراجع كتابتك ويناقشك.':' لو هدفك امتحان رسمي، خلي معلم يراجع إنتاجك من وقت للتاني.'}</p></details>
- <details><summary>نموذج إجابة ${lv} للمقارنة — بص عليه بعد ما تخلص${lv==='C2'&&kind==='w'?' (نموذج كامل 806 كلمة)':''}</summary><p class="fr" lang="fr">${esc(model).replace(/\n/g,'<br>')}</p></details>`};
+ <details><summary>نموذج إجابة ${lv} للمقارنة — بص عليه بعد ما تخلص${kind==='w'?(lv==='C2'?' (نموذج كامل 806 كلمة)':' (نموذج مكثف للبنية والأسلوب، أقصر من طول الامتحان المطلوب)'):''}</summary><p class="fr" lang="fr">${esc(model).replace(/\n/g,'<br>')}</p></details>`};
 function writingPromptHTML(lv,p){
  return `<p><strong>${esc(p.titleAr)}</strong> <span class="pill">${p.words[0]}–${p.words[1]} كلمة</span></p>
  <p class="fr" lang="fr">${esc(p.promptFr)}</p><p class="muted">${esc(p.promptAr)}</p>

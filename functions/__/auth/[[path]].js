@@ -6,6 +6,9 @@
    never sees the firebaseapp.com address. Not a redirect (Firebase
    requires transparent forwarding). */
 export async function onRequest(context) {
+  if (!['GET', 'HEAD', 'POST', 'OPTIONS'].includes(context.request.method)) {
+    return new Response('Method not allowed', { status: 405, headers: { 'cache-control': 'no-store' } });
+  }
   const url = new URL(context.request.url);
   const target = 'https://mf-french.firebaseapp.com' + url.pathname + url.search;
   const init = {
@@ -21,6 +24,7 @@ export async function onRequest(context) {
   headers.delete('content-encoding');
   headers.delete('content-length');
   headers.set('x-robots-tag', 'noindex, nofollow');
+  headers.set('cache-control', 'no-store');
   /* Security audit: _headers does not cover Function responses, so
      carry the baseline set here too. Frame-ancestors is APPENDED as
      a second CSP (browsers intersect policies) so any upstream CSP

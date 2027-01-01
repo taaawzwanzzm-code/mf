@@ -4,28 +4,38 @@ Disallow: /__/
 
 User-agent: GPTBot
 Allow: /
+Disallow: /__/
 User-agent: OAI-SearchBot
 Allow: /
+Disallow: /__/
 User-agent: ClaudeBot
 Allow: /
+Disallow: /__/
 User-agent: PerplexityBot
 Allow: /
+Disallow: /__/
 User-agent: Google-Extended
 Allow: /
+Disallow: /__/
 
 User-agent: ChatGPT-User
 Allow: /
+Disallow: /__/
 
 User-agent: Claude-SearchBot
 Allow: /
+Disallow: /__/
 
 User-agent: Perplexity-User
 Allow: /
+Disallow: /__/
 
 User-agent: Googlebot
 Allow: /
+Disallow: /__/
 
 User-agent: Bingbot
 Allow: /
+Disallow: /__/
 
 Sitemap: https://mafrench-online.pages.dev/sitemap.xml

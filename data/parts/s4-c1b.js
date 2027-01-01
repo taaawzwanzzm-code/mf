@@ -350,7 +350,7 @@ window.MF_STAGE4=Object.assign(window.MF_STAGE4||{},{
   ]
  },
  "C1-8": {
-  "titleFr": "Civilisations et empires : le subjonctif littéraire",
+  "titleFr": "Civilisations et empires",
   "objective": "في نهاية الوحدة هتقدر تحكي عن الحضارات والإمبراطوريات والثورات بلغة تاريخية راقية، وتستخدم الـsubjonctif بصيغه الأدبية (الماضي، والناقص الأدبي) بعد روابط زي avant que وjusqu’à ce que من غير أخطاء.",
   "explain": "فخاخ مهمة: Antiquité وMoyen Âge بيبدأوا بحرف كبير لما يقصدوا العصور التاريخية، وle Moyen Âge مذكر. وcoup d’État انقلاب، وÉtat بحرف كبير لأنها الدولة ككيان. وconquête فتح/غزو، وcolonisation استعمار، وdécolonisation إنهاء الاستعمار. وsouverain ممكن تكون اسم (الحاكم/الملك) أو صفة (سيادي/أعلى). وempereur إمبراطور وempire إمبراطورية، وdynastie سلالة حاكمة مؤنثة. وrévolution مؤنثة، وindépendance مؤنثة رغم إنها بتنتهي بـence. واحذر: après que بييجي بعدها indicatif مش subjonctif، عكس avant que تمامًا.",
   "vocab": {
@@ -693,7 +693,7 @@ window.MF_STAGE4=Object.assign(window.MF_STAGE4||{},{
   ]
  },
  "C1-9": {
-  "titleFr": "Les langues du monde et le conditionnel journalistique",
+  "titleFr": "Les langues du monde",
   "objective": "في نهاية الوحدة هتقدر تناقش قضايا لغوية اجتماعية زي اللغة الأم والازدواجية اللغوية واللهجات، وتقرا الأخبار الفرنسية بوعي: تميّز بين الخبر المؤكد والخبر غير المؤكد اللي بيتصاغ بالـconditionnel الصحفي.",
   "explain": "فخاخ مهمة: langue maternelle اللغة الأم، وlangue officielle اللغة الرسمية، ومش شرط يكونوا نفس اللغة. وdialecte لهجة، وargot لغة جماعة خاصة، وregistre مستوى لغة — تلات مفاهيم مختلفة. وsyntaxe تركيب الجملة، وsémantique علم الدلالة، وphonétique علم الأصوات، وorthographe الإملاء، وponctuation علامات الترقيم. وexpression idiomatique تعبير اصطلاحي ما بيترجمش حرفيًا، وproverbe مثل شعبي. وtraduire يترجم، وtraduction الترجمة نفسها؛ وtraduire de... vers/en... واحذر: bilinguisme مذكر، وsyntaxe وsémantique وphonétique مؤنثات رغم إنهم علوم.",
   "vocab": {
@@ -1038,7 +1038,7 @@ window.MF_STAGE4=Object.assign(window.MF_STAGE4||{},{
   ]
  },
  "C1-10": {
-  "titleFr": "Créer et inventer : la mise en relief",
+  "titleFr": "Créer et inventer",
   "objective": "في نهاية الوحدة هتقدر تتكلم عن الإبداع والاختراع والابتكار بمفردات دقيقة، وتبرز عنصرًا معينًا في الجملة بتراكيب mise en relief عشان توجّه انتباه السامع للي يهمك فعلًا.",
   "explain": "فخاخ مهمة: inventer يخترع حاجة جديدة، وcréer يبدع/ينشئ (عمل فني أو شركة)، وexpérimenter يجرّب منهجيًا. وbrevet براءة اختراع مذكر، وprototype نموذج أولي مذكر. وingéniosité براعة/عبقرية عملية مؤنثة، وingénieux صفة بمعنى بارع، ومش هي ingénieur (مهندس). وavant-gardiste طليعي، وprécurseur رائد/سابق لعصره مذكر. وrenouveau تجديد/انبعاث مذكر، وrenouveler يجدّد. وconception تصميم/تصوّر، وoriginalité أصالة. وانتبه: créativité مش في قائمتنا، عندنا création وinventivité.",
   "vocab": {
@@ -1381,7 +1381,7 @@ window.MF_STAGE4=Object.assign(window.MF_STAGE4||{},{
   ]
  },
  "C1-11": {
-  "titleFr": "La précision du vocabulaire et la nominalisation",
+  "titleFr": "La précision du vocabulaire",
   "objective": "في نهاية الوحدة هتقدر توصف الأفكار والمواقف بصفات دقيقة بدل كلمات عامة، وتحوّل الأفعال والصفات لأسماء (nominalisation) عشان تكتب بأسلوب أكاديمي وإداري راقي ومختصر.",
   "explain": "فخاخ مهمة: inévitable لا مفر منه، وréticent متردد/متحفظ (مش خجول بالضرورة)، وambigu غامض يحتمل معنيين، وcohérent متماسك منطقيًا، وplausible معقول/محتمل التصديق، وfastidieux ممل ومُجهد بالتفاصيل، وméticuleux دقيق جدًا في التفاصيل، وprofond عميق، وsubtil دقيق/خفي الفروق. وcontroverse جدل/خلاف، وهي مؤنثة: une controverse. وse détériorer يتدهور، وatténuer يخفّف/يقلّل الحدة، وexamen minutieux فحص دقيق، وconsensus إجماع مذكر، وlevier رافعة/وسيلة تأثير مذكر. وانتبه لأسماء الصفات: cohérence، ambiguïté، réticence، profondeur (مش profondité)، subtilité.",
   "vocab": {
@@ -1724,7 +1724,7 @@ window.MF_STAGE4=Object.assign(window.MF_STAGE4||{},{
   ]
  },
  "C1-12": {
-  "titleFr": "La nature en danger : l’art de la concession",
+  "titleFr": "La nature en danger",
   "objective": "في نهاية الوحدة هتقدر تناقش قضايا بيئية عالمية بمفردات طبيعية دقيقة، وتستخدم تراكيب التنازل المتقدمة (concession) عشان تعترف بحجة الطرف التاني وبعدين ترد عليها بقوة وهدوء.",
   "explain": "فخاخ مهمة: falaise جرف صخري على البحر، وgrotte كهف، وgolfe خليج، وmarée مد وجزر مؤنثة، وfleuve نهر كبير بيصب في البحر (أما rivière فأصغر)، وmarais مستنقع مذكر رغم نهايته، وchute d’eau شلال. وéclair برق (الوميض)، وtonnerre رعد (الصوت)، وfoudre صاعقة (الضربة نفسها) — ثلاث كلمات لظاهرة واحدة. وarc-en-ciel قوس قزح مذكر، وbrume ضباب خفيف، وflamme لهب، وbois de chauffage حطب التدفئة. وcontinent قارة مذكر. واحذر: malgré ما بيجيش بعدها جملة، وavoir beau + مصدر مش que.",
   "vocab": {
