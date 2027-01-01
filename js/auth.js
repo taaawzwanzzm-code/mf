@@ -47,6 +47,26 @@ function currentPhoto(){
   if(publicProfile&&publicProfile.photo)return safePhoto(publicProfile.photo);
   return safePhoto((user&&user.photoURL)||'');
 }
+function serverNow(){return FS().serverTimestamp()}
+function isPermDenied(e){return !!(e&&e.code==='permission-denied')}
+function delay(ms){return new Promise(r=>{setTimeout(r,ms)})}
+/* Stage455 rate-limit transition: new writes carry a server
+   timestamp. Until the matching Firestore rules are published the
+   old rules reject that field, so fall back ONCE to the legacy
+   shape; after strict rules land the primary write succeeds and
+   the fallback is itself denied, so it cannot bypass the limit.
+   A rate-limit denial is retried after the public-doc interval
+   before any fallback, so a real profile edit is not lost. */
+function setPublicDoc(ref,data,opts){
+  var withTs=Object.assign({},data,{updatedAt:serverNow()});
+  return FS().setDoc(ref,withTs,opts).catch(e=>{
+    if(!isPermDenied(e))throw e;
+    return delay(2200).then(()=>{return FS().setDoc(ref,
+      Object.assign({},data,{updatedAt:serverNow()}),opts)})
+      .catch(e2=>{if(!isPermDenied(e2))throw e2;
+        return FS().setDoc(ref,data,opts)});
+  });
+}
 function publicRef(uid){return FS().doc(authMod.db,'mf_public',uid)}
 function verifyRef(uid){return FS().doc(authMod.db,'mf_verify_requests',uid)}
 function loadPublicProfile(){
@@ -68,7 +88,7 @@ function loadPublicProfile(){
         Object.assign(publicProfile,profileDirty);
       else profileDirty=null}
     if(!snap.exists())
-      return FS().setDoc(publicRef(uid),publicProfile,{merge:true}).then(()=>{return publicProfile});
+      return setPublicDoc(publicRef(uid),publicProfile,{merge:true}).then(()=>{return publicProfile});
     /* Never email. Dev stays verified. A custom photo (data:) is
        never overwritten by the Google one; if this device has it
        cached but the doc lost it, restore it. The public name is
@@ -110,7 +130,7 @@ function loadPublicProfile(){
     var changed=Object.keys(patch).some(k=>{return publicProfile[k]!==patch[k]});
     publicProfile=Object.assign({},publicProfile,patch);
     if(!changed)return publicProfile; /* no Firestore write on plain entry */
-    return FS().setDoc(publicRef(uid),patch,{merge:true}).then(()=>{return publicProfile});
+    return setPublicDoc(publicRef(uid),patch,{merge:true}).then(()=>{return publicProfile});
   }).then(()=>{if(!user||user.uid!==uid)return publicProfile;
     if(publicProfile){flag('mf.verified',(isDev(u)||publicProfile.verified)?'1':null);flag('mf.bio',publicProfile.bio||null);
       if(publicProfile.name)flag('mf.displayName',publicProfile.name)}
@@ -128,7 +148,7 @@ function ensureVerified(){
   return loadPublicProfile().then(()=>{
     requireUid(uid);
     if(isVerified(user)){verifyStatus=null;return 'verified'}
-    return FS().setDoc(publicRef(uid),{verified:true,bio:''},{merge:true})
+    return setPublicDoc(publicRef(uid),{verified:true,bio:''},{merge:true})
       .then(()=>{if(publicProfile)publicProfile.verified=true;
         else publicProfile={name:displayName(),verified:true};
         verifyStatus=null;flag('mf.verified','1');render();return 'verified'});
@@ -209,8 +229,24 @@ function boot(){
     import('https://www.gstatic.com/firebasejs/'+FBV+'/firebase-app.js'),
     import('https://www.gstatic.com/firebasejs/'+FBV+'/firebase-auth.js'),
     import('https://www.gstatic.com/firebasejs/'+FBV+'/firebase-firestore.js')
-  ]).then(m=>{
+  ]).then(async m=>{
     var app=m[0].initializeApp(window.MF_FIREBASE);
+    /* Stage455 App Check (monitor first): initialize BEFORE Auth /
+       Firestore are used, only when the public site key from
+       Firebase Console registration is configured. While Console
+       enforcement is off a token failure cannot block sign-in or
+       progress saving; enforcement is a separate Console switch
+       flipped only after metrics prove real students pass. */
+    var ack=window.MF_FIREBASE&&window.MF_FIREBASE.appCheckSiteKey;
+    window.MF_APPCHECK_STATUS=ack?'starting':'awaiting-console-key';
+    if(ack){
+      try{
+        var ac=await import('https://www.gstatic.com/firebasejs/'+FBV+'/firebase-app-check.js');
+        ac.initializeAppCheck(app,{provider:new ac.ReCaptchaV3Provider(ack),
+          isTokenAutoRefreshEnabled:true});
+        window.MF_APPCHECK_STATUS='monitor';
+      }catch(e){window.MF_APPCHECK_STATUS='token-error-monitor-only'}
+    }
     authMod={a:m[1],auth:m[1].getAuth(app),fs:m[2],db:m[2].getFirestore(app)};
     authMod.auth.languageCode=getFlag('mf.sitelang')==='"en"'?'en':'ar';
     m[1].onAuthStateChanged(authMod.auth,applyAuthUser);
@@ -376,7 +412,7 @@ function mergeState(remoteStr,localStr){
     return JSON.stringify(m);
   }catch(e){return remoteStr||localStr}
 }
-var syncQueued=false,syncTrimToast=false,syncDirty=false,syncFailToast=false;
+var syncQueued=false,syncTrimToast=false,syncDirty=false,syncFailToast=false,syncRateRetries=0;
 function byteLen(s){return new Blob([s]).size}
 /* Round-19: mf_users.progress is capped at 900K chars by the rules
    and the whole Firestore doc at ~1MiB — a heavy SRS+writing user
@@ -488,13 +524,27 @@ function syncProgress(){
     if(JSON.stringify(up)===JSON.stringify(remote)&&Object.keys(remoteAll).length===Object.keys(remote).length)return null; /* nothing new to save */
     /* no merge:true — a merged write would keep deleted progress
        keys (mf.pron after reset) alive inside the remote map */
-    return FS().setDoc(ref,{name:String(displayName()||'').slice(0,200),email:u.email||'',
-      photo:photo,progress:up,updatedAt:Date.now()})
+    var syncDoc={name:String(displayName()||'').slice(0,200),email:u.email||'',
+      photo:photo,progress:up};
+    return FS().setDoc(ref,Object.assign({},syncDoc,{updatedAt:serverNow()}))
+      .catch(e=>{if(!isPermDenied(e))throw e;
+        /* Pre-rules transition fallback (see setPublicDoc); under
+           strict rules this legacy shape is denied too. */
+        return FS().setDoc(ref,Object.assign({},syncDoc,{updatedAt:Date.now()}))})
       .then(()=>{if(trimmed&&!syncTrimToast){syncTrimToast=true;
         toast('تقدمك كبير: النسخة المتزامنة مختصرة، والكاملة على جهازك زي ما هي')}});
-  }).then(r=>{if(r==='abort')return;syncDirty=false;syncFailToast=false;
+  }).then(r=>{if(r==='abort')return;syncDirty=false;syncFailToast=false;syncRateRetries=0;
       if(!getFlag('mf.syncToastShown')){flag('mf.syncToastShown','1');toast('تقدمك اتحفظ في حسابك')}})
     .catch(e=>{
+      /* Stage455: a rate-limit denial (progress writes are capped
+         to one per 5s per account in the rules) is not data loss:
+         local progress stays dirty and sync retries after the
+         interval, up to 5 times, instead of dropping the save. */
+      if(isPermDenied(e)&&syncRateRetries<5&&!deletingAccount){
+        syncRateRetries++;
+        setTimeout(()=>{if(syncDirty&&user&&user.uid===uid)syncProgress()},6000);
+        return;
+      }
       /* Offline: getDoc rejects (no Firestore persistence), so the
          write never even queues — keep syncDirty and retry on the
          online event below instead of silently dropping the sync.
@@ -782,7 +832,7 @@ function updateProfileFields(name,bio,tried){
        (already saved) profile edit as failed */
     var authP=m.a.updateProfile(user,{displayName:name}).catch(()=>{});
     var patch={name:name};if(bio!=null)patch.bio=bio;
-    var pub=FS().setDoc(publicRef(user.uid),patch,{merge:true});
+    var pub=setPublicDoc(publicRef(user.uid),patch,{merge:true});
     return withTimeout(pub.then(()=>{return authP}))
       .then(r=>{if(profileEditSeq===seq)profileDirtyAt=Date.now();render();return r});
   }).catch(e=>{
@@ -811,7 +861,7 @@ function updatePhoto(dataUrl,tried){
   return boot().then(()=>{
     if(uid)requireUid(uid);else requireUser();
     cachePhoto(user.uid,dataUrl);
-    return withTimeout(FS().setDoc(publicRef(user.uid),
+    return withTimeout(setPublicDoc(publicRef(user.uid),
       isDev(user)?{photo:dataUrl}:{photo:dataUrl,bio:''},{merge:true}))
       .then(r=>{if(profileEditSeq===seq)profileDirtyAt=Date.now();
         toast(r==='queued'?'صورتك اتحفظت وهتتزامن لما النت يرجع':'صورتك اتحدّثت');return dataUrl});
@@ -844,8 +894,21 @@ function requestVerification(){
          return FS().deleteDoc(ref).then(()=>{return create()})}
        return create();
        function create(){
-         return FS().setDoc(ref,
-          {uid:user.uid,name:String(displayName()||'').slice(0,200),photo:currentPhoto(),status:'pending',createdAt:Date.now()})
+         var vdoc={uid:user.uid,name:String(displayName()||'').slice(0,200),
+           photo:currentPhoto(),status:'pending'};
+         /* Stage455: the request and its mf_rate stamp land in one
+            batch; rules require the stamp and cap a fresh request
+            to one per 60s per account, so delete/recreate loops
+            cannot burn quota. Legacy fallback only until the
+            matching rules are published. */
+         var batch=FS().writeBatch(authMod.db);
+         batch.set(ref,Object.assign({},vdoc,
+           {createdAt:serverNow(),updatedAt:serverNow()}));
+         batch.set(FS().doc(authMod.db,'mf_rate',user.uid),
+           {verifyAt:serverNow()},{merge:true});
+         return batch.commit()
+          .catch(e=>{if(!isPermDenied(e))throw e;
+            return FS().setDoc(ref,Object.assign({},vdoc,{createdAt:Date.now()}))})
           .then(()=>{verifyStatus='pending';toast('طلب التوثيق اتبعت');return 'pending'})}
      });
     });
@@ -868,9 +931,9 @@ function approveVerification(uid){
     /* Stage446: one atomic batch — a half-approved account (verified
        public doc, pending request) can no longer happen. */
     var batch=FS().writeBatch(authMod.db);
-    batch.set(publicRef(uid),{verified:true,bio:''},{merge:true});
+    batch.set(publicRef(uid),{verified:true,bio:'',updatedAt:serverNow()},{merge:true});
     batch.set(verifyRef(uid),
-      {status:'approved',approvedAt:Date.now()},{merge:true});
+      {status:'approved',approvedAt:serverNow(),updatedAt:serverNow()},{merge:true});
     return batch.commit().then(()=>{toast('الحساب بقى موثّق');return true});
   });
 }
@@ -882,7 +945,7 @@ function rejectVerification(uid){
        its request is cancelled. Deleting the request (not
        status:'rejected') lets the user send a fresh one later. */
     var batch=FS().writeBatch(authMod.db);
-    batch.set(publicRef(uid),{verified:false},{merge:true});
+    batch.set(publicRef(uid),{verified:false,updatedAt:serverNow()},{merge:true});
     batch.delete(verifyRef(uid));
     return batch.commit()
       .then(()=>{toast('طلب التوثيق اتلغى');return true});

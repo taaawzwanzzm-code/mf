@@ -24,6 +24,18 @@ service cloud.firestore {
     function notFuture(t) {
       return t is number && t <= request.time.toMillis() + 300000;
     }
+    // Stage455 rate limiting: write stamps must be the server time
+    // itself (client sends serverTimestamp()), so a client cannot
+    // lie about when it last wrote. rateOk compares against the
+    // PREVIOUS stored stamp: a legacy numeric/absent stamp converts
+    // on the first new write, after that the interval is enforced.
+    function freshStamp(t) {
+      return t is timestamp && t == request.time;
+    }
+    function rateOk(old, seconds) {
+      return !(old is timestamp)
+        || request.time >= old + duration.value(seconds, 's');
+    }
     // Round-26: photo fields may hold ONLY what the client renders
     // (own data: image or Google-hosted avatar) — before, any string
     // up to the size cap could be stored (arbitrary URL / scheme in a
@@ -34,7 +46,7 @@ service cloud.firestore {
     }
     function publicOk() {
       return request.resource.data.keys()
-          .hasOnly(['name', 'photo', 'bio', 'verified', 'developer'])
+          .hasOnly(['name', 'photo', 'bio', 'verified', 'developer', 'updatedAt'])
         && request.resource.data.get('name', '') is string
         && request.resource.data.get('name', '').size() <= 100
         && photoOk(request.resource.data.get('photo', ''))
@@ -45,7 +57,9 @@ service cloud.firestore {
             || (isAdmin()
                 && request.resource.data.get('developer', false) == true))
         && request.resource.data.get('verified', false) is bool
-        && request.resource.data.get('developer', false) is bool;
+        && request.resource.data.get('developer', false) is bool
+        && (!('updatedAt' in request.resource.data)
+            || request.resource.data.updatedAt is timestamp);
     }
     match /mf_users/{uid} {
       allow read: if isOwner(uid);
@@ -54,8 +68,16 @@ service cloud.firestore {
       // Caps sit above every client write: name<=200 (Google names),
       // photo<=200000 (stage333: aligned with public cap; 192px crop is far smaller),
       // progress is the 5 SYNC_KEYS string map.
-      allow create, update: if isOwner(uid)
-        && request.resource.data.keys()
+      allow create: if isOwner(uid) && userDocOk()
+        && freshStamp(request.resource.data.get('updatedAt', null));
+      // One progress write per 5s per account: the client debounces
+      // saves by 2.5s and retries a rate denial after 6s, so normal
+      // studying never loses a save; a script loop is capped.
+      allow update: if isOwner(uid) && userDocOk()
+        && freshStamp(request.resource.data.get('updatedAt', null))
+        && rateOk(resource.data.get('updatedAt', null), 5);
+      function userDocOk() {
+        return request.resource.data.keys()
           .hasOnly(['name', 'email', 'photo', 'progress', 'updatedAt'])
         && request.resource.data.get('name', '') is string
         && request.resource.data.get('name', '').size() <= 200
@@ -76,8 +98,8 @@ service cloud.firestore {
         && request.resource.data.get('progress', {}).get('mf.srsDone', '') is string
         && request.resource.data.get('progress', {}).get('mf.srsDone', '').size() <= 100
         && request.resource.data.get('progress', {}).get('mf.srsDoneDay', '') is string
-        && request.resource.data.get('progress', {}).get('mf.srsDoneDay', '').size() <= 100
-        && notFuture(request.resource.data.get('updatedAt', 0));
+        && request.resource.data.get('progress', {}).get('mf.srsDoneDay', '').size() <= 100;
+      }
       allow delete: if isOwner(uid) || isAdmin();
     }
     match /mf_public/{uid} {
@@ -107,13 +129,21 @@ service cloud.firestore {
               || request.resource.data.get('photo', '')
                    == request.auth.token.get('picture', ''));
       }
-      allow create: if publicOk() && (isAdmin()
+      allow create: if publicOk()
+        && freshStamp(request.resource.data.get('updatedAt', null))
+        && (isAdmin()
         || (isOwner(uid)
             && (request.resource.data.get('verified', false) == false
                 || approvedVerify())
             && (approvedVerify() || unverifiedIdentityOk())
             && request.resource.data.get('developer', false) == false));
-      allow update: if publicOk() && (isAdmin()
+      // One public-profile write per 2s per account (admin exempt
+      // so approve/reject batches never wait); the client retries
+      // a rate denial once after the interval.
+      allow update: if publicOk()
+        && freshStamp(request.resource.data.get('updatedAt', null))
+        && (isAdmin() || rateOk(resource.data.get('updatedAt', null), 2))
+        && (isAdmin()
         || (isOwner(uid)
             && (request.resource.data.get('verified', false)
                   == resource.data.get('verified', false)
@@ -130,14 +160,18 @@ service cloud.firestore {
       allow read: if isAdmin() || isOwner(uid);
       function verifyOk() {
         return request.resource.data.keys()
-            .hasOnly(['uid', 'name', 'photo', 'status', 'createdAt', 'approvedAt'])
+            .hasOnly(['uid', 'name', 'photo', 'status', 'createdAt', 'approvedAt', 'updatedAt'])
           && request.resource.data.get('name', '') is string
           && request.resource.data.get('name', '').size() <= 200
           && photoOk(request.resource.data.get('photo', ''))
           && request.resource.data.get('photo', '').size() <= 200000
           && request.resource.data.get('status', '') in ['pending', 'approved', 'rejected']
-          && notFuture(request.resource.data.get('createdAt', 0))
-          && notFuture(request.resource.data.get('approvedAt', 0));
+          && (request.resource.data.get('createdAt', 0) is timestamp
+              || notFuture(request.resource.data.get('createdAt', 0)))
+          && (!('approvedAt' in request.resource.data)
+              || request.resource.data.approvedAt is timestamp)
+          && (!('updatedAt' in request.resource.data)
+              || request.resource.data.updatedAt is timestamp);
       }
       function verifyIdentityOk() {
         // Stage446: request name/photo are the Google identity, and
@@ -146,25 +180,48 @@ service cloud.firestore {
                == request.auth.token.get('name', '')
           && (request.resource.data.get('photo', '') == ''
               || request.resource.data.get('photo', '')
-                   == request.auth.token.get('picture', ''))
-          && request.resource.data.get('createdAt', 0)
-               >= request.time.toMillis() - 86400000;
+                   == request.auth.token.get('picture', ''));
       }
+      // Stage455: a fresh request must land in the same batch as
+      // its mf_rate stamp (one request per 60s per account), so
+      // delete/recreate loops cannot burn the free quota.
       allow create: if verifyOk() && (isAdmin()
         || (isOwner(uid) && verifyIdentityOk()
             && request.resource.data.get('uid', '') == uid
-            && request.resource.data.get('status', '') == 'pending'));
+            && request.resource.data.get('status', '') == 'pending'
+            && freshStamp(request.resource.data.get('createdAt', null))
+            && freshStamp(request.resource.data.get('updatedAt', null))
+            && getAfter(/databases/$(database)/documents/mf_rate/$(uid))
+                 .data.get('verifyAt', null) == request.time));
       // Round-17: owner may refresh a still-pending request only —
       // an approved request cannot be flipped back to pending
       // (rejection deletes the doc, so re-requesting still works).
-      allow update: if verifyOk() && (isAdmin()
+      allow update: if verifyOk()
+        && freshStamp(request.resource.data.get('updatedAt', null))
+        && (isAdmin()
         || (isOwner(uid) && verifyIdentityOk()
             && resource.data.get('status', '') == 'pending'
             && request.resource.data.get('createdAt', 0)
                  == resource.data.get('createdAt', 0)
             && request.resource.data.get('uid', '') == uid
-            && request.resource.data.get('status', '') == 'pending'));
+            && request.resource.data.get('status', '') == 'pending'
+            && rateOk(resource.data.get('updatedAt', null), 10)));
       allow delete: if isAdmin() || isOwner(uid);
+    }
+    // Stage455: per-account rate stamps. Only a server timestamp,
+    // owner-readable, never deletable by the owner (deleting the
+    // stamp would reset the verify-request limit). Admin cleanup.
+    match /mf_rate/{uid} {
+      allow get: if isAdmin() || isOwner(uid);
+      allow list: if false;
+      allow create: if isOwner(uid)
+        && request.resource.data.keys().hasOnly(['verifyAt'])
+        && freshStamp(request.resource.data.get('verifyAt', null));
+      allow update: if isOwner(uid)
+        && request.resource.data.keys().hasOnly(['verifyAt'])
+        && freshStamp(request.resource.data.get('verifyAt', null))
+        && rateOk(resource.data.get('verifyAt', null), 60);
+      allow delete: if isAdmin();
     }
     // Stage331: the MF graduates section was removed entirely.
     // Legacy records are closed to everyone except admin cleanup;
