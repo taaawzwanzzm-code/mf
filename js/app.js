@@ -1,5 +1,5 @@
 'use strict';
-const MF_BUILD=462;
+const MF_BUILD=463;
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 {const b=$('#buildNumber');if(b)b.textContent='رقم النسخة · Build '+MF_BUILD}
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -970,7 +970,7 @@ function spriteBuffer(file){
  if(_spriteBufs.has(file))return _spriteBufs.get(file);
  const pr=spriteData(file).then(b=>_spriteCtx.decodeAudioData(b.slice(0)));
  _spriteBufs.set(file,pr);
- if(_spriteBufs.size>2)_spriteBufs.delete(_spriteBufs.keys().next().value);
+ if(_spriteBufs.size>3)_spriteBufs.delete(_spriteBufs.keys().next().value); /* Stage463: current+next+prev */
  pr.catch(()=>_spriteBufs.delete(file));return pr}
 /* Stage460 owner report: «بطيء» started late on his phone. Slow
    sprite playback used a fresh media element seeking inside a
@@ -1003,7 +1003,10 @@ function warmAudioRef(ref){
  if(!ref||_warmedFiles.has(ref))return;
  _warmedFiles.add(ref);
  const spr=/^sprite:(.+)#[\d.]+-[\d.]+$/.exec(ref);
- if(spr){spriteData(spr[1]).catch(()=>{});return} /* Stage460: fetch bytes only; decoding a whole sprite on page open janked phones */
+ if(spr){/* Stage463 owner report: sound still started late — bytes were
+   fetched but decode waited for the tap. Decode + blob now, capped
+   to the visible/current files by the callers, so tap = play. */
+  spriteBuffer(spr[1]).catch(()=>{});spriteBlob(spr[1]).catch(()=>{});return}
  fetch(ref).then(r=>r.arrayBuffer()).catch(()=>{})}
 function warmSpeak(text,audioFile){
  const file=resolveAudio(text,audioFile);
@@ -1020,9 +1023,9 @@ function scheduleWarmVisibleAudio(){
   for(const b of document.querySelectorAll('[data-audio^="sprite:"]')){
    const f=(b.dataset.audio||'').split('#')[0].slice(7);
    if(!f||seen.has(f))continue;seen.add(f);
-   /* Stage444: idle warm fetches to cache only — decoding whole
-      sprite files in memory janked weak phones; decode on tap. */
-   spriteData(f).catch(()=>{});
+   /* Stage463: decode the (max 2) visible sprite files in idle so
+      the tap plays instantly instead of decoding on tap. */
+   spriteBuffer(f).catch(()=>{});spriteBlob(f).catch(()=>{});
    if(++warmed>=2)break}
  }catch(e){}};
  if('requestIdleCallback' in window)
@@ -1207,6 +1210,12 @@ const _warmFromEvent=e=>{try{
   (Array.isArray(q)?q:(q.p||[])).forEach(p=>warmSpeak(p,''))}catch(err){}}
  else warmSpeak(b.dataset.speak,b.dataset.audio)}catch(err){}};
 document.addEventListener('pointerdown',_warmFromEvent,{passive:true});
+/* Stage463 owner report: buttons felt slow to respond. Pressed state
+   lands on pointerdown (same frame), not after click+transition. */
+document.addEventListener('pointerdown',e=>{try{const b=e.target.closest&&e.target.closest('button,a.btn,.opt,.chip,.level-card,.tool,.lib-book,.conv-opt,.lesson-row');if(!b||b.disabled)return;b.classList.add('is-pressed');
+ const off=()=>b.classList.remove('is-pressed');
+ addEventListener('pointerup',off,{once:true});addEventListener('pointercancel',off,{once:true});
+ setTimeout(off,450)}catch(err){}},{passive:true});
 document.addEventListener('focusin',_warmFromEvent);
 document.addEventListener('click',e=>{
  const stop=e.target.closest('[data-act="stop"]');
@@ -5403,7 +5412,9 @@ function viewPronunciation(modeArg){let sr=null;
   $('#pronMeta').textContent=level==='base'?'جمل الأساسيات':`${level==='prea1'?'Pré-A1':level} · ${cur.unit}`;
   $('#pronCount').textContent=`${idx+1} من ${list.length}`;
   $('#pronCtl').innerHTML=speakBtn(cur.fr,cur.audio,cur.fr,false,true);
-  loadAudioMap(false).then(()=>warmSpeak(cur.fr,cur.audio)).catch(()=>{});
+  loadAudioMap(false).then(()=>{warmSpeak(cur.fr,cur.audio);
+   const nx=list[(idx+1)%list.length],pv=list[(idx-1+list.length)%list.length];
+   if(nx&&nx!==cur)warmSpeak(nx.fr,nx.audio);if(pv&&pv!==cur&&pv!==nx)warmSpeak(pv.fr,pv.audio)}).catch(()=>{}); /* Stage463: next/prev ready before the tap */
   const snd=$('#pronSounds');
   if(snd)snd.innerHTML=pronFocusSounds(cur.fr).map(x=>x.name.startsWith('/')
    ?`<span class="pron-sound-chip" dir="ltr" title="${esc(x.tip)}"><span class="fr" lang="fr" dir="ltr">${esc(x.ex)}</span> <span dir="ltr">${esc(x.name)}</span></span>`

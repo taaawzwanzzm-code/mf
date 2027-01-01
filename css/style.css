@@ -2738,3 +2738,57 @@ html[lang=en] .pron-sound-tip{direction:ltr;text-align:start}
  box-shadow:0 3px 10px rgba(11,30,75,.07)}
 [data-theme=dark] .opt{background:linear-gradient(145deg,#182a4e,#111c36);border-color:#2c4476}
 .pron-audio .ac-stop,.conj-table .ac-stop{display:inline-flex}
+
+/* Stage463 owner report: design still pale, buttons slow to respond,
+   sound slow to start. Stronger contrast within 434 colours (navy/
+   gold/blue), pressed state in the same frame, no pale tints. */
+:root{--muted:#42506e;--line:#c9c6ba;--surface-2:#eae7dd}
+[data-theme=dark]{--muted:#bcc9e4;--line:#33497c;--surface-2:#12203f}
+.card,.pron-card,.conv-stage,.conj-main,.conj-practice,.exam-card,.conv-card{
+ border:1.5px solid var(--line)}
+.btn.ghost,.btn.btn-prev{background:linear-gradient(145deg,
+  color-mix(in srgb,var(--blue) 20%,var(--surface)),
+  color-mix(in srgb,var(--blue) 10%,var(--surface)));
+ border:2px solid color-mix(in srgb,var(--blue) 55%,var(--line));color:var(--ink);
+ box-shadow:0 5px 14px rgba(11,30,75,.16),inset 0 1px 0 rgba(255,255,255,.4)}
+.conv-opt{background:linear-gradient(145deg,
+  color-mix(in srgb,var(--blue) 16%,var(--surface)),
+  color-mix(in srgb,var(--blue) 7%,var(--surface)));
+ border:2px solid color-mix(in srgb,var(--blue) 48%,var(--line));
+ box-shadow:0 5px 14px rgba(11,30,75,.13)}
+.opt{border:2px solid color-mix(in srgb,var(--blue) 42%,var(--line));
+ background:linear-gradient(145deg,
+  color-mix(in srgb,var(--blue) 12%,var(--surface)),var(--surface));
+ box-shadow:0 4px 12px rgba(11,30,75,.11)}
+.audio-ctl{border:2px solid color-mix(in srgb,var(--blue) 40%,var(--line));
+ box-shadow:0 4px 14px rgba(11,30,75,.14)}
+.audio-ctl .ac-play{background:linear-gradient(145deg,#2f6fed,#1d4ed8);color:#fff;
+ box-shadow:0 4px 12px rgba(29,78,216,.30)}
+.audio-ctl .ac-slow{background:linear-gradient(145deg,#d97706,#92400e);color:#fff;
+ box-shadow:0 4px 12px rgba(217,119,6,.30)}
+.audio-ctl .ac-stop{background:linear-gradient(145deg,#e11d48,#be123c);color:#fff;
+ box-shadow:0 4px 12px rgba(190,18,60,.28)}
+.audio-ctl.playing .ac-play{background:linear-gradient(145deg,#173a8f,#0b1e4b);color:#fff}
+.audio-ctl.slow-on .ac-slow{background:linear-gradient(145deg,#92400e,#78350f);color:#fff}
+.audio-ctl.loading .ac-play{opacity:1;filter:brightness(1.15)}
+.pill{background:color-mix(in srgb,var(--blue) 18%,var(--surface));color:#173a8f;
+ border:1px solid color-mix(in srgb,var(--blue) 35%,var(--line))}
+.pill.gold{background:color-mix(in srgb,var(--gold-bright) 24%,var(--surface));color:#92400e;
+ border-color:color-mix(in srgb,var(--gold-bright) 45%,var(--line))}
+[data-theme=dark] .pill{color:#bcd2ff}[data-theme=dark] .pill.gold{color:#f3c96b}
+.pron-sentence{background:linear-gradient(160deg,
+  color-mix(in srgb,var(--blue) 8%,var(--surface)),var(--surface) 55%);
+ border:1.5px solid color-mix(in srgb,var(--blue) 30%,var(--line))}
+.pron-sentence #pronAr,.pron-sentence #lpAr{color:var(--ink);font-weight:700}
+.verb-switch button{border:2px solid color-mix(in srgb,var(--blue) 35%,var(--line));
+ background:linear-gradient(145deg,color-mix(in srgb,var(--blue) 10%,var(--surface)),var(--surface))}
+.filter-pills button,.pron-tabs button{border:1.5px solid color-mix(in srgb,var(--blue) 35%,var(--line))}
+.level-card,.tool,.lib-book,.lib-level{border:1.5px solid var(--line)}
+/* instant press: same-frame shade+scale, short transition */
+.btn,.icon-btn,.back-btn,.ac-btn,.opt,.chip,.conv-opt,.level-card,.tool,.lib-book{
+ transition:transform .06s ease,background-color .06s ease,border-color .06s ease,filter .06s ease}
+.is-pressed{transform:scale(.965)!important;filter:brightness(.9)!important}
+.opt.is-pressed,.conv-opt.is-pressed{transform:scale(.99)!important;
+ background:color-mix(in srgb,var(--blue) 22%,var(--surface))!important}
+.level-card.is-pressed,.tool.is-pressed,.lib-book.is-pressed{transform:scale(.985)!important}
+@media(prefers-reduced-motion:reduce){.is-pressed{transform:none!important}}
