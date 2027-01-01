@@ -1,5 +1,5 @@
 'use strict';
-const MF_BUILD=456;
+const MF_BUILD=457;
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 {const b=$('#buildNumber');if(b)b.textContent='رقم النسخة · Build '+MF_BUILD}
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -6884,7 +6884,25 @@ router();
    "restore the icon" state. */
 let _installEvent=window.__mfInstallEvent||null,_installEl=null,_installTimer=0,_installShown=false,_installBusy=false,_installChecked=!navigator.getInstalledRelatedApps;
 const _installStandalone=()=>matchMedia('(display-mode: standalone)').matches||matchMedia('(display-mode: fullscreen)').matches||matchMedia('(display-mode: minimal-ui)').matches||navigator.standalone===true;
-const _installTouchDevice=()=>matchMedia('(pointer: coarse)').matches||((navigator.maxTouchPoints||0)>0&&!matchMedia('(hover: hover)').matches&&Math.min(screen.width||innerWidth,innerHeight)<=1180); /* perf audit: a touch laptop (fine pointer + hover) is desktop — 10s hide, not persistent */
+/* Stage457 owner report: tablet showed no install prompt. Root
+   causes: (1) a tablet with mouse/keyboard, DeX, desktop-mode UA or
+   hover:hover was classified desktop, so mf.installDesktopOnce
+   blocked it forever; (2) sessionStorage survives tab/session
+   restore, so a fresh entry looked like the same visit; (3) the
+   10s auto-hide could pass before he looked. Mobile/tablet is now
+   decided by UA/platform/touch signals first; a real Windows/Mac
+   laptop (fine pointer) stays desktop. */
+const _installTouchDevice=()=>{const ua=navigator.userAgent||'',touch=(navigator.maxTouchPoints||0)>0,
+ coarse=matchMedia('(pointer: coarse)').matches,
+ ipadOS=navigator.platform==='MacIntel'&&touch;
+ if(/Android|iPhone|iPad|iPod|Mobile|Tablet|Silk|Kindle|PlayBook|webOS/i.test(ua))return true;
+ if(ipadOS)return true;
+ try{if(navigator.userAgentData&&navigator.userAgentData.mobile)return true;
+  const pf=(navigator.userAgentData&&navigator.userAgentData.platform)||navigator.platform||'';
+  if(/Android|iOS/i.test(pf))return true}catch(e){}
+ if(/Windows NT|Macintosh|CrOS/i.test(ua)&&!coarse)return false; /* laptop/desktop, incl. touch laptops */
+ if(coarse&&touch)return true; /* tablet/phone even in desktop-mode UA */
+ return touch&&!matchMedia('(hover: hover)').matches&&Math.min(screen.width||innerWidth,screen.height||innerHeight)<=1180};
 const _installIos=()=>/iPad|iPhone|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&(navigator.maxTouchPoints||0)>1);
 /* Stage 231: installed means done on this device — no second
    "restore the icon" state. Stage 337 (owner order): if the app is
@@ -6902,7 +6920,17 @@ try{localStorage.removeItem('mf.installPromptDone');localStorage.removeItem('mf.
     fresh installs re-mark with a timestamp (see _installMarkDone). */
  if(!localStorage.getItem('mf.installFix420')){localStorage.setItem('mf.installFix420','1');
   localStorage.removeItem('mf.installed');localStorage.removeItem('mf.installPromptDone2');
-  try{sessionStorage.removeItem('mf.installShownSession')}catch(e){}}}catch(e){} /* Stage350 owner order: phones/tablets prompt every entry until installed ('not now' hides this visit only); desktop shows once */
+  try{sessionStorage.removeItem('mf.installShownSession')}catch(e){}}
+ /* Stage457: a phone/tablet misclassified as desktop in an earlier
+    visit must not stay blocked by the desktop-once flag or snooze. */
+ if(_installTouchDevice()){localStorage.removeItem('mf.installDesktopOnce');
+  localStorage.removeItem('mf.installPromptSnooze2')}
+ /* Stage457: a fresh entry (navigate, incl. restored tab/session)
+    shows the prompt again on phone/tablet; reload/update-reload and
+    in-site navigation do not repeat it. */
+ try{const nav=performance.getEntriesByType&&performance.getEntriesByType('navigation')[0];
+  if(!nav||nav.type==='navigate')sessionStorage.removeItem('mf.installShownSession')}catch(e){}
+ }catch(e){} /* Stage350 owner order: phones/tablets prompt every entry until installed ('not now' hides this visit only); desktop shows once */
 function _installMarkDone(){try{localStorage.setItem('mf.installPromptDone2','1');localStorage.setItem('mf.installed','1');localStorage.setItem('mf.installedAt',String(Date.now()));localStorage.removeItem('mf.installPromptSnooze2')}catch(e){} _installHide(0)} /* Stage396: hide immediately after install */
 function _installClearDone(){try{localStorage.removeItem('mf.installPromptDone2');localStorage.removeItem('mf.installed');localStorage.removeItem('mf.installedAt')}catch(e){}}
 function _installHide(snoozeDays){document.documentElement.classList.remove('install-expected');if(_installEl&&_installEl.contains(document.activeElement)){const m=$('#main');if(m)m.focus({preventScroll:true})}
@@ -6988,7 +7016,10 @@ function _installShow(){if(_installShown||_installEl||!_installCanShow())return;
     else{_installBusy=false;_installSyncUi();_installHelp(_installSteps())}}
    else{_installBusy=false;_installSyncUi();_installHelp(_installSteps())}}
   catch(e){_installBusy=false;_installSyncUi();_installHelp(_installSteps())}};
- {const autoHide=()=>{if(_installBusy)return;if(_installEl===el&&(el.contains(document.activeElement)||el.matches(':hover'))){_installTimer=setTimeout(autoHide,4000);return}_installHide(0)}; /* Stage394: one showing only, then gone while browsing */
+ /* Stage457: on phone/tablet the prompt stays at the top until he
+    closes it or installs — a 10s auto-hide is how he missed it.
+    Desktop keeps the one 10s showing. */
+ if(!touch){const autoHide=()=>{if(_installBusy)return;if(_installEl===el&&(el.contains(document.activeElement)||el.matches(':hover'))){_installTimer=setTimeout(autoHide,4000);return}_installHide(0)};
   _installTimer=setTimeout(autoHide,10000)}}
 addEventListener('beforeinstallprompt',e=>{e.preventDefault();_installSetEvent(e)});
 addEventListener('mf-install-ready',()=>{if(window.__mfInstallEvent)_installSetEvent(window.__mfInstallEvent)});
@@ -7001,7 +7032,7 @@ if(navigator.getInstalledRelatedApps)Promise.race([
  if(apps&&apps.length){_installMarkDone();_installHide(0)}
  else{if(apps)_installClearDone(); /* checked: not installed anymore */
   setTimeout(_installShow,300)}}).catch(()=>{_installChecked=true;setTimeout(_installShow,300)});
-setTimeout(_installShow,3200); /* Stage433: install prompt after first paint settles */
+setTimeout(_installShow,1500); /* Stage457: sooner, so it is there when he looks; still after first paint */
 
 /* Stage 53: idle preload capped to ~155KB small files (see idlePreload);
    data loads on demand per route. SW registers after load, off the
