@@ -401,40 +401,40 @@ window.MF_STAGE2['A2-11'].grammar={"title": "Les indéfinis : tout, chaque, quel
 window.MF_STAGE2['A2-12'].grammar={"title": "Être en train de, venir de, il faut + infinitif", "titleAr": "تراكيب مهمة: en train de وvenir de وil faut — بيعمل دلوقتي، لسه عامل، لازم", "when": "في كلامك عن السكن والجيران التلاتة دول ما بيستغناش عنهم: الجيران نايمين دلوقتي، إحنا لسه ناقلين الشقة، ولازم نقفل باب العمارة بالليل. كل تركيب فيهم بيقول توقيت أو واجب من غير ما تحتاج زمن جديد.", "form": "être مصرّف + en train de + مصدر يعني الحاجة بتحصل دلوقتي بالظبط: Ils sont en train de dormir. venir مصرّف + de + مصدر يعني لسه حاصل من شوية: Nous venons d’emménager. il faut + مصدر على طول من غير de يعني لازم عمومًا: Il faut fermer la porte. وخلي بالك: de قبل صوت متحرك بتبقى d’، زي en train d’ouvrir وvenir d’arriver.", "examples": [{"t": "Chut ! Les voisins sont en train de dormir, il est minuit.", "ar": "هشش! الجيران نايمين دلوقتي، الساعة اتناشر بالليل."}, {"t": "Nous venons d’emménager dans cet appartement, nous ne connaissons pas encore les voisins.", "ar": "إحنا لسه ناقلين الشقة دي، ولسه ما نعرفش الجيران."}, {"t": "Il faut fermer la porte de l’immeuble le soir.", "ar": "لازم نقفل باب العمارة بالليل."}], "mistakes": [{"w": "Les voisins sont en train faire du bruit.", "r": "Les voisins sont en train de faire du bruit.", "why": "التركيب كامل en train de، ما ينفعش نشيل de قبل المصدر."}, {"w": "Nous venons emménager dans l’immeuble.", "r": "Nous venons d’emménager dans l’immeuble.", "why": "venir de + مصدر يعني لسه حاصل، وde قبل صوت متحرك بتبقى d’."}, {"w": "Il faut de respecter les voisins.", "r": "Il faut respecter les voisins.", "why": "بعد il faut المصدر بييجي على طول من غير de، عكس en train de وvenir de."}], "quiz": [{"q": "Attends une minute, je suis en train ___ ouvrir la porte.", "o": ["à", "pour", "sans", "d’"], "a": 3, "why": "en train de + مصدر، وde قبل ouvrir اللي بتبدأ بصوت متحرك بتبقى d’."}, {"q": "Les nouveaux voisins viennent ___ arriver, dis-leur bonjour !", "o": ["à", "en", "de", "pour"], "a": 2, "why": "venir de + مصدر يعني لسه واصلين من شوية: ils viennent d’arriver."}, {"q": "___ respecter le silence après vingt-deux heures dans l’immeuble.", "o": ["Il y a", "C’est", "Il est", "Il faut"], "a": 3, "why": "«لازم نحترم الهدوء» تركيبها il faut + مصدر على طول."}]};
 
 /* Stage446: objective matches the unit's current grammar. */
-window.MF_STAGE2['A1-6'].objective="في نهاية الوحدة هتقدر تقول الأرقام والأسعار وتسأل عن تمن الحاجة، وتطلب كمية مش محددة بأدوات التبعيض du وde la وdes صح.";
+(window.MF_STAGE2['A1-6']||(window.MF_STAGE2['A1-6']={})).objective="في نهاية الوحدة هتقدر تقول الأرقام والأسعار وتسأل عن تمن الحاجة، وتطلب كمية مش محددة بأدوات التبعيض du وde la وdes صح.";
 
 /* Stage446: objective matches the unit's current grammar. */
-window.MF_STAGE2['A1-7'].objective="في نهاية الوحدة هتقدر تتكلم عن يومك وحاجاتك وحاجات غيرك بصفات الملكية mon وton وson وnotre وvotre وleur صح.";
+(window.MF_STAGE2['A1-7']||(window.MF_STAGE2['A1-7']={})).objective="في نهاية الوحدة هتقدر تتكلم عن يومك وحاجاتك وحاجات غيرك بصفات الملكية mon وton وson وnotre وvotre وleur صح.";
 
 /* Stage446: objective matches the unit's current grammar. */
-window.MF_STAGE2['A1-8'].objective="في نهاية الوحدة هتقدر توصف الناس والحاجات وتشاور عليهم بصفات الإشارة ce وcette وces صح.";
+(window.MF_STAGE2['A1-8']||(window.MF_STAGE2['A1-8']={})).objective="في نهاية الوحدة هتقدر توصف الناس والحاجات وتشاور عليهم بصفات الإشارة ce وcette وces صح.";
 
 /* Stage446: objective matches the unit's current grammar. */
-window.MF_STAGE2['A1-9'].objective="في نهاية الوحدة هتقدر توصف الألوان والأشكال، وتستخدم أفعال aller وfaire وvenir في المضارع عشان تقول رايح فين وجاي منين وبتعمل إيه.";
+(window.MF_STAGE2['A1-9']||(window.MF_STAGE2['A1-9']={})).objective="في نهاية الوحدة هتقدر توصف الألوان والأشكال، وتستخدم أفعال aller وfaire وvenir في المضارع عشان تقول رايح فين وجاي منين وبتعمل إيه.";
 
 /* Stage446: objective matches the unit's current grammar. */
-window.MF_STAGE2['A1-10'].objective="في نهاية الوحدة هتقدر تتسوق للهدوم وتسأل عن المقاس والسعر، وتقول خططك القريبة بالمستقبل القريب aller + مصدر.";
+(window.MF_STAGE2['A1-10']||(window.MF_STAGE2['A1-10']={})).objective="في نهاية الوحدة هتقدر تتسوق للهدوم وتسأل عن المقاس والسعر، وتقول خططك القريبة بالمستقبل القريب aller + مصدر.";
 
 /* Stage446: objective matches the unit's current grammar. */
-window.MF_STAGE2['A1-11'].objective="في نهاية الوحدة هتقدر توصف بيتك وأثاثه، وتتكلم عن روتينك اليومي بالأفعال الانعكاسية زي se lever وse coucher صح.";
+(window.MF_STAGE2['A1-11']||(window.MF_STAGE2['A1-11']={})).objective="في نهاية الوحدة هتقدر توصف بيتك وأثاثه، وتتكلم عن روتينك اليومي بالأفعال الانعكاسية زي se lever وse coucher صح.";
 
 /* Stage446: objective matches the unit's current grammar. */
-window.MF_STAGE2['A1-12'].objective="في نهاية الوحدة هتقدر توصف حيّك وتسأل عن عنوان، وتدي وتفهم اتجاهات بسيطة بصيغة الأمر زي allez tout droit وtournez à gauche.";
+(window.MF_STAGE2['A1-12']||(window.MF_STAGE2['A1-12']={})).objective="في نهاية الوحدة هتقدر توصف حيّك وتسأل عن عنوان، وتدي وتفهم اتجاهات بسيطة بصيغة الأمر زي allez tout droit وtournez à gauche.";
 
 /* Stage446: objective matches the unit's current grammar. */
-window.MF_STAGE2['A2-7'].objective="في نهاية الوحدة هتقدر تحكي عن أجازة ورحلة، وتربط جملك بضمائر الوصل qui وque وoù من غير ما تكرر الاسم.";
+(window.MF_STAGE2['A2-7']||(window.MF_STAGE2['A2-7']={})).objective="في نهاية الوحدة هتقدر تحكي عن أجازة ورحلة، وتربط جملك بضمائر الوصل qui وque وoù من غير ما تكرر الاسم.";
 
 /* Stage446: objective matches the unit's current grammar. */
-window.MF_STAGE2['A2-8'].objective="في نهاية الوحدة هتقدر تتكلم عن الإعلام والتكنولوجيا، وتختصر كلامك بالضميرين y وen بدل تكرار المكان أو الكمية.";
+(window.MF_STAGE2['A2-8']||(window.MF_STAGE2['A2-8']={})).objective="في نهاية الوحدة هتقدر تتكلم عن الإعلام والتكنولوجيا، وتختصر كلامك بالضميرين y وen بدل تكرار المكان أو الكمية.";
 
 /* Stage446: objective matches the unit's current grammar. */
-window.MF_STAGE2['A2-9'].objective="في نهاية الوحدة هتقدر تتكلم عن البيئة والطقس، وتنفي بدقة بـne… jamais وne… plus وne… rien وne… personne وne… que.";
+(window.MF_STAGE2['A2-9']||(window.MF_STAGE2['A2-9']={})).objective="في نهاية الوحدة هتقدر تتكلم عن البيئة والطقس، وتنفي بدقة بـne… jamais وne… plus وne… rien وne… personne وne… que.";
 
 /* Stage446: objective matches the unit's current grammar. */
-window.MF_STAGE2['A2-10'].objective="في نهاية الوحدة هتقدر تخلّص خدمات البريد، وتعبّر عن المدة والزمن بـdepuis وpendant وil y a وdans وpour صح.";
+(window.MF_STAGE2['A2-10']||(window.MF_STAGE2['A2-10']={})).objective="في نهاية الوحدة هتقدر تخلّص خدمات البريد، وتعبّر عن المدة والزمن بـdepuis وpendant وil y a وdans وpour صح.";
 
 /* Stage446: objective matches the unit's current grammar. */
-window.MF_STAGE2['A2-11'].objective="في نهاية الوحدة هتقدر تتكلم عن البنك والفلوس، وتستخدم كلمات التعميم والكمية tout وchaque وquelques وplusieurs صح.";
+(window.MF_STAGE2['A2-11']||(window.MF_STAGE2['A2-11']={})).objective="في نهاية الوحدة هتقدر تتكلم عن البنك والفلوس، وتستخدم كلمات التعميم والكمية tout وchaque وquelques وplusieurs صح.";
 
 /* Stage446: objective matches the unit's current grammar. */
-window.MF_STAGE2['A2-12'].objective="في نهاية الوحدة هتقدر تتكلم عن الجيران والسكن، وتستخدم تراكيب en train de وvenir de وil faut عشان تقول بتعمل إيه دلوقتي ولسه عامل إيه ولازم تعمل إيه.";
+(window.MF_STAGE2['A2-12']||(window.MF_STAGE2['A2-12']={})).objective="في نهاية الوحدة هتقدر تتكلم عن الجيران والسكن، وتستخدم تراكيب en train de وvenir de وil faut عشان تقول بتعمل إيه دلوقتي ولسه عامل إيه ولازم تعمل إيه.";

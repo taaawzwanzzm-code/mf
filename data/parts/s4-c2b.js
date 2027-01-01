@@ -2042,31 +2042,31 @@ window.MF_STAGE4['C2-11'].grammar={"examples": [{"ar": "لازم تتقال بد
 window.MF_STAGE4['C2-12'].grammar={"examples": [{"ar": "من الربيع، الفلاح العجوز بطّل يبيع لبنه في سوق القرية. المفترض المستخبي: إنه كان بيبيعه قبل كده بانتظام، وده ثابت حتى لو قلت «il n'a pas cessé».", "t": "Depuis le printemps, le vieux fermier a cessé de vendre son lait au marché du village."}, {"ar": "— بوابة الحظيرة لسه مفتوحة... — حاضر، هروح اقفلها حالًا. ده sous-entendu: الجملة خبر، بس المقصود أمر، والابن لقطه من السياق مش من اللفظ.", "t": "— La barrière de l'enclos est encore ouverte... — D'accord, je vais la fermer tout de suite."}, {"ar": "«يا له من طقس رائع للحصاد!» قالتها تحت مطر مغرق الغيطان. دي ironie صريحة: المدح لفظًا والذم قصدًا، والموقف هو اللي بيكشفها.", "t": "Quel temps magnifique pour la moisson ! s'exclama-t-elle sous une averse qui noyait les champs."}], "form": "Présupposé: معنى الجملة بتفترضه مسلّمًا بيه، وبيفضل عايش حتى لو نفيت أو سألت. علاماته: cesser de (Il a cessé de vendre son lait = كان بيبيع قبل كده)، encore / de nouveau، regretter que، والتعريفات المحددة. اختباره: انفي الجملة، اللي يفضل ثابت هو المفترض. Sous-entendu: معنى السياق بيوصله وممكن المتكلم ينكره أو يلغيه: «La grange est encore ouverte...» ممكن تبقى ملحوظة بريئة أو أمر مستخبي «روح اقفلها»، على حسب الموقف. Ironie: تقول عكس قصدك وانت عايز السامع يلقط العكس، غالبًا بمبالغة أو نبرة أو علامات تنصيص: «Quel beau temps !» تحت مطر مغرق المحصول. والسخرية اللاذعة الجارحة اسمها sarcasme.", "mistakes": [{"r": "Il ne fume pas ; il n'a d'ailleurs jamais fumé de sa vie.", "w": "Il n'a pas cessé de fumer ; d'ailleurs, il n'a jamais fumé de sa vie.", "why": "cesser de بيفرض مفترضًا إنه كان بيدخن قبل كده، والمفترض ما بيتلغيش بالنفي، فالجملة بتناقض نفسها. لو ما دخنش أصلًا، شيل cesser de خالص."}, {"r": "Tu as oublié de fermer l'enclos, et c'est la première fois que ça arrive.", "w": "Tu as encore oublié de fermer l'enclos, mais c'est la première fois que ça arrive.", "why": "encore هنا بتفترض إن النسيان حصل قبل كده، فقولك «دي أول مرة» بيضرب المفترض في مقتل. المفترض مش زينة، ده التزام معنوي."}, {"r": "— Super, le tracteur est encore en panne ! — Je sais, c'est la troisième fois ce mois-ci.", "w": "— Super, le tracteur est encore en panne ! — Oui, c'est une très bonne nouvelle.", "why": "الرد الأول خد السخرية حرفيًا. «Super» هنا ironie: المتكلم متضايق، والرد الصح يتعامل مع القصد مش مع اللفظ."}], "quiz": [{"a": 1, "o": ["Elle va racheter une ferme.", "Elle a vendu sa ferme.", "Elle déteste la vie rurale.", "Elle regrette rarement."], "q": "« Elle regrette d'avoir vendu sa ferme. » Quel est le présupposé ?", "why": "regretter de بيفرض إن الفعل حصل فعلًا: هي باعت المزرعة. ده ثابت حتى لو قلت «elle ne regrette pas d'avoir vendu»."}, {"a": 2, "o": ["un présupposé", "une litote", "un sous-entendu", "une hyperbole"], "q": "Un père dit à son fils en regardant la cour : « Les poules sont toujours dehors... » Le fils comprend qu'il doit les rentrer. C'est…", "why": "الأمر ما اتقالش، اتفهم من السياق، والأب يقدر ينكره («أنا كنت بملاحظ بس»). ده sous-entendu، مش مفترض ثابت في الجملة."}, {"a": 1, "o": ["un compliment sincère", "de l'ironie", "un présupposé", "une gradation"], "q": "« Bravo, tu as encore laissé la pluie entrer dans la grange ! » dit avec agacement. C'est…", "why": "مدح لفظًا وذم قصدًا، والنبرة والموقف بيكشفوا العكس: دي ironie، ولو جارحة تبقى sarcasme."}], "title": "L'implicite : présupposé, sous-entendu et ironie", "titleAr": "المعنى المستخبي: المفترض والمقصود من تحت لتحت والسخرية", "when": "الكلام الحقيقي نصه ما بيتقالش. في معنى مفترض الجملة بتبنيه على إنه مسلّم بيه، ومعنى مقصود من تحت لتحت بيتفهم من السياق، وسخرية بتقول عكس ما تقصد. في الحياة الريفية زي في أي حتة، اللي ما يلقطش المستخبي هيفهم الجملة صح لغويًا وغلط اجتماعيًا. في C2 المطلوب تفرق بين التلاتة بدقة، لأن كل واحد فيهم بيتصرف بشكل مختلف لما تنفي الجملة أو تعترض عليها."};
 
 /* Stage446: objective matches the unit's current grammar. */
-window.MF_STAGE4['C1-8'].objective="في نهاية الوحدة هتقدر تقرا نصوص تاريخية وحضارية وتفهم الـne الزيادة اللي ما بتنفيش المعنى، وتميّزها عن النفي الحقيقي.";
+(window.MF_STAGE4['C1-8']||(window.MF_STAGE4['C1-8']={})).objective="في نهاية الوحدة هتقدر تقرا نصوص تاريخية وحضارية وتفهم الـne الزيادة اللي ما بتنفيش المعنى، وتميّزها عن النفي الحقيقي.";
 
 /* Stage446: objective matches the unit's current grammar. */
-window.MF_STAGE4['C1-9'].objective="في نهاية الوحدة هتقدر تتكلم عن اللغة والمجتمع، وتتعرّف على الـpassé simple وانت بتقرا النصوص من غير ما تحتاج تتكلم بيه.";
+(window.MF_STAGE4['C1-9']||(window.MF_STAGE4['C1-9']={})).objective="في نهاية الوحدة هتقدر تتكلم عن اللغة والمجتمع، وتتعرّف على الـpassé simple وانت بتقرا النصوص من غير ما تحتاج تتكلم بيه.";
 
 /* Stage446: objective matches the unit's current grammar. */
-window.MF_STAGE4['C1-10'].objective="في نهاية الوحدة هتقدر تكتب وتبدع بدقة، وتطبّق اتفاق اسم المفعول participe passé في الحالات الصعبة صح.";
+(window.MF_STAGE4['C1-10']||(window.MF_STAGE4['C1-10']={})).objective="في نهاية الوحدة هتقدر تكتب وتبدع بدقة، وتطبّق اتفاق اسم المفعول participe passé في الحالات الصعبة صح.";
 
 /* Stage446: objective matches the unit's current grammar. */
-window.MF_STAGE4['C1-11'].objective="في نهاية الوحدة هتقدر تختار كلماتك بدقة وتكثّف جملك بالجملة بالمشارك proposition participiale من غير ما تخسر المعنى.";
+(window.MF_STAGE4['C1-11']||(window.MF_STAGE4['C1-11']={})).objective="في نهاية الوحدة هتقدر تختار كلماتك بدقة وتكثّف جملك بالجملة بالمشارك proposition participiale من غير ما تخسر المعنى.";
 
 /* Stage446: objective matches the unit's current grammar. */
-window.MF_STAGE4['C1-12'].objective="في نهاية الوحدة هتقدر تتكلم عن العالم والطبيعة بنص متماسك، وتستخدم الإحالة وإعادة التسمية من غير تكرار ممل.";
+(window.MF_STAGE4['C1-12']||(window.MF_STAGE4['C1-12']={})).objective="في نهاية الوحدة هتقدر تتكلم عن العالم والطبيعة بنص متماسك، وتستخدم الإحالة وإعادة التسمية من غير تكرار ممل.";
 
 /* Stage446: objective matches the unit's current grammar. */
-window.MF_STAGE4['C2-8'].objective="في نهاية الوحدة هتقدر تقرا التراث والأمثال والحكايات بسلاسة، وتفهم الماضي الأسبق الأدبي passé antérieur لما حدث يخلص قبل حدث تاني على طول.";
+(window.MF_STAGE4['C2-8']||(window.MF_STAGE4['C2-8']={})).objective="في نهاية الوحدة هتقدر تقرا التراث والأمثال والحكايات بسلاسة، وتفهم الماضي الأسبق الأدبي passé antérieur لما حدث يخلص قبل حدث تاني على طول.";
 
 /* Stage446: objective matches the unit's current grammar. */
-window.MF_STAGE4['C2-9'].objective="في نهاية الوحدة هتقدر تقرا وتكتب بلغة القانون والإدارة بصيغها الثابتة ودقتها، وتفرّق بين الوقائع والأسباب والقرار.";
+(window.MF_STAGE4['C2-9']||(window.MF_STAGE4['C2-9']={})).objective="في نهاية الوحدة هتقدر تقرا وتكتب بلغة القانون والإدارة بصيغها الثابتة ودقتها، وتفرّق بين الوقائع والأسباب والقرار.";
 
 /* Stage446: objective matches the unit's current grammar. */
-window.MF_STAGE4['C2-10'].objective="في نهاية الوحدة هتقدر تحلّل الإعلام والرأي العام، وتلقط الصور البلاغية زي التقليل والمبالغة والتقاطع والتدرج وهي شغالة في النص.";
+(window.MF_STAGE4['C2-10']||(window.MF_STAGE4['C2-10']={})).objective="في نهاية الوحدة هتقدر تحلّل الإعلام والرأي العام، وتلقط الصور البلاغية زي التقليل والمبالغة والتقاطع والتدرج وهي شغالة في النص.";
 
 /* Stage446: objective matches the unit's current grammar. */
-window.MF_STAGE4['C2-11'].objective="في نهاية الوحدة هتقدر تختار الكلمة الدقيقة، وتستخدم الأفعال الناقصة والصيغ المتحجرة زي ما هي من غير ما تصرّفها على مزاجك.";
+(window.MF_STAGE4['C2-11']||(window.MF_STAGE4['C2-11']={})).objective="في نهاية الوحدة هتقدر تختار الكلمة الدقيقة، وتستخدم الأفعال الناقصة والصيغ المتحجرة زي ما هي من غير ما تصرّفها على مزاجك.";
 
 /* Stage446: objective matches the unit's current grammar. */
-window.MF_STAGE4['C2-12'].objective="في نهاية الوحدة هتقدر تتكلم عن الحياة الريفية والحيوانات، وتلقط المعنى المستخبي: المفترض والمقصود من تحت لتحت والسخرية.";
+(window.MF_STAGE4['C2-12']||(window.MF_STAGE4['C2-12']={})).objective="في نهاية الوحدة هتقدر تتكلم عن الحياة الريفية والحيوانات، وتلقط المعنى المستخبي: المفترض والمقصود من تحت لتحت والسخرية.";
