@@ -1,5 +1,5 @@
 'use strict';
-const MF_BUILD=446;
+const MF_BUILD=447;
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 {const b=$('#buildNumber');if(b)b.textContent='رقم النسخة · Build '+MF_BUILD}
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -755,20 +755,30 @@ function scheduleToolsWarm(){
    Stage442 owner order: the woman's voice everywhere — recorded clips are
    all Piper siwis, and browser speech must pick a French female voice when
    the device offers one, never the male default. */
-const FEMALE_FR_VOICES=['hortense','denise','amelie','amélie','audrey','aurelie','aurélie','celine','céline','chantal','marie','julie','virginie','lea','léa','emma','alice','charlotte','claire','sophie','isabelle','nathalie','catherine','francoise','françoise','helene','hélène','anne','female','femme','woman'];
+const FEMALE_FR_VOICES=['hortense','denise','amelie','amélie','audrey','aurelie','aurélie','celine','céline','chantal','marie','julie','virginie','lea','léa','emma','alice','charlotte','claire','sophie','isabelle','nathalie','catherine','francoise','françoise','helene','hélène','anne','sylvie','female','femme','woman'];
 const MALE_FR_VOICES=['thomas','nicolas','henri','paul','guillaume','mathieu','pierre','jacques','michel','alain','bernard','Muse','daniel','david','eric','éric','francois','françois','jean','louis','marc','olivier','philippe','male','homme','man'];
 let _femaleFrVoice=null;
 function pickFemaleFrVoice(){try{
  const vs=(speechSynthesis.getVoices()||[]).filter(v=>/^fr/i.test(v.lang||''));
- if(!vs.length)return null;
- const score=v=>{const n=(v.name||'').toLowerCase();let s=0;
-  if(FEMALE_FR_VOICES.some(f=>n.includes(f)))s+=10;
-  if(MALE_FR_VOICES.some(m=>n.includes(m)))s-=10;
-  if(/^fr[-_]FR/i.test(v.lang))s+=2;
-  if(v.localService)s+=1;
-  return s};
- const best=vs.slice().sort((a,b)=>score(b)-score(a))[0];
- _femaleFrVoice=score(best)>0?best:null;
+ if(!vs.length){_femaleFrVoice=null;return null}
+ /* Stage447 owner report: some places still spoke with a man's
+    voice. Root cause: the old score gave +2 for fr-FR and +1 for a
+    local voice, so ANY unknown French voice (on many phones the
+    male default, e.g. a coded Google/Samsung voice) scored >0 and
+    was picked as if female; and with no pick, the utterance fell
+    back to the device default, also often male. Now a voice is
+    eligible ONLY with an explicit female marker in its name/id
+    (known female names, "female/femme", or Google's coded female
+    French voices frf/ana) and no male marker. Lang/local only rank
+    voices that are already known female. */
+ const tokens=v=>String((v.name||'')+' '+(v.voiceURI||'')).toLowerCase()
+  .split(/[^a-zà-öø-ÿ]+/).filter(Boolean);
+ const isFemale=v=>{const t=tokens(v);
+  return (FEMALE_FR_VOICES.some(f=>t.includes(f))||t.includes('frf')||t.includes('ana'))
+   &&!MALE_FR_VOICES.some(m=>t.includes(m))&&!t.includes('vlf')};
+ const rank=v=>(/^fr[-_]FR/i.test(v.lang)?2:0)+(v.localService?1:0);
+ const women=vs.filter(isFemale).sort((a,b)=>rank(b)-rank(a));
+ _femaleFrVoice=women[0]||null;
  return _femaleFrVoice}catch(e){return null}}
 try{if('speechSynthesis' in window){pickFemaleFrVoice();
  speechSynthesis.onvoiceschanged=()=>pickFemaleFrVoice()}}catch(e){}
@@ -779,10 +789,28 @@ const ttsText=text=>pronExpandAbbr(text)
  .replace(/\b5G\b/g,'cinq gé').replace(/\b3D\b/g,'trois dé')
  .replace(/\b([A-C])([12])\b/g,(m,l,n)=>l+' '+(n==='1'?'un':'deux'))
  .replace(/^\s*[—–-]\s*/,'').replace(/\s+[—–]\s+/g,'. ');
-function speakTTS(text,slow){try{const u=new SpeechSynthesisUtterance(ttsText(text));
- u.lang='fr-FR';u.rate=slow?.65:.92;
- const v=_femaleFrVoice||pickFemaleFrVoice();if(v)u.voice=v;
- speechSynthesis.cancel();speechSynthesis.speak(u)}catch(e){}}
+let _ttsWordToken=0;
+function speakTTS(text,slow,_retried){try{
+ const v=pickFemaleFrVoice();
+ if(v){const u=new SpeechSynthesisUtterance(ttsText(text));
+  u.lang=v.lang||'fr-FR';u.rate=slow?.65:.92;u.voice=v;
+  speechSynthesis.cancel();speechSynthesis.speak(u);return}
+ /* Stage447: no known French female voice on this device — never
+    hand the text to an unknown/device-default voice (often male).
+    Speak the recorded woman's clips word by word instead when
+    every word has one; otherwise stay silent rather than male. */
+ try{speechSynthesis.cancel()}catch(e){}
+ const words=ttsText(text).replace(/[«»"“”()]/g,' ')
+  .split(/\s+/).map(w=>w.replace(/^[.,!?;:…]+|[.,!?;:…]+$/g,'')).filter(Boolean);
+ const files=words.map(w=>resolveAudio(w,''));
+ if(words.length&&files.every(Boolean)){
+  stopAudio();const tok=++_ttsWordToken;let i=0;
+  const step=()=>{if(tok!==_ttsWordToken||i>=files.length)return;
+   playFile(files[i++],slow,()=>setTimeout(step,90),()=>setTimeout(step,90))};
+  step();return}
+ if(!_retried&&!audioAllLoaded())
+  loadAudioMap(true).then(()=>speakTTS(text,slow,true)).catch(()=>{});
+ }catch(e){}}
 function mkAudio(file){const a=new Audio(file);a.preload='auto';try{a.playsInline=true;a.setAttribute('playsinline','')}catch(e){}return a}
 document.addEventListener('pointerdown',()=>{try{if(beep.ctx&&beep.ctx.state==='suspended')beep.ctx.resume()}catch(e){}},{passive:true});
 function beep(ok=true){if(muted)return;try{const ctx=beep.ctx||(beep.ctx=new(window.AudioContext||window.webkitAudioContext)());if(ctx.state==='suspended')ctx.resume();const o=ctx.createOscillator(),g=ctx.createGain();o.frequency.value=ok?880:220;g.gain.setValueAtTime(.08,ctx.currentTime);g.gain.exponentialRampToValueAtTime(.001,ctx.currentTime+.18);o.connect(g).connect(ctx.destination);o.start();o.stop(ctx.currentTime+.2)}catch(e){}}
@@ -896,7 +924,7 @@ function clearCtl(){if(curCtl){curCtl.classList.remove('playing','paused','slow-
  if(pb){pb.innerHTML=icon('play')+'<span class="ac-play-label">اسمع</span>';playLabel(pb,'تشغيل الصوت')}curCtl=null}curSlow=false}
 let _audioChainStop=null,_activeSR=null;
 function cancelSR(){if(_activeSR&&_activeSR._mfCancel){const r=_activeSR;_activeSR=null;r._mfCancel()}}
-function stopAudio(){if(_audioChainStop){const f=_audioChainStop;_audioChainStop=null;try{f()}catch(e){}}_audioPendingToken++;if(_audioPendingCtl){setCtlLoading(_audioPendingCtl,false);_audioPendingCtl=null}curSeq=null;if(curAudio){try{curAudio.pause();curAudio.currentTime=0}catch(e){}curAudio=null}
+function stopAudio(){_ttsWordToken++;if(_audioChainStop){const f=_audioChainStop;_audioChainStop=null;try{f()}catch(e){}}_audioPendingToken++;if(_audioPendingCtl){setCtlLoading(_audioPendingCtl,false);_audioPendingCtl=null}curSeq=null;if(curAudio){try{curAudio.pause();curAudio.currentTime=0}catch(e){}curAudio=null}
  clearCtl();try{speechSynthesis.cancel()}catch(e){}}
 /* Stage 81: compound tenses play two recorded clips back to back
    (auxiliary form + participe passé), reusing existing recordings

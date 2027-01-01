@@ -12,11 +12,11 @@
 (()=>{
 'use strict';
 var FBV='10.12.2', bootP=null, user=null, authMod=null, lastFocus=null, syncing=false;
-var DEV_EMAIL='mohamedmosha142@gmail.com'; /* Stage 62: ONLY the developer's login email is verified */
+var DEV_UID='rKbhJvD2tze5qrkzAF69aXx4bFv1'; /* Stage447: developer identified by stable account UID, never by email in public code */
 var publicProfile=null, verifyStatus=null;
 var profileEditSeq=0,profileDirty=null,profileDirtyUid=null,profileDirtyAt=0;
 function FS(){return authMod.fs}
-function isDev(u){return !!(u&&u.email&&u.emailVerified&&u.email.toLowerCase()===DEV_EMAIL)}
+function isDev(u){return !!(u&&u.uid===DEV_UID)}
 function isVerified(u){return isDev(u)||!!(publicProfile&&publicProfile.verified)}
 /* The public profile name is the name the user chose to show; the
    Auth displayName can be stale on a device that has not refreshed

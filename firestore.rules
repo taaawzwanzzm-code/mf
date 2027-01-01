@@ -13,8 +13,7 @@ service cloud.firestore {
   match /databases/{database}/documents {
     function isAdmin() {
       return request.auth != null
-        && request.auth.token.email == 'mohamedmosha142@gmail.com'
-        && request.auth.token.email_verified == true;
+        && request.auth.uid == 'rKbhJvD2tze5qrkzAF69aXx4bFv1';
     }
     function isOwner(uid) {
       return request.auth != null && request.auth.uid == uid;
