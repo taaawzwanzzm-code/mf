@@ -1,5 +1,10 @@
 /* Stage453 English entries: levels/dashboard/sources leftovers. */
 window.MF_EN453={
+"تفاصيل الأصوات":"Sound details",
+"الكلمة ما اتسمعتش بوضوح — اسمعها ببطء وكررها.":"The word was not heard clearly — listen to it slowly and repeat it.",
+"صامت":"silent",
+"حرف صامت":"Silent letter",
+"سريع":"Fast",
 "حلّ التمارين واختبار الوحدة عشان تثبّت كلمات الوحدة.":"Do the exercises and the unit test to fix the unit's words in memory.",
 "لسه مفيش نتيجة محفوظة. ابدأ بـ":"No saved result yet. Start with the ",
 "أو اختبار وحدة، وأول نتيجة هتظهر هنا.":"or a unit test, and your first result will appear here.",

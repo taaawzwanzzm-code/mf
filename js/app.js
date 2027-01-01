@@ -1,5 +1,5 @@
 'use strict';
-const MF_BUILD=458;
+const MF_BUILD=459;
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 {const b=$('#buildNumber');if(b)b.textContent='رقم النسخة · Build '+MF_BUILD}
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -809,10 +809,11 @@ const ttsText=text=>pronExpandAbbr(text)
  .replace(/\b([A-C])([12])\b/g,(m,l,n)=>l+' '+(n==='1'?'un':'deux'))
  .replace(/^\s*[—–-]\s*/,'').replace(/\s+[—–]\s+/g,'. ');
 let _ttsWordToken=0;
+const audioRate=slow=>slow===true?.65:slow==='fast'?1.3:1;
 function speakTTS(text,slow,_retried){try{
  const v=pickFemaleFrVoice();
  if(v){const u=new SpeechSynthesisUtterance(ttsText(text));
-  u.lang=v.lang||'fr-FR';u.rate=slow?.65:.92;u.voice=v;
+  u.lang=v.lang||'fr-FR';u.rate=audioRate(slow)*.92;u.voice=v;
   speechSynthesis.cancel();speechSynthesis.speak(u);return}
  /* Stage447: no known French female voice on this device — never
     hand the text to an unknown/device-default voice (often male).
@@ -938,7 +939,7 @@ function setCtlLoading(ctl,on){if(!ctl)return;ctl.classList.toggle('loading',on)
  const lb=ctl.querySelector('.ac-play-label');if(lb)lb.textContent=on?'بيجهّز…':'اسمع'}
 const playLabel=(pb,verb)=>{const lb=pb.getAttribute('aria-label')||'';
  pb.setAttribute('aria-label',verb+(lb.includes(': ')?': '+lb.split(': ').slice(1).join(': '):''))};
-function clearCtl(){if(curCtl){curCtl.classList.remove('playing','paused','slow-on','loading');curCtl.removeAttribute('aria-busy');
+function clearCtl(){if(curCtl){curCtl.classList.remove('playing','paused','slow-on','fast-on','loading');curCtl.removeAttribute('aria-busy');
  const pb=curCtl.querySelector('[data-act="play"]');
  if(pb){pb.innerHTML=icon('play')+'<span class="ac-play-label">اسمع</span>';playLabel(pb,'تشغيل الصوت')}curCtl=null}curSlow=false}
 let _audioChainStop=null,_activeSR=null;
@@ -998,7 +999,7 @@ function scheduleWarmVisibleAudio(){
  else _warmIdleTimer=setTimeout(run,900)}
 function playSpriteExact(file,st,en,slow,onended,onerror){
  const w={paused:true,ended:false,_off:st,_src:null,_t0:0,_buf:null,_dead:false,_want:true,_loading:true};
- let rate=slow?.65:1;
+ let rate=audioRate(slow);
  Object.defineProperty(w,'playbackRate',{get:()=>rate,set:v=>{
   if(w._src&&!w.paused){w._off=w.currentTime;w._t0=_spriteCtx.currentTime}
   rate=+v||1;if(w._src)w._src.playbackRate.value=rate}});
@@ -1030,7 +1031,7 @@ function playFile(file,slow,onended,onerror){
  const spr=/^sprite:(.+)#([\d.]+)-([\d.]+)$/.exec(file||'');
  if(spr&&spriteExactOK()&&!slow){const w=playSpriteExact(spr[1],+spr[2],+spr[3],slow,onended,onerror);curAudio=w;return w}
  const a=mkAudio(spr?spr[1]:file);curAudio=a;
- a.playbackRate=slow?.65:1;try{a.preservesPitch=true}catch(e){}
+ a.playbackRate=audioRate(slow);try{a.preservesPitch=true}catch(e){}
  let done=false;const fin=fn=>{if(done)return;done=true;fn&&fn()};
  a.onended=()=>fin(onended);a.onerror=()=>fin(onerror);
  if(!spr){a.play().catch(()=>fin(onerror));return a}
@@ -1056,11 +1057,11 @@ function speakSeq(parts,slow=false,ctl=null,full=''){cancelSR();primeSpriteCtx()
  if(ctl&&curCtl===ctl&&curSeq&&curAudio&&!curAudio.ended){
   if(slow===curSlow){if(curAudio.paused){curAudio.play().catch(()=>{});ctl.classList.add('playing');ctl.classList.remove('paused')}
    else{curAudio.pause();ctl.classList.remove('playing');ctl.classList.add('paused')}}
-  else{curSlow=slow;curAudio.playbackRate=slow?.65:1;ctl.classList.toggle('slow-on',!!slow);
+  else{curSlow=slow;curAudio.playbackRate=audioRate(slow);ctl.classList.toggle('slow-on',slow===true);ctl.classList.toggle('fast-on',slow==='fast');
    if(curAudio.paused){curAudio.play().catch(()=>{});ctl.classList.add('playing');ctl.classList.remove('paused')}}
   return}
- stopAudio();const seq={parts,i:0};curSeq=seq;curCtl=ctl;curSlow=!!slow;
- if(ctl){ctl.classList.add('playing');ctl.classList.toggle('slow-on',!!slow);
+ stopAudio();const seq={parts,i:0};curSeq=seq;curCtl=ctl;curSlow=slow||false;
+ if(ctl){ctl.classList.add('playing');ctl.classList.toggle('slow-on',slow===true);ctl.classList.toggle('fast-on',slow==='fast');
   const pb=ctl.querySelector('[data-act="play"]');if(pb){pb.innerHTML=icon('pause')+'<span class="ac-play-label">وقف</span>';playLabel(pb,'إيقاف مؤقت')}}
  const step=()=>{if(curSeq!==seq)return;
   if(seq.i>=parts.length){curSeq=null;curAudio=null;clearCtl();return}
@@ -1087,7 +1088,7 @@ function speak(text,slow=false,audioFile='',ctl=null){cancelSR();primeSpriteCtx(
    else{curAudio.pause();ctl.classList.remove('playing');ctl.classList.add('paused');
     pb2.innerHTML=icon('play')+'<span class="ac-play-label">اسمع</span>';playLabel(pb2,'تشغيل الصوت')}}
   else{ /* switch speed in place, keep position */
-   curSlow=slow;curAudio.playbackRate=slow?.65:1;ctl.classList.toggle('slow-on',!!slow);
+   curSlow=slow;curAudio.playbackRate=audioRate(slow);ctl.classList.toggle('slow-on',slow===true);ctl.classList.toggle('fast-on',slow==='fast');
    if(curAudio.paused){curAudio.play().catch(()=>{});ctl.classList.add('playing');ctl.classList.remove('paused');
     ctl.querySelector('[data-act="play"]').innerHTML=icon('pause')+'<span class="ac-play-label">وقف</span>'}}
   return}
@@ -1096,17 +1097,17 @@ function speak(text,slow=false,audioFile='',ctl=null){cancelSR();primeSpriteCtx(
     into few files to stay under Cloudflare Pages' 20,000-file cap.
     Stage340: play the exact segment via WebAudio (see playSpriteExact). */
  const spr=/^sprite:(.+)#([\d.]+)-([\d.]+)$/.exec(file);
- if(spr&&spriteExactOK()&&!slow){let a;curCtl=ctl;curSlow=!!slow;
+ if(spr&&spriteExactOK()&&!slow){let a;curCtl=ctl;curSlow=slow||false;
   let fellBack=false;
   const fallback=()=>{if(fellBack||curAudio!==a)return;fellBack=true;curAudio=null;clearCtl();speakTTS(text,slow)};
   a=playSpriteExact(spr[1],+spr[2],+spr[3],slow,
    ()=>{if(curAudio===a){curAudio=null;clearCtl()}},fallback);
   curAudio=a;
-  if(ctl){ctl.classList.add('playing');ctl.classList.toggle('slow-on',!!slow);
+  if(ctl){ctl.classList.add('playing');ctl.classList.toggle('slow-on',slow===true);ctl.classList.toggle('fast-on',slow==='fast');
    const pb=ctl.querySelector('[data-act="play"]');
    if(pb){pb.innerHTML=icon('pause')+'<span class="ac-play-label">وقف</span>';playLabel(pb,'إيقاف مؤقت')}}
   return}
- const a=mkAudio(spr?spr[1]:file);curAudio=a;curCtl=ctl;curSlow=!!slow;
+ const a=mkAudio(spr?spr[1]:file);curAudio=a;curCtl=ctl;curSlow=slow||false;
  let sprPlay=null;
  if(spr){const st=+spr[2],en=+spr[3];
   /* Stage 99 iOS/Android: seek BEFORE play (Safari ignores a seek issued
@@ -1118,8 +1119,8 @@ function speak(text,slow=false,audioFile='',ctl=null){cancelSR();primeSpriteCtx(
    if(a.readyState>=1)seek();else a.addEventListener('loadedmetadata',seek,{once:true})};
   const iv=setInterval(()=>{if(curAudio!==a){clearInterval(iv);return}
    if(!a.paused&&a.currentTime>=en){clearInterval(iv);a.pause();curAudio=null;clearCtl()}},50)}
- a.playbackRate=slow?.65:1;try{a.preservesPitch=true}catch(e){}
- if(ctl){ctl.classList.add('playing');ctl.classList.toggle('slow-on',!!slow);
+ a.playbackRate=audioRate(slow);try{a.preservesPitch=true}catch(e){}
+ if(ctl){ctl.classList.add('playing');ctl.classList.toggle('slow-on',slow===true);ctl.classList.toggle('fast-on',slow==='fast');
   const pb=ctl.querySelector('[data-act="play"]');if(pb){pb.innerHTML=icon('pause')+'<span class="ac-play-label">وقف</span>';playLabel(pb,'إيقاف مؤقت')}}
  let fellBack=false;
  const fallback=()=>{if(fellBack||curAudio!==a)return;fellBack=true;curAudio=null;clearCtl();speakTTS(text,slow)};
@@ -1128,9 +1129,9 @@ function speak(text,slow=false,audioFile='',ctl=null){cancelSR();primeSpriteCtx(
  if(sprPlay)sprPlay();else a.play().catch(fallback)}
 /* labelText only where the French is already visible on screen —
    listening/dictation controls must never name the hidden answer. */
-const audioCtl=(attrs,labelText='',plain=false)=>{const en=siteLang==='en';return `<span class="audio-ctl${plain?' audio-ctl-plain':''}" role="group" aria-label="${en?'Audio controls':'أدوات الصوت'}"><button type="button" class="ac-btn ac-play" data-act="play" ${attrs} aria-label="${labelText?(en?'Play audio: ':'تشغيل الصوت: ')+esc(labelText):(en?'Play audio':'تشغيل الصوت')}" title="${en?'Listen to pronunciation':'اسمع النطق'}">${icon('play')}<span class="ac-play-label">${en?'Listen':'اسمع'}</span></button>${plain?'':`<button type="button" class="ac-btn ac-stop" data-act="stop" aria-label="${en?'Stop audio':'إيقاف الصوت'}" title="${en?'Stop':'إيقاف'}">${icon('stop')}</button><button type="button" class="ac-btn ac-slow" data-act="slow" ${attrs} aria-label="${labelText?(en?'Slow pronunciation: ':'نطق بطيء: ')+esc(labelText):(en?'Slow pronunciation':'نطق بطيء')}" title="${en?'Slowly':'ببطء'}">${icon('gauge')}<span class="ac-slow-label">${en?'Slow':'بطيء'}</span></button>`}</span>`};
+const audioCtl=(attrs,labelText='',plain=false,fast=false)=>{const en=siteLang==='en';return `<span class="audio-ctl${plain?' audio-ctl-plain':''}" role="group" aria-label="${en?'Audio controls':'أدوات الصوت'}"><button type="button" class="ac-btn ac-play" data-act="play" ${attrs} aria-label="${labelText?(en?'Play audio: ':'تشغيل الصوت: ')+esc(labelText):(en?'Play audio':'تشغيل الصوت')}" title="${en?'Listen to pronunciation':'اسمع النطق'}">${icon('play')}<span class="ac-play-label">${en?'Listen':'اسمع'}</span></button>${plain?'':`<button type="button" class="ac-btn ac-stop" data-act="stop" aria-label="${en?'Stop audio':'إيقاف الصوت'}" title="${en?'Stop':'إيقاف'}">${icon('stop')}</button><button type="button" class="ac-btn ac-slow" data-act="slow" ${attrs} aria-label="${labelText?(en?'Slow pronunciation: ':'نطق بطيء: ')+esc(labelText):(en?'Slow pronunciation':'نطق بطيء')}" title="${en?'Slowly':'ببطء'}">${icon('gauge')}<span class="ac-slow-label">${en?'Slow':'بطيء'}</span></button>${fast?`<button type="button" class="ac-btn ac-fast" data-act="fast" ${attrs} aria-label="${labelText?(en?'Fast pronunciation: ':'نطق سريع: ')+esc(labelText):(en?'Fast pronunciation':'نطق سريع')}" title="${en?'Faster':'أسرع'}">${icon('gauge')}<span class="ac-fast-label">${en?'Fast':'سريع'}</span></button>`:''}`}</span>`};
 const speakBtnSeq=(parts,labelText='',full='')=>audioCtl(`data-seq="${esc(JSON.stringify(full?{p:parts,f:full}:parts))}"`,labelText);
-const speakBtn=(text,audio='',labelText='',plain=false)=>audioCtl(`data-speak="${esc(text)}" data-audio="${esc(audio)}"`,labelText,plain);
+const speakBtn=(text,audio='',labelText='',plain=false,fast=false)=>audioCtl(`data-speak="${esc(text)}" data-audio="${esc(audio)}"`,labelText,plain,fast);
 const speakBtnHidden=text=>audioCtl(`data-exaudio="${_reg({t:text,a:''})}"`);
 /* Stage442: start fetching/decoding on touch-down, before the click
    completes, so playback begins the moment the tap lands. */
@@ -1147,10 +1148,10 @@ document.addEventListener('click',e=>{
  const stop=e.target.closest('[data-act="stop"]');
  if(stop){stopAudio();return}
  const b=e.target.closest('[data-speak],[data-seq],[data-exaudio]');
- if(b&&b.dataset.exaudio){const r=_exReg.get(+b.dataset.exaudio)||{};speak(r.t,b.dataset.act==='slow',r.a,b.closest('.audio-ctl'))}
+ if(b&&b.dataset.exaudio){const r=_exReg.get(+b.dataset.exaudio)||{};speak(r.t,b.dataset.act==='slow'?true:b.dataset.act==='fast'?'fast':false,r.a,b.closest('.audio-ctl'))}
  else if(b&&b.dataset.seq){try{const s=JSON.parse(b.dataset.seq);
-   speakSeq(Array.isArray(s)?s:s.p,b.dataset.act==='slow',b.closest('.audio-ctl'),Array.isArray(s)?'':(s.f||''))}catch(e){}}
- else if(b)speak(b.dataset.speak,b.dataset.act==='slow',b.dataset.audio,b.closest('.audio-ctl'))});
+   speakSeq(Array.isArray(s)?s:s.p,b.dataset.act==='slow'?true:b.dataset.act==='fast'?'fast':false,b.closest('.audio-ctl'),Array.isArray(s)?'':(s.f||''))}catch(e){}}
+ else if(b)speak(b.dataset.speak,b.dataset.act==='slow'?true:b.dataset.act==='fast'?'fast':false,b.dataset.audio,b.closest('.audio-ctl'))});
 /* theme/sound/menu */
 function syncTop(t){const dark=(t||(_themeFx?_themeFx.target:document.documentElement.dataset.theme))==='dark';
  const tb=$('#themeBtn');
@@ -2006,7 +2007,7 @@ function viewLesson(lv,id,stepId){const L=D[lv],u=L?.units.find(x=>x.id===+id);
  const playAll=slow=>{stopAudio();const token=++playToken;let i=0;_audioChainStop=()=>{playToken++};
   const next=()=>{if(token!==playToken||i>=u.dialogue.length)return;
    const line=u.dialogue[i],file=dialogueAudio(lv,u.id,i+1);i++;
-   curCtl=null;curSlow=!!slow;
+   curCtl=null;curSlow=slow||false;
    let advanced=false;
    const advance=()=>{if(advanced||token!==playToken)return;advanced=true;
     curAudio=null;setTimeout(next,350)};
@@ -4538,29 +4539,34 @@ const pronSoundEq=(a,b)=>a===b||('/e/ /ɛ/ /ə/'.includes(a)&&'/e/ /ɛ/ /ə/ /�
 function pronSoundHTML(target,said){
  const T=pronSoundUnits(target),S=pronSoundUnits(said||'');
  if(!T.length)return'';
- /* Alignment on sounds: exact which target sounds were heard, and
-    what each wrong sound was heard as instead. */
  const m=T.length,n=S.length;
  const dp=Array.from({length:m+1},()=>Array(n+1).fill(0));
  for(let i=m-1;i>=0;i--)for(let j=n-1;j>=0;j--)
   dp[i][j]=pronSoundEq(T[i].s,S[j].s)?dp[i+1][j+1]+2
    :Math.max(dp[i+1][j],dp[i][j+1],dp[i+1][j+1]-1);
- const ok=Array(m).fill(false),heard=Array(m).fill('');
+ const ok=Array(m).fill(false);
  let i=0,j=0;
  while(i<m&&j<n){
   if(pronSoundEq(T[i].s,S[j].s)){ok[i]=true;i++;j++}
-  else if(dp[i+1][j+1]>=dp[i+1][j]&&dp[i+1][j+1]>=dp[i][j+1]){
-   heard[i]=S[j].g+' '+S[j].s;i++;j++}
   else if(dp[i+1][j]>=dp[i][j+1])i++;else j++}
- const bad=T.map((u,k)=>({u,k})).filter(({u,k})=>!ok[k]&&u.s!=='/∅/');
- const lines=bad.map(({u,k})=>
-  `<small class="pron-sound-tip is-wrong"><span>غلطت في نطق</span> <bdi dir="ltr"><b class="fr" lang="fr">${esc(u.g)}</b> ${esc(u.s)}</bdi>${heard[k]?` <span>— اتسمعت</span> <bdi dir="ltr"><b class="fr" lang="fr">${esc(heard[k])}</b></bdi>`:' <span>— ما اتسمعتش خالص</span>'}. <span>المخرج الصح: ${esc(PRON_SOUND_TIPS[u.s]||'اسمع الكلمة ببطء وكرر الصوت ده لوحده')}</span></small>`).join('');
+ const total=T.filter(u=>u.s!=='/∅/').length;
  const good=T.filter((u,k)=>ok[k]&&u.s!=='/∅/').length;
+ /* Stage459 (owner screenshot): one short line per word, not a red
+    paragraph per letter. Silent letters are labelled صامت (the ∅
+    glyph read as /ə/) and never counted or marked wrong. A word
+    that was not heard at all gets one calm line, not seven. */
+ const bad=[...new Map(T.filter((u,k)=>!ok[k]&&u.s!=='/∅/')
+  .map(u=>[u.s,u])).values()].slice(0,2);
+ const tip=!said?'<small class="pron-sound-tip">الكلمة ما اتسمعتش بوضوح — اسمعها ببطء وكررها.</small>'
+  :bad.length?`<small class="pron-sound-tip">${bad.map(u=>
+   `<bdi dir="ltr"><b class="fr" lang="fr">${esc(u.g)}</b> ${esc(u.s)}</bdi>: ${esc(PRON_SOUND_TIPS[u.s]||'اسمع الكلمة ببطء وكرر الصوت ده لوحده')}`).join(' · ')}</small>`
+  :'<small class="pron-sound-tip is-right">كل أصوات الكلمة اتنطقت صح</small>';
  return `<span class="pron-sound-row"><span class="fr" lang="fr">${esc(target)}</span>
-  <span class="pron-sounds-line" dir="ltr">${T.map((u,k)=>
-   `<span class="pron-sound ${ok[k]?'is-ok':'is-miss'}" title="${ok[k]?'اتنطق صح':'غلط هنا — الصح '+esc(u.s)}">${esc(u.g)}<small>${esc(u.s)}</small></span>`).join('')}</span>
-  <small class="pron-sound-count">${good} من ${T.filter(u=>u.s!=='/∅/').length} أصوات صح</small>
-  ${lines||'<small class="pron-sound-tip is-right">كل أصوات الكلمة اتنطقت صح</small>'}</span>`}
+  <span class="pron-sounds-line" dir="ltr">${T.map((u,k)=>u.s==='/∅/'
+   ?`<span class="pron-sound is-silent" title="حرف صامت">${esc(u.g)}<small>صامت</small></span>`
+   :`<span class="pron-sound ${ok[k]?'is-ok':'is-miss'}" title="${ok[k]?'اتنطق صح':'غلط هنا — الصح '+esc(u.s)}">${esc(u.g)}<small>${esc(u.s)}</small></span>`).join('')}</span>
+  <small class="pron-sound-count">${good} من ${total} أصوات صح</small>
+  ${tip}</span>`}
 function pronScore(target,said){
  const TT=pronTokens(target),T=TT.map(x=>x.w),
   S=pronWords(said).slice(0,Math.max(80,T.length*3));
@@ -4706,9 +4712,9 @@ function pronResultHTML(sc,said,conf){
    ${meaningNote?`<p class="pron-meaning-note">${meaningNote}</p>`:''}
    <p class="pron-words" lang="fr">${words.map((x,i)=>`${i&&!/[’'\-]$/.test(words[i-1].o||'')?' ':''}<span class="pron-word ${x.credit>=0.98?'is-ok':x.credit>0?'is-near':'is-miss'}" title="${x.credit>=0.98?'اتقالت صح':x.said?'اتسمعت: '+esc(x.said):'ما اتسمعتش'}">${esc(x.o||x.w)}</span>`).join('')}</p>
    <p class="muted"><span class="pron-dot is-ok"></span> صح · <span class="pron-dot is-near"></span> قريبة · <span class="pron-dot is-miss"></span> ما اتفهمتش${extra&&extra.length?` · كلمات زيادة: <span class="fr" lang="fr">${esc(extra.join(' '))}</span>`:''}</p>
-   ${(()=>{const rows=missed?[...new Map(missed.map(x=>[x.w.toLowerCase(),x])).values()].slice(0,4).map(x=>pronSoundHTML((x.o||x.w).replace(/[’'\-]+$/,''),pronSim(pronNorm(x.w),pronNorm(x.said||''))>=.35?x.said:'')).filter(h=>h.includes('is-wrong')):[];return rows.length?`<div class="pron-sound-box"><p class="muted">الأصوات اللي محتاجة ضبط (أخضر اتسمع صح، أحمر ما اتسمعش):</p>${rows.join('')}</div>`:''})()}
-   ${missed&&missed.length?`<p class="pron-focus"><span>ركّز على:</span> ${[...new Map(missed.map(x=>[x.w.toLowerCase(),x])).values()].map(x=>{const disp=(x.o||x.w).replace(/[’'\-]+$/,'');return `<span class="pron-focus-chip"><span class="fr" lang="fr">${esc(disp)}</span><button type="button" class="ac-btn pron-focus-play" data-act="play" data-speak="${esc(disp)}" aria-label="اسمع ${esc(disp)}" title="اسمع الكلمة">${icon('play')}</button></span>`}).join('')}</p>`
+   ${missed&&missed.length?`<p class="pron-focus"><span>ركّز على:</span> ${[...new Map(missed.map(x=>[x.w.toLowerCase(),x])).values()].slice(0,4).map(x=>{const disp=(x.o||x.w).replace(/[’'\-]+$/,'');return `<span class="pron-focus-chip"><span class="fr" lang="fr">${esc(disp)}</span>${speakBtn(disp,'',disp,false,true)}</span>`}).join('')}</p>`
     :'<p>كل الكلمات اتفهمت — جرّب اللي بعدها.</p>'}
+   ${(()=>{const rows=missed?[...new Map(missed.map(x=>[x.w.toLowerCase(),x])).values()].slice(0,4).map(x=>pronSoundHTML((x.o||x.w).replace(/[’'\-]+$/,''),pronSim(pronNorm(x.w),pronNorm(x.said||''))>=.35?x.said:'')):[];return rows.length?`<details class="pron-sound-box"><summary>تفاصيل الأصوات</summary>${rows.join('')}</details>`:''})()}
   </div></div>`}
 /* Recognize once; pick the alternative scoring best for the target
    (or, with no target, the highest-confidence alternative). */
@@ -4886,7 +4892,7 @@ function wireLessonPron(lv,u){
   $('#lpText').textContent=cur.fr;$('#lpAr').textContent=cur.ar||'';
   $('#lpMeta').textContent=cur.kind;
   $('#lpCount').textContent=`${idx+1} من ${items.length}`;
-  $('#lpCtl').innerHTML=speakBtn(cur.fr,cur.audio,cur.fr);
+  $('#lpCtl').innerHTML=speakBtn(cur.fr,cur.audio,cur.fr,false,true);
   $('#lpOut').innerHTML=_lastPronResult.lessonKey===lv+'/'+u.id+'/'+idx+'/'+cur.fr?_lastPronResult.lesson:''};
  show();
  $('#lpNext').onclick=()=>{if(sr&&sr._mfCancel)sr._mfCancel();_lastPronResult.lesson='';_lastPronResult.lessonKey='';pronPersist();idx=(idx+1)%items.length;stopAudio();show()};
@@ -5156,7 +5162,7 @@ function viewPronunciation(modeArg){let sr=null;
   $('#pronAr').textContent=cur.ar||'';
   $('#pronMeta').textContent=level==='base'?'جمل الأساسيات':`${level} · ${cur.unit}`;
   $('#pronCount').textContent=`${idx+1} من ${list.length}`;
-  $('#pronCtl').innerHTML=speakBtn(cur.fr,cur.audio,cur.fr);
+  $('#pronCtl').innerHTML=speakBtn(cur.fr,cur.audio,cur.fr,false,true);
   loadAudioMap(false).then(()=>warmSpeak(cur.fr,cur.audio)).catch(()=>{});
   const snd=$('#pronSounds');
   if(snd)snd.innerHTML=pronFocusSounds(cur.fr).map(x=>x.name.startsWith('/')

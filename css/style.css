@@ -2661,3 +2661,23 @@ html[lang=en] .pron-sound-tip{direction:ltr;text-align:start}
  .pron-nav .btn{font-size:.84rem}
  .pron-sentence #pronText,.pron-sentence #lpText{font-size:1.18rem}
 }
+
+/* Stage459 owner screenshot: sticky sentence covered the result;
+   sound explanation was a red wall. Sentence static, details folded,
+   silent letters neutral, focus chips are real audio controls with
+   listen/slow/fast and an immediate playing state. Colours stay 434. */
+.pron-sentence{position:static;box-shadow:none}
+.pron-sound-box summary{cursor:pointer;font-weight:800;padding:.35rem 0;min-height:44px;display:flex;align-items:center}
+.pron-sound.is-silent{color:var(--muted);border-color:var(--line);background:transparent;box-shadow:none}
+.pron-sound-tip{color:var(--muted);font-size:.9rem}
+.pron-focus{align-items:stretch}
+.pron-focus-chip{padding:.3rem .45rem;border-radius:16px;flex-wrap:wrap;justify-content:center}
+.pron-focus .ac-stop{display:none}
+.pron-focus .audio-ctl{display:inline-flex;gap:.3rem}
+.pron-focus .ac-btn{min-height:44px;padding:.3rem .7rem;border-radius:999px}
+.audio-ctl .ac-btn{transition:background .15s,color .15s}
+.audio-ctl.playing .ac-play{background:var(--navy,#0b3478);color:#fff}
+.audio-ctl.slow-on .ac-slow,.audio-ctl.fast-on .ac-fast{background:var(--gold-bright,#d4a017);color:#fff;border-color:transparent}
+.audio-ctl.loading .ac-play{opacity:.75}
+.pron-audio .audio-ctl{display:inline-flex;gap:.35rem;flex-wrap:wrap;justify-content:center}
+.pron-audio .ac-btn{min-height:44px;padding:.35rem .95rem;border-radius:999px}
