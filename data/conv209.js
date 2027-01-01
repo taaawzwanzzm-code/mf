@@ -1604,14 +1604,14 @@ function viewConversation(id){
     <div class="card"><p>جبت <strong>${score} من ${n}</strong> في المحاولة دي. أحسن نتيجة ليك: ${sessionBest} من ${n}.</p>
     <p class="muted">اسمع الموقف كله على بعضه، وبعدين عيده وحاول ترد بكتابتك انت من غير اختيارات، ومثّله بصوت عالي.</p>
     <p>${H.speakBtnSeq?H.speakBtnSeq(seq):''}</p>
-    <p><a class="btn gold" href="#/conversation/${sc.id}" id="convAgain">عيد الموقف</a> <a class="btn ghost" href="#/conversation">مواقف تانية</a></p></div>`;
+    <p><a class="btn gold" href="#/conversation/${sc.id}" id="convAgain">عيد الموقف</a> <a class="btn btn-prev" href="#/conversation">مواقف تانية</a></p></div>`;
    const ag=$('#convAgain');if(ag)ag.onclick=e=>{e.preventDefault();turn=0;score=0;render()};return}
   const t=sc.turns[turn];let answered=false;
   const opts=convShuffle(t.opts.map((o,i)=>({o,ok:i===t.ok})));
   main.innerHTML=`<h2 class="title">${icon('message','section-icon')} ${siteLang==='en'&&sc.titleEn?sc.titleEn:sc.title} · ${sc.level}</h2>
-   <div class="conv-meta"><p class="muted">الهدف: ${siteLang==='en'&&sc.goalEn?sc.goalEn:sc.goal}</p><p class="conv-meta-side"><span class="pill">خطوة ${turn+1} من ${sc.turns.length}</span><span class="pill">صح ${score}</span><button type="button" class="btn small ghost" id="convRestart">ابدأ من الأول</button></p></div><div class="conv-progress" aria-hidden="true"><i style="width:${Math.round(turn/sc.turns.length*100)}%"></i></div>
+   <div class="conv-meta"><p class="muted">الهدف: ${siteLang==='en'&&sc.goalEn?sc.goalEn:sc.goal}</p><p class="conv-meta-side"><span class="pill">خطوة ${turn+1} من ${sc.turns.length}</span><span class="pill">صح ${score}</span><button type="button" class="btn small btn-prev" id="convRestart">ابدأ من الأول</button></p></div><div class="conv-progress" aria-hidden="true"><i style="width:${Math.round(turn/sc.turns.length*100)}%"></i></div>
    <div class="card conv-stage"><div class="bubble"><span class="fr" lang="fr">${esc(t.p)}</span> ${speakBtn(t.p,'',t.p)}<br><span class="muted">${esc(siteLang==='en'&&t.en?t.en:t.ar)}</span></div>
-   <p class="conv-reply-label"><strong>ردك:</strong></p><div id="convOpts">${opts.map(x=>`<button type="button" class="btn ghost conv-opt" data-ok="${x.ok?1:0}"><span class="fr" lang="fr">${esc(x.o)}</span></button>`).join('')}</div>
+   <p class="conv-reply-label"><strong>ردك:</strong></p><div id="convOpts">${opts.map(x=>`<button type="button" class="btn conv-opt" data-ok="${x.ok?1:0}"><span class="fr" lang="fr">${esc(x.o)}</span></button>`).join('')}</div>
    <p class="muted">أو اكتب ردك بنفسك:</p>
    <p><input id="convFree" type="text" dir="ltr" lang="fr" maxlength="300" placeholder="Écris ta réponse…" aria-label="اكتب ردك بالفرنساوي" style="width:100%">
    <button type="button" class="btn small" id="convFreeBtn">ابعت ردي</button></p>

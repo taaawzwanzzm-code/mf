@@ -2681,3 +2681,60 @@ html[lang=en] .pron-sound-tip{direction:ltr;text-align:start}
 .audio-ctl.loading .ac-play{opacity:.75}
 .pron-audio .audio-ctl{display:inline-flex;gap:.35rem;flex-wrap:wrap;justify-content:center}
 .pron-audio .ac-btn{min-height:44px;padding:.35rem .95rem;border-radius:999px}
+
+/* Stage462 owner order: professional ready-template buttons, no pale
+   white. One system across pronunciation, conversation, conjugation
+   and section exams: navy primary, gold main action, tinted navy
+   secondary with a real border and shadow. Colours stay 434. */
+.btn{background:linear-gradient(145deg,#1d4ed8,#173a8f);border-color:#173a8f;color:#fff;
+ box-shadow:0 6px 16px rgba(23,58,143,.22),inset 0 1px 0 rgba(255,255,255,.22)}
+.btn:hover{box-shadow:0 8px 20px rgba(23,58,143,.28),inset 0 1px 0 rgba(255,255,255,.22)}
+.btn.gold{background:linear-gradient(145deg,#d97706,#b45309);border-color:#92400e;color:#fff;
+ box-shadow:0 8px 20px rgba(180,83,9,.30),inset 0 1px 0 rgba(255,255,255,.30)}
+.btn.gold:hover{background:linear-gradient(145deg,#e07f0a,#b45309);
+ box-shadow:0 10px 24px rgba(180,83,9,.34),inset 0 1px 0 rgba(255,255,255,.30)}
+.btn.ghost,.btn.btn-prev{background:linear-gradient(145deg,
+  color-mix(in srgb,var(--blue) 12%,var(--surface)),
+  color-mix(in srgb,var(--blue) 5%,var(--surface)));
+ border:1.5px solid color-mix(in srgb,var(--blue) 38%,var(--line));color:var(--ink);
+ box-shadow:0 4px 12px rgba(11,30,75,.10),inset 0 1px 0 rgba(255,255,255,.35)}
+.btn.ghost:hover,.btn.btn-prev:hover{border-color:var(--gold-bright);
+ box-shadow:0 6px 16px rgba(11,30,75,.14)}
+.btn.btn-next{background:linear-gradient(145deg,#1d4ed8,#173a8f);border-color:#173a8f;color:#fff;
+ box-shadow:0 6px 16px rgba(23,58,143,.24),inset 0 1px 0 rgba(255,255,255,.22)}
+[data-theme=dark] .btn.ghost,[data-theme=dark] .btn.btn-prev{
+ background:linear-gradient(145deg,#1a2c52,#142343);border-color:#35508c;color:#edf1fb;
+ box-shadow:0 4px 12px rgba(0,0,0,.35)}
+.btn:disabled{opacity:.55;box-shadow:none}
+/* recording stop: the main button turns red and stays tappable */
+.pron-mic.is-recording{background:linear-gradient(145deg,#e11d48,#be123c)!important;
+ border-color:#9f1239!important;color:#fff!important;
+ box-shadow:0 8px 20px rgba(190,18,60,.32)!important}
+.pron-stop-row{display:flex;justify-content:center;margin:.55rem 0 0}
+.pron-stop-btn{background:linear-gradient(145deg,#e11d48,#be123c);border-color:#9f1239;
+ color:#fff;min-height:50px;border-radius:14px;padding-inline:1.6rem;
+ box-shadow:0 8px 20px rgba(190,18,60,.30),inset 0 1px 0 rgba(255,255,255,.28)}
+/* audio controls: listen / slow / stop, all labelled pills */
+.audio-ctl .ac-btn{border-radius:999px;font-weight:800}
+.audio-ctl .ac-play{background:color-mix(in srgb,var(--blue) 12%,var(--surface));color:var(--ink)}
+.audio-ctl .ac-slow{background:color-mix(in srgb,var(--gold-bright) 14%,var(--surface));color:var(--ink)}
+.audio-ctl .ac-stop{background:color-mix(in srgb,var(--red) 10%,var(--surface));color:var(--red)}
+.audio-ctl.playing .ac-play{background:linear-gradient(145deg,#1d4ed8,#173a8f);color:#fff}
+.audio-ctl.slow-on .ac-slow{background:linear-gradient(145deg,#d97706,#b45309);color:#fff}
+.pron-focus .ac-stop{display:inline-flex}
+/* conversation options + exam/conjugation actions, same template */
+.conv-opt{background:linear-gradient(145deg,
+  color-mix(in srgb,var(--blue) 9%,var(--surface)),
+  color-mix(in srgb,var(--blue) 3%,var(--surface)));
+ border:1.5px solid color-mix(in srgb,var(--blue) 32%,var(--line));color:var(--ink);
+ box-shadow:0 4px 12px rgba(11,30,75,.09);justify-content:flex-start}
+.conv-opt:hover{border-color:var(--gold-bright)}
+[data-theme=dark] .conv-opt{background:linear-gradient(145deg,#1a2c52,#142343);
+ border-color:#35508c;color:#edf1fb}
+.ex-check,#conjTypedBtn,#convFreeBtn,#freeTextBtn{min-height:48px;border-radius:13px;padding-inline:1.3rem}
+.opt{border:1.5px solid color-mix(in srgb,var(--blue) 26%,var(--line));
+ background:linear-gradient(145deg,
+  color-mix(in srgb,var(--blue) 6%,var(--surface)),var(--surface));
+ box-shadow:0 3px 10px rgba(11,30,75,.07)}
+[data-theme=dark] .opt{background:linear-gradient(145deg,#182a4e,#111c36);border-color:#2c4476}
+.pron-audio .ac-stop,.conj-table .ac-stop{display:inline-flex}

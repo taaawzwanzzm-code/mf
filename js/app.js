@@ -1,5 +1,5 @@
 'use strict';
-const MF_BUILD=461;
+const MF_BUILD=462;
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 {const b=$('#buildNumber');if(b)b.textContent='رقم النسخة · Build '+MF_BUILD}
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -1193,7 +1193,7 @@ function speak(text,slow=false,audioFile='',ctl=null){cancelSR();primeSpriteCtx(
  if(sprPlay)sprPlay();else a.play().catch(fallback)}
 /* labelText only where the French is already visible on screen —
    listening/dictation controls must never name the hidden answer. */
-const audioCtl=(attrs,labelText='',plain=false,pron=false)=>{const en=siteLang==='en';return `<span class="audio-ctl${plain?' audio-ctl-plain':''}${pron?' audio-ctl-pron':''}" role="group" aria-label="${en?'Audio controls':'أدوات الصوت'}"><button type="button" class="ac-btn ac-play" data-act="play" ${attrs} aria-label="${labelText?(en?'Play audio: ':'تشغيل الصوت: ')+esc(labelText):(en?'Play audio':'تشغيل الصوت')}" title="${en?'Listen to pronunciation':'اسمع النطق'}">${icon('play')}<span class="ac-play-label">${en?'Listen':pron?'استماع':'اسمع'}</span></button>${plain?'':`${pron?'':`<button type="button" class="ac-btn ac-stop" data-act="stop" aria-label="${en?'Stop audio':'إيقاف الصوت'}" title="${en?'Stop':'إيقاف'}">${icon('stop')}</button>`}<button type="button" class="ac-btn ac-slow" data-act="slow" ${attrs} aria-label="${labelText?(en?'Slow pronunciation: ':'نطق بطيء: ')+esc(labelText):(en?'Slow pronunciation':'نطق بطيء')}" title="${en?'Slowly':'ببطء'}">${icon('gauge')}<span class="ac-slow-label">${en?'Slow':'بطيء'}</span></button>`}</span>`};
+const audioCtl=(attrs,labelText='',plain=false,pron=false)=>{const en=siteLang==='en';return `<span class="audio-ctl${plain?' audio-ctl-plain':''}${pron?' audio-ctl-pron':''}" role="group" aria-label="${en?'Audio controls':'أدوات الصوت'}"><button type="button" class="ac-btn ac-play" data-act="play" ${attrs} aria-label="${labelText?(en?'Play audio: ':'تشغيل الصوت: ')+esc(labelText):(en?'Play audio':'تشغيل الصوت')}" title="${en?'Listen to pronunciation':'اسمع النطق'}">${icon('play')}<span class="ac-play-label">${en?'Listen':pron?'استماع':'اسمع'}</span></button>${plain?'':`<button type="button" class="ac-btn ac-stop" data-act="stop" aria-label="${en?'Stop audio':'إيقاف الصوت'}" title="${en?'Stop':'إيقاف'}">${icon('stop')}<span class="ac-stop-label">${en?'Stop':'وقف'}</span></button><button type="button" class="ac-btn ac-slow" data-act="slow" ${attrs} aria-label="${labelText?(en?'Slow pronunciation: ':'نطق بطيء: ')+esc(labelText):(en?'Slow pronunciation':'نطق بطيء')}" title="${en?'Slowly':'ببطء'}">${icon('gauge')}<span class="ac-slow-label">${en?'Slow':'بطيء'}</span></button>`}</span>`};
 const speakBtnSeq=(parts,labelText='',full='')=>audioCtl(`data-seq="${esc(JSON.stringify(full?{p:parts,f:full}:parts))}"`,labelText);
 const speakBtn=(text,audio='',labelText='',plain=false,pron=false)=>audioCtl(`data-speak="${esc(text)}" data-audio="${esc(audio)}"`,labelText,plain,pron);
 const speakBtnHidden=text=>audioCtl(`data-exaudio="${_reg({t:text,a:''})}"`);
@@ -4080,7 +4080,7 @@ function viewConjugation(){const verbs=Object.keys(VERBS);let tense='present';
  </div>
  <p class="muted" id="tenseNote"></p>
  <div class="table-wrap" id="conjTable"></div>
- <p><button class="btn small ghost" id="conjAll" aria-pressed="false">${icon('volume')} اسمع الصيغ ورا بعض</button></p></div>
+ <p><button class="btn small btn-prev" id="conjAll" aria-pressed="false">${icon('volume')} اسمع الصيغ ورا بعض</button></p></div>
  <div class="card conj-practice" style="margin-top:1rem"><h3>اختبر نفسك</h3><div id="conjQuiz"></div>
  <h3>اكتب التصريف بنفسك</h3><div id="conjTyped"></div></div>`;
  /* Conjugation audit: play-all used a fixed 1.9s timer per form —
@@ -4145,7 +4145,7 @@ function viewConjugation(){const verbs=Object.keys(VERBS);let tense='present';
       correction could be read — wait for the learner instead */
     const fb=box.querySelector('.feedback');
     if(fb){const nb=document.createElement('button');
-     nb.type='button';nb.className='btn small ghost';
+     nb.type='button';nb.className='btn small btn-next';
      nb.textContent='سؤال جديد';nb.style.marginInlineStart='.6rem';
      nb.onclick=()=>{if(tok===quizTok)renderQuiz(v,forms,persons)};
      fb.appendChild(nb);nb.focus({preventScroll:true})}}}) };
@@ -4165,7 +4165,7 @@ function viewConjugation(){const verbs=Object.keys(VERBS);let tense='present';
    const accentNote=!good&&conjAccentBad(forms[i],val)
     ?'<p>الـaccent اللي كتبته بيغير الصيغة: <span class="fr" lang="fr">parlé</span> اسم مفعول، و<span class="fr" lang="fr">parle</span> مضارع. ركّز على آخر الفعل.</p>':'';
    feed.innerHTML=`<div class="tip-box">${good?'صح.':'الصواب:'} <span class="fr" lang="fr"><strong>${esc(forms[i])}</strong></span> ${speakBtn(forms[i],'',forms[i])}${accentNote}
-    <p><button type="button" class="btn small ghost" id="conjTypedNew">سؤال جديد</button></p></div>`;
+    <p><button type="button" class="btn small btn-next" id="conjTypedNew">سؤال جديد</button></p></div>`;
    inp.disabled=true;btn.disabled=true;
    const nb=$('#conjTypedNew');nb.onclick=()=>renderTyped(v,forms,persons);nb.focus({preventScroll:true})};
   btn.onclick=check;
@@ -4920,16 +4920,35 @@ function pronRecognize(btn,out,target,onDone,scorer){stopAudio();cancelSR();
  const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
  if(!SR){out.innerHTML='<p class="feedback no">تصحيح النطق التلقائي مش متاح في متصفحك (بيشتغل أحسن في Chrome). جرّب Chrome عشان التصحيح يشتغل.</p>';return null}
  const r=new SR();_activeSR=r;r.lang='fr-FR';r.interimResults=true;r.continuous=false;r.maxAlternatives=5;
- const label=btn.innerHTML;btn.disabled=true;
- btn.innerHTML=icon('mic')+' بيسمعك… اتكلم دلوقتي';
- out.innerHTML='<div class="pron-listen" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></div><p class="muted">بيسمعك… اتكلم بالفرنساوي</p>';
+ /* Stage462 owner order: a clear instant stop while recording.
+    The main button itself becomes the red stop button (it used to
+    sit disabled while the recognizer waited for silence), and the
+    listening box carries its own stop button. Stopping scores what
+    was heard so far instead of waiting. */
+ const label=btn.innerHTML,origClick=btn.onclick,en=siteLang==='en';
+ btn.disabled=false;btn.classList.add('is-recording');
+ btn.setAttribute('aria-label',en?'Stop recording now':'وقف التسجيل دلوقتي');
+ btn.innerHTML=icon('stop')+(en?' Stop':' وقف');
+ out.innerHTML='<div class="pron-listen" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></div><p class="muted">'
+  +(en?'Listening… speak French, then press Stop':'بيسمعك… اتكلم بالفرنساوي وبعدين دوس وقف')
+  +'</p><p class="pron-stop-row"><button type="button" class="btn pron-stop-btn" data-pron-stop>'+icon('stop')
+  +(en?' Stop now':' وقف دلوقتي')+'</button></p>';
  let done=false,lastInterim='',lastInterimAt=0,timer=null;
+ const restoreBtn=()=>{btn.disabled=false;btn.classList.remove('is-recording');
+  btn.removeAttribute('aria-label');btn.innerHTML=label;btn.onclick=origClick};
  const finish=()=>{if(done)return false;done=true;if(_activeSR===r)_activeSR=null;clearTimeout(timer);
-  btn.disabled=false;btn.innerHTML=label;return true};
+  restoreBtn();return true};
  /* silent cancel: switching sentence/mode/route must not let a stale
     result score (or an abort error paint) over the new screen */
  r._mfCancel=()=>{if(done)return;done=true;if(_activeSR===r)_activeSR=null;clearTimeout(timer);
-  btn.disabled=false;btn.innerHTML=label;try{r.abort()}catch(e){}};
+  restoreBtn();try{r.abort()}catch(e){}};
+ r._mfStop=()=>{if(done)return;try{r.abort()}catch(e){}
+  if(lastInterim.trim())deliver(lastInterim.trim(),0);
+  else if(finish())out.innerHTML='<p class="feedback no">'
+   +(en?'Recording stopped. Press the button and speak when you are ready.':'وقفنا التسجيل. دوس الزر واتكلم لما تبقى جاهز.')+'</p>'};
+ btn.onclick=()=>r._mfStop();
+ const stopBtn=out.querySelector('[data-pron-stop]');
+ if(stopBtn)stopBtn.onclick=()=>r._mfStop();
  const deliver=(said,conf)=>{if(!finish())return;
   const sc=target?pronScore(target,said):null;
   onDone({said,sc,conf})};
@@ -4940,7 +4959,8 @@ function pronRecognize(btn,out,target,onDone,scorer){stopAudio();cancelSR();
   for(const res of e.results){if(res.isFinal)finals.push(res);else interim+=res[0].transcript}
   if(interim&&!finals.length){lastInterim=interim;const now=Date.now();
    if(now-lastInterimAt>150){lastInterimAt=now;
-    out.innerHTML=`<p class="muted">بيسمعك: <span class="fr" lang="fr">${esc(interim)}</span>…</p>`}return}
+    out.innerHTML=`<p class="muted">${en?'Listening':'بيسمعك'}: <span class="fr" lang="fr">${esc(interim)}</span>…</p><p class="pron-stop-row"><button type="button" class="btn pron-stop-btn" data-pron-stop>${icon('stop')}${en?' Stop now':' وقف دلوقتي'}</button></p>`;
+    const sb=out.querySelector('[data-pron-stop]');if(sb)sb.onclick=()=>r._mfStop()}return}
   if(!finals.length||done)return;
   /* Alternatives are per segment: concatenate the same alternative
      index across ALL final segments (round-14 — picking the best
@@ -5080,9 +5100,9 @@ function lessonPronHTML(lv,u){
   <p class="muted" id="lpAr"></p>
   <p class="pron-audio"><span id="lpCtl"></span></p></div>
   <p class="muted pron-meta-line" id="lpMeta"></p>
-  <p class="pron-nav"><button type="button" class="btn ghost" id="lpPrev">→ اللي قبلها</button>
+  <p class="pron-nav"><button type="button" class="btn btn-prev" id="lpPrev">→ اللي قبلها</button>
   <span id="lpCount" aria-live="polite"></span>
-  <button type="button" class="btn ghost" id="lpNext">اللي بعدها ←</button></p>
+  <button type="button" class="btn btn-next" id="lpNext">اللي بعدها ←</button></p>
   <p class="pron-main-action"><button type="button" class="btn gold pron-mic" id="lpBtn">${icon('mic')} صحّح نطقي</button></p>
   <div id="lpOut" aria-live="polite"></div></div>`}
 function wireLessonPron(lv,u){
@@ -5361,10 +5381,10 @@ function viewPronunciation(modeArg){let sr=null;
  <p class="pron-audio"><span id="pronCtl"></span></p></div>
  <p class="muted pron-meta-line" id="pronMeta"></p>
  <p class="pron-sounds" id="pronSounds"></p>
- <p class="pron-nav"><button type="button" class="btn ghost" id="pronPrev">→ اللي قبلها</button>
+ <p class="pron-nav"><button type="button" class="btn btn-prev" id="pronPrev">→ اللي قبلها</button>
  <span id="pronCount" aria-live="polite"></span>
- <button type="button" class="btn ghost" id="pronNext">اللي بعدها ←</button></p>
- <p class="pron-shuffle"><button type="button" class="btn small ghost" id="pronShuffle">${icon('refresh')} جملة عشوائية</button></p>
+ <button type="button" class="btn btn-next" id="pronNext">اللي بعدها ←</button></p>
+ <p class="pron-shuffle"><button type="button" class="btn small btn-prev" id="pronShuffle">${icon('refresh')} جملة عشوائية</button></p>
  <p class="pron-main-action"><button type="button" class="btn gold pron-mic" id="srBtn">${icon('mic')} صحّح نطقي</button></p>
  <div id="srOut" aria-live="polite"></div></div>`;
  const current=()=>pronSentences(level)[idx];
