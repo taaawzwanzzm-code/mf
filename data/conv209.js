@@ -1477,7 +1477,106 @@ function convFreeGood(t,text){
   &&!allowed.has('question'))return false;
  const matchPat=(pat,tok)=>pat.split('|').some(alt=>
   alt.endsWith('~')?tok.startsWith(alt.slice(0,-1)):tok===alt);
- return (t.acc||[]).some(alt=>alt.every(pat=>pat[0]==='!'?!toks.some(tok=>matchPat(pat.slice(1),tok)):toks.some(tok=>matchPat(pat,tok))))}
+ /* Stage453 (external audit): keyword presence alone accepted a
+    fully reversed sentence in 214/216 turns, nonsense with a
+    stuffed keyword («je voudrais une voiture café») and fragments
+    («voudrais cafe»). A typed reply must now also be in order,
+    complete enough, and free of unrelated content words. */
+ const model=t.opts[t.ok];
+ /* 1) scrambled: mostly the model's (or an option's) words, but
+    not in their order — a reversed reply is not French. */
+ const lcs=(a,b)=>{const dp=Array(b.length+1).fill(0);
+  for(const x of a){let prev=0;for(let j=0;j<b.length;j++){
+   const cur=dp[j+1];dp[j+1]=x===b[j]?prev+1:Math.max(dp[j+1],dp[j]);prev=cur}}
+  return dp[b.length]};
+ for(const opt of [model]){
+  const ot=convTokens(opt);
+  const bag=new Map();ot.forEach(x=>bag.set(x,(bag.get(x)||0)+1));
+  let overlap=0;for(const x of toks)if(bag.get(x)){overlap++;bag.set(x,bag.get(x)-1)}
+  if(overlap>=3&&overlap/Math.max(toks.length,ot.length)>=.6
+   &&lcs(toks,ot)/Math.max(toks.length,ot.length)<.6)return false}
+ /* 2) unrelated content words: every content word must belong to
+    this turn (options, accept patterns, partner line) or to a
+    small common-French set. «voiture» in the café turn fails. */
+ const COMMON=new Set(('je tu il elle nous vous ils elles on me te se lui leur y en '
+  +'le la les un une des du de au aux ce cet cette ces mon ma mes ton ta tes son sa ses '
+  +'notre nos votre vos leur leurs qui que quoi dont ou quand comment pourquoi combien '
+  +'est sont suis es sommes etes ai as a avons avez ont etre avoir '
+  +'et mais ou donc car parce que si comme quand meme aussi tres peu beaucoup trop assez '
+  +'plus moins bien mal mieux merci plait bonjour bonsoir salut oui non accord parfait '
+  +'super genial volontiers plaisir pardon excusez excuse desole desolee '
+  +'aujourd hui demain hier matin soir nuit jour semaine mois annee '
+  +'deux trois quatre cinq six sept huit neuf dix onze douze vingt trente quarante cinquante cent mille '
+  +'premier premiere deuxieme troisieme '
+  +'s il vous plait silvousplait monsieur madame '
+  +'veux voudrais vais aller viens venir peux pouvoir dois devoir sais savoir '
+  +'faut falloir aime aimer prefere preferer cherche chercher '
+  +'petit petite grand grande nouveau nouvelle autre autres meme tout toute tous toutes '
+  +'chaque quelque quelques aucun aucune rien personne jamais toujours souvent parfois '
+  +'ici la loin pres devant derriere gauche droite droit haut bas dedans dehors '
+  +'avec sans pour chez dans sur sous entre vers avant apres pendant depuis '
+  +'alors ensuite enfin abord puis enfin bref exemple fait effet '
+  +'penser pense crois croit trouve trouvee semble parait '
+  +'dire dit parler parle demander demande repondre repond '
+  +'faire fait donner donne prendre prends mettre mets voir vois regarder regarde '
+  +'ecouter ecoute entendre entends comprendre comprends '
+  +'vraiment simplement seulement surtout notamment effectivement evidemment '
+  +'peut etre peutetre sans doute bien sur bien entendu '
+  +'bonne bon mauvais mauvaise beau belle joli jolie '
+  +'heure heures minute minutes euro euros prix cher chere gratuit gratuite '
+  +'carte especes argent payer paie paye par voici voila tenez '
+  +'orange pomme banane citron fraise lait eau cafe the jus chocolat croissant pain fromage '
+  +'rouge bleu bleue vert verte jaune noir noire blanc blanche gris grise rose marron '
+  +'c est cest n ne pas').split(' '));
+ const turnWords=new Set([...COMMON,...allowed,...convTokens(t.p||'')]);
+ t.opts.forEach(o=>convTokens(o).forEach(x=>turnWords.add(x)));
+ /* accept-pattern stems (trailing ~) cover their inflections */
+ const stems=accAlts.filter(a=>a.length>=4);
+ const known=x=>turnWords.has(x)||/^\d+$/.test(x)
+  ||stems.some(s=>x.startsWith(s)||s.startsWith(x)&&x.length>=4)
+  ||[...turnWords].some(w=>w.length>=5&&x.length>=5
+   &&(x.startsWith(w.slice(0,-1))||w.startsWith(x.slice(0,-1))));
+ if(toks.some(x=>x.length>=3&&!known(x)))return false;
+ /* 3) completeness: a bare verb+object fragment («voudrais cafe»)
+    or a lone keyword is not a reply. Short natural replies
+    («Merci», «Avec du lait», «Un café merci») stay accepted. */
+ const SHORT_OK=new Set(['oui','non','merci','volontiers','parfait','super','genial','accord','entendu','exactement','bientot','revoir']);
+ if(toks.length===1&&!SHORT_OK.has(toks[0]))return false;
+ /* two/three bare keywords with no article, preposition, subject
+    or verb («etapes calendrier», «retard commande») is stuffing,
+    not a reply — «avec du lait» / «un café merci» have structure */
+ const STRUCT=new Set(['je','j','tu','il','elle','nous','vous','ils','elles','on','moi','un','une','des','du','de','le','la','les','au','aux','avec','sans','pour','chez','dans','sur','a','est','sont','suis','ai','as','ont','c','ce','cette','mon','ma','mes','votre','vos','notre','nos','qui','que','ou','quand','comment','combien','voici','voila','tenez','merci','plait','oui','non','accord','par','en','y','se','me','te','lui','leur','pas','plus','tres','bien','aussi','mais','et','si','que']);
+ if(toks.length<=3&&!toks.some(x=>STRUCT.has(x)))return false;
+ if(toks.length===2&&['oui','non'].includes(toks[1]))return false;
+ /* «gare la est où» — article after its noun and où stranded after
+    est (only «c'est où» is natural French) */
+ if(toks.length>=3&&toks[toks.length-1]==='ou'
+  &&toks[toks.length-2]==='est'&&toks[toks.length-3]!=='c')return false;
+ for(let i=0;i<toks.length-1;i++)
+  if(['le','la','les'].includes(toks[i+1])&&allowed.has(toks[i])
+   &&!['est','sont','suis','ai','a','ont','veux','voudrais','prends','cherche','aime'].includes(toks[i])
+   &&i>0&&['est','sont'].includes(toks[i+2]||''))return false;
+ const VERB1=new Set(['voudrais','veux','prends','commande','cherche','aime','prefere','peux','dois','sais','vais','viens','suis','ai','habite','appelle','commence','travaille','paie','paye','regle','garde','deteste']);
+ const SUBJ=new Set(['je','j','nous','vous','tu','il','elle','on','moi']);
+ if(VERB1.has(toks[0])&&!SUBJ.has(toks[0]))return false;
+ /* verb + bare countable noun with no article («je voudrais café») */
+ const ART=new Set(['un','une','des','du','de','le','la','les','au','aux','ce','cette','mon','ma','mes','ton','ta','tes','son','sa','ses']);
+ for(let i=0;i<toks.length-1;i++)
+  if(VERB1.has(toks[i])&&allowed.has(toks[i+1])&&!ART.has(toks[i+1])
+   &&toks[i+1].length>=3&&!['pas','plus','bien','tres','aussi','demain','ici','la'].includes(toks[i+1])
+   &&convTokens(model).some((m,j,arr)=>m===toks[i+1]&&j>0&&ART.has(arr[j-1])))
+   return false;
+ /* 4) accept patterns must match IN ORDER (subsequence), not as a
+    bag of keywords anywhere in the reply. */
+ const matchInOrder=alt=>{
+  let pos=0;
+  for(const pat of alt){
+   if(pat[0]==='!'){if(toks.some(tok=>matchPat(pat.slice(1),tok)))return false;continue}
+   let found=-1;
+   for(let i=pos;i<toks.length;i++)if(matchPat(pat,toks[i])){found=i;break}
+   if(found<0)return false;pos=found+1}
+  return true};
+ return (t.acc||[]).some(matchInOrder)}
 function convShuffle(a){const r=a.slice();
  for(let i=r.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));
   [r[i],r[j]]=[r[j],r[i]]}return r}
@@ -1491,7 +1590,7 @@ function viewConversation(id){
  if(!sc){main.innerHTML=`<h2 class="title tool-page-title conv-title">${icon('message','section-icon')} تدريب المحادثة</h2>
   <p class="muted">اختار موقف، اسمع الطرف التاني، ورد باختيار الرد الطبيعي أو اكتبه بنفسك. تدريب موجّه خطوة بخطوة، مش محادثة حرة، والرد المكتوب بيتراجع بمعناه الأساسي.</p>
   <div class="tools bento-grid conv-grid">${CONV_SCENARIOS.map(s=>{const b=bestOf(s);
-   return `<a class="tool conv-card" href="#/conversation/${s.id}"><h3>${s.title} · ${s.level}</h3><p>${s.goal}</p>${b!==null?`<p class="muted">أحسن نتيجة: ${b} من ${s.turns.length}</p>`:''}<span class="text-link">ابدأ ←</span></a>`}).join('')}</div>`;return}
+   return `<a class="tool conv-card" href="#/conversation/${s.id}"><h3>${siteLang==='en'&&s.titleEn?s.titleEn:s.title} · ${s.level}</h3><p>${siteLang==='en'&&s.goalEn?s.goalEn:s.goal}</p>${b!==null?`<p class="muted">أحسن نتيجة: ${b} من ${s.turns.length}</p>`:''}<span class="text-link">ابدأ ←</span></a>`}).join('')}</div>`;return}
  let turn=0,score=0,sessionBest=bestOf(sc)||0;
  const render=()=>{
   if(turn>=sc.turns.length){
@@ -1501,7 +1600,7 @@ function viewConversation(id){
    try{localStorage.setItem('mf.convBest.'+sc.id,String(sessionBest))}catch(e){}
    if(award>0)addXP(award,'لتحسين نتيجتك في تدريب محادثة: '+sc.title);
    const seq=sc.turns.flatMap(t=>[t.p,t.opts[t.ok]]);
-   main.innerHTML=`<h2 class="title">${icon('trophy','section-icon')} خلصت: ${sc.title}</h2>
+   main.innerHTML=`<h2 class="title">${icon('trophy','section-icon')} خلصت: ${siteLang==='en'&&sc.titleEn?sc.titleEn:sc.title}</h2>
     <div class="card"><p>جبت <strong>${score} من ${n}</strong> في المحاولة دي. أحسن نتيجة ليك: ${sessionBest} من ${n}.</p>
     <p class="muted">اسمع الموقف كله على بعضه، وبعدين عيده وحاول ترد بكتابتك انت من غير اختيارات، ومثّله بصوت عالي.</p>
     <p>${H.speakBtnSeq?H.speakBtnSeq(seq):''}</p>
@@ -1509,9 +1608,9 @@ function viewConversation(id){
    const ag=$('#convAgain');if(ag)ag.onclick=e=>{e.preventDefault();turn=0;score=0;render()};return}
   const t=sc.turns[turn];let answered=false;
   const opts=convShuffle(t.opts.map((o,i)=>({o,ok:i===t.ok})));
-  main.innerHTML=`<h2 class="title">${icon('message','section-icon')} ${sc.title} · ${sc.level}</h2>
-   <div class="conv-meta"><p class="muted">الهدف: ${sc.goal}</p><p class="conv-meta-side"><span class="pill">خطوة ${turn+1} من ${sc.turns.length}</span><span class="pill">صح ${score}</span><button type="button" class="btn small ghost" id="convRestart">ابدأ من الأول</button></p></div><div class="conv-progress" aria-hidden="true"><i style="width:${Math.round(turn/sc.turns.length*100)}%"></i></div>
-   <div class="card conv-stage"><div class="bubble"><span class="fr" lang="fr">${esc(t.p)}</span> ${speakBtn(t.p,'',t.p)}<br><span class="muted">${esc(t.ar)}</span></div>
+  main.innerHTML=`<h2 class="title">${icon('message','section-icon')} ${siteLang==='en'&&sc.titleEn?sc.titleEn:sc.title} · ${sc.level}</h2>
+   <div class="conv-meta"><p class="muted">الهدف: ${siteLang==='en'&&sc.goalEn?sc.goalEn:sc.goal}</p><p class="conv-meta-side"><span class="pill">خطوة ${turn+1} من ${sc.turns.length}</span><span class="pill">صح ${score}</span><button type="button" class="btn small ghost" id="convRestart">ابدأ من الأول</button></p></div><div class="conv-progress" aria-hidden="true"><i style="width:${Math.round(turn/sc.turns.length*100)}%"></i></div>
+   <div class="card conv-stage"><div class="bubble"><span class="fr" lang="fr">${esc(t.p)}</span> ${speakBtn(t.p,'',t.p)}<br><span class="muted">${esc(siteLang==='en'&&t.en?t.en:t.ar)}</span></div>
    <p class="conv-reply-label"><strong>ردك:</strong></p><div id="convOpts">${opts.map(x=>`<button type="button" class="btn ghost conv-opt" data-ok="${x.ok?1:0}"><span class="fr" lang="fr">${esc(x.o)}</span></button>`).join('')}</div>
    <p class="muted">أو اكتب ردك بنفسك:</p>
    <p><input id="convFree" type="text" dir="ltr" lang="fr" maxlength="300" placeholder="Écris ta réponse…" aria-label="اكتب ردك بالفرنساوي" style="width:100%">
@@ -1528,7 +1627,7 @@ function viewConversation(id){
    const model=t.opts[t.ok];
    f.innerHTML=`<div class="tip-box ${good?'is-good':'is-bad'}"><strong>${good?'صح':'راجع دي'}</strong> — ${esc(msg)}
    <p>النموذج: <span class="fr" lang="fr">${esc(model)}</span> ${speakBtn(model,'',model)}</p>
-   <span class="muted">${esc(t.why)}</span>
+   <span class="muted">${esc(siteLang==='en'&&t.whyEn?t.whyEn:t.why)}</span>
    <p><button type="button" class="btn gold" id="convNext">${turn+1>=sc.turns.length?'شوف النتيجة':'الخطوة اللي بعدها'}</button></p></div>`;
    const nx=$('#convNext');
    nx.onclick=()=>{turn++;render();

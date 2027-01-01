@@ -1,6 +1,7 @@
-# MF Google SEO — Stage 46
+# Mafrench Google SEO — updated Stage 453 (Build 453)
 
-Primary URL: https://mf-french.pages.dev/
+Primary URL: https://mafrench-online.pages.dev/
+(Google site name: Mafrench-Online. The old mf-french.pages.dev link still resolves historically but is not the primary URL and must not be sent or submitted.)
 
 ## Implemented
 - First visit defaults to light mode; only an explicitly saved dark choice starts dark. System dark preference is ignored on first entry.
@@ -13,9 +14,9 @@ Primary URL: https://mf-french.pages.dev/
 ## Owner step still required for Google Search Console
 Indexing and ranking cannot be guaranteed by code alone. To request indexing and monitor Google:
 1. Open Google Search Console with the site owner's Google account.
-2. Add a URL-prefix property for `https://mf-french.pages.dev/`.
+2. Add a URL-prefix property for `https://mafrench-online.pages.dev/` (done and verified 2027-01-01).
 3. Choose HTML tag verification and send Muse only the verification meta tag content value, or complete verification directly.
-4. After verification, submit `https://mf-french.pages.dev/sitemap.xml` in Sitemaps.
+4. After verification, submit `https://mafrench-online.pages.dev/sitemap.xml` in Sitemaps (submitted; Google fetch/indexing still pending, retry scheduled 2027-01-02).
 5. Use URL Inspection on the homepage and request indexing.
 6. Share the public link from the owner's social profiles so Google and people can discover it.
 

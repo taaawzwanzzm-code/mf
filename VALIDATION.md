@@ -1,6 +1,12 @@
-# MF validation report — Stage 36 (build 37)
+# Mafrench validation report — current Stage 453 (Build 453); history below from Stage 36
 
-Live: https://mf-french.pages.dev/
+Live (primary): https://mafrench-online.pages.dev/
+
+Current numbers (Stage 453): Pré-A1 10 units/30 lessons · A1–C2 72 units · 10,975 unique entries by base form (C1 deep vocab 3,551, C2 2,108) · library 480 texts · conversation 54 situations/216 turns · French Café 534 videos incl. 103 long podcasts + 179 Arabic-mode / 14 English-mode course lessons · curricula 62 units/12 grades · grammar 119 rules · conjugation 30 verbs × 11 tenses = 1,887 forms · ~2,524 files (Cloudflare cap 20,000). Female Piper siwis voice for all site audio (synthetic, not human). Removed and not present: SRS/smart review, games, personal tutor, dictionary/search, graduates, App Check.
+
+---
+
+## Historical report — Stage 36 (build 37)
 
 ## What these tests can and cannot certify
 
@@ -117,7 +123,7 @@ by render-time option shuffling.
   progress merge unions done/tests/SRS and keeps max XP/streak so
   neither device loses progress; modal focus trap + focus return.
   Still needs a real-account tap on the live domain to confirm
-  `mf-french.pages.dev` is in Firebase Authorized domains.
+  `mafrench-online.pages.dev` is in Firebase Authorized domains (the old mf-french.pages.dev domain is historical only).
 - **SEO**: 13/13 pages (home + 12 landings) have unique title/
   description/canonical, one H1, OG/Twitter complete, JSON-LD parses
   (WebSite/WebPage/Course+VirtualLocation/FAQPage/Person on home;

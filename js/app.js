@@ -1,5 +1,5 @@
 'use strict';
-const MF_BUILD=452;
+const MF_BUILD=453;
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 {const b=$('#buildNumber');if(b)b.textContent='رقم النسخة · Build '+MF_BUILD}
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -405,6 +405,7 @@ function merge448(){try{
  if(window.MF_EN&&window.MF_EN450&&!window.MF_EN450._merged){Object.assign(window.MF_EN,window.MF_EN450);window.MF_EN450._merged=true;_enKeys=null;_enCache.clear()}
  if(window.MF_EN&&window.MF_EN451FIX&&!window.MF_EN451FIX._merged){Object.assign(window.MF_EN,window.MF_EN451FIX);window.MF_EN451FIX._merged=true;_enKeys=null;_enCache.clear()}
  if(window.MF_EN&&window.MF_EN451&&!window.MF_EN451._merged){Object.assign(window.MF_EN,window.MF_EN451);window.MF_EN451._merged=true;_enKeys=null;_enCache.clear()}
+ if(window.MF_EN&&window.MF_EN453&&!window.MF_EN453._merged){Object.assign(window.MF_EN,window.MF_EN453);window.MF_EN453._merged=true;_enKeys=null;_enCache.clear()}
  if(window.MF_B1_VOCAB450&&window.MF_DEEP&&window.MF_DEEP.B1&&!window.MF_B1_VOCAB450._merged){for(const u of Object.keys(window.MF_B1_VOCAB450)){if(u==='_merged')continue;const d=window.MF_DEEP.B1[u];if(d)d.vocab=[...(d.vocab||[]),...window.MF_B1_VOCAB450[u].map(v=>v.slice(0,7))]}window.MF_B1_VOCAB450._merged=true}
  if(window.MF_RC450&&window.MF_RC&&!window.MF_RC450._merged){for(const lv of Object.keys(window.MF_RC450)){if(lv==='_merged')continue;window.MF_RC[lv]=window.MF_RC[lv]||{};for(const u of Object.keys(window.MF_RC450[lv]))window.MF_RC[lv][u]=[...(window.MF_RC[lv][u]||[]),...window.MF_RC450[lv][u].map(q=>q.slice(0,4))]}window.MF_RC450._merged=true}
  if(window.MF_DIALOGUE450&&window.MF_DEEP&&!window.MF_DIALOGUE450._merged){for(const lv of Object.keys(window.MF_DIALOGUE450)){if(lv==='_merged')continue;for(const u of Object.keys(window.MF_DIALOGUE450[lv])){const d=(window.MF_DEEP[lv]||{})[u];if(d)d.dialogue=[...(d.dialogue||[]),...window.MF_DIALOGUE450[lv][u].map(x=>x.slice(0,3))]}}window.MF_DIALOGUE450._merged=true}
@@ -413,7 +414,7 @@ function merge448(){try{
 function ensureEnPart2(){
  if(_enPart2)return Promise.resolve(true);
  if(_en2Loading)return _en2Loading;
- _en2Loading=Promise.all([loadLazy('en2'),loadLazy('en448'),loadLazy('en449'),loadLazy('en450'),loadLazy('en451fix'),loadLazy('en451'),loadLazy('rc448')]).then(r=>{const ok=r[0];_en2Loading=null;merge448();
+ _en2Loading=Promise.all([loadLazy('en2'),loadLazy('en448'),loadLazy('en449'),loadLazy('en450'),loadLazy('en451fix'),loadLazy('en451'),loadLazy('en453'),loadLazy('rc448')]).then(r=>{const ok=r[0];_en2Loading=null;merge448();
   if(ok){_enPart2=true;mergeEnPart2();
    if(siteLang==='en'&&_enMain)applySiteLang()}
   else _en2FailedAt=Date.now();
@@ -672,7 +673,7 @@ let muted=store.get('muted',false)===true;
    audio map ≈1.9MB) loads after first paint / on demand, not upfront.
    The service worker still precaches it in the background for offline. */
 const MF_LAZY={en2:'data/en2.js',audio:'data/audio-map.js',audioCommon:'data/audio-map-common.js',audioA1:'data/audio-map-a1.js',audioA2:'data/audio-map-a2.js',audioB1:'data/audio-map-b1.js',audioB2:'data/audio-map-b2.js',audioC1:'data/audio-map-c1.js',audioC2:'data/audio-map-c2.js',extra:'data/extra.js',culture:'data/culture.js',rc:'data/reading-comp.js',
- libA:'data/library-a.js',libX:'data/library-extra.js',slang:'data/slang.js',libB:'data/library-b.js',libC:'data/library-c.js',lib31a:'data/library31-a.js',lib31b:'data/library31-b.js',lib51:'data/library51.js',lib73:'data/library73.js',practice:'data/practice31.js',foundA:'data/found35-a.js',foundB:'data/found35-b.js',foundC:'data/found35-c.js',deepA1:'data/deep-a1.js',deepA2:'data/deep-a2.js',deepB1:'data/deep-b1.js',deepB2:'data/deep-b2.js',deepC1:'data/deep-c1.js',deepC2:'data/deep-c2.js',freedict:'data/free-dict.js',gram75:'data/gram75.js',exam78:'data/exam78.js',tasks84:'data/tasks84.js',hours110:'data/hours110.js',lib110:'data/library110.js',curricula:'data/curricula114.js',conv209:'data/conv209.js',lib403:'data/library403.js',lib405:'data/library405.js',lib418:'data/library418.js',conv418:'data/conv418.js',curr418:'data/curricula418.js',lib419:'data/library419.js',conv419:'data/conv419.js',curr419:'data/curricula419.js',curr444:'data/curricula444.js',curr448:'data/curricula448.js',curr450:'data/curricula450.js',curr451:'data/curricula451.js',rc448:'data/rc448.js',prod448:'data/prod448.js',docs450:'data/docs450.js',level450:'data/level450.js',level451:'data/level451.js',en448:'data/en448.js',en449:'data/en449.js',en450:'data/en450.js',en451fix:'data/en451fix.js',en451:'data/en451.js',prea1:'data/prea1.js',cafe:'data/cafe.js',cafeCourses:'data/cafe-courses.js'};
+ libA:'data/library-a.js',libX:'data/library-extra.js',slang:'data/slang.js',libB:'data/library-b.js',libC:'data/library-c.js',lib31a:'data/library31-a.js',lib31b:'data/library31-b.js',lib51:'data/library51.js',lib73:'data/library73.js',practice:'data/practice31.js',foundA:'data/found35-a.js',foundB:'data/found35-b.js',foundC:'data/found35-c.js',deepA1:'data/deep-a1.js',deepA2:'data/deep-a2.js',deepB1:'data/deep-b1.js',deepB2:'data/deep-b2.js',deepC1:'data/deep-c1.js',deepC2:'data/deep-c2.js',freedict:'data/free-dict.js',gram75:'data/gram75.js',exam78:'data/exam78.js',tasks84:'data/tasks84.js',hours110:'data/hours110.js',lib110:'data/library110.js',curricula:'data/curricula114.js',conv209:'data/conv209.js',lib403:'data/library403.js',lib405:'data/library405.js',lib418:'data/library418.js',conv418:'data/conv418.js',curr418:'data/curricula418.js',lib419:'data/library419.js',conv419:'data/conv419.js',curr419:'data/curricula419.js',curr444:'data/curricula444.js',curr448:'data/curricula448.js',curr450:'data/curricula450.js',curr451:'data/curricula451.js',rc448:'data/rc448.js',prod448:'data/prod448.js',docs450:'data/docs450.js',level450:'data/level450.js',level451:'data/level451.js',en448:'data/en448.js',en449:'data/en449.js',en450:'data/en450.js',en451fix:'data/en451fix.js',en451:'data/en451.js',en453:'data/en453.js',prea1:'data/prea1.js',cafe:'data/cafe.js',cafeCourses:'data/cafe-courses.js'};
 const _lazyDone={},_lazyLoaded={};
 /* Stage 53 load safeguards: every dynamic script gets a 20s timeout and
    one retry; failure resolves false (never hangs, never loops) and the
@@ -3959,7 +3960,41 @@ function conjTypedGood(form,val){
  for(const x of[...variants]){
   if(x.startsWith('que '))variants.add(x.slice(4));
   if(x.startsWith('qu '))variants.add(x.slice(3))}
- return variants.has(v)}
+ if(!variants.has(v))return false;
+ /* Stage453 (external audit): accents were folded away, so
+    «je parlé» passed for «je parle» — the added é makes a
+    different form (participe passé, not présent). A typed accent
+    where the correct form has none, or a different accent, now
+    fails; simply omitting an accent («je suis alle») still
+    passes as a spelling slip, not a different form. */
+ return !conjAccentBad(form,val)}
+function conjAccentBad(form,val){
+ const toks=x=>String(x||'').toLowerCase().replace(/[’‘`]/g,"'")
+  .split(/[\s'-]+/).filter(Boolean);
+ let ft=toks(form),vt=toks(val);
+ if(ft[0]==='que'||ft[0]==='qu')ft=ft.slice(1);
+ if(vt[0]==='que'||vt[0]==='qu')vt=vt.slice(1);
+ /* pronoun swap il/elle, ils/elles carries no accent question */
+ const SWAP={il:'elle',elle:'il',ils:'elles',elles:'ils'};
+ if(ft.length&&vt.length&&SWAP[ft[0]]===vt[0])vt=[ft[0],...vt.slice(1)];
+ if(ft.length!==vt.length)return false;
+ const strip=x=>x.normalize('NFD').replace(/[\u0300-\u036f]/g,'')
+  .replace(/œ/g,'oe').replace(/æ/g,'ae');
+ for(let i=0;i<ft.length;i++){
+  let f=ft[i],v=vt[i];
+  /* participle agreement suffix -e/-s/-es is not an accent issue */
+  if(i===ft.length-1&&strip(v).startsWith(strip(f))
+   &&/^(e|s|es)?$/.test(strip(v).slice(strip(f).length)))v=v.slice(0,f.length);
+  else if(i===ft.length-1&&strip(f).startsWith(strip(v))
+   &&/^(e|s|es)?$/.test(strip(f).slice(strip(v).length)))f=f.slice(0,v.length);
+  if(strip(f)!==strip(v))continue;
+  const fd=f.normalize('NFD'),vd=v.normalize('NFD');
+  for(let k=0;k<Math.max(fd.length,vd.length);k++){
+   const fc=fd[k]||'',vc=vd[k]||'';
+   const fDia=/[\u0300-\u036f]/.test(fc),vDia=/[\u0300-\u036f]/.test(vc);
+   if(vDia&&!fDia)return true;
+   if(vDia&&fDia&&vc!==fc)return true}}
+ return false}
 function viewConjugation(){const verbs=Object.keys(VERBS);let tense='present';
  main.innerHTML=`<h2 class="title tool-page-title conj-title">${icon('type','section-icon')} مدرب التصريف</h2><div class="card conj-main">
  <p class="muted">${verbs.length} فعلًا أساسيًا في 11 زمنًا وصيغة، وكل صيغة بصوت فرنسي مولّد. اختر الفعل والزمن، اسمع وكرر، وبعدين اختبر نفسك تحت.</p>
@@ -4052,7 +4087,9 @@ function viewConjugation(){const verbs=Object.keys(VERBS);let tense='present';
    const val=inp.value;
    const feed=$('#conjTypedFeed');if(!val.trim()){feed.innerHTML='<p class="muted">اكتب التصريف الأول.</p>';inp.focus();return}
    const good=conjTypedGood(forms[i],val);
-   feed.innerHTML=`<div class="tip-box">${good?'صح.':'الصواب:'} <span class="fr" lang="fr"><strong>${esc(forms[i])}</strong></span> ${speakBtn(forms[i],'',forms[i])}
+   const accentNote=!good&&conjAccentBad(forms[i],val)
+    ?'<p>الـaccent اللي كتبته بيغير الصيغة: <span class="fr" lang="fr">parlé</span> اسم مفعول، و<span class="fr" lang="fr">parle</span> مضارع. ركّز على آخر الفعل.</p>':'';
+   feed.innerHTML=`<div class="tip-box">${good?'صح.':'الصواب:'} <span class="fr" lang="fr"><strong>${esc(forms[i])}</strong></span> ${speakBtn(forms[i],'',forms[i])}${accentNote}
     <p><button type="button" class="btn small ghost" id="conjTypedNew">سؤال جديد</button></p></div>`;
    inp.disabled=true;btn.disabled=true;
    const nb=$('#conjTypedNew');nb.onclick=()=>renderTyped(v,forms,persons);nb.focus({preventScroll:true})};
@@ -4607,8 +4644,25 @@ function pronScore(target,said){
  const credit=words.reduce((a,x)=>a+x.credit,0);
  /* extra words cost, but never erase correctly spoken words entirely */
  const raw=Math.max(credit/2,credit-extra.length*.25);
- const pct=Math.max(0,Math.min(100,Math.round(raw/T.length*100)));
- return{pct,words,missed:words.filter(x=>x.credit<.98),extra}}
+ let pct=Math.max(0,Math.min(100,Math.round(raw/T.length*100)));
+ /* Stage453 (external audit): meaning-critical words were priced
+    like any other word — dropping the negation («je ne veux pas
+    partir» heard as «je veux partir», meaning reversed) scored
+    79%, and douze for deux scored 75%. A reversed negation caps
+    the score hard; a wrong number caps it too. Dropping only
+    «ne» while keeping «pas» stays native-like and unpunished. */
+ const NEGW=['pas','jamais','plus','rien','personne','aucun','aucune','non'];
+ const canonSet=a=>a.map(pronCanon);
+ const tNeg=NEGW.filter(w=>canonSet(T).includes(pronCanon(w)));
+ const sNeg=NEGW.filter(w=>canonSet(S).includes(pronCanon(w)));
+ let meaning='';
+ if(tNeg.some(w=>!sNeg.includes(w))||sNeg.some(w=>!tNeg.includes(w))){
+  pct=Math.min(pct,40);meaning='negation'}
+ const NUMS=['zero','deux','trois','quatre','cinq','six','cet','huit','neuf','dix','onze','douze','treize','quatorze','quinze','seize','vin','trente','quarante','cinquante','soixante','sans','mille','million','millions','premier','premiere','deuxieme','troisieme','quatrieme','cinquieme','sixieme','septieme','huitieme','neuvieme','dixieme','onzieme','douzieme','vingtieme','demi','demie','quart'];
+ const numOf=a=>canonSet(a).filter(w=>NUMS.includes(w)).sort().join(' ');
+ if(numOf(T)!==numOf(S)&&(numOf(T)||numOf(S))){
+  pct=Math.min(pct,55);if(!meaning)meaning='number'}
+ return{pct,words,missed:words.filter(x=>x.credit<.98),extra,meaning}}
 function pronStats(){const o=store.get('pron',{}),v=(o&&typeof o==='object'&&!Array.isArray(o))?o:{};
  const num=(x,hi)=>Number.isFinite(+x)?Math.min(hi,Math.max(0,Math.round(+x))):0;
  return{attempts:num(v.attempts,1000000),best:num(v.best,100),
@@ -4641,13 +4695,15 @@ const pronRingHTML=(pct,label)=>`<div class="pron-ring" role="img" aria-label="$
     stroke-dasharray="213.6" stroke-dashoffset="${(213.6*(1-pct/100)).toFixed(1)}"/></svg>
    <strong>${pct}%</strong></div>`;
 function pronResultHTML(sc,said,conf){
- const{pct,words,missed,extra}=sc;
+ const{pct,words,missed,extra,meaning}=sc;
+ const meaningNote=meaning==='negation'?'النفي اتعكس أو اختفى، فالمعنى اتقلب — ركّز على كلمة النفي (pas / jamais) وقولها بوضوح.':meaning==='number'?'الرقم اتسمع رقم تاني، فالمعنى اتغير — ركّز على نطق الرقم نفسه.':'';
  const confNote=pronLowConf(conf)?' (سمعتك بصعوبة قوي، فالنتيجة دي مش هتتحسب — قرّب من الميكروفون وحاول تاني)':conf&&conf<0.5?' (سمعتك بصعوبة، قرّب من الميكروفون عشان النتيجة تبقى أدق)':'';
  const grade=pct>=90?'نطق ممتاز، واضح جدًا!':pct>=85?'نطق كويس قوي، قربت من الإتقان':pct>=70?'كويس، بس في كلمة محتاجة ضبط':pct>=55?'مفهوم، بس في كلمات محتاجة تدريب':pct>=35?'لسه صعب يتفهم — اسمع ببطء وكرر كلمة كلمة':'اسمع الجملة ببطء الأول وكررها حتة حتة';
  return `<div class="pron-result">
   ${pronRingHTML(pct,'نتيجة نطقك')}
   <div class="pron-detail"><h3>${grade}</h3>
    <p class="muted">سمعتك بتقول:${confNote}  <bdi dir="ltr"><span class="fr" lang="fr">${esc(said)}</span></bdi></p>
+   ${meaningNote?`<p class="pron-meaning-note">${meaningNote}</p>`:''}
    <p class="pron-words" lang="fr">${words.map((x,i)=>`${i&&!/[’'\-]$/.test(words[i-1].o||'')?' ':''}<span class="pron-word ${x.credit>=0.98?'is-ok':x.credit>0?'is-near':'is-miss'}" title="${x.credit>=0.98?'اتقالت صح':x.said?'اتسمعت: '+esc(x.said):'ما اتسمعتش'}">${esc(x.o||x.w)}</span>`).join('')}</p>
    <p class="muted"><span class="pron-dot is-ok"></span> صح · <span class="pron-dot is-near"></span> قريبة · <span class="pron-dot is-miss"></span> ما اتفهمتش${extra&&extra.length?` · كلمات زيادة: <span class="fr" lang="fr">${esc(extra.join(' '))}</span>`:''}</p>
    ${(()=>{const rows=missed?[...new Map(missed.map(x=>[x.w.toLowerCase(),x])).values()].slice(0,4).map(x=>pronSoundHTML((x.o||x.w).replace(/[’'\-]+$/,''),pronSim(pronNorm(x.w),pronNorm(x.said||''))>=.35?x.said:'')).filter(h=>h.includes('is-wrong')):[];return rows.length?`<div class="pron-sound-box"><p class="muted">الأصوات اللي محتاجة ضبط (أخضر اتسمع صح، أحمر ما اتسمعش):</p>${rows.join('')}</div>`:''})()}

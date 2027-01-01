@@ -2,7 +2,7 @@
    534 videos, Pierre + Lucas only: real male teachers speaking solo
    indoors. Every title AND description was screened: no music credits,
    no women/guests/interviews, no vlogs/street/public places, no
-   alcohol/dating/festivals/swearing/memes/games/comics. 112 long
+   alcohol/dating/festivals/swearing/memes/games/comics. 103 long
    podcasts (15+ minutes). All verified embeddable inside the site. */
 window.MF_CAFE_VIDEOS=[
 ["XVm4y7HLbIo", "بودكاست طويل مع Pierre: Imparfait VS Passé Composé. Voilà pourquoi tu te trompes encore !", "Imparfait VS Passé Composé. Voilà pourquoi tu te trompes encore ! — Pierre", "pod", "B1–B2"],
