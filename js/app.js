@@ -1,5 +1,5 @@
 'use strict';
-const MF_BUILD=471;
+const MF_BUILD=472;
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 {const b=$('#buildNumber');if(b)b.textContent='رقم النسخة: Build '+MF_BUILD}
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -1606,12 +1606,12 @@ function levelProgress(lv){const us=D[lv]?.units||[];if(!us.length)return 0;cons
    verified against data/*.js + data/deep-*.js (deep files load lazily, so the
    count is fixed here instead of flickering 180 → 900 after preload). */
 const LEVEL_META={
- A1:{icon:'flag',dur:'حوالي <bdi dir="ltr">100</bdi> ساعة تراكمية (تقدير Mafrench-Online) — هدف تقديري <bdi dir="ltr">1,000</bdi> كلمة',desc:'عرّف بنفسك، اطلب في المقهى، واتعامل في مواقف يومية بسيطة لو اللي قدامك بيتكلم ببطء وبيساعدك.'},
- A2:{icon:'compass',dur:'<bdi dir="ltr">250</bdi> ساعة تراكمية (تقدير Mafrench-Online) — هدف تقديري <bdi dir="ltr">2,000</bdi> كلمة',desc:'اتعامل في مواقف يومية بسيطة زي الشراء والسفر، واحكِ عن يومك وخططك بجمل بسيطة.'},
- B1:{icon:'users',dur:'<bdi dir="ltr">400</bdi> ساعة تراكمية (تقدير Mafrench-Online) — هدف تقديري <bdi dir="ltr">3,000</bdi> كلمة',desc:'افهم النقط الأساسية في كلام واضح عن موضوعات مألوفة، واحكِ تجاربك وعبّر عن رأيك بأسباب بسيطة.'},
- B2:{icon:'feather',dur:'<bdi dir="ltr">600</bdi> ساعة تراكمية (تقدير Mafrench-Online) — هدف تقديري <bdi dir="ltr">5,000</bdi> كلمة',desc:'افهم الأفكار الرئيسية في نصوص معقدة، وناقش واكتب نصًا واضحًا مفصلًا وادعم رأيك بحجج.'},
- C1:{icon:'grad',dur:'<bdi dir="ltr">800</bdi> ساعة تراكمية (تقدير Mafrench-Online) — هدف تقديري <bdi dir="ltr">8,000</bdi> كلمة',desc:'عبّر بدقة في الدراسة والشغل، وافهم النصوص الصعبة والمعاني الضمنية من غير ما تضيع منك الفكرة.'},
- C2:{icon:'crown',dur:'<bdi dir="ltr">1000–1200</bdi> ساعة تراكمية (تقدير Mafrench-Online) — هدف تقديري <bdi dir="ltr">10,000+</bdi> كلمة',desc:'افهم تقريبًا كل ما تسمعه وتقرأه، وعبّر بدقة وطلاقة عن فروق المعنى الدقيقة حتى في المواقف المعقدة.'}};
+ A1:{icon:'flag',dur:'حوالي <bdi dir="ltr">100</bdi> ساعة تراكمية (تقدير Mafrench-Online)، هدف تقديري <bdi dir="ltr">1,000</bdi> كلمة',desc:'عرّف بنفسك، اطلب في المقهى، واتعامل في مواقف يومية بسيطة لو اللي قدامك بيتكلم ببطء وبيساعدك.'},
+ A2:{icon:'compass',dur:'<bdi dir="ltr">250</bdi> ساعة تراكمية (تقدير Mafrench-Online)، هدف تقديري <bdi dir="ltr">2,000</bdi> كلمة',desc:'اتعامل في مواقف يومية بسيطة زي الشراء والسفر، واحكِ عن يومك وخططك بجمل بسيطة.'},
+ B1:{icon:'users',dur:'<bdi dir="ltr">400</bdi> ساعة تراكمية (تقدير Mafrench-Online)، هدف تقديري <bdi dir="ltr">3,000</bdi> كلمة',desc:'افهم النقط الأساسية في كلام واضح عن موضوعات مألوفة، واحكِ تجاربك وعبّر عن رأيك بأسباب بسيطة.'},
+ B2:{icon:'feather',dur:'<bdi dir="ltr">600</bdi> ساعة تراكمية (تقدير Mafrench-Online)، هدف تقديري <bdi dir="ltr">5,000</bdi> كلمة',desc:'افهم الأفكار الرئيسية في نصوص معقدة، وناقش واكتب نصًا واضحًا مفصلًا وادعم رأيك بحجج.'},
+ C1:{icon:'grad',dur:'<bdi dir="ltr">800</bdi> ساعة تراكمية (تقدير Mafrench-Online)، هدف تقديري <bdi dir="ltr">8,000</bdi> كلمة',desc:'عبّر بدقة في الدراسة والشغل، وافهم النصوص الصعبة والمعاني الضمنية من غير ما تضيع منك الفكرة.'},
+ C2:{icon:'crown',dur:'<bdi dir="ltr">1000–1200</bdi> ساعة تراكمية (تقدير Mafrench-Online)، هدف تقديري <bdi dir="ltr">10,000+</bdi> كلمة',desc:'افهم تقريبًا كل ما تسمعه وتقرأه، وعبّر بدقة وطلاقة عن فروق المعنى الدقيقة حتى في المواقف المعقدة.'}};
 const LEVEL_VOCAB={A1:1050,A2:1166,B1:1227,B2:2090,C1:3731,C2:2288};
 function segProgressHTML(lv){const done=D[lv].units.filter(u=>state.done[lv+'-'+u.id]).length;
  return `<div class="lc-progress"><div class="seg-progress" role="progressbar" aria-label="تقدم مستوى ${lv}: ${done} من 12 وحدة" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${levelProgress(lv)}">${D[lv].units.map(u=>`<i class="${state.done[lv+'-'+u.id]?'on':''}"></i>`).join('')}</div><span class="lc-pct">${levelProgress(lv)}%</span></div>`}
@@ -1625,7 +1625,7 @@ function levelCardHTML(lv,opts={}){const L=D[lv],m=LEVEL_META[lv],pc=levelProgre
   <ul class="lc-meta">
    <li>${icon('clock')}<span>${m.dur}</span></li>
    <li>${icon('layers')}<span>12 وحدة بالترتيب</span></li>
-   <li>${icon('book')}<span>${LEVEL_VOCAB[lv]} مدخل كلمة بصوتها في المستوى — الهدف التراكمي ${LEVEL_SPEC[lv].cumWords.toLocaleString('en-US')} كلمة</span></li>
+   <li>${icon('book')}<span>${LEVEL_VOCAB[lv]} مدخل كلمة بصوتها في المستوى، الهدف التراكمي ${LEVEL_SPEC[lv].cumWords.toLocaleString('en-US')} كلمة</span></li>
   </ul>
   ${segProgressHTML(lv)}
   ${opts.units?`<details class="lc-units"><summary>${icon('layers')} وحدات المستوى بالترتيب</summary>
@@ -6762,8 +6762,8 @@ const currGradeLabel=(gid,ar)=>currEn()?(CURR_GRADE_EN[gid]||ar):ar;
 const currTrackLabel=track=>currEn()?(CURR_TRACK_EN[track]||track):track;
 
 const CURR_TRACK_META={
- 'ابتدائي متميزة وخاصة لغات':['backpack','#2a5fc0','Primaire — langues',[['p4','الرابع الابتدائي لغات'],['p5','الخامس الابتدائي لغات'],['p6','السادس الابتدائي لغات']]],
- 'إعدادي لغات':['notebook','#0d7d99','Collège — langues',[['m1','الأول الإعدادي لغات'],['m2','الثاني الإعدادي لغات'],['m3','الثالث الإعدادي لغات']]],
+ 'ابتدائي متميزة وخاصة لغات':['backpack','#2a5fc0','Primaire, langues',[['p4','الرابع الابتدائي لغات'],['p5','الخامس الابتدائي لغات'],['p6','السادس الابتدائي لغات']]],
+ 'إعدادي لغات':['notebook','#0d7d99','Collège, langues',[['m1','الأول الإعدادي لغات'],['m2','الثاني الإعدادي لغات'],['m3','الثالث الإعدادي لغات']]],
  'ثانوي عام وبكالوريا':['school','#31567d','Lycée général',[['s1','الأول الثانوي عام وبكالوريا'],['s2','الثاني الثانوي عام وبكالوريا'],['s3','الثالث الثانوي عام']]],
  'ثانوي عام':['school','#31567d','Lycée général',[['s3','الثالث الثانوي عام']]],
  'ثانوي أزهري':['dome','#047857','Lycée azhari',[['a1','الأول الثانوي أزهري'],['a2','الثاني الثانوي أزهري أدبي'],['a3','الثالث الثانوي أزهري أدبي']]]};
@@ -6781,10 +6781,10 @@ function currDetails(label,items){return `<details class="lc-units"><summary>${i
 function currTrackCardHTML(track){const m=CURR_TRACK_META[track],en=currEn();
  return currCard([m[1],m[0],en?'Curricula':'مناهج',currTrackLabel(track),m[2],
   en?`The ${esc(currTrackLabel(track))} curriculum from the first grade to the last, with units ordered term by term, explanations, audio, exercises and exams.`:`منهج ${esc(track)} من أول صف لآخر صف، وحدات مرتبة ترم ترم بشرح وصوت وتدريبات وامتحانات.`,
-  en?[['layers','3 grades in order'],['calendar','Ordered by the terms covered in each grade'],['book','Your curriculum topics in term order — words, grammar and dialogue with audio']]:[['layers','3 صفوف بالترتيب'],['calendar','مرتبة بالترمات المغطاة في كل صف'],['book','موضوعات منهجك بترتيب الترم — كلمات وقواعد وحوار بصوتها']],
+  en?[['layers','3 grades in order'],['calendar','Ordered by the terms covered in each grade'],['book','Your curriculum topics in term order, words, grammar and dialogue with audio']]:[['layers','3 صفوف بالترتيب'],['calendar','مرتبة بالترمات المغطاة في كل صف'],['book','موضوعات منهجك بترتيب الترم، كلمات وقواعد وحوار بصوتها']],
   3,en?'Three grades in order':'ثلاثة صفوف بالترتيب',
   '',
-  `<details class="curr-choose"><summary class="btn gold curr-enter">${icon(m[0])} ${en?'Enter and choose your grade':'ادخل واختار صفك'}</summary><div style="display:grid;gap:.5rem;margin-top:.6rem">${m[3].map((g,i)=>`<a class="btn ghost" style="justify-content:flex-start" href="#/curricula/${g[0]}"><b style="display:grid;place-items:center;width:26px;height:26px;border-radius:50%;color:#fff;background:linear-gradient(145deg,color-mix(in srgb,var(--c) 75%,#fff),var(--c))">${i+1}</b>${esc(en?(CURR_GRADE_EN[g[0]]||g[1]):g[1])}</a>`).join('')}</div></details>`,en?'3 grades':undefined])}
+  `<details class="curr-choose"><summary class="btn gold curr-enter">${icon(m[0])} ${en?'Enter and choose your grade':'ادخل واختار صفك'}</summary><div style="display:grid;gap:.5rem;margin-top:.6rem">${m[3].map((g,i)=>`<a class="btn ghost" style="justify-content:flex-start" href="#/curricula/${g[0]}"><b style="display:grid;place-items:center;width:26px;height:26px;border-radius:50%;color:#fff;background:var(--c)">${i+1}</b>${esc(en?(CURR_GRADE_EN[g[0]]||g[1]):g[1])}</a>`).join('')}</div></details>`,en?'3 grades':undefined])}
 function currGradeCardHTML(g){const m=CURR_TRACK_META[g.track],vocab=g.units.reduce((sum,u)=>sum+u.vocab.length,0),en=currEn(),
  t1=g.units.filter(u=>currTerm(u,g.id)===1),t2=g.units.filter(u=>currTerm(u,g.id)===2);
  return currCard([m[1],m[0],currTrackLabel(g.track),currGradeLabel(g.id,g.name),m[2],
@@ -7514,13 +7514,13 @@ function prea1CardHTML(){const exam=prea1State().exam||0;let us=prea1Units();
     progress comes from saved state keys, no data file needed. */
  const st=us.length?prea1Stats():(()=>{const done=Object.keys(prea1State().done||{}).filter(k=>/^(10|[1-9])-[1-3]$/.test(k)).length;return{units:10,lessons:30,items:240,done,pct:Math.round(done/30*100)}})();
  if(!us.length)us=Array.from({length:10},()=>({lessons:[{},{},{}]}));
- return `<article class="level-card prea1-card lc-featured" style="--c:#b8860b">
+ return `<article class="level-card prea1-card lc-featured" style="--c:#96531a">
   <div class="lc-head"><span class="lc-icon" aria-hidden="true">${icon('sprout')}</span>
    <div class="lc-titles"><h3><span class="lc-code" lang="fr">Pré-A1</span> المستوى التمهيدي</h3>
-   <p class="lc-fr fr" lang="fr">Niveau préparatoire — avant le A1</p></div></div>
+   <p class="lc-fr fr" lang="fr">Niveau préparatoire, avant le A1</p></div></div>
   <p class="lc-desc">من الصفر خالص: الحروف والنطق والأرقام والتحية والتعارف، لحد ما تدخل A1 بثقة. مرحلة تحضيرية قبل A1 مبنية على وصف Pre-A1 في Companion Volume 2020، وهي مش واحدة من مستويات CEFR الستة (A1–C2) ومفيش امتحان DELF للبالغين باسم Pré-A1.</p>
   <ul class="lc-meta">
-   <li>${icon('layers')}<span>${st.units} وحدة — ${st.lessons} درسًا بالترتيب</span></li>
+   <li>${icon('layers')}<span>${st.units} وحدة، ${st.lessons} درسًا بالترتيب</span></li>
    <li>${icon('book')}<span>${st.items} عنصرًا بصوته ومعناه ومثاله</span></li>
    <li>${icon('grad')}<span>امتحان نهائي شامل${exam?` — أحسن نتيجة ${exam}%`:''}</span></li>
   </ul>
@@ -7531,7 +7531,7 @@ function viewPreA1(){const us=prea1Units();
  if(!us.length){main.innerHTML=SKEL('بنجهّز المستوى التمهيدي…');return}
  loadAudioMap(false);
  const st=prea1Stats(),exam=prea1State().exam||0;
- main.innerHTML=`<section class="level-hero" style="--c:#b8860b">
+ main.innerHTML=`<section class="level-hero" style="--c:#96531a">
   <div class="lh-head"><span class="lc-icon lh-icon" aria-hidden="true">${icon('sprout')}</span>
    <div class="lc-titles"><h2 class="lh-title"><span class="lc-code" lang="fr">Pré-A1</span> المستوى التمهيدي</h2>
    <p class="lc-fr fr" lang="fr">Niveau préparatoire — avant le A1</p></div></div>
@@ -7542,7 +7542,7 @@ function viewPreA1(){const us=prea1Units();
  </section>
  <section class="block lvl-organised" aria-label="وحدات المستوى التمهيدي">
   <h3 class="title">${icon('layers','section-icon')} الوحدات بالترتيب</h3>
-  ${us.map((m,mi)=>`<details class="lvl-sec" style="--c:#b8860b"${mi===0?' open':''}>
+  ${us.map((m,mi)=>`<details class="lvl-sec" style="--c:#96531a"${mi===0?' open':''}>
    <summary><span class="lvl-sec-icon" aria-hidden="true">${icon(m.icon||'layers')}</span>
    <span class="lvl-sec-titles"><strong>وحدة ${mi+1}: ${esc(m.ar||'')} <span class="fr" lang="fr">${esc(m.fr||'')}</span></strong><small>${m.lessons.length} دروس</small></span></summary>
    <ol class="lvl-rows">${m.lessons.map((l,li)=>{const k=(mi+1)+'-'+(li+1),d=prea1State().done[k];
