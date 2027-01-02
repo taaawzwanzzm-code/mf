@@ -2807,3 +2807,5 @@ html[lang=en] .phero-shade{transform:scaleX(-1)}
 /* Stage478: tool cards, entry button only, no translucent chips */
 .tool-enter{display:inline-block;margin-top:auto;padding:.45rem 1.1rem;border-radius:8px;background:#1c4da1;color:#fff;font-weight:700;font-size:.95rem}
 .tool-feature .tool-icon{margin-bottom:.4rem}
+
+.tool-feature{display:flex;flex-direction:column}.tool-feature:hover{transform:none}.tool-enter{align-self:start}

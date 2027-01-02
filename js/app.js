@@ -1,5 +1,5 @@
 'use strict';
-const MF_BUILD=478;
+const MF_BUILD=479;
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 {const b=$('#buildNumber');if(b)b.textContent='رقم النسخة: Build '+MF_BUILD}
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -8110,7 +8110,7 @@ function viewHome(){const done=Object.keys(state.done).length;
       ['#/exams','exams','امتحانات الأقسام','امتحان لكل مهارة في كل مستوى.','grad'],
       ['#/conjugation','conj','التصريف','30 فعلًا في 11 زمنًا بصوت مولّد.','repeat'],
       ['#/conversation','conv','تدريب المحادثة','مواقف حقيقية خطوة بخطوة.','message']]
-     .map(t=>`<a class="tool tool-feature tool-${t[1]} reveal" href="${t[0]}"><span class="tool-icon">${icon(t[4])}</span><h3>${t[2]}</h3><p>${t[3]}</p><span class="tool-enter">دخول</span></a>`).join('')}
+     .map(t=>`<article class="tool tool-feature tool-${t[1]} reveal"><span class="tool-icon">${icon(t[4])}</span><h3>${t[2]}</h3><p>${t[3]}</p><a class="tool-enter" href="${t[0]}" aria-label="دخول ${t[2]}">دخول</a></article>`).join('')}
   </div></section>
 `;
  animateIn();scheduleToolsWarm()}
