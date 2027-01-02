@@ -1,7 +1,7 @@
-const CACHE='mf-cache-473';
+const CACHE='mf-cache-474';
 const ASSETS='mf-assets-v1'; 
 const MEDIA='mf-media-v3'; /* Stage447: purge old cached audio so no pre-female-voice clip can play from phone cache */; 
-const CORE=['index.html' ,'css/style.min.css?v=473','js/app.min.js?v=473','js/boot-head.js?v=473','js/boot-auth.js?v=473','js/boot-route.js?v=473','data/meta.js?v=473','assets/logo-mf-book-xs.png?v=473','assets/photos/welcome-eiffel-mobile.webp','app-manifest.webmanifest?v=473'] ;
+const CORE=['index.html' ,'css/style.min.css?v=474','js/app.min.js?v=474','js/boot-head.js?v=474','js/boot-auth.js?v=474','js/boot-route.js?v=474','data/meta.js?v=474','assets/logo-mf-book-xs.png?v=474','assets/photos/welcome-eiffel-mobile.webp','app-manifest.webmanifest?v=474'] ;
 self.addEventListener('install',e=>{e.waitUntil(caches.open(CACHE).then(async c=>{
  const critical=CORE.filter(u=>/^(index\.html|css\/style\.min\.css|js\/(app\.min|boot-head|boot-route)\.js|data\/meta\.js)/.test(u));
  const assets=await caches.open(ASSETS);

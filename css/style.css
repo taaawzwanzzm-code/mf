@@ -2757,3 +2757,24 @@ main .block>.title.big-title::after{background:var(--gold-bright);width:44px;hei
 [data-theme=dark] .tool-feature .tool-cta{color:#9db9ec}
 .tool-feature .tool-cta-arrow{color:inherit}
 @media(max-width:640px){.tool-feature{min-height:0;padding:.95rem}.tool-feature h3{font-size:1.08rem}}
+
+/* Stage474 owner screenshot: previous button was white while next was
+   navy. Prev/next pairs now match everywhere, audio slow/stop are
+   solid like listen, back button solid, and the pronunciation level
+   row wraps instead of clipping C2/basics off the left edge. */
+[data-theme=dark] .btn.btn-prev,[data-theme=dark] .lesson-nav .btn.ghost,.btn.btn-prev,.lesson-nav .btn.ghost{background:#173a8f;border:1px solid #173a8f;color:#fff;}
+.btn.btn-prev:hover,.lesson-nav .btn.ghost:hover{background:#12306e;border-color:#12306e}
+[data-theme=dark] .lib-prevnext .btn.ghost,.lib-prevnext .btn.ghost{background:#7d4515;border:1px solid #7d4515;color:#fff;}
+.lib-prevnext .btn.ghost:hover{background:#683a12;border-color:#683a12}
+.back-btn{background:#173a8f;border:1px solid #173a8f;color:#fff;}
+.back-btn .icon{color:#fff}
+.audio-ctl .ac-slow{background:#7d4515;border-color:#7d4515;color:#fff}
+.audio-ctl .ac-stop{background:#b01e3c;border-color:#b01e3c;color:#fff}
+.btn.ghost,.conv-opt,.opt{background:var(--surface-2);border:1px solid #9aa3b5;color:var(--ink)}
+[data-theme=dark] .btn.ghost,[data-theme=dark] .conv-opt,[data-theme=dark] .opt{background:var(--surface-2);border-color:#3d568c}
+.btn.ghost.danger{color:var(--bad)}
+.filter-pills button,.pron-levels button{background:var(--surface-2);border:1px solid #9aa3b5;color:var(--ink)}
+[data-theme=dark] .filter-pills button,[data-theme=dark] .pron-levels button{border-color:#3d568c}
+.filter-pills button[aria-pressed="true"],.pron-levels button[aria-pressed="true"]{background:#173a8f;border-color:#173a8f;color:#fff}
+.pron-levels{flex-wrap:wrap;overflow:visible}
+.pron-levels button{flex:1 1 62px}

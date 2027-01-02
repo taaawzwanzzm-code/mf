@@ -1,5 +1,5 @@
 'use strict';
-const MF_BUILD=473;
+const MF_BUILD=474;
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 {const b=$('#buildNumber');if(b)b.textContent='رقم النسخة: Build '+MF_BUILD}
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -392,6 +392,7 @@ function mergeEnPart2(){
  if(window.MF_EN){if(window.MF_EN2)Object.assign(window.MF_EN,window.MF_EN2);if(window.MF_LIBRARY403_EN)Object.assign(window.MF_EN,window.MF_LIBRARY403_EN);if(window.MF_LIBRARY405A_EN)Object.assign(window.MF_EN,window.MF_LIBRARY405A_EN);if(window.MF_LIBRARY405B_EN)Object.assign(window.MF_EN,window.MF_LIBRARY405B_EN);if(window.MF_LIBRARY418_EN)Object.assign(window.MF_EN,window.MF_LIBRARY418_EN);if(window.MF_LIBRARY419_EN)Object.assign(window.MF_EN,window.MF_LIBRARY419_EN);
   /* corrected unique-by-base vocab count (was article forms) */
   Object.assign(window.MF_EN,{
+   'وحدة،':'units,','درسًا بالترتيب':'lessons in order','وحدة —':'units —','درسًا — تقدمك':'lessons — your progress','كلمة — كلمات الموقع لحد المستوى ده':'words — site words up to this level',
    'مدخلًا فريدًا بأساسه بصوته، والباقي بيتبني من المكتبة والقراءة والممارسة':'unique entries by base form with audio, and the rest is built from the library, reading and practice',
    '10 وحدات تمهيدية Pré-A1 و72 وحدة في المستويات الستة، 10941 مدخلًا فريدًا بأساسه بصوت فرنسي مولّد آليًا واضح (مش تسجيلات بشرية)، قواعد مشروحة بالعربي، حوارات وقراءة وكتابة وتحدث، تمارين بتصحيح فوري، ومكتبة 480 نص، وامتحانات محاكاة على نمط DELF وDALF.':'10 Pré-A1 starter units and 72 units across the six levels, 10,941 unique entries by base form with clear machine-generated French audio (not human recordings), grammar explained in Arabic, dialogues, reading, writing and speaking, exercises with instant correction, a 480-text library, and DELF/DALF-style mock exams.'});
   _enKeys=null;_enCache.clear();merge448()}}
