@@ -2848,3 +2848,10 @@ html[lang=en] .phero-shade{transform:scaleX(-1)}
  .topbar .login-btn{min-height:38px;padding:.38rem .68rem;font-size:.86rem}
 }
 @media(min-width:701px){.phero-img{width:min(46%,540px)}}
+
+/* Build491 owner order: muted green entry for levels and curricula,
+   readable in light and dark; no yellow buttons. */
+:is(.lc-level-btn,.curr-enter){background:#2f6b4f!important;border-color:#2f6b4f!important;color:#fff!important}
+:is(.lc-level-btn,.curr-enter):hover{background:#275c43!important;border-color:#275c43!important}
+html[data-theme=dark] .lc-level-btn,html[data-theme=dark] .curr-enter{background:#35785a!important;border-color:#35785a!important}
+html[data-theme=dark] .lc-level-btn:hover,html[data-theme=dark] .curr-enter:hover{background:#2f6b4f!important;border-color:#2f6b4f!important}
