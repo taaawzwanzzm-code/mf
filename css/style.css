@@ -884,8 +884,6 @@ section.block,.block{margin:2rem 0}
    icon tiles everywhere (nothing plain), Eiffel hero, social footer.
    Ready patterns: course card, icon tile, stat bar, social buttons. ===== */
 .nav a .nav-icon{color:var(--gold)}
-.btn.gold{box-shadow:0 8px 18px rgba(180,83,9,.26),inset 0 1px 0 rgba(255,255,255,.35)}
-.btn.gold:hover{background:linear-gradient(145deg,#96531a,#7d4515)}
 /* Eiffel hero: tower visible on phone too */
 .phero-img{}
 @media(max-width:700px){.phero-img{}.phero-shade{background:linear-gradient(0deg,rgba(5,12,32,.94) 0%,rgba(5,12,32,.72) 46%,rgba(5,12,32,.12) 78%)}}
@@ -2052,7 +2050,6 @@ main>section.block>.lib-hero-eyebrow,.curr-lesson>.lib-hero-eyebrow{color:var(--
 .tool{padding:1.05rem}
 .tool p{line-height:1.7;margin-bottom:.6rem}
 
-.btn.gold{background:#96531a}
 .btn:hover{box-shadow:none}
 .btn.gold:hover{box-shadow:none}
 @media(hover:hover){.level-card:hover{transform:translateY(-2px)}}
@@ -2687,8 +2684,6 @@ main .block>.title.big-title::after{background:var(--gold-bright);width:44px;hei
 .card,.pron-card,.conv-stage,.conj-main,.conj-practice,.exam-card,.conv-card,.level-card,.tool,.lib-book{border:1px solid var(--line);border-radius:10px;box-shadow:none;background:var(--surface)}
 .btn,.btn.btn-next{background:#173a8f;border:1px solid #173a8f;box-shadow:none;border-radius:8px}
 .btn:hover{box-shadow:none;background:#12306e}
-.btn.gold{background:#7d4515;border:1px solid #7d4515;box-shadow:none}
-.btn.gold:hover{background:#683a12;box-shadow:none}
 .btn.ghost,.btn.btn-prev,.conv-opt,.opt{background:var(--surface);border:1px solid var(--line);box-shadow:none;color:var(--ink);border-radius:8px}
 [data-theme=dark] .btn.ghost,[data-theme=dark] .btn.btn-prev,[data-theme=dark] .conv-opt,[data-theme=dark] .opt{background:var(--surface);border-color:var(--line);box-shadow:none}
 .conv-opt:hover,.opt:hover{border-color:#173a8f;box-shadow:none}
@@ -2730,9 +2725,6 @@ main .block>.title.big-title::after{background:var(--gold-bright);width:44px;hei
 .theme-disc.to-light{background:#f7f6f2;border:3px solid #bc7717}
 .theme-disc::after{background:none;border:3px solid rgb(188 119 23/.85);border-radius:50%}
 .curr-objectives,.curr-word,html:not([data-theme=dark]) .curr-objectives,html:not([data-theme=dark]) .curr-word{background:var(--surface)}
-.btn.gold{background:#7d4515;border-color:#7d4515}
-.btn.gold:hover{background:#683a12;border-color:#683a12}
-.audio-ctl.slow-on .ac-slow{background:#155e75;border-color:#155e75}
 .social-btn.ig{background:linear-gradient(45deg,#feda75,#fa7e1e,#d62976,#962fbf,#4f5bd5)!important}
 
 /* Stage473 owner screenshot fix: tool cards turned light in 471 but
@@ -2757,11 +2749,8 @@ main .block>.title.big-title::after{background:var(--gold-bright);width:44px;hei
    row wraps instead of clipping C2/basics off the left edge. */
 [data-theme=dark] .btn.btn-prev,[data-theme=dark] .lesson-nav .btn.ghost,.btn.btn-prev,.lesson-nav .btn.ghost{background:#173a8f;border:1px solid #173a8f;color:#fff;}
 .btn.btn-prev:hover,.lesson-nav .btn.ghost:hover{background:#12306e;border-color:#12306e}
-[data-theme=dark] .lib-prevnext .btn.ghost,.lib-prevnext .btn.ghost{background:#7d4515;border:1px solid #7d4515;color:#fff;}
-.lib-prevnext .btn.ghost:hover{background:#683a12;border-color:#683a12}
 .back-btn{background:#173a8f;border:1px solid #173a8f;color:#fff;}
 .back-btn .icon{color:#fff}
-.audio-ctl .ac-slow{background:#0e7490;border-color:#7d4515;color:#fff}
 .audio-ctl .ac-stop{background:#b01e3c;border-color:#b01e3c;color:#fff}
 .btn.ghost,.conv-opt,.opt{background:var(--surface-2);border:1px solid #9aa3b5;color:var(--ink)}
 [data-theme=dark] .btn.ghost,[data-theme=dark] .conv-opt,[data-theme=dark] .opt{background:var(--surface-2);border-color:#3d568c}
@@ -2807,12 +2796,20 @@ html[lang=en] .phero-shade{transform:scaleX(-1)}
 .tool-feature,.tool-feature:hover,.tool-feature:active,.tool-feature.is-pressed{transform:none!important;transition:none!important}
 #srBtn{width:104px;height:104px;border-radius:50%;margin:auto;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.25rem;background:#173a8f;color:#fff;box-shadow:0 6px 16px rgb(11 30 75/.25)}
 
-/*486*/
-:root{--primary:#f3c96b;--accent:#173a8f}
-.btn.gold,.lib-prevnext .btn.ghost,.tt-ava-edit{background:var(--primary)!important;color:#17203a!important}
+/*486 accent kept; yellow primary buttons removed in 489 by owner order */
+:root{--accent:#173a8f}
 
 .level-card:hover,.level-card:active{transform:none!important}
 
 
 :is(.curr-enter,.tool-enter,.lc-level-btn,.lvl-enter,.enter-btn){background:var(--accent)!important;color:#fff!important;box-shadow:none}
 :is(.curr-enter,.tool-enter,.lc-level-btn,.lvl-enter,.enter-btn):hover{background:#12306e!important}
+
+/*489 no yellow buttons; report back to pre-yellow brown*/
+.btn.gold,.lib-prevnext .btn.ghost,.tt-ava-edit{background:#173a8f!important;border-color:#173a8f!important;color:#fff!important;box-shadow:none!important}
+.btn.gold:hover,.lib-prevnext .btn.ghost:hover{background:#12306e!important;border-color:#12306e!important}
+.settings-report-btn{background:#7d4515!important;border-color:#7d4515!important;color:#fff!important}
+.settings-report-btn:hover{background:#683a12!important;border-color:#683a12!important}
+.login-btn{border-color:#173a8f;color:#173a8f}.audio-ctl.playing{border-color:#173a8f}
+.audio-ctl.playing .ac-play{background:#173a8f!important;color:#fff!important}
+.audio-ctl.slow-on .ac-slow,.audio-ctl.fast-on .ac-fast{background:#0e7490!important;border-color:#0e7490!important;color:#fff!important}
