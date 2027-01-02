@@ -19,7 +19,7 @@
   --surface-2:#f1efe9;     /* inset panels */
   --ink:#17203a;
   --muted:#46536b;
-  --line:#857a5f;
+  --line:#ddd8cb;
   --navy:#0b1e4b;
   --blue:#1c4da1;          /* primary button bg */
   --link:#1c4da1;
@@ -36,7 +36,7 @@
 }
 [data-theme=dark]{
   --bg:#0a1122; --surface:#111c36; --surface-2:#0d1730;
-  --ink:#edf1fb; --muted:#b9c6df; --line:#6483b8;
+  --ink:#edf1fb; --muted:#b9c6df; --line:#26365c;
   --blue:#2a5fc0; --link:#8fb0ff; --red:#ef7185;
   --gold:#f3c96b; --gold-bright:#e89b1c;
   --ok:#34d399; --ok-bg:#0b2e24; --bad:#ee6f6f; --bad-bg:#33141a;
@@ -613,7 +613,7 @@ label.btn{min-height:44px}
 /* ---------- Stage 22: perf / a11y / polish ---------- */
 h1.title{font-size:1.5rem;letter-spacing:-.01em;margin-bottom:1rem}
 @media(max-width:640px){h1.title{font-size:1.32rem}}/* Long pages (lesson/vocab): skip off-screen rendering work */
-.vocab-card,.exercise,.grammar-acc,.tool,.level-card{content-visibility:auto;contain-intrinsic-size:auto 180px}
+.vocab-card,.grammar-acc,.tool,.level-card{content-visibility:auto;contain-intrinsic-size:auto 180px}
 .level-card{contain-intrinsic-size:auto 340px}
 .exercise{contain-intrinsic-size:auto 220px}
 /* Contrast: gold fills carry dark text; gold button gradient darkened for white text */
@@ -871,7 +871,7 @@ main>h1.title{display:flex;align-items:center;gap:.7rem}
 .footer .nav-icon{display:none}
 .footer nav{display:grid;gap:.15rem}
 .footer nav a{}/* Cards/tools: one radius + border rhythm */
-.card,.tool,.vocab-card,.exercise,.lesson-step{border-radius:16px}
+.card,.tool,.vocab-card,.lesson-step{border-radius:16px}
 section.block,.block{margin:2rem 0}
 @media(max-width:640px){
   .topbar .brand-mark{width:46px;height:44px}
@@ -1821,13 +1821,13 @@ html:not([data-theme=dark]) .opt:hover{border-color:var(--gold-bright);backgroun
 
 /* Stage 148: grouped settings page
    (ready pattern: grouped settings list, icon tiles, segmented control) */
-.settings-page{max-width:680px;margin:0 auto}
-.settings-title{display:flex;align-items:center;gap:.6rem}
-.settings-title-icon{flex:none;width:42px;height:42px;display:grid;place-items:center;border-radius:12px;
- background:var(--navy);color:#f3c96b}
+.settings-page{max-width:640px;margin:0 auto}
+.settings-title{display:flex;align-items:center;gap:.7rem;font-size:1.7rem;margin-bottom:1.2rem}
+.settings-title-icon{flex:none;width:46px;height:46px;display:grid;place-items:center;border-radius:14px;
+ background:var(--navy);color:#fff;box-shadow:var(--shadow)}
 .settings-title-icon .icon{width:23px;height:23px}
-.settings-group{background:var(--surface);border:1px solid var(--line);border-radius:18px;
- overflow:hidden;box-shadow:var(--shadow);margin-bottom:1.4rem}
+.settings-group{background:var(--surface);border:0;border-radius:20px;
+ overflow:hidden;box-shadow:var(--shadow);margin-bottom:1.1rem}
 .settings-row{display:flex;align-items:center;gap:.8rem;flex-wrap:wrap}
 .settings-row+.settings-row{border-top:1px solid var(--line)}
 .settings-row-icon{flex:none;display:grid;place-items:center;
@@ -1835,11 +1835,6 @@ html:not([data-theme=dark]) .opt:hover{border-color:var(--gold-bright);backgroun
 .settings-row-icon .icon{}
 .settings-row-text{min-width:0;display:grid;gap:.15rem}
 .settings-row-text span{color:var(--muted);font-size:.9rem;line-height:1.6}
-.settings-page .seg{display:flex;gap:.3rem;background:var(--surface-2);border:1px solid var(--line);
- border-radius:999px;padding:.28rem}
-.settings-page .seg button{border:0;background:none;color:var(--muted);font:inherit;font-weight:800;
- padding:.45rem .95rem;border-radius:999px;cursor:pointer;min-height:40px;transition:background .18s,color .18s}
-.settings-page .seg button.on{background:var(--navy);color:#fff;box-shadow:0 4px 12px rgb(11 52 120/.25)}
 
 .settings-dev-name{font-size:1.25rem}
 
@@ -1855,11 +1850,11 @@ html:not([data-theme=dark]) .opt:hover{border-color:var(--gold-bright);backgroun
 .settings-gear-btn:active .icon{transform:rotate(90deg) scale(.94)}
 .settings-opts{display:grid;gap:.45rem;min-width:min(220px,100%)}
 .settings-opt{display:flex;align-items:center;justify-content:space-between;gap:.8rem;
- width:100%;border:1px solid var(--line);background:var(--surface);color:var(--ink);font:inherit;
+ width:100%;border:0;background:var(--surface-2);color:var(--ink);font:inherit;
  font-weight:800;text-align:start;cursor:pointer;box-sizing:border-box;
  transition:border-color .18s,background .18s}
 .settings-opt:hover{border-color:var(--gold-bright)}
-.settings-opt.on{border-color:var(--navy);background:color-mix(in srgb,var(--blue) 7%,var(--surface))}
+.settings-opt.on{background:color-mix(in srgb,var(--blue) 12%,var(--surface))}
 .settings-opt-check{flex:none;width:21px;height:21px;display:grid;place-items:center;
  border-radius:50%;color:#fff}
 .settings-opt.on .settings-opt-check{background:var(--navy)}
@@ -1986,23 +1981,26 @@ main>section.block>.lib-hero-eyebrow,.curr-lesson>.lib-hero-eyebrow{color:var(--
    small chevron, the other choice stays hidden until tapped;
    عن المطوّر is one small row; social logos smaller. No big cards,
    no decoration — plain professional rows. */
-.settings-row{padding:.85rem 1.1rem;row-gap:.55rem}
-.settings-row-icon{width:36px;height:36px;border-radius:10px}
-.settings-row-icon .icon{width:19px;height:19px}
+.settings-row{padding:1rem 1.15rem;row-gap:.6rem}
+.settings-row-icon{width:40px;height:40px;border-radius:12px;color:#fff}
+.settings-row-icon .icon{width:20px;height:20px}
+.settings-group .settings-row:nth-child(1) .settings-row-icon{background:#1c4da1}
+.settings-group .settings-row:nth-child(2) .settings-row-icon{background:#0e7490}
+.settings-group .settings-row:nth-child(3) .settings-row-icon{background:#0b1e4b}
+.settings-group .settings-row:nth-child(4) .settings-row-icon{background:#2f6b4f}
 .settings-current{margin-inline-start:auto;display:inline-flex;align-items:center;gap:.3rem;
- min-height:44px;padding:.35rem .2rem;border:0;background:none;color:var(--muted);
+ min-height:40px;padding:.4rem .85rem;border:0;background:var(--surface-2);color:var(--ink);
  font:inherit;font-weight:700;font-size:.95rem;cursor:pointer;border-radius:10px}
-.settings-current:hover{color:var(--ink)}
 .settings-current:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 .settings-chev{width:16px;height:16px;flex:none;transition:transform .25s var(--ease,ease)}
 .settings-current[aria-expanded="true"] .settings-chev{transform:rotate(180deg)}
 .settings-opts{flex:1 1 100%;min-width:0}
 .settings-opts[hidden]{display:none!important}
 .settings-opt{min-height:44px;padding:.55rem .9rem;border-radius:12px}
-.settings-dev-row{display:flex;align-items:center;gap:.8rem;padding:.8rem 1.1rem;
+.settings-dev-row{display:flex;align-items:center;gap:.9rem;padding:1rem 1.15rem;
  color:var(--ink);text-decoration:none;transition:border-color .18s}
 .settings-dev-row:hover{border-color:var(--gold-bright);text-decoration:none}
-.settings-dev-ava{flex:none;width:40px;height:40px;border-radius:50%;object-fit:cover;
+.settings-dev-ava{flex:none;width:48px;height:48px;border-radius:50%;object-fit:cover;
  display:inline-grid;place-items:center;background:var(--surface-2);color:var(--muted);
  font-weight:900;font-size:1.05rem;box-sizing:border-box}
 .settings-dev-row .settings-dev-chev{position:static;transform:none;flex:none;
@@ -2012,7 +2010,7 @@ main>section.block>.lib-hero-eyebrow,.curr-lesson>.lib-hero-eyebrow{color:var(--
  box-shadow:0 4px 12px rgba(11,30,75,.16),inset 0 1px 0 rgba(255,255,255,.4)}
 .settings-socials .dev-social-btn svg{width:20px;height:20px}
 /* Stage 348: report-a-mistake is a clear button, not a small chevron row */
-.settings-report{display:grid;gap:.9rem;padding:1rem 1.1rem}
+.settings-report{display:grid;gap:.9rem;padding:1.15rem}
 .settings-report-btn{width:100%;min-height:52px;border-radius:14px;font-size:1.02rem;box-sizing:border-box}
 @media(prefers-reduced-motion:reduce){.settings-chev{transition:none}}
 
@@ -2636,7 +2634,7 @@ html[lang=en] .pron-sound-tip{direction:ltr;text-align:start}
 .pron-audio .ac-btn{min-height:44px;padding:.35rem .95rem;border-radius:999px}
 
 /* Stage463 kept: contrast vars + instant press (gradient rules removed Stage471) */
-:root{--muted:#42506e;--line:#857a5f;--surface-2:#eae7dd}
+:root{--muted:#42506e;--line:#ddd8cb;--surface-2:#eae7dd}
 [data-theme=dark]{--muted:#bcc9e4;--line:#4a659c;--surface-2:#12203f}
 .btn,.icon-btn,.back-btn,.ac-btn,.opt,.chip,.conv-opt,.level-card,.tool,.lib-book{transition:transform .06s ease,background-color .06s ease,border-color .06s ease,filter .06s ease}
 .is-pressed{transform:scale(.965)!important;filter:brightness(.9)!important}
@@ -2655,7 +2653,7 @@ html[lang=en] .pron-sound-tip{direction:ltr;text-align:start}
 
 /*465 less-AI touches,434 kept*/
 :root{--radius:12px;--radius-sm:9px;--shadow:0 1px 2px rgba(23,32,58,.06);--shadow-lift:0 2px 6px rgba(23,32,58,.10)} [data-theme=dark]{--shadow:0 1px 2px rgba(0,0,0,.35);--shadow-lift:0 2px 6px rgba(0,0,0,.4)} h1,h2,h3,h4{font-weight:700} .tool-cta-label,.exam-card .text-link,.conv-card .text-link{font-weight:700} .phero{background:linear-gradient(90deg,#17457f,#071a42 62%,#05122e);box-shadow:none;border-radius:14px} html[lang=en] .phero{background:linear-gradient(270deg,#17457f,#071a42 62%,#05122e)} .phero::after{content:none} .phero h1{text-shadow:none} .tool-feature{background:#0a1f4d;border:1px solid #1d3a6e;border-radius:14px;box-shadow:none}  .tool-page-title,.cafe-hero{box-shadow:none;border-radius:12px} .pron-card,.conj-main,.conj-practice,.conv-stage,.exam-card,.conv-card{border-radius:14px;box-shadow:none;background:var(--surface)} .lib-hero,.level-hero{border-radius:14px;box-shadow:none} .level-hero::after{display:none} .btn,.btn.btn-next{background:#1c4da1;box-shadow:0 1px 2px rgba(23,32,58,.18)} .btn:hover{box-shadow:0 2px 4px rgba(23,32,58,.2)} .btn.gold{background:#96531a;box-shadow:0 1px 2px rgba(23,32,58,.18)} .btn.gold:hover{background:#7d4515;box-shadow:0 2px 4px rgba(23,32,58,.2)} .btn.ghost,.btn.btn-prev{background:var(--surface);box-shadow:none} .conv-opt,.opt{background:var(--surface);box-shadow:none} [data-theme=dark] .btn.ghost,[data-theme=dark] .btn.btn-prev,[data-theme=dark] .conv-opt,[data-theme=dark] .opt{background:var(--surface)} .pron-mic.is-recording,.pron-stop-btn{background:#b01e3c!important;box-shadow:none!important} .audio-ctl{box-shadow:none} .audio-ctl .ac-play{background:#1c4da1;box-shadow:none} .audio-ctl .ac-slow{background:#0e7490;box-shadow:none} .audio-ctl .ac-stop{background:#b01e3c;box-shadow:none} .audio-ctl.playing .ac-play{background:#0b1e4b} .audio-ctl.slow-on .ac-slow{background:#155e75} .pron-sentence{background:var(--surface)} .verb-switch button{background:var(--surface)} .section-icon,.tool-icon,.section-icon.gold,.tool-icon.gold,.section-icon.red,.tool-icon.red,.section-icon.green,.tool-icon.green{background:transparent;border:0;border-radius:8px;width:34px;height:34px} .tool-feature .tool-icon{background:transparent;border:0;box-shadow:none;width:40px;height:40px;color:#f3c96b} .exam-card .tool-icon,.conv-card .tool-icon{width:40px;height:40px;margin-bottom:.5rem} .lc-icon,.lib-level-icon,.lib-shelf-icon{box-shadow:none!important;border-radius:10px} .lib-level-icon::after,.lib-cover::before{display:none} .tool-cta-arrow{width:44px;height:44px;border-radius:10px;box-shadow:none} .pill,.gender,.lib-shelf-count{border-radius:8px;font-weight:700} .progress>i,.conv-progress>i,.seg-progress i.on{background:var(--blue)} .level-card::before{background:var(--c,var(--blue))} @media(max-width:640px){.tool-feature{border-radius:12px} .pron-card,.conj-main,.conj-practice,.conv-stage,.exam-card,.conv-card{border-radius:12px}}
-.lc-icon,.lc-featured .lc-icon,.curr-card .lc-icon,.lc-capstone .lc-icon{width:40px;height:40px;border-radius:9px;background:transparent;color:var(--c,var(--blue));box-shadow:none}
+.lc-icon,.lc-featured .lc-icon .lc-icon,.lc-capstone .lc-icon{width:40px;height:40px;border-radius:9px;background:transparent;color:var(--c,var(--blue));box-shadow:none}
 main .block>.title.big-title::after{background:var(--gold-bright);width:44px;height:3px;border-radius:2px}
 .btn{border-radius:10px}.install-prompt,.install-card{border-radius:12px;box-shadow:0 4px 16px rgba(23,32,58,.14)}
 .level-card{border-radius:12px}.lc-code{border-radius:7px}
@@ -2706,7 +2704,7 @@ main .block>.title.big-title::after{background:var(--gold-bright);width:44px;hei
 .pron-listen span,.tool-visual i{background:#173a8f}
 .pron-free-hero{background:#0b1e4b;border-radius:10px;box-shadow:none}
 .pron-free-ico{box-shadow:none;border:1px solid #ffffff55;border-radius:50%}
-.settings-row-icon,.settings-title-icon{background:none!important;border:0!important;box-shadow:none!important;color:var(--ink)}
+.settings-title-icon{border:0}
 .progress>i,.conv-progress>i,.seg-progress i.on{background:#173a8f}
 .pron-audio .ac-stop,.conj-table .ac-stop,.pron-focus .ac-stop{display:inline-flex}
 
@@ -2792,7 +2790,7 @@ html[lang=en] .phero-shade{transform:scaleX(-1)}
 
 
 .tool-feature,.tool-feature:hover,.tool-feature:active,.tool-feature.is-pressed{transform:none!important;transition:none!important}
-#srBtn{width:104px;height:104px;border-radius:50%;margin:auto;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.25rem;background:#173a8f;color:#fff;box-shadow:0 6px 16px rgb(11 30 75/.25)}
+#srBtn{width:104px;height:104px;border-radius:50%;margin:auto;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.25rem;background:#173a8f;color:#fff;box-shadow:var(--shadow)}
 
 /*486 accent kept; yellow primary buttons removed in 489 by owner order */
 :root{--accent:#173a8f}
@@ -2881,3 +2879,9 @@ html[data-theme=dark] .lc-level-btn:hover,html[data-theme=dark] .curr-enter:hove
     width:39px;height:39px;min-width:39px;min-height:39px}
   .topbar .login-btn{min-height:39px;padding:.4rem .8rem}
 }
+
+/* Build494: settings ready grouped template; thin card outlines removed */
+.card,.level-card,.tool,.tool-feature,.vocab-card,.lesson-step,.lib-book,.lib-level,.cafe-card,.lvl-sec,.pron-sentence{border-color:transparent!important}
+.topbar #themeBtn,.topbar .settings-gear-btn{border-color:transparent;background:var(--surface-2)}
+.topbar{border-bottom-color:transparent}
+.settings-row+.settings-row{border-top-color:color-mix(in srgb,var(--line) 55%,transparent)}
