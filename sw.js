@@ -1,7 +1,7 @@
-const CACHE='mf-cache-497';
+const CACHE='mf-cache-498';
 const ASSETS='mf-assets-v1'; 
 const MEDIA='mf-media-v3'; /* Stage447: purge old cached audio so no pre-female-voice clip can play from phone cache */; 
-const CORE=['index.html' ,'css/style.min.css?v=497','js/app.min.js?v=497','js/boot-head.js?v=497','js/boot-auth.js?v=497','js/boot-route.js?v=497','data/meta.js?v=497','assets/logo-mf-book-xs.png?v=497','assets/photos/welcome-eiffel-mobile-clean.webp','app-manifest.webmanifest?v=497'] ;
+const CORE=['index.html' ,'css/style.min.css?v=498','js/app.min.js?v=498','js/boot-head.js?v=498','js/boot-auth.js?v=498','js/boot-route.js?v=498','data/meta.js?v=498','assets/logo-mf-book-xs.png?v=498','assets/photos/welcome-eiffel-mobile-clean.webp','app-manifest.webmanifest?v=498'] ;
 self.addEventListener('install',e=>{e.waitUntil(caches.open(CACHE).then(async c=>{
  const critical=CORE.filter(u=>/^(index\.html|css\/style\.min\.css|js\/(app\.min|boot-head|boot-route)\.js|data\/meta\.js)/.test(u));
  const assets=await caches.open(ASSETS);
@@ -71,7 +71,7 @@ self.addEventListener('fetch',e=>{
    if(res.ok&&!url.pathname.endsWith('version.json')){const copy=res.clone();caches.open(CACHE).then(c=>c.put(url.searchParams.has('mfbuild')?'index.html':e.request,copy)).catch(()=>{})}
    return res});
  const timed=e.request.mode==='navigate'
-  ?Promise.race([net,new Promise((_,rej)=>setTimeout(()=>rej(new Error('slow')),url.searchParams.has('mfbuild')?10000:2500))])
+  ?Promise.race([net,new Promise((_,rej)=>setTimeout(()=>rej(new Error('slow')),url.searchParams.has('mfbuild')?10000:1200))])
   :net;
  e.respondWith(timed.catch(()=>caches.match(e.request,{ignoreSearch:true}).then(async hit=>{
     if(hit)return hit;

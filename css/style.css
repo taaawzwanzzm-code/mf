@@ -71,8 +71,6 @@ p{margin:0 0 .8rem}
 .skip:focus{top:.7rem;color:#fff}
 main{width:100%;max-width:var(--wrap);margin:0 auto;padding:clamp(1.1rem,3vw,2.2rem) clamp(1rem,3vw,2rem) 2.6rem;
   transition:opacity .35s var(--ease),transform .35s var(--ease)}
-section.block,.block{}
-.reveal{}
 /* Design/load audit (build 323): NO content-visibility on large
    sections (.cv/.block/.level-grid). Reserved 480-640px vs real
    500-2600px made the footer overlap the tools cards, obscured
@@ -148,9 +146,6 @@ h3 .tool-icon .icon{width:18px;height:18px}
 .icon-btn:hover{border-color:var(--gold-bright);background:var(--surface-2)}
 .icon-btn:active{transform:scale(.96)}
 .icon-btn .icon{width:20px;height:20px;vertical-align:0}
-/* Theme/sound state is pure CSS: coordinator must NOT overwrite button
-   textContent with emoji; toggle data-theme / .is-muted (or aria-pressed). */
-#themeBtn .icon-sun{}
 [data-theme=dark] #themeBtn .icon-sun{display:block}
 [data-theme=dark] #themeBtn .icon-moon{display:none}
 
@@ -175,8 +170,7 @@ h3 .tool-icon .icon{width:18px;height:18px}
 @media(hover:hover){.btn:hover{transform:translateY(-1px)}}
 .btn:active{transform:scale(.98)}
 .btn .icon{width:19px;height:19px;vertical-align:0}
-.btn.gold{color:#fff} /* a11y: white text 5.02-7.09:1 (was 2.44-4.04) */
-.btn.gold:hover{}
+.btn.gold{color:#fff}
 .btn.ghost{background:var(--surface);border-color:var(--line);color:var(--ink)}
 .btn.ghost:hover{border-color:var(--gold-bright);box-shadow:none}
 .btn.glass{background:rgba(255,255,255,.14);border-color:rgba(255,255,255,.55);color:#fff;
@@ -286,7 +280,6 @@ tbody tr:last-child td{border-bottom:0}
   background:var(--surface);color:var(--ink);font-size:1rem;line-height:1.6;
   transition:border-color .16s,background .16s,transform .16s var(--ease)}
 .opt:hover{border-color:var(--blue)}
-.opt:active{}
 .opt .icon{color:var(--muted)}
 .opt.right{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 16%,var(--surface));box-shadow:inset 0 0 0 1px var(--ok);font-weight:800}
 .opt.right .icon{color:var(--ok)}
@@ -361,7 +354,6 @@ details[open] summary{margin-bottom:.5rem}
 }
 @media(max-width:900px){
   .nav{display:none}
-  .top-actions{}
   
   
     .phero{min-height:min(52vh,460px);border-radius:20px}
@@ -371,10 +363,8 @@ details[open] summary{margin-bottom:.5rem}
   .brand-mark{width:36px;height:36px}
   .phero h1{line-height:1.45}
   .phero-sub{font-size:1rem;line-height:1.8}
-  .phero-in{}
   .hero-cta .btn{flex:1 1 100%}
   .btn.big{padding:.78rem 1.3rem;font-size:1rem}
-  section.block,.block{}
   .card{padding:1.05rem}
   .grid.c4{grid-template-columns:repeat(2,1fr)}
   #memGrid{grid-template-columns:repeat(3,1fr)}
@@ -385,7 +375,6 @@ details[open] summary{margin-bottom:.5rem}
 @media(prefers-reduced-motion:reduce){
   *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
   .reveal{opacity:1;transform:none}
-  main{}
 }
 
 /* ---------- Coordinator hooks (JS class aliases — same components) ----------
@@ -424,7 +413,6 @@ h3 svg.section-icon{width:36px;height:36px;padding:8px;border-radius:10px}
 .footer .nav-icon{width:15px;height:15px}
 .btn .icon,.back-btn .icon{flex:none}
 @media(max-width:640px){
-  .ac-slow-label{}
   .ac-btn{padding:.42rem .62rem}
   .ac-play{padding-inline:.75rem}
   svg.section-icon{width:36px;height:36px;padding:8px}
@@ -443,13 +431,10 @@ body,.fr,[lang=fr],th,td,p,span{word-break:normal}
 .vocab-ar{font-weight:700;margin:.45rem 0 .55rem}
 .vocab-ex{margin:0 0 .25rem;line-height:1.65;text-align:left}
 .vocab-exar{margin:0 0 .7rem;line-height:1.65}
-.vocab-audio{}
 .ac-btn{flex:none;}
-.ac-play{}
 .ac-btn .icon{width:16px;height:16px}
 .bubble .audio-ctl{display:flex;width:fit-content;margin:.55rem 0 .25rem}
 .conj-table td:last-child,.conj-table th:last-child{width:1%;white-space:nowrap}
-.conj-table td.fr{}
 @media(max-width:720px){
   .vocab-list{grid-template-columns:minmax(0,1fr)}
   .vocab-card{padding:.95rem 1rem}
@@ -536,7 +521,6 @@ ul.grammar-form li{margin:.25rem 0}
 
 /* Tables: scroll inside their box, never the page */
 .table-wrap{max-width:100%;-webkit-overflow-scrolling:touch;border-radius:14px}
-.table-wrap table{}
 .conj-table td:last-child{white-space:normal}
 /* Verb/tense switch pills wrap cleanly */
 .verb-switch{border-radius:18px;width:auto;max-width:100%}
@@ -551,7 +535,6 @@ ul.grammar-form li{margin:.25rem 0}
 .footer nav a,.dash-small a{min-height:44px;display:inline-flex;align-items:center}
 .text-link{min-height:44px}
 details summary{min-height:44px}
-.nav a{}
 label.btn{min-height:44px}
 /* Hero on mobile: content-sized, not a tall empty banner */
 @media(max-width:640px){
@@ -618,7 +601,6 @@ h1.title{font-size:1.5rem;letter-spacing:-.01em;margin-bottom:1rem}
 .exercise{contain-intrinsic-size:auto 220px}
 /* Contrast: gold fills carry dark text; gold button gradient darkened for white text */
 .audio-ctl.playing .ac-play{color:#1a1200}
-.btn.gold{}
 /* Touch targets: audio + small menu links ≥40px */
 .ac-btn{min-height:40px}
 
@@ -698,7 +680,6 @@ h2.h3like{font-size:1.12rem}
 .lh-head{display:flex;align-items:center;min-width:0}
 .lh-icon{background:rgba(255,255,255,.14);
   border:1px solid rgba(255,255,255,.38);box-shadow:none}
-.lh-icon .icon{}
 .lh-title{font-size:1.9rem;margin:0;color:#fff;display:flex;align-items:center;gap:.6rem;flex-wrap:wrap}
 .level-hero .lc-code{background:rgba(255,255,255,.16);color:#fff;border-color:rgba(255,255,255,.42)}
 .level-hero .lc-fr{color:#dbe4f5}
@@ -813,16 +794,11 @@ h2.h3like{font-size:1.12rem}
 /* No orange frame: main is programmatically focused on route change */
 main:focus,main:focus-visible{outline:none}
 .step-head h2:focus,#lessonProgText:focus{outline:none}
-/* Brand: logo already says MF Français — drop duplicated wordmark */
-.topbar .brand-mark{}
 /* Desktop nav: 9 items must breathe */
 @media(max-width:1280px){.nav{gap:.05rem}.nav a{font-size:.88rem;padding:.45rem .42rem}.nav .nav-icon{display:none}}
 /* Reveal: never hide content (blank gaps in audit) — subtle rise only */
 .reveal{opacity:1;transform:none}
 .reveal.shown{transition:none}
-/* Solid adult palette — gradients removed */
-.btn.gold{}
-.btn.gold:hover{}
 .progress>i{background:var(--blue)}
 .seg-progress i.on{background:var(--c,var(--blue))}
 .level-card::before{background:var(--c,var(--blue))}
@@ -832,13 +808,8 @@ main:focus,main:focus-visible{outline:none}
 .face.back{background:#7d4515}
 
 .level-hero{background:var(--navy)}
-.level-hero::after{}
 .verb-switch button[aria-pressed="true"]{background:var(--navy)}
-/* Hero: readable text, tower not behind copy */
-.phero-img{}
-.phero-shade{}
 .phero h1{max-width:520px}
-.phero-sub{}
 /* Roadmap: compact stepper with connecting line (named pattern) */
 .roadmap-card{padding:1.15rem 1.25rem}
 .roadmap-card h3{font-size:1.08rem;margin-bottom:.4rem}
@@ -858,35 +829,24 @@ main>h1.title{display:flex;align-items:center;gap:.7rem}
 .grid.c4>.card .stat,.grid.c3>.card .stat{color:var(--ink)}
 .grid.c4>.card .stat .icon{color:var(--gold);width:21px;height:21px;vertical-align:-4px}
 [data-theme=dark] .grid.c4>.card .stat,[data-theme=dark] .grid.c3>.card .stat{color:var(--ink)}
-/* Level cards: calmer meta, one rhythm */
-.level-card{}
-.lc-icon{}
-.lc-icon .icon{}
-.lc-meta{}
 .lc-meta li{font-weight:600;color:var(--muted)}
 .lc-meta li:first-child{color:var(--ink);font-weight:800}
 .lib-hero-shade{background:linear-gradient(270deg,rgba(7,17,42,.93) 0%,rgba(7,17,42,.8) 58%,rgba(7,17,42,.45) 100%)}
-/* Footer: clean columns, no icon clutter */
-.footer{}
 .footer .nav-icon{display:none}
-.footer nav{display:grid;gap:.15rem}
-.footer nav a{}/* Cards/tools: one radius + border rhythm */
+.footer nav{display:grid;gap:.15rem}/* Cards/tools: one radius + border rhythm */
 .card,.tool,.vocab-card,.lesson-step{border-radius:16px}
 section.block,.block{margin:2rem 0}
 @media(max-width:640px){
   .topbar .brand-mark{width:46px;height:44px}
   section.block,.block{margin:1.55rem 0}
   .roadmap li{font-size:.94rem}
-  .footer nav{}
 }
 
 /* ===== Stage 31: small shine back on level colours (user request),
    icon tiles everywhere (nothing plain), Eiffel hero, social footer.
    Ready patterns: course card, icon tile, stat bar, social buttons. ===== */
 .nav a .nav-icon{color:var(--gold)}
-/* Eiffel hero: tower visible on phone too */
-.phero-img{}
-@media(max-width:700px){.phero-img{}.phero-shade{background:linear-gradient(0deg,rgba(5,12,32,.94) 0%,rgba(5,12,32,.72) 46%,rgba(5,12,32,.12) 78%)}}
+@media(max-width:700px){.phero-shade{background:linear-gradient(0deg,rgba(5,12,32,.94) 0%,rgba(5,12,32,.72) 46%,rgba(5,12,32,.12) 78%)}}
 /* Social footer above developer credit */
 .footer-social{flex-wrap:wrap;}
 .social-btn{display:inline-flex;align-items:center;gap:.5rem;color:#fff;text-decoration:none;font-weight:800;font-size:.95rem;transition:transform .2s var(--ease)}
@@ -918,8 +878,6 @@ section.block,.block{margin:2rem 0}
 /* Stage 32b: minimal footer — site links only, social icons, credit */
 .footer{display:flex;flex-direction:column;align-items:center;text-align:center;padding:1rem 1rem .9rem}
 .footer-col{display:flex;flex-wrap:wrap;justify-content:center;}
-.footer nav a{}
-.footer-social{}
 .footer .footer-col{flex-direction:row;}
 
 /* Stage 33: explanation dialect toggle */
@@ -977,8 +935,6 @@ main p a:not(.btn),main li a:not(.btn){text-decoration:underline;text-underline-
 }
 /* Landscape phones / short screens: hero must not eat the whole viewport */
 @media(max-height:500px) and (orientation:landscape){
-  .phero{}
-  .phero-in{}
   .phero h1{font-size:1.5rem}
   .topbar{position:static}
 }
@@ -1032,7 +988,6 @@ video{height:auto;aspect-ratio:16/9;background:#000}
 .topbar{transition:box-shadow .22s var(--ease),background .22s var(--ease)}
 body.scrolled .topbar{
   background:color-mix(in srgb,var(--surface) 97%,transparent)}
-.nav a{}
 .nav a[aria-current="page"]{box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--blue) 24%,var(--line))}
 @media(min-width:1025px){
   .topbar{gap:.7rem}
@@ -1109,9 +1064,6 @@ input[type="search"]:focus,input[type="text"]:focus,textarea:focus,select:focus{
 .empty-icon .icon{width:34px;height:34px}
 .empty-state p{color:var(--muted);line-height:1.85;max-width:520px;margin:.4rem auto 1.2rem}
 .empty-state .hero-cta{justify-content:center}
-
-/* ===== Stage 41: instant entry, no hang ===== */
-main{}
 /* (large-section content-visibility removed — see .cv note above) */
 /* footer stays out of first paint until the app has rendered (no jump) */
 body:not(.app-ready) .footer{visibility:hidden}
@@ -1290,7 +1242,7 @@ a,button{-webkit-tap-highlight-color:transparent}
 .pron-listen span:nth-child(3){height:60%;animation-delay:.24s}.pron-listen span:nth-child(4){height:95%;animation-delay:.36s}
 .pron-listen span:nth-child(5){height:45%;animation-delay:.48s}
 @keyframes pronBar{from{transform:scaleY(.35)}to{transform:scaleY(1)}}
-@media(max-width:480px){.pron-result{}.pron-words{}}
+@media(max-width:480px){}
 @media(min-width:1024px){.pron-ring,.pron-ring svg{width:128px;height:128px}}
 @media(prefers-reduced-motion:reduce){.pron-listen span{animation:none}}
 
@@ -1303,7 +1255,6 @@ a,button{-webkit-tap-highlight-color:transparent}
 .pron-sentence #pronText{font-size:clamp(1.3rem,5.2vw,1.65rem);
   line-height:1.55;overflow-wrap:break-word}
 .pron-sentence #pronAr{margin:0 0 .7rem}
-.pron-audio{}
 .pron-nav{grid-template-columns:1fr auto 1fr;flex-wrap:nowrap}
 .pron-nav .btn{justify-content:center;}
 .pron-nav #pronCount{min-width:4.2rem;text-align:center;font-weight:800;color:var(--muted)}
@@ -1317,24 +1268,13 @@ a,button{-webkit-tap-highlight-color:transparent}
 
 /* Stage 60b: drastic simplification — one listen, one correct button. */
 .pron-card{padding:clamp(1.2rem,4vw,2rem)}
-.pron-levels{}
-.pron-levels button{}
 .pron-sentence{margin-top:0;}
 .pron-sentence #pronText{font-size:clamp(1.45rem,6vw,2rem);margin:.4rem 0 .5rem}
 .pron-audio .ac-stop{display:none}
 .pron-audio .audio-ctl{gap:.5rem;align-items:center}
 .pron-audio .ac-play{min-height:48px;padding-inline:1.3rem;font-size:1rem}
 .pron-audio .ac-slow{min-height:38px;padding-inline:.75rem;font-size:.85rem;}
-.pron-nav{}
 .pron-nav .btn{font-size:.92rem}
-.pron-main-action{}
-.pron-mic{}
-
-/* Stage 61: pronunciation screenshot fixes + profile page.
-   Sentence card no longer sticky (it overlapped the result), focus
-   words are compact chips with ONE play button each, stats removed.
-   Profile: ready pattern profile header card + settings form. */
-.pron-sentence{}
 .pron-focus{display:flex;flex-wrap:wrap;align-items:center;justify-content:center}
 .pron-focus-chip{display:inline-flex;align-items:center;gap:.35rem;
   border:1px solid var(--line);border-radius:999px;background:var(--surface-2,var(--surface));font-weight:700}
@@ -1383,7 +1323,7 @@ a,button{-webkit-tap-highlight-color:transparent}
 .cert-name-label{display:block;font-weight:800;margin:.7rem 0 .35rem}
 .cert-name{width:min(26rem,100%);box-sizing:border-box;padding:.65rem .8rem;border:1px solid var(--line);border-radius:.7rem;background:var(--surface,#fff);color:inherit;font:inherit;text-align:center}
 .cert-actions{display:flex;flex-wrap:wrap;gap:.55rem;justify-content:center;margin:.8rem 0 .2rem}
-@media(max-width:480px){.tt-ava{}}
+@media(max-width:480px){}
 
 /* Stage 69: pronunciation modes (guided / free) + lesson training.
    Segmented control pattern, one card visible at a time — no crowding. */
@@ -1429,11 +1369,9 @@ a,button{-webkit-tap-highlight-color:transparent}
 /* Conjugation table fits the phone, no inner sideways scroll */
 .table-wrap{overflow-x:visible}
 .table-wrap table{min-width:0;width:100%}
-.conj-table{}
 .conj-table th,.conj-table td{padding-inline:.45rem}
 @media(max-width:560px){
   .conj-table th,.conj-table td{padding:.5rem .3rem;font-size:.92rem}
-  .conj-table .audio-ctl{}
 }
 /* Narrow reading pages centred on desktop instead of full-width sparse cards */
 .narrow-card{max-width:760px;margin-inline:auto}
@@ -1443,7 +1381,6 @@ a,button{-webkit-tap-highlight-color:transparent}
 .lib-para,.lib-reader-head{max-width:840px;margin-inline:auto}
 .extra-list{max-width:920px;margin-inline:auto}
 .extra-phrase>div{flex:1 1 16rem;min-width:0}
-.idiom-audio{}
 /* Dashboard level progress: label / bar / % grid rows */
 .level-progress{display:grid;gap:.55rem;max-width:760px}
 .level-progress-row{display:grid;grid-template-columns:2.6rem 1fr 3.2rem;align-items:center;gap:.8rem}
@@ -1455,8 +1392,6 @@ a,button{-webkit-tap-highlight-color:transparent}
 .search-examples .chip{min-height:40px;padding:.35rem .95rem;border:1.5px solid var(--line);
   border-radius:999px;background:var(--surface);color:var(--ink);font:inherit;font-weight:700;cursor:pointer}
 .search-examples .chip:hover{border-color:var(--gold-bright)}
-/* Vocab audio rows keep label next to its own buttons */
-.vocab-audio{}
 .va-label{font-weight:700;color:var(--muted);font-size:.88rem}
 @media(max-width:640px){
   .filter-pills{grid-template-columns:repeat(3,1fr)}
@@ -1544,7 +1479,6 @@ body.scrolled .topbar{box-shadow:0 6px 24px rgba(11,30,75,.10)}
   font-weight:800;box-shadow:0 4px 14px rgba(11,30,75,.22)}
 .topbar .login-btn:hover{background:var(--blue);border-color:var(--blue)}
 [data-theme=dark] .topbar .login-btn{background:var(--blue);border-color:var(--blue)}
-.topbar .user-chip{}
 /* Tablet: nav still text, tighter */
 @media(max-width:1180px){
   .nav a{font-size:.9rem;padding:.5rem .5rem}
@@ -1606,11 +1540,9 @@ body.scrolled .topbar{box-shadow:0 6px 24px rgba(11,30,75,.10)}
 .pron-main-action{max-width:26rem}
 .pron-mic{width:100%;
   justify-content:center;box-sizing:border-box}
-.pron-result{}
 @media(max-width:380px){
   .pron-card{padding-inline:.8rem}
   .pron-nav{gap:.35rem}
-  .pron-nav .btn{}
   .pron-nav #pronCount,.pron-nav #lpCount{min-width:2.9rem;font-size:.84rem}
 }
 
@@ -1665,7 +1597,6 @@ body.scrolled .topbar{box-shadow:0 6px 24px rgba(11,30,75,.10)}
 .curr-word .ac-btn{min-width:0;padding-inline:.5rem;gap:.3rem}
 .curr-word .ac-play{background:var(--navy);color:#fff}
 .curr-word .ac-play-label{color:#fff;font-weight:800}
-.vocab-card .audio-ctl{}
 .vocab-card .ac-play{background:var(--navy);color:#fff}
 .vocab-card .ac-play-label{color:#fff;font-weight:800}
 .curr-objectives ul{margin:.4rem 0;padding-inline-start:1.2rem;line-height:1.9}
@@ -1681,7 +1612,6 @@ html:not([data-theme=dark]) .opt:hover{border-color:var(--gold-bright);backgroun
 /* Stage 123: curricula use the exact level-card template/order */
 .curr-grid{align-items:stretch}
 .curr-card .lc-titles h3{line-height:1.45}
-.curr-card .lc-desc{}
 @media(max-width:640px){.curr-card .lc-desc{min-height:0}}
 
 /* Stage 126: curricula keep arch shape, shine/gloss exactly as level icons */
@@ -1716,7 +1646,6 @@ html:not([data-theme=dark]) .opt:hover{border-color:var(--gold-bright);backgroun
 .dev-links-card{padding-block:1.15rem}
 .dev-socials{gap:.8rem;margin:0}
 .dev-social-btn{border:2px solid color-mix(in srgb,#fff 72%,transparent);}
-.dev-social-btn svg{}
 .dev-social-btn:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
 
 /* Stage 132: flat square theme toggle, human professional, no shine */
@@ -1746,7 +1675,7 @@ html:not([data-theme=dark]) .opt:hover{border-color:var(--gold-bright);backgroun
 @media(prefers-reduced-motion:reduce){.topbar #themeBtn,.bio-editor textarea{transition:none}}
 
 /* Stage 130 audit fixes */
-@media(max-width:430px){.topbar{gap:.35rem}.topbar .login-btn{padding:.48rem .7rem;font-size:.88rem}.top-actions{}}
+@media(max-width:430px){.topbar{gap:.35rem}.topbar .login-btn{padding:.48rem .7rem;font-size:.88rem}}
 .curr-choose{border:0!important;padding:0!important;margin:0;background:none!important;box-shadow:none!important}
 .lc-code,.lc-pct{color:color-mix(in srgb,var(--c,var(--blue)) 72%,#000)}
 [data-theme=dark] .lc-code,[data-theme=dark] .lc-pct{color:color-mix(in srgb,var(--c,var(--blue)) 55%,#fff)}
@@ -1754,8 +1683,6 @@ html:not([data-theme=dark]) .opt:hover{border-color:var(--gold-bright);backgroun
 .crumbs a,.footer nav a,.level-units a{min-height:44px;display:inline-flex;align-items:center}
 .ac-stop{min-width:44px;justify-content:center}
 .pron-audio .ac-slow{opacity:1;color:var(--ink);font-weight:800}
-.pron-levels{}
-.pron-levels::-webkit-scrollbar{}.pron-levels button{}
 @media(max-width:640px){.tools .tool{padding:1rem}.tools .tool p{margin:.35rem 0}}
 .profile-bio-card::before{inset-inline-start:0;border-radius:18px 0 0 18px}
 
@@ -1813,7 +1740,6 @@ html:not([data-theme=dark]) .opt:hover{border-color:var(--gold-bright);backgroun
 .settings-row+.settings-row{border-top:1px solid var(--line)}
 .settings-row-icon{flex:none;display:grid;place-items:center;
  background:var(--surface-2);color:var(--gold)}
-.settings-row-icon .icon{}
 .settings-row-text{min-width:0;display:grid;gap:.15rem}
 .settings-row-text span{color:var(--muted);font-size:.9rem;line-height:1.6}
 
@@ -1844,15 +1770,6 @@ html[dir="ltr"] body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Helv
 @media(prefers-reduced-motion:reduce){.settings-gear-btn .icon{transition:none}}
 html[dir="ltr"] .lc-fr{text-align:left}
 html[dir="ltr"] .vocab-ar,html[dir="ltr"] .vocab-exar{text-align:left}
-
-/* Stage 151 — header action cluster at professional sizes (ready
-   pattern: Material/iOS app-bar icon buttons + 36px avatar, like
-   Coursera/Udemy/GitHub headers): theme square 44→38, profile
-   circle 42→36, gear matched at 38. Side drawer deleted; the gear
-   is always visible and opens the full settings page. */
-.top-actions{}
-.topbar #themeBtn{}
-.topbar #themeBtn .icon{}
 .topbar .settings-gear-btn{width:38px;height:38px;min-width:38px;min-height:38px;
  border-radius:10px;text-decoration:none}
 .topbar .settings-gear-btn .icon{width:20px;height:20px}
@@ -1874,14 +1791,9 @@ html[dir="ltr"] .vocab-ar,html[dir="ltr"] .vocab-exar{text-align:left}
 html[data-route="inner"] .topbar{display:none}
 body.inner-page main{padding-top:.4rem}
 
-/* Stage 152: audit fix — comfortable touch targets (Lighthouse target-size) */
-.footer .footer-col{}
-.footer nav a{}
-
 /* Stage 157 — footer without the two divider lines (above the links
    and below the social icons), tighter but not cramped spacing. */
 .footer{border-top:none;margin-top:.35rem;}
-.footer-social{}
 .footer-credit{border-top:none;margin-top:0;padding-top:.15rem}
 
 /* Stage 158 — lesson menu list (ready course-outline template pattern:
@@ -2002,7 +1914,6 @@ main>section.block>.lib-hero-eyebrow,.curr-lesson>.lib-hero-eyebrow{color:var(--
 .phero-in{padding:clamp(1.25rem,3.5vw,2.2rem)}
 .phero h1{font-size:clamp(1.6rem,1.35rem + 1.4vw,2.05rem);margin-bottom:.6rem}
 .phero-sub{font-size:1rem;margin-bottom:1.1rem}
-.phero-brand{}
 .level-grid{gap:1rem}
 .level-card{padding:1.1rem 1.05rem 1rem;gap:.6rem;border-radius:16px}
 .level-card::before{height:4px;background:var(--c,var(--blue))}
@@ -2032,15 +1943,9 @@ main>section.block>.lib-hero-eyebrow,.curr-lesson>.lib-hero-eyebrow{color:var(--
 .btn:hover{box-shadow:none}
 .btn.gold:hover{box-shadow:none}
 @media(hover:hover){.level-card:hover{transform:translateY(-2px)}}
-
-/* Stage 195c — same audit, inner pages: pronunciation CTA/mic hero
-   and dashboard stat cards at professional proportions. */
-.pron-mic{}
 .pron-free-hero{border-radius:16px;background:var(--navy);
  box-shadow:var(--shadow)}
 .pron-free-ico{box-shadow:inset 0 0 0 2px rgba(243,201,107,.75)}
-.pron-free-ico .icon{}
-.pron-free-hero h3{}
 .grid.c4>.card,.grid.c3>.card{padding:.95rem 1rem}
 .grid.c4>.card .stat,.grid.c3>.card .stat{font-size:1.35rem}
 .progress>i{background:var(--blue)}
@@ -2085,12 +1990,6 @@ main>section.block>.lib-hero-eyebrow,.curr-lesson>.lib-hero-eyebrow{color:var(--
 .topbar .settings-gear-btn .icon{position:relative;z-index:1}
 @media(max-width:430px){.top-actions{gap:0}}
 @media(prefers-reduced-motion:reduce){.topbar .settings-gear-btn::before{transition:none}}
-
-/* Instant professional opening: hero text sits on a navy ground from
-   the first paint (never white-on-cream while the photo loads), the
-   static SEO block never flashes as weird text before the router
-   renders, and the footer never flashes on inner pages. */
-.phero{}
 html[data-route="inner"] .footer{display:none}
 main{min-height:60vh}
 /* Stage 209: writing correction + conversation */
@@ -2195,7 +2094,6 @@ label:has(>#importFile:focus-visible){outline:3px solid var(--gold);outline-offs
   .lvl-sec-icon{width:42px;height:42px}
   .lvl-row{gap:.65rem;padding-inline:.35rem}
 }
-@media(prefers-reduced-motion:reduce){}
 
 /* stage334 Pre-A1 */
 .prea1-q{margin:12px 0}.prea1-q .opts{display:grid;gap:8px;margin-top:8px}.prea1-q .opt{text-align:start}.prea1-q .opt.correct{border-color:#1a7f37;background:rgba(26,127,55,.12)}.prea1-q .opt.wrong{border-color:#c0392b;background:rgba(192,57,43,.12)}.prea1-type{padding:10px;border:1px solid var(--border,#ccc);border-radius:10px;min-width:min(260px,70vw);font-size:1rem}
@@ -2269,18 +2167,10 @@ html.install-expected[data-route=home] main{padding-top:clamp(1.1rem,3vw,2.2rem)
 .top-actions{flex:none}
 .topbar .settings-gear-btn{display:grid!important;place-items:center;flex:none}
 @media(max-width:560px){.topbar{gap:.35rem}.top-actions{gap:.3rem;margin-inline-start:auto}.topbar .login-btn{padding:.42rem .7rem}}
-
-/* Stage397: welcome motion removed (owner: it hung the phone).
-   Static, fast, beautiful: no animation, no blur, no will-change. */
-.phero{}
-.phero-img{}
 .phero::before{inset-inline-end:1rem;direction:ltr;color:#fff;font-weight:800;font-size:.85rem;letter-spacing:.04em;}
-.phero::after{}
 .phero-in{margin:clamp(.8rem,2.5vw,1.6rem);}
 .phero-in::before{position:absolute;inset-inline-start:clamp(1.05rem,3.5vw,3.2rem);top:clamp(.55rem,1.6vw,1.4rem);width:110px;height:5px;border-radius:999px;background:linear-gradient(90deg,#f3c96b,#bc7717)}
 .phero h1,.phero-sub{animation:none}
-.phero h1{}
-.phero-brand{}
 @media(max-width:700px){.phero::before{font-size:.75rem;top:.7rem;inset-inline-end:.7rem}.phero-in{margin:.7rem}.phero-in::before{inset-inline-start:1.05rem;top:1.15rem}}
 
 /* Stage398 hang fix: no expensive blur/reveal motion on touch devices */
@@ -2343,7 +2233,6 @@ html[lang=en] .tool-cta-arrow{transform:scaleX(-1)}
 .tool-page-title .section-icon{background:#ffffff24;color:#f3c96b}.exams-title{background:linear-gradient(135deg,#7d4515,#3d1c08 72%)}.conj-title{background:linear-gradient(135deg,#127066,#06302c 72%)}.conv-title{background:linear-gradient(135deg,#2c4a6e,#16283f 72%)}
 .pron-card,.conj-main,.conj-practice,.conv-stage{border-radius:24px;box-shadow:0 16px 36px #0512301a}
 .pron-card{background:linear-gradient(color-mix(in srgb,#2f6fed 6%,var(--surface)),var(--surface) 46%)}
-.pron-tabs button{}
 .pron-sentence{background:var(--surface);border:1px solid var(--line)}.pron-nav .btn,.pron-main-action .btn{min-height:50px;border-radius:15px}
 .exam-grid,.conv-grid{gap:1rem}.exam-card,.conv-card{display:flex;flex-direction:column;min-height:218px;padding:1.1rem;border-radius:22px;border:1px solid var(--line);box-shadow:0 14px 30px #05123017}
 .conv-card{height:54px;border-radius:17px;margin:0 0 .8rem}.exam-card h3,.conv-card h3{font-size:1.16rem;margin:0 0 .35rem}.exam-card p,.conv-card p{flex:1;line-height:1.75}
@@ -2357,7 +2246,6 @@ html[lang=en] .tool-cta-arrow{transform:scaleX(-1)}
 /*416*/
 .audio-ctl{max-width:100%;overflow:hidden}
 .bubble .audio-ctl,.tip-box .audio-ctl{margin-top:.45rem}
-.conv-stage .bubble{}
 .conv-stage input,#conjTypedIn{box-sizing:border-box;min-height:48px;border-radius:12px}
 .conv-stage p:has(>#convFree),.conj-practice p:has(>#conjTypedIn){display:flex;gap:.55rem;flex-wrap:wrap;align-items:center}
 .conv-stage #convFree{flex:1 1 180px;min-width:0}
@@ -2371,7 +2259,6 @@ html[lang=en] .tool-cta-arrow{transform:scaleX(-1)}
  .conj-table th:nth-child(2),.conj-table td:nth-child(2){width:36%}
  .conj-table th:nth-child(3),.conj-table td:nth-child(3){width:40%}
  .conj-table .audio-ctl{width:100%;justify-content:center}
- .conj-table .ac-slow-label{}
  .conj-table .ac-btn{min-height:44px;padding-inline:.28rem}
  .verb-switch{border-radius:18px;width:100%}
  .verb-switch button{flex:1 1 42%}
@@ -2418,7 +2305,6 @@ html[lang=en] .tool-cta-arrow{transform:scaleX(-1)}
    identity/settings tiles stay as Build 434. Conv cards: title+goal+start. */
 :is(.title,h1,h2,h3)>svg.section-icon{width:26px;height:26px;padding:0;border:0;background:0;box-shadow:none;color:var(--gold)}
 .tool-page-title>svg.section-icon{color:#f3c96b}
-.conv-card{}
 @media(min-width:641px){.conv-card{min-height:172px}}
 @media(max-width:380px){.conv-card{min-height:0}}
 
@@ -2442,18 +2328,11 @@ html[lang=en] .tool-cta-arrow{transform:scaleX(-1)}
 .pron-levels{display:flex;flex-wrap:nowrap;overflow-x:auto;justify-content:flex-start;scrollbar-width:none}
 .pron-levels::-webkit-scrollbar{display:none}
 .pron-levels button{flex:none;border-radius:999px}
-.pron-card{}
 .pron-sentence{background:var(--surface-2);border:1px solid var(--line);}
 .pron-sentence #pronMeta,.pron-sentence #lpMeta{display:inline-block;border-radius:999px;background:var(--surface);border:1px solid var(--line);}
 .pron-sounds{justify-content:center;}
-.pron-audio{}
 .pron-audio .audio-ctl{max-width:100%}
-.pron-audio .ac-btn{}
 .pron-nav{grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);max-width:26rem;}
-.pron-free-hero{}
-.pron-free-ico{}
-.pron-free-ico .icon{}
-.pron-result{}
 /* Conversation: shorter cards, meta pills, full-width partner bubble,
    options as one clean stack, reply row that wraps inside the card. */
 .conv-card{min-height:0}
@@ -2889,9 +2768,13 @@ html[lang=en] .phero-shade{transform:scaleX(-1)}
 /* Build497 owner order: welcome text in tidy, harmonious lines —
    مرحبًا بك / في Mafrench / لتعلم اللغة الفرنسية — one typeface,
    one weight rhythm, brand inline on its line, no overlap. */
-.phero h1{font-family:Cairo,system-ui,-apple-system,"Segoe UI",sans-serif;
-  font-weight:700;line-height:1.55;letter-spacing:0}
+.phero h1{font-weight:700;line-height:1.55;letter-spacing:0}
 .phero-line{display:block;white-space:nowrap}
-.phero-brand{display:inline;font:inherit;font-size:1.16em;font-weight:800;
-  letter-spacing:.01em;vertical-align:baseline}
-.phero-sub{font-family:Cairo,system-ui,sans-serif;line-height:1.8}
+.phero-brand{display:inline;font:inherit;font-size:1.16em;font-weight:800}
+.phero-sub{line-height:1.8}
+
+.phero-img{object-fit:contain!important;object-position:left bottom!important;width:min(44%,500px)!important;height:100%!important}
+html[lang=en] .phero-img{object-position:right bottom!important}
+@media(max-width:700px){.phero-img{width:52%!important}}
+@media(max-width:360px){.phero-img{width:50%!important}}
+@media(min-width:701px) and (max-width:1100px){.phero-img{width:min(42%,420px)!important}}

@@ -1,5 +1,5 @@
 'use strict';
-const MF_BUILD=497;
+const MF_BUILD=498;
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 {const b=$('#buildNumber');if(b)b.textContent='رقم النسخة: Build '+MF_BUILD}
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -5768,14 +5768,15 @@ function viewSettings(){
   box.innerHTML=`${profileAvatarHTML(photo,name,'settings-dev-ava')}
    <span class="settings-row-text"><strong>${t('عن المطوّر','About the developer')}</strong><span class="settings-dev-name">${esc(name)}</span></span>
    <span class="settings-dev-chev" aria-hidden="true">${en?'›':'‹'}</span>`};
- const loadDev=()=>{const A=window.MF_AUTH;
-  if(!A||!A.developerProfile){renderDev(null);return}
-  Promise.race([A.developerProfile(),
+ /* Build498: settings opens instantly — developer row from local
+    cache, never waits for or triggers the heavy auth/Firebase load. */
+ let cachedDev=null;try{cachedDev=JSON.parse(localStorage.getItem('mf.devProfile')||'null')}catch(e){}
+ renderDev(cachedDev);
+ const A=window.MF_AUTH;
+ if(A&&A.developerProfile)Promise.race([A.developerProfile(),
    new Promise((_,rej)=>setTimeout(()=>rej(new Error('timeout')),8000))])
-   .then(renderDev).catch(()=>renderDev(null))};
- if(window.MF_AUTH)loadDev();
- else{let tries=0;const iv=setInterval(()=>{if(location.hash!=='#/settings'){clearInterval(iv);return}
-  if(window.MF_AUTH||++tries>30){clearInterval(iv);loadDev()}},100)}
+   .then(p=>{try{localStorage.setItem('mf.devProfile',JSON.stringify({name:p.name||'',photo:p.photo||''}))}catch(e){}renderDev(p)})
+   .catch(()=>{})
 }
 
 function viewDeveloper(){
@@ -7321,7 +7322,7 @@ setTimeout(_installShow,1500); /* Stage457: sooner, so it is there when he looks
     through the SW once it controls the page (HTTP cache makes this
     ~free) so they land in the runtime caches; precache budget
     cannot hold them. */
- const warm=()=>{if(!navigator.serviceWorker.controller)return;
+ const warm=()=>{if(!navigator.serviceWorker.controller)return;let _sg=false;try{_sg=localStorage.getItem('mf.signedIn')==='1'}catch(e){}if(!_sg)return; /* Build498: guest never downloads auth in background */
   const hero=document.querySelector('.phero-img');
   ['js/auth-config.js?v='+MF_BUILD,'js/auth.min.js?v='+MF_BUILD,
    hero&&hero.currentSrc?new URL(hero.currentSrc).pathname.replace(/^\//,''):'']
