@@ -1,5 +1,5 @@
 try{document.documentElement.dataset.route=(location.hash&&location.hash!=='#/'&&location.hash!=='#/home')?'inner':'home'}catch(e){}
-try{var _t=JSON.parse(localStorage.getItem('mf.theme')||'"light"')==='dark'?'dark':'light';document.documentElement.dataset.theme=_t;if(_t==='dark')document.querySelector('meta[name="theme-color"]').setAttribute('content','#0a1122')}catch(e){document.documentElement.dataset.theme='light'}
+try{document.documentElement.dataset.theme='light';localStorage.setItem('mf.theme','"light"');var _tc=document.querySelector('meta[name="theme-color"]');if(_tc)_tc.setAttribute('content','#f7f6f2')}catch(e){document.documentElement.dataset.theme='light'}
 /* Stage 149: English site language from the first paint — whole
    site + French explanations in English, no Arabic flash. The English
    dictionary loads only for English users and is cached after. */

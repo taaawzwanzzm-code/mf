@@ -1,5 +1,5 @@
 'use strict';
-const MF_BUILD=494;
+const MF_BUILD=495;
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 {const b=$('#buildNumber');if(b)b.textContent='رقم النسخة: Build '+MF_BUILD}
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -783,12 +783,7 @@ function scheduleToolsWarm(){
     data on touch devices and competed with scrolling/taps — the same
     background preload Stage398 banned on phones. Touch: warm only on
     intent (pointerdown/focusin above). Desktop keeps idle warming. */
- if(matchMedia('(pointer:coarse)').matches){/* Stage421: cache-only warm (fetch, no parse) so tools open fast without homepage jank */
-  const c=navigator.connection;if(c&&(c.saveData||/slow-2g|2g/.test(c.effectiveType||'')))return;
-  const lv=LEVELS.includes(state.placement)?state.placement:'A1';
-  const files=[...MF_CORE_FILES[lv],'data/conv418.js','data/conv419.js','data/prod448.js','data/conv209.js']; /* Stage444: deep/rc/exam78 dropped from touch cache-warm (up to ~600KB gz competing with taps) */
-  let i=0;const step=()=>{if(i>=files.length)return;fetch(files[i++]+'?v='+MF_BUILD).then(r=>r.arrayBuffer()).catch(()=>{}).finally(()=>setTimeout(step,250))};
-  const io=new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting)){io.disconnect();setTimeout(()=>{if('requestIdleCallback' in window)requestIdleCallback(step,{timeout:8000});else step()},6000)}},{rootMargin:'400px 0px'});io.observe(grid);return} /* Stage433: cache-warm after homepage settles, never compete with first paint/TBT */
+ if(matchMedia('(pointer:coarse)').matches)return; /* Build495: no background fetching on touch; warm on intent only */
  if('IntersectionObserver' in window){
   const io=new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting)){io.disconnect();kick()}},
    {rootMargin:'700px 0px'});io.observe(grid)}
@@ -1083,7 +1078,7 @@ function scheduleWarmVisibleAudio(){
    await loadAudioMapBackground().catch(()=>{});
   const seen=new Set();let warmed=0,sprites=0;
   for(const b of btns){
-   if(warmed>=8)break;
+   if(warmed>=4)break;
    const refs=[];
    if(b.dataset.exaudio){const r=_exReg.get(+b.dataset.exaudio)||{};
     const f=resolveAudio(r.t,r.a);if(f)refs.push(f)}
@@ -1093,12 +1088,12 @@ function scheduleWarmVisibleAudio(){
    for(const f of refs){if(seen.has(f))continue;
     if(f.startsWith('sprite:')&&sprites>=3)continue;
     seen.add(f);if(f.startsWith('sprite:'))sprites++;
-    warmAudioRef(f);if(++warmed>=8)break}
+    warmAudioRef(f);if(++warmed>=4)break}
   }
  }catch(e){}};
  if('requestIdleCallback' in window)
-  _warmIdleTimer=setTimeout(()=>requestIdleCallback(run,{timeout:2500}),350);
- else _warmIdleTimer=setTimeout(run,500)}
+  _warmIdleTimer=setTimeout(()=>requestIdleCallback(run,{timeout:4000}),1200);
+ else _warmIdleTimer=setTimeout(run,1400)}
 function playSpriteExact(file,st,en,slow,onended,onerror){
  const w={paused:true,ended:false,_off:st,_src:null,_t0:0,_buf:null,_dead:false,_want:true,_loading:true};
  let rate=audioRate(slow);
@@ -1303,87 +1298,18 @@ document.addEventListener('click',e=>{
  else if(b&&b.dataset.seq){try{const s=JSON.parse(b.dataset.seq);
    speakSeq(Array.isArray(s)?s:s.p,b.dataset.act==='slow'?true:b.dataset.act==='fast'?'fast':false,b.closest('.audio-ctl'),Array.isArray(s)?'':(s.f||''))}catch(e){}}
  else if(b)speak(b.dataset.speak,b.dataset.act==='slow'?true:b.dataset.act==='fast'?'fast':false,b.dataset.audio,b.closest('.audio-ctl'))});
-/* theme/sound/menu */
-function syncTop(t){const dark=(t||(_themeFx?_themeFx.target:document.documentElement.dataset.theme))==='dark';
- const tb=$('#themeBtn');
- /* Stage 43: keep both sun+moon icons in DOM so CSS can morph between them */
- if(!tb.querySelector('.icon-sun'))tb.innerHTML='<svg class="icon icon-moon" aria-hidden="true"><use href="#i-moon"/></svg><svg class="icon icon-sun" aria-hidden="true"><use href="#i-sun"/></svg>';
- tb.setAttribute('aria-pressed',String(dark));
- /* English label set directly: the dictionary turned the Arabic
-    one into "Activating the night situation." */
- tb.setAttribute('aria-label',siteLang==='en'&&_enMain?(dark?'Switch to light mode':'Switch to dark mode'):dark?'تفعيل الوضع النهاري':'تفعيل الوضع الليلي');
- decorateNav()}
-/* Stage 45 theme flip: HEAVY visible motion graphic, GPU-smooth.
-   A pre-rendered disc in the NEW theme colour (gold rim) grows from the
-   toggle and covers the screen (transform only, one compositor layer),
-   the theme swaps underneath at full cover, then the disc fades to reveal
-   the new theme. A trailing gold ring adds the motion-graphic feel.
-   No View Transition snapshot (Stage 43 measured ~83ms stall), no
-   clip-path repaint, no layout. ~660ms total. Instant under
-   reduced-motion; rapid clicks finalise cleanly. */
+/* Build495: light only — dark mode removed by owner order. */
 let _themeFx=null;
-function setTheme(t,srcEl){const root=document.documentElement;
- const dark=t==='dark';
- persistSet('theme',t);
- {const tc=document.querySelector('meta[name="theme-color"]');if(tc)tc.setAttribute('content',dark?'#0a1122':'#f7f6f2')}
- const tb=srcEl||$('#themeBtn');
- syncTop(t);
- syncSettingsControls(t);
- if(_themeFx)_themeFx.finish();
- if(matchMedia('(prefers-reduced-motion: reduce)').matches||!document.body.animate){
-  root.dataset.theme=t;return}
- const r=tb.getBoundingClientRect(),x=r.left+r.width/2,y=r.top+r.height/2;
- const d=Math.ceil(Math.hypot(Math.max(x,innerWidth-x),Math.max(y,innerHeight-y))*2)+8;
- /* 512px pre-rendered disc scaled up by transform: rasterising a
-    full-screen gradient on a phone is the expensive part, scaling a
-    small cached layer is free — and the rim reads as a soft glow. */
- const S=512,sc=d/S;
- const mk=cls=>{const el=document.createElement('div');el.className=cls;
-  el.style.width=el.style.height=S+'px';
-  el.style.left=(x-S/2)+'px';el.style.top=(y-S/2)+'px';
-  document.body.appendChild(el);return el};
- const ring=mk('theme-ring'),disc=mk('theme-disc '+(dark?'to-dark':'to-light'));
- root.classList.add('theme-switching',dark?'theme-fx-dark':'theme-fx-light');
- const fx={target:t,done:false};
- const cleanup=()=>{ring.remove();disc.remove();
-  root.classList.remove('theme-switching','theme-fx-dark','theme-fx-light');
-  if(_themeFx===fx)_themeFx=null};
- fx.finish=()=>{if(fx.done)return;fx.done=true;root.dataset.theme=t;cleanup()};
- _themeFx=fx;
- ring.animate([{transform:'scale(.04)',opacity:.95},
-   {transform:`scale(${sc*1.05})`,opacity:0}],
-  {duration:640,delay:70,easing:'cubic-bezier(.22,1,.36,1)',fill:'forwards'});
- const grow=disc.animate([{transform:'scale(.04)'},
-   {transform:`scale(${sc*.58})`,offset:.55},{transform:`scale(${sc*1.02})`} ],
-  {duration:460,easing:'cubic-bezier(.65,0,.25,1)',fill:'forwards'});
- /* Swap mid-grow: the disc animation runs on the compositor, so the
-    full-page theme repaint happens underneath the expanding disc and
-    never stalls the visible motion or the reveal fade. */
- setTimeout(()=>{if(!fx.done)root.dataset.theme=t},240);
- grow.onfinish=()=>{if(fx.done)return;root.dataset.theme=t;
-  const fade=disc.animate([{opacity:1},{opacity:0}],
-   {duration:200,easing:'ease-out',fill:'forwards'});
-  fade.onfinish=()=>{if(!fx.done){fx.done=true;cleanup()}}};
- setTimeout(()=>fx.finish(),900)}
-$('#themeBtn').onclick=e=>{const cur=_themeFx?_themeFx.target:document.documentElement.dataset.theme;
- setTheme(cur==='dark'?'light':'dark',e.currentTarget)};
-/* Settings row icons + segmented checks must follow state wherever it
-   changed (settings page OR header theme button), never go stale.
-   themeArg: dataset.theme swaps mid-animation, so callers pass target. */
-function syncSettingsControls(themeArg){
- const theme=themeArg||(_themeFx?_themeFx.target:document.documentElement.dataset.theme);
- const segSync=(sel,val)=>$$(sel).forEach(o=>{const on=o.dataset.themeOpt===val||o.dataset.soundOpt===val;
+function syncTop(){document.documentElement.dataset.theme='light';persistSet('theme','light');decorateNav()}
+function syncSettingsControls(){
+ const segSync=(sel,val)=>$$(sel).forEach(o=>{const on=o.dataset.soundOpt===val;
   o.classList.toggle('on',on);o.setAttribute('aria-pressed',String(on));
   const c=o.querySelector('.settings-opt-check');if(c)c.innerHTML=on?icon('check'):''});
- segSync('[data-theme-opt]',theme);segSync('[data-sound-opt]',muted?'off':'on');
- /* Disclosure rows: the visible value follows the chosen option. */
+ segSync('[data-sound-opt]',muted?'off':'on');
  $$('.settings-row').forEach(row=>{const on=row.querySelector('.settings-opt.on'),
   lab=row.querySelector('.settings-current-label');
   if(on&&lab)lab.textContent=on.querySelector('span').textContent});
- const ti=$('[data-settings-icon="theme"]');if(ti)ti.innerHTML=icon(theme==='dark'?'moon':'sun');
  const si=$('[data-settings-icon="sound"]');if(si)si.innerHTML=icon(muted?'volx':'volume')}
-document.addEventListener('click',e=>{const b=e.target.closest('[data-theme-opt]');if(!b)return;
- setTheme(b.dataset.themeOpt,b)});
 document.addEventListener('click',e=>{const b=e.target.closest('[data-sound-opt]');if(!b)return;
  muted=b.dataset.soundOpt==='off';persistSet('muted',muted);syncSettingsControls()});
 /* Settings disclosure rows (ready iOS/Android pattern): tap the
@@ -5467,7 +5393,7 @@ function viewPronunciation(modeArg){let sr=null;
  <p class="pron-nav"><button type="button" class="btn btn-prev" id="pronPrev">→ اللي قبلها</button>
  <span id="pronCount" aria-live="polite"></span>
  <button type="button" class="btn btn-next" id="pronNext">اللي بعدها ←</button></p>
- <p class="pron-main-action"><button type="button" class="btn gold pron-mic" id="srBtn">${icon('mic')} صحّح نطقي</button></p>
+ <p class="pron-main-action"><button type="button" class="btn pron-mic" id="srBtn">${icon('mic')} صحّح نطقي</button></p>
  <div id="srOut" aria-live="polite"></div></div>`;
  const current=()=>pronSentences(level)[idx];
  const cancelSr=()=>{try{if(sr&&sr._mfCancel)sr._mfCancel()}catch(e){}sr=null};
@@ -5801,7 +5727,6 @@ function viewSettings(){
  const en=siteLang==='en',t=(ar,enT)=>en?enT:ar;
  /* dataset.theme swaps mid-animation: opening settings right after
     the header toggle showed the OLD theme as chosen (stale seg) */
- const dark=(_themeFx?_themeFx.target:document.documentElement.dataset.theme)==='dark';
  /* Ready pattern (iOS/Android grouped settings): the row shows only
     the chosen value with a small chevron; tapping it expands the
     other choice underneath. Nothing else is visible until then. */
@@ -5819,11 +5744,6 @@ function viewSettings(){
     <div class="settings-row-text"><strong>${t('لغة الشرح','Explanation language')}</strong>
     <span>${t('شرح الفرنساوي بالعربي','French explained in Arabic')}</span></div>
     ${seg('data-explain',explainMode,[['eg',t('عامية مصرية','Egyptian')],['fusha',t('فصحى','Fusha')]],t('لغة الشرح','Explanation language'))}
-   </div>
-   <div class="settings-row"><span class="settings-row-icon" data-settings-icon="theme">${icon(dark?'moon':'sun')}</span>
-    <div class="settings-row-text"><strong>${t('المظهر','Appearance')}</strong>
-    <span>${t('نهاري ولا ليلي','Light or dark')}</span></div>
-    ${seg('data-theme-opt',dark?'dark':'light',[['light',t('نهاري','Light')],['dark',t('ليلي','Dark')]],t('المظهر','Appearance'))}
    </div>
    <div class="settings-row"><span class="settings-row-icon" data-settings-icon="sound">${icon(muted?'volx':'volume')}</span>
     <div class="settings-row-text"><strong>${t('أصوات التنبيه','Alert sounds')}</strong>
@@ -6008,7 +5928,7 @@ function viewDashboard(){const done=Object.keys(state.done).length;
  :'من غير تسجيل دخول تقدمك محفوظ على جهازك بس. سجّل دخول بحساب Google عشان يتزامن ويكمل معاك على أي جهاز، أو صدّره عشان تنقله بنفسك.'}</p>
  <p><button class="btn small" id="exportBtn">${icon('download')} تصدير التقدم</button>
  <label class="btn small ghost" style="cursor:pointer">استيراد<input type="file" id="importFile" accept=".json,application/json"></label>
- <button class="btn small" id="resetBtn" style="background:var(--bad)">تصفير التقدم</button></p></section>
+ <button class="btn small" id="resetBtn" style="background:#7d4515;color:#fff">تصفير التقدم</button></p></section>
  <nav class="dash-small" aria-label="روابط الموقع"><a href="#/about">عن الموقع</a><a href="#/privacy">الخصوصية</a><a href="#/credits">المصادر والتراخيص</a></nav>`;
  /* Round-24: compact export — pretty-printing pushed a full-SRS
     export (2.56MB) past the import cap, so Mafrench-Online could not re-import
@@ -6017,7 +5937,7 @@ function viewDashboard(){const done=Object.keys(state.done).length;
     export used to reset theme/language/explanation/sounds. */
  $('#exportBtn').onclick=()=>{const blob=new Blob([JSON.stringify(
   {mfExport:1,state,pron:pronStats(),gameBest:store.get('gameBest',{}),srsDone:store.get('srsDone',0),srsDoneDay:store.get('srsDoneDay',''),
-   settings:{theme:(_themeFx?_themeFx.target:document.documentElement.dataset.theme)==='dark'?'dark':'light',sitelang:siteLang,explain:explainMode,muted:!!muted}})],
+   settings:{theme:'light',sitelang:siteLang,explain:explainMode,muted:!!muted}})],
   {type:'application/json'});
   const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='mf-progress.json';
   document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000)};
@@ -6042,8 +5962,8 @@ function viewDashboard(){const done=Object.keys(state.done).length;
       own wording here (the summary never translated) */
    const en=siteLang==='en';
    const summary=en
-    ?`Completed units: ${Object.keys(clean.done).length} — XP: ${clean.xp} — Streak: ${clean.streak} days — Certificates: ${Object.keys(clean.certificates).length}${impSettings?' — Site settings (language, appearance, sounds) will also be applied':''}`
-    :`وحدات مكتملة: ${Object.keys(clean.done).length} — XP: ${clean.xp} — سلسلة: ${clean.streak} يوم — شهادات: ${Object.keys(clean.certificates).length}${impSettings?' — وهيتطبق معاه إعدادات الموقع (اللغة والمظهر والصوت)':''}`;
+    ?`Completed units: ${Object.keys(clean.done).length} — XP: ${clean.xp} — Streak: ${clean.streak} days — Certificates: ${Object.keys(clean.certificates).length}${impSettings?' — Site settings (language and sounds) will also be applied':''}`
+    :`وحدات مكتملة: ${Object.keys(clean.done).length} — XP: ${clean.xp} — سلسلة: ${clean.streak} يوم — شهادات: ${Object.keys(clean.certificates).length}${impSettings?' — وهيتطبق معاه إعدادات الموقع (اللغة والصوت)':''}`;
    if(!confirm((en?'Importing this progress will replace your current progress on this device.\n':'استيراد التقدم ده هيستبدل تقدمك الحالي على الجهاز ده.\n')+summary+(en?'\nAre you sure?':'\nمتأكد؟')))return;
    clean.resetAt=Date.now();state=clean;
    ['mf.pron','mf.gameBest','mf.srsDone','mf.srsDoneDay'].forEach(k=>{try{localStorage.removeItem(k)}catch(e){}});
@@ -6066,11 +5986,7 @@ function viewDashboard(){const done=Object.keys(state.done).length;
      store.set('srsDoneDay',sdd);
      store.set('srsDone',Math.min(1e4,Math.max(0,Math.round(+parsed.srsDone)||0)))}
     if(impSettings){/* validated one by one; unknown values keep current */
-     if(impSettings.theme==='dark'||impSettings.theme==='light'){
-      document.documentElement.dataset.theme=impSettings.theme;
-      const tc=document.querySelector('meta[name="theme-color"]');
-      if(tc)tc.setAttribute('content',impSettings.theme==='dark'?'#0a1122':'#f7f6f2');
-      persistSet('theme',impSettings.theme)}
+     document.documentElement.dataset.theme='light';persistSet('theme','light');
      if(impSettings.sitelang==='en'||impSettings.sitelang==='ar'){
       siteLang=impSettings.sitelang;persistSet('sitelang',siteLang);_enFailToast=false}
      if(impSettings.explain==='fusha'||impSettings.explain==='eg'){
@@ -7398,7 +7314,7 @@ setTimeout(_installShow,1500); /* Stage457: sooner, so it is there when he looks
 /* Stage 53: idle preload capped to ~155KB small files (see idlePreload);
    data loads on demand per route. SW registers after load, off the
    critical path, so first paint/interaction are never competing with it. */
-{idlePreload();const reg=()=>{if('serviceWorker' in navigator&&location.protocol.startsWith('http')){navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(r=>{const upd=()=>{r.update().catch(()=>{});checkUpdate()};upd();document.addEventListener('visibilitychange',()=>{if(!document.hidden)upd()});setInterval(()=>{if(!document.hidden)upd()},60000);navigator.serviceWorker.addEventListener('controllerchange',()=>checkUpdate(true));
+{idlePreload();const reg=()=>{if('serviceWorker' in navigator&&location.protocol.startsWith('http')){navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(r=>{let _updAt=0;const upd=()=>{if(Date.now()-_updAt<60000)return;_updAt=Date.now();r.update().catch(()=>{});checkUpdate()};upd();document.addEventListener('visibilitychange',()=>{if(!document.hidden)upd()});setInterval(()=>{if(!document.hidden)upd()},300000);navigator.serviceWorker.addEventListener('controllerchange',()=>checkUpdate(true));
  /* Round-24 offline warm-up: auth scripts and the desktop hero are
     fetched before the SW controls the first visit, so an offline
     reload had no login/avatar and a broken hero. Re-fetch them
@@ -7510,7 +7426,7 @@ function celebrate(){if(matchMedia('(prefers-reduced-motion: reduce)').matches)r
   ps.forEach(p=>{p.y+=p.vy;p.x+=p.vx;p.r+=p.vr;x.save();x.translate(p.x,p.y);x.rotate(p.r);
    x.fillStyle=p.col;x.fillRect(-p.w/2,-p.h/2,p.w,p.h);x.restore()});
   if(t-t0<2600)requestAnimationFrame(frame);else c.remove()})(t0)}
-function animateIn(){const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+function animateIn(){const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches||matchMedia('(pointer:coarse)').matches;
  const showAll=()=>$$('.reveal').forEach(e=>e.classList.add('shown'));
  if(reduced||!('IntersectionObserver' in window)){showAll();return}
  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){

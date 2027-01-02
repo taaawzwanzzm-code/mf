@@ -1154,25 +1154,6 @@ summary:active{filter:brightness(.96)}
    Pre-rendered disc in the new theme colour with a gold rim + trailing
    gold ring, both transform/opacity only (compositor layers), theme
    swaps under full cover, disc fades to reveal. Hero drift pauses. */
-.theme-disc,.theme-ring{position:fixed;border-radius:50%;pointer-events:none;
-  will-change:transform,opacity;transform:scale(.02)}
-.theme-disc{z-index:49}
-.theme-disc.to-dark{background:radial-gradient(circle,#0a1122 0 82%,#13234a 90%,#e89b1c 96%,rgba(232,155,28,0) 100%)}
-.theme-disc.to-light{background:radial-gradient(circle,#f7f6f2 0 82%,#f3e9d2 90%,#e89b1c 96%,rgba(232,155,28,0) 100%)}
-.theme-ring{z-index:48;opacity:0;
-  background:radial-gradient(circle,transparent 0 86%,rgba(232,155,28,.85) 94%,rgba(232,155,28,0) 100%)}
-html.theme-switching .phero-img{animation-play-state:paused}
-/* Sun/moon morph inside the toggle (both icons stay in DOM); the fx
-   classes start the morph at click, data-theme keeps the end state. */
-#themeBtn{position:relative;overflow:hidden}
-#themeBtn .icon{position:absolute;inset:0;margin:auto;
-  transition:transform .5s var(--ease),opacity .3s var(--ease)}
-#themeBtn .icon-moon{transform:rotate(0) scale(1);opacity:1}
-#themeBtn .icon-sun{display:block;transform:rotate(120deg) scale(.3);opacity:0}
-[data-theme=dark] #themeBtn .icon-moon,html.theme-fx-dark #themeBtn .icon-moon{display:block;transform:rotate(-120deg) scale(.3);opacity:0}
-[data-theme=dark] #themeBtn .icon-sun,html.theme-fx-dark #themeBtn .icon-sun{transform:rotate(0) scale(1);opacity:1;color:var(--gold)}
-html.theme-fx-light #themeBtn .icon-moon{transform:rotate(0) scale(1);opacity:1}
-html.theme-fx-light #themeBtn .icon-sun{transform:rotate(120deg) scale(.3);opacity:0}
 
 
 /* Nav underline sweep */
@@ -2717,9 +2698,6 @@ main .block>.title.big-title::after{background:var(--gold-bright);width:44px;hei
 .phero-shade,html[lang=en] .phero-shade{background:rgb(5 16 43/.55)}
 .lib-hero-shade{background:rgb(7 17 42/.82)}
 .skeleton{background:var(--surface-2)}
-.theme-disc.to-dark{background:#0a1122;border:3px solid #bc7717}
-.theme-disc.to-light{background:#f7f6f2;border:3px solid #bc7717}
-.theme-disc::after{background:none;border:3px solid rgb(188 119 23/.85);border-radius:50%}
 .curr-objectives,.curr-word,html:not([data-theme=dark]) .curr-objectives,html:not([data-theme=dark]) .curr-word{background:var(--surface)}
 .social-btn.ig{background:linear-gradient(45deg,#feda75,#fa7e1e,#d62976,#962fbf,#4f5bd5)!important}
 
@@ -2816,18 +2794,12 @@ html[lang=en] .phero-shade{transform:scaleX(-1)}
    and account + theme + settings grouped in one segmented pill. */
 .phero::after{content:none!important;display:none!important}
 .phero::before{background:linear-gradient(90deg,#2456a6 0 33.333%,#fff 33.333% 66.666%,#d93a3a 66.666% 100%)!important}
-.phero-line,.phero-brand{display:block}
-.phero h1{line-height:1.38;text-wrap:initial}
-.phero-brand{line-height:1.12;margin-block:.08em}
-.phero-sub{line-height:1.75;text-wrap:balance}
 @media(min-width:701px){.phero-img{width:min(46%,540px)}}
 
 /* Build491 owner order: muted green entry for levels and curricula,
    readable in light and dark; no yellow buttons. */
 :is(.lc-level-btn,.curr-enter){background:#2f6b4f!important;border-color:#2f6b4f!important;color:#fff!important}
 :is(.lc-level-btn,.curr-enter):hover{background:#275c43!important;border-color:#275c43!important}
-html[data-theme=dark] .lc-level-btn,html[data-theme=dark] .curr-enter{background:#35785a!important;border-color:#35785a!important}
-html[data-theme=dark] .lc-level-btn:hover,html[data-theme=dark] .curr-enter:hover{background:#2f6b4f!important;border-color:#2f6b4f!important}
 
 /* Build492 owner order: colours back to before the Helpdesky colour
    check (Build486). Gold/brown buttons return to pre-486 brown,
@@ -2838,50 +2810,77 @@ html[data-theme=dark] .lc-level-btn:hover,html[data-theme=dark] .curr-enter:hove
 .tool-enter{background:#1c4da1!important}
 .tool-enter:hover{background:#173a8f!important}
 
-/* Build493 owner order: replace segmented-pill header with a ready
-   human top-app-bar pattern (Material 3 / Bootstrap navbar details):
-   plain logo, quiet centred nav, separate circular account/theme/
-   settings buttons with breathing room. Static: scrolls with page. */
-:root{--header-h:60px}
-.topbar{position:relative;min-height:60px;gap:1rem;padding-block:.45rem;
-  padding-inline:max(1rem,calc((100vw - 1240px)/2));
-  background:var(--surface);border-bottom:1px solid var(--line);
-  box-shadow:none}
-.topbar .brand{padding:.3rem;border-radius:12px}
-.topbar .brand-mark{width:36px;height:auto;aspect-ratio:44/50;padding:0;
-  background:transparent;border:0;border-radius:8px;box-shadow:none}
-.nav{gap:.15rem}
-.nav a{padding:.5rem .75rem;border-radius:999px;font-weight:700}
-.top-actions{display:flex;align-items:center;gap:.4rem;padding:0;
-  border:0;border-radius:0;background:transparent;box-shadow:none}
-.topbar .auth-slot{min-width:40px;min-height:40px;display:grid;place-items:center}
-.topbar .user-chip{width:40px;height:40px;min-width:40px;min-height:40px;
-  border:2px solid var(--surface);border-radius:50%;overflow:hidden;
-  box-shadow:0 0 0 1.5px var(--line)}
-.topbar .user-chip:active{transform:scale(.95)}
-.topbar .login-btn{min-height:40px;margin:0;padding:.45rem 1rem;border-radius:999px;
-  background:var(--navy);border:1px solid var(--navy);color:#fff;box-shadow:none}
-.topbar .login-btn:active{transform:scale(.97)}
-.topbar #themeBtn,.topbar .settings-gear-btn{width:40px;height:40px;min-width:40px;min-height:40px;
-  border:1px solid var(--line);border-radius:50%;background:var(--surface);color:var(--ink)}
-.topbar #themeBtn:hover,.topbar .settings-gear-btn:hover{background:var(--surface-2);border-color:var(--navy)}
-.topbar #themeBtn:active,.topbar .settings-gear-btn:active{transform:scale(.94)}
-[data-theme=dark] .topbar{box-shadow:none}
-[data-theme=dark] .topbar .user-chip{border-color:var(--surface)}
-@media(max-width:900px){
-  :root{--header-h:56px}
-  .topbar{min-height:56px;gap:.5rem;padding-block:.4rem;
-    padding-inline:max(.85rem,env(safe-area-inset-left)) max(.85rem,env(safe-area-inset-right))}
-  .top-actions{margin-inline-start:auto;gap:.35rem}
-  .topbar .brand-mark{width:33px}
-  .topbar .auth-slot{min-width:39px;min-height:39px}
-  .topbar .user-chip,.topbar #themeBtn,.topbar .settings-gear-btn{
-    width:39px;height:39px;min-width:39px;min-height:39px}
-  .topbar .login-btn{min-height:39px;padding:.4rem .8rem}
-}
-
 /* Build494: settings ready grouped template; thin card outlines removed */
 .card,.level-card,.tool,.tool-feature,.vocab-card,.lesson-step,.lib-book,.lib-level,.cafe-card,.lvl-sec,.pron-sentence{border-color:transparent!important}
-.topbar #themeBtn,.topbar .settings-gear-btn{border-color:transparent;background:var(--surface-2)}
+.topbar .settings-gear-btn{border-color:transparent;background:var(--surface-2)}
 .topbar{border-bottom-color:transparent}
 .settings-row+.settings-row{border-top-color:color-mix(in srgb,var(--line) 55%,transparent)}
+
+/* Build495 owner order: light only, calmer ready app-bar pattern,
+   harmonised welcome typography. */
+:root{color-scheme:light;--header-h:66px}
+.topbar{position:relative;min-height:66px;gap:1rem;padding-block:.55rem;
+  padding-inline:max(1rem,calc((100vw - 1240px)/2));
+  background:rgba(255,255,255,.96);border-bottom:0;
+  box-shadow:0 8px 28px rgba(23,32,58,.07)}
+.topbar .brand{display:grid;place-items:center;width:46px;height:46px;padding:0;
+  border-radius:15px;background:#eef3fb;box-shadow:inset 0 0 0 1px rgba(23,58,143,.06)}
+.topbar .brand-mark{width:31px;height:auto;aspect-ratio:44/50}
+.nav{margin-inline:auto;padding:.28rem;gap:.1rem;border-radius:999px;background:#f1f4f8}
+.nav a{padding:.48rem .72rem;border-radius:999px;color:var(--ink);font-weight:700}
+.nav a:hover{background:#fff;color:var(--navy);box-shadow:0 2px 8px rgba(23,32,58,.07)}
+.top-actions{display:flex;align-items:center;gap:.3rem;padding:.28rem;
+  border-radius:999px;background:#f1f4f8;box-shadow:none}
+.topbar .auth-slot{min-width:40px;min-height:40px}
+.topbar .login-btn{min-height:40px;padding:.45rem 1rem;border-radius:999px;
+  background:var(--navy);border:0;color:#fff;box-shadow:none}
+.topbar .settings-gear-btn{width:40px;height:40px;min-width:40px;min-height:40px;
+  border:0;border-radius:50%;background:#fff;color:var(--ink);
+  box-shadow:0 2px 8px rgba(23,32,58,.07)}
+.topbar .settings-gear-btn:hover{background:#fff;color:var(--navy)}
+.topbar .settings-gear-btn:active,.topbar .login-btn:active{transform:scale(.96)}
+.topbar .user-chip{width:40px;height:40px;min-width:40px;min-height:40px;
+  border:2px solid #fff;border-radius:50%;box-shadow:0 2px 8px rgba(23,32,58,.12)}
+@media(max-width:900px){
+  :root{--header-h:60px}
+  .topbar{min-height:60px;gap:.55rem;padding-block:.45rem;
+    padding-inline:max(.8rem,env(safe-area-inset-left)) max(.8rem,env(safe-area-inset-right))}
+  .topbar .brand{width:43px;height:43px;border-radius:14px}
+  .topbar .brand-mark{width:29px}
+  .top-actions{margin-inline-start:auto;padding:.24rem;gap:.24rem}
+  .topbar .auth-slot{min-width:38px;min-height:38px}
+  .topbar .user-chip,.topbar .settings-gear-btn{width:38px;height:38px;min-width:38px;min-height:38px}
+  .topbar .login-btn{min-height:38px;padding:.4rem .85rem}
+}
+.phero-in{width:min(60%,680px);padding:clamp(1.6rem,4vw,3rem)}
+.phero h1{font-size:clamp(1.55rem,1.15rem + 1.55vw,2.35rem);line-height:1.42;
+  margin:0 0 .75rem;letter-spacing:0;text-wrap:initial}
+.phero-line,.phero-brand{display:block;white-space:nowrap}
+.phero-brand{font-size:1.28em;line-height:1.18;margin-block:.06em}
+.phero-sub{font-size:clamp(.98rem,.92rem + .3vw,1.12rem);line-height:1.75;
+  max-width:30ch;text-wrap:balance}
+@media(max-width:700px){
+  .phero{min-height:372px}
+  .phero-img{width:58%}
+  .phero-in{width:76%;padding:2.7rem 1.05rem 1.35rem}
+  .phero h1{font-size:1.42rem;line-height:1.42}
+  .phero-sub{font-size:.98rem;max-width:25ch}
+}
+@media(max-width:360px){
+  .phero-in{width:80%;padding-inline:.9rem}
+  .phero h1{font-size:1.3rem}
+  .phero-sub{font-size:.94rem}
+}
+
+/* Build495 follow-up: no red buttons; lighter touch rendering. */
+#srBtn.is-recording,.pron-mic.is-recording,.pron-stop-btn{background:#173a8f!important;border-color:#173a8f!important;color:#fff!important}
+.audio-ctl .ac-stop{background:#173a8f!important;border-color:#173a8f!important;color:#fff!important}
+.btn.danger,.btn.ghost.danger,.profile-signout{color:#7d4515!important}
+#resetBtn{background:#7d4515!important;color:#fff!important}
+@media(max-width:700px){.phero-in{width:74%}.phero-sub{max-width:none;font-size:.9rem;white-space:nowrap}}
+@media(pointer:coarse){
+  .topbar,.btn.glass{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+  .phero-img{filter:none}
+  .topbar{box-shadow:0 4px 16px rgba(23,32,58,.06)}
+  .reveal,.reveal.shown{opacity:1!important;transform:none!important;transition:none!important;transition-delay:0ms!important}
+}
