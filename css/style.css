@@ -2885,3 +2885,13 @@ html[lang=en] .phero-shade{transform:scaleX(-1)}
   .reveal,.reveal.shown{opacity:1!important;transform:none!important;transition:none!important;transition-delay:0ms!important}
 }
 
+
+/* Build497 owner order: welcome text in tidy, harmonious lines —
+   مرحبًا بك / في Mafrench / لتعلم اللغة الفرنسية — one typeface,
+   one weight rhythm, brand inline on its line, no overlap. */
+.phero h1{font-family:Cairo,system-ui,-apple-system,"Segoe UI",sans-serif;
+  font-weight:700;line-height:1.55;letter-spacing:0}
+.phero-line{display:block;white-space:nowrap}
+.phero-brand{display:inline;font:inherit;font-size:1.16em;font-weight:800;
+  letter-spacing:.01em;vertical-align:baseline}
+.phero-sub{font-family:Cairo,system-ui,sans-serif;line-height:1.8}
