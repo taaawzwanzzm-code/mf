@@ -2645,116 +2645,19 @@ html[lang=en] .pron-sound-tip{direction:ltr;text-align:start}
 .pron-audio .audio-ctl{display:inline-flex;gap:.35rem;flex-wrap:wrap;justify-content:center}
 .pron-audio .ac-btn{min-height:44px;padding:.35rem .95rem;border-radius:999px}
 
-/* Stage462 owner order: professional ready-template buttons, no pale
-   white. One system across pronunciation, conversation, conjugation
-   and section exams: navy primary, gold main action, tinted navy
-   secondary with a real border and shadow. Colours stay 434. */
-.btn{background:linear-gradient(145deg,#1c4da1,#173a8f);border-color:#173a8f;color:#fff;
- box-shadow:0 6px 16px rgba(23,58,143,.22),inset 0 1px 0 rgba(255,255,255,.22)}
-.btn:hover{box-shadow:0 8px 20px rgba(23,58,143,.28),inset 0 1px 0 rgba(255,255,255,.22)}
-.btn.gold{background:linear-gradient(145deg,#c87f0a,#a85a10);border-color:#8a4a12;color:#fff;
- box-shadow:0 8px 20px rgba(180,83,9,.30),inset 0 1px 0 rgba(255,255,255,.30)}
-.btn.gold:hover{background:linear-gradient(145deg,#e07f0a,#a85a10);
- box-shadow:0 10px 24px rgba(180,83,9,.34),inset 0 1px 0 rgba(255,255,255,.30)}
-.btn.ghost,.btn.btn-prev{background:linear-gradient(145deg,
-  color-mix(in srgb,var(--blue) 12%,var(--surface)),
-  color-mix(in srgb,var(--blue) 5%,var(--surface)));
- border:1.5px solid color-mix(in srgb,var(--blue) 38%,var(--line));color:var(--ink);
- box-shadow:0 4px 12px rgba(11,30,75,.10),inset 0 1px 0 rgba(255,255,255,.35)}
-.btn.ghost:hover,.btn.btn-prev:hover{border-color:var(--gold-bright);
- box-shadow:0 6px 16px rgba(11,30,75,.14)}
-.btn.btn-next{background:linear-gradient(145deg,#1c4da1,#173a8f);border-color:#173a8f;color:#fff;
- box-shadow:0 6px 16px rgba(23,58,143,.24),inset 0 1px 0 rgba(255,255,255,.22)}
-[data-theme=dark] .btn.ghost,[data-theme=dark] .btn.btn-prev{
- background:linear-gradient(145deg,#1a2c52,#142343);border-color:#35508c;color:#edf1fb;
- box-shadow:0 4px 12px rgba(0,0,0,.35)}
-.btn:disabled{opacity:.55;box-shadow:none}
-/* recording stop: the main button turns red and stays tappable */
-.pron-mic.is-recording{background:linear-gradient(145deg,#d81f47,#b01e3c)!important;
- border-color:#94163a!important;color:#fff!important;
- box-shadow:0 8px 20px rgba(190,18,60,.32)!important}
-.pron-stop-row{display:flex;justify-content:center;margin:.55rem 0 0}
-.pron-stop-btn{background:linear-gradient(145deg,#d81f47,#b01e3c);border-color:#94163a;
- color:#fff;min-height:50px;border-radius:14px;padding-inline:1.6rem;
- box-shadow:0 8px 20px rgba(190,18,60,.30),inset 0 1px 0 rgba(255,255,255,.28)}
-/* audio controls: listen / slow / stop, all labelled pills */
-.audio-ctl .ac-btn{border-radius:999px;font-weight:800}
-.audio-ctl .ac-play{background:color-mix(in srgb,var(--blue) 12%,var(--surface));color:var(--ink)}
-.audio-ctl .ac-slow{background:color-mix(in srgb,var(--gold-bright) 14%,var(--surface));color:var(--ink)}
-.audio-ctl .ac-stop{background:color-mix(in srgb,var(--red) 10%,var(--surface));color:var(--red)}
-.audio-ctl.playing .ac-play{background:linear-gradient(145deg,#1c4da1,#173a8f);color:#fff}
-.audio-ctl.slow-on .ac-slow{background:linear-gradient(145deg,#c87f0a,#a85a10);color:#fff}
-.pron-focus .ac-stop{display:inline-flex}
-/* conversation options + exam/conjugation actions, same template */
-.conv-opt{background:linear-gradient(145deg,
-  color-mix(in srgb,var(--blue) 9%,var(--surface)),
-  color-mix(in srgb,var(--blue) 3%,var(--surface)));
- border:1.5px solid color-mix(in srgb,var(--blue) 32%,var(--line));color:var(--ink);
- box-shadow:0 4px 12px rgba(11,30,75,.09);justify-content:flex-start}
-.conv-opt:hover{border-color:var(--gold-bright)}
-[data-theme=dark] .conv-opt{background:linear-gradient(145deg,#1a2c52,#142343);
- border-color:#35508c;color:#edf1fb}
-.ex-check,#conjTypedBtn,#convFreeBtn,#freeTextBtn{min-height:48px;border-radius:13px;padding-inline:1.3rem}
-.opt{border:1.5px solid color-mix(in srgb,var(--blue) 26%,var(--line));
- background:linear-gradient(145deg,
-  color-mix(in srgb,var(--blue) 6%,var(--surface)),var(--surface));
- box-shadow:0 3px 10px rgba(11,30,75,.07)}
-[data-theme=dark] .opt{background:linear-gradient(145deg,#182a4e,#111c36);border-color:#2c4476}
-.pron-audio .ac-stop,.conj-table .ac-stop{display:inline-flex}
-
-/* Stage463 owner report: design still pale, buttons slow to respond,
-   sound slow to start. Stronger contrast within 434 colours (navy/
-   gold/blue), pressed state in the same frame, no pale tints. */
+/* Stage463 kept: contrast vars + instant press (gradient rules removed Stage471) */
 :root{--muted:#42506e;--line:#c9c6ba;--surface-2:#eae7dd}
 [data-theme=dark]{--muted:#bcc9e4;--line:#33497c;--surface-2:#12203f}
-.card,.pron-card,.conv-stage,.conj-main,.conj-practice,.exam-card,.conv-card{
- border:1.5px solid var(--line)}
-.btn.ghost,.btn.btn-prev{background:linear-gradient(145deg,
-  color-mix(in srgb,var(--blue) 20%,var(--surface)),
-  color-mix(in srgb,var(--blue) 10%,var(--surface)));
- border:2px solid color-mix(in srgb,var(--blue) 55%,var(--line));color:var(--ink);
- box-shadow:0 5px 14px rgba(11,30,75,.16),inset 0 1px 0 rgba(255,255,255,.4)}
-.conv-opt{background:linear-gradient(145deg,
-  color-mix(in srgb,var(--blue) 16%,var(--surface)),
-  color-mix(in srgb,var(--blue) 7%,var(--surface)));
- border:2px solid color-mix(in srgb,var(--blue) 48%,var(--line));
- box-shadow:0 5px 14px rgba(11,30,75,.13)}
-.opt{border:2px solid color-mix(in srgb,var(--blue) 42%,var(--line));
- background:linear-gradient(145deg,
-  color-mix(in srgb,var(--blue) 12%,var(--surface)),var(--surface));
- box-shadow:0 4px 12px rgba(11,30,75,.11)}
-.audio-ctl{border:2px solid color-mix(in srgb,var(--blue) 40%,var(--line));
- box-shadow:0 4px 14px rgba(11,30,75,.14)}
-.audio-ctl .ac-play{background:linear-gradient(145deg,#2f6fed,#1c4da1);color:#fff;
- box-shadow:0 4px 12px rgba(29,78,216,.30)}
-.audio-ctl .ac-slow{background:linear-gradient(145deg,#c87f0a,#8a4a12);color:#fff;
- box-shadow:0 4px 12px rgba(200,127,10,.30)}
-.audio-ctl .ac-stop{background:linear-gradient(145deg,#d81f47,#b01e3c);color:#fff;
- box-shadow:0 4px 12px rgba(190,18,60,.28)}
-.audio-ctl.playing .ac-play{background:linear-gradient(145deg,#173a8f,#0b1e4b);color:#fff}
-.audio-ctl.slow-on .ac-slow{background:linear-gradient(145deg,#8a4a12,#74400f);color:#fff}
-.audio-ctl.loading .ac-play{opacity:1;filter:brightness(1.15)}
-.pill{background:color-mix(in srgb,var(--blue) 18%,var(--surface));color:#173a8f;
- border:1px solid color-mix(in srgb,var(--blue) 35%,var(--line))}
-.pill.gold{background:color-mix(in srgb,var(--gold-bright) 24%,var(--surface));color:#8a4a12;
- border-color:color-mix(in srgb,var(--gold-bright) 45%,var(--line))}
-[data-theme=dark] .pill{color:#bcd2ff}[data-theme=dark] .pill.gold{color:#f3c96b}
-.pron-sentence{background:linear-gradient(160deg,
-  color-mix(in srgb,var(--blue) 8%,var(--surface)),var(--surface) 55%);
- border:1.5px solid color-mix(in srgb,var(--blue) 30%,var(--line))}
-.pron-sentence #pronAr,.pron-sentence #lpAr{color:var(--ink);font-weight:700}
-.verb-switch button{border:2px solid color-mix(in srgb,var(--blue) 35%,var(--line));
- background:linear-gradient(145deg,color-mix(in srgb,var(--blue) 10%,var(--surface)),var(--surface))}
-.filter-pills button,.pron-tabs button{border:1.5px solid color-mix(in srgb,var(--blue) 35%,var(--line))}
-.level-card,.tool,.lib-book,.lib-level{border:1.5px solid var(--line)}
-/* instant press: same-frame shade+scale, short transition */
-.btn,.icon-btn,.back-btn,.ac-btn,.opt,.chip,.conv-opt,.level-card,.tool,.lib-book{
- transition:transform .06s ease,background-color .06s ease,border-color .06s ease,filter .06s ease}
+.btn,.icon-btn,.back-btn,.ac-btn,.opt,.chip,.conv-opt,.level-card,.tool,.lib-book{transition:transform .06s ease,background-color .06s ease,border-color .06s ease,filter .06s ease}
 .is-pressed{transform:scale(.965)!important;filter:brightness(.9)!important}
-.opt.is-pressed,.conv-opt.is-pressed{transform:scale(.99)!important;
- background:color-mix(in srgb,var(--blue) 22%,var(--surface))!important}
+.opt.is-pressed,.conv-opt.is-pressed{transform:scale(.99)!important;background:color-mix(in srgb,var(--blue) 22%,var(--surface))!important}
 .level-card.is-pressed,.tool.is-pressed,.lib-book.is-pressed{transform:scale(.985)!important}
 @media(prefers-reduced-motion:reduce){.is-pressed{transform:none!important}}
+.pron-sentence #pronAr,.pron-sentence #lpAr{color:var(--ink);font-weight:700}
+.pron-stop-row{display:flex;justify-content:center;margin:.55rem 0 0}
+.pron-stop-btn{color:#fff;min-height:50px;padding-inline:1.6rem}
+.ex-check,#conjTypedBtn,#convFreeBtn,#freeTextBtn{min-height:48px;border-radius:8px;padding-inline:1.3rem}
+.btn:disabled{opacity:.55;box-shadow:none}
 
 /* Stage464: logo keeps its real 44/50 aspect (checker aspect fix) */
 .brand-mark,.topbar .brand-mark{height:auto;aspect-ratio:44/50}
@@ -2782,3 +2685,39 @@ main .block>.title.big-title::after{background:var(--gold-bright);width:44px;hei
 .home-levels .level-card:nth-child(even){border-top:1px solid var(--line)}
 .home-levels .level-card:nth-child(odd){border-inline-start:1px solid var(--line)}
 
+
+/* Stage471 owner order: one flat human template inside every page,
+   pronunciation page especially. No gradients/glows/garish colours,
+   no oval audio pill, no nested sentence card, no icon tiles.
+   Social brand colours (470) and welcome solid colour (469) kept. */
+.card,.pron-card,.conv-stage,.conj-main,.conj-practice,.exam-card,.conv-card,.level-card,.tool,.lib-book{border:1px solid var(--line);border-radius:10px;box-shadow:none;background:var(--surface)}
+.btn,.btn.btn-next{background:#173a8f;border:1px solid #173a8f;box-shadow:none;border-radius:8px}
+.btn:hover{box-shadow:none;background:#12306e}
+.btn.gold{background:#8a4a12;border:1px solid #8a4a12;box-shadow:none}
+.btn.gold:hover{background:#74400f;box-shadow:none}
+.btn.ghost,.btn.btn-prev,.conv-opt,.opt{background:var(--surface);border:1px solid var(--line);box-shadow:none;color:var(--ink);border-radius:8px}
+[data-theme=dark] .btn.ghost,[data-theme=dark] .btn.btn-prev,[data-theme=dark] .conv-opt,[data-theme=dark] .opt{background:var(--surface);border-color:var(--line);box-shadow:none}
+.conv-opt:hover,.opt:hover{border-color:#173a8f;box-shadow:none}
+.audio-ctl{border:0;box-shadow:none;background:none;border-radius:0;padding:0}
+.audio-ctl .ac-btn{border-radius:8px;border:1px solid var(--line);background:var(--surface);color:var(--ink);box-shadow:none;font-weight:700}
+.audio-ctl .ac-play{background:#173a8f;border-color:#173a8f;color:#fff}
+.audio-ctl .ac-stop{color:#b01e3c}
+.audio-ctl.playing .ac-play{background:#0b1e4b;border-color:#0b1e4b}
+.audio-ctl.slow-on .ac-slow{background:#8a4a12;border-color:#8a4a12;color:#fff}
+.pron-mic.is-recording,.pron-stop-btn{background:#b01e3c!important;box-shadow:none!important;border-radius:8px}
+.tool-page-title,.exams-title,.conj-title,.conv-title,.pron-title,.cafe-hero,.level-hero{background:#0b1e4b;color:#fff;border-radius:10px;box-shadow:none}
+.pron-sentence{background:none;border:0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);border-radius:0;padding:1.1rem .2rem;text-align:start;box-shadow:none}
+.pron-sentence #pronText,.pron-sentence #lpText,.pron-audio{text-align:start}
+.pron-audio .audio-ctl{justify-content:flex-start}
+.pron-tabs{border:0;border-bottom:1px solid var(--line);border-radius:0;background:none}
+.pron-tabs button{border-radius:0;background:none;font-weight:700}
+.pron-tabs button[aria-selected="true"]{background:none;color:var(--ink);box-shadow:inset 0 -3px 0 #173a8f}
+.filter-pills button,.pron-levels button{border-radius:8px;border:1px solid var(--line);background:var(--surface);box-shadow:none}
+.filter-pills button[aria-pressed="true"],.pron-levels button[aria-pressed="true"]{background:#173a8f;border-color:#173a8f;color:#fff}
+.pron-word,.pron-sound,.pron-sound-chip,.pill,.chip,.gender,.tool-chip{border-radius:6px;box-shadow:none}
+.pron-listen span,.tool-visual i{background:#173a8f}
+.pron-free-hero{background:#0b1e4b;border-radius:10px;box-shadow:none}
+.pron-free-ico{box-shadow:none;border:1px solid #ffffff55;border-radius:50%}
+.settings-row-icon,.settings-title-icon{background:none!important;border:0!important;box-shadow:none!important;color:var(--ink)}
+.progress>i,.conv-progress>i,.seg-progress i.on{background:#173a8f}
+.pron-audio .ac-stop,.conj-table .ac-stop,.pron-focus .ac-stop{display:inline-flex}
