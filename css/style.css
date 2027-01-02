@@ -2855,3 +2855,12 @@ html[lang=en] .phero-shade{transform:scaleX(-1)}
 :is(.lc-level-btn,.curr-enter):hover{background:#275c43!important;border-color:#275c43!important}
 html[data-theme=dark] .lc-level-btn,html[data-theme=dark] .curr-enter{background:#35785a!important;border-color:#35785a!important}
 html[data-theme=dark] .lc-level-btn:hover,html[data-theme=dark] .curr-enter:hover{background:#2f6b4f!important;border-color:#2f6b4f!important}
+
+/* Build492 owner order: colours back to before the Helpdesky colour
+   check (Build486). Gold/brown buttons return to pre-486 brown,
+   tool entry returns to its pre-486 blue. Later orders kept:
+   muted green level/curricula entry (491), no yellow buttons (489). */
+.btn.gold,.lib-prevnext .btn.ghost,.tt-ava-edit{background:#7d4515!important;border-color:#7d4515!important;color:#fff!important}
+.btn.gold:hover,.lib-prevnext .btn.ghost:hover{background:#683a12!important;border-color:#683a12!important}
+.tool-enter{background:#1c4da1!important}
+.tool-enter:hover{background:#173a8f!important}
