@@ -2765,16 +2765,6 @@ html[lang=en] .phero-shade{transform:scaleX(-1)}
 }
 
 
-/* Build497 owner order: welcome text in tidy, harmonious lines —
-   مرحبًا بك / في Mafrench / لتعلم اللغة الفرنسية — one typeface,
-   one weight rhythm, brand inline on its line, no overlap. */
-.phero h1{font-weight:700;line-height:1.55;letter-spacing:0}
-.phero-line{display:block;white-space:nowrap}
-.phero-brand{display:inline;font:inherit;font-size:1.16em;font-weight:800}
-.phero-sub{line-height:1.8}
-
-
-
 /* Build500 owner order: dark blue under half the welcome picture,
    Eiffel scene larger and whole, smooth blend, tidy fonts, all screens. */
 .phero-img{width:100%;height:100%;object-fit:cover;object-position:left center;-webkit-mask-image:none!important;mask-image:none!important}
@@ -2809,3 +2799,7 @@ html[lang=en] .phero-shade{transform:scaleX(-1)}
   .phero h1{font-size:1.35rem}
   .phero-sub{font-size:.92rem}
 }
+
+/* Build501: short library/cafe card text; white button on blue card. */
+.lib-home .enter-btn:hover{background:#eef2f8!important}
+.lib-home .enter-btn{background:#fff!important;color:#0b1e4b!important}

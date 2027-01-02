@@ -1,5 +1,5 @@
 'use strict';
-const MF_BUILD=500;
+const MF_BUILD=501;
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 {const b=$('#buildNumber');if(b)b.textContent='رقم النسخة: Build '+MF_BUILD}
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -8105,7 +8105,7 @@ function viewHome(){const done=Object.keys(state.done).length;
   <div class="lib-home-in">
    <h2 class="lib-hero-eyebrow">${icon('book')} مكتبة Mafrench-Online</h2>
    <h3 class="lib-home-title">قصص ومحادثات على مستواك</h3>
-   <p>${enHome?'480 texts from A1 to C2, with generated audio, translation and comprehension questions.':'480 نصًا من A1 لحد C2، بصوت مولّد وترجمة وأسئلة فهم.'}</p>
+   <p>${enHome?'480 texts from A1 to C2, with audio and translation.':'480 نصًا من A1 لحد C2، بصوت وترجمة وأسئلة فهم.'}</p>
    <div class="hero-cta"><a class="btn enter-btn big" href="#/library">ادخل المكتبة</a></div>
   </div>
  </section>
@@ -8114,7 +8114,7 @@ function viewHome(){const done=Object.keys(state.done).length;
   <div class="lib-home-in">
    <h2 class="lib-hero-eyebrow">${icon('coffee')} ${enHome?'French Coffee':'قهوة فرنساوي'}</h2>
    <h3 class="lib-home-title">${enHome?'Podcasts and conversations to watch here':'بودكاست ومحادثات تتفرج عليها هنا'}</h3>
-   <p>${enHome?'534 selected French videos, including 103 long podcasts, plus ordered courses explained in English: male teachers speaking solo, strictly screened without music or women, playing inside the site.':'534 فيديو فرنساوي مختار، منهم 103 بودكاست طويل، وكورسات مرتبة شرحها بالعربي من التمهيدي لحد B2: مدرسين رجالة بيتكلموا لوحدهم ومفحوصين بصرامة من غير موسيقى ولا نساء، وبيشتغلوا جوه الموقع.'}</p>
+   <p>${enHome?'534 selected French videos and podcasts, plus ordered courses explained in English.':'534 فيديو وبودكاست فرنساوي مختار، وكورسات مرتبة شرحها بالعربي لحد B2.'}</p>
    <div class="hero-cta"><a class="btn enter-btn big" href="#/cafe">${enHome?'Enter French Coffee':'ادخل قهوة فرنساوي'}</a></div>
   </div>
  </section>
