@@ -2773,14 +2773,39 @@ html[lang=en] .phero-shade{transform:scaleX(-1)}
 .phero-brand{display:inline;font:inherit;font-size:1.16em;font-weight:800}
 .phero-sub{line-height:1.8}
 
-.phero-img{object-fit:contain!important;object-position:left bottom!important;width:min(44%,500px)!important;height:100%!important}
-html[lang=en] .phero-img{object-position:right bottom!important}
-@media(max-width:700px){.phero-img{width:52%!important}}
-@media(max-width:360px){.phero-img{width:50%!important}}
-@media(min-width:701px) and (max-width:1100px){.phero-img{width:min(42%,420px)!important}}
 
-/*499 one blended picture, no split*/
-.phero-img{width:100%!important;height:100%!important;object-fit:cover!important;object-position:left center!important;-webkit-mask-image:none!important;mask-image:none!important}
+
+/* Build500 owner order: dark blue under half the welcome picture,
+   Eiffel scene larger and whole, smooth blend, tidy fonts, all screens. */
+.phero-img{width:100%;height:100%;object-fit:cover;object-position:left center;-webkit-mask-image:none!important;mask-image:none!important}
 html[lang=en] .phero-img{transform:scaleX(-1)}
-.phero-shade{background:linear-gradient(90deg,transparent 42%,rgb(7 26 66/.45) 72%,rgb(7 26 66/.82))!important}
-@media(max-width:700px){.phero-img{object-position:left center!important}}
+.phero-shade{background:linear-gradient(90deg,transparent 56%,rgb(5 18 48/.18) 76%,rgb(5 18 48/.52) 100%)!important}
+html[lang=en] .phero-shade{transform:scaleX(-1)}
+.phero-in{width:min(58%,660px);padding:clamp(1.5rem,3.6vw,2.8rem)}
+.phero h1{font-size:clamp(1.5rem,1.08rem + 1.35vw,2.2rem);font-weight:700;line-height:1.5;margin:0 0 .7rem;text-shadow:0 2px 14px rgb(3 10 30/.65)}
+.phero-line{display:block;white-space:nowrap}
+.phero-brand{display:inline;font:inherit;font-size:1.14em;font-weight:800;line-height:1.25}
+.phero-sub{font-size:clamp(.94rem,.9rem + .25vw,1.08rem);font-weight:600;line-height:1.75;white-space:nowrap;max-width:none;text-shadow:0 2px 12px #030a1ea6}
+@media(min-width:1101px){.phero{min-height:clamp(430px,36vw,560px)}}
+@media(min-width:701px) and (max-width:1100px){
+  .phero{min-height:clamp(380px,48vw,500px)}
+  .phero-in{width:min(62%,600px);padding:2.4rem 1.6rem 1.6rem}
+  .phero h1{font-size:clamp(1.45rem,2.6vw,1.9rem)}
+}
+@media(max-width:700px){
+  .phero{min-height:clamp(340px,96vw,430px)}
+  .phero-in{width:78%;padding:2.6rem 1rem 1.25rem}
+  .phero h1{font-size:1.34rem;line-height:1.5}
+  .phero-sub{font-size:.92rem;max-width:27ch}
+}
+@media(max-width:380px){
+  .phero-in{width:82%;padding-inline:.85rem}
+  .phero h1{font-size:1.2rem}
+  .phero-sub{font-size:.87rem}
+}
+@media(max-height:500px) and (orientation:landscape){
+  .phero{min-height:330px}
+  .phero-in{width:min(58%,560px);padding:1.4rem 1.6rem}
+  .phero h1{font-size:1.35rem}
+  .phero-sub{font-size:.92rem}
+}
