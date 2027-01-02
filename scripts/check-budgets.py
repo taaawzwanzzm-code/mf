@@ -139,7 +139,7 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 KB = 1024
 CAPS = {  # path: max bytes
     "index.html": 45 * KB,
-    "css/style.min.css": 141 * KB,  # stage475: +1KB slim header/clear welcome overrides
+    "css/style.min.css": 144 * KB,  # stage490: +3KB ready-pattern header + clear welcome lines
     "js/app.min.js": 510 * KB,  # stage370 animated Paris preview; stage369 strict-audit fixes: explicit Pre-A1 numeric values/dedupe/heard-text guard, typed-answer invalidation, placement timer between levels, CEFR/DELF wording (+4KB over 504); stage366 stronger game motion
     "js/auth.min.js": 33 * KB,  # round-27: 30.5 KB after chat/verify/sync audit fixes; cap was already exceeded at build 245 (30.2 KB). Lazy-loaded, not precached.
     "data/meta.js": 25 * KB,
@@ -149,7 +149,7 @@ CAPS = {  # path: max bytes
 CORE = ["index.html", "css/style.min.css", "js/app.min.js",
         "js/boot-head.js", "js/boot-auth.js", "js/boot-route.js",
         "data/meta.js", "assets/logo-mf-book-xs.png",
-        "assets/photos/welcome-eiffel-mobile.webp",
+        "assets/photos/welcome-eiffel-mobile-clean.webp",
         "app-manifest.webmanifest"]
 CORE_CAP = 730 * KB  # stage374 story-cover card CSS (+2KB precache); stage370 preview above; stage369 app.min growth above (+4KB); stage367 exam-mode submit UI (+1KB); stage366 game motion growth above
 # No single on-demand data file may exceed this, except the two named
