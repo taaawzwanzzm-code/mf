@@ -1,5 +1,5 @@
 'use strict';
-const MF_BUILD=486;
+const MF_BUILD=487;
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 {const b=$('#buildNumber');if(b)b.textContent='رقم النسخة: Build '+MF_BUILD}
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -1684,11 +1684,11 @@ function levelProgress(lv){const us=D[lv]?.units||[];if(!us.length)return 0;cons
    verified against data/*.js + data/deep-*.js (deep files load lazily, so the
    count is fixed here instead of flickering 180 → 900 after preload). */
 const LEVEL_META={
- A1:{icon:'flag',dur:'حوالي <bdi dir="ltr">100</bdi> ساعة تراكمية (تقدير Mafrench-Online)، هدف تقديري <bdi dir="ltr">1,000</bdi> كلمة',desc:'عرّف بنفسك، اطلب في المقهى، واتعامل في مواقف يومية بسيطة لو اللي قدامك بيتكلم ببطء وبيساعدك.'},
- A2:{icon:'compass',dur:'<bdi dir="ltr">250</bdi> ساعة تراكمية (تقدير Mafrench-Online)، هدف تقديري <bdi dir="ltr">2,000</bdi> كلمة',desc:'اتعامل في مواقف يومية بسيطة زي الشراء والسفر، واحكِ عن يومك وخططك بجمل بسيطة.'},
- B1:{icon:'users',dur:'<bdi dir="ltr">400</bdi> ساعة تراكمية (تقدير Mafrench-Online)، هدف تقديري <bdi dir="ltr">3,000</bdi> كلمة',desc:'افهم النقط الأساسية في كلام واضح عن موضوعات مألوفة، واحكِ تجاربك وعبّر عن رأيك بأسباب بسيطة.'},
- B2:{icon:'feather',dur:'<bdi dir="ltr">600</bdi> ساعة تراكمية (تقدير Mafrench-Online)، هدف تقديري <bdi dir="ltr">5,000</bdi> كلمة',desc:'افهم الأفكار الرئيسية في نصوص معقدة، وناقش واكتب نصًا واضحًا مفصلًا وادعم رأيك بحجج.'},
- C1:{icon:'grad',dur:'<bdi dir="ltr">800</bdi> ساعة تراكمية (تقدير Mafrench-Online)، هدف تقديري <bdi dir="ltr">8,000</bdi> كلمة',desc:'عبّر بدقة في الدراسة والشغل، وافهم النصوص الصعبة والمعاني الضمنية من غير ما تضيع منك الفكرة.'},
+ A1:{icon:'flag',dur:'حوالي <bdi dir="ltr">100</bdi> ساعة تراكمية (تقدير Mafrench-Online)، هدف تقديري <bdi dir="ltr">1,000</bdi> كلمة',desc:'عرّف بنفسك واتعامل في مواقف يومية بسيطة.'},
+ A2:{icon:'compass',dur:'<bdi dir="ltr">250</bdi> ساعة تراكمية (تقدير Mafrench-Online)، هدف تقديري <bdi dir="ltr">2,000</bdi> كلمة',desc:'اشتري وسافر واحكِ عن يومك وخططك بجمل بسيطة.'},
+ B1:{icon:'users',dur:'<bdi dir="ltr">400</bdi> ساعة تراكمية (تقدير Mafrench-Online)، هدف تقديري <bdi dir="ltr">3,000</bdi> كلمة',desc:'افهم الكلام الواضح وعبّر عن رأيك وتجاربك ببساطة.'},
+ B2:{icon:'feather',dur:'<bdi dir="ltr">600</bdi> ساعة تراكمية (تقدير Mafrench-Online)، هدف تقديري <bdi dir="ltr">5,000</bdi> كلمة',desc:'ناقش واكتب بوضوح وادعم رأيك بحجج.'},
+ C1:{icon:'grad',dur:'<bdi dir="ltr">800</bdi> ساعة تراكمية (تقدير Mafrench-Online)، هدف تقديري <bdi dir="ltr">8,000</bdi> كلمة',desc:'عبّر بدقة في الدراسة والشغل وافهم النصوص الصعبة.'},
  C2:{icon:'crown',dur:'<bdi dir="ltr">1000–1200</bdi> ساعة تراكمية (تقدير Mafrench-Online)، هدف تقديري <bdi dir="ltr">10,000+</bdi> كلمة',desc:'افهم تقريبًا كل ما تسمعه وتقرأه، وعبّر بدقة وطلاقة عن فروق المعنى الدقيقة حتى في المواقف المعقدة.'}};
 const LEVEL_VOCAB={A1:1050,A2:1166,B1:1227,B2:2090,C1:3731,C2:2288};
 function segProgressHTML(lv){const done=D[lv].units.filter(u=>state.done[lv+'-'+u.id]).length;
@@ -1709,7 +1709,7 @@ function levelCardHTML(lv,opts={}){const L=D[lv],m=LEVEL_META[lv],pc=levelProgre
   ${opts.units?`<details class="lc-units"><summary>${icon('layers')} وحدات المستوى بالترتيب</summary>
    <ol class="level-units">${L.units.map(u=>`<li class="${state.done[lv+'-'+u.id]?'is-done':''}"><a href="#/lesson/${lv}/${u.id}">${esc(u.titleAr)}</a>${state.done[lv+'-'+u.id]?icon('check','done-check'):''}</li>`).join('')}</ol></details>`:''}
   <div class="lc-actions">
-   <a class="btn gold lc-level-btn" href="#/level/${lv}" aria-label="ادخل مستوى ${lv}"><span lang="fr">${lv}</span></a>
+   <a class="btn lc-level-btn" href="#/level/${lv}" aria-label="ادخل مستوى ${lv}">دخول</a>
   </div>
  </article>`}
 function viewLevels(){const nxt=nextUnit();
@@ -7622,14 +7622,14 @@ function prea1CardHTML(){const exam=prea1State().exam||0;let us=prea1Units();
   <div class="lc-head"><span class="lc-icon" aria-hidden="true">${icon('sprout')}</span>
    <div class="lc-titles"><h3><span class="lc-code" lang="fr">Pré-A1</span> المستوى التمهيدي</h3>
    <p class="lc-fr fr" lang="fr">Niveau préparatoire, avant le A1</p></div></div>
-  <p class="lc-desc">من الصفر خالص: الحروف والنطق والأرقام والتحية والتعارف، لحد ما تدخل A1 بثقة. مرحلة تحضيرية قبل A1 مبنية على وصف Pre-A1 في Companion Volume 2020، وهي مش واحدة من مستويات CEFR الستة (A1–C2) ومفيش امتحان DELF للبالغين باسم Pré-A1.</p>
+  <p class="lc-desc">من الصفر: حروف ونطق وأرقام وتحية وتعارف، لحد ما تدخل A1 بثقة.</p>
   <ul class="lc-meta">
    <li>${icon('layers')}<span>${st.units} وحدة، ${st.lessons} درسًا بالترتيب</span></li>
    <li>${icon('book')}<span>${st.items} عنصرًا بصوته ومعناه ومثاله</span></li>
    <li>${icon('grad')}<span>امتحان نهائي شامل${exam?` — أحسن نتيجة ${exam}%`:''}</span></li>
   </ul>
   <div class="lc-progress"><div class="seg-progress" role="progressbar" aria-label="تقدم المستوى التمهيدي: ${st.done} من ${st.lessons} درسًا" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${st.pct}">${us.map((m,mi)=>`<i class="${m.lessons.every((l,li)=>prea1State().done[(mi+1)+'-'+(li+1)])?'on':''}"></i>`).join('')}</div><span class="lc-pct">${st.pct}%</span></div>
-  <div class="lc-actions"><a class="btn gold lc-level-btn" href="#/prea1" aria-label="ادخل المستوى التمهيدي Pré-A1"><span lang="fr">Pré-A1</span></a></div>
+  <div class="lc-actions"><a class="btn lc-level-btn" href="#/prea1" aria-label="ادخل المستوى التمهيدي Pré-A1">دخول</a></div>
  </article>`}
 function viewPreA1(){const us=prea1Units();
  if(!us.length){main.innerHTML=SKEL('بنجهّز المستوى التمهيدي…');return}
@@ -7639,7 +7639,7 @@ function viewPreA1(){const us=prea1Units();
   <div class="lh-head"><span class="lc-icon lh-icon" aria-hidden="true">${icon('sprout')}</span>
    <div class="lc-titles"><h2 class="lh-title"><span class="lc-code" lang="fr">Pré-A1</span> المستوى التمهيدي</h2>
    <p class="lc-fr fr" lang="fr">Niveau préparatoire — avant le A1</p></div></div>
-  <p class="lh-desc">تحضير قبل A1 مبني على وصف Pre-A1 في Companion Volume 2020 — مش واحد من مستويات CEFR الستة (A1–C2)، ومفيش امتحان DELF للبالغين باسم Pré-A1.</p>
+  <p class="lh-desc">تحضير قبل A1 مبني على وصف Pre-A1 في الإطار الأوروبي CEFR.</p>
   <p class="lh-progress-note">${st.units} وحدة — ${st.lessons} درسًا — تقدمك ${st.pct}%${exam?` — أحسن نتيجة امتحان ${exam}%`:''}</p>
   <p><a class="btn gold" href="#/prea1/exam">الامتحان النهائي للمستوى التمهيدي</a>
   ${exam>=70?'<a class="btn" href="#/level/A1">جاهز؟ ادخل A1</a>':''}</p>

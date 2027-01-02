@@ -2177,7 +2177,6 @@ label:has(>#importFile:focus-visible){outline:3px solid var(--gold);outline-offs
 /* Stage 307: level button is just the level name; inside a level,
    units/vocabulary/grammar/audio/texts are separated organised
    accordion sections (phone-settings style rows). */
-.lc-level-btn{font-family:Fraunces,Georgia,serif;font-size:1.25rem;font-weight:700;letter-spacing:.06em}
 .lvl-organised{display:grid;gap:.8rem}
 .lvl-organised .title{margin-bottom:0}
 .lvl-organised>.muted{margin:0}
@@ -2813,3 +2812,6 @@ html[lang=en] .phero-shade{transform:scaleX(-1)}
 :root{--primary:#f3c96b;--accent:#173a8f}
 .btn.gold,.lib-prevnext .btn.ghost,.tt-ava-edit{background:var(--primary)!important;border-color:var(--primary);color:#17203a!important}
 .tool-enter{background:var(--accent)}
+
+.lc-level-btn{background:var(--accent)!important;color:#fff!important}
+.level-card:hover,.level-card:active{transform:none!important}

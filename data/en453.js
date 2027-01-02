@@ -89,4 +89,12 @@ window.MF_EN453={
 "المصحح المدقق المزعج بيطارد أصغر فاصلة.":"A nitpicking proofreader hunts down the smallest comma.",
 "غير مادي":"immaterial / intangible",
 "السمعة مكسب غير مادي ثمين.":"Reputation is a precious intangible asset."
+,
+"من الصفر: حروف ونطق وأرقام وتحية وتعارف، لحد ما تدخل A1 بثقة.":"From zero: letters, sounds, numbers, greetings and introductions, until you enter A1 with confidence.",
+"عرّف بنفسك واتعامل في مواقف يومية بسيطة.":"Introduce yourself and handle simple everyday situations.",
+"اشتري وسافر واحكِ عن يومك وخططك بجمل بسيطة.":"Shop, travel, and talk about your day and plans in simple sentences.",
+"افهم الكلام الواضح وعبّر عن رأيك وتجاربك ببساطة.":"Understand clear speech and express your opinions and experiences simply.",
+"ناقش واكتب بوضوح وادعم رأيك بحجج.":"Discuss and write clearly, and support your opinion with arguments.",
+"عبّر بدقة في الدراسة والشغل وافهم النصوص الصعبة.":"Express yourself precisely in study and work, and understand difficult texts.",
+"تحضير قبل A1 مبني على وصف Pre-A1 في الإطار الأوروبي CEFR.":"Preparation before A1, based on the Pre-A1 description in the CEFR."
 };
