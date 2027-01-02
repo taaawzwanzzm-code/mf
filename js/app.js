@@ -1,5 +1,5 @@
 'use strict';
-const MF_BUILD=476;
+const MF_BUILD=477;
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 {const b=$('#buildNumber');if(b)b.textContent='رقم النسخة: Build '+MF_BUILD}
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -7,6 +7,11 @@ const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&
    the ending does not flip to "er-" in RTL rendering. */
 const escAr=s=>esc(s).replace(/-(er|ir|re|iss)-?(?![A-Za-z])/g,(m,g)=>'<bdi dir="ltr" lang="fr">-'+g+(m.endsWith('-')?'-':'')+'</bdi>');
 const LEVELS=['A1','A2','B1','B2','C1','C2'];
+/* Stage477 (owner order): C2 removed as a course level — last level is C1.
+   LEVELS stays for content outside the levels (library/cafe/vocab/grammar
+   C2 material and saved student progress, which is never deleted);
+   COURSE_LEVELS drives every level surface and navigation. */
+const COURSE_LEVELS=['A1','A2','B1','B2','C1'];
 const D=window.MF_DATA||{};
 applySampleLesson();
 if(window.applyStage2)applyStage2();
@@ -394,7 +399,7 @@ function mergeEnPart2(){
   Object.assign(window.MF_EN,{
    'وحدة،':'units,','درسًا بالترتيب':'lessons in order','وحدة —':'units —','درسًا — تقدمك':'lessons — your progress','كلمة — كلمات الموقع لحد المستوى ده':'words — site words up to this level',
    'مدخلًا فريدًا بأساسه بصوته، والباقي بيتبني من المكتبة والقراءة والممارسة':'unique entries by base form with audio, and the rest is built from the library, reading and practice',
-   '10 وحدات تمهيدية Pré-A1 و72 وحدة في المستويات الستة، 10941 مدخلًا فريدًا بأساسه بصوت فرنسي مولّد آليًا واضح (مش تسجيلات بشرية)، قواعد مشروحة بالعربي، حوارات وقراءة وكتابة وتحدث، تمارين بتصحيح فوري، ومكتبة 480 نص، وامتحانات محاكاة على نمط DELF وDALF.':'10 Pré-A1 starter units and 72 units across the six levels, 10,941 unique entries by base form with clear machine-generated French audio (not human recordings), grammar explained in Arabic, dialogues, reading, writing and speaking, exercises with instant correction, a 480-text library, and DELF/DALF-style mock exams.'});
+   '10 وحدات تمهيدية Pré-A1 و60 وحدة في المستويات الخمسة لحد C1، 10941 مدخلًا فريدًا بأساسه بصوت فرنسي مولّد آليًا واضح (مش تسجيلات بشرية)، قواعد مشروحة بالعربي، حوارات وقراءة وكتابة وتحدث، تمارين بتصحيح فوري، ومكتبة 480 نص، وامتحانات محاكاة على نمط DELF وDALF.':'10 Pré-A1 starter units and 60 units across the five levels up to C1, 10,941 unique entries by base form with clear machine-generated French audio (not human recordings), grammar explained in Arabic, dialogues, reading, writing and speaking, exercises with instant correction, a 480-text library, and DELF/DALF-style mock exams.'});
   _enKeys=null;_enCache.clear();merge448()}}
 function merge448(){try{
  if(window.MF_RC448&&window.MF_RC&&!window.MF_RC._448){for(const lv of Object.keys(window.MF_RC448)){window.MF_RC[lv]=window.MF_RC[lv]||{};for(const u of Object.keys(window.MF_RC448[lv]))window.MF_RC[lv][u]=[...(window.MF_RC[lv][u]||[]),...window.MF_RC448[lv][u]]}window.MF_RC._448=true}
@@ -1598,8 +1603,8 @@ const main=$('#main');
    range (study plan) is searched first, then the same fallback. */
 function nextUnit(range){const findIn=lvs=>{for(const lv of lvs){const u=(D[lv]?.units||[]).find(u=>!state.done[lv+'-'+u.id]);if(u)return{lv,u}}return null};
  if(range&&range.length)return findIn(range)||nextUnit();
- const start=Math.max(0,LEVELS.indexOf(state.placement),LEVELS.indexOf(state.plan?.level));
- return findIn(LEVELS.slice(start))||findIn(LEVELS.slice(0,start))}
+ const start=Math.min(COURSE_LEVELS.length-1,Math.max(0,COURSE_LEVELS.indexOf(state.placement),COURSE_LEVELS.indexOf(state.plan?.level)));
+ return findIn(COURSE_LEVELS.slice(start))||findIn(COURSE_LEVELS.slice(0,start))}
 function levelProgress(lv){const us=D[lv]?.units||[];if(!us.length)return 0;const d=us.filter(u=>state.done[lv+'-'+u.id]).length;return Math.round(d/us.length*100)}
 /* Level design: premium course-card pattern (Coursera-style card grid +
    namethatui badge / segmented progress bar / accordion), adult not childish.
@@ -1636,19 +1641,19 @@ function levelCardHTML(lv,opts={}){const L=D[lv],m=LEVEL_META[lv],pc=levelProgre
   </div>
  </article>`}
 function viewLevels(){const nxt=nextUnit();
- main.innerHTML=`<h2 class="title">${icon('layers','section-icon')} المستويات من التمهيدي إلى C2</h2>
+ main.innerHTML=`<h2 class="title">${icon('layers','section-icon')} المستويات من التمهيدي إلى C1</h2>
  <div class="card roadmap-card"><h3>خريطة الطريق — ابدأ من هنا وامشِ بالترتيب</h3>
  <ol class="roadmap">
   <li><b>١</b><div><strong>حدّد نقطة بدايتك:</strong> لو صفر خالص ابدأ من <a href="#/prea1">المستوى التمهيدي Pré-A1</a> (حروف ونطق وأرقام وتحية وتعارف) وبعد امتحانه ادخل A1 وحدة 1. لو درست فرنساوي قبل كده، اعمل <a href="#/placement">اختبار المستوى</a> الأول وهو هيقولك تبدأ منين.</div></li>
   <li><b>٢</b><div><strong>امشِ وحدة وحدة بالترتيب</strong> جوه كل مستوى (1 ← 12)، ومتقفزش لوحدة بعدها قبل ما تخلّص اللي قبلها — كل وحدة مبنية على اللي قبلها.</div></li>
   <li><b>٣</b><div><strong>بعد كل درس:</strong> حلّ التمارين واختبار الوحدة عشان تثبّت كلمات الوحدة.</div></li>
-  <li><b>٤</b><div><strong>في نهاية كل مستوى</strong> اعمل امتحان المستوى (على نمط DELF/DALF)، ولو جبت 70% على الأقل ومن غير قسم تحت 20% اطلع للمستوى اللي بعده: A1 ← A2 ← B1 ← B2 ← C1 ← C2.</div></li>
+  <li><b>٤</b><div><strong>في نهاية كل مستوى</strong> اعمل امتحان المستوى (على نمط DELF/DALF)، ولو جبت 70% على الأقل ومن غير قسم تحت 20% اطلع للمستوى اللي بعده: A1 ← A2 ← B1 ← B2 ← C1.</div></li>
  </ol>
  ${nxt?`<p><a class="btn gold" href="#/lesson/${nxt.lv}/${nxt.u.id}">${Object.keys(state.done).length?'كمّل من حيث وقفت':'ابدأ أول درس'}: ${nxt.lv} — وحدة ${nxt.u.id} — ${esc(nxt.u.titleAr)}</a></p>`
       :`<p><strong>خلّصت كل الوحدات!</strong> أعد امتحانات المستويات وحافظ على مستواك.</p>`}
  </div>
  <div class="level-grid">
- ${prea1CardHTML()}${LEVELS.map(lv=>levelCardHTML(lv,{units:true})).join('')}</div>`}
+ ${prea1CardHTML()}${COURSE_LEVELS.map(lv=>levelCardHTML(lv,{units:true})).join('')}</div>`}
 
 function viewLevel(lv){const L=D[lv];if(!L)return view404();
  const first=L.units.find(u=>!state.done[lv+'-'+u.id]);
@@ -2277,7 +2282,7 @@ const placementMastered=L=>L.c>=6&&Object.values(L.skills).every(v=>v.t<2||v.c>=
 function viewPlacement(){
  const exAll=placementExercises();
  main.innerHTML=`<div class="card"><h2 class="title">${icon('target','section-icon')} اختبار تحديد المستوى</h2>
- <p>اختبار متكيّف على منطق <strong>CEFR وDELF/DALF</strong>: بيبدأ من A1 ويطلع مستوى مستوى، 9 أسئلة في كل مستوى: نص قراءة، قواعد وصياغة ومفردات، ووثيقة استماع بصوت مولّد. في A1 لحد B1 وC2 تسمع الوثيقة <strong>مرتين بس</strong>، وفي B2 وC1 وثيقة قصيرة تسمعها <strong>مرة واحدة بس</strong>.</p>
+ <p>اختبار متكيّف على منطق <strong>CEFR وDELF/DALF</strong>: بيبدأ من A1 ويطلع مستوى مستوى، 9 أسئلة في كل مستوى: نص قراءة، قواعد وصياغة ومفردات، ووثيقة استماع بصوت مولّد. في A1 لحد B1 تسمع الوثيقة <strong>مرتين بس</strong>، وفي B2 وC1 وثيقة قصيرة تسمعها <strong>مرة واحدة بس</strong>.</p>
  <p>مفيش تصحيح أثناء حل المستوى، وتقدر تغيّر إجابتك قبل ما تسلّمه. الوقت الكلي <strong>50 دقيقة</strong>. المستوى يتحسب متقن لو جبت <strong>6 من 9 على الأقل</strong> ومفيش مهارة أساسية واقعة منك خالص. الاختبار بيقف لوحده بعد <strong>مستويين ما أتقنتهمش</strong>، عشان ما يضيّعش وقتك في أسئلة أعلى من مستواك بكتير. بنك الأسئلة أكبر من الاختبار بكتير، فإعادة الاختبار بتجيب أسئلة مختلفة.</p>
  <div class="skill-chips">${['listening','reading','grammar','vocab'].map(k=>`<span class="pill">${icon(SKILLS[k][1])} ${SKILLS[k][0]}</span>`).join('')}</div>
  <p class="muted">الاختبار بيقيس الفهم واستخدام اللغة بدقة. الكتابة والتحدث الحر محتاجين تصحيح بشري، فالنتيجة نقطة بداية صادقة.</p>
@@ -2302,30 +2307,30 @@ function viewPlacement(){
    const ex=exDone,c=resultsAll.filter(Boolean).length,t=ex.length;
    const pct=t?Math.round(c/t*100):0;
    const perLevel={},perSkill=skillScores(ex,resultsAll);
-   LEVELS.forEach(l=>perLevel[l]={c:0,t:0,skills:{}});
+   COURSE_LEVELS.forEach(l=>perLevel[l]={c:0,t:0,skills:{}});
    ex.forEach((e,i)=>{const L=perLevel[e.lv];L.t++;if(resultsAll[i])L.c++;
     const k=e.skill||'vocab';L.skills[k]=L.skills[k]||{c:0,t:0};L.skills[k].t++;if(resultsAll[i])L.skills[k].c++});
    const masteredLv=l=>perLevel[l].t>0&&placementMastered(perLevel[l]);
    const mastered=attempted.filter(masteredLv);
    const allMastered=attempted.length===LEVELS.length&&mastered.length===LEVELS.length;
-   const rec=attempted.find(l=>!masteredLv(l))||'C2';
+   const rec=attempted.find(l=>!masteredLv(l))||'C1';
    const first=state.tests.placement==null;
    const prea1Rec=!masteredLv('A1');
    if(prea1Rec)prea1State().rec=true;
    state.tests.placement=pct;state.placement=rec;state.placementAt=Date.now();save();
-   const unattempted=LEVELS.filter(l=>!attempted.includes(l));
+   const unattempted=COURSE_LEVELS.filter(l=>!attempted.includes(l));
    $('#qResult').innerHTML=`<div class="card"><div class="celebrate" style="text-align:center">${icon(pct>=60?'trophy':'heart')}</div>
    <h3 style="text-align:center">نتيجتك ${c}/${t} (${pct}%) في المستويات اللي وصلتها</h3>
    <h4>نتيجتك في كل مهارة</h4>${skillBarsHTML(perSkill)}
    <h2 class="h3like">نتيجتك في كل مستوى</h2>
-   <div class="skill-bars">${LEVELS.map(l=>{const v=perLevel[l];
+   <div class="skill-bars">${COURSE_LEVELS.map(l=>{const v=perLevel[l];
      if(!v.t)return `<div class="skill-row"><span class="skill-name"><strong>${l}</strong></span><span class="muted">ما اتقاسش — الاختبار وقف قبل ما يوصله</span></div>`;
      const pc=Math.round(v.c/v.t*100);
      return `<div class="skill-row"><span class="skill-name"><strong>${l}</strong></span>
      <span class="progress" role="progressbar" aria-label="مستوى ${l}" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${pc}"><i style="width:${pc}%"></i></span>
      <strong>${v.c}/${v.t}</strong><span class="muted">${masteredLv(l)?'متقنه':'لسه محتاج شغل'}</span></div>`}).join('')}</div>
    <p>المستوى المقترح ليك: <strong style="font-size:1.6rem">${rec}</strong>
-   ${allMastered?'— جبت 6 من 9 على الأقل في كل المستويات لحد C2 ومن غير مهارة أساسية واقعة خالص، فابدأ من C2 وراجع اللي وقع منك.'
+   ${allMastered?'— جبت 6 من 9 على الأقل في كل المستويات لحد C1 ومن غير مهارة أساسية واقعة خالص، فابدأ من C1 وراجع اللي وقع منك.'
     :mastered.length?`— أول مستوى ما أتقنتوش بمعيار 6 من 9 من غير مهارة أساسية واقعة هو ${rec}، فهو نقطة بدايتك الحقيقية.`
     :'— ابدأ من الأساس وامشِ بالترتيب، وده طبيعي وصادق أحسن من مستوى عالي بالحظ.'}</p>
    ${prea1Rec?`<div class="card placement-prea1"><h4>ننصحك تبدأ بالمستوى التمهيدي Pré-A1</h4>
@@ -2343,7 +2348,7 @@ function viewPlacement(){
       result instead of letting a new level start after time */
    if(Date.now()>=end){timedOut=true;finishTest();return}
    betweenLevels=false;
-   const lv=LEVELS[li],ex=exAll.filter(e=>e.lv===lv);
+   const lv=COURSE_LEVELS[li],ex=exAll.filter(e=>e.lv===lv);
    main.innerHTML=`<h2 class="title">${icon('target','section-icon')} اختبار تحديد المستوى — ${lv}</h2>
    <div class="exam-bar"><span id="pProgress">جاوبت 0 من ${ex.length} في ${lv}</span>
    <span class="progress" role="progressbar" aria-label="تقدم الاختبار" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i id="pBar" style="width:0%"></i></span>
@@ -2359,11 +2364,11 @@ function viewPlacement(){
     const mastered=placementMastered(L);
     if(!mastered)failed++;
     li++;
-    const stop=failed>=2||li>=LEVELS.length||Date.now()>=end;
+    const stop=failed>=2||li>=COURSE_LEVELS.length||Date.now()>=end;
     const btn=$('#submitP');
     if(stop){btn.disabled=true;finishTest();return}
     betweenLevels=true;
-    btn.textContent=`كمّل لمستوى ${LEVELS[li]}`;
+    btn.textContent=`كمّل لمستوى ${COURSE_LEVELS[li]}`;
     btn.onclick=()=>runLevel();
     $('#qResult').innerHTML=`<div class="card"><p>خلصت مستوى ${lv}: ${c}/${t}. ${mastered?'أتقنته بمعيار الاختبار.':'لسه محتاج شغل.'} راجع إجاباتك فوق، وبعدين كمّل.</p></div>`;
     btn.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'center'});
@@ -2857,8 +2862,8 @@ function sectionExamQuestions(lv,kind){
 /* p = current writing/oral prompt, excluded on «موضوع تاني» redraw
    (3 prompts/level, so an unexcluded redraw repeated it 33%) */
 function viewExams(lv,kind,p){
- lv=LEVELS.includes(lv)?lv:(state.placement||'A1');
- const pills=`<nav class="filter-pills lib-pills" aria-label="اختر المستوى">${LEVELS.map(l=>`<a class="btn small ${l===lv?'gold':'ghost'}" href="#/exams/${l}" ${l===lv?'aria-current="page"':''}>${icon(LEVEL_META[l].icon)} ${l}</a>`).join('')}</nav>`;
+ lv=COURSE_LEVELS.includes(lv)?lv:(COURSE_LEVELS.includes(state.placement)?state.placement:'A1');
+ const pills=`<nav class="filter-pills lib-pills" aria-label="اختر المستوى">${COURSE_LEVELS.map(l=>`<a class="btn small ${l===lv?'gold':'ghost'}" href="#/exams/${l}" ${l===lv?'aria-current="page"':''}>${icon(LEVEL_META[l].icon)} ${l}</a>`).join('')}</nav>`;
  if(!kind||(!SECTION_EXAMS[kind]&&kind!=='writing'&&kind!=='speaking')){
   main.innerHTML=`<h2 class="title tool-page-title exams-title">${icon('grad','section-icon')} امتحانات الأقسام — مستوى ${lv}</h2>
   <p class="muted">امتحان مستقل لكل قسم في مستوى ${lv}، ونتيجتك بتتحفظ هنا وفي لوحة تقدمك. اعمل امتحان القسم اللي عايز تقوّيه، وبعدين الامتحان الشامل المصغر، وفي الآخر امتحان نهاية المستوى.</p>${pills}
@@ -5329,7 +5334,7 @@ function viewPronunciation(modeArg){let sr=null;
     links) opens that level's sentences; bare route keeps the
     placement default. Without it a C2 programme session landed
     on A1/placement sentences. */
- let level=LEVELS.includes(modeArg)||modeArg==='prea1'?modeArg:(state.placement||'A1');
+ let level=COURSE_LEVELS.includes(modeArg)||modeArg==='prea1'?modeArg:(COURSE_LEVELS.includes(state.placement)?state.placement:'A1');
  /* stage411: resume where the learner stopped per level instead of
     restarting at sentence 1 on every entry */
  const savedIdx=lv=>{try{const n=parseInt(localStorage.getItem('mf.pronIdx.'+lv),10);
@@ -5383,7 +5388,7 @@ function viewPronunciation(modeArg){let sr=null;
  <div class="card pron-card" id="pronGuided" role="tabpanel" aria-labelledby="pronTabGuided" ${pronMode==='free'?'hidden':''}>
  <div class="filter-pills pron-levels" role="group" aria-label="اختر المستوى">
   <button type="button" data-pron-lv="prea1" aria-pressed="${level==='prea1'}">Pré-A1</button>
-  ${LEVELS.map(l=>`<button type="button" data-pron-lv="${l}" aria-pressed="${l===level}">${l}</button>`).join('')}
+  ${COURSE_LEVELS.map(l=>`<button type="button" data-pron-lv="${l}" aria-pressed="${l===level}">${l}</button>`).join('')}
   <button type="button" data-pron-lv="base" aria-pressed="false">أساسيات</button>
  </div>
  <div class="pron-sentence"><p class="fr serif" lang="fr" id="pronText"></p>
@@ -5842,7 +5847,7 @@ function viewDashboard(){const done=Object.keys(state.done).length;
  const nxt=nextUnit();
  const scoreRows=[];
  if(state.tests.placement!=null)scoreRows.push(['اختبار تحديد المستوى'+(state.placement?` — المقترح ${state.placement}`:''),state.tests.placement,'#/placement']);
- LEVELS.forEach(lv=>{if(state.tests['exam-'+lv]!=null)scoreRows.push([`امتحان نهاية مستوى ${lv}`,state.tests['exam-'+lv],'#/exam/'+lv])});
+ COURSE_LEVELS.forEach(lv=>{if(state.tests['exam-'+lv]!=null)scoreRows.push([`امتحان نهاية مستوى ${lv}`,state.tests['exam-'+lv],'#/exam/'+lv])});
  Object.entries(state.tests).filter(([k])=>k.startsWith('sec-')).sort()
   .forEach(([k,v])=>{const[,lv,kind]=k.split('-');
    scoreRows.push([`${(SECTION_EXAMS[kind]||{}).name||'امتحان قسم'} — ${lv}`,v,`#/exams/${lv}/${kind}`])});
@@ -5868,10 +5873,10 @@ function viewDashboard(){const done=Object.keys(state.done).length;
  ${nxt?`<p>الخطوة الجاية في طريقك: <strong>${nxt.lv} — وحدة ${nxt.u.id} — ${esc(nxt.u.titleAr)}</strong></p>
   <p><a class="btn gold" href="#/lesson/${nxt.lv}/${nxt.u.id}">${done?'كمّل الدرس':'ابدأ أول درس'}</a>
   <a class="btn ghost" href="#/levels">خريطة الطريق</a></p>`
- :`<p>خلّصت كل الوحدات من A1 لحد C2! حافظ على مستواك بامتحانات المستويات.</p>
+ :`<p>خلّصت كل الوحدات من A1 لحد C1! حافظ على مستواك بامتحانات المستويات.</p>
   <p><a class="btn gold" href="#/levels">المستويات</a></p>`}
  </div>
- <section class="block"><h3>تقدم المستويات</h3><div class="level-progress">${LEVELS.map(lv=>`<div class="level-progress-row"><a href="#/level/${lv}">${lv}</a><span class="progress" role="progressbar" aria-label="تقدم مستوى ${lv}" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${levelProgress(lv)}"><i style="width:${levelProgress(lv)}%"></i></span><strong>${levelProgress(lv)}%</strong></div>`).join('')}</div></section>
+ <section class="block"><h3>تقدم المستويات</h3><div class="level-progress">${COURSE_LEVELS.map(lv=>`<div class="level-progress-row"><a href="#/level/${lv}">${lv}</a><span class="progress" role="progressbar" aria-label="تقدم مستوى ${lv}" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${levelProgress(lv)}"><i style="width:${levelProgress(lv)}%"></i></span><strong>${levelProgress(lv)}%</strong></div>`).join('')}</div></section>
  <section class="block"><h3>${icon('file','section-icon')} نتائج اختباراتي</h3>
  ${scoreRows.length?`<ul class="score-list">${scoreRows.map(r=>`<li><a href="${r[2]}">${esc(r[0])}</a><strong>${r[1]}%</strong></li>`).join('')}</ul>`
   :'<p class="muted">لسه مفيش نتيجة محفوظة. ابدأ بـ<a href="#/placement">اختبار المستوى</a> أو اختبار وحدة، وأول نتيجة هتظهر هنا.</p>'}
@@ -6034,10 +6039,10 @@ function planAnchorFinish(pl){if(!pl)return '';
   const d=new Date(pl.start+'T00:00:00');d.setDate(d.getDate()+pl.days);return fmtDay(d)}
  return ''}
 function buildPlan(level,target,minutes,daysPerWeek,anchorFinish){
- const li=Math.max(0,LEVELS.indexOf(level));
+ const li=Math.max(0,COURSE_LEVELS.indexOf(level));
  /* target below the current level clamps up to it, everywhere */
- const ti=Math.max(li,LEVELS.indexOf(target));
- const levels=LEVELS.slice(li,ti+1);
+ const ti=Math.max(li,COURSE_LEVELS.indexOf(target));
+ const levels=COURSE_LEVELS.slice(li,ti+1);
  const totalHours=levels.reduce((sum,l)=>sum+LEVEL_HOURS_NUM[l],0);
  const units=levels.length*12;
  /* Stage 82: plan from REMAINING work — units already done in the range
@@ -6082,11 +6087,11 @@ function viewPlan(preset){
  /* #/plan/<lv> (from the placement result) prefills that level even
     when an older saved plan starts elsewhere — the saved plan itself
     is only replaced when the form is submitted */
- const presetLv=LEVELS.includes(preset)?preset:'';
+ const presetLv=COURSE_LEVELS.includes(preset)?preset:'';
  const startLevel=presetLv||cur.level||state.placement||'A1';
  /* a saved/legacy target below the current level clamps up to it */
- const targetLevel=LEVELS[Math.max(LEVELS.indexOf(startLevel),
-  LEVELS.indexOf(cur.target||'B2'))];
+ const targetLevel=COURSE_LEVELS[Math.max(COURSE_LEVELS.indexOf(startLevel),
+  COURSE_LEVELS.indexOf(cur.target||'B2'))];
  /* a saved plan can carry minutes/days outside today's option
     lists (legacy/import/sync): keep its exact values as options,
     or the selects silently showed 15 min / 3 days while the plan
@@ -6099,9 +6104,9 @@ function viewPlan(preset){
  <p>قولنا مستواك الحالي وعايز توصل لإيه ووقتك اليومي، وهنعملك خطة واقعية على تقديرات الساعات الشائعة لمستويات CEFR — مش وعود فاضية.</p>
  <form id="planForm" class="plan-form">
   <label>مستواك الحالي
-   <select id="planLevel" aria-label="مستواك الحالي">${LEVELS.map(l=>`<option ${l===startLevel?'selected':''}>${l}</option>`).join('')}</select></label>
+   <select id="planLevel" aria-label="مستواك الحالي">${COURSE_LEVELS.map(l=>`<option ${l===startLevel?'selected':''}>${l}</option>`).join('')}</select></label>
   <label>عايز توصل لحد
-   <select id="planTarget" aria-label="المستوى المستهدف">${LEVELS.map(l=>`<option ${l===targetLevel?'selected':''}>${l}</option>`).join('')}</select></label>
+   <select id="planTarget" aria-label="المستوى المستهدف">${COURSE_LEVELS.map(l=>`<option ${l===targetLevel?'selected':''}>${l}</option>`).join('')}</select></label>
   <label>دقايق مذاكرة في اليوم
    <select id="planMinutes" aria-label="دقائق الدراسة يوميًا">${minuteOpts.map(m=>`<option value="${m}" ${m===curMinutes?'selected':''}>${m} دقيقة</option>`).join('')}</select></label>
   <label>أيام في الأسبوع
@@ -6213,16 +6218,16 @@ function renderHours110(lv){lv=LEVELS.includes(lv)?lv:'A1';
 const decQ=a=>{try{return decodeURIComponent(a||'')}catch(e){return a||''}};
 function viewAbout(){main.innerHTML=`<div class="card narrow-card"><h2 class="title">عن Mafrench-Online</h2>
  <p>Mafrench-Online موقع مجاني بالكامل لتعليم الفرنسية للناطقين بالعربية: يبدأ بمستوى تمهيدي Pré-A1 من 10 وحدات (حروف ونطق وأرقام وتحية وتعارف، مبني على وصف Pre-A1 في Companion Volume 2020 ومش واحد من مستويات CEFR الستة)، وبعده المستويات الستة A1 إلى C2 وفق الإطار الأوروبي المرجعي CEFR.</p>
- <p>10 وحدات تمهيدية Pré-A1 و72 وحدة في المستويات الستة، 10941 مدخلًا فريدًا بأساسه بصوت فرنسي مولّد آليًا واضح (مش تسجيلات بشرية)، قواعد مشروحة بالعربي، حوارات وقراءة وكتابة وتحدث، تمارين بتصحيح فوري، ومكتبة 480 نص، وامتحانات محاكاة على نمط DELF وDALF.</p>
+ <p>10 وحدات تمهيدية Pré-A1 و60 وحدة في المستويات الخمسة لحد C1، 10941 مدخلًا فريدًا بأساسه بصوت فرنسي مولّد آليًا واضح (مش تسجيلات بشرية)، قواعد مشروحة بالعربي، حوارات وقراءة وكتابة وتحدث، تمارين بتصحيح فوري، ومكتبة 480 نص، وامتحانات محاكاة على نمط DELF وDALF.</p>
  <h3 class="title">مستويات CEFR: هتقدر تعمل إيه؟</h3>
  <ul><li><strong>A1:</strong> تعرّف بنفسك وتسأل وتجاوب عن معلومات بسيطة لو اللي قدامك بيتكلم ببطء.</li>
  <li><strong>A2:</strong> تتعامل في مواقف يومية بسيطة: شراء، عيلة، شغل، وصف مكانك.</li>
  <li><strong>B1:</strong> تفهم النقط الأساسية في كلام واضح عن موضوعات مألوفة، وتسافر وتكتب نصًا مترابطًا وتقول رأيك بسبب.</li>
  <li><strong>B2:</strong> تفهم الأفكار الرئيسية في نصوص معقدة، وتتفاعل بطلاقة وتلقائية كافية مع ناطقين، وتدافع عن وجهة نظرك بحجج.</li>
  <li><strong>C1:</strong> تفهم نصوصًا طويلة وصعبة ومعاني ضمنية، وتستخدم الفرنسية بمرونة في الدراسة والشغل.</li>
- <li><strong>C2:</strong> تفهم تقريبًا كل اللي بتسمعه وتقراه، وتلخص من مصادر مختلفة وتعبّر بدقة عن فروق المعنى الدقيقة.</li></ul>
+</ul>
  <p>مهارة الوساطة جزء من CEFR الحديث: تنقل معنى من مصدر لشخص تاني — تلخّص، تشرح، تقارن بين رأيين، وتركّب synthèse. كل وحدة فيها خطوة وساطة على قد مستواها بعد تحدي الإنتاج.</p>
- <p>بصراحة: Mafrench-Online يبني أساسك ويدربك لحد محتوى C2، بس المستويات العالية B2–C2 محتاجة كمان قراءة واستماع أصيلين وكتابة ومحادثة بتصحيح بشري بره الموقع، وامتحانات الموقع محاكاة تدريبية.</p>
+ <p>بصراحة: Mafrench-Online يبني أساسك ويدربك لحد C1، بس المستويات العالية B2–C1 محتاجة كمان قراءة واستماع أصيلين وكتابة ومحادثة بتصحيح بشري بره الموقع، وامتحانات الموقع محاكاة تدريبية.</p>
  <p>مفيش اشتراكات ولا إعلانات، وتسجيل الدخول اختياري — من غيره تقدمك بيتحفظ على جهازك انت بس.</p>
  <p><a class="btn gold" href="#/placement">ابدأ باختبار المستوى</a></p></div>`}
 function viewPrivacy(){main.innerHTML=`<div class="card narrow-card"><h2 class="title">الخصوصية</h2>
@@ -6402,7 +6407,7 @@ function viewLibrary(lv,kind,idx){mergeLibraryExtra();
  ${Object.keys(LIB_KINDS).map(k=>libShelfHTML(cur,k,3)).join('')}`}
 
 /* Stage 31: per-level CEFR practice bank (grammar/vocab drills, writing, speaking) */
-function viewPractice(lv){lv=LEVELS.includes(lv)?lv:(state.placement||'A1');
+function viewPractice(lv){lv=COURSE_LEVELS.includes(lv)?lv:(COURSE_LEVELS.includes(state.placement)?state.placement:'A1');
  const P=(window.MF_PRACTICE31||{})[lv];
  const pills=`<nav class="filter-pills lib-pills" aria-label="اختر المستوى">${LEVELS.map(l=>`<a class="btn small ${l===lv?'gold':'ghost'}" href="#/practice/${l}" ${l===lv?'aria-current="page"':''}>${icon(LEVEL_META[l].icon)} ${l}</a>`).join('')}</nav>`;
  if(!P){main.innerHTML=`<h2 class="title">${icon('target','section-icon')} تدريب المستوى ${lv}</h2>${pills}<p class="muted" data-load-wait>التدريبات بتتحمل…</p>`;return}
@@ -6430,7 +6435,7 @@ function viewPractice(lv){lv=LEVELS.includes(lv)?lv:(state.placement||'A1');
 
 
 /* ===== Stage 35: per-level completion pack (missing grammar/conversation/audio) ===== */
-function viewFoundation(lv){lv=LEVELS.includes(lv)?lv:(state.placement||'A1');
+function viewFoundation(lv){lv=COURSE_LEVELS.includes(lv)?lv:(COURSE_LEVELS.includes(state.placement)?state.placement:'A1');
  const F=(window.MF_FOUND35||{})[lv];
  const pills=`<nav class="filter-pills lib-pills" aria-label="اختر المستوى">${LEVELS.map(l=>`<a class="btn small ${l===lv?'gold':'ghost'}" href="#/foundation/${l}" ${l===lv?'aria-current="page"':''}>${icon(LEVEL_META[l].icon)} ${l}</a>`).join('')}</nav>`;
  if(!F){main.innerHTML=`<h2 class="title">${icon('grammar','section-icon')} إكمال مستوى ${lv}</h2>${pills}<p class="muted" data-load-wait>المحتوى بيتحمل…</p>`;return}
@@ -6918,7 +6923,7 @@ const CAFE_LEVELS=['A1','A2','B1','B2','C1','C2'];
 const CAFE_CATS=[["all","الكل","All"],["conv","محادثات ومواقف","Conversations"],["pod","بودكاست","Podcasts"],["story","قصص","Stories"],["phrase","عبارات وشرح","Phrases & lessons"]];
 const cafeVideos=()=>window.MF_CAFE_VIDEOS||[]; /* Stage429: data/cafe.js, lazy */
 const cafeCourses=()=>window.MF_CAFE_COURSES||[]; /* Stage443: ordered courses, lazy */
-const ROUTE_TITLES={home:'Mafrench-Online — تعلّم الفرنسية من الصفر إلى C2',levels:'المستويات A1–C2 — Mafrench-Online',
+const ROUTE_TITLES={home:'Mafrench-Online — تعلّم الفرنسية من الصفر إلى C1',levels:'المستويات A1–C2 — Mafrench-Online',
  level:'خطة المستوى — Mafrench-Online',lesson:'درس — Mafrench-Online',placement:'اختبار تحديد المستوى — Mafrench-Online',
  test:'اختبار الوحدة — Mafrench-Online',exam:'امتحان المستوى — Mafrench-Online', grammar:'مرجع القواعد — Mafrench-Online',conjugation:'مدرب التصريف — Mafrench-Online',pronunciation:'تدريب النطق — Mafrench-Online',sounds:'الأصوات والربط والإملاء — Mafrench-Online',
 dashboard:'لوحة تقدمي — Mafrench-Online',
@@ -7034,9 +7039,9 @@ function router(){
  /* Round-33: an invalid level/kind/mode id used to silently fall
     back to A1/placement/landing — a shared typo looked like the
     wrong page with no explanation. Honest 404 with recovery. */
- const badId=(['culture','practice','foundation','exams','library','plan'].includes(page)&&a&&!LEVELS.includes(a))
+ const badId=((['level','lesson','test','exam','foundation','practice','exams','plan'].includes(page)&&a==='C2')||(['culture','practice','foundation','exams','library','plan'].includes(page)&&a&&!LEVELS.includes(a)))
   ||(page==='exams'&&b&&!SECTION_EXAMS[b]&&b!=='writing'&&b!=='speaking')
-  ||(page==='pronunciation'&&a&&a!=='free'&&a!=='prea1'&&!LEVELS.includes(a))
+  ||(page==='pronunciation'&&a&&a!=='free'&&a!=='prea1'&&!COURSE_LEVELS.includes(a))
   /* #/lesson/A1/1/step-vocab/junk silently opened the section */
   ||(page==='lesson'&&parts.slice(4).some(Boolean))
   ||(page==='u'&&!a)
@@ -7046,7 +7051,7 @@ function router(){
  document.title=((page==='lesson'||page==='test'||page==='level'||page==='exam')&&a&&!LEVELS.includes(a))?'الصفحة مش موجودة — Mafrench-Online'
   :(page==='lesson'&&D[a])?`وحدة ${b} ${a} — Mafrench-Online`
   :(page==='level'||page==='exam')&&a?`${a} — Mafrench-Online`
-  :(ROUTE_TITLES[page]||'Mafrench-Online — تعلّم الفرنسية من الصفر إلى C2');
+  :(ROUTE_TITLES[page]||'Mafrench-Online — تعلّم الفرنسية من الصفر إلى C1');
  /* Stage 41: no page-enter forced reflow — instant route paint. */
  try{
   ({home:viewHome,levels:viewLevels,level:()=>viewLevel(a),lesson:()=>viewLesson(a,b,parts[3]),
@@ -8071,8 +8076,8 @@ function viewHome(){const done=Object.keys(state.done).length;
   </div>
  </section>
  <section class="block">
-   <h2 class="title big-title">${icon('layers','section-icon')} المستويات من التمهيدي لحد C2</h2>
-   <div class="level-grid home-levels">${prea1CardHTML()}${LEVELS.map(lv=>levelCardHTML(lv)).join('')}</div>
+   <h2 class="title big-title">${icon('layers','section-icon')} المستويات من التمهيدي لحد C1</h2>
+   <div class="level-grid home-levels">${prea1CardHTML()}${COURSE_LEVELS.map(lv=>levelCardHTML(lv)).join('')}</div>
  </section>
  <section class="block reveal cv">
    <h2 class="title big-title">${icon('school','section-icon')} ${enHome?'School curricula in Egypt':'مناهج المدرسة في مصر'}</h2>

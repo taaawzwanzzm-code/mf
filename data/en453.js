@@ -1,5 +1,7 @@
 /* Stage453 English entries: levels/dashboard/sources leftovers. */
 window.MF_EN453={
+"المستويات من التمهيدي إلى C1":"Levels from Pre-A1 to C1",
+"المستويات من التمهيدي لحد C1":"Levels from Pre-A1 to C1",
 "تفاصيل الأصوات":"Sound details",
 "الكلمة ما اتسمعتش بوضوح — اسمعها ببطء وكررها.":"The word was not heard clearly — listen to it slowly and repeat it.",
 "صامت":"silent",
