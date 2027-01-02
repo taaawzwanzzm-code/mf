@@ -2726,7 +2726,7 @@ main .block>.title.big-title::after{background:var(--gold-bright);width:44px;hei
    backgrounds left. Instagram keeps its original brand gradient
    (owner order); Mafrench welcome word stays solid white. */
 :root{--gold:#96531a;--gold-bright:#bc7717}
-*:not(.social-btn.ig){background-image:none!important}
+*:not(.social-btn.ig):not(.phero-shade){background-image:none!important}
 .phero,html[lang=en] .phero{background:#071a42}
 .phero-shade,html[lang=en] .phero-shade{background:rgb(5 16 43/.55)}
 .phero::before{background:#2456a6}
@@ -2778,3 +2778,28 @@ main .block>.title.big-title::after{background:var(--gold-bright);width:44px;hei
 .filter-pills button[aria-pressed="true"],.pron-levels button[aria-pressed="true"]{background:#173a8f;border-color:#173a8f;color:#fff}
 .pron-levels{flex-wrap:wrap;overflow:visible}
 .pron-levels button{flex:1 1 62px}
+
+/* Stage475 owner screenshot: slimmer header + smaller MF logo,
+   welcome card clear again (Stage472 flat .55 overlay faded the
+   Eiffel photo and its details), no crown on header avatar.
+   Directional shade keeps tower bright, text side readable.
+   Social brand colours and solid-white Mafrench kept. */
+:root{--header-h:56px}
+.topbar{min-height:56px;padding-block:.35rem}
+.topbar .brand-mark{width:34px;height:auto;aspect-ratio:44/50;padding:2px;border-radius:9px}
+.topbar .icon-btn{width:38px;height:38px;min-width:38px;min-height:38px}
+@media(max-width:900px){
+ :root{--header-h:52px}
+ .topbar{min-height:52px;padding-block:.25rem}
+ .topbar .brand-mark{width:32px;border-radius:8px}
+}
+.phero-img{width:min(58%,660px);filter:brightness(1.14) saturate(1.08);
+ -webkit-mask-image:linear-gradient(90deg,#000 84%,transparent 100%);
+ mask-image:linear-gradient(90deg,#000 84%,transparent 100%)}
+.phero-shade{background:linear-gradient(90deg,transparent 28%,rgb(5 16 43/.16) 54%,rgb(5 16 43/.84) 88%)!important}
+html[lang=en] .phero-shade{transform:scaleX(-1)}
+.phero h1,.phero-sub{text-shadow:0 2px 14px rgb(3 10 30/.55)}
+@media(max-width:700px){
+ .phero-img{width:64%}
+ .phero-shade{background:linear-gradient(90deg,transparent 18%,rgb(5 16 43/.22) 48%,rgb(5 16 43/.88) 86%)!important}
+}

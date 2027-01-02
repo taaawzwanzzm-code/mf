@@ -702,10 +702,12 @@ function render(){
       var dev=user?isDev(user):getFlag('mf.isDev')==='1';
       var photo=user?currentPhoto():safePhoto(cachedPhoto());
       var name=user?displayName():getFlag('mf.displayName');
-      slot.innerHTML='<a class="user-chip'+(dev?' dev-chip':'')+'" href="#/profile" aria-label="الملف الشخصي'+(dev?' — المطوّر':'')+'">'
+      /* Stage475 owner order: no crown mark on the header avatar
+         (developer page keeps its crown). */
+      slot.innerHTML='<a class="user-chip" href="#/profile" aria-label="الملف الشخصي'+(dev?' — المطوّر':'')+'">'
         +(photo?'<img src="'+esc(photo)+'" alt="" width="34" height="34" referrerpolicy="no-referrer">'
                         :'<span class="user-ava" aria-hidden="true">'+esc(initials(name))+'</span>')
-        +(dev?devCrownHTML():'')+'</a>';
+        +'</a>';
     }else{
       slot.innerHTML='<button type="button" class="login-btn">تسجيل الدخول</button>';
       slot.querySelector('.login-btn').addEventListener('click',openModal);
@@ -715,13 +717,10 @@ function render(){
   if(note)note.hidden=configured();
   var gb=$('#googleBtn');
   if(gb&&!gb.classList.contains('loading'))gb.disabled=!configured();
-  /* Stage 66: welcome title carries the signed-in name as written in
-     the site; guests keep the plain welcome. */
-  var wh=document.querySelector('.phero h1');
-  if(wh){var wn=user?displayName():(getFlag('mf.signedIn')==='1'?(getFlag('mf.displayName')||''):'');
-    var enW=getFlag('mf.sitelang')==='\"en\"',brand='<span class="phero-brand" dir="ltr">Mafrench</span>'; /* stage296: keep English welcome English */
-    wh.innerHTML=(enW?(wn?'Welcome, '+esc(wn)+',<br>to ':'Welcome to '):(wn?'مرحبًا بك '+esc(wn)+'<br>في ':'مرحبًا بك في '))
-      +brand+(enW?(wn?' — learn French':'<br>learn French'):(wn?' لتعلم اللغة الفرنسية':'<br>لتعلم اللغة الفرنسية'));}
+  /* Stage475 owner order: welcome never carries the user name
+     (no username even signed in). Rewriting the title with the name
+     after first paint changed its line breaks = the entry flicker
+     around Mafrench he reported. Title stays exactly as painted. */
 }
 function focusables(m){
   return Array.prototype.filter.call(
