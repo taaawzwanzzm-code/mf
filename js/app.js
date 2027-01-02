@@ -1,5 +1,5 @@
 'use strict';
-const MF_BUILD=472;
+const MF_BUILD=473;
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 {const b=$('#buildNumber');if(b)b.textContent='رقم النسخة: Build '+MF_BUILD}
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -8100,9 +8100,9 @@ function viewHome(){const done=Object.keys(state.done).length;
  <section class="block cv">
   <h2 class="title big-title">${icon('blocks','section-icon')} أربع تدريبات تكمل بيها دروسك</h2>
   <div class="tools bento-grid tools-home">
-   ${[      ['#/pronunciation','pron','مدرب النطق','نتيجتك بالنسبة المئوية، كلمة كلمة.','mic','A1–C2'],
+   ${[      ['#/pronunciation','pron','تصحيح النطق','نتيجتك بالنسبة المئوية، كلمة كلمة.','mic','A1–C2'],
       ['#/exams','exams','امتحانات الأقسام','امتحان لكل مهارة في كل مستوى.','grad','DELF/DALF'],
-      ['#/conjugation','conj','مدرب التصريف','30 فعلًا في 11 زمنًا بصوت مولّد.','repeat','30 verbes'],
+      ['#/conjugation','conj','التصريف','30 فعلًا في 11 زمنًا بصوت مولّد.','repeat','30 verbes'],
       ['#/conversation','conv','تدريب المحادثة','مواقف حقيقية خطوة بخطوة.','message','54 situations']]
      .map(t=>`<a class="tool tool-feature tool-${t[1]} reveal" href="${t[0]}"><span class="tool-glow" aria-hidden="true"></span><span class="tool-top"><span class="tool-icon">${icon(t[4])}</span><span class="tool-chip" dir="ltr">${t[5]}</span></span><span class="tool-visual" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><h3>${t[2]}</h3><p>${t[3]}</p><span class="tool-cta"><span class="tool-cta-label">افتح التدريب</span><span class="tool-cta-arrow" aria-hidden="true">←</span></span></a>`).join('')}
   </div></section>

@@ -2740,3 +2740,20 @@ main .block>.title.big-title::after{background:var(--gold-bright);width:44px;hei
 .btn.gold:hover{background:#683a12;border-color:#683a12}
 .audio-ctl.slow-on .ac-slow{background:#7d4515;border-color:#7d4515}
 .social-btn.ig{background:linear-gradient(45deg,#feda75,#fa7e1e,#d62976,#962fbf,#4f5bd5)!important}
+
+/* Stage473 owner screenshot fix: tool cards turned light in 471 but
+   kept white title/pale text from the old dark card. Titles and
+   descriptions readable in both themes, decorative bars removed,
+   cards compact and even. Social brand colours untouched. */
+.tool-feature{background:var(--surface);color:var(--ink);min-height:0;padding:1rem}
+.tool-feature h3{color:var(--ink);font-size:1.18rem;margin:.2rem 0 .35rem}
+.tool-feature p{color:var(--muted);font-size:.95rem;line-height:1.7;margin:0 0 .8rem}
+.tool-feature .tool-visual{display:none}
+.tool-feature .tool-top{margin-bottom:.35rem}
+.tool-feature .tool-icon{color:#173a8f;width:36px;height:36px}
+[data-theme=dark] .tool-feature .tool-icon{color:#9db9ec}
+.tool-feature .tool-chip{color:var(--muted);background:none;border:1px solid var(--line)}
+.tool-feature .tool-cta{margin-top:auto;color:#173a8f;font-weight:700}
+[data-theme=dark] .tool-feature .tool-cta{color:#9db9ec}
+.tool-feature .tool-cta-arrow{color:inherit}
+@media(max-width:640px){.tool-feature{min-height:0;padding:.95rem}.tool-feature h3{font-size:1.08rem}}
