@@ -1,5 +1,5 @@
 'use strict';
-const MF_BUILD=483;
+const MF_BUILD=484;
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 {const b=$('#buildNumber');if(b)b.textContent='رقم النسخة: Build '+MF_BUILD}
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -712,6 +712,21 @@ function loadAudioMap(all=false){
   :all==='common'?['audioCommon',...(m?['audio'+m[1]]:[])]
   :m?['audio'+m[1]]:['audioCommon'];
  return Promise.all(want.map(n=>loadLazy(n))).then(r=>r.every(Boolean))}
+/* Build484: silently finish the audio map in the background on
+   pages with visible audio controls, one shard at a time, so the
+   first tap never waits for map loading or shows «بيجهّز». */
+let _audioBgWarm=null;
+function loadAudioMapBackground(){
+ if(audioAllLoaded())return Promise.resolve(true);
+ if(_audioBgWarm)return _audioBgWarm;
+ _audioBgWarm=(async()=>{
+  await loadAudioMap(false).catch(()=>{});
+  for(const n of AUDIO_SHARDS){
+   if(_lazyLoaded[n])continue;
+   await new Promise(r=>setTimeout(r,120));
+   await loadLazy(n).catch(()=>{})}
+  return audioAllLoaded()})().catch(()=>false);
+ return _audioBgWarm}
 /* Stage 36: full level data (base + hand-written parts) loads on demand;
    data/meta.js stubs keep home/levels/dashboard instant. */
 const MF_CORE_FILES={A1:['data/a1.js','data/parts/s2-a1a.js','data/parts/s2-a1b.js','data/stage2-loader.js'],
@@ -844,6 +859,24 @@ function speakTTS(text,slow,_retried){try{
   loadAudioMap(true).then(()=>speakTTS(text,slow,true)).catch(()=>{});
  }catch(e){}}
 function mkAudio(file){const a=new Audio(file);a.preload='auto';try{a.playsInline=true;a.setAttribute('playsinline','')}catch(e){}return a}
+/* Build484 owner report: «بطيء» did not slow the sound. Root cause:
+   playbackRate was set before the media resource finished loading
+   (for slow sprites, before src was even assigned), and browsers
+   reset playbackRate to defaultPlaybackRate when a resource loads,
+   so slow playback silently returned to normal speed. Set BOTH
+   rates and re-assert on load/seek/play events. */
+function applyAudioRate(a,slow){if(!a)return a;const rate=audioRate(slow);
+ try{a.defaultPlaybackRate=rate}catch(e){}
+ try{a.playbackRate=rate}catch(e){}
+ try{a.preservesPitch=true}catch(e){}
+ try{a.mozPreservesPitch=true}catch(e){}
+ try{a.webkitPreservesPitch=true}catch(e){}
+ return a}
+function keepAudioRate(a,slow){applyAudioRate(a,slow);a._mfRateSlow=slow;
+ if(!a._mfRateGuard){a._mfRateGuard=true;
+  ['loadedmetadata','canplay','seeked','playing'].forEach(ev=>
+   a.addEventListener(ev,()=>applyAudioRate(a,a._mfRateSlow)))}
+ return a}
 document.addEventListener('pointerdown',()=>{try{if(beep.ctx&&beep.ctx.state==='suspended')beep.ctx.resume()}catch(e){}},{passive:true});
 function beep(ok=true){if(muted)return;try{const ctx=beep.ctx||(beep.ctx=new(window.AudioContext||window.webkitAudioContext)());if(ctx.state==='suspended')ctx.resume();const o=ctx.createOscillator(),g=ctx.createGain();o.frequency.value=ok?880:220;g.gain.setValueAtTime(.08,ctx.currentTime);g.gain.exponentialRampToValueAtTime(.001,ctx.currentTime+.18);o.connect(g).connect(ctx.destination);o.start();o.stop(ctx.currentTime+.2)}catch(e){}}
 let curAudio=null,curCtl=null,curSlow=false,curSeq=null,_audioPendingCtl=null,_audioPendingToken=0;
@@ -950,10 +983,12 @@ function exSpeakBtn(text,audio='',label=''){
    «بطيء» only — no «سريع» button. */
 const ctlPlayText=ctl=>siteLang==='en'?'Listen'
  :ctl&&ctl.classList.contains('audio-ctl-pron')?'استماع':'اسمع';
-function setCtlLoading(ctl,on){if(!ctl)return;ctl.classList.toggle('loading',on);
- ctl.setAttribute('aria-busy',String(on));
- const lb=ctl.querySelector('.ac-play-label');
- if(lb)lb.textContent=on?(siteLang==='en'?'Loading…':'بيجهّز…'):ctlPlayText(ctl)}
+function setCtlLoading(ctl,on){if(!ctl)return;
+ /* Build484 owner order: no «بيجهّز» / waiting wording on audio.
+    Preparation happens silently in the background; the button keeps
+    its normal label and only aria-busy changes for assistive tech. */
+ ctl.classList.remove('loading');
+ if(on)ctl.setAttribute('aria-busy','true');else ctl.removeAttribute('aria-busy')}
 const playLabel=(pb,verb)=>{const lb=pb.getAttribute('aria-label')||'';
  pb.setAttribute('aria-label',verb+(lb.includes(': ')?': '+lb.split(': ').slice(1).join(': '):''))};
 function clearCtl(){if(curCtl){curCtl.classList.remove('playing','paused','slow-on','fast-on','loading');curCtl.removeAttribute('aria-busy');
@@ -999,6 +1034,17 @@ function spriteBlob(file){
  _spriteBlobs.set(file,pr);
  if(_spriteBlobs.size>3)_spriteBlobs.delete(_spriteBlobs.keys().next().value);
  pr.catch(()=>_spriteBlobs.delete(file));return pr}
+/* Build484: a ready media element per warmed sprite file, with the
+   blob already assigned and metadata loaded in the background, so a
+   slow tap only seeks locally and plays — no fetch, no decode, no
+   waiting wording at tap time. */
+const _spritePlayers=new Map();
+function spritePlayer(file){return spriteBlob(file).then(url=>{
+ let a=_spritePlayers.get(file);
+ if(!a){a=mkAudio(url);_spritePlayers.set(file,a);
+  if(_spritePlayers.size>3)_spritePlayers.delete(_spritePlayers.keys().next().value);
+  try{a.load()}catch(e){}}
+ return a})}
 /* Stage442 owner order: sound must start fast on tap. Warm the exact
    file before the tap lands: sprite files are fetched+decoded into the
    buffer cache, single clips are fetched into the media cache. Idle
@@ -1012,7 +1058,7 @@ function warmAudioRef(ref){
  if(spr){/* Stage463 owner report: sound still started late — bytes were
    fetched but decode waited for the tap. Decode + blob now, capped
    to the visible/current files by the callers, so tap = play. */
-  spriteBuffer(spr[1]).catch(()=>{});spriteBlob(spr[1]).catch(()=>{});return}
+  spriteBuffer(spr[1]).catch(()=>{});spritePlayer(spr[1]).catch(()=>{});return}
  fetch(ref).then(r=>r.arrayBuffer()).catch(()=>{})}
 function warmSpeak(text,audioFile){
  const file=resolveAudio(text,audioFile);
@@ -1024,19 +1070,35 @@ function scheduleWarmVisibleAudio(){
  clearTimeout(_warmIdleTimer);
  const c=navigator.connection;
  if(c&&(c.saveData||/slow-2g|2g/.test(c.effectiveType||'')))return;
- const run=()=>{try{
-  const seen=new Set();let warmed=0;
-  for(const b of document.querySelectorAll('[data-audio^="sprite:"]')){
-   const f=(b.dataset.audio||'').split('#')[0].slice(7);
-   if(!f||seen.has(f))continue;seen.add(f);
-   /* Stage463: decode the (max 2) visible sprite files in idle so
-      the tap plays instantly instead of decoding on tap. */
-   spriteBuffer(f).catch(()=>{});spriteBlob(f).catch(()=>{});
-   if(++warmed>=2)break}
+ const run=async()=>{try{
+  const btns=[...document.querySelectorAll('[data-speak],[data-seq],[data-exaudio]')]
+   .filter(b=>{const r=b.getBoundingClientRect();
+    return r.bottom>-600&&r.top<innerHeight+900});
+  if(!btns.length)return;
+  /* Build484 owner order: sound starts immediately, with no
+     «بيجهّز» at tap time. Load this route's audio-map shard and
+     prepare the near-viewport clips silently in the background,
+     capped and sequential so the page never gets heavy. */
+  if(btns.some(b=>b.dataset.speak&&!b.dataset.audio&&!resolveAudio(b.dataset.speak,'')))
+   await loadAudioMapBackground().catch(()=>{});
+  const seen=new Set();let warmed=0,sprites=0;
+  for(const b of btns){
+   if(warmed>=8)break;
+   const refs=[];
+   if(b.dataset.exaudio){const r=_exReg.get(+b.dataset.exaudio)||{};
+    const f=resolveAudio(r.t,r.a);if(f)refs.push(f)}
+   else if(b.dataset.seq){try{const q=JSON.parse(b.dataset.seq);
+    (Array.isArray(q)?q:(q.p||[])).forEach(t=>{const f=resolveAudio(t,'');if(f)refs.push(f)})}catch(e){}}
+   else{const f=resolveAudio(b.dataset.speak,b.dataset.audio);if(f)refs.push(f)}
+   for(const f of refs){if(seen.has(f))continue;
+    if(f.startsWith('sprite:')&&sprites>=3)continue;
+    seen.add(f);if(f.startsWith('sprite:'))sprites++;
+    warmAudioRef(f);if(++warmed>=8)break}
+  }
  }catch(e){}};
  if('requestIdleCallback' in window)
-  _warmIdleTimer=setTimeout(()=>requestIdleCallback(run,{timeout:3000}),600);
- else _warmIdleTimer=setTimeout(run,900)}
+  _warmIdleTimer=setTimeout(()=>requestIdleCallback(run,{timeout:2500}),350);
+ else _warmIdleTimer=setTimeout(run,500)}
 function playSpriteExact(file,st,en,slow,onended,onerror){
  const w={paused:true,ended:false,_off:st,_src:null,_t0:0,_buf:null,_dead:false,_want:true,_loading:true};
  let rate=audioRate(slow);
@@ -1071,33 +1133,45 @@ function playFile(file,slow,onended,onerror){
  const spr=/^sprite:(.+)#([\d.]+)-([\d.]+)$/.exec(file||'');
  if(spr&&spriteExactOK()&&!slow){const w=playSpriteExact(spr[1],+spr[2],+spr[3],slow,onended,onerror);curAudio=w;return w}
  const a=mkAudio(spr?(slow?'':spr[1]):file);curAudio=a;
- if(spr&&slow){/* Stage460: slow from local blob bytes (see spriteData) */
-  a._mfWant=true;a._mfLoading=true;
-  a.playbackRate=audioRate(slow);try{a.preservesPitch=true}catch(e){}
+ if(spr&&slow){/* Build484: prepared local player, rate kept through load/seek */
+  const a2=a;curAudio=a2;
+  a2._mfWant=true;a2._mfLoading=true;keepAudioRate(a2,slow);
   let done=false;const fin=fn=>{if(done)return;done=true;fn&&fn()};
-  a.onended=()=>fin(onended);a.onerror=()=>fin(onerror);
+  a2.onended=()=>fin(onended);a2.onerror=()=>fin(onerror);
   const st=+spr[2],en=+spr[3];
-  const iv=setInterval(()=>{if(curAudio!==a||done){clearInterval(iv);return}
-   if(!a.paused&&a.currentTime>=en){clearInterval(iv);a.pause();fin(onended)}},50);
-  spriteBlob(spr[1]).then(url=>{a._mfLoading=false;
-   if(curAudio!==a||done)return;a.src=url;
-   const go=()=>{if(curAudio!==a||done||!a._mfWant)return;
-    if(Math.abs(a.currentTime-st)>.35){fin(onerror);return}
-    a.play().catch(()=>fin(onerror))};
-   const seek=()=>{try{a.currentTime=st}catch(e){}
-    if(Math.abs(a.currentTime-st)<.3)go();
-    else{a.addEventListener('seeked',go,{once:true});setTimeout(go,900)}};
-   if(a.readyState>=1)seek();else a.addEventListener('loadedmetadata',seek,{once:true})})
+  const iv=setInterval(()=>{if(curAudio!==a2||done){clearInterval(iv);return}
+   if(!a2.paused&&a2.currentTime>=en){clearInterval(iv);a2.pause();fin(onended)}},40);
+  spritePlayer(spr[1]).then(prepared=>{
+   a2._mfLoading=false;
+   if(curAudio!==a2||done)return;
+   const el=prepared||a2;
+   /* Adopt the prepared element as the current audio. */
+   el._mfWant=a2._mfWant;el._mfLoading=false;curAudio=el;
+   keepAudioRate(el,slow);
+   el.onended=()=>fin(onended);el.onerror=()=>fin(onerror);
+   const iv2=setInterval(()=>{if(curAudio!==el||done){clearInterval(iv2);return}
+    if(!el.paused&&el.currentTime>=en){clearInterval(iv2);el.pause();fin(onended)}},40);
+   let started=false;
+   const go=()=>{if(started||done||curAudio!==el||!el._mfWant)return;
+    started=true;applyAudioRate(el,slow);
+    el.play().then(()=>applyAudioRate(el,slow)).catch(()=>fin(onerror))};
+   const seek=()=>{applyAudioRate(el,slow);
+    try{if(el.fastSeek)el.fastSeek(st);else el.currentTime=st}catch(e){try{el.currentTime=st}catch(e2){}}
+    if(Math.abs(el.currentTime-st)<.45)go();
+    else{el.addEventListener('seeked',go,{once:true});
+     setTimeout(()=>{if(!started&&Math.abs(el.currentTime-st)<.8)go();
+      else if(!started){try{el.currentTime=st}catch(e){}setTimeout(go,250)}},700)}};
+   if(el.readyState>=1)seek();else el.addEventListener('loadedmetadata',seek,{once:true})})
    .catch(()=>{a._mfLoading=false;fin(onerror)});
   return a}
- a.playbackRate=audioRate(slow);try{a.preservesPitch=true}catch(e){}
+ keepAudioRate(a,slow);
  let done=false;const fin=fn=>{if(done)return;done=true;fn&&fn()};
  a.onended=()=>fin(onended);a.onerror=()=>fin(onerror);
- if(!spr){a.play().catch(()=>fin(onerror));return a}
+ if(!spr){a.play().then(()=>applyAudioRate(a,slow)).catch(()=>fin(onerror));return a}
  const st=+spr[2],en=+spr[3];
  const iv=setInterval(()=>{if(curAudio!==a||done){clearInterval(iv);return}
   if(!a.paused&&a.currentTime>=en){clearInterval(iv);a.pause();fin(onended)}},50);
- let started=false;const go=()=>{if(started||done)return;if(Math.abs(a.currentTime-st)>.35){fin(onerror);return}started=true;a.play().catch(()=>fin(onerror))};
+ let started=false;const go=()=>{if(started||done)return;if(Math.abs(a.currentTime-st)>.35){fin(onerror);return}started=true;applyAudioRate(a,slow);a.play().then(()=>applyAudioRate(a,slow)).catch(()=>fin(onerror))};
  const seek=()=>{try{a.currentTime=st}catch(e){}
   if(Math.abs(a.currentTime-st)<.3)go();else{a.addEventListener('seeked',go,{once:true});setTimeout(go,900)}};
  if(a.readyState>=1)seek();else a.addEventListener('loadedmetadata',seek,{once:true});
@@ -1116,7 +1190,7 @@ function speakSeq(parts,slow=false,ctl=null,full=''){cancelSR();primeSpriteCtx()
  if(ctl&&curCtl===ctl&&curSeq&&curAudio&&!curAudio.ended){
   if(slow===curSlow){if(curAudio.paused){curAudio.play().catch(()=>{});ctl.classList.add('playing');ctl.classList.remove('paused')}
    else{curAudio.pause();ctl.classList.remove('playing');ctl.classList.add('paused')}}
-  else{curSlow=slow;curAudio.playbackRate=audioRate(slow);ctl.classList.toggle('slow-on',slow===true);ctl.classList.toggle('fast-on',slow==='fast');
+  else{curSlow=slow;applyAudioRate(curAudio,slow);ctl.classList.toggle('slow-on',slow===true);ctl.classList.toggle('fast-on',slow==='fast');
    if(curAudio.paused){curAudio.play().catch(()=>{});ctl.classList.add('playing');ctl.classList.remove('paused')}}
   return}
  stopAudio();const seq={parts,i:0};curSeq=seq;curCtl=ctl;curSlow=slow||false;
@@ -1152,7 +1226,7 @@ function speak(text,slow=false,audioFile='',ctl=null){cancelSR();primeSpriteCtx(
    else{curAudio.pause();ctl.classList.remove('playing');ctl.classList.add('paused');
     pb2.innerHTML=icon('play')+'<span class="ac-play-label">'+ctlPlayText(ctl)+'</span>';playLabel(pb2,'تشغيل الصوت')}}
   else{ /* switch speed in place, keep position */
-   curSlow=slow;curAudio.playbackRate=audioRate(slow);ctl.classList.toggle('slow-on',slow===true);ctl.classList.toggle('fast-on',slow==='fast');
+   curSlow=slow;applyAudioRate(curAudio,slow);ctl.classList.toggle('slow-on',slow===true);ctl.classList.toggle('fast-on',slow==='fast');
    if(curAudio.paused){curAudio.play().catch(()=>{});ctl.classList.add('playing');ctl.classList.remove('paused');
     ctl.querySelector('[data-act="play"]').innerHTML=icon('pause')+'<span class="ac-play-label">'+ctlPlayText(ctl)+'</span>'}}
   return}
@@ -1186,20 +1260,20 @@ function speak(text,slow=false,audioFile='',ctl=null){cancelSR();primeSpriteCtx(
   /* Stage 99 iOS/Android: seek BEFORE play (Safari ignores a seek issued
      after play() on a fresh element and starts the sprite from 0), then
      poll the end point — timeupdate alone is too coarse on iOS. */
-  sprPlay=()=>{let done=false;const go=()=>{if(done||curAudio!==a)return;done=true;a.play().catch(fallback)};
+  sprPlay=()=>{let done=false;const go=()=>{if(done||curAudio!==a)return;done=true;applyAudioRate(a,slow);a.play().then(()=>applyAudioRate(a,slow)).catch(fallback)};
    const seek=()=>{try{a.currentTime=st}catch(e){}
     if(Math.abs(a.currentTime-st)<.3)go();else{a.addEventListener('seeked',go,{once:true});setTimeout(()=>{if(Math.abs(a.currentTime-st)<=.35)go();else fallback()},900)}};
    if(a.readyState>=1)seek();else a.addEventListener('loadedmetadata',seek,{once:true})};
   const iv=setInterval(()=>{if(curAudio!==a){clearInterval(iv);return}
    if(!a.paused&&a.currentTime>=en){clearInterval(iv);a.pause();curAudio=null;clearCtl()}},50)}
- a.playbackRate=audioRate(slow);try{a.preservesPitch=true}catch(e){}
+ keepAudioRate(a,slow);
  if(ctl){ctl.classList.add('playing');ctl.classList.toggle('slow-on',slow===true);ctl.classList.toggle('fast-on',slow==='fast');
   const pb=ctl.querySelector('[data-act="play"]');if(pb){pb.innerHTML=icon('pause')+'<span class="ac-play-label">'+ctlPlayText(ctl)+'</span>';playLabel(pb,'إيقاف مؤقت')}}
  let fellBack=false;
  const fallback=()=>{if(fellBack||curAudio!==a)return;fellBack=true;curAudio=null;clearCtl();speakTTS(text,slow)};
  a.onended=()=>{if(curAudio===a){curAudio=null;clearCtl()}};
  a.onerror=fallback;
- if(sprPlay)sprPlay();else a.play().catch(fallback)}
+ if(sprPlay)sprPlay();else a.play().then(()=>applyAudioRate(a,slow)).catch(fallback)}
 /* labelText only where the French is already visible on screen —
    listening/dictation controls must never name the hidden answer. */
 const audioCtl=(attrs,labelText='',plain=false,pron=false)=>{const en=siteLang==='en';return `<span class="audio-ctl${plain?' audio-ctl-plain':''}${pron?' audio-ctl-pron':''}" role="group" aria-label="${en?'Audio controls':'أدوات الصوت'}"><button type="button" class="ac-btn ac-play" data-act="play" ${attrs} aria-label="${labelText?(en?'Play audio: ':'تشغيل الصوت: ')+esc(labelText):(en?'Play audio':'تشغيل الصوت')}" title="${en?'Listen to pronunciation':'اسمع النطق'}">${icon('play')}<span class="ac-play-label">${en?'Listen':pron?'استماع':'اسمع'}</span></button>${plain?'':`<button type="button" class="ac-btn ac-slow" data-act="slow" ${attrs} aria-label="${labelText?(en?'Slow pronunciation: ':'نطق بطيء: ')+esc(labelText):(en?'Slow pronunciation':'نطق بطيء')}" title="${en?'Slowly':'ببطء'}">${icon('gauge')}<span class="ac-slow-label">${en?'Slow':'بطيء'}</span></button>`}</span>`};
@@ -1218,7 +1292,7 @@ const _warmFromEvent=e=>{try{
 document.addEventListener('pointerdown',_warmFromEvent,{passive:true});
 /* Stage463 owner report: buttons felt slow to respond. Pressed state
    lands on pointerdown (same frame), not after click+transition. */
-document.addEventListener('pointerdown',e=>{try{const b=e.target.closest&&e.target.closest('button,a.btn,.opt,.chip,.level-card,.tool,.lib-book,.conv-opt,.lesson-row');if(!b||b.disabled)return;b.classList.add('is-pressed');
+document.addEventListener('pointerdown',e=>{try{const b=e.target.closest&&e.target.closest('button,a.btn,.opt,.chip,.level-card,.tool:not(.tool-feature),.lib-book,.conv-opt,.lesson-row');if(!b||b.disabled)return;b.classList.add('is-pressed');
  const off=()=>b.classList.remove('is-pressed');
  addEventListener('pointerup',off,{once:true});addEventListener('pointercancel',off,{once:true});
  setTimeout(off,450)}catch(err){}},{passive:true});
@@ -5386,42 +5460,32 @@ function viewPronunciation(modeArg){let sr=null;
  <div class="filter-pills pron-levels" role="group" aria-label="اختر المستوى">
   <button type="button" data-pron-lv="prea1" aria-pressed="${level==='prea1'}">Pré-A1</button>
   ${COURSE_LEVELS.map(l=>`<button type="button" data-pron-lv="${l}" aria-pressed="${l===level}">${l}</button>`).join('')}
-  <button type="button" data-pron-lv="base" aria-pressed="false">أساسيات</button>
  </div>
  <div class="pron-sentence"><p class="fr serif" lang="fr" id="pronText"></p>
  <p class="muted" id="pronAr"></p>
  <p class="pron-audio"><span id="pronCtl"></span></p></div>
- <p class="muted pron-meta-line" id="pronMeta"></p>
- <p class="pron-sounds" id="pronSounds"></p>
  <p class="pron-nav"><button type="button" class="btn btn-prev" id="pronPrev">→ اللي قبلها</button>
  <span id="pronCount" aria-live="polite"></span>
  <button type="button" class="btn btn-next" id="pronNext">اللي بعدها ←</button></p>
- <p class="pron-shuffle"><button type="button" class="btn small btn-prev" id="pronShuffle">${icon('refresh')} جملة عشوائية</button></p>
  <p class="pron-main-action"><button type="button" class="btn gold pron-mic" id="srBtn">${icon('mic')} صحّح نطقي</button></p>
  <div id="srOut" aria-live="polite"></div></div>`;
  const current=()=>pronSentences(level)[idx];
  const cancelSr=()=>{try{if(sr&&sr._mfCancel)sr._mfCancel()}catch(e){}sr=null};
- const setGuidedEnabled=on=>{['#pronPrev','#pronNext','#pronShuffle','#srBtn'].forEach(s=>{const el=$(s);if(el)el.disabled=!on})};
+ const setGuidedEnabled=on=>{['#pronPrev','#pronNext','#srBtn'].forEach(s=>{const el=$(s);if(el)el.disabled=!on})};
  const show=()=>{const list=pronSentences(level);
   if(!list.length){setGuidedEnabled(false);
    const t=$('#pronText');if(t)t.textContent='…';
-   const m=$('#pronMeta');if(m)m.textContent=level==='base'?'جمل الأساسيات':level;
    const c=$('#pronCount');if(c)c.textContent='';return}
   setGuidedEnabled(true);
   idx=Math.min(idx,list.length-1);const cur=current();
   try{localStorage.setItem('mf.pronIdx.'+level,String(idx))}catch(e){}
   $('#pronText').textContent=cur.fr;
   $('#pronAr').textContent=cur.ar||'';
-  $('#pronMeta').textContent=level==='base'?'جمل الأساسيات':`${level==='prea1'?'Pré-A1':level} — ${cur.unit}`;
   $('#pronCount').textContent=`${idx+1} من ${list.length}`;
   $('#pronCtl').innerHTML=speakBtn(cur.fr,cur.audio,cur.fr,false,true);
   loadAudioMap(false).then(()=>{warmSpeak(cur.fr,cur.audio);
    const nx=list[(idx+1)%list.length],pv=list[(idx-1+list.length)%list.length];
    if(nx&&nx!==cur)warmSpeak(nx.fr,nx.audio);if(pv&&pv!==cur&&pv!==nx)warmSpeak(pv.fr,pv.audio)}).catch(()=>{}); /* Stage463: next/prev ready before the tap */
-  const snd=$('#pronSounds');
-  if(snd)snd.innerHTML=pronFocusSounds(cur.fr).map(x=>x.name.startsWith('/')
-   ?`<span class="pron-sound-chip" dir="ltr" title="${esc(x.tip)}"><span class="fr" lang="fr" dir="ltr">${esc(x.ex)}</span> <span dir="ltr">${esc(x.name)}</span></span>`
-   :`<span class="pron-sound-chip" title="${esc(x.tip)}">${esc(x.name)} — <span class="fr" lang="fr" dir="ltr">${esc(x.ex)}</span></span>`).join('');
   const out=$('#srOut');if(out)out.innerHTML=_lastPronResult.guidedKey===level+'/'+idx+'/'+cur.fr?_lastPronResult.guided:''};
  show();
  if(pronPending)pronLoad(level).then(ok=>{if(location.hash.startsWith('#/pronunciation')&&ok)show()});
@@ -5434,7 +5498,6 @@ function viewPronunciation(modeArg){let sr=null;
   if(location.hash.startsWith('#/pronunciation'))show()});
  $('#pronNext').onclick=()=>{const n=pronSentences(level).length;if(!n)return;cancelSr();_lastPronResult.guided='';_lastPronResult.guidedKey='';pronPersist();idx=(idx+1)%n;stopAudio();show()};
  $('#pronPrev').onclick=()=>{const n=pronSentences(level).length;if(!n)return;cancelSr();_lastPronResult.guided='';_lastPronResult.guidedKey='';pronPersist();idx=(idx-1+n)%n;stopAudio();show()};
- $('#pronShuffle').onclick=()=>{const n=pronSentences(level).length;if(n<2)return;cancelSr();_lastPronResult.guided='';_lastPronResult.guidedKey='';pronPersist();let j=idx;while(j===idx)j=Math.floor(Math.random()*n);idx=j;stopAudio();show()};
  $('#srBtn').onclick=()=>{const cur=current();if(!cur)return;cancelSr();_lastPronResult.guided='';_lastPronResult.guidedKey='';pronPersist();sr=pronRecognize($('#srBtn'),$('#srOut'),cur.fr,best=>{
   if(!pronLowConf(best.conf))pronSaveScore(best.sc.pct);
   _lastPronResult.guidedKey=level+'/'+idx+'/'+cur.fr;
@@ -8145,7 +8208,7 @@ function viewHome(){const done=Object.keys(state.done).length;
       ['#/exams','exams','امتحانات الأقسام','امتحان لكل مهارة في كل مستوى.','grad'],
       ['#/conjugation','conj','التصريف','30 فعلًا في 11 زمنًا بصوت مولّد.','repeat'],
       ['#/conversation','conv','تدريب المحادثة','مواقف حقيقية خطوة بخطوة.','message']]
-     .map(t=>`<article class="tool tool-feature tool-${t[1]} reveal"><span class="tool-icon">${icon(t[4])}</span><h3>${t[2]}</h3><p>${t[3]}</p><a class="tool-enter" href="${t[0]}" aria-label="دخول ${t[2]}">دخول</a></article>`).join('')}
+     .map(t=>`<article class="tool tool-feature tool-${t[1]}"><span class="tool-icon">${icon(t[4])}</span><h3>${t[2]}</h3><p>${t[3]}</p><a class="tool-enter" href="${t[0]}" aria-label="دخول ${t[2]}">دخول</a></article>`).join('')}
   </div></section>
 `;
  animateIn();scheduleToolsWarm()}

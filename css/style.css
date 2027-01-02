@@ -2811,3 +2811,5 @@ html[lang=en] .phero-shade{transform:scaleX(-1)}
 
 .tool-feature{display:flex;flex-direction:column}.tool-feature:hover{transform:none}.tool-enter{align-self:start}
 
+
+.tool-feature,.tool-feature:hover,.tool-feature:active,.tool-feature.is-pressed{transform:none!important;transition:none!important}
