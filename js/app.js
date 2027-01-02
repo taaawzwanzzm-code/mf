@@ -1,5 +1,5 @@
 'use strict';
-const MF_BUILD=477;
+const MF_BUILD=478;
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 {const b=$('#buildNumber');if(b)b.textContent='رقم النسخة: Build '+MF_BUILD}
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -223,7 +223,7 @@ const xpAward=(prev,full,thr,why)=>(prev==null||prev<thr)?addXP(full,why,true):a
 /* streak7 reads the recorded streak length, not currentStreak():
    a 7+ streak that ended before this check (import/sync/restore)
    is still earned, like the done/XP badges beside it. */
-function checkBadges(){const done=Object.keys(state.done).length;const b=[['first',done>=1],['ten',done>=10],['half',done>=36],['all',done>=72],['xp500',state.xp>=500],['xp2000',state.xp>=2000],['streak7',state.streak>=7]];
+function checkBadges(){const done=Object.keys(state.done).length;const b=[['first',done>=1],['ten',done>=10],['half',done>=30],['all',done>=60],['xp500',state.xp>=500],['xp2000',state.xp>=2000],['streak7',state.streak>=7]];
  state.badges=[...new Set([...state.badges,...b.filter(x=>x[1]).map(x=>x[0])])];}
 let toastT;function toast(m){const t=$('#toast');
  /* build252: toasts live outside <main>, so Fusha mode never reached
@@ -5843,7 +5843,7 @@ function viewPublicProfile(uid){
 function viewDashboard(){const done=Object.keys(state.done).length;
  const _badgesBefore=(state.badges||[]).join(',');checkBadges();
  if((state.badges||[]).join(',')!==_badgesBefore)save(); /* persist earned badges */
- const badgeNames={first:'أول وحدة',ten:'10 وحدات',half:'نص الطريق',all:'C2 كامل',xp500:'500 XP',xp2000:'2000 XP',streak7:'أسبوع متواصل'};
+ const badgeNames={first:'أول وحدة',ten:'10 وحدات',half:'نص الطريق',all:'كل المستويات',xp500:'500 XP',xp2000:'2000 XP',streak7:'أسبوع متواصل'};
  const nxt=nextUnit();
  const scoreRows=[];
  if(state.tests.placement!=null)scoreRows.push(['اختبار تحديد المستوى'+(state.placement?` — المقترح ${state.placement}`:''),state.tests.placement,'#/placement']);
@@ -6217,7 +6217,7 @@ function renderHours110(lv){lv=LEVELS.includes(lv)?lv:'A1';
   if(nb)nb.focus({preventScroll:true})})}
 const decQ=a=>{try{return decodeURIComponent(a||'')}catch(e){return a||''}};
 function viewAbout(){main.innerHTML=`<div class="card narrow-card"><h2 class="title">عن Mafrench-Online</h2>
- <p>Mafrench-Online موقع مجاني بالكامل لتعليم الفرنسية للناطقين بالعربية: يبدأ بمستوى تمهيدي Pré-A1 من 10 وحدات (حروف ونطق وأرقام وتحية وتعارف، مبني على وصف Pre-A1 في Companion Volume 2020 ومش واحد من مستويات CEFR الستة)، وبعده المستويات الستة A1 إلى C2 وفق الإطار الأوروبي المرجعي CEFR.</p>
+ <p>Mafrench-Online موقع مجاني بالكامل لتعليم الفرنسية للناطقين بالعربية: يبدأ بمستوى تمهيدي Pré-A1 من 10 وحدات (حروف ونطق وأرقام وتحية وتعارف، مبني على وصف Pre-A1 في Companion Volume 2020 ومش واحد من مستويات CEFR الستة)، وبعده المستويات الخمسة A1 إلى C1 وفق الإطار الأوروبي المرجعي CEFR.</p>
  <p>10 وحدات تمهيدية Pré-A1 و60 وحدة في المستويات الخمسة لحد C1، 10941 مدخلًا فريدًا بأساسه بصوت فرنسي مولّد آليًا واضح (مش تسجيلات بشرية)، قواعد مشروحة بالعربي، حوارات وقراءة وكتابة وتحدث، تمارين بتصحيح فوري، ومكتبة 480 نص، وامتحانات محاكاة على نمط DELF وDALF.</p>
  <h3 class="title">مستويات CEFR: هتقدر تعمل إيه؟</h3>
  <ul><li><strong>A1:</strong> تعرّف بنفسك وتسأل وتجاوب عن معلومات بسيطة لو اللي قدامك بيتكلم ببطء.</li>
@@ -6923,7 +6923,7 @@ const CAFE_LEVELS=['A1','A2','B1','B2','C1','C2'];
 const CAFE_CATS=[["all","الكل","All"],["conv","محادثات ومواقف","Conversations"],["pod","بودكاست","Podcasts"],["story","قصص","Stories"],["phrase","عبارات وشرح","Phrases & lessons"]];
 const cafeVideos=()=>window.MF_CAFE_VIDEOS||[]; /* Stage429: data/cafe.js, lazy */
 const cafeCourses=()=>window.MF_CAFE_COURSES||[]; /* Stage443: ordered courses, lazy */
-const ROUTE_TITLES={home:'Mafrench-Online — تعلّم الفرنسية من الصفر إلى C1',levels:'المستويات A1–C2 — Mafrench-Online',
+const ROUTE_TITLES={home:'Mafrench-Online — تعلّم الفرنسية من الصفر إلى C1',levels:'المستويات Pré-A1–C1 — Mafrench-Online',
  level:'خطة المستوى — Mafrench-Online',lesson:'درس — Mafrench-Online',placement:'اختبار تحديد المستوى — Mafrench-Online',
  test:'اختبار الوحدة — Mafrench-Online',exam:'امتحان المستوى — Mafrench-Online', grammar:'مرجع القواعد — Mafrench-Online',conjugation:'مدرب التصريف — Mafrench-Online',pronunciation:'تدريب النطق — Mafrench-Online',sounds:'الأصوات والربط والإملاء — Mafrench-Online',
 dashboard:'لوحة تقدمي — Mafrench-Online',
@@ -8106,11 +8106,11 @@ function viewHome(){const done=Object.keys(state.done).length;
  <section class="block cv">
   <h2 class="title big-title">${icon('blocks','section-icon')} أربع تدريبات تكمل بيها دروسك</h2>
   <div class="tools bento-grid tools-home">
-   ${[      ['#/pronunciation','pron','تصحيح النطق','نتيجتك بالنسبة المئوية، كلمة كلمة.','mic','A1–C2'],
-      ['#/exams','exams','امتحانات الأقسام','امتحان لكل مهارة في كل مستوى.','grad','DELF/DALF'],
-      ['#/conjugation','conj','التصريف','30 فعلًا في 11 زمنًا بصوت مولّد.','repeat','30 verbes'],
-      ['#/conversation','conv','تدريب المحادثة','مواقف حقيقية خطوة بخطوة.','message','54 situations']]
-     .map(t=>`<a class="tool tool-feature tool-${t[1]} reveal" href="${t[0]}"><span class="tool-glow" aria-hidden="true"></span><span class="tool-top"><span class="tool-icon">${icon(t[4])}</span><span class="tool-chip" dir="ltr">${t[5]}</span></span><span class="tool-visual" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><h3>${t[2]}</h3><p>${t[3]}</p><span class="tool-cta"><span class="tool-cta-label">افتح التدريب</span><span class="tool-cta-arrow" aria-hidden="true">←</span></span></a>`).join('')}
+   ${[      ['#/pronunciation','pron','تصحيح النطق','نتيجتك بالنسبة المئوية، كلمة كلمة.','mic'],
+      ['#/exams','exams','امتحانات الأقسام','امتحان لكل مهارة في كل مستوى.','grad'],
+      ['#/conjugation','conj','التصريف','30 فعلًا في 11 زمنًا بصوت مولّد.','repeat'],
+      ['#/conversation','conv','تدريب المحادثة','مواقف حقيقية خطوة بخطوة.','message']]
+     .map(t=>`<a class="tool tool-feature tool-${t[1]} reveal" href="${t[0]}"><span class="tool-icon">${icon(t[4])}</span><h3>${t[2]}</h3><p>${t[3]}</p><span class="tool-enter">دخول</span></a>`).join('')}
   </div></section>
 `;
  animateIn();scheduleToolsWarm()}

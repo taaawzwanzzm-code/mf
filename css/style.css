@@ -2803,3 +2803,7 @@ html[lang=en] .phero-shade{transform:scaleX(-1)}
  .phero-img{width:64%}
  .phero-shade{background:linear-gradient(90deg,transparent 18%,rgb(5 16 43/.22) 48%,rgb(5 16 43/.88) 86%)!important}
 }
+
+/* Stage478: tool cards, entry button only, no translucent chips */
+.tool-enter{display:inline-block;margin-top:auto;padding:.45rem 1.1rem;border-radius:8px;background:#1c4da1;color:#fff;font-weight:700;font-size:.95rem}
+.tool-feature .tool-icon{margin-bottom:.4rem}
