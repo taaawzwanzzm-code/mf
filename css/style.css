@@ -127,7 +127,7 @@ h3 .tool-icon .icon{width:18px;height:18px}
 
 /* ---------- Header: clean website top bar ---------- */
 .topbar{
-  position:sticky;top:0;z-index:50;min-height:var(--header-h);
+  position:relative;z-index:50;min-height:var(--header-h);
   display:flex;align-items:center;width:100%;
   padding:.55rem clamp(1rem,3.5vw,2.2rem);
   background:color-mix(in srgb,var(--surface) 97%,transparent);
