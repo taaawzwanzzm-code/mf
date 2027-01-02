@@ -2808,3 +2808,8 @@ html[lang=en] .phero-shade{transform:scaleX(-1)}
 
 .tool-feature,.tool-feature:hover,.tool-feature:active,.tool-feature.is-pressed{transform:none!important;transition:none!important}
 #srBtn{width:104px;height:104px;border-radius:50%;margin:auto;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.25rem;background:#173a8f;color:#fff;box-shadow:0 6px 16px rgb(11 30 75/.25)}
+
+/*486*/
+:root{--primary:#f3c96b;--accent:#173a8f}
+.btn.gold,.lib-prevnext .btn.ghost,.tt-ava-edit{background:var(--primary)!important;border-color:var(--primary);color:#17203a!important}
+.tool-enter{background:var(--accent)}

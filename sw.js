@@ -1,7 +1,7 @@
-const CACHE='mf-cache-485';
+const CACHE='mf-cache-486';
 const ASSETS='mf-assets-v1'; 
 const MEDIA='mf-media-v3'; /* Stage447: purge old cached audio so no pre-female-voice clip can play from phone cache */; 
-const CORE=['index.html' ,'css/style.min.css?v=485','js/app.min.js?v=485','js/boot-head.js?v=485','js/boot-auth.js?v=485','js/boot-route.js?v=485','data/meta.js?v=485','assets/logo-mf-book-xs.png?v=485','assets/photos/welcome-eiffel-mobile.webp','app-manifest.webmanifest?v=485'] ;
+const CORE=['index.html' ,'css/style.min.css?v=486','js/app.min.js?v=486','js/boot-head.js?v=486','js/boot-auth.js?v=486','js/boot-route.js?v=486','data/meta.js?v=486','assets/logo-mf-book-xs.png?v=486','assets/photos/welcome-eiffel-mobile.webp','app-manifest.webmanifest?v=486'] ;
 self.addEventListener('install',e=>{e.waitUntil(caches.open(CACHE).then(async c=>{
  const critical=CORE.filter(u=>/^(index\.html|css\/style\.min\.css|js\/(app\.min|boot-head|boot-route)\.js|data\/meta\.js)/.test(u));
  const assets=await caches.open(ASSETS);
@@ -29,7 +29,7 @@ self.addEventListener('fetch',e=>{
    e.respondWith(caches.match(e.request,{ignoreSearch:true}).then(async hit=>{
    if(!hit){const net=fetch(e.request).catch(()=>new Response('',{status:504,statusText:'Offline'}));
     if(/\.mp3$/i.test(url.pathname))fetch(url.href).then(async res=>{
-     if(res.status!==200||(+res.headers.get('content-length')||0)>10485760)return;
+     if(res.status!==200||(+res.headers.get('content-length')||0)>10486760)return;
      const c=await caches.open(MEDIA);await c.put(url.href,res);
      const ks=await c.keys();let over=ks.length-400;
      for(const r of ks){if(over<=0)break;
@@ -52,7 +52,7 @@ self.addEventListener('fetch',e=>{
    if(hit)return hit;
    const net=fetch(e.request).then(res=>{
     const len=+res.headers.get('content-length')||0;
-    if(res.status===200&&!e.request.headers.get('range')&&len<=10485760){
+    if(res.status===200&&!e.request.headers.get('range')&&len<=10486760){
      const copy=res.clone();caches.open(stamped?ASSETS:MEDIA).then(async c=>{await c.put(e.request,copy);
       {const ks=await c.keys();const cap=stamped?120:400;let over=ks.length-cap;const keep=/\/(app\.min\.js|auth\.min\.js|auth-config\.js|boot-[a-z]+\.js|style\.min\.css|meta\.js|logo-mf-book-sm\.png|hero-eiffel[^/]*\.webp)$/;for(const r of ks){if(over<=0)break;if(keep.test(new URL(r.url).pathname))continue;await c.delete(r);over--}}}).catch(()=>{})}
     return res});
