@@ -2801,6 +2801,7 @@ html[lang=en] .phero-shade{transform:scaleX(-1)}
 }
 
 
-.lib-home .enter-btn{background:#2f6b4f!important}.lib-home .enter-btn:hover{background:#275c43!important}
+/* Build503: library/cafe entry warm copper-brown on navy (not green/white/blue/yellow/red). */
+.lib-home .enter-btn{background:#9a5b2e!important}.lib-home .enter-btn:hover{background:#844d25!important}
 
 .lc-icon .icon,.tool-feature .icon{width:30px;height:auto}.title svg.section-icon{width:32px;height:auto}
