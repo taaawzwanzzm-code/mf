@@ -1769,7 +1769,6 @@ html:not([data-theme=dark]) .opt:hover{border-color:var(--gold-bright);backgroun
 /* Stage 130 audit fixes */
 @media(max-width:430px){.topbar{gap:.35rem}.topbar .login-btn{padding:.48rem .7rem;font-size:.88rem}.top-actions{}}
 .curr-choose{border:0!important;padding:0!important;margin:0;background:none!important;box-shadow:none!important}
-.curr-enter::after{color:#fff!important}
 .lc-code,.lc-pct{color:color-mix(in srgb,var(--c,var(--blue)) 72%,#000)}
 [data-theme=dark] .lc-code,[data-theme=dark] .lc-pct{color:color-mix(in srgb,var(--c,var(--blue)) 55%,#fff)}
 .pill{color:#21479e}[data-theme=dark] .pill{color:#93c5fd}
@@ -2799,10 +2798,10 @@ html[lang=en] .phero-shade{transform:scaleX(-1)}
 }
 
 /* Stage478: tool cards, entry button only, no translucent chips */
-.tool-enter{display:inline-block;margin-top:auto;padding:.45rem 1.1rem;border-radius:8px;background:#1c4da1;color:#fff;font-weight:700;font-size:.95rem}
+.tool-enter{display:inline-block;margin-top:auto;padding:.45rem 1.1rem;border-radius:8px;font-weight:700;font-size:.95rem}
 .tool-feature .tool-icon{margin-bottom:.4rem}
 
-.tool-feature{display:flex;flex-direction:column}.tool-feature:hover{transform:none}.tool-enter{align-self:start}
+.tool-feature{display:flex;flex-direction:column}.tool-enter{align-self:start}
 
 
 .tool-feature,.tool-feature:hover,.tool-feature:active,.tool-feature.is-pressed{transform:none!important;transition:none!important}
@@ -2810,8 +2809,10 @@ html[lang=en] .phero-shade{transform:scaleX(-1)}
 
 /*486*/
 :root{--primary:#f3c96b;--accent:#173a8f}
-.btn.gold,.lib-prevnext .btn.ghost,.tt-ava-edit{background:var(--primary)!important;border-color:var(--primary);color:#17203a!important}
-.tool-enter{background:var(--accent)}
+.btn.gold,.lib-prevnext .btn.ghost,.tt-ava-edit{background:var(--primary)!important;color:#17203a!important}
 
-.lc-level-btn{background:var(--accent)!important;color:#fff!important}
 .level-card:hover,.level-card:active{transform:none!important}
+
+
+:is(.curr-enter,.tool-enter,.lc-level-btn,.lvl-enter,.enter-btn){background:var(--accent)!important;color:#fff!important;box-shadow:none}
+:is(.curr-enter,.tool-enter,.lc-level-btn,.lvl-enter,.enter-btn):hover{background:#12306e!important}

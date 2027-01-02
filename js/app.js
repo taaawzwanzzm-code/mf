@@ -1,5 +1,5 @@
 'use strict';
-const MF_BUILD=487;
+const MF_BUILD=488;
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 {const b=$('#buildNumber');if(b)b.textContent='رقم النسخة: Build '+MF_BUILD}
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -6391,7 +6391,7 @@ function viewLibrary(lv,kind,idx){mergeLibraryExtra();
    <div class="lib-hero-in"><p class="lib-hero-eyebrow">${icon('book')} مكتبة Mafrench-Online</p>
     <h1>مكتبة فرنسية متدرجة،<br>مرتبة على مستواك</h1>
     <p>قصص وروايات قصيرة ومحادثات ونصوص قراءة أصلية من A1 لحد C2 — كل نص بصوت فرنسي مولّد وترجمة عربية وأسئلة فهم.</p>
-    <div class="hero-cta"><a class="btn gold big" href="#/library/${mine}">ادخل رف مستواك ${mine}</a>
+    <div class="hero-cta"><a class="btn enter-btn big" href="#/library/${mine}">ادخل رف مستواك ${mine}</a>
     <a class="btn glass big" href="#/placement">مش عارف مستواك؟ اعرفه الأول</a></div>
    </div></section>
   <section class="block"><h2 class="title big-title">${icon('layers','section-icon')} امشِ في المكتبة بالترتيب</h2>
@@ -6850,7 +6850,7 @@ function currTrackCardHTML(track){const m=CURR_TRACK_META[track],en=currEn();
   en?[['layers','3 grades in order'],['calendar','Ordered by the terms covered in each grade'],['book','Your curriculum topics in term order, words, grammar and dialogue with audio']]:[['layers','3 صفوف بالترتيب'],['calendar','مرتبة بالترمات المغطاة في كل صف'],['book','موضوعات منهجك بترتيب الترم، كلمات وقواعد وحوار بصوتها']],
   3,en?'Three grades in order':'ثلاثة صفوف بالترتيب',
   '',
-  `<details class="curr-choose"><summary class="btn gold curr-enter">${icon(m[0])} ${en?'Enter and choose your grade':'ادخل واختار صفك'}</summary><div style="display:grid;gap:.5rem;margin-top:.6rem">${m[3].map((g,i)=>`<a class="btn ghost" style="justify-content:flex-start" href="#/curricula/${g[0]}"><b style="display:grid;place-items:center;width:26px;height:26px;border-radius:50%;color:#fff;background:var(--c)">${i+1}</b>${esc(en?(CURR_GRADE_EN[g[0]]||g[1]):g[1])}</a>`).join('')}</div></details>`,en?'3 grades':undefined])}
+  `<details class="curr-choose"><summary class="btn enter-btn curr-enter">${icon(m[0])} ${en?'Enter and choose your grade':'ادخل واختار صفك'}</summary><div style="display:grid;gap:.5rem;margin-top:.6rem">${m[3].map((g,i)=>`<a class="btn ghost" style="justify-content:flex-start" href="#/curricula/${g[0]}"><b style="display:grid;place-items:center;width:26px;height:26px;border-radius:50%;color:#fff;background:var(--c)">${i+1}</b>${esc(en?(CURR_GRADE_EN[g[0]]||g[1]):g[1])}</a>`).join('')}</div></details>`,en?'3 grades':undefined])}
 function currGradeCardHTML(g){const m=CURR_TRACK_META[currTrackKey(g.track)],vocab=g.units.reduce((sum,u)=>sum+u.vocab.length,0),en=currEn(),
  t1=g.units.filter(u=>currTerm(u,g.id)===1),t2=g.units.filter(u=>currTerm(u,g.id)===2);
  return currCard([m[1],m[0],currTrackLabel(g.track),currGradeLabel(g.id,g.name),m[2],
@@ -6861,7 +6861,7 @@ function currGradeCardHTML(g){const m=CURR_TRACK_META[currTrackKey(g.track)],voc
    ...(state.tests[`curr-${g.id}-exam`]!=null?[['check','أحسن نتيجة في امتحان الصف: '+state.tests[`curr-${g.id}-exam`]+'%']]:[])],
   g.units.length,en?g.units.length+' units in term order':g.units.length+' وحدات بترتيب الترم',
   currDetails(en?'Grade units in term order':'وحدات الصف بترتيب الترم',g.units.map(u=>`<li><a href="#/curricula/${g.id}/${u.n}">${en?'Unit':'الوحدة'} ${u.n}: ${esc(en?enM(u.ar):u.ar)} — ${currTermLabel(currTerm(u,g.id))}</a></li>`).join('')),
-  `<a class="btn gold" href="#/curricula/${g.id}">${en?'Open your curriculum':'افتح منهجك'}</a><a class="btn ghost" href="#/curricula/${g.id}/exam">${en?'Grade exam':'امتحان الصف'}</a>`,en?g.units.length+' units':undefined,1])}
+  `<a class="btn enter-btn" href="#/curricula/${g.id}">${en?'Open your curriculum':'افتح منهجك'}</a><a class="btn ghost" href="#/curricula/${g.id}/exam">${en?'Grade exam':'امتحان الصف'}</a>`,en?g.units.length+' units':undefined,1])}
 /* Build480: general secondary merged (old system + Baccalaureate in
    one place, Azhar separate), system explained simply inside, and
    screened YouTube curriculum lessons per grade like French Coffee:
@@ -6970,7 +6970,7 @@ function viewCurricula(gid,unit){
       ...(state.tests[`curr-${gid}-u${u.n}`]!=null?[['check','Best score: '+state.tests[`curr-${gid}-u${u.n}`]+'%']]:[])]
      :[['book',u.vocab.length+' كلمة بصوتها'],['grammar',esc(u.grammar[0])],['target','تدريبات بتصحيح فوري'],
       ...(state.tests[`curr-${gid}-u${u.n}`]!=null?[['check','أحسن نتيجة: '+state.tests[`curr-${gid}-u${u.n}`]+'%']]:[])],
-     4,en?'Four lessons inside the unit':'أربعة دروس داخل الوحدة','',`<a class="btn gold" href="#/curricula/${gid}/${u.n}">${en?'Enter unit '+u.n:'ادخل الوحدة '+u.n}</a>`,en?'4 lessons':'4 دروس'])).join('')}
+     4,en?'Four lessons inside the unit':'أربعة دروس داخل الوحدة','',`<a class="btn enter-btn" href="#/curricula/${gid}/${u.n}">${en?'Enter unit '+u.n:'ادخل الوحدة '+u.n}</a>`,en?'4 lessons':'4 دروس'])).join('')}
    ${tu.length?currCard(['#a85a10','trophy',en?'Exam':'امتحان',currTermLabel(t),en?(tu.length===2?'20 questions from the two units of the term':'20 questions from '+tu.length+' units of the term'):(tu.length===2?'20 سؤال من وحدتي الترم':'20 سؤال من '+tu.length+' وحدات الترم'),
      en?'An exam on the '+currTermLabel(t)+' units — words, grammar and reading, with correction and explanations after you submit.':'امتحان وحدات '+currTermName(t)+' — كلمات وقواعد وقراءة والتصحيح والشرح بعد التسليم.',
      en?[['target','20 questions'],['check','Correction after submitting'],
@@ -7642,7 +7642,7 @@ function viewPreA1(){const us=prea1Units();
   <p class="lh-desc">تحضير قبل A1 مبني على وصف Pre-A1 في الإطار الأوروبي CEFR.</p>
   <p class="lh-progress-note">${st.units} وحدة — ${st.lessons} درسًا — تقدمك ${st.pct}%${exam?` — أحسن نتيجة امتحان ${exam}%`:''}</p>
   <p><a class="btn gold" href="#/prea1/exam">الامتحان النهائي للمستوى التمهيدي</a>
-  ${exam>=70?'<a class="btn" href="#/level/A1">جاهز؟ ادخل A1</a>':''}</p>
+  ${exam>=70?'<a class="btn enter-btn" href="#/level/A1">جاهز؟ ادخل A1</a>':''}</p>
  </section>
  <section class="block lvl-organised" aria-label="وحدات المستوى التمهيدي">
   <h3 class="title">${icon('layers','section-icon')} الوحدات بالترتيب</h3>
@@ -7997,7 +7997,7 @@ function viewPreA1Exam(){const us=prea1Units();
    <h3>نتيجتك ${correct}/${qs.length} (${pct}%)</h3>
    <p>${pct>=70?'نجحت! إنت جاهز تدخل A1 بثقة.':'لسه ما وصلتش 70%. راجع الوحدات الضعيفة تحت وأعد الامتحان.'}</p>
    ${weak.length?`<p>وحدات تراجعها: ${weak.map(w=>`<a href="#/prea1/${w.module}/1">وحدة ${w.module}: ${esc(w.ar)} (${w.c}/${w.t})</a>`).join(' — ')}</p>`:''}
-   <p>${pct>=70?'<a class="btn gold" href="#/level/A1">ادخل مستوى A1</a>':'<a class="btn gold" href="#/prea1">راجع الوحدات</a>'}
+   <p>${pct>=70?'<a class="btn enter-btn" href="#/level/A1">ادخل مستوى A1</a>':'<a class="btn gold" href="#/prea1">راجع الوحدات</a>'}
    <a class="btn ghost" href="#/prea1/exam">أعد الامتحان</a></p></div>`;
   $('#prea1ExamResult').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})}}
 
@@ -8040,7 +8040,7 @@ function cafeCourseCard(c,en,idx=1){
   <img src="https://i.ytimg.com/vi/${first[0]}/mqdefault.jpg" alt="" loading="${idx===0?'eager':'lazy'}" decoding="async" width="320" height="180" fetchpriority="${idx===0?'high':'low'}" referrerpolicy="no-referrer">
   <span class="cafe-play" aria-hidden="true">▶</span><span class="cafe-lv" dir="ltr">${esc(c.level)}</span><span class="cafe-kind">${c.lessons.length} ${en?'lessons':'درس'}</span></a>
   <h3>${esc(c.title)}</h3><p>${esc(c.channel)} — ${c.lessons.length} ${en?'ordered lessons':'درس مرتب بالترتيب'}</p>
-  <p><a class="btn small gold" href="#/cafe/course/${c.id}">${en?'Open the list':'دخول القائمة'}</a></p></article>`}
+  <p><a class="btn small enter-btn" href="#/cafe/course/${c.id}">${en?'Open the list':'دخول القائمة'}</a></p></article>`}
 function viewCafeCourse(id){
  const en=siteLang==='en';
  const c=cafeCourses().find(x=>x.id===id&&x.lang===(en?'en':'ar'));
@@ -8189,7 +8189,7 @@ function viewHome(){const done=Object.keys(state.done).length;
    <h2 class="lib-hero-eyebrow">${icon('book')} مكتبة Mafrench-Online</h2>
    <h3 class="lib-home-title">قصص ومحادثات على مستواك</h3>
    <p>${enHome?'480 texts from A1 to C2, with generated audio, translation and comprehension questions.':'480 نصًا من A1 لحد C2، بصوت مولّد وترجمة وأسئلة فهم.'}</p>
-   <div class="hero-cta"><a class="btn gold big" href="#/library">ادخل المكتبة</a></div>
+   <div class="hero-cta"><a class="btn enter-btn big" href="#/library">ادخل المكتبة</a></div>
   </div>
  </section>
  <section class="lib-home cafe-home reveal cv">
@@ -8198,7 +8198,7 @@ function viewHome(){const done=Object.keys(state.done).length;
    <h2 class="lib-hero-eyebrow">${icon('coffee')} ${enHome?'French Coffee':'قهوة فرنساوي'}</h2>
    <h3 class="lib-home-title">${enHome?'Podcasts and conversations to watch here':'بودكاست ومحادثات تتفرج عليها هنا'}</h3>
    <p>${enHome?'534 selected French videos, including 103 long podcasts, plus ordered courses explained in English: male teachers speaking solo, strictly screened without music or women, playing inside the site.':'534 فيديو فرنساوي مختار، منهم 103 بودكاست طويل، وكورسات مرتبة شرحها بالعربي من التمهيدي لحد B2: مدرسين رجالة بيتكلموا لوحدهم ومفحوصين بصرامة من غير موسيقى ولا نساء، وبيشتغلوا جوه الموقع.'}</p>
-   <div class="hero-cta"><a class="btn gold big" href="#/cafe">${enHome?'Enter French Coffee':'ادخل قهوة فرنساوي'}</a></div>
+   <div class="hero-cta"><a class="btn enter-btn big" href="#/cafe">${enHome?'Enter French Coffee':'ادخل قهوة فرنساوي'}</a></div>
   </div>
  </section>
  <section class="block cv">
