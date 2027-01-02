@@ -1,5 +1,5 @@
 'use strict';
-const MF_BUILD=479;
+const MF_BUILD=480;
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 {const b=$('#buildNumber');if(b)b.textContent='رقم النسخة: Build '+MF_BUILD}
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -6765,13 +6765,13 @@ const currTermLabel=t=>currEn()?(t===1?'Term 1':'Term 2'):currTermName(t);
 const CURR_GRADE_EN={p4:'Grade 4 Languages',p5:'Grade 5 Languages',p6:'Grade 6 Languages',m1:'Grade 7 Languages',m2:'Grade 8 Languages',m3:'Grade 9 Languages',s1:'Grade 10 General and Baccalaureate',s2:'Grade 11 General and Baccalaureate',s3:'Grade 12 General',a1:'Grade 10 Azhar',a2:'Grade 11 Azhar (Literary)',a3:'Grade 12 Azhar (Literary)'};
 const CURR_TRACK_EN={'ابتدائي متميزة وخاصة لغات':'Primary — distinguished and private language schools','إعدادي لغات':'Preparatory — language schools','ثانوي عام وبكالوريا':'Secondary — general and Baccalaureate','ثانوي عام':'Secondary — general','ثانوي أزهري':'Azhar secondary'};
 const currGradeLabel=(gid,ar)=>currEn()?(CURR_GRADE_EN[gid]||ar):ar;
-const currTrackLabel=track=>currEn()?(CURR_TRACK_EN[track]||track):track;
+const currTrackKey=track=>(track==='ثانوي عام'||track==='ثانوي عام وبكالوريا')?'ثانوي عام وبكالوريا':track;
+const currTrackLabel=track=>currEn()?(currTrackKey(track)==='ثانوي عام وبكالوريا'?'General secondary (incl. Baccalaureate)':(CURR_TRACK_EN[track]||track)):(currTrackKey(track)==='ثانوي عام وبكالوريا'?'ثانوي عام':track);
 
 const CURR_TRACK_META={
  'ابتدائي متميزة وخاصة لغات':['backpack','#2a5fc0','Primaire, langues',[['p4','الرابع الابتدائي لغات'],['p5','الخامس الابتدائي لغات'],['p6','السادس الابتدائي لغات']]],
  'إعدادي لغات':['notebook','#0d7d99','Collège, langues',[['m1','الأول الإعدادي لغات'],['m2','الثاني الإعدادي لغات'],['m3','الثالث الإعدادي لغات']]],
  'ثانوي عام وبكالوريا':['school','#31567d','Lycée général',[['s1','الأول الثانوي عام وبكالوريا'],['s2','الثاني الثانوي عام وبكالوريا'],['s3','الثالث الثانوي عام']]],
- 'ثانوي عام':['school','#31567d','Lycée général',[['s3','الثالث الثانوي عام']]],
  'ثانوي أزهري':['dome','#047857','Lycée azhari',[['a1','الأول الثانوي أزهري'],['a2','الثاني الثانوي أزهري أدبي'],['a3','الثالث الثانوي أزهري أدبي']]]};
 function currGradeName(gid){for(const m of Object.values(CURR_TRACK_META)){
   const g=m[3].find(x=>x[0]===gid);if(g)return g[1]}return gid}
@@ -6786,12 +6786,12 @@ function currCard(c){return `<article class="level-card curr-card reveal" style=
 function currDetails(label,items){return `<details class="lc-units"><summary>${icon('layers')} ${esc(label)}</summary><ol class="level-units">${items}</ol></details>`}
 function currTrackCardHTML(track){const m=CURR_TRACK_META[track],en=currEn();
  return currCard([m[1],m[0],en?'Curricula':'مناهج',currTrackLabel(track),m[2],
-  en?`The ${esc(currTrackLabel(track))} curriculum from the first grade to the last, with units ordered term by term, explanations, audio, exercises and exams.`:`منهج ${esc(track)} من أول صف لآخر صف، وحدات مرتبة ترم ترم بشرح وصوت وتدريبات وامتحانات.`,
+  track==='ثانوي عام وبكالوريا'?(en?'General secondary in one place, old system and Baccalaureate together, with the difference explained inside each grade.':'ثانوي عام في مكان واحد، النظام القديم والبكالوريا مع بعض، والفرق بينهم مشروح جوه كل صف.'):(en?`The ${esc(currTrackLabel(track))} curriculum from the first grade to the last, with units ordered term by term, explanations, audio, exercises and exams.`:`منهج ${esc(track)} من أول صف لآخر صف، وحدات مرتبة ترم ترم بشرح وصوت وتدريبات وامتحانات.`),
   en?[['layers','3 grades in order'],['calendar','Ordered by the terms covered in each grade'],['book','Your curriculum topics in term order, words, grammar and dialogue with audio']]:[['layers','3 صفوف بالترتيب'],['calendar','مرتبة بالترمات المغطاة في كل صف'],['book','موضوعات منهجك بترتيب الترم، كلمات وقواعد وحوار بصوتها']],
   3,en?'Three grades in order':'ثلاثة صفوف بالترتيب',
   '',
   `<details class="curr-choose"><summary class="btn gold curr-enter">${icon(m[0])} ${en?'Enter and choose your grade':'ادخل واختار صفك'}</summary><div style="display:grid;gap:.5rem;margin-top:.6rem">${m[3].map((g,i)=>`<a class="btn ghost" style="justify-content:flex-start" href="#/curricula/${g[0]}"><b style="display:grid;place-items:center;width:26px;height:26px;border-radius:50%;color:#fff;background:var(--c)">${i+1}</b>${esc(en?(CURR_GRADE_EN[g[0]]||g[1]):g[1])}</a>`).join('')}</div></details>`,en?'3 grades':undefined])}
-function currGradeCardHTML(g){const m=CURR_TRACK_META[g.track],vocab=g.units.reduce((sum,u)=>sum+u.vocab.length,0),en=currEn(),
+function currGradeCardHTML(g){const m=CURR_TRACK_META[currTrackKey(g.track)],vocab=g.units.reduce((sum,u)=>sum+u.vocab.length,0),en=currEn(),
  t1=g.units.filter(u=>currTerm(u,g.id)===1),t2=g.units.filter(u=>currTerm(u,g.id)===2);
  return currCard([m[1],m[0],currTrackLabel(g.track),currGradeLabel(g.id,g.name),m[2],
   en?`${t1.length?'Term 1: '+t1.map(u=>esc(enM(u.ar))).join(', ')+'. ':'Term 1: there is officially no French — it starts in Term 2. '}${t2.length?'Term 2: '+t2.map(u=>esc(enM(u.ar))).join(', ')+'.':'Term 2: its official book is not covered here yet.'}`:`${t1.length?'الترم الأول: '+t1.map(u=>esc(u.ar)).join('، ')+'. ':'الترم الأول: مفيش فرنساوي رسميًا — بيبدأ الترم الثاني. '}${t2.length?'الترم الثاني: '+t2.map(u=>esc(u.ar)).join('، ')+'.':'الترم الثاني: كتابه الرسمي لسه مش مغطى هنا.'}`,
@@ -6802,6 +6802,39 @@ function currGradeCardHTML(g){const m=CURR_TRACK_META[g.track],vocab=g.units.red
   g.units.length,en?g.units.length+' units in term order':g.units.length+' وحدات بترتيب الترم',
   currDetails(en?'Grade units in term order':'وحدات الصف بترتيب الترم',g.units.map(u=>`<li><a href="#/curricula/${g.id}/${u.n}">${en?'Unit':'الوحدة'} ${u.n}: ${esc(en?enM(u.ar):u.ar)} — ${currTermLabel(currTerm(u,g.id))}</a></li>`).join('')),
   `<a class="btn gold" href="#/curricula/${g.id}">${en?'Open your curriculum':'افتح منهجك'}</a><a class="btn ghost" href="#/curricula/${g.id}/exam">${en?'Grade exam':'امتحان الصف'}</a>`,en?g.units.length+' units':undefined,1])}
+/* Build480: general secondary merged (old system + Baccalaureate in
+   one place, Azhar separate), system explained simply inside, and
+   screened YouTube curriculum lessons per grade like French Coffee:
+   one video at a time, native YouTube speed/fullscreen, no text
+   under the video while playing. */
+const CURR_VIDEOS={"p4":[["bB78a26WhjE","مراجعة رابعة لغات ترم أول","مسيو إيهاب الضبع","شاملة"]],"p5":[["raKBH8o8PuE","مراجعة خامسة ابتدائي لغات ترم أول","مسيو أحمد ياسر صقر","شاملة"]],"m2":[["8Pm0ijNX5iY","شرح موديل 1 تانية إعدادي 2027","مسيو صبري","1"],["_UuRbvkmf-Q","مراجعة ليلة الامتحان فرنساوي 2 إعدادي","مسيو وائل إسماعيل","شاملة"]],"m3":[["9lhVvcxHx0o","مراجعة وحدة 1 تالتة إعدادي 2027","مسيو حسين الجبلاوي","1"],["O9WoKcxNMSQ","مراجعة تالتة إعدادي 2027 كاملة","مسيو محمود الحلو","شاملة"],["EQXOfCMTVKY","ليلة امتحان تالتة إعدادي Ensemble 2027","مسيو أكرم إبراهيم","شاملة"],["cIAI2RsoD3k","مراجعة ليلة الامتحان فرنساوي 3 إعدادي","مسيو وائل إسماعيل","شاملة"],["lMgxYVQi1O0","مراجعة نهائية 3 إعدادي Ensemble","مسيو أسامة غالية","شاملة"]],"s1":[["--cPN_A_wMQ","برافو أولى ثانوي 2027 درس 1 وحدة 1","مسيو السيد الصيفي","1"],["ZP2wp9l2AJc","مراجعة أولى ثانوي 2027 كاملة","مسيو صبري","شاملة"],["C06JuET4VPo","ليلة امتحان أولى ثانوي 2027","مسيو حسين الجبلاوي","شاملة"],["L2dnXUtVvBc","حل النموذج الاسترشادي أولى ثانوي 2027","مسيو صبري","شاملة"],["vF7KmIZkX_g","مراجعة أولى ثانوي بكالوريا 2027","مسيو محمد كابو","شاملة"]],"s2":[["gNfxlr4wPtQ","مراجعة وحدة 2 تانية بكالوريا 2027","مسيو أكرم إبراهيم","2"],["WizPDh2V5sk","بنك أسئلة وحدة 2 تانية بكالوريا","مسيو أكرم إبراهيم","2"],["GnFBJ38ZXIs","الدرس الأخير تانية عام 2027","مسيو محمد رمضان","شاملة"],["F3v5sdNlnGk","ليلة امتحان تانية أزهر وعام 2027","مسيو حسين الجبلاوي","شاملة"],["xshXI0ZtfS8","ليلة امتحان تانية ثانوي 2027","مسيو محمد كابو","شاملة"]],"s3":[["b0YyVD_nzVI","مراجعة وحدة 2 تالتة ثانوي 2027","مسيو محمد عثمان","2"],["n6JSD2XAHPI","أهم أفكار وحدة 2 تالتة ثانوي","مسيو محمد كابو","2"],["Ahv2GG--Pog","ليلة امتحان ثانوية عامة جزء 1","مسيو رأفت شميس","شاملة"]],"a1":[["ZP2wp9l2AJc","مراجعة أولى ثانوي 2027 كاملة","مسيو صبري","شاملة"]],"a2":[["F3v5sdNlnGk","ليلة امتحان تانية أزهر وعام 2027","مسيو حسين الجبلاوي","شاملة"]]};
+function currSystemHTML(gid,en){
+ if(!['s1','s2','s3','a1','a2','a3'].includes(gid))return'';
+ const az=gid.startsWith('a');
+ const ar=az?`<div class="card"><h3>${icon('dome','section-icon')} افهم نظامك</h3>
+  <p><strong>ثانوي أزهري في مكان واحد:</strong> الفرنساوي لغة تانية. في أولى أزهري 2026/2027 الفرنساوي في الترم الثاني بس وخارج المجموع. وفي تانية وتالتة أزهري أدبي الفرنساوي في الترمين.</p>
+  </div>`
+ :`<div class="card"><h3>${icon('school','section-icon')} افهم نظامك: القديم والجديد</h3>
+  <p><strong>ثانوي عام كله هنا في مكان واحد</strong>، مش متقسم كذا حاجة. الفرق بس في نظامك:</p>
+  <p><strong>النظام الجديد (البكالوريا):</strong> أولى ثانوي مشتركة، والفرنساوي نجاح ورسوب خارج المجموع. في تانية بكالوريا الفرنساوي اختياري في مسار الآداب والفنون وبيتضاف للمجموع لو اخترته. وفي تالتة بكالوريا مفيش لغة تانية في 2026/2027.</p>
+  <p><strong>النظام القديم (ثانوي عام):</strong> الفرنساوي نجاح ورسوب خارج المجموع في تانية وتالتة، وتالتة عام لسه شغالة بالنظام ده.</p>
+  </div>`;
+ const enHtml=az?`<div class="card"><h3>${icon('dome','section-icon')} Understand your system</h3>
+  <p><strong>Azhar secondary in one place:</strong> French is the second language. In Azhar grade 10 in 2026/2027 it is in Term 2 only and does not count toward the total. In Azhar grades 11 and 12 (literary) it is in both terms.</p>
+  </div>`
+ :`<div class="card"><h3>${icon('school','section-icon')} Understand your system: old and new</h3>
+  <p><strong>All general secondary is here in one place</strong>, not split into several sections. The difference is only your system:</p>
+  <p><strong>New system (Baccalaureate):</strong> grade 10 is common, French is pass/fail outside the total. In grade 11 Baccalaureate French is optional in the Arts and Literature track and counts toward the total if you choose it. Grade 12 Baccalaureate has no second language in 2026/2027.</p>
+  <p><strong>Old system (general secondary):</strong> French is pass/fail outside the total in grades 11 and 12, and grade 12 general still runs on this system.</p>
+  </div>`;
+ return en?enHtml:ar}
+function currVideosHTML(gid,en){
+ const list=CURR_VIDEOS[gid]||[];
+ if(!list.length)return `<section class="block"><h3 class="title">${icon('play','section-icon')} ${en?'Curriculum videos by unit':'فيديوهات المنهج بالوحدة'}</h3><div class="card"><p>${en?'Still looking for screened lessons for this grade.':'لسه بندور على شرح لصفك يعدي فحص قهوة فرنساوي.'}</p></div></section>`;
+ const groups=[...new Set(list.map(v=>v[3]))].sort((a,b)=>(a==='شاملة'?99:+a)-(b==='شاملة'?99:+b));
+ return `<section class="block"><h3 class="title">${icon('play','section-icon')} ${en?'Curriculum videos by unit':'فيديوهات المنهج بالوحدة'} <span>${list.length}</span></h3>
+ ${groups.map(g=>`<h4 class="cafe-level">${g==='شاملة'?(en?'Full review':'مراجعة شاملة'):(en?'Unit '+g:'الوحدة '+g)} <span>${list.filter(v=>v[3]===g).length}</span></h4><section class="cafe-grid">${list.filter(v=>v[3]===g).map((v,i)=>`<article class="cafe-card"><button type="button" class="cafe-thumb" data-cafe="${v[0]}" aria-label="${en?'Play lesson':'شغّل '+esc(v[1])}"><img src="https://i.ytimg.com/vi/${v[0]}/mqdefault.jpg" alt="" loading="lazy" decoding="async" width="320" height="180" referrerpolicy="no-referrer"><span class="cafe-play" aria-hidden="true">▶</span><span class="cafe-lv">${g==='شاملة'?(en?'Review':'شاملة'):(en?'Unit '+g:'وحدة '+g)}</span></button><h3>${en?'Lesson '+(i+1):esc(v[1])}</h3>${en?'':`<p>${esc(v[2])}</p>`}</article>`).join('')}</section>`).join('')}</section>`}
+
 function viewCurricula(gid,unit){
  const data=window.MF_CURRICULA||[];
  if(!data.length){main.innerHTML='<section class="skeleton-page"><div class="skeleton skeleton-title"></div><div class="skeleton-grid"><div class="skeleton skeleton-card"></div><div class="skeleton skeleton-card"></div></div></section>';return}
@@ -6812,7 +6845,7 @@ function viewCurricula(gid,unit){
   const units=term?grade.units.filter(u=>currTerm(u,gid)===term):grade.units;
   if(!units.length)return view404();
   const qs=currExamQuiz(units,grade.units,gid),en=currEn(),examTitle=en?(term?currTermLabel(term)+' exam':'Full-grade exam'):(term?'امتحان '+currTermName(term):'امتحان الصف الكامل');
-  main.innerHTML=`<section class="block curr-lesson"><p class="lib-hero-eyebrow">${icon(CURR_TRACK_META[grade.track][0])} ${esc(currGradeLabel(gid,grade.name))}</p>
+  main.innerHTML=`<section class="block curr-lesson"><p class="lib-hero-eyebrow">${icon(CURR_TRACK_META[currTrackKey(grade.track)][0])} ${esc(currGradeLabel(gid,grade.name))}</p>
    <h2 class="title big-title">${examTitle}</h2>${state.tests[`curr-${gid}-${unit}`]!=null?`<p><span class="pill">${icon('check')} ${en?'Best score':'أحسن نتيجة'}: ${state.tests[`curr-${gid}-${unit}`]}%</span></p>`:''}<p class="muted">${en?`${qs.length} questions — words, grammar, reading and expressions — from ${term?(units.length===2?'the two units of '+currTermLabel(term):units.length+' units of '+currTermLabel(term)):'your '+units.length+' curriculum units'} (${units.map(u=>'Unit '+u.n+': '+esc(enM(u.ar))).join(', ')}). There is no correction while you answer — you can change your answers, and the colours and explanations appear after you submit.`:`${qs.length} سؤال — كلمات وقواعد وقراءة وتعبيرات — من ${term?(units.length===2?'وحدتي '+currTermName(term):units.length+' وحدات '+currTermName(term)):'وحدات منهجك الـ'+units.length} (${units.map(u=>'الوحدة '+u.n+': '+esc(u.ar)).join('، ')}) مفيش تصحيح أثناء الحل — تقدر تغيّر إجابتك، والألوان والشرح بيظهروا بعد التسليم.`}</p><div class="exam-bar"><span id="currProgress">${en?'Answered 0 of '+qs.length:'جاوبت 0 من '+qs.length}</span><span class="progress" role="progressbar" aria-label="${en?'Exam progress':'تقدم الامتحان'}" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i id="currBar" style="width:0%"></i></span><button type="button" class="btn small gold" id="currSubmit">${en?'Submit the exam':'سلّم الامتحان'}</button></div>
    <div id="currQuiz">${qs.map((q,i)=>exerciseHTML(q,i)).join('')}</div>
    <p class="lib-prevnext"><a class="btn ghost" href="#/curricula/${gid}">${en?'Back to the grade':'رجوع للصف'}</a></p></section>`;
@@ -6830,7 +6863,7 @@ function viewCurricula(gid,unit){
  if(grade&&unit){const u=grade.units[+unit-1];if(!u)return view404();
   const quiz=currQuiz(u,10),en=currEn();
   main.innerHTML=`<section class="block curr-lesson">
-   <p class="lib-hero-eyebrow">${icon(CURR_TRACK_META[grade.track][0])} ${esc(currGradeLabel(gid,grade.name))} — ${currTermLabel(currTerm(u,gid))} — ${en?'Unit':'الوحدة'} ${u.n} ${en?'of':'من'} ${grade.units.length}</p>
+   <p class="lib-hero-eyebrow">${icon(CURR_TRACK_META[currTrackKey(grade.track)][0])} ${esc(currGradeLabel(gid,grade.name))} — ${currTermLabel(currTerm(u,gid))} — ${en?'Unit':'الوحدة'} ${u.n} ${en?'of':'من'} ${grade.units.length}</p>
    <h2 class="title big-title" dir="ltr">${esc(u.fr)}</h2><p class="muted">${esc(en?enM(u.ar):u.ar)} — ${en?'with original Mafrench-Online explanations, audio and exams.':'بشرح أصلي من Mafrench-Online وصوت وامتحانات.'}</p>
    <div class="card curr-objectives"><h3>${icon('target','section-icon')} ${en?'Unit objectives':'أهداف الوحدة'}</h3><ul>${(u.objectives||[]).map(o=>`<li>${esc(o)}</li>`).join('')}</ul></div>
    <h3>${icon('book','section-icon')} ${en?`Lesson 1: unit words (${u.vocab.length} words)`:`الدرس الأول: كلمات الوحدة (${u.vocab.length} كلمة)`}</h3>
@@ -6863,11 +6896,12 @@ function viewCurricula(gid,unit){
      state.writing[cwKey]=cur;save();
      const el=$('#currWriteSaved');if(el)el.textContent=en?'Saved on your device ✓':'محفوظ على جهازك ✓'},500)})}
   return}
- if(grade){const m=CURR_TRACK_META[grade.track],en=currEn();
+ if(grade){const m=CURR_TRACK_META[currTrackKey(grade.track)],en=currEn();
   main.innerHTML=`<section class="block">
    <p class="lib-hero-eyebrow">${icon(m[0])} ${en?'Egypt curricula':'مناهج مصر'} — ${esc(currTrackLabel(grade.track))}</p>
    <h2 class="title big-title">${esc(currGradeLabel(gid,grade.name))}</h2>
    <p class="muted">${en?(gid==='a1'?'Officially in the Azhar Baccalaureate \u20662026/2027\u2069, French (the second language) is in Term 2 only and does not count toward the total, so all your units here are in Term 2 and Term 1 has no French.':grade.units.every(u=>currTerm(u,gid)===1)?'The Mafrench-Online units here cover the official Term 1 book, and the Term 2 book is not covered yet — the details are in the “Officially” note below.':'The Mafrench-Online units are split into Term 1 and Term 2, and each term has its units and its exam here — the official details are in the “Officially” note below.'):(gid==='a1'?'رسميًا في البكالوريا الأزهرية \u20662026/2027\u2069: الفرنساوي (اللغة التانية) في الترم الثاني فقط وخارج المجموع، فكل وحداتك هنا في الترم الثاني، والترم الأول مفيهوش فرنساوي.':grade.units.every(u=>currTerm(u,gid)===1)?'وحدات Mafrench-Online هنا بتغطي كتاب الترم الأول الرسمي، وكتاب الترم الثاني لسه مش مغطى — التفاصيل في ملحوظة «رسميًا» تحت.':'وحدات Mafrench-Online متقسمة ترم أول وترم ثاني، ولكل ترم وحداته وامتحانه هنا — والتفاصيل الرسمية في ملحوظة «رسميًا» تحت.')}</p>${MF_CURR_NOTE(gid)?`<div class="card"><strong>${en?'Officially:':'رسميًا:'}</strong> ${esc(en?enM(MF_CURR_NOTE(gid)):MF_CURR_NOTE(gid))}</div>`:''}
+   ${currSystemHTML(gid,en)}${currVideosHTML(gid,en)}
    ${[1,2].map(t=>{const tu=grade.units.filter(u=>currTerm(u,gid)===t);return `<h3 class="title">${icon('calendar','section-icon')} ${currTermLabel(t)}</h3><div class="level-grid curr-grid">${tu.map(u=>currCard([m[1],'book',(en?'Unit ':'وحدة ')+u.n,en?enM(u.ar):u.ar,u.fr,
      en?'Words, a grammar rule, dialogue, reading, exercises and writing in school-lesson order.':'كلمات وقاعدة وحوار وقراءة وتدريبات وكتابة بترتيب الدرس المدرسي.',
      en?[['book',u.vocab.length+' words with audio'],['grammar',esc(enM(u.grammar[0]))],['target','Exercises with instant correction'],
@@ -6883,15 +6917,15 @@ function viewCurricula(gid,unit){
       ...(state.tests[`curr-${gid}-exam${t}`]!=null?[['check','أحسن نتيجة: '+state.tests[`curr-${gid}-exam${t}`]+'%']]:[])],tu.length,en?(tu.length===2?'The two units of the term':tu.length+' units of the term'):(tu.length===2?'وحدتا الترم':tu.length+' وحدات الترم'),'',
      `<a class="btn gold" href="#/curricula/${gid}/exam${t}">${en?'Start the exam':'ابدأ الامتحان'}</a>`,en?(tu.length===2?'2 units':tu.length+' units'):(tu.length===2?'وحدتان':tu.length+' وحدات')]):t===1?(en?'<div class="card"><strong>Term 1: there is officially no French</strong><p class="muted">In the Azhar Baccalaureate \u20662026/2027\u2069, the second language is taught in Term 2 only, so start with the Term 2 units below.</p></div>':'<div class="card"><strong>الترم الأول: مفيش فرنساوي رسميًا</strong><p class="muted">في البكالوريا الأزهرية \u20662026/2027\u2069 اللغة التانية بتتدرس في الترم الثاني فقط، فابدأ من وحدات الترم الثاني تحت.</p></div>'):(en?'<div class="card"><strong>Term 2: its official book is not covered here yet</strong><p class="muted">The Mafrench-Online units in this grade cover the official Term 1 book only, so finish them and take their exam; the Term 2 book will be added when it is available.</p></div>':'<div class="card"><strong>الترم الثاني: كتابه الرسمي لسه مش مغطى هنا</strong><p class="muted">وحدات Mafrench-Online في الصف ده بتغطي كتاب الترم الأول الرسمي بس، فخلّصها وامتحنها، وكتاب الترم الثاني هيتضاف لما يبقى متاح.</p></div>')}</div>`}).join('')}
    ${[[418,window.MF_CURRICULA418],[419,window.MF_CURRICULA419],[444,window.MF_CURRICULA444],[448,window.MF_CURRICULA448],[450,window.MF_CURRICULA450]].map(([n,all])=>{const x=(all||{})[gid];if(!x)return'';const en=siteLang==='en',why=q=>en?(q.explainEn||enM(q.explainAr)):q.explainAr,opts=q=>en?q.options.map(enM):q.options;const qs=[...x.listening.questions.map(q=>({q:esc(q.qFr),options:opts(q),answer:q.answer,why:why(q)})),...x.exam.map(q=>({q:esc(q.qFr),options:opts(q),answer:q.answer,why:why(q)}))];return `<section class="block"><h3 class="title">${icon('headphones','section-icon')} ${en?'Extra practice: listening, writing and exam':'تدريب إضافي: استماع وكتابة وامتحان'}</h3><div class="card"><strong>${esc(en?(x.titleEn||enM(x.titleAr)):x.titleAr)}</strong><p class="muted">${esc(en?(x.focusEn||enM(x.focusAr)):x.focusAr)}</p><p>${esc(en?(x.listening.instructionEn||enM(x.listening.instructionAr)):x.listening.instructionAr)}</p>${x.listening.dialogue.map(d=>`<p dir="ltr"><strong>${esc(d[0])}:</strong> ${esc(d[1])} ${speakBtn(d[1])}</p><p class="muted">${esc(en?(d[3]||enM(d[2])):d[2])}</p>`).join('')}</div><div id="curr${n}Quiz">${qs.map((q,i)=>exerciseHTML(q,i)).join('')}</div><div class="card"><h3>${icon('pen','section-icon')} ${esc(en?(x.writing.titleEn||enM(x.writing.titleAr)):x.writing.titleAr)}</h3><p dir="ltr">${esc(x.writing.promptFr)}</p><p class="muted">${esc(en?(x.writing.promptEn||enM(x.writing.promptAr)):x.writing.promptAr)} (${x.writing.words[0]}–${x.writing.words[1]} ${en?'words':'كلمة'})</p><ul>${(en?(x.writing.pointsEn||x.writing.pointsAr.map(enM)):x.writing.pointsAr).map(v=>`<li>${esc(v)}</li>`).join('')}</ul><p dir="ltr">${x.writing.startersFr.map(esc).join(' — ')}</p></div></section>`}).join('')}
-   <p class="lib-prevnext"><a class="btn gold" href="#/curricula/${gid}/exam">${en?'Full-grade exam →':'امتحان الصف الكامل ←'}</a>${state.tests[`curr-${gid}-exam`]!=null?` <span class="pill">${icon('check')} ${en?'Best score':'أحسن نتيجة'}: ${state.tests[`curr-${gid}-exam`]}%</span>`:''}</p></section>`;for(const [n,all] of [[418,window.MF_CURRICULA418],[419,window.MF_CURRICULA419],[444,window.MF_CURRICULA444],[448,window.MF_CURRICULA448],[450,window.MF_CURRICULA450]]){const x=(all||{})[gid],box=$('#curr'+n+'Quiz');if(x&&box){const qs=[...x.listening.questions,...x.exam].map(q=>({q:esc(q.qFr),options:en?q.options.map(enM):q.options,answer:q.answer,why:en?(q.explainEn||enM(q.explainAr)):q.explainAr}));wireExercises(box,qs,(c,t)=>{bestTest(`curr-${gid}-extra${n}`,Math.round(c/t*100));save()})}}animateIn();return}
- const tracks=[...new Set(data.map(g=>g.track))],en=currEn();
+   <p class="lib-prevnext"><a class="btn gold" href="#/curricula/${gid}/exam">${en?'Full-grade exam →':'امتحان الصف الكامل ←'}</a>${state.tests[`curr-${gid}-exam`]!=null?` <span class="pill">${icon('check')} ${en?'Best score':'أحسن نتيجة'}: ${state.tests[`curr-${gid}-exam`]}%</span>`:''}</p></section>`;for(const [n,all] of [[418,window.MF_CURRICULA418],[419,window.MF_CURRICULA419],[444,window.MF_CURRICULA444],[448,window.MF_CURRICULA448],[450,window.MF_CURRICULA450]]){const x=(all||{})[gid],box=$('#curr'+n+'Quiz');if(x&&box){const qs=[...x.listening.questions,...x.exam].map(q=>({q:esc(q.qFr),options:en?q.options.map(enM):q.options,answer:q.answer,why:en?(q.explainEn||enM(q.explainAr)):q.explainAr}));wireExercises(box,qs,(c,t)=>{bestTest(`curr-${gid}-extra${n}`,Math.round(c/t*100));save()})}}wireCafePlayer(en);animateIn();return}
+ const tracks=[...new Set(data.map(g=>currTrackKey(g.track)))],en=currEn();
  main.innerHTML=`<section class="lib-home reveal">
    <img src="assets/photos/study.webp" srcset="assets/photos/study-480.webp 480w, assets/photos/study-sm.webp 800w, assets/photos/study.webp 1600w" sizes="(max-width:820px) 100vw,(min-width:1240px) 597px,55vw" alt="${en?'A student studying':'طالب يذاكر'}" width="1600" height="1202" fetchpriority="high" decoding="async">
    <div class="lib-home-in"><p class="lib-hero-eyebrow">${icon('school')} ${en?'Curricula section':'قسم المناهج'}</p>
    <h2>${en?'Your school French curriculum topics, explained here':'موضوعات منهج الفرنساوي في مدرستك، مشروحة هنا'}</h2>
    <p>${en?'Distinguished and private primary language schools, preparatory language schools, and general, Baccalaureate and Azhar secondary. Your curriculum topics in the order of the covered term, an exam for each covered term, original Mafrench-Online unit explanations, and the official status of every grade in &#x2066;2026/2027&#x2069;.':'ابتدائي لغات متميزة وخاصة، وإعدادي لغات، وثانوي عام وبكالوريا وأزهري. موضوعات منهجك بترتيب الترم المغطى وامتحان لكل ترم مغطى، ووحدات Mafrench-Online شرح أصلي، وكل صف وضعه الرسمي &#x2066;2026/2027&#x2069;.'}</p></div></section>
   ${tracks.map(t=>`<section class="block cv"><h2 class="title">${icon(CURR_TRACK_META[t][0],'section-icon')} ${esc(currTrackLabel(t))}</h2>
-   <div class="level-grid curr-grid">${data.filter(g=>g.track===t).map(currGradeCardHTML).join('')}</div></section>`).join('')}`;
+   <div class="level-grid curr-grid">${data.filter(g=>currTrackKey(g.track)===t).map(currGradeCardHTML).join('')}</div></section>`).join('')}`;
  animateIn()}
 
 function view404(){document.title='الصفحة مش موجودة — Mafrench-Online';main.innerHTML=`<section class="empty-state"><span class="empty-icon">${icon('compass')}</span>
