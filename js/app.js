@@ -1,5 +1,5 @@
 'use strict';
-const MF_BUILD=480;
+const MF_BUILD=481;
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 {const b=$('#buildNumber');if(b)b.textContent='رقم النسخة: Build '+MF_BUILD}
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -1121,7 +1121,7 @@ function speakSeq(parts,slow=false,ctl=null,full=''){cancelSR();primeSpriteCtx()
   return}
  stopAudio();const seq={parts,i:0};curSeq=seq;curCtl=ctl;curSlow=slow||false;
  if(ctl){ctl.classList.add('playing');ctl.classList.toggle('slow-on',slow===true);ctl.classList.toggle('fast-on',slow==='fast');
-  const pb=ctl.querySelector('[data-act="play"]');if(pb){pb.innerHTML=icon('pause')+'<span class="ac-play-label">وقف</span>';playLabel(pb,'إيقاف مؤقت')}}
+  const pb=ctl.querySelector('[data-act="play"]');if(pb){pb.innerHTML=icon('pause')+'<span class="ac-play-label">'+ctlPlayText(ctl)+'</span>';playLabel(pb,'إيقاف مؤقت')}}
  const step=()=>{if(curSeq!==seq)return;
   if(seq.i>=parts.length){curSeq=null;curAudio=null;clearCtl();return}
   const file=resolveAudio(parts[seq.i],'');
@@ -1146,15 +1146,15 @@ function speak(text,slow=false,audioFile='',ctl=null){cancelSR();primeSpriteCtx(
    const pb2=ctl.querySelector('[data-act="play"]');
    if(curAudio._mfLoading){curAudio._mfWant=!curAudio._mfWant;
     ctl.classList.toggle('playing',curAudio._mfWant);ctl.classList.toggle('paused',!curAudio._mfWant);
-    pb2.innerHTML=icon(curAudio._mfWant?'pause':'play')+'<span class="ac-play-label">'+(curAudio._mfWant?'وقف':ctlPlayText(ctl))+'</span>'}
+    pb2.innerHTML=icon(curAudio._mfWant?'pause':'play')+'<span class="ac-play-label">'+ctlPlayText(ctl)+'</span>'}
    else if(curAudio.paused){curAudio.play().catch(()=>{});ctl.classList.add('playing');ctl.classList.remove('paused');
-    pb2.innerHTML=icon('pause')+'<span class="ac-play-label">وقف</span>';playLabel(pb2,'إيقاف مؤقت')}
+    pb2.innerHTML=icon('pause')+'<span class="ac-play-label">'+ctlPlayText(ctl)+'</span>';playLabel(pb2,'إيقاف مؤقت')}
    else{curAudio.pause();ctl.classList.remove('playing');ctl.classList.add('paused');
     pb2.innerHTML=icon('play')+'<span class="ac-play-label">'+ctlPlayText(ctl)+'</span>';playLabel(pb2,'تشغيل الصوت')}}
   else{ /* switch speed in place, keep position */
    curSlow=slow;curAudio.playbackRate=audioRate(slow);ctl.classList.toggle('slow-on',slow===true);ctl.classList.toggle('fast-on',slow==='fast');
    if(curAudio.paused){curAudio.play().catch(()=>{});ctl.classList.add('playing');ctl.classList.remove('paused');
-    ctl.querySelector('[data-act="play"]').innerHTML=icon('pause')+'<span class="ac-play-label">وقف</span>'}}
+    ctl.querySelector('[data-act="play"]').innerHTML=icon('pause')+'<span class="ac-play-label">'+ctlPlayText(ctl)+'</span>'}}
   return}
  stopAudio();
  /* Stage 97: sprite audio "sprite:file#start-end" — many clips packed
@@ -1169,7 +1169,7 @@ function speak(text,slow=false,audioFile='',ctl=null){cancelSR();primeSpriteCtx(
   curAudio=a;
   if(ctl){ctl.classList.add('playing');ctl.classList.toggle('slow-on',slow===true);ctl.classList.toggle('fast-on',slow==='fast');
    const pb=ctl.querySelector('[data-act="play"]');
-   if(pb){pb.innerHTML=icon('pause')+'<span class="ac-play-label">وقف</span>';playLabel(pb,'إيقاف مؤقت')}}
+   if(pb){pb.innerHTML=icon('pause')+'<span class="ac-play-label">'+ctlPlayText(ctl)+'</span>';playLabel(pb,'إيقاف مؤقت')}}
   return}
  if(spr&&slow){/* Stage460: slow sprite via local blob (playFile) */
   curCtl=ctl;curSlow=slow;
@@ -1178,7 +1178,7 @@ function speak(text,slow=false,audioFile='',ctl=null){cancelSR();primeSpriteCtx(
   a=playFile(file,slow,()=>{if(curAudio===a){curAudio=null;clearCtl()}},fallback);
   if(ctl){ctl.classList.add('playing');ctl.classList.add('slow-on');ctl.classList.remove('fast-on');
    const pb=ctl.querySelector('[data-act="play"]');
-   if(pb){pb.innerHTML=icon('pause')+'<span class="ac-play-label">وقف</span>';playLabel(pb,'إيقاف مؤقت')}}
+   if(pb){pb.innerHTML=icon('pause')+'<span class="ac-play-label">'+ctlPlayText(ctl)+'</span>';playLabel(pb,'إيقاف مؤقت')}}
   return}
  const a=mkAudio(spr?spr[1]:file);curAudio=a;curCtl=ctl;curSlow=slow||false;
  let sprPlay=null;
@@ -1194,7 +1194,7 @@ function speak(text,slow=false,audioFile='',ctl=null){cancelSR();primeSpriteCtx(
    if(!a.paused&&a.currentTime>=en){clearInterval(iv);a.pause();curAudio=null;clearCtl()}},50)}
  a.playbackRate=audioRate(slow);try{a.preservesPitch=true}catch(e){}
  if(ctl){ctl.classList.add('playing');ctl.classList.toggle('slow-on',slow===true);ctl.classList.toggle('fast-on',slow==='fast');
-  const pb=ctl.querySelector('[data-act="play"]');if(pb){pb.innerHTML=icon('pause')+'<span class="ac-play-label">وقف</span>';playLabel(pb,'إيقاف مؤقت')}}
+  const pb=ctl.querySelector('[data-act="play"]');if(pb){pb.innerHTML=icon('pause')+'<span class="ac-play-label">'+ctlPlayText(ctl)+'</span>';playLabel(pb,'إيقاف مؤقت')}}
  let fellBack=false;
  const fallback=()=>{if(fellBack||curAudio!==a)return;fellBack=true;curAudio=null;clearCtl();speakTTS(text,slow)};
  a.onended=()=>{if(curAudio===a){curAudio=null;clearCtl()}};
@@ -1202,7 +1202,7 @@ function speak(text,slow=false,audioFile='',ctl=null){cancelSR();primeSpriteCtx(
  if(sprPlay)sprPlay();else a.play().catch(fallback)}
 /* labelText only where the French is already visible on screen —
    listening/dictation controls must never name the hidden answer. */
-const audioCtl=(attrs,labelText='',plain=false,pron=false)=>{const en=siteLang==='en';return `<span class="audio-ctl${plain?' audio-ctl-plain':''}${pron?' audio-ctl-pron':''}" role="group" aria-label="${en?'Audio controls':'أدوات الصوت'}"><button type="button" class="ac-btn ac-play" data-act="play" ${attrs} aria-label="${labelText?(en?'Play audio: ':'تشغيل الصوت: ')+esc(labelText):(en?'Play audio':'تشغيل الصوت')}" title="${en?'Listen to pronunciation':'اسمع النطق'}">${icon('play')}<span class="ac-play-label">${en?'Listen':pron?'استماع':'اسمع'}</span></button>${plain?'':`<button type="button" class="ac-btn ac-stop" data-act="stop" aria-label="${en?'Stop audio':'إيقاف الصوت'}" title="${en?'Stop':'إيقاف'}">${icon('stop')}<span class="ac-stop-label">${en?'Stop':'وقف'}</span></button><button type="button" class="ac-btn ac-slow" data-act="slow" ${attrs} aria-label="${labelText?(en?'Slow pronunciation: ':'نطق بطيء: ')+esc(labelText):(en?'Slow pronunciation':'نطق بطيء')}" title="${en?'Slowly':'ببطء'}">${icon('gauge')}<span class="ac-slow-label">${en?'Slow':'بطيء'}</span></button>`}</span>`};
+const audioCtl=(attrs,labelText='',plain=false,pron=false)=>{const en=siteLang==='en';return `<span class="audio-ctl${plain?' audio-ctl-plain':''}${pron?' audio-ctl-pron':''}" role="group" aria-label="${en?'Audio controls':'أدوات الصوت'}"><button type="button" class="ac-btn ac-play" data-act="play" ${attrs} aria-label="${labelText?(en?'Play audio: ':'تشغيل الصوت: ')+esc(labelText):(en?'Play audio':'تشغيل الصوت')}" title="${en?'Listen to pronunciation':'اسمع النطق'}">${icon('play')}<span class="ac-play-label">${en?'Listen':pron?'استماع':'اسمع'}</span></button>${plain?'':`<button type="button" class="ac-btn ac-slow" data-act="slow" ${attrs} aria-label="${labelText?(en?'Slow pronunciation: ':'نطق بطيء: ')+esc(labelText):(en?'Slow pronunciation':'نطق بطيء')}" title="${en?'Slowly':'ببطء'}">${icon('gauge')}<span class="ac-slow-label">${en?'Slow':'بطيء'}</span></button>`}</span>`};
 const speakBtnSeq=(parts,labelText='',full='')=>audioCtl(`data-seq="${esc(JSON.stringify(full?{p:parts,f:full}:parts))}"`,labelText);
 const speakBtn=(text,audio='',labelText='',plain=false,pron=false)=>audioCtl(`data-speak="${esc(text)}" data-audio="${esc(audio)}"`,labelText,plain,pron);
 const speakBtnHidden=text=>audioCtl(`data-exaudio="${_reg({t:text,a:''})}"`);
@@ -1224,8 +1224,6 @@ document.addEventListener('pointerdown',e=>{try{const b=e.target.closest&&e.targ
  setTimeout(off,450)}catch(err){}},{passive:true});
 document.addEventListener('focusin',_warmFromEvent);
 document.addEventListener('click',e=>{
- const stop=e.target.closest('[data-act="stop"]');
- if(stop){stopAudio();return}
  const b=e.target.closest('[data-speak],[data-seq],[data-exaudio]');
  if(b&&b.dataset.exaudio){const r=_exReg.get(+b.dataset.exaudio)||{};speak(r.t,b.dataset.act==='slow'?true:b.dataset.act==='fast'?'fast':false,r.a,b.closest('.audio-ctl'))}
  else if(b&&b.dataset.seq){try{const s=JSON.parse(b.dataset.seq);
@@ -1491,7 +1489,7 @@ function wireExercises(root,exercises,onDone,opts={}){let answered=0,correct=0,d
    plays++;playing=true;const my=++token;let i=0;stopAudio();_audioChainStop=()=>{token++;settle('وقفت الوثيقة، والمرة دي اتحسبت عليك زي الامتحان الحقيقي.')};
    if(!docAudio.length&&!audioAllLoaded())await loadAudioMap(true);
    if(my!==token)return;
-   btn.innerHTML=icon('stop')+' وقّف الوثيقة';
+   btn.innerHTML=icon('pause')+' اسمع الوثيقة';
    st.textContent=`بيتشغل دلوقتي: المرة ${plays} من ${maxPlays} — ركّز في التفاصيل والترتيب ومين قال إيه.`;
    const next=()=>{if(my!==token)return;
     if(i>=lines.length){settle();return}
@@ -1898,7 +1896,7 @@ function viewLesson(lv,id,stepId){const L=D[lv],u=L?.units.find(x=>x.id===+id);
   `<p class="muted">اسمع الحوار كله الأول من غير ما تقرأ، وبعدين اسمع كل سطر لوحده وكرره.</p>
    <p class="dialogue-controls"><button class="btn small" id="listenAll">${icon('play')} شغّل الحوار كله</button>
    <button class="btn small ghost" id="listenSlow">${icon('gauge')} ببطء</button>
-   <button class="btn small ghost" id="listenStop">${icon('stop')} إيقاف</button></p>
+</p>
    <div class="dialogue">
    ${u.dialogue.map((d,i)=>`<div class="bubble ${i%2?'alt':''}"><span class="fr" lang="fr">${esc(d.fr)}</span> ${speakBtn(d.fr,dialogueAudio(lv,u.id,i+1))}<br><span class="muted">${esc(d.ar)}</span></div>`).join('')}
    </div>
@@ -2095,7 +2093,6 @@ function viewLesson(lv,id,stepId){const L=D[lv],u=L?.units.find(x=>x.id===+id);
    playFile(file,slow,advance,ttsFallback)};
   next()};
  const la=$('#listenAll');if(la)la.onclick=()=>playAll(false);const lsl=$('#listenSlow');if(lsl)lsl.onclick=()=>playAll(true);
- const ls=$('#listenStop');if(ls)ls.onclick=stopDialogue;
  wireLessonPron(lv,u);
  wireWritingBox(lv+'-'+u.id,'#writeBox','#wordCount','#writeSaved','#writeChecks',WRITING_CHECKS,{correct:true});
  wireTasks84(lv,u);
@@ -4110,7 +4107,7 @@ function viewConjugation(){const verbs=Object.keys(VERBS);let tense='present';
  const markRow=i=>$$('#conjTable tbody tr').forEach((tr,j)=>
   tr.classList.toggle('conj-playing',j===i));
  const setAllBtn=()=>{allBtn.innerHTML=playing
-   ?icon('stop')+' وقف التشغيل':icon('volume')+' اسمع الصيغ ورا بعض';
+   ?icon('pause')+' اسمع الصيغ ورا بعض':icon('volume')+' اسمع الصيغ ورا بعض';
   allBtn.setAttribute('aria-pressed',String(playing))};
  const stopChain=()=>{playTok++;if(playing){playing=false;stopAudio();setAllBtn();markRow(-1)}};
  onRouteCleanup(()=>{playTok++;playing=false});
@@ -6812,28 +6809,29 @@ function currSystemHTML(gid,en){
  if(!['s1','s2','s3','a1','a2','a3'].includes(gid))return'';
  const az=gid.startsWith('a');
  const ar=az?`<div class="card"><h3>${icon('dome','section-icon')} افهم نظامك</h3>
-  <p><strong>ثانوي أزهري في مكان واحد:</strong> الفرنساوي لغة تانية. في أولى أزهري 2026/2027 الفرنساوي في الترم الثاني بس وخارج المجموع. وفي تانية وتالتة أزهري أدبي الفرنساوي في الترمين.</p>
+  <p>أولى أزهري: الترم الثاني بس وخارج المجموع. تانية وتالتة أدبي: الترمين.</p>
   </div>`
  :`<div class="card"><h3>${icon('school','section-icon')} افهم نظامك: القديم والجديد</h3>
-  <p><strong>ثانوي عام كله هنا في مكان واحد</strong>، مش متقسم كذا حاجة. الفرق بس في نظامك:</p>
-  <p><strong>النظام الجديد (البكالوريا):</strong> أولى ثانوي مشتركة، والفرنساوي نجاح ورسوب خارج المجموع. في تانية بكالوريا الفرنساوي اختياري في مسار الآداب والفنون وبيتضاف للمجموع لو اخترته. وفي تالتة بكالوريا مفيش لغة تانية في 2026/2027.</p>
-  <p><strong>النظام القديم (ثانوي عام):</strong> الفرنساوي نجاح ورسوب خارج المجموع في تانية وتالتة، وتالتة عام لسه شغالة بالنظام ده.</p>
+  <p><strong>الجديد (بكالوريا):</strong> أولى مشتركة خارج المجموع، تانية اختياري وبيتضاف للمجموع، تالتة مفيش لغة تانية.</p>
+  <p><strong>القديم (عام):</strong> الفرنساوي خارج المجموع في تانية وتالتة.</p>
   </div>`;
  const enHtml=az?`<div class="card"><h3>${icon('dome','section-icon')} Understand your system</h3>
-  <p><strong>Azhar secondary in one place:</strong> French is the second language. In Azhar grade 10 in 2026/2027 it is in Term 2 only and does not count toward the total. In Azhar grades 11 and 12 (literary) it is in both terms.</p>
+  <p>Grade 10: Term 2 only, outside the total. Grades 11 and 12 literary: both terms.</p>
   </div>`
  :`<div class="card"><h3>${icon('school','section-icon')} Understand your system: old and new</h3>
-  <p><strong>All general secondary is here in one place</strong>, not split into several sections. The difference is only your system:</p>
-  <p><strong>New system (Baccalaureate):</strong> grade 10 is common, French is pass/fail outside the total. In grade 11 Baccalaureate French is optional in the Arts and Literature track and counts toward the total if you choose it. Grade 12 Baccalaureate has no second language in 2026/2027.</p>
-  <p><strong>Old system (general secondary):</strong> French is pass/fail outside the total in grades 11 and 12, and grade 12 general still runs on this system.</p>
+  <p><strong>New (Baccalaureate):</strong> grade 10 common outside the total, grade 11 optional and counts, grade 12 no second language.</p>
+  <p><strong>Old (general):</strong> French outside the total in grades 11 and 12.</p>
   </div>`;
  return en?enHtml:ar}
-function currVideosHTML(gid,en){
- const list=CURR_VIDEOS[gid]||[];
- if(!list.length)return `<section class="block"><h3 class="title">${icon('play','section-icon')} ${en?'Curriculum videos by unit':'فيديوهات المنهج بالوحدة'}</h3><div class="card"><p>${en?'Still looking for screened lessons for this grade.':'لسه بندور على شرح لصفك يعدي فحص قهوة فرنساوي.'}</p></div></section>`;
- const groups=[...new Set(list.map(v=>v[3]))].sort((a,b)=>(a==='شاملة'?99:+a)-(b==='شاملة'?99:+b));
- return `<section class="block"><h3 class="title">${icon('play','section-icon')} ${en?'Curriculum videos by unit':'فيديوهات المنهج بالوحدة'} <span>${list.length}</span></h3>
- ${groups.map(g=>`<h4 class="cafe-level">${g==='شاملة'?(en?'Full review':'مراجعة شاملة'):(en?'Unit '+g:'الوحدة '+g)} <span>${list.filter(v=>v[3]===g).length}</span></h4><section class="cafe-grid">${list.filter(v=>v[3]===g).map((v,i)=>`<article class="cafe-card"><button type="button" class="cafe-thumb" data-cafe="${v[0]}" aria-label="${en?'Play lesson':'شغّل '+esc(v[1])}"><img src="https://i.ytimg.com/vi/${v[0]}/mqdefault.jpg" alt="" loading="lazy" decoding="async" width="320" height="180" referrerpolicy="no-referrer"><span class="cafe-play" aria-hidden="true">▶</span><span class="cafe-lv">${g==='شاملة'?(en?'Review':'شاملة'):(en?'Unit '+g:'وحدة '+g)}</span></button><h3>${en?'Lesson '+(i+1):esc(v[1])}</h3>${en?'':`<p>${esc(v[2])}</p>`}</article>`).join('')}</section>`).join('')}</section>`}
+function currVideoCards(list,en,label){return `<section class="cafe-grid">${list.map((v,i)=>`<article class="cafe-card"><button type="button" class="cafe-thumb" data-cafe="${v[0]}" aria-label="${en?'Play lesson':'شغّل '+esc(v[1])}"><img src="https://i.ytimg.com/vi/${v[0]}/mqdefault.jpg" alt="" loading="lazy" decoding="async" width="320" height="180" referrerpolicy="no-referrer"><span class="cafe-play" aria-hidden="true">▶</span><span class="cafe-lv">${label}</span></button><h3>${en?'Lesson '+(i+1):esc(v[1])}</h3>${en?'':`<p>${esc(v[2])}</p>`}</article>`).join('')}</section>`}
+function currUnitVideosHTML(gid,unitN,en){
+ const list=(CURR_VIDEOS[gid]||[]).filter(v=>v[3]===String(unitN));
+ if(!list.length)return'';
+ return `<h3>${icon('play','section-icon')} ${en?'Unit lesson videos':'شرح الوحدة بالفيديو'}</h3>${currVideoCards(list,en,en?'Unit '+unitN:'وحدة '+unitN)}`}
+function currReviewVideosHTML(gid,en){
+ const list=(CURR_VIDEOS[gid]||[]).filter(v=>v[3]==='شاملة');
+ if(!list.length)return'';
+ return `<h3>${icon('play','section-icon')} ${en?'Full review videos':'مراجعة شاملة بالفيديو'}</h3>${currVideoCards(list,en,en?'Review':'شاملة')}`}
 
 function viewCurricula(gid,unit){
  const data=window.MF_CURRICULA||[];
@@ -6847,7 +6845,7 @@ function viewCurricula(gid,unit){
   const qs=currExamQuiz(units,grade.units,gid),en=currEn(),examTitle=en?(term?currTermLabel(term)+' exam':'Full-grade exam'):(term?'امتحان '+currTermName(term):'امتحان الصف الكامل');
   main.innerHTML=`<section class="block curr-lesson"><p class="lib-hero-eyebrow">${icon(CURR_TRACK_META[currTrackKey(grade.track)][0])} ${esc(currGradeLabel(gid,grade.name))}</p>
    <h2 class="title big-title">${examTitle}</h2>${state.tests[`curr-${gid}-${unit}`]!=null?`<p><span class="pill">${icon('check')} ${en?'Best score':'أحسن نتيجة'}: ${state.tests[`curr-${gid}-${unit}`]}%</span></p>`:''}<p class="muted">${en?`${qs.length} questions — words, grammar, reading and expressions — from ${term?(units.length===2?'the two units of '+currTermLabel(term):units.length+' units of '+currTermLabel(term)):'your '+units.length+' curriculum units'} (${units.map(u=>'Unit '+u.n+': '+esc(enM(u.ar))).join(', ')}). There is no correction while you answer — you can change your answers, and the colours and explanations appear after you submit.`:`${qs.length} سؤال — كلمات وقواعد وقراءة وتعبيرات — من ${term?(units.length===2?'وحدتي '+currTermName(term):units.length+' وحدات '+currTermName(term)):'وحدات منهجك الـ'+units.length} (${units.map(u=>'الوحدة '+u.n+': '+esc(u.ar)).join('، ')}) مفيش تصحيح أثناء الحل — تقدر تغيّر إجابتك، والألوان والشرح بيظهروا بعد التسليم.`}</p><div class="exam-bar"><span id="currProgress">${en?'Answered 0 of '+qs.length:'جاوبت 0 من '+qs.length}</span><span class="progress" role="progressbar" aria-label="${en?'Exam progress':'تقدم الامتحان'}" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i id="currBar" style="width:0%"></i></span><button type="button" class="btn small gold" id="currSubmit">${en?'Submit the exam':'سلّم الامتحان'}</button></div>
-   <div id="currQuiz">${qs.map((q,i)=>exerciseHTML(q,i)).join('')}</div>
+   ${currReviewVideosHTML(gid,en)}<div id="currQuiz">${qs.map((q,i)=>exerciseHTML(q,i)).join('')}</div>
    <p class="lib-prevnext"><a class="btn ghost" href="#/curricula/${gid}">${en?'Back to the grade':'رجوع للصف'}</a></p></section>`;
   const box=$('#currQuiz');const currCtl=wireExercises(box,qs,(c,t)=>{const sb=$('#currSubmit');if(sb)sb.disabled=true;
    /* curricula results persist like every other exam (state.tests
@@ -6859,13 +6857,14 @@ function viewCurricula(gid,unit){
      bar.parentElement.setAttribute('aria-valuenow',String(Math.round(a/t*100)))}}});
   $('#currSubmit').onclick=()=>{const a=currCtl.answered();
    if(a<qs.length&&!confirm(en?`You have not answered ${qs.length-a} question(s) yet. Submit anyway? Unanswered questions will count as wrong.`:`لسه ما جاوبتش على ${qs.length-a} سؤال. تسلّم كده؟ اللي ما اتجاوبش هيتحسب غلط.`))return;
-   currCtl.finishAll()};return}
+   currCtl.finishAll()};wireCafePlayer(en);return}
  if(grade&&unit){const u=grade.units[+unit-1];if(!u)return view404();
   const quiz=currQuiz(u,10),en=currEn();
   main.innerHTML=`<section class="block curr-lesson">
    <p class="lib-hero-eyebrow">${icon(CURR_TRACK_META[currTrackKey(grade.track)][0])} ${esc(currGradeLabel(gid,grade.name))} — ${currTermLabel(currTerm(u,gid))} — ${en?'Unit':'الوحدة'} ${u.n} ${en?'of':'من'} ${grade.units.length}</p>
    <h2 class="title big-title" dir="ltr">${esc(u.fr)}</h2><p class="muted">${esc(en?enM(u.ar):u.ar)} — ${en?'with original Mafrench-Online explanations, audio and exams.':'بشرح أصلي من Mafrench-Online وصوت وامتحانات.'}</p>
    <div class="card curr-objectives"><h3>${icon('target','section-icon')} ${en?'Unit objectives':'أهداف الوحدة'}</h3><ul>${(u.objectives||[]).map(o=>`<li>${esc(o)}</li>`).join('')}</ul></div>
+   ${currUnitVideosHTML(gid,u.n,en)}
    <h3>${icon('book','section-icon')} ${en?`Lesson 1: unit words (${u.vocab.length} words)`:`الدرس الأول: كلمات الوحدة (${u.vocab.length} كلمة)`}</h3>
    <div class="curr-vocab">${u.vocab.map(v=>`<div class="curr-word"><strong dir="ltr">${esc(v[0])}</strong><span>${esc(v[1])}</span>${speakBtn(v[0].replace(/\/(?:la|une) | \/ .+$/g,' ').trim())}</div>`).join('')}</div>
    <h3>${icon('message','section-icon')} ${en?'Important expressions':'تعبيرات مهمة'}</h3>
@@ -6895,13 +6894,13 @@ function viewCurricula(gid,unit){
      cur.text=cw.value.slice(0,8000);cur.updated=new Date().toISOString();
      state.writing[cwKey]=cur;save();
      const el=$('#currWriteSaved');if(el)el.textContent=en?'Saved on your device ✓':'محفوظ على جهازك ✓'},500)})}
-  return}
+  wireCafePlayer(en);return}
  if(grade){const m=CURR_TRACK_META[currTrackKey(grade.track)],en=currEn();
   main.innerHTML=`<section class="block">
    <p class="lib-hero-eyebrow">${icon(m[0])} ${en?'Egypt curricula':'مناهج مصر'} — ${esc(currTrackLabel(grade.track))}</p>
    <h2 class="title big-title">${esc(currGradeLabel(gid,grade.name))}</h2>
-   <p class="muted">${en?(gid==='a1'?'Officially in the Azhar Baccalaureate \u20662026/2027\u2069, French (the second language) is in Term 2 only and does not count toward the total, so all your units here are in Term 2 and Term 1 has no French.':grade.units.every(u=>currTerm(u,gid)===1)?'The Mafrench-Online units here cover the official Term 1 book, and the Term 2 book is not covered yet — the details are in the “Officially” note below.':'The Mafrench-Online units are split into Term 1 and Term 2, and each term has its units and its exam here — the official details are in the “Officially” note below.'):(gid==='a1'?'رسميًا في البكالوريا الأزهرية \u20662026/2027\u2069: الفرنساوي (اللغة التانية) في الترم الثاني فقط وخارج المجموع، فكل وحداتك هنا في الترم الثاني، والترم الأول مفيهوش فرنساوي.':grade.units.every(u=>currTerm(u,gid)===1)?'وحدات Mafrench-Online هنا بتغطي كتاب الترم الأول الرسمي، وكتاب الترم الثاني لسه مش مغطى — التفاصيل في ملحوظة «رسميًا» تحت.':'وحدات Mafrench-Online متقسمة ترم أول وترم ثاني، ولكل ترم وحداته وامتحانه هنا — والتفاصيل الرسمية في ملحوظة «رسميًا» تحت.')}</p>${MF_CURR_NOTE(gid)?`<div class="card"><strong>${en?'Officially:':'رسميًا:'}</strong> ${esc(en?enM(MF_CURR_NOTE(gid)):MF_CURR_NOTE(gid))}</div>`:''}
-   ${currSystemHTML(gid,en)}${currVideosHTML(gid,en)}
+   <p class="muted">${en?(gid==='a1'?'French starts in Term 2 only.':grade.units.every(u=>currTerm(u,gid)===1)?'Term 1 units, with the official note below.':'Term 1 and Term 2 units and exams.'):(gid==='a1'?'الفرنساوي بيبدأ الترم الثاني بس.':grade.units.every(u=>currTerm(u,gid)===1)?'وحدات الترم الأول، والملحوظة الرسمية تحت.':'وحدات وامتحانات الترمين.')}</p>${MF_CURR_NOTE(gid)?`<div class="card"><strong>${en?'Officially:':'رسميًا:'}</strong> ${esc(en?enM(MF_CURR_NOTE(gid)):MF_CURR_NOTE(gid))}</div>`:''}
+   ${currSystemHTML(gid,en)}
    ${[1,2].map(t=>{const tu=grade.units.filter(u=>currTerm(u,gid)===t);return `<h3 class="title">${icon('calendar','section-icon')} ${currTermLabel(t)}</h3><div class="level-grid curr-grid">${tu.map(u=>currCard([m[1],'book',(en?'Unit ':'وحدة ')+u.n,en?enM(u.ar):u.ar,u.fr,
      en?'Words, a grammar rule, dialogue, reading, exercises and writing in school-lesson order.':'كلمات وقاعدة وحوار وقراءة وتدريبات وكتابة بترتيب الدرس المدرسي.',
      en?[['book',u.vocab.length+' words with audio'],['grammar',esc(enM(u.grammar[0]))],['target','Exercises with instant correction'],
@@ -6917,7 +6916,7 @@ function viewCurricula(gid,unit){
       ...(state.tests[`curr-${gid}-exam${t}`]!=null?[['check','أحسن نتيجة: '+state.tests[`curr-${gid}-exam${t}`]+'%']]:[])],tu.length,en?(tu.length===2?'The two units of the term':tu.length+' units of the term'):(tu.length===2?'وحدتا الترم':tu.length+' وحدات الترم'),'',
      `<a class="btn gold" href="#/curricula/${gid}/exam${t}">${en?'Start the exam':'ابدأ الامتحان'}</a>`,en?(tu.length===2?'2 units':tu.length+' units'):(tu.length===2?'وحدتان':tu.length+' وحدات')]):t===1?(en?'<div class="card"><strong>Term 1: there is officially no French</strong><p class="muted">In the Azhar Baccalaureate \u20662026/2027\u2069, the second language is taught in Term 2 only, so start with the Term 2 units below.</p></div>':'<div class="card"><strong>الترم الأول: مفيش فرنساوي رسميًا</strong><p class="muted">في البكالوريا الأزهرية \u20662026/2027\u2069 اللغة التانية بتتدرس في الترم الثاني فقط، فابدأ من وحدات الترم الثاني تحت.</p></div>'):(en?'<div class="card"><strong>Term 2: its official book is not covered here yet</strong><p class="muted">The Mafrench-Online units in this grade cover the official Term 1 book only, so finish them and take their exam; the Term 2 book will be added when it is available.</p></div>':'<div class="card"><strong>الترم الثاني: كتابه الرسمي لسه مش مغطى هنا</strong><p class="muted">وحدات Mafrench-Online في الصف ده بتغطي كتاب الترم الأول الرسمي بس، فخلّصها وامتحنها، وكتاب الترم الثاني هيتضاف لما يبقى متاح.</p></div>')}</div>`}).join('')}
    ${[[418,window.MF_CURRICULA418],[419,window.MF_CURRICULA419],[444,window.MF_CURRICULA444],[448,window.MF_CURRICULA448],[450,window.MF_CURRICULA450]].map(([n,all])=>{const x=(all||{})[gid];if(!x)return'';const en=siteLang==='en',why=q=>en?(q.explainEn||enM(q.explainAr)):q.explainAr,opts=q=>en?q.options.map(enM):q.options;const qs=[...x.listening.questions.map(q=>({q:esc(q.qFr),options:opts(q),answer:q.answer,why:why(q)})),...x.exam.map(q=>({q:esc(q.qFr),options:opts(q),answer:q.answer,why:why(q)}))];return `<section class="block"><h3 class="title">${icon('headphones','section-icon')} ${en?'Extra practice: listening, writing and exam':'تدريب إضافي: استماع وكتابة وامتحان'}</h3><div class="card"><strong>${esc(en?(x.titleEn||enM(x.titleAr)):x.titleAr)}</strong><p class="muted">${esc(en?(x.focusEn||enM(x.focusAr)):x.focusAr)}</p><p>${esc(en?(x.listening.instructionEn||enM(x.listening.instructionAr)):x.listening.instructionAr)}</p>${x.listening.dialogue.map(d=>`<p dir="ltr"><strong>${esc(d[0])}:</strong> ${esc(d[1])} ${speakBtn(d[1])}</p><p class="muted">${esc(en?(d[3]||enM(d[2])):d[2])}</p>`).join('')}</div><div id="curr${n}Quiz">${qs.map((q,i)=>exerciseHTML(q,i)).join('')}</div><div class="card"><h3>${icon('pen','section-icon')} ${esc(en?(x.writing.titleEn||enM(x.writing.titleAr)):x.writing.titleAr)}</h3><p dir="ltr">${esc(x.writing.promptFr)}</p><p class="muted">${esc(en?(x.writing.promptEn||enM(x.writing.promptAr)):x.writing.promptAr)} (${x.writing.words[0]}–${x.writing.words[1]} ${en?'words':'كلمة'})</p><ul>${(en?(x.writing.pointsEn||x.writing.pointsAr.map(enM)):x.writing.pointsAr).map(v=>`<li>${esc(v)}</li>`).join('')}</ul><p dir="ltr">${x.writing.startersFr.map(esc).join(' — ')}</p></div></section>`}).join('')}
-   <p class="lib-prevnext"><a class="btn gold" href="#/curricula/${gid}/exam">${en?'Full-grade exam →':'امتحان الصف الكامل ←'}</a>${state.tests[`curr-${gid}-exam`]!=null?` <span class="pill">${icon('check')} ${en?'Best score':'أحسن نتيجة'}: ${state.tests[`curr-${gid}-exam`]}%</span>`:''}</p></section>`;for(const [n,all] of [[418,window.MF_CURRICULA418],[419,window.MF_CURRICULA419],[444,window.MF_CURRICULA444],[448,window.MF_CURRICULA448],[450,window.MF_CURRICULA450]]){const x=(all||{})[gid],box=$('#curr'+n+'Quiz');if(x&&box){const qs=[...x.listening.questions,...x.exam].map(q=>({q:esc(q.qFr),options:en?q.options.map(enM):q.options,answer:q.answer,why:en?(q.explainEn||enM(q.explainAr)):q.explainAr}));wireExercises(box,qs,(c,t)=>{bestTest(`curr-${gid}-extra${n}`,Math.round(c/t*100));save()})}}wireCafePlayer(en);animateIn();return}
+   <p class="lib-prevnext"><a class="btn gold" href="#/curricula/${gid}/exam">${en?'Full-grade exam →':'امتحان الصف الكامل ←'}</a>${state.tests[`curr-${gid}-exam`]!=null?` <span class="pill">${icon('check')} ${en?'Best score':'أحسن نتيجة'}: ${state.tests[`curr-${gid}-exam`]}%</span>`:''}</p></section>`;for(const [n,all] of [[418,window.MF_CURRICULA418],[419,window.MF_CURRICULA419],[444,window.MF_CURRICULA444],[448,window.MF_CURRICULA448],[450,window.MF_CURRICULA450]]){const x=(all||{})[gid],box=$('#curr'+n+'Quiz');if(x&&box){const qs=[...x.listening.questions,...x.exam].map(q=>({q:esc(q.qFr),options:en?q.options.map(enM):q.options,answer:q.answer,why:en?(q.explainEn||enM(q.explainAr)):q.explainAr}));wireExercises(box,qs,(c,t)=>{bestTest(`curr-${gid}-extra${n}`,Math.round(c/t*100));save()})}}animateIn();return}
  const tracks=[...new Set(data.map(g=>currTrackKey(g.track)))],en=currEn();
  main.innerHTML=`<section class="lib-home reveal">
    <img src="assets/photos/study.webp" srcset="assets/photos/study-480.webp 480w, assets/photos/study-sm.webp 800w, assets/photos/study.webp 1600w" sizes="(max-width:820px) 100vw,(min-width:1240px) 597px,55vw" alt="${en?'A student studying':'طالب يذاكر'}" width="1600" height="1202" fetchpriority="high" decoding="async">

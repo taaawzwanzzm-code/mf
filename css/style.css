@@ -19,7 +19,7 @@
   --surface-2:#f1efe9;     /* inset panels */
   --ink:#17203a;
   --muted:#5c6880;
-  --line:#e2e0d8;
+  --line:#a89f85;
   --navy:#0b1e4b;
   --blue:#1c4da1;          /* primary button bg */
   --link:#1c4da1;
@@ -36,7 +36,7 @@
 }
 [data-theme=dark]{
   --bg:#0a1122; --surface:#111c36; --surface-2:#0d1730;
-  --ink:#edf1fb; --muted:#a5b2cc; --line:#22335c;
+  --ink:#edf1fb; --muted:#a5b2cc; --line:#4a659c;
   --blue:#2a5fc0; --link:#8fb0ff; --red:#ef7185;
   --gold:#f3c96b; --gold-bright:#e89b1c;
   --ok:#34d399; --ok-bg:#0b2e24; --bad:#ee6f6f; --bad-bg:#33141a;
@@ -2646,8 +2646,8 @@ html[lang=en] .pron-sound-tip{direction:ltr;text-align:start}
 .pron-audio .ac-btn{min-height:44px;padding:.35rem .95rem;border-radius:999px}
 
 /* Stage463 kept: contrast vars + instant press (gradient rules removed Stage471) */
-:root{--muted:#42506e;--line:#c9c6ba;--surface-2:#eae7dd}
-[data-theme=dark]{--muted:#bcc9e4;--line:#33497c;--surface-2:#12203f}
+:root{--muted:#42506e;--line:#a89f85;--surface-2:#eae7dd}
+[data-theme=dark]{--muted:#bcc9e4;--line:#4a659c;--surface-2:#12203f}
 .btn,.icon-btn,.back-btn,.ac-btn,.opt,.chip,.conv-opt,.level-card,.tool,.lib-book{transition:transform .06s ease,background-color .06s ease,border-color .06s ease,filter .06s ease}
 .is-pressed{transform:scale(.965)!important;filter:brightness(.9)!important}
 .opt.is-pressed,.conv-opt.is-pressed{transform:scale(.99)!important;background:color-mix(in srgb,var(--blue) 22%,var(--surface))!important}
