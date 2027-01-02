@@ -1,5 +1,5 @@
 'use strict';
-const MF_BUILD=498;
+const MF_BUILD=499;
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 {const b=$('#buildNumber');if(b)b.textContent='رقم النسخة: Build '+MF_BUILD}
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -8083,7 +8083,7 @@ function viewHome(){const done=Object.keys(state.done).length;
  const enHome=siteLang==='en';
  main.innerHTML=`
  <section class="phero">
-  <picture><source media="(max-width:700px)" srcset="assets/photos/welcome-eiffel-mobile-clean.webp"><img class="phero-img" src="assets/photos/welcome-eiffel-clean.webp" srcset="assets/photos/welcome-eiffel-mobile-clean.webp 240w, assets/photos/welcome-eiffel-clean.webp 295w" sizes="(max-width:700px) 60vw, 54vw" alt="برج إيفل، رمز باريس وفرنسا" width="295" height="764" fetchpriority="high" decoding="async"></picture>
+  <picture><source media="(max-width:700px)" srcset="assets/photos/welcome-eiffel-blend-mobile.webp"><img class="phero-img" src="assets/photos/welcome-eiffel-blend.webp" srcset="assets/photos/welcome-eiffel-blend-mobile.webp 1200w, assets/photos/welcome-eiffel-blend.webp 1750w" sizes="100vw" alt="برج إيفل، رمز باريس وفرنسا" width="1750" height="764" fetchpriority="high" decoding="async"></picture>
   <div class="phero-shade"></div>
   <div class="phero-in">
    <h1>${enHome?'<span class="phero-line">Welcome</span><span class="phero-line">to <bdi class="phero-brand" dir="ltr">Mafrench</bdi></span><span class="phero-line">learn French</span>':'<span class="phero-line">مرحبًا بك</span><span class="phero-line">في <bdi class="phero-brand" dir="ltr">Mafrench</bdi></span><span class="phero-line">لتعلم اللغة الفرنسية</span>'}</h1>

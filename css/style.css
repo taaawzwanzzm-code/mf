@@ -2778,3 +2778,9 @@ html[lang=en] .phero-img{object-position:right bottom!important}
 @media(max-width:700px){.phero-img{width:52%!important}}
 @media(max-width:360px){.phero-img{width:50%!important}}
 @media(min-width:701px) and (max-width:1100px){.phero-img{width:min(42%,420px)!important}}
+
+/*499 one blended picture, no split*/
+.phero-img{width:100%!important;height:100%!important;object-fit:cover!important;object-position:left center!important;-webkit-mask-image:none!important;mask-image:none!important}
+html[lang=en] .phero-img{transform:scaleX(-1)}
+.phero-shade{background:linear-gradient(90deg,transparent 42%,rgb(7 26 66/.45) 72%,rgb(7 26 66/.82))!important}
+@media(max-width:700px){.phero-img{object-position:left center!important}}
