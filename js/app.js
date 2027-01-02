@@ -1,5 +1,5 @@
 'use strict';
-const MF_BUILD=482;
+const MF_BUILD=483;
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 {const b=$('#buildNumber');if(b)b.textContent='رقم النسخة: Build '+MF_BUILD}
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -7229,7 +7229,7 @@ try{localStorage.removeItem('mf.installPromptDone');localStorage.removeItem('mf.
  }catch(e){} /* Stage350 owner order: phones/tablets prompt every entry until installed ('not now' hides this visit only); desktop shows once */
 function _installMarkDone(){try{localStorage.setItem('mf.installPromptDone2','1');localStorage.setItem('mf.installed','1');localStorage.setItem('mf.installedAt',String(Date.now()));localStorage.removeItem('mf.installPromptSnooze2')}catch(e){} _installHide(0)} /* Stage396: hide immediately after install */
 function _installClearDone(){try{localStorage.removeItem('mf.installPromptDone2');localStorage.removeItem('mf.installed');localStorage.removeItem('mf.installedAt')}catch(e){}}
-function _installHide(snoozeDays){document.documentElement.classList.remove('install-expected');if(_installEl&&_installEl.contains(document.activeElement)){const m=$('#main');if(m)m.focus({preventScroll:true})}
+function _installHide(snoozeDays){document.documentElement.classList.remove('install-expected');document.body.style.paddingTop='';if(_installEl&&_installEl.contains(document.activeElement)){const m=$('#main');if(m)m.focus({preventScroll:true})}
  if(_installEl)_installEl.classList.remove('show');clearTimeout(_installTimer);
  if(snoozeDays){try{localStorage.setItem('mf.installPromptSnooze2',String(Date.now()+snoozeDays*864e5))}catch(e){}}
  setTimeout(()=>{if(_installEl){_installEl.remove();_installEl=null}},450)}
@@ -7288,7 +7288,9 @@ function _installShow(){if(_installShown||_installEl||!_installCanShow())return;
   </div>
   <button type="button" class="install-close" aria-label="إغلاق تنبيه التثبيت"><svg class="icon" aria-hidden="true"><use href="#i-close"/></svg></button>`;
  document.body.appendChild(el);_installEl=el;
- requestAnimationFrame(()=>requestAnimationFrame(()=>el.classList.add('show')));
+ /* Build483: prompt pushes page down instead of covering header/back/buttons */
+ const _push=()=>{if(_installEl===el)document.body.style.paddingTop=(el.offsetHeight+24)+'px'};_push();addEventListener('resize',_push);
+ requestAnimationFrame(()=>requestAnimationFrame(()=>{el.classList.add('show');_push()}));
  const go=el.querySelector('.install-go');
  const snooze=()=>_installHide(0); /* dismiss: this entry only on phone/tablet */
  el.querySelector('.install-close').onclick=snooze;

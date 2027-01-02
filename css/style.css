@@ -2132,6 +2132,7 @@ main{min-height:60vh}
  border-radius:20px;box-shadow:var(--shadow-lift);opacity:0;transform:translateY(-18px) scale(.985);
  pointer-events:none;transition:opacity .38s var(--ease),transform .38s var(--ease)}
 .install-prompt.show{opacity:1;transform:none;pointer-events:auto}
+body{transition:padding-top .38s var(--ease)}
 .install-logo{width:42px;height:42px;flex:none;object-fit:contain;border-radius:14px;
  background:var(--surface-2);padding:4px;border:1px solid var(--line)}
 .install-copy{flex:1;min-width:0;line-height:1.55;overflow-wrap:anywhere}
