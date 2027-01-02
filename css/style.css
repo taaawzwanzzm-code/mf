@@ -1013,7 +1013,8 @@ video{height:auto;aspect-ratio:16/9;background:#000}
   .card,.vocab-card{box-shadow:none;border:1px solid #ccc;break-inside:avoid}
   .phero,.lib-hero{color:#000;box-shadow:none;min-height:0}
   .phero-sub,.lib-hero-in>p{color:#222}
-  .phero-brand,.lib-hero-eyebrow{color:#7c4a03;text-shadow:none}
+  .phero-brand{color:#000;text-shadow:none}
+  .lib-hero-eyebrow{color:#7c4a03;text-shadow:none}
   .reveal{opacity:1!important;transform:none!important}
   .cv{content-visibility:visible}
   a{color:#000;text-decoration:none}
@@ -2320,7 +2321,7 @@ html.install-expected[data-route=home] main{padding-top:clamp(1.1rem,3vw,2.2rem)
 .phero-in{position:relative;z-index:2;width:min(64%,720px);max-width:none;margin:0;margin-inline-end:auto;padding:clamp(1.4rem,4vw,3rem);background:none;border:0;border-radius:0;animation:none}
 .phero-in::before{content:none}
 .phero h1{font-size:clamp(1.7rem,1.2rem + 2vw,2.6rem);line-height:1.5;margin:0 0 .8rem;text-shadow:0 3px 18px rgb(0 0 0/.45);animation:none}
-.phero-brand{font-size:1.42em;font-weight:900;color:#f3c96b;background:linear-gradient(180deg,#ffeec0,#eebd5f 70%,#d99a2b);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;text-shadow:none;animation:none}
+.phero-brand{font-size:1.42em;font-weight:900;color:#fff;background:none;-webkit-text-fill-color:#fff;text-shadow:none;animation:none}
 .phero-sub{font-size:clamp(1rem,.92rem + .5vw,1.25rem);line-height:1.8;color:#eef2fb;margin:0;max-width:none;animation:none}
 html[lang=en] .phero{background:radial-gradient(circle at 12% 12%,rgb(243 201 107/.28),transparent 34%),linear-gradient(270deg,#17457f,#071a42 62%,#05122e)}
 html[lang=en] .phero-img{left:auto;right:0;transform:scaleX(-1)}
