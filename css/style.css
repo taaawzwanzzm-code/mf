@@ -97,7 +97,7 @@ small{font-size:.86rem}
 /* ---------- Icons (inline SVG, stroke=currentColor — no emoji) ---------- */
 .icon{width:1.15em;height:1.15em;flex:none;display:inline-block;vertical-align:-.22em;
   fill:none;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round}
-.icon.fill{fill:currentColor;stroke:none}
+.icon .f{fill:currentColor;stroke:none}
 .nav-icon{width:18px;height:18px;flex:none;color:var(--muted)}
 a:hover .nav-icon,a[aria-current="page"] .nav-icon{color:var(--gold)}
 /* Boxed section/tool/card icon: <span class="section-icon"><svg class="icon">…</svg></span> */
@@ -2800,6 +2800,7 @@ html[lang=en] .phero-shade{transform:scaleX(-1)}
   .phero-sub{font-size:.92rem}
 }
 
-/* Build501: short library/cafe card text; white button on blue card. */
-.lib-home .enter-btn:hover{background:#eef2f8!important}
-.lib-home .enter-btn{background:#fff!important;color:#0b1e4b!important}
+
+.lib-home .enter-btn{background:#2f6b4f!important}.lib-home .enter-btn:hover{background:#275c43!important}
+
+.lc-icon .icon,.tool-feature .icon{width:30px;height:auto}.title svg.section-icon{width:32px;height:auto}
