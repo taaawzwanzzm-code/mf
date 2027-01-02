@@ -2823,21 +2823,21 @@ html[lang=en] .phero-shade{transform:scaleX(-1)}
   padding-inline:max(1rem,calc((100vw - 1240px)/2));
   background:rgba(255,255,255,.96);border-bottom:0;
   box-shadow:0 8px 28px rgba(23,32,58,.07)}
-.topbar .brand{display:grid;place-items:center;width:46px;height:46px;padding:0;
-  border-radius:15px;background:#eef3fb;box-shadow:inset 0 0 0 1px rgba(23,58,143,.06)}
-.topbar .brand-mark{width:31px;height:auto;aspect-ratio:44/50}
+.topbar .brand{display:grid;place-items:center;width:auto;height:auto;padding:0;background:none;box-shadow:none}
+.topbar .brand-mark{width:36px;height:auto;aspect-ratio:44/50;padding:0;border:0;border-radius:0;background:none;box-shadow:none}
 .nav{margin-inline:auto;padding:.28rem;gap:.1rem;border-radius:999px;background:#f1f4f8}
 .nav a{padding:.48rem .72rem;border-radius:999px;color:var(--ink);font-weight:700}
 .nav a:hover{background:#fff;color:var(--navy);box-shadow:0 2px 8px rgba(23,32,58,.07)}
 .top-actions{display:flex;align-items:center;gap:.3rem;padding:.28rem;
-  border-radius:999px;background:#f1f4f8;box-shadow:none}
+  border-radius:999px;background:none;box-shadow:none}
 .topbar .auth-slot{min-width:40px;min-height:40px}
 .topbar .login-btn{min-height:40px;padding:.45rem 1rem;border-radius:999px;
   background:var(--navy);border:0;color:#fff;box-shadow:none}
 .topbar .settings-gear-btn{width:40px;height:40px;min-width:40px;min-height:40px;
-  border:0;border-radius:50%;background:#fff;color:var(--ink);
-  box-shadow:0 2px 8px rgba(23,32,58,.07)}
-.topbar .settings-gear-btn:hover{background:#fff;color:var(--navy)}
+  border:0;border-radius:0;background:none;color:var(--ink);box-shadow:none}
+.topbar .settings-gear-btn:hover{background:none;color:var(--navy)}
+.topbar .settings-gear-btn::before{content:none}
+.topbar .settings-gear-btn .icon{width:26px;height:26px}
 .topbar .settings-gear-btn:active,.topbar .login-btn:active{transform:scale(.96)}
 .topbar .user-chip{width:40px;height:40px;min-width:40px;min-height:40px;
   border:2px solid #fff;border-radius:50%;box-shadow:0 2px 8px rgba(23,32,58,.12)}
@@ -2845,8 +2845,8 @@ html[lang=en] .phero-shade{transform:scaleX(-1)}
   :root{--header-h:60px}
   .topbar{min-height:60px;gap:.55rem;padding-block:.45rem;
     padding-inline:max(.8rem,env(safe-area-inset-left)) max(.8rem,env(safe-area-inset-right))}
-  .topbar .brand{width:43px;height:43px;border-radius:14px}
-  .topbar .brand-mark{width:29px}
+  .topbar .brand-mark{width:34px}
+  .topbar .settings-gear-btn .icon{width:25px;height:25px}
   .top-actions{margin-inline-start:auto;padding:.24rem;gap:.24rem}
   .topbar .auth-slot{min-width:38px;min-height:38px}
   .topbar .user-chip,.topbar .settings-gear-btn{width:38px;height:38px;min-width:38px;min-height:38px}
@@ -2884,3 +2884,4 @@ html[lang=en] .phero-shade{transform:scaleX(-1)}
   .topbar{box-shadow:0 4px 16px rgba(23,32,58,.06)}
   .reveal,.reveal.shown{opacity:1!important;transform:none!important;transition:none!important;transition-delay:0ms!important}
 }
+
