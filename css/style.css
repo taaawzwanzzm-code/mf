@@ -31,7 +31,7 @@
   --radius:16px; --radius-sm:12px;
   --shadow:0 1px 2px rgba(11,30,75,.05),0 10px 30px rgba(11,30,75,.07);
   --shadow-lift:0 2px 4px rgba(11,30,75,.06),0 18px 42px rgba(11,30,75,.12);
-  --ease:cubic-bezier(.22,1,.36,1);
+  --ease:cubic-bezier(.32,.72,0,1);
   --wrap:1180px;
 }
 [data-theme=dark]{
@@ -70,7 +70,7 @@ p{margin:0 0 .8rem}
   padding:.55rem 1rem;border-radius:10px;font-weight:700;transition:top .2s}
 .skip:focus{top:.7rem;color:#fff}
 main{width:100%;max-width:var(--wrap);margin:0 auto;padding:clamp(1.1rem,3vw,2.2rem) clamp(1rem,3vw,2rem) 2.6rem;
-  transition:opacity .35s var(--ease),transform .35s var(--ease)}
+  transition:opacity .45s var(--ease),transform .45s var(--ease)}
 /* Design/load audit (build 323): NO content-visibility on large
    sections (.cv/.block/.level-grid). Reserved 480-640px vs real
    500-2600px made the footer overlap the tools cards, obscured
@@ -82,7 +82,7 @@ main{width:100%;max-width:var(--wrap);margin:0 auto;padding:clamp(1.1rem,3vw,2.2
 /* ---------- Type scale (capped — never huge, never jumbled) ---------- */
 h1{font-size:2.2rem}
 h2.title,.title{font-size:1.5rem;letter-spacing:0;line-height:1.55;margin-bottom:1rem}
-h2.big-title,.big-title{font-size:1.75rem;margin-bottom:1.3rem}
+h2.big-title,.big-title{font-size:1.75rem;margin-bottom:1.3rem;color:#0b2a5b;font-weight:800}
 h3{font-size:1.12rem}
 .card h3,.tool h3,.tool h2{font-size:1.1rem}
 small{font-size:.86rem}
@@ -1077,8 +1077,8 @@ a,button,summary,[role="button"],input,select,textarea,label{
 button,a.btn,.opt,.chip,.nav a,.level-card,.tool,.lib-book,.social-btn{
   -webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
 :focus:not(:focus-visible){outline:none}.btn,.icon-btn,.back-btn,.ac-btn,.opt,.chip,.social-btn,.nav a,.footer nav a,.breadcrumbs a,.text-link,summary,.level-card,.tool,.lib-book{
-  transition:transform .14s var(--ease),background-color .14s var(--ease),
-    border-color .14s var(--ease),box-shadow .14s var(--ease),filter .14s var(--ease)}
+  transition:transform .28s var(--ease),background-color .2s var(--ease),
+    border-color .2s var(--ease),box-shadow .2s var(--ease),filter .2s var(--ease)}
 .btn:active:not(:disabled),.icon-btn:active,.back-btn:active,.social-btn:active{transform:scale(.97);filter:brightness(.94)}
 .ac-btn:active,.chip:active{transform:scale(.96);filter:brightness(.95)}
 .opt:active{transform:scale(.99);background:color-mix(in srgb,var(--blue) 10%,var(--surface))}
@@ -1118,8 +1118,8 @@ summary:active{filter:brightness(.96)}
 
 /* Hero: very slow Ken Burns drift on the real Eiffel photo (no jumble) */
 .phero{overflow:hidden}
-.phero-img{animation:mf-kenburns 22s var(--ease) infinite alternate;}
-@keyframes mf-kenburns{from{transform:scale(1)}to{transform:scale(1.07)}}
+@keyframes mfList{from{opacity:0;transform:translateY(10px)}}
+details[open]>:not(summary){animation:mfList .38s var(--ease)}
 
 /* Staggered scroll reveal (delay set per element in JS, capped) */
 .reveal.shown{transition-delay:var(--d,0ms)}
@@ -2514,7 +2514,7 @@ html[lang=en] .pron-sound-tip{direction:ltr;text-align:start}
 /*465 less-AI touches,434 kept*/
 :root{--radius:12px;--radius-sm:9px;--shadow:0 1px 2px rgba(23,32,58,.06);--shadow-lift:0 2px 6px rgba(23,32,58,.10)} [data-theme=dark]{--shadow:0 1px 2px rgba(0,0,0,.35);--shadow-lift:0 2px 6px rgba(0,0,0,.4)} h1,h2,h3,h4{font-weight:700} .tool-cta-label,.exam-card .text-link,.conv-card .text-link{font-weight:700} .phero{background:linear-gradient(90deg,#17457f,#071a42 62%,#05122e);box-shadow:none;border-radius:14px} html[lang=en] .phero{background:linear-gradient(270deg,#17457f,#071a42 62%,#05122e)} .phero::after{content:none} .phero h1{text-shadow:none} .tool-feature{background:#0a1f4d;border:1px solid #1d3a6e;border-radius:14px;box-shadow:none}  .tool-page-title,.cafe-hero{box-shadow:none;border-radius:12px} .pron-card,.conj-main,.conj-practice,.conv-stage,.exam-card,.conv-card{border-radius:14px;box-shadow:none;background:var(--surface)} .lib-hero,.level-hero{border-radius:14px;box-shadow:none} .level-hero::after{display:none} .btn,.btn.btn-next{background:#1c4da1;box-shadow:0 1px 2px rgba(23,32,58,.18)} .btn:hover{box-shadow:0 2px 4px rgba(23,32,58,.2)} .btn.gold{background:#96531a;box-shadow:0 1px 2px rgba(23,32,58,.18)} .btn.gold:hover{background:#7d4515;box-shadow:0 2px 4px rgba(23,32,58,.2)} .btn.ghost,.btn.btn-prev{background:var(--surface);box-shadow:none} .conv-opt,.opt{background:var(--surface);box-shadow:none} [data-theme=dark] .btn.ghost,[data-theme=dark] .btn.btn-prev,[data-theme=dark] .conv-opt,[data-theme=dark] .opt{background:var(--surface)} .pron-mic.is-recording,.pron-stop-btn{background:#b01e3c!important;box-shadow:none!important} .audio-ctl{box-shadow:none} .audio-ctl .ac-play{background:#1c4da1;box-shadow:none} .audio-ctl .ac-slow{background:#0e7490;box-shadow:none} .audio-ctl .ac-stop{background:#b01e3c;box-shadow:none} .audio-ctl.playing .ac-play{background:#0b1e4b} .audio-ctl.slow-on .ac-slow{background:#155e75} .pron-sentence{background:var(--surface)} .verb-switch button{background:var(--surface)} .section-icon,.tool-icon,.section-icon.gold,.tool-icon.gold,.section-icon.red,.tool-icon.red,.section-icon.green,.tool-icon.green{background:transparent;border:0;border-radius:8px;width:34px;height:34px} .tool-feature .tool-icon{background:transparent;border:0;box-shadow:none;width:40px;height:40px;color:#f3c96b} .exam-card .tool-icon,.conv-card .tool-icon{width:40px;height:40px;margin-bottom:.5rem} .lc-icon,.lib-level-icon,.lib-shelf-icon{box-shadow:none!important;border-radius:10px} .lib-level-icon::after,.lib-cover::before{display:none} .tool-cta-arrow{width:44px;height:44px;border-radius:10px;box-shadow:none} .pill,.gender,.lib-shelf-count{border-radius:8px;font-weight:700} .progress>i,.conv-progress>i,.seg-progress i.on{background:var(--blue)} .level-card::before{background:var(--c,var(--blue))} @media(max-width:640px){.tool-feature{border-radius:12px} .pron-card,.conj-main,.conj-practice,.conv-stage,.exam-card,.conv-card{border-radius:12px}}
 .lc-icon,.lc-featured .lc-icon .lc-icon,.lc-capstone .lc-icon{width:40px;height:40px;border-radius:9px;background:transparent;color:var(--c,var(--blue));box-shadow:none}
-main .block>.title.big-title::after{background:var(--gold-bright);width:44px;height:3px;border-radius:2px}
+main .block>.title.big-title::after{background:linear-gradient(90deg,#1c4da1 62%,#c98a2d 0);width:72px;height:5px;border-radius:99px}
 .btn{border-radius:10px}.install-prompt,.install-card{border-radius:12px;box-shadow:0 4px 16px rgba(23,32,58,.14)}
 .level-card{border-radius:12px}.lc-code{border-radius:7px}
 
@@ -2677,8 +2677,6 @@ html[lang=en] .phero-shade{transform:scaleX(-1)}
 
 /* Build491 owner order: muted green entry for levels and curricula,
    readable in light and dark; no yellow buttons. */
-:is(.lc-level-btn,.curr-enter){background:#2f6b4f!important;border-color:#2f6b4f!important;color:#fff!important}
-:is(.lc-level-btn,.curr-enter):hover{background:#275c43!important;border-color:#275c43!important}
 
 /* Build492 owner order: colours back to before the Helpdesky colour
    check (Build486). Gold/brown buttons return to pre-486 brown,
@@ -2804,4 +2802,4 @@ html[lang=en] .phero-shade{transform:scaleX(-1)}
 /* Build503: library/cafe entry warm copper-brown on navy (not green/white/blue/yellow/red). */
 .lib-home .enter-btn{background:#9a5b2e!important}.lib-home .enter-btn:hover{background:#844d25!important}
 
-.lc-icon .icon,.tool-feature .icon{width:30px;height:auto}.title svg.section-icon{width:32px;height:auto}
+.lc-icon .icon,.tool-feature .icon{width:30px;height:auto}.big-title svg.section-icon{flex:none;width:44px;height:44px;padding:9px;color:#fff;background:#1c4da1!important;border-radius:12px}
